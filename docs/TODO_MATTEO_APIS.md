@@ -83,7 +83,59 @@ Ordre recommandé : 1 puis 2 (1 est le plus long à activer côté France Travai
 
 ---
 
-## 3. (Optionnel, décision S+2) Reddit OAuth — RAFT dataset génération γ
+## 3. (Optionnel S+1) La Bonne Alternance — API publique apprentissage.beta.gouv.fr
+
+**Durée estimée** : 5 min signup + habilitation ~48h côté data.gouv.fr.
+
+**Utilité** : formations en alternance + offres apprentissage (~225k actives)
+pour enrichir scope phase (b) réorientation + alternance.
+
+### Étapes
+
+1. Créer / valider un compte sur https://www.data.gouv.fr/fr/users/register
+2. Aller sur https://api.apprentissage.beta.gouv.fr/fr/compte (profil dev)
+3. Demander un token d'accès (procédure beta.gouv standard)
+4. Ajouter dans `~/projets/OrientIA/.env` :
+   ```bash
+   LBA_API_TOKEN=<ton_token_bearer>
+   ```
+5. Ping Jarvis : "clé La Bonne Alternance active" → Claudette active D10.
+
+### Notes
+- Le client `src/collect/labonnealternance.py` est déjà prêt (tests mockés
+  verts). Active instantanément dès le token ajouté.
+- Licence Open Licence 2.0 — usage non-commercial OK pour OrientIA public INRIA.
+
+---
+
+## 4. (Manuel) Céreq Enquêtes Génération — download CSVs
+
+**Durée estimée** : 10 min download + copie fichiers locaux.
+
+**Utilité** : taux d'insertion / salaire médian / % CDI par niveau de diplôme
+pour enrichir les fiches OrientIA (phase c insertion pro).
+
+### Étapes
+
+1. Aller sur https://www.cereq.fr/datavisualisation/insertion-professionnelle-des-jeunes/les-chiffres-cles-par-diplome
+2. Télécharger les CSVs disponibles (boutons "Télécharger" / "Exporter" sur
+   chaque dashboard — un par niveau ou par cohorte)
+3. Copier dans `~/projets/OrientIA/data/raw/cereq/` en nommant
+   `cereq_<dashboard>_<cohorte>.csv` (ex : `cereq_chiffres_cles_gen2017.csv`)
+4. Ping Jarvis : "CSVs Céreq disponibles" → Claudette parse automatiquement.
+
+### Notes
+- Céreq ne publie pas d'API bulk-download standardisée — download manuel requis.
+- Fallback si le portail a changé : rapports PDF agrégés sur
+  https://www.cereq.fr/publications (moins utile, à scraper au coup par coup).
+- Le code `src/collect/cereq.py` est permissif sur delimiters (`;` FR / `,` EN)
+  et noms de colonnes (essaie plusieurs variantes).
+- Future enquête Génération 2021 (collecte 2024, publication fin 2024/début 2025)
+  = à re-télécharger quand elle sort.
+
+---
+
+## 5. (Optionnel, décision S+2) Reddit OAuth — RAFT dataset génération γ
 
 **Durée estimée** : 3-5 min signup, activation immédiate.
 
