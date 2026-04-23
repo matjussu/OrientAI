@@ -83,18 +83,18 @@ Ordre recommandé : 1 puis 2 (1 est le plus long à activer côté France Travai
 
 ---
 
-## 3. (Optionnel S+3) Reddit OAuth — RAFT dataset génération γ
+## 3. (Optionnel, décision S+2) Reddit OAuth — RAFT dataset génération γ
 
 **Durée estimée** : 3-5 min signup, activation immédiate.
 
 **Utilité** : pour scraper r/Parcoursup + r/EtudesSuperieures + r/AskFrance
-afin de constituer 200-300 questions étudiants réels pour le dataset
+afin de compléter 200-300 questions étudiants réels pour le dataset
 fine-tuning RAFT (S+3 Axe 3).
 
-**⚠️ Skip si tu préfères** : Claudette peut alternativement scraper
-uniquement des sources publiques non-auth (forums ONISEP, vieux threads
-Hacker News, blogs Parcoursup) — volume plus limité (~100-150 questions)
-mais zero signup requis.
+**Quand décider** : fin S+2. Claudette démarre d'abord le scraping 100%
+autonome (forums ONISEP + Parcoursup public + StackExchange + HackerNews).
+Si volume final ≥ 200 questions propres, Reddit devient optionnel. Sinon,
+Matteo fait les 5 min de signup pour compléter à 350-450 questions.
 
 ### Étapes (si on va Reddit)
 

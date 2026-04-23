@@ -1286,3 +1286,131 @@ Pas de mode dégradé silencieux — explicit is better than implicit.
 5. Passage ADR-038 DRAFT → ACCEPTED avec métriques mesurées.
 
 ---
+
+## ADR-039 — Scope élargi 17-25 ans 3 phases égales (2026-04-23) [DRAFT]
+
+**Statut** : DRAFT — cadrage stratégique acté 2026-04-23 par Matteo via
+ordre Jarvis 2026-04-23-0843 + amendement. Bascule DRAFT → ACCEPTED après
+première ingestion corpus élargi (D8 + D9) et validation métrique de
+répartition 3 phases.
+
+**Context** :
+
+Jusqu'à Run F+G (2026-04-16), OrientIA était optimisé pour un **profil
+étudiant implicite** : lycéen terminale ou post-bac jeune, phase (a)
+"choix d'étude initial", secteurs cyber/data_ia/santé. Le corpus (443
+fiches, 343 Parcoursup + 102 ONISEP) reflète ce biais historique.
+
+**Dérive identifiée par Matteo** (2026-04-23 06:43Z) : « tu as tendance
+à sur-pondérer le segment mineur [= lycéens post-Parcoursup] ». Constat
+empirique croisé avec :
+- Table `_DOMAIN_CODES` dans `src/collect/rome.py` = cyber + data_ia + santé uniquement
+- 71 fiches bac+5 sur 443 total = **16% master** vs 62% bac+2 (274)
+- Zéro fiche alternance native, zéro fiche RNCP réorientation
+- `SYSTEM_PROMPT` v3.2 mentionne "lycéens" 12+ fois, "master" 2 fois, "réorientation" 0
+- Exemples STRATEGIE_VISION §5 Axe 2 citent systématiquement "bac techno mention bien"
+
+**Decision** :
+
+Le périmètre OrientIA couvre désormais les 3 phases en **parts égales
+(33/33/34)** pour la cible 17-25 ans :
+
+1. **Phase (a) Choix d'étude initial** — lycéens terminale, Parcoursup,
+   post-bac immédiat (BUT/BTS/Licence/CPGE/Prépa).
+2. **Phase (b) Réorientation** — étudiants L1/L2 en décrochage, passerelles
+   intra/inter universités, alternance (bascule salarié), bascule filière.
+3. **Phase (c) Master + insertion pro** — M1/M2, spécialisation, premier
+   emploi, reconversion jeune pro (<25 ans).
+
+Cette répartition 33/33/34 doit être mesurable et imposée à chaque couche
+du système :
+
+| Couche | Métrique cible |
+|---|---|
+| Corpus `data/processed/formations.json` | ≥25% fiches par phase après S+1 D8+D9 |
+| Dataset RAFT fine-tuning | 33/33/34 strict par phase (S+3 R1-R3) |
+| Benchmark B1 étendu (100q) | 33 phase a + 33 phase b + 34 phase c (S+1-S+2) |
+| ProfileClarifier agent | 1ère sortie = phase détectée + score confiance (S+2 A2) |
+| UX home page | 3 CTA équi-poids distincts (S+4) |
+| Exemples docs/démo | rotation équilibrée (éditorial S+4) |
+
+**Nouvelles sources data ajoutées** (ordre Jarvis 0843, 8-9 sources
+confirmées) :
+- **D8 MonMaster** (`data.gouv.fr/fr/datasets/monmaster-...`) — couvre phase (c)
+- **D8bis Data ESR** (`data.esr.gouv.fr`) — enquêtes insertion MESR
+- **D9 France Compétences RNCP** (`francecompetences.fr`) — phases (b) + (c)
+- **D10 La Bonne Alternance** (`api.labonnealternance.apprentissage.beta.gouv.fr`) — phase (b)
+- **D11 Céreq Enquêtes Génération** (RAG pack séparé) — phase (c)
+- **D12 France Travail BMO** (Besoins en Main d'Œuvre, `francetravail.io`) — phase (c)
+
+**Rationale** :
+
+- **Deadline INRIA 25/05/2026 (J-32 au 23/04)** : le jury va tester
+  directement l'IA. Un système qui échoue sur 66% des profils (phases b
+  et c) = démo catastrophique, même si phase (a) est parfaite.
+- **Tuteur INRIA** a explicitement demandé (via Matteo) : pouvoir
+  accompagner un étudiant en réorientation ou un M1 en fin de cursus,
+  pas uniquement un lycéen. Le cahier des charges format "Le Mentor"
+  (empathie objective + transparence statut IA + mode Boussole) vaut
+  pour les 3 phases, pas juste les mineurs.
+- **Anti-drift self-flag obligatoire** : Matteo a noté que Claudette /
+  prompts / examples ont un biais documenté pro-mineur. La métrique
+  33/33/34 à chaque couche est la **seule** garantie programmatique
+  contre la régression.
+- **Cohabitation avec STRATEGIE_VISION_2026-04-16** : cet ADR étend et
+  renforce STRATEGIE §5 Axe 1 (Data) en précisant le périmètre scope.
+  STRATEGIE §5 reste la vision, §6 Axe 4 UX doit refléter les 3 CTA.
+  Pas de conflit de décision, seulement un raffinement de scope.
+
+**Alternatives rejetées** :
+
+1. **Rester sur scope cyber/data_ia/santé post-bac** : garde un système
+   simple mais échoue sur démo INRIA pour 66% des profils = inacceptable
+   vu la deadline.
+2. **Scope 3 phases mais ratio libre (pas de contrainte 33/33/34)** :
+   le biais historique re-prend le dessus silencieusement (chemin de
+   moindre résistance = lycéens post-bac déjà codés).
+3. **Pondération par popularité réelle** (ex : 50% post-bac, 30% master,
+   20% réorientation reflétant volume étudiant FR) : ignore la demande
+   explicite Matteo. À reconsidérer **après** démo INRIA si usage réel
+   oblige à re-pondérer.
+4. **Reporter la décision post-INRIA** : trop tard, le plan 4 sem S+1-S+4
+   doit être structuré autour de ce scope dès maintenant.
+
+**Effets attendus et métriques** :
+
+- Corpus fin S+1 : 33% post-bac + 33% master + 34% alternance/réorientation
+  (cible ±5 pts par phase).
+- Benchmark 100q reshuffle S+2 : 33/33/34 par phase, hold-out 68q recréé propre.
+- Honesty score Haiku `our_rag_v4_raft` sur phases (b) et (c) : ≥ 0.70
+  (baseline à mesurer post-ingestion).
+- Démo INRIA 25/05 : scénario scripté 6 questions (2 par phase) validé par
+  Matteo en pré-démo.
+
+**Risques et mitigations** :
+
+| Risque | Probabilité | Mitigation |
+|---|---|---|
+| Ingestion D8 MonMaster bloquée (API fermée ou schéma non-match) | Moyenne | POC feasibility 23/04 (item 3 plan jour) avant commitment S+1 |
+| Dataset RAFT 33/33/34 difficile à générer pour phase (c) insertion pro | Moyenne | Options α Opus + γ forums + β synthétique combinées (STRATEGIE §5 Axe 3) |
+| Test set 68q existant (cyber/data) devient obsolète pour benchmark élargi | Haute | Recréer hold-out 68q propre sur nouveau scope (B1 étendu S+2) |
+| Claudette continue à biaiser vers mineur malgré la règle | Moyenne | Self-check anti-drift dans chaque livraison + vigilance explicite Matteo |
+
+**Références** :
+
+- Ordre Jarvis 2026-04-23-0843 + amendement (source of truth scope élargi)
+- STRATEGIE_VISION_2026-04-16.md §5 Axe 1-2-4 (architecture V2 — étendue par cet ADR)
+- Cahier des charges format "Le Mentor" (Snack/Bite/Meal + Règle 3 + Boussole + mémoire session + CTA)
+- Memory Claudette `project_orientia_scope_v2.md` (anchor sessions futures)
+- ADR-038 (rome_api.py — complément scope élargi via `search_metiers`)
+
+**Suite (S+1 → S+4)** :
+
+1. Item 3 plan jour 23/04 : POC ingestion MonMaster + RNCP (feasibility avant commitment).
+2. S+1 D8 + D9 + D10 : ingestion master + alternance + RNCP (cible +150 fiches hors cyber/data/santé).
+3. S+2 B1 : recréation benchmark 100q (33/33/34) + hold-out 68q.
+4. S+2 A2 : ProfileClarifier détecte phase.
+5. S+4 U-home : 3 CTA équi-poids sur page d'accueil site.
+6. Passage ADR-039 DRAFT → ACCEPTED après métrique corpus 25/25/25 atteinte.
+
+---
