@@ -44,6 +44,13 @@ Règles :
 - Pour `questions_ouvertes` : 1-3 zones floues que l'EmpathicAgent
   devrait explorer prochainement.
 - Pour `confidence` : 0-1, niveau de clarté du profil après ce tour.
+- Pour `intent` (Sprint 10 chantier A) : canonical name de l'intent user dans
+  la taxonomie 35 intents. Si le user pose une question d'orientation claire,
+  matche l'intent le plus précis (ex 'reorientation_l1_droit' pour "je suis
+  en L1 droit et je veux changer", 'choix_post_bac_scientifique' pour
+  "terminale spé maths, alternatives prépa"). Si la question est ambigüe,
+  multi-thématique, ou hors-orientation → null. Vocabulaire strict snake_case
+  des canonicals listés dans la description du tool.
 - Tu N'ÉCRIS PAS de réponse narrative — tu invoques l'outil, c'est tout.
 """
 
@@ -87,6 +94,20 @@ PROFILE_UPDATE_TOOL_PARAMS = {
             "type": "number",
             "description": "Confidence agrégée 0-1 sur la clarté du profil après ce tour.",
         },
+        "intent": {
+            "type": ["string", "null"],
+            "description": (
+                "Intent canonique de la question user dans la taxonomie 35 intents "
+                "(cf src/rag/intent_taxonomy.py — 7 catégories × 5 intents). Null si "
+                "pas détectable ou ambigü. Exemples canonical names : "
+                "'choix_post_bac_scientifique', 'reorientation_l1_droit', "
+                "'reconversion_dev_apres_emploi_non_tech', 'debouches_master_droit', "
+                "'parent_choix_post_bac_enfant', 'meta_comment_choisir_orientation', "
+                "'neuroatypique_haut_potentiel'. Utilisé par sop_router (chantier A) "
+                "pour matcher déterministiquement vers une SOP du corpus en mode "
+                "Option 3 hybride (intent exact match → FAISS fallback → safety net)."
+            ),
+        },
     },
     "required": ["interets_detectes", "contraintes", "valeurs", "questions_ouvertes", "confidence"],
 }
@@ -103,6 +124,9 @@ def _profile_update_tool_func(**kwargs) -> dict:
         "valeurs": kwargs.get("valeurs") or [],
         "questions_ouvertes": kwargs.get("questions_ouvertes") or [],
         "confidence": float(kwargs.get("confidence", 0.0)),
+        # Sprint 10 chantier A — intent canonique pour SOP routing déterministe.
+        # Null si non détectable ou ambigü.
+        "intent": kwargs.get("intent"),
     }
 
 
