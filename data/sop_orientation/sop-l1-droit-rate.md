@@ -10,7 +10,7 @@ sources: ["ONISEP 2026 - Réorientation universitaire", "CIDJ 2025 - Témoignage
 
 ## Posture & Empathie
 
-L1 droit raté = situation fréquente, pas une fatalité. ~30% des L1 droit changent de filière en fin d'année (source CIDJ). Reconnaître la légitimité du ressenti AVANT toute proposition. Ne JAMAIS minimiser ("tu peux te ressaisir"), ni dramatiser ("tu as perdu un an"). Reformuler avec l'étudiant·e ce qui n'a pas marché : pédagogie magistrale ? Volume travail personnel ? Manque de motivation pour le contenu ? Ces 3 causes mènent à des recommandations différentes.
+L1 droit raté = situation fréquente, pas une fatalité. ~30% changent de filière en fin d'année (CIDJ). Reconnaître la légitimité avant proposition. Ne pas minimiser ni dramatiser. Reformuler ce qui n'a pas marché : pédagogie magistrale ? Volume travail ? Motivation pour le contenu ? Ces 3 causes mènent à des recommandations différentes.
 
 ## Arbre IF/THEN
 
@@ -29,7 +29,7 @@ L1 droit raté = situation fréquente, pas une fatalité. ~30% des L1 droit chan
 
 ## Pièges à éviter
 
-- **Pousser vers une école privée** ("école de commerce post-bac") sans avoir évalué la situation financière. Frais 8-12k€/an = engagement majeur, beaucoup d'étudiants ne peuvent pas suivre.
-- **Conseiller le redoublement** par défaut sans analyser pourquoi le L1 a raté. Redoubler le même format pédagogique sans changement de méthode = même résultat probable.
-- **Évoquer la "honte"** ou la "perte d'un an" — un an exploré n'est jamais perdu, c'est de l'information sur soi. Reformuler positivement.
-- **Précipiter le choix** dans la même conversation. Encourager prise de recul (1-2 semaines), rendez-vous CIO/SUIO, échanges famille avant décision.
+- **Pousser vers une école privée** sans évaluation finance. Frais 8-12k€/an = vérifier finances avant.
+- **Conseiller le redoublement** par défaut sans analyser pourquoi le L1 a raté. Même format → même résultat probable.
+- **Évoquer "honte" ou "perte d'un an"** — un an exploré reste de l'information sur soi.
+- **Précipiter le choix** dans la même conversation. Encourager 1-2 semaines de recul, CIO/SUIO, échanges famille.
