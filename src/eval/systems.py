@@ -43,11 +43,20 @@ class System(ABC):
 
 
 class OurRagSystem(System):
-    """Our specialized RAG system — the subject of the INRIA thesis."""
+    """Our specialized RAG system — the subject of the INRIA thesis.
+
+    Sprint 12 (2026-05-02) : `name` est désormais paramétrable via constructeur
+    pour permettre des bench multi-systems sur le même pipeline avec des
+    modèles de gen différents (`our_rag_enriched_medium` vs `_large`).
+    Le pipeline (corpus + prompt + filter + Q&A Golden) est identique entre
+    les variantes — seul `pipeline.model` change.
+    """
     name = "our_rag"
 
-    def __init__(self, pipeline: OrientIAPipeline):
+    def __init__(self, pipeline: OrientIAPipeline, name: str | None = None):
         self.pipeline = pipeline
+        if name is not None:
+            self.name = name
 
     def answer(self, qid: str, question: str) -> str:
         text, _sources = self.pipeline.answer(question)
