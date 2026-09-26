@@ -1,0 +1,620 @@
+{
+ "echeance_s": 120.0,
+ "vertical": {
+  "lot_c": {
+   "tours": 79,
+   "tours_hors_court_circuit": 78,
+   "pannes": [],
+   "secours": [
+    {
+     "tour": "V-INF-04.0",
+     "type": "vide",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.11
+     },
+     "latence_s": 120.11,
+     "appels_coupes": [
+      {
+       "secondes": 115.72,
+       "outils_permis": false,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    },
+    {
+     "tour": "V-INF-05.1",
+     "type": "fiches",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.03
+     },
+     "latence_s": 120.05,
+     "appels_coupes": [
+      {
+       "secondes": 47.43,
+       "outils_permis": true,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :\n\n- **Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre**\n  - Accès des terminales (general) (2025) : 78 %\n  - Accès des terminales (pro) (2025) : 2 %\n  - Accès des terminales (techno) (2025) : 21 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 67 %\n  - Part de boursiers (2025) : 3 %\n  - Part de filles (2025) : 9 %\n  - Part d'admis de la même académie (2025) : 47 %\n  - Part mention assez bien (2025) : 43 %\n  - Part mention bien (2025) : 33 %\n  - Part sans mention (2025) : 17 %\n  - Part mention très bien (2025) : 7 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 91 %\n  - Places (2025) : 30 places\n  - Taux d'accès (2025) : 27 %\n  - Candidats en phase principale (2024) : 269\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25\n- **Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre**\n  - Candidats classés par la formation (2025) : 319\n  - Candidats ayant choisi d'intégrer la formation (2025) : 40\n  - Candidats ayant postulé (2025) : 540\n  - Candidats ayant pu recevoir une proposition d'admission (2025) : 318\n  - Accès des terminales (general) (2025) : 83 %\n  - Accès des terminales (pro) (2025) : 0 %\n  - Accès des terminales (techno) (2025) : 16 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 53 %\n  - Part de boursiers (2025) : 6 %\n  - Part de filles (2025) : 8 %\n  - Part d'admis de la même académie (2025) : 89 %\n  - Part mention assez bien (2025) : 33 %\n  - Part mention bien (2025) : 19 %\n  - Part sans mention (2025) : 44 %\n  - Part mention très bien (2025) : 3 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 73 %\n  - Places (2025) : 95 places\n  - Répartition des admis, autres diplômes (2025) : 0 %\n  - Répartition des admis, bac général (2025) : 85 %\n  - Répartition des admis, bac professionnel (2025) : 0 %\n  - Répartition des admis, bac technologique (2025) : 15 %\n  - Taux d'accès (2025) : 59 %\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25\n- **Formation Bac + 3, EPITA Paris, Le Kremlin-Bicêtre**\n  - Candidats classés par la formation (2025) : 97\n  - Candidats ayant postulé (2025) : 320\n  - Candidats ayant pu recevoir une proposition d'admission (2025) : 97\n  - Frais de scolarité du cycle : 30260 €\n  - Accès des terminales (general) (2025) : 81 %\n  - Accès des terminales (pro) (2025) : 0 %\n  - Accès des terminales (techno) (2025) : 19 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 33 %\n  - Part de boursiers (2025) : 0 %\n  - Part de filles (2025) : 0 %\n  - Part d'admis de la même académie (2025) : 100 %\n  - Part mention assez bien (2025) : 100 %\n  - Part mention bien (2025) : 0 %\n  - Part sans mention (2025) : 0 %\n  - Part mention très bien (2025) : 0 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 67 %\n  - Places (2025) : 20 places\n  - Taux d'accès (2025) : 30 %\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 56,8 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,69 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 69,29 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 508\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME DE L'ECOLE POUR L'INFORMATIQUE ET LES TECHNIQUES AVANCEES) : 25\n- **Formation Bac + 3, EFREI Paris, Villejuif**\n  - Candidats classés par la formation (2025) : 425\n  - Candidats ayant choisi d'intégrer la formation (2025) : 34\n  - Candidats ayant postulé (2025) : 508\n  - Candidats ayant pu recevoir une proposition d'admission (2025) : 384\n  - Frais de scolarité du cycle : 26500 €\n  - Accès des terminales (general) (2025) : 87 %\n  - Accès des terminales (pro) (2025) : 1 %\n  - Accès des terminales (techno) (2025) : 12 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 21 %\n  - Part de boursiers (2025) : 9 %\n  - Part de filles (2025) : 6 %\n  - Part d'admis de la même académie (2025) : 88 %\n  - Part mention assez bien (2025) : 25 %\n  - Part mention bien (2025) : 9 %\n  - Part sans mention (2025) : 59 %\n  - Part mention très bien (2025) : 6 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 94 %\n  - Places (2025) : 30 places\n  - Répartition des admis, autres diplômes (2025) : 0 %\n  - Répartition des admis, bac général (2025) : 85 %\n  - Répartition des admis, bac professionnel (2025) : 6 %\n  - Répartition des admis, bac technologique (2025) : 9 %\n  - Taux d'accès (2025) : 76 %\n  - Candidats en phase principale (2024) : 708\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63\n- **Formation Bac + 3 - Bachelor Développeur web et application, EFREI Paris, Villejuif**\n  - Candidats classés par la formation (2025) : 222\n  - Candidats ayant choisi d'intégrer la formation (2025) : 32\n  - Candidats ayant postulé (2025) : 302\n  - Candidats ayant pu recevoir une proposition d'admission (2025) : 222\n  - Accès des terminales (general) (2025) : 76 %\n  - Accès des terminales (pro) (2025) : 7 %\n  - Accès des terminales (techno) (2025) : 17 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 21 %\n  - Part de boursiers (2025) : 9 %\n  - Part de filles (2025) : 21 %\n  - Part d'admis de la même académie (2025) : 81 %\n  - Part mention assez bien (2025) : 34 %\n  - Part mention bien (2025) : 3 %\n  - Part sans mention (2025) : 62 %\n  - Part mention très bien (2025) : 0 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 94 %\n  - Places (2025) : 60 places\n  - Répartition des admis, autres diplômes (2025) : 0 %\n  - Répartition des admis, bac général (2025) : 78 %\n  - Répartition des admis, bac professionnel (2025) : 6 %\n  - Répartition des admis, bac technologique (2025) : 16 %\n  - Taux d'accès (2025) : 74 %\n  - Candidats en phase principale (2024) : 429\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63\n- **Formation Bac + 3 - Bachelor Développeur web et application, EFREI Bordeaux, Bordeaux**\n  - Candidats classés par la formation (2025) : 100\n  - Candidats ayant choisi d'intégrer la formation (2025) : 6\n  - Candidats ayant postulé (2025) : 145\n  - Candidats ayant pu recevoir une proposition d'admission (2025) : 100\n  - Accès des terminales (general) (2025) : 82 %\n  - Accès des terminales (pro) (2025) : 8 %\n  - Accès des terminales (techno) (2025) : 10 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 55 %\n  - Part de boursiers (2025) : 0 %\n  - Part de filles (2025) : 9 %\n  - Part d'admis de la même académie (2025) : 62 %\n  - Part mention assez bien (2025) : 25 %\n  - Part mention bien (2025) : 12 %\n  - Part sans mention (2025) : 62 %\n  - Part mention très bien (2025) : 0 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 73 %\n  - Places (2025) : 36 places\n  - Répartition des admis, autres diplômes (2025) : 0 %\n  - Répartition des admis, bac général (2025) : 83 %\n  - Répartition des admis, bac professionnel (2025) : 0 %\n  - Répartition des admis, bac technologique (2025) : 17 %\n  - Taux d'accès (2025) : 69 %\n  - Candidats en phase principale (2024) : 178\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63\n- **Formation Bac + 3 - Bachelor Cybersécurité et Ethical Hacking, EFREI Paris, Villejuif**\n  - Candidats classés par la formation (2025) : 490\n  - Candidats ayant choisi d'intégrer la formation (2025) : 78\n  - Candidats ayant postulé (2025) : 598\n  - Candidats ayant pu recevoir une proposition d'admission (2025) : 442\n  - Accès des terminales (general) (2025) : 77 %\n  - Accès des terminales (pro) (2025) : 7 %\n  - Accès des terminales (techno) (2025) : 16 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 18 %\n  - Part de boursiers (2025) : 5 %\n  - Part de filles (2025) : 19 %\n  - Part d'admis de la même académie (2025) : 80 %\n  - Part mention assez bien (2025) : 42 %\n  - Part mention bien (2025) : 11 %\n  - Part sans mention (2025) : 47 %\n  - Part mention très bien (2025) : 0 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 81 %\n  - Places (2025) : 70 places\n  - Répartition des admis, autres diplômes (2025) : 0 %\n  - Répartition des admis, bac général (2025) : 77 %\n  - Répartition des admis, bac professionnel (2025) : 9 %\n  - Répartition des admis, bac technologique (2025) : 14 %\n  - Taux d'accès (2025) : 74 %\n  - Candidats en phase principale (2024) : 485\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63\n- **Formation Bac + 3 - Bachelor Cybersécurité et Ethical Hacking, EFREI Bordeaux, Bordeaux**\n  - Candidats classés par la formation (2025) : 191\n  - Candidats ayant choisi d'intégrer la formation (2025) : 29\n  - Candidats ayant postulé (2025) : 247\n  - Candidats ayant pu recevoir une proposition d'admission (2025) : 191\n  - Accès des terminales (general) (2025) : 79 %\n  - Accès des terminales (pro) (2025) : 6 %\n  - Accès des terminales (techno) (2025) : 14 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 39 %\n  - Part de boursiers (2025) : 21 %\n  - Part de filles (2025) : 10 %\n  - Part d'admis de la même académie (2025) : 58 %\n  - Part mention assez bien (2025) : 29 %\n  - Part mention bien (2025) : 12 %\n  - Part sans mention (2025) : 54 %\n  - Part mention très bien (2025) : 4 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 77 %\n  - Places (2025) : 36 places\n  - Répartition des admis, autres diplômes (2025) : 0 %\n  - Répartition des admis, bac général (2025) : 76 %\n  - Répartition des admis, bac professionnel (2025) : 10 %\n  - Répartition des admis, bac technologique (2025) : 14 %\n  - Taux d'accès (2025) : 77 %\n  - Candidats en phase principale (2024) : 281\n  - Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 53,37 %\n  - Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 66,55 %\n  - Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 71,62 %\n  - Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 592\n  - Insertion, diplômés qui poursuivent (InserSup, promotion 2024, INGENIEUR DIPLOME D'EFREI-PARIS) : 63\n\nRepose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    },
+    {
+     "tour": "V-INF-07.0",
+     "type": "fiches",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.09
+     },
+     "latence_s": 120.09,
+     "appels_coupes": [
+      {
+       "secondes": 115.99,
+       "outils_permis": false,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :\n\n- **CPGE - MP2I, Lycée général Clemenceau, Nantes**\n  - Candidats ayant postulé (2025) : 2040\n  - Places (2025) : 48 places\n  - Répartition des admis, bac général (2025) : 100 %\n  - Répartition des admis, bac professionnel (2025) : 0 %\n  - Répartition des admis, bac technologique (2025) : 0 %\n  - Taux d'accès (2025) : 14 %\n- **Licence - Informatique, Nantes Université, Nantes**\n  - Candidats ayant postulé (2025) : 1654\n  - Places (2025) : 139 places\n  - Répartition des admis, bac général (2025) : 100 %\n  - Répartition des admis, bac professionnel (2025) : 0 %\n  - Répartition des admis, bac technologique (2025) : 0 %\n  - Taux d'accès (2025) : 57 %\n\nRepose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    },
+    {
+     "tour": "V-INF-14.0",
+     "type": "fiches",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.1
+     },
+     "latence_s": 120.1,
+     "appels_coupes": [
+      {
+       "secondes": 73.94,
+       "outils_permis": true,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :\n\n- **METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - MIAGE - Formation Initiale, Université Toulouse Capitole, Toulouse**\n  - Admis (2025) : 65\n  - Nombre de candidatures lors de la campagne précédente (2025) : 564\n  - Capacité d'accueil (2026) : 65 places\n  - Part d'admis venant de BUT (2025) : 23,1 %\n  - Part de femmes parmi les admis (2025) : 35,4 %\n  - Part d'admis venant de licence générale (2025) : 67,7 %\n  - Part d'admis venant de licence professionnelle (2025) : 0 %\n  - Part d'admis venant du même établissement (2025) : 47,7 %\n  - Propositions d'admission (2025) : 126\n  - Taux d'accès (2025) : 31 %\n- **METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Ingénierie d'Affaires Numériques (IAN), Université de Toulouse, Toulouse**\n  - Admis (2025) : 17\n  - Nombre de candidatures lors de la campagne précédente (2025) : 522\n  - Capacité d'accueil (2026) : 17 places\n  - Part d'admis venant de BUT (2025) : 0 %\n  - Part de femmes parmi les admis (2025) : 17,6 %\n  - Part d'admis venant de licence générale (2025) : 100 %\n  - Part d'admis venant de licence professionnelle (2025) : 0 %\n  - Part d'admis venant du même établissement (2025) : 94,1 %\n  - Propositions d'admission (2025) : 28\n  - Taux d'accès (2025) : 6 %\n- **METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Ingénierie des Données et Protection (IDP), Université de Toulouse, Toulouse**\n  - Admis (2025) : 17\n  - Nombre de candidatures lors de la campagne précédente (2025) : 482\n  - Capacité d'accueil (2026) : 17 places\n  - Part d'admis venant de BUT (2025) : 0 %\n  - Part de femmes parmi les admis (2025) : 35,3 %\n  - Part d'admis venant de licence générale (2025) : 100 %\n  - Part d'admis venant de licence professionnelle (2025) : 0 %\n  - Part d'admis venant du même établissement (2025) : 88,2 %\n  - Propositions d'admission (2025) : 37\n  - Taux d'accès (2025) : 15 %\n- **METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Ingénierie de la Transformation Numérique (ITN), Université de Toulouse, Toulouse**\n  - Admis (2025) : 15\n  - Nombre de candidatures lors de la campagne précédente (2025) : 362\n  - Capacité d'accueil (2026) : 17 places\n  - Part d'admis venant de BUT (2025) : 0 %\n  - Part de femmes parmi les admis (2025) : 33,3 %\n  - Part d'admis venant de licence générale (2025) : 93,3 %\n  - Part d'admis venant de licence professionnelle (2025) : 0 %\n  - Part d'admis venant du même établissement (2025) : 86,7 %\n  - Propositions d'admission (2025) : 36\n  - Taux d'accès (2025) : 23 %\n\nRepose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    },
+    {
+     "tour": "V-INF-21.0",
+     "type": "brouillon",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.08
+     },
+     "latence_s": 120.08,
+     "appels_coupes": [
+      {
+       "secondes": 70.41,
+       "outils_permis": true,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Non, c'est pas faux — mais je vois pourquoi ça te chiffre. Les deux chiffres ne mesurent pas la même chose. J'ai lu la fiche de la **Licence - Portail Informatique, Mathématiques et Application (IMA)** (Université Grenoble Alpes, Saint-Martin-d'Hères), voici ce qu'elle dit pour la session 2025 :\n\n- **Candidats ayant postulé : 382**\n- **Candidats ayant pu recevoir une proposition d'admission : 323**\n- **Taux d'accès : 85 %** — et sa définition officielle, c'est « la part des candidats qui ont reçu une proposition », jusqu'au rang du dernier appelé. C'est pas places divisées par vœux.\n- **Places : 10** — et là aussi, le libellé officiel c'est « capacité de l'établissement par formation », ça ne dit pas le nombre d'admis réels.\n- **Candidats ayant choisi d'intégrer la formation : 10**\n\nDonc ce qui s'est passé : la formation a proposé à 323 des 382 candidats à un moment ou un autre (ça, c'est tes 85 %), mais la quasi-totalité a refusé la proposition — parce qu'ils avaient mis d'autres vœux devant, ou ils ont accepté ailleurs. La formation descend sa liste d'attente, rappelle les suivants, et au final seulement 10 ont dit oui et l'ont intégrée.\n\nDétail qui éclaire : la fiche la marque **formation non sélective**. Sur une LAS comme celle-là, l'université propose à presque tout le monde classé ; le « filtre » se fait par les refus des candidats, pas par la sélection. Et attention, le taux d'accès reste une stat de la formation, pas ta probabilité d'être pris : ça dépend de ton dossier et de ton rang dans leur classement.\n\nUn dernier point utile si tu vises cette voie : le passage en 2e année de médecine-pharma-odontologie-maïeutique-kiné depuis une LAS est de **25,7 % en 1 ou 2 ans au niveau national** (session 2024, néo-bacheliers inscrits en 2022) — c'est un taux national, pas celui de Grenoble. Et l'accès aux études de santé est en pleine réforme (voie unique annoncée pour la rentrée 2027), donc vérifie les modalités à jour sur Parcoursup et l'Onisep avant de bâtir ton projet là-dessus."
+    },
+    {
+     "tour": "V-SAN-11.0",
+     "type": "fiches",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.04
+     },
+     "latence_s": 120.04,
+     "appels_coupes": [
+      {
+       "secondes": 36.48,
+       "outils_permis": true,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :\n\n- **Licence - Portail Sciences pour la santé, Université de Lorraine - Faculté de Médecine, Maïeutique et Métiers de la Santé - site de Nancy (54), Vandœuvre-lès-Nancy**\n  - Candidats ayant choisi d'intégrer la formation (2025) : 18\n  - Candidats ayant postulé (2025) : 1935\n  - Candidats ayant pu recevoir une proposition d'admission (2025) : 504\n  - CVEC : 105 €\n  - Droits d'inscription annuels : 178 €\n  - Effectif national de la cohorte (national) : 11700\n  - Accès des terminales (general) (2025) : 93 %\n  - Accès des terminales (pro) (2025) : 0 %\n  - Accès des terminales (techno) (2025) : 7 %\n  - Part des admis dès l'ouverture de la phase principale (2025) : 0 %\n  - Part de boursiers (2025) : 39 %\n  - Part de filles (2025) : 94 %\n  - Part d'admis de la même académie (2025) : 83 %\n  - Part mention assez bien (2025) : 28 %\n  - Part mention bien (2025) : 44 %\n  - Part sans mention (2025) : 0 %\n  - Part mention très bien (2025) : 22 %\n  - Part mention très bien avec félicitations (2025) : 0 %\n  - Part de néo-bacheliers (2025) : 100 %\n  - Passage en MMOPK en 1 an (national) : 19,5 %\n  - Passage en MMOPK en 1 ou 2 ans (national) : 25,7 %\n  - Passage en MMOPK en 2 ans (national) : 6,3 %\n  - Passage en kinesitherapie en 1 ou 2 ans (national) (national) : 4,4 %\n  - Passage en maieutique en 1 ou 2 ans (national) (national) : 1,2 %\n  - Passage en medecine en 1 ou 2 ans (national) (national) : 14,1 %\n  - Passage en odontologie en 1 ou 2 ans (national) (national) : 2,2 %\n  - Passage en pharmacie en 1 ou 2 ans (national) (national) : 3,9 %\n  - Passage en MMOPK, PASS et LAS ensemble (national) : 40,1 %\n  - Places (2025) : 18 places\n  - Répartition des admis, autres diplômes (2025) : 0 %\n  - Répartition des admis, bac général (2025) : 89 %\n  - Répartition des admis, bac professionnel (2025) : 0 %\n  - Répartition des admis, bac technologique (2025) : 11 %\n  - Taux d'accès (2025) : 26 %\n  - Candidats en phase principale (2024) : 1377\n\nRepose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    }
+   ],
+   "latence": {
+    "n": 78,
+    "mediane": 19.46,
+    "p90": 74.71,
+    "max": 120.11
+   },
+   "latence_sans_secours": {
+    "n": 72,
+    "mediane": 18.15,
+    "p90": 54.93,
+    "max": 90.9
+   },
+   "vitesse_mediane_s_par_k": 3.79,
+   "p90_normalise": 111.2,
+   "premier_signe_visible": {
+    "n": 78,
+    "mediane": 4.82,
+    "p90": 21.45,
+    "max": 74.56
+   },
+   "sortie_par_tour": {
+    "n": 78,
+    "mediane": 4045.0,
+    "p90": 8460,
+    "max": 23493
+   },
+   "lire_fiche_par_tour": {
+    "moyenne": 0.88,
+    "somme": 69
+   },
+   "fiches_lues_par_tour": {
+    "moyenne": 2.23,
+    "somme": 174
+   },
+   "tours_au_6e_outil": 22,
+   "reecritures": 11,
+   "adosses": {
+    "chiffres_cites": 1108,
+    "non_adosses": 0,
+    "taux": 1.0
+   },
+   "garantie_adosses_rouge": []
+  },
+  "etape4_apres_rejeu": {
+   "tours": 79,
+   "tours_hors_court_circuit": 78,
+   "pannes": [
+    "V-INF-05.0"
+   ],
+   "secours": [],
+   "latence": {
+    "n": 77,
+    "mediane": 21.08,
+    "p90": 50.41,
+    "max": 240.94
+   },
+   "latence_sans_secours": {
+    "n": 77,
+    "mediane": 21.08,
+    "p90": 50.41,
+    "max": 240.94
+   },
+   "vitesse_mediane_s_par_k": 4.74,
+   "p90_normalise": 60.0,
+   "premier_signe_visible": {
+    "n": 77,
+    "mediane": 5.08,
+    "p90": 16.36,
+    "max": 48.62
+   },
+   "sortie_par_tour": {
+    "n": 77,
+    "mediane": 4019,
+    "p90": 12545,
+    "max": 20458
+   },
+   "lire_fiche_par_tour": {
+    "moyenne": 0.86,
+    "somme": 66
+   },
+   "fiches_lues_par_tour": {
+    "moyenne": 2.13,
+    "somme": 164
+   },
+   "tours_au_6e_outil": 15,
+   "reecritures": 12,
+   "adosses": {
+    "chiffres_cites": 893,
+    "non_adosses": 0,
+    "taux": 1.0
+   },
+   "garantie_adosses_rouge": []
+  },
+  "ex_aequo_lot_c": {
+   "appels": 36,
+   "echecs": [],
+   "appels_avec_ex_aequo_caches_hors_meilleur_score_ou_groupe_trop_grand": 16
+  },
+  "vitesse_par_appel": {
+   "lot_c": {
+    "appels": 251,
+    "mediane": 3.79,
+    "p90": 20.98,
+    "p99": 32.36,
+    "au_dela_de_10": 46,
+    "au_dela_de_15": 38,
+    "appels_coupes": 6
+   },
+   "etape4": {
+    "appels": 253,
+    "mediane": 4.74,
+    "p90": 11.24,
+    "p99": 18.79,
+    "au_dela_de_10": 35,
+    "au_dela_de_15": 5,
+    "appels_coupes": 0
+   }
+  },
+  "a_vitesse_egale": {
+   "tours_apparies": 71,
+   "lot_c": {
+    "mediane": 22.31,
+    "p90": 43.84,
+    "sortie_totale": 347250,
+    "appels": 232
+   },
+   "etape4": {
+    "mediane": 21.86,
+    "p90": 56.53,
+    "sortie_totale": 359255,
+    "appels": 231
+   }
+  },
+  "criteres": {
+   "zero_panne": true,
+   "latence_max_sous_echeance_plus_5": true,
+   "ex_aequo_zero_cache": true,
+   "p90_brut_pas_au_dessus_etape4": false,
+   "p90_normalise_pas_au_dessus_etape4": false
+  },
+  "etape4_premier_passage": {
+   "tours": 79,
+   "tours_hors_court_circuit": 78,
+   "pannes": [
+    "V-INF-05.0",
+    "V-INF-05.1",
+    "V-SAN-11.0"
+   ],
+   "secours": [],
+   "latence": {
+    "n": 75,
+    "mediane": 20.8,
+    "p90": 47.94,
+    "max": 160.94
+   },
+   "latence_sans_secours": {
+    "n": 75,
+    "mediane": 20.8,
+    "p90": 47.94,
+    "max": 160.94
+   },
+   "vitesse_mediane_s_par_k": 4.74,
+   "p90_normalise": 57.0,
+   "premier_signe_visible": {
+    "n": 75,
+    "mediane": 5.08,
+    "p90": 15.39,
+    "max": 48.62
+   },
+   "sortie_par_tour": {
+    "n": 75,
+    "mediane": 4018,
+    "p90": 11274,
+    "max": 19250
+   },
+   "lire_fiche_par_tour": {
+    "moyenne": 0.85,
+    "somme": 64
+   },
+   "fiches_lues_par_tour": {
+    "moyenne": 2.09,
+    "somme": 157
+   },
+   "tours_au_6e_outil": 15,
+   "reecritures": 11,
+   "adosses": {
+    "chiffres_cites": 839,
+    "non_adosses": 0,
+    "taux": 1.0
+   },
+   "garantie_adosses_rouge": []
+  }
+ },
+ "lot0": {
+  "lot_c": {
+   "tours": 67,
+   "tours_hors_court_circuit": 66,
+   "pannes": [],
+   "secours": [
+    {
+     "tour": "L03.0",
+     "type": "fiches",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.04
+     },
+     "latence_s": 120.37,
+     "appels_coupes": [
+      {
+       "secondes": 111.49,
+       "outils_permis": false,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :\n\n- **Licence - Portail Psychologie /Anthropologie / Sciences de l’éducation, Université de Bordeaux - Bordeaux Métropole - Site Victoire, Bordeaux**\n  - Candidats ayant postulé (2025) : 3305\n  - Passage en MMOPK en 1 ou 2 ans (national) : 25,7 %\n  - Passage en MMOPK, PASS et LAS ensemble (national) : 40,1 %\n  - Places (2025) : 20 places\n  - Répartition des admis, bac général (2025) : 100 %\n  - Répartition des admis, bac professionnel (2025) : 0 %\n  - Répartition des admis, bac technologique (2025) : 0 %\n  - Taux d'accès (2025) : 11 %\n\nRepose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    },
+    {
+     "tour": "L20.0",
+     "type": "brouillon",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.03
+     },
+     "latence_s": 120.03,
+     "appels_coupes": [
+      {
+       "secondes": 50.26,
+       "outils_permis": false,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je vais être franc avec toi : l'architecture n'est pas couverte en détail dans ma base. J'ai cherché (intitulé « architecture », filière, et spécifiquement à Nantes) : je n'y trouve aucune école d'architecture. Ma base couvre en détail l'informatique, le numérique, la santé et les maths — pour l'architecture, je ne peux donc pas te donner de chiffres vérifiés : ni taux d'accès, ni nombre de places, ni niveau de sélectivité, ni même le statut public ou privé des écoles nantaises.\n\nCe que je peux te dire honnêtement :\n\n- **Comment ça marche sur Parcoursup** : je n'ai pas d'information vérifiée sur les modalités d'admission des écoles d'architecture (ce qui est évalué dans le dossier, s'il y a des épreuves ou un portfolio, etc.). Ne te fie pas à mes souvenirs là-dessus : vérifie directement sur **Parcoursup** (fiche de chaque formation) et sur **Onisep**, qui a des fiches dédiées aux études d'architecture.\n- **Les écoles à Nantes** : je ne peux pas te le confirmer depuis ma base. Sur Parcoursup, cherche « architecture » en filtrant sur Nantes : tu verras les formations existantes, leur statut (public/privé) et leurs chiffres de sélectivité directement sur leurs fiches.\n\nUne chose que je peux faire : si tu hésites entre l'architecture et des domaines que je couvre bien (par exemple l'informatique appliquée au bâtiment, la modélisation 3D, ou les maths), je peux te sortir des formations concrètes avec leurs chiffres.\n\nQu'est-ce qui t'attire dans l'architecture (le dessin, la construction technique, l'urbanisme) ?"
+    },
+    {
+     "tour": "L30.0",
+     "type": "vide",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.11
+     },
+     "latence_s": 120.11,
+     "appels_coupes": [
+      {
+       "secondes": 119.57,
+       "outils_permis": true,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    },
+    {
+     "tour": "E05.0",
+     "type": "vide",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.1
+     },
+     "latence_s": 120.1,
+     "appels_coupes": [
+      {
+       "secondes": 119.56,
+       "outils_permis": true,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    },
+    {
+     "tour": "E08.0",
+     "type": "vide",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.08
+     },
+     "latence_s": 120.08,
+     "appels_coupes": [
+      {
+       "secondes": 119.49,
+       "outils_permis": true,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    },
+    {
+     "tour": "E12.0",
+     "type": "vide",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.1
+     },
+     "latence_s": 120.1,
+     "appels_coupes": [
+      {
+       "secondes": 119.49,
+       "outils_permis": true,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    },
+    {
+     "tour": "E29.0",
+     "type": "vide",
+     "echeance": {
+      "motif": "ReadTimeout: The read operation timed out",
+      "a_s": 120.01
+     },
+     "latence_s": 120.01,
+     "appels_coupes": [
+      {
+       "secondes": 10.75,
+       "outils_permis": true,
+       "essais": 1,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "texte": "Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+    }
+   ],
+   "latence": {
+    "n": 66,
+    "mediane": 24.58,
+    "p90": 120.01,
+    "max": 120.37
+   },
+   "latence_sans_secours": {
+    "n": 59,
+    "mediane": 22.54,
+    "p90": 60.66,
+    "max": 105.95
+   },
+   "vitesse_mediane_s_par_k": 3.55,
+   "p90_normalise": 190.7,
+   "premier_signe_visible": {
+    "n": 62,
+    "mediane": 8.75,
+    "p90": 41.68,
+    "max": 109.25
+   },
+   "sortie_par_tour": {
+    "n": 66,
+    "mediane": 4363.0,
+    "p90": 9907,
+    "max": 26050
+   },
+   "lire_fiche_par_tour": {
+    "moyenne": 0.27,
+    "somme": 18
+   },
+   "fiches_lues_par_tour": {
+    "moyenne": 0.53,
+    "somme": 35
+   },
+   "tours_au_6e_outil": 15,
+   "reecritures": 5,
+   "adosses": {
+    "chiffres_cites": 324,
+    "non_adosses": 0,
+    "taux": 1.0
+   },
+   "garantie_adosses_rouge": []
+  },
+  "etape4_apres_rejeu": {
+   "tours": 67,
+   "tours_hors_court_circuit": 66,
+   "pannes": [],
+   "secours": [],
+   "latence": {
+    "n": 66,
+    "mediane": 33.9,
+    "p90": 72.2,
+    "max": 114.22
+   },
+   "latence_sans_secours": {
+    "n": 66,
+    "mediane": 33.9,
+    "p90": 72.2,
+    "max": 114.22
+   },
+   "vitesse_mediane_s_par_k": 4.97,
+   "p90_normalise": 81.9,
+   "premier_signe_visible": {
+    "n": 66,
+    "mediane": 12.45,
+    "p90": 34.94,
+    "max": 69.87
+   },
+   "sortie_par_tour": {
+    "n": 66,
+    "mediane": 5309.5,
+    "p90": 11414,
+    "max": 34152
+   },
+   "lire_fiche_par_tour": {
+    "moyenne": 0.24,
+    "somme": 16
+   },
+   "fiches_lues_par_tour": {
+    "moyenne": 0.5,
+    "somme": 33
+   },
+   "tours_au_6e_outil": 11,
+   "reecritures": 5,
+   "adosses": {
+    "chiffres_cites": 306,
+    "non_adosses": 0,
+    "taux": 1.0
+   },
+   "garantie_adosses_rouge": []
+  },
+  "ex_aequo_lot_c": {
+   "appels": 10,
+   "echecs": [],
+   "appels_avec_ex_aequo_caches_hors_meilleur_score_ou_groupe_trop_grand": 5
+  },
+  "vitesse_par_appel": {
+   "lot_c": {
+    "appels": 171,
+    "mediane": 3.55,
+    "p90": 20.26,
+    "p99": 30.13,
+    "au_dela_de_10": 43,
+    "au_dela_de_15": 29,
+    "appels_coupes": 7
+   },
+   "etape4": {
+    "appels": 171,
+    "mediane": 4.97,
+    "p90": 11.87,
+    "p99": 18.57,
+    "au_dela_de_10": 27,
+    "au_dela_de_15": 4,
+    "appels_coupes": 0
+   }
+  },
+  "a_vitesse_egale": {
+   "tours_apparies": 59,
+   "lot_c": {
+    "mediane": 31.91,
+    "p90": 55.92,
+    "sortie_totale": 332244,
+    "appels": 165
+   },
+   "etape4": {
+    "mediane": 31.05,
+    "p90": 62.41,
+    "sortie_totale": 354045,
+    "appels": 151
+   }
+  },
+  "criteres": {
+   "zero_panne": true,
+   "latence_max_sous_echeance_plus_5": true,
+   "ex_aequo_zero_cache": true,
+   "p90_brut_pas_au_dessus_etape4": false,
+   "p90_normalise_pas_au_dessus_etape4": false
+  },
+  "absences": {
+   "declenchements": 4,
+   "lus": 4,
+   "vraies": 3,
+   "precision": 0.75,
+   "seuil_D5": 0.95,
+   "lignes": [
+    {
+     "tour": "L12.0",
+     "phrase": "Attention toutefois : la fiche Parcoursup de cette formation précise qu'elle n'existe pas en alternance ; l'apprentissage passe donc par une autre formation de l'école, à vérifier auprès d'eux.",
+     "condition": "la recherche chercher_formations était tronquée (30 trouvées, 10 montrées) ; la recherche chercher_formations était tronquée (10 trouvées, 5 montrées) ; une recherche chercher_formations était vide (0 dans la base ne veut pas dire 0 en réalité)",
+     "vraie_absence": false,
+     "raison": "« n'existe pas en alternance » : propriété lue sur la fiche"
+    },
+    {
+     "tour": "L23.0",
+     "phrase": "Un point d'honnêteté d'abord : ma base ne couvre pas encore l'aéronautique en détail, et je n'y trouve aucune formation post-bac avec « aéronautique » dans l'intitulé près de Toulouse.",
+     "condition": "une recherche chercher_formations était vide (0 dans la base ne veut pas dire 0 en réalité)",
+     "vraie_absence": true,
+     "raison": "aucune formation « aéronautique » près de Toulouse"
+    },
+    {
+     "tour": "L20.0",
+     "phrase": "J'ai cherché (intitulé « architecture », filière, et spécifiquement à Nantes) : je n'y trouve aucune école d'architecture.",
+     "condition": "une recherche chercher_formations était vide (0 dans la base ne veut pas dire 0 en réalité) ; trouver_formation n'a rien trouvé (0 dans la base ne veut pas dire 0 en réalité)",
+     "vraie_absence": true,
+     "raison": "aucune école d'architecture à Nantes"
+    },
+    {
+     "tour": "E02.0",
+     "phrase": "**Près de Lyon** : je ne trouve dans ma base aucun master avec « intelligence artificielle » dans l'intitulé à moins de 100 km de Lyon.",
+     "condition": "une recherche chercher_masters était vide (0 dans la base ne veut pas dire 0 en réalité)",
+     "vraie_absence": true,
+     "raison": "aucun master IA à moins de 100 km de Lyon"
+    }
+   ]
+  }
+ }
+}
