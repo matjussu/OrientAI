@@ -83,7 +83,12 @@ def main() -> dict:
                                   "etape4": bloc_prudent(ve4, hors_b, pannes_e4)},
             "vertical": {"tours": len(tous_b), "lot_c": bloc_prudent(vc, tous_b, pannes),
                          "etape4": bloc_prudent(ve4, tous_b, pannes_e4),
-                         "par_critere_lot_c": par_critere(vc, tous_b), "par_critere_etape4": par_critere(ve4, tous_b)}},
+                         "par_critere_lot_c": par_critere(vc, tous_b), "par_critere_etape4": par_critere(ve4, tous_b)},
+            # Relecture de Jarvis (26/09 22h44) : strictement appariés = jugés des deux côtés (V-INF-05.0, en panne à
+            # l'étape 4, n'y a pas de verdict ; les lectures ci-dessus gardent 73 tours côté lot C contre 72 jugés).
+            "apparies_strict": {
+                "hors_recouvrement": _apparies(vc, ve4, [t for t in hors_b if t in vc and t in ve4]),
+                "vertical": _apparies(vc, ve4, [t for t in tous_b if t in vc and t in ve4])}},
         "etape4_pour_memoire": {"hors_recouvrement_59": bloc_prudent(ve4, hors, pannes_e4),
                                 "vertical_79": bloc_prudent(ve4, tous, pannes_e4),
                                 "par_critere_79": par_critere(ve4, tous)},
@@ -112,6 +117,14 @@ def main() -> dict:
                           for x in vc.values() if x["erreur_factuelle"]]
     Path(__file__).with_suffix(".json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     return out
+
+
+def _apparies(vc: dict, ve4: dict, tours: list) -> dict:
+    def r(verd):
+        j = [verd[t] for t in tours]
+        return {"erreurs": sum(x["erreur_factuelle"] for x in j), "refus": sum(x["refus"] for x in j),
+                "note": round(sum(rj4.note(x) for x in j) / len(j), 2)}
+    return {"tours": len(tours), "lot_c": r(vc), "etape4": r(ve4)}
 
 
 def _sans_outil(vc: dict) -> dict:

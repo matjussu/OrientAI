@@ -163,6 +163,34 @@
     "expression": 4.26,
     "couverture": 4.0
    }
+  },
+  "apparies_strict": {
+   "hors_recouvrement": {
+    "tours": 54,
+    "lot_c": {
+     "erreurs": 4,
+     "refus": 3,
+     "note": 4.03
+    },
+    "etape4": {
+     "erreurs": 1,
+     "refus": 3,
+     "note": 4.07
+    }
+   },
+   "vertical": {
+    "tours": 72,
+    "lot_c": {
+     "erreurs": 4,
+     "refus": 3,
+     "note": 4.08
+    },
+    "etape4": {
+     "erreurs": 3,
+     "refus": 3,
+     "note": 4.13
+    }
+   }
   }
  },
  "etape4_pour_memoire": {

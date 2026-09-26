@@ -42,7 +42,8 @@ Chiffres rejouables sans appel d'API (dossier `docs/cerveau/lotC/mesures/`) :
   - chiffres adossés 100 % : tenu.
 
   Les deux reculs viennent des secours : 5 des 6 secours du vertical sont jugés comme des refus (note 1,25 à 2,25).
-  Sur les 73 tours sans secours, lot C et étape 4 sont au même niveau : refus 3 contre 3, note 4,09 contre 4,13.
+  Sur les 72 tours sans secours jugés des deux côtés, lot C et étape 4 sont au même niveau : refus 3 contre 3, note
+  4,08 contre 4,13.
 - **13 tours en secours sur 144** (6 au vertical, 7 au lot 0, dont 5 vides). Le contrat en attendait 3 à 5. Cause
   mesurée : une traîne de lenteur de l'API ce soir-là, pas le code (section 4).
 - **Latence** : le p90 recule (vertical 74,7 s contre 50,4 ; lot 0 120,0 contre 72,2). **Critère non tenu.** À vitesse
@@ -72,16 +73,20 @@ IC95 de Wilson. Lecture prudente : un tour en panne ou en secours vide compte co
 
 ChatGPT + recherche, sur le même échantillon : 0/34, note 4,67.
 
-**Lecture (b)**, tours sans secours du lot C, mêmes tours des deux côtés :
+**Lecture (b)**, tours sans secours du lot C, mêmes tours des deux côtés. Périmètre : les 55 et 73 tours sans secours
+comptent V-INF-05 t0, jugé au lot C mais en panne à l'étape 4 (compté en échec dans la colonne « prudent », sans note).
+La ligne « strictement appariés » ne garde que les tours jugés des deux côtés (relecture de Jarvis, 26/09 22h44).
 
 | | tours | lot C : erreurs / refus / note | étape 4 : erreurs (prudent) / refus / note |
 |---|---|---|---|
-| hors recouvrement | 55 | 4 / 3 / 4,05 | 1 (2) / 3 / 4,07 |
-| vertical | 73 | 4 / 3 / 4,09 | 3 (4) / 3 / 4,13 |
+| hors recouvrement | 55 (54 jugés à l'étape 4) | 4 / 3 / 4,05 | 1 (2) / 3 / 4,07 |
+| vertical | 73 (72 jugés à l'étape 4) | 4 / 3 / 4,09 | 3 (4) / 3 / 4,13 |
+| hors recouvrement, strictement appariés | 54 | 4 / 3 / 4,03 | 1 / 3 / 4,07 |
+| vertical, strictement appariés | 72 | 4 / 3 / 4,08 | 3 / 3 / 4,13 |
 
 Note par critère au vertical :
 
-| critère | étape 4 (79) | lot C (79) | lot C, sans secours (73) | étape 4, mêmes 73 |
+| critère | étape 4 (78 jugés) | lot C (79) | lot C, sans secours (73) | étape 4, mêmes tours (72 jugés) |
 |---|---|---|---|---|
 | références | 3,90 | 3,68 | 3,78 | 3,90 |
 | compréhension | 4,33 | 4,16 | 4,36 | 4,35 |
@@ -236,7 +241,7 @@ de 2 minutes, ou seraient tombés en panne après 3 × 120 s.
 
 ## 7. Ce que cette mesure n'établit pas
 
-- **Un seul passage du juge, sans second juge.** Le passage de 1 à 4 erreurs sur les mêmes 55 tours (lecture b) n'est
+- **Un seul passage du juge, sans second juge.** Le passage de 1 à 4 erreurs sur les mêmes 54 tours jugés (lecture b) n'est
   pas attribuable au code : les 3 erreurs de l'étape 4 ont disparu et 4 autres sont apparues ailleurs. Le code ne vise
   aucun de ces 7 tours, sauf V-SAN-02.
 - **Ce que le lot C donnerait sous une API normale.** Il n'a été mesuré qu'un soir de traîne lente. Le nombre de

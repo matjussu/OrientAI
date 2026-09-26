@@ -18,7 +18,8 @@
    - Critère principal, secours compris : 5/59 (4 erreurs + 1 secours vide), plancher tenu à la limite ; sur les
      mêmes 55 tours sans secours, 4 erreurs contre 1 à l'étape 4 (erreurs différentes, bruit d'un passage supposé).
    - Garde-fous non tenus : note 3,93 (seuil 4,13), refus 8 (plafond 5). Cause : 13 secours sur 144, dont 5 vides,
-     que le juge lit comme des refus. Sans les secours, note 4,09 contre 4,13 et refus 3 contre 3 sur les mêmes tours.
+     que le juge lit comme des refus. Sans les secours, sur les 72 tours jugés des deux côtés : note 4,08 contre 4,13, refus
+     3 contre 3.
    - Les secours viennent d'une traîne de lenteur de l'API ce soir-là : 38 appels sur 251 au-delà de 15 s par millier
      de jetons au vertical, contre 5 sur 253 à l'étape 4, pour une médiane plus rapide. À vitesse égale, le code n'est
      pas plus lent (p90 43,8 s contre 56,5 s sur les mêmes tours).
