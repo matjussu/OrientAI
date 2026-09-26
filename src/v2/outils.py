@@ -52,7 +52,7 @@ AUTRES_MAX = 12
 # les formations de l'Université Grenoble Alpes sont à Saint-Martin-d'Hères, l'élève et le modèle écrivent « Grenoble »
 # (F-NINF-21 et F-NSAN-10 : 0 candidat). Amendement v2 du contrat, section 3.
 RAYON_COMMUNE_KM = 20.0
-SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes")
+SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -469,9 +469,13 @@ class Outils:
                     lignes.append(f"- Insertion ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']}, "
                                   f"{lg['etablissement']}, {f._renvoi(sources, lg['source_id'])}) : "
                                   + " ; ".join(chiffres))
+                # Libellé lisible (lot C, palier 0 : la réponse de secours affichait « insertion.taux_emploi_... »).
+                # Aucun ne dit « du cycle », « par an » ni « annuel » : le vérificateur de libellé n'en est pas changé.
                 valeurs += [{"valeur": float(lg[col]), "unite": INSERTION_UNITE[u],
-                             "id": fiche["formation"]["id"], "cle": f"insertion.{col}", "source_id": lg["source_id"]}
-                            for col, _, u in INSERTION_RENDUE if lg.get(col) is not None and u in INSERTION_UNITE]
+                             "id": fiche["formation"]["id"], "cle": f"insertion.{col}", "source_id": lg["source_id"],
+                             "libelle": "" if sabotage() == "libelles_absents" else
+                             f"Insertion, {lib} ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']})"}
+                            for col, lib, u in INSERTION_RENDUE if lg.get(col) is not None and u in INSERTION_UNITE]
         if detail:
             for al in fiche["alternance_liens"]:
                 cap = f", {_fr(al['capacite'])} places" if al.get("capacite") is not None else ""
@@ -479,7 +483,9 @@ class Outils:
                               f"({al['id_apprentissage']})")
                 if al.get("capacite") is not None:
                     valeurs.append({"valeur": float(al["capacite"]), "unite": "places", "id": al["id_apprentissage"],
-                                    "cle": "alternance_lien.capacite", "source_id": None})
+                                    "cle": "alternance_lien.capacite", "source_id": None,
+                                    "libelle": "" if sabotage() == "libelles_absents" else
+                                    f"Places en apprentissage, {al['etablissement']}, {al['commune']}"})
         else:
             autres = sorted({notion(k) for k in tout} - ESSENTIEL - {"cout"})
             if autres:

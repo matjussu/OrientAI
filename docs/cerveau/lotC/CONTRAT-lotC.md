@@ -8,6 +8,9 @@ v1 (26/09, 21h10, avant tout code et tout appel payant) : **choix tranchés par 
 Jarvis)**, section 9 bis ; recompte indépendant de Jarvis identique (loi par appel, jetons par tour, latences, relances,
 ex æquo, lexique rejoué octet pour octet) ; note sur le passage 1b en 4.1.
 
+v1.1 (26/09, 21h35, après le palier 0 et AVANT le palier 1) : correctif des libellés d'insertion et d'apprentissage,
+section 12.
+
 Contrat parent : `docs/cerveau/CONTRAT-cerveau.md` v1.2. Contrat précédent : `docs/cerveau/etape4/CONTRAT-etape4.md`
 v1.5 (sections 12 ter et 15). Point de départ mesuré : `results/multiversion/2026-09-26_v2e4/RAPPORT.md` (code joué
 3b8b951, prompt v1 `145f0dd5a53c`, base `54f8aab3110f`).
@@ -471,3 +474,35 @@ n'est pas retenu : le palier 0 ne joue pas ses 3 appels.
   concernés à 120 s.
 - **Le bruit du juge** : un passage, pas de second juge.
 - **La précision du lexique hors du lot 0.** 88,2 % est mesuré sur 17 déclenchements, un petit échantillon.
+
+## 12. Amendement v1.1 (26/09, 21h35, après le palier 0, avant le palier 1)
+
+Écrit après la lecture du palier 0 et avant tout autre run. Traces : `results/multiversion/2026-09-26_v2c/` (code joué
+533cb73, `src_v2_sha` `e759bf5427c3`, prompt v1 `145f0dd5a53c`, base `54f8aab3110f`). Dépense : 0,185 USD sur 0,60.
+
+### 12.1 Ce que le palier 0 a montré
+
+| | mesure |
+|---|---|
+| v2c, F-R01, F-QINF-17, F-NINF-01 | 0 panne, 0 secours, chiffres adossés sur les 3 tours ; latence 5,6, 7,4 et 16,1 s ; vitesse de l'API 3,73 s par millier de jetons de sortie (5,64 à l'étape 3) ; `trouver_formation` a montré 4 puis 10 candidats (groupes au meilleur score de 1 et 2) |
+| v2c10 (échéance 10 s), F-R01 | a répondu en 5,0 s, avant l'échéance : pas de secours. Écart à la liste du feu vert de Jarvis, déclaré : la même version a donc été jouée sur F-NINF-01 (16,1 s en v2c), 0,045 USD |
+| v2c10, F-NINF-01 | échéance à 10,01 s (`ReadTimeout` sur le 4e appel, pas de nouvel essai), latence totale 10,26 s ; secours « fiches » : 3 formations lues, chiffres adossés, 0 mal nommé |
+
+**Défaut vu dans le texte du secours** : les chiffres d'insertion sortaient sous leur clé
+(« insertion.taux_emploi_salarie_fr_6m : 64,71 % »), sans libellé ni promotion. Cause : les valeurs d'insertion et les
+places en apprentissage de `lire_fiche` n'avaient pas de libellé. Mesure du 26/09 sur toute la base (3 945 fiches en
+détail, 129 412 valeurs) : 886 valeurs d'insertion et 503 places en apprentissage sans libellé, toutes les autres en
+ont un.
+
+### 12.2 Correctif (général, pas taillé pour une question)
+
+- Valeurs d'insertion : libellé « Insertion, [indicateur] ([dispositif], promotion [année], [diplôme]) » ; places en
+  apprentissage : « Places en apprentissage, [établissement], [commune] ».
+- Aucun de ces libellés ne dit « du cycle », « par an » ni « annuel », et leur portée reste vide : le vérificateur de
+  libellé (6.1 de l'étape 4) n'en est pas changé.
+- Test sur toute la base : chaque valeur rendue par `lire_fiche` a un libellé. Saboté (`libelles_absents`), le test
+  rougit.
+- Suite complète hors ligne : 3 737 verts, 43 sautés, 0 échec.
+
+Le palier 1 joue ce code. Il reste un passage du gate F de marge (section 7 : au plus 2).
+

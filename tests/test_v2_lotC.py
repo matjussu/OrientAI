@@ -273,3 +273,27 @@ def test_lexique_prend_les_temoins_et_laisse_les_negatifs():
 def test_sabotage_absence_laisse_passer_fait_rougir_le_lexique(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "absence_laisse_passer")
     assert not _lexique_tient()
+
+
+# ── Libellés : chaque valeur rendue par lire_fiche porte un nom lisible (palier 0 du lot C) ────────────────
+def _valeurs_sans_libelle(outils) -> int:
+    """Toutes les fiches de la base, en détail. Au palier 0 du lot C, la réponse de secours affichait
+    « insertion.taux_emploi_salarie_fr_6m » : 886 valeurs d'insertion et 503 places en apprentissage sans libellé."""
+    n, total = 0, 0
+    for f in outils.index:
+        for v in outils.executer("lire_fiche", {"id": f["id"], "detail": True}).valeurs:
+            total += 1
+            n += not v.get("libelle")
+    assert total > 100_000     # une preuve sur zéro valeur ne prouve rien (règle 9)
+    return n
+
+
+@base_requise
+def test_toute_valeur_de_lire_fiche_a_un_libelle(outils):
+    assert _valeurs_sans_libelle(outils) == 0
+
+
+@base_requise
+def test_sabotage_libelles_absents_fait_rougir(outils, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "libelles_absents")
+    assert _valeurs_sans_libelle(outils) > 0
