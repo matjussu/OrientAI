@@ -477,7 +477,7 @@ n'est pas retenu : le palier 0 ne joue pas ses 3 appels.
 
 ## 12. Amendement v1.1 (26/09, 21h35, après le palier 0, avant le palier 1)
 
-Écrit après la lecture du palier 0 et avant tout autre run. Traces : `results/multiversion/2026-09-26_v2c/` (code joué
+Écrit après la lecture du palier 0 et avant tout autre run. Traces : `results/multiversion/2026-09-26_v2c/palier0/` (code joué
 533cb73, `src_v2_sha` `e759bf5427c3`, prompt v1 `145f0dd5a53c`, base `54f8aab3110f`). Dépense : 0,185 USD sur 0,60.
 
 ### 12.1 Ce que le palier 0 a montré
