@@ -17,6 +17,9 @@ feuille de route, section 13 du contrat).
   `etape4/prompt_conseiller_v1.txt` et son diff avec le v0 (`etape4/prompt_v0_v1.diff`). Ses mesures sont rejouables
   sans appel d'API : `python3 docs/cerveau/etape4/mesures/latence_etape3.py` et
   `python3 docs/cerveau/etape4/mesures/critere1_etape3.py` (sorties JSON à côté des scripts).
+- `lotC/CONTRAT-lotC.md` : contrat du lot C (panne, vitesse, ex æquo), écrit avant le code. Mesures de départ
+  rejouables sans appel d'API : `.venv/bin/python docs/cerveau/lotC/mesures/depart_lotC.py` et
+  `.venv/bin/python docs/cerveau/lotC/mesures/absence_lotC.py` (sorties JSON à côté des scripts).
 
 ## Source et empreintes
 

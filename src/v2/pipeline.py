@@ -5,6 +5,9 @@
             -> 3. vérificateur de chiffres (1 réécriture, puis phrase retirée et tracée)
             -> 4. réponse, émise une fois vérifiée
 
+Lot C (docs/cerveau/lotC/CONTRAT-lotC.md) : une échéance de 120 s par message ; un dépassement de temps n'est pas
+rejoué ; à l'échéance, une réponse de secours écrite par le code remplace la panne.
+
 Pas de framework d'agents (Matteo 10708). Chaque étape est tracée au format « État des lieux » (section 7 du parent).
 """
 from __future__ import annotations
@@ -13,6 +16,8 @@ import json
 import time
 from dataclasses import dataclass, field
 from typing import Callable
+
+import httpx
 
 from src.eval.grille_d import texte_reponse
 from src.rag.models import MISTRAL_SMALL
@@ -46,7 +51,15 @@ MESSAGE_FIN = ("Tu as utilisé tes 6 recherches pour ce message : tu ne peux plu
 # mesurée sur le lot 0, est d'au moins 95 %. Mesure du 26/09 : 3 vraies absences sur 4 déclenchements, 75 %
 # (docs/cerveau/etape4/mesures/etalonnage_absence.json) : elle est donc seulement tracée.
 RETIRER_ABSENCE = False
-SABOTAGES = ("fin_non_annoncee",)
+# Lot C, C1 = c et C2 = b (Matteo 10846) : une échéance par message de l'élève, qui remplace le timeout fixe par appel.
+# Mesure (docs/cerveau/lotC/CONTRAT-lotC.md, section 1.1) : un appel au-delà de 120 s était rejoué 2 fois à l'identique,
+# 382 à 402 s par tour, sans réponse. À l'échéance, pas de nouvel appel : une réponse de secours écrite par le code.
+ECHEANCE_S = 120.0
+SECOURS_TETE = "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :"
+SECOURS_RIEN = "Je n'ai pas pu terminer ma réponse à temps."
+SECOURS_FIN = "Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
+SECOURS_MAX_FORMATIONS = 8
+SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace")
 
 
 def _sabotage() -> str | None:
@@ -66,6 +79,14 @@ class EtatConversation:
 
 class PanneModele(RuntimeError):
     pass
+
+
+class Echeance(RuntimeError):
+    """L'échéance du message est atteinte : plus aucun appel au modèle, la réponse de secours prend le relais."""
+
+
+def _est_depassement(e: Exception) -> bool:
+    return isinstance(e, httpx.TimeoutException)
 
 
 def phrase_etape(nom: str, args: dict, outils: Outils | None = None) -> str:
@@ -105,7 +126,8 @@ def phrase_etape(nom: str, args: dict, outils: Outils | None = None) -> str:
 class Pipeline:
     def __init__(self, client, outils: Outils | None = None, classifieur=None, modele: str = MODELE,
                  sommeil: Callable[[float], None] = time.sleep, prompt: str = "v1",
-                 reasoning_effort: str | None = None):
+                 reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
+                 horloge: Callable[[], float] = time.time):
         from src.rag.scope_classifier import ScopeClassifier
         self.client = client
         self.outils = outils or Outils()
@@ -116,6 +138,10 @@ class Pipeline:
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
         self.reasoning_effort = reasoning_effort
+        # None : comportement de l'étape 4 (timeout du client par appel, 3 essais y compris après un dépassement).
+        self.echeance_s = echeance_s
+        self.horloge = horloge
+        self._fin_tour: float | None = None
 
     # appel au modèle, avec nouvelles tentatives (429 mesuré sur GLM au banc D : attente plus longue)
     def _appel(self, messages: list[dict], outils: bool, trace: dict):
@@ -125,6 +151,11 @@ class Pipeline:
         essais = 0
         while True:
             essais += 1
+            if self._fin_tour is not None:
+                reste = self._fin_tour - self.horloge()
+                if reste <= 0:
+                    raise Echeance("échéance atteinte avant l'appel")
+                kw["timeout_ms"] = int(min(reste * 1000, TIMEOUT_MS))
             try:
                 t0 = time.time()
                 r = self.client.chat.complete(model=self.modele, messages=messages, temperature=TEMPERATURE, **kw)
@@ -137,9 +168,22 @@ class Pipeline:
             except PanneModele:
                 raise
             except Exception as e:  # noqa: BLE001 - nouvelle tentative bornée, puis panne remontée au lanceur
+                # Amendement v1.2 du lot C : un appel qui n'aboutit pas est inscrit à part (il n'a pas de jetons, et
+                # `appels_modele` reste apparié au relevé du client). Au palier 1, les 97 s de l'appel coupé de
+                # F-NINF-07 n'apparaissaient qu'en déduction.
+                if _sabotage() != "appel_coupe_non_trace":
+                    trace.setdefault("appels_coupes", []).append({
+                        "secondes": round(time.time() - t0, 2), "outils_permis": outils, "essais": essais,
+                        "motif": f"{type(e).__name__}: {e}"[:200]})
+                if self._fin_tour is not None and _est_depassement(e):
+                    # P1 : un dépassement de temps ne se rejoue pas (même demande, même emballement, section 1.1).
+                    raise Echeance(f"{type(e).__name__}: {e}") from e
                 limite = "429" in str(e)
                 if essais < (7 if limite else 3):
-                    self.sommeil(min(120, 10 * 2 ** (essais - 1)) if limite else 5 * essais)
+                    attente = min(120, 10 * 2 ** (essais - 1)) if limite else 5 * essais
+                    if self._fin_tour is not None and self.horloge() + attente >= self._fin_tour:
+                        raise Echeance(f"attente de {attente} s au-delà de l'échéance après {type(e).__name__}") from e
+                    self.sommeil(attente)
                     continue
                 raise PanneModele(f"{type(e).__name__}: {e}") from e
 
@@ -210,6 +254,20 @@ class Pipeline:
         trace: dict = {"profil_avant": etat.profil.pour_le_modele(), "outils": [], "etapes": [], "appels_modele": [],
                        "brouillons": [], "verifications": [], "phrases_retirees": [], "plafond_atteint": False,
                        "latence_s": {}}
+        if self.echeance_s:
+            self._fin_tour = self.horloge() + self.echeance_s
+            trace["echeance_s"] = self.echeance_s
+        try:
+            return self._repondre(message, etat, on_etape, trace, t0)
+        except PanneModele as e:
+            # Lot C, section 1.1 : la trace d'un tour en panne était perdue ; le lanceur lit `e.trace`.
+            e.trace = trace
+            raise
+        finally:
+            self._fin_tour = None
+
+    def _repondre(self, message: str, etat: EtatConversation, on_etape: Callable[[str], None] | None, trace: dict,
+                  t0: float) -> dict:
         historique = etat.historique[-FENETRE_HISTORIQUE:]
         etat.messages_eleve.append(message)
 
@@ -220,16 +278,26 @@ class Pipeline:
         if scope.label != "in_scope":
             return self._fin(message, scope.pre_written_response, etat, trace, t0, court_circuit=True)
 
-        # 2. cerveau
+        # 2. cerveau, puis 3. vérificateur : une réécriture (chiffres non adossés, mal nommés, absences), puis retrait
         t1 = time.time()
+        eleve = chiffres_eleve(etat.messages_eleve)
+        try:
+            final = self._cerveau(message, etat, eleve, trace, on_etape, historique)
+        except Echeance as e:
+            if _sabotage() == "secours_absent":
+                raise PanneModele(f"échéance sans secours : {e}") from e
+            trace["echeance"] = {"motif": str(e)[:300], "a_s": round(time.time() - t0, 2)}
+            final = self._secours(etat, trace, eleve)
+        trace["latence_s"]["cerveau_et_verification"] = round(time.time() - t1, 2)
+        return self._fin(message, final, etat, trace, t0)
+
+    def _cerveau(self, message: str, etat: EtatConversation, eleve, trace: dict,
+                 on_etape: Callable[[str], None] | None, historique: list[dict]) -> str:
         msgs = [{"role": "system", "content": prompts.systeme(etat.profil.pour_le_modele(), self.prompt)}, *historique,
                 {"role": "user", "content": message}]
         compteur = {"outils": 0}
         brouillon = self._boucle(msgs, etat, trace, compteur, on_etape)
         trace["brouillons"].append(brouillon)
-
-        # 3. vérificateur : une réécriture (chiffres non adossés, mal nommés, absences), puis retrait des phrases
-        eleve = chiffres_eleve(etat.messages_eleve)
         v = self._controler(brouillon, etat, eleve, trace)
         final = brouillon
         if v["non_adosses"] or v["mal_nommes"] or v["absences"]:
@@ -239,17 +307,53 @@ class Pipeline:
             final = self._boucle(msgs, etat, trace, compteur, on_etape)
             trace["brouillons"].append(final)
             v2 = self._controler(final, etat, eleve, trace)
-            a_retirer = {ph for c in v2["mal_nommes"] for ph in vf.phrases_portant(c)}
+            final = self._nettoyer(final, v2, etat, eleve, trace, absences=True)
+        return final
+
+    def _nettoyer(self, texte: str, v: dict, etat: EtatConversation, eleve, trace: dict, absences: bool) -> str:
+        """Retrait des phrases que le vérificateur rejette après la réécriture (chiffres non adossés, mal nommés, et
+        absences si RETIRER_ABSENCE) : le traitement du 2e brouillon, repris tel quel pour le secours."""
+        a_retirer = {ph for c in v["mal_nommes"] for ph in vf.phrases_portant(c)}
+        if absences:
             if RETIRER_ABSENCE:
-                a_retirer |= set(v2["absences"])
-            trace["absences_gardees"] = [] if RETIRER_ABSENCE else v2["absences"]
-            if v2["non_adosses"] or a_retirer:
-                final, retirees = retirer_phrases(final, etat.valeurs, eleve, a_retirer)
-                trace["phrases_retirees"] = retirees
-                if not final.strip():
-                    final = REPONSE_VIDE
-        trace["latence_s"]["cerveau_et_verification"] = round(time.time() - t1, 2)
-        return self._fin(message, final, etat, trace, t0)
+                a_retirer |= set(v["absences"])
+            trace["absences_gardees"] = [] if RETIRER_ABSENCE else v["absences"]
+        if v["non_adosses"] or a_retirer:
+            texte, retirees = retirer_phrases(texte, etat.valeurs, eleve, a_retirer)
+            trace["phrases_retirees"] = retirees
+            if not texte.strip():
+                texte = REPONSE_VIDE
+        return texte
+
+    def _secours(self, etat: EtatConversation, trace: dict, eleve) -> str:
+        """Réponse de secours à l'échéance (lot C, section 1.2, P3), sans aucun appel au modèle :
+        - un brouillon existe (échéance pendant la réécriture) : il est rendu, nettoyé comme un 2e brouillon ;
+        - sinon, les fiches lues dans ce tour, avec le libellé de l'outil, la portée et l'année de chaque chiffre ;
+        - sinon, la phrase fixe et l'invitation seulement.
+        Chaque chiffre vient d'un outil : la garantie des chiffres tient par construction, et `_fin` la recompte."""
+        if trace["brouillons"]:
+            trace["secours"] = "brouillon"
+            return self._nettoyer(trace["brouillons"][0], trace["verifications"][0], etat, eleve, trace, absences=False)
+        lues: dict[str, list[dict]] = {}
+        for o in trace["outils"]:
+            if o["nom"] in ("lire_fiche", "comparer") and o.get("execute") and not o.get("erreur"):
+                for v in o.get("valeurs") or []:
+                    lues.setdefault(v["id"], []).append(v)
+        lignes = []
+        for id_ in list(lues)[:SECOURS_MAX_FORMATIONS]:
+            lignes.append(f"- **{self._nom_formation(id_)}**")
+            lignes += [f"  - {x}" for x in _chiffres_du_secours(lues[id_])]
+        if lignes:
+            trace["secours"] = "fiches"
+            return "\n".join([SECOURS_TETE, "", *lignes, "", SECOURS_FIN])
+        trace["secours"] = "vide"
+        return f"{SECOURS_RIEN} {SECOURS_FIN}"
+
+    def _nom_formation(self, id_: str) -> str:
+        f = (getattr(self.outils, "par_id", None) or {}).get(id_)
+        if not f:
+            return id_
+        return ", ".join(filter(None, [f.get("intitule"), f.get("etablissement"), f.get("commune")]))
 
     def _fin(self, message: str, reponse: str, etat: EtatConversation, trace: dict, t0: float,
              court_circuit: bool = False) -> dict:
@@ -269,3 +373,19 @@ class Pipeline:
             for p in c["porteurs"]:
                 sources.setdefault((p["id"], p["source_id"]), {"id": p["id"], "source_id": p["source_id"]})
         return {"reponse": reponse, "sources": list(sources.values()), "trace": trace}
+
+
+def _chiffres_du_secours(valeurs: list[dict]) -> list[str]:
+    """Une ligne par notion, la plus récente : « libellé (année ou portée) : valeur ». La portée nationale est dite
+    (vérificateur de libellé, CONTRAT-etape4 6.1) ; le libellé est celui de l'outil, période comprise."""
+    par_notion: dict[str, tuple[str, dict]] = {}
+    for v in valeurs:
+        notion, _, annee = v["cle"].partition("@")
+        if notion not in par_notion or annee > par_notion[notion][0]:
+            par_notion[notion] = (annee, v)
+    out = []
+    for notion, (annee, v) in par_notion.items():
+        precision = ", ".join(filter(None, ["national" if v.get("portee") == "nationale" else None, annee or None]))
+        libelle = v.get("libelle") or notion
+        out.append(f"{libelle}" + (f" ({precision})" if precision else "") + f" : {vf._fmt(v['valeur'], v['unite'])}")
+    return out

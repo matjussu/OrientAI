@@ -1,0 +1,30 @@
+{
+ "ecrit_le": "2026-09-26T22:38:07+00:00",
+ "raison": "gel des réponses jugées avant la préparation du juge judge_v2 (go de Matteo, Telegram 10856, option A, relayé par Jarvis) : un seul passage, vertical seulement",
+ "code_v2": "e19fcdf (src_v2_sha identique à e198bcc), version v2c (échéance 120 s), prompt v1 145f0dd5a53c, base 54f8aab3110f",
+ "provenance": {
+  "v2c__vertical.jsonl": "banc du 26/09 21h34-21h48, un passage, aucun rejeu (CONTRAT-lotC, section 7)"
+ },
+ "fichiers": {
+  "v2c__vertical.jsonl": {
+   "sha256": "4fa9b43c9b64147e94d23d9f27617eba59459f661f498b99398ee7bc84cd1a48",
+   "tours": 79,
+   "tours_en_panne": [],
+   "tours_juges": 79,
+   "tours_en_secours": [
+    "V-INF-04.0",
+    "V-INF-05.1",
+    "V-INF-07.0",
+    "V-INF-14.0",
+    "V-INF-21.0",
+    "V-SAN-11.0"
+   ],
+   "dont_secours_vides": [
+    "V-INF-04.0"
+   ]
+  }
+ },
+ "verdicts_attendus": 79,
+ "graine": "v2-lotC-2026-09-26",
+ "lecture": "les tours en secours sont jugés comme des réponses ; un secours vide compte comme un échec en lecture prudente (Jarvis, 26/09 22h37). Critère principal publié deux fois : (a) les 59 tours hors recouvrement, secours compris ; (b) sans les tours en secours, contre les mêmes tours de l'étape 4. Garde-fous sur (a)."
+}

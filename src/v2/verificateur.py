@@ -155,9 +155,20 @@ _ABSENCE = re.compile(
     r"\baucun(?:e|s|es)?\s+(?:\w+\s+){0,2}?(?:" + _NOMS + r")\b"
     r"|\bil n['’]y a (?:pas|aucun\w*|plus)\s+(?:de |d['’]|d['’]autres? )?(?:\w+\s+){0,1}?(?:" + _NOMS + r")\b"
     r"|\b(?:" + _NOMS + r")\b[^.!?]{0,60}\bn['’]existe(?:nt)? pas\b"
-    r"|\bje n['’]en (?:ai |trouve |vois )?(?:trouv\w* )?aucun",
+    r"|\bje n['’]en (?:ai |trouve |vois )?(?:trouv\w* )?aucun"
+    # Lot C, C5 (Matteo 10846) : « Aucune de ces 10 options » (F-HSAN-02) passait la fenêtre de 2 mots.
+    r"|\baucun(?:e|s|es)?\s+d(?:e|es|u)\s+(?:(?:ces|les|mes|tes)\s+)?(?:\d+\s+)?(?:\w+\s+){0,1}?(?:" + _NOMS + r")\b",
     re.IGNORECASE)
-_PAS_UNE_ABSENCE = re.compile(r"publi|disponible|chiffre|donn[ée]e", re.IGNORECASE)
+# Ce que le prompt demande de dire (« non publié », « pas disponible », « aucun chiffre ») n'est pas une absence de
+# formation, ni une absence niée (« ça ne veut pas dire qu'il n'y a pas de BTS », lot 0). Lot C, C5 : l'exclusion de
+# l'étape 4 (« publi », « disponible », « chiffre », « donnée » n'importe où dans la phrase) écartait « dans les données
+# officielles [...], aucun PASS de Lille n'affiche 6 % » (V-SAN-02). Étalonnage sur le lot 0 seulement : précision
+# 9/13 = 69,2 % avant, 15/17 = 88,2 % après (docs/cerveau/lotC/mesures/absence_lotC.json).
+_PAS_UNE_ABSENCE = re.compile(
+    r"\b(?:non|pas|jamais)\s+(?:encore\s+)?(?:publi\w*|disponibles?|renseign\w*)"
+    r"|ne veut pas dire|ne signifie pas"
+    r"|\baucun(?:e|s|es)?\s+(?:\w+\s+){0,1}?(?:chiffres?|donn[ée]es?|taux|statistiques?)\b",
+    re.IGNORECASE)
 
 
 def absences(texte: str) -> list[str]:
@@ -199,7 +210,7 @@ def motif_incomplet(outils_du_tour: list[dict]) -> str | None:
                 raisons.append(f"une recherche {o['nom']} était vide (0 dans la base ne veut pas dire 0 en réalité)")
         elif o["nom"] == "trouver_formation":
             if m.get("tronque"):
-                raisons.append(f"trouver_formation a montré 10 candidats sur {m.get('nb_candidats')}")
+                raisons.append(f"trouver_formation a montré {m.get('montres', 10)} candidats sur {m.get('nb_candidats')}")
             elif m.get("nb_candidats") == 0:
                 raisons.append("trouver_formation n'a rien trouvé (0 dans la base ne veut pas dire 0 en réalité)")
     return " ; ".join(dict.fromkeys(raisons)) or None

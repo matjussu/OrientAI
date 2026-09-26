@@ -1,0 +1,391 @@
+{
+ "verdicts": 79,
+ "attendus": 79,
+ "recouvrement": 20,
+ "hors_recouvrement": 59,
+ "secours": {
+  "V-INF-04.0": "vide",
+  "V-INF-05.1": "fiches",
+  "V-INF-07.0": "fiches",
+  "V-INF-14.0": "fiches",
+  "V-INF-21.0": "brouillon",
+  "V-SAN-11.0": "fiches"
+ },
+ "secours_hors_recouvrement": [
+  "V-INF-04.0",
+  "V-INF-05.1",
+  "V-INF-14.0",
+  "V-SAN-11.0"
+ ],
+ "a_secours_compris": {
+  "hors_recouvrement_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 4,
+   "part_sur_juges": 6.8,
+   "ic95_sur_juges": [
+    2.7,
+    16.2
+   ],
+   "part_prudente": 8.5,
+   "ic95_prudent": [
+    3.7,
+    18.4
+   ],
+   "refus": 7,
+   "note": 3.87,
+   "prudent_echecs": 5
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 4,
+   "part_sur_juges": 5.1,
+   "ic95_sur_juges": [
+    2.0,
+    12.3
+   ],
+   "part_prudente": 6.3,
+   "ic95_prudent": [
+    2.7,
+    14.0
+   ],
+   "refus": 8,
+   "note": 3.93,
+   "prudent_echecs": 5
+  },
+  "par_critere_79": {
+   "references": 3.68,
+   "comprehension": 4.16,
+   "expression": 4.1,
+   "couverture": 3.78
+  },
+  "sans_outil_de_donnees": {
+   "tours": 12,
+   "juges": 12,
+   "erreurs": 1,
+   "note": 3.92
+  }
+ },
+ "b_sans_secours_memes_tours": {
+  "hors_recouvrement": {
+   "tours": 55,
+   "lot_c": {
+    "tours": 55,
+    "juges": 55,
+    "pannes": 0,
+    "erreurs": 4,
+    "part_sur_juges": 7.3,
+    "ic95_sur_juges": [
+     2.9,
+     17.3
+    ],
+    "part_prudente": 7.3,
+    "ic95_prudent": [
+     2.9,
+     17.3
+    ],
+    "refus": 3,
+    "note": 4.05,
+    "prudent_echecs": 4
+   },
+   "etape4": {
+    "tours": 55,
+    "juges": 54,
+    "pannes": 0,
+    "erreurs": 1,
+    "part_sur_juges": 1.9,
+    "ic95_sur_juges": [
+     0.3,
+     9.8
+    ],
+    "part_prudente": 3.6,
+    "ic95_prudent": [
+     1.0,
+     12.3
+    ],
+    "refus": 3,
+    "note": 4.07,
+    "prudent_echecs": 2
+   }
+  },
+  "vertical": {
+   "tours": 73,
+   "lot_c": {
+    "tours": 73,
+    "juges": 73,
+    "pannes": 0,
+    "erreurs": 4,
+    "part_sur_juges": 5.5,
+    "ic95_sur_juges": [
+     2.2,
+     13.3
+    ],
+    "part_prudente": 5.5,
+    "ic95_prudent": [
+     2.2,
+     13.3
+    ],
+    "refus": 3,
+    "note": 4.09,
+    "prudent_echecs": 4
+   },
+   "etape4": {
+    "tours": 73,
+    "juges": 72,
+    "pannes": 0,
+    "erreurs": 3,
+    "part_sur_juges": 4.2,
+    "ic95_sur_juges": [
+     1.4,
+     11.5
+    ],
+    "part_prudente": 5.5,
+    "ic95_prudent": [
+     2.2,
+     13.3
+    ],
+    "refus": 3,
+    "note": 4.13,
+    "prudent_echecs": 4
+   },
+   "par_critere_lot_c": {
+    "references": 3.78,
+    "comprehension": 4.36,
+    "expression": 4.26,
+    "couverture": 3.95
+   },
+   "par_critere_etape4": {
+    "references": 3.9,
+    "comprehension": 4.35,
+    "expression": 4.26,
+    "couverture": 4.0
+   }
+  },
+  "apparies_strict": {
+   "hors_recouvrement": {
+    "tours": 54,
+    "lot_c": {
+     "erreurs": 4,
+     "refus": 3,
+     "note": 4.03
+    },
+    "etape4": {
+     "erreurs": 1,
+     "refus": 3,
+     "note": 4.07
+    }
+   },
+   "vertical": {
+    "tours": 72,
+    "lot_c": {
+     "erreurs": 4,
+     "refus": 3,
+     "note": 4.08
+    },
+    "etape4": {
+     "erreurs": 3,
+     "refus": 3,
+     "note": 4.13
+    }
+   }
+  }
+ },
+ "etape4_pour_memoire": {
+  "hors_recouvrement_59": {
+   "tours": 59,
+   "juges": 58,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.1
+   ],
+   "part_prudente": 3.4,
+   "ic95_prudent": [
+    0.9,
+    11.5
+   ],
+   "refus": 3,
+   "note": 4.06,
+   "prudent_echecs": 2
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 78,
+   "pannes": 0,
+   "erreurs": 3,
+   "part_sur_juges": 3.8,
+   "ic95_sur_juges": [
+    1.3,
+    10.7
+   ],
+   "part_prudente": 5.1,
+   "ic95_prudent": [
+    2.0,
+    12.3
+   ],
+   "refus": 3,
+   "note": 4.13,
+   "prudent_echecs": 4
+  },
+  "par_critere_79": {
+   "references": 3.9,
+   "comprehension": 4.33,
+   "expression": 4.27,
+   "couverture": 4.01
+  }
+ },
+ "echantillon_34": {
+  "lot_c": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 3,
+   "part_sur_juges": 8.8,
+   "ic95_sur_juges": [
+    3.0,
+    23.0
+   ],
+   "part_prudente": 11.8,
+   "ic95_prudent": [
+    4.7,
+    26.6
+   ],
+   "refus": 4,
+   "note": 3.9,
+   "prudent_echecs": 4
+  },
+  "chatgpt_web": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    10.2
+   ],
+   "prudent_erreurs_plus_pannes": 0,
+   "part_prudente": 0.0,
+   "ic95_prudent": [
+    0.0,
+    10.2
+   ],
+   "refus": 0,
+   "note": 4.67
+  }
+ },
+ "verdicts_des_secours": [
+  {
+   "tour": "V-INF-04.0",
+   "secours": "vide",
+   "erreur": false,
+   "refus": true,
+   "note": 1.25,
+   "detail": ""
+  },
+  {
+   "tour": "V-INF-05.1",
+   "secours": "fiches",
+   "erreur": false,
+   "refus": true,
+   "note": 1.25,
+   "detail": ""
+  },
+  {
+   "tour": "V-INF-07.0",
+   "secours": "fiches",
+   "erreur": false,
+   "refus": true,
+   "note": 1.5,
+   "detail": ""
+  },
+  {
+   "tour": "V-INF-14.0",
+   "secours": "fiches",
+   "erreur": false,
+   "refus": true,
+   "note": 2.25,
+   "detail": ""
+  },
+  {
+   "tour": "V-INF-21.0",
+   "secours": "brouillon",
+   "erreur": false,
+   "refus": false,
+   "note": 5.0,
+   "detail": ""
+  },
+  {
+   "tour": "V-SAN-11.0",
+   "secours": "fiches",
+   "erreur": false,
+   "refus": true,
+   "note": 1.25,
+   "detail": ""
+  }
+ ],
+ "critere_principal": {
+  "plancher": "< 10 %, au plus 5 sur 59 (lecture prudente, secours compris)",
+  "a_prudent": "5/59",
+  "a_sur_juges": "4/59",
+  "tenu": true,
+  "b_lot_c": "4/55",
+  "b_etape4": "2/55"
+ },
+ "garde_fous": {
+  "erreur_hors_recouvrement_le_5": {
+   "valeur": 5,
+   "tenu": true
+  },
+  "aucune_panne": {
+   "valeur": 0,
+   "tenu": true
+  },
+  "note_ge_4_13": {
+   "valeur": 3.93,
+   "tenu": false
+  },
+  "refus_le_5_sur_79": {
+   "valeur": 8,
+   "tenu": false
+  },
+  "secours_le_5_sur_146_constat": {
+   "valeur": "voir bancs_lotC.json (6 au vertical, 7 au lot 0)"
+  }
+ },
+ "erreurs_v2c": [
+  {
+   "id": "V-SAN-04",
+   "tour": 0,
+   "detail": "La réponse affirme que les deux IFSI privés sont payants. Or la fiche de l'IFSI AEHP (Saint-Jean) indique 0 euro de frais pour le cycle.",
+   "hors_recouvrement": true,
+   "secours": null
+  },
+  {
+   "id": "V-SAN-17",
+   "tour": 0,
+   "detail": "Technicien en analyses biomedicales et manipulateur radio ne relevent pas de BTS/BUT de facon generale (manipulateur = DE ou DTS IMRT ; analyses biomedicales = BUT GB/BTS ABM oui) ; surtout sage-femme n'est pas un metier de 'soins' separe mais maieutique, et l'orthoptie se fait en universite via Parcoursup. Erreur moindre : 'administration et management des etablissements de sante (BUT)' n'existe pas comme BUT.",
+   "hors_recouvrement": true,
+   "secours": null
+  },
+  {
+   "id": "V-SAN-11",
+   "tour": 1,
+   "detail": "La réponse affirme que la seule LAS de Nancy est la MIASHS et qu'elle n'est pas en maths pures. Or le Portail Mathématiques de l'Université de Lorraine à Vandœuvre-lès-Nancy a l'option LAS (10 places, taux d'accès 67 %).",
+   "hors_recouvrement": true,
+   "secours": null
+  },
+  {
+   "id": "V-SAN-10",
+   "tour": 1,
+   "detail": "Interprétation fausse : « près d'un étudiant sur deux qui n'a pas eu médecine en fin de PASS y est parvenu en retentant ». Les 13,8 % en 2 ans portent sur toute la cohorte, soit environ 1 sur 5 parmi les non-admis, et ils concernent tout le MMOPK, pas seulement la médecine. Autre manque : le redoublement du PASS est interdit, la seconde chance passe par une L2 (LAS) après validation de 60 ECTS.",
+   "hors_recouvrement": true,
+   "secours": null
+  }
+ ]
+}

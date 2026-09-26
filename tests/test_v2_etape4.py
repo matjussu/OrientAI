@@ -69,10 +69,12 @@ def test_intitule_debut_de_mot_garde_les_prefixes(outils):
 # ── T2 et T3 : trouver_formation ───────────────────────────────────────────────────────────
 @base_requise
 def test_ex_aequo_caches_signales_et_options_montrees(outils):
-    """V-SAN-02 (étape 3) : 13 PASS de Lille à score égal, 10 montrés sans leur option, psup:36433 (6 %) caché."""
+    """V-SAN-02 (étape 3) : 13 PASS de Lille à score égal, montrés sans leur option. Depuis le lot C (X1), les 13
+    sortent en entier (tests/test_v2_lotC.py) ; le signal des cachés reste au-delà de 25 (INSA Toulouse : 112 à 0,5)."""
     r = outils.executer("trouver_formation", {"texte": "PASS", "commune": "Lille", "types": ["pass"]})
-    assert r.meta["ex_aequo_caches"] == 3 and "non montrés" in r.texte
     assert "(option" in r.texte
+    r = outils.executer("trouver_formation", {"texte": "INSA Toulouse"})
+    assert r.meta["ex_aequo_caches"] == 102 and "non montrés" in r.texte
 
 
 @base_requise

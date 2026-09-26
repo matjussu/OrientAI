@@ -3,8 +3,38 @@
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
 > (`gate_f/requetes_gate_f.json`, 30 questions-tests), contrats de l'étape 3
-> (`etape3/CONTRAT-etape3.md` v2) et de l'étape 4 (`etape4/CONTRAT-etape4.md` v1.5). Ce fichier reste le journal de reprise ; en cas d'écart, c'est
+> (`etape3/CONTRAT-etape3.md` v2), de l'étape 4 (`etape4/CONTRAT-etape4.md` v1.5) et du lot C
+> (`lotC/CONTRAT-lotC.md` v1.2). Ce fichier reste le journal de reprise ; en cas d'écart, c'est
 > `docs/cerveau/` qui fait foi pour le plan.
+
+## Reprise au 26/09/2026, nuit (lot C : panne, vitesse, ex æquo, livré et mesuré)
+
+1. Code : version `v2c` (échéance de 120 s par message, pas de nouvel essai après un dépassement, réponse de secours
+   écrite par le code ; ex æquo au meilleur score montrés jusqu'à 25 ; lexique d'absence élargi ; libellés d'insertion),
+   branche `feat/cerveau-lotC`, code joué aux bancs e19fcdf. Contrat v1.2 (décisions de Matteo 10846, juge 10856).
+2. Rapport : `results/multiversion/2026-09-26_v2c/RAPPORT.md`.
+   - 0 panne sur 146 tours ; latence maximale 120,4 s (étape 4 : 240,9 s et des pannes de 380 à 402 s).
+   - PASS de Lille corrigé : les 13 options sont lues (V-SAN-02 : note 3,0 → 4,75).
+   - Critère principal, secours compris : 5/59 (4 erreurs + 1 secours vide), plancher tenu à la limite ; sur les
+     mêmes 55 tours sans secours, 4 erreurs contre 1 à l'étape 4 (erreurs différentes, bruit d'un passage supposé).
+   - Garde-fous non tenus : note 3,93 (seuil 4,13), refus 8 (plafond 5). Cause : 13 secours sur 144, dont 5 vides,
+     que le juge lit comme des refus. Sans les secours, sur les 72 tours jugés des deux côtés : note 4,08 contre 4,13, refus
+     3 contre 3.
+   - Les secours viennent d'une traîne de lenteur de l'API ce soir-là : 38 appels sur 251 au-delà de 15 s par millier
+     de jetons au vertical, contre 5 sur 253 à l'étape 4, pour une médiane plus rapide. À vitesse égale, le code n'est
+     pas plus lent (p90 43,8 s contre 56,5 s sur les mêmes tours).
+3. Juge : un passage de 79 verdicts (go 10856, option A : juger ce passage tel quel) ; tout rejugement demande un
+   nouveau go de Matteo.
+4. Budget du tag : 10,01 USD sur 13,5 (registre `results/multiversion/2026-09-26_v2c/budget.json`), plus 0,023 USD de
+   sonde hors registre.
+5. Pièges nouveaux :
+   - la sonde de vitesse ne mesure que la médiane : une traîne de l'API passe inaperçue (dette ci-dessous) ;
+   - `gate_f --fichier` attend un chemin relatif au dossier du tag ;
+   - le lanceur reprend les conversations déjà jouées d'un fichier : ranger les traces d'un palier dans son dossier
+     avant le suivant ;
+   - un appel coupé n'a pas de jetons : il est inscrit dans `trace.appels_coupes`, jamais dans `appels_modele`.
+6. Où on en est : PR du lot C ouverte, **pas mergée** (go de Matteo relayé par Jarvis attendu). Suite décidée
+   (10836) : étape 6 (procédures sourcées), puis étape 5.
 
 ## Reprise au 26/09/2026, soir (étape 4 du cerveau : la réponse, livrée et mesurée)
 
@@ -475,17 +505,18 @@ l'explorateur, validation de Matteo avant merge.
 | MonMaster : 3 écarts de 1 à 2 entre « candidatures » de la page et `n_can_pp + n_can_pc` (inventaire de Jarvis), cause non établie ; sans effet sur ce qui est montré (la page) | `_orientai-ref/verticale-2026-09/concordance/masters/inventaire_masters.json` |
 | Contrôle « A dans B » du format D : le motif `doublon_non_montre` peut couvrir une coïncidence de valeur avec un champ caché | `src/eval/format_d.py` |
 | ~~Places et vœux 2026 stockés, non montrés : décision attendue~~ **tranché le 25/09** : on garde ce que le modèle voit aujourd'hui, rien de 2026 ajouté, rien de retiré (places et vœux 2026 restent non montrés) | Matteo, Telegram 10783 ; `docs/cerveau/etape3/CONTRAT-etape3.md` section 5 |
-| v2 : latence p90 43,5 s à l'étape 3, **50,4 s au vertical et 72,2 s au lot 0 à l'étape 4** (plancher 15 s). Au gate F, le raisonnement augmente de 57 % avec le prompt v1 ; `reasoning_effort` « none » est refusé par l'API, « low » donne ×1,24. ~~Définitions répétées dans `lire_fiche`~~ corrigé (T4, levier de coût) | `results/multiversion/2026-09-26_v2e4/RAPPORT.md` section 5 |
-| v2 : mode de défaillance, un appel dont le raisonnement dépasse 120 s trois fois : 3 tours sur 79 au 1er passage, 1 après rejeu (V-INF-05 t0, deux fois sur deux), environ 6 minutes pour l'élève | même rapport, section 5 ; `bancs_passage1/` |
-| v2 : ~~21 erreurs de fait~~ **5 à l'étape 4** (K 1, L 1, A 3). Restent : absence sur le PASS de Lille (les 3 options cachées ne sont pas lues malgré le signal T2 ; le détecteur 6.2 ne voit pas « Aucune de ces 10 options ») ; absence dans la base dite comme réelle (F-HSAN-09) ; population d'un chiffre (néo-bacheliers contre tous les admis) invisible au vérificateur 6.1 ; contenu d'une formation affirmé malgré la règle c | même rapport, section 3 |
+| v2 : latence p90 43,5 s à l'étape 3, **50,4 s au vertical et 72,2 s au lot 0 à l'étape 4**, 74,7 et 120,0 s au lot C un soir de traîne de l'API (plancher 15 s, déclaré inatteignable avec GLM 5.3 : 12 545 jetons de sortie par tour au p90 contre environ 2 600 nécessaires ; banc de modèles ou de fournisseurs planifié à part, décision C3 de Matteo 10846). Au gate F, le raisonnement augmente de 57 % avec le prompt v1 ; `reasoning_effort` « none » est refusé par l'API, « low » donne ×1,24. ~~Définitions répétées dans `lire_fiche`~~ corrigé (T4, levier de coût) | `results/multiversion/2026-09-26_v2e4/RAPPORT.md` section 5 |
+| ~~v2 : mode de défaillance, un appel dont le raisonnement dépasse 120 s trois fois~~ **corrigé au lot C** : 0 panne sur 146 tours, échéance de 120 s et réponse de secours. Reste : 13 secours sur 144 un soir de traîne lente de l'API, dont 5 vides, lus comme des refus par le juge (note 1,25 à 2,25). Un secours « fiches » ne conseille pas. Piste non mesurée : détecter tôt un appel lent (streaming, premier jeton) et le relancer une fois | `results/multiversion/2026-09-26_v2c/RAPPORT.md` sections 2 et 4 ; `docs/cerveau/lotC/mesures/secours_bancs.md` |
+| v2 : la sonde de vitesse ne publie que la médiane (3,35 s/k avant les bancs du lot C, verte) alors que la traîne avait changé (appels au-delà de 15 s/k : 38 sur 251 contre 5 sur 253). Dette acceptée par Jarvis : sonde de 10 appels, seuil sur la part au-delà de 15 s/k | `results/multiversion/2026-09-26_v2c/RAPPORT.md` section 4.2 |
+| v2 : ~~21 erreurs de fait~~ **5 à l'étape 4** (K 1, L 1, A 3), 4 au vertical du lot C (N 1, K 1, A 1, L 1, sur d'autres tours). ~~Absence sur le PASS de Lille~~ corrigée au lot C (X1 et lexique). Restent : une absence dite sans le lexique (« la seule LAS de Nancy », V-SAN-11 t1, lot C) ; absence dans la base dite comme réelle (F-HSAN-09) ; population d'un chiffre (néo-bacheliers contre tous les admis) invisible au vérificateur 6.1 ; contenu d'une formation affirmé malgré la règle c | même rapport, section 3 |
 | v2 : note du juge 4,13 à l'étape 4 (4,27 à l'étape 3), couverture 4,01 et expression 4,27 : renvois vers la source au lieu de répondre (dont des capacités santé que la base porte en détail), mécanique de recherche exposée. Garde-fou non tenu, à trancher par Matteo | même rapport, section 2 |
 | ~~v2 : clarification 2/5 au gate F~~ **corrigé à l'étape 4** : 5/5 (une question = une phrase, un « ? ») | gate F 1a et 1b |
 | v2 : critère 1 bis 73,0 % (plancher 85 %) ; 43 attendus dont la fiche ne sort d'aucun outil, 24 sortie mais non lue : stratégie de recherche du modèle | `docs/cerveau/etape4/mesures/critere1_etape4.json` |
-| v2 : détecteur d'absence à 75 % de précision sur le lot 0 (3 vraies sur 4) : absence gardée seulement tracée (D5 = b) | `docs/cerveau/etape4/mesures/etalonnage_absence.json` |
+| v2 : détecteur d'absence à 75 % de précision sur le lot 0 (3 vraies sur 4 à l'étape 4 comme au lot C ; 88,2 % sur l'étalonnage du lot C, 17 déclenchements) : absence gardée seulement tracée (D5 = b) | `docs/cerveau/etape4/mesures/etalonnage_absence.json` |
 | Contrôle des répartitions (`src/eval/controle_definitions.py`) : les familles sont regroupées par préfixe, un membre qui en porte un autre (`part_mention_sans_mention`, `repartition_admis_autres`) échappe au contrôle | code, docstring |
 | 20 des 32 tours du gate F sont des tours du vertical : régler sur le gate F revient à régler sur un quart du banc de mesure (critère principal lu hors recouvrement depuis l'étape 4) | `docs/cerveau/etape4/CONTRAT-etape4.md` section 3.1 |
 | v2 : réponse vide de GLM 5.3 sans appel d'outil (20 tours relancés sur 178) ; cause non établie | traces `relance_vide`, même rapport section 5 |
-| v2 : `trouver_formation` rend 10 candidats classés par identifiant à score égal (13 PASS à Lille) : **signalé depuis l'étape 4** (option montrée, `ex_aequo_caches`), mais le modèle ne va pas chercher les cachés | gate F, F-HSAN-02 ; RAPPORT de l'étape 4 section 3 |
+| ~~v2 : `trouver_formation` coupe les ex æquo au meilleur score~~ **corrigé au lot C** (X1 : tout le groupe jusqu'à 25 ; 0 caché sur 46 appels aux bancs). Reste : au-delà de 25 (demande nationale, 179 licences d'informatique), 10 lignes et un signal que le modèle ne suit pas | `results/multiversion/2026-09-26_v2c/RAPPORT.md` section 4.1 |
 | Lanceur : une réponse vide jetait l'usage du tour (corrigé le 25/09) ; le registre du tag v2 porte une estimation majorante de 0,16 USD pour les 2 tours perdus | `budget.json` du tag, entrées « hors tours » |
 | ~~`openai` absent des manifestes~~ **déclaré le 25/09** dans `requirements-eval.txt` (hors image de prod) | #190 |
 | Latence prod p90 9,3-9,6 s le 25/09 contre 6,8 s le 23/09 (même mesure en processus) : non expliqué | RAPPORT multiversion section 3 |
