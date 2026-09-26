@@ -4,6 +4,9 @@ Version v1, 26/09/2026, Claudette. Ordre `2026-09-26-1535-claudette-orientai-eta
 à 15h34, Telegram 10802). Écrit AVANT toute ligne de code du v2 et tout appel payant (section 14.1 du contrat du
 cerveau). Statut : soumis à Jarvis (relecture et recompte), puis à Matteo (choix de la section 12 et prompt v1).
 
+v1.5 (26/09, 20h05, après le merge de l'étape 4, #194, 02ea8d5) : **étape 4 validée par Matteo** malgré le garde-fou
+de la note non tenu (Telegram 10833), section 12 ter.
+
 v1.4 (26/09, 19h10, après les bancs et AVANT le rejeu des 2 conversations en panne) : rejeu décidé par Jarvis,
 pannes publiées comme mode de défaillance mesuré, section 15.6.
 
@@ -658,6 +661,45 @@ Citation : « Validé ». La recommandation est suivie partout.
 
 Rappel de Jarvis avec le go : un point d'arrêt à chaque palier (palier 0, chaque passage du gate F, bancs), et un
 arrêt avant chaque juge.
+
+## 12 ter. Décision de fin d'étape, Matteo, 26/09 à 20h03 (Telegram 10833, relayé par Jarvis)
+
+Citation : « on valide et on merge ». PR #194 mergée le 26/09 (commit de fusion 02ea8d5).
+
+**L'étape 4 est validée, alors qu'un garde-fou n'est pas tenu.** La règle de décision (section 11) demandait les
+quatre garde-fous pour déclarer l'étape 4 meilleure que l'étape 3, et remettait la décision à Matteo sinon. C'est
+cette décision.
+
+Mesures sur lesquelles elle porte (`results/multiversion/2026-09-26_v2e4/RAPPORT.md`, recomptées par Jarvis depuis
+les verdicts bruts) :
+
+| | étape 4 | étape 3 | verdict |
+|---|---|---|---|
+| critère principal : erreur de fait, 59 tours hors recouvrement, panne comptée comme échec | 2/59 = 3,4 % [0,9 ; 11,5] | 13/59 = 22,0 % | plancher < 10 % tenu |
+| refus (vertical) | 3/79 | 2/79 | garde-fou tenu (<= 5) |
+| note moyenne (vertical) | 4,13 | 4,27 | **garde-fou non tenu** (>= 4,17) |
+| note des tours sans outil de données | 3,90 | 3,94 | garde-fou tenu (>= 3,84) |
+| chiffres adossés | 100 % | 100 % | garde-fou tenu |
+| critère 1 bis | 73,0 % | 73,4 % | plancher non tenu (85 %) |
+| latence p90, vertical / lot 0 | 50,4 / 72,2 s | 43,5 / 49,5 s | plancher non tenu (15 s) |
+
+Ce que la validation n'efface pas, et qui part vers les étapes suivantes (dettes de REPRISE, section 5) :
+- **l'utilité notée a baissé** : couverture 4,28 → 4,01, expression 4,46 → 4,27. La réponse renvoie vers la source
+  au lieu de répondre, parfois pour des chiffres que la base porte en détail, et elle expose sa recherche ;
+- **la latence s'est allongée** : le raisonnement augmente avec le prompt v1, et `reasoning_effort` ne le réduit pas ;
+- **un mode de défaillance** : un appel dont le raisonnement dépasse 120 s (1 tour sur 79 après rejeu) ;
+- **5 erreurs de fait restent** : 3 absences, 1 libellé, 1 connaissance propre ;
+- **les 3 options cachées du PASS de Lille** ne sont toujours pas lues.
+
+**Suite décidée (Matteo, 26/09 à 20h07, Telegram 10836, relayé par Jarvis)**, dans cet ordre :
+1. **C, lot technique** :
+   - une question qui dépasse le temps reçoit une réponse de secours, au lieu d'une panne sans réponse ;
+   - la vitesse ;
+   - la recherche exhaustive des ex æquo (les options cachées d'une même formation) ;
+2. **B, étape 6** : corpus de procédures sourcées et outil `chercher_connaissance` ;
+3. **étape 5** : la conversation (profil sur plusieurs messages, règle de clarification).
+
+Chaque lot commence par son contrat, écrit avant le code (section 14.1 du contrat du cerveau).
 
 ## 13. Ce que ce contrat n'établit pas
 

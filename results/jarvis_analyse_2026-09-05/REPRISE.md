@@ -3,7 +3,7 @@
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
 > (`gate_f/requetes_gate_f.json`, 30 questions-tests), contrats de l'étape 3
-> (`etape3/CONTRAT-etape3.md` v2) et de l'étape 4 (`etape4/CONTRAT-etape4.md` v1.4). Ce fichier reste le journal de reprise ; en cas d'écart, c'est
+> (`etape3/CONTRAT-etape3.md` v2) et de l'étape 4 (`etape4/CONTRAT-etape4.md` v1.5). Ce fichier reste le journal de reprise ; en cas d'écart, c'est
 > `docs/cerveau/` qui fait foi pour le plan.
 
 ## Reprise au 26/09/2026, soir (étape 4 du cerveau : la réponse, livrée et mesurée)
@@ -29,6 +29,25 @@
      `test_table_des_champs_bien_formee`) ;
    - la vitesse de l'API varie d'un facteur 3 à 4 dans la journée : lire la latence avec `vitesse_sortie` ;
    - l'export et les adossés reconnaissent les variantes du v2 par `mesures.est_v2`.
+6. Où on en est :
+   - étape 4 **validée par Matteo** (Telegram 10833, « on valide et on merge ») alors que le garde-fou de la note
+     n'est pas tenu ;
+   - PR #194 mergée (02ea8d5) ;
+   - décision écrite en section 12 ter du contrat de l'étape 4, dans la PR docs #195, **pas encore mergée** (go de
+     Matteo attendu, relayé par Jarvis).
+7. Suite décidée (Matteo, Telegram 10836, 20h07), dans cet ordre :
+   1. **C, lot technique** : réponse de secours quand une question dépasse le temps (au lieu d'une panne) ; vitesse
+      (raisonnement plus long avec le prompt v1) ; recherche exhaustive des ex æquo (options cachées d'une même
+      formation, ex. les 13 PASS de Lille) ;
+   2. **B, étape 6** : corpus de procédures sourcées et `chercher_connaissance` ;
+   3. **étape 5** : la conversation.
+8. Comment reprendre :
+   - lire le contrat de l'étape 4 (sections 12 ter et 15), puis le RAPPORT de l'étape 4, sections 3 et 5 : les
+     erreurs qui restent et le mode de défaillance ;
+   - attendre l'ordre du lot C via `/order` ;
+   - commencer par son contrat, écrit avant le code, avec sa règle de décision et son budget ;
+   - les dettes de la section 5 ci-dessous portent déjà les mesures de départ du lot C : latence, pannes,
+     `trouver_formation`.
 
 ## Reprise au 25/09/2026, soir (étape 3 du cerveau : v2 minimal livré et mesuré)
 
