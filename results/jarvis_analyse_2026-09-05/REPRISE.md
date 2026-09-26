@@ -3,7 +3,7 @@
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
 > (`gate_f/requetes_gate_f.json`, 30 questions-tests), contrats de l'étape 3
-> (`etape3/CONTRAT-etape3.md` v2) et de l'étape 4 (`etape4/CONTRAT-etape4.md` v1.4). Ce fichier reste le journal de reprise ; en cas d'écart, c'est
+> (`etape3/CONTRAT-etape3.md` v2) et de l'étape 4 (`etape4/CONTRAT-etape4.md` v1.5). Ce fichier reste le journal de reprise ; en cas d'écart, c'est
 > `docs/cerveau/` qui fait foi pour le plan.
 
 ## Reprise au 26/09/2026, soir (étape 4 du cerveau : la réponse, livrée et mesurée)
