@@ -146,7 +146,7 @@ def _jouer_conversation(version, item: dict, banc: str) -> list[dict]:
                 raise vide
         except Exception as e:  # noqa: BLE001 - une panne n'arrête pas le banc, elle est gardée et comptée
             r = {"reponse": "", "sources": [], "source_positions": [], "usage": getattr(e, "usage", {}) or {},
-                 "trace": getattr(e, "trace", {}) or {}}
+                 "trace": getattr(e, "trace", {}) or {}, "appels": getattr(e, "appels", None)}
             erreur = f"{type(e).__name__}: {e}\n{traceback.format_exc()[-800:]}"
         c, nm = cout(r.get("usage") or {})
         tours.append({"id": item["id"], "turn": turn, "persona": item["persona"], "domaine": item.get("domaine"),

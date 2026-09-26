@@ -7,7 +7,9 @@ Lecture seule :
 Sortie : docs/cerveau/lotC/mesures/depart_lotC.json. Commande, depuis la racine du dépôt :
     python3 docs/cerveau/lotC/mesures/depart_lotC.py
 Ne touche ni src/v2 ni les traces. La partie ex æquo rejoue `trouver_formation` sur la base locale : elle demande le
-.venv (`.venv/bin/python`) ; sans lui, elle est sautée et le dit.
+.venv (`.venv/bin/python`) ; sans lui, elle est sautée et le dit. Elle lit le code en place : le JSON commité a été
+produit avec le code de l'étape 4 (3b8b951). Rejouée après le lot C (X1), les tailles de groupe sont les mêmes, mais
+`ex_aequo_caches` tombe à null pour les groupes de 11 à 25, que l'outil montre désormais en entier.
 """
 from __future__ import annotations
 

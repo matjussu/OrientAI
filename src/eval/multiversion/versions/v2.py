@@ -45,6 +45,7 @@ class V2:
     fils = 3
     PROMPT = "v0"            # étape 3 ; les versions de l'étape 4 (v2e4, v2e4r) jouent le prompt v1
     RAISONNEMENT = None      # reasoning_effort envoyé à l'API (None : paramètre absent, comme à l'étape 3)
+    ECHEANCE = None          # échéance du message (lot C) ; None : timeout par appel et 3 essais, comme aux étapes 3 et 4
 
     def __init__(self):
         self.outils = Outils()
@@ -61,7 +62,8 @@ class V2:
             # 180 s avant). La nouvelle tentative du pipeline prend le relais.
             client = ClientCompte(Mistral(api_key=_cle_mistral(), server_url=SERVEUR, timeout_ms=TIMEOUT_MS))
             self._local.client, self._local.pipeline = client, Pipeline(
-                client, outils=self.outils, prompt=self.PROMPT, reasoning_effort=self.RAISONNEMENT)
+                client, outils=self.outils, prompt=self.PROMPT, reasoning_effort=self.RAISONNEMENT,
+                echeance_s=self.ECHEANCE)
         return self._local.client, self._local.pipeline
 
     def empreinte(self) -> dict:
@@ -72,7 +74,7 @@ class V2:
         manifeste = json.loads((RACINE / "data/processed/base_etape_c.manifest.json").read_text(encoding="utf-8"))
         return {"modele": MODELE, "modele_filtre": MODELE_FILTRE, "serveur": SERVEUR, "prompt": self.PROMPT,
                 "prompt_sha": prompts.SHAS[self.PROMPT][:12], "prompt_fichier_sha": prompts.SHAS_FICHIER[self.PROMPT][:12],
-                "reasoning_effort": self.RAISONNEMENT,
+                "reasoning_effort": self.RAISONNEMENT, "echeance_s": self.ECHEANCE,
                 "src_v2_sha": paquet.hexdigest()[:12], "base_empreinte": manifeste["sortie"]["empreinte_canonique"][:12]}
 
     @staticmethod
@@ -102,7 +104,8 @@ class V2:
         try:
             r = pipeline.repondre(question, etat)
         except Exception as e:
-            e.usage = releve.par_modele()
+            # L'usage, le relevé des appels et la trace (attachée par le pipeline) d'un tour en panne sont gardés.
+            e.usage, e.appels = releve.par_modele(), [vars(a) for a in releve.appels]
             raise
         with self._verrou:
             self._etats[_cle(list(history) + [{"role": "user", "content": question},

@@ -1,4 +1,4 @@
-"""Lexique d'absence : le détecteur actuel (src/v2/verificateur.py, étape 4) contre le lexique proposé au lot C.
+"""Lexique d'absence : le détecteur de l'étape 4 (figé ici) contre le lexique proposé au lot C, que porte le code depuis.
 
 Deux trous, trouvés sur les 2 erreurs de fait du PASS de Lille (RAPPORT de l'étape 4, section 3), qui ne servent ici
 que de témoins, jamais d'étalonnage :
@@ -37,8 +37,16 @@ TEMOINS_NEGATIFS = [  # voulus par le prompt : ne doivent pas être pris
 ]
 
 N = vf._NOMS
+# Lexique de l'étape 4 (code 3b8b951), figé ici pour que la comparaison reste rejouable après le lot C.
+ABSENCE_ETAPE4 = re.compile(
+    r"\baucun(?:e|s|es)?\s+(?:\w+\s+){0,2}?(?:" + N + r")\b"
+    r"|\bil n['’]y a (?:pas|aucun\w*|plus)\s+(?:de |d['’]|d['’]autres? )?(?:\w+\s+){0,1}?(?:" + N + r")\b"
+    r"|\b(?:" + N + r")\b[^.!?]{0,60}\bn['’]existe(?:nt)? pas\b"
+    r"|\bje n['’]en (?:ai |trouve |vois )?(?:trouv\w* )?aucun",
+    re.IGNORECASE)
+EXCLUSION_ETAPE4 = re.compile(r"publi|disponible|chiffre|donn[ée]e", re.IGNORECASE)
 PROPOSE = re.compile(
-    vf._ABSENCE.pattern
+    ABSENCE_ETAPE4.pattern
     # « aucun(e) de ces 10 options », « aucune des 3 licences », « aucun de mes résultats de BTS »
     + r"|\baucun(?:e|s|es)?\s+d(?:e|es|u)\s+(?:(?:ces|les|mes|tes)\s+)?(?:\d+\s+)?(?:\w+\s+){0,1}?(?:" + N + r")\b",
     re.IGNORECASE)
@@ -78,7 +86,7 @@ VERDICTS: dict[tuple, tuple[bool, str]] = {
 
 def detecte(phrase: str, regle: str) -> bool:
     if regle == "actuel":
-        return bool(vf._ABSENCE.search(phrase)) and not vf._PAS_UNE_ABSENCE.search(phrase)
+        return bool(ABSENCE_ETAPE4.search(phrase)) and not EXCLUSION_ETAPE4.search(phrase)
     return bool(PROPOSE.search(phrase)) and not EXCLUSION_PROPOSEE.search(phrase)
 
 
@@ -119,6 +127,9 @@ def main() -> dict:
            "temoins_negatifs": {ph: {"actuel": detecte(ph, "actuel"), "propose": detecte(ph, "propose")}
                                 for ph in TEMOINS_NEGATIFS},
            "actuel": precision("actuel"), "propose": precision("propose"),
+           # Après le lot C : le code (src/v2/verificateur.py) doit porter exactement le lexique proposé.
+           "code_porte_le_propose": vf._ABSENCE.pattern == PROPOSE.pattern
+                                    and vf._PAS_UNE_ABSENCE.pattern == EXCLUSION_PROPOSEE.pattern,
            "ajoutes": sum(1 for x in lignes if x["propose"] and not x["actuel"]),
            "retires": sum(1 for x in lignes if x["actuel"] and not x["propose"]),
            "lignes": lignes}

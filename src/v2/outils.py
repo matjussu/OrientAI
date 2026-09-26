@@ -52,7 +52,13 @@ AUTRES_MAX = 12
 # les formations de l'Université Grenoble Alpes sont à Saint-Martin-d'Hères, l'élève et le modèle écrivent « Grenoble »
 # (F-NINF-21 et F-NSAN-10 : 0 candidat). Amendement v2 du contrat, section 3.
 RAYON_COMMUNE_KM = 20.0
-SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine")
+SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes")
+# trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
+# compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
+# des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
+# dont psup:36433 à 6 %, coupé), plus une demande nationale à 179 ; 25 est un choix, pas une mesure.
+CANDIDATS = 10
+GROUPE_MAX = 25
 # Résultat vide (CONTRAT-etape4, section 7, T3). Mesure du 26/09 : 7 BUT en apprentissage dans toute la base, sur 131 BUT
 # (V-INF-09 : « aucun BUT en apprentissage [...] tous domaines confondus », faux en réalité).
 PERIMETRE_VIDE = ("0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le "
@@ -150,7 +156,8 @@ class LireFiche(_Outil):
 
 class TrouverFormation(_Outil):
     """Retrouve une formation NOMMÉE par l'élève (« le BUT info de Lens », « MP2I à Clemenceau », « l'IUT Lyon 1 »).
-    Rend au plus 10 candidats avec leur identifiant, à lire ensuite avec lire_fiche."""
+    Rend les 10 candidats les plus proches (tous ceux à égalité au meilleur score, jusqu'à 25) avec leur identifiant,
+    à lire ensuite avec lire_fiche."""
     texte: str = Field(min_length=2, max_length=200)
     commune: str | None = Field(None, max_length=80)
     types: list[TypeFormation] | None = Field(None, max_length=11)
@@ -514,26 +521,30 @@ class Outils:
             if trouves:
                 cands.append((len(trouves) / len(ts), f, trouves, dist))
         cands.sort(key=lambda x: (-x[0], x[3], x[1]["id"]))
-        garde = cands[:10]
+        groupe = sum(1 for c in cands if cands and c[0] == cands[0][0])
+        n = groupe if CANDIDATS < groupe <= GROUPE_MAX and sabotage() != "ex_aequo_coupes" else CANDIDATS
+        garde = cands[:n]
         out = [{"id": f["id"], "intitule": f["intitule"], "etablissement": f["etablissement"], "commune": f["commune"],
                 "type": f["type"], "score": round(s, 2), "distance_km": round(d, 1) if d else None,
                 "termes_trouves": [" / ".join(" ".join(lec) for lec in t) for t in tr]} for s, f, tr, d in garde]
-        meta = {"requete_normalisee": normaliser(p.texte), "nb_candidats": len(cands), "tronque": len(cands) > 10}
+        meta = {"requete_normalisee": normaliser(p.texte), "nb_candidats": len(cands), "tronque": len(cands) > n,
+                "montres": len(out), "groupe_meilleur_score": groupe}
         if not out:
             etabs = sorted({f["etablissement"] for f in self.index})
             proches = difflib.get_close_matches(p.texte, etabs, n=5, cutoff=0.3)
             return Resultat(texte=f"aucune formation ne correspond à {p.texte!r} ; établissements proches : {proches}. "
                                   + PERIMETRE_VIDE, meta=meta)
-        lignes = [f"{len(cands)} candidat(s)" + (", les 10 plus proches" if len(cands) > 10 else "")
+        lignes = [f"{len(cands)} candidat(s)" + (f", les {n} plus proches" if len(cands) > n else "")
+                  + (f", dont les {groupe} à égalité au meilleur score" if n == groupe > CANDIDATS else "")
                   + " (à lire avec lire_fiche) :"]
         lignes += [f"- [{c['id']}] {c['intitule']}{_option(self.par_id[c['id']])} | {c['etablissement']} | "
                    f"{c['commune']}" + (f" ({str(c['distance_km']).replace('.', ',')} km)" if c["distance_km"] else "")
                    + f" (score {c['score']})" for c in out]
         # T2 (CONTRAT-etape4, section 7) : des ex æquo coupés par la limite sont dits. Mesure du 26/09 (V-SAN-02) :
         # 13 PASS de Lille à score égal, 10 montrés, le PASS à 6 % (psup:36433) parmi les 3 non montrés.
-        if len(cands) > 10 and cands[9][0] == cands[10][0]:
-            egaux = sum(1 for c in cands if c[0] == cands[9][0])
-            caches = egaux - sum(1 for c in cands[:10] if c[0] == cands[9][0])
+        if len(cands) > n and cands[n - 1][0] == cands[n][0]:
+            egaux = sum(1 for c in cands if c[0] == cands[n - 1][0])
+            caches = egaux - sum(1 for c in cands[:n] if c[0] == cands[n - 1][0])
             lignes.append(f"{egaux} candidats ont le même score que le 10e, dont {caches} non montrés : pour les voir "
                           "tous, utilise chercher_formations avec des filtres (type, commune, intitulé).")
             meta["ex_aequo_caches"] = caches
