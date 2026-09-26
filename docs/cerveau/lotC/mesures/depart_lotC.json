@@ -1,0 +1,585 @@
+{
+ "pannes": {
+  "premier_passage": [
+   {
+    "id": "V-INF-05",
+    "tour": 0,
+    "latence_s": 382.53,
+    "erreur": "PanneModele: ReadTimeout: The read operation timed out",
+    "appels_aboutis_avant": 3,
+    "sortie_avant_panne": 3810,
+    "trace_gardee": false,
+    "releve_appels_garde": false,
+    "rejeu": {
+     "latence_s": 401.87,
+     "panne": true
+    }
+   },
+   {
+    "id": "V-INF-05",
+    "tour": 1,
+    "latence_s": 381.94,
+    "erreur": "PanneModele: ReadTimeout: The read operation timed out",
+    "appels_aboutis_avant": 3,
+    "sortie_avant_panne": 2084,
+    "trace_gardee": false,
+    "releve_appels_garde": false,
+    "rejeu": {
+     "latence_s": 49.86,
+     "panne": false
+    }
+   },
+   {
+    "id": "V-SAN-11",
+    "tour": 0,
+    "latence_s": 401.19,
+    "erreur": "PanneModele: ReadTimeout: The read operation timed out",
+    "appels_aboutis_avant": 3,
+    "sortie_avant_panne": 9685,
+    "trace_gardee": false,
+    "releve_appels_garde": false,
+    "rejeu": {
+     "latence_s": 240.94,
+     "panne": false
+    }
+   }
+  ],
+  "n_premier_passage": 3,
+  "n_apres_rejeu": 1
+ },
+ "bancs_etape4": {
+  "vertical": {
+   "tours": 77,
+   "latence": {
+    "n": 77,
+    "mediane": 21.07,
+    "p90": 50.41,
+    "p99": 240.57,
+    "max": 240.57
+   },
+   "appels_par_tour": {
+    "n": 77,
+    "mediane": 3,
+    "p90": 5,
+    "p99": 6,
+    "max": 6
+   },
+   "secondes_par_appel": {
+    "n": 253,
+    "mediane": 4.91,
+    "p90": 16.86,
+    "p99": 52.84,
+    "max": 110.21
+   },
+   "sortie_par_appel": {
+    "n": 253,
+    "mediane": 985,
+    "p90": 3778,
+    "p99": 9939,
+    "max": 11598
+   },
+   "part_du_plus_long_appel_mediane": 0.54,
+   "appels_qui_demandent_des_outils": {
+    "n": 162,
+    "mediane": 3.55,
+    "p90": 12.87,
+    "p99": 52.84,
+    "max": 110.21
+   },
+   "appels_qui_redigent": {
+    "n": 91,
+    "mediane": 9.81,
+    "p90": 25.37,
+    "p99": 57.96,
+    "max": 57.96
+   },
+   "loi_par_appel": {
+    "a": 0.97,
+    "b_par_k": 4.62,
+    "n": 253
+   },
+   "reecritures": 12,
+   "relances_vides": 2,
+   "p90_sans_appels_de_reecriture": 44.4,
+   "premier_signe_visible_s": {
+    "n": 77,
+    "mediane": 5.08,
+    "p90": 16.36,
+    "p99": 48.62,
+    "max": 48.62
+   },
+   "plafond_de_jetons": {
+    "3000": {
+     "secondes_au_plafond": 14.8,
+     "appels_touches": 38,
+     "part_appels": 0.15,
+     "tours_touches": 27,
+     "p90_optimiste": 46.36,
+     "p90_prudent": 61.97
+    },
+    "4000": {
+     "secondes_au_plafond": 19.4,
+     "appels_touches": 22,
+     "part_appels": 0.087,
+     "tours_touches": 17,
+     "p90_optimiste": 47.35,
+     "p90_prudent": 57.16
+    },
+    "6000": {
+     "secondes_au_plafond": 28.7,
+     "appels_touches": 9,
+     "part_appels": 0.036,
+     "tours_touches": 8,
+     "p90_optimiste": 49.68,
+     "p90_prudent": 58.62
+    },
+    "8000": {
+     "secondes_au_plafond": 37.9,
+     "appels_touches": 5,
+     "part_appels": 0.02,
+     "tours_touches": 5,
+     "p90_optimiste": 50.41,
+     "p90_prudent": 59.67
+    }
+   },
+   "echeance_du_tour": {
+    "30": {
+     "tours_touches": 23,
+     "p90_si_secours_instantane": 30
+    },
+    "45": {
+     "tours_touches": 11,
+     "p90_si_secours_instantane": 45
+    },
+    "60": {
+     "tours_touches": 6,
+     "p90_si_secours_instantane": 50.41
+    },
+    "90": {
+     "tours_touches": 3,
+     "p90_si_secours_instantane": 50.41
+    }
+   }
+  },
+  "lot0": {
+   "tours": 66,
+   "latence": {
+    "n": 66,
+    "mediane": 33.9,
+    "p90": 72.2,
+    "p99": 114.22,
+    "max": 114.22
+   },
+   "appels_par_tour": {
+    "n": 66,
+    "mediane": 2.0,
+    "p90": 4,
+    "p99": 6,
+    "max": 6
+   },
+   "secondes_par_appel": {
+    "n": 171,
+    "mediane": 8.85,
+    "p90": 27.94,
+    "p99": 69.28,
+    "max": 105.51
+   },
+   "sortie_par_appel": {
+    "n": 171,
+    "mediane": 1647,
+    "p90": 5358,
+    "p99": 13720,
+    "max": 20078
+   },
+   "part_du_plus_long_appel_mediane": 0.61,
+   "appels_qui_demandent_des_outils": {
+    "n": 100,
+    "mediane": 8.28,
+    "p90": 31.01,
+    "p99": 59.41,
+    "max": 69.28
+   },
+   "appels_qui_redigent": {
+    "n": 71,
+    "mediane": 10.47,
+    "p90": 25.84,
+    "p99": 105.51,
+    "max": 105.51
+   },
+   "loi_par_appel": {
+    "a": 3.67,
+    "b_par_k": 4.32,
+    "n": 171
+   },
+   "reecritures": 5,
+   "relances_vides": 0,
+   "p90_sans_appels_de_reecriture": 72.2,
+   "premier_signe_visible_s": {
+    "n": 66,
+    "mediane": 12.45,
+    "p90": 34.94,
+    "p99": 69.87,
+    "max": 69.87
+   },
+   "plafond_de_jetons": {
+    "3000": {
+     "secondes_au_plafond": 16.6,
+     "appels_touches": 48,
+     "part_appels": 0.281,
+     "tours_touches": 36,
+     "p90_optimiste": 45.83,
+     "p90_prudent": 56.36
+    },
+    "4000": {
+     "secondes_au_plafond": 21.0,
+     "appels_touches": 30,
+     "part_appels": 0.175,
+     "tours_touches": 25,
+     "p90_optimiste": 53.64,
+     "p90_prudent": 63.5
+    },
+    "6000": {
+     "secondes_au_plafond": 29.6,
+     "appels_touches": 10,
+     "part_appels": 0.058,
+     "tours_touches": 9,
+     "p90_optimiste": 64.47,
+     "p90_prudent": 70.63
+    },
+    "8000": {
+     "secondes_au_plafond": 38.2,
+     "appels_touches": 4,
+     "part_appels": 0.023,
+     "tours_touches": 3,
+     "p90_optimiste": 70.63,
+     "p90_prudent": 70.63
+    }
+   },
+   "echeance_du_tour": {
+    "30": {
+     "tours_touches": 37,
+     "p90_si_secours_instantane": 30
+    },
+    "45": {
+     "tours_touches": 17,
+     "p90_si_secours_instantane": 45
+    },
+    "60": {
+     "tours_touches": 11,
+     "p90_si_secours_instantane": 60
+    },
+    "90": {
+     "tours_touches": 4,
+     "p90_si_secours_instantane": 72.2
+    }
+   }
+  },
+  "gatef_1a": {
+   "tours": 32,
+   "latence": {
+    "n": 32,
+    "mediane": 14.7,
+    "p90": 62.06,
+    "p99": 104.26,
+    "max": 104.26
+   },
+   "appels_par_tour": {
+    "n": 32,
+    "mediane": 3.0,
+    "p90": 4,
+    "p99": 8,
+    "max": 8
+   },
+   "secondes_par_appel": {
+    "n": 106,
+    "mediane": 4.25,
+    "p90": 17.21,
+    "p99": 43.74,
+    "max": 47.86
+   },
+   "sortie_par_appel": {
+    "n": 106,
+    "mediane": 818.5,
+    "p90": 2782,
+    "p99": 12747,
+    "max": 14025
+   },
+   "part_du_plus_long_appel_mediane": 0.57,
+   "appels_qui_demandent_des_outils": {
+    "n": 68,
+    "mediane": 3.39,
+    "p90": 12.94,
+    "p99": 35.9,
+    "max": 35.9
+   },
+   "appels_qui_redigent": {
+    "n": 38,
+    "mediane": 7.18,
+    "p90": 35.21,
+    "p99": 47.86,
+    "max": 47.86
+   },
+   "loi_par_appel": {
+    "a": 2.88,
+    "b_par_k": 3.19,
+    "n": 106
+   },
+   "reecritures": 4,
+   "relances_vides": 2,
+   "p90_sans_appels_de_reecriture": 49.36,
+   "premier_signe_visible_s": {
+    "n": 32,
+    "mediane": 4.29,
+    "p90": 13.72,
+    "p99": 27.39,
+    "max": 27.39
+   },
+   "plafond_de_jetons": {
+    "3000": {
+     "secondes_au_plafond": 12.4,
+     "appels_touches": 10,
+     "part_appels": 0.094,
+     "tours_touches": 9,
+     "p90_optimiste": 39.3,
+     "p90_prudent": 46.47
+    },
+    "4000": {
+     "secondes_au_plafond": 15.6,
+     "appels_touches": 7,
+     "part_appels": 0.066,
+     "tours_touches": 6,
+     "p90_optimiste": 49.36,
+     "p90_prudent": 49.67
+    },
+    "6000": {
+     "secondes_au_plafond": 22.0,
+     "appels_touches": 4,
+     "part_appels": 0.038,
+     "tours_touches": 4,
+     "p90_optimiste": 49.36,
+     "p90_prudent": 56.05
+    },
+    "8000": {
+     "secondes_au_plafond": 28.4,
+     "appels_touches": 2,
+     "part_appels": 0.019,
+     "tours_touches": 2,
+     "p90_optimiste": 55.25,
+     "p90_prudent": 62.42
+    }
+   },
+   "echeance_du_tour": {
+    "30": {
+     "tours_touches": 10,
+     "p90_si_secours_instantane": 30
+    },
+    "45": {
+     "tours_touches": 5,
+     "p90_si_secours_instantane": 45
+    },
+    "60": {
+     "tours_touches": 4,
+     "p90_si_secours_instantane": 60
+    },
+    "90": {
+     "tours_touches": 1,
+     "p90_si_secours_instantane": 62.06
+    }
+   }
+  }
+ },
+ "v0_contre_v1": {
+  "vertical": {
+   "v0_etape3": {
+    "appels": 267,
+    "sortie": 340597,
+    "entree_mediane": 6315,
+    "raisonnement_caracteres": 1049423
+   },
+   "v1_etape4": {
+    "appels": 253,
+    "sortie": 416192,
+    "entree_mediane": 7123,
+    "raisonnement_caracteres": 1343021
+   },
+   "rapport_sortie": 1.22,
+   "rapport_raisonnement": 1.28
+  },
+  "lot0": {
+   "v0_etape3": {
+    "appels": 190,
+    "sortie": 310023,
+    "entree_mediane": 5419.0,
+    "raisonnement_caracteres": 1045658
+   },
+   "v1_etape4": {
+    "appels": 171,
+    "sortie": 407479,
+    "entree_mediane": 6304,
+    "raisonnement_caracteres": 1452761
+   },
+   "rapport_sortie": 1.31,
+   "rapport_raisonnement": 1.39
+  },
+  "gatef": {
+   "v0_etape3": {
+    "appels": 104,
+    "sortie": 104301,
+    "entree_mediane": 5873.0,
+    "raisonnement_caracteres": 307175
+   },
+   "v1_etape4": {
+    "appels": 106,
+    "sortie": 152254,
+    "entree_mediane": 6838.5,
+    "raisonnement_caracteres": 481443
+   },
+   "rapport_sortie": 1.46,
+   "rapport_raisonnement": 1.57
+  }
+ },
+ "ex_aequo": {
+  "appels_distincts": 96,
+  "vides": 15,
+  "invalides": 0,
+  "groupe_au_meilleur_score_plus_de_10": [
+   {
+    "id": "V-SAN-21",
+    "arguments": {
+     "commune": "Limoges",
+     "texte": "PASS",
+     "types": [
+      "pass"
+     ]
+    },
+    "score_du_meilleur": 1.0,
+    "groupe_au_meilleur_score": 11,
+    "nb_candidats": 11,
+    "ex_aequo_caches": 1
+   },
+   {
+    "id": "L16",
+    "arguments": {
+     "commune": "Paris",
+     "texte": "économie et gestion"
+    },
+    "score_du_meilleur": 1.0,
+    "groupe_au_meilleur_score": 12,
+    "nb_candidats": 26,
+    "ex_aequo_caches": 2
+   },
+   {
+    "id": "V-SAN-02",
+    "arguments": {
+     "commune": "Lille",
+     "texte": "PASS",
+     "types": [
+      "pass"
+     ]
+    },
+    "score_du_meilleur": 1.0,
+    "groupe_au_meilleur_score": 13,
+    "nb_candidats": 13,
+    "ex_aequo_caches": 3
+   },
+   {
+    "id": "F-HSAN-02",
+    "arguments": {
+     "texte": "PASS santé",
+     "commune": "Lille",
+     "types": [
+      "pass"
+     ]
+    },
+    "score_du_meilleur": 1.0,
+    "groupe_au_meilleur_score": 13,
+    "nb_candidats": 13,
+    "ex_aequo_caches": 3
+   },
+   {
+    "id": "E26",
+    "arguments": {
+     "texte": "licence psychologie",
+     "types": [
+      "licence"
+     ]
+    },
+    "score_du_meilleur": 1.0,
+    "groupe_au_meilleur_score": 23,
+    "nb_candidats": 797,
+    "ex_aequo_caches": 13
+   },
+   {
+    "id": "E26",
+    "arguments": {
+     "texte": "licence informatique",
+     "types": [
+      "licence"
+     ]
+    },
+    "score_du_meilleur": 1.0,
+    "groupe_au_meilleur_score": 179,
+    "nb_candidats": 797,
+    "ex_aequo_caches": 169
+   },
+   {
+    "id": "L16",
+    "arguments": {
+     "texte": "économie et gestion Dauphine",
+     "types": [
+      "licence"
+     ]
+    },
+    "score_du_meilleur": 0.67,
+    "groupe_au_meilleur_score": 43,
+    "nb_candidats": 66,
+    "ex_aequo_caches": 33
+   },
+   {
+    "id": "V-SAN-08",
+    "arguments": {
+     "commune": "Paris",
+     "texte": "Sorbonne psychomotricité"
+    },
+    "score_du_meilleur": 0.5,
+    "groupe_au_meilleur_score": 78,
+    "nb_candidats": 78,
+    "ex_aequo_caches": 68
+   },
+   {
+    "id": "V-INF-04",
+    "arguments": {
+     "texte": "INSA Toulouse"
+    },
+    "score_du_meilleur": 0.5,
+    "groupe_au_meilleur_score": 112,
+    "nb_candidats": 112,
+    "ex_aequo_caches": 102
+   },
+   {
+    "id": "L01",
+    "arguments": {
+     "texte": "INSA Lyon"
+    },
+    "score_du_meilleur": 0.5,
+    "groupe_au_meilleur_score": 126,
+    "nb_candidats": 126,
+    "ex_aequo_caches": 116
+   },
+   {
+    "id": "L16",
+    "arguments": {
+     "texte": "Paris-Dauphine",
+     "types": [
+      "licence"
+     ]
+    },
+    "score_du_meilleur": 0.5,
+    "groupe_au_meilleur_score": 145,
+    "nb_candidats": 145,
+    "ex_aequo_caches": 135
+   }
+  ],
+  "groupe_au_meilleur_score_10_ou_moins": 70
+ }
+}
