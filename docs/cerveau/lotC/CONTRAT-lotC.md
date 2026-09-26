@@ -4,6 +4,10 @@ Version v0, 26/09/2026, Claudette. Ordre `2026-09-26-2031-claudette-orientai-lot
 à 20h30, Telegram 10840, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : soumis à Jarvis (relecture et recompte), puis à Matteo (choix de la section 9).
 
+v1 (26/09, 21h10, avant tout code et tout appel payant) : **choix tranchés par Matteo (Telegram 10846, relayé par
+Jarvis)**, section 9 bis ; recompte indépendant de Jarvis identique (loi par appel, jetons par tour, latences, relances,
+ex æquo, lexique rejoué octet pour octet) ; note sur le passage 1b en 4.1.
+
 Contrat parent : `docs/cerveau/CONTRAT-cerveau.md` v1.2. Contrat précédent : `docs/cerveau/etape4/CONTRAT-etape4.md`
 v1.5 (sections 12 ter et 15). Point de départ mesuré : `results/multiversion/2026-09-26_v2e4/RAPPORT.md` (code joué
 3b8b951, prompt v1 `145f0dd5a53c`, base `54f8aab3110f`).
@@ -239,6 +243,11 @@ Deux cas distincts :
 - **score < 1** : aucun candidat ne répond entièrement. Souvent, l'établissement n'est pas dans la base (INSA : écoles
   hors périmètre, supposé). Les ex æquo sont alors des correspondances partielles, et en montrer plus n'aide pas.
 
+Note (v1, recompte de Jarvis du 26/09) : le passage 1b du gate F (`palier1b/v2e4r__gatef.jsonl`, `reasoning_effort`
+« low », hors du périmètre ci-dessus) ajoute 2 cas. « licence mathématiques informatique », sans lieu (F-NINF-01) : 99
+candidats au score 1,0 ; « Parcours d'accès santé », Poitiers (F-HSAN-09) : 13 à 0,67. Aucun ne change X1 : le premier
+dépasse 25, le second est une correspondance partielle.
+
 ### 4.2 Options
 
 - **X1. Montrer tout le groupe au meilleur score, jusqu'à 25.** Si le groupe au meilleur score dépasse 10 et en compte
@@ -408,6 +417,22 @@ l'étape 3, maintenu).
 | C5 | Lexique d'absence (section 5) | a) lexique proposé, D5 reste « b » ; b) inchangé | **a** |
 
 Rien d'autre n'est soumis : le prompt v1 ne change pas (section 2).
+
+## 9 bis. Décisions de Matteo, 26/09 à 21h07 (Telegram 10846, relayé par Jarvis)
+
+La recommandation est suivie partout.
+
+| # | décision | effet dans ce contrat |
+|---|---|---|
+| C1 | **c** : P1 + P3, pas de nouvelle tentative après un dépassement, échéance du tour et secours construit sans modèle, trace gardée | sections 1 et 10 |
+| C2 | **b** : échéance de 120 s | sections 1.2 et 7 |
+| C3 | **c** : pour ce lot, aucun tour au-delà de l'échéance, p90 pas au-dessus de l'étape 4, premier signe visible publié ; un banc de modèles ou de fournisseurs est planifié à part | sections 3 et 7 |
+| C4 | **a** : X1, tout le groupe au meilleur score jusqu'à 25 | section 4 |
+| C5 | **a** : lexique proposé, D5 reste « b » | section 5 |
+| budget | plafond cumulé **13,5 USD**, arrêts automatiques de la section 8 | section 8 |
+
+Le juge (79 verdicts au vertical) demande un go séparé de Matteo, pas inclus dans celui-ci. P2 (plafond de jetons)
+n'est pas retenu : le palier 0 ne joue pas ses 3 appels.
 
 ## 10. Phase B, après le go (pour mémoire, rien n'est codé)
 
