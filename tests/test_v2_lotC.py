@@ -297,3 +297,37 @@ def test_toute_valeur_de_lire_fiche_a_un_libelle(outils):
 def test_sabotage_libelles_absents_fait_rougir(outils, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "libelles_absents")
     assert _valeurs_sans_libelle(outils) > 0
+
+
+# ── Amendement v1.2 : l'appel coupé est inscrit, sans rien changer au reste ────────────────────────────────
+def _appel_coupe_inscrit() -> bool:
+    _, modele, r = _secours_apres_depassement()
+    coupes = r["trace"].get("appels_coupes") or []
+    return (len(coupes) == 1 and coupes[0]["motif"].startswith("ReadTimeout") and coupes[0]["essais"] == 1
+            and len(r["trace"]["appels_modele"]) == 1 and len(modele.recus) == 2)
+
+
+def test_appel_coupe_inscrit_a_part_des_appels_aboutis():
+    assert _appel_coupe_inscrit()
+
+
+def test_sabotage_appel_coupe_non_trace_fait_rougir(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "appel_coupe_non_trace")
+    assert not _appel_coupe_inscrit()
+
+
+def test_appel_coupe_ne_change_ni_la_reponse_ni_les_appels(monkeypatch):
+    """Même scénario, avec et sans l'inscription (sabotage) : réponse, appels envoyés et appels aboutis identiques."""
+    _, m1, r1 = _secours_apres_depassement()
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "appel_coupe_non_trace")
+    _, m2, r2 = _secours_apres_depassement()
+    assert r1["reponse"] == r2["reponse"] and m1.recus == m2.recus
+    assert r1["trace"]["appels_modele"] == r2["trace"]["appels_modele"] and "appels_coupes" not in r2["trace"]
+
+
+def test_essais_echoues_d_une_panne_sont_inscrits():
+    p, _, _, _ = _pipeline([_msg(appels=[("lire_fiche", {"id": "psup:36433"})]),
+                            DEPASSEMENT, DEPASSEMENT, DEPASSEMENT], echeance_s=None)
+    with pytest.raises(PanneModele) as e:
+        p.repondre("question", EtatConversation())
+    assert [c["essais"] for c in e.value.trace["appels_coupes"]] == [1, 2, 3]

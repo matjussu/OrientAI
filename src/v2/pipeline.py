@@ -59,7 +59,7 @@ SECOURS_TETE = "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai 
 SECOURS_RIEN = "Je n'ai pas pu terminer ma réponse à temps."
 SECOURS_FIN = "Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
 SECOURS_MAX_FORMATIONS = 8
-SABOTAGES = ("fin_non_annoncee", "secours_absent")
+SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace")
 
 
 def _sabotage() -> str | None:
@@ -168,6 +168,13 @@ class Pipeline:
             except PanneModele:
                 raise
             except Exception as e:  # noqa: BLE001 - nouvelle tentative bornée, puis panne remontée au lanceur
+                # Amendement v1.2 du lot C : un appel qui n'aboutit pas est inscrit à part (il n'a pas de jetons, et
+                # `appels_modele` reste apparié au relevé du client). Au palier 1, les 97 s de l'appel coupé de
+                # F-NINF-07 n'apparaissaient qu'en déduction.
+                if _sabotage() != "appel_coupe_non_trace":
+                    trace.setdefault("appels_coupes", []).append({
+                        "secondes": round(time.time() - t0, 2), "outils_permis": outils, "essais": essais,
+                        "motif": f"{type(e).__name__}: {e}"[:200]})
                 if self._fin_tour is not None and _est_depassement(e):
                     # P1 : un dépassement de temps ne se rejoue pas (même demande, même emballement, section 1.1).
                     raise Echeance(f"{type(e).__name__}: {e}") from e

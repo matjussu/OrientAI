@@ -11,6 +11,10 @@ ex æquo, lexique rejoué octet pour octet) ; note sur le passage 1b en 4.1.
 v1.1 (26/09, 21h35, après le palier 0 et AVANT le palier 1) : correctif des libellés d'insertion et d'apprentissage,
 section 12.
 
+v1.2 (26/09, 21h40, après le palier 1 et AVANT les bancs) : critère 2 du gate F tranché faux positif par Jarvis ;
+correctif d'instrument, l'appel coupé est inscrit dans la trace ; mesures d'attribution ajoutées au rapport des bancs,
+section 13.
+
 Contrat parent : `docs/cerveau/CONTRAT-cerveau.md` v1.2. Contrat précédent : `docs/cerveau/etape4/CONTRAT-etape4.md`
 v1.5 (sections 12 ter et 15). Point de départ mesuré : `results/multiversion/2026-09-26_v2e4/RAPPORT.md` (code joué
 3b8b951, prompt v1 `145f0dd5a53c`, base `54f8aab3110f`).
@@ -505,4 +509,53 @@ ont un.
 - Suite complète hors ligne : 3 737 verts, 43 sautés, 0 échec.
 
 Le palier 1 joue ce code. Il reste un passage du gate F de marge (section 7 : au plus 2).
+
+## 13. Amendement v1.2 (26/09, 21h40, après le palier 1, avant les bancs)
+
+Écrit après la lecture du palier 1 et avant les bancs. Traces : `results/multiversion/2026-09-26_v2c/palier1/` (code
+joué efd01d7). Dépense : 1,82 USD ; cumul du tag 2,01 USD sur 4,6.
+
+### 13.1 Ce que le palier 1 a montré
+
+| critère du gate F | palier 1 (v2c) | 1a de l'étape 4 |
+|---|---|---|
+| 1. fiches attendues | 95/102 = 93,1 %, vert | 95/102 |
+| 2. formations citées hors des résultats | **1, rouge** | 0 |
+| 3. clarification | 5/5, vert | 5/5 |
+| 4. chiffres adossés | 392/392, vert | 386/386 |
+
+- **Critère 2** : F-QSAN-18 (« comment on devient médecin ? », aucun outil de données appelé). La réponse écrit
+  « **3. Ensuite : la faculté de médecine** Une fois en médecine, ce sont des études longues à l'université... ». Le
+  détecteur y lit l'établissement de la base C nommé exactement « Faculté de médecine » (Strasbourg). **Décision de
+  Jarvis, 26/09 à 21h32 : faux positif**, aucun établissement désigné. Le compteur n'est pas modifié ; le critère est
+  publié rouge tel quel.
+- **Critères du lot C** :
+  - 0 panne ;
+  - 0 candidat caché au meilleur score (les 5 appels avec des ex æquo cachés les ont à un score inférieur ; leur groupe
+    au meilleur score, de 1 à 8, est montré en entier) ;
+  - F-HSAN-02 lit les 13 PASS de Lille, dont psup:36433 (6 %), et le dit.
+- **Un secours** : F-NINF-07, échéance à 120,1 s. Secours « fiches », adossé, 0 mal nommé. Le 3e appel a tourné environ
+  97 s avant l'échéance, et ce temps n'apparaît dans la trace que par déduction.
+- **Le correctif v1.1 ne change aucun verdict du vérificateur** : rejeu hors ligne des 36 brouillons de 1a avec les
+  nouveaux libellés, 0 verdict « mal nommé » changé.
+- **Latence du gate F** (publiée, pas un critère du palier) :
+  - médiane / p90 / max : 24,0 / 71,6 / 120,1 s (1a : 14,7 / 62,1 / 104,3) ;
+  - 13 tours atteignent le 6e outil (1a : 7).
+
+### 13.2 Correctif d'instrument (aucun changement de comportement)
+
+- Un appel au modèle qui n'aboutit pas (dépassement, erreur) est inscrit dans `trace.appels_coupes` : secondes,
+  essai, motif, sans jetons. `appels_modele` reste apparié au relevé du client.
+- Tests :
+  - l'appel coupé est inscrit ; saboté (`appel_coupe_non_trace`), le test rougit ;
+  - avec et sans l'inscription, la réponse, les appels envoyés et les appels aboutis sont identiques ;
+  - les essais échoués d'une panne sont inscrits.
+- Suite complète hors ligne : 3 741 verts, 43 sautés, 0 échec.
+
+### 13.3 Publié en plus au rapport des bancs (demande de Jarvis)
+
+Pour attribuer un éventuel recul du p90 à X1, publiés pour chaque banc, contre l'étape 4 :
+- appels à `lire_fiche` par tour ;
+- fiches lues par tour ;
+- tours qui atteignent le 6e outil.
 
