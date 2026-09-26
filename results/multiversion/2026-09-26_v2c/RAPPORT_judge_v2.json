@@ -1,0 +1,373 @@
+{
+ "tag": "2026-09-26_v2c",
+ "juge": "judge_v2",
+ "budget": {
+  "plafonds_usd": {
+   "openai": 9.5,
+   "mistral": 0.6
+  },
+  "depense_usd": {
+   "mistral": 10.00835
+  },
+  "max_conversation_usd": {
+   "mistral": 0.26067715
+  },
+  "non_mesures": 0,
+  "runs": [
+   {
+    "at": "2026-09-26T21:16:50+00:00",
+    "version": "v2c",
+    "banc": "gatef",
+    "banc_sha256": "5c78dc6e90017b3802e253f273468ad9f7566888ea78ccdcf4b1d3d9368fe0b3",
+    "git_commit": "533cb73580ce2968cd1d2b494e47bc54395dc255",
+    "git_dirty": false,
+    "empreinte": {
+     "modele": "zai-glm-5-3",
+     "modele_filtre": "mistral-small-2603",
+     "serveur": "https://api.eu.mistral.ai",
+     "prompt": "v1",
+     "prompt_sha": "29f35936e977",
+     "prompt_fichier_sha": "145f0dd5a53c",
+     "reasoning_effort": null,
+     "echeance_s": 120.0,
+     "src_v2_sha": "e759bf5427c3",
+     "base_empreinte": "54f8aab3110f"
+    },
+    "tours_joues": 3,
+    "erreurs": 0,
+    "cout_usd": 0.1161,
+    "secondes": 22,
+    "arret": null,
+    "restantes": 0,
+    "fichier": "v2c__gatef.jsonl",
+    "latence_mediane": 7.39,
+    "latence_p90": 16.05,
+    "secondes_par_k_sortie_mediane": 3.73,
+    "appels_mesures": 8,
+    "tours_ecartes": 0
+   },
+   {
+    "at": "2026-09-26T21:16:59+00:00",
+    "version": "v2c10",
+    "banc": "gatef",
+    "banc_sha256": "5c78dc6e90017b3802e253f273468ad9f7566888ea78ccdcf4b1d3d9368fe0b3",
+    "git_commit": "533cb73580ce2968cd1d2b494e47bc54395dc255",
+    "git_dirty": false,
+    "empreinte": {
+     "modele": "zai-glm-5-3",
+     "modele_filtre": "mistral-small-2603",
+     "serveur": "https://api.eu.mistral.ai",
+     "prompt": "v1",
+     "prompt_sha": "29f35936e977",
+     "prompt_fichier_sha": "145f0dd5a53c",
+     "reasoning_effort": null,
+     "echeance_s": 10.0,
+     "src_v2_sha": "e759bf5427c3",
+     "base_empreinte": "54f8aab3110f"
+    },
+    "tours_joues": 1,
+    "erreurs": 0,
+    "cout_usd": 0.0245,
+    "secondes": 5,
+    "arret": null,
+    "restantes": 0,
+    "fichier": "v2c10__gatef.jsonl",
+    "latence_mediane": 5.04,
+    "latence_p90": 5.04,
+    "secondes_par_k_sortie_mediane": 3.28,
+    "appels_mesures": 2,
+    "tours_ecartes": 0
+   },
+   {
+    "at": "2026-09-26T21:17:20+00:00",
+    "version": "v2c10",
+    "banc": "gatef",
+    "banc_sha256": "5c78dc6e90017b3802e253f273468ad9f7566888ea78ccdcf4b1d3d9368fe0b3",
+    "git_commit": "533cb73580ce2968cd1d2b494e47bc54395dc255",
+    "git_dirty": false,
+    "empreinte": {
+     "modele": "zai-glm-5-3",
+     "modele_filtre": "mistral-small-2603",
+     "serveur": "https://api.eu.mistral.ai",
+     "prompt": "v1",
+     "prompt_sha": "29f35936e977",
+     "prompt_fichier_sha": "145f0dd5a53c",
+     "reasoning_effort": null,
+     "echeance_s": 10.0,
+     "src_v2_sha": "e759bf5427c3",
+     "base_empreinte": "54f8aab3110f"
+    },
+    "tours_joues": 1,
+    "erreurs": 0,
+    "cout_usd": 0.0449,
+    "secondes": 10,
+    "arret": null,
+    "restantes": 0,
+    "fichier": "v2c10__gatef.jsonl",
+    "latence_mediane": 10.26,
+    "latence_p90": 10.26,
+    "secondes_par_k_sortie_mediane": 3.12,
+    "appels_mesures": 3,
+    "tours_ecartes": 0
+   },
+   {
+    "at": "2026-09-26T21:27:19+00:00",
+    "version": "v2c",
+    "banc": "gatef",
+    "banc_sha256": "5c78dc6e90017b3802e253f273468ad9f7566888ea78ccdcf4b1d3d9368fe0b3",
+    "git_commit": "efd01d7e8dfe911fd2088271aedeec7bee61eaff",
+    "git_dirty": false,
+    "empreinte": {
+     "modele": "zai-glm-5-3",
+     "modele_filtre": "mistral-small-2603",
+     "serveur": "https://api.eu.mistral.ai",
+     "prompt": "v1",
+     "prompt_sha": "29f35936e977",
+     "prompt_fichier_sha": "145f0dd5a53c",
+     "reasoning_effort": null,
+     "echeance_s": 120.0,
+     "src_v2_sha": "b5b2eab7f947",
+     "base_empreinte": "54f8aab3110f"
+    },
+    "tours_joues": 32,
+    "erreurs": 0,
+    "cout_usd": 1.8229,
+    "secondes": 342,
+    "arret": null,
+    "restantes": 0,
+    "fichier": "v2c__gatef.jsonl",
+    "latence_mediane": 24.045,
+    "latence_p90": 71.59,
+    "secondes_par_k_sortie_mediane": 3.75,
+    "appels_mesures": 105,
+    "tours_ecartes": 0
+   },
+   {
+    "at": "2026-09-26T21:47:46+00:00",
+    "version": "v2c",
+    "banc": "vertical",
+    "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f",
+    "git_commit": "e19fcdfd8b55b9c2224fe5a9bfb8aac7f029a373",
+    "git_dirty": false,
+    "empreinte": {
+     "modele": "zai-glm-5-3",
+     "modele_filtre": "mistral-small-2603",
+     "serveur": "https://api.eu.mistral.ai",
+     "prompt": "v1",
+     "prompt_sha": "29f35936e977",
+     "prompt_fichier_sha": "145f0dd5a53c",
+     "reasoning_effort": null,
+     "echeance_s": 120.0,
+     "src_v2_sha": "2fe9e37a4cbf",
+     "base_empreinte": "54f8aab3110f"
+    },
+    "tours_joues": 79,
+    "erreurs": 0,
+    "cout_usd": 4.626,
+    "secondes": 866,
+    "arret": null,
+    "restantes": 0,
+    "fichier": "v2c__vertical.jsonl",
+    "latence_mediane": 19.37,
+    "latence_p90": 74.71,
+    "secondes_par_k_sortie_mediane": 3.79,
+    "appels_mesures": 251,
+    "tours_ecartes": 0
+   },
+   {
+    "at": "2026-09-26T22:02:41+00:00",
+    "version": "v2c",
+    "banc": "lot0",
+    "banc_sha256": "5b268bf34d916e2d17fe2c784015a0acd184f537ec3f0d2dc2f95f5883c2a9dd",
+    "git_commit": "e19fcdfd8b55b9c2224fe5a9bfb8aac7f029a373",
+    "git_dirty": false,
+    "empreinte": {
+     "modele": "zai-glm-5-3",
+     "modele_filtre": "mistral-small-2603",
+     "serveur": "https://api.eu.mistral.ai",
+     "prompt": "v1",
+     "prompt_sha": "29f35936e977",
+     "prompt_fichier_sha": "145f0dd5a53c",
+     "reasoning_effort": null,
+     "echeance_s": 120.0,
+     "src_v2_sha": "2fe9e37a4cbf",
+     "base_empreinte": "54f8aab3110f"
+    },
+    "tours_joues": 67,
+    "erreurs": 0,
+    "cout_usd": 3.3739,
+    "secondes": 895,
+    "arret": null,
+    "restantes": 0,
+    "fichier": "v2c__lot0.jsonl",
+    "latence_mediane": 24.44,
+    "latence_p90": 120.01,
+    "secondes_par_k_sortie_mediane": 3.55,
+    "appels_mesures": 171,
+    "tours_ecartes": 0
+   }
+  ],
+  "estimations": []
+ },
+ "ic95": "Wilson (score), z = 1,96",
+ "runs": {
+  "v2c__lot0": {
+   "n_tours": 67,
+   "n_conversations": 60,
+   "erreurs_exec": 0,
+   "court_circuits": [],
+   "sources_mediane": 0,
+   "structured_part": null,
+   "latence_mediane": 24.44,
+   "latence_p90": 120.01,
+   "secondes_par_k_sortie_mediane": 3.55,
+   "appels_mesures": 171,
+   "tours_ecartes": 0,
+   "mots_mediane": 324,
+   "cout_usd": 3.3739,
+   "tokens": {
+    "mistral-small-2603": {
+     "entree": 141305,
+     "sortie": 2061,
+     "non_mesures": 0
+    },
+    "zai-glm-5-3": {
+     "entree": 1301840,
+     "sortie": 347485,
+     "non_mesures": 0
+    }
+   },
+   "juge_n": 0,
+   "juge_moyennes": {
+    "references": null,
+    "comprehension": null,
+    "expression": null,
+    "couverture": null
+   },
+   "juge_moyenne_4": null,
+   "refus": 0,
+   "erreurs_fait": 0,
+   "erreurs_fait_part": null,
+   "erreurs_fait_ic95_wilson": null,
+   "critere1": null,
+   "adosses": {
+    "statut": "mesuré (valeurs des outils tracées)",
+    "chiffres_cites": 324,
+    "taux": 1.0,
+    "non_adosses": []
+   }
+  },
+  "v2c__vertical": {
+   "n_tours": 79,
+   "n_conversations": 57,
+   "erreurs_exec": 0,
+   "court_circuits": [],
+   "sources_mediane": 11,
+   "structured_part": null,
+   "latence_mediane": 19.37,
+   "latence_p90": 74.71,
+   "secondes_par_k_sortie_mediane": 3.79,
+   "appels_mesures": 251,
+   "tours_ecartes": 0,
+   "mots_mediane": 346,
+   "cout_usd": 4.626,
+   "tokens": {
+    "mistral-small-2603": {
+     "entree": 175648,
+     "sortie": 2523,
+     "non_mesures": 0
+    },
+    "zai-glm-5-3": {
+     "entree": 2079047,
+     "sortie": 383526,
+     "non_mesures": 0
+    }
+   },
+   "juge_n": 79,
+   "juge_moyennes": {
+    "references": 3.684,
+    "comprehension": 4.165,
+    "expression": 4.101,
+    "couverture": 3.785
+   },
+   "juge_moyenne_4": 3.934,
+   "refus": 8,
+   "erreurs_fait": 4,
+   "erreurs_fait_part": 0.0506,
+   "erreurs_fait_ic95_wilson": [
+    0.0199,
+    0.1231
+   ],
+   "critere1": {
+    "taux": 0.628482972136223,
+    "attendus": 323,
+    "hors_base_c": 18,
+    "conversations": 57,
+    "temoin_hasard": 0.059006211180124224,
+    "taux_sans_correction_tableaux": 0.6068111455108359
+   },
+   "adosses": {
+    "statut": "mesuré (valeurs des outils tracées)",
+    "chiffres_cites": 1108,
+    "taux": 1.0,
+    "non_adosses": []
+   }
+  },
+  "v2c__vertical_echantillon25": {
+   "n_tours": 34,
+   "n_conversations": 25,
+   "erreurs_exec": 0,
+   "court_circuits": [],
+   "sources_mediane": 10.0,
+   "structured_part": null,
+   "latence_mediane": 19.57,
+   "latence_p90": 74.71,
+   "secondes_par_k_sortie_mediane": 3.9,
+   "appels_mesures": 114,
+   "tours_ecartes": 0,
+   "mots_mediane": 355.5,
+   "cout_usd": 2.0299,
+   "tokens": {
+    "mistral-small-2603": {
+     "entree": 76414,
+     "sortie": 1066,
+     "non_mesures": 0
+    },
+    "zai-glm-5-3": {
+     "entree": 907635,
+     "sortie": 169800,
+     "non_mesures": 0
+    }
+   },
+   "juge_n": 34,
+   "juge_moyennes": {
+    "references": 3.765,
+    "comprehension": 4.088,
+    "expression": 3.971,
+    "couverture": 3.765
+   },
+   "juge_moyenne_4": 3.897,
+   "refus": 4,
+   "erreurs_fait": 3,
+   "erreurs_fait_part": 0.0882,
+   "erreurs_fait_ic95_wilson": [
+    0.0305,
+    0.2296
+   ],
+   "critere1": {
+    "taux": 0.6984126984126984,
+    "attendus": 126,
+    "hors_base_c": 11,
+    "conversations": 25,
+    "temoin_hasard": 0.12612612612612611,
+    "taux_sans_correction_tableaux": 0.6904761904761905
+   },
+   "adosses": {
+    "statut": "mesuré (valeurs des outils tracées)",
+    "chiffres_cites": 562,
+    "taux": 1.0,
+    "non_adosses": []
+   }
+  }
+ }
+}
