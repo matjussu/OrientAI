@@ -691,6 +691,16 @@ Ce que la validation n'efface pas, et qui part vers les étapes suivantes (dette
 - **5 erreurs de fait restent** : 3 absences, 1 libellé, 1 connaissance propre ;
 - **les 3 options cachées du PASS de Lille** ne sont toujours pas lues.
 
+**Suite décidée (Matteo, 26/09 à 20h07, Telegram 10836, relayé par Jarvis)**, dans cet ordre :
+1. **C, lot technique** :
+   - une question qui dépasse le temps reçoit une réponse de secours, au lieu d'une panne sans réponse ;
+   - la vitesse ;
+   - la recherche exhaustive des ex æquo (les options cachées d'une même formation) ;
+2. **B, étape 6** : corpus de procédures sourcées et outil `chercher_connaissance` ;
+3. **étape 5** : la conversation (profil sur plusieurs messages, règle de clarification).
+
+Chaque lot commence par son contrat, écrit avant le code (section 14.1 du contrat du cerveau).
+
 ## 13. Ce que ce contrat n'établit pas
 
 - **Que le modèle suivra les nouvelles règles du prompt.** Au banc E et à l'étape 3, la garantie sur les chiffres
