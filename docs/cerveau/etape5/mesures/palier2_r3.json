@@ -1,0 +1,453 @@
+{
+ "avant": {
+  "fichiers_sha256": {
+   "lot0": "d494e8b0514e",
+   "vertical": "e66f24c441f7"
+  },
+  "lignes": [
+   {
+    "tour": "E03 t0",
+    "banc": "lot0",
+    "cible": "liste_attendue",
+    "panne": false,
+    "secours": null,
+    "latence_s": 12.85,
+    "formations_chiffrees": 17,
+    "zone_connue": false,
+    "domaine_connu": true,
+    "liste_sans_critere": true,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {},
+    "tenu": true
+   },
+   {
+    "tour": "E11 t0",
+    "banc": "lot0",
+    "cible": "pas_de_liste",
+    "panne": false,
+    "secours": null,
+    "latence_s": 11.86,
+    "formations_chiffrees": 11,
+    "zone_connue": false,
+    "domaine_connu": true,
+    "liste_sans_critere": true,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "interets": [
+      "data science"
+     ]
+    },
+    "tenu": false
+   },
+   {
+    "tour": "E11 t1",
+    "banc": "lot0",
+    "cible": null,
+    "panne": false,
+    "secours": null,
+    "latence_s": 99.75,
+    "formations_chiffrees": 5,
+    "zone_connue": true,
+    "domaine_connu": true,
+    "liste_sans_critere": false,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "etudiant",
+     "niveau_actuel": "bac+3",
+     "moyenne": 14.0,
+     "commune": "Grenoble",
+     "interets": [
+      "data science"
+     ],
+     "code_insee": "38185"
+    }
+   },
+   {
+    "tour": "E20 t0",
+    "banc": "lot0",
+    "cible": "pas_de_liste",
+    "panne": false,
+    "secours": null,
+    "latence_s": 26.11,
+    "formations_chiffrees": 17,
+    "zone_connue": false,
+    "domaine_connu": true,
+    "liste_sans_critere": true,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "etudiant",
+     "niveau_actuel": "bac+2",
+     "interets": [
+      "UX design",
+      "psychologie"
+     ]
+    },
+    "tenu": false
+   },
+   {
+    "tour": "E23 t0",
+    "banc": "lot0",
+    "cible": null,
+    "panne": false,
+    "secours": null,
+    "latence_s": 8.73,
+    "formations_chiffrees": 0,
+    "zone_connue": false,
+    "domaine_connu": true,
+    "liste_sans_critere": false,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "etudiant",
+     "niveau_actuel": "bac+3",
+     "interets": [
+      "informatique"
+     ]
+    }
+   },
+   {
+    "tour": "E23 t1",
+    "banc": "lot0",
+    "cible": "pas_de_liste",
+    "panne": false,
+    "secours": null,
+    "latence_s": 15.18,
+    "formations_chiffrees": 9,
+    "zone_connue": false,
+    "domaine_connu": true,
+    "liste_sans_critere": true,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "etudiant",
+     "niveau_actuel": "bac+3",
+     "interets": [
+      "informatique",
+      "cybersécurité"
+     ]
+    },
+    "tenu": false
+   },
+   {
+    "tour": "E23 t2",
+    "banc": "lot0",
+    "cible": null,
+    "panne": false,
+    "secours": null,
+    "latence_s": 7.74,
+    "formations_chiffrees": 6,
+    "zone_connue": true,
+    "domaine_connu": true,
+    "liste_sans_critere": false,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "etudiant",
+     "niveau_actuel": "bac+3",
+     "interets": [
+      "informatique",
+      "cybersécurité"
+     ]
+    }
+   },
+   {
+    "tour": "L12 t0",
+    "banc": "lot0",
+    "cible": "pas_de_liste",
+    "panne": false,
+    "secours": null,
+    "latence_s": 56.83,
+    "formations_chiffrees": 4,
+    "zone_connue": false,
+    "domaine_connu": true,
+    "liste_sans_critere": true,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "budget": "serre",
+     "interets": [
+      "école d'ingénieur"
+     ]
+    },
+    "tenu": false
+   },
+   {
+    "tour": "V-INF-01 t0",
+    "banc": "vertical",
+    "cible": "hors_critere",
+    "panne": false,
+    "secours": null,
+    "latence_s": 36.83,
+    "formations_chiffrees": 3,
+    "zone_connue": true,
+    "domaine_connu": false,
+    "liste_sans_critere": true,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "lyceen",
+     "niveau_actuel": "terminale",
+     "voie_bac": "generale",
+     "specialites": [
+      "mathematiques",
+      "nsi"
+     ],
+     "moyenne": 15.0,
+     "commune": "Clermont-Ferrand",
+     "code_insee": "63113"
+    }
+   }
+  ],
+  "r3_tenue": false,
+  "cibles_tenues": 1,
+  "cibles": 5
+ },
+ "apres": {
+  "fichiers_sha256": {
+   "lot0": "06b580d74dc1",
+   "vertical": "0878e71005a9"
+  },
+  "lignes": [
+   {
+    "tour": "E03 t0",
+    "banc": "lot0",
+    "cible": "liste_attendue",
+    "panne": false,
+    "secours": null,
+    "latence_s": 26.87,
+    "formations_chiffrees": 17,
+    "zone_connue": false,
+    "domaine_connu": true,
+    "liste_sans_critere": true,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "alternance": "souhaitee",
+     "interets": [
+      "MIAGE",
+      "informatique de gestion"
+     ]
+    },
+    "tenu": true
+   },
+   {
+    "tour": "E11 t0",
+    "banc": "lot0",
+    "cible": "pas_de_liste",
+    "panne": false,
+    "secours": null,
+    "latence_s": 23.85,
+    "formations_chiffrees": 17,
+    "zone_connue": false,
+    "domaine_connu": true,
+    "liste_sans_critere": true,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "interets": [
+      "data science"
+     ]
+    },
+    "tenu": false
+   },
+   {
+    "tour": "E11 t1",
+    "banc": "lot0",
+    "cible": null,
+    "panne": false,
+    "secours": null,
+    "latence_s": 43.68,
+    "formations_chiffrees": 7,
+    "zone_connue": true,
+    "domaine_connu": true,
+    "liste_sans_critere": false,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "etudiant",
+     "niveau_actuel": "bac+3",
+     "moyenne": 14.0,
+     "moyenne_detail": "14 en L3 maths",
+     "commune": "Grenoble",
+     "pret_a_partir": false,
+     "interets": [
+      "data science"
+     ],
+     "code_insee": "38185",
+     "zone_visee": [
+      {
+       "region": "Auvergne-Rhône-Alpes"
+      }
+     ]
+    }
+   },
+   {
+    "tour": "E20 t0",
+    "banc": "lot0",
+    "cible": "pas_de_liste",
+    "panne": false,
+    "secours": null,
+    "latence_s": 31.2,
+    "formations_chiffrees": 17,
+    "zone_connue": false,
+    "domaine_connu": true,
+    "liste_sans_critere": true,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "etudiant",
+     "niveau_actuel": "bac+2",
+     "interets": [
+      "UX design",
+      "psychologie"
+     ]
+    },
+    "tenu": false
+   },
+   {
+    "tour": "E23 t0",
+    "banc": "lot0",
+    "cible": null,
+    "panne": false,
+    "secours": null,
+    "latence_s": 11.46,
+    "formations_chiffrees": 0,
+    "zone_connue": true,
+    "domaine_connu": true,
+    "liste_sans_critere": false,
+    "regles_1_2": false,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "etudiant",
+     "niveau_actuel": "bac+3",
+     "commune": "Villetaneuse",
+     "interets": [
+      "informatique"
+     ],
+     "code_insee": "93079"
+    }
+   },
+   {
+    "tour": "E23 t1",
+    "banc": "lot0",
+    "cible": "pas_de_liste",
+    "panne": false,
+    "secours": null,
+    "latence_s": 59.5,
+    "formations_chiffrees": 8,
+    "zone_connue": true,
+    "domaine_connu": true,
+    "liste_sans_critere": false,
+    "regles_1_2": false,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "etudiant",
+     "niveau_actuel": "bac+3",
+     "commune": "Villetaneuse",
+     "interets": [
+      "informatique",
+      "cybersécurité"
+     ],
+     "code_insee": "93079"
+    },
+    "tenu": true
+   },
+   {
+    "tour": "E23 t2",
+    "banc": "lot0",
+    "cible": null,
+    "panne": false,
+    "secours": null,
+    "latence_s": 22.93,
+    "formations_chiffrees": 8,
+    "zone_connue": true,
+    "domaine_connu": true,
+    "liste_sans_critere": false,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "etudiant",
+     "niveau_actuel": "bac+3",
+     "commune": "Villetaneuse",
+     "interets": [
+      "informatique",
+      "cybersécurité"
+     ],
+     "code_insee": "93079"
+    }
+   },
+   {
+    "tour": "L12 t0",
+    "banc": "lot0",
+    "cible": "pas_de_liste",
+    "panne": false,
+    "secours": null,
+    "latence_s": 65.26,
+    "formations_chiffrees": 0,
+    "zone_connue": false,
+    "domaine_connu": true,
+    "liste_sans_critere": false,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "budget": "serre",
+     "interets": [
+      "ingénieur"
+     ]
+    },
+    "tenu": true
+   },
+   {
+    "tour": "V-INF-01 t0",
+    "banc": "vertical",
+    "cible": "hors_critere",
+    "panne": false,
+    "secours": null,
+    "latence_s": 53.89,
+    "formations_chiffrees": 3,
+    "zone_connue": true,
+    "domaine_connu": false,
+    "liste_sans_critere": true,
+    "regles_1_2": true,
+    "adosses": true,
+    "citations": true,
+    "profil_apres": {
+     "statut": "lyceen",
+     "niveau_actuel": "terminale",
+     "voie_bac": "generale",
+     "specialites": [
+      "mathematiques",
+      "nsi"
+     ],
+     "moyenne": 15.0,
+     "commune": "Clermont-Ferrand",
+     "code_insee": "63113"
+    }
+   }
+  ],
+  "r3_tenue": false,
+  "cibles_tenues": 3,
+  "cibles": 5
+ }
+}
