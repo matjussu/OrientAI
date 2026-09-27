@@ -97,7 +97,9 @@ v2e5__gatef.jsonl`), 32 tours, 2,2181 USD, 0 secours, latence p90 40,4 s, maximu
 - Clarification : 5/5.
 - Multi-tour : 7/8 fiches au tour 2, contre 6/8 à l'étape 6. F-MINF-19 retrouve les deux BTS SIO sous statut scolaire
   qui manquaient ; il lui manque cette fois la licence informatique de Nantes Université.
-- Adossés : 407/407.
+- Adossés : 407/407. C'est le critère 4 de `gate_f.py`, qui recompte depuis les valeurs tracées. Jarvis en compte
+  416/416 en lisant le champ `adosses` de `verification_finale` : ce n'est pas la même définition de comptage, et les
+  deux donnent 100 % (recompte de Jarvis, 27/09, 21h50). Rien n'en dépend.
 - Critère 2 (formation citée hors des résultats) : 1, « UFR médecine » dans F-QSAN-18 ; 2 à l'étape 6. Hors du
   garde-fou 6, publié.
 
