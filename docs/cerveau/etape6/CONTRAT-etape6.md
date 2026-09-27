@@ -1,9 +1,12 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v1.6, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1.7, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
 relevées par Jarvis (section 11).
+
+v1.7 (27/09, après le gate F, avant son recompte) : correctif d'instrument du comptage des questions (bloc Sources
+exclu), résultats du gate F et de la sonde (bancs reportés), section 6 ter.14.
 
 v1.6 (27/09, décision de Matteo 10892, avant le gate F et les bancs) : G6 non tenu et publié, go pour mesurer P1, P2
 et les garde-fous ; sonde à 10 appels avec p90 ; méthode de percentile, section 6 ter.13.
@@ -1198,6 +1201,36 @@ Sa réponse (10892, 27/09 à 09h33, relayée par Jarvis) : « Tu as mon go ».
 - **Arrêt avant le juge** : les réponses sont gelées (GEL_JUGE.json), puis on publie les chiffres déterministes
   (critère 1, adossés, citations, pannes, latence, coût, renvois de procédure). Les 79 + 80 verdicts attendent un go
   séparé de Matteo.
+
+### 6 ter.14 Palier 1 bis (gate F) et amendement v1.7 (27/09, correctif d'instrument, AVANT tout recompte)
+
+**Gate F joué une fois** : code 8a8d66f, `git_dirty` false, 32 tours, 0 erreur, 2,0721 USD, latence médiane 18,8 s, p90
+41,6 s. Fichiers dans `results/multiversion/2026-09-27_v2e6/palier1bis/`.
+
+| critère déterministe | lot C (palier 1) | étape 6, brut | étape 6, après lecture |
+|---|---|---|---|
+| fiches attendues | 93,1 % | **96,1 %** (98/102) | |
+| clarification | 5/5 | **4/5 : garde-fou 6 non tenu en brut** | **5/5** |
+| adossés | 100 % | **413/413** | |
+| cités hors résultats | 1 (faux positif tranché) | 2 | 0 vrai |
+
+- **Clarification F-QINF-17 : artefact de mon rendu.** La réponse pose 2 questions numérotées, avec chacune un seul
+  « ? ». Le 3e « ? » compté vient du titre d'une page officielle dans la liste « Sources » ajoutée par le code
+  (« Comment les formations examinent les candidatures ? | Parcoursup »). Vérifié aussi par Jarvis.
+- **Cités hors résultats : faux positifs du détecteur.** F-NINF-07 et F-MINF-19 écrivent « lycée Clemenceau ». La fiche
+  rendue est celle du « Lycée général Clemenceau » de Nantes (psup:32116...), dont les chiffres sont adossés ; la forme
+  courte correspond, après normalisation, à un autre établissement de la base. Publiés tels quels, avec cette lecture.
+- **Décision de Jarvis (09h39)** : on continue ; le garde-fou 6 est publié en brut (4/5) et après lecture (5/5), avec
+  la cause, puis corrigé avant le rapport.
+
+**Amendement v1.7, correctif d'instrument déclaré comme tel** (même traitement que G8 et les URL) :
+`gate_f._questions` ne compte plus les « ? » du bloc « Sources : » que le code ajoute en fin de réponse (E6-4). Le gate F
+déjà joué est **recompté sans rien rejouer**. Témoin : l'ancien instrument compte 3 questions sur F-QINF-17 et rougit ;
+le nouveau en compte 2 ; une réponse qui pose vraiment 3 questions en compte toujours 3.
+
+**Sonde de vitesse (09h40)** : médiane 3,45 s par millier de jetons de sortie, **p90 16,08 : bancs reportés** par la
+règle E6-8. Deux appels sur 10 sont 5 fois plus lents que les autres (17,93 et 16,08). Coût 0,0677 USD, au registre.
+La règle de relance est demandée à Jarvis ; elle n'est pas inventée ici.
 
 ## 7. Périmètre du lot
 

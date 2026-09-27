@@ -1,0 +1,85 @@
+[
+ {
+  "at": "2026-09-27T09:40:59+00:00",
+  "modele": "zai-glm-5-3",
+  "prompt": "v2",
+  "appels": [
+   {
+    "secondes": 2.21,
+    "entree": 2006,
+    "sortie": 533,
+    "raisonnement_caracteres": 1379,
+    "s_par_k": 4.15
+   },
+   {
+    "secondes": 2.43,
+    "entree": 2006,
+    "sortie": 621,
+    "raisonnement_caracteres": 1982,
+    "s_par_k": 3.92
+   },
+   {
+    "secondes": 1.57,
+    "entree": 2006,
+    "sortie": 466,
+    "raisonnement_caracteres": 1174,
+    "s_par_k": 3.36
+   },
+   {
+    "secondes": 14.61,
+    "entree": 2006,
+    "sortie": 815,
+    "raisonnement_caracteres": 2825,
+    "s_par_k": 17.93
+   },
+   {
+    "secondes": 1.86,
+    "entree": 2006,
+    "sortie": 540,
+    "raisonnement_caracteres": 1801,
+    "s_par_k": 3.44
+   },
+   {
+    "secondes": 7.63,
+    "entree": 2006,
+    "sortie": 2456,
+    "raisonnement_caracteres": 9162,
+    "s_par_k": 3.1
+   },
+   {
+    "secondes": 2.44,
+    "entree": 2006,
+    "sortie": 708,
+    "raisonnement_caracteres": 3025,
+    "s_par_k": 3.45
+   },
+   {
+    "secondes": 2.63,
+    "entree": 2006,
+    "sortie": 760,
+    "raisonnement_caracteres": 2547,
+    "s_par_k": 3.45
+   },
+   {
+    "secondes": 20.44,
+    "entree": 2006,
+    "sortie": 1271,
+    "raisonnement_caracteres": 4557,
+    "s_par_k": 16.08
+   },
+   {
+    "secondes": 2.79,
+    "entree": 2006,
+    "sortie": 831,
+    "raisonnement_caracteres": 2966,
+    "s_par_k": 3.36
+   }
+  ],
+  "mediane_s_par_k": 3.45,
+  "p90_s_par_k": 16.08,
+  "seuil_mediane": 11.3,
+  "seuil_p90": 15.0,
+  "verdict": "bancs reportés",
+  "cout_usd": 0.0677
+ }
+]
