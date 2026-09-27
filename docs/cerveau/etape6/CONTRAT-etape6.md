@@ -1,9 +1,12 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v1.4, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1.5, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
 relevées par Jarvis (section 11).
+
+v1.5 (27/09, décision de Matteo 10889, avant le passage 2) : prompt v2.1 refusé, prompt v2 gardé, hors corpus publié tel
+quel, passage 2 autorisé, section 6 ter.11.
 
 v1.4 (27/09, après le passage 1, avant tout rejeu) : thème en préférence, rejeu de la recherche, C2 en
 publication seule, URL décodées, correctif d'instrument de G7, diff du prompt v2.1 soumis à Matteo, section 6 ter.9.
@@ -1090,6 +1093,25 @@ chercher_connaissance, tu le renvoies vers la source officielle. » Il sera enre
 seulement avec l'accord de Matteo.
 
 **Tests** : 42 pour l'étape 6. **Arrêt** : pas de passage 2 avant le feu vert de Jarvis.
+
+### 6 ter.11 Amendement v1.5 (27/09, décision de Matteo 10889, AVANT le passage 2)
+
+Citation (Telegram 10889, 27/09 à 09h13, relayé par Jarvis) : « Je valide le 2 mais pas le 1, pas besoin de mettre
+autant d'effort dans des parties que l'on ne couvre pas. »
+
+- **Le prompt v2.1 est refusé.** On reste sur le prompt v2 validé (sha256 du fichier `7df9873cc206`), et rien n'est
+  enregistré dans `src/v2/prompt.py`. `prompt_conseiller_v2_1.txt` et `prompt_v2_v2_1.diff` restent dans
+  `docs/cerveau/etape6/`, comme **proposition non retenue**.
+- **Conséquence, écrite avant de jouer** : HOR-01, et la famille « hors corpus » en général, risquent d'échouer comme
+  au passage 1. Le prompt v2 autorise une « réponse générale honnête » hors domaine, que le modèle peut remplir de
+  modalités affirmées de mémoire. Par décision de Matteo, le hors domaine n'est pas une priorité d'effort : **G6 est
+  publié tel quel, sans correctif.**
+- **Passage 2 autorisé** : gate G6 complet, sur le code du commit de cet amendement (qui ne touche que la
+  documentation, au-dessus de 8affadc), `git_dirty` false, `zai-glm-5-3`, plafond cumulé 5,50 USD.
+- **Publication** : la même qu'au passage 1 (G1 à G8, G2 par question avec les requêtes, les « rien trouvé » alors
+  qu'une section est attendue, les G4 lus, C2 publié, coût, latence), plus le recompte du passage 1 aux instruments
+  v1.4, à côté.
+- **Arrêt ensuite** : ni 1 bis ni bancs sans le retour de Jarvis.
 
 ## 7. Périmètre du lot
 
