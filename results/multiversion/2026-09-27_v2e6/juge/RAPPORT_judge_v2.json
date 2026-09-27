@@ -1,0 +1,233 @@
+{
+ "tag": "2026-09-27_v2e6/juge",
+ "juge": "judge_v2",
+ "budget": {},
+ "ic95": "Wilson (score), z = 1,96",
+ "runs": {
+  "v2c__lot0": {
+   "n_tours": 40,
+   "n_conversations": 40,
+   "erreurs_exec": 0,
+   "court_circuits": [],
+   "sources_mediane": 0.0,
+   "structured_part": null,
+   "latence_mediane": 30.345,
+   "latence_p90": 120.08,
+   "secondes_par_k_sortie_mediane": 3.55,
+   "appels_mesures": 91,
+   "tours_ecartes": 0,
+   "mots_mediane": 259.0,
+   "cout_usd": 1.8767,
+   "tokens": {
+    "mistral-small-2603": {
+     "entree": 84022,
+     "sortie": 1276,
+     "non_mesures": 0
+    },
+    "zai-glm-5-3": {
+     "entree": 694983,
+     "sortie": 202354,
+     "non_mesures": 0
+    }
+   },
+   "juge_n": 40,
+   "juge_moyennes": {
+    "references": 2.475,
+    "comprehension": 3.3,
+    "expression": 3.725,
+    "couverture": 2.875
+   },
+   "juge_moyenne_4": 3.094,
+   "refus": 14,
+   "erreurs_fait": 1,
+   "erreurs_fait_part": 0.025,
+   "erreurs_fait_ic95_wilson": [
+    0.0044,
+    0.1288
+   ],
+   "critere1": null,
+   "adosses": {
+    "statut": "mesuré (valeurs des outils tracées)",
+    "chiffres_cites": 121,
+    "taux": 1.0,
+    "non_adosses": []
+   }
+  },
+  "v2e6__lot0": {
+   "n_tours": 40,
+   "n_conversations": 40,
+   "erreurs_exec": 0,
+   "court_circuits": [],
+   "sources_mediane": 0.0,
+   "structured_part": null,
+   "latence_mediane": 18.12,
+   "latence_p90": 56.83,
+   "secondes_par_k_sortie_mediane": 3.79,
+   "appels_mesures": 115,
+   "tours_ecartes": 0,
+   "mots_mediane": 442.0,
+   "cout_usd": 2.3034,
+   "tokens": {
+    "mistral-embed-2312": {
+     "entree": 2959,
+     "sortie": 0,
+     "non_mesures": 0
+    },
+    "mistral-small-2603": {
+     "entree": 84017,
+     "sortie": 1260,
+     "non_mesures": 0
+    },
+    "zai-glm-5-3": {
+     "entree": 959126,
+     "sortie": 215218,
+     "non_mesures": 0
+    }
+   },
+   "juge_n": 40,
+   "juge_moyennes": {
+    "references": 3.575,
+    "comprehension": 4.05,
+    "expression": 3.9,
+    "couverture": 3.775
+   },
+   "juge_moyenne_4": 3.825,
+   "refus": 3,
+   "erreurs_fait": 2,
+   "erreurs_fait_part": 0.05,
+   "erreurs_fait_ic95_wilson": [
+    0.0138,
+    0.165
+   ],
+   "critere1": null,
+   "adosses": {
+    "statut": "mesuré (valeurs des outils tracées)",
+    "chiffres_cites": 97,
+    "taux": 1.0,
+    "non_adosses": []
+   }
+  },
+  "v2e6__vertical": {
+   "n_tours": 79,
+   "n_conversations": 57,
+   "erreurs_exec": 0,
+   "court_circuits": [],
+   "sources_mediane": 8,
+   "structured_part": null,
+   "latence_mediane": 26.71,
+   "latence_p90": 120.02,
+   "secondes_par_k_sortie_mediane": 4.31,
+   "appels_mesures": 255,
+   "tours_ecartes": 0,
+   "mots_mediane": 403,
+   "cout_usd": 5.5503,
+   "tokens": {
+    "mistral-embed-2312": {
+     "entree": 2309,
+     "sortie": 0,
+     "non_mesures": 0
+    },
+    "mistral-small-2603": {
+     "entree": 183705,
+     "sortie": 2538,
+     "non_mesures": 0
+    },
+    "zai-glm-5-3": {
+     "entree": 2366557,
+     "sortie": 501776,
+     "non_mesures": 0
+    }
+   },
+   "juge_n": 79,
+   "juge_moyennes": {
+    "references": 3.759,
+    "comprehension": 4.076,
+    "expression": 3.962,
+    "couverture": 3.785
+   },
+   "juge_moyenne_4": 3.896,
+   "refus": 11,
+   "erreurs_fait": 2,
+   "erreurs_fait_part": 0.0253,
+   "erreurs_fait_ic95_wilson": [
+    0.007,
+    0.0877
+   ],
+   "critere1": {
+    "taux": 0.6253869969040248,
+    "attendus": 323,
+    "hors_base_c": 18,
+    "conversations": 57,
+    "temoin_hasard": 0.08695652173913043,
+    "taux_sans_correction_tableaux": 0.5913312693498453
+   },
+   "adosses": {
+    "statut": "mesuré (valeurs des outils tracées)",
+    "chiffres_cites": 1111,
+    "taux": 1.0,
+    "non_adosses": []
+   }
+  },
+  "v2e6__vertical_echantillon25": {
+   "n_tours": 34,
+   "n_conversations": 25,
+   "erreurs_exec": 0,
+   "court_circuits": [],
+   "sources_mediane": 9.5,
+   "structured_part": null,
+   "latence_mediane": 26.61,
+   "latence_p90": 116.37,
+   "secondes_par_k_sortie_mediane": 4.62,
+   "appels_mesures": 121,
+   "tours_ecartes": 0,
+   "mots_mediane": 412.0,
+   "cout_usd": 2.6525,
+   "tokens": {
+    "mistral-embed-2312": {
+     "entree": 831,
+     "sortie": 0,
+     "non_mesures": 0
+    },
+    "mistral-small-2603": {
+     "entree": 79079,
+     "sortie": 1085,
+     "non_mesures": 0
+    },
+    "zai-glm-5-3": {
+     "entree": 1129448,
+     "sortie": 240601,
+     "non_mesures": 0
+    }
+   },
+   "juge_n": 34,
+   "juge_moyennes": {
+    "references": 4.0,
+    "comprehension": 4.206,
+    "expression": 4.059,
+    "couverture": 3.912
+   },
+   "juge_moyenne_4": 4.044,
+   "refus": 3,
+   "erreurs_fait": 1,
+   "erreurs_fait_part": 0.0294,
+   "erreurs_fait_ic95_wilson": [
+    0.0052,
+    0.1492
+   ],
+   "critere1": {
+    "taux": 0.7380952380952381,
+    "attendus": 126,
+    "hors_base_c": 11,
+    "conversations": 25,
+    "temoin_hasard": 0.08108108108108109,
+    "taux_sans_correction_tableaux": 0.6825396825396826
+   },
+   "adosses": {
+    "statut": "mesuré (valeurs des outils tracées)",
+    "chiffres_cites": 440,
+    "taux": 1.0,
+    "non_adosses": []
+   }
+  }
+ }
+}

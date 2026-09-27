@@ -1354,6 +1354,18 @@ tours sur 67 ont été joués (E29 t0 et E30 t0 non joués).
 **Arrêt avant le juge** : les 79 verdicts du vertical et les 80 du lot 0 (lot C et étape 6, 40 tours de procédure
 chacun) attendent un go séparé de Matteo.
 
+### 6 ter.19 Juge et règle de décision (27/09, go de Matteo 10901)
+
+`judge_v2` inchangé, un passage, 159 verdicts sur 159 (vertical 79 ; lot 0, 40 tours de procédure pour v2e6 et les
+mêmes 40 pour le lot C, sur ses réponses stockées). Gel revérifié au démarrage et après. Rapport :
+`results/multiversion/2026-09-27_v2e6/RAPPORT.md` ; chiffres : `mesures/rapport_juge_etape6.py`.
+
+Règle de la section 8, sur le brut : P1 **3,82** (seuil 4,00, départ 3,68) non tenu ; P2 **1** tenu ; P3 non tenu ;
+garde-fous 1 (5/59) et 2 tenus, 3 (note 3,90) et 4 (refus 11) non tenus, 5 non tenu en brut (E17.0), 6 tenu. **L'étape 6
+n'est pas déclarée meilleure que le lot C ; Matteo tranche.** 8 des 11 refus sont des secours ; sur les tours sans
+secours des deux côtés, couverture de procédure 4,26 contre 3,67 (lecture annexe, pas la règle). Lot 0 : couverture 3,77
+contre 2,88, refus 3 contre 14. Les 4 erreurs de fait sont listées pour la relecture de Jarvis (rapport, section 3).
+
 ## 7. Périmètre du lot
 
 **Dans l'étape 6** :

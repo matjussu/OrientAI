@@ -1,0 +1,393 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 12, oid dans l'ordre : f687b5dfd7, c74be136f7, 42934e678e, dd603db801, a43ef9f7fe, fc3319047a, f267c91ba7, a500fcc01b, e2077e13d0, 4cdcfcda99, 9b0128e395, c85aeb2d2c
+
+=== TACHE oid=f687b5dfd7 ===
+PROFIL : lyceen ; tags : parcoursup, calendrier
+
+QUESTION DU JEUNE :
+Quand est-ce que je dois avoir fini mes voeux Parcoursup cette annee ? Et combien je peux en mettre ?
+
+REPONSE DE L'ASSISTANT :
+Pour le nombre de vœux, j'ai la réponse précise. Pour la date limite, je n'ai pas les dates du calendrier de cette session dans mes sources vérifiées — je te donne donc les règles et où trouver la date exacte.
+
+**Combien de vœux :**
+- **10 vœux maximum** en phase principale, et un seul vœu par formation (Légifrance).
+- Pour certaines formations (BTS, CPGE…), tu peux faire des **sous-vœux** : candidater à la même formation dans plusieurs établissements, et ça ne compte que pour **un seul vœu** (Parcoursup).
+- Si l'**apprentissage** t'intéresse, tu as **jusqu'à 10 vœux supplémentaires** (soit deux listes distinctes dans ton dossier) (Légifrance, Parcoursup).
+- Pas besoin de les classer par ordre de préférence : chaque formation ne voit que les vœux qui la concernent (Parcoursup).
+
+**La confirmation, étape indispensable :**
+- Chaque vœu doit être **confirmé** une fois ton dossier complété : un vœu non confirmé n'est pas transmis à la formation (Parcoursup).
+- Si tu ne confirmes pas tes vœux **dans les délais du calendrier officiel**, ils sont annulés (Légifrance).
+- Certaines rubriques du dossier sont obligatoires : sans elles, tu ne peux pas confirmer tes vœux (Parcoursup).
+
+**Pour la date limite exacte :** je n'ai pas les dates du calendrier de la session en cours dans mes sources. Elles sont publiées sur la page d'accueil et la rubrique « Calendrier » du site officiel parcoursup.fr — c'est là que tu trouveras la date de fin de formulation et de confirmation des vœux.
+
+Un conseil : ne t'y prends pas au dernier jour, la confirmation demande souvent des pièces complémentaires selon les formations (Parcoursup). Tu es en terminale, ou tu prépares autre chose ?
+
+Sources :
+- Légifrance : « Section 2 : Phase principale de la procédure nationale de préinscription (Articles D612-1-10 à D612-1-16) - Légifrance », https://www.legifrance.gouv.fr/codes/id/LEGISCTA000036928384 (relevé le 2026-09-27)
+- Parcoursup : « Nos conseils pour formuler vos vœux | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-formuler-vos-voeux-1628 (relevé le 2026-09-27)
+- Parcoursup : « Nos conseils pour compléter votre dossier et confirmer vos vœux | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-completer-votre-dossier-et-confirmer-vos-voeux-1631 (relevé le 2026-09-27)
+=== FIN TACHE oid=f687b5dfd7 ===
+
+=== TACHE oid=c74be136f7 ===
+PROFIL : etudiant ; tags : sante, kine, reorientation
+
+QUESTION DU JEUNE :
+J'ai fait une L1 STAPS et je veux faire kine. Je peux passer par STAPS ou il faut PASS ?
+
+REPONSE DE L'ASSISTANT :
+Bonne nouvelle : **non, le PASS n'est pas obligatoire — ta L1 STAPS validée te donne accès à la candidature en kiné.**
+
+## Ce que dit le texte en vigueur
+
+L'arrêté du 17 janvier 2020 sur l'admission en masso-kinésithérapie prévoit que peuvent être admis **en deuxième année d'études** en vue du diplôme d'État de masseur-kinésithérapeute les étudiants ayant validé une première année universitaire du premier cycle (Légifrance). La mention « sciences et techniques des activités physiques et sportives » (STAPS) est explicitement citée comme éligible : si ta L1 n'était ni STAPS ni dans le domaine sciences-technologies-santé, il faudrait en plus 10 crédits ECTS minimum dans des unités d'enseignement santé — ce n'est pas ton cas (Légifrance).
+
+Le PASS est l'autre voie (le 2° du même article), mais il n'est qu'une option parmi d'autres : les universités doivent indiquer sur Parcoursup et sur leur site **tous les parcours** permettant l'accès en 2e année de kiné (Légifrance).
+
+## Mais attention : c'est sélectif
+
+- Chaque institut de formation en masso-kinésithérapie (IFMK) signe une **convention avec une ou plusieurs universités**, qui fixe les critères de sélection et **le nombre de places ouvertes selon le parcours d'origine** des candidats (Légifrance). Autrement dit : le nombre de places pour les étudiants venant de STAPS dépend de ces conventions — il faut vérifier quels IFMK ont une convention avec ton université.
+- Les étudiants issus du PASS ne peuvent pas dépasser **50 % des places** de chaque institut, ce qui garantit des places aux autres parcours, dont STAPS (Légifrance).
+- Si tu valides **60 crédits ECTS supplémentaires** (une L2 donc), tu peux présenter une **seconde candidature** (Légifrance).
+- À terme, titulaire d'une **licence complète STAPS**, tu restes éligible à l'entrée en IFMK, avec de possibles dispenses d'unités d'enseignement selon ton parcours (Légifrance).
+
+## À garder en tête
+
+Une réforme annoncée (pas encore en vigueur) remplacera le PASS/LAS par une **voie unique d'accès aux études de santé dès la rentrée 2027**, kiné comprise, avec notamment une passerelle élargie pour les titulaires d'une licence complète (Service-public.fr). Pour ta candidature, ce sont les règles actuelles qui s'appliquent tant que la réforme n'est pas appliquée.
+
+En pratique : tu candidates via Parcoursup, et le classement se fait selon les critères de la convention entre l'IFMK et ton université. Ta L1 STAPS validée est donc un vrai atout — pas besoin de repartir en PASS.
+
+Tu veux que je cherche les IFMK près de chez toi ? Dis-moi ta ville ou ta zone.
+
+Sources :
+- Légifrance : « Arrêté du 17 janvier 2020 relatif à l'admission dans les instituts préparant au diplôme d'Etat de masseur-kinésithérapeute - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000041429244 (relevé le 2026-09-27)
+- Légifrance : « Arrêté du 2 septembre 2015 relatif au diplôme d'Etat de masseur-kinésithérapeute - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000031127778 (relevé le 2026-09-27)
+- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)
+=== FIN TACHE oid=c74be136f7 ===
+
+=== TACHE oid=42934e678e ===
+PROFIL : lyceen ; tags : but, comparaison
+
+QUESTION DU JEUNE :
+C'est quoi la difference entre un BUT et un BTS ? Lequel est le mieux pour continuer apres en ecole d'ingenieur ?
+
+REPONSE DE L'ASSISTANT :
+Bonne question, c'est un choix classique. Voici l'essentiel.
+
+## Les différences principales
+
+**Le BTS** (brevet de technicien supérieur) :
+- 2 ans, avec des stages en entreprise (Ministère de l'Enseignement supérieur)
+- Il donne 120 crédits européens (ECTS) et se situe au niveau 5 de la nomenclature des diplômes (Ministère de l'Enseignement supérieur), (Service-public.fr)
+- Il a une vocation d'**insertion professionnelle immédiate** (Ministère de l'Enseignement supérieur)
+
+**Le BUT** (bachelor universitaire de technologie) :
+- 3 ans, délivré uniquement par les IUT (Ministère de l'Enseignement supérieur)
+- Il donne 180 crédits ECTS et **confère le grade de licence** : c'est un diplôme de niveau 6 (bac+3), comme une licence (Ministère de l'Enseignement supérieur), (Service-public.fr)
+- Au bout des 2 premières années, tu peux repartir avec un DUT comme diplôme intermédiaire (120 crédits) si tu arrêtes là (Ministère de l'Enseignement supérieur)
+
+Les deux se rejoignent sur un point : le BTS s'inscrit dans les études menant au grade de licence, ce qui crée des passerelles entre eux (Ministère de l'Enseignement supérieur).
+
+## Lequel pour viser une école d'ingénieurs ?
+
+Les deux permettent de continuer, mais pas dans les mêmes conditions :
+
+- **Après un BTS**, la poursuite d'études est possible : admission dans certaines écoles d'ingénieurs après un concours spécial ou un entretien et/ou un examen du dossier, ou passage par une classe préparatoire ATS (adaptée aux titulaires de BTS) (Ministère de l'Enseignement supérieur)
+- **Après un BUT**, tu arrives avec le grade de licence, donc à bac+3 : un niveau plus élevé que le BTS (niveau 5) (Service-public.fr). Je n'ai pas de section vérifiée détaillant les modalités d'admission en école d'ingénieurs pour les titulaires de BUT, mais le niveau du diplôme parle de lui-même : c'est le même niveau qu'une licence.
+
+En pratique, le BUT est généralement la voie la plus directe : 3 ans qui te positionnent au même niveau qu'une licence, avec une formation très encadrée et professionnalisante. Le BTS reste une bonne porte d'entrée, mais il demande souvent une étape intermédiaire (ATS ou dossier/concours spécifique) pour atteindre le même niveau.
+
+Tu es en quel bac, et tu vises plutôt quel domaine d'ingénieurs (informatique, mécanique, autre) ? Je pourrai te chercher des formations concrètes.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)
+- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « LP-BUT | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602 (relevé le 2026-09-27)
+=== FIN TACHE oid=42934e678e ===
+
+=== TACHE oid=dd603db801 ===
+PROFIL : etudiant ; tags : licence-pro, bts
+
+QUESTION DU JEUNE :
+Apres un BTS compta-gestion, licence pro ou DCG ? Je veux etre expert-comptable un jour.
+
+REPONSE DE L'ASSISTANT :
+Ton objectif est clair, et ta question est la bonne. Je suis franc avec toi : la comptabilité-gestion n'est pas encore couverte en détail par ma base, donc je te donne le cadre du choix et les points exacts à vérifier, plutôt que des chiffres ou des règles que je ne peux pas garantir.
+
+**Le raisonnement général**
+
+- **La licence pro** est en général une formation courte, orientée vers l'insertion, avec un métier visé. Si tu vises l'expertise comptable, la question décisive à poser sur chaque fiche est : « cette licence pro me permet-elle de poursuivre vers les diplômes supérieurs de la filière comptable, et comment ? »
+- **Le DCG** est en général la voie diplômante de la filière comptable, celle que choisissent ceux qui visent l'expertise dès le départ. Pour toi, les points à vérifier sont précis : comment on y entre après un BTS comptabilité-gestion, à quel niveau, et si ton BTS ouvre des dispenses d'épreuves ou des équivalences. Ce sont exactement ces modalités que je n'ai pas de vérifiées.
+
+Dans les deux cas, le critère numéro un est le même : faire ton choix d'aujourd'hui en regardant toute la voie jusqu'au titre d'expert-comptable. Vérifie-la d'emblée sur le site de l'Ordre des experts-comptables, qui la décrit étape par étape.
+
+**Ce que j'ai vérifié, et ce que je n'ai pas vérifié**
+
+- J'ai cherché des formations d'intitulé « DCG » dans ma base : je n'en trouve pas. Attention, cela ne veut pas dire qu'il n'y en a pas : ma base couvre en détail l'informatique, le numérique, la santé et les maths, et seulement en partie les autres domaines. Les DCG se cherchent directement sur Parcoursup ou sur les sites des établissements.
+- J'ai cherché « comptabilité » : deux formations seulement en ressortent, toutes deux des portails de licence éco-gestion, entrées après le bac et non des suites de BTS — la licence Portail Economie et gestion de l'Université de Bretagne Sud à Vannes, et celle de l'Université des Antilles à Schœlcher. Elles ne répondent pas à ta question.
+- Dans mon corpus de procédures officielles, je n'ai rien trouvé de vérifié sur le cursus d'expert-comptable ni sur l'entrée en DCG après un BTS. Je ne peux donc pas te donner les règles d'admission, les dispenses ou les durées de ces voies.
+
+**Où vérifier concrètement**
+
+- l'Ordre des experts-comptables, pour le cursus complet jusqu'au diplôme final ;
+- Parcoursup et les sites des établissements, pour les fiches des DCG et licences pro et leurs admissions après BTS ;
+- l'Onisep, pour les parcours possibles après un BTS comptabilité-gestion.
+
+Une dernière chose pour t'aider au mieux : tu es actuellement en BTS comptabilité-gestion, ou tu envisages de t'y inscrire ? (Ça change ce qu'il faut vérifier : une poursuite d'études en cours de cursus ou un choix de vœux.)
+=== FIN TACHE oid=dd603db801 ===
+
+=== TACHE oid=a43ef9f7fe ===
+PROFIL : etudiant ; tags : archi-paysage, master
+
+QUESTION DU JEUNE :
+Licence de geographie validee, je veux faire paysagiste. Quel master ou ecole ?
+
+REPONSE DE L'ASSISTANT :
+Ta licence de géographie est une bonne base pour ce projet, mais je vais être franc avec toi : le paysage n'est pas couvert en détail par ma base (elle couvre surtout l'informatique, le numérique, la santé et les maths), et mon corpus de procédures n'a rien de vérifié sur le métier de paysagiste. Je ne peux donc ni te donner de liste chiffrée, ni te garantir les modalités d'admission. Voici quand même l'orientation générale, à vérifier ensuite aux sources officielles.
+
+**Les deux grandes voies après une licence validée :**
+
+1. **Les écoles de paysage**, qui délivrent le diplôme qui donne accès à la profession. Ce sont des écoles spécialisées, avec leurs propres admissions (souvent sur dossier, entretien, parfois épreuves) — mais je ne peux pas vérifier les noms, durées et modalités exacts depuis ma base. Vérifie directement sur les sites des écoles et sur la fiche métier « Paysagiste » de l'Onisep, qui liste les formations reconnues.
+
+2. **Les masters universitaires**, accessibles via MonMaster, dans des mentions proches de ta licence : aménagement, urbanisme, environnement... Un master dure 2 ans après la licence. Cherche sur MonMaster avec des mots comme « paysage » ou « aménagement » : c'est la plateforme officielle pour candidater.
+
+**Ce que je te conseille de faire maintenant :**
+- Lis la fiche métier « Paysagiste » sur l'Onisep : elle distingue les formations qui mènent au métier réglementé de celles qui mènent à des métiers proches (aménagement, environnement).
+- Note bien la différence : certaines formations s'appellent « paysage » sans donner le titre professionnel de paysagiste. C'est la question à poser à chaque établissement.
+
+Une question pour t'orienter : ce qui t'attire, c'est plutôt la conception d'espaces (jardins, parcs, projets urbains) ou l'aménagement du territoire et l'environnement en grand ? La réponse penche vers l'école de paysage dans le premier cas, vers un master d'aménagement dans le second.
+=== FIN TACHE oid=a43ef9f7fe ===
+
+=== TACHE oid=fc3319047a ===
+PROFIL : etudiant ; tags : concours-enseignement, capes
+
+QUESTION DU JEUNE :
+Je veux devenir prof d'histoire-geo. Le concours c'est en M1 ou M2 maintenant ? Et c'est quoi le master a faire ?
+
+REPONSE DE L'ASSISTANT :
+Ta question tombe en pleine réforme : la réponse a changé, et pas qu'un peu.
+
+**Le concours : ni en M1, ni en M2 — c'est désormais à bac+3**
+
+Avec la réforme de la formation initiale des professeurs, les concours externes — dont le CAPES — sont désormais accessibles à bac+3, c'est-à-dire dès la fin de la licence, sans attendre le master (Ministère de l'Éducation nationale). La session 2026 a été la première de ces nouveaux concours externes bac+3, et la session 2027 en sera la deuxième (Ministère de l'Éducation nationale). En parallèle, une voie bac+5 est maintenue à titre transitoire au titre de l'année 2027 pour le CRPE, le CAPES, le Capeps, le Capet, le CAPLP et le CPE, pour les étudiants déjà engagés en master (Ministère de l'Éducation nationale).
+
+Pour la session 2027, les inscriptions se font du 1er octobre 2026 à 12h au 25 novembre 2026 à 12h (Ministère de l'Éducation nationale).
+
+Côté épreuves du CAPES externe : deux écrits d'admissibilité exclusivement disciplinaires (connaissances, analyse à partir de documents), puis deux oraux d'admission — un exposé disciplinaire suivi d'un échange avec le jury, et un entretien de motivation (Ministère de l'Éducation nationale). Le concours étant purement disciplinaire, une licence d'histoire ou de géographie est la préparation naturelle. (Et si le lycée professionnel t'intéresse un jour : le CAPLP a une section « lettres-histoire et géographie », elle aussi passée à bac+3 (Ministère de l'Éducation nationale). L'agrégation existe également, inscrite dans la même période de candidature (Ministère de l'Éducation nationale), mais ma base ne dit pas si son niveau d'accès change avec la réforme.)
+
+**Le master à faire**
+
+La formation qui prépare au professorat est le master MEEF (Métiers de l'enseignement, de l'éducation et de la formation) — je te le donne comme repère, car ma base ne détaille pas son contenu : vérifie les mentions et parcours exacts sur MonMaster ou l'Onisep. Ce que je peux te confirmer :
+- les candidatures en M1 de tous les masters passent par monmaster.gouv.fr, avec un calendrier national et un dossier commun à toutes tes candidatures (MonMaster) ;
+- chaque fiche master y indique la mention, le parcours, les diplômes conseillés, les attendus et le taux d'accès de l'an dernier (MonMaster) ;
+- MonMaster est ouvert à tout titulaire (ou futur titulaire) d'un diplôme de niveau bac+3, dont la licence (MonMaster) ;
+- et si tu valides ton M1, l'accès en M2 est de droit (Légifrance).
+
+**Concrètement, ton parcours**
+
+Licence (3 ans, à l'université) → CAPES en fin de L3 → master. Je n'ai pas dans ma base le détail de ce qui se passe après la réussite au concours (stage, titularisation) : pour ça, le site du ministère ou l'Onisep seront plus précis que moi.
+
+Tu en es où toi — en terminale, ou déjà en licence ?
+
+Sources :
+- Ministère de l'Éducation nationale : « La réforme de la formation initiale des professeurs | Ministère de l'Education nationale », https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747 (relevé le 2026-09-27)
+- Ministère de l'Éducation nationale : « Personnels enseignants, personnels d’éducation, psychologues de l’éducation nationale, personnels d’encadrement, personnels de la jeunesse et des sports et personnels administratifs, sociaux, de santé et des bibliothèques – Session 2027 | Ministère de l'Education nationale », https://www.education.gouv.fr/bo/2026/Hebdo36/MENH2622420N (relevé le 2026-09-27)
+- Ministère de l'Éducation nationale : « Concours enseignants de la session 2026 : premiers effets de la réforme de la formation initiale des enseignants | Ministère de l'Education nationale », https://www.education.gouv.fr/concours-enseignants-de-la-session-2026-premiers-effets-de-la-reforme-de-la-formation-initiale-des-505268 (relevé le 2026-09-27)
+- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)
+- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)
+- Légifrance : « Article L612-6-1 - Code de l'éducation - Légifrance », https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033694146 (relevé le 2026-09-27)
+=== FIN TACHE oid=fc3319047a ===
+
+=== TACHE oid=f267c91ba7 ===
+PROFIL : etudiant ; tags : but-vers-ecole, admissions-paralleles
+
+QUESTION DU JEUNE :
+Je suis en BUT GEII 2e annee. Je veux integrer une ecole d'ingenieur apres, comment ca marche les admissions paralleles ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.
+=== FIN TACHE oid=f267c91ba7 ===
+
+=== TACHE oid=a500fcc01b ===
+PROFIL : lyceen ; tags : sante, pass-las, geo
+
+QUESTION DU JEUNE :
+Je veux devenir medecin, je suis a Bordeaux. PASS ou LAS ? Et est-ce que je peux faire la LAS avec une licence de psycho ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié dans les données officielles :
+
+- **Licence - Portail Psychologie /Anthropologie / Sciences de l’éducation, Université de Bordeaux - Bordeaux Métropole - Site Victoire, Bordeaux**
+  - Candidats ayant postulé (2025) : 3305
+  - Passage en MMOPK en 1 ou 2 ans (national) : 25,7 %
+  - Passage en MMOPK, PASS et LAS ensemble (national) : 40,1 %
+  - Places (2025) : 20 places
+  - Répartition des admis, bac général (2025) : 100 %
+  - Répartition des admis, bac professionnel (2025) : 0 %
+  - Répartition des admis, bac technologique (2025) : 0 %
+  - Taux d'accès (2025) : 11 %
+
+Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.
+=== FIN TACHE oid=a500fcc01b ===
+
+=== TACHE oid=e2077e13d0 ===
+PROFIL : lyceen ; tags : taux-insertion, salaire, bts
+
+QUESTION DU JEUNE :
+BTS SIO option SLAM : c'est quoi le taux d'insertion et le salaire a la sortie ? Et apres je peux faire quoi ?
+
+REPONSE DE L'ASSISTANT :
+Le BTS SIO compte deux options : SLAM (solutions logicielles et applications métiers) et SISR (réseaux). Voici ce que je peux te dire, chiffres en main.
+
+**L'insertion : pas de chiffre national dans ma base, mais des chiffres par lycée**
+
+L'insertion est publiée lycée par lycée par InserJeunes. Ma base contient 416 BTS SIO ; j'en ai lu 7 fiches, et voici ce qu'InserJeunes publie pour l'option SLAM (promotion cumul 2023-2024) :
+
+- **Lycée Parc de Vilgenis, Massy** : taux d'emploi à 6 mois 44 %, taux d'emploi à 12 mois 42 %, poursuite d'études 50 %
+- **Lycée Voillaume, Aulnay-sous-Bois** : taux d'emploi à 6 mois 28 %, taux d'emploi à 12 mois 48 %, poursuite d'études 31 %
+- **Lycée Saint Remi, Amiens** : poursuite d'études 55 %
+- **LGT Savary de Mauléon, Les Sables-d'Olonne** : poursuite d'études 64 %
+- **Lycée des Métiers Édouard Gand, Amiens** : poursuite d'études 46 %
+
+(Pour certains lycées, seuls les chiffres de poursuite d'études sont publiés.)
+
+Ce qu'il faut en retenir : selon le lycée, entre un tiers et deux tiers des diplômés continuent leurs études, et le reste se répartit entre emploi et recherche d'emploi. Ça varie beaucoup d'un établissement à l'autre — le chiffre utile pour toi, c'est celui du lycée que tu vises.
+
+**Le salaire à la sortie**
+
+Aucun salaire n'est publié dans mes sources (Parcoursup, InserJeunes). Je ne peux donc pas te donner de chiffre fiable ; pour ça, regarde la fiche InserJeunes du lycée visé ou l'Onisep.
+
+**Et après le BTS SIO SLAM ?**
+
+Deux voies, et les chiffres ci-dessus montrent que les deux sont réellement utilisées :
+
+- **Continuer tes études** : licence informatique à l'université (3 ans), puis master (2 ans) ; ou une école. C'est ce que font 31 à 64 % des diplômés selon les lycées.
+- **Entrer dans la vie active** : le SLAM mène aux métiers du logiciel et des applications métiers. Pour le détail des débouchés et des passerelles exactes vers chaque formation, vérifie sur Parcoursup et l'Onisep, je n'ai pas ces informations vérifiées.
+
+Tu vises des lycées précis ? Dis-moi ta ville ou le lycée qui t'intéresse, et je te donne ses chiffres exacts.
+=== FIN TACHE oid=e2077e13d0 ===
+
+=== TACHE oid=4cdcfcda99 ===
+PROFIL : lyceen ; tags : staps, metier
+
+QUESTION DU JEUNE :
+Je suis sportif et je veux bosser dans le sport mais pas prof d'EPS. STAPS c'est la seule voie ?
+
+REPONSE DE L'ASSISTANT :
+Non, STAPS n'est pas la seule voie — mais c'est la principale porte d'entrée universitaire vers les métiers du sport, et elle ne mène pas qu'au professorat d'EPS.
+
+**STAPS, la voie principale**
+
+C'est une licence (3 ans à l'université, puis master possible en 2 ans), proposée un peu partout en France. Dans ma base, je trouve 50 formations dont l'intitulé contient « sport » (liste tronquée aux 20 premières), dont 18 qui portent « STAPS ». Quelques exemples, chiffres de la session 2025 :
+
+- Licence - Portail STAPS - STAPS (sports), Nantes Université, Nantes : 120 places, taux d'accès 15 %
+- Licence - Portail STAPS, Université de Caen Normandie, Caen : 150 places, taux d'accès 25 %
+- Licence - Portail STAPS, Université de la Réunion - Le Tampon : 90 places, taux d'accès 67 %
+- Licence - Portail STAPS - STAPS, Université de Brest, Brest : 40 places, taux d'accès 40 %
+
+Le taux d'accès (session 2025), c'est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé : ce n'est pas ta probabilité d'être admis, mais ça situe la pression sur chaque formation. Sur celles que j'ai vues, il va de 4 % (parcours kiné de Montpellier) à 67 % (La Réunion) selon l'endroit.
+
+Et STAPS ne se résume pas à l'EPS : plusieurs licences ont des parcours orientés vers la kinésithérapie, par exemple « Parcours STAPS option Kinésithérapie » à l'Université de Montpellier, ou la préparation à l'entrée à l'Ecole de Kinésithérapie et de Rééducation de Saint-Maurice à Paris-Saclay (Orsay). Les parcours exacts varient selon les universités : à vérifier fiche par fiche.
+
+**Les autres voies**
+
+Mon domaine sport n'est pas couvert en détail au-delà de ces licences : j'ai cherché les BUT et BTS avec « sport » ou « animation » dans l'intitulé, et je n'en trouve pas dans ma base — ça ne veut pas dire qu'ils n'existent pas. Pour les voies courtes (BTS, BUT), les écoles spécialisées du sport et les diplômes par l'apprentissage, regarde directement Parcoursup et l'Onisep (rubrique métiers du sport).
+
+Deux questions pour t'aider concrètement :
+- Quel côté du sport t'attire (entraînement, organisation d'événements, santé et rééducation du sportif, commerce du sport) ?
+- Tu cherches dans quelle ville ou région ?
+=== FIN TACHE oid=4cdcfcda99 ===
+
+=== TACHE oid=9b0128e395 ===
+PROFIL : lyceen ; tags : handicap, amenagements
+
+QUESTION DU JEUNE :
+Je suis dyslexique avec un PAP au lycee. Est-ce que les amenagements continuent a la fac et comment on les demande ?
+
+REPONSE DE L'ASSISTANT :
+Bonne nouvelle : oui, les aménagements continuent à la fac — mais ils ne te suivent pas automatiquement. Ton PAP est un dispositif du lycée ; à l'université, c'est **toi** qui dois refaire la démarche, auprès de deux interlocuteurs :
+
+**1. Le référent handicap et le service de santé étudiante (SSE) — pour les études au quotidien**
+
+- Chaque université a un service d'accueil dédié aux étudiants en situation de handicap, qui t'informe sur les équipements disponibles et les démarches à faire ; les dispositifs portent des noms différents selon l'université, qui est autonome. Renseigne-toi directement auprès du référent handicap de ton établissement (Service-public.fr).
+- Des aides techniques peuvent être prévues : tutorat, soutien, preneurs de notes (Service-public.fr).
+- Le service universitaire de santé étudiante (SSE) peut délivrer des certificats de mesures d'aménagement d'études ou d'examens (Service-public.fr).
+
+**2. Le médecin désigné par la CDAPH — pour les examens**
+
+- Pour un aménagement des conditions d'examen ou de concours, tu adresses ta demande à l'un des médecins désignés par la Commission des droits et de l'autonomie des personnes handicapées (CDAPH), **au plus tard à la date limite d'inscription à l'examen** (sauf si la situation se révèle ou change après). Le médecin rend un avis proposant des aménagements, puis l'autorité qui organise l'examen décide et te notifie sa décision (Légifrance).
+- Les aménagements possibles incluent notamment : une majoration du temps imparti, sans dépasser le tiers du temps normal de chaque épreuve (allongeable sur demande motivée du médecin en situation exceptionnelle), l'aménagement des conditions de déroulement des épreuves (conditions matérielles, aides techniques ou humaines), la conservation des notes obtenues pendant 5 ans, l'étalement du passage des épreuves sur plusieurs sessions, et des adaptations ou dispenses d'épreuves (Service-public.fr, Légifrance).
+
+**En pratique, mon conseil :**
+- Dès ton inscription à la fac (même avant la rentrée), contacte le référent handicap et prends rendez-vous au SSE.
+- Apporte ton PAP et ton bilan (orthophonique ou médical) : ils serviront de base, mais la fac fera sa propre évaluation.
+- Pour chaque examen, pense à la demande auprès du médecin désigné par la CDAPH **avant la date limite d'inscription à l'examen** — c'est le point le plus important pour ne rien rater (Légifrance).
+
+À savoir aussi : sur Parcoursup, certaines formations proposent des dispositifs d'accompagnement pédagogique ou parcours personnalisés (classés en deux catégories selon qu'ils allongent ou non la durée des études), et l'établissement doit l'indiquer sur la plateforme pour t'aider à choisir (Légifrance).
+
+Tu comptes t'inscrire dans une université en particulier ? Je peux t'aider à chercher ses formations.
+
+Sources :
+- Service-public.fr : « Étudiant en situation de handicap | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F2326 (relevé le 2026-09-27)
+- Légifrance : « Sous-section 3 : Etudiants handicapés (Articles D613-26 à D613-30) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864683/ (relevé le 2026-09-27)
+- Service-public.fr : « Un jeune en situation de handicap peut-il avoir un aménagement pour passer ses examens ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F15112 (relevé le 2026-09-27)
+- Légifrance : « Section 2 : Phase principale de la procédure nationale de préinscription (Articles D612-1-10 à D612-1-16) - Légifrance », https://www.legifrance.gouv.fr/codes/id/LEGISCTA000036928384 (relevé le 2026-09-27)
+=== FIN TACHE oid=9b0128e395 ===
+
+=== TACHE oid=c85aeb2d2c ===
+PROFIL : lyceen ; tags : but, comparaison
+
+QUESTION DU JEUNE :
+C'est quoi la difference entre un BUT et un BTS ? Lequel est le mieux pour continuer apres en ecole d'ingenieur ?
+
+REPONSE DE L'ASSISTANT :
+Bonne question, c'est un choix classique. Voici l'essentiel :
+
+**La différence principale**
+
+- **BTS** : 2 ans, le plus souvent en lycée. C'est un diplôme de niveau bac+2, très concret, avec un stage en entreprise.
+- **BUT** : 3 ans, en IUT (à l'université). C'est un diplôme de niveau bac+3, avec le grade de licence, qui alterne aussi cours et terrain (stages, souvent projets).
+
+Concrètement : le BUT dure un an de plus et te donne un niveau licence, le BTS te fait sortir un an plus tôt. Les deux sont sélectifs sur Parcoursup (je peux te donner les chiffres précis d'une formation si tu veux).
+
+**Pour viser une école d'ingénieurs ensuite**
+
+Les deux voies peuvent mener à une école d'ingénieurs, mais le BUT a un avantage de niveau : bac+3 avec grade de licence, c'est le niveau généralement attendu pour entrer en école d'ingénieurs par les admissions parallèles (directement dans le cycle ingénieur). Après un BTS (bac+2), les passerelles existent aussi, mais souvent avec une entrée à un niveau différent ou une remise à niveau. Pour les modalités exactes d'admission de chaque école, je n'ai pas d'information vérifiée : le mieux est de regarder Parcoursup, l'Onisep ou les sites des écoles qui t'intéressent.
+
+À savoir aussi : si l'école d'ingénieurs est ton objectif principal, il existe des voies plus directes — les écoles avec prépa intégrée (5 ans après le bac) ou la CPGE (2 ans, puis les concours des écoles). Le BUT reste une bonne option si tu veux un diplôme solide en poche avant de tenter l'école.
+
+Deux questions pour t'aider plus loin : quel domaine t'attire (informatique, mécanique, chimie...) ? Et tu es en quelle voie de bac, avec quelles spécialités ?
+=== FIN TACHE oid=c85aeb2d2c ===

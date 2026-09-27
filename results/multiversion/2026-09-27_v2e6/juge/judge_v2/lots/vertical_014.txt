@@ -1,0 +1,73 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 1, oid dans l'ordre : 0e34eb5163
+
+=== TACHE oid=0e34eb5163 ===
+PROFIL : lyceen ; tags : sante, vague, clarification, medecine
+
+QUESTION DU JEUNE :
+comment on devient médecin ?
+
+REPONSE DE L'ASSISTANT :
+Devenir médecin, c'est l'un des parcours les plus longs : compte grosso modo une décennie d'études après le bac. Voici les étapes dans l'ordre.
+
+**1. Le bac, puis une première année d'accès (pas la médecine directement)**
+
+Jusqu'à la rentrée 2026, on n'entre pas en médecine dès le bac : on passe d'abord par une année de formation spécifique proposée par les universités qui ont une UFR de médecine, qui ouvre l'accès aux formations de médecine, pharmacie, odontologie ou maïeutique — ou vers d'autres formations si ça ne marche pas (Légifrance). Deux portes d'entrée :
+
+- **Le PASS** (parcours d'accès spécifique santé) : avec au moins 60 crédits ECTS, tu peux te présenter à l'accès aux formations de médecine, pharmacie, odontologie et maïeutique. Si tu n'es pas pris, tu peux continuer en 2e année de LAS pour retenter ta chance, ou te réorienter vers une licence ; on ne peut pas redoubler son année de PASS (Ministère de l'Enseignement supérieur).
+- **La LAS** (licence accès santé) : une licence classique avec une option santé. Avec au moins 60 ECTS à la fin de la 1re année, tu peux candidater aux épreuves d'accès, ou attendre la 2e ou la 3e année de LAS pour te présenter (Ministère de l'Enseignement supérieur).
+
+**Attention, une réforme est annoncée** : à partir de la rentrée 2027, le PASS et la LAS seraient remplacés par une voie unique d'accès aux études de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie), avec une première année identique pour tous, harmonisée au niveau national et organisée en trois blocs (santé, disciplinaire, transversal) (Service-public.fr). C'est une mesure annoncée (concertation lancée le 20 octobre 2025), pas encore en vigueur (Service-public.fr), et des passerelles sont aussi prévues, par exemple pour les titulaires d'une licence complète. Selon l'année où tu passes le bac, tu ne vivras donc pas le même système.
+
+**2. Premier cycle : 3 ans**
+
+Une fois admis en médecine, le premier cycle mène au diplôme de formation générale en sciences médicales : six semestres, 180 crédits ECTS, niveau licence (Légifrance).
+
+**3. Deuxième cycle : 3 ans**
+
+Puis vient le diplôme de formation approfondie en sciences médicales : six semestres, 120 crédits ECTS, niveau master (Légifrance). C'est vers la fin du parcours que se joue le choix de la spécialité — sur le concours national qui régit ce choix, je n'ai pas d'information vérifiée dans ma base : vérifie sur le site du ministère de l'Enseignement supérieur.
+
+**4. Troisième cycle : 3 à 6 ans**
+
+Le troisième cycle dure entre trois et six ans selon la spécialité, et il est organisé en trois phases (deux pour les spécialités de trois ans) (Légifrance). C'est là que tu te spécialises, avant de pouvoir exercer.
+
+Pour t'aider plus concrètement, deux questions : tu es en quelle classe cette année ? Et dans quelle ville ou région aimerais-tu étudier ?
+
+Sources :
+- Légifrance : « Section 1 : Modalités d'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (Articles R631-1 à R631-1-12) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence "accès santé" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)
+- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)
+- Légifrance : « Arrêté du 8 avril 2013 relatif au régime des études en vue du premier et du deuxième cycle des études médicales - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027343762 (relevé le 2026-09-27)
+- Légifrance : « Titre III : Les formations de santé (Articles R631-1 à D636-87) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864769/ (relevé le 2026-09-27)
+=== FIN TACHE oid=0e34eb5163 ===
