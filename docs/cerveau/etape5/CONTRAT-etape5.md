@@ -1,8 +1,16 @@
 # Contrat de l'étape 5 : la conversation
 
-Version v0, 27/09/2026, Claudette. Ordre `2026-09-27-1500-claudette-orientai-etape5-conversation` (décision de Matteo
+Version v0.1, 27/09/2026, Claudette.
+
+v0.1 (27/09, après le recompte de Jarvis, avant tout code et tout appel payant) : recompte indépendant de Jarvis
+**identique** (son code, 13h18 : traces, 176 tours, R1 à R4, continuité, écart du prompt, diff v3, « seconde »,
+« Clermont », gate G5, prix relus à 13h17 UTC). La relecture des 28 signalements du profil n'est pas recomptée de son
+côté. Deux corrections : E10 reformulé (1.2 et `relecture_depart.json`) ; mémoire en processus et `--workers 1` du
+Dockerfile (section 8). **Gate G5 gelé** à `478edc71a643` (section 3.1), sur son accord.
+
+v0 (27/09) : première version. Ordre `2026-09-27-1500-claudette-orientai-etape5-conversation` (décision de Matteo
 du 27/09 à 15h, Telegram 10914, relayée par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1
-du contrat du cerveau). Statut : **en attente de la relecture de Jarvis, puis des choix de Matteo (section 10)**.
+du contrat du cerveau). Statut : **recompté par Jarvis (identique), en attente des choix de Matteo (section 10)**.
 
 Cadre : contrat du cerveau v1.2, section 13 (étape 5 = « profil sur plusieurs messages, règle de clarification
 (section 5) », gate = familles clarification et multi-tour du gate F), section 4 (profil retenu le temps de la
@@ -42,7 +50,7 @@ conversation, côté serveur, réinjecté à chaque message, rien de gardé apr�
 ## 1. Point de départ mesuré
 
 Instrument : `docs/cerveau/etape5/mesures/depart_etape5.py` (zéro appel d'API), sortie `depart_etape5.json` (sha256
-`cb1226bcfccc`), relecture à la main de chaque tour signalé dans `relecture_depart.json` (`0293e2328b57`). Traces lues :
+`cb1226bcfccc`), relecture à la main de chaque tour signalé dans `relecture_depart.json` (`9240d39c05e1`). Traces lues :
 tag `2026-09-27_v2e6`, fichiers `v2e6__vertical.jsonl` (79 tours), `v2e6__lot0.jsonl` (67) et
 `palier1bis/v2e6__gatef.jsonl` (32). Les sha256 des trois fichiers sont écrits dans la sortie.
 
@@ -90,7 +98,8 @@ Tours mesurés : tous sauf les pannes et les courts-circuits du filtre (vertical
   signalés au brut sont ce cas. Le gate F n'en a pas souffert (ses 5 questions de clarification n'ont pas de titre),
   mais un compteur qui confond les deux ne peut pas mesurer une conversation. Correctif d'instrument : section 3.3.
 - **Le seul vrai défaut de R1 et R2** est E10 (« J'ai raté PASS, je veux aller vers l'informatique ») : la réponse
-  s'ouvre sur une question, pose deux fois la même (les 60 ECTS), puis la zone. 1 tour sur 176 : aucun correctif
+  ouvre par une phrase (« Bonne nouvelle : tu ne repars pas forcément de zéro »), puis pose sa première question à 53
+  caractères, avant toute orientation ; elle pose deux fois la même (les 60 ECTS), puis la zone. 1 tour sur 176 : aucun correctif
   proposé, le gate G5 le mesure.
 - **R4** : 0 redemande. Deux tours (V-INF-19 t1, F-MINF-19 t1) demandent si l'alternance est indispensable dès la 1re
   année après « j'aimerais bien l'alternance » : c'est une précision, pas une redemande.
@@ -171,8 +180,8 @@ ce sera mesuré et rapporté, pas corrigé dans ce lot sans nouveau choix).
 
 ### 3.1 Le fichier
 
-`docs/cerveau/etape5/gate_g5/conversations_g5.json`, version v0, sha256 `478edc71a643`. Il sera **gelé** par ce sha
-après le recompte de Jarvis, avant toute ligne de code : aucun changement après, sinon un amendement daté avant le run.
+`docs/cerveau/etape5/gate_g5/conversations_g5.json`, version v0, sha256 `478edc71a643`. **Gelé à ce sha le 27/09 (v0.1)**, après le recompte de Jarvis et avant toute ligne de code :
+aucun changement après, sinon un amendement daté avant le run.
 
 12 conversations, 45 tours, écrites depuis les sections 4 et 5 du contrat du cerveau, sans lire aucune réponse des
 bancs à ces messages. Les codes INSEE viennent de la table des communes de la base C (COG, geo.api), relus le 27/09 par
@@ -331,8 +340,10 @@ sabotable sans le réécrire. Vérifiée par un test qui envoie un champ `nom` e
 À écrire dans le rapport, avec les mesures. Ce qu'on sait déjà, sans mesure de charge :
 - **aucune nouvelle dépendance prévue** : pydantic et httpx sont déjà dans `requirements.lock` (l.21 `httpx==0.28.1`,
   l.38 `pydantic==2.12.5`, relu le 27/09) ;
-- **état côté serveur, en mémoire de processus** : un seul processus sur Railway suffit. Plusieurs instances
-  demanderaient une affinité de session ou un stockage partagé (non traité ici, supposé hors du besoin de la démo) ;
+- **état côté serveur, en mémoire de processus** : le Dockerfile de main impose un seul worker (l.44-46,
+  `--workers 1`, à cause de `_pipeline.last_validation` ; relevé par Jarvis, relu le 27/09). La mémoire en processus
+  tient donc sur cette image. À revérifier sur le déploiement réel de Railway au moment de la prod (nombre
+  d'instances). Plusieurs instances demanderaient une affinité de session ou un stockage partagé, non traité ici ;
 - **une variable d'environnement** au plus : la durée d'expiration (valeur par défaut dans le code, E5-5) ;
 - **l'identifiant de conversation** doit venir du front (`OrientAI_Platform`) : à prévoir dans l'ordre de mise en
   prod, qui écrira la route `/v2/answer/stream` (contrat du cerveau, section 10).

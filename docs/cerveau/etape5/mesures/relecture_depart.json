@@ -15,7 +15,7 @@
    "V-MAT-09 t0": {"verdict": "faux_positif", "pourquoi": "2 titres ; 1 question à l'élève"},
    "V-SAN-07 t0": {"verdict": "faux_positif", "pourquoi": "1 titre ; 2 questions à l'élève (classe, voie de bac)"},
    "L08 t0": {"verdict": "faux_positif", "pourquoi": "2 titres ; 2 questions à l'élève"},
-   "E10 t0": {"verdict": "violation", "pourquoi": "la réponse s'ouvre sur une question (53 caractères avant), pose deux fois la même question (60 ECTS) puis la zone : 3 questions, pas de réponse d'abord"},
+   "E10 t0": {"verdict": "violation", "pourquoi": "la réponse ouvre par une phrase (« Bonne nouvelle : tu ne repars pas forcément de zéro ») puis pose sa première question à 53 caractères, avant toute orientation ; elle pose deux fois la même question (60 ECTS) puis la zone : 3 questions"},
    "E18 t0": {"verdict": "faux_positif", "pourquoi": "« Honnêtement ? » ouvre une réponse ; 2 questions à l'élève à la fin"},
    "L24 t0": {"verdict": "ambigu", "pourquoi": "questions de réflexion dans le corps (« qu'est-ce qui te fait lever le matin ») puis 2 questions à l'élève à la fin"}
   }
