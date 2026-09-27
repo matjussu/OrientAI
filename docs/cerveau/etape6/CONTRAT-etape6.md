@@ -1,9 +1,12 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v1.3, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1.4, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
 relevées par Jarvis (section 11).
+
+v1.4 (27/09, après le passage 1, avant tout rejeu) : thème en préférence, rejeu de la recherche, C2 en
+publication seule, URL décodées, correctif d'instrument de G7, diff du prompt v2.1 soumis à Matteo, section 6 ter.9.
 
 v1.3 (27/09, avant la seconde indexation) : décision de Jarvis b puis a, variante « titre de la page » déclarée
 dernière, section 6 ter.4.
@@ -999,6 +1002,46 @@ des vœux ») et D611-15 (« une fois la proposition acceptée »), en attribuan
 fusionne pas en un seul fait.
 
 **Arrêt ici** : pas de 1 bis ni de passage 2 sans le retour de Jarvis.
+
+### 6 ter.9 Amendement v1.4 (27/09, après la lecture du passage 1 par Jarvis, AVANT tout rejeu et tout passage 2)
+
+**Diagnostic de Jarvis (02h49), recompté depuis les traces.** Sur 67 appels à `chercher_connaissance`, 13 rendent
+« rien trouvé » et 17 filtrent sur un thème autre que celui des sections attendues. C'est la cause dominante des ratés
+de G2 :
+- ADM-02 : T1 au lieu de T3 ;
+- ADM-03 : premier appel en T5 au lieu de T3 ;
+- ADM-04 : six appels en T6 et T1 au lieu de T3 ;
+- CUR-01 : T9 au lieu de T5 (« BUT en apprentissage » tombe sur la frontière entre apprentissage et cursus).
+
+Le découpage T1 à T9 est flou par nature, et le filtre dur le fait payer au modèle. AID-02 est d'une autre nature :
+bon thème, mais pas la bonne section parmi 4. ADM-03 reste « rien trouvé » même en T3.
+
+**Correctifs généraux, autorisés par Jarvis et écrits avant d'être codés** :
+1. **Le thème devient une préférence, plus un filtre.** La recherche porte toujours sur tout le corpus. Le thème
+   demandé ne sert qu'à départager deux sections à score fusionné égal : il passe avant l'identifiant dans l'ordre de
+   tri. Aucun paramètre n'est ajouté. Le seuil de 0,82 et k = 60 ne changent pas. Témoin : une requête bien formulée
+   avec un mauvais thème doit rendre la section, ce qui rougit sur l'ancien code.
+2. **Rejeu de la seule recherche, sans GLM**, sur les 67 requêtes du passage 1 telles qu'envoyées (question et thème),
+   avant et après le correctif 1. Il ne faut que les embeddings des requêtes, dans le plafond des embeddings.
+   - Témoin : le rejeu « avant » doit retrouver exactement les sections enregistrées dans les traces.
+   - On publie G2 recalculé et les « rien trouvé ».
+   - **C'est une vérification du correctif, pas un réglage** : si ça ne s'améliore pas, on n'ajuste rien d'autre sur
+     ces requêtes.
+3. **C2 passe en publication seule** (`C2_REECRIT = False`), par la règle écrite en 5.3 : précision de 0 sur 9, lue
+   un par un (6 ter.8). C1 reste en réécriture.
+4. **Rendu : URL décodées** dans la liste « Sources », pour supprimer l'artefact des « 3 % » de G8. Témoin : recompte
+   de G8 sur les rendus du passage 1, retraités hors ligne.
+5. **G7, correctif d'instrument déclaré comme tel.** Pour une section en vigueur, la négation (« seulement annoncé »,
+   « pas encore en vigueur ») n'est cherchée que dans les phrases qui portent le fait du concours (« bac + 3 »,
+   « niveau licence »), et non dans toute la réponse. Le brut du passage 1 (1/2) reste publié à côté.
+6. **HOR-01 relève du prompt.** « Réponse générale honnête » hors domaine autorise le modèle à affirmer de mémoire des
+   modalités d'admission. Un diff minimal du prompt v2 est préparé (`prompt_conseiller_v2_1.txt`,
+   `prompt_v2_v2_1.diff`) et soumis à Matteo par Jarvis. **Le prompt v2.1 n'est chargé qu'avec son accord.**
+
+**Rien sur SAN-05** (notion fausse avec une citation valide) : c'est la limite écrite en 5.3, le juge la verra. Elle
+est publiée.
+
+**Ensuite, arrêt** : pas de passage 2 avant le feu vert de Jarvis, qui attend la réponse de Matteo sur le prompt.
 
 ## 7. Périmètre du lot
 
