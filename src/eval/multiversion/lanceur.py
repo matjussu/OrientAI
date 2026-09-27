@@ -15,6 +15,7 @@ import statistics
 import threading
 import time
 import traceback
+import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -29,9 +30,12 @@ BANCS = {
     "gatef": REPO / "docs/cerveau/gate_f/requetes_gate_f.json",
     # Gate G6 de l'étape 6 (CONTRAT-etape6, section 6), gelé le 27/09 (6 bis.3).
     "g6": REPO / "docs/cerveau/etape6/gate_g6/questions_g6.json",
+    # Gate G5 de l'étape 5 (CONTRAT-etape5, section 3), gelé le 27/09 (v0.1).
+    "g5": REPO / "docs/cerveau/etape5/gate_g5/conversations_g5.json",
 }
 # sha256 fixés au protocole (section 3) : un banc modifié n'est pas le même instrument.
-BANCS_SHA = {"vertical": "f467374be3d7", "lot0": "5b268bf34d91", "gatef": "5c78dc6e9001", "g6": "8fd481c6aeca"}
+BANCS_SHA = {"vertical": "f467374be3d7", "lot0": "5b268bf34d91", "gatef": "5c78dc6e9001", "g6": "8fd481c6aeca",
+             "g5": "478edc71a643"}
 RESULTATS = REPO / "results/multiversion"
 PLAFONDS_USD = {"openai": 9.5, "mistral": 8.0}  # protocole v0.3, plafond OpenAI date du 25/09 12h04
 
@@ -69,6 +73,9 @@ def charger_banc(nom: str) -> tuple[list[dict], str]:
         return [{"id": q["id"], "persona": "gate_f" if nom == "gatef" else "gate_g6", "domaine": q.get("domaine"),
                  "tags": [q["famille"]],
                  "turns": q["tours"]} for q in doc["questions"]], sha
+    if nom == "g5":
+        return [{"id": c["id"], "persona": "gate_g5", "domaine": c.get("domaine"), "tags": [c["famille"]],
+                 "turns": [t["message"] for t in c["tours"]]} for c in doc["conversations"]], sha
     return doc["items"], sha
 
 
@@ -137,10 +144,13 @@ class Budget:
 def _jouer_conversation(version, item: dict, banc: str) -> list[dict]:
     history: list[dict] = []
     tours = []
+    # Étape 5 (CONTRAT-etape5, K4) : une version qui tient sa mémoire par conversation reçoit un identifiant, unique à
+    # chaque jeu de la conversation (une conversation rejouée dans le même processus repart d'un état neuf).
+    cid = f"{banc}:{item['id']}:{uuid.uuid4().hex[:8]}" if getattr(version, "PAR_CONVERSATION", False) else None
     for turn, question in enumerate(item["turns"]):
         t0 = time.time()
         try:
-            r, erreur = version.ask(question, history), None
+            r, erreur = (version.ask(question, history, conversation=cid) if cid else version.ask(question, history)), None
             if not (r.get("reponse") or "").strip():
                 # L'usage et la trace d'une réponse vide sont gardés : jetés, le coût du tour disparaissait du
                 # registre (constaté au palier 0 du v2, 25/09).

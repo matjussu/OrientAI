@@ -49,15 +49,50 @@ class MettreAJourProfil(_Champs):
     """Enregistre ce que l'élève a dit de lui. Ne renseigner que ce qu'il a dit ; un champ absent reste inchangé."""
 
 
+# Étape 5 (docs/cerveau/etape5/CONTRAT-etape5.md, choix E5-2 à E5-4 de Matteo, 10922) : le schéma envoyé au modèle par
+# la version v2e5 seulement. Les versions antérieures gardent `MettreAJourProfil`, à l'identique (section 13.5).
+NiveauE5 = Literal["seconde", "premiere", "terminale", "bac_obtenu", "bac+1", "bac+2", "bac+3", "bac+4", "bac+5"]
+SANS_NOM = "jamais un nom de personne ni le nom d'un établissement que l'élève fréquente"
+
+
+class MettreAJourProfilE5(_Champs):
+    """Enregistre ce que l'élève a dit de lui. Ne renseigner que ce qu'il a dit ; un champ absent reste inchangé. Une
+    valeur refusée n'empêche pas d'enregistrer les autres : l'outil dit laquelle, avec les valeurs admises."""
+
+    niveau_actuel: NiveauE5 | None = None
+    commune: str | None = Field(None, max_length=80, description="commune où l'élève vit ou étudie aujourd'hui "
+                                "(« je suis en L1 à Lyon 3 » : Lyon)")
+    pret_a_partir: bool | None = Field(None, description="false si l'élève veut rester près de chez lui (« pas loin », "
+                                       "« rester dans ma région ») ; true s'il accepte de partir loin")
+    zone_visee: list[str] | None = Field(None, max_length=10, description="lieux où l'élève veut étudier quand ils "
+                                         "diffèrent de sa commune : régions, départements (leur numéro, ex. 23) ou "
+                                         "communes (« rester en Bretagne », « je vise Toulouse »)")
+    interets: list[str] | None = Field(None, max_length=10, description=SANS_NOM)
+    a_eviter: list[str] | None = Field(None, max_length=10, description="ce que l'élève exclut (jamais une inclusion) ; "
+                                       + SANS_NOM)
+
+    @field_validator("zone_visee")
+    @classmethod
+    def _zones_courtes(cls, v: list[str] | None) -> list[str] | None:
+        if v is not None and any(len(x) > 80 for x in v):
+            raise ValueError("chaque lieu fait au plus 80 caractères")
+        return v
+
+
 class Profil(_Champs):
+    niveau_actuel: NiveauE5 | None = None
     code_insee: str | None = None
+    # Lieux visés résolus par l'outil : {"region": nom} | {"departement": code} | {"commune": nom, "code_insee": code}.
+    zone_visee: list[dict] | None = None
     formations_citees: list[str] = Field(default_factory=list)
 
-    def fusionner(self, maj: MettreAJourProfil, code_insee: str | None = None) -> "Profil":
+    def fusionner(self, maj: _Champs, code_insee: str | None = None, zone_visee: list[dict] | None = None) -> "Profil":
         donnees = self.model_dump()
-        donnees.update({k: v for k, v in maj.model_dump().items() if v is not None})
+        donnees.update({k: v for k, v in maj.model_dump().items() if v is not None and k != "zone_visee"})
         if maj.commune is not None:
             donnees["code_insee"] = code_insee
+        if zone_visee is not None:
+            donnees["zone_visee"] = zone_visee
         return Profil(**donnees)
 
     def citer(self, ids: list[str]) -> None:

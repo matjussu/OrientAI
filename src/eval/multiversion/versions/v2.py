@@ -47,6 +47,7 @@ class V2:
     RAISONNEMENT = None      # reasoning_effort envoyé à l'API (None : paramètre absent, comme à l'étape 3)
     ECHEANCE = None          # échéance du message (lot C) ; None : timeout par appel et 3 essais, comme aux étapes 3 et 4
     CONNAISSANCE = False     # étape 6 : outil chercher_connaissance et contrôles C1 à C3 (v2e6)
+    CONVERSATION = False     # étape 5 : schéma de profil E5, mise à jour partielle, zone visée (v2e5)
 
     def __init__(self):
         self.outils = Outils()
@@ -64,7 +65,7 @@ class V2:
             client = ClientCompte(Mistral(api_key=_cle_mistral(), server_url=SERVEUR, timeout_ms=TIMEOUT_MS))
             self._local.client, self._local.pipeline = client, Pipeline(
                 client, outils=self.outils, prompt=self.PROMPT, reasoning_effort=self.RAISONNEMENT,
-                echeance_s=self.ECHEANCE, connaissance=self.CONNAISSANCE)
+                echeance_s=self.ECHEANCE, connaissance=self.CONNAISSANCE, conversation=self.CONVERSATION)
         return self._local.client, self._local.pipeline
 
     def empreinte(self) -> dict:
