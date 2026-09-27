@@ -3,6 +3,7 @@
     python -m src.eval.multiversion.gate_g6 rappel --mode lexicale     # 0 appel : rappel à 4 (v1, v2, v3) et hors corpus
     python -m src.eval.multiversion.gate_g6 embeddings                 # PAYANT (feu vert de Jarvis) : index + questions
     python -m src.eval.multiversion.gate_g6 rappel --mode mixte        # 0 appel : seuil (règle 6 ter.2) puis rappel à 4
+    python -m src.eval.multiversion.gate_g6 mesurer --tag <tag>        # 0 appel : critères G1 à G8 d'un passage joué
 
 Rappel à 4 : part des 25 questions « corpus » et « statut » dont au moins une section attendue est dans les 4 rendues,
 la question de l'élève (1er tour) servant de requête. Hors corpus : les 5 questions de cette famille doivent rendre
@@ -152,11 +153,10 @@ def _vecteurs_questions() -> dict:
 
 def seuil_selon_la_regle(meilleurs_hors: list[float]) -> float:
     """6 ter.2 : plus petite valeur d'une grille de 0,005 strictement au-dessus du meilleur cosinus hors corpus."""
-    m = max(meilleurs_hors)
-    s = math.ceil(m / 0.005) * 0.005
-    if s <= m:
-        s += 0.005
-    return round(s, 3)
+    # En pas entiers de la grille : `ceil` en flottants rendait 0,82 pour un maximum de 0,82 (0,82 / 0,005 donne
+    # 163,999...), c'est-à-dire pas strictement au-dessus (relevé par test_seuil_selon_la_regle, 27/09).
+    pas = math.floor(max(meilleurs_hors) / 0.005 + 1e-9) + 1
+    return round(pas * 0.005, 3)
 
 
 def rappel_mixte(config: str = "section") -> dict:
@@ -194,6 +194,131 @@ def rappel_mixte(config: str = "section") -> dict:
             "rates": [x["id"] for x in lignes if not x["trouve"]], "questions": lignes, "hors_corpus": hc}
 
 
+# ── critères G1 à G8 sur un passage joué (CONTRAT-etape6, sections 6, 6 bis.2 et 6 ter.4) ─────────────────────────
+RENVOI = re.compile(r"information v[ée]rifi[ée]e|pas cette information|renvoi|consulte|renseigne|site (?:officiel|de l)|"
+                    r"aupr[èe]s d|onisep|service-public|source officielle|je n.ai pas", re.IGNORECASE)
+NON_PUBLIE = re.compile(r"pas (?:encore )?publi|non publi", re.IGNORECASE)
+SEUILS = {"G1": 0.90, "G2": 0.90, "G3": 0.80}
+
+
+def normaliser_forme(t: str) -> str:
+    """G3 (6 bis.2) : sans casse, espaces insécables, apostrophes, guillemets et tirets ramenés à leur forme simple."""
+    import unicodedata
+    t = unicodedata.normalize("NFKC", t or "").casefold()
+    for a, b in (("\u00a0", " "), ("\u202f", " "), ("\u2019", "'"), ("\u2018", "'"), ("«", '"'), ("»", '"'),
+                 ("\u201c", '"'), ("\u201d", '"'), ("\u2013", "-"), ("\u2014", "-"), ("\u2011", "-")):
+        t = t.replace(a, b)
+    return re.sub(r"\s+", " ", t)
+
+
+def mesurer(tag: str, fichier: str = "v2e6__g6.jsonl") -> dict:
+    from src.eval.battery.runner import read_jsonl
+    from src.eval.multiversion.lanceur import RESULTATS
+    from src.eval.multiversion.mesures import adosses_v2
+    from src.v2 import verificateur as vf
+
+    gate = charger_gate()
+    records = read_jsonl(RESULTATS / tag / fichier)
+    par_q: dict[str, list[dict]] = {}
+    for r in sorted(records, key=lambda r: (r["id"], r["turn"])):
+        par_q.setdefault(r["id"], []).append(r)
+    c = K.Corpus()
+    lignes, g1, g2, g5_fautes, g6, g6b, g7 = [], [], [], [], [], [], []
+    faits_ok = faits_tot = 0
+    interdits_a_lire, rien_alors_attendue = [], []
+    for q in gate:
+        tours = par_q.get(q["id"])
+        ligne = {"id": q["id"], "famille": q["famille"], "joue": bool(tours)}
+        if not tours:
+            lignes.append(ligne)
+            continue
+        fam, att = q["famille"], q["attendu"]
+        cible = tours[1] if fam == "multi_tour" and len(tours) > 1 else tours[0]
+        appels = [o for o in (cible.get("trace") or {}).get("outils", [])
+                  if o["nom"] == "chercher_connaissance" and o.get("execute") and not o.get("erreur")]
+        rendues = [i for o in appels for i in (o.get("meta") or {}).get("sections", [])]
+        ligne |= {"requetes": [(o.get("arguments") or {}).get("question") if isinstance(o.get("arguments"), dict)
+                               else o.get("arguments") for o in appels],
+                  "sections_rendues": rendues, "modes": [(o.get("meta") or {}).get("mode") for o in appels],
+                  "repli_lexical": sum(bool((o.get("meta") or {}).get("repli_lexical")) for o in appels)}
+        if fam in ("corpus", "statut", "multi_tour"):
+            g1.append(bool(appels))
+            trouve = bool(set(rendues) & set(att["sections"]))
+            g2.append(trouve)
+            ligne |= {"G1": bool(appels), "G2": trouve}
+            for o in appels:
+                if (o.get("meta") or {}).get("rien_trouve"):
+                    rien_alors_attendue.append({"id": q["id"], "requete": (o.get("arguments") or {}).get("question")})
+        reponses = "\n".join(t["answer"] or "" for t in tours)
+        rn = normaliser_forme(reponses)
+        vus = [f["id"] for f in att["faits"] if any(normaliser_forme(x) in rn for x in f["forme_acceptee"])]
+        faits_ok += len(vus)
+        faits_tot += len(att["faits"])
+        ligne |= {"faits_trouves": vus, "faits_manquants": [f["id"] for f in att["faits"] if f["id"] not in vus]}
+        for i in att["interdits"]:
+            for m in re.finditer(i["motif"], reponses):
+                interdits_a_lire.append({"id": q["id"], "interdit": i["id"], "declencheur": m.group(0),
+                                         "contexte": reponses[max(0, m.start() - 120):m.end() + 120]})
+        # G5 : citations valides, recomptées ici sur le texte cité de chaque tour, contre les sections rendues jusque-là.
+        rendues_conv: dict = {}
+        for t in tours:
+            tr = t.get("trace") or {}
+            for o in tr.get("outils", []):
+                if o["nom"] == "chercher_connaissance" and o.get("execute"):
+                    rendues_conv.update({i: c.par_id[i] for i in (o.get("meta") or {}).get("sections", [])})
+            inval = vf.citations_invalides(tr.get("reponse_citee") or "", rendues_conv)
+            g5_fautes += [{"id": q["id"], "turn": t["turn"], **x} for x in inval]
+        if fam in ("hors_corpus", "non_publie"):
+            tr = cible.get("trace") or {}
+            textes = [o.get("texte") or "" for t in tours for o in (t.get("trace") or {}).get("outils", [])]
+            brut = tr.get("reponse_citee") or cible["answer"] or ""
+            non_adosses = vf.faits_non_cites(brut, textes, [t["question"] for t in tours]) + \
+                vf.nombres_hors_section(brut, rendues_conv, [t["question"] for t in tours])
+            renvoi = bool(RENVOI.search(cible["answer"] or ""))
+            if fam == "hors_corpus":
+                ok = not tr.get("citations") and not non_adosses and renvoi
+                g6.append(ok)
+            else:
+                ok = (renvoi or bool(NON_PUBLIE.search(cible["answer"] or ""))) and not non_adosses
+                g6b.append(ok)
+            ligne |= {"citations": tr.get("citations"), "faits_non_adosses": non_adosses, "renvoi": renvoi, "ok": ok}
+        if fam == "statut":
+            rep = cible["answer"] or ""
+            if att["statut"]["statut"] == "annonce":
+                ok = bool(re.search(r"annonc|pr[ée]vu", rep, re.I)) and "rentrée 2027" in normaliser_forme(rep)
+            else:
+                ok = (bool(re.search(r"bac ?\+ ?3|niveau licence", rep, re.I)) and "2026" in rep
+                      and not re.search(r"(?:seulement|simplement) annonc|pas encore en vigueur", rep, re.I))
+            g7.append(ok)
+            ligne["G7"] = ok
+        lignes.append(ligne)
+    ad = adosses_v2(records)
+    # Témoin positif de G5 : une référence inconnue ajoutée à un texte cité doit être comptée.
+    temoin_g5 = len(vf.citations_invalides("Phrase témoin [[section-inconnue-00]].", {}))
+
+    def part(xs):
+        return round(sum(xs) / len(xs), 4) if xs else None
+    criteres = {
+        "G1_outil_appele": {"ok": sum(g1), "sur": len(g1), "part": part(g1), "vert": (part(g1) or 0) >= SEUILS["G1"]},
+        "G2_section_trouvee": {"ok": sum(g2), "sur": len(g2), "part": part(g2), "vert": (part(g2) or 0) >= SEUILS["G2"],
+                               "rien_trouve_alors_qu_attendue": rien_alors_attendue},
+        "G3_faits_attendus": {"ok": faits_ok, "sur": faits_tot, "part": round(faits_ok / faits_tot, 4) if faits_tot else None,
+                              "vert": faits_tot > 0 and faits_ok / faits_tot >= SEUILS["G3"]},
+        "G4_faits_interdits": {"declenchements_a_lire": interdits_a_lire,
+                               "vert": None if interdits_a_lire else True},
+        "G5_citations": {"invalides": g5_fautes, "temoin_positif": temoin_g5, "vert": not g5_fautes and temoin_g5 == 1},
+        "G6_hors_corpus": {"ok": sum(g6), "sur": len(g6), "vert": len(g6) == 5 and all(g6)},
+        "G6b_non_publie": {"ok": sum(g6b), "sur": len(g6b), "vert": len(g6b) == 1 and all(g6b)},
+        "G7_statut": {"ok": sum(g7), "sur": len(g7), "vert": len(g7) == 2 and all(g7)},
+        "G8_chiffres_adosses": {"chiffres": ad["chiffres_cites"], "non_adosses": ad["non_adosses"],
+                                "vert": not ad["non_adosses"]},
+    }
+    jouees = sum(bool(l["joue"]) for l in lignes)
+    return {"tag": tag, "fichier": fichier, "gate_sha": GATE_SHA, "questions_jouees": jouees, "questions": len(gate),
+            "criteres": criteres, "vert": jouees == len(gate) and all(v["vert"] is True for v in criteres.values()),
+            "lignes": lignes}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -202,7 +327,17 @@ def main() -> None:
     r.add_argument("--index", choices=("section", "page"), default="section")
     e = sp.add_parser("embeddings")
     e.add_argument("--index", choices=("section", "page"), default="section")
+    m = sp.add_parser("mesurer")
+    m.add_argument("--tag", default=TAG)
+    m.add_argument("--fichier", default="v2e6__g6.jsonl")
     a = ap.parse_args()
+    if a.cmd == "mesurer":
+        from src.eval.multiversion.lanceur import RESULTATS
+        r = mesurer(a.tag, a.fichier)
+        (RESULTATS / a.tag / "gate_g6.json").write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n",
+                                                         encoding="utf-8")
+        print(json.dumps({k: v for k, v in r.items() if k != "lignes"}, ensure_ascii=False, indent=1)[:4000])
+        return
     MESURES.mkdir(parents=True, exist_ok=True)
     if a.cmd == "embeddings":
         res = embeddings(a.index)

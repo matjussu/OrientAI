@@ -22,7 +22,9 @@ Section périmée : `date_reverification` dépassée à la date du jour (ou à `
 
 Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `seuil_ignore` : le seuil de « rien trouvé » n'est plus appliqué ;
-- `perime_muet` : une section périmée n'est plus signalée.
+- `perime_muet` : une section périmée n'est plus signalée ;
+- `embed_coupe` : l'API d'embedding est simulée en panne (l'outil doit rendre un résultat lexical, marqué) ;
+- `repli_absent` : le repli lexical est supprimé (une panne d'embedding fait alors échouer l'outil).
 """
 from __future__ import annotations
 
@@ -59,7 +61,7 @@ THEMES = {"T1": "calendrier et règles de Parcoursup", "T2": "MonMaster et droit
           "T5": "diplômes, cursus et concours", "T6": "réorientation, passerelles, dispenses",
           "T7": "bourses et aides", "T8": "césure", "T9": "handicap, apprentissage, mobilité internationale"}
 STATUTS = {"en_vigueur": "en vigueur", "annonce": "ANNONCÉ, pas encore en vigueur", "abroge": "ABROGÉ"}
-SABOTAGES = ("seuil_ignore", "perime_muet")
+SABOTAGES = ("seuil_ignore", "perime_muet", "embed_coupe", "repli_absent")
 _VIDES = set("""le la les l de du des d un une et ou a au aux en pour par sur dans avec sans chez entre est sont etre
 avoir ai as avez ont que qui quoi quand comment combien pourquoi je j tu il elle on nous vous ils elles me m te t se s
 mon ma mes ton ta tes son sa ses notre votre leur leurs ce cet cette ces c ca cela y ne n pas plus faut peut peux
@@ -223,7 +225,10 @@ class Corpus:
         cité depuis une section est adossé à cette section, comme un chiffre de fiche l'est à sa fiche."""
         out = []
         for s in sections:
-            for c in chiffres(s["texte"]):
+            # `numbers.py` (instrument figé) ne lit pas « 105\xa0€ » : l'espace insécable est ramené à une espace pour
+            # l'extraction seulement (le texte rendu reste mot pour mot). Mesure du 27/09 : 27 chiffres lus sur le
+            # texte brut, voir la docstring de `valeurs` dans CONTRAT-etape6 (section 6 ter.6).
+            for c in chiffres(s["texte"].replace("\u00a0", " ").replace("\u202f", " ")):
                 out.append({"valeur": c.value, "unite": c.unit, "id": s["id"], "cle": "procedure",
                             "source_id": s["source_id"], "portee": None, "libelle": None})
         return out

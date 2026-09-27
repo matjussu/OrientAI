@@ -14,11 +14,21 @@ candidats, vœux, propositions, admis, inscrits, diplômés (tolérance 0,5 comm
 - absence (6.2) : une phrase qui affirme qu'une formation n'existe pas, quand un résultat d'outil du tour était
   tronqué, avait des candidats non montrés, ou était vide.
 
+Étape 6 (CONTRAT-etape6, section 5.3), trois contrôles de plus sur les faits de procédure, déterministes :
+- C1, citation : chaque `[[id]]` doit être une section rendue par `chercher_connaissance` dans la conversation ;
+- C2, nombres de la phrase citée : chaque date, durée ou compte d'une phrase qui cite une section doit être dans le
+  texte d'une section citée par cette phrase, ou être un repère du prompt (phrase nommant son cursus), ou venir de
+  l'élève ; sinon, réécriture (tant que la précision mesurée au palier 1 le permet, `C2_REECRIT`) ;
+- C3, signal : les mêmes faits dans une phrase NON citée, non adossés, sont comptés et tracés, jamais réécrits
+  (précision du prototype 7/53, CONTRAT-etape6 section 1.6).
+
 Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `verificateur_laisse_passer` : tout chiffre est déclaré adossé ;
 - `garder_phrase` : le retrait des phrases non adossées ne retire rien ;
 - `libelle_laisse_passer` : aucun chiffre n'est déclaré mal nommé ;
-- `absence_laisse_passer` : aucune absence n'est relevée.
+- `absence_laisse_passer` : aucune absence n'est relevée ;
+- `citation_laisse_passer` : aucune citation n'est déclarée invalide ;
+- `nombres_cites_laisse_passer` : aucun nombre de phrase citée n'est relevé.
 """
 from __future__ import annotations
 
@@ -27,7 +37,8 @@ import re
 
 from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
 
-SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer")
+SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
+             "citation_laisse_passer", "nombres_cites_laisse_passer")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -217,7 +228,7 @@ def motif_incomplet(outils_du_tour: list[dict]) -> str | None:
 
 
 def message_reecriture(non_adosses: list[dict], libelles: list[dict] | None = None,
-                       absences_: list[str] | None = None, motif: str | None = None) -> str:
+                       absences_: list[str] | None = None, motif: str | None = None, procedure: str = "") -> str:
     morceaux = []
     if non_adosses:
         morceaux.append(REECRITURE.format(liste=", ".join(dict.fromkeys(_fmt(c["valeur"], c["unite"])
@@ -227,6 +238,8 @@ def message_reecriture(non_adosses: list[dict], libelles: list[dict] | None = No
             f"{_fmt(c['valeur'], c['unite'])} = « {c['libelle']} » ({c['faute']})" for c in libelles))))
     if absences_:
         morceaux.append(REECRITURE_ABSENCE.format(motif=motif, phrases=" | ".join(absences_)))
+    if procedure:
+        morceaux.append(procedure)
     return " ".join(morceaux + [REECRITURE_FIN])
 
 
@@ -281,3 +294,171 @@ def _ligne_tableau_fautive(ligne: str, texte: str, valeurs: list[dict], eleve) -
         return False
     en_tete = "\n".join([bloc[0], bloc[1], ligne])
     return any(ligne.strip() == c["ligne"] for c in verifier(en_tete, valeurs, eleve)["non_adosses"])
+
+
+# ── Étape 6 : faits de procédure (CONTRAT-etape6, section 5.3) ────────────────────────────────
+# C2 réécrit tant que sa précision n'est pas mesurée sous 90 % au palier 1 (section 5.3) ; sinon il est seulement tracé.
+C2_REECRIT = True
+CITATION = re.compile(r"\[\[([A-Za-z0-9][A-Za-z0-9_.-]*)\]\]")
+REECRITURE_CITATION = ("Ces références ne viennent d'aucun résultat de chercher_connaissance de cette conversation : "
+                       "{liste}. Retire les phrases qui les portent, ou cherche la section qui les donne.")
+REECRITURE_NOMBRES = ("Ces dates, durées ou nombres ne sont pas dans la section que ta phrase cite : {liste}. Reprends "
+                      "ce que dit la section, tel qu'elle l'écrit.")
+_NOMBRES_MOTS = {"un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8,
+                 "neuf": 9, "dix": 10, "douze": 12}
+_N = r"(?<![\d])(?<!\d )(\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze)"
+_MOIS = ("janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre",
+         "decembre")
+_M = "(" + "|".join(_MOIS) + ")"
+_FAITS = {
+    "duree": re.compile(_N + r" (ans?|annees?|semestres?|mois|semaines?)\b"),
+    "date": re.compile(r"\b(1er|\d{1,2}) " + _M + r"\b|\b" + _M + r" (20\d\d)\b"),
+    "echeance": re.compile(r"\b(?:depuis|a partir de|des|jusqu a|avant) (?:la |l )?(?:rentree|session|campagne|annee)? ?"
+                           r"(20\d\d)\b|\brentree (20\d\d)\b"),
+    "compte": re.compile(_N + r" (voeux|sous voeux|tentatives?|candidatures?|fois|ects|credits)\b|\bechelon (\d)\b"),
+}
+_DATE_CHIFFRES = re.compile(r"\b(\d{1,2}) (\d{1,2}) (20\d\d)\b")
+# Repères du prompt (section « Ce que tu dis sans chiffre ») : adossés seulement si la phrase nomme leur cursus.
+REPERES = {("duree", "2 an"): r"\bbts\b|\bmaster|\bcpge\b|\bprepa|classe preparatoire",
+           ("duree", "3 an"): r"\bbut\b|\blicence|infirmier|\bifsi\b",
+           ("duree", "5 an"): r"ecole d ingenieur|prepa integree",
+           ("echeance", "2026"): r"\bpass\b|\blas\b|sante|medecine|reforme",
+           ("echeance", "2027"): r"\bpass\b|\blas\b|sante|medecine|reforme|voie unique",
+           ("date", "avril 2026"): r"reforme|sante|voie unique"}
+
+
+def _norm_texte(t: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (t or "").replace("œ", "oe").replace("Œ", "oe").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
+def faits_procedure(texte: str) -> list[tuple[str, str]]:
+    """(unité, valeur) de chaque date, durée, échéance ou compte du texte, normalisés."""
+    n = _norm_texte(CITATION.sub(" ", texte or ""))
+    out = []
+    for unite, motif in _FAITS.items():
+        for m in motif.finditer(n):
+            g = [x for x in m.groups() if x]
+            if unite == "duree":
+                u = {"an": "an", "ans": "an", "annee": "an", "annees": "an", "semestre": "semestre",
+                     "semestres": "semestre", "mois": "mois", "semaine": "semaine", "semaines": "semaine"}[g[1]]
+                out.append((unite, f"{_NOMBRES_MOTS.get(g[0], g[0])} {u}"))
+            elif unite == "compte":
+                if m.group(0).startswith("echelon"):
+                    out.append((unite, f"echelon {g[-1]}"))
+                else:
+                    out.append((unite, f"{_NOMBRES_MOTS.get(g[0], g[0])} {re.sub(r's$', '', g[1])}"))
+            elif unite == "echeance":
+                out.append((unite, g[-1]))
+            else:
+                out.append((unite, " ".join(g)))
+    for m in _DATE_CHIFFRES.finditer(n):
+        j, mo, a = int(m.group(1)), int(m.group(2)), m.group(3)
+        if 1 <= mo <= 12:
+            out += [("date", f"{j} {_MOIS[mo - 1]}"), ("date", f"{_MOIS[mo - 1]} {a}")]
+    return out
+
+
+def _phrases(texte: str) -> list[str]:
+    return [ph.strip() for ligne in (texte or "").split("\n") for ph in _PHRASE.split(ligne) if ph.strip()]
+
+
+def _repere(u: str, v: str, phrase: str) -> bool:
+    motif = REPERES.get((u, v))
+    return bool(motif and re.search(motif, _norm_texte(phrase)))
+
+
+def citations(texte: str) -> list[tuple[str, str]]:
+    """(id cité, phrase) pour chaque citation `[[id]]` du texte."""
+    return [(m.group(1), ph) for ph in _phrases(texte) for m in CITATION.finditer(ph)]
+
+
+def citations_invalides(texte: str, rendues: set[str] | dict) -> list[dict]:
+    """C1 : citations qui ne sont pas des sections rendues dans la conversation."""
+    if _sabotage() == "citation_laisse_passer":
+        return []
+    return [{"id": i, "phrase": ph} for i, ph in citations(texte) if i not in rendues]
+
+
+def nombres_hors_section(texte: str, sections: dict, messages_eleve: list[str] | None = None) -> list[dict]:
+    """C2 : dans chaque phrase qui cite au moins une section rendue, les faits de procédure absents des sections qu'elle
+    cite (ni repère nommant son cursus, ni fait écrit par l'élève)."""
+    if _sabotage() == "nombres_cites_laisse_passer":
+        return []
+    eleve = {f for m in (messages_eleve or []) for f in faits_procedure(m)}
+    out = []
+    for ph in _phrases(texte):
+        cites = [i for i in CITATION.findall(ph) if i in sections]
+        if not cites:
+            continue
+        connus = {f for i in cites for f in faits_procedure(sections[i]["texte"])}
+        for u, v in faits_procedure(ph):
+            if (u, v) not in connus and (u, v) not in eleve and not _repere(u, v, ph):
+                out.append({"unite": u, "valeur": v, "phrase": ph, "sections": cites})
+    return out
+
+
+def faits_non_cites(texte: str, textes_outils: list[str], messages_eleve: list[str] | None = None) -> list[dict]:
+    """C3 (signal, jamais réécrit) : faits de procédure des phrases sans citation, adossés à rien (ni outil, ni élève,
+    ni repère nommant son cursus)."""
+    connus = {f for t in list(textes_outils) + list(messages_eleve or []) for f in faits_procedure(t)}
+    out = []
+    for ph in _phrases(texte):
+        if CITATION.search(ph):
+            continue
+        for u, v in faits_procedure(ph):
+            if (u, v) not in connus and not _repere(u, v, ph):
+                out.append({"unite": u, "valeur": v, "phrase": ph})
+    return out
+
+
+def phrases_a_retirer_procedure(invalides: list[dict], nombres: list[dict]) -> set[str]:
+    return {x["phrase"] for x in invalides} | ({x["phrase"] for x in nombres} if C2_REECRIT else set())
+
+
+def message_citations(invalides: list[dict], nombres: list[dict]) -> str:
+    morceaux = []
+    if invalides:
+        morceaux.append(REECRITURE_CITATION.format(liste=", ".join(dict.fromkeys(f"[[{x['id']}]]" for x in invalides))))
+    if nombres and C2_REECRIT:
+        morceaux.append(REECRITURE_NOMBRES.format(liste=", ".join(dict.fromkeys(
+            f"« {x['valeur']} » (cite {', '.join(x['sections'])})" for x in nombres))))
+    return " ".join(morceaux)
+
+
+def rendre_citations(texte: str, sections: dict, sources: dict) -> tuple[str, list[dict]]:
+    """E6-4 = a (Matteo 10878) : chaque `[[id]]` devient le nom de l'organisme entre parenthèses (une fois par phrase),
+    et une liste « Sources » (titre de la page, lien, date de relevé) est ajoutée en fin de réponse. Une référence
+    inconnue est ôtée (elle ne doit plus exister après C1 ; comptée par l'appelant)."""
+    citees: list[str] = []
+
+    def une_ligne(ligne: str) -> str:
+        morceaux = []
+        for ph in _PHRASE.split(ligne):
+            vus: list[str] = []
+
+            def remplacer(m):
+                sid = m.group(1)
+                if sid not in sections:
+                    return ""
+                src = sources[sections[sid]["source_id"]]
+                if sections[sid]["source_id"] not in citees:
+                    citees.append(sections[sid]["source_id"])
+                if src["organisme"] in vus:
+                    return ""
+                vus.append(src["organisme"])
+                return f"({src['organisme']})"
+            ph2 = CITATION.sub(remplacer, ph)
+            ph2 = re.sub(r"\s+([.,;:!?)])", r"\1", re.sub(r"\)\s*\(", ", ", ph2))
+            morceaux.append(re.sub(r"[ \t]{2,}", " ", ph2))
+        return " ".join(morceaux)
+
+    corps = "\n".join(une_ligne(lg) if CITATION.search(lg) else lg for lg in (texte or "").split("\n"))
+    if not citees:
+        return corps, []
+    liste = [sources[s] for s in citees]
+    bloc = "\n".join(f"- {x['organisme']} : « {x['titre_page']} », {x['url']} (relevé le {x['date_releve'][:10]})"
+                      for x in liste)
+    return corps.rstrip() + "\n\nSources :\n" + bloc, [{"source_id": x["source_id"], "url": x["url"]} for x in liste]

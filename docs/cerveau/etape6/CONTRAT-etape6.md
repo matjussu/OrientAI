@@ -855,6 +855,31 @@ USD**, pour un plafond de 0,05 (registre `results/multiversion/2026-09-27_v2e6/b
 et `SEUIL_COSINUS = 0.82`. **Plus aucun réglage sur ces 25 phrases.** La mesure qui décide est G2 au palier 1, avec
 les requêtes du modèle, au seuil inchangé de 90 %.
 
+### 6 ter.6 Ce que le code de la phase B a révélé (27/09, avant le palier 0 payant)
+
+1. **Chiffres des sections et espace insécable.** `numbers.py`, l'instrument figé du vérificateur, ne lit pas un
+   nombre séparé de son unité par une espace insécable (« 105\xa0€ »), que les pages officielles emploient.
+   - Mesure sur les 306 sections : **27 chiffres lus** sur le texte brut, **63** une fois les espaces insécables
+     ramenées à des espaces.
+   - Sans correctif, 36 chiffres des sections n'auraient pas été enregistrés comme valeurs. Un « 105 € » cité depuis
+     la section de la CVEC aurait alors été retiré comme non adossé.
+   - Correctif : la normalisation se fait au moment de l'extraction (`Corpus.valeurs`). Le texte rendu reste mot pour
+     mot, et `numbers.py` n'est pas touché. Témoin : `test_chiffres_d_une_section_sont_des_valeurs_adossees` échoue
+     sans le correctif.
+   - **Dette, non corrigée ici** : une réponse du modèle qui écrirait elle-même « 105\xa0€ » échapperait au
+     vérificateur. Corriger `verificateur.chiffres` changerait l'instrument de toutes les versions ; c'est à décider à
+     part.
+2. **Règle du seuil sur la grille.** `seuil_selon_la_regle` rendait 0,82 pour un maximum de 0,82, soit pas
+   strictement au-dessus : 0,82 / 0,005 donne 163,999... en flottants. Le calcul se fait désormais en pas entiers.
+   Le seuil retenu (maximum 0,8159, donc 0,82) n'est pas concerné. Témoin : `test_seuil_selon_la_regle`.
+3. **Description de l'outil envoyée au modèle.** La docstring de `ChercherConnaissance` est du texte que le modèle
+   lit, sans faire partie du prompt validé. Elle décrit ce que l'outil rend (extraits, référence `[[id]]`, source,
+   date, statut, « aucune section »), sans consigne de comportement.
+4. **Piège de la suite de tests, antérieur à l'étape 6.** `tests/test_judge_faithfulness.py` appelle Haiku pour de
+   vrai (sous-processus `claude`), sauf si `OFFLINE_JUDGE_TESTS=1`. La commande documentée (`pytest tests/`) ne pose
+   pas cette variable. Un passage complet du 27/09 l'a déclenché. Un test y échoue sur un verdict de Haiku, sans lien
+   avec l'étape 6. Les suites de cette étape se lancent avec `OFFLINE_JUDGE_TESTS=1`.
+
 ## 7. Périmètre du lot
 
 **Dans l'étape 6** :

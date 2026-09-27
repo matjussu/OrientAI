@@ -2,7 +2,9 @@
 
 - v0 : CONTRAT-etape3, section 7 (`docs/cerveau/etape3/prompt_conseiller_v0.txt`) ;
 - v1 : CONTRAT-etape4, section 5 (`docs/cerveau/etape4/prompt_conseiller_v1.txt`), validé tel quel par Matteo le
-  26/09 à 16h10 (Telegram 10808) : son sha256 est figé ici, et un fichier modifié refuse de se charger.
+  26/09 à 16h10 (Telegram 10808) : son sha256 est figé ici, et un fichier modifié refuse de se charger ;
+- v2 : CONTRAT-etape6, section 5.1 (`docs/cerveau/etape6/prompt_conseiller_v2.txt`), validé tel quel par Matteo le
+  27/09 à 02h33 (Telegram 10878, E6-5), figé de la même façon.
 """
 from __future__ import annotations
 
@@ -11,9 +13,11 @@ import json
 from pathlib import Path
 
 DOSSIER = Path(__file__).resolve().parents[2] / "docs/cerveau"
-CHEMINS = {"v0": DOSSIER / "etape3/prompt_conseiller_v0.txt", "v1": DOSSIER / "etape4/prompt_conseiller_v1.txt"}
+CHEMINS = {"v0": DOSSIER / "etape3/prompt_conseiller_v0.txt", "v1": DOSSIER / "etape4/prompt_conseiller_v1.txt",
+           "v2": DOSSIER / "etape6/prompt_conseiller_v2.txt"}
 # sha256 du FICHIER validé (octets), celui que Jarvis a comparé à la pièce jointe reçue par Matteo (cmp identique).
-VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e02352"}
+VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e02352",
+           "v2": "7df9873cc206db5eac610608993a4759947f9e3edf1a414a351caf4c83a7fde6"}
 
 
 class PromptModifie(RuntimeError):

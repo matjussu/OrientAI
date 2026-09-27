@@ -27,9 +27,11 @@ BANCS = {
     "lot0": REPO / "src/eval/battery/battery.json",
     # Gate F du cerveau v2 (contrat du cerveau, section 9), écrit avant le code (étape 3).
     "gatef": REPO / "docs/cerveau/gate_f/requetes_gate_f.json",
+    # Gate G6 de l'étape 6 (CONTRAT-etape6, section 6), gelé le 27/09 (6 bis.3).
+    "g6": REPO / "docs/cerveau/etape6/gate_g6/questions_g6.json",
 }
 # sha256 fixés au protocole (section 3) : un banc modifié n'est pas le même instrument.
-BANCS_SHA = {"vertical": "f467374be3d7", "lot0": "5b268bf34d91", "gatef": "5c78dc6e9001"}
+BANCS_SHA = {"vertical": "f467374be3d7", "lot0": "5b268bf34d91", "gatef": "5c78dc6e9001", "g6": "8fd481c6aeca"}
 RESULTATS = REPO / "results/multiversion"
 PLAFONDS_USD = {"openai": 9.5, "mistral": 8.0}  # protocole v0.3, plafond OpenAI date du 25/09 12h04
 
@@ -62,9 +64,10 @@ def charger_banc(nom: str) -> tuple[list[dict], str]:
     if not sha.startswith(BANCS_SHA[nom]):
         raise SystemExit(f"banc {nom} modifié : sha {sha[:12]}, protocole {BANCS_SHA[nom]}")
     doc = json.loads(p.read_text(encoding="utf-8"))
-    if nom == "gatef":
-        # Le gate F écrit ses tours sous « tours » : lus comme les « turns » des bancs, rien d'autre ne change.
-        return [{"id": q["id"], "persona": "gate_f", "domaine": q.get("domaine"), "tags": [q["famille"]],
+    if nom in ("gatef", "g6"):
+        # Les gates écrivent leurs tours sous « tours » : lus comme les « turns » des bancs, rien d'autre ne change.
+        return [{"id": q["id"], "persona": "gate_f" if nom == "gatef" else "gate_g6", "domaine": q.get("domaine"),
+                 "tags": [q["famille"]],
                  "turns": q["tours"]} for q in doc["questions"]], sha
     return doc["items"], sha
 

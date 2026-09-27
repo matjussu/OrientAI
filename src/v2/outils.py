@@ -169,6 +169,20 @@ class Comparer(_Outil):
     champs: list[str] | None = Field(None, max_length=15, description="notions à comparer ; défaut : l'essentiel")
 
 
+ThemeProcedure = Literal["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]
+
+
+class ChercherConnaissance(_Outil):
+    """Procédures officielles : calendrier et règles de Parcoursup et de MonMaster, admission, accès aux études de santé
+    et formations paramédicales, diplômes, cursus et concours, réorientation, bourses et aides, césure, handicap,
+    apprentissage, mobilité. Rend jusqu'à 4 extraits de pages officielles, chacun avec sa référence [[id]], sa source,
+    sa date de relevé et son statut (en vigueur ou annoncé), ou « aucune section » si le corpus ne couvre pas la question."""
+    question: str = Field(min_length=3, max_length=300)
+    theme: ThemeProcedure | None = Field(None, description="optionnel : T1 Parcoursup ; T2 MonMaster ; T3 admission ; "
+                                         "T4 santé et paramédical ; T5 diplômes, cursus, concours ; T6 réorientation ; "
+                                         "T7 bourses et aides ; T8 césure ; T9 handicap, apprentissage, mobilité")
+
+
 SCHEMAS: dict[str, type[BaseModel]] = {
     "chercher_formations": ChercherFormations, "chercher_masters": ChercherMasters,
     "trouver_formation": TrouverFormation, "lire_fiche": LireFiche, "comparer": Comparer,
@@ -176,11 +190,18 @@ SCHEMAS: dict[str, type[BaseModel]] = {
 }
 
 
-def catalogue() -> list[dict]:
+# Étape 6 (CONTRAT-etape6, section 4) : l'outil n'est dans le catalogue que des versions qui le déclarent (v2e6), pour
+# que les versions antérieures restent strictement identiques.
+SCHEMAS_ETAPE6: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherConnaissance}
+TOUS_SCHEMAS = {**SCHEMAS, **SCHEMAS_ETAPE6}
+
+
+def catalogue(connaissance: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic."""
+    schemas = TOUS_SCHEMAS if connaissance else SCHEMAS
     return [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                               "parameters": m.model_json_schema()}}
-            for nom, m in SCHEMAS.items()]
+            for nom, m in schemas.items()]
 
 
 # ── Résultat d'un appel ────────────────────────────────────────────────────────────────────
@@ -241,8 +262,10 @@ def termes(texte: str) -> list[list[list[str]]]:
 class Outils:
     """Une connexion SQLite par fil (sqlite3 ne partage pas une connexion entre fils)."""
 
-    def __init__(self, chemin_base: Path | str = bc.BASE_DEFAUT):
+    def __init__(self, chemin_base: Path | str = bc.BASE_DEFAUT, recherche: str = "mixte"):
         self.chemin = Path(chemin_base)
+        self.recherche = recherche          # chercher_connaissance : « mixte » (6 ter.5) ou « lexicale »
+        self._corpus = None
         self._local = threading.local()
         b = bc.Base.ouvrir(self.chemin)
         self.notions_base = {r[0] for r in b.con.execute("SELECT champ FROM champ")}
@@ -259,6 +282,13 @@ class Outils:
             self._local.base = bc.Base.ouvrir(self.chemin)
             self._local.formats = Formats(self._local.base, [], sabotage="")
         return self._local.base
+
+    @property
+    def corpus(self):
+        if self._corpus is None:
+            from src.v2.connaissance import Corpus
+            self._corpus = Corpus()
+        return self._corpus
 
     @property
     def formats(self) -> Formats:
@@ -285,11 +315,11 @@ class Outils:
         return out
 
     # exécution
-    def executer(self, nom: str, arguments: str | dict | None, etat=None) -> Resultat:
-        if nom not in SCHEMAS:
-            proches = difflib.get_close_matches(nom, list(SCHEMAS), n=3, cutoff=0.4)
+    def executer(self, nom: str, arguments: str | dict | None, etat=None, embed=None) -> Resultat:
+        if nom not in TOUS_SCHEMAS:
+            proches = difflib.get_close_matches(nom, list(TOUS_SCHEMAS), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
-        schema = SCHEMAS[nom]
+        schema = TOUS_SCHEMAS[nom]
         try:
             args = json.loads(arguments) if isinstance(arguments, str) else (arguments or {})
             if isinstance(args, str):   # arguments encodés deux fois (palier 0, F-R01, 7e appel)
@@ -300,6 +330,8 @@ class Outils:
                      else "erreur : arguments illisibles (JSON attendu)")
             return Resultat(texte=f"erreur : {texte}", erreur="parametres_invalides")
         try:
+            if nom == "chercher_connaissance":
+                return self.chercher_connaissance(params, etat, embed)
             return getattr(self, nom)(params, etat)
         except bc.FiltreInvalide as e:
             return Resultat(texte=f"erreur : {e}", erreur="filtre_invalide")
@@ -599,6 +631,29 @@ class Outils:
                 lignes.append(f"- {titre} : " + " ; ".join(morceaux))
         lignes.append(f._legende(sources))
         return Resultat(texte="\n".join(lignes), valeurs=valeurs, ids=ids, meta={"champs": champs})
+
+    def chercher_connaissance(self, p: ChercherConnaissance, etat=None, embed=None) -> Resultat:
+        """Section 4 du CONTRAT-etape6. En mode mixte, l'embedding de la question vient de `embed` (client du fil) ;
+        une panne de l'API d'embedding replie la recherche sur le lexical, sans échec du tour, et le trace (condition
+        de Jarvis, 6 ter.2). Leviers : `embed_coupe` simule la panne ; `repli_absent` supprime le repli (règle 9)."""
+        from src.v2 import connaissance as kn
+        vecteur, repli = None, None
+        if self.recherche == "mixte":
+            try:
+                if kn._sabotage() == "embed_coupe":
+                    raise RuntimeError("API d'embedding coupée (sabotage embed_coupe)")
+                if embed is None:
+                    raise RuntimeError("aucun client d'embedding")
+                vecteur = embed(p.question)
+            except Exception as e:  # noqa: BLE001 - repli lexical tracé, le tour continue
+                if kn._sabotage() == "repli_absent":
+                    raise
+                repli = f"{type(e).__name__}: {e}"[:200]
+        t = self.corpus.chercher(p.question, p.theme, vecteur=vecteur)
+        meta = {"sections": [s["id"] for s in t.sections], "rien_trouve": t.rien_trouve, "perimees": t.perimees,
+                "mode": t.mode, "repli_lexical": repli, "termes": t.termes, "scores": t.scores,
+                "config_index": self.corpus.config_index if t.mode == "mixte" else None}
+        return Resultat(texte=self.corpus.rendu(t, p.theme), valeurs=self.corpus.valeurs(t.sections), ids=[], meta=meta)
 
     def mettre_a_jour_profil(self, p: MettreAJourProfil, etat=None) -> Resultat:
         code = self._commune(p.commune) if p.commune else None
