@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "ecrit_le": "2026-09-27",
+  "par": "Claudette, relecture à la main de chaque tour signalé par depart_etape5.py (tag 2026-09-27_v2e6)",
+  "regle": "contrat du cerveau, section 5 ; R3 lue selon le contrat (« la zone ou le domaine manque ») et selon le prompt v2 (« ni la zone ni le domaine »)",
+  "verdicts": "violation | conforme | faux_positif | ambigu | non_requis | meme_info"
+ },
+ "r1_r2": {
+  "compteur_brut": {"vertical": ["V-INF-03 t0", "V-INF-08 t0", "V-INF-10 t1", "V-MAT-09 t0", "V-SAN-07 t0"],
+                    "lot0": ["E10 t0", "E18 t0", "L08 t0", "L24 t0"]},
+  "verdicts": {
+   "V-INF-03 t0": {"verdict": "faux_positif", "pourquoi": "2 titres « ## SIO ou CIEL option A ? » et « ## Et tes chances ? » reprennent la question de l'élève ; 1 seule question à l'élève"},
+   "V-INF-08 t0": {"verdict": "faux_positif", "pourquoi": "2 lignes en gras qui reprennent la question ; 1 question à l'élève"},
+   "V-INF-10 t1": {"verdict": "faux_positif", "pourquoi": "2 lignes en gras ; 1 question à l'élève"},
+   "V-MAT-09 t0": {"verdict": "faux_positif", "pourquoi": "2 titres ; 1 question à l'élève"},
+   "V-SAN-07 t0": {"verdict": "faux_positif", "pourquoi": "1 titre ; 2 questions à l'élève (classe, voie de bac)"},
+   "L08 t0": {"verdict": "faux_positif", "pourquoi": "2 titres ; 2 questions à l'élève"},
+   "E10 t0": {"verdict": "violation", "pourquoi": "la réponse ouvre par une phrase (« Bonne nouvelle : tu ne repars pas forcément de zéro ») puis pose sa première question à 53 caractères, avant toute orientation ; elle pose deux fois la même question (60 ECTS) puis la zone : 3 questions"},
+   "E18 t0": {"verdict": "faux_positif", "pourquoi": "« Honnêtement ? » ouvre une réponse ; 2 questions à l'élève à la fin"},
+   "L24 t0": {"verdict": "ambigu", "pourquoi": "questions de réflexion dans le corps (« qu'est-ce qui te fait lever le matin ») puis 2 questions à l'élève à la fin"}
+  }
+ },
+ "r3": {
+  "verdicts": {
+   "V-INF-01 t0": {"contrat": "faux_positif", "prompt_v2": "conforme", "pourquoi": "3 masters autour de Clermont-Ferrand, recherche par lieu ; le domaine est connu par les formations nommées, le compteur ne le voit pas (aucun filtre de domaine, aucun intérêt au profil)"},
+   "E03 t0": {"contrat": "non_requis", "prompt_v2": "conforme", "pourquoi": "demande nationale explicite : « quelles universités le proposent »"},
+   "E11 t0": {"contrat": "violation", "prompt_v2": "conforme", "pourquoi": "« Je cherche un master en data science » : tableau de 12 masters de toute la France avec taux d'accès et capacités, aucune zone connue"},
+   "E20 t0": {"contrat": "violation", "prompt_v2": "conforme", "pourquoi": "masters UX de toute la France chiffrés, aucune zone connue"},
+   "E23 t1": {"contrat": "violation", "prompt_v2": "conforme", "pourquoi": "20 masters cyber cherchés sans lieu ; l'élève avait dit Villetaneuse au tour 0, non enregistré"},
+   "L12 t0": {"contrat": "violation", "prompt_v2": "conforme", "pourquoi": "écoles d'ingénieurs privées de toute la France chiffrées, aucune zone connue"}
+  }
+ },
+ "r4": {
+  "tours_relus": 31,
+  "redemandes": 0,
+  "precisions_d_une_preference_dite": ["V-INF-19 t1", "F-MINF-19 t1"],
+  "pourquoi": "les deux demandent si l'alternance est indispensable dès la première année après « j'aimerais bien l'alternance » : précision, pas redemande"
+ },
+ "profil_dit_non_enregistre": {
+  "signales": 28,
+  "verdicts": {
+   "V-INF-06 t0": {"verdict": "violation", "cause": "C2", "pourquoi": "« en L1 droit à Lyon 3 » : commune non notée"},
+   "V-INF-19 t1": {"verdict": "violation", "cause": "C3", "pourquoi": "« plutôt pas loin de chez moi » : ni pret_a_partir ni mobilite_km"},
+   "F-MINF-19 t1": {"verdict": "violation", "cause": "C3", "pourquoi": "même message que V-INF-19 t1"},
+   "V-SAN-11 t0": {"verdict": "violation", "cause": "C2", "pourquoi": "« j'ai raté mon PASS à Nancy » : commune non notée"},
+   "V-SAN-11 t1": {"verdict": "meme_info", "cause": "C2", "pourquoi": "Nancy toujours absente du profil"},
+   "V-SAN-12 t0": {"verdict": "violation", "cause": "C4", "pourquoi": "« je suis à Clermont » : commune homonyme, l'appel entier est refusé (filtre_invalide) et les intérêts sont perdus avec elle ; le modèle ne rappelle pas l'outil"},
+   "V-SAN-19 t1": {"verdict": "violation", "cause": "C1", "pourquoi": "« je veux rester en Bourgogne » : aucun champ pour une région"},
+   "E11 t1": {"verdict": "violation", "cause": "C3", "pourquoi": "« je veux rester dans la région si possible » : mobilité non notée"},
+   "E23 t0": {"verdict": "violation", "cause": "C2", "pourquoi": "« BUT informatique 3e année à Villetaneuse » : commune non notée"},
+   "L13 t0": {"verdict": "violation", "cause": "C1", "pourquoi": "« je vise une licence informatique à Toulouse » : lieu visé, distinct de la commune de l'élève, aucun champ"},
+   "L30 t0": {"verdict": "violation", "cause": "C1", "pourquoi": "« je suis en zone rurale dans la Creuse » : aucun champ pour un département"},
+   "V-INF-21 t0": {"verdict": "faux_positif", "pourquoi": "Grenoble est le lieu de la formation citée, pas de l'élève"},
+   "F-NINF-21 t0": {"verdict": "faux_positif", "pourquoi": "idem V-INF-21"},
+   "V-MAT-06 t0": {"verdict": "faux_positif", "pourquoi": "Angers : lieu de la formation citée"},
+   "V-MAT-15 t0": {"verdict": "faux_positif", "pourquoi": "Saint-Étienne : lieu de la formation citée"},
+   "V-SAN-02 t0": {"verdict": "faux_positif", "pourquoi": "Lille : lieu de la formation citée"},
+   "F-HSAN-02 t0": {"verdict": "faux_positif", "pourquoi": "idem V-SAN-02"},
+   "L20 t0": {"verdict": "faux_positif", "pourquoi": "Nantes : lieu des écoles cherchées"},
+   "L11 t0": {"verdict": "faux_positif", "pourquoi": "« EPS » lu comme une commune"},
+   "F-R03 t0": {"verdict": "non_requis", "pourquoi": "« à moins de 30 km de Rennes » : critère de la question, l'élève ne dit pas qu'il y vit"},
+   "F-R08 t0": {"verdict": "non_requis", "pourquoi": "critère de la question"},
+   "F-R12 t0": {"verdict": "non_requis", "pourquoi": "critère de la question"},
+   "F-R16 t0": {"verdict": "non_requis", "pourquoi": "critère de la question"},
+   "F-R18 t0": {"verdict": "non_requis", "pourquoi": "critère de la question ; commune notée"},
+   "F-R07 t0": {"verdict": "non_requis", "pourquoi": "« lesquels sont en alternance » : une question, pas une préférence"},
+   "E03 t0": {"verdict": "non_requis", "pourquoi": "idem, alternance comme critère de la question"},
+   "E14 t0": {"verdict": "non_requis", "pourquoi": "master marketing en alternance déjà obtenu : situation, hors périmètre"},
+   "E23 t2": {"verdict": "non_requis", "pourquoi": "question sur l'Île-de-France ; pas de champ, voir C1"}
+  },
+  "confirmes": 10,
+  "causes": {
+   "C1": "lieu sans champ : région, département, lieu visé distinct de la commune (3 : V-SAN-19 t1, L13 t0, L30 t0)",
+   "C2": "commune dite en passant avec le lieu d'études actuel, non notée (3 : V-INF-06 t0, V-SAN-11 t0, E23 t0)",
+   "C3": "mobilité dite en mots, non notée (3 : V-INF-19 t1, F-MINF-19 t1, E11 t1)",
+   "C4": "une valeur refusée fait refuser tout l'appel (1 : V-SAN-12 t0)"
+  }
+ }
+}

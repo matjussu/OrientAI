@@ -12,6 +12,10 @@ rejoué ; à l'échéance, une réponse de secours écrite par le code remplace 
 `chercher_connaissance` au catalogue, les contrôles C1 (citation) et C2 (nombres de la phrase citée) dans la
 réécriture, C3 tracé, et le rendu des citations en sources lisibles à la fin. Sans lui, rien ne change.
 
+Étape 5 (docs/cerveau/etape5/CONTRAT-etape5.md), seulement quand `conversation=True` (version v2e5) : le schéma
+`MettreAJourProfilE5` au catalogue (zone visée, niveau « seconde », descriptions validées par Matteo, 10922), avec des
+outils construits en `Outils(conversation=True)`. L'état d'une conversation vit dans `src/v2/conversations.py`.
+
 Pas de framework d'agents (Matteo 10708). Chaque étape est tracée au format « État des lieux » (section 7 du parent).
 """
 from __future__ import annotations
@@ -135,14 +139,17 @@ class Pipeline:
     def __init__(self, client, outils: Outils | None = None, classifieur=None, modele: str = MODELE,
                  sommeil: Callable[[float], None] = time.sleep, prompt: str = "v1",
                  reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
-                 horloge: Callable[[], float] = time.time, connaissance: bool = False):
+                 horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False):
         from src.rag.scope_classifier import ScopeClassifier
         self.client = client
         self.outils = outils or Outils()
         self.classifieur = classifieur or ScopeClassifier(client=client, model=MODELE_FILTRE)
         self.modele = modele
         self.connaissance = connaissance
-        self.catalogue = catalogue(connaissance)
+        if conversation and not getattr(self.outils, "conversation", False):
+            raise ValueError("conversation=True demande des outils construits avec Outils(conversation=True)")
+        self.conversation = conversation
+        self.catalogue = catalogue(connaissance, conversation)
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.

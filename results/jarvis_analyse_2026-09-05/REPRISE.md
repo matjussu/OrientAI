@@ -1,11 +1,50 @@
-# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 23/09/2026 (Claudette)
+# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 27/09/2026 (Claudette)
 
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
 > (`gate_f/requetes_gate_f.json`, 30 questions-tests), contrats de l'étape 3
 > (`etape3/CONTRAT-etape3.md` v2), de l'étape 4 (`etape4/CONTRAT-etape4.md` v1.5) et du lot C
-> (`lotC/CONTRAT-lotC.md` v1.2) et de l'étape 6 (`etape6/CONTRAT-etape6.md` v1.10). Ce fichier reste le journal de
+> (`lotC/CONTRAT-lotC.md` v1.2), de l'étape 6 (`etape6/CONTRAT-etape6.md` v1.10) et de l'étape 5
+> (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
+
+## Reprise au 27/09/2026, soir (étape 5 : la conversation, livrée et mesurée, PR à merger sur go de Matteo)
+
+1. Code : version `v2e5` = `v2e6`, plus :
+   - le prompt v3 (`b891c4ecff1b`, une ligne : règle 3 alignée sur le contrat) ;
+   - le schéma de profil de l'étape 5 (`zone_visee`, « seconde », descriptions de commune et de mobilité) ;
+   - la mise à jour partielle du profil ;
+   - la mémoire de conversation côté serveur (`src/v2/conversations.py`, 2 h d'inactivité, rien sur disque).
+
+   Le tout est derrière le drapeau de version : le catalogue de `v2e6` est égal à celui de main (test par empreinte).
+   Branche `feat/cerveau-etape5`, code 37e740c, joué aux bancs en 3d8bf1b et 459de55. Contrat v1.1 (choix 10922,
+   décision 10937).
+2. Rapport : `results/multiversion/2026-09-27_v2e5/RAPPORT.md`. Pas de juge (10922).
+   - Gate G5 (12 conversations, 45 tours, écrit avant le code), avant puis après :
+     - P1 réponse d'abord 43 → 44/45 ;
+     - P2 liste sans lieu 0/7 ;
+     - P3 redemandes 0 (relecture de Jarvis) ;
+     - **P4 profil 84,3 → 94,1 %, non tenu** (seuil 95 %) ;
+     - P5 usage du profil 84 → 100 % ;
+     - P6 continuité 33/33 ;
+     - secours 8 → 3.
+   - Gate F : fiches 97,1 %, clarification 5/5, multi-tour 7/8, adossés 407/407.
+   - **Règle 3 sur les tours ciblés : 3/5, non tenue.** E11 et E20 chiffrent encore une liste nationale non demandée.
+   - Garde-fous 1 à 3 (erreurs, note, refus) **non mesurés**, reportés au chantier vitesse.
+3. Budget du tag : 8,4150 USD sur 13,00 (registre `results/multiversion/2026-09-27_v2e5/budget.json`).
+4. Pièges nouveaux :
+   - ranger les traces d'une fumée dans son dossier (`palier0/`) avant le palier suivant, sinon le lanceur saute les
+     conversations déjà jouées ;
+   - `gate_g5 --limite` pour mesurer une fumée, sinon les conversations non jouées comptent en panne ;
+   - la sonde coûte environ 0,08 USD, pas 0,02 ;
+   - la mise en prod doit transmettre un identifiant de conversation (rapport, section 6).
+5. Où on en est :
+   - étape prise telle quelle par Matteo (10937), P4 publié non tenu ;
+   - PR ouverte, **pas de merge sans le go de Matteo** relayé par Jarvis.
+6. Suite décidée (10905, 10914) :
+   - mise en prod de toute la v2 en une fois, avec la réparation du déploiement Railway : ordre séparé, après le merge ;
+     le rapport, section 6, liste ce que l'étape 5 change pour la prod ;
+   - chantier vitesse repoussé ; il rejouera les bancs complets et le juge.
 
 ## Reprise au 27/09/2026, midi (étape 6 : procédures sourcées, livrée, mesurée, validée et mergée)
 
@@ -527,7 +566,7 @@ l'explorateur, validation de Matteo avant merge.
 | 2 385 niveaux bac+N encore deduits par l'heuristique historique | `results/donnee_etape_a/RAPPORT.md` l.99 |
 | 252 questions du set de pertinence a labelliser (recall@10 actuel = borne basse) | `scripts/relevance_set/STATE.md` l.41 |
 | Test du juge qui appelle un vrai modele hors CI : lancer la suite avec `OFFLINE_JUDGE_TESTS=1` et sans cles, le rendre hors ligne par defaut (**à décider avec Matteo**, 27/09). Constat du 26/09 : `tests/test_judge_faithfulness.py` rend 2 echecs (pas toujours les memes) sur main comme sur la branche de l'etape 4 ; le 27/09, lancée sans la variable, la suite a fait de vrais appels Haiku (arrêtée) | `results/donnee_etape_b/RAPPORT.md` l.171 ; run du 26/09 (3 724 verts, 2 echecs) |
-| Pas de `.venv` dans `~/projets/OrientIA` : le recreer (`uv venv` + `requirements.lock`) | constat du 23/09 apres retrait du worktree B-2 |
+| ~~Pas de `.venv` dans `~/projets/OrientIA`~~ **périmé** : `.venv/bin/python` fonctionne le 27/09 (suite complète jouée avec) | constat du 23/09 ; relu le 27/09 (étape 5) |
 | Menage : `DEPLOY_LOT1_RUN_ME.sh` non suivi a jeter ; branche `jarvis/analyse-2026-09-05` a ne jamais merger, a supprimer | `git status`, `git branch -a` le 23/09 |
 | Texte MonMaster sans capacite d'accueil (5 chiffres du banc absents) ; 53 domaines hors verticale non revus | section 0 bis |
 | Table A, regle M01 : 5 fiches « ENS Paris-Saclay arts et design » classees prepa scientifique (exclues par C, a corriger dans la table) | `src/collect/base_etape_c.py` EXCLUSIONS ; CONTRACT.md de C section 2 |
@@ -567,6 +606,12 @@ l'explorateur, validation de Matteo avant merge.
 | Latence prod p90 9,3-9,6 s le 25/09 contre 6,8 s le 23/09 (même mesure en processus) : non expliqué | RAPPORT multiversion section 3 |
 | Repère de latence de l'état des lieux du 24/09 calculé avec un p90 à rang trop bas (6,24 au lieu de 6,82) : corrigé par Jarvis dans build_etat_lieux.py ; le contrat §8 cite encore 6,2 s | PROTOCOLE multiversion, amendement p90 |
 | GLM 5.2 via l'API Mistral : 78 erreurs 429 sur 158 tours (A et B) en generation 1, a regler avant une demo si GLM est retenu | `results/donnee_etape_d/RAPPORT.md` section 6 |
+| Filtre de sujet (`ScopeClassifier`, v1 et v2) : « Bonjour, je m'appelle [...], en première, et j'adore les maths » coupé hors sujet (« salutation sans question d'orientation »). Touche aussi la prod v1 | G5-07 t0, avant et après, `results/multiversion/2026-09-27_v2e5/RAPPORT.md` section 2 |
+| v2 (étape 5) : « Ma fille est en seconde » noté `statut: lyceen` ; correctif possible : une description de `statut`, à soumettre à Matteo | G5-08 t0 et t1, même rapport, section 2 |
+| v2 (étape 5) : la même question de ville posée 3 tours de suite quand l'élève n'y répond pas | G5-10 t0 à t2, même rapport, section 2 |
+| v2 (étape 5) : la règle 3 du prompt v3 n'empêche pas une liste nationale non demandée ; piste non mesurée : contrôle déterministe avec réécriture | E11 t0 et E20 t0, 17 formations chiffrées sans zone, même rapport, section 4 |
+| v2 (étape 5) : garde-fous 1 à 3 (erreurs de fait, note, refus) non mesurés ; à rejouer avec les bancs complets et le juge au chantier vitesse | contrat de l'étape 5, 13.4 |
+| Compteur de questions corrigé (gate G5) : une question d'ouverture rhétorique (« Franchement ? », « Honnêtement ? ») est comptée | E18 t0 (départ), E23 t1 (palier 2), même rapport, section 4 |
 
 Suite de tests : 3 485 reussis, 45 ignores, 0 echec (branche B-2, commit b9554e4, 23/09/2026, meme
 code que main a0ee8a6).

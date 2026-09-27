@@ -11,6 +11,12 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `essentiel_tout` : toute la fiche est rendue par défaut ;
 - `definitions_supprimees` : `lire_fiche` à plusieurs fiches ne donne plus aucune définition (au lieu d'une par notion) ;
 - `intitule_sous_chaine` : `intitule_contient` retrouve le motif n'importe où dans un mot (« ciel » dans « distanciel »).
+
+Étape 5 (docs/cerveau/etape5/CONTRAT-etape5.md, choix E5-2 à E5-4), seulement quand `conversation=True` (version v2e5) :
+`mettre_a_jour_profil` prend le schéma `MettreAJourProfilE5`, enregistre ce qui est valide quand une valeur est refusée,
+et résout `zone_visee`. Leviers :
+- `appel_entier_refuse` : une valeur refusée fait refuser tout l'appel (comportement des étapes 3 à 6) ;
+- `zone_ignoree` : la zone visée n'est pas enregistrée.
 """
 from __future__ import annotations
 
@@ -28,7 +34,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from src.base_c import outils as bc
 from src.eval.format_d import INSERTION_RENDUE, Formats
-from src.v2.profil import MettreAJourProfil
+from src.v2.profil import MettreAJourProfil, MettreAJourProfilE5
 
 SIGLES = {k: v for k, v in json.loads((Path(__file__).with_name("sigles.json")).read_text(encoding="utf-8")).items()
           if not k.startswith("_")}
@@ -52,7 +58,8 @@ AUTRES_MAX = 12
 # les formations de l'Université Grenoble Alpes sont à Saint-Martin-d'Hères, l'élève et le modèle écrivent « Grenoble »
 # (F-NINF-21 et F-NSAN-10 : 0 candidat). Amendement v2 du contrat, section 3.
 RAYON_COMMUNE_KM = 20.0
-SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents")
+SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
+             "appel_entier_refuse", "zone_ignoree")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -196,9 +203,12 @@ SCHEMAS_ETAPE6: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherC
 TOUS_SCHEMAS = {**SCHEMAS, **SCHEMAS_ETAPE6}
 
 
-def catalogue(connaissance: bool = False) -> list[dict]:
-    """Description envoyée au modèle, tirée des schémas Pydantic."""
-    schemas = TOUS_SCHEMAS if connaissance else SCHEMAS
+def catalogue(connaissance: bool = False, conversation: bool = False) -> list[dict]:
+    """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
+    `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5)."""
+    schemas = dict(TOUS_SCHEMAS if connaissance else SCHEMAS)
+    if conversation:
+        schemas["mettre_a_jour_profil"] = MettreAJourProfilE5
     return [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                               "parameters": m.model_json_schema()}}
             for nom, m in schemas.items()]
@@ -262,9 +272,10 @@ def termes(texte: str) -> list[list[list[str]]]:
 class Outils:
     """Une connexion SQLite par fil (sqlite3 ne partage pas une connexion entre fils)."""
 
-    def __init__(self, chemin_base: Path | str = bc.BASE_DEFAUT, recherche: str = "mixte"):
+    def __init__(self, chemin_base: Path | str = bc.BASE_DEFAUT, recherche: str = "mixte", conversation: bool = False):
         self.chemin = Path(chemin_base)
         self.recherche = recherche          # chercher_connaissance : « mixte » (6 ter.5) ou « lexicale »
+        self.conversation = conversation    # étape 5 : schéma MettreAJourProfilE5 et mise à jour partielle
         self._corpus = None
         self._local = threading.local()
         b = bc.Base.ouvrir(self.chemin)
@@ -319,6 +330,8 @@ class Outils:
         if nom not in TOUS_SCHEMAS:
             proches = difflib.get_close_matches(nom, list(TOUS_SCHEMAS), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
+        if nom == "mettre_a_jour_profil" and self.conversation:
+            return self._maj_profil_e5(arguments, etat)
         schema = TOUS_SCHEMAS[nom]
         try:
             args = json.loads(arguments) if isinstance(arguments, str) else (arguments or {})
@@ -663,6 +676,82 @@ class Outils:
         else:
             profil = p.model_dump(exclude_none=True)
         return Resultat(texte="Profil enregistré : " + json.dumps(profil, ensure_ascii=False), meta={"profil": profil})
+
+
+    # ── Étape 5 : mise à jour partielle du profil (E5-4) et zone visée (E5-2) ────────────────────
+    def _maj_profil_e5(self, arguments, etat) -> Resultat:
+        """Les champs valides sont enregistrés ; chaque champ refusé est rendu au modèle avec les valeurs admises les
+        plus proches. Mesure du départ (CONTRAT-etape5, 1.4, V-SAN-12) : une commune homonyme faisait refuser tout
+        l'appel, et les intérêts dits dans le même message étaient perdus."""
+        try:
+            args = json.loads(arguments) if isinstance(arguments, str) else (arguments or {})
+            if isinstance(args, str):
+                args = json.loads(args)
+        except ValueError:
+            return Resultat(texte="erreur : arguments illisibles (JSON attendu)", erreur="parametres_invalides")
+        if not isinstance(args, dict):
+            return Resultat(texte="erreur : arguments illisibles (objet JSON attendu)", erreur="parametres_invalides")
+        schema = MettreAJourProfilE5
+        args = _objets_decodes(args, schema)
+        refus: list[str] = []
+        try:
+            p = schema.model_validate(args)
+        except ValidationError as e:
+            if sabotage() == "appel_entier_refuse":
+                return Resultat(texte=f"erreur : {_erreur_validation(e, schema)}", erreur="parametres_invalides")
+            mauvais = {str(err["loc"][0]) for err in e.errors() if err["loc"]}
+            refus.append(_erreur_validation(e, schema))
+            p = schema.model_validate({k: v for k, v in args.items() if k not in mauvais})
+        code = None
+        if p.commune:
+            try:
+                code = self._commune(p.commune)
+            except bc.FiltreInvalide as e:
+                if sabotage() == "appel_entier_refuse":
+                    return Resultat(texte=f"erreur : {e}", erreur="filtre_invalide")
+                refus.append(f"commune non enregistrée : {e}")
+                p = p.model_copy(update={"commune": None})
+        zones = None
+        if p.zone_visee and sabotage() != "zone_ignoree":
+            zones = []
+            for lieu in p.zone_visee:
+                try:
+                    zones.append(self._zone(lieu))
+                except bc.FiltreInvalide as e:
+                    refus.append(f"zone non enregistrée : {e}")
+            zones = zones or None
+        if etat is not None:
+            etat.profil = etat.profil.fusionner(p, code, zones)
+            profil = etat.profil.pour_le_modele()
+        else:
+            profil = p.model_dump(exclude_none=True)
+        texte = "Profil enregistré : " + json.dumps(profil, ensure_ascii=False)
+        if refus:
+            texte += "\nNon enregistré (le reste l'est) : " + " | ".join(refus)
+        return Resultat(texte=texte, meta={"profil": profil, "refus": refus})
+
+    def _zone(self, lieu: str) -> dict:
+        """Un lieu visé : une région (nom), un département (numéro) ou une commune (nom ou code INSEE)."""
+        brut = lieu.strip()
+        regions = {normaliser(r[0]): r[0] for r in self.base.con.execute("SELECT DISTINCT region FROM commune")
+                   if r[0]}
+        n = normaliser(re.sub(r"^(r[ée]gion|la r[ée]gion)\s+", "", brut, flags=re.I))
+        if n in regions:
+            return {"region": regions[n]}
+        dep = re.sub(r"^(d[ée]partement|dep\.?)\s*", "", brut, flags=re.I).strip().upper()
+        if re.fullmatch(r"\d{2,3}|2A|2B", dep):
+            if self.base.con.execute("SELECT 1 FROM commune WHERE code_departement = ? LIMIT 1", (dep,)).fetchone():
+                return {"departement": dep}
+            raise bc.FiltreInvalide(f"département {dep!r} inconnu")
+        try:
+            code = self._commune(brut)
+        except bc.FiltreInvalide as e:
+            proches = difflib.get_close_matches(n, list(regions), n=3, cutoff=0.7)
+            if proches:
+                raise bc.FiltreInvalide(f"{e} ; régions proches : {[regions[x] for x in proches]}") from e
+            raise
+        nom = self.base.con.execute("SELECT nom FROM commune WHERE code_insee = ?", (code,)).fetchone()
+        return {"commune": nom[0] if nom else brut, "code_insee": code}
 
 
 def _objets_decodes(args: dict, schema: type[BaseModel]) -> dict:

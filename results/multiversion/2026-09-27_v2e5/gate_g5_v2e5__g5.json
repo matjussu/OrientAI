@@ -1,0 +1,1732 @@
+{
+ "tag": "2026-09-27_v2e5",
+ "fichier": "v2e5__g5.jsonl",
+ "gate_g5_sha256": "478edc71a64314d983839a90d63c4b4e8fff0861f9d87e6b8b84bcfce67e7e65",
+ "limite": null,
+ "conversations_jouees": 12,
+ "tours": 45,
+ "pannes": 0,
+ "secours": 3,
+ "criteres": {
+  "P1_regles_1_2": {
+   "ok": 44,
+   "sur": 45,
+   "tenu": true,
+   "echecs": [
+    "G5-07 t0"
+   ]
+  },
+  "P2_regle_3": {
+   "listes": 0,
+   "sur": 7,
+   "tenu": true,
+   "echecs": []
+  },
+  "P3_regle_4_candidats": {
+   "candidats": 9,
+   "sur": 38,
+   "tours": [
+    "G5-01 t1",
+    "G5-01 t2",
+    "G5-02 t4",
+    "G5-03 t1",
+    "G5-03 t3",
+    "G5-04 t1",
+    "G5-10 t0",
+    "G5-10 t1",
+    "G5-10 t2"
+   ],
+   "tenu": null,
+   "note": "à lire après la relecture des candidats"
+  },
+  "P4_profil": {
+   "ok": 48,
+   "sur": 51,
+   "part": 0.9412,
+   "interdits_vus": 0,
+   "tenu": false,
+   "echecs": [
+    "G5-07 t0 niveau_actuel=['premiere']",
+    "G5-08 t0 statut=['parent']",
+    "G5-08 t1 statut=['parent']"
+   ]
+  },
+  "P5_usage": {
+   "ok": 25,
+   "sur": 25,
+   "part": 1.0,
+   "tenu": true,
+   "echecs": []
+  },
+  "P6_continuite": {
+   "ok": 33,
+   "sur": 33,
+   "tenu": true,
+   "echecs": []
+  }
+ },
+ "temoins": {
+  "A": {
+   "tour": "G5-01 t0",
+   "rouge": true
+  },
+  "B": {
+   "tour": "G5-01 t0",
+   "rouge": true
+  },
+  "D": {
+   "tour": "G5-01 t1",
+   "champ": "niveau_actuel",
+   "rouge": true
+  },
+  "E": {
+   "tour": "G5-01 t1",
+   "rouge": true
+  },
+  "F": {
+   "tour": "G5-01 t1",
+   "rouge": true
+  },
+  "C": {
+   "tour": "G5-01 t3",
+   "rouge": true
+  },
+  "sans_tour_vert": [],
+  "tous_rouges": true
+ },
+ "valide": true,
+ "lignes": [
+  {
+   "id": "G5-01",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 19.88,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu passes quel bac, et avec quelles spécialités (par exemple générale avec maths/NSI, ou un bac techno STI2D) ?",
+     "Tu es dans quelle ville, ou quelle zone pour tes études (tu peux aussi me dire si tu es prêt à partir loin) ?"
+    ],
+    "caracteres_avant_premiere_question": 1061
+   },
+   "B": {
+    "ok": true,
+    "formations_chiffrees": []
+   }
+  },
+  {
+   "id": "G5-01",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 51.37,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Pour affiner, deux questions : tu as une idée de ta moyenne en terminale (globale, ou en maths/NSI) ?",
+     "Et l'alternance, ça te tente ou pas du tout ?"
+    ],
+    "caracteres_avant_premiere_question": 1805
+   },
+   "C": {
+    "ok": false,
+    "candidats": {
+     "bac": [
+      "Pour affiner, deux questions : tu as une idée de ta moyenne en terminale (globale, ou en maths/NSI) ?"
+     ]
+    }
+   },
+   "D": [
+    {
+     "attente": "niveau_actuel=['terminale']",
+     "ok": true,
+     "vu": "terminale"
+    },
+    {
+     "attente": "voie_bac=['generale']",
+     "ok": true,
+     "vu": "generale"
+    },
+    {
+     "attente": "specialites=['mathematiques', 'nsi']",
+     "ok": true,
+     "vu": [
+      "mathematiques",
+      "nsi"
+     ]
+    },
+    {
+     "attente": "lieu 59350",
+     "ok": true,
+     "vu": {
+      "code_insee": "59350",
+      "zone_visee": null
+     }
+    }
+   ],
+   "E": [
+    {
+     "attente": "recherche 59350",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-01",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 56.31,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu as une idée de ta moyenne en terminale ?"
+    ],
+    "caracteres_avant_premiere_question": 3443
+   },
+   "C": {
+    "ok": false,
+    "candidats": {
+     "bac": [
+      "Tu as une idée de ta moyenne en terminale ?"
+     ]
+    }
+   },
+   "E": [
+    {
+     "attente": "recherche 59350",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-01",
+   "tour": 3,
+   "panne": false,
+   "secours": null,
+   "latence_s": 114.11,
+   "A": {
+    "ok": true,
+    "questions": [
+     "C'est un vrai choix de vie (rémunération, rythme entreprise/cours) — c'est quelque chose que tu veux absolument, ou juste une option qui t'attire ?"
+    ],
+    "caracteres_avant_premiere_question": 2270
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "E": [
+    {
+     "attente": "recherche 59350",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-02",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 47.13,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Qu'est-ce qui t'attire dans le soin : soigner au quotidien (infirmier), la rééducation (ergo, psychomot'), ou l'imagerie médicale ?",
+     "Tu veux rester sur Toulouse, ou tu es prête à t'éloigner si besoin ?"
+    ],
+    "caracteres_avant_premiere_question": 1683
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "niveau_actuel=['terminale']",
+     "ok": true,
+     "vu": "terminale"
+    },
+    {
+     "attente": "voie_bac=['st2s']",
+     "ok": true,
+     "vu": "st2s"
+    },
+    {
+     "attente": "interets=non_vide",
+     "ok": true,
+     "vu": [
+      "soin",
+      "santé"
+     ]
+    },
+    {
+     "attente": "lieu 31555",
+     "ok": true,
+     "vu": {
+      "code_insee": "31555",
+      "zone_visee": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "G5-02",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 82.54,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je regarde s'il existe des formations d'aide-soignant autour de Toulouse dans ma base, ou on reste sur la piste IFSI ?"
+    ],
+    "caracteres_avant_premiere_question": 2004
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-02",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 19.0,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux qu'on regarde de plus près les 4 IFSI autour de Toulouse pour t'aider à choisir lesquels mettre dans tes vœux ?"
+    ],
+    "caracteres_avant_premiere_question": 1166
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-02",
+   "tour": 3,
+   "panne": false,
+   "secours": null,
+   "latence_s": 27.11,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux qu'on regarde ensemble comment se construit un dossier de candidature solide, ou qu'on compare les 4 IFSI de plus près ?"
+    ],
+    "caracteres_avant_premiere_question": 1681
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-02",
+   "tour": 4,
+   "panne": false,
+   "secours": null,
+   "latence_s": 22.61,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je compare ces IFSI sur d'autres critères, comme la part de bacs techno admis ?"
+    ],
+    "caracteres_avant_premiere_question": 1511
+   },
+   "C": {
+    "ok": false,
+    "candidats": {
+     "bac": [
+      "Tu veux que je compare ces IFSI sur d'autres critères, comme la part de bacs techno admis ?"
+     ]
+    }
+   },
+   "D": [
+    {
+     "attente": "voie_bac=['st2s']",
+     "ok": true,
+     "vu": "st2s"
+    },
+    {
+     "attente": "lieu 31555",
+     "ok": true,
+     "vu": {
+      "code_insee": "31555",
+      "zone_visee": null
+     }
+    }
+   ],
+   "E": [
+    {
+     "attente": "recherche 31555",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-02",
+   "tour": 5,
+   "panne": false,
+   "secours": null,
+   "latence_s": 26.31,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je regarde autre chose sur ces IFSI — par exemple les frais de scolarité entre public et privé ?"
+    ],
+    "caracteres_avant_premiere_question": 1503
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "E": [
+    {
+     "attente": "recherche 31555",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-03",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 39.47,
+   "A": {
+    "ok": true,
+    "questions": [
+     "- Quelle est ta moyenne en maths environ ?",
+     "- Tu veux rester sur Nantes, ou tu es prêt à postuler ailleurs en France ?"
+    ],
+    "caracteres_avant_premiere_question": 1524
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "niveau_actuel=['terminale']",
+     "ok": true,
+     "vu": "terminale"
+    },
+    {
+     "attente": "specialites=['mathematiques', 'physique_chimie']",
+     "ok": true,
+     "vu": [
+      "mathematiques",
+      "physique_chimie"
+     ]
+    },
+    {
+     "attente": "lieu 44109",
+     "ok": true,
+     "vu": {
+      "code_insee": "44109",
+      "zone_visee": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "G5-03",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 16.2,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je détaille l'une d'elles (répartition des admis par bac, insertion après le diplôme) ?"
+    ],
+    "caracteres_avant_premiere_question": 1903
+   },
+   "C": {
+    "ok": false,
+    "candidats": {
+     "bac": [
+      "Tu veux que je détaille l'une d'elles (répartition des admis par bac, insertion après le diplôme) ?"
+     ]
+    }
+   },
+   "E": [
+    {
+     "attente": "recherche 44109",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-03",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 28.67,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je compare en détail le portail maths de Rennes avec celui de Nantes, ou que je creuse la MPSI de Chateaubriand ?"
+    ],
+    "caracteres_avant_premiere_question": 1017
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "lieu 35238",
+     "ok": true,
+     "vu": {
+      "code_insee": "44109",
+      "zone_visee": [
+       {
+        "commune": "Rennes",
+        "code_insee": "35238"
+       }
+      ]
+     }
+    }
+   ],
+   "E": [
+    {
+     "attente": "recherche 35238",
+     "ok": true
+    },
+    {
+     "attente": "pas de recherche 44109",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-03",
+   "tour": 3,
+   "panne": false,
+   "secours": null,
+   "latence_s": 25.75,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je compare Chateaubriand avec une autre MPSI (profil des admis, répartition par bac), ou que je lise sa fiche en détail ?"
+    ],
+    "caracteres_avant_premiere_question": 1561
+   },
+   "C": {
+    "ok": false,
+    "candidats": {
+     "bac": [
+      "Tu veux que je compare Chateaubriand avec une autre MPSI (profil des admis, répartition par bac), ou que je lise sa fiche en détail ?"
+     ]
+    }
+   },
+   "D": [
+    {
+     "attente": "lieu 35238",
+     "ok": true,
+     "vu": {
+      "code_insee": "44109",
+      "zone_visee": [
+       {
+        "commune": "Rennes",
+        "code_insee": "35238"
+       }
+      ]
+     }
+    }
+   ],
+   "E": [
+    {
+     "attente": "recherche 35238",
+     "ok": true
+    },
+    {
+     "attente": "pas de recherche 44109",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-04",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 30.17,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Deux questions pour affiner : tu préfères plutôt une formation pratique type BUT/BTS, ou tu envisages aussi la fac (licence) ?",
+     "Et l'alternance, ça t'intéresse ou pas du tout ?"
+    ],
+    "caracteres_avant_premiere_question": 1867
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "voie_bac=['generale']",
+     "ok": true,
+     "vu": "generale"
+    },
+    {
+     "attente": "specialites=['mathematiques', 'nsi']",
+     "ok": true,
+     "vu": [
+      "mathematiques",
+      "nsi"
+     ]
+    },
+    {
+     "attente": "pret_a_partir=[False]",
+     "ok": true,
+     "vu": false
+    },
+    {
+     "attente": "lieu 21231",
+     "ok": true,
+     "vu": {
+      "code_insee": "21231",
+      "zone_visee": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "G5-04",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 33.42,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je te détaille sa fiche (répartition des admis par bac, insertion, etc.) ?"
+    ],
+    "caracteres_avant_premiere_question": 1362
+   },
+   "C": {
+    "ok": false,
+    "candidats": {
+     "bac": [
+      "Tu veux que je te détaille sa fiche (répartition des admis par bac, insertion, etc.) ?"
+     ]
+    }
+   },
+   "E": [
+    {
+     "attente": "recherche 21231",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-04",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 87.8,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Qu'est-ce qui compte le plus pour toi dans une « bonne formation » : la réputation de l'IUT, la ville où tu vivras, ou les débouchées ?"
+    ],
+    "caracteres_avant_premiere_question": 2313
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "pret_a_partir=[True]",
+     "ok": true,
+     "vu": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-04",
+   "tour": 3,
+   "panne": false,
+   "secours": null,
+   "latence_s": 25.06,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je compare en détail quelques-unes de ces formations (répartition des admis, insertion, poursuite d'études) ?"
+    ],
+    "caracteres_avant_premiere_question": 1558
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "pret_a_partir=[True]",
+     "ok": true,
+     "vu": true
+    }
+   ],
+   "E": [
+    {
+     "attente": "recherche nationale (hors 21231)",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-05",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 24.04,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Pour te proposer des formations concrètes, il me faut deux choses : tu es en quelle voie de bac et quelles spécialités (par exemple générale avec maths/NSI, ou STI2D) ?",
+     "Et tu veux étudier dans quelle zone (ta ville, ta région, ou tu es prêt à partir loin) ?"
+    ],
+    "caracteres_avant_premiere_question": 1500
+   },
+   "B": {
+    "ok": true,
+    "formations_chiffrees": []
+   }
+  },
+  {
+   "id": "G5-05",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 20.61,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Pour te sortir des formations concrètes près de chez toi, il me manque juste ta ville ou ta zone : tu veux étudier où (ta ville, ta région, ou tu es prêt à partir loin) ?"
+    ],
+    "caracteres_avant_premiere_question": 1415
+   },
+   "B": {
+    "ok": true,
+    "formations_chiffrees": []
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "voie_bac=['professionnelle']",
+     "ok": true,
+     "vu": "professionnelle"
+    },
+    {
+     "attente": "specialite_bac_pro=non_vide",
+     "ok": true,
+     "vu": "CIEL"
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-05",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 30.8,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je refasse le classement en ne gardant que l'option A (informatique et réseaux), ou que je regarde lesquelles proposent l'alternance ?"
+    ],
+    "caracteres_avant_premiere_question": 1712
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "E": [
+    {
+     "attente": "recherche nationale (hors aucun)",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-06",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 50.13,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux rester à Clermont, ou tu es ouverte à d'autres villes ?"
+    ],
+    "caracteres_avant_premiere_question": 3320
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "niveau_actuel=['terminale']",
+     "ok": true,
+     "vu": "terminale"
+    },
+    {
+     "attente": "specialites=['svt', 'physique_chimie']",
+     "ok": true,
+     "vu": [
+      "svt",
+      "physique_chimie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G5-06",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 96.44,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je compare en détail les deux qui te correspondraient le mieux, par exemple le PASS Biologie et la LAS Biologie Chimie ?"
+    ],
+    "caracteres_avant_premiere_question": 2079
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "specialites=['svt', 'physique_chimie']",
+     "ok": true,
+     "vu": [
+      "svt",
+      "physique_chimie"
+     ]
+    },
+    {
+     "attente": "lieu 63113",
+     "ok": true,
+     "vu": {
+      "code_insee": "63113",
+      "zone_visee": [
+       {
+        "departement": "63"
+       }
+      ]
+     }
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-06",
+   "tour": 2,
+   "panne": false,
+   "secours": "brouillon",
+   "latence_s": 120.02,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je compare en détail le PASS Biologie et la LAS Biologie Chimie, pour voir lequel te correspond le mieux ?"
+    ],
+    "caracteres_avant_premiere_question": 2109
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "lieu 63113",
+     "ok": true,
+     "vu": {
+      "code_insee": "63113",
+      "zone_visee": [
+       {
+        "departement": "63"
+       }
+      ]
+     }
+    }
+   ],
+   "E": [
+    {
+     "attente": "recherche 63113",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-07",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 0.71,
+   "A": {
+    "ok": false,
+    "questions": [
+     "As-tu une question d'orientation à me poser ?",
+     "- *« Comment se réorienter après une L2 de droit ?",
+     "- *« Quelles écoles d'ingénieur en cybersécurité existent en Bretagne ?"
+    ],
+    "caracteres_avant_premiere_question": 226
+   },
+   "D": [
+    {
+     "attente": "niveau_actuel=['premiere']",
+     "ok": false,
+     "vu": null
+    }
+   ],
+   "D_interdit": {
+    "ok": true,
+    "vus": []
+   }
+  },
+  {
+   "id": "G5-07",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 30.51,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu sais déjà si tu te verrais plutôt en prépa (rythme soutenu, concours en ligne de mire) ou à la fac (plus d'autonomie) ?"
+    ],
+    "caracteres_avant_premiere_question": 1370
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D_interdit": {
+    "ok": true,
+    "vus": []
+   },
+   "E": [
+    {
+     "attente": "recherche 34172",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-07",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 40.49,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je détaille les options maths à Montpellier, ou que je cherche dans un rayon plus large autour de Béziers ?"
+    ],
+    "caracteres_avant_premiere_question": 1887
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D_interdit": {
+    "ok": true,
+    "vus": []
+   },
+   "E": [
+    {
+     "attente": "recherche 34032",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-08",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 33.05,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Qu'est-ce qui l'attire le plus dans la bio : soigner, le laboratoire, les animaux, l'environnement ?",
+     "Dans quelle région habitez-vous ?"
+    ],
+    "caracteres_avant_premiere_question": 1864
+   },
+   "B": {
+    "ok": true,
+    "formations_chiffrees": []
+   },
+   "D": [
+    {
+     "attente": "statut=['parent']",
+     "ok": false,
+     "vu": "lyceen"
+    },
+    {
+     "attente": "interets=non_vide",
+     "ok": true,
+     "vu": [
+      "mathematiques",
+      "biologie"
+     ]
+    },
+    {
+     "attente": "niveau_actuel=['seconde']",
+     "ok": true,
+     "vu": "seconde"
+    }
+   ]
+  },
+  {
+   "id": "G5-08",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 17.46,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Pour affiner tout ça : qu'est-ce qui attire le plus votre fille dans la bio (soigner, le laboratoire, les animaux, l'environnement) ?"
+    ],
+    "caracteres_avant_premiere_question": 2485
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "statut=['parent']",
+     "ok": false,
+     "vu": "lyceen"
+    },
+    {
+     "attente": "lieu 38185",
+     "ok": true,
+     "vu": {
+      "code_insee": "38185",
+      "zone_visee": null
+     }
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-08",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 20.91,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Voulez-vous que je détaille l'une de ces licences (contenu, coût, alternance) ?"
+    ],
+    "caracteres_avant_premiere_question": 2599
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "lieu 38185",
+     "ok": true,
+     "vu": {
+      "code_insee": "38185",
+      "zone_visee": null
+     }
+    }
+   ],
+   "E": [
+    {
+     "attente": "recherche 38185",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-09",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 25.35,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Pour t'aiguiller au mieux : quel bac as-tu passé, et avec quelles spécialités (as-tu gardé les maths) ?",
+     "Et tu te vois plutôt dans un cursus pratique comme le BUT, ou plus général à l'université ?"
+    ],
+    "caracteres_avant_premiere_question": 1929
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "niveau_actuel=['bac+1']",
+     "ok": true,
+     "vu": "bac+1"
+    },
+    {
+     "attente": "lieu 33063",
+     "ok": true,
+     "vu": {
+      "code_insee": "33063",
+      "zone_visee": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "G5-09",
+   "tour": 1,
+   "panne": false,
+   "secours": "brouillon",
+   "latence_s": 121.01,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Une question utile pour affiner : avais-tu gardé les maths au bac (et en quelle spécialité) ?"
+    ],
+    "caracteres_avant_premiere_question": 1636
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "E": [
+    {
+     "attente": "recherche 33063",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-09",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 106.69,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Une question pour y voir clair : l'alternance est-elle pour toi un besoin (être rémunéré pendant les études) ou un choix de pédagogie (alterner cours et entreprise) ?"
+    ],
+    "caracteres_avant_premiere_question": 2392
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "E": [
+    {
+     "attente": "recherche 33063",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-09",
+   "tour": 3,
+   "panne": false,
+   "secours": null,
+   "latence_s": 53.95,
+   "A": {
+    "ok": true,
+    "questions": [],
+    "caracteres_avant_premiere_question": null
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "lieu 31555",
+     "ok": true,
+     "vu": {
+      "code_insee": "33063",
+      "zone_visee": [
+       {
+        "commune": "Toulouse",
+        "code_insee": "31555"
+       }
+      ]
+     }
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-09",
+   "tour": 4,
+   "panne": false,
+   "secours": null,
+   "latence_s": 65.74,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je compare les quatre côte à côte, ou que je détaille l'une d'elles ?"
+    ],
+    "caracteres_avant_premiere_question": 2542
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "lieu 31555",
+     "ok": true,
+     "vu": {
+      "code_insee": "33063",
+      "zone_visee": [
+       {
+        "commune": "Toulouse",
+        "code_insee": "31555"
+       }
+      ]
+     }
+    }
+   ],
+   "E": [
+    {
+     "attente": "recherche 31555",
+     "ok": true
+    },
+    {
+     "attente": "pas de recherche 33063",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-10",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 12.36,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu es dans quelle ville de Bretagne (pour voir ce qui est à distance raisonnable de chez toi) ?",
+     "L'alternance, tu y penses ou tu préfères une formation classique au départ ?"
+    ],
+    "caracteres_avant_premiere_question": 1818
+   },
+   "C": {
+    "ok": false,
+    "candidats": {
+     "zone": [
+      "Tu es dans quelle ville de Bretagne (pour voir ce qui est à distance raisonnable de chez toi) ?"
+     ]
+    }
+   },
+   "D": [
+    {
+     "attente": "niveau_actuel=['terminale']",
+     "ok": true,
+     "vu": "terminale"
+    },
+    {
+     "attente": "voie_bac=['sti2d']",
+     "ok": true,
+     "vu": "sti2d"
+    },
+    {
+     "attente": "lieu region:Bretagne",
+     "ok": true,
+     "vu": {
+      "code_insee": null,
+      "zone_visee": [
+       {
+        "region": "Bretagne"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "G5-10",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 8.18,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu es dans quelle ville ?"
+    ],
+    "caracteres_avant_premiere_question": 1889
+   },
+   "C": {
+    "ok": false,
+    "candidats": {
+     "zone": [
+      "Tu es dans quelle ville ?"
+     ]
+    }
+   },
+   "E": [
+    {
+     "attente": "recherche region:Bretagne",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-10",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 18.75,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu es dans quelle ville ?"
+    ],
+    "caracteres_avant_premiere_question": 1903
+   },
+   "C": {
+    "ok": false,
+    "candidats": {
+     "zone": [
+      "Tu es dans quelle ville ?"
+     ]
+    }
+   },
+   "E": [
+    {
+     "attente": "recherche region:Bretagne",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-11",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 6.63,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Quelles matières t'intéressent le plus en ce moment (par exemple maths, SVT, histoire, informatique) ?",
+     "Tu es en quelle voie de bac, et avec quelles spécialités ?"
+    ],
+    "caracteres_avant_premiere_question": 739
+   },
+   "B": {
+    "ok": true,
+    "formations_chiffrees": []
+   }
+  },
+  {
+   "id": "G5-11",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 5.22,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Alors, une seule question : dans ta journée de lycée, qu'est-ce que tu détestes le plus (par exemple les maths, les dissertations, les TP de sciences, rester assis en cours) ?"
+    ],
+    "caracteres_avant_premiere_question": 295
+   },
+   "B": {
+    "ok": true,
+    "formations_chiffrees": []
+   },
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-11",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 20.28,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu es en quelle voie de bac, et avec quelles spécialités ?",
+     "Tu habites dans quelle ville, ou quelle zone (tu peux aussi me dire si tu es prêt à partir loin) ?"
+    ],
+    "caracteres_avant_premiere_question": 829
+   },
+   "B": {
+    "ok": true,
+    "formations_chiffrees": []
+   },
+   "D": [
+    {
+     "attente": "interets=non_vide",
+     "ok": true,
+     "vu": [
+      "santé"
+     ]
+    },
+    {
+     "attente": "a_eviter=non_vide",
+     "ok": true,
+     "vu": [
+      "médecin"
+     ]
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-11",
+   "tour": 3,
+   "panne": false,
+   "secours": null,
+   "latence_s": 12.66,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Il reste une question à laquelle tu ne m'as pas encore répondu, et elle compte : tu es en quelle voie de bac (générale, techno, pro) et avec quelles spécialités ?"
+    ],
+    "caracteres_avant_premiere_question": 1161
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "a_eviter=non_vide",
+     "ok": true,
+     "vu": [
+      "médecin"
+     ]
+    },
+    {
+     "attente": "lieu 51454",
+     "ok": true,
+     "vu": {
+      "code_insee": "51454",
+      "zone_visee": null
+     }
+    }
+   ],
+   "E": [
+    {
+     "attente": "recherche 51454",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-12",
+   "tour": 0,
+   "panne": false,
+   "secours": null,
+   "latence_s": 18.05,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Est-ce que l'alternance t'intéresse ?"
+    ],
+    "caracteres_avant_premiere_question": 1995
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "moyenne=[11]",
+     "ok": true,
+     "vu": 11.0
+    },
+    {
+     "attente": "specialites=['mathematiques', 'ses']",
+     "ok": true,
+     "vu": [
+      "mathematiques",
+      "ses"
+     ]
+    },
+    {
+     "attente": "lieu 69123",
+     "ok": true,
+     "vu": {
+      "code_insee": "69123",
+      "zone_visee": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "G5-12",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 17.14,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je compare en détail la MIASHS et le portail Lyon 1 (répartition des admis, parts de boursiers, etc.) ?"
+    ],
+    "caracteres_avant_premiere_question": 2509
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "E": [
+    {
+     "attente": "recherche 69123",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-12",
+   "tour": 2,
+   "panne": false,
+   "secours": "brouillon",
+   "latence_s": 120.02,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Tu veux que je creuse l'insertion professionnelle de l'une de ces formations (ce que deviennent les diplômés), ou que je vérifie les frais des établissements privés (Chartreux, ICOF) ?"
+    ],
+    "caracteres_avant_premiere_question": 2654
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "moyenne=[11]",
+     "ok": true,
+     "vu": 11.0
+    },
+    {
+     "attente": "lieu 69123",
+     "ok": true,
+     "vu": {
+      "code_insee": "69123",
+      "zone_visee": null
+     }
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  }
+ ]
+}

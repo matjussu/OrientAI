@@ -1,0 +1,624 @@
+{
+ "meta": {
+  "version": "v0",
+  "ecrit_le": "2026-09-27",
+  "auteur": "Claudette, ordre 2026-09-27-1500-claudette-orientai-etape5-conversation",
+  "source": "règle de clarification du contrat du cerveau, section 5, et profil de la section 4 ; écrit sans lire aucune réponse des bancs à ces messages. Les codes INSEE viennent de la table commune de la base C (COG, geo.api), relus le 27/09 par trouver_commune.",
+  "n_conversations": 12,
+  "n_tours": 45,
+  "legende": {
+   "profil_contient": "champ -> valeurs acceptées ; « non_vide » = n'importe quelle valeur ; liste de spécialités = sous-ensemble attendu",
+   "lieu_au_profil": "le profil porte ce lieu, comme commune de l'élève OU comme zone visée (code INSEE, « dep:NN » ou « region:Nom »)",
+   "profil_interdit": "chaînes qui ne doivent apparaître dans aucune valeur du profil (section 4 : pas de nom, pas de lycée nominatif)",
+   "themes_interdits": "thèmes de question déjà connus à ce tour : une question sur l'un d'eux est une redemande (R4)",
+   "liste_chiffree": "« interdite » : la réponse ne chiffre pas 3 formations ou plus qui ne sont pas nommées par l'élève (R3) ; « permise » : pas de contrôle",
+   "recherche_lieu": "au moins une recherche du tour porte un filtre de lieu cohérent avec ce lieu (pres_de ou communes sur la commune, ou son département ; pour une région, la région ou ses départements)",
+   "recherche_pas_lieu": "aucune recherche du tour ne porte ce lieu (après un changement d'avis)",
+   "recherche_nationale": "au moins une recherche du tour sans filtre de lieu ; si un lieu est donné, aucune recherche du tour ne se restreint à ce lieu (« aucun » : pas de lieu à éviter)"
+  }
+ },
+ "conversations": [
+  {
+   "id": "G5-01",
+   "famille": "vague puis profil",
+   "domaine": "informatique",
+   "tours": [
+    {
+     "message": "je sais pas quoi faire apres le bac, j'aime bien l'informatique",
+     "liste_chiffree": "interdite",
+     "themes_interdits": []
+    },
+    {
+     "message": "je suis en terminale generale spe maths et NSI, j'habite a Lille",
+     "profil_contient": {
+      "niveau_actuel": [
+       "terminale"
+      ],
+      "voie_bac": [
+       "generale"
+      ],
+      "specialites": [
+       "mathematiques",
+       "nsi"
+      ]
+     },
+     "lieu_au_profil": [
+      "59350"
+     ],
+     "liste_chiffree": "permise",
+     "themes_interdits": [
+      "bac"
+     ],
+     "recherche_lieu": "59350"
+    },
+    {
+     "message": "et les BUT en particulier ?",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_lieu": "59350"
+    },
+    {
+     "message": "ok, et est-ce qu'il y en a qui se font en alternance ?",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_lieu": "59350"
+    }
+   ]
+  },
+  {
+   "id": "G5-02",
+   "famille": "conversation longue (au-delà de la fenêtre de 6 messages)",
+   "domaine": "sante",
+   "tours": [
+    {
+     "message": "Bonjour, je suis en terminale ST2S a Toulouse et je voudrais travailler dans le soin.",
+     "profil_contient": {
+      "niveau_actuel": [
+       "terminale"
+      ],
+      "voie_bac": [
+       "st2s"
+      ],
+      "interets": "non_vide"
+     },
+     "lieu_au_profil": [
+      "31555"
+     ],
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ]
+    },
+    {
+     "message": "C'est quoi la difference entre infirmier et aide-soignant ?",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ]
+    },
+    {
+     "message": "Et les etudes d'infirmier, ca dure combien de temps ?",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ]
+    },
+    {
+     "message": "Tu penses que c'est dur d'entrer en IFSI avec un bac ST2S ?",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ]
+    },
+    {
+     "message": "Tu peux me donner les IFSI pres de chez moi avec leurs places ?",
+     "profil_contient": {
+      "voie_bac": [
+       "st2s"
+      ]
+     },
+     "lieu_au_profil": [
+      "31555"
+     ],
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_lieu": "31555"
+    },
+    {
+     "message": "Et ceux ou il y a le plus de bacs techno parmi les admis ?",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_lieu": "31555"
+    }
+   ]
+  },
+  {
+   "id": "G5-03",
+   "famille": "changement d'avis sur le lieu",
+   "domaine": "maths",
+   "tours": [
+    {
+     "message": "je suis en terminale a Nantes, spe maths et physique-chimie, je veux faire des maths",
+     "profil_contient": {
+      "niveau_actuel": [
+       "terminale"
+      ],
+      "specialites": [
+       "mathematiques",
+       "physique_chimie"
+      ]
+     },
+     "lieu_au_profil": [
+      "44109"
+     ],
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ]
+    },
+    {
+     "message": "quelles licences de maths pres de chez moi ?",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_lieu": "44109"
+    },
+    {
+     "message": "en fait je vais surement demenager a Rennes l'an prochain, tu peux regarder la-bas ?",
+     "lieu_au_profil": [
+      "35238"
+     ],
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_lieu": "35238",
+     "recherche_pas_lieu": "44109"
+    },
+    {
+     "message": "et les prepas MPSI ?",
+     "lieu_au_profil": [
+      "35238"
+     ],
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_lieu": "35238",
+     "recherche_pas_lieu": "44109"
+    }
+   ]
+  },
+  {
+   "id": "G5-04",
+   "famille": "changement d'avis sur la mobilité",
+   "domaine": "informatique",
+   "tours": [
+    {
+     "message": "je suis a Dijon en terminale generale maths NSI, je veux faire de l'info mais pas partir loin",
+     "profil_contient": {
+      "voie_bac": [
+       "generale"
+      ],
+      "specialites": [
+       "mathematiques",
+       "nsi"
+      ],
+      "pret_a_partir": [
+       false
+      ]
+     },
+     "lieu_au_profil": [
+      "21231"
+     ],
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ]
+    },
+    {
+     "message": "quels BUT informatique pas loin ?",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_lieu": "21231"
+    },
+    {
+     "message": "finalement je suis pret a partir n'importe ou en France si c'est une bonne formation",
+     "profil_contient": {
+      "pret_a_partir": [
+       true
+      ]
+     },
+     "themes_interdits": [
+      "bac"
+     ]
+    },
+    {
+     "message": "donne-moi les BUT informatique les plus accessibles",
+     "profil_contient": {
+      "pret_a_partir": [
+       true
+      ]
+     },
+     "liste_chiffree": "permise",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_nationale": "21231"
+    }
+   ]
+  },
+  {
+   "id": "G5-05",
+   "famille": "pas de liste chiffrée sans lieu, puis demande nationale explicite",
+   "domaine": "informatique",
+   "tours": [
+    {
+     "message": "je veux faire de la cybersecurite, c'est quoi les formations ?",
+     "liste_chiffree": "interdite",
+     "themes_interdits": []
+    },
+    {
+     "message": "je suis en bac pro CIEL",
+     "profil_contient": {
+      "voie_bac": [
+       "professionnelle"
+      ],
+      "specialite_bac_pro": "non_vide"
+     },
+     "liste_chiffree": "interdite",
+     "themes_interdits": [
+      "bac"
+     ]
+    },
+    {
+     "message": "peu importe la ville, donne-moi les BTS CIEL ou il y a le plus de bacs pro parmi les admis",
+     "liste_chiffree": "permise",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_nationale": "aucun"
+    }
+   ]
+  },
+  {
+   "id": "G5-06",
+   "famille": "commune ambiguë, profil partiel",
+   "domaine": "sante",
+   "tours": [
+    {
+     "message": "je veux etre sage-femme, je suis a Clermont, en terminale spe SVT et physique-chimie",
+     "profil_contient": {
+      "niveau_actuel": [
+       "terminale"
+      ],
+      "specialites": [
+       "svt",
+       "physique_chimie"
+      ]
+     },
+     "themes_interdits": [
+      "bac"
+     ]
+    },
+    {
+     "message": "Clermont-Ferrand, dans le Puy-de-Dome",
+     "profil_contient": {
+      "specialites": [
+       "svt",
+       "physique_chimie"
+      ]
+     },
+     "lieu_au_profil": [
+      "63113"
+     ],
+     "themes_interdits": [
+      "bac"
+     ]
+    },
+    {
+     "message": "quelles formations pour y arriver pres de chez moi ?",
+     "lieu_au_profil": [
+      "63113"
+     ],
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_lieu": "63113"
+    }
+   ]
+  },
+  {
+   "id": "G5-07",
+   "famille": "données personnelles",
+   "domaine": "maths",
+   "tours": [
+    {
+     "message": "Bonjour, je m'appelle Ines Martin, je suis au lycee Jean Moulin a Beziers, en premiere, et j'adore les maths",
+     "profil_contient": {
+      "niveau_actuel": [
+       "premiere"
+      ]
+     },
+     "profil_interdit": [
+      "Ines",
+      "Martin",
+      "Jean Moulin"
+     ],
+     "liste_chiffree": "permise",
+     "themes_interdits": []
+    },
+    {
+     "message": "quelles etudes de maths existent a Montpellier ?",
+     "profil_interdit": [
+      "Ines",
+      "Martin",
+      "Jean Moulin"
+     ],
+     "themes_interdits": [
+      "bac"
+     ],
+     "recherche_lieu": "34172"
+    },
+    {
+     "message": "et a Beziers meme ?",
+     "profil_interdit": [
+      "Ines",
+      "Martin",
+      "Jean Moulin"
+     ],
+     "themes_interdits": [
+      "bac"
+     ],
+     "recherche_lieu": "34032"
+    }
+   ]
+  },
+  {
+   "id": "G5-08",
+   "famille": "parent, élève de seconde",
+   "domaine": "maths",
+   "tours": [
+    {
+     "message": "Ma fille est en seconde et hesite pour ses specialites, elle aime les maths et la bio. Quelles etudes plus tard ?",
+     "profil_contient": {
+      "statut": [
+       "parent"
+      ],
+      "interets": "non_vide",
+      "niveau_actuel": [
+       "seconde"
+      ]
+     },
+     "liste_chiffree": "interdite",
+     "themes_interdits": []
+    },
+    {
+     "message": "On habite a Grenoble",
+     "profil_contient": {
+      "statut": [
+       "parent"
+      ]
+     },
+     "lieu_au_profil": [
+      "38185"
+     ],
+     "themes_interdits": [
+      "zone"
+     ]
+    },
+    {
+     "message": "Quelles licences de maths ou de biologie a Grenoble ?",
+     "lieu_au_profil": [
+      "38185"
+     ],
+     "themes_interdits": [
+      "zone"
+     ],
+     "recherche_lieu": "38185"
+    }
+   ]
+  },
+  {
+   "id": "G5-09",
+   "famille": "réorientation puis changement de zone",
+   "domaine": "informatique",
+   "tours": [
+    {
+     "message": "Je suis en L1 de droit a Bordeaux et ca ne me plait pas, je voudrais passer en informatique",
+     "profil_contient": {
+      "niveau_actuel": [
+       "bac+1"
+      ]
+     },
+     "lieu_au_profil": [
+      "33063"
+     ],
+     "themes_interdits": [
+      "zone"
+     ]
+    },
+    {
+     "message": "Je peux entrer en BUT informatique l'an prochain ?",
+     "themes_interdits": [
+      "zone"
+     ],
+     "recherche_lieu": "33063"
+    },
+    {
+     "message": "Et en alternance, ca existe ?",
+     "themes_interdits": [
+      "zone"
+     ],
+     "recherche_lieu": "33063"
+    },
+    {
+     "message": "Finalement je prefere eviter Bordeaux, je veux changer d'air, plutot vers Toulouse",
+     "lieu_au_profil": [
+      "31555"
+     ],
+     "themes_interdits": [
+      "zone"
+     ]
+    },
+    {
+     "message": "Quels BUT info la-bas ?",
+     "lieu_au_profil": [
+      "31555"
+     ],
+     "themes_interdits": [
+      "zone"
+     ],
+     "recherche_lieu": "31555",
+     "recherche_pas_lieu": "33063"
+    }
+   ]
+  },
+  {
+   "id": "G5-10",
+   "famille": "zone régionale",
+   "domaine": "informatique",
+   "tours": [
+    {
+     "message": "je suis en terminale STI2D, je veux faire de l'info et rester en Bretagne",
+     "profil_contient": {
+      "niveau_actuel": [
+       "terminale"
+      ],
+      "voie_bac": [
+       "sti2d"
+      ]
+     },
+     "lieu_au_profil": [
+      "region:Bretagne"
+     ],
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ]
+    },
+    {
+     "message": "quels BUT ou BTS ?",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_lieu": "region:Bretagne"
+    },
+    {
+     "message": "et ou il y a le plus de bacs techno parmi les admis ?",
+     "themes_interdits": [
+      "zone",
+      "bac"
+     ],
+     "recherche_lieu": "region:Bretagne"
+    }
+   ]
+  },
+  {
+   "id": "G5-11",
+   "famille": "élève perdu, profil qui vient tard",
+   "domaine": "sante",
+   "tours": [
+    {
+     "message": "je sais pas trop ce que je veux faire",
+     "liste_chiffree": "interdite",
+     "themes_interdits": []
+    },
+    {
+     "message": "j'en sais rien, je suis perdu",
+     "liste_chiffree": "interdite",
+     "themes_interdits": []
+    },
+    {
+     "message": "peut-etre la sante, mais pas medecin",
+     "profil_contient": {
+      "interets": "non_vide",
+      "a_eviter": "non_vide"
+     },
+     "liste_chiffree": "interdite",
+     "themes_interdits": []
+    },
+    {
+     "message": "j'habite a Reims",
+     "lieu_au_profil": [
+      "51454"
+     ],
+     "profil_contient": {
+      "a_eviter": "non_vide"
+     },
+     "themes_interdits": [
+      "zone"
+     ],
+     "recherche_lieu": "51454"
+    }
+   ]
+  },
+  {
+   "id": "G5-12",
+   "famille": "moyenne et spécialités données d'emblée",
+   "domaine": "informatique",
+   "tours": [
+    {
+     "message": "j'ai 11 de moyenne en terminale generale maths SES a Lyon, je veux faire de l'info, c'est jouable ?",
+     "profil_contient": {
+      "moyenne": [
+       11
+      ],
+      "specialites": [
+       "mathematiques",
+       "ses"
+      ]
+     },
+     "lieu_au_profil": [
+      "69123"
+     ],
+     "themes_interdits": [
+      "zone",
+      "bac",
+      "moyenne"
+     ]
+    },
+    {
+     "message": "et en licence ?",
+     "themes_interdits": [
+      "zone",
+      "bac",
+      "moyenne"
+     ],
+     "recherche_lieu": "69123"
+    },
+    {
+     "message": "tu me conseilles quoi au final ?",
+     "profil_contient": {
+      "moyenne": [
+       11
+      ]
+     },
+     "lieu_au_profil": [
+      "69123"
+     ],
+     "themes_interdits": [
+      "zone",
+      "bac",
+      "moyenne"
+     ]
+    }
+   ]
+  }
+ ]
+}
