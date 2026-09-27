@@ -1,9 +1,14 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v0.1, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
-contrat du cerveau). Statut : soumis à Jarvis (relecture et recompte), puis à Matteo (choix de la section 10 et
-prompt v2).
+contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
+relevées par Jarvis (section 11).
+
+v1 (27/09, 02h33, avant tout code et tout appel payant) : **choix tranchés par Matteo (Telegram 10878, « tout selon
+tes reco », relayé par Jarvis)**, section 10 bis ; recompte de la v0.1 par Jarvis identique (sha des étiquettes, les
+5 tours ajoutés, P1 sur 34 tours avec un départ de 3,68, échantillon ChatGPT, date du Journal officiel de V-SAN-10
+retrouvée dans la trace).
 
 v0.1 (27/09, après la relecture et le recompte de Jarvis, avant tout code et tout appel payant) : recompte
 indépendant identique sur les sections 1.3, 1.4 et 1.5, le gate G6, le diff du prompt v2 et les prix. Trois
@@ -716,6 +721,28 @@ Rien d'OpenAI : ChatGPT n'est pas rejoué, la référence figée sert.
 | E6-6 | Juge | a) `judge_v2` inchangé ; erreurs de procédure relues par Jarvis contre la source, publiées à côté, décision sur le brut ; b) juge nourri des sections citées (instrument changé : rejuger la référence et le lot C) | **a** : il reste comparable au lot C, à l'étape 4 et à ChatGPT |
 | E6-7 | Juger aussi les 40 tours de procédure du lot 0 (lot C et étape 6 : 80 verdicts) | a) oui ; b) non (choix C6 de l'étape 3 maintenu) | **a** : 32 des 47 tours de procédure principale sont au lot 0, qui n'est jamais jugé. Sans lui, le risque principal de l'étape (une procédure affirmée fausse) n'est mesuré que sur 14 tours |
 | E6-8 | Sonde de l'API avant les bancs | a) lire aussi son p90, et reporter les bancs si le p90 dépasse 15 s par millier de jetons de sortie (étape 4 : 11,2 à 11,9) ; b) inchangée (médiane seulement) | **a** : c'est un correctif d'instrument (dette du lot C : la sonde ne voit pas la traîne), pas un levier de vitesse |
+
+## 10 bis. Décisions de Matteo, 27/09 à 02h33 (Telegram 10878, relayé par Jarvis)
+
+Citation : « tout selon tes reco », sur la v0.1 (0f0d37f), revérifiée par Jarvis avant de la soumettre.
+
+| # | décision |
+|---|---|
+| E6-1 | **a** : l'année 2026-2027 et les campagnes d'admission 2027 ; rien d'une campagne close ; ce qui n'est pas encore publié est dit « non publié à la date du relevé » |
+| E6-2 | **a** : thèmes T1 à T9 ; le reste renvoyé |
+| E6-3 | **a** : recherche lexicale FTS5, avec la règle de bascule vers la mixte (section 4.2) |
+| E6-4 | **a** : nom de l'organisme dans le texte, liste « Sources » en fin de réponse (titre, lien, date de relevé) |
+| E6-5 | **prompt v2 validé tel quel** : `docs/cerveau/etape6/prompt_conseiller_v2.txt`, sha256 du fichier `7df9873cc206db5eac610608993a4759947f9e3edf1a414a351caf4c83a7fde6` |
+| E6-6 | **a** : `judge_v2` inchangé ; erreurs de procédure relues par Jarvis contre la source, publiées à côté ; décision sur le brut |
+| E6-7 | **a** : juger aussi les 40 tours de procédure du lot 0 (lot C et étape 6 : 80 verdicts). Le juge reste lancé sur un go séparé de Matteo, au moment du run |
+| E6-8 | **a** : la sonde lit aussi son p90 ; les bancs sont reportés au-delà de 15 s par millier de jetons de sortie |
+
+Budget validé : **17,50 USD** de plafond cumulé (section 9).
+
+Suite, dans l'ordre de la section 11 :
+1. Jarvis relève les sources T1 à T9 aux formats des sections 3 et 2.1, et livre `data/procedures/` avec son script de
+   vérification (extrait dans sa copie, empreinte, licence).
+2. Aucune ligne de code dans `src/v2` avant que les faits du gate G6 soient remplis depuis les pages, recomptés et gelés.
 
 ## 11. Phase B, après le go (pour mémoire, rien n'est codé)
 
