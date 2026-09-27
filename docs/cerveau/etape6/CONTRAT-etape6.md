@@ -1,9 +1,12 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v1.2, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1.3, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
 relevées par Jarvis (section 11).
+
+v1.3 (27/09, avant la seconde indexation) : décision de Jarvis b puis a, variante « titre de la page » déclarée
+dernière, section 6 ter.4.
 
 v1.2 (27/09, palier 0 hors ligne, avant l'indexation sémantique) : la bascule vers la recherche mixte se déclenche
 (rappel lexical 56 à 64 % sur 25), fusion et règle du seuil écrites avant la mesure, repli lexical en cas de panne,
@@ -811,6 +814,30 @@ Le critère reste celui du gel (au moins une section attendue). Cette lecture n'
 
 **Conformément à la condition de Jarvis, on s'arrête ici.** `SEUIL_COSINUS` reste à `None` dans le code, et le mode
 mixte refuse donc de chercher. Aucun autre réglage n'est fait sans lui.
+
+### 6 ter.4 Amendement v1.3 (27/09, après 6 ter.3, AVANT la seconde indexation) : dernière variante, puis G2 décide
+
+Décision de Jarvis (27/09, 02h18 ; technique, dans le budget et le périmètre validés par Matteo, qu'il informe) :
+option b, puis a. Recompte de Jarvis depuis les `.npz` : meilleurs cosinus hors corpus identiques. Le sémantique seul
+fait 16/25, le mixte 17/25.
+
+**Variante b, déclarée comme la DERNIÈRE mesurée sur les phrases d'élève.** L'index sémantique encode « titre de la
+page + intertitre + texte », au lieu de « intertitre + texte ».
+- Fichier : `data/procedures/embeddings-mistral-embed-2312-page.npz`.
+- Même fusion (RRF, k = 60), même règle de seuil (6 ter.2) recalculée sur les 5 hors corpus, même mesure (rappel à 4
+  sur les 25).
+- **Choix** : on garde la configuration de l'index qui a le meilleur rappel à 4 ; à égalité, l'actuelle (a). Ensuite,
+  **on ne règle plus rien sur ces 25 phrases.**
+- Plafond des embeddings : 0,05 USD cumulé (0,00722 déjà dépensés).
+
+**Puis a** : G2, au palier 1, avec les requêtes du modèle, est la mesure qui décide. Son seuil de 90 % ne change pas.
+Au palier 1, on publie :
+- le rappel par question, avec la requête réellement envoyée à `chercher_connaissance` ;
+- à part, les tours qui rendent « rien trouvé » alors qu'une section attendue existe (le cas de ADM-03, à 0,8053, marge
+  étroite).
+
+**c (6 sections) : pas maintenant.** Un correctif général entre deux passages du G6 se proposera à ce moment-là, par
+amendement daté, relu par Jarvis avant.
 
 ## 7. Périmètre du lot
 
