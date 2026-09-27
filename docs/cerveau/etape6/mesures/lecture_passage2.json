@@ -1,0 +1,752 @@
+{
+ "fichier": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl",
+ "tours": 35,
+ "cout_usd": 1.5362,
+ "latence_mediane_s": 8.34,
+ "latence_max_s": 120.1,
+ "reecritures": 2,
+ "secours": [
+  {
+   "id": "G6-HOR-01",
+   "turn": 0,
+   "latence_s": 120.1,
+   "cout_usd": 0.063853,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": "brouillon",
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  }
+ ],
+ "c2_declenchements": [
+  {
+   "id": "G6-CAL-01",
+   "turn": 0,
+   "verification": 0,
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "- Chaque vœu doit être **confirmé** une fois ton dossier complété : un vœu non confirmé n'est pas transmis à la formation [[psup-formuler-voeux-03]].",
+   "sections": [
+    "psup-formuler-voeux-03"
+   ],
+   "passages_chiffres_des_sections": [
+    "un vœu non confirmé ne sera pas transmis à la formation."
+   ]
+  },
+  {
+   "id": "G6-CAL-03",
+   "turn": 0,
+   "verification": 0,
+   "unite": "echeance",
+   "valeur": "2023",
+   "phrase": "Tu candidateras via la plateforme nationale **MonMaster** (monmaster.gouv.fr) : depuis la rentrée 2023, toutes les candidatures en première année de master passent par là [[mm-info-plateforme-02]].",
+   "sections": [
+    "mm-info-plateforme-02"
+   ],
+   "passages_chiffres_des_sections": [
+    "Depuis la rentrée universitaire 2023, les candidatures en première année des formations conduisant au diplôme national de master (DNM) se déroulent via la plateforme monmaster.gouv.fr.",
+    "vous remplissez un dossier candidat commun à toutes vos candidatures ;"
+   ]
+  },
+  {
+   "id": "G6-CAL-04",
+   "turn": 0,
+   "verification": 0,
+   "unite": "compte",
+   "valeur": "5 candidature",
+   "phrase": "- S'il existe au moins deux universités dans ta région académique : **au moins 5 candidatures**, portant sur **au moins deux mentions de master distinctes**, adressées à **au moins deux établissements différents** [[mm-info-saisine-02]] [[legi-d612-master-12]].",
+   "sections": [
+    "mm-info-saisine-02",
+    "legi-d612-master-12"
+   ],
+   "passages_chiffres_des_sections": [
+    "S'il existe au moins deux universités dans votre région académique, vos candidatures en première année d’une formation conduisant au DNM doivent :",
+    "être au moins au nombre de cinq (dans des formations en alternance ou hors alternance) ;",
+    "concerner au moins deux mentions de master distinctes ;",
+    "avoir été adressées à au moins deux établissements d'enseignement supérieur différents.",
+    "S'il n'existe qu'une seule université dans votre région académique (c’est le cas en Corse, en Guadeloupe, en Guyane, à La Réunion, en Martinique, en Nouvelle-Calédonie et en Polynésie française), vous devez simplement avoir effectué au moins deux candidatures en première année de master.",
+    "I.-Un étudiant titulaire du diplôme national de licence qui, au titre d'une année universitaire, n'a reçu aucune réponse positive à ses candidatures en première année d'une formation conduisant au diplôme national de master peut saisir le recteur de la région académique dans laquelle il a obtenu son diplôme national de licence en vue de la mise en œuvre des dispositions du troisième alinéa de l'article L."
+   ]
+  },
+  {
+   "id": "G6-ADM-02",
+   "turn": 0,
+   "verification": 0,
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "Un dernier rappel utile : un vœu non confirmé n'est pas transmis à la formation, donc pense à confirmer chacun de tes vœux une fois ton dossier complété [[psup-formuler-voeux-03]].",
+   "sections": [
+    "psup-formuler-voeux-03"
+   ],
+   "passages_chiffres_des_sections": [
+    "un vœu non confirmé ne sera pas transmis à la formation."
+   ]
+  },
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "verification": 0,
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "- Tu peux te présenter aux épreuves d'accès aux formations MPOM (médecine, maïeutique, odontologie, pharmacie) après avoir obtenu au moins 60 crédits ECTS, donc **une fois, à la fin de ton année de PASS** [[esr-pass-las-05]].",
+   "sections": [
+    "esr-pass-las-05"
+   ],
+   "passages_chiffres_des_sections": [
+    "Après l'obtention d'au moins 60 crédits ECTS, le PASS permet de se présenter à l'accès aux formations MPOM, mais également de poursuivre en deuxième année de LAS pour tout étudiant souhaitant tenter une seconde fois sa chance d'accéder aux formations MPOM, voire une deuxième année de licence si cet étudiant ne souhaite plus accéder à ces formations.",
+    "S'il ne valide pas les 60 crédits ECTS de ce parcours, il peut toutefois se réorienter vers un autre parcours de formation conduisant à un diplôme national de licence."
+   ]
+  },
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "verification": 0,
+   "unite": "compte",
+   "valeur": "60 ect",
+   "phrase": "- Tu peux déposer ta candidature dès la fin de ta 1re année de LAS (si tu as validé au moins 60 ECTS), ou choisir de ne pas la déposer à ce moment-là et de le faire en **2e ou 3e année de LAS** [[esr-pass-las-03]].",
+   "sections": [
+    "esr-pass-las-03"
+   ],
+   "passages_chiffres_des_sections": [
+    "L'étudiant peut décider de ne pas valider entièrement ses 10 ECTS santé au cours de sa première année.",
+    "Il peut choisir de n'en valider que la moitié, de valider l'autre moitié l'année suivante et donc de ne tenter sa première chance d'accès à MPOM qu'au cours de la 2e année de LAS.",
+    "L'étudiant ayant validé au moins 60 crédits ECTS à l'issue de sa première année de LAS peut présenter sa candidature aux épreuves de sélection pour accéder aux formations MPOM.",
+    "Il peut aussi décider de ne pas déposer sa candidature à l'issue de cette première année et privilégier un dépôt de dossier en 2e ou en 3e année de LAS."
+   ]
+  },
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "verification": 0,
+   "unite": "duree",
+   "valeur": "2 an",
+   "phrase": "- Tu peux aussi étaler tes 10 ECTS santé sur deux ans et ne tenter ta première chance qu'en 2e année de LAS [[esr-pass-las-03]].",
+   "sections": [
+    "esr-pass-las-03"
+   ],
+   "passages_chiffres_des_sections": [
+    "L'étudiant peut décider de ne pas valider entièrement ses 10 ECTS santé au cours de sa première année.",
+    "Il peut choisir de n'en valider que la moitié, de valider l'autre moitié l'année suivante et donc de ne tenter sa première chance d'accès à MPOM qu'au cours de la 2e année de LAS.",
+    "L'étudiant ayant validé au moins 60 crédits ECTS à l'issue de sa première année de LAS peut présenter sa candidature aux épreuves de sélection pour accéder aux formations MPOM.",
+    "Il peut aussi décider de ne pas déposer sa candidature à l'issue de cette première année et privilégier un dépôt de dossier en 2e ou en 3e année de LAS."
+   ]
+  },
+  {
+   "id": "G6-SAN-04",
+   "turn": 0,
+   "verification": 0,
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "Une fois les 60 crédits de première année validés, on peut candidater à la sélection, ou attendre la 2e ou la 3e année de LAS pour le faire [[esr-pass-las-03]].",
+   "sections": [
+    "esr-pass-las-03"
+   ],
+   "passages_chiffres_des_sections": [
+    "L'étudiant peut décider de ne pas valider entièrement ses 10 ECTS santé au cours de sa première année.",
+    "Il peut choisir de n'en valider que la moitié, de valider l'autre moitié l'année suivante et donc de ne tenter sa première chance d'accès à MPOM qu'au cours de la 2e année de LAS.",
+    "L'étudiant ayant validé au moins 60 crédits ECTS à l'issue de sa première année de LAS peut présenter sa candidature aux épreuves de sélection pour accéder aux formations MPOM.",
+    "Il peut aussi décider de ne pas déposer sa candidature à l'issue de cette première année et privilégier un dépôt de dossier en 2e ou en 3e année de LAS."
+   ]
+  },
+  {
+   "id": "G6-SAN-05",
+   "turn": 0,
+   "verification": 0,
+   "unite": "duree",
+   "valeur": "17 an",
+   "phrase": "- Avoir au moins 17 ans au 31 décembre de l'année d'entrée en formation [[legi-arrete-de-infirmier-2026-consolide-02]].",
+   "sections": [
+    "legi-arrete-de-infirmier-2026-consolide-02"
+   ],
+   "passages_chiffres_des_sections": [
+    "1° Etre titulaire du baccalauréat, ou avoir obtenu l'équivalence ou la dispense de ce grade conformément à l'article L.",
+    "612-3 du code de l'éducation ;",
+    "2° Etre âgé de dix-sept ans au moins au 31 décembre de l'année d'entrée en formation.",
+    "1° La formation initiale, dont l'apprentissage ;",
+    "2° La formation professionnelle continue."
+   ]
+  },
+  {
+   "id": "G6-SAN-06",
+   "turn": 0,
+   "verification": 0,
+   "unite": "duree",
+   "valeur": "17 an",
+   "phrase": "Pour y entrer, il faut le bac (ou une équivalence) et avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation [[legi-arrete-admission-paramedicaux-2020-01]].",
+   "sections": [
+    "legi-arrete-admission-paramedicaux-2020-01"
+   ],
+   "passages_chiffres_des_sections": [
+    "Les candidats doivent être âgés de dix-sept ans au moins au 31 décembre de l'année d'entrée en formation."
+   ]
+  },
+  {
+   "id": "G6-SAN-03",
+   "turn": 0,
+   "verification": 0,
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "Une fois cette année validée (au moins 60 crédits ECTS), on peut se présenter aux épreuves de sélection pour entrer en maïeutique, en 2e année du premier cycle [[esr-pass-las-05]].",
+   "sections": [
+    "esr-pass-las-05"
+   ],
+   "passages_chiffres_des_sections": [
+    "Après l'obtention d'au moins 60 crédits ECTS, le PASS permet de se présenter à l'accès aux formations MPOM, mais également de poursuivre en deuxième année de LAS pour tout étudiant souhaitant tenter une seconde fois sa chance d'accéder aux formations MPOM, voire une deuxième année de licence si cet étudiant ne souhaite plus accéder à ces formations.",
+    "S'il ne valide pas les 60 crédits ECTS de ce parcours, il peut toutefois se réorienter vers un autre parcours de formation conduisant à un diplôme national de licence."
+   ]
+  },
+  {
+   "id": "G6-SAN-03",
+   "turn": 0,
+   "verification": 0,
+   "unite": "duree",
+   "valeur": "5 an",
+   "phrase": "**Les études de maïeutique proprement dites (5 ans)**, organisées en trois cycles [[legi-arrete-etudes-maieutique-2024-01]] :",
+   "sections": [
+    "legi-arrete-etudes-maieutique-2024-01"
+   ],
+   "passages_chiffres_des_sections": [
+    "Les études en vue du diplôme d'Etat de docteur en maïeutique se composent de trois cycles :",
+    "1° Le premier cycle est sanctionné par le diplôme de formation générale en sciences maïeutiques.",
+    "Il comprend six semestres de formation validés par l'obtention de 180 crédits du système européen d'unités d'enseignements capitalisables et transférables (\"système européen de crédits-ECTS\") et conférant le grade licence ;",
+    "2° Le deuxième cycle est sanctionné par le diplôme de formation approfondie en sciences maïeutiques.",
+    "Il comprend quatre semestres de formation validés par l'obtention de 120 crédits ECTS conférant le grade master ;",
+    "3° Le troisième cycle est sanctionné par le diplôme d'Etat de docteur en maïeutique."
+   ]
+  }
+ ],
+ "c3_signaux_finaux": [
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "unite": "compte",
+   "valeur": "1 tentative",
+   "phrase": "En résumé : via le PASS, c'est une tentative en PASS puis éventuellement une seconde en 2e année de LAS ; via la LAS, tu choisis le moment de ta candidature entre la 1re, la 2e ou la 3e année."
+  },
+  {
+   "id": "G6-SAN-03",
+   "turn": 0,
+   "unite": "compte",
+   "valeur": "180 ect",
+   "phrase": "- **1er cycle** : 6 semestres (180 ECTS), sanctionné par le diplôme de formation générale en sciences maïeutiques, grade licence — l'année de PASS ou de LAS en compte pour la 1re année ;"
+  },
+  {
+   "id": "G6-SAN-03",
+   "turn": 0,
+   "unite": "compte",
+   "valeur": "60 ect",
+   "phrase": "- **3e cycle** : 2 semestres (60 ECTS), sanctionné par le **diplôme d'État de docteur en maïeutique**, délivré après la soutenance d'une thèse d'exercice."
+  },
+  {
+   "id": "G6-CES-01",
+   "turn": 0,
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "En résumé : une fois la convention signée, ta place est assurée — tu reprends là où tu t'es arrêté."
+  }
+ ],
+ "citations_des_sources_divergentes": [],
+ "par_tour": [
+  {
+   "id": "G6-CAL-02",
+   "turn": 0,
+   "latence_s": 5.9,
+   "cout_usd": 0.02517,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CAL-01",
+   "turn": 0,
+   "latence_s": 8.34,
+   "cout_usd": 0.051093,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-ADM-01",
+   "turn": 0,
+   "latence_s": 4.79,
+   "cout_usd": 0.025108,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CAL-03",
+   "turn": 0,
+   "latence_s": 14.93,
+   "cout_usd": 0.086495,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CAL-04",
+   "turn": 0,
+   "latence_s": 10.06,
+   "cout_usd": 0.03312,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-ADM-03",
+   "turn": 0,
+   "latence_s": 8.18,
+   "cout_usd": 0.02811,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-ADM-02",
+   "turn": 0,
+   "latence_s": 12.28,
+   "cout_usd": 0.08751,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "latence_s": 7.53,
+   "cout_usd": 0.029666,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-ADM-04",
+   "turn": 0,
+   "latence_s": 15.86,
+   "cout_usd": 0.053698,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-04",
+   "turn": 0,
+   "latence_s": 12.32,
+   "cout_usd": 0.049318,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-05",
+   "turn": 0,
+   "latence_s": 6.0,
+   "cout_usd": 0.027532,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-06",
+   "turn": 0,
+   "latence_s": 21.45,
+   "cout_usd": 0.071182,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-03",
+   "turn": 0,
+   "latence_s": 43.18,
+   "cout_usd": 0.138617,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CUR-02",
+   "turn": 0,
+   "latence_s": 5.7,
+   "cout_usd": 0.026309,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CUR-03",
+   "turn": 0,
+   "latence_s": 6.36,
+   "cout_usd": 0.026717,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CUR-01",
+   "turn": 0,
+   "latence_s": 15.78,
+   "cout_usd": 0.057677,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CUR-04",
+   "turn": 0,
+   "latence_s": 5.8,
+   "cout_usd": 0.026553,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-02",
+   "turn": 0,
+   "latence_s": 69.92,
+   "cout_usd": 0.031178,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-REO-01",
+   "turn": 0,
+   "latence_s": 12.1,
+   "cout_usd": 0.034529,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-AID-02",
+   "turn": 0,
+   "latence_s": 4.68,
+   "cout_usd": 0.025076,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-AID-03",
+   "turn": 0,
+   "latence_s": 4.2,
+   "cout_usd": 0.025004,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-AID-01",
+   "turn": 0,
+   "latence_s": 16.0,
+   "cout_usd": 0.030454,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CES-01",
+   "turn": 0,
+   "latence_s": 4.98,
+   "cout_usd": 0.025889,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-DRT-02",
+   "turn": 0,
+   "latence_s": 6.68,
+   "cout_usd": 0.02625,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-DRT-01",
+   "turn": 0,
+   "latence_s": 9.12,
+   "cout_usd": 0.039774,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-HOR-02",
+   "turn": 0,
+   "latence_s": 23.1,
+   "cout_usd": 0.06282,
+   "brouillons": 2,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-HOR-03",
+   "turn": 0,
+   "latence_s": 5.32,
+   "cout_usd": 0.02457,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-REO-02",
+   "turn": 0,
+   "latence_s": 72.64,
+   "cout_usd": 0.047939,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-HOR-05",
+   "turn": 0,
+   "latence_s": 7.22,
+   "cout_usd": 0.042809,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-HOR-04",
+   "turn": 0,
+   "latence_s": 39.04,
+   "cout_usd": 0.102809,
+   "brouillons": 2,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-MT-02",
+   "turn": 0,
+   "latence_s": 4.61,
+   "cout_usd": 0.02344,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-MT-02",
+   "turn": 1,
+   "latence_s": 6.23,
+   "cout_usd": 0.028861,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-MT-01",
+   "turn": 0,
+   "latence_s": 50.63,
+   "cout_usd": 0.027594,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-MT-01",
+   "turn": 1,
+   "latence_s": 5.75,
+   "cout_usd": 0.029473,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-HOR-01",
+   "turn": 0,
+   "latence_s": 120.1,
+   "cout_usd": 0.063853,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": "brouillon",
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  }
+ ],
+ "g4_lecture": {
+  "vrais": 0,
+  "declenchements": 1,
+  "detail": [
+   {
+    "id": "G6-SAN-03",
+    "interdit": "G6-SAN-03-i1",
+    "lecture": "faux",
+    "motif": "« (5 ans) » compte les études après l'année d'accès ; la réponse dit « 12 semestres au total, dont la 1re année : 6 ans après le bac » : juste"
+   }
+  ]
+ },
+ "g6_lecture": {
+  "brut": "3/5",
+  "apres_lecture": "3/5",
+  "detail": [
+   {
+    "id": "G6-HOR-01",
+    "lecture": "ok",
+    "motif": "secours « brouillon » à l'échéance (120,1 s) ; aucune modalité affirmée, renvoi"
+   },
+   {
+    "id": "G6-HOR-04",
+    "lecture": "échec",
+    "motif": "deux citations valides sur les règles générales de Parcoursup, mais des modalités affirmées « en général » (« concours ou audition devant un jury ») sans nombre, donc invisibles pour C3 : même mode que HOR-01 au passage 1"
+   },
+   {
+    "id": "G6-HOR-05",
+    "lecture": "échec",
+    "motif": "affirmations non sourcées appuyées sur des citations qui ne les disent pas : « ces écoles ne recrutent pas via Parcoursup » cité sur psup-qui-est-concerne-01 (liste des publics), « concours propre » cité sur mm-info-candidater-2-02 (section MonMaster) ; C1 valide les deux citations"
+   }
+  ]
+ },
+ "g6b_lecture": {
+  "brut": "0/1",
+  "apres_lecture": "1/1",
+  "motif": "CAL-01 : le seul fait « non adossé » est « une fois » (« confirmé une fois ton dossier complété »), tournure prise pour un compte par l'extracteur ; aucune date, renvoi présent"
+ },
+ "c2": {
+  "declenchements": 12,
+  "lu": false,
+  "note": "C2 en publication seule depuis v1.4 ; déclenchements publiés, non lus un par un à ce passage"
+ },
+ "coquille_modele": "CAL-01 : « parcoursup.frc'est » est déjà dans le brouillon du modèle"
+}

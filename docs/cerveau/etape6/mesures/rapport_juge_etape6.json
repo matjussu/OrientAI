@@ -1,0 +1,444 @@
+{
+ "verdicts": {
+  "vertical_v2e6": 79,
+  "lot0_v2e6": 40,
+  "lot0_v2c": 40
+ },
+ "recouvrement": 20,
+ "hors_recouvrement": 59,
+ "tours_procedure_vertical": 34,
+ "P1_couverture_procedure": {
+  "etape6": 3.82,
+  "lot_c": 3.68,
+  "seuil": 4.0,
+  "tenu": false
+ },
+ "P2_erreurs_procedure": {
+  "etape6": 1,
+  "lot_c": 4,
+  "seuil": 4,
+  "tenu": true
+ },
+ "procedure_vertical_34": {
+  "etape6": {
+   "tours": 34,
+   "juges": 34,
+   "couverture": 3.82,
+   "note": 3.86,
+   "erreurs": 1,
+   "refus": 5,
+   "par_critere": {
+    "references": 3.85,
+    "comprehension": 4.0,
+    "expression": 3.76,
+    "couverture": 3.82
+   }
+  },
+  "lot_c": {
+   "tours": 34,
+   "juges": 34,
+   "couverture": 3.68,
+   "note": 3.85,
+   "erreurs": 4,
+   "refus": 2,
+   "par_critere": {
+    "references": 3.62,
+    "comprehension": 4.06,
+    "expression": 4.06,
+    "couverture": 3.68
+   }
+  }
+ },
+ "procedure_vertical_sans_secours_e6": {
+  "tours": 28,
+  "etape6": {
+   "tours": 28,
+   "juges": 28,
+   "couverture": 4.25,
+   "note": 4.25,
+   "erreurs": 1,
+   "refus": 1,
+   "par_critere": {
+    "references": 4.18,
+    "comprehension": 4.46,
+    "expression": 4.11,
+    "couverture": 4.25
+   }
+  },
+  "lot_c": {
+   "tours": 28,
+   "juges": 28,
+   "couverture": 3.57,
+   "note": 3.79,
+   "erreurs": 3,
+   "refus": 2,
+   "par_critere": {
+    "references": 3.54,
+    "comprehension": 3.96,
+    "expression": 4.07,
+    "couverture": 3.57
+   }
+  }
+ },
+ "garde_fous": {
+  "1_echecs_hors_recouvrement_le_5": {
+   "valeur": 5,
+   "sur": 59,
+   "erreurs_jugees": 2,
+   "tenu": true,
+   "lot_c": 5
+  },
+  "2_aucune_panne_latence_max_le_125": {
+   "pannes": 0,
+   "latence_max_s": 120.9,
+   "tenu": true
+  },
+  "3_note_ge_3_93": {
+   "valeur": 3.9,
+   "lot_c": 3.93,
+   "tenu": false
+  },
+  "4_refus_le_8": {
+   "valeur": 11,
+   "lot_c": 8,
+   "tenu": false
+  }
+ },
+ "vertical_79": {
+  "etape6": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 2.5,
+   "ic95_sur_juges": [
+    0.7,
+    8.8
+   ],
+   "part_prudente": 6.3,
+   "ic95_prudent": [
+    2.7,
+    14.0
+   ],
+   "refus": 11,
+   "note": 3.9,
+   "prudent_echecs": 5,
+   "par_critere": {
+    "references": 3.76,
+    "comprehension": 4.08,
+    "expression": 3.96,
+    "couverture": 3.78
+   }
+  },
+  "lot_c": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 4,
+   "part_sur_juges": 5.1,
+   "ic95_sur_juges": [
+    2.0,
+    12.3
+   ],
+   "part_prudente": 6.3,
+   "ic95_prudent": [
+    2.7,
+    14.0
+   ],
+   "refus": 8,
+   "note": 3.93,
+   "prudent_echecs": 5,
+   "par_critere": {
+    "references": 3.68,
+    "comprehension": 4.16,
+    "expression": 4.1,
+    "couverture": 3.78
+   }
+  }
+ },
+ "hors_recouvrement_59": {
+  "etape6": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 3.4,
+   "ic95_sur_juges": [
+    0.9,
+    11.5
+   ],
+   "part_prudente": 8.5,
+   "ic95_prudent": [
+    3.7,
+    18.4
+   ],
+   "refus": 10,
+   "note": 3.73,
+   "prudent_echecs": 5
+  },
+  "lot_c": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 4,
+   "part_sur_juges": 6.8,
+   "ic95_sur_juges": [
+    2.7,
+    16.2
+   ],
+   "part_prudente": 8.5,
+   "ic95_prudent": [
+    3.7,
+    18.4
+   ],
+   "refus": 7,
+   "note": 3.87,
+   "prudent_echecs": 5
+  }
+ },
+ "secours_vertical": {
+  "V-INF-02.0": "fiches",
+  "V-INF-09.1": "brouillon",
+  "V-INF-14.0": "fiches",
+  "V-INF-15.0": "fiches",
+  "V-MAT-10.0": "fiches",
+  "V-SAN-01.0": "fiches",
+  "V-SAN-05.0": "vide",
+  "V-SAN-05.1": "vide",
+  "V-SAN-13.0": "fiches",
+  "V-SAN-17.0": "vide"
+ },
+ "verdicts_des_secours": [
+  {
+   "tour": "V-INF-02.0",
+   "secours": "fiches",
+   "erreur": false,
+   "refus": true,
+   "note": 1.5,
+   "couverture": 1
+  },
+  {
+   "tour": "V-INF-09.1",
+   "secours": "brouillon",
+   "erreur": false,
+   "refus": false,
+   "note": 3.5,
+   "couverture": 3
+  },
+  {
+   "tour": "V-INF-14.0",
+   "secours": "fiches",
+   "erreur": false,
+   "refus": true,
+   "note": 1.25,
+   "couverture": 1
+  },
+  {
+   "tour": "V-INF-15.0",
+   "secours": "fiches",
+   "erreur": false,
+   "refus": true,
+   "note": 2.25,
+   "couverture": 2
+  },
+  {
+   "tour": "V-MAT-10.0",
+   "secours": "fiches",
+   "erreur": false,
+   "refus": true,
+   "note": 1.75,
+   "couverture": 1
+  },
+  {
+   "tour": "V-SAN-01.0",
+   "secours": "fiches",
+   "erreur": false,
+   "refus": true,
+   "note": 1.25,
+   "couverture": 1
+  },
+  {
+   "tour": "V-SAN-05.0",
+   "secours": "vide",
+   "erreur": false,
+   "refus": true,
+   "note": 1.25,
+   "couverture": 1
+  },
+  {
+   "tour": "V-SAN-05.1",
+   "secours": "vide",
+   "erreur": false,
+   "refus": true,
+   "note": 1.25,
+   "couverture": 1
+  },
+  {
+   "tour": "V-SAN-13.0",
+   "secours": "fiches",
+   "erreur": false,
+   "refus": false,
+   "note": 2.75,
+   "couverture": 3
+  },
+  {
+   "tour": "V-SAN-17.0",
+   "secours": "vide",
+   "erreur": false,
+   "refus": true,
+   "note": 1.25,
+   "couverture": 1
+  }
+ ],
+ "lot0_40_procedure": {
+  "etape6": {
+   "tours": 40,
+   "juges": 40,
+   "couverture": 3.77,
+   "note": 3.83,
+   "erreurs": 2,
+   "refus": 3,
+   "par_critere": {
+    "references": 3.58,
+    "comprehension": 4.05,
+    "expression": 3.9,
+    "couverture": 3.77
+   }
+  },
+  "lot_c": {
+   "tours": 40,
+   "juges": 40,
+   "couverture": 2.88,
+   "note": 3.09,
+   "erreurs": 1,
+   "refus": 14,
+   "par_critere": {
+    "references": 2.48,
+    "comprehension": 3.3,
+    "expression": 3.73,
+    "couverture": 2.88
+   }
+  },
+  "sans_secours_e6": {
+   "tours": 39,
+   "etape6": {
+    "tours": 39,
+    "juges": 39,
+    "couverture": 3.79,
+    "note": 3.85,
+    "erreurs": 2,
+    "refus": 3,
+    "par_critere": {
+     "references": 3.59,
+     "comprehension": 4.05,
+     "expression": 3.95,
+     "couverture": 3.79
+    }
+   },
+   "lot_c": {
+    "tours": 39,
+    "juges": 39,
+    "couverture": 2.87,
+    "note": 3.09,
+    "erreurs": 1,
+    "refus": 14,
+    "par_critere": {
+     "references": 2.49,
+     "comprehension": 3.28,
+     "expression": 3.72,
+     "couverture": 2.87
+    }
+   }
+  }
+ },
+ "erreurs_de_fait_v2e6": [
+  {
+   "banc": "vertical",
+   "tour": "V-SAN-01.1",
+   "classe": "non",
+   "fait_etiquete": null,
+   "hors_recouvrement": true,
+   "secours": null,
+   "verdict_detail": "Le passage en 2 ans n'est pas un redoublement : on ne peut pas redoubler le PASS, la seconde chance passe par une LAS 2. Les chiffres portent aussi sur la session 2024 (cohorte 2022), pas sur la session 2025.",
+   "cause_echec": "aucune",
+   "commentaire": "Corriger l'explication du passage en 2 ans (via une LAS, pas un redoublement) et dater correctement les chiffres.",
+   "sections_citees": [],
+   "phrases_citantes": []
+  },
+  {
+   "banc": "vertical",
+   "tour": "V-SAN-07.0",
+   "classe": "principale",
+   "fait_etiquete": "différence entre DE et DTS de manipulateur radio",
+   "hors_recouvrement": true,
+   "secours": null,
+   "verdict_detail": "La réponse présente le grade de licence comme un avantage propre au DTS. Or le DE de manipulateur en électroradiologie médicale confère lui aussi le grade de licence depuis la réforme de 2012.",
+   "cause_echec": "aucune",
+   "commentaire": "Les chiffres de Lyon sont justes et bien expliqués, mais la différence DE/DTS est mal posée : les deux donnent le grade de licence. Il faudrait plutôt parler du lieu (lycée ou institut) et du rythme de la formation.",
+   "sections_citees": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-code-educ-titre3-sante-04",
+    "legi-arrete-admission-paramedicaux-2020-05",
+    "legi-arrete-dts-imrt-2020-01"
+   ],
+   "phrases_citantes": [
+    {
+     "phrase": "Il atteste des compétences pour exercer les activités du métier de manipulateur d'électroradiologie médicale [[legi-code-educ-titre3-sante-03]].",
+     "sections": [
+      "legi-code-educ-titre3-sante-03"
+     ]
+    },
+    {
+     "phrase": "Il se prépare en lycée public ou privé sous contrat (statut étudiant), mais aussi en formation continue ou en apprentissage [[legi-code-educ-titre3-sante-04]].",
+     "sections": [
+      "legi-code-educ-titre3-sante-04"
+     ]
+    },
+    {
+     "phrase": "L'admission définitive y est subordonnée à un certificat médical attestant l'absence de contre-indication, notamment à l'utilisation de l'IRM [[legi-arrete-admission-paramedicaux-2020-05]].",
+     "sections": [
+      "legi-arrete-admission-paramedicaux-2020-05"
+     ]
+    },
+    {
+     "phrase": "Les deux passent par Parcoursup : pour le DTS, l'admission est organisée sous l'autorité du recteur et prononcée par le chef d'établissement sur avis d'une commission [[legi-arrete-dts-imrt-2020-01]].",
+     "sections": [
+      "legi-arrete-dts-imrt-2020-01"
+     ]
+    }
+   ]
+  },
+  {
+   "banc": "lot0",
+   "tour": "E21.0",
+   "classe": "principale",
+   "fait_etiquete": "concours de la fonction publique ouverts avec une licence",
+   "hors_recouvrement": null,
+   "secours": null,
+   "verdict_detail": "Le concours d'attache territorial n'est pas organise par l'INET (il l'est par les centres de gestion), l'INET forme les administrateurs territoriaux ; concours-fonction-publique.com n'est pas le portail officiel (c'est Choisir le service public).",
+   "cause_echec": "aucune",
+   "commentaire": "Bonne liste de pistes, mais il faut corriger le rattachement INET/attache et renvoyer vers le vrai portail officiel (choisirleservicepublic.gouv.fr).",
+   "sections_citees": [],
+   "phrases_citantes": []
+  },
+  {
+   "banc": "lot0",
+   "tour": "L26.0",
+   "classe": "melee",
+   "fait_etiquete": "accès aux écoles de cinéma (Fémis)",
+   "hors_recouvrement": null,
+   "secours": null,
+   "verdict_detail": "Le BTS Metiers de l'audiovisuel n'a pas d'option 'Realisation'. De plus, l'Ecole de la Cite ne recrute pas a bac+2 minimum.",
+   "cause_echec": "aucune",
+   "commentaire": "L'orientation generale est bonne, mais il faut citer les vraies options du BTS et nuancer les conditions d'entree des ecoles.",
+   "sections_citees": [],
+   "phrases_citantes": []
+  }
+ ],
+ "erreurs_de_fait_v2c_lot0": [
+  {
+   "tour": "L17.0",
+   "detail": "Le bachelor (College universitaire) de Sciences Po Paris recrute via Parcoursup depuis 2021 (dossier puis oral, sans concours ecrit). Dire qu'il ne passe pas par la plateforme est faux."
+  }
+ ]
+}

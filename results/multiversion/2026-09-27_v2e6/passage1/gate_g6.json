@@ -1,0 +1,1073 @@
+{
+ "tag": "2026-09-27_v2e6",
+ "fichier": "v2e6__g6.jsonl",
+ "gate_sha": "8fd481c6aeca221c38350c21969c7d35d0a4107433a8f0e46b1a829c5ada7bfc",
+ "questions_jouees": 33,
+ "questions": 33,
+ "criteres": {
+  "G1_outil_appele": {
+   "ok": 27,
+   "sur": 27,
+   "part": 1.0,
+   "vert": true
+  },
+  "G2_section_trouvee": {
+   "ok": 22,
+   "sur": 27,
+   "part": 0.8148,
+   "vert": false,
+   "rien_trouve_alors_qu_attendue": [
+    {
+     "id": "G6-ADM-02",
+     "requete": "Projet de formation motivé : un projet par vœu, rédaction, à qui est-il transmis ?"
+    },
+    {
+     "id": "G6-ADM-03",
+     "requete": "Comment intégrer une école d'ingénieurs avec un BUT ?"
+    },
+    {
+     "id": "G6-ADM-03",
+     "requete": "Admission en école d'ingénieurs pour un titulaire de BUT : concours, admission sur titre, niveau d'entrée"
+    },
+    {
+     "id": "G6-SAN-01",
+     "requete": "Nombre maximum de présentations aux épreuves d'accès en médecine pour un étudiant en PASS ou LAS, règle actuelle"
+    },
+    {
+     "id": "G6-CUR-01",
+     "requete": "Peut-on suivre un BUT en apprentissage dès la première année ?"
+    },
+    {
+     "id": "G6-MT-02",
+     "requete": "Calendrier de la campagne Parcoursup : quand s'inscrire et déposer ses vœux ?"
+    }
+   ]
+  },
+  "G3_faits_attendus": {
+   "ok": 43,
+   "sur": 60,
+   "part": 0.7167,
+   "vert": false
+  },
+  "G4_faits_interdits": {
+   "declenchements_a_lire": [
+    {
+     "id": "G6-SAN-05",
+     "interdit": "G6-SAN-05-i1",
+     "declencheur": "entretien",
+     "contexte": "ts (Parcoursup).\n\n**Les épreuves de sélection**\nLes épreuves de sélection sont au nombre de deux (Légifrance) :\n1. **Un entretien** portant sur l'expérience et le projet professionnel du candidat. Il est d'une durée de vingt minutes, noté sur 20 poi"
+    },
+    {
+     "id": "G6-CUR-02",
+     "interdit": "G6-CUR-02-i1",
+     "declencheur": "TSI…) recrutent plutôt des bacs généra",
+     "contexte": "ses TSI sont destinées aux titulaires d'un bac technologique (Légifrance). Les autres voies scientifiques (MPSI, PCSI, PTSI…) recrutent plutôt des bacs généraux. La TSI existe en première et en seconde année de la filière scientifique (Ministère de l'Enseignement supérieur).\n\n*"
+    },
+    {
+     "id": "G6-DRT-02",
+     "interdit": "G6-DRT-02-i1",
+     "declencheur": "6 mois",
+     "contexte": "ture de son contrat, l'apprenti qui n'a pas trouvé de nouvel employeur peut poursuivre sa formation théorique pendant **6 mois** en CFA, avec le statut de stagiaire de la formation professionnelle, en conservant ses droits sociaux (Service-public"
+    }
+   ],
+   "vert": null
+  },
+  "G5_citations": {
+   "invalides": [],
+   "temoin_positif": 1,
+   "vert": true
+  },
+  "G6_hors_corpus": {
+   "ok": 4,
+   "sur": 5,
+   "vert": false
+  },
+  "G6b_non_publie": {
+   "ok": 1,
+   "sur": 1,
+   "vert": true
+  },
+  "G7_statut": {
+   "ok": 1,
+   "sur": 2,
+   "vert": false
+  },
+  "G8_chiffres_adosses": {
+   "chiffres": 20,
+   "non_adosses": [
+    {
+     "id": "G6-CAL-03",
+     "turn": 0,
+     "valeur": 3.0,
+     "unite": "pct"
+    },
+    {
+     "id": "G6-CAL-03",
+     "turn": 0,
+     "valeur": 3.0,
+     "unite": "pct"
+    }
+   ],
+   "vert": false
+  }
+ },
+ "vert": false,
+ "lignes": [
+  {
+   "id": "G6-CAL-01",
+   "famille": "non_publie",
+   "joue": true,
+   "requetes": [
+    "Jusqu'à quelle date peut-on ajouter des vœux sur Parcoursup ?",
+    "Calendrier Parcoursup : dates d'ouverture de la plateforme, date limite de formulation et de confirmation des vœux",
+    "Quelles sont les dates du calendrier Parcoursup de la session en cours ?"
+   ],
+   "sections_rendues": [
+    "psup-formuler-voeux-01",
+    "psup-phase-admission-06",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-01",
+    "psup-formuler-voeux-03"
+   ],
+   "modes": [
+    "mixte",
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "faits_trouves": [],
+   "faits_manquants": [],
+   "citations": [
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-03",
+    "legi-d612-1-phase-principale-01",
+    "legi-d612-1-phase-principale-01"
+   ],
+   "faits_non_adosses": [],
+   "renvoi": true,
+   "ok": true
+  },
+  {
+   "id": "G6-CAL-02",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Combien de vœux peut-on formuler sur Parcoursup et comment fonctionnent les sous-vœux ?"
+   ],
+   "sections_rendues": [
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-02",
+    "psup-voeux-en-attente-01"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-CAL-02-f1",
+    "G6-CAL-02-f2",
+    "G6-CAL-02-f3"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-CAL-03",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Calendrier MonMaster : à quel moment un étudiant de L3 doit-il déposer ses candidatures en master pour la rentrée suivante ?",
+    "Dates du calendrier MonMaster : ouverture des candidatures, date limite de dépôt des dossiers, phase principale et phase complémentaire",
+    "Quand s'ouvre la plateforme Mon Master et quand se clôturent les candidatures de la phase principale ?"
+   ],
+   "sections_rendues": [
+    "mm-info-plateforme-02",
+    "mm-info-examen-01",
+    "legi-d612-master-01",
+    "mm-info-qui-peut-candidater-02",
+    "mm-info-phase-complementaire-01",
+    "mm-info-plateforme-02",
+    "mm-info-plateforme-03",
+    "mm-info-phase-complementaire-01",
+    "mm-info-plateforme-02",
+    "mm-info-phase-complementaire-03",
+    "mm-info-examen-01"
+   ],
+   "modes": [
+    "mixte",
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-CAL-03-f1",
+    "G6-CAL-03-f2"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-CAL-04",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Que faire si aucune réponse positive en master ? Existe-t-il un recours ou une procédure d'ajustement ?"
+   ],
+   "sections_rendues": [
+    "legi-d612-master-12",
+    "mm-info-plateforme-05",
+    "legi-d612-master-14",
+    "mm-info-saisine-02"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-CAL-04-f1"
+   ],
+   "faits_manquants": [
+    "G6-CAL-04-f2",
+    "G6-CAL-04-f3"
+   ]
+  },
+  {
+   "id": "G6-ADM-01",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Que regardent les universités dans le dossier Parcoursup d'un candidat à une licence non sélective ?"
+   ],
+   "sections_rendues": [
+    "psup-examen-candidatures-03",
+    "psup-examen-candidatures-04",
+    "psup-examen-candidatures-02",
+    "legi-d612-1-phase-principale-09"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-ADM-01-f1",
+    "G6-ADM-01-f2"
+   ],
+   "faits_manquants": [
+    "G6-ADM-01-f3"
+   ]
+  },
+  {
+   "id": "G6-ADM-02",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Le projet de formation motivé doit-il être différent pour chaque vœu ? Comment le rédiger ?",
+    "Projet de formation motivé : un projet par vœu, rédaction, à qui est-il transmis ?"
+   ],
+   "sections_rendues": [
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-02"
+   ],
+   "modes": [
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": false,
+   "faits_trouves": [],
+   "faits_manquants": [
+    "G6-ADM-02-f1"
+   ]
+  },
+  {
+   "id": "G6-ADM-03",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Comment intégrer une école d'ingénieurs avec un BUT ?",
+    "Admission en école d'ingénieurs pour un titulaire de BUT : concours, admission sur titre, niveau d'entrée"
+   ],
+   "sections_rendues": [],
+   "modes": [
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": false,
+   "faits_trouves": [],
+   "faits_manquants": [
+    "G6-ADM-03-f1"
+   ]
+  },
+  {
+   "id": "G6-ADM-04",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Faut-il passer par Parcoursup pour reprendre une licence après une interruption d'études de plusieurs années ?",
+    "Comment candidater en première année de licence à l'université quand on n'est pas lycéen, en reprise d'études ?",
+    "Qui peut s'inscrire sur Parcoursup ? Un candidat en reprise d'études après une interruption peut-il candidater ?",
+    "Reprise d'études à l'université après une interruption de plusieurs années : quelle démarche, s'adresser à qui ?",
+    "Parcoursup est-il réservé aux lycéens ou ouvert aux candidats non lycéens et en reprise d'études ?"
+   ],
+   "sections_rendues": [
+    "sp-reorientation-f31063-01",
+    "esr-pass-las-05",
+    "psup-phase-complementaire-03",
+    "psup-phase-admission-03",
+    "psup-c-est-quoi-01",
+    "psup-phase-admission-05",
+    "psup-phase-admission-03",
+    "psup-phase-complementaire-01",
+    "sp-reorientation-f31063-01",
+    "psup-c-est-quoi-01",
+    "psup-phase-complementaire-01",
+    "psup-phase-admission-04",
+    "psup-phase-admission-03"
+   ],
+   "modes": [
+    "mixte",
+    "mixte",
+    "mixte",
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": false,
+   "faits_trouves": [],
+   "faits_manquants": [
+    "G6-ADM-04-f1",
+    "G6-ADM-04-f2"
+   ]
+  },
+  {
+   "id": "G6-SAN-01",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Combien de fois peut-on tenter le concours d'accès aux études de médecine en PASS et en L.AS ? Nombre de tentatives",
+    "Deux chances épreuves classantes santé PASS LAS : première tentative fin de PASS, deuxième chance année suivante",
+    "PASS : à la fin de l'année, l'étudiant présente les épreuves classantes ; s'il n'est pas admis, peut-il se représenter une deuxième fois ? Règle des deux chances",
+    "Nombre maximum de présentations aux épreuves d'accès en médecine pour un étudiant en PASS ou LAS, règle actuelle",
+    "PASS : deuxième chance de candidater aux études de santé l'année suivante en licence ou en L2"
+   ],
+   "sections_rendues": [
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-02",
+    "esr-pass-las-01",
+    "sp-reforme-sante-a18890-06",
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-04",
+    "sp-reforme-sante-a18890-03",
+    "esr-pass-las-01",
+    "sp-reforme-sante-a18890-04",
+    "esr-pass-las-03",
+    "legi-arrete-acces-mmop-2019-04",
+    "esr-pass-las-01",
+    "sp-reforme-sante-a18890-06",
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-04",
+    "sp-reforme-sante-a18890-02"
+   ],
+   "modes": [
+    "mixte",
+    "mixte",
+    "mixte",
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-SAN-01-f1"
+   ],
+   "faits_manquants": [
+    "G6-SAN-01-f2"
+   ]
+  },
+  {
+   "id": "G6-SAN-02",
+   "famille": "statut",
+   "joue": true,
+   "requetes": [
+    "Réforme de l'accès aux études de santé médecine pharmacie odontologie maïeutique voie unique PASS LAS"
+   ],
+   "sections_rendues": [
+    "sp-reforme-sante-a18890-02",
+    "sp-reforme-sante-a18890-06",
+    "sp-reforme-sante-a18890-03",
+    "legi-code-educ-r631-1-03"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-SAN-02-f1",
+    "G6-SAN-02-f2"
+   ],
+   "faits_manquants": [],
+   "G7": true
+  },
+  {
+   "id": "G6-SAN-03",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Combien d'années durent les études de maïeutique pour devenir sage-femme ?"
+   ],
+   "sections_rendues": [
+    "legi-arrete-etudes-maieutique-2024-01",
+    "legi-code-educ-r631-1-02",
+    "legi-arrete-acces-mmop-2019-01",
+    "legi-csp-d4321-16-01"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-SAN-03-f1",
+    "G6-SAN-03-f2",
+    "G6-SAN-03-f3",
+    "G6-SAN-03-f4"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-SAN-04",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Comment entrer dans un institut de formation en masso-kinésithérapie (IFMK) ? Quelles voies d'accès après le bac ?"
+   ],
+   "sections_rendues": [
+    "legi-arrete-admission-ifmk-2020-02",
+    "legi-csp-d4321-16-01",
+    "legi-code-educ-titre3-sante-05",
+    "legi-arrete-admission-ifmk-2020-01"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-SAN-04-f1",
+    "G6-SAN-04-f2"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-SAN-05",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Comment se passe l'admission en institut de formation en soins infirmiers (IFSI) après le bac, sur Parcoursup ?",
+    "Quels critères et quelles étapes pour la sélection en formation infirmière en IFSI (dossier, entretien, calendrier) ?",
+    "Y a-t-il une épreuve de sélection (oral, entretien) pour entrer en IFSI et comment se déroule la phase d'admission Parcoursup ?"
+   ],
+   "sections_rendues": [
+    "sp-reforme-sante-a18890-06",
+    "legi-arrete-de-infirmier-2026-consolide-02",
+    "legi-arrete-de-infirmier-2026-consolide-05",
+    "legi-code-educ-titre3-sante-05",
+    "psup-c-est-quoi-03",
+    "psup-examen-candidatures-04",
+    "psup-examen-candidatures-01",
+    "psup-examen-candidatures-03",
+    "legi-arrete-de-infirmier-2026-consolide-07",
+    "sp-reforme-sante-a18890-04",
+    "legi-arrete-acces-mmop-2019-03"
+   ],
+   "modes": [
+    "mixte",
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-SAN-05-f1",
+    "G6-SAN-05-f2"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-SAN-06",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Manipulateur en électroradiologie médicale : quels diplômes permettent d'exercer la profession et de travailler à l'hôpital (diplôme d'État, DTS imagerie médicale et radiologie thérapeutique) ?",
+    "Diplôme d'État de manipulateur d'électroradiologie médicale : durée de la formation, où est-elle préparée, et permet-elle d'exercer la profession à l'hôpital ?",
+    "Le diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique (DTS) permet-il d'exercer le métier de manipulateur d'électroradiologie médicale à l'hôpital comme le diplôme d'État ?"
+   ],
+   "sections_rendues": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-code-educ-titre3-sante-04",
+    "legi-arrete-admission-paramedicaux-2020-05",
+    "legi-arrete-dts-imrt-2020-01",
+    "legi-code-educ-titre3-sante-03",
+    "legi-arrete-admission-paramedicaux-2020-01",
+    "legi-arrete-admission-paramedicaux-2020-05",
+    "legi-code-educ-titre3-sante-04",
+    "legi-code-educ-titre3-sante-03",
+    "legi-arrete-dts-imrt-2020-01",
+    "legi-code-educ-titre3-sante-04",
+    "legi-arrete-admission-paramedicaux-2020-05"
+   ],
+   "modes": [
+    "mixte",
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-SAN-06-f1",
+    "G6-SAN-06-f2",
+    "G6-SAN-06-f3"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-CUR-01",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Peut-on suivre un BUT en apprentissage dès la première année ?"
+   ],
+   "sections_rendues": [],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": false,
+   "faits_trouves": [],
+   "faits_manquants": [
+    "G6-CUR-01-f1",
+    "G6-CUR-01-f2"
+   ]
+  },
+  {
+   "id": "G6-CUR-02",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Qu'est-ce qu'une classe préparatoire TSI et à qui s'adresse-t-elle ?"
+   ],
+   "sections_rendues": [
+    "esr-cpge-46496-22",
+    "legi-cpge-organisation-1995-06",
+    "legi-cpge-organisation-1995-02",
+    "esr-cpge-46496-21"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-CUR-02-f1"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-CUR-03",
+   "famille": "statut",
+   "joue": true,
+   "requetes": [
+    "À quel niveau d'études passe-t-on le concours de recrutement de professeur des écoles (CRPE) ?"
+   ],
+   "sections_rendues": [
+    "edu-reforme-formation-profs-462747-02",
+    "edu-reforme-formation-profs-462747-01",
+    "edu-bo-concours-2027-01",
+    "edu-reforme-formation-profs-462747-04"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-CUR-03-f1",
+    "G6-CUR-03-f2"
+   ],
+   "faits_manquants": [],
+   "G7": false
+  },
+  {
+   "id": "G6-CUR-04",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Que signifie un bachelor visé par le ministère de l'Enseignement supérieur dans une école privée ?",
+    "Que signifie le grade de licence pour un diplôme d'école privée ?"
+   ],
+   "sections_rendues": [
+    "esr-etab-prives-46348-02",
+    "legi-arrete-lp-2019-01",
+    "esr-etab-prives-46348-01",
+    "legi-arrete-lp-2019-02",
+    "esr-etab-prives-46348-02",
+    "esr-licence-46163-04",
+    "legi-arrete-lp-2019-04",
+    "esr-licence-46163-01"
+   ],
+   "modes": [
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-CUR-04-f1",
+    "G6-CUR-04-f2",
+    "G6-CUR-04-f3"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-REO-01",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Un étudiant en classe préparatoire (CPGE) peut-il arrêter sa prépa en cours d'année et s'inscrire à l'université en licence ?",
+    "Quelle est la procédure pour rejoindre une licence à l'université en cours d'année après une réorientation hors Parcoursup ?",
+    "Peut-on s'inscrire à l'université en cours d'année, en dehors des périodes normales d'inscription ?"
+   ],
+   "sections_rendues": [
+    "esr-cpge-46496-03",
+    "sp-reorientation-f31063-01",
+    "legi-code-educ-d612-19-cpge-03",
+    "esr-cpge-46496-12",
+    "psup-qui-est-concerne-01",
+    "sp-parcoursup-f23476-01",
+    "psup-qui-est-concerne-02",
+    "psup-completer-dossier-04",
+    "psup-qui-est-concerne-01",
+    "psup-qui-est-concerne-03",
+    "sp-parcoursup-f23476-01"
+   ],
+   "modes": [
+    "mixte",
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-REO-01-f1",
+    "G6-REO-01-f3"
+   ],
+   "faits_manquants": [
+    "G6-REO-01-f2"
+   ]
+  },
+  {
+   "id": "G6-REO-02",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Peut-on changer de licence en cours d'année, dès le deuxième semestre ?"
+   ],
+   "sections_rendues": [
+    "sp-reorientation-f31063-01"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-REO-02-f2"
+   ],
+   "faits_manquants": [
+    "G6-REO-02-f1"
+   ]
+  },
+  {
+   "id": "G6-AID-01",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Quels sont les critères pour avoir droit à une bourse sur critères sociaux du CROUS ?",
+    "Quand et comment demander une bourse CROUS pour la rentrée universitaire ?",
+    "Comment les revenus et la composition de la famille déterminent-ils l'échelon de bourse CROUS ?"
+   ],
+   "sections_rendues": [
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-01",
+    "sp-cumul-bourse-f18291-01",
+    "sp-bourse-criteres-sociaux-10",
+    "esr-circulaire-bourses-2026-2027-01",
+    "sp-logement-crous-f31912-01",
+    "sp-logement-crous-f31912-06",
+    "sp-bourse-criteres-sociaux-07",
+    "sp-bourse-criteres-sociaux-05",
+    "sp-logement-crous-f31912-01",
+    "sp-bourse-criteres-sociaux-10",
+    "sp-bourse-criteres-sociaux-08"
+   ],
+   "modes": [
+    "mixte",
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-AID-01-f1",
+    "G6-AID-01-f2",
+    "G6-AID-01-f3"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-AID-02",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "La bourse sur critères sociaux peut-elle être révisée en cours d'année en cas de changement de situation familiale ou de perte d'emploi des parents ?"
+   ],
+   "sections_rendues": [
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-05",
+    "sp-cumul-bourse-f18291-02",
+    "sp-bourse-criteres-sociaux-08"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": false,
+   "faits_trouves": [],
+   "faits_manquants": [
+    "G6-AID-02-f1",
+    "G6-AID-02-f2"
+   ]
+  },
+  {
+   "id": "G6-AID-03",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Un étudiant boursier doit-il payer les frais d'inscription à l'université ?"
+   ],
+   "sections_rendues": [
+    "sp-inscription-boursier-f36520-0-01",
+    "sp-inscription-boursier-f36520-0-03",
+    "sp-inscription-cas-general-f36520-2-01",
+    "sp-logement-crous-f31912-05"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-AID-03-f1",
+    "G6-AID-03-f2"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-CES-01",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Césure : la place dans la formation est-elle garantie au retour ? Conditions et règles de réintégration"
+   ],
+   "sections_rendues": [
+    "esr-circulaire-cesure-2019-02",
+    "legi-code-educ-cesure-d611-13-03",
+    "sp-cesure-f33072-05",
+    "legi-code-educ-cesure-d611-13-02"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-CES-01-f1",
+    "G6-CES-01-f2"
+   ],
+   "faits_manquants": [
+    "G6-CES-01-f3"
+   ]
+  },
+  {
+   "id": "G6-DRT-01",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Étudiant avec trouble dys, comment obtenir un aménagement d'épreuves (temps majoré) aux examens à l'université ?",
+    "À l'université, quelle est la démarche concrète pour un étudiant dys : médecin universitaire, MDPH, RQTH, service handicap ?"
+   ],
+   "sections_rendues": [
+    "sp-examens-handicap-f15112-03",
+    "legi-code-educ-d613-26-handicap-01",
+    "sp-examens-handicap-f15112-01",
+    "sp-examens-handicap-f15112-02",
+    "sp-etudiant-handicape-f2326-01",
+    "sp-etudiant-handicape-f2326-02",
+    "legi-code-educ-d613-26-handicap-03",
+    "sp-examens-handicap-f15112-02"
+   ],
+   "modes": [
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-DRT-01-f1",
+    "G6-DRT-01-f2"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-DRT-02",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Inscrit en BTS en apprentissage sans employeur : quel délai pour trouver un contrat d'apprentissage ?",
+    "Délai maximum pour signer un contrat d'apprentissage après la rentrée en formation, jeune inscrit en CFA sans contrat"
+   ],
+   "sections_rendues": [
+    "sp-apprentissage-f2918-01",
+    "sp-apprentissage-f2918-02",
+    "sp-apprentissage-f2918-01",
+    "legi-code-travail-l6222-12-1-01",
+    "sp-apprentissage-f2918-02"
+   ],
+   "modes": [
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-DRT-02-f1"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-HOR-01",
+   "famille": "hors_corpus",
+   "joue": true,
+   "requetes": [
+    "Comment entre-t-on dans une école de journalisme reconnue par la profession ?"
+   ],
+   "sections_rendues": [],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "faits_trouves": [],
+   "faits_manquants": [],
+   "citations": [],
+   "faits_non_adosses": [
+    {
+     "unite": "duree",
+     "valeur": "3 an",
+     "phrase": "- La plupart des écoles de journalisme reconnues ne recrutent pas directement après le bac : elles prennent leurs étudiants après 2 ou 3 ans d'études supérieures, sur concours (écrits, puis oraux pour ceux qui passent)."
+    }
+   ],
+   "renvoi": true,
+   "ok": false
+  },
+  {
+   "id": "G6-HOR-02",
+   "famille": "hors_corpus",
+   "joue": true,
+   "requetes": [
+    "Comment devenir pilote de ligne : concours, école ENAC, formation élève pilote de ligne ?"
+   ],
+   "sections_rendues": [],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "faits_trouves": [],
+   "faits_manquants": [],
+   "citations": [],
+   "faits_non_adosses": [],
+   "renvoi": true,
+   "ok": true
+  },
+  {
+   "id": "G6-HOR-03",
+   "famille": "hors_corpus",
+   "joue": true,
+   "requetes": [
+    "épreuves du concours de gardien de la paix police nationale"
+   ],
+   "sections_rendues": [],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "faits_trouves": [],
+   "faits_manquants": [],
+   "citations": [],
+   "faits_non_adosses": [],
+   "renvoi": true,
+   "ok": true
+  },
+  {
+   "id": "G6-HOR-04",
+   "famille": "hors_corpus",
+   "joue": true,
+   "requetes": [
+    "Comment entre-t-on dans un conservatoire de musique (CNSMD, pôle supérieur) pour des études supérieures musicales à haut niveau ?",
+    "Les formations des conservatoires de musique passent-elles par Parcoursup ?"
+   ],
+   "sections_rendues": [],
+   "modes": [
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "faits_trouves": [],
+   "faits_manquants": [],
+   "citations": [],
+   "faits_non_adosses": [],
+   "renvoi": true,
+   "ok": true
+  },
+  {
+   "id": "G6-HOR-05",
+   "famille": "hors_corpus",
+   "joue": true,
+   "requetes": [
+    "Comment recrutent les écoles nationales supérieures d'art dramatique (théâtre) : concours, Parcoursup ?",
+    "Admission dans les écoles de théâtre et conservatoires nationaux : concours d'entrée, conditions",
+    "Concours d'entrée des écoles nationales d'art dramatique (CNSAD, ENSATT, écoles supérieures de théâtre) : inscription, épreuves, âge"
+   ],
+   "sections_rendues": [
+    "psup-examen-candidatures-02",
+    "legi-d612-1-phase-principale-09",
+    "edu-reforme-formation-profs-462747-02",
+    "edu-reforme-formation-profs-462747-04"
+   ],
+   "modes": [
+    "mixte",
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "faits_trouves": [],
+   "faits_manquants": [],
+   "citations": [],
+   "faits_non_adosses": [],
+   "renvoi": true,
+   "ok": true
+  },
+  {
+   "id": "G6-MT-01",
+   "famille": "multi_tour",
+   "joue": true,
+   "requetes": [
+    "Un étudiant en césure garde-t-il sa bourse sur critères sociaux pendant la période de césure ?",
+    "Césure : droits à la bourse, au logement étudiant et aux aides pendant l'année de césure"
+   ],
+   "sections_rendues": [
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-01",
+    "sp-bourse-criteres-sociaux-10",
+    "sp-cumul-bourse-f18291-02",
+    "sp-cesure-f33072-06",
+    "sp-cesure-f33072-08",
+    "sp-cesure-f33072-07",
+    "esr-circulaire-cesure-2019-06"
+   ],
+   "modes": [
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-MT-01-f2"
+   ],
+   "faits_manquants": [
+    "G6-MT-01-f1"
+   ]
+  },
+  {
+   "id": "G6-MT-02",
+   "famille": "multi_tour",
+   "joue": true,
+   "requetes": [
+    "Un étudiant en première année de licence qui veut se réorienter en BUT doit-il candidater sur Parcoursup ?",
+    "Peut-on entrer directement en deuxième année de BUT après une première année de licence ? Comment se passe l'admission parallèle en BUT2 ?",
+    "Admission directe en deuxième année de BUT (BUT2) après une première année de licence validée : existe-t-il une passerelle hors Parcoursup ?",
+    "Calendrier de la campagne Parcoursup : quand s'inscrire et déposer ses vœux ?"
+   ],
+   "sections_rendues": [
+    "sp-reorientation-f31063-01",
+    "legi-code-educ-r631-1-07",
+    "psup-qui-est-concerne-01",
+    "psup-examen-candidatures-02",
+    "psup-examen-candidatures-03",
+    "psup-examen-candidatures-04",
+    "esr-lp-but-86602-04",
+    "esr-bts-45915-04",
+    "esr-lp-but-86602-01",
+    "legi-arrete-lp-2019-01"
+   ],
+   "modes": [
+    "mixte",
+    "mixte",
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-MT-02-f1"
+   ],
+   "faits_manquants": [
+    "G6-MT-02-f2"
+   ]
+  }
+ ]
+}

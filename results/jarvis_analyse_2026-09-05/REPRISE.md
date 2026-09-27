@@ -4,8 +4,37 @@
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
 > (`gate_f/requetes_gate_f.json`, 30 questions-tests), contrats de l'étape 3
 > (`etape3/CONTRAT-etape3.md` v2), de l'étape 4 (`etape4/CONTRAT-etape4.md` v1.5) et du lot C
-> (`lotC/CONTRAT-lotC.md` v1.2). Ce fichier reste le journal de reprise ; en cas d'écart, c'est
-> `docs/cerveau/` qui fait foi pour le plan.
+> (`lotC/CONTRAT-lotC.md` v1.2) et de l'étape 6 (`etape6/CONTRAT-etape6.md` v1.10). Ce fichier reste le journal de
+> reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
+
+## Reprise au 27/09/2026, matin (étape 6 : procédures sourcées, livrée et mesurée)
+
+1. Code : version `v2e6` (prompt v2 `7df9873cc206`, outil `chercher_connaissance` sur `data/procedures/`, 91 sources et
+   306 sections verbatim, recherche mixte index « page » seuil 0,82, contrôles C1 à C3, rendu des citations), branche
+   `feat/cerveau-etape6`, code joué aux bancs b3c207a (E29 et E30 du lot 0 sur 29f44f1). Contrat v1.10, dont la
+   PR docs #198 porte la v1.
+2. Rapport : `results/multiversion/2026-09-27_v2e6/RAPPORT.md`.
+   - Règle de décision, sur le brut : P1 couverture des 34 tours de procédure 3,82 (seuil 4,00, départ 3,68) non
+     tenu ; P2 1 erreur (≤ 4) tenu ; P3 gate G6 non tenu (G2 81,5 %) ; garde-fous note 3,90 (seuil 3,93), refus 11
+     (plafond 8) et citations (E17.0) non tenus ; l'étape n'est pas déclarée meilleure que le lot C, Matteo tranche.
+   - 10 secours au vertical (appels coupés à l'échéance, API lente ce matin-là), 8 des 11 refus. Sans les secours des
+     deux côtés : couverture de procédure 4,26 contre 3,67 (lecture annexe).
+   - Lot 0, 40 tours de procédure : couverture 3,77 contre 2,88, refus 3 contre 14.
+   - Renvois de procédure divisés par deux environ (vertical 12/29 contre 28/33).
+   - Les 4 erreurs de fait sont des phrases sans citation, dont 2 après un « rien trouvé » du corpus. Relecture de
+     Jarvis contre la source : juge juste sur V-SAN-07.0 et V-SAN-01.1 ; E21.0 et L26.0 hors périmètre, non relus
+     (10889). Recompte de Jarvis identique (garde-fou 1 non recompté de son côté).
+3. Juge : un passage de 159 verdicts (go 10901) ; tout rejugement demande un nouveau go de Matteo. Relecture des
+   erreurs de procédure contre la source : faite par Jarvis (colonne « après relecture » du rapport, section 3).
+4. Budget du tag : 15,2069 USD sur 17,50 (registre `results/multiversion/2026-09-27_v2e6/budget.json`).
+5. Pièges nouveaux :
+   - la suite complète se lance avec `OFFLINE_JUDGE_TESTS=1`, sinon `tests/test_judge_faithfulness.py` fait de vrais
+     appels Haiku ;
+   - `juger preparer` sur un tag qui contient un banc sans tâche (g6) : corrigé en 81f34a6 ;
+   - le juge d'un lot 0 partiel se prépare dans un sous-tag (`2026-09-27_v2e6/juge`) avec des copies filtrées des bancs,
+     gelées par sha (`GEL_JUGE.json`).
+6. Où on en est : PR de l'étape 6 ouverte, **pas mergée** (go de Matteo relayé par Jarvis attendu). Chantier vitesse
+   toujours reporté (10862). Suite prévue (10836) : étape 5, la conversation.
 
 ## Reprise au 26/09/2026, nuit (lot C : panne, vitesse, ex æquo, livré et mesuré)
 
@@ -510,6 +539,10 @@ l'explorateur, validation de Matteo avant merge.
 | ~~v2 : mode de défaillance, un appel dont le raisonnement dépasse 120 s trois fois~~ **corrigé au lot C** : 0 panne sur 146 tours, échéance de 120 s et réponse de secours. Reste : 13 secours sur 144 un soir de traîne lente de l'API, dont 5 vides, lus comme des refus par le juge (note 1,25 à 2,25). Un secours « fiches » ne conseille pas. Piste non mesurée : détecter tôt un appel lent (streaming, premier jeton) et le relancer une fois | `results/multiversion/2026-09-26_v2c/RAPPORT.md` sections 2 et 4 ; `docs/cerveau/lotC/mesures/secours_bancs.md` |
 | v2 : la sonde de vitesse ne publie que la médiane (3,35 s/k avant les bancs du lot C, verte) alors que la traîne avait changé (appels au-delà de 15 s/k : 38 sur 251 contre 5 sur 253). Dette acceptée par Jarvis : sonde de 10 appels, seuil sur la part au-delà de 15 s/k | `results/multiversion/2026-09-26_v2c/RAPPORT.md` section 4.2 |
 | v2 : ~~21 erreurs de fait~~ **5 à l'étape 4** (K 1, L 1, A 3), 4 au vertical du lot C (N 1, K 1, A 1, L 1, sur d'autres tours). ~~Absence sur le PASS de Lille~~ corrigée au lot C (X1 et lexique). Restent : une absence dite sans le lexique (« la seule LAS de Nancy », V-SAN-11 t1, lot C) ; absence dans la base dite comme réelle (F-HSAN-09) ; population d'un chiffre (néo-bacheliers contre tous les admis) invisible au vérificateur 6.1 ; contenu d'une formation affirmé malgré la règle c | même rapport, section 3 |
+| v2 (étape 6) : une phrase de procédure sans citation n'est vue par aucun contrôle ; les 4 erreurs de fait du juge en sont (2 après un « rien trouvé » du corpus, 1 par un trou du relevé : grade de licence du DTS dans D636-48, celui du DE dans D636-69 non découpé en section). C3 ne fait que signaler, et pas sur toutes | `results/multiversion/2026-09-27_v2e6/RAPPORT.md` section 3 |
+| v2 (étape 6) : 35 % de jetons de sortie en plus à vitesse égale, donc plus exposée à l'échéance de 120 s ; 10 secours au vertical un matin de traîne de l'API, 8 lus comme des refus (P1, note et refus non tenus). Chantier vitesse reporté (10862) | même rapport, sections 1 et 2.3 ; contrat 6 ter.18 |
+| Corpus de procédures : ajouter la section D636-69 du code de l'éducation (grade de licence et de master des diplômes paramédicaux, dont le DE de manipulateur depuis la rentrée 2012) au prochain lot, puis réindexer ; relevé par Jarvis. Absente du corpus joué à l'étape 6 (erreur V-SAN-07.0) ; le corpus ne change pas dans #199 | Jarvis, 27/09 10h51 ; `results/multiversion/2026-09-27_v2e6/RAPPORT.md` section 3 |
+| Tests : sans `OFFLINE_JUDGE_TESTS=1`, `tests/test_judge_faithfulness.py` fait de vrais appels Haiku dans la suite complète ; le défaut devrait être hors ligne | `tests/test_judge_faithfulness.py` |
 | v2 : note du juge 4,13 à l'étape 4 (4,27 à l'étape 3), couverture 4,01 et expression 4,27 : renvois vers la source au lieu de répondre (dont des capacités santé que la base porte en détail), mécanique de recherche exposée. Garde-fou non tenu, à trancher par Matteo | même rapport, section 2 |
 | ~~v2 : clarification 2/5 au gate F~~ **corrigé à l'étape 4** : 5/5 (une question = une phrase, un « ? ») | gate F 1a et 1b |
 | v2 : critère 1 bis 73,0 % (plancher 85 %) ; 43 attendus dont la fiche ne sort d'aucun outil, 24 sortie mais non lue : stratégie de recherche du modèle | `docs/cerveau/etape4/mesures/critere1_etape4.json` |

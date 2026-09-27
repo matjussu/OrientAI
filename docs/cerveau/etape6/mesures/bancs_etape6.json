@@ -1,0 +1,1099 @@
+{
+ "vertical": {
+  "etape6": {
+   "tours": 79,
+   "sans_reponse": [],
+   "secours": [
+    "V-INF-02.0:fiches",
+    "V-INF-09.1:brouillon",
+    "V-INF-14.0:fiches",
+    "V-INF-15.0:fiches",
+    "V-MAT-10.0:fiches",
+    "V-SAN-01.0:fiches",
+    "V-SAN-05.0:vide",
+    "V-SAN-05.1:vide",
+    "V-SAN-13.0:fiches",
+    "V-SAN-17.0:vide"
+   ],
+   "latence_mediane_s": 26.7,
+   "latence_p90_s": 120.02,
+   "latence_max_s": 120.9,
+   "vitesse_api": {
+    "secondes_par_k_sortie_mediane": 4.31,
+    "appels_mesures": 255,
+    "tours_ecartes": 0
+   },
+   "cout_usd": 5.5503,
+   "adosses": {
+    "chiffres": 1111,
+    "non_adosses": [],
+    "taux": 1.0
+   },
+   "garantie_citations_rouge": [],
+   "citations": 143,
+   "tours_avec_citation": 33,
+   "repli_lexical": 0,
+   "c3_signaux": 24,
+   "c2_publies": 30,
+   "par_classe": {
+    "principale": {
+     "tours": 14,
+     "raisonnement_1er_appel_mediane": 2594,
+     "latence_mediane_s": 27.3,
+     "tours_avec_chercher_connaissance": 13,
+     "appels_chercher_connaissance": 28,
+     "secours": [
+      "V-INF-09.1",
+      "V-SAN-05.0"
+     ]
+    },
+    "melee": {
+     "tours": 20,
+     "raisonnement_1er_appel_mediane": 2472.5,
+     "latence_mediane_s": 35.2,
+     "tours_avec_chercher_connaissance": 14,
+     "appels_chercher_connaissance": 23,
+     "secours": [
+      "V-INF-15.0",
+      "V-SAN-01.0",
+      "V-SAN-13.0",
+      "V-SAN-17.0"
+     ]
+    },
+    "non": {
+     "tours": 45,
+     "raisonnement_1er_appel_mediane": 2654,
+     "latence_mediane_s": 18.6,
+     "tours_avec_chercher_connaissance": 15,
+     "appels_chercher_connaissance": 17,
+     "secours": [
+      "V-INF-02.0",
+      "V-INF-14.0",
+      "V-MAT-10.0",
+      "V-SAN-05.1"
+     ]
+    }
+   },
+   "renvois_candidats_procedure": [
+    {
+     "id": "V-INF-06",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Les étudiants déjà titulaires du bac qui veulent se réorienter pour la prochaine rentrée doivent passer par Parcoursup (Parcoursup), y compris les étudiants en 1re année de supérieur qui veulent changer de formation ou d'établissement (Service-public.fr).",
+      "Je n'ai pas de taux d'accès publié par profil de candidat, donc je ne peux pas te dire « c'est X fois plus dur ».",
+      "Dernière chose : si tu voulais te réorienter en cours d'année, la voie serait différente — il faudrait t'adresser au secrétariat de ton université avant fin décembre (Service-public.fr).",
+      "- Service-public.fr : « Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F23476 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "V-INF-12",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "- La bourse sur critères sociaux se demande via le Dossier Social Étudiant ; notification conditionnelle au plus tard en juillet, décision définitive après ton inscription (Service-public.fr).",
+      "Elle est versée en 10 mensualités, pendant 7 années au maximum (Service-public.fr), et dépend d'un plafond de revenus familiaux — pour 2026-2027, les revenus retenus sont ceux de 2024.",
+      "Si tu n'y as pas droit, une aide annuelle d'urgence existe sous conditions (Service-public.fr).",
+      "- Elle se cumule avec une bourse d'une collectivité territoriale (Région, commune...) (Service-public.fr) : regarde ce que ta collectivité propose en plus.",
+      "Faire ta licence ici, puis partir en master : si tu es boursier, l'aide à la mobilité en master est de 1 000 €, versée par le Crous en une fois, à condition d'avoir obtenu une licence (pas une licence professionnelle) l'année précédente et de t'inscrire en M1 dans une région différente de celle de t",
+      "Tu n'as pas de démarche particulière à faire, juste des justificatifs à fournir (Service-public.fr).",
+      "- Service-public.fr : « Étudiant : bourse sur critères sociaux | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F12214 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Un étudiant peut-il cumuler la bourse sur critères sociaux avec un emploi ou une autre aide ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F18291 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Aide à la mobilité pour l'étudiant en Master | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F34343 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "V-INF-10",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "Je n'ai pas lu son contenu : je ne peux pas te dire s'il propose un parcours cybersécurité.",
+      "Je n'ai pas lu son programme non plus : je ne peux pas te dire ce qu'il couvre exactement.",
+      "**L'insertion : je n'ai pas de chiffre pour aucune des deux**"
+     ]
+    },
+    {
+     "id": "V-INF-10",
+     "turn": 1,
+     "classe": "principale",
+     "phrases": [
+      "**L'insertion : je n'ai pas de chiffres locaux**"
+     ]
+    },
+    {
+     "id": "V-INF-09",
+     "turn": 1,
+     "classe": "principale",
+     "phrases": [
+      "Ma base ne couvre l'apprentissage qu'en partie, donc ça ne prouve pas qu'il n'y en a pas : vérifie le filtre « par apprentissage » sur Parcoursup et les sites des IUT.",
+      "Sur ta vraie question — dès la 1re année ou seulement en 2e/3e année — je n'ai pas de réponse vérifiée dans mes sources officielles."
+     ]
+    },
+    {
+     "id": "V-SAN-04",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "**Pour le calendrier** : je n'ai pas les dates vérifiées de la prochaine campagne dans mes sources — elles sont publiées sur parcoursup.fr."
+     ]
+    },
+    {
+     "id": "V-SAN-04",
+     "turn": 1,
+     "classe": "principale",
+     "phrases": [
+      "**Ce que je ne peux pas te dire de façon vérifiée :** comment chaque IFSI pondère concrètement une année de L1 bio dans son classement.",
+      "Je n'ai pas de source qui dise qu'une L1 est systématiquement valorisée ou ignorée.",
+      "- Dès maintenant, va voir le service d'orientation de ton université : c'est lui qui signe la fiche de suivi, et il peut aussi t'aider si tu envisages une réorientation en cours d'année en parallèle (Service-public.fr).",
+      "- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ?",
+      "| Service Public », https://www.service-public.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "V-SAN-06",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "Je n'ai pas dans ma base les critères exacts évalués dans le dossier : c'est la commission qui les fixe, regarde la fiche Parcoursup de la formation et le site de l'université pour ça."
+     ]
+    },
+    {
+     "id": "V-SAN-09",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "C'est **annoncé, pas encore en vigueur** : aucun texte au Journal officiel au 23/09/2026 (Service-public.fr).",
+      "- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "V-SAN-10",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "Une réforme annoncée en avril 2026 prévoit la fin du PASS et de la LAS, remplacés par une voie unique : une même première année harmonisée nationalement, en trois blocs (santé, disciplinaire, transversal), à partir de la rentrée 2027 (Service-public.fr).",
+      "- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "V-SAN-10",
+     "turn": 1,
+     "classe": "principale",
+     "phrases": [
+      "Le classement se ferait sur l'ensemble du parcours académique, pas sur un seul examen (Service-public.fr).",
+      "- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "V-SAN-11",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Le système PASS/LAS sera remplacé par un cursus unique dès la rentrée 2027 — c'est annoncé, pas encore en vigueur (Service-public.fr) — et les filières médecine, maïeutique, odontologie, pharmacie et kinésithérapie sont concernées.",
+      "Pour les étudiants qui commencent leurs études de santé en septembre 2026, une transition est prévue à la rentrée suivante vers le nouveau programme (Service-public.fr).",
+      "La réforme annonce aussi, pour 2027, des passerelles élargies vers les études de santé (titulaires d'une licence complète, professionnels paramédicaux) (Service-public.fr).",
+      "Dernier point pratique : je n'ai pas d'information vérifiée sur la procédure pour candidater en LAS 2 après un PASS (dossier universitaire ou Parcoursup, dates limites).",
+      "- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "V-SAN-11",
+     "turn": 1,
+     "classe": "melee",
+     "phrases": [
+      "- Pour la procédure d'entrée en LAS 2 (dossier, dates), je n'ai pas d'information vérifiée : contacte la scolarité de la Faculté des Sciences et Technologies de Nancy."
+     ]
+    },
+    {
+     "id": "V-SAN-12",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "À partir de la rentrée 2027, le PASS et la LAS seraient remplacés par un cursus unique d'accès aux études de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie) — c'est annoncé, pas encore en vigueur (Service-public.fr).",
+      "Cette première année commune serait organisée en 3 blocs (santé, disciplinaire, transversal) (Service-public.fr), avec des passerelles élargies pour les titulaires d'une licence et les professionnels paramédicaux.",
+      "- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "V-SAN-15",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "Pour le reste (contenu des cours, stages, équivalence des deux diplômes pour exercer), je n'ai pas d'information vérifiée dans ma base : regarde les deux fiches Parcoursup et la fiche métier « diététicien » de l'Onisep.",
+      "Sur ta question de l'hôpital : je n'ai pas d'information vérifiée sur le recrutement des diététiciens à l'hôpital (conditions d'embauche, concours éventuel).",
+      "Renseigne-toi auprès de l'Onisep ou directement auprès des ressources humaines d'un CHU comme celui de Montpellier."
+     ]
+    },
+    {
+     "id": "V-SAN-16",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Une réforme annoncée (pas encore en vigueur : annonce du 17/04/2026, aucun texte au Journal officiel au 23/09/2026) remplacerait PASS et LAS par un cursus unique dès la rentrée 2027, pour toutes les filières santé : médecine, maïeutique, odontologie, pharmacie, kinésithérapie (Service-public.fr).",
+      "soins infirmiers (Service-public.fr), et la réforme prévoit un renforcement des passerelles paramédicales pour les professionnels ayant validé 3 ans de cursus.",
+      "- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "V-SAN-18",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "**Attention, une réforme est annoncée** : à partir de la rentrée 2027, le PASS et la LAS seraient remplacés par une voie unique d'accès aux études de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie), avec une première année identique pour tous, harmonisée au niveau national et or",
+      "C'est une mesure annoncée (concertation lancée le 20 octobre 2025), pas encore en vigueur (Service-public.fr), et des passerelles sont aussi prévues, par exemple pour les titulaires d'une licence complète.",
+      "C'est vers la fin du parcours que se joue le choix de la spécialité — sur le concours national qui régit ce choix, je n'ai pas d'information vérifiée dans ma base : vérifie sur le site du ministère de l'Enseignement supérieur.",
+      "- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "V-SAN-20",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "- La **bourse sur critères sociaux** est la principale aide : elle va de **1 454 € à 6 335 € par an** selon l'échelon (0 bis à 7, montants 2026-2027), versée en 10 mensualités (Service-public.fr).",
+      "Elle demande notamment d'être inscrit à plein temps dans un établissement habilité à recevoir des boursiers et d'avoir moins de 28 ans à la première demande (Service-public.fr).",
+      "- Elle est **cumulable** avec la prime d'activité, les bourses Talents, une bourse Erasmus ou d'une collectivité territoriale, par exemple (Service-public.fr).",
+      "- Si tu n'y as pas droit, une **aide annuelle d'urgence** existe sous conditions (Service-public.fr).",
+      "- Service-public.fr : « Étudiant : bourse sur critères sociaux | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F12214 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Un étudiant peut-il cumuler la bourse sur critères sociaux avec un emploi ou une autre aide ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F18291 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "V-MAT-02",
+     "turn": 1,
+     "classe": "melee",
+     "phrases": [
+      "Ma base ne décrit pas le contenu du programme (matières, organisation, ce que « DEFI » recouvre exactement) : pour ça, regarde la fiche officielle Parcoursup de la formation ou le site de l'université."
+     ]
+    },
+    {
+     "id": "V-MAT-04",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "Pour l'organisation précise des parcours (volume horaire, moment où tu choisis entre maths et info), je ne l'ai pas dans ma base : c'est sur les fiches Parcoursup de chaque formation."
+     ]
+    },
+    {
+     "id": "V-MAT-07",
+     "turn": 1,
+     "classe": "melee",
+     "phrases": [
+      "Je n'ai pas cette information vérifiée : l'admission en cours de cursus est décidée par l'université, au cas par cas, sur dossier."
+     ]
+    }
+   ],
+   "vitesse_par_appel": {
+    "appels": 255,
+    "mediane": 4.31,
+    "p90": 14.52,
+    "p99": 50.54,
+    "au_dela_de_10": 35,
+    "au_dela_de_15": 25,
+    "appels_coupes": 10
+   },
+   "secours_par_cause": [
+    {
+     "tour": "V-INF-02.0",
+     "type": "fiches",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.9,
+     "appels_aboutis": 3,
+     "secondes_appels_aboutis": 15.7,
+     "appels_coupes": [
+      {
+       "secondes": 103.99,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    },
+    {
+     "tour": "V-INF-09.1",
+     "type": "brouillon",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.02,
+     "appels_aboutis": 5,
+     "secondes_appels_aboutis": 101.0,
+     "appels_coupes": [
+      {
+       "secondes": 17.82,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    },
+    {
+     "tour": "V-INF-14.0",
+     "type": "fiches",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.02,
+     "appels_aboutis": 3,
+     "secondes_appels_aboutis": 101.4,
+     "appels_coupes": [
+      {
+       "secondes": 17.91,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    },
+    {
+     "tour": "V-INF-15.0",
+     "type": "fiches",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.08,
+     "appels_aboutis": 2,
+     "secondes_appels_aboutis": 15.0,
+     "appels_coupes": [
+      {
+       "secondes": 104.4,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    },
+    {
+     "tour": "V-SAN-01.0",
+     "type": "fiches",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.09,
+     "appels_aboutis": 2,
+     "secondes_appels_aboutis": 67.5,
+     "appels_coupes": [
+      {
+       "secondes": 51.38,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    },
+    {
+     "tour": "V-SAN-05.0",
+     "type": "vide",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.06,
+     "appels_aboutis": 1,
+     "secondes_appels_aboutis": 19.9,
+     "appels_coupes": [
+      {
+       "secondes": 98.95,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    },
+    {
+     "tour": "V-SAN-05.1",
+     "type": "vide",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.01,
+     "appels_aboutis": 2,
+     "secondes_appels_aboutis": 94.2,
+     "appels_coupes": [
+      {
+       "secondes": 23.37,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    },
+    {
+     "tour": "V-SAN-13.0",
+     "type": "fiches",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.11,
+     "appels_aboutis": 4,
+     "secondes_appels_aboutis": 23.1,
+     "appels_coupes": [
+      {
+       "secondes": 96.08,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    },
+    {
+     "tour": "V-SAN-17.0",
+     "type": "vide",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.03,
+     "appels_aboutis": 3,
+     "secondes_appels_aboutis": 87.3,
+     "appels_coupes": [
+      {
+       "secondes": 31.87,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    },
+    {
+     "tour": "V-MAT-10.0",
+     "type": "fiches",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.03,
+     "appels_aboutis": 2,
+     "secondes_appels_aboutis": 95.9,
+     "appels_coupes": [
+      {
+       "secondes": 23.01,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    }
+   ]
+  },
+  "lot_c": {
+   "sans_reponse": [],
+   "secours": [
+    "V-INF-04.0:vide",
+    "V-INF-05.1:fiches",
+    "V-INF-07.0:fiches",
+    "V-INF-14.0:fiches",
+    "V-INF-21.0:brouillon",
+    "V-SAN-11.0:fiches"
+   ],
+   "latence_mediane_s": 19.4,
+   "latence_p90_s": 74.71,
+   "latence_max_s": 120.11,
+   "cout_usd": 4.626,
+   "par_classe": {
+    "principale": {
+     "tours": 14,
+     "raisonnement_1er_appel_mediane": 6300,
+     "latence_mediane_s": 31.1,
+     "tours_avec_chercher_connaissance": 0,
+     "appels_chercher_connaissance": 0,
+     "secours": [
+      "V-SAN-11.0"
+     ]
+    },
+    "melee": {
+     "tours": 20,
+     "raisonnement_1er_appel_mediane": 3112.5,
+     "latence_mediane_s": 18.0,
+     "tours_avec_chercher_connaissance": 0,
+     "appels_chercher_connaissance": 0,
+     "secours": []
+    },
+    "non": {
+     "tours": 45,
+     "raisonnement_1er_appel_mediane": 2529,
+     "latence_mediane_s": 15.9,
+     "tours_avec_chercher_connaissance": 0,
+     "appels_chercher_connaissance": 0,
+     "secours": [
+      "V-INF-04.0",
+      "V-INF-05.1",
+      "V-INF-07.0",
+      "V-INF-14.0",
+      "V-INF-21.0"
+     ]
+    }
+   },
+   "vitesse_par_appel": {
+    "appels": 251,
+    "mediane": 3.79,
+    "p90": 20.98,
+    "p99": 32.36,
+    "au_dela_de_10": 46,
+    "au_dela_de_15": 38,
+    "appels_coupes": 6
+   }
+  },
+  "a_vitesse_egale": {
+   "tours_apparies": 63,
+   "etape6": {
+    "mediane": 25.85,
+    "p90": 56.09,
+    "sortie_totale": 403269,
+    "appels": 209
+   },
+   "lot_c": {
+    "mediane": 21.92,
+    "p90": 43.84,
+    "sortie_totale": 298718,
+    "appels": 208
+   }
+  }
+ },
+ "lot0": {
+  "etape6": {
+   "tours": 67,
+   "sans_reponse": [],
+   "secours": [
+    "E17.0:brouillon",
+    "L01.0:vide",
+    "L25.2:brouillon"
+   ],
+   "latence_mediane_s": 20.2,
+   "latence_p90_s": 91.8,
+   "latence_max_s": 120.42,
+   "vitesse_api": {
+    "secondes_par_k_sortie_mediane": 3.85,
+    "appels_mesures": 196,
+    "tours_ecartes": 0
+   },
+   "cout_usd": 4.0617,
+   "adosses": {
+    "chiffres": 252,
+    "non_adosses": [],
+    "taux": 1.0
+   },
+   "garantie_citations_rouge": [
+    "E17.0"
+   ],
+   "citations": 236,
+   "tours_avec_citation": 43,
+   "repli_lexical": 0,
+   "c3_signaux": 17,
+   "c2_publies": 17,
+   "par_classe": {
+    "principale": {
+     "tours": 32,
+     "raisonnement_1er_appel_mediane": 2837.0,
+     "latence_mediane_s": 14.8,
+     "tours_avec_chercher_connaissance": 32,
+     "appels_chercher_connaissance": 80,
+     "secours": [
+      "E17.0"
+     ]
+    },
+    "melee": {
+     "tours": 8,
+     "raisonnement_1er_appel_mediane": 3965.5,
+     "latence_mediane_s": 21.2,
+     "tours_avec_chercher_connaissance": 8,
+     "appels_chercher_connaissance": 11,
+     "secours": []
+    },
+    "non": {
+     "tours": 27,
+     "raisonnement_1er_appel_mediane": 4734.0,
+     "latence_mediane_s": 28.0,
+     "tours_avec_chercher_connaissance": 10,
+     "appels_chercher_connaissance": 14,
+     "secours": [
+      "L01.0",
+      "L25.2"
+     ]
+    }
+   },
+   "renvois_candidats_procedure": [
+    {
+     "id": "L02",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "- Il donne 120 crédits européens (ECTS) et se situe au niveau 5 de la nomenclature des diplômes (Ministère de l'Enseignement supérieur), (Service-public.fr)",
+      "- Il donne 180 crédits ECTS et **confère le grade de licence** : c'est un diplôme de niveau 6 (bac+3), comme une licence (Ministère de l'Enseignement supérieur), (Service-public.fr)",
+      "- **Après un BUT**, tu arrives avec le grade de licence, donc à bac+3 : un niveau plus élevé que le BTS (niveau 5) (Service-public.fr).",
+      "Je n'ai pas de section vérifiée détaillant les modalités d'admission en école d'ingénieurs pour les titulaires de BUT, mais le niveau du diplôme parle de lui-même : c'est le même niveau qu'une licence.",
+      "- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "L05",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Pour la date limite, je n'ai pas les dates du calendrier de cette session dans mes sources vérifiées — je te donne donc les règles et où trouver la date exacte.",
+      "**Pour la date limite exacte :** je n'ai pas les dates du calendrier de la session en cours dans mes sources."
+     ]
+    },
+    {
+     "id": "L07",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "**Les options autour de Lille : ce que j'ai vérifié, et ce que je n'ai pas vérifié**",
+      "Et ma base ne recense qu'en partie l'apprentissage et pas ce domaine en détail.",
+      "Donc je ne peux pas te dire qu'il n'y a pas de BTS Électrotechnique en alternance autour de Lille : je peux seulement te dire que je n'en trouve pas dans ma base avec ces recherches.",
+      "- La formation en CFA représente au moins 25 % de la durée totale du contrat, et le temps passé en entreprise compte comme du temps de formation (Service-public.fr).",
+      "- Tu dois entrer en formation dans les 3 mois qui suivent le début du contrat (Service-public.fr).",
+      "- Sécurité au cas où : si ton contrat est rompu et que tu n'as pas retrouvé d'employeur, tu peux poursuivre la formation théorique pendant 6 mois en CFA, avec le statut de stagiaire de la formation professionnelle (Service-public.fr).",
+      "Pour la méthode de recherche en elle-même, je n'ai pas d'information vérifiée dans ma base.",
+      "Pour les démarches officielles, appuie-toi sur Parcoursup, l'Onisep et le site de l'établissement.",
+      "- Service-public.fr : « Contrat d'apprentissage | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F2918 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "L03",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Tous les étudiants suivraient une même première année harmonisée nationalement, en 3 blocs : santé, disciplinaire (biologie, droit, sciences humaines…), transversal (Service-public.fr).",
+      "Une passerelle élargie est aussi prévue pour les titulaires d'une licence complète (Service-public.fr).",
+      "- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "L13",
+     "turn": 1,
+     "classe": "principale",
+     "phrases": [
+      "- **Te réorienter** : c'est ton droit, que ce soit vers une autre filière ou une autre université (Service-public.fr).",
+      "Il faut t'adresser au secrétariat de ton université avant la fin du mois de décembre pour connaître la procédure ; certaines universités proposent aussi des ateliers d'aide à la réorientation (Service-public.fr).",
+      "- **Plus tard dans l'année** : tu utilises Parcoursup pour reprendre une nouvelle formation à la rentrée suivante (Service-public.fr).",
+      "Un étudiant en 1re année d'enseignement supérieur qui veut se réorienter (dans le même ou un autre établissement) doit candidater via Parcoursup (Service-public.fr).",
+      "Un dernier point utile : la réorientation peut aussi se faire vers une autre filière de la même université, pas seulement vers un BUT (Service-public.fr).",
+      "- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Parcoursup | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F23476 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "L12",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "- Ta bourse te suit dans le privé : la condition est que l'établissement (public ou privé) soit habilité à recevoir des boursiers (Service-public.fr).",
+      "À l'échelon 6, elle est de 5 506 € pour l'année 2026-2027, versée en 10 mensualités (Service-public.fr).",
+      "- En tant que boursier, tu es exonéré des droits d'inscription (Service-public.fr), et tu peux demander l'exonération de la CVEC (105 € en 2026-2027).",
+      "- beaucoup d'écoles privées ont leurs propres bourses ou exonérations internes : ça se demande directement à l'école, je n'ai pas cette info en base.",
+      "Attention au choix : le cumul bourse sur critères sociaux + contrat d'apprentissage est impossible (Service-public.fr).",
+      "Côté public, ma base ne liste que 10 formations d'écoles d'ingénieurs publiques (par exemple la Formation d'ingénieur Bac + 5 - Double diplôme de l'INSA Rennes, Rennes : 20 places, taux d'accès 26 %, session 2025).",
+      "- Service-public.fr : « Étudiant : bourse sur critères sociaux | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F12214 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Boursier | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/0 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Coût d'une inscription dans l'enseignement supérieur - Cas général | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Un étudiant peut-il cumuler la bourse sur critères sociaux avec un emploi ou une autre aide ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F18291 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "L11",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "- Les brevets professionnels du ministère des Sports (type BPJEPS, moniteur, coach) : ils ne sont pas dans ma base, regarde plutôt côté Onisep.",
+      "Pour le reste, je te donnerai des repères généraux et je t'orienterai vers l'Onisep."
+     ]
+    },
+    {
+     "id": "L17",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Je vais être franc avec toi : ma base de procédures officielles (Parcoursup, MonMaster, santé, bourses…) ne couvre pas la procédure d'admission propre à Sciences Po Paris, donc je ne peux pas te dire de façon vérifiée si l'entrée en 2026 se fait sur concours ou sur dossier."
+     ]
+    },
+    {
+     "id": "L18",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Pour ça, les sources officielles sont l'Onisep (fiche « vétérinaire ») et les sites des écoles nationales vétérinaires (Alfort, Lyon, Nantes, Toulouse)."
+     ]
+    },
+    {
+     "id": "L20",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "Je n'ai pas de chiffres (taux d'accès, places, candidatures) pour les écoles d'architecture dans ma base, donc je ne peux pas te dire à quel point c'est sélectif.",
+      "Je n'en trouve pas dans ma base — mais une absence dans ma base n'est pas une absence dans la réalité.",
+      "Va voir directement sur Parcoursup (recherche « architecture » autour de Nantes) ou sur l'Onisep : la fiche de chaque école y indique son statut, public ou privé."
+     ]
+    },
+    {
+     "id": "L21",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "Bonne nouvelle et mauvaise nouvelle : ma base ne publie pas de chiffre national d'insertion ni de salaire pour le BTS SIO.",
+      "Le BTS est un diplôme à finalité professionnelle délivré au nom de l'État (Service-public.fr), et l'option SLAM (« solutions logicielles et applications métiers ») t'oriente vers les métiers du développement d'applications.",
+      "- Service-public.fr : « Quels titres et diplômes sont reconnus comme étant à finalité professionnelle ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F15984 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "L27",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Renseigne-toi directement auprès du référent handicap de ton établissement (Service-public.fr).",
+      "- Des aides techniques peuvent être prévues : tutorat, soutien, preneurs de notes (Service-public.fr).",
+      "- Le service universitaire de santé étudiante (SSE) peut délivrer des certificats de mesures d'aménagement d'études ou d'examens (Service-public.fr).",
+      "- Les aménagements possibles incluent notamment : une majoration du temps imparti, sans dépasser le tiers du temps normal de chaque épreuve (allongeable sur demande motivée du médecin en situation exceptionnelle), l'aménagement des conditions de déroulement des épreuves (conditions matérielles, aide",
+      "- Service-public.fr : « Étudiant en situation de handicap | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F2326 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Un jeune en situation de handicap peut-il avoir un aménagement pour passer ses examens ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F15112 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "L28",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "Une précision honnête : ma base ne couvre pas encore la chimie en détail, donc je ne peux pas te donner les chiffres (taux d'accès, places, insertion) des BUT et licences chimie."
+     ]
+    },
+    {
+     "id": "L29",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Le RNCP (répertoire national des certifications professionnelles) recense les titres et diplômes à finalité professionnelle reconnus officiellement, classés par domaine et par niveau (Service-public.fr).",
+      "Le niveau 6 correspond au niveau bac+3 : c'est le niveau de la licence, de la licence professionnelle et du BUT (Service-public.fr).",
+      "La consultation du répertoire permet justement de vérifier si un titre précis est bien à finalité professionnelle (Service-public.fr).",
+      "- Service-public.fr : « Quels titres et diplômes sont reconnus comme étant à finalité professionnelle ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F15984 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "L26",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "- Je n'ai pas d'information vérifiée sur les modalités précises de ces concours : va voir directement les sites de la Fémis et de l'ENS Louis-Lumière, ils publient les conditions d'inscription et les épreuves."
+     ]
+    },
+    {
+     "id": "E01",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "- Si tu es inscrit à l'université et que tu constates une erreur d'orientation, tu peux te réorienter vers une autre filière ou une autre université (Service-public.fr).",
+      "- En général, l'université te permet de te réorienter en fin de 1er semestre de L1 (Service-public.fr).",
+      "- Concrètement : adresse-toi au secrétariat de ton université **avant la fin du mois de décembre** pour connaître la procédure (Service-public.fr).",
+      "Certaines universités proposent aussi des ateliers d'aide à la réorientation (Service-public.fr).",
+      "- Si tu veux te réorienter plus tard dans l'année, tu peux candidater via Parcoursup pour reprendre une nouvelle formation à la prochaine rentrée (Service-public.fr).",
+      "- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "L30",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "- Les résidences du Crous proposent des logements individuels à prix modérés, situés près des lieux d'étude et desservis par les transports en commun (Service-public.fr).",
+      "- En résidence traditionnelle : chambre meublée de 9 à 14 m² ou studio de 15 à 20 m², de 200 € à 500 € par mois selon le type de logement (Service-public.fr).",
+      "- En résidence conventionnée (logement HLM meublé, du studio au T3) : exemple de loyer moyen de 400 € par mois pour un T1 (Service-public.fr).",
+      "- Ces logements ouvrent droit à une aide : l'ALS pour les résidences traditionnelles, l'APL pour les conventionnées, ce qui réduit encore le loyer réel (Service-public.fr).",
+      "Venir de loin, comme toi depuis la Creuse, joue en ta faveur (Service-public.fr).",
+      "- La demande se fait sur TrouverUnLogement.LesCrous.fr : en phase complémentaire, à partir du 7 juillet 2026, tous les étudiants (boursiers ou non) peuvent consulter les offres restantes et réserver ; de nouvelles offres sont mises en ligne tout au long de l'été selon les désistements, et il n'y ava",
+      "Tu peux aussi consulter Lokaviz, les logements mis en location par des particuliers (Service-public.fr).",
+      "Je n'ai pas dans ma base les critères et montants précis des bourses CROUS, ni les frais d'inscription exacts, ni la rémunération des apprentis, ni le détail des dispositifs comme la garantie Visale ou les aides à la mobilité.",
+      "Je ne veux pas te donner de chiffres de mémoire : vérifie ces points sur etudiant.gouv.fr, service-public.fr ou directement auprès du Crous.",
+      "- Service-public.fr : « Comment demander un logement étudiant au Crous ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31912 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "E04",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Les pratiques varient d'un établissement à l'autre, et je n'ai pas de règle nationale vérifiée qui l'imposerait."
+     ]
+    },
+    {
+     "id": "E05",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Bonne nouvelle d'abord : ton BUT GEII est un diplôme de niveau 6, au même niveau qu'une licence (Service-public.fr) — c'est exactement le genre de diplôme qui ouvre les admissions parallèles vers les écoles d'ingénieurs.",
+      "- **L'Onisep** a des fiches sur les passerelles BUT → école d'ingénieurs.",
+      "- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "E06",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "- Tu peux te réorienter vers une autre formation via Parcoursup : les étudiants titulaires du bac qui veulent s'inscrire en première année d'enseignement supérieur passent par là, et cela permet de reprendre une nouvelle formation à la rentrée suivante (Parcoursup), (Service-public.fr).",
+      "- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "E08",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "La césure part de toi : c'est toi qui prends l'initiative (Service-public.fr).",
+      "Comme tu es déjà en L2 (pas en entrée de cursus), tu ne passes pas par Parcoursup — c'est la procédure interne de ton université qui s'applique, et chaque établissement fixe son propre calendrier, sa procédure et les pièces à joindre (par exemple CV ou lettre de motivation) (Service-public.fr).",
+      "**Si c'est accepté, tu signes une convention** avec l'établissement qui précise les conditions de réintégration, le dispositif d'accompagnement pédagogique et les règles de validation de la césure (par exemple des crédits ECTS) (Service-public.fr).",
+      "Et pendant toute la césure, tu restes inscrit dans ton établissement : tu conserves ton statut d'étudiant, ta carte d'étudiant, et les mêmes droits que les autres étudiants (Service-public.fr).",
+      "- **Frais d'inscription** : pour un diplôme national (c'est le cas d'une licence), tu payes les droits au taux réduit pendant la césure (Service-public.fr).",
+      "- **Bourse** : si tu es boursier, le maintien dépend de ton activité pendant la césure — le chef d'établissement décide selon le lien entre ta césure et ta formation (Service-public.fr).",
+      "Le premier réflexe : regarde sur le site de ta fac la page « césure » (souvent au service de scolarité ou à la direction des études), et prépare un projet écrit solide — c'est la qualité et la cohérence du projet qui font accepter la demande (Service-public.fr).",
+      "- Service-public.fr : « Un étudiant peut-il faire une césure dans ses études ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F33072 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "E10",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Il faut s'adresser au secrétariat de ton université avant la fin du mois de décembre pour connaître la procédure (Service-public.fr).",
+      "- **À la prochaine rentrée** : via Parcoursup, qui permet de reprendre une nouvelle formation à la rentrée suivante (Service-public.fr).",
+      "- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ?",
+      "| Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "E09",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "L'agrégation existe également, inscrite dans la même période de candidature (Ministère de l'Éducation nationale), mais ma base ne dit pas si son niveau d'accès change avec la réforme.)",
+      "La formation qui prépare au professorat est le master MEEF (Métiers de l'enseignement, de l'éducation et de la formation) — je te le donne comme repère, car ma base ne détaille pas son contenu : vérifie les mentions et parcours exacts sur MonMaster ou l'Onisep.",
+      "Je n'ai pas dans ma base le détail de ce qui se passe après la réussite au concours (stage, titularisation) : pour ça, le site du ministère ou l'Onisep seront plus précis que moi."
+     ]
+    },
+    {
+     "id": "E12",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Je n'ai pas de chiffres de frais de scolarité vérifiés pour les écoles de commerce dans ma base — je ne peux donc pas te donner de montants fiables.",
+      "**Ce que je ne peux pas vérifier**",
+      "Les modalités précises des admissions parallèles (concours, épreuves, calendrier, places) ne sont pas dans ma base de procédures vérifiées — pour ça, va voir directement les sites des écoles et la conférence des grandes écoles.",
+      "Et je n'ai pas de statistiques d'insertion pour les écoles de commerce dans ma base, donc je ne peux pas te dire « telle école vaut le coup » avec des chiffres."
+     ]
+    },
+    {
+     "id": "E13",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Je n'ai donc pas d'information vérifiée à te donner sur les contrats doctoraux, les bourses CIFRE ou le calendrier précis des candidatures — je préfère te le dire clairement plutôt que d'inventer des dates."
+     ]
+    },
+    {
+     "id": "E14",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "**Ce que je ne peux pas te garantir** : la date limite exacte que fixe ton établissement pour signer le contrat.",
+      "Et bon à savoir pour la suite : même en cas de rupture de contrat en cours de formation, un apprenti qui n'a pas trouvé de nouvel employeur peut poursuivre sa formation théorique pendant 6 mois en CFA, avec le statut de stagiaire de la formation professionnelle (Service-public.fr).",
+      "- Service-public.fr : « Contrat d'apprentissage | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F2918 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "E16",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Le premier réflexe est donc de contacter le **service des relations internationales** de ta fac, idéalement dès le début de l'année qui précède ton départ (les candidatures se font souvent un an à l'avance, mais chaque établissement a son propre calendrier) (Service-public.fr).",
+      "- Une mobilité d'études est possible **dès la 2e année d'études supérieures**, donc en L3 aucun souci (Service-public.fr).",
+      "Un semestre en L3 te laisse donc de la marge pour repartir en master (Service-public.fr).",
+      "- Avant de partir, tu signes un **contrat pédagogique** entre ton université française et l'université d'accueil : c'est là que tu valides les cours que tu suivras à l'étranger et leur équivalence dans ta LLCER (Service-public.fr).",
+      "- À l'arrivée, **tu ne paies pas de frais d'inscription** dans l'université d'accueil (Service-public.fr).",
+      "Plusieurs aides existent et **elles sont cumulables** (Service-public.fr) :",
+      "C'est ton établissement qui définit les procédures et le calendrier — encore une fois, le bureau des relations internationales est ton interlocuteur (Service-public.fr).",
+      "**Ta bourse française** (sur critères sociaux, par exemple) continue de t'être versée pendant la mobilité (Service-public.fr).",
+      "Elle est réservée aux étudiants boursiers sur critères sociaux ou bénéficiaires de l'aide spécifique annuelle qui préparent un diplôme national ; les étudiants Erasmus+ peuvent aussi en bénéficier sous conditions (Service-public.fr).",
+      "Attention : sur l'ensemble de tes études, elle ne peut pas dépasser 10 mois cumulés (Service-public.fr).",
+      "Des **aides locales** de ta commune, ton département ou ta région peuvent exister : renseigne-toi auprès d'eux (Service-public.fr).",
+      "- Service-public.fr : « Étudier en Europe : Erasmus + | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F378 (relevé le 2026-09-27)",
+      "- Service-public.fr : « Aide à la mobilité internationale d'un étudiant | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F380 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "E15",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Je suis franc avec toi : la comptabilité-gestion n'est pas encore couverte en détail par ma base, donc je te donne le cadre du choix et les points exacts à vérifier, plutôt que des chiffres ou des règles que je ne peux pas garantir.",
+      "Ce sont exactement ces modalités que je n'ai pas de vérifiées.",
+      "**Ce que j'ai vérifié, et ce que je n'ai pas vérifié**",
+      "- l'Onisep, pour les parcours possibles après un BTS comptabilité-gestion."
+     ]
+    },
+    {
+     "id": "E19",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Si ta situation change de façon importante et durable (c'est le cas d'un divorce avec baisse de revenus), ton dossier de bourse peut être réexaminé — il faut alors contacter ton Crous (Service-public.fr).",
+      "Le divorce, la séparation ou le remariage des parents figurent d'ailleurs parmi les situations avec des dispositions particulières de prise en compte des ressources (Service-public.fr).",
+      "Une précision utile : en cas de divorce, les dispositions particulières peuvent permettre de retenir les revenus d'une seule année plus récente, voire de l'année en cours, au lieu des revenus habituels de N-2 (Service-public.fr) — c'est ton Crous qui instruit ce cas.",
+      "- Service-public.fr : « Étudiant : bourse sur critères sociaux | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F12214 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "E20",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "**Ce que ma base ne couvre pas**",
+      "D'autres formations existent sûrement : explore MonMaster directement, et sache qu'il y a aussi des écoles privées du design numérique que je ne peux pas vérifier."
+     ]
+    },
+    {
+     "id": "E24",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Une réforme annoncée (pas encore en vigueur) remplacera le PASS/LAS par une **voie unique d'accès aux études de santé dès la rentrée 2027**, kiné comprise, avec notamment une passerelle élargie pour les titulaires d'une licence complète (Service-public.fr).",
+      "- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)"
+     ]
+    },
+    {
+     "id": "E25",
+     "turn": 0,
+     "classe": "melee",
+     "phrases": [
+      "Ce sont des écoles spécialisées, avec leurs propres admissions (souvent sur dossier, entretien, parfois épreuves) — mais je ne peux pas vérifier les noms, durées et modalités exacts depuis ma base.",
+      "Vérifie directement sur les sites des écoles et sur la fiche métier « Paysagiste » de l'Onisep, qui liste les formations reconnues.",
+      "- Lis la fiche métier « Paysagiste » sur l'Onisep : elle distingue les formations qui mènent au métier réglementé de celles qui mènent à des métiers proches (aménagement, environnement)."
+     ]
+    },
+    {
+     "id": "E17",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "Renseigne-toi directement auprès des responsables de formation, et soigne la motivation dans ton dossier.",
+      "Je n'ai pas les dates précises de la prochaine campagne dans mes sources vérifiées : consulte monmaster.gouv.fr pour le calendrier."
+     ]
+    },
+    {
+     "id": "E30",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "**Sur la procédure précise** (autorisation d'exercice, équivalence, dossier à monter), je n'ai pas d'information vérifiée dans ma base — elle ne couvre pas la reconnaissance des diplômes étrangers de logopédie.",
+      "- **Service-Public.fr**, rubrique « Reconnaissance des qualifications professionnelles de santé » ;",
+      "- La Belgique étant dans l'Union européenne, il existe des règles européennes de reconnaissance des qualifications professionnelles — c'est une piste sérieuse, mais je ne peux pas te confirmer ce qu'elles impliquent exactement pour la logopédie sans source vérifiée."
+     ]
+    }
+   ],
+   "vitesse_par_appel": {
+    "appels": 196,
+    "mediane": 3.84,
+    "p90": 13.99,
+    "p99": 39.72,
+    "au_dela_de_10": 27,
+    "au_dela_de_15": 17,
+    "appels_coupes": 3
+   },
+   "secours_par_cause": [
+    {
+     "tour": "L01.0",
+     "type": "vide",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.42,
+     "appels_aboutis": 2,
+     "secondes_appels_aboutis": 8.8,
+     "appels_coupes": [
+      {
+       "secondes": 110.37,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    },
+    {
+     "tour": "L25.2",
+     "type": "brouillon",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.02,
+     "appels_aboutis": 4,
+     "secondes_appels_aboutis": 109.8,
+     "appels_coupes": [
+      {
+       "secondes": 9.24,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    },
+    {
+     "tour": "E17.0",
+     "type": "brouillon",
+     "cause": "appel coupé par l'échéance (API lente)",
+     "latence_s": 120.03,
+     "appels_aboutis": 3,
+     "secondes_appels_aboutis": 102.3,
+     "appels_coupes": [
+      {
+       "secondes": 16.45,
+       "motif": "ReadTimeout: The read operation timed out"
+      }
+     ]
+    }
+   ]
+  },
+  "lot_c": {
+   "sans_reponse": [],
+   "secours": [
+    "E05.0:vide",
+    "E08.0:vide",
+    "E12.0:vide",
+    "E29.0:vide",
+    "L03.0:fiches",
+    "L20.0:brouillon",
+    "L30.0:vide"
+   ],
+   "latence_mediane_s": 24.4,
+   "latence_p90_s": 120.01,
+   "latence_max_s": 120.37,
+   "cout_usd": 3.3739,
+   "par_classe": {
+    "principale": {
+     "tours": 32,
+     "raisonnement_1er_appel_mediane": 9401.5,
+     "latence_mediane_s": 34.8,
+     "tours_avec_chercher_connaissance": 0,
+     "appels_chercher_connaissance": 0,
+     "secours": [
+      "E05.0",
+      "E08.0",
+      "E12.0",
+      "E29.0",
+      "L03.0",
+      "L30.0"
+     ]
+    },
+    "melee": {
+     "tours": 8,
+     "raisonnement_1er_appel_mediane": 10815.0,
+     "latence_mediane_s": 27.7,
+     "tours_avec_chercher_connaissance": 0,
+     "appels_chercher_connaissance": 0,
+     "secours": [
+      "L20.0"
+     ]
+    },
+    "non": {
+     "tours": 27,
+     "raisonnement_1er_appel_mediane": 3471.0,
+     "latence_mediane_s": 19.9,
+     "tours_avec_chercher_connaissance": 0,
+     "appels_chercher_connaissance": 0,
+     "secours": []
+    }
+   },
+   "vitesse_par_appel": {
+    "appels": 171,
+    "mediane": 3.55,
+    "p90": 20.26,
+    "p99": 30.13,
+    "au_dela_de_10": 43,
+    "au_dela_de_15": 29,
+    "appels_coupes": 7
+   }
+  },
+  "a_vitesse_egale": {
+   "tours_apparies": 56,
+   "etape6": {
+    "mediane": 27.59,
+    "p90": 80.97,
+    "sortie_totale": 341591,
+    "appels": 169
+   },
+   "lot_c": {
+    "mediane": 31.66,
+    "p90": 55.92,
+    "sortie_totale": 316492,
+    "appels": 156
+   }
+  }
+ }
+}

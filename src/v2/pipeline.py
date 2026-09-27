@@ -8,6 +8,10 @@
 Lot C (docs/cerveau/lotC/CONTRAT-lotC.md) : une échéance de 120 s par message ; un dépassement de temps n'est pas
 rejoué ; à l'échéance, une réponse de secours écrite par le code remplace la panne.
 
+Étape 6 (docs/cerveau/etape6/CONTRAT-etape6.md), seulement quand `connaissance=True` (version v2e6) : l'outil
+`chercher_connaissance` au catalogue, les contrôles C1 (citation) et C2 (nombres de la phrase citée) dans la
+réécriture, C3 tracé, et le rendu des citations en sources lisibles à la fin. Sans lui, rien ne change.
+
 Pas de framework d'agents (Matteo 10708). Chaque étape est tracée au format « État des lieux » (section 7 du parent).
 """
 from __future__ import annotations
@@ -23,6 +27,7 @@ from src.eval.grille_d import texte_reponse
 from src.rag.models import MISTRAL_SMALL
 from src.v2 import prompt as prompts
 from src.v2 import verificateur as vf
+from src.v2.connaissance import MODELE_EMBED, embedder
 from src.v2.outils import Outils, catalogue
 from src.v2.profil import Profil
 from src.v2.verificateur import REPONSE_VIDE, chiffres_eleve, message_reecriture, retirer_phrases, verifier
@@ -75,6 +80,7 @@ class EtatConversation:
     valeurs: list[dict] = field(default_factory=list)      # valeurs chiffrées rendues par les outils, tous tours
     messages_eleve: list[str] = field(default_factory=list)
     ids_rendus: list[str] = field(default_factory=list)
+    sections: dict = field(default_factory=dict)            # sections de procédures rendues, tous tours (étape 6)
 
 
 class PanneModele(RuntimeError):
@@ -120,6 +126,8 @@ def phrase_etape(nom: str, args: dict, outils: Outils | None = None) -> str:
         return f"je regarde les valeurs possibles de {a.get('champ', '')}"
     if nom == "mettre_a_jour_profil":
         return "je note ce que tu m'as dit"
+    if nom == "chercher_connaissance":
+        return f"je cherche dans les procédures officielles : « {a.get('question', '')} »"
     return f"j'utilise {nom}"
 
 
@@ -127,13 +135,14 @@ class Pipeline:
     def __init__(self, client, outils: Outils | None = None, classifieur=None, modele: str = MODELE,
                  sommeil: Callable[[float], None] = time.sleep, prompt: str = "v1",
                  reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
-                 horloge: Callable[[], float] = time.time):
+                 horloge: Callable[[], float] = time.time, connaissance: bool = False):
         from src.rag.scope_classifier import ScopeClassifier
         self.client = client
         self.outils = outils or Outils()
         self.classifieur = classifieur or ScopeClassifier(client=client, model=MODELE_FILTRE)
         self.modele = modele
-        self.catalogue = catalogue()
+        self.connaissance = connaissance
+        self.catalogue = catalogue(connaissance)
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
@@ -187,6 +196,10 @@ class Pipeline:
                     continue
                 raise PanneModele(f"{type(e).__name__}: {e}") from e
 
+    def _embed(self, question: str) -> list[float]:
+        """Embedding de la requête de chercher_connaissance, par le client du fil (compté par `ClientCompte`)."""
+        return embedder(self.client, [question])[0]
+
     def _boucle(self, msgs: list[dict], etat: EtatConversation, trace: dict, compteur: dict,
                 on_etape: Callable[[str], None] | None) -> str:
         """Tant que le modèle demande des outils : exécuter (au plus 6 par message), rendre, rappeler."""
@@ -227,7 +240,12 @@ class Pipeline:
                 if on_etape:
                     on_etape(etape)
                 t0 = time.time()
-                res = self.outils.executer(nom, brut, etat)
+                if nom == "chercher_connaissance":
+                    res = self.outils.executer(nom, brut, etat, embed=self._embed)
+                    if not res.erreur:
+                        etat.sections.update({i: self.outils.corpus.par_id[i] for i in res.meta.get("sections", [])})
+                else:
+                    res = self.outils.executer(nom, brut, etat)
                 etat.valeurs += res.valeurs
                 etat.ids_rendus += [i for i in res.ids if i not in etat.ids_rendus]
                 if nom in IDS_CITES and not res.erreur:
@@ -245,6 +263,12 @@ class Pipeline:
         motif = vf.motif_incomplet(trace["outils"])
         v["absences"] = vf.absences(texte) if motif else []
         v["motif_absence"] = motif
+        if self.connaissance:
+            v["citations_invalides"] = vf.citations_invalides(texte, etat.sections)
+            v["nombres_cites"] = vf.nombres_hors_section(texte, etat.sections, etat.messages_eleve)
+            v["signal_c3"] = vf.faits_non_cites(
+                texte, [o.get("texte") or "" for o in trace["outils"]] + [s["texte"] for s in etat.sections.values()],
+                etat.messages_eleve)
         trace["verifications"].append(v)
         return v
 
@@ -300,10 +324,12 @@ class Pipeline:
         trace["brouillons"].append(brouillon)
         v = self._controler(brouillon, etat, eleve, trace)
         final = brouillon
-        if v["non_adosses"] or v["mal_nommes"] or v["absences"]:
+        procedure = (vf.message_citations(v["citations_invalides"], v["nombres_cites"])
+                     if self.connaissance else "")
+        if v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure:
             msgs += [{"role": "assistant", "content": brouillon},
                      {"role": "user", "content": message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"],
-                                                                    v["motif_absence"])}]
+                                                                    v["motif_absence"], procedure)}]
             final = self._boucle(msgs, etat, trace, compteur, on_etape)
             trace["brouillons"].append(final)
             v2 = self._controler(final, etat, eleve, trace)
@@ -314,6 +340,9 @@ class Pipeline:
         """Retrait des phrases que le vérificateur rejette après la réécriture (chiffres non adossés, mal nommés, et
         absences si RETIRER_ABSENCE) : le traitement du 2e brouillon, repris tel quel pour le secours."""
         a_retirer = {ph for c in v["mal_nommes"] for ph in vf.phrases_portant(c)}
+        if self.connaissance:
+            # C1 toujours, C2 tant que C2_REECRIT (CONTRAT-etape6, 5.3) : phrases retirées après la réécriture.
+            a_retirer |= vf.phrases_a_retirer_procedure(v.get("citations_invalides", []), v.get("nombres_cites", []))
         if absences:
             if RETIRER_ABSENCE:
                 a_retirer |= set(v["absences"])
@@ -363,6 +392,16 @@ class Pipeline:
         vfin["absences"] = vf.absences(reponse) if vf.motif_incomplet(trace["outils"]) else []
         trace["verification_finale"] = vfin
         trace["garantie_adosses"] = not vfin["non_adosses"]
+        if self.connaissance:
+            # Garanties recomptées sur le texte cité, puis rendu des citations en sources lisibles (E6-4 = a).
+            vfin["citations_invalides"] = vf.citations_invalides(reponse, etat.sections)
+            vfin["nombres_cites"] = vf.nombres_hors_section(reponse, etat.sections, etat.messages_eleve)
+            trace["garantie_citations"] = not vfin["citations_invalides"]
+            trace["reponse_citee"] = reponse
+            trace["citations"] = [i for i, _ in vf.citations(reponse)]
+            reponse, trace["sources_procedures"] = vf.rendre_citations(reponse, etat.sections,
+                                                                        self.outils.corpus.sources)
+            trace["repli_lexical"] = sum(1 for o in trace["outils"] if (o.get("meta") or {}).get("repli_lexical"))
         trace["court_circuit"] = court_circuit
         trace["profil_apres"] = etat.profil.pour_le_modele()
         trace["ids_rendus_conversation"] = list(etat.ids_rendus)

@@ -46,6 +46,7 @@ class V2:
     PROMPT = "v0"            # étape 3 ; les versions de l'étape 4 (v2e4, v2e4r) jouent le prompt v1
     RAISONNEMENT = None      # reasoning_effort envoyé à l'API (None : paramètre absent, comme à l'étape 3)
     ECHEANCE = None          # échéance du message (lot C) ; None : timeout par appel et 3 essais, comme aux étapes 3 et 4
+    CONNAISSANCE = False     # étape 6 : outil chercher_connaissance et contrôles C1 à C3 (v2e6)
 
     def __init__(self):
         self.outils = Outils()
@@ -63,7 +64,7 @@ class V2:
             client = ClientCompte(Mistral(api_key=_cle_mistral(), server_url=SERVEUR, timeout_ms=TIMEOUT_MS))
             self._local.client, self._local.pipeline = client, Pipeline(
                 client, outils=self.outils, prompt=self.PROMPT, reasoning_effort=self.RAISONNEMENT,
-                echeance_s=self.ECHEANCE)
+                echeance_s=self.ECHEANCE, connaissance=self.CONNAISSANCE)
         return self._local.client, self._local.pipeline
 
     def empreinte(self) -> dict:
@@ -85,6 +86,10 @@ class V2:
         rouges = [f"{t['id']}.{t['turn']}" for t in tours if (t.get("trace") or {}).get("garantie_adosses") is False]
         if rouges:
             return f"garantie « chiffres adossés » rouge : {', '.join(rouges[:5])}"
+        # Étape 6 (CONTRAT-etape6, section 9) : une citation non rendue restée dans une réponse arrête le palier.
+        rouges = [f"{t['id']}.{t['turn']}" for t in tours if (t.get("trace") or {}).get("garantie_citations") is False]
+        if rouges:
+            return f"garantie « citations rendues » rouge : {', '.join(rouges[:5])}"
         ordre = list(dict.fromkeys(t["id"] for t in tours))
         en_panne = {t["id"] for t in tours if t.get("error")}
         premieres = ordre[:10]

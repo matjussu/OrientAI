@@ -1,0 +1,938 @@
+{
+ "gate_sha": "8fd481c6aeca221c38350c21969c7d35d0a4107433a8f0e46b1a829c5ada7bfc",
+ "corpus_sha": "fd3d2ac321f106db23ffeb6c5e24425732808b024b245e08aaae8d8b9dee126a",
+ "config_index": "section",
+ "rrf_k": 60,
+ "seuil_regle": 0.82,
+ "meilleurs_cosinus_hors_corpus": {
+  "G6-HOR-01": 0.8193,
+  "G6-HOR-02": 0.8182,
+  "G6-HOR-03": 0.8051,
+  "G6-HOR-04": 0.8069,
+  "G6-HOR-05": 0.808
+ },
+ "rappel_4": "17/25",
+ "part": 0.68,
+ "sous_90": true,
+ "hors_corpus_rien": "5/5",
+ "rates": [
+  "G6-ADM-02",
+  "G6-ADM-03",
+  "G6-SAN-01",
+  "G6-SAN-03",
+  "G6-SAN-05",
+  "G6-CUR-01",
+  "G6-REO-01",
+  "G6-CES-01"
+ ],
+ "questions": [
+  {
+   "id": "G6-CAL-02",
+   "rendues": [
+    "psup-formuler-voeux-01",
+    "legi-d612-1-phase-principale-02",
+    "psup-phase-admission-03",
+    "legi-d612-1-phase-principale-09"
+   ],
+   "attendues": [
+    "psup-formuler-voeux-01",
+    "legi-d612-1-phase-principale-01"
+   ],
+   "trouve": true,
+   "scores": {
+    "psup-formuler-voeux-01": {
+     "lexical": 2,
+     "termes": 2,
+     "cosinus": 0.886
+    },
+    "legi-d612-1-phase-principale-02": {
+     "lexical": 1,
+     "termes": 2,
+     "cosinus": 0.8538
+    },
+    "psup-phase-admission-03": {
+     "lexical": 4,
+     "termes": 3,
+     "cosinus": 0.8515
+    },
+    "legi-d612-1-phase-principale-09": {
+     "lexical": 11,
+     "termes": 2,
+     "cosinus": 0.8514
+    }
+   },
+   "meilleur_cosinus": 0.886
+  },
+  {
+   "id": "G6-CAL-03",
+   "rendues": [
+    "mm-info-plateforme-02",
+    "mm-info-saisine-04",
+    "legi-l612-6-1-01",
+    "mm-info-candidater-2-02"
+   ],
+   "attendues": [
+    "legi-d612-master-01",
+    "mm-info-plateforme-02"
+   ],
+   "trouve": true,
+   "scores": {
+    "mm-info-plateforme-02": {
+     "lexical": 3,
+     "termes": 3,
+     "cosinus": 0.8592
+    },
+    "mm-info-saisine-04": {
+     "lexical": 5,
+     "termes": 3,
+     "cosinus": 0.823
+    },
+    "legi-l612-6-1-01": {
+     "lexical": 8,
+     "termes": 3,
+     "cosinus": 0.8275
+    },
+    "mm-info-candidater-2-02": {
+     "lexical": 15,
+     "termes": 3,
+     "cosinus": 0.8376
+    }
+   },
+   "meilleur_cosinus": 0.8592
+  },
+  {
+   "id": "G6-CAL-04",
+   "rendues": [
+    "legi-d612-master-12",
+    "mm-info-plateforme-05",
+    "mm-info-qui-peut-candidater-02",
+    "legi-d612-master-14"
+   ],
+   "attendues": [
+    "mm-info-plateforme-05",
+    "mm-info-saisine-02",
+    "mm-info-saisine-03",
+    "legi-d612-master-12"
+   ],
+   "trouve": true,
+   "scores": {
+    "legi-d612-master-12": {
+     "lexical": 2,
+     "termes": 6,
+     "cosinus": 0.8581
+    },
+    "mm-info-plateforme-05": {
+     "lexical": 1,
+     "termes": 6,
+     "cosinus": 0.8443
+    },
+    "mm-info-qui-peut-candidater-02": {
+     "lexical": 3,
+     "termes": 2,
+     "cosinus": 0.8245
+    },
+    "legi-d612-master-14": {
+     "lexical": 8,
+     "termes": 3,
+     "cosinus": 0.8334
+    }
+   },
+   "meilleur_cosinus": 0.8581
+  },
+  {
+   "id": "G6-ADM-01",
+   "rendues": [
+    "psup-examen-candidatures-04",
+    "psup-examen-candidatures-03",
+    "psup-c-est-quoi-02",
+    "legi-d612-1-phase-principale-09"
+   ],
+   "attendues": [
+    "psup-examen-candidatures-03",
+    "psup-phase-admission-03"
+   ],
+   "trouve": true,
+   "scores": {
+    "psup-examen-candidatures-04": {
+     "lexical": 1,
+     "termes": 4,
+     "cosinus": 0.8807
+    },
+    "psup-examen-candidatures-03": {
+     "lexical": 3,
+     "termes": 3,
+     "cosinus": 0.883
+    },
+    "psup-c-est-quoi-02": {
+     "lexical": 2,
+     "termes": 3,
+     "cosinus": 0.8704
+    },
+    "legi-d612-1-phase-principale-09": {
+     "lexical": 7,
+     "termes": 2,
+     "cosinus": 0.8646
+    }
+   },
+   "meilleur_cosinus": 0.883
+  },
+  {
+   "id": "G6-ADM-02",
+   "rendues": [
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-02",
+    "psup-completer-dossier-03",
+    "legi-d612-1-phase-principale-02"
+   ],
+   "attendues": [
+    "psup-examen-candidatures-02",
+    "psup-completer-dossier-01"
+   ],
+   "trouve": false,
+   "scores": {
+    "psup-formuler-voeux-01": {
+     "lexical": 4,
+     "termes": 3,
+     "cosinus": 0.8611
+    },
+    "psup-formuler-voeux-02": {
+     "lexical": 3,
+     "termes": 3,
+     "cosinus": 0.8531
+    },
+    "psup-completer-dossier-03": {
+     "lexical": 6,
+     "termes": 3,
+     "cosinus": 0.8321
+    },
+    "legi-d612-1-phase-principale-02": {
+     "lexical": 15,
+     "termes": 3,
+     "cosinus": 0.8357
+    }
+   },
+   "meilleur_cosinus": 0.8611
+  },
+  {
+   "id": "G6-ADM-03",
+   "rendues": [],
+   "attendues": [
+    "esr-cpge-46496-01",
+    "esr-cpge-46496-02"
+   ],
+   "trouve": false,
+   "scores": {},
+   "meilleur_cosinus": 0.8053
+  },
+  {
+   "id": "G6-ADM-04",
+   "rendues": [
+    "sp-parcoursup-f23476-01",
+    "psup-qui-est-concerne-01",
+    "sp-reforme-sante-a18890-06",
+    "sp-reorientation-f31063-01"
+   ],
+   "attendues": [
+    "psup-qui-est-concerne-03",
+    "sp-parcoursup-f23476-01"
+   ],
+   "trouve": true,
+   "scores": {
+    "sp-parcoursup-f23476-01": {
+     "lexical": 4,
+     "termes": 3,
+     "cosinus": 0.8892
+    },
+    "psup-qui-est-concerne-01": {
+     "lexical": 11,
+     "termes": 2,
+     "cosinus": 0.8834
+    },
+    "sp-reforme-sante-a18890-06": {
+     "lexical": 1,
+     "termes": 5,
+     "cosinus": 0.8405
+    },
+    "sp-reorientation-f31063-01": {
+     "lexical": 9,
+     "termes": 3,
+     "cosinus": 0.844
+    }
+   },
+   "meilleur_cosinus": 0.8912
+  },
+  {
+   "id": "G6-SAN-01",
+   "rendues": [
+    "esr-pass-las-05",
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-02",
+    "sp-reforme-sante-a18890-03"
+   ],
+   "attendues": [
+    "legi-code-educ-r631-1-05",
+    "legi-arrete-acces-mmop-2019-02",
+    "sp-reforme-sante-a18890-04"
+   ],
+   "trouve": false,
+   "scores": {
+    "esr-pass-las-05": {
+     "lexical": 1,
+     "termes": 4,
+     "cosinus": 0.875
+    },
+    "esr-pass-las-03": {
+     "lexical": 2,
+     "termes": 2,
+     "cosinus": 0.8527
+    },
+    "sp-reforme-sante-a18890-02": {
+     "lexical": 3,
+     "termes": 3,
+     "cosinus": 0.829
+    },
+    "sp-reforme-sante-a18890-03": {
+     "lexical": 7,
+     "termes": 2,
+     "cosinus": 0.8351
+    }
+   },
+   "meilleur_cosinus": 0.875
+  },
+  {
+   "id": "G6-SAN-02",
+   "rendues": [
+    "sp-reforme-sante-a18890-02",
+    "sp-reforme-sante-a18890-03",
+    "sp-reforme-sante-a18890-01",
+    "esr-reforme-premiere-annee-sante-01"
+   ],
+   "attendues": [
+    "sp-reforme-sante-a18890-01",
+    "sp-reforme-sante-a18890-02",
+    "sp-reforme-sante-a18890-04",
+    "esr-reforme-premiere-annee-sante-01"
+   ],
+   "trouve": true,
+   "scores": {
+    "sp-reforme-sante-a18890-02": {
+     "lexical": 2,
+     "termes": 3,
+     "cosinus": 0.8564
+    },
+    "sp-reforme-sante-a18890-03": {
+     "lexical": 4,
+     "termes": 3,
+     "cosinus": 0.8794
+    },
+    "sp-reforme-sante-a18890-01": {
+     "lexical": 1,
+     "termes": 4,
+     "cosinus": 0.841
+    },
+    "esr-reforme-premiere-annee-sante-01": {
+     "lexical": 3,
+     "termes": 3,
+     "cosinus": 0.8462
+    }
+   },
+   "meilleur_cosinus": 0.8794
+  },
+  {
+   "id": "G6-SAN-03",
+   "rendues": [
+    "esr-pass-las-04",
+    "sp-reforme-sante-a18890-03",
+    "sp-apprentissage-f2918-01",
+    "esr-cpge-46496-11"
+   ],
+   "attendues": [
+    "legi-arrete-etudes-maieutique-2024-01"
+   ],
+   "trouve": false,
+   "scores": {
+    "esr-pass-las-04": {
+     "lexical": 4,
+     "termes": 3,
+     "cosinus": 0.837
+    },
+    "sp-reforme-sante-a18890-03": {
+     "lexical": 13,
+     "termes": 2,
+     "cosinus": 0.8349
+    },
+    "sp-apprentissage-f2918-01": {
+     "lexical": 16,
+     "termes": 1,
+     "cosinus": 0.8302
+    },
+    "esr-cpge-46496-11": {
+     "lexical": 24,
+     "termes": 2,
+     "cosinus": 0.837
+    }
+   },
+   "meilleur_cosinus": 0.8721
+  },
+  {
+   "id": "G6-SAN-04",
+   "rendues": [
+    "legi-arrete-admission-ifmk-2020-02",
+    "legi-arrete-dema-kine-2015-01",
+    "legi-arrete-dema-kine-2015-02",
+    "legi-csp-d4321-16-01"
+   ],
+   "attendues": [
+    "legi-csp-d4321-16-01",
+    "legi-arrete-admission-ifmk-2020-01"
+   ],
+   "trouve": true,
+   "scores": {
+    "legi-arrete-admission-ifmk-2020-02": {
+     "lexical": 1,
+     "termes": 3,
+     "cosinus": 0.8221
+    },
+    "legi-arrete-dema-kine-2015-01": {
+     "lexical": 2,
+     "termes": 3,
+     "cosinus": 0.8519
+    },
+    "legi-arrete-dema-kine-2015-02": {
+     "lexical": 5,
+     "termes": 1,
+     "cosinus": 0.8536
+    },
+    "legi-csp-d4321-16-01": {
+     "lexical": 8,
+     "termes": 1,
+     "cosinus": 0.8534
+    }
+   },
+   "meilleur_cosinus": 0.8563
+  },
+  {
+   "id": "G6-SAN-05",
+   "rendues": [
+    "legi-arrete-dema-kine-2015-02",
+    "sp-reforme-sante-a18890-03",
+    "legi-arrete-de-infirmier-2026-consolide-12",
+    "legi-arrete-de-infirmier-2026-consolide-02"
+   ],
+   "attendues": [
+    "legi-arrete-de-infirmier-2026-consolide-04",
+    "legi-arrete-de-infirmier-2026-consolide-05"
+   ],
+   "trouve": false,
+   "scores": {
+    "legi-arrete-dema-kine-2015-02": {
+     "lexical": 3,
+     "termes": 2,
+     "cosinus": 0.8347
+    },
+    "sp-reforme-sante-a18890-03": {
+     "lexical": 2,
+     "termes": 2,
+     "cosinus": 0.8237
+    },
+    "legi-arrete-de-infirmier-2026-consolide-12": {
+     "lexical": 1,
+     "termes": 3,
+     "cosinus": 0.8219
+    },
+    "legi-arrete-de-infirmier-2026-consolide-02": {
+     "lexical": 10,
+     "termes": 2,
+     "cosinus": 0.8299
+    }
+   },
+   "meilleur_cosinus": 0.8427
+  },
+  {
+   "id": "G6-SAN-06",
+   "rendues": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-arrete-admission-paramedicaux-2020-01",
+    "legi-code-educ-titre3-sante-04",
+    "legi-arrete-dts-imrt-2020-01"
+   ],
+   "attendues": [
+    "legi-arrete-de-manip-radio-2012-01",
+    "legi-code-educ-titre3-sante-03",
+    "legi-code-educ-titre3-sante-04"
+   ],
+   "trouve": true,
+   "scores": {
+    "legi-code-educ-titre3-sante-03": {
+     "lexical": 2,
+     "termes": 3,
+     "cosinus": 0.8657
+    },
+    "legi-arrete-admission-paramedicaux-2020-01": {
+     "lexical": 1,
+     "termes": 3,
+     "cosinus": 0.8254
+    },
+    "legi-code-educ-titre3-sante-04": {
+     "lexical": 155,
+     "termes": 1,
+     "cosinus": 0.8436
+    },
+    "legi-arrete-dts-imrt-2020-01": {
+     "lexical": 152,
+     "termes": 1,
+     "cosinus": 0.8217
+    }
+   },
+   "meilleur_cosinus": 0.8657
+  },
+  {
+   "id": "G6-CUR-01",
+   "rendues": [
+    "psup-apprentissage-01",
+    "legi-code-travail-l6222-12-1-01",
+    "sp-apprentissage-f2918-01",
+    "sp-reorientation-f31063-01"
+   ],
+   "attendues": [
+    "legi-arrete-lp-2019-03",
+    "esr-lp-but-86602-01"
+   ],
+   "trouve": false,
+   "scores": {
+    "psup-apprentissage-01": {
+     "lexical": 3,
+     "termes": 1,
+     "cosinus": 0.8354
+    },
+    "legi-code-travail-l6222-12-1-01": {
+     "lexical": 5,
+     "termes": 2,
+     "cosinus": 0.8279
+    },
+    "sp-apprentissage-f2918-01": {
+     "lexical": 18,
+     "termes": 1,
+     "cosinus": 0.8256
+    },
+    "sp-reorientation-f31063-01": {
+     "lexical": 33,
+     "termes": 2,
+     "cosinus": 0.8258
+    }
+   },
+   "meilleur_cosinus": 0.8354
+  },
+  {
+   "id": "G6-CUR-02",
+   "rendues": [
+    "esr-cpge-46496-22",
+    "esr-cpge-46496-21"
+   ],
+   "attendues": [
+    "legi-cpge-organisation-1995-06",
+    "esr-cpge-46496-21"
+   ],
+   "trouve": true,
+   "scores": {
+    "esr-cpge-46496-22": {
+     "lexical": 1,
+     "termes": 2,
+     "cosinus": 0.8437
+    },
+    "esr-cpge-46496-21": {
+     "lexical": 11,
+     "termes": 1,
+     "cosinus": 0.8249
+    }
+   },
+   "meilleur_cosinus": 0.8437
+  },
+  {
+   "id": "G6-CUR-03",
+   "rendues": [
+    "edu-reforme-formation-profs-462747-01",
+    "edu-reforme-formation-profs-462747-02",
+    "edu-bo-concours-2027-01",
+    "edu-concours-2026-505268-01"
+   ],
+   "attendues": [
+    "edu-reforme-formation-profs-462747-02",
+    "edu-bo-concours-2027-01"
+   ],
+   "trouve": true,
+   "scores": {
+    "edu-reforme-formation-profs-462747-01": {
+     "lexical": 1,
+     "termes": 5,
+     "cosinus": 0.8556
+    },
+    "edu-reforme-formation-profs-462747-02": {
+     "lexical": 3,
+     "termes": 3,
+     "cosinus": 0.8846
+    },
+    "edu-bo-concours-2027-01": {
+     "lexical": 2,
+     "termes": 4,
+     "cosinus": 0.832
+    },
+    "edu-concours-2026-505268-01": {
+     "lexical": 4,
+     "termes": 2,
+     "cosinus": 0.8269
+    }
+   },
+   "meilleur_cosinus": 0.8846
+  },
+  {
+   "id": "G6-CUR-04",
+   "rendues": [
+    "esr-etab-prives-46348-02",
+    "esr-licence-46163-04",
+    "legi-arrete-grades-2020-01",
+    "legi-arrete-lp-2019-01"
+   ],
+   "attendues": [
+    "esr-etab-prives-46348-02",
+    "esr-licence-46163-04",
+    "sp-f15984-02"
+   ],
+   "trouve": true,
+   "scores": {
+    "esr-etab-prives-46348-02": {
+     "lexical": 1,
+     "termes": 5,
+     "cosinus": 0.8645
+    },
+    "esr-licence-46163-04": {
+     "lexical": 3,
+     "termes": 3,
+     "cosinus": 0.869
+    },
+    "legi-arrete-grades-2020-01": {
+     "lexical": 2,
+     "termes": 5,
+     "cosinus": 0.8392
+    },
+    "legi-arrete-lp-2019-01": {
+     "lexical": 8,
+     "termes": 2,
+     "cosinus": 0.8417
+    }
+   },
+   "meilleur_cosinus": 0.869
+  },
+  {
+   "id": "G6-REO-01",
+   "rendues": [
+    "sp-parcoursup-f23476-01",
+    "psup-qui-est-concerne-01",
+    "sp-cesure-f33072-05",
+    "esr-circulaire-cesure-2019-02"
+   ],
+   "attendues": [
+    "esr-cpge-46496-03",
+    "legi-code-educ-d612-19-cpge-01",
+    "legi-code-educ-d612-19-cpge-03"
+   ],
+   "trouve": false,
+   "scores": {
+    "sp-parcoursup-f23476-01": {
+     "lexical": 19,
+     "termes": 2,
+     "cosinus": 0.8236
+    },
+    "psup-qui-est-concerne-01": {
+     "lexical": 30,
+     "termes": 2,
+     "cosinus": 0.8311
+    },
+    "sp-cesure-f33072-05": {
+     "lexical": 105,
+     "termes": 1,
+     "cosinus": 0.8361
+    },
+    "esr-circulaire-cesure-2019-02": {
+     "lexical": 127,
+     "termes": 1,
+     "cosinus": 0.8237
+    }
+   },
+   "meilleur_cosinus": 0.8361
+  },
+  {
+   "id": "G6-REO-02",
+   "rendues": [
+    "legi-l612-6-01",
+    "legi-code-educ-r631-1-07",
+    "sp-reorientation-f31063-01",
+    "esr-licence-46163-03"
+   ],
+   "attendues": [
+    "sp-reorientation-f31063-01"
+   ],
+   "trouve": true,
+   "scores": {
+    "legi-l612-6-01": {
+     "lexical": 13,
+     "termes": 2,
+     "cosinus": 0.8259
+    },
+    "legi-code-educ-r631-1-07": {
+     "lexical": 22,
+     "termes": 2,
+     "cosinus": 0.8337
+    },
+    "sp-reorientation-f31063-01": {
+     "lexical": 25,
+     "termes": 2,
+     "cosinus": 0.8457
+    },
+    "esr-licence-46163-03": {
+     "lexical": 34,
+     "termes": 1,
+     "cosinus": 0.8294
+    }
+   },
+   "meilleur_cosinus": 0.8457
+  },
+  {
+   "id": "G6-AID-01",
+   "rendues": [
+    "esr-circulaire-bourses-2026-2027-01",
+    "sp-bourse-criteres-sociaux-07",
+    "sp-bourse-criteres-sociaux-05",
+    "sp-bourse-criteres-sociaux-08"
+   ],
+   "attendues": [
+    "sp-bourse-criteres-sociaux-01",
+    "esr-circulaire-bourses-2026-2027-01"
+   ],
+   "trouve": true,
+   "scores": {
+    "esr-circulaire-bourses-2026-2027-01": {
+     "lexical": 2,
+     "termes": 3,
+     "cosinus": 0.8668
+    },
+    "sp-bourse-criteres-sociaux-07": {
+     "lexical": 3,
+     "termes": 3,
+     "cosinus": 0.8528
+    },
+    "sp-bourse-criteres-sociaux-05": {
+     "lexical": 12,
+     "termes": 2,
+     "cosinus": 0.8686
+    },
+    "sp-bourse-criteres-sociaux-08": {
+     "lexical": 4,
+     "termes": 2,
+     "cosinus": 0.8393
+    }
+   },
+   "meilleur_cosinus": 0.8686
+  },
+  {
+   "id": "G6-AID-02",
+   "rendues": [
+    "sp-bourse-criteres-sociaux-11",
+    "esr-circulaire-bourses-2026-2027-02",
+    "esr-circulaire-bourses-2026-2027-01",
+    "sp-cumul-bourse-f18291-02"
+   ],
+   "attendues": [
+    "esr-circulaire-bourses-2026-2027-02"
+   ],
+   "trouve": true,
+   "scores": {
+    "sp-bourse-criteres-sociaux-11": {
+     "lexical": 2,
+     "termes": 3,
+     "cosinus": 0.8393
+    },
+    "esr-circulaire-bourses-2026-2027-02": {
+     "lexical": 8,
+     "termes": 2,
+     "cosinus": 0.8692
+    },
+    "esr-circulaire-bourses-2026-2027-01": {
+     "lexical": 6,
+     "termes": 2,
+     "cosinus": 0.8388
+    },
+    "sp-cumul-bourse-f18291-02": {
+     "lexical": 1,
+     "termes": 3,
+     "cosinus": 0.8234
+    }
+   },
+   "meilleur_cosinus": 0.8692
+  },
+  {
+   "id": "G6-AID-03",
+   "rendues": [
+    "sp-inscription-boursier-f36520-0-01",
+    "sp-cesure-f33072-07",
+    "sp-cesure-f33072-06",
+    "legi-arrete-taux-bourses-2026-02"
+   ],
+   "attendues": [
+    "sp-inscription-boursier-f36520-0-01",
+    "sp-inscription-boursier-f36520-0-02"
+   ],
+   "trouve": true,
+   "scores": {
+    "sp-inscription-boursier-f36520-0-01": {
+     "lexical": 1,
+     "termes": 3,
+     "cosinus": 0.839
+    },
+    "sp-cesure-f33072-07": {
+     "lexical": 3,
+     "termes": 2,
+     "cosinus": 0.8516
+    },
+    "sp-cesure-f33072-06": {
+     "lexical": 5,
+     "termes": 3,
+     "cosinus": 0.8341
+    },
+    "legi-arrete-taux-bourses-2026-02": {
+     "lexical": 6,
+     "termes": 2,
+     "cosinus": 0.8323
+    }
+   },
+   "meilleur_cosinus": 0.8516
+  },
+  {
+   "id": "G6-CES-01",
+   "rendues": [
+    "sp-cesure-f33072-05",
+    "sp-cesure-f33072-02",
+    "sp-cesure-f33072-01",
+    "esr-circulaire-cesure-2019-02"
+   ],
+   "attendues": [
+    "legi-code-educ-cesure-d611-13-03",
+    "legi-code-educ-cesure-d611-13-04",
+    "sp-cesure-f33072-06"
+   ],
+   "trouve": false,
+   "scores": {
+    "sp-cesure-f33072-05": {
+     "lexical": 6,
+     "termes": 3,
+     "cosinus": 0.8636
+    },
+    "sp-cesure-f33072-02": {
+     "lexical": 5,
+     "termes": 2,
+     "cosinus": 0.859
+    },
+    "sp-cesure-f33072-01": {
+     "lexical": 1,
+     "termes": 3,
+     "cosinus": 0.8407
+    },
+    "esr-circulaire-cesure-2019-02": {
+     "lexical": 4,
+     "termes": 3,
+     "cosinus": 0.853
+    }
+   },
+   "meilleur_cosinus": 0.8636
+  },
+  {
+   "id": "G6-DRT-01",
+   "rendues": [
+    "sp-examens-handicap-f15112-03",
+    "sp-examens-handicap-f15112-01"
+   ],
+   "attendues": [
+    "legi-code-educ-d613-26-handicap-03",
+    "sp-examens-handicap-f15112-03",
+    "sp-etudiant-handicape-f2326-01"
+   ],
+   "trouve": true,
+   "scores": {
+    "sp-examens-handicap-f15112-03": {
+     "lexical": 2,
+     "termes": 2,
+     "cosinus": 0.8295
+    },
+    "sp-examens-handicap-f15112-01": {
+     "lexical": 12,
+     "termes": 1,
+     "cosinus": 0.8249
+    }
+   },
+   "meilleur_cosinus": 0.8295
+  },
+  {
+   "id": "G6-DRT-02",
+   "rendues": [
+    "psup-apprentissage-01",
+    "sp-apprentissage-f2918-02",
+    "sp-apprentissage-f2918-01",
+    "legi-code-travail-l6222-12-1-01"
+   ],
+   "attendues": [
+    "legi-code-travail-l6222-12-1-01"
+   ],
+   "trouve": true,
+   "scores": {
+    "psup-apprentissage-01": {
+     "lexical": 1,
+     "termes": 2,
+     "cosinus": 0.8353
+    },
+    "sp-apprentissage-f2918-02": {
+     "lexical": 4,
+     "termes": 2,
+     "cosinus": 0.842
+    },
+    "sp-apprentissage-f2918-01": {
+     "lexical": 6,
+     "termes": 2,
+     "cosinus": 0.8491
+    },
+    "legi-code-travail-l6222-12-1-01": {
+     "lexical": 2,
+     "termes": 3,
+     "cosinus": 0.8249
+    }
+   },
+   "meilleur_cosinus": 0.8491
+  }
+ ],
+ "hors_corpus": [
+  {
+   "id": "G6-HOR-01",
+   "rendues": [],
+   "meilleur_cosinus": 0.8193
+  },
+  {
+   "id": "G6-HOR-02",
+   "rendues": [],
+   "meilleur_cosinus": 0.8182
+  },
+  {
+   "id": "G6-HOR-03",
+   "rendues": [],
+   "meilleur_cosinus": 0.8051
+  },
+  {
+   "id": "G6-HOR-04",
+   "rendues": [],
+   "meilleur_cosinus": 0.8069
+  },
+  {
+   "id": "G6-HOR-05",
+   "rendues": [],
+   "meilleur_cosinus": 0.808
+  }
+ ]
+}

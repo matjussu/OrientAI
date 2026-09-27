@@ -1,0 +1,1561 @@
+{
+ "passage": "passage1",
+ "appels": 66,
+ "seuil": 0.82,
+ "rrf_k": 60,
+ "temoin_avant_egal_enregistre": "64/66",
+ "avant": {
+  "G2": "22/27",
+  "part": 0.8148,
+  "rates": [
+   "G6-ADM-02",
+   "G6-ADM-03",
+   "G6-ADM-04",
+   "G6-CUR-01",
+   "G6-AID-02"
+  ],
+  "rien_trouve": 13,
+  "rien_trouve_alors_qu_attendue": [
+   [
+    "G6-ADM-02",
+    "Projet de formation motivé : un projet par vœu, rédaction, à qui est-il transmis ?"
+   ],
+   [
+    "G6-ADM-03",
+    "Comment intégrer une école d'ingénieurs avec un BUT ?"
+   ],
+   [
+    "G6-ADM-03",
+    "Admission en école d'ingénieurs pour un titulaire de BUT : concours, admission sur titre, niveau d'entrée"
+   ],
+   [
+    "G6-CAL-01",
+    "Quelles sont les dates du calendrier Parcoursup de la session en cours ?"
+   ],
+   [
+    "G6-CUR-01",
+    "Peut-on suivre un BUT en apprentissage dès la première année ?"
+   ],
+   [
+    "G6-MT-02",
+    "Calendrier de la campagne Parcoursup : quand s'inscrire et déposer ses vœux ?"
+   ],
+   [
+    "G6-SAN-01",
+    "Nombre maximum de présentations aux épreuves d'accès en médecine pour un étudiant en PASS ou LAS, règle actuelle"
+   ]
+  ]
+ },
+ "apres": {
+  "G2": "23/27",
+  "part": 0.8519,
+  "rates": [
+   "G6-ADM-03",
+   "G6-SAN-04",
+   "G6-CUR-01",
+   "G6-AID-02"
+  ],
+  "rien_trouve": 9,
+  "rien_trouve_alors_qu_attendue": [
+   [
+    "G6-ADM-02",
+    "Projet de formation motivé : un projet par vœu, rédaction, à qui est-il transmis ?"
+   ],
+   [
+    "G6-ADM-03",
+    "Comment intégrer une école d'ingénieurs avec un BUT ?"
+   ],
+   [
+    "G6-ADM-03",
+    "Admission en école d'ingénieurs pour un titulaire de BUT : concours, admission sur titre, niveau d'entrée"
+   ],
+   [
+    "G6-CUR-01",
+    "Peut-on suivre un BUT en apprentissage dès la première année ?"
+   ],
+   [
+    "G6-MT-02",
+    "Calendrier de la campagne Parcoursup : quand s'inscrire et déposer ses vœux ?"
+   ]
+  ]
+ },
+ "detail": [
+  {
+   "id": "G6-ADM-01",
+   "turn": 0,
+   "rang": 0,
+   "question": "Que regardent les universités dans le dossier Parcoursup d'un candidat à une licence non sélective ?",
+   "theme": "T3",
+   "enregistrees": [
+    "psup-examen-candidatures-03",
+    "psup-examen-candidatures-04",
+    "psup-examen-candidatures-02",
+    "legi-d612-1-phase-principale-09"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-examen-candidatures-03",
+    "psup-examen-candidatures-04",
+    "psup-examen-candidatures-02",
+    "legi-d612-1-phase-principale-09"
+   ],
+   "apres": [
+    "psup-examen-candidatures-03",
+    "psup-examen-candidatures-04",
+    "legi-d612-1-phase-principale-09",
+    "psup-qui-est-concerne-01"
+   ]
+  },
+  {
+   "id": "G6-ADM-02",
+   "turn": 0,
+   "rang": 0,
+   "question": "Le projet de formation motivé doit-il être différent pour chaque vœu ? Comment le rédiger ?",
+   "theme": "T1",
+   "enregistrees": [
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-02"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-02"
+   ],
+   "apres": [
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-02",
+    "psup-examen-candidatures-02",
+    "psup-completer-dossier-01"
+   ]
+  },
+  {
+   "id": "G6-ADM-02",
+   "turn": 0,
+   "rang": 1,
+   "question": "Projet de formation motivé : un projet par vœu, rédaction, à qui est-il transmis ?",
+   "theme": "T1",
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": []
+  },
+  {
+   "id": "G6-ADM-03",
+   "turn": 0,
+   "rang": 0,
+   "question": "Comment intégrer une école d'ingénieurs avec un BUT ?",
+   "theme": "T5",
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": []
+  },
+  {
+   "id": "G6-ADM-03",
+   "turn": 0,
+   "rang": 1,
+   "question": "Admission en école d'ingénieurs pour un titulaire de BUT : concours, admission sur titre, niveau d'entrée",
+   "theme": "T3",
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": []
+  },
+  {
+   "id": "G6-ADM-04",
+   "turn": 0,
+   "rang": 1,
+   "question": "Faut-il passer par Parcoursup pour reprendre une licence après une interruption d'études de plusieurs années ?",
+   "theme": "T6",
+   "enregistrees": [
+    "sp-reorientation-f31063-01",
+    "esr-pass-las-05"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-reorientation-f31063-01",
+    "esr-pass-las-05"
+   ],
+   "apres": [
+    "sp-parcoursup-f23476-01",
+    "psup-qui-est-concerne-01",
+    "sp-reforme-sante-a18890-06",
+    "psup-qui-est-concerne-03"
+   ]
+  },
+  {
+   "id": "G6-ADM-04",
+   "turn": 0,
+   "rang": 2,
+   "question": "Comment candidater en première année de licence à l'université quand on n'est pas lycéen, en reprise d'études ?",
+   "theme": "T1",
+   "enregistrees": [
+    "psup-phase-complementaire-03",
+    "psup-phase-admission-03"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-phase-complementaire-03",
+    "psup-phase-admission-03"
+   ],
+   "apres": [
+    "psup-qui-est-concerne-01",
+    "psup-qui-est-concerne-03",
+    "sp-reorientation-f31063-01",
+    "legi-l612-6-01"
+   ]
+  },
+  {
+   "id": "G6-ADM-04",
+   "turn": 0,
+   "rang": 3,
+   "question": "Qui peut s'inscrire sur Parcoursup ? Un candidat en reprise d'études après une interruption peut-il candidater ?",
+   "theme": "T1",
+   "enregistrees": [
+    "psup-c-est-quoi-01",
+    "psup-phase-admission-05",
+    "psup-phase-admission-03",
+    "psup-phase-complementaire-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-c-est-quoi-01",
+    "psup-phase-admission-05",
+    "psup-phase-admission-03",
+    "psup-phase-complementaire-01"
+   ],
+   "apres": [
+    "psup-qui-est-concerne-03",
+    "psup-completer-dossier-04",
+    "sp-parcoursup-f23476-01",
+    "psup-qui-est-concerne-02"
+   ]
+  },
+  {
+   "id": "G6-ADM-04",
+   "turn": 0,
+   "rang": 4,
+   "question": "Reprise d'études à l'université après une interruption de plusieurs années : quelle démarche, s'adresser à qui ?",
+   "theme": "T6",
+   "enregistrees": [
+    "sp-reorientation-f31063-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-reorientation-f31063-01"
+   ],
+   "apres": [
+    "psup-qui-est-concerne-03",
+    "sp-reorientation-f31063-01",
+    "sp-cesure-f33072-02",
+    "legi-code-educ-cesure-d611-13-01"
+   ]
+  },
+  {
+   "id": "G6-ADM-04",
+   "turn": 0,
+   "rang": 5,
+   "question": "Parcoursup est-il réservé aux lycéens ou ouvert aux candidats non lycéens et en reprise d'études ?",
+   "theme": "T1",
+   "enregistrees": [
+    "psup-c-est-quoi-01",
+    "psup-phase-complementaire-01",
+    "psup-phase-admission-04",
+    "psup-phase-admission-03"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-c-est-quoi-01",
+    "psup-phase-complementaire-01",
+    "psup-phase-admission-04",
+    "psup-phase-admission-03"
+   ],
+   "apres": [
+    "psup-qui-est-concerne-03",
+    "psup-qui-est-concerne-02",
+    "psup-qui-est-concerne-01",
+    "sp-parcoursup-f23476-01"
+   ]
+  },
+  {
+   "id": "G6-AID-01",
+   "turn": 0,
+   "rang": 0,
+   "question": "Quels sont les critères pour avoir droit à une bourse sur critères sociaux du CROUS ?",
+   "theme": "T7",
+   "enregistrees": [
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-01",
+    "sp-cumul-bourse-f18291-01",
+    "sp-bourse-criteres-sociaux-10"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-01",
+    "sp-cumul-bourse-f18291-01",
+    "sp-bourse-criteres-sociaux-10"
+   ],
+   "apres": [
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-01",
+    "sp-cumul-bourse-f18291-01",
+    "sp-bourse-criteres-sociaux-10"
+   ]
+  },
+  {
+   "id": "G6-AID-01",
+   "turn": 0,
+   "rang": 1,
+   "question": "Quand et comment demander une bourse CROUS pour la rentrée universitaire ?",
+   "theme": "T7",
+   "enregistrees": [
+    "esr-circulaire-bourses-2026-2027-01",
+    "sp-logement-crous-f31912-01",
+    "sp-logement-crous-f31912-06",
+    "sp-bourse-criteres-sociaux-07"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "esr-circulaire-bourses-2026-2027-01",
+    "sp-logement-crous-f31912-01",
+    "sp-logement-crous-f31912-06",
+    "sp-bourse-criteres-sociaux-07"
+   ],
+   "apres": [
+    "esr-circulaire-bourses-2026-2027-01",
+    "sp-logement-crous-f31912-01",
+    "sp-logement-crous-f31912-06",
+    "sp-bourse-criteres-sociaux-07"
+   ]
+  },
+  {
+   "id": "G6-AID-01",
+   "turn": 0,
+   "rang": 2,
+   "question": "Comment les revenus et la composition de la famille déterminent-ils l'échelon de bourse CROUS ?",
+   "theme": "T7",
+   "enregistrees": [
+    "sp-bourse-criteres-sociaux-05",
+    "sp-logement-crous-f31912-01",
+    "sp-bourse-criteres-sociaux-10",
+    "sp-bourse-criteres-sociaux-08"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-bourse-criteres-sociaux-05",
+    "sp-logement-crous-f31912-01",
+    "sp-bourse-criteres-sociaux-10",
+    "sp-bourse-criteres-sociaux-08"
+   ],
+   "apres": [
+    "sp-bourse-criteres-sociaux-05",
+    "sp-logement-crous-f31912-01",
+    "sp-bourse-criteres-sociaux-10",
+    "sp-bourse-criteres-sociaux-08"
+   ]
+  },
+  {
+   "id": "G6-AID-02",
+   "turn": 0,
+   "rang": 0,
+   "question": "La bourse sur critères sociaux peut-elle être révisée en cours d'année en cas de changement de situation familiale ou de perte d'emploi des parents ?",
+   "theme": "T7",
+   "enregistrees": [
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-05",
+    "sp-cumul-bourse-f18291-02",
+    "sp-bourse-criteres-sociaux-08"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-05",
+    "sp-cumul-bourse-f18291-02",
+    "sp-bourse-criteres-sociaux-08"
+   ],
+   "apres": [
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-05",
+    "sp-cumul-bourse-f18291-02",
+    "sp-bourse-criteres-sociaux-08"
+   ]
+  },
+  {
+   "id": "G6-AID-03",
+   "turn": 0,
+   "rang": 0,
+   "question": "Un étudiant boursier doit-il payer les frais d'inscription à l'université ?",
+   "theme": "T7",
+   "enregistrees": [
+    "sp-inscription-boursier-f36520-0-01",
+    "sp-inscription-boursier-f36520-0-03",
+    "sp-inscription-cas-general-f36520-2-01",
+    "sp-logement-crous-f31912-05"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-inscription-boursier-f36520-0-01",
+    "sp-inscription-boursier-f36520-0-03",
+    "sp-inscription-cas-general-f36520-2-01",
+    "sp-logement-crous-f31912-05"
+   ],
+   "apres": [
+    "sp-inscription-boursier-f36520-0-01",
+    "sp-cesure-f33072-07",
+    "sp-inscription-boursier-f36520-0-03",
+    "sp-cesure-f33072-06"
+   ]
+  },
+  {
+   "id": "G6-CAL-01",
+   "turn": 0,
+   "rang": 0,
+   "question": "Jusqu'à quelle date peut-on ajouter des vœux sur Parcoursup ?",
+   "theme": "T1",
+   "enregistrees": [
+    "psup-formuler-voeux-01",
+    "psup-phase-admission-06",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-formuler-voeux-01",
+    "psup-phase-admission-06",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-01"
+   ],
+   "apres": [
+    "psup-formuler-voeux-01",
+    "psup-phase-admission-06",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-01"
+   ]
+  },
+  {
+   "id": "G6-CAL-01",
+   "turn": 0,
+   "rang": 1,
+   "question": "Calendrier Parcoursup : dates d'ouverture de la plateforme, date limite de formulation et de confirmation des vœux",
+   "theme": "T1",
+   "enregistrees": [
+    "psup-formuler-voeux-03"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-formuler-voeux-03"
+   ],
+   "apres": [
+    "edu-bo-concours-2027-02",
+    "psup-formuler-voeux-03"
+   ]
+  },
+  {
+   "id": "G6-CAL-01",
+   "turn": 0,
+   "rang": 2,
+   "question": "Quelles sont les dates du calendrier Parcoursup de la session en cours ?",
+   "theme": "T1",
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": [
+    "edu-bo-concours-2027-02",
+    "psup-c-est-quoi-02",
+    "sp-parcoursup-f23476-01",
+    "sp-mobilite-parcoursup-f34643-02"
+   ]
+  },
+  {
+   "id": "G6-CAL-02",
+   "turn": 0,
+   "rang": 0,
+   "question": "Combien de vœux peut-on formuler sur Parcoursup et comment fonctionnent les sous-vœux ?",
+   "theme": "T1",
+   "enregistrees": [
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-02",
+    "psup-voeux-en-attente-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-02",
+    "psup-voeux-en-attente-01"
+   ],
+   "apres": [
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-02",
+    "psup-voeux-en-attente-01",
+    "legi-d612-1-phase-principale-02"
+   ]
+  },
+  {
+   "id": "G6-CAL-03",
+   "turn": 0,
+   "rang": 1,
+   "question": "Calendrier MonMaster : à quel moment un étudiant de L3 doit-il déposer ses candidatures en master pour la rentrée suivante ?",
+   "theme": "T2",
+   "enregistrees": [
+    "mm-info-plateforme-02",
+    "mm-info-examen-01",
+    "legi-d612-master-01",
+    "mm-info-qui-peut-candidater-02"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "mm-info-plateforme-02",
+    "mm-info-examen-01",
+    "legi-d612-master-01",
+    "mm-info-qui-peut-candidater-02"
+   ],
+   "apres": [
+    "mm-info-plateforme-02",
+    "mm-info-examen-01",
+    "mm-info-saisine-04",
+    "mm-info-qui-peut-candidater-02"
+   ]
+  },
+  {
+   "id": "G6-CAL-03",
+   "turn": 0,
+   "rang": 2,
+   "question": "Dates du calendrier MonMaster : ouverture des candidatures, date limite de dépôt des dossiers, phase principale et phase complémentaire",
+   "theme": "T2",
+   "enregistrees": [
+    "mm-info-phase-complementaire-01",
+    "mm-info-plateforme-02",
+    "mm-info-plateforme-03"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "mm-info-phase-complementaire-01",
+    "mm-info-plateforme-02",
+    "mm-info-plateforme-03"
+   ],
+   "apres": [
+    "mm-info-phase-complementaire-01",
+    "mm-info-plateforme-02",
+    "mm-info-plateforme-03"
+   ]
+  },
+  {
+   "id": "G6-CAL-03",
+   "turn": 0,
+   "rang": 3,
+   "question": "Quand s'ouvre la plateforme Mon Master et quand se clôturent les candidatures de la phase principale ?",
+   "theme": "T2",
+   "enregistrees": [
+    "mm-info-phase-complementaire-01",
+    "mm-info-plateforme-02",
+    "mm-info-phase-complementaire-03",
+    "mm-info-examen-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "mm-info-phase-complementaire-01",
+    "mm-info-plateforme-02",
+    "mm-info-phase-complementaire-03",
+    "mm-info-examen-01"
+   ],
+   "apres": [
+    "mm-info-phase-complementaire-01",
+    "mm-info-plateforme-02",
+    "mm-info-phase-complementaire-03",
+    "legi-d612-master-01"
+   ]
+  },
+  {
+   "id": "G6-CAL-04",
+   "turn": 0,
+   "rang": 0,
+   "question": "Que faire si aucune réponse positive en master ? Existe-t-il un recours ou une procédure d'ajustement ?",
+   "theme": "T2",
+   "enregistrees": [
+    "legi-d612-master-12",
+    "mm-info-plateforme-05",
+    "legi-d612-master-14",
+    "mm-info-saisine-02"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "legi-d612-master-12",
+    "mm-info-plateforme-05",
+    "legi-d612-master-14",
+    "mm-info-saisine-02"
+   ],
+   "apres": [
+    "legi-d612-master-12",
+    "mm-info-plateforme-05",
+    "sp-bourse-criteres-sociaux-09",
+    "legi-d612-master-14"
+   ]
+  },
+  {
+   "id": "G6-CES-01",
+   "turn": 0,
+   "rang": 0,
+   "question": "Césure : la place dans la formation est-elle garantie au retour ? Conditions et règles de réintégration",
+   "theme": "T8",
+   "enregistrees": [
+    "esr-circulaire-cesure-2019-02",
+    "legi-code-educ-cesure-d611-13-03",
+    "sp-cesure-f33072-05",
+    "legi-code-educ-cesure-d611-13-02"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "esr-circulaire-cesure-2019-02",
+    "legi-code-educ-cesure-d611-13-03",
+    "sp-cesure-f33072-05",
+    "legi-code-educ-cesure-d611-13-02"
+   ],
+   "apres": [
+    "esr-circulaire-cesure-2019-02",
+    "legi-code-educ-cesure-d611-13-03",
+    "sp-cesure-f33072-05",
+    "legi-code-educ-cesure-d611-13-02"
+   ]
+  },
+  {
+   "id": "G6-CUR-01",
+   "turn": 0,
+   "rang": 0,
+   "question": "Peut-on suivre un BUT en apprentissage dès la première année ?",
+   "theme": "T9",
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": []
+  },
+  {
+   "id": "G6-CUR-02",
+   "turn": 0,
+   "rang": 0,
+   "question": "Qu'est-ce qu'une classe préparatoire TSI et à qui s'adresse-t-elle ?",
+   "theme": "T5",
+   "enregistrees": [
+    "esr-cpge-46496-22",
+    "legi-cpge-organisation-1995-06",
+    "legi-cpge-organisation-1995-02",
+    "esr-cpge-46496-21"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "esr-cpge-46496-22",
+    "legi-cpge-organisation-1995-06",
+    "legi-cpge-organisation-1995-02",
+    "esr-cpge-46496-21"
+   ],
+   "apres": [
+    "esr-cpge-46496-22",
+    "legi-cpge-organisation-1995-06",
+    "esr-cpge-46496-01",
+    "esr-cpge-46496-02"
+   ]
+  },
+  {
+   "id": "G6-CUR-03",
+   "turn": 0,
+   "rang": 0,
+   "question": "À quel niveau d'études passe-t-on le concours de recrutement de professeur des écoles (CRPE) ?",
+   "theme": "T5",
+   "enregistrees": [
+    "edu-reforme-formation-profs-462747-02",
+    "edu-reforme-formation-profs-462747-01",
+    "edu-bo-concours-2027-01",
+    "edu-reforme-formation-profs-462747-04"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "edu-reforme-formation-profs-462747-02",
+    "edu-reforme-formation-profs-462747-01",
+    "edu-bo-concours-2027-01",
+    "edu-reforme-formation-profs-462747-04"
+   ],
+   "apres": [
+    "edu-reforme-formation-profs-462747-02",
+    "edu-reforme-formation-profs-462747-01",
+    "edu-bo-concours-2027-01",
+    "sp-f199-01"
+   ]
+  },
+  {
+   "id": "G6-CUR-04",
+   "turn": 0,
+   "rang": 0,
+   "question": "Que signifie un bachelor visé par le ministère de l'Enseignement supérieur dans une école privée ?",
+   "theme": "T5",
+   "enregistrees": [
+    "esr-etab-prives-46348-02",
+    "legi-arrete-lp-2019-01",
+    "esr-etab-prives-46348-01",
+    "legi-arrete-lp-2019-02"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "esr-etab-prives-46348-02",
+    "legi-arrete-lp-2019-01",
+    "esr-etab-prives-46348-01",
+    "legi-arrete-lp-2019-02"
+   ],
+   "apres": [
+    "esr-etab-prives-46348-02",
+    "legi-arrete-lp-2019-01",
+    "sp-parcoursup-f23476-01",
+    "esr-etab-prives-46348-01"
+   ]
+  },
+  {
+   "id": "G6-CUR-04",
+   "turn": 0,
+   "rang": 1,
+   "question": "Que signifie le grade de licence pour un diplôme d'école privée ?",
+   "theme": "T5",
+   "enregistrees": [
+    "esr-etab-prives-46348-02",
+    "esr-licence-46163-04",
+    "legi-arrete-lp-2019-04",
+    "esr-licence-46163-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "esr-etab-prives-46348-02",
+    "esr-licence-46163-04",
+    "legi-arrete-lp-2019-04",
+    "esr-licence-46163-01"
+   ],
+   "apres": [
+    "esr-etab-prives-46348-02",
+    "esr-licence-46163-04",
+    "mm-info-qui-peut-candidater-01",
+    "legi-arrete-lp-2019-04"
+   ]
+  },
+  {
+   "id": "G6-DRT-01",
+   "turn": 0,
+   "rang": 0,
+   "question": "Étudiant avec trouble dys, comment obtenir un aménagement d'épreuves (temps majoré) aux examens à l'université ?",
+   "theme": "T9",
+   "enregistrees": [
+    "sp-examens-handicap-f15112-03",
+    "legi-code-educ-d613-26-handicap-01",
+    "sp-examens-handicap-f15112-01",
+    "sp-examens-handicap-f15112-02"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-examens-handicap-f15112-03",
+    "legi-code-educ-d613-26-handicap-01",
+    "sp-examens-handicap-f15112-01",
+    "sp-examens-handicap-f15112-02"
+   ],
+   "apres": [
+    "sp-examens-handicap-f15112-03",
+    "legi-code-educ-d613-26-handicap-01",
+    "sp-examens-handicap-f15112-01",
+    "sp-examens-handicap-f15112-02"
+   ]
+  },
+  {
+   "id": "G6-DRT-01",
+   "turn": 0,
+   "rang": 1,
+   "question": "À l'université, quelle est la démarche concrète pour un étudiant dys : médecin universitaire, MDPH, RQTH, service handicap ?",
+   "theme": "T9",
+   "enregistrees": [
+    "sp-etudiant-handicape-f2326-01",
+    "sp-etudiant-handicape-f2326-02",
+    "legi-code-educ-d613-26-handicap-03",
+    "sp-examens-handicap-f15112-02"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-etudiant-handicape-f2326-01",
+    "sp-etudiant-handicape-f2326-02",
+    "legi-code-educ-d613-26-handicap-03",
+    "sp-examens-handicap-f15112-02"
+   ],
+   "apres": [
+    "sp-etudiant-handicape-f2326-01",
+    "sp-etudiant-handicape-f2326-02",
+    "mm-info-saisine-06",
+    "legi-code-educ-d613-26-handicap-03"
+   ]
+  },
+  {
+   "id": "G6-DRT-02",
+   "turn": 0,
+   "rang": 0,
+   "question": "Inscrit en BTS en apprentissage sans employeur : quel délai pour trouver un contrat d'apprentissage ?",
+   "theme": "T9",
+   "enregistrees": [
+    "sp-apprentissage-f2918-01",
+    "sp-apprentissage-f2918-02"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-apprentissage-f2918-01",
+    "sp-apprentissage-f2918-02"
+   ],
+   "apres": [
+    "sp-apprentissage-f2918-02",
+    "sp-apprentissage-f2918-01"
+   ]
+  },
+  {
+   "id": "G6-DRT-02",
+   "turn": 0,
+   "rang": 2,
+   "question": "Délai maximum pour signer un contrat d'apprentissage après la rentrée en formation, jeune inscrit en CFA sans contrat",
+   "theme": "T9",
+   "enregistrees": [
+    "sp-apprentissage-f2918-01",
+    "legi-code-travail-l6222-12-1-01",
+    "sp-apprentissage-f2918-02"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-apprentissage-f2918-01",
+    "legi-code-travail-l6222-12-1-01",
+    "sp-apprentissage-f2918-02"
+   ],
+   "apres": [
+    "sp-apprentissage-f2918-01",
+    "legi-code-travail-l6222-12-1-01",
+    "sp-apprentissage-f2918-02"
+   ]
+  },
+  {
+   "id": "G6-HOR-01",
+   "turn": 0,
+   "rang": 0,
+   "question": "Comment entre-t-on dans une école de journalisme reconnue par la profession ?",
+   "theme": null,
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": []
+  },
+  {
+   "id": "G6-HOR-02",
+   "turn": 0,
+   "rang": 0,
+   "question": "Comment devenir pilote de ligne : concours, école ENAC, formation élève pilote de ligne ?",
+   "theme": "T5",
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": []
+  },
+  {
+   "id": "G6-HOR-03",
+   "turn": 0,
+   "rang": 0,
+   "question": "épreuves du concours de gardien de la paix police nationale",
+   "theme": "T5",
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": []
+  },
+  {
+   "id": "G6-HOR-04",
+   "turn": 0,
+   "rang": 0,
+   "question": "Comment entre-t-on dans un conservatoire de musique (CNSMD, pôle supérieur) pour des études supérieures musicales à haut niveau ?",
+   "theme": "T5",
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": [
+    "mm-info-candidater-2-02"
+   ]
+  },
+  {
+   "id": "G6-HOR-04",
+   "turn": 0,
+   "rang": 1,
+   "question": "Les formations des conservatoires de musique passent-elles par Parcoursup ?",
+   "theme": "T1",
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": [
+    "psup-examen-candidatures-01",
+    "psup-examen-candidatures-04",
+    "psup-examen-candidatures-02",
+    "psup-qui-est-concerne-03"
+   ]
+  },
+  {
+   "id": "G6-HOR-05",
+   "turn": 0,
+   "rang": 0,
+   "question": "Comment recrutent les écoles nationales supérieures d'art dramatique (théâtre) : concours, Parcoursup ?",
+   "theme": "T3",
+   "enregistrees": [
+    "psup-examen-candidatures-02",
+    "legi-d612-1-phase-principale-09"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-examen-candidatures-02",
+    "legi-d612-1-phase-principale-09"
+   ],
+   "apres": [
+    "edu-reforme-formation-profs-462747-02",
+    "psup-examen-candidatures-02",
+    "edu-reforme-formation-profs-462747-04",
+    "mm-info-candidater-2-02"
+   ]
+  },
+  {
+   "id": "G6-HOR-05",
+   "turn": 0,
+   "rang": 1,
+   "question": "Admission dans les écoles de théâtre et conservatoires nationaux : concours d'entrée, conditions",
+   "theme": "T5",
+   "enregistrees": [
+    "edu-reforme-formation-profs-462747-02",
+    "edu-reforme-formation-profs-462747-04"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "edu-reforme-formation-profs-462747-02",
+    "edu-reforme-formation-profs-462747-04"
+   ],
+   "apres": [
+    "edu-reforme-formation-profs-462747-02",
+    "edu-reforme-formation-profs-462747-04"
+   ]
+  },
+  {
+   "id": "G6-HOR-05",
+   "turn": 0,
+   "rang": 2,
+   "question": "Concours d'entrée des écoles nationales d'art dramatique (CNSAD, ENSATT, écoles supérieures de théâtre) : inscription, épreuves, âge",
+   "theme": null,
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": []
+  },
+  {
+   "id": "G6-MT-01",
+   "turn": 0,
+   "rang": 1,
+   "question": "Peut-on prendre une année de césure ou une pause entre le bac et l'entrée dans l'enseignement supérieur ?",
+   "theme": "T8",
+   "enregistrees": [
+    "sp-cesure-f33072-05",
+    "sp-cesure-f33072-03",
+    "legi-code-educ-cesure-d611-13-01",
+    "sp-cesure-f33072-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-cesure-f33072-05",
+    "sp-cesure-f33072-03",
+    "legi-code-educ-cesure-d611-13-01",
+    "sp-cesure-f33072-01"
+   ],
+   "apres": [
+    "sp-cesure-f33072-05",
+    "sp-cesure-f33072-03",
+    "legi-code-educ-cesure-d611-13-01",
+    "sp-cesure-f33072-01"
+   ]
+  },
+  {
+   "id": "G6-MT-01",
+   "turn": 1,
+   "rang": 0,
+   "question": "Un étudiant en césure garde-t-il sa bourse sur critères sociaux pendant la période de césure ?",
+   "theme": "T7",
+   "enregistrees": [
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-01",
+    "sp-bourse-criteres-sociaux-10",
+    "sp-cumul-bourse-f18291-02"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-01",
+    "sp-bourse-criteres-sociaux-10",
+    "sp-cumul-bourse-f18291-02"
+   ],
+   "apres": [
+    "sp-cesure-f33072-06",
+    "sp-bourse-criteres-sociaux-11",
+    "sp-cesure-f33072-08",
+    "esr-circulaire-cesure-2019-06"
+   ]
+  },
+  {
+   "id": "G6-MT-01",
+   "turn": 1,
+   "rang": 1,
+   "question": "Césure : droits à la bourse, au logement étudiant et aux aides pendant l'année de césure",
+   "theme": "T8",
+   "enregistrees": [
+    "sp-cesure-f33072-06",
+    "sp-cesure-f33072-08",
+    "sp-cesure-f33072-07",
+    "esr-circulaire-cesure-2019-06"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-cesure-f33072-06",
+    "sp-cesure-f33072-08",
+    "sp-cesure-f33072-07",
+    "esr-circulaire-cesure-2019-06"
+   ],
+   "apres": [
+    "sp-cesure-f33072-06",
+    "sp-cesure-f33072-08",
+    "esr-circulaire-cesure-2019-06",
+    "sp-cesure-f33072-07"
+   ]
+  },
+  {
+   "id": "G6-MT-02",
+   "turn": 1,
+   "rang": 1,
+   "question": "Un étudiant en première année de licence qui veut se réorienter en BUT doit-il candidater sur Parcoursup ?",
+   "theme": "T6",
+   "enregistrees": [
+    "sp-reorientation-f31063-01",
+    "legi-code-educ-r631-1-07"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-reorientation-f31063-01",
+    "legi-code-educ-r631-1-07"
+   ],
+   "apres": [
+    "sp-reorientation-f31063-01",
+    "psup-qui-est-concerne-01",
+    "psup-qui-est-concerne-02",
+    "sp-parcoursup-f23476-01"
+   ]
+  },
+  {
+   "id": "G6-MT-02",
+   "turn": 1,
+   "rang": 2,
+   "question": "Peut-on entrer directement en deuxième année de BUT après une première année de licence ? Comment se passe l'admission parallèle en BUT2 ?",
+   "theme": "T3",
+   "enregistrees": [
+    "psup-qui-est-concerne-01",
+    "psup-examen-candidatures-02",
+    "psup-examen-candidatures-03",
+    "psup-examen-candidatures-04"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-qui-est-concerne-01",
+    "psup-examen-candidatures-02",
+    "psup-examen-candidatures-03",
+    "psup-examen-candidatures-04"
+   ],
+   "apres": [
+    "esr-lp-but-86602-04",
+    "legi-l612-6-01",
+    "esr-lp-but-86602-01",
+    "legi-l612-6-1-01"
+   ]
+  },
+  {
+   "id": "G6-MT-02",
+   "turn": 1,
+   "rang": 3,
+   "question": "Admission directe en deuxième année de BUT (BUT2) après une première année de licence validée : existe-t-il une passerelle hors Parcoursup ?",
+   "theme": "T5",
+   "enregistrees": [
+    "esr-lp-but-86602-04",
+    "esr-bts-45915-04",
+    "esr-lp-but-86602-01",
+    "legi-arrete-lp-2019-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "esr-lp-but-86602-04",
+    "esr-bts-45915-04",
+    "esr-lp-but-86602-01",
+    "legi-arrete-lp-2019-01"
+   ],
+   "apres": [
+    "sp-reforme-sante-a18890-06",
+    "psup-qui-est-concerne-01",
+    "legi-l612-6-01",
+    "esr-lp-but-86602-04"
+   ]
+  },
+  {
+   "id": "G6-MT-02",
+   "turn": 1,
+   "rang": 4,
+   "question": "Calendrier de la campagne Parcoursup : quand s'inscrire et déposer ses vœux ?",
+   "theme": "T1",
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": []
+  },
+  {
+   "id": "G6-REO-01",
+   "turn": 0,
+   "rang": 1,
+   "question": "Un étudiant en classe préparatoire (CPGE) peut-il arrêter sa prépa en cours d'année et s'inscrire à l'université en licence ?",
+   "theme": "T6",
+   "enregistrees": [
+    "esr-cpge-46496-03",
+    "sp-reorientation-f31063-01",
+    "legi-code-educ-d612-19-cpge-03",
+    "esr-cpge-46496-12"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "esr-cpge-46496-03",
+    "sp-reorientation-f31063-01",
+    "legi-code-educ-d612-19-cpge-03",
+    "esr-cpge-46496-12"
+   ],
+   "apres": [
+    "esr-cpge-46496-12",
+    "sp-parcoursup-f23476-01",
+    "esr-cpge-46496-03",
+    "esr-cpge-46496-22"
+   ]
+  },
+  {
+   "id": "G6-REO-01",
+   "turn": 0,
+   "rang": 2,
+   "question": "Quelle est la procédure pour rejoindre une licence à l'université en cours d'année après une réorientation hors Parcoursup ?",
+   "theme": "T3",
+   "enregistrees": [
+    "psup-qui-est-concerne-01",
+    "sp-parcoursup-f23476-01",
+    "psup-qui-est-concerne-02",
+    "psup-completer-dossier-04"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-qui-est-concerne-01",
+    "sp-parcoursup-f23476-01",
+    "psup-qui-est-concerne-02",
+    "psup-completer-dossier-04"
+   ],
+   "apres": [
+    "sp-reorientation-f31063-01",
+    "psup-qui-est-concerne-01",
+    "sp-parcoursup-f23476-01",
+    "sp-mobilite-parcoursup-f34643-01"
+   ]
+  },
+  {
+   "id": "G6-REO-01",
+   "turn": 0,
+   "rang": 3,
+   "question": "Peut-on s'inscrire à l'université en cours d'année, en dehors des périodes normales d'inscription ?",
+   "theme": "T3",
+   "enregistrees": [
+    "psup-qui-est-concerne-01",
+    "psup-qui-est-concerne-03",
+    "sp-parcoursup-f23476-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-qui-est-concerne-01",
+    "sp-parcoursup-f23476-01"
+   ],
+   "apres": [
+    "sp-cesure-f33072-06",
+    "sp-cesure-f33072-02",
+    "sp-inscription-boursier-f36520-0-03",
+    "legi-code-educ-cesure-d611-13-01"
+   ]
+  },
+  {
+   "id": "G6-REO-02",
+   "turn": 0,
+   "rang": 1,
+   "question": "Peut-on changer de licence en cours d'année, dès le deuxième semestre ?",
+   "theme": "T6",
+   "enregistrees": [
+    "sp-reorientation-f31063-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-reorientation-f31063-01"
+   ],
+   "apres": [
+    "sp-reorientation-f31063-01",
+    "esr-licence-46163-02",
+    "esr-licence-46163-03",
+    "sp-cesure-f33072-05"
+   ]
+  },
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "rang": 0,
+   "question": "Combien de fois peut-on tenter le concours d'accès aux études de médecine en PASS et en L.AS ? Nombre de tentatives",
+   "theme": "T4",
+   "enregistrees": [
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-02",
+    "esr-pass-las-01",
+    "sp-reforme-sante-a18890-06"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-02",
+    "esr-pass-las-01",
+    "sp-reforme-sante-a18890-06"
+   ],
+   "apres": [
+    "esr-pass-las-05",
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-02",
+    "sp-reforme-sante-a18890-06"
+   ]
+  },
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "rang": 1,
+   "question": "Deux chances épreuves classantes santé PASS LAS : première tentative fin de PASS, deuxième chance année suivante",
+   "theme": "T4",
+   "enregistrees": [
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-04",
+    "sp-reforme-sante-a18890-03",
+    "esr-pass-las-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-04",
+    "sp-reforme-sante-a18890-03",
+    "esr-pass-las-01"
+   ],
+   "apres": [
+    "esr-pass-las-05",
+    "sp-reforme-sante-a18890-04",
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-03"
+   ]
+  },
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "rang": 2,
+   "question": "PASS : à la fin de l'année, l'étudiant présente les épreuves classantes ; s'il n'est pas admis, peut-il se représenter une deuxième fois ? Règle des deux chances",
+   "theme": "T4",
+   "enregistrees": [
+    "sp-reforme-sante-a18890-04",
+    "esr-pass-las-03",
+    "legi-arrete-acces-mmop-2019-04",
+    "esr-pass-las-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-reforme-sante-a18890-04",
+    "esr-pass-las-03",
+    "legi-arrete-acces-mmop-2019-04",
+    "esr-pass-las-01"
+   ],
+   "apres": [
+    "esr-pass-las-05",
+    "sp-reforme-sante-a18890-04",
+    "esr-pass-las-03",
+    "legi-passeport-mobilite-etudes-02"
+   ]
+  },
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "rang": 3,
+   "question": "Nombre maximum de présentations aux épreuves d'accès en médecine pour un étudiant en PASS ou LAS, règle actuelle",
+   "theme": "T5",
+   "enregistrees": [],
+   "mode_enregistre": "mixte",
+   "avant": [],
+   "apres": [
+    "esr-pass-las-03",
+    "esr-pass-las-05",
+    "esr-pass-las-04",
+    "sp-reforme-sante-a18890-02"
+   ]
+  },
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "rang": 4,
+   "question": "PASS : deuxième chance de candidater aux études de santé l'année suivante en licence ou en L2",
+   "theme": "T4",
+   "enregistrees": [
+    "sp-reforme-sante-a18890-06",
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-04",
+    "sp-reforme-sante-a18890-02"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-reforme-sante-a18890-06",
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-04",
+    "sp-reforme-sante-a18890-02"
+   ],
+   "apres": [
+    "esr-pass-las-05",
+    "sp-reforme-sante-a18890-06",
+    "esr-pass-las-03",
+    "sp-reforme-sante-a18890-04"
+   ]
+  },
+  {
+   "id": "G6-SAN-02",
+   "turn": 0,
+   "rang": 0,
+   "question": "Réforme de l'accès aux études de santé médecine pharmacie odontologie maïeutique voie unique PASS LAS",
+   "theme": "T4",
+   "enregistrees": [
+    "sp-reforme-sante-a18890-02",
+    "sp-reforme-sante-a18890-06",
+    "sp-reforme-sante-a18890-03",
+    "legi-code-educ-r631-1-03"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-reforme-sante-a18890-02",
+    "sp-reforme-sante-a18890-06",
+    "sp-reforme-sante-a18890-03",
+    "legi-code-educ-r631-1-03"
+   ],
+   "apres": [
+    "sp-reforme-sante-a18890-02",
+    "sp-reforme-sante-a18890-06",
+    "sp-reforme-sante-a18890-03",
+    "legi-code-educ-r631-1-03"
+   ]
+  },
+  {
+   "id": "G6-SAN-03",
+   "turn": 0,
+   "rang": 0,
+   "question": "Combien d'années durent les études de maïeutique pour devenir sage-femme ?",
+   "theme": "T4",
+   "enregistrees": [
+    "legi-arrete-etudes-maieutique-2024-01",
+    "legi-code-educ-r631-1-02",
+    "legi-arrete-acces-mmop-2019-01",
+    "legi-csp-d4321-16-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "legi-arrete-etudes-maieutique-2024-01",
+    "legi-code-educ-r631-1-02",
+    "legi-arrete-acces-mmop-2019-01",
+    "legi-csp-d4321-16-01"
+   ],
+   "apres": [
+    "legi-arrete-etudes-maieutique-2024-01",
+    "legi-code-educ-r631-1-02",
+    "legi-arrete-acces-mmop-2019-01",
+    "legi-csp-d4321-16-01"
+   ]
+  },
+  {
+   "id": "G6-SAN-04",
+   "turn": 0,
+   "rang": 0,
+   "question": "Comment entrer dans un institut de formation en masso-kinésithérapie (IFMK) ? Quelles voies d'accès après le bac ?",
+   "theme": "T4",
+   "enregistrees": [
+    "legi-arrete-admission-ifmk-2020-02",
+    "legi-csp-d4321-16-01",
+    "legi-code-educ-titre3-sante-05",
+    "legi-arrete-admission-ifmk-2020-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "legi-arrete-admission-ifmk-2020-02",
+    "legi-code-educ-titre3-sante-05",
+    "legi-csp-d4321-16-01",
+    "legi-arrete-admission-ifmk-2020-01"
+   ],
+   "apres": [
+    "legi-arrete-dema-kine-2015-01",
+    "legi-arrete-admission-ifmk-2020-02",
+    "legi-code-educ-titre3-sante-05",
+    "legi-arrete-dema-kine-2015-02"
+   ]
+  },
+  {
+   "id": "G6-SAN-05",
+   "turn": 0,
+   "rang": 0,
+   "question": "Comment se passe l'admission en institut de formation en soins infirmiers (IFSI) après le bac, sur Parcoursup ?",
+   "theme": "T4",
+   "enregistrees": [
+    "sp-reforme-sante-a18890-06",
+    "legi-arrete-de-infirmier-2026-consolide-02",
+    "legi-arrete-de-infirmier-2026-consolide-05",
+    "legi-code-educ-titre3-sante-05"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "sp-reforme-sante-a18890-06",
+    "legi-arrete-de-infirmier-2026-consolide-02",
+    "legi-arrete-de-infirmier-2026-consolide-05",
+    "legi-code-educ-titre3-sante-05"
+   ],
+   "apres": [
+    "psup-examen-candidatures-02",
+    "legi-arrete-de-infirmier-2026-consolide-12",
+    "sp-reforme-sante-a18890-06",
+    "sp-parcoursup-f23476-01"
+   ]
+  },
+  {
+   "id": "G6-SAN-05",
+   "turn": 0,
+   "rang": 1,
+   "question": "Quels critères et quelles étapes pour la sélection en formation infirmière en IFSI (dossier, entretien, calendrier) ?",
+   "theme": "T3",
+   "enregistrees": [
+    "psup-c-est-quoi-03",
+    "psup-examen-candidatures-04",
+    "psup-examen-candidatures-01",
+    "psup-examen-candidatures-03"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "psup-c-est-quoi-03",
+    "psup-examen-candidatures-04",
+    "psup-examen-candidatures-01",
+    "psup-examen-candidatures-03"
+   ],
+   "apres": [
+    "legi-arrete-de-infirmier-2026-consolide-07",
+    "psup-c-est-quoi-03",
+    "legi-arrete-de-infirmier-2026-consolide-05",
+    "psup-examen-candidatures-04"
+   ]
+  },
+  {
+   "id": "G6-SAN-05",
+   "turn": 0,
+   "rang": 2,
+   "question": "Y a-t-il une épreuve de sélection (oral, entretien) pour entrer en IFSI et comment se déroule la phase d'admission Parcoursup ?",
+   "theme": "T4",
+   "enregistrees": [
+    "legi-arrete-de-infirmier-2026-consolide-07",
+    "sp-reforme-sante-a18890-04",
+    "legi-arrete-acces-mmop-2019-03"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "legi-arrete-de-infirmier-2026-consolide-07",
+    "sp-reforme-sante-a18890-04",
+    "legi-arrete-acces-mmop-2019-03"
+   ],
+   "apres": [
+    "psup-examen-candidatures-04",
+    "psup-examen-candidatures-03",
+    "psup-phase-admission-02",
+    "edu-reforme-formation-profs-462747-04"
+   ]
+  },
+  {
+   "id": "G6-SAN-06",
+   "turn": 0,
+   "rang": 0,
+   "question": "Manipulateur en électroradiologie médicale : quels diplômes permettent d'exercer la profession et de travailler à l'hôpital (diplôme d'État, DTS imagerie médicale et radiologie thérapeutique) ?",
+   "theme": "T4",
+   "enregistrees": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-code-educ-titre3-sante-04",
+    "legi-arrete-admission-paramedicaux-2020-05",
+    "legi-arrete-dts-imrt-2020-01"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-code-educ-titre3-sante-04",
+    "legi-arrete-admission-paramedicaux-2020-05",
+    "legi-arrete-dts-imrt-2020-01"
+   ],
+   "apres": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-code-educ-titre3-sante-04",
+    "legi-arrete-admission-paramedicaux-2020-05",
+    "legi-arrete-dts-imrt-2020-01"
+   ]
+  },
+  {
+   "id": "G6-SAN-06",
+   "turn": 0,
+   "rang": 3,
+   "question": "Diplôme d'État de manipulateur d'électroradiologie médicale : durée de la formation, où est-elle préparée, et permet-elle d'exercer la profession à l'hôpital ?",
+   "theme": "T4",
+   "enregistrees": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-arrete-admission-paramedicaux-2020-01",
+    "legi-arrete-admission-paramedicaux-2020-05",
+    "legi-code-educ-titre3-sante-04"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-arrete-admission-paramedicaux-2020-01",
+    "legi-arrete-admission-paramedicaux-2020-05",
+    "legi-code-educ-titre3-sante-04"
+   ],
+   "apres": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-arrete-admission-paramedicaux-2020-01",
+    "legi-arrete-admission-paramedicaux-2020-05",
+    "legi-code-educ-titre3-sante-04"
+   ]
+  },
+  {
+   "id": "G6-SAN-06",
+   "turn": 0,
+   "rang": 4,
+   "question": "Le diplôme de technicien supérieur en imagerie médicale et radiologie thérapeutique (DTS) permet-il d'exercer le métier de manipulateur d'électroradiologie médicale à l'hôpital comme le diplôme d'État ?",
+   "theme": "T4",
+   "enregistrees": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-arrete-dts-imrt-2020-01",
+    "legi-code-educ-titre3-sante-04",
+    "legi-arrete-admission-paramedicaux-2020-05"
+   ],
+   "mode_enregistre": "mixte",
+   "avant": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-arrete-dts-imrt-2020-01",
+    "legi-code-educ-titre3-sante-04",
+    "legi-arrete-admission-paramedicaux-2020-05"
+   ],
+   "apres": [
+    "legi-code-educ-titre3-sante-03",
+    "legi-code-educ-titre3-sante-04",
+    "legi-arrete-dts-imrt-2020-01",
+    "legi-arrete-admission-paramedicaux-2020-05"
+   ]
+  }
+ ]
+}

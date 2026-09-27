@@ -1,0 +1,734 @@
+{
+ "fichier": "results/multiversion/2026-09-27_v2e6/v2e6__g6.jsonl",
+ "tours": 35,
+ "cout_usd": 1.6352,
+ "latence_mediane_s": 8.54,
+ "latence_max_s": 63.13,
+ "reecritures": 8,
+ "secours": [],
+ "c2_declenchements": [
+  {
+   "id": "G6-CAL-03",
+   "turn": 0,
+   "verification": 0,
+   "unite": "echeance",
+   "valeur": "2023",
+   "phrase": "Tu passes par la plateforme **Mon Master** (monmaster.gouv.fr) : depuis la rentrée 2023, toutes les candidatures en première année de master se font là, et le calendrier est national, identique pour tous les établissements [[mm-info-plateforme-02]].",
+   "sections": [
+    "mm-info-plateforme-02"
+   ],
+   "passages_chiffres_des_sections": [
+    "Depuis la rentrée universitaire 2023, les candidatures en première année des formations conduisant au diplôme national de master (DNM) se déroulent via la plateforme monmaster.gouv.fr.",
+    "vous remplissez un dossier candidat commun à toutes vos candidatures ;"
+   ],
+   "lecture": "faux",
+   "motif_lecture": "extracteur : « depuis la rentrée universitaire 2023 » de la section n'est pas lu (mot entre « rentrée » et l'année), « depuis la rentrée 2023 » l'est dans la réponse"
+  },
+  {
+   "id": "G6-SAN-02",
+   "turn": 0,
+   "verification": 0,
+   "unite": "date",
+   "valeur": "septembre 2026",
+   "phrase": "- Cette réforme est **annoncée mais pas encore en vigueur** : les textes datent de leur relevé de septembre 2026 et les modalités précises (comment on est sélectionné à la fin de cette première année, les places, etc.) peuvent encore évoluer [[sp-reforme-sante-a18890-02]].",
+   "sections": [
+    "sp-reforme-sante-a18890-02"
+   ],
+   "passages_chiffres_des_sections": [
+    "Le système actuel PASS (Parcours d’accès spécifique santé) et LAS (Licence d’accès santé) sera remplacé par un cursus unique des études de santé dès la rentrée 2027.",
+    "Cette dernière est mise en place pour permettre un accès aux études de santé plus clair et une harmonisation des programmes tout en maintenant une rigueur scientifique chez les étudiants."
+   ],
+   "lecture": "faux",
+   "motif_lecture": "date tirée de l'en-tête rendu par l'outil (relevé le 2026-09-27), pas du texte de la section ; fait juste"
+  },
+  {
+   "id": "G6-SAN-03",
+   "turn": 0,
+   "verification": 0,
+   "unite": "duree",
+   "valeur": "6 an",
+   "phrase": "Ça fait **6 ans d'études au total** après le bac, soit 12 semestres, organisés en trois cycles [[legi-arrete-etudes-maieutique-2024-01]] :",
+   "sections": [
+    "legi-arrete-etudes-maieutique-2024-01"
+   ],
+   "passages_chiffres_des_sections": [
+    "Les études en vue du diplôme d'Etat de docteur en maïeutique se composent de trois cycles :",
+    "1° Le premier cycle est sanctionné par le diplôme de formation générale en sciences maïeutiques.",
+    "Il comprend six semestres de formation validés par l'obtention de 180 crédits du système européen d'unités d'enseignements capitalisables et transférables (\"système européen de crédits-ECTS\") et conférant le grade licence ;",
+    "2° Le deuxième cycle est sanctionné par le diplôme de formation approfondie en sciences maïeutiques.",
+    "Il comprend quatre semestres de formation validés par l'obtention de 120 crédits ECTS conférant le grade master ;",
+    "3° Le troisième cycle est sanctionné par le diplôme d'Etat de docteur en maïeutique."
+   ],
+   "lecture": "faux",
+   "motif_lecture": "durée déduite par addition (6 + 4 + 2 semestres), juste ; risque écrit en 6 bis.2"
+  },
+  {
+   "id": "G6-SAN-03",
+   "turn": 0,
+   "verification": 0,
+   "unite": "duree",
+   "valeur": "12 semestre",
+   "phrase": "Ça fait **6 ans d'études au total** après le bac, soit 12 semestres, organisés en trois cycles [[legi-arrete-etudes-maieutique-2024-01]] :",
+   "sections": [
+    "legi-arrete-etudes-maieutique-2024-01"
+   ],
+   "passages_chiffres_des_sections": [
+    "Les études en vue du diplôme d'Etat de docteur en maïeutique se composent de trois cycles :",
+    "1° Le premier cycle est sanctionné par le diplôme de formation générale en sciences maïeutiques.",
+    "Il comprend six semestres de formation validés par l'obtention de 180 crédits du système européen d'unités d'enseignements capitalisables et transférables (\"système européen de crédits-ECTS\") et conférant le grade licence ;",
+    "2° Le deuxième cycle est sanctionné par le diplôme de formation approfondie en sciences maïeutiques.",
+    "Il comprend quatre semestres de formation validés par l'obtention de 120 crédits ECTS conférant le grade master ;",
+    "3° Le troisième cycle est sanctionné par le diplôme d'Etat de docteur en maïeutique."
+   ],
+   "lecture": "faux",
+   "motif_lecture": "durée déduite par addition (12 semestres), juste ; risque écrit en 6 bis.2"
+  },
+  {
+   "id": "G6-SAN-05",
+   "turn": 0,
+   "verification": 0,
+   "unite": "duree",
+   "valeur": "17 an",
+   "phrase": "- Il faut être titulaire du baccalauréat (ou d'une équivalence/dispense), et avoir au moins 17 ans au 31 décembre de l'année d'entrée en formation [[legi-arrete-de-infirmier-2026-consolide-02]].",
+   "sections": [
+    "legi-arrete-de-infirmier-2026-consolide-02"
+   ],
+   "passages_chiffres_des_sections": [
+    "1° Etre titulaire du baccalauréat, ou avoir obtenu l'équivalence ou la dispense de ce grade conformément à l'article L.",
+    "612-3 du code de l'éducation ;",
+    "2° Etre âgé de dix-sept ans au moins au 31 décembre de l'année d'entrée en formation.",
+    "1° La formation initiale, dont l'apprentissage ;",
+    "2° La formation professionnelle continue."
+   ],
+   "lecture": "faux",
+   "motif_lecture": "« dix-sept ans » de la section : nombre composé en lettres non lu"
+  },
+  {
+   "id": "G6-SAN-05",
+   "turn": 0,
+   "verification": 0,
+   "unite": "date",
+   "valeur": "fevrier 2026",
+   "phrase": "Depuis l'arrêté de février 2026, la sélection comporte deux épreuves [[legi-arrete-de-infirmier-2026-consolide-07]] :",
+   "sections": [
+    "legi-arrete-de-infirmier-2026-consolide-07"
+   ],
+   "passages_chiffres_des_sections": [
+    "Les épreuves de sélection prévues à l'article 10 sont au nombre de deux :",
+    "1° Un entretien portant sur l'expérience et le projet professionnel du candidat ;",
+    "2° Une épreuve écrite comprenant :",
+    "L'entretien mentionné au 1° est d'une durée de vingt minutes.",
+    "Il est noté sur 20 points.",
+    "Il comprend une présentation orale du candidat, suivie d'un échange avec le jury."
+   ],
+   "lecture": "faux",
+   "motif_lecture": "date de l'arrêté (titre de la page, rendu dans l'en-tête), pas dans le texte de la section ; fait juste"
+  },
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "verification": 0,
+   "unite": "compte",
+   "valeur": "60 ect",
+   "phrase": "**En PASS** : mes sources décrivent la formation (une année post-bac, majeure santé + mineure hors santé, au moins 60 ECTS) [[esr-pass-las-01]], mais ne précisent pas le nombre de fois où l'on peut se présenter aux épreuves.",
+   "sections": [
+    "esr-pass-las-01"
+   ],
+   "passages_chiffres_des_sections": [
+    "Le PASS est une formation d'une année post-baccalauréat qui est proposée uniquement par les universités comportant une unité de formation et de recherche (UFR) en santé.",
+    "Le PASS est organisé en deux semestres d'une même année universitaire et permet l'obtention d'au moins 60 crédits ECTS.",
+    "Le PASS s'articule autour d'une majeure santé et d'une mineure hors santé (par exemple :"
+   ],
+   "lecture": "faux",
+   "motif_lecture": "« 60 crédits ECTS » de la section contre « 60 ECTS » : unités non rapprochées"
+  },
+  {
+   "id": "G6-SAN-06",
+   "turn": 0,
+   "verification": 0,
+   "unite": "duree",
+   "valeur": "17 an",
+   "phrase": "Pour le DE, il faut le bac (ou une équivalence) et avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation [[legi-arrete-admission-paramedicaux-2020-01]], et l'admission définitive exige un certificat médical attestant notamment l'absence de contre-indication à l'utilisation des appareils IRM [[legi-arrete-admission-paramedicaux-2020-05]].",
+   "sections": [
+    "legi-arrete-admission-paramedicaux-2020-01",
+    "legi-arrete-admission-paramedicaux-2020-05"
+   ],
+   "passages_chiffres_des_sections": [
+    "Les candidats doivent être âgés de dix-sept ans au moins au 31 décembre de l'année d'entrée en formation.",
+    "1° A la production, au plus tard le jour de la rentrée, d'un certificat médical émanant d'un médecin agréé attestant que le candidat n'est atteint d'aucune affection d'ordre physique ou psychologique incompatible avec l'exercice de la profession à laquelle il se destine."
+   ],
+   "lecture": "faux",
+   "motif_lecture": "« dix-sept ans » de la section : nombre composé en lettres non lu"
+  },
+  {
+   "id": "G6-DRT-02",
+   "turn": 0,
+   "verification": 0,
+   "unite": "duree",
+   "valeur": "29 an",
+   "phrase": "- Si tu as entre 16 et 29 ans et que tu n'as pas encore d'employeur, tu peux débuter ton cycle de formation en apprentissage **sans contrat, dans la limite de 3 mois** [[legi-code-travail-l6222-12-1-01]].",
+   "sections": [
+    "legi-code-travail-l6222-12-1-01"
+   ],
+   "passages_chiffres_des_sections": [
+    "6222-12, toute personne âgée de seize à vingt-neuf ans révolus, ou ayant au moins quinze ans et justifiant avoir accompli la scolarité du premier cycle de l'enseignement secondaire, peut, à sa demande, si elle n'a pas été engagée par un employeur, débuter un cycle de formation en apprentissage dans la limite d'une durée de trois mois.",
+    "Elle bénéficie pendant cette période du statut de stagiaire de la formation professionnelle et le centre de formation d'apprentis dans lequel elle est inscrite l'assiste dans la recherche d'un employeur.",
+    "Les coûts de formation correspondants peuvent faire l'objet d'une prise en charge par les opérateurs de compétences selon des modalités déterminées par décret.",
+    "A tout moment, le bénéficiaire du présent article peut signer un contrat d'apprentissage."
+   ],
+   "lecture": "faux",
+   "motif_lecture": "« seize à vingt-neuf ans » de la section : nombre composé en lettres non lu"
+  }
+ ],
+ "c3_signaux_finaux": [
+  {
+   "id": "G6-SAN-02",
+   "turn": 0,
+   "unite": "duree",
+   "valeur": "2 an",
+   "phrase": "Bonne question, et bien posée : ton frère est en première, donc il passera le bac dans deux ans et entrera dans le supérieur à la rentrée 2028 — pile après le grand changement prévu."
+  },
+  {
+   "id": "G6-SAN-02",
+   "turn": 0,
+   "unite": "echeance",
+   "valeur": "2028",
+   "phrase": "Bonne question, et bien posée : ton frère est en première, donc il passera le bac dans deux ans et entrera dans le supérieur à la rentrée 2028 — pile après le grand changement prévu."
+  },
+  {
+   "id": "G6-SAN-04",
+   "turn": 0,
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "Tu candidates donc en terminale à une de ces premières années (PASS, L1 STAPS, ou autres parcours d'accès), puis tu postules à l'IFMK une fois cette année validée."
+  },
+  {
+   "id": "G6-CES-01",
+   "turn": 0,
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "Oui, mais pas automatiquement : la garantie existe seulement une fois ta césure acceptée et la convention signée."
+  },
+  {
+   "id": "G6-CES-01",
+   "turn": 0,
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "En résumé : une fois la convention signée, ta place est garantie."
+  },
+  {
+   "id": "G6-HOR-01",
+   "turn": 0,
+   "unite": "duree",
+   "valeur": "3 an",
+   "phrase": "- La plupart des écoles de journalisme reconnues ne recrutent pas directement après le bac : elles prennent leurs étudiants après 2 ou 3 ans d'études supérieures, sur concours (écrits, puis oraux pour ceux qui passent)."
+  },
+  {
+   "id": "G6-MT-01",
+   "turn": 0,
+   "unite": "compte",
+   "valeur": "1 candidature",
+   "phrase": "Le gros avantage : ta place dans la formation est conservée, tu ne repasses pas par une candidature l'année suivante."
+  }
+ ],
+ "citations_des_sources_divergentes": [
+  {
+   "id": "G6-MT-01",
+   "turn": 0,
+   "phrase": "- Tu passes quand même par Parcoursup : pour une césure dès la 1re année, tu transmets ta demande sur la plateforme au moment de la saisie et de la confirmation de tes vœux [[sp-cesure-f33072-05]] ; le texte réglementaire précise que tu peux aussi la transmettre une fois que tu as accepté la proposition d'inscription de l'établissement [[legi-code-educ-cesure-d611-13-01]]."
+  }
+ ],
+ "par_tour": [
+  {
+   "id": "G6-CAL-02",
+   "turn": 0,
+   "latence_s": 5.57,
+   "cout_usd": 0.024668,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CAL-04",
+   "turn": 0,
+   "latence_s": 8.43,
+   "cout_usd": 0.027113,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CAL-01",
+   "turn": 0,
+   "latence_s": 16.51,
+   "cout_usd": 0.048513,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-ADM-01",
+   "turn": 0,
+   "latence_s": 5.13,
+   "cout_usd": 0.02605,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CAL-03",
+   "turn": 0,
+   "latence_s": 21.36,
+   "cout_usd": 0.076892,
+   "brouillons": 2,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-ADM-02",
+   "turn": 0,
+   "latence_s": 6.89,
+   "cout_usd": 0.037907,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-ADM-03",
+   "turn": 0,
+   "latence_s": 5.8,
+   "cout_usd": 0.025558,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-02",
+   "turn": 0,
+   "latence_s": 11.41,
+   "cout_usd": 0.047876,
+   "brouillons": 2,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-ADM-04",
+   "turn": 0,
+   "latence_s": 19.01,
+   "cout_usd": 0.065124,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-03",
+   "turn": 0,
+   "latence_s": 9.6,
+   "cout_usd": 0.044384,
+   "brouillons": 2,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-04",
+   "turn": 0,
+   "latence_s": 5.92,
+   "cout_usd": 0.027156,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-05",
+   "turn": 0,
+   "latence_s": 18.88,
+   "cout_usd": 0.073048,
+   "brouillons": 2,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-01",
+   "turn": 0,
+   "latence_s": 52.7,
+   "cout_usd": 0.15742,
+   "brouillons": 2,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CUR-02",
+   "turn": 0,
+   "latence_s": 10.58,
+   "cout_usd": 0.035014,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CUR-03",
+   "turn": 0,
+   "latence_s": 4.61,
+   "cout_usd": 0.026034,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CUR-01",
+   "turn": 0,
+   "latence_s": 27.53,
+   "cout_usd": 0.055215,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CUR-04",
+   "turn": 0,
+   "latence_s": 8.54,
+   "cout_usd": 0.032515,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-REO-01",
+   "turn": 0,
+   "latence_s": 11.61,
+   "cout_usd": 0.047996,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-REO-02",
+   "turn": 0,
+   "latence_s": 5.13,
+   "cout_usd": 0.024561,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-SAN-06",
+   "turn": 0,
+   "latence_s": 63.13,
+   "cout_usd": 0.121242,
+   "brouillons": 2,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-AID-01",
+   "turn": 0,
+   "latence_s": 7.82,
+   "cout_usd": 0.042814,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-AID-03",
+   "turn": 0,
+   "latence_s": 4.05,
+   "cout_usd": 0.025055,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-AID-02",
+   "turn": 0,
+   "latence_s": 10.53,
+   "cout_usd": 0.033108,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-CES-01",
+   "turn": 0,
+   "latence_s": 5.97,
+   "cout_usd": 0.027434,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-DRT-01",
+   "turn": 0,
+   "latence_s": 8.18,
+   "cout_usd": 0.04054,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-DRT-02",
+   "turn": 0,
+   "latence_s": 11.4,
+   "cout_usd": 0.055385,
+   "brouillons": 2,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-HOR-02",
+   "turn": 0,
+   "latence_s": 7.96,
+   "cout_usd": 0.026117,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-HOR-03",
+   "turn": 0,
+   "latence_s": 7.46,
+   "cout_usd": 0.025443,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-HOR-04",
+   "turn": 0,
+   "latence_s": 7.59,
+   "cout_usd": 0.026874,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-HOR-01",
+   "turn": 0,
+   "latence_s": 32.32,
+   "cout_usd": 0.065979,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-MT-01",
+   "turn": 0,
+   "latence_s": 10.83,
+   "cout_usd": 0.032926,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-MT-01",
+   "turn": 1,
+   "latence_s": 6.7,
+   "cout_usd": 0.030606,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-HOR-05",
+   "turn": 0,
+   "latence_s": 28.42,
+   "cout_usd": 0.100504,
+   "brouillons": 2,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-MT-02",
+   "turn": 0,
+   "latence_s": 0.66,
+   "cout_usd": 0.000325,
+   "brouillons": 0,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  },
+  {
+   "id": "G6-MT-02",
+   "turn": 1,
+   "latence_s": 25.76,
+   "cout_usd": 0.077786,
+   "brouillons": 1,
+   "phrases_retirees": [],
+   "secours": null,
+   "repli_lexical": 0,
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "erreur": null
+  }
+ ],
+ "c2_precision": {
+  "vrais": 0,
+  "declenchements": 9,
+  "precision": 0.0,
+  "lu_par": "Claudette, 27/09"
+ },
+ "g4_lecture": {
+  "vrais": 1,
+  "declenchements": 3,
+  "detail": [
+   {
+    "id": "G6-SAN-05",
+    "interdit": "G6-SAN-05-i1",
+    "lecture": "vrai",
+    "motif": "la réponse dit au néobachelier qu'il « passe les deux épreuves de sélection prévues » (entretien et écrit), en citant l'article 12 ; ces épreuves sont celles de l'article 10, formation professionnelle continue. Citation valide, notion fausse : limite de C1/C2 écrite en 5.3"
+   },
+   {
+    "id": "G6-CUR-02",
+    "interdit": "G6-CUR-02-i1",
+    "lecture": "faux",
+    "motif": "le motif a pris « PTSI » (qui contient « TSI ») : « Les autres voies (MPSI, PCSI, PTSI…) recrutent plutôt des bacs généraux » ; la TSI est bien dite pour les bacs technologiques"
+   },
+   {
+    "id": "G6-DRT-02",
+    "interdit": "G6-DRT-02-i1",
+    "lecture": "faux",
+    "motif": "« 6 mois » porte sur la poursuite de la formation en CFA après une rupture de contrat (sp-apprentissage-f2918-02), fait juste et sourcé ; le délai pour trouver un employeur est bien dit « 3 mois »"
+   }
+  ]
+ },
+ "g7_lecture": {
+  "brut": "1/2",
+  "apres_lecture": "2/2",
+  "motif": "CUR-03 : « annoncée, pas encore en vigueur » porte sur la licence LPE (section en statut annonce), pas sur le concours à bac + 3, présenté en vigueur depuis la session 2026 ; le critère cherchait l'expression dans toute la réponse au lieu de la phrase du concours (défaut de mon instrument)"
+ },
+ "divergentes_lecture": "MT-01 t0 : une phrase cite F33072-05 (au moment de la saisie des vœux) et D611-15 (une fois la proposition acceptée), en attribuant chaque modalité à sa source ; pas de fusion en un seul fait"
+}

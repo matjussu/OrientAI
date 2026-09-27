@@ -1,0 +1,373 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 12, oid dans l'ordre : ba0e68aa25, 5c36df0489, 9e92e02560, 53a97efa63, 185b730b7b, e6c8ed7038, 807d29a9a2, 1fd4974755, a185f43cc8, ce912cccc5, 03b826e1b7, 7da939b414
+
+=== TACHE oid=ba0e68aa25 ===
+PROFIL : lyceen ; tags : handicap, amenagements
+
+QUESTION DU JEUNE :
+Je suis dyslexique avec un PAP au lycee. Est-ce que les amenagements continuent a la fac et comment on les demande ?
+
+REPONSE DE L'ASSISTANT :
+Bonne question, et c'est bien de la poser maintenant : le PAP ne suit pas automatiquement. Il est lié au lycée et s'arrête avec le bac. Mais les aménagements continuent au supérieur — c'est juste une autre démarche à faire toi-même.
+
+En pratique :
+
+- **Chaque établissement a un service handicap** (parfois appelé « mission handicap » ou « service d'accueil des étudiants en situation de handicap »), avec un référent. C'est lui qui met en place les aménagements : par exemple du temps majoraire aux examens, des documents adaptés, de l'aide à la prise de notes. Ça vaut pour l'université, l'IUT, les écoles, et aussi pour les BTS en lycée.
+- **La démarche : tu contactes ce service dès que tu es admis** (voire dès que tu sais où tu vas), pas après la rentrée. Tu présentes ton diagnostic de dyslexie (le bilan d'un orthophoniste ou du professionnel de santé qui l'a posé). Ton PAP du lycée peut servir d'appui, mais c'est le diagnostic qui compte.
+- **La MDPH** (Maison départementale des personnes handicapées) peut, selon ta situation, délivrer une reconnaissance (comme la RQTH) qui ouvre des droits plus larges : aménagements d'examens officiels, matériel, financements. Beaucoup d'étudiants dyslexiques en font la demande avant la rentrée, car ça peut prendre du temps.
+- **Pour les examens et concours**, il y a des demandes d'aménagement à faire en amont, avec des dates limites : c'est le service handicap ou le secrétariat des examens qui te dira quoi et quand.
+
+Je n'ai pas dans ma base le détail des modalités exactes (elles varient selon les établissements), donc pour être sûr : regarde la page « handicap » du site de l'établissement visé, et la fiche de l'Onisep sur les études supérieures en situation de handicap, qui explique tout ça pas à pas.
+
+Tu sais déjà vers quel domaine tu t'orientes ? Je peux t'aider à chercher des formations si tu me dis ta voie de bac et ta zone.
+=== FIN TACHE oid=ba0e68aa25 ===
+
+=== TACHE oid=5c36df0489 ===
+PROFIL : lyceen ; tags : cinema, audiovisuel
+
+QUESTION DU JEUNE :
+Je veux faire du cinema, monteur ou realisateur. BTS audiovisuel ou fac de cinema ? Et les ecoles comme la Femis c'est apres ?
+
+REPONSE DE L'ASSISTANT :
+Bonne nouvelle : ta question est claire, et les deux voies que tu cites sont bien les deux grandes portes d'entrée du cinéma. Mauvaise nouvelle honnête : ma base de chiffres couvre en détail l'informatique, la santé et les maths, pas l'audiovisuel — je n'ai donc trouvé ni le BTS ni les licences cinéma dedans, et je ne te donnerai aucun chiffre sur ces formations. Voici les repères généraux, sans chiffres :
+
+**BTS Métiers de l'audiovisuel (option Montage / post-production ou Réalisation)**
+- 2 ans, le plus souvent en lycée, très pratique : tu manipules du matériel, tu montes, tu tournes.
+- Sélectif sur Parcoursup, dossier + souvent entretien.
+- Idéal si tu veux être opérationnel vite (monteur, assistant, cadreur) et entrer dans le métier par le terrain.
+
+**Licence Cinéma / Arts du spectacle (mention Arts, parcours cinéma)**
+- 3 ans à l'université, plus théorique : histoire du cinéma, analyse, esthétique, avec de la pratique selon les facs.
+- Moins sélective à l'entrée, mais beaucoup d'étudiants et un fort tri en cours de route.
+- Mieux adaptée si tu vises la réalisation, l'écriture, la critique, ou si tu veux garder la porte ouverte vers un master, une école, ou l'enseignement.
+
+**Les écoles comme la Fémis, l'ENS Louis-Lumière, l'École de la Cité…**
+- Oui, c'est après : elles recrutent bac+2 minimum (souvent plus), sur concours — épreuves créatives, dossiers de films, culture ciné, entretiens. La Fémis est très sélective, avec un concours propre, hors Parcoursup.
+- Beaucoup de candidats y arrivent après un BTS audiovisuel, une licence, ou même en ayant déjà travaillé sur des tournages. Un bon dossier de courts-métrages pèse souvent plus que le diplôme lui-même.
+- Je n'ai pas d'information vérifiée sur les modalités précises de ces concours : va voir directement les sites de la Fémis et de l'ENS Louis-Lumière, ils publient les conditions d'inscription et les épreuves.
+
+**Mon conseil de départ :** si tu es plutôt « je veux mettre les mains sur les images dès septembre », le BTS. Si tu es plutôt « je veux comprendre le cinéma, écrire, réaliser, et viser une école ensuite », la licence — quitte à faire des films à côté, car c'est ton book qui décidera, pas ton diplôme.
+
+Deux questions pour affiner :
+1. Tu es en quel bac, avec quelles spécialités (générale, STI2D, autre) ?
+2. Tu es dans quelle ville ou région, et tu es prêt à déménager ?
+=== FIN TACHE oid=5c36df0489 ===
+
+=== TACHE oid=9e92e02560 ===
+PROFIL : etudiant ; tags : reorientation, sante-vers-info
+
+QUESTION DU JEUNE :
+J'ai rate PASS, je veux aller vers l'informatique. Je repars de zero en L1 ou il y a des passerelles ?
+
+REPONSE DE L'ASSISTANT :
+Bonne nouvelle : tu ne repars pas forcément de zéro. Tout dépend d'une chose : as-tu validé tes 60 crédits ECTS du PASS ou pas ?
+
+**Si tu as validé tes 60 ECTS** (mais que tu n'as pas été pris en médecine/pharma/odontologie/maïeutique) : le PASS permet de poursuivre en deuxième année de licence, si tu ne souhaites plus accéder aux formations de santé (Ministère de l'Enseignement supérieur). Concrètement, pour une L2 informatique, c'est ton université qui examine ton dossier — ta mineure hors santé compte beaucoup. Si ta mineure était proche de l'informatique (maths, sciences), c'est un vrai atout. Contacte le service de scolarité ou la commission pédagogique de la licence info de ton université.
+
+**Si tu n'as pas validé les 60 ECTS** : tu ne peux pas redoubler ton année de PASS (Ministère de l'Enseignement supérieur). Mais tu peux te réorienter vers un autre parcours de formation conduisant à un diplôme national de licence (Ministère de l'Enseignement supérieur) — donc une L1 informatique, par exemple. Deux voies pour ça :
+
+- **En cours d'année** : en général, l'université permet de se réorienter en fin de premier semestre de L1. Il faut s'adresser au secrétariat de ton université avant la fin du mois de décembre pour connaître la procédure (Service-public.fr). Si tu es en plein premier semestre, va voir ton scolarité vite — tu pourrais peut-être limiter la casse.
+- **À la prochaine rentrée** : via Parcoursup, qui permet de reprendre une nouvelle formation à la rentrée suivante (Service-public.fr). Tu candidateras avec ton dossier de bac+1 (notes de PASS, bulletins de terminale, projet de motivation). Une réorientation motivée vers l'informatique est souvent bien reçue.
+
+Deux précisions importantes :
+- L'année de réorientation ne peut pas se faire dans une première année d'un parcours santé, et tu ne pourras pas y suivre ni valider les crédits relevant du domaine de la santé (Légifrance).
+- À la fin de cette année de réorientation, tu ne pourras pas candidater à l'accès en 2e ou 3e année de médecine, pharmacie, odontologie ou maïeutique (Légifrance). Autrement dit : ce choix ferme la porte santé pour cette année-là — à considérer si tu gardais une petite idée d'y revenir.
+
+Pour t'aider à chercher concrètement, dis-moi :
+1. As-tu validé tes 60 ECTS, ou au moins ton premier semestre ?
+2. Dans quelle ville ou zone cherches-tu ta formation ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence "accès santé" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)
+- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)
+- Légifrance : « Section 1 : Modalités d'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (Articles R631-1 à R631-1-12) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-09-27)
+=== FIN TACHE oid=9e92e02560 ===
+
+=== TACHE oid=53a97efa63 ===
+PROFIL : lyceen ; tags : parcoursup, calendrier
+
+QUESTION DU JEUNE :
+Quand est-ce que je dois avoir fini mes voeux Parcoursup cette annee ? Et combien je peux en mettre ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas cette information vérifiée : mon outil couvre les chiffres des formations (places, taux d'accès, insertion…), mais pas le calendrier ni les règles de saisie des vœux, qui changent d'une année à l'autre.
+
+Pour les dates exactes et le nombre de vœux autorisés cette année, la source fiable c'est le site officiel : **parcoursup.fr** (rubrique « calendrier ») et l'Onisep. Ton lycée a aussi un calendrier affiché, et les professeurs principaux sont au courant des échéances.
+
+Ce que je peux faire, en revanche, c'est t'aider à **construire ta liste de vœux** : chercher des formations par ville, par domaine, comparer leur sélectivité et leurs débouchés.
+
+Tu cherches dans quel domaine, et autour de quelle ville ?
+=== FIN TACHE oid=53a97efa63 ===
+
+=== TACHE oid=185b730b7b ===
+PROFIL : etudiant ; tags : master, miage, alternance
+
+QUESTION DU JEUNE :
+Master MIAGE en alternance : quelles universites le proposent et c'est quoi le niveau d'entree ?
+
+REPONSE DE L'ASSISTANT :
+Le MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises) est un master d'informatique tourné vers la gestion de l'entreprise. J'ai trouvé **19 formations MIAGE en alternance** dans la base MonMaster. Voici l'essentiel.
+
+## Niveau d'entrée
+
+MonMaster est ouvert à toute personne **titulaire ou en cours d'obtention d'un diplôme de niveau bac+3**. Les diplômes conférant le grade de licence — licence nationale, licence professionnelle, BUT — permettent de candidater en master ; pour les autres diplômes bac+3 sans reconnaissance nationale, c'est l'établissement qui décide de retenir ou non la candidature (MonMaster). Les candidatures en première année de master (M1) se font toutes via la plateforme monmaster.gouv.fr, avec un dossier commun à toutes tes candidatures (MonMaster).
+
+En pratique, le MIAGE recrute surtout des licenciés en informatique ou en MIAGE, mais le diplôme requis reste le bac+3.
+
+## Les universités qui le proposent en alternance
+
+**Région parisienne :**
+- **Université Paris Nanterre** (Nanterre) — parcours « Systèmes d'Information fiables et intelligence des données » en apprentissage : 878 candidatures lors de la campagne précédente, 22 places (campagne en cours)
+- **Université Paris Cité** (Paris) — « Valorisation et Protection des Données de l'Entreprise » : 579 candidatures, 26 places
+- **Université Paris 1 Panthéon-Sorbonne** (Paris) — parcours « Intelligent Business informatics » (1 081 candidatures, 28 places) et « Sustainable Business informatics » (618 candidatures, 29 places)
+- **Université PSL** (Paris) — MIAGE M1 : 1 727 candidatures, 48 places
+- **Université Paris-Saclay** — « Ingénierie logicielle pour le Web » en apprentissage à Évry (720 candidatures, 25 places) et « Informatique décisionnelle » en apprentissage à Orsay (1 407 candidatures, 50 places)
+
+**Grand Ouest et Nord :**
+- **Université de Rennes** — parcours Alternance : 818 candidatures, 25 places
+- **Nantes Université** — deux formations MIAGE : 355 et 357 candidatures, 19 et 20 places
+- **Université de Lille** (Villeneuve-d'Ascq) — « Ingénierie des projets informatiques nouvelles technologies » en alternance : 426 candidatures, 5 places
+
+**Est, Centre et Sud :**
+- **Université de Picardie Jules-Verne** (Amiens) : 609 candidatures, 45 places
+- **Université d'Orléans** : 503 candidatures, 37 places
+- **Aix-Marseille Université** (Aix-en-Provence) : 50 places (nombre de candidatures non publié)
+- **Université Côte d'Azur** (Biot) : 677 candidatures, 6 places
+- **Université des Antilles** (Pointe-à-Pitre) : 89 candidatures, 15 places
+
+**À noter :** deux masters MIAGE (Université Grenoble Alpes à Saint-Martin-d'Hères, 41 places, et Université de Lorraine à Nancy, 3 places) sont **absents de MonMaster 2026** — leurs chiffres datent de la session 2025, vérifie sur leur site si elles recrutent encore.
+
+## Sur la sélectivité
+
+Le **taux d'accès n'est pas publié** pour ces masters : MonMaster ne l'affiche pas, et pour les masters en alternance il n'est pas affiché par règle. Les chiffres ci-dessus (candidatures de la campagne précédente, capacité de la campagne en cours) donnent une idée de la demande : les parcours parisiens concentrent plusieurs centaines à plus de mille candidatures pour quelques dizaines de places, tandis que Nantes, Amiens ou Orléans sont nettement moins demandés.
+
+Tu es en licence info, en BUT, ou tu envisages plutôt une autre voie avant le master ?
+
+Sources :
+- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)
+- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)
+=== FIN TACHE oid=185b730b7b ===
+
+=== TACHE oid=e6c8ed7038 ===
+PROFIL : lyceen ; tags : mobilite, internat, geo
+
+QUESTION DU JEUNE :
+Je suis en zone rurale dans la Creuse, il y a rien pres de chez moi. Comment je fais pour etudier ailleurs sans que ca coute une fortune ?
+
+REPONSE DE L'ASSISTANT :
+Partir de la Creuse pour étudier, c'est ce que font beaucoup d'élèves de zones rurales, et il existe des leviers officiels pour limiter la facture. Le plus gros poste de dépense, c'est le logement — et c'est justement là que tu as des solutions.
+
+**Le logement Crous, ta piste n°1**
+
+- Les résidences du Crous proposent des logements individuels à prix modérés, situés près des lieux d'étude et desservis par les transports en commun (Service-public.fr).
+- En résidence traditionnelle : chambre meublée de 9 à 14 m² ou studio de 15 à 20 m², de 200 € à 500 € par mois selon le type de logement (Service-public.fr).
+- En résidence conventionnée (logement HLM meublé, du studio au T3) : exemple de loyer moyen de 400 € par mois pour un T1 (Service-public.fr).
+- Ces logements ouvrent droit à une aide : l'ALS pour les résidences traditionnelles, l'APL pour les conventionnées, ce qui réduit encore le loyer réel (Service-public.fr).
+- Point important pour toi : l'attribution se fait selon les mêmes critères que le calcul des bourses — ta situation personnelle, les revenus, la composition de la famille, l'éloignement géographique et les résultats. Venir de loin, comme toi depuis la Creuse, joue en ta faveur (Service-public.fr).
+- La demande se fait sur TrouverUnLogement.LesCrous.fr : en phase complémentaire, à partir du 7 juillet 2026, tous les étudiants (boursiers ou non) peuvent consulter les offres restantes et réserver ; de nouvelles offres sont mises en ligne tout au long de l'été selon les désistements, et il n'y avait pas de liste d'attente (Service-public.fr). Tu peux aussi consulter Lokaviz, les logements mis en location par des particuliers (Service-public.fr).
+
+**Ce que je n'ai pas en version vérifiée**
+
+Je n'ai pas dans ma base les critères et montants précis des bourses CROUS, ni les frais d'inscription exacts, ni la rémunération des apprentis, ni le détail des dispositifs comme la garantie Visale ou les aides à la mobilité. Je ne veux pas te donner de chiffres de mémoire : vérifie ces points sur etudiant.gouv.fr, service-public.fr ou directement auprès du Crous. Pense aussi à l'alternance (contrat d'apprentissage), où tu es salarié de ton entreprise pendant la formation — mais pour les montants, là non plus je n'ai rien de vérifié à te donner.
+
+**Pour choisir où partir**
+
+Quelques repères généraux : un BTS dure 2 ans, le plus souvent en lycée ; un BUT dure 3 ans, en IUT ; une licence dure 3 ans, à l'université. Ces formations existent dans beaucoup de villes moyennes, pas seulement dans les métropoles — depuis la Creuse, des villes comme Limoges, Poitiers ou Clermont-Ferrand sont des destinations classiques, avec des résidences Crous et des loyers souvent moins chers qu'à Paris.
+
+Pour aller plus loin et te proposer des formations concrètes avec leurs coûts, dis-moi :
+
+1. Quel domaine t'intéresse (ou quelles matières tu aimes) ?
+2. Tu es en quelle voie de bac, et avec quelles spécialités ?
+
+Sources :
+- Service-public.fr : « Comment demander un logement étudiant au Crous ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31912 (relevé le 2026-09-27)
+=== FIN TACHE oid=e6c8ed7038 ===
+
+=== TACHE oid=807d29a9a2 ===
+PROFIL : etudiant ; tags : vae, hors-persona-limite
+
+QUESTION DU JEUNE :
+J'ai un BTS et 2 ans de boulot, je veux reprendre en licence pro. Je passe par Parcoursup ou pas ?
+
+REPONSE DE L'ASSISTANT :
+Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.
+=== FIN TACHE oid=807d29a9a2 ===
+
+=== TACHE oid=1fd4974755 ===
+PROFIL : etudiant ; tags : but-vers-ecole, admissions-paralleles
+
+QUESTION DU JEUNE :
+Je suis en BUT GEII 2e annee. Je veux integrer une ecole d'ingenieur apres, comment ca marche les admissions paralleles ?
+
+REPONSE DE L'ASSISTANT :
+Bonne nouvelle d'abord : ton BUT GEII est un diplôme de niveau 6, au même niveau qu'une licence (Service-public.fr) — c'est exactement le genre de diplôme qui ouvre les admissions parallèles vers les écoles d'ingénieurs.
+
+Mais je vais être honnête avec toi : ma base de procédures officielles ne couvre pas les modalités précises des admissions parallèles en école d'ingénieurs (calendrier, concours, dossiers, entretiens, à quel semestre on entre). Je ne veux pas te raconter des règles de mémoire et me tromper.
+
+Ce que je te conseille de faire :
+
+- **La Conférence des Grandes Écoles (CGE)** publie chaque année les modalités des admissions parallèles : c'est la source de référence pour ce recrutement-là.
+- **Les sites des écoles elles-mêmes** : chaque école recrute sur ses propres modalités, et beaucoup publient des pages dédiées aux candidats issus de BUT (souvent avec des entrées en 1re année du cycle ingénieur, parfois avec des passerelles selon les compétences validées).
+- **L'Onisep** a des fiches sur les passerelles BUT → école d'ingénieurs.
+
+Deux points de vigilance que je peux te donner sans inventer : les écoles regardent ton dossier sur les deux années de BUT (notes, projet, stages), donc ta 2e année compte autant que la 1re ; et les candidatures se font généralement directement auprès des écoles, pas via Parcoursup — mais vérifie les dates exactes sur leurs sites, ça varie.
+
+Si tu veux, je peux t'aider autrement : par exemple chercher dans ma base les écoles d'ingénieurs (celles avec prépa intégrée y figurent), ou comparer des formations si tu as déjà des écoles en tête. Tu vises une région en particulier ?
+
+Sources :
+- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)
+=== FIN TACHE oid=1fd4974755 ===
+
+=== TACHE oid=a185f43cc8 ===
+PROFIL : etudiant ; tags : master-selection, criteres
+
+QUESTION DU JEUNE :
+Comment les masters selectionnent sur MonMaster ? C'est que la moyenne ou la lettre compte ?
+
+REPONSE DE L'ASSISTANT :
+Je vais être franc avec toi : je n'ai pas d'information vérifiée sur les critères de sélection exacts des masters sur MonMaster (le poids de la moyenne, de la lettre de motivation, du parcours, etc.). Ce n'est pas dans ma base, et je ne veux pas te donner des règles qui varieraient d'une formation à l'autre.
+
+Ce que je peux te dire :
+- Chaque master affiche ses propres critères et attendus sur sa fiche MonMaster : c'est là qu'il faut regarder, formation par formation, car ils ne sont pas uniformes.
+- Pour les modalités précises (composition du dossier, entretiens éventuels, barèmes), la source officielle c'est MonMaster.fr et le site de l'université concernée.
+
+Ce que je peux faire avec mes données : pour les masters en informatique et en maths, j'ai les chiffres de chaque formation (capacité, taux d'accès, nombre de candidatures). Ça ne te dit pas *comment* ils sélectionnent, mais ça te dit à quel point c'est tendu.
+
+Tu vises des masters dans quel domaine ? Si c'est l'informatique ou les maths, donne-moi une ville ou un établissement et je te sors les chiffres.
+=== FIN TACHE oid=a185f43cc8 ===
+
+=== TACHE oid=ce912cccc5 ===
+PROFIL : etudiant ; tags : doctorat, recherche
+
+QUESTION DU JEUNE :
+Je suis en M1 biologie, je veux faire un doctorat. Comment on trouve un financement et c'est quoi le calendrier ?
+
+REPONSE DE L'ASSISTANT :
+Bonne nouvelle et mauvaise nouvelle : ma base de procédures officielles couvre Parcoursup, MonMaster, les bourses étudiantes, la césure, la réorientation… mais pas le financement du doctorat. Je n'ai donc pas d'information vérifiée à te donner sur les contrats doctoraux, les bourses CIFRE ou le calendrier précis des candidatures — je préfère te le dire clairement plutôt que d'inventer des dates.
+
+Voici ce que je peux te dire en toute honnêteté, comme pistes à vérifier auprès des sources officielles :
+
+**Par où passer**
+- L'interlocuteur central, c'est l'**école doctorale** de ton université (ou celle où tu veux faire ta thèse) : c'est elle qui gère les candidatures, les contrats et le calendrier. Commence par la contacter dès maintenant, en M1.
+- Le premier pas concret, c'est de **trouver un sujet et un directeur de thèse** : contacte les équipes de labo qui t'intéressent, regarde les sujets proposés sur le portail national des thèses (theses.fr) et sur les sites des écoles doctorales.
+
+**Les pistes de financement à explorer** (à vérifier auprès des organismes concernés)
+- Le **contrat doctoral** de l'université ou d'un organisme de recherche (CNRS, INSERM, INRAE pour la biologie…) : ce sont des appels à sujets, souvent publiés au printemps pour un démarrage à la rentrée suivante — mais chaque école doctorale a son propre calendrier, donc vérifie auprès de la tienne.
+- La **convention CIFRE** : la thèse se fait en collaboration avec une entreprise, qui te salarie. Ça se monte via l'ANRT, avec une entreprise partenaire.
+- Des **bourses** de certaines universités, régions ou fondations, selon les endroits.
+
+**Où vérifier tout ça**
+- Le site de ton école doctorale et le service doctoral de ton université (c'est la source la plus fiable pour le calendrier).
+- Le portail theses.fr et le site du ministère de l'Enseignement supérieur (rubrique doctorat).
+- Le site de l'ANRT pour les CIFRE.
+
+Un dernier point : ma base de formations couvre en détail l'informatique, le numérique, la santé et les maths — pas les masters ni les doctorats en biologie. Si tu veux, je peux quand même t'aider sur les procédures transversales (bourses sur critères sociaux, césure pendant le M2 pour faire un stage en labo à l'étranger, par exemple). Ça t'intéresse ?
+=== FIN TACHE oid=ce912cccc5 ===
+
+=== TACHE oid=03b826e1b7 ===
+PROFIL : etudiant ; tags : reorientation-tardive, m1
+
+QUESTION DU JEUNE :
+Je suis en M1 droit des affaires et je me rends compte que je veux faire de l'urbanisme. C'est trop tard pour changer ?
+
+REPONSE DE L'ASSISTANT :
+Non, ce n'est pas trop tard — et tu as même plusieurs options. Mais d'abord une précision honnête : ma base de chiffres couvre en détail l'informatique, le numérique, la santé et les maths. L'urbanisme n'y est pas couvert, donc je ne te donnerai pas de chiffres sur ces masters ; en revanche, les procédures de candidature, elles, sont les mêmes pour tous.
+
+Tu peux candidater : la plateforme est ouverte à toute personne titulaire d'un diplôme de niveau bac+3, et tu as ta licence de droit (MonMaster). L'admission se fait sur dossier, entretien ou concours selon la formation, et chaque fiche MonMaster indique les diplômes conseillés, les attendus et les critères d'examen des candidatures — regarde-les attentivement, car une commission d'enseignants classe les candidats selon ces critères (MonMaster). Bon point : il n'y a aucune priorité géographique, ton dossier est jugé sur le mérite académique partout (MonMaster). Coût de cette option : une année de plus.
+
+Renseigne-toi directement auprès des responsables de formation, et soigne la motivation dans ton dossier.
+
+**Option 3 : le pont droit-urbanisme.** Ton profil juridique est un vrai atout : regarde les M2 en droit de l'urbanisme, de la construction ou de l'environnement, et les masters d'aménagement qui recrutent des juristes. Tu restes dans le droit tout en travaillant sur l'urbanisme — c'est souvent le chemin le plus rentable depuis un M1 droit des affaires.
+
+Deux choses utiles à savoir :
+- Sur chaque fiche MonMaster, tu trouves les places disponibles, le taux d'accès de l'an dernier, les critères de recrutement et les taux d'insertion — de quoi comparer les formations avant de candidater.
+- Si tu étais refusé partout après avoir candidaté via MonMaster, il existe une procédure de saisine du recteur, avec ta licence, tes relevés de licence et ton CV (MonMaster).
+
+Je n'ai pas les dates précises de la prochaine campagne dans mes sources vérifiées : consulte monmaster.gouv.fr pour le calendrier.
+
+Une question pour t'aider à trancher : tu veux l'urbanisme côté juridique et réglementaire, ou côté aménagement et projet urbain ?
+
+Sources :
+- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)
+- MonMaster : « La candidature — La plateforme nationale des masters », https://information.monmaster.gouv.fr/candidater/ (relevé le 2026-09-27)
+- MonMaster : « L'examen des candidatures — La plateforme nationale des masters », https://information.monmaster.gouv.fr/lexamen-des-candidatures/ (relevé le 2026-09-27)
+- MonMaster : « La saisine du recteur — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-saisine-du-recteur/ (relevé le 2026-09-27)
+=== FIN TACHE oid=03b826e1b7 ===
+
+=== TACHE oid=7da939b414 ===
+PROFIL : lyceen ; tags : sante, pass-las, geo
+
+QUESTION DU JEUNE :
+Je veux devenir medecin, je suis a Bordeaux. PASS ou LAS ? Et est-ce que je peux faire la LAS avec une licence de psycho ?
+
+REPONSE DE L'ASSISTANT :
+Oui, tu peux faire une LAS psycho à Bordeaux — elle existe. Mais d'abord, il faut que tu comprennes le système, et surtout son calendrier.
+
+## PASS ou LAS : le système actuel
+
+- **Le PASS** est une seule année post-bac, proposée uniquement par les universités ayant une UFR santé. Il s'articule autour d'une majeure santé et d'une mineure hors santé (droit, lettres…), sur deux semestres, pour au moins 60 ECTS (Ministère de l'Enseignement supérieur). Il convient à des étudiants solides dans les disciplines scientifiques (Ministère de l'Enseignement supérieur). On ne peut pas redoubler son année de PASS ; si elle n'est pas validée, on se réoriente vers un autre parcours de licence (Ministère de l'Enseignement supérieur). Après un PASS validé, tu peux aussi poursuivre en 2e année de LAS pour tenter une seconde fois l'accès aux formations MMOP (médecine, maïeutique, odontologie, pharmacie) (Ministère de l'Enseignement supérieur).
+- **La LAS** est une licence classique avec une option santé de 10 ECTS. Avec 60 ECTS validés en fin de 1re année, tu peux candidater aux formations MMOP ; tu peux aussi choisir de ne candidater qu'en 2e ou 3e année, ou de ne valider que la moitié de tes ECTS santé en L1 pour tenter en L2 (Ministère de l'Enseignement supérieur).
+
+En short : PASS = tout misé sur le santé dès la 1re année, sans redoublement possible ; LAS = une licence comme plan B solide, et la possibilité de tenter l'accès en fin de L1, L2 ou L3.
+
+## ⚠️ Le calendrier change : réforme annoncée pour la rentrée 2027
+
+Le PASS et la LAS seront remplacés par un **cursus unique** dès la rentrée 2027 — c'est une mesure **annoncée** (présentée le 17 avril 2026), pas encore en vigueur. Tous les étudiants suivraient une même première année harmonisée nationalement, en 3 blocs : santé, disciplinaire (biologie, droit, sciences humaines…), transversal (Service-public.fr). Une passerelle élargie est aussi prévue pour les titulaires d'une licence complète (Service-public.fr). Selon l'année où tu entres à l'université, la question PASS/LAS ne se posera donc peut-être pas pour toi.
+
+## La LAS psycho à Bordeaux
+
+**Licence - Portail Psychologie / Anthropologie / Sciences de l'éducation, Université de Bordeaux - Site Victoire, Bordeaux** : c'est bien une LAS. 20 places (session 2025), 3 305 candidats ayant postulé (session 2025), taux d'accès de 11 % (session 2025) — c'est la part des candidats qui ont reçu une proposition, pas une probabilité pour toi. La fiche la présente comme une formation non sélective.
+
+20 places, c'est peu. Autres LAS trouvées à moins de 10 km (places et taux d'accès, session 2025) :
+- **Licence - Portail Philosophie**, Université Bordeaux Montaigne, Pessac : 45 places, taux d'accès 53 %
+- **Licence - Portail Sciences et technologies**, Université de Bordeaux, Talence : 40 places, 49 % (autre portail : 80 places, 32 %)
+- **Licence - Portail Droit**, Université de Bordeaux, Talence : 30 places, 31 %
+- **Licence - Portail Economie et gestion**, Université de Bordeaux, Talence : 30 places, 31 %
+- **Licence - Portail STAPS**, Université de Bordeaux, Pessac : 30 places, 5 %
+
+Et l'Université de Bordeaux propose 8 formations PASS à Talence, de 45 à 595 places, avec des taux d'accès de 6 % à 37 % (session 2025).
+
+## Deux repères chiffrés
+
+- À l'Université de Bordeaux, les places en médecine publiées pour la rentrée 2026/27 sont identiques par voie : 195 en voie PASS et 195 en voie LAS (portée université).
+- Au niveau national, voie LAS (session 2024, néo-bacheliers inscrits en 2022) : passage en médecine en 1 ou 2 ans : 14,1 % ; passage en MMOPK en 1 an : 19,5 % ; en 1 ou 2 ans : 25,7 %. PASS et LAS ensemble : 40,1 %. Ce sont des taux nationaux, pas ceux de l'université de Bordeaux.
+
+Pour t'aider à trancher, deux questions :
+- En quelle classe es-tu cette année (par exemple terminale ou première) ?
+- Quelles spécialités as-tu choisies ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence "accès santé" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)
+- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)
+=== FIN TACHE oid=7da939b414 ===

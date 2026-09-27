@@ -1,0 +1,393 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 12, oid dans l'ordre : f887cfecb8, 4716238273, df84ff396a, fba620fedb, 5e2240b033, 9f3352748a, 3590789b56, 896ff7d625, 78128d6479, 2311d7fc84, 497e01868e, f1eceffb7a
+
+=== TACHE oid=f887cfecb8 ===
+PROFIL : etudiant ; tags : master-refus, plan-b
+
+QUESTION DU JEUNE :
+J'ai eu que des refus sur MonMaster en psycho. Il me reste quoi comme options pour la rentree ?
+
+REPONSE DE L'ASSISTANT :
+Désolé pour ces refus, c'est dur — mais il te reste plusieurs leviers, et certains ont des délais courts, alors on va vite.
+
+**1. La phase complémentaire de MonMaster**
+Si elle est encore ouverte, tu peux y formuler de nouvelles candidatures tout en conservant celles de la phase principale, à condition de classer toutes tes candidatures par ordre de préférence (MonMaster). Attention : toutes les formations n'y sont pas proposées, car beaucoup ont atteint leur capacité d'accueil ; certaines affichent un nombre de places restantes, d'autres le libellé « places susceptibles de se libérer », ce qui signifie qu'elles n'ont pas encore épuisé leur liste d'attente mais veulent renforcer leur recrutement (MonMaster). Va vérifier sur monmaster.gouv.fr ce qui reste proposé en psycho.
+
+**2. La saisine du recteur — c'est ton droit, et le délai est court**
+Si tu as été refusé sur l'ensemble de tes candidatures en master et que tu as ta licence, tu peux saisir le recteur de région académique via un téléservice national, **dans un délai de 15 jours** à compter de la réception de ton dernier refus (ou de l'obtention de ta licence si elle arrive après) (MonMaster), (Légifrance). Le recteur doit alors te présenter **au moins trois propositions d'admission** dans une formation conduisant au diplôme national de master, après accord des chefs d'établissement (Légifrance). Deux choses à savoir : ces propositions ne seront pas forcément en psychologie, et tu auras 8 jours pour accepter chaque proposition via la plateforme, sinon elle est considérée comme refusée (MonMaster).
+
+**3. Si rien ne se débloque pour cette rentrée**
+- Tu peux te réorienter vers une autre formation via Parcoursup : les étudiants titulaires du bac qui veulent s'inscrire en première année d'enseignement supérieur passent par là, et cela permet de reprendre une nouvelle formation à la rentrée suivante (Parcoursup), (Service-public.fr).
+- Tu peux retenter MonMaster l'année prochaine : depuis la rentrée 2023, toutes les candidatures en première année de master passent par la plateforme, avec un calendrier national (MonMaster).
+
+Une précision honnête : ma base de données ne couvre les masters qu'en informatique et en maths, pas en psychologie — je ne peux donc pas chercher pour toi les places restantes en psycho. MonMaster reste la source pour ça.
+
+Deux questions pour t'aider au mieux :
+1. Quand as-tu reçu ton dernier refus ?
+2. Es-tu prêt·e à envisager un master dans un autre domaine que la psychologie ?
+
+Sources :
+- MonMaster : « La phase complémentaire — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-phase-complémentaire-et-la-gestion-des-désistements/ (relevé le 2026-09-27)
+- MonMaster : « La saisine du recteur — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-saisine-du-recteur/ (relevé le 2026-09-27)
+- Légifrance : « Section 2 : Le deuxième cycle (Articles D612-33 à D612-36-4) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864476/ (relevé le 2026-09-27)
+- Parcoursup : « Qui est concerné par Parcoursup ? | Parcoursup », https://www.parcoursup.gouv.fr/decouvrir-parcoursup/qui-est-concerne-par-parcoursup-1062 (relevé le 2026-09-27)
+- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)
+- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)
+=== FIN TACHE oid=f887cfecb8 ===
+
+=== TACHE oid=4716238273 ===
+PROFIL : etudiant ; tags : alternance, master, trouver-entreprise
+
+QUESTION DU JEUNE :
+Je suis accepte en master marketing en alternance mais j'ai pas d'entreprise. Si je trouve pas d'ici septembre je perds ma place ?
+
+REPONSE DE L'ASSISTANT :
+Je ne peux pas te répondre avec certitude : ça dépend entièrement des règles de ton établissement, et je n'ai pas cette information vérifiée. Ce qui est sûr, c'est que ce n'est pas une règle nationale — chaque école ou université fixe ses propres conditions.
+
+Voici ce que je te conseille de faire dès maintenant :
+
+1. **Contacte le responsable du master ou le service alternance de l'école** et pose-lui ces questions précises :
+   - quelle est la date limite pour signer un contrat d'alternance ?
+   - que se passe-t-il si je ne l'ai pas à cette date : bascule possible en formation initiale, report, ou annulation de la place ?
+   - est-ce que l'école m'aide à chercher une entreprise (offres partenaires, CVthèque, événements de recrutement) ?
+
+2. **Commence ta recherche tout de suite**, sans attendre septembre : les entreprises recrutent leurs alternants plusieurs mois avant la rentrée. Ton école a peut-être déjà des offres à te proposer.
+
+3. **Garde en tête les pistes classiques** : le réseau de l'école, les anciens diplômés, LinkedIn, et les entreprises qui recrutent des alternants en marketing régulièrement.
+
+Si tu me dis dans quelle ville est ton master, je peux te donner un coup de main sur d'autres pistes. Et pour les règles exactes de ton école, c'est vraiment elle la seule source fiable — n'hésite pas à lui écrire aujourd'hui plutôt qu'en septembre.
+=== FIN TACHE oid=4716238273 ===
+
+=== TACHE oid=df84ff396a ===
+PROFIL : lyceen ; tags : dut-vs-licence, chimie
+
+QUESTION DU JEUNE :
+J'adore la chimie. BUT chimie ou licence chimie pour aller vers la recherche ?
+
+REPONSE DE L'ASSISTANT :
+Pour aller vers la recherche, la licence chimie est le chemin le plus direct — mais le BUT chimie ne t'en ferme pas la porte.
+
+**Le point de départ : la recherche, c'est le doctorat (bac+8), donc il te faut d'abord un master (bac+5).**
+
+- **Licence chimie** : 3 ans à l'université. Formation théorique et académique, pensée pour la poursuite d'études : licence → master → doctorat. C'est la voie classique vers la recherche publique.
+- **BUT chimie** : 3 ans en IUT. Formation professionnalisante, très concrète (TP, stages, souvent de l'alternance), pensée d'abord pour l'insertion comme technicien de laboratoire. Les poursuites d'études existent — master sur dossier, écoles d'ingénieurs — mais l'entrée en master n'y est pas automatique : c'est une sélection sur dossier. Et si tu es titulaire d'un BUT, tu ne peux pas saisir le recteur de région académique si tu n'as reçu aucune réponse positive à tes candidatures en master : ce filet de sécurité est réservé aux titulaires d'une licence (MonMaster).
+
+**En pratique :**
+- Objectif clairement la recherche académique → la licence chimie, c'est le parcours le plus fluide.
+- Tu veux d'abord une formation très pratique, avec la possibilité d'aller en entreprise → le BUT chimie, puis master sur dossier ou école d'ingénieurs (qui mène aussi à la recherche via le doctorat).
+- Il existe aussi une troisième voie : la classe préparatoire (2 ans) puis une école d'ingénieurs, dont certaines mènent à la recherche.
+
+Une précision honnête : ma base ne couvre pas encore la chimie en détail, donc je ne peux pas te donner les chiffres (taux d'accès, places, insertion) des BUT et licences chimie. Pour tout ce qui est procédure (Parcoursup, bourses, calendrier), je peux chercher les règles officielles.
+
+Pour t'aider à affiner : tu es en quelle voie de bac, avec quelles spécialités ? Et dans quelle ville ou zone envisages-tu d'étudier ?
+
+Sources :
+- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)
+=== FIN TACHE oid=df84ff396a ===
+
+=== TACHE oid=fba620fedb ===
+PROFIL : etudiant ; tags : master-etranger, reconnaissance
+
+QUESTION DU JEUNE :
+Je veux faire mon master en Belgique en logopedie. Le diplome est reconnu en France apres ?
+
+REPONSE DE L'ASSISTANT :
+Bonne question, et elle mérite une réponse claire : je n'ai pas de données vérifiées sur les formations belges ni sur les procédures de reconnaissance, donc je vais te donner les repères généraux et te dire où vérifier.
+
+Ce que je peux te dire :
+
+- En Belgique francophone, la profession s'appelle « logopédie » ; en France, c'est « orthophonie ». Même métier, deux noms.
+- L'orthophonie est une **profession réglementée** en France : pour l'exercer, il faut un diplôme d'État (ou une autorisation d'exercice). Un diplôme étranger n'est donc pas automatiquement reconnu : il faut passer par une **procédure officielle de reconnaissance**, qui examine la formation suivie (contenu, durée, stages cliniques) avant d'autoriser l'exercice.
+- Concrètement, cette reconnaissance passe par le ministère chargé de la Santé. Je ne peux pas te garantir que le diplôme belge sera reconnu ni te détailler la procédure exacte : vérifie-le **avant** de t'inscrire, directement auprès du ministère de la Santé et sur Parcoursup/Onisep, qui ont des pages sur l'exercice d'une profession de santé avec un diplôme étranger.
+
+Mon conseil : contacte aussi l'école belge elle-même et demande si ses diplômés français ont déjà obtenu la reconnaissance en France — c'est souvent le meilleur indicateur.
+
+Ma base ne couvre que la France (Parcoursup, MonMaster, insertion), donc je ne peux pas te chiffrer les formations belges. Si tu veux, je peux en revanche te montrer les formations d'orthophonie en France (ce sont des formations sélectives post-bac) pour comparer — dis-moi ta ville ou ta zone et je regarde ce qui existe autour de toi.
+=== FIN TACHE oid=fba620fedb ===
+
+=== TACHE oid=5e2240b033 ===
+PROFIL : lyceen ; tags : sciences-po, concours
+
+QUESTION DU JEUNE :
+Comment on rentre a Sciences Po Paris en 2026 ? Il y a encore un concours ou c'est que le dossier ?
+
+REPONSE DE L'ASSISTANT :
+Bonne question, mais je vais être honnête avec toi : sur les **modalités d'admission à Sciences Po Paris en 2026** (concours, dossier, épreuves éventuelles), je n'ai pas d'information vérifiée dans ma base. Je ne peux donc pas te dire si c'est encore sur dossier ou s'il y a un concours — pour ça, la source fiable c'est le site de Sciences Po (rubrique admissions), Parcoursup et l'Onisep. Ne te fie pas aux souvenirs des uns et des autres : les procédures changent, vérifie les modalités de la session qui te concerne.
+
+Ce que j'ai pu vérifier dans ma base, en revanche, ce sont les formations de Sciences Po Paris qui passent par Parcoursup. Il y en a deux, des doubles diplômes avec des licences de maths :
+
+**Licence double diplôme « Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques appliquées et Sciences sociales »** — Institut d'études politiques de Paris - Sciences Po, Paris (public, formation sélective) :
+- 20 places (session 2025)
+- 338 candidats ayant postulé (session 2025)
+- Taux d'accès : 10 % (session 2025) — c'est la part des candidats qui ont reçu une proposition, pas tes chances personnelles
+- 100 % des admis venaient d'un bac général (session 2025)
+
+**Licence double diplôme « Mathématiques - Sciences et Sciences sociales / Spécialité Mathématiques »** — Institut d'études politiques de Paris - Sciences Po, Paris (public, formation sélective) :
+- 24 places (session 2025)
+- 302 candidats ayant postulé (session 2025)
+- Taux d'accès : 18 % (session 2025)
+- 100 % des admis venaient d'un bac général (session 2025)
+
+Pour le bachelor « classique » de Sciences Po (le Collège universitaire), je n'en trouve pas dans ma base Parcoursup : il ne semble pas passer par la plateforme, ce qui veut dire que sa procédure est propre à l'établissement. Là encore, les modalités exactes (dossier, entretien, sessions) sont à vérifier directement sur leur site.
+
+Tu vises plutôt le bachelor général de Sciences Po, ou un de ces doubles diplômes maths-sciences sociales ?
+=== FIN TACHE oid=5e2240b033 ===
+
+=== TACHE oid=9f3352748a ===
+PROFIL : lyceen ; tags : oral, lettre, parcoursup
+
+QUESTION DU JEUNE :
+Comment je fais une bonne lettre de motivation Parcoursup pour un BUT MMI ? Ils regardent quoi ?
+
+REPONSE DE L'ASSISTANT :
+Bonne question — et tu as raison de t'y prendre tôt, car pour un BUT MMI, la lettre (le « projet de formation motivé » sur Parcoursup) pèse vraiment dans la décision des équipes pédagogiques.
+
+## Ce qu'ils regardent concrètement
+
+Les équipes MMI cherchent à répondre à une seule question : **pourquoi toi, pourquoi MMI, pourquoi chez nous ?** Concrètement, elles évaluent :
+
+1. **Ta connaissance du BUT MMI** — c'est un point essentiel. Le MMI n'est pas « une école de graphisme » ni « une école de com' » : c'est une formation pluridisciplinaire qui mélange développement web, design, communication et audiovisuel. Si ta lettre montre que tu crois que c'est uniquement du design, c'est mal barré.
+
+2. **La cohérence de ton parcours** — tes spécialités, tes options, tes activités extra-scolaires doivent raconter la même histoire que ton projet. Un candidat qui a fait du théâtre et postule en MMI pour la communication, ça se tient.
+
+3. **Des preuves concrètes, pas des adjectifs** — « je suis passionné et motivé » ne dit rien. « J'ai créé le site du club de foot de ma ville », « je monte des vidéos pour une chaîne YouTube », « j'ai appris HTML/CSS sur OpenClassrooms » : ça, ça parle.
+
+4. **Le sérieux de ton projet** — pourquoi cette formation plutôt qu'un BTS, une licence info ou une école de com ? Si tu montres que tu as comparé, tu sembles réfléchi.
+
+## La structure qui marche
+
+- **Paragraphe 1 : toi et ton projet.** Ce qui t'a amené au numérique/création, avec un exemple précis.
+- **Paragraphe 2 : pourquoi le MMI** — cite les axes (web, design, com', audiovisuel) et dis lesquels t'attirent le plus, honnêtement.
+- **Paragraphe 3 : ce que tu apportes** — expériences, compétences, qualités, toujours illustrées.
+- **Paragraphe 4 : pourquoi cet IUT-là** — mentionne un élément précis de la formation (un projet, un parcours, la ville, l'alternance si la formation en propose — vérifie sur sa fiche Parcoursup).
+
+## Les pièges classiques
+
+- Parler uniquement de design alors que le MMI contient beaucoup de technique (le développement web est un vrai pilier).
+- Oublier de relire : en MMI, la qualité rédactionnelle est évaluée par des profs de communication — les fautes coûtent cher.
+- Dépasser la limite de caractères fixée par Parcoursup sans dire l'essentiel.
+
+Un dernier conseil : va regarder la fiche Parcoursup des IUT MMI qui t'intéressent, ils décrivent souvent ce qu'ils attendent de la lettre, et certains publient même des critères précis.
+
+Tu es en terminale générale ? Si tu me dis tes spécialités et ta région, je peux te sortir les BUT MMI accessibles près de chez toi avec leurs taux d'accès — ça t'aiderait à choisir où concentrer tes efforts de candidature.
+=== FIN TACHE oid=9f3352748a ===
+
+=== TACHE oid=3590789b56 ===
+PROFIL : etudiant ; tags : ecole-commerce, aae, cout
+
+QUESTION DU JEUNE :
+Apres une licence d'eco, integrer une ecole de commerce via les admissions paralleles ca vaut le coup ? Ca coute combien et quelles ecoles sont credibles ?
+
+REPONSE DE L'ASSISTANT :
+Bonne question, et je vais être direct : oui, ça peut valoir le coup, mais tout dépend de l'école — et il y a un critère officiel simple pour trier le sérieux du marketing.
+
+**Ce qui rend une école « crédible »**
+
+Le vrai marqueur, c'est la reconnaissance par l'État : les écoles de commerce et de gestion privées peuvent être autorisées par le ministère, après évaluation par la commission d'évaluation des formations de gestion (CEFDG), à délivrer des **diplômes visés** — ce visa, qui donne lieu à un arrêté ministériel, est le gage de la qualité de la formation, et certains de ces diplômes visés confèrent en plus le **grade de master** (Ministère de l'Enseignement supérieur). La liste est consultable sur www.cefdg.fr. À l'inverse, les établissements privés ne peuvent pas délivrer de diplômes nationaux (licence, master, doctorat) (Ministère de l'Enseignement supérieur) : un diplôme d'école non visé n'a ni ce visa ni ce grade, et c'est là que le retour sur investissement devient très incertain. C'est le premier filtre, avant tout classement ou brochure.
+
+**Le coût**
+
+Je n'ai pas de chiffres de frais de scolarité vérifiés pour les écoles de commerce dans ma base — je ne peux donc pas te donner de montants fiables. Les écarts sont très importants entre écoles, et les dispositifs de financement (alternance, aides propres à chaque établissement) changent complètement la facture. Vérifie le coût total de l'année d'entrée en admission parallèle directement sur le site de chaque école, et demande le détail des frais annexes.
+
+**L'alternative que tu as de droit**
+
+Après une licence d'éco, tu as aussi la voie universitaire : depuis la rentrée universitaire 2023, les candidatures en première année des formations conduisant au diplôme national de master se déroulent via la plateforme MonMaster, avec un dossier candidat commun et un calendrier national (MonMaster). La plateforme est ouverte à toutes les personnes titulaires ou en cours d'obtention d'un diplôme de niveau bac+3 (MonMaster). Et surtout : tout titulaire d'un diplôme national de licence doit se voir proposer une poursuite d'études dans un cursus conduisant au diplôme national de master (MonMaster). Concrètement, si tu n'as reçu aucune réponse positive après au moins cinq candidatures, dans deux mentions de master distinctes, dans au moins deux établissements différents, le recteur doit te présenter trois propositions d'admission compatibles avec ton projet et avec ta licence (MonMaster) — ce dispositif étant réservé aux titulaires d'un diplôme national de licence, ce qui est ton cas. C'est un filet de sécurité que l'admission parallèle en école privée ne t'offre pas.
+
+**Ce que je ne peux pas vérifier**
+
+Les modalités précises des admissions parallèles (concours, épreuves, calendrier, places) ne sont pas dans ma base de procédures vérifiées — pour ça, va voir directement les sites des écoles et la conférence des grandes écoles. Et je n'ai pas de statistiques d'insertion pour les écoles de commerce dans ma base, donc je ne peux pas te dire « telle école vaut le coup » avec des chiffres.
+
+En résumé : école visée par la CEFDG, avec grade de master → ça se joue ; diplôme ni visé ni national → méfiance. Et garde MonMaster comme voie sérieuse à côté, le droit à la poursuite d'études te protège.
+
+Tu vises quoi comme métier après (finance, marketing, entrepreneuriat...) ? Ça m'aiderait à te dire si la licence d'éco suffit ou si l'école apporte vraiment un plus.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Les établissements d'enseignement supérieur privés | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/les-etablissements-d-enseignement-superieur-prives-46348 (relevé le 2026-09-27)
+- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)
+- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)
+=== FIN TACHE oid=3590789b56 ===
+
+=== TACHE oid=896ff7d625 ===
+PROFIL : etudiant ; tags : alternance, master, trouver-entreprise
+
+QUESTION DU JEUNE :
+Je suis accepte en master marketing en alternance mais j'ai pas d'entreprise. Si je trouve pas d'ici septembre je perds ma place ?
+
+REPONSE DE L'ASSISTANT :
+Non, pas automatiquement — et il existe même un filet de sécurité prévu par la loi. Voici ce que je peux te dire de source vérifiée :
+
+**Tu peux débuter la formation sans employeur, jusqu'à 3 mois.** Le Code du travail (article L6222-12-1) permet, à ta demande, de débuter un cycle de formation en apprentissage même si tu n'as pas été engagé par un employeur, dans la limite de trois mois. Pendant cette période, tu as le statut de stagiaire de la formation professionnelle, et le centre de formation d'apprentis (CFA) où tu es inscrit doit t'assister dans la recherche d'un employeur. Si tu signes ton contrat en cours de route, sa durée est réduite du nombre de mois déjà écoulés depuis le début du cycle (Légifrance).
+
+**Côté MonMaster**, si tu as reçu un placement en recherche de contrat : tu dois immédiatement débuter ta recherche, et tu peux télécharger depuis la plateforme une attestation de placement en recherche de contrat, à présenter aux employeurs — c'est un vrai atout pour démarcher les entreprises. Une fois trouvé, tu déposes sur la plateforme, pour validation par l'établissement, soit un contrat d'alternance, soit un certificat d'engagement avec l'employeur délivré par le CFA partenaire de la formation (MonMaster).
+
+**Ce que je ne peux pas te garantir** : la date limite exacte que fixe ton établissement pour signer le contrat. La possibilité légale de 3 mois existe, mais chaque établissement peut avoir ses propres règles d'organisation. Donc la démarche utile dès maintenant :
+
+1. Contacte le CFA ou le service de la formation et demande-leur explicitement : « jusqu'à quand puis-je rester en formation sans contrat signé ? »
+2. Commence tes démarches dès aujourd'hui avec l'attestation de placement en recherche de contrat en main.
+
+Et bon à savoir pour la suite : même en cas de rupture de contrat en cours de formation, un apprenti qui n'a pas trouvé de nouvel employeur peut poursuivre sa formation théorique pendant 6 mois en CFA, avec le statut de stagiaire de la formation professionnelle (Service-public.fr).
+
+Tu veux que je t'aide à chercher des masters marketing en alternance avec plus de places, au cas où tu voudrais un plan B ?
+
+Sources :
+- Légifrance : « Article L6222-12-1 - Code du travail - Légifrance », https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037385961 (relevé le 2026-09-27)
+- MonMaster : « L'admission en alternance — La plateforme nationale des masters », https://information.monmaster.gouv.fr/admission-en-alternance/ (relevé le 2026-09-27)
+- Service-public.fr : « Contrat d'apprentissage | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F2918 (relevé le 2026-09-27)
+=== FIN TACHE oid=896ff7d625 ===
+
+=== TACHE oid=78128d6479 ===
+PROFIL : lyceen ; tags : oral, lettre, parcoursup
+
+QUESTION DU JEUNE :
+Comment je fais une bonne lettre de motivation Parcoursup pour un BUT MMI ? Ils regardent quoi ?
+
+REPONSE DE L'ASSISTANT :
+Bonne question — et la réponse officielle est rassurante : ce n'est pas un algorithme qui décide. Chaque formation réunit une commission d'examen des vœux, composée principalement d'enseignants, qui analyse les candidatures selon des critères qu'elle a elle-même définis — et ces critères sont consultables sur la fiche de présentation de la formation sur Parcoursup (Parcoursup). Première chose à faire donc : ouvre la fiche du BUT MMI visé et lis ses critères, ils sont affichés.
+
+**Ce que la commission reçoit et regarde**
+
+Pour chaque vœu, la formation dispose de : les bulletins de première et de terminale, les notes du bac (dont le français et le contrôle continu), la certification Pix si tu l'as passée, la rubrique « Activités et centres d'intérêt », la fiche Avenir remplie par ton lycée, les pièces complémentaires éventuelles, et la lettre de motivation quand la formation la demande (Parcoursup). Le BUT étant une formation sélective, la commission examine et classe les candidatures à partir de ces critères préalablement affichés ; certaines formations ajoutent des épreuves écrites ou orales, et des candidatures peuvent être refusées sans être classées (Parcoursup).
+
+**La lettre de motivation : ce qu'on attend**
+
+Selon Parcoursup, c'est avant tout un exercice qui doit permettre au formateur de comprendre ta motivation et tes atouts pour réussir dans la formation. C'est un exercice personnel, qui doit refléter ta sincérité — et inutile d'utiliser des outils d'IA : les formateurs connaissent ce type de rédaction et ce n'est pas ce qu'ils attendent. Fais-la relire par ton professeur principal ou ton entourage (Parcoursup).
+
+Concrètement, pour un BUT MMI, une lettre qui fonctionne suit ce fil :
+
+1. **Pourquoi le MMI** : ce qui t'attire dans ce mélange de web, de design, de communication et de technique — avec des exemples concrets de ce que tu fais déjà (site, vidéo, montage, réseaux, projets perso).
+2. **Pourquoi cette formation-là** : montre que tu as lu la fiche (le parcours, les projets, l'alternance éventuelle). Une lettre générique recopiée d'un vœu à l'autre se voit.
+3. **Tes atouts pour réussir** : cohérence entre ton parcours (spécialités, options, activités) et la formation. La rubrique « Activités et centres d'intérêt » est justement là pour mettre en valeur tes compétences et expériences (Parcoursup) — la lettre peut y faire écho.
+4. **Ton projet après le BUT** : même vague, ça montre une démarche, pas juste un choix par défaut.
+
+Un dernier point utile : en BUT, des priorités légales s'appliquent au moment des propositions (taux de lycéens boursiers, priorités pour les bacheliers professionnels et technologiques) (Parcoursup) — donc ton dossier complet compte, pas seulement la lettre.
+
+Tu veux que je cherche les BUT MMI près de chez toi, avec leurs critères et leurs chiffres (places, taux d'accès) ? Dis-moi ta ville et ta voie de bac.
+
+Sources :
+- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)
+- Parcoursup : « Nos conseils pour compléter votre dossier et confirmer vos vœux | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-completer-votre-dossier-et-confirmer-vos-voeux-1631 (relevé le 2026-09-27)
+=== FIN TACHE oid=78128d6479 ===
+
+=== TACHE oid=2311d7fc84 ===
+PROFIL : lyceen ; tags : archi
+
+QUESTION DU JEUNE :
+Ecole d'architecture : comment ca marche sur Parcoursup, c'est selectif comment, et il y a des ecoles publiques a Nantes ?
+
+REPONSE DE L'ASSISTANT :
+Bonne nouvelle et limite honnête d'abord : ma base couvre en détail l'informatique, le numérique, la santé et les maths — pas l'architecture. Je ne peux donc ni te donner de chiffres sur les écoles d'architecture, ni te confirmer depuis mes outils celles de Nantes. Mais le fonctionnement général de Parcoursup, lui, est vérifié, et c'est déjà une bonne moitié de ta question.
+
+**Comment ça marche sur Parcoursup**
+
+- Ce n'est jamais un algorithme qui décide : chaque formation a une commission d'examen des vœux, composée principalement d'enseignants, qui analyse les candidatures selon des critères qu'elle a définis — ces critères et leur niveau d'importance sont affichés sur la fiche de la formation (Parcoursup).
+- Pour les formations dites sélectives : la commission examine et classe les candidatures à partir de critères préalablement définis et affichés ; certaines organisent en plus (ou à la place) des épreuves écrites ou orales, dont les modalités sont indiquées sur la fiche. Des candidatures peuvent être refusées et ne pas être classées, et les places sont ensuite proposées en suivant l'ordre d'appel (Parcoursup).
+- La fiche Parcoursup te donne aussi les modalités et le calendrier d'éventuelles épreuves de sélection (avec les frais éventuels), et les conseils de la formation pour construire ta candidature (Parcoursup).
+- En phase d'admission, tu recevras une de ces 4 réponses : « oui », « oui avec aménagement » (licence uniquement), « en liste d'attente » (avec ta position), ou « non » (uniquement pour un vœu en formation sélective). Tu dois répondre à chaque proposition avant la date limite, et tu ne peux en accepter qu'une seule à la fois (Parcoursup).
+
+**« C'est sélectif comment ? »**
+
+Je n'ai pas de chiffres (taux d'accès, places, candidatures) pour les écoles d'architecture dans ma base, donc je ne peux pas te dire à quel point c'est sélectif. Ce que je te conseille : sur la fiche Parcoursup de chaque école, tu verras les critères d'analyse et leur importance, les éventuelles épreuves, et les statistiques d'admission des années passées. Et si un jour tu reçois un « non » sur un vœu sélectif, tu as le droit d'écrire au responsable de la formation pour connaître les critères et les motifs de la décision (Parcoursup).
+
+**Écoles publiques à Nantes**
+
+Je n'en trouve pas dans ma base — mais une absence dans ma base n'est pas une absence dans la réalité. Va voir directement sur Parcoursup (recherche « architecture » autour de Nantes) ou sur l'Onisep : la fiche de chaque école y indique son statut, public ou privé.
+
+Pour t'aider davantage : où en es-tu dans ta scolarité (terminale, première, réorientation) ?
+
+Sources :
+- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)
+- Parcoursup : « Parcoursup, c'est quoi ? | Parcoursup », https://www.parcoursup.gouv.fr/decouvrir-parcoursup/parcoursup-c-est-quoi-1061 (relevé le 2026-09-27)
+- Parcoursup : « Nos conseils pour la phase d'admission | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-la-phase-d-admission-3450 (relevé le 2026-09-27)
+=== FIN TACHE oid=2311d7fc84 ===
+
+=== TACHE oid=497e01868e ===
+PROFIL : lyceen ; tags : staps, metier
+
+QUESTION DU JEUNE :
+Je suis sportif et je veux bosser dans le sport mais pas prof d'EPS. STAPS c'est la seule voie ?
+
+REPONSE DE L'ASSISTANT :
+Non, STAPS n'est pas la seule voie — et même en STAPS, prof d'EPS n'est qu'une sortie parmi d'autres. Voici les grandes familles de métiers du sport, hors enseignement :
+
+**1. Entraîner et entraîner/encadrer**
+- La licence STAPS (3 ans à l'université) a plusieurs parcours : entraînement sportif, management du sport, activités adaptées... pas seulement l'enseignement. J'en compte 51 dans ma base, je peux te les chercher.
+- Les brevets professionnels du ministère des Sports (type BPJEPS, moniteur, coach) : ils ne sont pas dans ma base, regarde plutôt côté Onisep.
+
+**2. Soigner les sportifs**
+- Kinésithérapie, ergothérapie, diététique-nutrition du sport... C'est un domaine que ma base couvre bien. À savoir : une licence STAPS peut ouvrir l'accès aux instituts de kiné, avec dispense d'une partie des enseignements, sur décision de l'institut (Légifrance).
+- Côté nutrition, il existe des BUT génie biologie parcours diététique et nutrition (11 dans ma base).
+
+**3. Gérer et vendre**
+- Management du sport, marketing, événementiel, commerce d'articles de sport : ça passe par des écoles de commerce ou des licences éco-gestion, puis une spécialisation sport.
+
+**4. Autour du sport**
+- Journalisme et audiovisuel sportif, data et sciences du sport (biomécanique, préparation physique), management d'événements.
+
+Un point d'honnêteté : ma base couvre en détail l'informatique, la santé et les maths ; le sport n'y figure que partiellement (les STAPS, la santé, la diététique). Pour le reste, je te donnerai des repères généraux et je t'orienterai vers l'Onisep.
+
+Deux questions pour affiner :
+1. Qu'est-ce qui t'attire le plus : entraîner, soigner, gérer/commercialiser, organiser ?
+2. Tu passes quel bac, et avec quelles spécialités ?
+
+Sources :
+- Légifrance : « Arrêté du 2 septembre 2015 relatif au diplôme d'Etat de masseur-kinésithérapeute - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000031127778 (relevé le 2026-09-27)
+=== FIN TACHE oid=497e01868e ===
+
+=== TACHE oid=f1eceffb7a ===
+PROFIL : etudiant ; tags : master, miage, alternance
+
+QUESTION DU JEUNE :
+Master MIAGE en alternance : quelles universites le proposent et c'est quoi le niveau d'entree ?
+
+REPONSE DE L'ASSISTANT :
+Le MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises) se recherche côté MonMaster. Dans ma base (session 2025), je trouve **39 parcours MIAGE au total, dont 19 proposés en alternance**. Voici les universités concernées :
+
+**MIAGE en alternance, par ville :**
+- **Paris / Île-de-France** : Université Paris Nanterre (Nanterre, 2 parcours en apprentissage), Université Paris Cité (Paris), Université Paris 1 Panthéon-Sorbonne (Paris, 2 parcours), Université Paris-Saclay (Évry et Orsay, 2 parcours en apprentissage), Université Paris sciences et lettres (Paris)
+- **Nord / Ouest** : Université de Lille (Villeneuve-d'Ascq), Nantes Université (2 parcours), Université de Rennes (parcours Alternance), Université de Picardie Jules-Verne (Amiens), Université d'Orléans
+- **Est / Sud** : Université de Lorraine (Nancy), Université Grenoble Alpes (Saint-Martin-d'Hères), Université Claude Bernard Lyon 1 (Villeurbanne), Université Côte d'Azur (Biot), Aix-Marseille Université (Aix-en-Provence), Université des Antilles (Pointe-à-Pitre)
+
+⚠️ Deux d'entre eux (Grenoble Alpes et Lorraine) sont absents de la campagne MonMaster 2026 : leurs chiffres sont ceux de la session 2025, vérifie sur MonMaster s'ils recrutent encore.
+
+**Le niveau d'entrée** : c'est un master, donc on y entre en M1, après une licence (bac+3). Sur les 3 parcours en alternance que j'ai lus en détail (Rennes, Paris-Saclay Évry, Paris Nanterre, session 2025), les admis venaient à 94,7 %, 95,5 % et 100 % d'une **licence générale**, 0 % d'un BUT et 0 % d'une licence professionnelle. Le profil réel d'entrée, c'est donc quasi exclusivement une licence (souvent informatique ou MIAGE).
+
+**La sélectivité** : MonMaster ne publie pas le taux d'accès pour les masters en alternance, mais voici les indicateurs des 3 parcours lus :
+- **Rennes, parcours Alternance** : 818 candidatures lors de la campagne précédente, taux de candidats classés 10 %, taux de propositions d'admission parmi les classés 7 %, 6 admis (session 2025), capacité d'accueil 25 places (campagne en cours)
+- **Paris-Saclay Évry, apprentissage** : 720 candidatures, classés 8 %, propositions parmi les classés 42 %, 22 admis, capacité 25 places
+- **Paris Nanterre, apprentissage** : 878 candidatures, classés 10 %, propositions parmi les classés 32 %, 19 admis, capacité 22 places
+
+Autrement dit : beaucoup de candidatures, peu de classés — c'est sélectif, et l'alternance ajoute la contrainte de trouver un employeur (la formation ne le garantit pas).
+
+Pour les prérequis exacts et les modalités de candidature de chaque parcours, c'est sur MonMaster et les sites des universités. Tu en es où toi — licence info, BUT, ou tu anticipes depuis le lycée ?
+=== FIN TACHE oid=f1eceffb7a ===

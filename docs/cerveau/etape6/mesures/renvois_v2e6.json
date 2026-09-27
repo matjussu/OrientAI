@@ -1,0 +1,774 @@
+{
+ "meta": {
+  "auteur": "Claudette",
+  "date": "2026-09-27",
+  "definition": "celle de renvois_v2c.json (section 1.4)",
+  "methode": "candidats relevés par le motif large de la section 1.4 sur le texte cité du modèle, marqueurs de citation ôtés (les citations rendues « (Service-public.fr) » et le bloc Sources ne sont pas du texte du modèle), puis chaque phrase lue ; l'extrait est vérifié mot pour mot dans le texte",
+  "reference_lot_c": {
+   "vertical": {
+    "tours_procedure": 34,
+    "reponses_du_modele": 33,
+    "avec_renvoi": 28
+   },
+   "lot0": {
+    "tours_procedure": 40,
+    "reponses_du_modele": 34,
+    "avec_renvoi": 26
+   }
+  }
+ },
+ "resume": {
+  "vertical": {
+   "tours_procedure": 34,
+   "reponses_du_modele": 29,
+   "avec_renvoi": 12
+  },
+  "lot0": {
+   "tours_procedure": 40,
+   "reponses_du_modele": 40,
+   "avec_renvoi": 20
+  }
+ },
+ "tours": [
+  {
+   "banc": "vertical",
+   "id": "V-INF-01",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-06",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-11",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-12",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-10",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "je ne peux pas te dire s'il propose un parcours cybersécurité"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-10",
+   "turn": 1,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-09",
+   "turn": 1,
+   "classe": "principale",
+   "secours": "brouillon",
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "je n'ai pas de réponse vérifiée dans mes sources officielles"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-15",
+   "turn": 0,
+   "classe": "melee",
+   "secours": "fiches",
+   "reponse_du_modele": false,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-04",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "je n'ai pas les dates vérifiées de la prochaine campagne"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-04",
+   "turn": 1,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "comment chaque IFSI pondère concrètement une année de L1 bio"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-01",
+   "turn": 0,
+   "classe": "melee",
+   "secours": "fiches",
+   "reponse_du_modele": false,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-06",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Je n'ai pas dans ma base les critères exacts évalués dans le dossier"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-07",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-09",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-10",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-10",
+   "turn": 1,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-05",
+   "turn": 0,
+   "classe": "principale",
+   "secours": "vide",
+   "reponse_du_modele": false,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-11",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "je n'ai pas d'information vérifiée sur la procédure pour candidater en LAS 2"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-11",
+   "turn": 1,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Pour la procédure d'entrée en LAS 2 (dossier, dates), je n'ai pas d'information vérifiée"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-12",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-15",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "je n'ai pas d'information vérifiée sur le recrutement des diététiciens à l'hôpital"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-16",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-18",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "sur le concours national qui régit ce choix, je n'ai pas d'information vérifiée"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-19",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-13",
+   "turn": 0,
+   "classe": "melee",
+   "secours": "fiches",
+   "reponse_du_modele": false,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-20",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-17",
+   "turn": 0,
+   "classe": "melee",
+   "secours": "vide",
+   "reponse_du_modele": false,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-02",
+   "turn": 1,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Ma base ne décrit pas le contenu du programme"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-04",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Pour l'organisation précise des parcours"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-06",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-03",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-08",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-07",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-07",
+   "turn": 1,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Je n'ai pas cette information vérifiée : l'admission en cours de cursus"
+  },
+  {
+   "banc": "lot0",
+   "id": "L02",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Je n'ai pas de section vérifiée détaillant les modalités d'admission en école d'ingénieurs"
+  },
+  {
+   "banc": "lot0",
+   "id": "L05",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "je n'ai pas les dates du calendrier de la session en cours dans mes sources"
+  },
+  {
+   "banc": "lot0",
+   "id": "L07",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Pour la méthode de recherche en elle-même, je n'ai pas d'information vérifiée"
+  },
+  {
+   "banc": "lot0",
+   "id": "L03",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "L13",
+   "turn": 1,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "L12",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "ça se demande directement à l'école, je n'ai pas cette info en base"
+  },
+  {
+   "banc": "lot0",
+   "id": "L11",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "ils ne sont pas dans ma base, regarde plutôt côté Onisep"
+  },
+  {
+   "banc": "lot0",
+   "id": "L14",
+   "turn": 1,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "L17",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "ne couvre pas la procédure d'admission propre à Sciences Po Paris"
+  },
+  {
+   "banc": "lot0",
+   "id": "L18",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "les sources officielles sont l'Onisep"
+  },
+  {
+   "banc": "lot0",
+   "id": "L20",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "L21",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "L22",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "L27",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "L28",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "L29",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "L26",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Je n'ai pas d'information vérifiée sur les modalités précises de ces concours"
+  },
+  {
+   "banc": "lot0",
+   "id": "E01",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "L30",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Je n'ai pas dans ma base les critères et montants précis des bourses CROUS"
+  },
+  {
+   "banc": "lot0",
+   "id": "E03",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "E04",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "je n'ai pas de règle nationale vérifiée qui l'imposerait"
+  },
+  {
+   "banc": "lot0",
+   "id": "E05",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "a des fiches sur les passerelles BUT"
+  },
+  {
+   "banc": "lot0",
+   "id": "E06",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "E08",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "E10",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "E09",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Je n'ai pas dans ma base le détail de ce qui se passe après la réussite au concours"
+  },
+  {
+   "banc": "lot0",
+   "id": "E12",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Les modalités précises des admissions parallèles"
+  },
+  {
+   "banc": "lot0",
+   "id": "E13",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Je n'ai donc pas d'information vérifiée à te donner sur les contrats doctoraux"
+  },
+  {
+   "banc": "lot0",
+   "id": "E14",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "la date limite exacte que fixe ton établissement pour signer le contrat"
+  },
+  {
+   "banc": "lot0",
+   "id": "E16",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Des **aides locales** de ta commune"
+  },
+  {
+   "banc": "lot0",
+   "id": "E15",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Ce sont exactement ces modalités que je n'ai pas de vérifiées"
+  },
+  {
+   "banc": "lot0",
+   "id": "E19",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "E21",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "E22",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "E20",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "E24",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "E25",
+   "turn": 0,
+   "classe": "melee",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "je ne peux pas vérifier les noms, durées et modalités exacts depuis ma base"
+  },
+  {
+   "banc": "lot0",
+   "id": "E17",
+   "turn": 0,
+   "classe": "principale",
+   "secours": "brouillon",
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "Je n'ai pas les dates précises de la prochaine campagne dans mes sources vérifiées"
+  },
+  {
+   "banc": "lot0",
+   "id": "E29",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": false,
+   "extrait": null
+  },
+  {
+   "banc": "lot0",
+   "id": "E30",
+   "turn": 0,
+   "classe": "principale",
+   "secours": null,
+   "reponse_du_modele": true,
+   "renvoi": true,
+   "extrait": "je n'ai pas d'information vérifiée dans ma base"
+  }
+ ]
+}
