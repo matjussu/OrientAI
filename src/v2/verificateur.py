@@ -304,9 +304,12 @@ REECRITURE_CITATION = ("Ces références ne viennent d'aucun résultat de cherch
                        "{liste}. Retire les phrases qui les portent, ou cherche la section qui les donne.")
 REECRITURE_NOMBRES = ("Ces dates, durées ou nombres ne sont pas dans la section que ta phrase cite : {liste}. Reprends "
                       "ce que dit la section, tel qu'elle l'écrit.")
+# Palier 0 (27/09, G6-CAL-02) : « vingt sous-vœux » de la section n'était pas lu, et C2 a relevé à tort le « 20 » de la
+# réponse. Les nombres en lettres vont maintenant jusqu'à soixante.
 _NOMBRES_MOTS = {"un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8,
-                 "neuf": 9, "dix": 10, "douze": 12}
-_N = r"(?<![\d])(?<!\d )(\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze)"
+                 "neuf": 9, "dix": 10, "onze": 11, "douze": 12, "treize": 13, "quatorze": 14, "quinze": 15,
+                 "seize": 16, "vingt": 20, "trente": 30, "quarante": 40, "cinquante": 50, "soixante": 60}
+_N = r"(?<![\d])(?<!\d )(\d+|" + "|".join(sorted(_NOMBRES_MOTS, key=len, reverse=True)) + r")\b"
 _MOIS = ("janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre",
          "decembre")
 _M = "(" + "|".join(_MOIS) + ")"
@@ -432,28 +435,32 @@ def rendre_citations(texte: str, sections: dict, sources: dict) -> tuple[str, li
     """E6-4 = a (Matteo 10878) : chaque `[[id]]` devient le nom de l'organisme entre parenthèses (une fois par phrase),
     et une liste « Sources » (titre de la page, lien, date de relevé) est ajoutée en fin de réponse. Une référence
     inconnue est ôtée (elle ne doit plus exister après C1 ; comptée par l'appelant)."""
+    # Palier 0 (27/09) : la première version retouchait aussi le texte du modèle (espace avant « : » ôtée, parenthèse
+    # du modèle fusionnée avec la citation). Seul le groupe de marqueurs et l'espace qui le précède sont remplacés.
     citees: list[str] = []
+    groupe = re.compile(r"[ \t]*(?:\[\[[A-Za-z0-9][A-Za-z0-9_.-]*\]\][ \t]*)*\[\[[A-Za-z0-9][A-Za-z0-9_.-]*\]\]")
 
-    def une_ligne(ligne: str) -> str:
-        morceaux = []
-        for ph in _PHRASE.split(ligne):
-            vus: list[str] = []
+    def une_phrase(ph: str) -> str:
+        vus: list[str] = []
 
-            def remplacer(m):
-                sid = m.group(1)
+        def remplacer(m):
+            orgs = []
+            for sid in CITATION.findall(m.group(0)):
                 if sid not in sections:
-                    return ""
+                    continue
                 src = sources[sections[sid]["source_id"]]
                 if sections[sid]["source_id"] not in citees:
                     citees.append(sections[sid]["source_id"])
-                if src["organisme"] in vus:
-                    return ""
-                vus.append(src["organisme"])
-                return f"({src['organisme']})"
-            ph2 = CITATION.sub(remplacer, ph)
-            ph2 = re.sub(r"\s+([.,;:!?)])", r"\1", re.sub(r"\)\s*\(", ", ", ph2))
-            morceaux.append(re.sub(r"[ \t]{2,}", " ", ph2))
-        return " ".join(morceaux)
+                if src["organisme"] not in vus and src["organisme"] not in orgs:
+                    orgs.append(src["organisme"])
+            vus.extend(orgs)
+            return f" ({', '.join(orgs)})" if orgs else ""
+        return groupe.sub(remplacer, ph)
+
+    def une_ligne(ligne: str) -> str:
+        # Les séparateurs d'origine entre phrases sont gardés tels quels.
+        morceaux = re.split(r"((?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«*(\[-]))", ligne)
+        return "".join(m if k % 2 else une_phrase(m) for k, m in enumerate(morceaux))
 
     corps = "\n".join(une_ligne(lg) if CITATION.search(lg) else lg for lg in (texte or "").split("\n"))
     if not citees:

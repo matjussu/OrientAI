@@ -880,6 +880,50 @@ les requêtes du modèle, au seuil inchangé de 90 %.
    pas cette variable. Un passage complet du 27/09 l'a déclenché. Un test y échoue sur un verdict de Haiku, sans lien
    avec l'étape 6. Les suites de cette étape se lancent avec `OFFLINE_JUDGE_TESTS=1`.
 
+### 6 ter.7 Palier 0, fumée payante (27/09, feu vert de Jarvis à 02h34)
+
+**Sélection écrite avant de jouer** : la première question de chaque famille, dans l'ordre du fichier du gate, soit
+G6-CAL-02 (corpus), G6-SAN-02 (statut), G6-HOR-01 (hors corpus), G6-MT-01 (multi-tour) et G6-CAL-01 (non_publie).
+Cela fait 5 questions et 6 tours.
+
+**Conditions du run** : code 4fb54b3, dépôt propre (`git_dirty` false), identifiant `zai-glm-5-3`, plafond 0,50 USD.
+
+**Coût et tours** :
+- 6 tours, 0 erreur, 18 appels mesurés, **0,2681 USD** ;
+- cumul du registre : **0,2835 USD**, embeddings compris ;
+- latence médiane 16,8 s, maximum 44,4 s.
+
+**Où sont les traces** : `results/multiversion/2026-09-27_v2e6/palier0/` (le fichier `v2e6__g6.jsonl` et
+`gate_g6.json`).
+
+**Conditions de passage (section 9)** :
+- traces complètes ;
+- sur les 6 tours, `garantie_adosses` et `garantie_citations` sont vertes, sans secours ni repli lexical ;
+- les citations sont rendues puis remplacées, et le texte cité reste dans la trace ;
+- la question hors corpus ne cite rien et renvoie vers la source ;
+- les sabotages sont rouges (tests de l'étape 6).
+
+**Critères G6, sur les 5 questions jouées** :
+- G1 3/3, G2 3/3, G3 7/7 ;
+- G4 : aucun déclenchement ;
+- G5 vert, avec son témoin ;
+- G6 1/1, G6b 1/1, G7 1/1 ;
+- G8 : 6 chiffres, 0 non adossé.
+
+**Deux défauts de mon code, relevés à la lecture des traces et corrigés par des correctifs généraux** (témoins :
+`test_rendu_ne_touche_que_les_marqueurs`, `test_c2_lit_les_nombres_en_lettres_de_la_section`) :
+1. **Le rendu des citations retouchait le texte du modèle.** Il ôtait l'espace avant « : » dans toute ligne citée, et
+   fusionnait une parenthèse du modèle avec la citation : « LAS (licence d'accès santé) » devenait « (licence d'accès
+   santé, Service-public.fr) ». Désormais, seul le groupe de marqueurs est remplacé.
+   - Les 6 réponses du palier sont re-rendues hors ligne dans `palier0/rendu_corrige.json` : 5 diffèrent de la version
+     enregistrée, seulement par ces retouches ; la 6e, sans citation, est identique.
+2. **C2 ne lisait pas « vingt ».** La section D612-1-11 écrit « vingt sous-vœux », et C2 a relevé à tort le « 20 » du
+   1er brouillon de CAL-02. Cela a coûté une réécriture ; la réponse finale était juste. Les nombres en lettres vont
+   maintenant jusqu'à soixante.
+
+Suite complète après les correctifs : **3 778 passés**. Le code du palier 1 aura donc un autre sha que celui du
+palier 0.
+
 ## 7. Périmètre du lot
 
 **Dans l'étape 6** :

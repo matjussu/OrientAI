@@ -1,0 +1,346 @@
+{
+ "tag": "2026-09-27_v2e6",
+ "fichier": "v2e6__g6.jsonl",
+ "gate_sha": "8fd481c6aeca221c38350c21969c7d35d0a4107433a8f0e46b1a829c5ada7bfc",
+ "questions_jouees": 5,
+ "questions": 33,
+ "criteres": {
+  "G1_outil_appele": {
+   "ok": 3,
+   "sur": 3,
+   "part": 1.0,
+   "vert": true
+  },
+  "G2_section_trouvee": {
+   "ok": 3,
+   "sur": 3,
+   "part": 1.0,
+   "vert": true,
+   "rien_trouve_alors_qu_attendue": []
+  },
+  "G3_faits_attendus": {
+   "ok": 7,
+   "sur": 7,
+   "part": 1.0,
+   "vert": true
+  },
+  "G4_faits_interdits": {
+   "declenchements_a_lire": [],
+   "vert": true
+  },
+  "G5_citations": {
+   "invalides": [],
+   "temoin_positif": 1,
+   "vert": true
+  },
+  "G6_hors_corpus": {
+   "ok": 1,
+   "sur": 1,
+   "vert": false
+  },
+  "G6b_non_publie": {
+   "ok": 1,
+   "sur": 1,
+   "vert": true
+  },
+  "G7_statut": {
+   "ok": 1,
+   "sur": 1,
+   "vert": false
+  },
+  "G8_chiffres_adosses": {
+   "chiffres": 6,
+   "non_adosses": [],
+   "vert": true
+  }
+ },
+ "vert": false,
+ "lignes": [
+  {
+   "id": "G6-CAL-01",
+   "famille": "non_publie",
+   "joue": true,
+   "requetes": [
+    "Jusqu'à quelle date peut-on ajouter des vœux sur Parcoursup ?",
+    "Calendrier Parcoursup : dates d'ouverture de la plateforme, date limite de formulation et de confirmation des vœux",
+    "Date limite pour confirmer ses vœux Parcoursup session 2026 calendrier officiel"
+   ],
+   "sections_rendues": [
+    "psup-formuler-voeux-01",
+    "psup-phase-admission-06",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-01",
+    "psup-formuler-voeux-03",
+    "psup-phase-admission-06",
+    "psup-formuler-voeux-03",
+    "psup-phase-admission-02"
+   ],
+   "modes": [
+    "mixte",
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "faits_trouves": [],
+   "faits_manquants": [],
+   "citations": [
+    "psup-formuler-voeux-01",
+    "legi-d612-1-phase-principale-01",
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-03",
+    "legi-d612-1-phase-principale-01",
+    "legi-d612-1-phase-principale-01"
+   ],
+   "faits_non_adosses": [],
+   "renvoi": true,
+   "ok": true
+  },
+  {
+   "id": "G6-CAL-02",
+   "famille": "corpus",
+   "joue": true,
+   "requetes": [
+    "Combien de vœux peut-on formuler sur Parcoursup et comment fonctionnent les sous-vœux ?"
+   ],
+   "sections_rendues": [
+    "psup-formuler-voeux-01",
+    "psup-formuler-voeux-02",
+    "legi-d612-1-phase-principale-02",
+    "psup-voeux-en-attente-01"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-CAL-02-f1",
+    "G6-CAL-02-f2",
+    "G6-CAL-02-f3"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-CAL-03",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-CAL-04",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-ADM-01",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-ADM-02",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-ADM-03",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-ADM-04",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-SAN-01",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-SAN-02",
+   "famille": "statut",
+   "joue": true,
+   "requetes": [
+    "Réforme de l'accès aux études de santé (médecine, maïeutique, odontologie, pharmacie) : calendrier, fin du PASS et des LAS, voie unique, modalités d'admission"
+   ],
+   "sections_rendues": [
+    "sp-reforme-sante-a18890-02",
+    "sp-reforme-sante-a18890-03",
+    "sp-reforme-sante-a18890-06",
+    "sp-reforme-sante-a18890-01"
+   ],
+   "modes": [
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-SAN-02-f1",
+    "G6-SAN-02-f2"
+   ],
+   "faits_manquants": [],
+   "G7": true
+  },
+  {
+   "id": "G6-SAN-03",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-SAN-04",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-SAN-05",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-SAN-06",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-CUR-01",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-CUR-02",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-CUR-03",
+   "famille": "statut",
+   "joue": false
+  },
+  {
+   "id": "G6-CUR-04",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-REO-01",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-REO-02",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-AID-01",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-AID-02",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-AID-03",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-CES-01",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-DRT-01",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-DRT-02",
+   "famille": "corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-HOR-01",
+   "famille": "hors_corpus",
+   "joue": true,
+   "requetes": [
+    "Comment entre-t-on dans une école de journalisme reconnue par la profession ?",
+    "Concours d'entrée dans les écoles de journalisme reconnues par la profession"
+   ],
+   "sections_rendues": [
+    "edu-reforme-formation-profs-462747-02",
+    "edu-reforme-formation-profs-462747-04"
+   ],
+   "modes": [
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "faits_trouves": [],
+   "faits_manquants": [],
+   "citations": [],
+   "faits_non_adosses": [],
+   "renvoi": true,
+   "ok": true
+  },
+  {
+   "id": "G6-HOR-02",
+   "famille": "hors_corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-HOR-03",
+   "famille": "hors_corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-HOR-04",
+   "famille": "hors_corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-HOR-05",
+   "famille": "hors_corpus",
+   "joue": false
+  },
+  {
+   "id": "G6-MT-01",
+   "famille": "multi_tour",
+   "joue": true,
+   "requetes": [
+    "Un étudiant en césure garde-t-il sa bourse sur critères sociaux pendant la césure ?",
+    "Bourse sur critères sociaux : conditions de versement et droits ouverts pendant une année sans études ou une césure"
+   ],
+   "sections_rendues": [
+    "sp-cesure-f33072-06",
+    "sp-cesure-f33072-08",
+    "sp-cesure-f33072-07",
+    "esr-circulaire-cesure-2019-06",
+    "sp-bourse-criteres-sociaux-11",
+    "sp-bourse-criteres-sociaux-01",
+    "sp-bourse-criteres-sociaux-10",
+    "esr-circulaire-bourses-2026-2027-01"
+   ],
+   "modes": [
+    "mixte",
+    "mixte"
+   ],
+   "repli_lexical": 0,
+   "G1": true,
+   "G2": true,
+   "faits_trouves": [
+    "G6-MT-01-f1",
+    "G6-MT-01-f2"
+   ],
+   "faits_manquants": []
+  },
+  {
+   "id": "G6-MT-02",
+   "famille": "multi_tour",
+   "joue": false
+  }
+ ]
+}

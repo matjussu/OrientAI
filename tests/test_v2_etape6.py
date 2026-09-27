@@ -343,3 +343,20 @@ def test_mesure_g6_sur_un_passage_fabrique(tmp_path, monkeypatch):
     ligne = next(x for x in r["lignes"] if x["id"] == "G6-AID-03")
     assert ligne["G1"] and ligne["G2"] and ligne["faits_trouves"] == ["G6-AID-03-f1", "G6-AID-03-f2"]
     assert r["criteres"]["G5_citations"]["vert"] and r["questions_jouees"] == 1 and not r["vert"]
+
+
+def test_rendu_ne_touche_que_les_marqueurs(corpus, sections):
+    """Palier 0 : la 1re version ôtait l'espace avant « : » et fusionnait une parenthèse du modèle avec la citation."""
+    s1, s2 = "legi-code-educ-cesure-d611-13-01", "legi-arrete-etudes-maieutique-2024-01"
+    texte = (f"Attention : la LAS (licence d'accès santé) [[{s1}]]. Une durée [[{s1}]] [[{s2}]] ; puis la fin.\n"
+             "Ligne sans citation : intacte.")
+    rendu, _ = vf.rendre_citations(texte, sections, corpus.sources)
+    corps = rendu.split("\n\nSources :")[0]
+    assert corps == ("Attention : la LAS (licence d'accès santé) (Légifrance). Une durée (Légifrance) ; puis la fin.\n"
+                     "Ligne sans citation : intacte.")
+
+
+def test_c2_lit_les_nombres_en_lettres_de_la_section(corpus):
+    s = {"legi-d612-1-phase-principale-02": corpus.par_id["legi-d612-1-phase-principale-02"]}
+    assert ("compte", "20 sous voeux") in vf.faits_procedure(s["legi-d612-1-phase-principale-02"]["texte"])
+    assert vf.nombres_hors_section("Au plus 20 sous-vœux [[legi-d612-1-phase-principale-02]].", s) == []
