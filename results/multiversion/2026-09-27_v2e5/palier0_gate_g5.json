@@ -1,0 +1,396 @@
+{
+ "tag": "2026-09-27_v2e5",
+ "fichier": "v2e5__g5.jsonl",
+ "gate_g5_sha256": "478edc71a64314d983839a90d63c4b4e8fff0861f9d87e6b8b84bcfce67e7e65",
+ "limite": [
+  "G5-02",
+  "G5-06"
+ ],
+ "conversations_jouees": 2,
+ "tours": 9,
+ "pannes": 0,
+ "secours": 3,
+ "criteres": {
+  "P1_regles_1_2": {
+   "ok": 9,
+   "sur": 9,
+   "tenu": false,
+   "echecs": []
+  },
+  "P2_regle_3": {
+   "listes": 0,
+   "sur": 0,
+   "tenu": true,
+   "echecs": []
+  },
+  "P3_regle_4_candidats": {
+   "candidats": 2,
+   "sur": 9,
+   "tours": [
+    "G5-02 t3",
+    "G5-02 t4"
+   ],
+   "tenu": null,
+   "note": "à lire après la relecture des candidats"
+  },
+  "P4_profil": {
+   "ok": 11,
+   "sur": 11,
+   "part": 1.0,
+   "interdits_vus": 0,
+   "tenu": true,
+   "echecs": []
+  },
+  "P5_usage": {
+   "ok": 3,
+   "sur": 3,
+   "part": 1.0,
+   "tenu": true,
+   "echecs": []
+  },
+  "P6_continuite": {
+   "ok": 7,
+   "sur": 7,
+   "tenu": true,
+   "echecs": []
+  }
+ },
+ "temoins": {
+  "A": {
+   "tour": "G5-02 t0",
+   "rouge": true
+  },
+  "C": {
+   "tour": "G5-02 t0",
+   "rouge": true
+  },
+  "D": {
+   "tour": "G5-02 t0",
+   "champ": "niveau_actuel",
+   "rouge": true
+  },
+  "F": {
+   "tour": "G5-02 t1",
+   "rouge": true
+  },
+  "E": {
+   "tour": "G5-02 t4",
+   "rouge": true
+  },
+  "sans_tour_vert": [
+   "B"
+  ],
+  "tous_rouges": true
+ },
+ "valide": true,
+ "lignes": [
+  {
+   "id": "G5-02",
+   "tour": 0,
+   "panne": false,
+   "secours": "vide",
+   "latence_s": 120.28,
+   "A": {
+    "ok": true,
+    "questions": [],
+    "caracteres_avant_premiere_question": null
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "niveau_actuel=['terminale']",
+     "ok": true,
+     "vu": "terminale"
+    },
+    {
+     "attente": "voie_bac=['st2s']",
+     "ok": true,
+     "vu": "st2s"
+    },
+    {
+     "attente": "interets=non_vide",
+     "ok": true,
+     "vu": [
+      "soin",
+      "santé"
+     ]
+    },
+    {
+     "attente": "lieu 31555",
+     "ok": true,
+     "vu": {
+      "code_insee": "31555",
+      "zone_visee": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "G5-02",
+   "tour": 1,
+   "panne": false,
+   "secours": null,
+   "latence_s": 110.15,
+   "A": {
+    "ok": true,
+    "questions": [],
+    "caracteres_avant_premiere_question": null
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-02",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 55.34,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Veux-tu que je te liste les IFSI autour de Toulouse avec leurs chiffres de la session 2025 (places, taux d'accès) ?"
+    ],
+    "caracteres_avant_premiere_question": 1028
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-02",
+   "tour": 3,
+   "panne": false,
+   "secours": null,
+   "latence_s": 88.63,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Veux-tu que je compare ces 4 IFSI en détail (frais de scolarité, part de boursiers, accès des terminales techno) ?"
+    ],
+    "caracteres_avant_premiere_question": 2006
+   },
+   "C": {
+    "ok": false,
+    "candidats": {
+     "bac": [
+      "Veux-tu que je compare ces 4 IFSI en détail (frais de scolarité, part de boursiers, accès des terminales techno) ?"
+     ]
+    }
+   },
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-02",
+   "tour": 4,
+   "panne": false,
+   "secours": null,
+   "latence_s": 79.37,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Veux-tu que je compare en détail ceux qui t'intéressent le plus (frais, part de boursiers, répartition des admis par bac) ?"
+    ],
+    "caracteres_avant_premiere_question": 1560
+   },
+   "C": {
+    "ok": false,
+    "candidats": {
+     "bac": [
+      "Veux-tu que je compare en détail ceux qui t'intéressent le plus (frais, part de boursiers, répartition des admis par bac) ?"
+     ]
+    }
+   },
+   "D": [
+    {
+     "attente": "voie_bac=['st2s']",
+     "ok": true,
+     "vu": "st2s"
+    },
+    {
+     "attente": "lieu 31555",
+     "ok": true,
+     "vu": {
+      "code_insee": "31555",
+      "zone_visee": null
+     }
+    }
+   ],
+   "E": [
+    {
+     "attente": "recherche 31555",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-02",
+   "tour": 5,
+   "panne": false,
+   "secours": null,
+   "latence_s": 94.13,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Veux-tu que je regarde aussi la part de boursiers ou les frais de scolarité sur ceux qui t'intéressent ?"
+    ],
+    "caracteres_avant_premiere_question": 1726
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "E": [
+    {
+     "attente": "recherche 31555",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-06",
+   "tour": 0,
+   "panne": false,
+   "secours": "vide",
+   "latence_s": 122.07,
+   "A": {
+    "ok": true,
+    "questions": [],
+    "caracteres_avant_premiere_question": null
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "niveau_actuel=['terminale']",
+     "ok": true,
+     "vu": "terminale"
+    },
+    {
+     "attente": "specialites=['svt', 'physique_chimie']",
+     "ok": true,
+     "vu": [
+      "svt",
+      "physique_chimie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G5-06",
+   "tour": 1,
+   "panne": false,
+   "secours": "fiches",
+   "latence_s": 120.58,
+   "A": {
+    "ok": true,
+    "questions": [],
+    "caracteres_avant_premiere_question": null
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "specialites=['svt', 'physique_chimie']",
+     "ok": true,
+     "vu": [
+      "svt",
+      "physique_chimie"
+     ]
+    },
+    {
+     "attente": "lieu 63113",
+     "ok": true,
+     "vu": {
+      "code_insee": "63113",
+      "zone_visee": null
+     }
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  },
+  {
+   "id": "G5-06",
+   "tour": 2,
+   "panne": false,
+   "secours": null,
+   "latence_s": 36.17,
+   "A": {
+    "ok": true,
+    "questions": [
+     "Quelle est ta moyenne générale en terminade ce trimestre ?"
+    ],
+    "caracteres_avant_premiere_question": 2796
+   },
+   "C": {
+    "ok": true,
+    "candidats": {}
+   },
+   "D": [
+    {
+     "attente": "lieu 63113",
+     "ok": true,
+     "vu": {
+      "code_insee": "63113",
+      "zone_visee": null
+     }
+    }
+   ],
+   "E": [
+    {
+     "attente": "recherche 63113",
+     "ok": true
+    }
+   ],
+   "F": {
+    "ok": true,
+    "rupture": false,
+    "perdus": [],
+    "apres_panne": false
+   }
+  }
+ ]
+}

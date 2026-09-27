@@ -379,9 +379,12 @@ def temoins(gate: dict, par_conv: dict[str, list[dict]], lieux: Lieux) -> dict:
     return out
 
 
-def mesurer(tag: str, fichier: str) -> dict:
+def mesurer(tag: str, fichier: str, limite: list[str] | None = None) -> dict:
+    """`limite` : seulement ces conversations (fumée du palier 0) ; sans elle, une conversation absente est en panne."""
     _, sha = charger_banc("g5")
     gate = json.loads(BANCS["g5"].read_text(encoding="utf-8"))
+    if limite:
+        gate = {**gate, "conversations": [c for c in gate["conversations"] if c["id"] in limite]}
     recs = read_jsonl(RESULTATS / tag / fichier)
     par_conv = _par_conversation(recs)
     base = bc.Base.ouvrir(bc.BASE_DEFAUT)
@@ -392,7 +395,8 @@ def mesurer(tag: str, fichier: str) -> dict:
     finally:
         base.fermer()
     jouees = [c["id"] for c in gate["conversations"] if len(par_conv.get(c["id"]) or []) == len(c["tours"])]
-    return {"tag": tag, "fichier": fichier, "gate_g5_sha256": sha, "conversations_jouees": len(jouees),
+    return {"tag": tag, "fichier": fichier, "gate_g5_sha256": sha, "limite": limite or None,
+            "conversations_jouees": len(jouees),
             "tours": len(lignes), "pannes": sum(1 for l in lignes if l["panne"]),
             "secours": sum(1 for l in lignes if l["secours"]), "criteres": criteres(lignes), "temoins": t,
             "valide": t["tous_rouges"], "lignes": lignes}
@@ -403,8 +407,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tag", required=True)
     ap.add_argument("--fichier", required=True)
     ap.add_argument("--sortie", default="", help="fichier JSON écrit (défaut : <tag>/gate_g5_<fichier>.json)")
+    ap.add_argument("--limite", default="", help="ids de conversations séparés par des virgules (fumée)")
     a = ap.parse_args(argv)
-    r = mesurer(a.tag, a.fichier)
+    r = mesurer(a.tag, a.fichier, [x for x in a.limite.split(",") if x] or None)
     sortie = Path(a.sortie) if a.sortie else RESULTATS / a.tag / f"gate_g5_{Path(a.fichier).stem}.json"
     sortie.write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in r.items() if k != "lignes"}, ensure_ascii=False, indent=1))
