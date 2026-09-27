@@ -1,9 +1,12 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v1.10, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1.11, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
 relevées par Jarvis (section 11).
+
+v1.11 (27/09, après le juge) : étape validée par Matteo (10903) malgré la règle de la section 8 non tenue sur le brut,
+mergée (#199, 76ab752) ; suite décidée (10905), section 6 ter.20.
 
 v1.10 (27/09, après l'arrêt automatique du lot 0, avant le correctif) : défaut de retrait d'une citation invalide en
 ligne à puce, correctif général, rejeu de E29 et E30 seulement, section 6 ter.17.
@@ -1367,6 +1370,21 @@ secours des deux côtés, couverture de procédure 4,26 contre 3,67 (lecture ann
 contre 2,88, refus 3 contre 14. Recompte de Jarvis identique (garde-fou 1 non recompté de son côté). Relecture des 4
 erreurs de fait contre la source (rapport, section 3) : juge juste sur V-SAN-07.0 (D636-69, absent du corpus par un trou
 du relevé) et V-SAN-01.1 ; E21.0 et L26.0 hors périmètre, non relus (10889). La décision reste lue sur le brut.
+
+### 6 ter.20 Décision de Matteo (27/09, Telegram 10903 et 10905, relayés par Jarvis)
+
+- **Étape 6 validée malgré la règle de la section 8 non tenue sur le brut.** Citation (10903, 27/09 à 10h59) : « Ok
+  parfait je valide et on merge ». Non tenus sur le brut : P1 (3,82 contre 4,00), P3, garde-fous 3 (note 3,90), 4
+  (refus 11) et 5 (E17.0). La règle n'est pas réécrite après coup : elle reste celle de la section 8, et la validation
+  est une décision de Matteo, prise sur le rapport et la relecture de Jarvis.
+- **Merge** : #199 mergée en 76ab752 sur merge-approval relayé par Jarvis, tête 1aa6c98 imposée (vérifiée par Jarvis) ;
+  #198, contenue dans #199, marquée mergée par GitHub (5031719).
+- **Suite (10905)**, dans cet ordre : 1. vitesse (quand Matteo est devant son PC) ; 2. étape 5, la conversation ; 3. mise
+  en prod de toute la v2 en une fois. Le prompt v2.1 reste refusé (10889 : pas d'effort hors périmètre).
+- **Dettes reportées dans REPRISE** : D636-69 à ajouter au corpus puis réindexer ; 88 sections (33 sources) à
+  revérifier au 2026-12-15, dont le calendrier 2027 non publié au relevé ; citation valide dont la phrase n'est pas dans
+  la section ; marge du seuil cosinus de l'ordre du bruit de l'API (±0,0003, 6 ter.10) ; espace insécable dans une
+  réponse du modèle (6 ter.6) ; `OFFLINE_JUDGE_TESTS` par défaut, à décider avec Matteo.
 
 ## 7. Périmètre du lot
 

@@ -7,7 +7,7 @@
 > (`lotC/CONTRAT-lotC.md` v1.2) et de l'étape 6 (`etape6/CONTRAT-etape6.md` v1.10). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
-## Reprise au 27/09/2026, matin (étape 6 : procédures sourcées, livrée et mesurée)
+## Reprise au 27/09/2026, midi (étape 6 : procédures sourcées, livrée, mesurée, validée et mergée)
 
 1. Code : version `v2e6` (prompt v2 `7df9873cc206`, outil `chercher_connaissance` sur `data/procedures/`, 91 sources et
    306 sections verbatim, recherche mixte index « page » seuil 0,82, contrôles C1 à C3, rendu des citations), branche
@@ -33,8 +33,16 @@
    - `juger preparer` sur un tag qui contient un banc sans tâche (g6) : corrigé en 81f34a6 ;
    - le juge d'un lot 0 partiel se prépare dans un sous-tag (`2026-09-27_v2e6/juge`) avec des copies filtrées des bancs,
      gelées par sha (`GEL_JUGE.json`).
-6. Où on en est : PR de l'étape 6 ouverte, **pas mergée** (go de Matteo relayé par Jarvis attendu). Chantier vitesse
-   toujours reporté (10862). Suite prévue (10836) : étape 5, la conversation.
+6. Où on en est :
+   - étape 6 **validée par Matteo** (10903, « Ok parfait je valide et on merge ») alors que la règle de la section 8
+     n'est pas tenue sur le brut (contrat 6 ter.20) ;
+   - #199 mergée en 76ab752 (tête 1aa6c98 vérifiée par Jarvis), #198 mergée par elle (5031719) ; branches supprimées.
+7. Suite décidée par Matteo (10905), dans cet ordre :
+   1. **vitesse** (hébergeur, modèle), quand Matteo est devant son PC ; rien à lancer sans lui ni sans /order ;
+   2. **étape 5**, la conversation ;
+   3. **mise en prod de toute la v2 en une fois**.
+
+   Le prompt v2.1 reste refusé (10889 : pas d'effort sur ce qu'on ne couvre pas).
 
 ## Reprise au 26/09/2026, nuit (lot C : panne, vitesse, ex æquo, livré et mesuré)
 
@@ -518,7 +526,7 @@ l'explorateur, validation de Matteo avant merge.
 | Le Mistral du pipeline ne remonte pas ses tokens | `results/battery/2026-09-23_lot0/manifest.json` l.22-24 : `local` (mistral-medium-2604) a `tokens_in`, `tokens_out`, `cost_usd` a null, alors que `mistral_large_norag` a les siens (l.42-43) |
 | 2 385 niveaux bac+N encore deduits par l'heuristique historique | `results/donnee_etape_a/RAPPORT.md` l.99 |
 | 252 questions du set de pertinence a labelliser (recall@10 actuel = borne basse) | `scripts/relevance_set/STATE.md` l.41 |
-| Test du juge qui appelle un vrai modele hors CI : lancer la suite avec `OFFLINE_JUDGE_TESTS=1` et sans cles, le rendre hors ligne par defaut. Constat du 26/09 : `tests/test_judge_faithfulness.py` rend 2 echecs (pas toujours les memes) sur main comme sur la branche de l'etape 4 | `results/donnee_etape_b/RAPPORT.md` l.171 ; run du 26/09 (3 724 verts, 2 echecs) |
+| Test du juge qui appelle un vrai modele hors CI : lancer la suite avec `OFFLINE_JUDGE_TESTS=1` et sans cles, le rendre hors ligne par defaut (**à décider avec Matteo**, 27/09). Constat du 26/09 : `tests/test_judge_faithfulness.py` rend 2 echecs (pas toujours les memes) sur main comme sur la branche de l'etape 4 ; le 27/09, lancée sans la variable, la suite a fait de vrais appels Haiku (arrêtée) | `results/donnee_etape_b/RAPPORT.md` l.171 ; run du 26/09 (3 724 verts, 2 echecs) |
 | Pas de `.venv` dans `~/projets/OrientIA` : le recreer (`uv venv` + `requirements.lock`) | constat du 23/09 apres retrait du worktree B-2 |
 | Menage : `DEPLOY_LOT1_RUN_ME.sh` non suivi a jeter ; branche `jarvis/analyse-2026-09-05` a ne jamais merger, a supprimer | `git status`, `git branch -a` le 23/09 |
 | Texte MonMaster sans capacite d'accueil (5 chiffres du banc absents) ; 53 domaines hors verticale non revus | section 0 bis |
@@ -542,7 +550,10 @@ l'explorateur, validation de Matteo avant merge.
 | v2 (étape 6) : une phrase de procédure sans citation n'est vue par aucun contrôle ; les 4 erreurs de fait du juge en sont (2 après un « rien trouvé » du corpus, 1 par un trou du relevé : grade de licence du DTS dans D636-48, celui du DE dans D636-69 non découpé en section). C3 ne fait que signaler, et pas sur toutes | `results/multiversion/2026-09-27_v2e6/RAPPORT.md` section 3 |
 | v2 (étape 6) : 35 % de jetons de sortie en plus à vitesse égale, donc plus exposée à l'échéance de 120 s ; 10 secours au vertical un matin de traîne de l'API, 8 lus comme des refus (P1, note et refus non tenus). Chantier vitesse reporté (10862) | même rapport, sections 1 et 2.3 ; contrat 6 ter.18 |
 | Corpus de procédures : ajouter la section D636-69 du code de l'éducation (grade de licence et de master des diplômes paramédicaux, dont le DE de manipulateur depuis la rentrée 2012) au prochain lot, puis réindexer ; relevé par Jarvis. Absente du corpus joué à l'étape 6 (erreur V-SAN-07.0) ; le corpus ne change pas dans #199 | Jarvis, 27/09 10h51 ; `results/multiversion/2026-09-27_v2e6/RAPPORT.md` section 3 |
-| Tests : sans `OFFLINE_JUDGE_TESTS=1`, `tests/test_judge_faithfulness.py` fait de vrais appels Haiku dans la suite complète ; le défaut devrait être hors ligne | `tests/test_judge_faithfulness.py` |
+| Corpus de procédures : 88 sections (33 sources : Parcoursup, MonMaster, bourses, concours 2027...) portent `date_reverification` 2026-12-15 ; le calendrier 2027 n'était pas publié au relevé (G6-CAL-01, famille « non publié »). À revérifier à cette date, puis réindexer | `data/procedures/sections.jsonl` ; contrat de l'étape 6, 6 bis.2 |
+| v2 (étape 6) : une citation valide dont la phrase n'est pas dans la section. C1 ne vérifie que la section a été rendue, C2 ne lit que les nombres : une affirmation fausse ou non sourcée passe avec une citation réelle (G6 : SAN-05, HOR-05) | contrat de l'étape 6, 6 ter.8 et 6 ter.12 |
+| v2 (étape 6) : seuil cosinus 0,82 fragile, la marge autour du seuil est de l'ordre du bruit de l'API d'embedding (±0,0003 : REO-01 à 0,8201 au run, 0,8199 au rejeu) | contrat de l'étape 6, 6 ter.10 |
+| Vérificateur : une espace insécable entre un nombre et son unité (« 105\xa0€ ») n'est pas lue par `numbers.py` ; corrigé pour les sections (normalisation à l'extraction), pas pour les réponses du modèle, qui échapperaient au vérificateur. Corriger `verificateur.chiffres` change l'instrument de toutes les versions : à décider à part | contrat de l'étape 6, 6 ter.6 |
 | v2 : note du juge 4,13 à l'étape 4 (4,27 à l'étape 3), couverture 4,01 et expression 4,27 : renvois vers la source au lieu de répondre (dont des capacités santé que la base porte en détail), mécanique de recherche exposée. Garde-fou non tenu, à trancher par Matteo | même rapport, section 2 |
 | ~~v2 : clarification 2/5 au gate F~~ **corrigé à l'étape 4** : 5/5 (une question = une phrase, un « ? ») | gate F 1a et 1b |
 | v2 : critère 1 bis 73,0 % (plancher 85 %) ; 43 attendus dont la fiche ne sort d'aucun outil, 24 sortie mais non lue : stratégie de recherche du modèle | `docs/cerveau/etape4/mesures/critere1_etape4.json` |
