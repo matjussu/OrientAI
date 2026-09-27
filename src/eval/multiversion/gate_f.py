@@ -34,6 +34,7 @@ GATE_F = RACINE / "docs/cerveau/gate_f/requetes_gate_f.json"
 FAMILLES_FICHES = ("recherche", "nom", "multi-tour", "honnetete")
 MIN_ETAB = 12
 SEUIL_FICHES = 0.90
+SOURCES_AJOUTEES = "\n\nSources :\n"      # marqueur du bloc écrit par `verificateur.rendre_citations`
 
 
 def cle_etab(texte: str) -> str:
@@ -45,7 +46,12 @@ def cle_etab(texte: str) -> str:
 def _questions(reponse: str) -> list[tuple[int, str]]:
     """Questions posées à l'élève : chaque « ? » hors parenthèses clôt une question (une parenthèse qui commente la
     question, « (ça change tout : proche ou loin ?) », n'en fait pas une seconde). Rend (position du début de la
-    phrase, phrase)."""
+    phrase, phrase).
+
+    Étape 6, amendement v1.7 (CONTRAT-etape6, 6 ter.14), correctif d'instrument : le bloc « Sources : » que le code
+    ajoute en fin de réponse (E6-4) n'est pas lu. Les titres officiels qu'il recopie mot pour mot peuvent finir par
+    « ? » (F-QINF-17, palier 1 bis : « Comment les formations examinent les candidatures ? | Parcoursup »)."""
+    reponse = reponse.split(SOURCES_AJOUTEES, 1)[0]
     sans_parentheses = re.sub(r"\([^()]*\)", lambda m: " " * len(m.group(0)), reponse)
     out, debut = [], 0
     for m in re.finditer(r"[.!?\n]", sans_parentheses):

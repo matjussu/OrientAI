@@ -424,3 +424,18 @@ def test_g7_portee_de_la_phrase_et_son_temoin():
                if json.loads(x)["id"] == "G6-CUR-03")
     assert gate_g6.statut_ok(rep, "en_vigueur")
     assert not gate_g6.statut_ok(rep + "\nLe concours à bac + 3 n'est pas encore en vigueur.", "en_vigueur")
+
+
+PALIER1BIS = RACINE / "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl"
+
+
+@pytest.mark.skipif(not PALIER1BIS.exists(), reason="traces du palier 1 bis absentes")
+def test_gate_f_ne_compte_pas_les_questions_du_bloc_sources():
+    """Amendement v1.7 : F-QINF-17 pose 2 questions ; l'ancien comptage en lisait 3 (titre en « ? » du bloc Sources)."""
+    from src.eval.multiversion import gate_f
+    rep = next(json.loads(x)["answer"] for x in PALIER1BIS.read_text(encoding="utf-8").splitlines()
+               if json.loads(x)["id"] == "F-QINF-17")
+    assert len(gate_f._questions(rep)) == 2
+    corps, bloc = rep.split(gate_f.SOURCES_AJOUTEES, 1)
+    assert "?" in bloc and len(gate_f._questions(corps + " " + bloc)) == 3     # témoin : l'ancien comptage rougit
+    assert len(gate_f._questions("Tu vises quoi ? Où ? En alternance ?")) == 3    # de vraies questions restent comptées

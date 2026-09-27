@@ -1,9 +1,12 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v1.7, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1.8, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
 relevées par Jarvis (section 11).
+
+v1.8 (27/09, avant la 2e sonde) : recompte du gate F (clarification 5/5), règle de relance de la sonde fixée par
+Jarvis, section 6 ter.15.
 
 v1.7 (27/09, après le gate F, avant son recompte) : correctif d'instrument du comptage des questions (bloc Sources
 exclu), résultats du gate F et de la sonde (bancs reportés), section 6 ter.14.
@@ -1231,6 +1234,29 @@ le nouveau en compte 2 ; une réponse qui pose vraiment 3 questions en compte to
 **Sonde de vitesse (09h40)** : médiane 3,45 s par millier de jetons de sortie, **p90 16,08 : bancs reportés** par la
 règle E6-8. Deux appels sur 10 sont 5 fois plus lents que les autres (17,93 et 16,08). Coût 0,0677 USD, au registre.
 La règle de relance est demandée à Jarvis ; elle n'est pas inventée ici.
+
+**Recompte du gate F avec l'instrument v1.7** (`palier1bis/gate_f_recompte_v17.json`, sans rien rejouer) :
+- clarification **5/5** ; fiches 96,1 % et adossés 413/413 inchangés ;
+- cités hors résultats : 2 faux positifs, lus ci-dessus ;
+- **garde-fou 6 tenu** avec l'instrument corrigé, et publié aussi en brut (4/5).
+- Témoin : `test_gate_f_ne_compte_pas_les_questions_du_bloc_sources`, où l'ancien comptage rougit sur F-QINF-17 et où
+  une réponse qui pose vraiment 3 questions en compte toujours 3.
+
+### 6 ter.15 Amendement v1.8 (27/09, règle de relance de la sonde, fixée par Jarvis à 09h41, AVANT la 2e sonde)
+
+Portée telle quelle :
+- **une sonde toutes les 30 minutes** (prochaine vers 10h10 UTC), même protocole : 10 appels, médiane au plus 11,3 et
+  p90 au plus 15 s par millier de jetons de sortie, rang `ceil(0,9 × n)` ;
+- **au plus 4 sondes de plus aujourd'hui**, soit 5 en tout, la dernière vers 11h40 UTC ;
+- **les bancs partent immédiatement** après la première sonde où les deux seuils tiennent, sans autre condition ;
+- **si aucune ne tient : arrêt**, rien ne part. Jarvis remonte à Matteo, à qui revient la décision de jouer quand même
+  avec la traîne (chantier vitesse reporté par lui, 10862) ;
+- chaque sonde est publiée dans `sonde_vitesse.json`, qu'elle tienne ou non, avec son coût au registre (environ
+  0,07 USD pièce, 0,35 au plus).
+
+**Code des bancs** : le commit de cet amendement. Il ajoute au-dessus de 8a8d66f le correctif d'instrument de
+`src/eval/multiversion/gate_f.py` et son test. `src/v2` est inchangé : l'empreinte `src_v2_sha` des bancs doit être
+celle du passage 2 (`87ce14c7a439`).
 
 ## 7. Périmètre du lot
 
