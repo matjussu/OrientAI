@@ -1,6 +1,9 @@
 # Contrat de l'étape 5 : la conversation
 
-Version v1, 27/09/2026, Claudette.
+Version v1.1, 27/09/2026, Claudette.
+
+v1.1 (27/09, 21h18 UTC, décision de Matteo, Telegram 10937, relayée par Jarvis, après le palier 1 et AVANT les paliers
+1 bis et 2) : étape prise telle quelle, P4 non tenu et publié, pas de 2e passage du G5. Section 14.
 
 v1 (27/09, 13h33 UTC, décisions de Matteo, Telegram 10922, relayées par Jarvis, AVANT tout code et tout appel payant) :
 choix E5-1 à E5-5 = a, pas de juge, budget réduit à 13,00 USD, palier 2 réduit aux tours de la règle 3. Section 13.
@@ -476,4 +479,20 @@ catalogue d'outils, son schéma de profil, son outil `mettre_a_jour_profil` et s
 empreinte : sha256 du catalogue sérialisé (`json.dumps(..., ensure_ascii=False, sort_keys=True)`) relevé sur main le
 27/09 avant tout code, `b7e027a39069` sans l'étape 6 et `53a764bb976d` avec. L'empreinte `src_v2_sha` du lanceur,
 elle, change (elle hache tout `src/v2/`) : c'est attendu, et publié.
+
+## 14. Amendement v1.1 : décision de Matteo après le palier 1 (27/09, 21h18 UTC, Telegram 10937, relayé par Jarvis)
+
+Écrit après la lecture du palier 1 (`results/multiversion/2026-09-27_v2e5/PALIER1.md`, recompte de Jarvis identique à
+21h10) et avant les paliers 1 bis et 2.
+
+- **Option a** : l'étape 5 est prise telle quelle.
+  - **P4 est publié NON TENU** (48/51, 94,1 %, seuil 95 %), avec ses 3 manques et leurs causes : G5-07 t0 coupé par le
+    filtre de sujet ; G5-08 t0 et t1, « Ma fille » noté `lyceen` ;
+  - G5-10 est publié comme un défaut de conduite : la même question de ville, 3 tours de suite ;
+  - P1, P2, P3, P5 et P6 sont tenus (P3 après la relecture de Jarvis : 0 redemande confirmée).
+- **Pas de 2e passage du G5.** Aucun correctif de plus dans ce lot.
+- **Backlog** (REPRISE, dans ce lot) : le filtre de sujet (G5-07 t0, qui touche aussi la prod v1) ; la description de
+  `statut`, à soumettre à Matteo (G5-08) ; la question répétée (G5-10).
+- **Paliers 1 bis et 2 réduit**, inchangés (13.2 et 13.3), plafond cumulé 13,00 USD (prévu : environ 8,3). Une sonde
+  avant, si l'API semble lente (E6-8).
 
