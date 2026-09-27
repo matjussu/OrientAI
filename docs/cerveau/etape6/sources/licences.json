@@ -1,0 +1,43 @@
+{
+ "_note": "Relevé Jarvis 27/09/2026 ~00h50 UTC. Mention lue dans le pied de page des pages d'accueil (raw/h-*.html) ou sur la page des mentions légales. Règle : section 2.1 du contrat de l'étape 6.",
+ "www.service-public.gouv.fr": {
+  "licence": "Licence Ouverte Etalab 2.0 (pied de page : « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 »), https://www.service-public.gouv.fr/",
+  "autorise": true
+ },
+ "www.parcoursup.gouv.fr": {
+  "licence": "Licence Ouverte Etalab 2.0 (pied de page : « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 »), https://www.parcoursup.gouv.fr/",
+  "autorise": true
+ },
+ "www.enseignementsup-recherche.gouv.fr": {
+  "licence": "Licence Ouverte Etalab 2.0 (pied de page : « Sauf mention explicite de propriété intellectuelle détenue par des tiers, les contenus de ce site sont proposés sous etalab-2.0 »), https://www.enseignementsup-recherche.gouv.fr/fr",
+  "autorise": true
+ },
+ "www.education.gouv.fr": {
+  "licence": "Licence Ouverte Etalab 2.0 (pied de page : « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 »), https://www.education.gouv.fr/",
+  "autorise": true
+ },
+ "sante.gouv.fr": {
+  "licence": "Licence Ouverte Etalab 2.0 (pied de page : « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 »), https://sante.gouv.fr/",
+  "autorise": true
+ },
+ "www.monmaster.gouv.fr": {
+  "licence": "Licence Ouverte Etalab 2.0 (pied de page : « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 »), https://www.monmaster.gouv.fr/",
+  "autorise": true
+ },
+ "www.legifrance.gouv.fr": {
+  "licence": "texte officiel (Légifrance)",
+  "autorise": true
+ },
+ "www.onisep.fr": {
+  "licence": "NON : « toute reproduction et/ou communication de tout ou partie du contenu du site est soumise à autorisation préalable et expresse de l'Onisep », https://www.onisep.fr/Infos-legales",
+  "autorise": false
+ },
+ "www.francecompetences.fr": {
+  "licence": "NON : « toute copie, reproduction, diffusion [...] est interdite sauf accord écrit et préalable de France compétences », https://www.francecompetences.fr/mentions-legales/",
+  "autorise": false
+ },
+ "information.monmaster.gouv.fr": {
+  "licence": "Licence Ouverte Etalab 2.0 (pied de page : « Sauf mention explicite de propriété intellectuelle détenue par des tiers, les contenus de ce site sont proposés sous licence etalab-2.0 »), https://information.monmaster.gouv.fr/",
+  "autorise": true
+ }
+}

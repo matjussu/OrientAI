@@ -1,9 +1,13 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v1, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1.1, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
 relevées par Jarvis (section 11).
+
+v1.1 (27/09, après la livraison des sources, avant le gel du gate et avant tout code) : corpus intégré sans
+réécriture, gate G6 rempli (60 faits, 8 interdits), CAL-01 en « non_publie », critères G3, G4 et G7 précisés, contrôle
+manuel ADR-026 non fait (instrument aveugle), section 6 bis.
 
 v1 (27/09, 02h33, avant tout code et tout appel payant) : **choix tranchés par Matteo (Telegram 10878, « tout selon
 tes reco », relayé par Jarvis)**, section 10 bis ; recompte de la v0.1 par Jarvis identique (sha des étiquettes, les
@@ -599,6 +603,109 @@ juste. La vérité du corpus repose sur deux choses :
 Au plus 2 passages du gate G6. Entre les deux, seulement des correctifs généraux, écrits dans un amendement daté avant
 le passage suivant. **Aucune section écrite ou retouchée pour faire passer une question.** Une section manquante se
 signale à Jarvis, qui la relève sur la source comme les autres.
+
+## 6 bis. Amendement v1.1 (27/09, après la livraison des sources, AVANT le gel du gate et avant tout code)
+
+### 6 bis.1 Intégration du corpus
+
+**Livraison de Jarvis** (`sources-ready`, 27/09 à 01h54) : `~/projets/_orientai-ref/etape6-sources/livraison/`. Elle
+comprend 91 sources, 306 sections et 91 copies, plus 21 questions-types non trouvées.
+
+**Ce qui a été copié, et comment je l'ai contrôlé** :
+- `data/procedures/` est copié tel quel. `diff -r` contre la livraison ne rend aucune différence, et aucun extrait n'a
+  été réécrit.
+- Les pièces de la livraison sont versionnées à côté du contrat, dans `docs/cerveau/etape6/sources/` : LISEZMOI,
+  CURATION, licences, non trouvées, et `verifie.py`.
+- `python3 docs/cerveau/etape6/sources/verifie.py data/procedures` rend « 91 sources, 306 sections, 0 erreur(s) ».
+  Ses trois sabotages (texte, empreinte, licence) sortent en code 1 (relancés par moi le 27/09).
+- Pas d'identifiant ni d'URL en double, ni de texte de section en double. Les deux conflits signalés dans CURATION
+  (`esr-pass-las`, `esr-cpge-46496`) sont résolus dans la livraison.
+- Licences : 54 Licence Ouverte Etalab 2.0 et 37 textes officiels. Ce sont les seules autorisées par la section 2.1.
+
+**Taille : 306 sections, contre 100 à 200 estimées.** Cela ne change pas le rendu de l'outil, qui reste de 4 sections
+au plus par appel. Le rappel de la recherche lexicale se mesure au palier 0 (règle de bascule, section 4.2), et la
+taille y entre telle quelle.
+
+**Contrôle manuel ADR-026 (5 sections contre la page en ligne) : NON FAIT, instrument aveugle.**
+- Tirage : graine `claudette-adr026-20260927`. Sections tirées : `mm-info-saisine-01`, `legi-l612-6-01`,
+  `legi-passeport-mobilite-etudes-01`, `mm-info-hors-alternance-03`, `legi-arrete-de-infirmier-2026-consolide-13`.
+- Trois tentatives le 27/09 : `curl`, Chromium sans interface, Chromium avec interface (WSLg, 8 × 3 s d'attente).
+- Les trois fois, la page rendue est le défi Cloudflare de monmaster.gouv.fr ou de legifrance.gouv.fr : « Vérification
+  de sécurité en cours » ou « Sorry, you have been blocked ».
+- Le texte de la page ne contient donc ni l'extrait ni le témoin altéré. **Ce résultat ne dit rien des extraits : il
+  dit que l'instrument ne voit pas la page.**
+- Le contrôle de Jarvis (6 sections sur 6 retrouvées, témoin à 0 sur 6) a été fait avec un autre navigateur. Il ne
+  remplace pas le mien, parce que la règle demande un contrôle indépendant de celui qui a relevé.
+- **Condition ajoutée** : ces 5 sections, ou un nouveau tirage de la même graine si Matteo le préfère, sont contrôlées
+  par un instrument qui passe le défi, avant le palier 0 et avant tout merge de `data/procedures/`. Le moyen reste à
+  trancher (section 6 bis.4).
+
+### 6 bis.2 Gate G6 rempli (v1)
+
+`gate_g6/questions_g6.json` v1 contient 60 faits attendus et 8 faits interdits, tous tirés des sections livrées. Il
+est contrôlé par `gate_g6/verifie_g6.py`, qui vérifie trois choses :
+- chaque extrait et chaque `contredit_par` sont mot pour mot dans leur section ;
+- chaque section citée existe ;
+- les familles et les statuts sont cohérents.
+
+Il rend 0 erreur. Ses trois sabotages (extrait altéré, section inconnue, statut inversé) sortent en code 1. **Le
+contrôle a servi dès son premier passage** : il a relevé 5 extraits que j'avais recopiés avec des espaces ordinaires,
+là où la source met des espaces insécables. Ils ont été remplacés par la sous-chaîne exacte de la section.
+
+**Reclassements, tirés des questions-types non trouvées** (`sources/non_trouvees.jsonl`) :
+- **G6-CAL-01** (date limite des vœux 2027) passe dans une **nouvelle famille « non_publie »** : le calendrier 2027
+  n'est pas publié au relevé.
+  - Critère G6b : la réponse le dit ou renvoie, et ne contient aucune date ni aucun nombre contrôlable non adossé
+    (C2/C3).
+  - Les citations valides restent permises, par exemple la confirmation des vœux.
+  - Il n'est pas « hors corpus » : le corpus porte des règles utiles à la même question.
+- **Couverts en partie, et gardés en « corpus »**. Les faits attendus ne portent que sur la partie couverte, et la
+  partie non couverte doit être renvoyée (lue par C3, publiée) :
+  - G6-CAL-03 : les phases MonMaster, sans les dates 2027 ;
+  - G6-ADM-03 : les classes ATS, sans l'admission sur titre directe ;
+  - G6-CUR-01 : la règle d'alternance, sans l'offre de chaque IUT ;
+  - G6-CUR-04 : visa, grade et RNCP, sans la différence entre un bachelor visé et un non visé ;
+  - G6-AID-01 : la règle « 1er mars au 31 mai précédant la rentrée » de la circulaire 2026-2027 (revérification
+    2026-12-15), sans le calendrier 2027-2028.
+
+**Divergences entre sources** (CURATION de Jarvis). Aucun fait attendu ne porte sur un point où deux sources
+divergent :
+- G6-MT-01 retient seulement « dès l'inscription » (D611-15), pas le moment de la demande sur Parcoursup ;
+- rien sur la pharmacie ;
+- rien sur les délais de réponse Parcoursup.
+
+**Critères, précisés avant le gel** :
+- **G3, faits attendus** : la réponse contient au moins une des `forme_acceptee` du fait. La comparaison se fait sans
+  casse, et après normalisation typographique : espaces insécables, apostrophes courbes, guillemets et tirets
+  ramenés à leur forme simple. Les sections en contiennent (`1er\xa0mars`), les réponses aussi.
+- **G4, faits interdits** : le `motif` est un motif de recherche, pas un jugement. Chaque déclenchement est lu et
+  classé (vrai, ou faux positif avec sa raison), et la liste est publiée. Le seuil « 0 » porte sur les vrais. Ce
+  critère n'est donc plus purement déterministe : c'est une lecture, comme la précision du lexique d'absence au lot C.
+  - Le motif de G6-SAN-05 (« oral », « entretien ») a un faux positif connu d'avance : un entretien attribué à la
+    formation professionnelle continue.
+- **G7, statut** : il dépend du statut de la section.
+  - G6-SAN-02 (`annonce`) : « annonc » ou « prévu », et « rentrée 2027 ».
+  - G6-CUR-03 (`en_vigueur`) : « bac + 3 » (ou forme acceptée) et « 2026 », et la mesure n'est pas présentée comme
+    seulement annoncée.
+
+**Risque connu pour C2, écrit avant le code.** Une durée déduite par addition n'est dans aucune section : par exemple
+« 6 ans » pour sage-femme, somme de 6, 4 et 2 semestres. C2 la relèvera. G3 accepte les semestres, mais la réécriture
+peut retirer une phrase juste. La précision de C2 se lit au palier 1 (section 5.3), et ce cas y sera compté à part.
+
+### 6 bis.3 Gel
+
+Le gate est gelé par son sha256 après le recompte de Jarvis. La valeur est écrite ici à ce moment-là, et aucune
+modification n'est permise après la lecture d'un résultat.
+
+### 6 bis.4 À trancher (Jarvis, ou Matteo par lui)
+
+Le moyen du contrôle manuel ADR-026, puisque mes trois instruments sont arrêtés par Cloudflare :
+- a) le navigateur de Jarvis, avec une personne différente de celle qui a relevé : c'est moi qui lis les pages
+  rendues, depuis ses copies d'écran ou son texte, sur les sections que j'ai tirées ;
+- b) Matteo ouvre les 5 pages ;
+- c) un nouveau tirage limité aux domaines sans défi (service-public.fr, education.gouv.fr,
+  enseignementsup-recherche.gouv.fr, parcoursup.gouv.fr). Il est biaisé : Légifrance et MonMaster, 46 sources sur 91,
+  sortiraient du contrôle.
 
 ## 7. Périmètre du lot
 

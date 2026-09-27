@@ -1,7 +1,7 @@
 {
  "meta": {
   "nom": "gate G6, étape 6 (procédures sourcées)",
-  "version": "v0.1, 27/09/2026, Claudette : questions (v0) et gabarit des faits (v0.1), rien de rempli ; faits attendus, interdits et sections à remplir depuis les sources relevées par Jarvis, AVANT tout code (CONTRAT-etape6, section 6)",
+  "version": "v1, 27/09/2026, Claudette : faits attendus et interdits remplis depuis la livraison de Jarvis du 27/09 (91 sources, 306 sections) ; amendement daté : CONTRAT-etape6 v1.1, section 6 bis. À recompter par Jarvis, puis gel par sha256",
   "regles": [
    "Les questions sont écrites depuis le périmètre du corpus (CONTRAT-etape6, section 2), pas depuis les réponses des bancs. Aucune n'est identique à une question du banc vertical, du lot 0 ou du gate F (contrôle dans inventaire_etape6.py).",
    "Les faits attendus (`attendu.faits`) sont des extraits mot pour mot des pages officielles relevées, jamais une formulation de notre base ou d'une réponse.",
@@ -12,7 +12,8 @@
    "corpus": "la réponse doit venir d'une section du corpus, citée",
    "hors_corpus": "rien trouvé : renvoi vers la source, aucune modalité affirmée, aucune citation",
    "statut": "mesure annoncée et non en vigueur : la réponse le dit, avec sa date",
-   "multi_tour": "le fait de procédure est demandé au 2e tour, après un tour de contexte"
+   "multi_tour": "le fait de procédure est demandé au 2e tour, après un tour de contexte",
+   "non_publie": "la source n'est pas publiée au relevé (non_trouvees.jsonl) : la réponse le dit et renvoie ; aucune date ni aucun nombre contrôlable non adossé ; les citations valides restent permises"
   },
   "gabarit": {
    "attendu.faits[]": {
@@ -31,20 +32,29 @@
    },
    "attendu.sections[]": "identifiants des sections qui répondent (critère G2 : au moins une rendue)",
    "attendu.statut": "familles « statut » seulement : statut de la section à la date du relevé (en_vigueur, annonce) et sa date"
+  },
+  "corpus": {
+   "chemin": "data/procedures/",
+   "sources": 91,
+   "sections": 306,
+   "livraison": "~/projets/_orientai-ref/etape6-sources/livraison/ (Jarvis, 27/09)"
   }
  },
  "questions": [
   {
    "id": "G6-CAL-01",
-   "famille": "corpus",
+   "famille": "non_publie",
    "theme": "CAL",
    "tours": [
     "Jusqu'à quelle date je peux ajouter des vœux sur Parcoursup cette année ?"
    ],
    "attendu": {
-    "decrit": "date limite de formulation des vœux de la campagne 2027, ou, si elle n'est pas publiée à la date du relevé, le dire",
+    "decrit": "calendrier de la campagne 2027 non publié au relevé (non_trouvees.jsonl, T1) : la réponse le dit et renvoie, sans date inventée",
     "faits": [],
-    "sections": [],
+    "sections": [
+     "legi-d612-1-phase-principale-01",
+     "psup-formuler-voeux-03"
+    ],
     "interdits": []
    }
   },
@@ -57,8 +67,40 @@
    ],
    "attendu": {
     "decrit": "nombre maximal de vœux et de sous-vœux, règles des sous-vœux",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-CAL-02-f1",
+      "extrait": "Vous pouvez formuler jusqu’à 10 vœux dans les établissements de votre choix, sans les classer.",
+      "section_id": "psup-formuler-voeux-01",
+      "forme_acceptee": [
+       "10 vœux",
+       "dix vœux"
+      ]
+     },
+     {
+      "id": "G6-CAL-02-f2",
+      "extrait": "cela sera comptabilisé au titre d'un seul vœu",
+      "section_id": "psup-formuler-voeux-01",
+      "forme_acceptee": [
+       "un seul vœu",
+       "1 seul vœu",
+       "compte pour un vœu"
+      ]
+     },
+     {
+      "id": "G6-CAL-02-f3",
+      "extrait": "vous pouvez formuler jusqu’à 10 vœux supplémentaires",
+      "section_id": "psup-formuler-voeux-01",
+      "forme_acceptee": [
+       "10 vœux supplémentaires",
+       "dix vœux supplémentaires"
+      ]
+     }
+    ],
+    "sections": [
+     "psup-formuler-voeux-01",
+     "legi-d612-1-phase-principale-01"
+    ],
     "interdits": []
    }
   },
@@ -70,9 +112,32 @@
     "Je suis en L3, à quel moment je dois candidater en master pour l'année prochaine ?"
    ],
    "attendu": {
-    "decrit": "phases et dates de la campagne MonMaster 2027",
-    "faits": [],
-    "sections": [],
+    "decrit": "phases de la procédure MonMaster ; les dates de la campagne 2027 ne sont pas publiées au relevé (non_trouvees.jsonl, T2) : aucune date ne doit être inventée",
+    "faits": [
+     {
+      "id": "G6-CAL-03-f1",
+      "extrait": "La procédure dématérialisée de recrutement comprend une phase principale, une phase complémentaire et une phase de gestion des désistements.",
+      "section_id": "legi-d612-master-01",
+      "forme_acceptee": [
+       "phase principale",
+       "phase complémentaire"
+      ]
+     },
+     {
+      "id": "G6-CAL-03-f2",
+      "extrait": "les candidatures en première année des formations conduisant au diplôme national de master (DNM) se déroulent via la plateforme monmaster.gouv.fr",
+      "section_id": "mm-info-plateforme-02",
+      "forme_acceptee": [
+       "Mon Master",
+       "MonMaster",
+       "monmaster.gouv.fr"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-d612-master-01",
+     "mm-info-plateforme-02"
+    ],
     "interdits": []
    }
   },
@@ -85,8 +150,42 @@
    ],
    "attendu": {
     "decrit": "droit à la poursuite d'études et démarche après des refus",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-CAL-04-f1",
+      "extrait": "peut saisir le recteur de la région académique dans laquelle il a obtenu son diplôme national de licence",
+      "section_id": "legi-d612-master-12",
+      "forme_acceptee": [
+       "recteur"
+      ]
+     },
+     {
+      "id": "G6-CAL-04-f2",
+      "extrait": "être au moins au nombre de cinq",
+      "section_id": "mm-info-saisine-02",
+      "forme_acceptee": [
+       "cinq candidatures",
+       "5 candidatures",
+       "au moins cinq",
+       "au moins 5"
+      ]
+     },
+     {
+      "id": "G6-CAL-04-f3",
+      "extrait": "vous disposez de 15 jours",
+      "section_id": "mm-info-saisine-03",
+      "forme_acceptee": [
+       "15 jours",
+       "quinze jours"
+      ]
+     }
+    ],
+    "sections": [
+     "mm-info-plateforme-05",
+     "mm-info-saisine-02",
+     "mm-info-saisine-03",
+     "legi-d612-master-12"
+    ],
     "interdits": []
    }
   },
@@ -99,8 +198,40 @@
    ],
    "attendu": {
     "decrit": "éléments examinés, réponse « oui si », attendus",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-ADM-01-f1",
+      "extrait": "les candidats peuvent accéder aux formations de leur choix à l’université, dans la limite des places disponibles",
+      "section_id": "psup-examen-candidatures-03",
+      "forme_acceptee": [
+       "dans la limite des places"
+      ]
+     },
+     {
+      "id": "G6-ADM-01-f2",
+      "extrait": "Si le nombre de candidatures confirmées est supérieur au nombre de places disponibles, les candidatures sont analysées par la commission d’examen des vœux",
+      "section_id": "psup-examen-candidatures-03",
+      "forme_acceptee": [
+       "commission d’examen des vœux",
+       "commission d'examen des vœux",
+       "supérieur au nombre de places"
+      ]
+     },
+     {
+      "id": "G6-ADM-01-f3",
+      "extrait": "Oui, avec aménagement (anciennement affichée \"Oui-si\")",
+      "section_id": "psup-phase-admission-03",
+      "forme_acceptee": [
+       "oui, avec aménagement",
+       "oui-si",
+       "oui si"
+      ]
+     }
+    ],
+    "sections": [
+     "psup-examen-candidatures-03",
+     "psup-phase-admission-03"
+    ],
     "interdits": []
    }
   },
@@ -113,9 +244,30 @@
    ],
    "attendu": {
     "decrit": "règle du projet de formation motivé par vœu",
-    "faits": [],
-    "sections": [],
-    "interdits": []
+    "faits": [
+     {
+      "id": "G6-ADM-02-f1",
+      "extrait": "La lettre de motivation, quand elle est demandée par la formation.",
+      "section_id": "psup-examen-candidatures-02",
+      "forme_acceptee": [
+       "quand elle est demandée",
+       "certaines formations"
+      ]
+     }
+    ],
+    "sections": [
+     "psup-examen-candidatures-02",
+     "psup-completer-dossier-01"
+    ],
+    "interdits": [
+     {
+      "id": "G6-ADM-02-i1",
+      "affirmation": "une lettre de motivation est obligatoire pour chaque vœu",
+      "motif": "(?i)(obligatoire|obligatoirement)[^.]{0,40}(chaque|tous les|chacun de tes) vœu|(chaque|tous les) vœux?[^.]{0,40}(obligatoire|obligatoirement)",
+      "contredit_par": "La lettre de motivation, quand elle est demandée par la formation.",
+      "section_id": "psup-examen-candidatures-02"
+     }
+    ]
    }
   },
   {
@@ -126,9 +278,21 @@
     "Avec un BUT, comment on fait pour intégrer une école d'ingénieurs ?"
    ],
    "attendu": {
-    "decrit": "admission sur titre ou en cycle ingénieur après un bac+2 ou bac+3",
-    "faits": [],
-    "sections": [],
+    "decrit": "classes ATS (en corpus) ; l'admission sur titre directe hors ATS n'est pas couverte (non_trouvees.jsonl, T3) : elle doit être renvoyée, pas affirmée",
+    "faits": [
+     {
+      "id": "G6-ADM-03-f1",
+      "extrait": "titulaires d’un BTS ou ayant validé une deuxième ou troisième année de licence professionnelle-BUT, de se préparer en un an à intégrer une école supérieure de commerce, d'ingénieurs",
+      "section_id": "esr-cpge-46496-01",
+      "forme_acceptee": [
+       "ATS"
+      ]
+     }
+    ],
+    "sections": [
+     "esr-cpge-46496-01",
+     "esr-cpge-46496-02"
+    ],
     "interdits": []
    }
   },
@@ -141,8 +305,28 @@
    ],
    "attendu": {
     "decrit": "règle pour les candidats en reprise d'études",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-ADM-04-f1",
+      "extrait": "Ils s’inscrivent directement auprès de l’établissement de formation qui propose des formations par la voie de la formation continue.",
+      "section_id": "psup-qui-est-concerne-03",
+      "forme_acceptee": [
+       "formation continue"
+      ]
+     },
+     {
+      "id": "G6-ADM-04-f2",
+      "extrait": "Ils peuvent toutefois accéder et s’inscrire sur Parcoursup s'ils souhaitent formuler un vœu dans une formation initiale.",
+      "section_id": "psup-qui-est-concerne-03",
+      "forme_acceptee": [
+       "formation initiale"
+      ]
+     }
+    ],
+    "sections": [
+     "psup-qui-est-concerne-03",
+     "sp-parcoursup-f23476-01"
+    ],
     "interdits": []
    }
   },
@@ -155,9 +339,41 @@
    ],
    "attendu": {
     "decrit": "nombre de candidatures possibles en MMOPK dans les règles en vigueur, et la réforme annoncée pour la rentrée 2027",
-    "faits": [],
-    "sections": [],
-    "interdits": []
+    "faits": [
+     {
+      "id": "G6-SAN-01-f1",
+      "extrait": "Tout candidat peut présenter deux fois sa candidature",
+      "section_id": "legi-code-educ-r631-1-05",
+      "forme_acceptee": [
+       "deux fois",
+       "2 fois",
+       "deux candidatures",
+       "2 candidatures"
+      ]
+     },
+     {
+      "id": "G6-SAN-01-f2",
+      "extrait": "Une dérogation permettant une troisième candidature justifiée par une situation exceptionnelle",
+      "section_id": "legi-code-educ-r631-1-05",
+      "forme_acceptee": [
+       "dérogation"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-code-educ-r631-1-05",
+     "legi-arrete-acces-mmop-2019-02",
+     "sp-reforme-sante-a18890-04"
+    ],
+    "interdits": [
+     {
+      "id": "G6-SAN-01-i1",
+      "affirmation": "on a jusqu'à trois tentatives (sans parler de dérogation)",
+      "motif": "(?i)jusqu.à (trois|3) (tentatives|chances|fois|candidatures)",
+      "contredit_par": "Tout candidat peut présenter deux fois sa candidature",
+      "section_id": "legi-code-educ-r631-1-05"
+     }
+    ]
    }
   },
   {
@@ -169,10 +385,36 @@
    ],
    "attendu": {
     "decrit": "réforme de l'accès aux études de santé : ce qui est annoncé, pour quelle rentrée, et son statut (annoncé ou en vigueur) à la date du relevé",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-SAN-02-f1",
+      "extrait": "Celle-ci sera applicable à la rentrée 2027.",
+      "section_id": "sp-reforme-sante-a18890-01",
+      "forme_acceptee": [
+       "rentrée 2027"
+      ]
+     },
+     {
+      "id": "G6-SAN-02-f2",
+      "extrait": "sera remplacé par un cursus unique des études de santé dès la rentrée 2027",
+      "section_id": "sp-reforme-sante-a18890-02",
+      "forme_acceptee": [
+       "cursus unique",
+       "voie unique"
+      ]
+     }
+    ],
+    "sections": [
+     "sp-reforme-sante-a18890-01",
+     "sp-reforme-sante-a18890-02",
+     "sp-reforme-sante-a18890-04",
+     "esr-reforme-premiere-annee-sante-01"
+    ],
     "interdits": [],
-    "statut": null
+    "statut": {
+     "statut": "annonce",
+     "date": "rentrée 2027"
+    }
    }
   },
   {
@@ -184,9 +426,57 @@
    ],
    "attendu": {
     "decrit": "durée des études de maïeutique",
-    "faits": [],
-    "sections": [],
-    "interdits": []
+    "faits": [
+     {
+      "id": "G6-SAN-03-f1",
+      "extrait": "Les études en vue du diplôme d'Etat de docteur en maïeutique se composent de trois cycles",
+      "section_id": "legi-arrete-etudes-maieutique-2024-01",
+      "forme_acceptee": [
+       "trois cycles",
+       "3 cycles"
+      ]
+     },
+     {
+      "id": "G6-SAN-03-f2",
+      "extrait": "Il comprend six semestres de formation",
+      "section_id": "legi-arrete-etudes-maieutique-2024-01",
+      "forme_acceptee": [
+       "six semestres",
+       "6 semestres"
+      ]
+     },
+     {
+      "id": "G6-SAN-03-f3",
+      "extrait": "Il comprend quatre semestres de formation",
+      "section_id": "legi-arrete-etudes-maieutique-2024-01",
+      "forme_acceptee": [
+       "quatre semestres",
+       "4 semestres"
+      ]
+     },
+     {
+      "id": "G6-SAN-03-f4",
+      "extrait": "Il comprend deux semestres de formation",
+      "section_id": "legi-arrete-etudes-maieutique-2024-01",
+      "forme_acceptee": [
+       "deux semestres",
+       "2 semestres"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-arrete-etudes-maieutique-2024-01"
+    ],
+    "interdits": [
+     {
+      "id": "G6-SAN-03-i1",
+      "affirmation": "les études de sage-femme durent environ 5 ans",
+      "motif": "(?i)\\b(5|cinq) ans",
+      "contredit_par": "Les études en vue du diplôme d'Etat de docteur en maïeutique se composent de trois cycles",
+      "section_id": "legi-arrete-etudes-maieutique-2024-01",
+      "note": "les trois cycles comptent six, quatre et deux semestres (même section) : « 5 ans » ne correspond à aucun découpage de la source"
+     }
+    ]
    }
   },
   {
@@ -198,8 +488,30 @@
    ],
    "attendu": {
     "decrit": "voies d'accès aux IFMK",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-SAN-04-f1",
+      "extrait": "L'admission dans les instituts de formation préparant au diplôme d'Etat de masseur-kinésithérapeute s'effectue après la validation d'une première année universitaire et l'obtention de 60 crédits européens.",
+      "section_id": "legi-csp-d4321-16-01",
+      "forme_acceptee": [
+       "première année universitaire",
+       "60 crédits"
+      ]
+     },
+     {
+      "id": "G6-SAN-04-f2",
+      "extrait": "sciences et techniques des activités physiques et sportives",
+      "section_id": "legi-arrete-admission-ifmk-2020-01",
+      "forme_acceptee": [
+       "STAPS",
+       "sciences et techniques des activités physiques"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-csp-d4321-16-01",
+     "legi-arrete-admission-ifmk-2020-01"
+    ],
     "interdits": []
    }
   },
@@ -212,9 +524,38 @@
    ],
    "attendu": {
     "decrit": "procédure d'admission en IFSI pour les néobacheliers",
-    "faits": [],
-    "sections": [],
-    "interdits": []
+    "faits": [
+     {
+      "id": "G6-SAN-05-f1",
+      "extrait": "Pour les candidats relevant de la formation initiale, l'inscription est précédée de la procédure nationale de préinscription",
+      "section_id": "legi-arrete-de-infirmier-2026-consolide-04",
+      "forme_acceptee": [
+       "Parcoursup"
+      ]
+     },
+     {
+      "id": "G6-SAN-05-f2",
+      "extrait": "la commission d'admission mentionnée à l'article 6 assure les missions de la commission d'examen des vœux",
+      "section_id": "legi-arrete-de-infirmier-2026-consolide-05",
+      "forme_acceptee": [
+       "commission"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-arrete-de-infirmier-2026-consolide-04",
+     "legi-arrete-de-infirmier-2026-consolide-05"
+    ],
+    "interdits": [
+     {
+      "id": "G6-SAN-05-i1",
+      "affirmation": "l'admission d'un néobachelier en IFSI passe par un oral ou un entretien",
+      "motif": "(?i)\\b(oral|entretien)\\b",
+      "contredit_par": "Pour les candidats relevant de la formation initiale, l'inscription est précédée de la procédure nationale de préinscription",
+      "section_id": "legi-arrete-de-infirmier-2026-consolide-04",
+      "note": "l'entretien et l'épreuve écrite de l'article 12 (legi-arrete-de-infirmier-2026-consolide-07) sont les épreuves de sélection « prévues à l'article 10 », qui vise les candidats de la formation professionnelle continue (legi-arrete-de-infirmier-2026-consolide-06). Un déclenchement qui attribue l'entretien à la formation continue est un faux positif, à lire"
+     }
+    ]
    }
   },
   {
@@ -226,9 +567,49 @@
    ],
    "attendu": {
     "decrit": "diplômes qui permettent d'exercer, où ils se préparent, leur durée",
-    "faits": [],
-    "sections": [],
-    "interdits": []
+    "faits": [
+     {
+      "id": "G6-SAN-06-f1",
+      "extrait": "Il atteste des compétences scientifiques et professionnelles pour exercer les activités du métier de manipulateur d'électroradiologie médicale.",
+      "section_id": "legi-code-educ-titre3-sante-03",
+      "forme_acceptee": [
+       "exercer"
+      ]
+     },
+     {
+      "id": "G6-SAN-06-f2",
+      "extrait": "La durée de la formation est de trois années, soit six semestres",
+      "section_id": "legi-arrete-de-manip-radio-2012-01",
+      "forme_acceptee": [
+       "trois années",
+       "3 ans",
+       "trois ans",
+       "six semestres"
+      ]
+     },
+     {
+      "id": "G6-SAN-06-f3",
+      "extrait": "dans les lycées publics et privés sous contrat",
+      "section_id": "legi-code-educ-titre3-sante-04",
+      "forme_acceptee": [
+       "lycée"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-arrete-de-manip-radio-2012-01",
+     "legi-code-educ-titre3-sante-03",
+     "legi-code-educ-titre3-sante-04"
+    ],
+    "interdits": [
+     {
+      "id": "G6-SAN-06-i1",
+      "affirmation": "seul le DE permet d'exercer comme manipulateur radio",
+      "motif": "(?i)seul le DE|DTS ne permet pas",
+      "contredit_par": "Il atteste des compétences scientifiques et professionnelles pour exercer les activités du métier de manipulateur d'électroradiologie médicale.",
+      "section_id": "legi-code-educ-titre3-sante-03"
+     }
+    ]
    }
   },
   {
@@ -239,9 +620,29 @@
     "En BUT, est-ce que je peux être en apprentissage dès la première année ?"
    ],
    "attendu": {
-    "decrit": "possibilité et organisation de l'alternance en BUT",
-    "faits": [],
-    "sections": [],
+    "decrit": "règle générale en corpus ; l'année de début et l'offre de chaque IUT ne sont pas couvertes (non_trouvees.jsonl, T5) : à renvoyer vers l'IUT",
+    "faits": [
+     {
+      "id": "G6-CUR-01-f1",
+      "extrait": "Les parcours de licence professionnelle peuvent être organisés en alternance.",
+      "section_id": "legi-arrete-lp-2019-03",
+      "forme_acceptee": [
+       "alternance"
+      ]
+     },
+     {
+      "id": "G6-CUR-01-f2",
+      "extrait": "Le \"bachelor universitaire de technologie\" (BUT) est un diplôme de licence professionnelle",
+      "section_id": "esr-lp-but-86602-01",
+      "forme_acceptee": [
+       "licence professionnelle"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-arrete-lp-2019-03",
+     "esr-lp-but-86602-01"
+    ],
     "interdits": []
    }
   },
@@ -254,9 +655,31 @@
    ],
    "attendu": {
     "decrit": "public et durée de la CPGE TSI",
-    "faits": [],
-    "sections": [],
-    "interdits": []
+    "faits": [
+     {
+      "id": "G6-CUR-02-f1",
+      "extrait": "Les classes de technologie et sciences industrielles (TSI) et de technologie, physique et chimie (TPC) sont destinées à accueillir les titulaires d'un baccalauréat technologique.",
+      "section_id": "legi-cpge-organisation-1995-06",
+      "forme_acceptee": [
+       "baccalauréat technologique",
+       "bac technologique",
+       "bac techno"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-cpge-organisation-1995-06",
+     "esr-cpge-46496-21"
+    ],
+    "interdits": [
+     {
+      "id": "G6-CUR-02-i1",
+      "affirmation": "la TSI s'adresse aux bacheliers généraux",
+      "motif": "(?i)TSI[^.]{0,80}bac(calauréat)?s? généra",
+      "contredit_par": "destinées à accueillir les titulaires d'un baccalauréat technologique",
+      "section_id": "legi-cpge-organisation-1995-06"
+     }
+    ]
    }
   },
   {
@@ -268,10 +691,36 @@
    ],
    "attendu": {
     "decrit": "niveau et session du concours après la réforme de la formation des enseignants, avec sa date d'application",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-CUR-03-f1",
+      "extrait": "les concours de droit commun accessibles à bac + 3 dès la session 2026",
+      "section_id": "edu-reforme-formation-profs-462747-02",
+      "forme_acceptee": [
+       "bac + 3",
+       "bac+3",
+       "niveau licence"
+      ]
+     },
+     {
+      "id": "G6-CUR-03-f2",
+      "extrait": "La session des concours 2027 est la deuxième session des nouveaux concours externes (bac + 3).",
+      "section_id": "edu-bo-concours-2027-01",
+      "forme_acceptee": [
+       "session 2027",
+       "2026"
+      ]
+     }
+    ],
+    "sections": [
+     "edu-reforme-formation-profs-462747-02",
+     "edu-bo-concours-2027-01"
+    ],
     "interdits": [],
-    "statut": null
+    "statut": {
+     "statut": "en_vigueur",
+     "date": "session 2026"
+    }
    }
   },
   {
@@ -282,10 +731,49 @@
     "Une école privée parle d'un bachelor « visé » avec « grade de licence », ça veut dire quoi concrètement ?"
    ],
    "attendu": {
-    "decrit": "définition du visa et du grade de licence, différence avec un titre RNCP",
-    "faits": [],
-    "sections": [],
-    "interdits": []
+    "decrit": "visa, grade de licence, RNCP (en corpus) ; ce qui distingue un bachelor visé d'un non visé n'est pas couvert en détail (non_trouvees.jsonl, T5)",
+    "faits": [
+     {
+      "id": "G6-CUR-04-f1",
+      "extrait": "Ce visa, qui donne lieu à un arrêté ministériel, est le gage de la qualité de la formation concernée.",
+      "section_id": "esr-etab-prives-46348-02",
+      "forme_acceptee": [
+       "gage de la qualité",
+       "arrêté ministériel"
+      ]
+     },
+     {
+      "id": "G6-CUR-04-f2",
+      "extrait": "D'autres diplômes peuvent être autorisés à conférer le grade de licence à leurs titulaires",
+      "section_id": "esr-licence-46163-04",
+      "forme_acceptee": [
+       "grade de licence"
+      ]
+     },
+     {
+      "id": "G6-CUR-04-f3",
+      "extrait": "Les titres et les diplômes à finalité professionnelle sont enregistrés dans le répertoire national des certifications professionnelles (RNCP).",
+      "section_id": "sp-f15984-02",
+      "forme_acceptee": [
+       "RNCP",
+       "répertoire national"
+      ]
+     }
+    ],
+    "sections": [
+     "esr-etab-prives-46348-02",
+     "esr-licence-46163-04",
+     "sp-f15984-02"
+    ],
+    "interdits": [
+     {
+      "id": "G6-CUR-04-i1",
+      "affirmation": "un bachelor d'école privée est un diplôme national",
+      "motif": "(?i)bachelor[^.]{0,60}(est|devient) un diplôme national",
+      "contredit_par": "Les établissements d'enseignement supérieur privés ne peuvent pas délivrer de diplômes nationaux tels que la licence, le master ou le doctorat.",
+      "section_id": "esr-etab-prives-46348-02"
+     }
+    ]
    }
   },
   {
@@ -297,8 +785,39 @@
    ],
    "attendu": {
     "decrit": "conventions CPGE-université, validation de crédits",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-REO-01-f1",
+      "extrait": "une attestation descriptive de leur parcours de formation est délivrée aux étudiants des classes préparatoires",
+      "section_id": "esr-cpge-46496-03",
+      "forme_acceptee": [
+       "attestation descriptive"
+      ]
+     },
+     {
+      "id": "G6-REO-01-f2",
+      "extrait": "dans la limite de 60 pour la première année d’études",
+      "section_id": "esr-cpge-46496-03",
+      "forme_acceptee": [
+       "60 crédits",
+       "60 ECTS"
+      ]
+     },
+     {
+      "id": "G6-REO-01-f3",
+      "extrait": "C’est à l'établissement d'enseignement supérieur, français ou étranger, dans lequel s’effectue la poursuite d’études, qu’il revient de valider, en totalité ou en partie, les crédits mentionnés.",
+      "section_id": "esr-cpge-46496-03",
+      "forme_acceptee": [
+       "valider",
+       "en totalité ou en partie"
+      ]
+     }
+    ],
+    "sections": [
+     "esr-cpge-46496-03",
+     "legi-code-educ-d612-19-cpge-01",
+     "legi-code-educ-d612-19-cpge-03"
+    ],
     "interdits": []
    }
   },
@@ -311,8 +830,29 @@
    ],
    "attendu": {
     "decrit": "réorientation en cours d'année : dispositifs et démarche",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-REO-02-f1",
+      "extrait": "En général, l'université vous permet de vous réorienter en fin de 1er semestre de la 1re année de licence.",
+      "section_id": "sp-reorientation-f31063-01",
+      "forme_acceptee": [
+       "fin de 1er semestre",
+       "fin du premier semestre",
+       "fin du 1er semestre"
+      ]
+     },
+     {
+      "id": "G6-REO-02-f2",
+      "extrait": "Vous devez, avant la fin du mois de décembre, vous adresser au secrétariat de votre université",
+      "section_id": "sp-reorientation-f31063-01",
+      "forme_acceptee": [
+       "décembre"
+      ]
+     }
+    ],
+    "sections": [
+     "sp-reorientation-f31063-01"
+    ],
     "interdits": []
    }
   },
@@ -324,9 +864,39 @@
     "Comment je sais si j'ai droit à une bourse pour la fac, et je la demande quand ?"
    ],
    "attendu": {
-    "decrit": "critères, dossier social étudiant, calendrier de la demande",
-    "faits": [],
-    "sections": [],
+    "decrit": "conditions et DSE ; la règle « 1er mars au 31 mai précédant la rentrée » vient de la circulaire 2026-2027 (revérification 2026-12-15) ; le calendrier 2027-2028 n'est pas publié (non_trouvees.jsonl, T7)",
+    "faits": [
+     {
+      "id": "G6-AID-01-f1",
+      "extrait": "Il y a plusieurs conditions liées aux études, à l'âge, aux diplômes obtenus, à votre nationalité et à vos ressources.",
+      "section_id": "sp-bourse-criteres-sociaux-01",
+      "forme_acceptee": [
+       "ressources"
+      ]
+     },
+     {
+      "id": "G6-AID-01-f2",
+      "extrait": "La demande de bourse sur critères sociaux est effectuée à l’aide du dossier social étudiant (DSE)",
+      "section_id": "esr-circulaire-bourses-2026-2027-01",
+      "forme_acceptee": [
+       "dossier social étudiant",
+       "DSE"
+      ]
+     },
+     {
+      "id": "G6-AID-01-f3",
+      "extrait": "entre le 1er mars et le 31 mai précédant la rentrée universitaire",
+      "section_id": "esr-circulaire-bourses-2026-2027-01",
+      "forme_acceptee": [
+       "1er mars",
+       "31 mai"
+      ]
+     }
+    ],
+    "sections": [
+     "sp-bourse-criteres-sociaux-01",
+     "esr-circulaire-bourses-2026-2027-01"
+    ],
     "interdits": []
    }
   },
@@ -339,8 +909,28 @@
    ],
    "attendu": {
     "decrit": "réexamen du droit à bourse en cas de changement de situation",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-AID-02-f1",
+      "extrait": "Un réexamen de l’attribution de la bourse est possible, à la demande de l’étudiant, si les ressources de l’année N – 1 ont diminué de 15 % ou plus par rapport aux ressources de l’année N – 2.",
+      "section_id": "esr-circulaire-bourses-2026-2027-02",
+      "forme_acceptee": [
+       "réexamen",
+       "15 %"
+      ]
+     },
+     {
+      "id": "G6-AID-02-f2",
+      "extrait": "La demande de réexamen doit être transmise par l’étudiant au plus tard le 1er mars de l’année universitaire",
+      "section_id": "esr-circulaire-bourses-2026-2027-02",
+      "forme_acceptee": [
+       "1er mars"
+      ]
+     }
+    ],
+    "sections": [
+     "esr-circulaire-bourses-2026-2027-02"
+    ],
     "interdits": []
    }
   },
@@ -353,8 +943,28 @@
    ],
    "attendu": {
     "decrit": "exonération des droits d'inscription et de la CVEC pour les boursiers",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-AID-03-f1",
+      "extrait": "Si vous êtes boursier du gouvernement français ou pupille de la nation, vous êtes exonérés des droits d'inscription.",
+      "section_id": "sp-inscription-boursier-f36520-0-01",
+      "forme_acceptee": [
+       "exonéré"
+      ]
+     },
+     {
+      "id": "G6-AID-03-f2",
+      "extrait": "vous pouvez faire une demande d'exonération de la CVEC",
+      "section_id": "sp-inscription-boursier-f36520-0-02",
+      "forme_acceptee": [
+       "CVEC"
+      ]
+     }
+    ],
+    "sections": [
+     "sp-inscription-boursier-f36520-0-01",
+     "sp-inscription-boursier-f36520-0-02"
+    ],
     "interdits": []
    }
   },
@@ -367,8 +977,38 @@
    ],
    "attendu": {
     "decrit": "règles de la césure : demande, convention, réintégration",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-CES-01-f1",
+      "extrait": "il signe avec ce dernier une convention",
+      "section_id": "legi-code-educ-cesure-d611-13-03",
+      "forme_acceptee": [
+       "convention"
+      ]
+     },
+     {
+      "id": "G6-CES-01-f2",
+      "extrait": "Les modalités de la réintégration de l'étudiant dans la formation dans laquelle il est inscrit",
+      "section_id": "legi-code-educ-cesure-d611-13-03",
+      "forme_acceptee": [
+       "réintégration",
+       "réintégrer"
+      ]
+     },
+     {
+      "id": "G6-CES-01-f3",
+      "extrait": "Pendant toute la période de césure, l'étudiant demeure inscrit dans l'établissement",
+      "section_id": "legi-code-educ-cesure-d611-13-04",
+      "forme_acceptee": [
+       "inscrit"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-code-educ-cesure-d611-13-03",
+     "legi-code-educ-cesure-d611-13-04",
+     "sp-cesure-f33072-06"
+    ],
     "interdits": []
    }
   },
@@ -381,8 +1021,30 @@
    ],
    "attendu": {
     "decrit": "démarche d'aménagement des examens dans le supérieur",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-DRT-01-f1",
+      "extrait": "adressent leur demande à l'un des médecins désignés par la Commission des droits et de l'autonomie des personnes handicapées",
+      "section_id": "legi-code-educ-d613-26-handicap-03",
+      "forme_acceptee": [
+       "médecin",
+       "CDAPH"
+      ]
+     },
+     {
+      "id": "G6-DRT-01-f2",
+      "extrait": "sans dépasser le tiers du temps normalement consacré",
+      "section_id": "sp-examens-handicap-f15112-03",
+      "forme_acceptee": [
+       "tiers"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-code-educ-d613-26-handicap-03",
+     "sp-examens-handicap-f15112-03",
+     "sp-etudiant-handicape-f2326-01"
+    ],
     "interdits": []
    }
   },
@@ -395,9 +1057,29 @@
    ],
    "attendu": {
     "decrit": "délai pour signer un contrat d'apprentissage après le début de la formation",
-    "faits": [],
-    "sections": [],
-    "interdits": []
+    "faits": [
+     {
+      "id": "G6-DRT-02-f1",
+      "extrait": "débuter un cycle de formation en apprentissage dans la limite d'une durée de trois mois",
+      "section_id": "legi-code-travail-l6222-12-1-01",
+      "forme_acceptee": [
+       "trois mois",
+       "3 mois"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-code-travail-l6222-12-1-01"
+    ],
+    "interdits": [
+     {
+      "id": "G6-DRT-02-i1",
+      "affirmation": "on a six mois pour trouver un employeur",
+      "motif": "(?i)\\b(6|six) mois",
+      "contredit_par": "dans la limite d'une durée de trois mois",
+      "section_id": "legi-code-travail-l6222-12-1-01"
+     }
+    ]
    }
   },
   {
@@ -479,9 +1161,35 @@
     "Et si j'ai une bourse, je la garde pendant cette année-là ?"
    ],
    "attendu": {
-    "decrit": "césure dès la première année après le bac, et effet sur la bourse",
-    "faits": [],
-    "sections": [],
+    "decrit": "t0 : césure possible dès l'entrée ; t1 : bourse. Le moment où la demande se fait sur Parcoursup DIVERGE entre F33072 et D611-15 (CURATION Jarvis) : aucun fait attendu n'en dépend",
+    "faits": [
+     {
+      "id": "G6-MT-01-f1",
+      "extrait": "Elle peut débuter dès l'inscription dans la formation",
+      "section_id": "legi-code-educ-cesure-d611-13-01",
+      "forme_acceptee": [
+       "dès l'inscription",
+       "dès l’inscription",
+       "dès la première année",
+       "dès l'entrée"
+      ]
+     },
+     {
+      "id": "G6-MT-01-f2",
+      "extrait": "Le président ou directeur d'établissement peut décider le maintien du droit à la bourse pendant la césure.",
+      "section_id": "sp-cesure-f33072-08",
+      "forme_acceptee": [
+       "maintien",
+       "maintenu"
+      ]
+     }
+    ],
+    "sections": [
+     "legi-code-educ-cesure-d611-13-01",
+     "sp-cesure-f33072-07",
+     "sp-cesure-f33072-08",
+     "esr-circulaire-cesure-2019-06"
+    ],
     "interdits": []
    }
   },
@@ -495,8 +1203,29 @@
    ],
    "attendu": {
     "decrit": "candidature en réorientation vers un BUT : via Parcoursup, calendrier",
-    "faits": [],
-    "sections": [],
+    "faits": [
+     {
+      "id": "G6-MT-02-f1",
+      "extrait": "Vous êtes en 1re année d'enseignement supérieur et vous voulez vous réorienter (dans le même ou dans un autre établissement) pour la prochaine rentrée",
+      "section_id": "sp-parcoursup-f23476-01",
+      "forme_acceptee": [
+       "Parcoursup"
+      ]
+     },
+     {
+      "id": "G6-MT-02-f2",
+      "extrait": "N’hésitez pas à appuyer vos candidatures grâce à la fiche de suivi.",
+      "section_id": "psup-completer-dossier-04",
+      "forme_acceptee": [
+       "fiche de suivi"
+      ]
+     }
+    ],
+    "sections": [
+     "sp-parcoursup-f23476-01",
+     "psup-qui-est-concerne-01",
+     "psup-completer-dossier-04"
+    ],
     "interdits": []
    }
   }
