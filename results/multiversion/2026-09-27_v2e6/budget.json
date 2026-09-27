@@ -1,0 +1,37 @@
+{
+ "plafonds_usd": {
+  "mistral": 17.5
+ },
+ "depense_usd": {
+  "mistral": 0.007217
+ },
+ "max_conversation_usd": {},
+ "non_mesures": 0,
+ "runs": [
+  {
+   "hors_tours": "embed : index du corpus (306 sections)",
+   "usage": {
+    "mistral-embed-2312": {
+     "appels": 10,
+     "entree": 71263,
+     "sortie": 0,
+     "non_mesures": 0
+    }
+   },
+   "cout_usd": 0.007126
+  },
+  {
+   "hors_tours": "embed : questions du gate G6 (1er tour)",
+   "usage": {
+    "mistral-embed-2312": {
+     "appels": 2,
+     "entree": 911,
+     "sortie": 0,
+     "non_mesures": 0
+    }
+   },
+   "cout_usd": 9.1e-05
+  }
+ ],
+ "estimations": []
+}

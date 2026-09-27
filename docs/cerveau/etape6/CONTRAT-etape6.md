@@ -784,6 +784,34 @@ sont gardés dans `docs/cerveau/etape6/mesures/embeddings_questions_g6.npz`, li�
 - L'usage réel est relevé par `ClientCompte`, au prix de `config.PRICES`.
 - Identifiant exact : `mistral-embed-2312`.
 
+### 6 ter.3 Mesure mixte (27/09) : sous 90 %, arrêt
+
+**Appels d'embedding**, au registre hors tours de `results/multiversion/2026-09-27_v2e6/budget.json` :
+- index du corpus : 306 sections, 71 263 jetons, 0,00713 USD (0,00758 estimés avant l'appel) ;
+- questions du gate : 33 textes, 911 jetons, 0,00009 USD ;
+- total : **0,00722 USD**, pour un plafond de 0,05.
+
+**Seuil selon la règle** : les meilleurs cosinus hors corpus sont 0,8193, 0,8182, 0,8051, 0,8069 et 0,8080, d'où
+`SEUIL_COSINUS` = **0,82**. Rejouable par `python -m src.eval.multiversion.gate_g6 rappel --mode mixte`, qui écrit
+`mesures/rappel_mixte.json`.
+
+**Résultat** :
+- rappel à 4 : **17/25 = 68,0 %**, sous 90 % ;
+- « rien trouvé » hors corpus : 5/5, par construction ;
+- ratés : ADM-02, ADM-03 (rien rendu : meilleur cosinus 0,8053, sous le seuil), SAN-01, SAN-03, SAN-05, CUR-01, REO-01,
+  CES-01.
+
+**Lecture, sans réglage.** Les cosinus de `mistral-embed-2312` sont tassés : de 0,80 à 0,82 pour le hors corpus, de
+0,83 à 0,89 pour les questions couvertes. La marge entre les deux est donc étroite. Parmi les ratés :
+- plusieurs rendent d'autres sections pertinentes que celles du gate. Exemple : CES-01 rend `sp-cesure-f33072-05`,
+  qui mentionne les « conditions de réintégration dans la formation » ;
+- d'autres rendent des sections hors sujet : REO-01, SAN-03 (« sage-femme » ne rapproche pas « maïeutique »), ADM-02.
+
+Le critère reste celui du gel (au moins une section attendue). Cette lecture n'en change pas le résultat.
+
+**Conformément à la condition de Jarvis, on s'arrête ici.** `SEUIL_COSINUS` reste à `None` dans le code, et le mode
+mixte refuse donc de chercher. Aucun autre réglage n'est fait sans lui.
+
 ## 7. Périmètre du lot
 
 **Dans l'étape 6** :
