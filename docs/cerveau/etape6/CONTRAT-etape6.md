@@ -694,8 +694,20 @@ peut retirer une phrase juste. La précision de C2 se lit au palier 1 (section 5
 
 ### 6 bis.3 Gel
 
-Le gate est gelé par son sha256 après le recompte de Jarvis. La valeur est écrite ici à ce moment-là, et aucune
+**Gelé le 27/09**, après le recompte de Jarvis (identique : 33 questions, familles 23/5/2/2/1, 60 faits et 8
+interdits retrouvés dans leur section par son code) :
+`gate_g6/questions_g6.json`, sha256 `8fd481c6aeca221c38350c21969c7d35d0a4107433a8f0e46b1a829c5ada7bfc`. Aucune
 modification n'est permise après la lecture d'un résultat.
+
+**Contrôle manuel ADR-026 fait le 27/09, option a.**
+- Jarvis a relevé à 02h06-02h08Z, avec le Chrome Windows (défi résolu), les 5 pages de mon tirage :
+  `~/projets/_orientai-ref/etape6-sources/livraison/adr026/`. Chaque page a son texte rendu et une meta avec
+  `url_finale = url`.
+- La comparaison est de moi, avec mon code : espaces normalisés, extrait entier cherché dans la page, témoin altéré
+  d'un caractère au milieu de l'extrait.
+- **5 extraits sur 5 retrouvés mot pour mot, témoin 0 sur 5**, et les 5 extraits sont aussi dans les copies livrées.
+- Limite : le rendu vient de l'instrument de Jarvis, et seule la comparaison est indépendante. La condition de la
+  section 6 bis.1 est levée à cette réserve près.
 
 ### 6 bis.4 À trancher (Jarvis, ou Matteo par lui)
 
