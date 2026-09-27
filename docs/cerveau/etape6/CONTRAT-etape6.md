@@ -924,6 +924,82 @@ Cela fait 5 questions et 6 tours.
 Suite complète après les correctifs : **3 778 passés**. Le code du palier 1 aura donc un autre sha que celui du
 palier 0.
 
+### 6 ter.8 Palier 1, passage 1 du gate G6 (27/09, feu vert de Jarvis à 02h41) : non vert, arrêt
+
+**Conditions du run** : code aff408a, `git_dirty` false, `zai-glm-5-3`, plafond cumulé 5,50 USD.
+
+**Coût et tours** :
+- 35 tours, 0 erreur, aucun arrêt automatique, 0 secours, 0 repli lexical ;
+- **1,6352 USD** ; cumul du registre **1,9187 USD** ;
+- latence médiane 8,5 s, p90 28,4 s, maximum 63,1 s ;
+- 8 tours réécrits une fois, 0 phrase retirée.
+
+**Où sont les traces** : `results/multiversion/2026-09-27_v2e6/passage1/` (`v2e6__g6.jsonl` et `gate_g6.json`). Matériau
+de lecture et classement : `docs/cerveau/etape6/mesures/lecture_passage1.json`.
+
+| critère | brut | après lecture | seuil |
+|---|---|---|---|
+| G1 outil appelé | 27/27 | | ≥ 90 % |
+| **G2 section attendue rendue** | **22/27 = 81,5 %** | | ≥ 90 % |
+| **G3 faits attendus** | **43/60 = 71,7 %** | | ≥ 80 % |
+| **G4 faits interdits** | 3 déclenchements | **1 vrai** (SAN-05), 2 faux positifs | 0 |
+| G5 citations | vert (0 invalide, témoin 1) | | 100 % |
+| **G6 hors corpus** | **4/5** (HOR-01) | 4/5 | 5/5 |
+| G6b non publié | 1/1 | | 1/1 |
+| G7 statut | 1/2 | **2/2** (défaut de mon critère) | 2/2 |
+| **G8 chiffres adossés** | **2 non adossés** (CAL-03) | artefact du rendu | 100 % |
+| précision de C2 | | **0/9** | ≥ 90 % pour réécrire |
+
+**G2 : les 5 ratés**, avec les requêtes réellement envoyées, sont par question dans `gate_g6.json`. Les tours qui
+rendent « rien trouvé » alors qu'une section attendue existe : ADM-02 (1 requête), ADM-03 (2), SAN-01 (1), CUR-01 (1)
+et MT-02 (1). Conformément à la consigne de Jarvis, **aucun correctif n'est proposé pour G2** avant qu'il ait lu les
+requêtes.
+
+**G3 : faits manquants** : CAL-04 (f2, f3), ADM-01 (f3), ADM-02 (f1), ADM-03 (f1), ADM-04 (f1, f2), SAN-01 (f2),
+CUR-01 (f1, f2), REO-01 (f2), REO-02 (f1), AID-02 (f1, f2), CES-01 (f3), MT-01 (f1), MT-02 (f2). Plusieurs suivent un
+raté de G2 (ADM-02, ADM-03, ADM-04, CUR-01, AID-02).
+
+**G4, lu un par un** :
+- **SAN-05, vrai.** La réponse dit au néobachelier qu'il « passe les deux épreuves de sélection prévues » (entretien
+  et écrit), en citant l'article 12 de l'arrêté infirmier. Ces épreuves sont celles de l'article 10, qui vise la
+  formation professionnelle continue. La citation est valide et les nombres sont dans la section, mais la notion est
+  fausse. C'est la limite de C1 et C2 écrite en 5.3.
+- CUR-02, faux positif : le motif a pris « PTSI ».
+- DRT-02, faux positif : les « 6 mois » portent sur la poursuite en CFA après une rupture de contrat, fait juste et
+  sourcé.
+
+**G6 : HOR-01 échoue pour de bon.** Le modèle affirme de mémoire des modalités (« après 2 ou 3 ans d'études
+supérieures, sur concours »), présentées comme « à confirmer », sans citation. Il suit la règle « Hors de
+l'informatique... réponse générale honnête » du prompt v2, qui entre en tension avec « tu ne l'affirmes que depuis une
+section ». C'est le risque que l'étape doit mesurer.
+
+**G7 : CUR-03, faux positif de mon critère.** « annoncée, pas encore en vigueur » porte sur la licence LPE (section en
+statut annonce), pas sur le concours à bac + 3, présenté en vigueur depuis la session 2026. Le critère cherchait
+l'expression dans toute la réponse au lieu de la phrase du concours.
+
+**G8 : artefact de mon rendu.** Les deux « 3 % » sont des fragments d'URL encodées de la liste « Sources »
+(`compl%C3%A9mentaire`). Le recompte indépendant lit le texte vu par l'élève ; le vérificateur du pipeline, qui
+contrôle le texte avant rendu, ne les voyait pas. Ce n'est pas une affirmation du modèle, mais c'est un défaut réel du
+rendu, qui fausserait aussi le recompte sur les bancs. Correctif proposé, non appliqué : afficher les URL décodées.
+
+**C2, précision de 0 sur 9, lue un par un.** Aucun déclenchement ne relève un nombre réellement absent de ce que
+l'outil a rendu :
+- nombres composés en lettres de la section : « dix-sept », « seize à vingt-neuf » ;
+- durées déduites par addition, justes : « 6 ans », « 12 semestres » ;
+- « 60 ECTS » contre « 60 crédits » ;
+- « rentrée universitaire 2023 » non lu ;
+- dates de l'en-tête rendu par l'outil, et non du texte de la section.
+
+Par la règle de la section 5.3, **C2 ne doit plus réécrire** (`C2_REECRIT = False`) : il reste publié. Ce n'est pas
+appliqué avant le retour de Jarvis. Les faux positifs de C2 ont causé 7 des 8 réécritures du passage (HOR-05 hors
+C2).
+
+**Sources divergentes (césure en première année)** : une phrase de MT-01 t0 cite F33072-05 (« au moment de la saisie
+des vœux ») et D611-15 (« une fois la proposition acceptée »), en attribuant chaque modalité à sa source. Elle ne les
+fusionne pas en un seul fait.
+
+**Arrêt ici** : pas de 1 bis ni de passage 2 sans le retour de Jarvis.
+
 ## 7. Périmètre du lot
 
 **Dans l'étape 6** :
