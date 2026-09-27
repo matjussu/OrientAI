@@ -1,9 +1,12 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v1.5, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1.6, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
 relevées par Jarvis (section 11).
+
+v1.6 (27/09, décision de Matteo 10892, avant le gate F et les bancs) : G6 non tenu et publié, go pour mesurer P1, P2
+et les garde-fous ; sonde à 10 appels avec p90 ; méthode de percentile, section 6 ter.13.
 
 v1.5 (27/09, décision de Matteo 10889, avant le passage 2) : prompt v2.1 refusé, prompt v2 gardé, hors corpus publié tel
 quel, passage 2 autorisé, section 6 ter.11.
@@ -1171,6 +1174,30 @@ tournure prise pour un compte.
 **Coquille du modèle** : « parcoursup.frc'est », déjà présente dans le brouillon (CAL-01).
 
 **Arrêt ici** : ni 1 bis ni bancs sans le retour de Jarvis.
+
+### 6 ter.13 Amendement v1.6 (27/09, décision de Matteo 10892, AVANT le gate F et les bancs)
+
+**La question posée à Matteo** (10891) : aller aux bancs ou s'arrêter, puisque G6 n'est pas vert après deux passages.
+Sa réponse (10892, 27/09 à 09h33, relayée par Jarvis) : « Tu as mon go ».
+
+- **P3 (gate G6) n'est pas tenu.** Il est publié tel quel (6 ter.8 et 6 ter.12). Par décision de Matteo, on mesure
+  quand même P1, P2 et les garde-fous de la section 8.
+- **Ordre, sur le code du commit de cet amendement** (qui ne touche que `docs/`, au-dessus de ecff891), avec
+  `git_dirty` false et un plafond cumulé de 17,50 USD :
+  1. palier 1 bis : le gate F une fois (non-régression, garde-fou 6) ;
+  2. palier 2 : la sonde, puis le vertical et le lot 0, une fois.
+  Arrêts automatiques de la section 9.
+- **Sonde (E6-8), fixée avant de la jouer** : `mesures/sonde_vitesse.py`.
+  - 10 appels au lieu de 3, pour qu'un p90 ait un sens (avec 3 appels, le p90 par rang le plus proche est le maximum).
+  - Médiane au plus 11,3 s par millier de jetons de sortie (seuil de l'étape 4) et p90 au plus 15 s (E6-8). Au-delà
+    de l'un ou de l'autre, les bancs sont reportés et Jarvis est prévenu.
+  - Le coût de la sonde est inscrit au registre du tag.
+- **Méthode de percentile** (relevé de Jarvis) : les p90 publiés par le lanceur et les rapports sont pris au rang le
+  plus proche, soit la valeur de rang `ceil(0,9 × n)` dans la liste triée (`lanceur.py`, `latence_p90`). Sur les 35
+  latences du passage 2, cela donne 50,6 s ; une autre règle de rang peut donner 43,2 s. Cela ne porte aucune décision.
+- **Arrêt avant le juge** : les réponses sont gelées (GEL_JUGE.json), puis on publie les chiffres déterministes
+  (critère 1, adossés, citations, pannes, latence, coût, renvois de procédure). Les 79 + 80 verdicts attendent un go
+  séparé de Matteo.
 
 ## 7. Périmètre du lot
 
