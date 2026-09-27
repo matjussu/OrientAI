@@ -1,9 +1,12 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v1.9, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1.10, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
 relevées par Jarvis (section 11).
+
+v1.10 (27/09, après l'arrêt automatique du lot 0, avant le correctif) : défaut de retrait d'une citation invalide en
+ligne à puce, correctif général, rejeu de E29 et E30 seulement, section 6 ter.17.
 
 v1.9 (27/09, décision de Matteo 10895, avant les bancs) : bancs joués malgré la sonde non tenue, section 6 ter.16.
 
@@ -1275,6 +1278,33 @@ Citation (Telegram 10895, 27/09 à 09h49, relayé par Jarvis) : « On lance quan
   lot C, la latence à vitesse égale.
 - **Arrêt avant le juge** : chiffres déterministes (critère 1, adossés, citations C1, pannes, secours, latence, coût,
   renvois de procédure, appels à `chercher_connaissance` par tour) et gel des réponses.
+
+### 6 ter.17 Amendement v1.10 (27/09, décision de Jarvis 10h24, après l'arrêt automatique du lot 0, AVANT le correctif)
+
+**Arrêt automatique du lot 0** (règle de la section 9) : la garantie « citations rendues » est rouge sur E17.0, et 65
+tours sur 67 ont été joués (E29 t0 et E30 t0 non joués).
+
+**Cause, un défaut de mon code.**
+- Le modèle cite des identifiants inventés, `mm-info-plateau-02` et `mm-info-plateau-03`, au lieu de
+  `mm-info-plateforme-...`.
+- C1 les relève et demande une réécriture. L'échéance survient pendant cette réécriture, d'où un secours
+  « brouillon ».
+- Le nettoyage retire les phrases qui citent `plateau-02`, mais pas celle qui cite `plateau-03` : c'est un élément de
+  liste. `citations_invalides` mémorise la phrase avec sa puce (« - Sur chaque fiche MonMaster... »), alors que
+  `retirer_phrases` compare les phrases du corps de la ligne sans la puce.
+- Le même trou existe hors secours, pour toute citation invalide dans une ligne à puce.
+- Au rendu, le marqueur disparaît : l'élève lit la phrase sans source, alors qu'elle se présentait comme citée.
+
+**Décision de Jarvis (option a)** :
+1. **Correctif général** : `phrases_a_retirer_procedure` retire aussi chaque phrase sans sa puce (même préfixe de
+   liste que `retirer_phrases`). Deux témoins, qui rougissent sur l'ancien code : une citation invalide dans une ligne
+   à puce est retirée au nettoyage ; et le cas du secours « brouillon » (le chemin d'E17).
+2. **Jouer seulement E29 t0 et E30 t0**, sur le code corrigé, dont le sha est dans leur trace. Le plafond cumulé reste
+   17,50 USD.
+3. **E17 est publié tel quel**, garantie rouge, avec le rendu vu par l'élève et la phrase non sourcée. Une colonne
+   « code du tour » couvre les 67 tours du lot 0 : 65 sur b3c207a, 2 sur le code corrigé. Aucun autre rejeu.
+4. Ensuite : lecture des renvois de procédure (les 54 candidats, un par un, comme en 1.4), puis gel des réponses des
+   deux bancs. Arrêt avant le juge.
 
 ## 7. Périmètre du lot
 
