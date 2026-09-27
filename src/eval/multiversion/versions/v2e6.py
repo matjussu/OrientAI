@@ -13,13 +13,14 @@ class V2E6(V2C):
     CONNAISSANCE = True
 
     def __init__(self):
-        super().__init__()
         # Un banc ne se joue pas avec une recherche non réglée ni un corpus en défaut (CONTRAT-etape6, 5.4 et 6 ter).
+        # Contrôlé AVANT d'ouvrir la base C (relevé de Jarvis, 27/09 : sans base, le refus doit rester un refus).
         if kn.SEUIL_COSINUS is None:
             raise SystemExit("v2e6 : SEUIL_COSINUS non réglé")
         erreurs = kn.controler_corpus()
         if erreurs:
             raise SystemExit(f"v2e6 : corpus en défaut ({len(erreurs)} erreur(s)) : {erreurs[:3]}")
+        super().__init__()
         self.outils.corpus.index_semantique()       # refuse un index d'une autre version du corpus
         self.modeles = [*self.modeles, kn.MODELE_EMBED]
 
