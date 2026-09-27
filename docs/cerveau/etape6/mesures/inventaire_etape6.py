@@ -16,6 +16,7 @@ branché dans `src/v2`.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import statistics
@@ -97,6 +98,13 @@ def _valeur(unite: str, m: re.Match) -> str:
     return " ".join(g)
 
 
+# Dates écrites en chiffres (« 23/09/2026 », que `norm` rend « 23 09 2026 ») : v0.1, relevé par la vérification du
+# 27/09. Le champ `sante.reforme_2027` de la base porte « au 23/09/2026 » ; sans cette forme, la réponse qui le
+# reprend en lettres (V-SAN-10) était comptée comme non adossée.
+_DATE_CHIFFRES = re.compile(r"\b(\d{1,2}) (\d{1,2}) (20\d\d)\b")
+_NOMS_MOIS = _MOIS.strip("()").split("|")
+
+
 def faits(texte: str) -> list[tuple[str, str, str]]:
     """(unité, valeur normalisée, phrase) pour chaque fait de procédure contrôlable du texte."""
     out = []
@@ -105,6 +113,11 @@ def faits(texte: str) -> list[tuple[str, str, str]]:
         for unite, motif in MOTIFS.items():
             for m in motif.finditer(n):
                 out.append((unite, _valeur(unite, m), phrase.strip()[:200]))
+        for m in _DATE_CHIFFRES.finditer(n):
+            j, mo, a = int(m.group(1)), int(m.group(2)), m.group(3)
+            if 1 <= mo <= 12:
+                out += [("date", f"{j} {_NOMS_MOIS[mo - 1]}", phrase.strip()[:200]),
+                        ("date", f"{_NOMS_MOIS[mo - 1]} {a}", phrase.strip()[:200])]
     return out
 
 
@@ -131,8 +144,15 @@ def charger(tag: str) -> dict:
     return {"tours": tours, "verdicts": verdicts}
 
 
+# Gel des étiquettes (CONTRAT-etape6 v0.1, section 1.1) : P1 et P2 se lisent sur ce fichier exact.
+ETIQUETTES_SHA256 = "9b5aae9f415c075359c415b0af72bd2009d9368772bef58003ebd99ef71ce1a0"
+
+
 def main() -> dict:
-    etiq = json.loads((ICI / "etiquettes_procedure.json").read_text(encoding="utf-8"))
+    octets = (ICI / "etiquettes_procedure.json").read_bytes()
+    # Témoin 0 : un réétiquetage après gel fait échouer le script.
+    assert hashlib.sha256(octets).hexdigest() == ETIQUETTES_SHA256, "étiquettes modifiées depuis leur gel"
+    etiq = json.loads(octets.decode("utf-8"))
     renv = json.loads((ICI / "renvois_v2c.json").read_text(encoding="utf-8"))
     lc = charger("v2c")
     tours = lc["tours"]

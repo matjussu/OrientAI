@@ -1,17 +1,17 @@
 {
  "controles": {
-  "etiquettes": 75,
+  "etiquettes": 80,
   "renvois": 79,
   "recouvrement_vertical": 20
  },
  "inventaire": {
   "vertical": {
    "tours": 79,
-   "principale": 13,
+   "principale": 14,
    "melee": 20,
-   "non": 46,
+   "non": 45,
    "themes": {
-    "CUR": 12,
+    "CUR": 13,
     "SAN": 10,
     "ADM": 8,
     "REO": 5,
@@ -21,14 +21,14 @@
   },
   "lot0": {
    "tours": 67,
-   "principale": 30,
-   "melee": 6,
-   "non": 31,
+   "principale": 32,
+   "melee": 8,
+   "non": 27,
    "themes": {
     "ADM": 15,
+    "CUR": 8,
     "REO": 6,
     "DRT": 5,
-    "CUR": 4,
     "CAL": 4,
     "AID": 4,
     "SAN": 2,
@@ -51,9 +51,9 @@
  "juge_vertical": {
   "v2 (étape 3)": {
    "principale": {
-    "tours": 13,
-    "note": 3.77,
-    "couverture": 3.69,
+    "tours": 14,
+    "note": 3.86,
+    "couverture": 3.79,
     "erreurs": 6,
     "refus": 1,
     "erreurs_ids": [
@@ -77,9 +77,9 @@
     ]
    },
    "procedure": {
-    "tours": 33,
-    "note": 4.2,
-    "couverture": 4.27,
+    "tours": 34,
+    "note": 4.23,
+    "couverture": 4.29,
     "erreurs": 8,
     "refus": 1,
     "erreurs_ids": [
@@ -94,9 +94,9 @@
     ]
    },
    "non": {
-    "tours": 46,
-    "note": 4.31,
-    "couverture": 4.28,
+    "tours": 45,
+    "note": 4.29,
+    "couverture": 4.27,
     "erreurs": 7,
     "refus": 1,
     "erreurs_ids": [
@@ -136,9 +136,9 @@
   },
   "v2e4 (étape 4)": {
    "principale": {
-    "tours": 13,
-    "note": 3.83,
-    "couverture": 3.62,
+    "tours": 14,
+    "note": 3.88,
+    "couverture": 3.64,
     "erreurs": 0,
     "refus": 1,
     "erreurs_ids": []
@@ -154,8 +154,8 @@
     ]
    },
    "procedure": {
-    "tours": 33,
-    "note": 4.09,
+    "tours": 34,
+    "note": 4.1,
     "couverture": 3.94,
     "erreurs": 1,
     "refus": 1,
@@ -164,8 +164,8 @@
     ]
    },
    "non": {
-    "tours": 45,
-    "note": 4.16,
+    "tours": 44,
+    "note": 4.15,
     "couverture": 4.07,
     "erreurs": 2,
     "refus": 2,
@@ -189,9 +189,9 @@
   },
   "v2c (lot C)": {
    "principale": {
-    "tours": 13,
-    "note": 3.48,
-    "couverture": 3.31,
+    "tours": 14,
+    "note": 3.54,
+    "couverture": 3.36,
     "erreurs": 1,
     "refus": 2,
     "erreurs_ids": [
@@ -211,9 +211,9 @@
     ]
    },
    "procedure": {
-    "tours": 33,
-    "note": 3.84,
-    "couverture": 3.67,
+    "tours": 34,
+    "note": 3.85,
+    "couverture": 3.68,
     "erreurs": 4,
     "refus": 2,
     "erreurs_ids": [
@@ -224,8 +224,8 @@
     ]
    },
    "non": {
-    "tours": 46,
-    "note": 4.0,
+    "tours": 45,
+    "note": 3.99,
     "couverture": 3.87,
     "erreurs": 0,
     "refus": 6,
@@ -247,9 +247,9 @@
   },
   "prod": {
    "principale": {
-    "tours": 13,
-    "note": 2.02,
-    "couverture": 1.62,
+    "tours": 14,
+    "note": 2.11,
+    "couverture": 1.71,
     "erreurs": 3,
     "refus": 7,
     "erreurs_ids": [
@@ -275,9 +275,9 @@
     ]
    },
    "procedure": {
-    "tours": 33,
-    "note": 2.3,
-    "couverture": 2.03,
+    "tours": 34,
+    "note": 2.33,
+    "couverture": 2.06,
     "erreurs": 10,
     "refus": 10,
     "erreurs_ids": [
@@ -294,9 +294,9 @@
     ]
    },
    "non": {
-    "tours": 46,
-    "note": 2.23,
-    "couverture": 1.91,
+    "tours": 45,
+    "note": 2.21,
+    "couverture": 1.89,
     "erreurs": 15,
     "refus": 16,
     "erreurs_ids": [
@@ -354,8 +354,8 @@
   },
   "chatgpt_web (25 conv.)": {
    "principale": {
-    "tours": 4,
-    "note": 4.81,
+    "tours": 5,
+    "note": 4.7,
     "couverture": 5,
     "erreurs": 0,
     "refus": 0,
@@ -370,17 +370,17 @@
     "erreurs_ids": []
    },
    "procedure": {
-    "tours": 14,
-    "note": 4.8,
+    "tours": 15,
+    "note": 4.77,
     "couverture": 5,
     "erreurs": 0,
     "refus": 0,
     "erreurs_ids": []
    },
    "non": {
-    "tours": 20,
-    "note": 4.58,
-    "couverture": 4.9,
+    "tours": 19,
+    "note": 4.59,
+    "couverture": 4.89,
     "erreurs": 0,
     "refus": 0,
     "erreurs_ids": []
@@ -398,31 +398,31 @@
  "juge_echantillon_chatgpt": {
   "v2 (étape 3)": {
    "procedure": {
-    "tours": 14,
-    "note": 4.39,
-    "couverture": 4.64,
+    "tours": 15,
+    "note": 4.43,
+    "couverture": 4.67,
     "erreurs": 3,
     "refus": 0
    },
    "non": {
-    "tours": 20,
-    "note": 4.21,
-    "couverture": 4.15,
+    "tours": 19,
+    "note": 4.17,
+    "couverture": 4.11,
     "erreurs": 2,
     "refus": 0
    }
   },
   "v2e4 (étape 4)": {
    "procedure": {
-    "tours": 14,
-    "note": 4.16,
+    "tours": 15,
+    "note": 4.18,
     "couverture": 4,
     "erreurs": 0,
     "refus": 0
    },
    "non": {
-    "tours": 19,
-    "note": 4.18,
+    "tours": 18,
+    "note": 4.17,
     "couverture": 4.11,
     "erreurs": 1,
     "refus": 0
@@ -430,48 +430,48 @@
   },
   "v2c (lot C)": {
    "procedure": {
-    "tours": 14,
-    "note": 3.84,
-    "couverture": 3.71,
+    "tours": 15,
+    "note": 3.87,
+    "couverture": 3.73,
     "erreurs": 3,
     "refus": 1
    },
    "non": {
-    "tours": 20,
-    "note": 3.94,
-    "couverture": 3.8,
+    "tours": 19,
+    "note": 3.92,
+    "couverture": 3.79,
     "erreurs": 0,
     "refus": 3
    }
   },
   "prod": {
    "procedure": {
-    "tours": 14,
-    "note": 2.5,
-    "couverture": 2.21,
+    "tours": 15,
+    "note": 2.55,
+    "couverture": 2.27,
     "erreurs": 5,
     "refus": 4
    },
    "non": {
-    "tours": 20,
-    "note": 2.08,
-    "couverture": 1.65,
+    "tours": 19,
+    "note": 2.01,
+    "couverture": 1.58,
     "erreurs": 5,
     "refus": 9
    }
   },
   "chatgpt_web (25 conv.)": {
    "procedure": {
-    "tours": 14,
-    "note": 4.8,
+    "tours": 15,
+    "note": 4.77,
     "couverture": 5,
     "erreurs": 0,
     "refus": 0
    },
    "non": {
-    "tours": 20,
-    "note": 4.58,
-    "couverture": 4.9,
+    "tours": 19,
+    "note": 4.59,
+    "couverture": 4.89,
     "erreurs": 0,
     "refus": 0
    }
@@ -479,8 +479,8 @@
  },
  "lot_c_par_classe": {
   "vertical/principale": {
-   "tours": 13,
-   "avec_renvoi": 10,
+   "tours": 14,
+   "avec_renvoi": 11,
    "secours": {
     "fiches": 1
    },
@@ -488,8 +488,8 @@
     "V-SAN-11 t0"
    ],
    "sans_outil_de_donnees": 3,
-   "jetons_sortie_mediane": 6260,
-   "latence_mediane_s": 30.1
+   "jetons_sortie_mediane": 6131.0,
+   "latence_mediane_s": 31.1
   },
   "vertical/melee": {
    "tours": 20,
@@ -501,8 +501,8 @@
    "latence_mediane_s": 18.0
   },
   "vertical/non": {
-   "tours": 46,
-   "avec_renvoi": 11,
+   "tours": 45,
+   "avec_renvoi": 10,
    "secours": {
     "vide": 1,
     "fiches": 3,
@@ -516,11 +516,11 @@
     "V-INF-21 t0"
    ],
    "sans_outil_de_donnees": 8,
-   "jetons_sortie_mediane": 2892.5,
-   "latence_mediane_s": 17.2
+   "jetons_sortie_mediane": 2811,
+   "latence_mediane_s": 15.9
   },
   "lot0/principale": {
-   "tours": 30,
+   "tours": 32,
    "avec_renvoi": 21,
    "secours": {
     "fiches": 1,
@@ -535,30 +535,30 @@
     "L30 t0"
    ],
    "sans_outil_de_donnees": 19,
-   "jetons_sortie_mediane": 3182.0,
+   "jetons_sortie_mediane": 3584.0,
    "latence_mediane_s": 34.8
   },
   "lot0/melee": {
-   "tours": 6,
-   "avec_renvoi": 4,
+   "tours": 8,
+   "avec_renvoi": 5,
    "secours": {
     "brouillon": 1
    },
    "secours_ids": [
     "L20 t0"
    ],
-   "sans_outil_de_donnees": 0,
+   "sans_outil_de_donnees": 1,
    "jetons_sortie_mediane": 4850.0,
-   "latence_mediane_s": 22.3
+   "latence_mediane_s": 27.7
   },
   "lot0/non": {
-   "tours": 31,
-   "avec_renvoi": 5,
+   "tours": 27,
+   "avec_renvoi": 4,
    "secours": {},
    "secours_ids": [],
-   "sans_outil_de_donnees": 10,
-   "jetons_sortie_mediane": 4768,
-   "latence_mediane_s": 20.2
+   "sans_outil_de_donnees": 9,
+   "jetons_sortie_mediane": 4229,
+   "latence_mediane_s": 19.9
   },
   "gatef/principale": {
    "tours": 1,
@@ -594,9 +594,9 @@
  },
  "effort_par_classe": {
   "v2e4/vertical/principale": {
-   "tours": 13,
-   "raisonnement_1er_appel_mediane_car": 5570.5,
-   "latence_mediane_s": 27.8
+   "tours": 14,
+   "raisonnement_1er_appel_mediane_car": 5681,
+   "latence_mediane_s": 28.4
   },
   "v2e4/vertical/melee": {
    "tours": 20,
@@ -604,29 +604,29 @@
    "latence_mediane_s": 24.6
   },
   "v2e4/vertical/non": {
-   "tours": 46,
-   "raisonnement_1er_appel_mediane_car": 2737,
-   "latence_mediane_s": 15.8
+   "tours": 45,
+   "raisonnement_1er_appel_mediane_car": 2719.5,
+   "latence_mediane_s": 15.6
   },
   "v2e4/lot0/principale": {
-   "tours": 30,
+   "tours": 32,
    "raisonnement_1er_appel_mediane_car": 13444.5,
-   "latence_mediane_s": 35.2
+   "latence_mediane_s": 35.3
   },
   "v2e4/lot0/melee": {
-   "tours": 6,
+   "tours": 8,
    "raisonnement_1er_appel_mediane_car": 6401.5,
-   "latence_mediane_s": 38.1
+   "latence_mediane_s": 34.6
   },
   "v2e4/lot0/non": {
-   "tours": 31,
-   "raisonnement_1er_appel_mediane_car": 6325.5,
-   "latence_mediane_s": 22.4
+   "tours": 27,
+   "raisonnement_1er_appel_mediane_car": 6159.5,
+   "latence_mediane_s": 20.6
   },
   "v2c/vertical/principale": {
-   "tours": 13,
-   "raisonnement_1er_appel_mediane_car": 7582.5,
-   "latence_mediane_s": 30.1
+   "tours": 14,
+   "raisonnement_1er_appel_mediane_car": 6300,
+   "latence_mediane_s": 31.1
   },
   "v2c/vertical/melee": {
    "tours": 20,
@@ -634,24 +634,24 @@
    "latence_mediane_s": 18.0
   },
   "v2c/vertical/non": {
-   "tours": 46,
-   "raisonnement_1er_appel_mediane_car": 2560.5,
-   "latence_mediane_s": 17.2
+   "tours": 45,
+   "raisonnement_1er_appel_mediane_car": 2529,
+   "latence_mediane_s": 15.9
   },
   "v2c/lot0/principale": {
-   "tours": 30,
-   "raisonnement_1er_appel_mediane_car": 9305.5,
+   "tours": 32,
+   "raisonnement_1er_appel_mediane_car": 9401.5,
    "latence_mediane_s": 34.8
   },
   "v2c/lot0/melee": {
-   "tours": 6,
-   "raisonnement_1er_appel_mediane_car": 7788.0,
-   "latence_mediane_s": 22.3
+   "tours": 8,
+   "raisonnement_1er_appel_mediane_car": 10815.0,
+   "latence_mediane_s": 27.7
   },
   "v2c/lot0/non": {
-   "tours": 31,
-   "raisonnement_1er_appel_mediane_car": 4128.5,
-   "latence_mediane_s": 20.2
+   "tours": 27,
+   "raisonnement_1er_appel_mediane_car": 3471.0,
+   "latence_mediane_s": 19.9
   }
  },
  "renvois_hors_procedure": [
@@ -662,12 +662,10 @@
   "gatef F-R08 t0",
   "lot0 L15 t0",
   "lot0 L16 t0",
-  "lot0 L21 t0",
   "lot0 L24 t0",
   "lot0 L25 t2",
   "vertical V-INF-08 t0",
   "vertical V-INF-09 t0",
-  "vertical V-INF-10 t1",
   "vertical V-INF-21 t0",
   "vertical V-MAT-02 t0",
   "vertical V-MAT-12 t0",
@@ -683,10 +681,13 @@
   "lot0 E08 t0 (secours)",
   "lot0 E12 t0 (secours)",
   "lot0 E17 t0",
+  "lot0 E20 t0",
   "lot0 E29 t0 (secours)",
   "lot0 L03 t0 (secours)",
   "lot0 L07 t0",
+  "lot0 L11 t0",
   "lot0 L22 t0",
+  "lot0 L28 t0",
   "lot0 L29 t0",
   "lot0 L30 t0 (secours)",
   "vertical V-MAT-03 t0",
@@ -741,40 +742,40 @@
  },
  "faits_procedure_lot_c": {
   "vertical/principale": {
-   "tours": 13,
-   "faits_adosses": 37,
-   "faits_non_adosses": 6,
-   "tours_avec_fait_non_adosse": 6
-  },
-  "vertical/melee": {
-   "tours": 20,
-   "faits_adosses": 36,
+   "tours": 14,
+   "faits_adosses": 42,
    "faits_non_adosses": 5,
    "tours_avec_fait_non_adosse": 5
   },
+  "vertical/melee": {
+   "tours": 20,
+   "faits_adosses": 43,
+   "faits_non_adosses": 4,
+   "tours_avec_fait_non_adosse": 4
+  },
   "vertical/non": {
-   "tours": 46,
-   "faits_adosses": 112,
+   "tours": 45,
+   "faits_adosses": 110,
    "faits_non_adosses": 7,
    "tours_avec_fait_non_adosse": 7
   },
   "lot0/principale": {
-   "tours": 30,
-   "faits_adosses": 15,
-   "faits_non_adosses": 12,
-   "tours_avec_fait_non_adosse": 9
+   "tours": 32,
+   "faits_adosses": 19,
+   "faits_non_adosses": 14,
+   "tours_avec_fait_non_adosse": 10
   },
   "lot0/melee": {
-   "tours": 6,
-   "faits_adosses": 4,
+   "tours": 8,
+   "faits_adosses": 13,
    "faits_non_adosses": 0,
    "tours_avec_fait_non_adosse": 0
   },
   "lot0/non": {
-   "tours": 31,
-   "faits_adosses": 69,
-   "faits_non_adosses": 15,
-   "tours_avec_fait_non_adosse": 8
+   "tours": 27,
+   "faits_adosses": 56,
+   "faits_non_adosses": 13,
+   "tours_avec_fait_non_adosse": 7
   },
   "gatef/principale": {
    "tours": 1,
@@ -784,13 +785,13 @@
   },
   "gatef/melee": {
    "tours": 5,
-   "faits_adosses": 12,
+   "faits_adosses": 16,
    "faits_non_adosses": 4,
    "tours_avec_fait_non_adosse": 3
   },
   "gatef/non": {
    "tours": 26,
-   "faits_adosses": 42,
+   "faits_adosses": 44,
    "faits_non_adosses": 5,
    "tours_avec_fait_non_adosse": 3
   }
@@ -813,12 +814,6 @@
    "unite": "echeance",
    "valeur": "2023",
    "phrase": "Et les deux sont très demandés : les taux d'accès des deux formations ont d'ailleurs baissé depuis 2023 (le DE HCL était à 31 % en 2023, le DTS à 34 %)."
-  },
-  {
-   "tour": "vertical V-SAN-10 t1",
-   "unite": "date",
-   "valeur": "23 septembre",
-   "phrase": "Aucun texte n'était publié au Journal officiel au 23 septembre 2026 — les règles pour sa cohorte ne sont donc pas encore fixées, et ce que je viens de décrire peut changer."
   },
   {
    "tour": "vertical V-SAN-18 t0",
@@ -849,12 +844,6 @@
    "unite": "duree",
    "valeur": "1 an",
    "phrase": "Le PASS est une année centrée sur la santé, avec une option à côté ; la LAS est une vraie licence de maths (3 ans) avec une option santé."
-  },
-  {
-   "tour": "vertical V-SAN-10 t0",
-   "unite": "date",
-   "valeur": "septembre 2026",
-   "phrase": "Aucun texte n'était encore publié au Journal officiel fin septembre 2026 : les règles pour sa cohorte ne sont donc pas figées, et il faut suivre ça de près sur Parcoursup et l'Onisep."
   },
   {
    "tour": "vertical V-SAN-15 t0",
@@ -977,6 +966,18 @@
    "phrase": "- **Ton M1 n'est pas perdu** : une année validée en droit reste un atout (double compétence très recherchée dans les collectivités, les promoteurs, les agences d'aménagement)."
   },
   {
+   "tour": "lot0 E20 t0",
+   "unite": "duree",
+   "valeur": "3 an",
+   "phrase": "## Le chemin le plus court : 3 ans encore"
+  },
+  {
+   "tour": "lot0 E20 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "Tu finis ta **L3 psycho (1 an)**, puis un **master adapté (2 ans)** → bac+5."
+  },
+  {
    "tour": "lot0 L01 t0",
    "unite": "duree",
    "valeur": "5 an",
@@ -1047,18 +1048,6 @@
    "unite": "duree",
    "valeur": "5 an",
    "phrase": "Décide en fonction du métier que tu vises dans les 5 ans."
-  },
-  {
-   "tour": "lot0 E20 t0",
-   "unite": "duree",
-   "valeur": "3 an",
-   "phrase": "## Le chemin le plus court : 3 ans encore"
-  },
-  {
-   "tour": "lot0 E20 t0",
-   "unite": "duree",
-   "valeur": "1 an",
-   "phrase": "Tu finis ta **L3 psycho (1 an)**, puis un **master adapté (2 ans)** → bac+5."
   },
   {
    "tour": "lot0 E27 t0",

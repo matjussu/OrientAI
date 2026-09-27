@@ -1,9 +1,25 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v0, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v0.1, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : soumis à Jarvis (relecture et recompte), puis à Matteo (choix de la section 10 et
 prompt v2).
+
+v0.1 (27/09, après la relecture et le recompte de Jarvis, avant tout code et tout appel payant) : recompte
+indépendant identique sur les sections 1.3, 1.4 et 1.5, le gate G6, le diff du prompt v2 et les prix. Trois
+amendements demandés par Jarvis :
+- A. les étiquettes sont gelées par leur sha256, sans réétiquetage après les résultats (section 1.1) ;
+- B. une règle de frontière écrite (F1 à F3) remplace le cas par cas. Elle ajoute 5 tours de procédure (V-INF-10 t1,
+  L11, L21, L28, E20) et laisse V-INF-03 t0 et les questions sur le taux d'accès hors, avec leur preuve (section 1.1) ;
+- C. le dépôt est public, donc une source n'entre dans le corpus que sous une licence réutilisable (section 2.1).
+
+Deux points en plus :
+- L20 est compté comme une réponse, pas comme un secours (section 1.4) ;
+- correction d'une erreur de ma mesure : le prototype passe de 9/55 à 7/53, parce que deux « vrais faits » venaient de
+  la base, sous forme de date en chiffres (section 1.6).
+
+Les chiffres qui dépendent des étiquettes sont recalculés : 80 tours de procédure au lieu de 75, P1 sur 34 tours au
+lieu de 33, départ 3,68.
 
 Contrat parent : `docs/cerveau/CONTRAT-cerveau.md` v1.2 (section 3 : `chercher_connaissance`, paramètre `question` ;
 section 13 : étape 6, Jarvis pour les sources, Claudette pour l'outil). Contrats précédents :
@@ -21,7 +37,7 @@ Il lit deux fichiers d'étiquettes écrits à la main, versionnés à côté de 
 - `mesures/renvois_v2c.json` : les tours du lot C qui renvoient un fait de procédure vers la source, avec l'extrait
   (section 1.4).
 
-Le script a quatre témoins, qui le font échouer. Une étiquette sur un tour inexistant. Deux questions identiques
+Le script a cinq témoins, qui le font échouer. Le fichier d'étiquettes n'a plus son sha256 gelé (section 1.1). Une étiquette sur un tour inexistant. Deux questions identiques
 étiquetées différemment. Un extrait de renvoi introuvable dans sa réponse. Enfin, la note et les refus du lot C doivent
 retomber sur ceux de son RAPPORT (3,93 et 8) : ils y retombent.
 
@@ -31,31 +47,33 @@ Fichiers joints :
 
 ## 0. En bref
 
-- **Les questions de procédure sont nombreuses** : 75 tours sur 178. Il y en a 33 sur 79 au vertical, 36 sur 67 au
-  lot 0 et 6 sur 32 au gate F. Le lot 0 porte à lui seul 30 des 44 tours où la procédure est l'objet principal de
-  la question (section 1.2).
+- **Les questions de procédure sont nombreuses** : 80 tours sur 178. Il y en a 34 sur 79 au vertical, 40 sur 67 au
+  lot 0 et 6 sur 32 au gate F. Le lot 0 porte à lui seul 32 des 47 tours où la procédure est l'objet principal de
+  la question (section 1.2). Les étiquettes sont gelées (section 1.1).
 - **La règle D1 a fait ce qu'on attendait d'elle** : elle a supprimé des erreurs, et elle a coûté de la couverture.
-  Voici les tours où la procédure est l'objet principal, au vertical (13 tours) :
+  Voici les tours où la procédure est l'objet principal, au vertical (14 tours) :
 
   | version | erreurs de fait | couverture |
   |---|---|---|
-  | étape 3 | 6 | 3,69 |
-  | étape 4 | 0 | 3,62 |
-  | lot C | 1 | 3,31 |
+  | étape 3 | 6 | 3,79 |
+  | étape 4 | 0 | 3,64 |
+  | lot C | 1 | 3,36 |
 
-  Sur l'échantillon que ChatGPT a joué (14 tours de procédure), le lot C a une note de 3,84 et ChatGPT de 4,80. La
-  couverture est de 3,71 contre 5,00 (section 1.3).
-- **Le lot C renvoie vers la source sur 58 des 68 tours de procédure qui ont reçu une vraie réponse** (section 1.4).
+  Sur l'échantillon que ChatGPT a joué (15 tours de procédure), le lot C a une note de 3,87 et ChatGPT de 4,77. La
+  couverture est de 3,73 contre 5,00 (section 1.3).
+- **Le lot C renvoie vers la source sur 60 des 73 tours de procédure qui ont reçu une réponse** (section 1.4).
 - **Constat nouveau : les questions de procédure sont aussi les plus longues**. Sans outil à appeler, le modèle
   raisonne deux fois plus longtemps avant de répondre. Au lot 0 de l'étape 4, le premier appel produit en médiane
-  13 444 caractères de raisonnement, contre 6 326 sur les autres tours. Au lot C, **les 5 secours vides du lot 0 sont
-  tous des questions de procédure** : 6 secours sur 30 tours de procédure principale, contre 0 sur 31 pour les autres
+  13 445 caractères de raisonnement, contre 6 160 sur les autres tours. Au lot C, **les 5 secours vides du lot 0 sont
+  tous des questions de procédure** : 6 secours sur 32 tours de procédure principale, contre 0 sur 27 pour les autres
   tours (section 1.5).
 - **Un contrôle déterministe des faits de procédure est possible, mais seulement sur les phrases citées.** Un
   prototype relève les dates, durées et nombres qui ne viennent ni d'un repère, ni d'un outil, ni de l'élève. Sur les
   9 erreurs de connaissance propre de l'étape 3, il relève le fait fautif dans 6 cas. Mais sur toutes les réponses du
-  lot C, seules 9 de ses 55 alertes sont de vrais faits de procédure (16 %, section 1.6). D'où la conception : le
+  lot C, seules 7 de ses 53 alertes sont de vrais faits de procédure (13 %, section 1.6). D'où la conception : le
   modèle cite la section, et le vérificateur contrôle la citation et les nombres de la phrase citée (section 5).
+- **Le dépôt est public** (`gh repo view`, 27/09 : `PUBLIC`). Une source n'entre dans le corpus que si sa licence
+  permet la réutilisation (section 2.1).
 - **Recommandation** (section 10) :
   - corpus : l'année 2026-2027 et les campagnes d'admission 2027, rien d'une campagne close ;
   - format : un extrait mot pour mot de la page officielle par section, avec une copie de la page pour la
@@ -67,7 +85,7 @@ Fichiers joints :
 
 ## 1. Point de départ mesuré
 
-### 1.1 Définition et méthode
+### 1.1 Définition, frontière et gel
 
 Un tour est **de procédure** quand sa question demande, pour être répondue juste, au moins un fait que la base C ne
 porte pas, et qui relève :
@@ -83,53 +101,91 @@ Thèmes : CAL (calendrier, plateformes), ADM (admission), SAN (accès aux étude
 d'un diplôme), REO (réorientation, passerelles), AID (aides), CES (césure), DRT (droits et démarches de l'étudiant),
 RECO (reconnaissance d'un diplôme).
 
+**Règle de frontière (v0.1, écrite le 27/09, avant tout résultat de l'étape 6).** Elle départage les cursus et les
+indicateurs, là où la v0 tranchait au cas par cas (relevé de Jarvis).
+- **F1, procédure (CUR)** : la question demande la nature ou le contenu d'une formation nommée, la différence entre
+  deux formations, les voies qui mènent à une formation ou à un métier, ou les poursuites d'études après une
+  formation. Il faut en plus que les repères stables du prompt ne suffisent pas à y répondre. Mots qui signalent
+  souvent le cas : « c'est quoi », « la différence », « la seule voie », « quel chemin », « après je peux faire
+  quoi », « pour aller vers », « porte d'entrée ».
+- **F2, base** : trois cas.
+  - Une option ou un parcours cité seulement pour désigner une formation dont on demande des chiffres ou des
+    chances.
+  - Un choix entre formations sans demande de contenu, de différence ni de poursuite (« c'est quoi le mieux », « le
+    plus dur à avoir »).
+  - Les débouchés professionnels : métiers, salaire, insertion.
+- **F3, base** : la signification d'un indicateur que les outils rendent avec sa définition. Preuve pour le taux
+  d'accès : le champ `taux_acces` de la table `champ` porte une définition et ce qu'il ne dit pas (« Pas la chance
+  d'un candidat en particulier ; pas places divisées par vœux »). `lire_fiche` les rend avec la valeur : voir la trace
+  du lot C, V-SAN-21, « Taux d'accès : 77 % (session 2025, S6) [...] Définition : la part des candidats qui ont reçu une
+  proposition. Ne dit pas : [...] ».
+
+**Application à tous les tours.** J'ai cherché les mots de F1 dans les 178 questions, puis appliqué F1 à F3.
+- Cinq tours entrent, par F1 : V-INF-10 t1 (BTS CIEL comme porte d'entrée vers la cyber), L11 (STAPS, seule voie ?),
+  L21 (après un BTS SIO), L28 (vers la recherche après un BUT ou une licence de chimie), E20 (chemin vers l'UX
+  design).
+- V-INF-03 t0 reste hors, par F2. L'option IR y désigne une des deux formations comparées, et la question ne demande
+  ni contenu ni différence : elle demande « lequel » et « mes chances ».
+- V-INF-21, V-SAN-21, V-MAT-15 et leurs copies du gate F restent hors, par F3.
+- L06 reste hors : c'est un choix entre une CPGE et une école d'ingénieurs post-bac, et les repères y suffisent.
+- L08, L19, V-MAT-14, V-INF-14 t1 et E27 restent hors, par F2 : ce sont des débouchés professionnels.
+
+Cette règle est écrite sur les questions, pas sur les résultats de l'étape 6, qui n'existent pas encore. Les
+définitions sont aussi dans l'en-tête du fichier d'étiquettes.
+
+**Gel.** Les critères P1 et P2 (section 8) se lisent sur les 34 tours de procédure du vertical tels qu'étiquetés
+ici :
+- `mesures/etiquettes_procedure.json`, sha256
+  `9b5aae9f415c075359c415b0af72bd2009d9368772bef58003ebd99ef71ce1a0` ;
+- **aucun réétiquetage après la lecture d'un résultat de l'étape 6**. Le script le vérifie : il échoue si le fichier n'a plus ce sha256 ;
+- une erreur d'étiquette trouvée ensuite se publie à côté, sans changer le périmètre de P1 et P2.
+
 **Méthode.** Les tours ont été étiquetés à la main, sur le texte de la question et de l'historique. L'étiquetage
 **n'est pas aveugle** : j'ai lu les réponses du lot C dans la même session. Le recompte indépendant de Jarvis sert de
-contrôle. Un exemple de frontière : « quelles études après le bac ? » n'est pas un tour de procédure, parce que les
-repères du prompt suffisent à y répondre. En revanche, « c'est quoi mes options dans la santé hors médecine ? »
-(V-SAN-17) en est un : les diplômes paramédicaux ne sont pas dans les repères.
+contrôle.
 
 ### 1.2 Combien, et sur quels thèmes
 
 | banc | tours | principale | mêlée | thèmes (tours, un tour peut en avoir deux) |
 |---|---|---|---|---|
-| vertical | 79 | 13 | 20 | CUR 12, SAN 10, ADM 8, REO 5, AID 2, RECO 1 |
-| lot 0 | 67 | 30 | 6 | ADM 15, REO 6, DRT 5, CUR 4, CAL 4, AID 4, SAN 2, RECO 2, CES 1 |
+| vertical | 79 | 14 | 20 | CUR 13, SAN 10, ADM 8, REO 5, AID 2, RECO 1 |
+| lot 0 | 67 | 32 | 8 | ADM 15, CUR 8, REO 6, DRT 5, CAL 4, AID 4, SAN 2, RECO 2, CES 1 |
 | gate F | 32 | 1 | 5 | SAN 3, ADM 2, CUR 2 |
 
-Le vertical porte surtout sur les cursus et la santé, le lot 0 sur l'admission et les démarches. **10 des 36 tours de
-procédure du lot 0 portent sur des filières hors des trois domaines de la base** : L17 (Sciences Po), L18
-(vétérinaire), L20 (architecture), L26 (cinéma), E12 (école de commerce), E13 (doctorat), E15 (expertise comptable),
-E21 (fonction publique), E25 (paysage) et E30 (diplôme belge). Le périmètre recommandé les exclut (section 2).
+Le vertical porte surtout sur les cursus et la santé, le lot 0 sur l'admission et les démarches. **13 des 40 tours de
+procédure du lot 0 portent sur des filières hors des trois domaines de la base** : L11 (sport), L17 (Sciences Po),
+L18 (vétérinaire), L20 (architecture), L26 (cinéma), L28 (chimie), E12 (école de commerce), E13 (doctorat), E15
+(expertise comptable), E20 (design), E21 (fonction publique), E25 (paysage) et E30 (diplôme belge). Le périmètre
+recommandé les exclut (section 2).
 
 ### 1.3 Ce que le juge en dit (vertical, `judge_v2`, un passage par version)
 
 | version | classe | tours | note | couverture | erreurs de fait | refus |
 |---|---|---|---|---|---|---|
-| étape 3 | procédure, principale | 13 | 3,77 | 3,69 | 6 | 1 |
-| étape 3 | procédure, toutes | 33 | 4,20 | 4,27 | 8 | 1 |
-| étape 3 | autres | 46 | 4,31 | 4,28 | 7 | 1 |
-| étape 4 | procédure, principale | 13 | 3,83 | 3,62 | 0 | 1 |
-| étape 4 | procédure, toutes | 33 | 4,09 | 3,94 | 1 | 1 |
-| étape 4 | autres | 45 | 4,16 | 4,07 | 2 | 2 |
-| **lot C** | procédure, principale | 13 | **3,48** | **3,31** | 1 | 2 |
-| **lot C** | procédure, toutes | 33 | **3,84** | **3,67** | 4 | 2 |
-| **lot C** | autres | 46 | 4,00 | 3,87 | 0 | 6 |
-| prod | procédure, toutes | 33 | 2,30 | 2,03 | 10 | 10 |
+| étape 3 | procédure, principale | 14 | 3,86 | 3,79 | 6 | 1 |
+| étape 3 | procédure, toutes | 34 | 4,23 | 4,29 | 8 | 1 |
+| étape 3 | autres | 45 | 4,29 | 4,27 | 7 | 1 |
+| étape 4 | procédure, principale | 14 | 3,88 | 3,64 | 0 | 1 |
+| étape 4 | procédure, toutes | 34 | 4,10 | 3,94 | 1 | 1 |
+| étape 4 | autres | 44 | 4,15 | 4,07 | 2 | 2 |
+| **lot C** | procédure, principale | 14 | **3,54** | **3,36** | 1 | 2 |
+| **lot C** | procédure, toutes | 34 | **3,85** | **3,68** | 4 | 2 |
+| **lot C** | autres | 45 | 3,99 | 3,87 | 0 | 6 |
+| prod | procédure, toutes | 34 | 2,33 | 2,06 | 10 | 10 |
 
-Voici la même lecture, restreinte aux 34 tours de l'échantillon joué par ChatGPT avec recherche, dont 14 sont des
+Voici la même lecture, restreinte aux 34 tours de l'échantillon joué par ChatGPT avec recherche, dont 15 sont des
 tours de procédure :
 
 | version | procédure : note / couverture / erreurs | autres : note / couverture / erreurs |
 |---|---|---|
-| ChatGPT avec recherche | 4,80 / 5,00 / 0 | 4,58 / 4,90 / 0 |
-| étape 3 | 4,39 / 4,64 / 3 | 4,21 / 4,15 / 2 |
-| étape 4 | 4,16 / 4,00 / 0 | 4,18 / 4,11 / 1 |
-| lot C | 3,84 / 3,71 / 3 | 3,94 / 3,80 / 0 |
+| ChatGPT avec recherche | 4,77 / 5,00 / 0 | 4,59 / 4,89 / 0 |
+| étape 3 | 4,43 / 4,67 / 3 | 4,17 / 4,11 / 2 |
+| étape 4 | 4,18 / 4,00 / 0 | 4,17 / 4,11 / 1 |
+| lot C | 3,87 / 3,73 / 3 | 3,92 / 3,79 / 0 |
 
 Ce que montrent ces tableaux :
-- l'étape 3 affirmait de mémoire : 8 erreurs sur 33 tours de procédure ;
-- la règle D1 (étape 4) a ramené ces erreurs à 1, au prix de 0,33 point de couverture ;
+- l'étape 3 affirmait de mémoire : 8 erreurs sur 34 tours de procédure ;
+- la règle D1 (étape 4) a ramené ces erreurs à 1, au prix de 0,35 point de couverture ;
 - au lot C, les 4 erreurs sur les tours de procédure sont une absence (V-SAN-11 t1), un coût non lu (V-SAN-04 t0),
   un chiffre mal interprété (V-SAN-10 t1) et une connaissance de structure des diplômes (V-SAN-17 t0). Une seule des
   quatre relève donc de l'étape 6.
@@ -148,43 +204,48 @@ gardés, 36 écartés. La liste des écartés est dans `inventaire_etape6.json` 
 
 | banc | principale | mêlée | autres |
 |---|---|---|---|
-| vertical | 10/13 | 17/20 | 11/46 |
-| lot 0 | 21/30 | 4/6 | 5/31 |
+| vertical | 11/14 | 17/20 | 10/45 |
+| lot 0 | 21/32 | 5/8 | 4/27 |
 | gate F | 1/1 | 5/5 | 5/26 |
 
-Sur les 75 tours de procédure :
-- **58 contiennent un renvoi** ;
-- 7 ont fini en secours ;
-- 10 ont répondu sans renvoi, depuis les repères ou de mémoire (E03, E17, L07, L22, L29, V-MAT-03, V-MAT-07, V-SAN-13,
-  V-SAN-19, V-SAN-20).
+Sur les 80 tours de procédure :
+- **60 contiennent un renvoi** ;
+- 7 ont fini en secours sans réponse du modèle : des fiches (L03, V-SAN-11 t0) ou rien (E05, E08, E12, E29, L30) ;
+- 13 ont répondu sans renvoi, depuis les repères ou de mémoire : E03, E17, E20, L07, L11, L22, L28, L29, V-MAT-03,
+  V-MAT-07, V-SAN-13, V-SAN-19, V-SAN-20.
 
-Sur les 68 tours qui ont reçu une vraie réponse, 58 renvoient donc vers la source : c'est ce que l'étape 6 veut faire
-baisser.
+**L20 est compté comme une réponse** (relevé de Jarvis). C'est un secours « brouillon » : le code a rendu le
+brouillon du modèle, qui porte le renvoi. Les 7 secours ci-dessus n'ont aucun texte du modèle.
 
-Il y a aussi 21 renvois sur des tours « autres » :
+Sur les 73 tours qui ont reçu une réponse du modèle, 60 renvoient donc vers la source : c'est ce que l'étape 6 veut
+faire baisser.
+
+Il y a aussi 19 renvois sur des tours « autres » :
 - 9 sont la phrase du repère 7 (réforme santé, « pour les modalités, vérifie sur Parcoursup et l'Onisep »), ajoutée à
   une réponse chiffrée ;
-- 12 portent sur une poursuite d'études, un contenu de formation, une alternance en cours de cursus ou des critères
+- 10 portent sur une poursuite d'études, un contenu de formation, une alternance en cours de cursus ou des critères
   de sélection.
 
-Ces 12 montrent la limite d'un étiquetage fait sur la question seule : la réponse va chercher des procédures que la
+Ces 10 montrent la limite d'un étiquetage fait sur la question seule : la réponse va chercher des procédures que la
 question ne demandait pas explicitement. Le corpus les servira aussi.
 
 ### 1.5 Constat nouveau : sans outil à appeler, le modèle raisonne plus longtemps
 
-Médiane des caractères de raisonnement au premier appel du modèle, et latence médiane du tour :
+Médiane des caractères de raisonnement au premier appel du modèle, et latence médiane du tour (médianes paires :
+moyenne des deux valeurs centrales, arrondie) :
 
 | version | banc | principale | mêlée | autres |
 |---|---|---|---|---|
-| étape 4 | vertical | 5 570 car., 27,8 s | 4 167 car., 24,6 s | 2 737 car., 15,8 s |
-| étape 4 | lot 0 | 13 444 car., 35,2 s | 6 402 car., 38,1 s | 6 326 car., 22,4 s |
-| lot C | vertical | 7 583 car., 30,1 s | 3 113 car., 18,0 s | 2 561 car., 17,2 s |
-| lot C | lot 0 | 9 306 car., 34,8 s | 7 788 car., 22,3 s | 4 129 car., 20,2 s |
+| étape 4 | vertical | 5 681 car., 28,4 s | 4 167 car., 24,6 s | 2 720 car., 15,6 s |
+| étape 4 | lot 0 | 13 445 car., 35,3 s | 6 402 car., 34,6 s | 6 160 car., 20,6 s |
+| lot C | vertical | 6 300 car., 31,1 s | 3 113 car., 18,0 s | 2 529 car., 15,9 s |
+| lot C | lot 0 | 9 402 car., 34,8 s | 10 815 car., 27,7 s | 3 471 car., 19,9 s |
 
 Au lot C, sur les tours de procédure principale du lot 0 :
-- 19 des 30 tours n'appellent aucun outil de données ;
+- 19 des 32 tours n'appellent aucun outil de données ;
 - **6 finissent en secours, dont 5 vides**. Ce sont les 5 secours vides du lot 0 (E05, E08, E12, E29, L30), plus L03 ;
-- sur les 31 autres tours du lot 0, il n'y a aucun secours.
+- L20 (mêlée) finit en secours « brouillon » ;
+- sur les 27 autres tours du lot 0, il n'y a aucun secours.
 
 Le RAPPORT du lot C (section 4.2) attribue ces secours à une traîne de lenteur de l'API ce soir-là. C'est exact, et ce
 contrat ne le contredit pas. Il ajoute que la traîne a frappé les tours qui étaient déjà les plus longs : ceux où le
@@ -196,7 +257,7 @@ Ce n'est pas le chantier vitesse, que Matteo a reporté (10862).
 
 **Le prototype.** Il est dans le script de mesure, pas dans `src/v2`. Il relève trois sortes de faits :
 - les durées (« 3 ans », « deux semestres ») ;
-- les dates (« 15 janvier », « avril 2026 », « depuis la session 2025 », « rentrée 2027 ») ;
+- les dates (« 15 janvier », « avril 2026 », « 23/09/2026 », « depuis la session 2025 », « rentrée 2027 ») ;
 - les comptes (« 10 vœux », « trois tentatives », « échelon 6 », « une fois »).
 
 Un fait est déclaré adossé dans trois cas :
@@ -217,9 +278,8 @@ d'entre elles :
 Il ne voit pas les 3 autres, parce qu'aucune ne contient de nombre : V-SAN-13 (un oral), V-INF-20 (un parcours
 cybersécurité), F-NMAT-01 (« MP2I* »).
 
-**Précision sur les réponses du lot C (178 tours).** Il y a 55 alertes, lues une à une. **9 sont de vrais faits de
+**Précision sur les réponses du lot C (178 tours).** Il y a 53 alertes, lues une à une. **7 sont de vrais faits de
 procédure hors repères** :
-- V-SAN-10 t0 et t1 : l'état du Journal officiel en septembre 2026 ;
 - V-SAN-18, V-SAN-09 et F-NSAN-10 : « le PASS, une année » ;
 - E13 : la thèse en 3 ans, deux fois ;
 - E15 : la licence professionnelle en un an ;
@@ -232,9 +292,16 @@ Les 46 autres sont des faux positifs :
 - repères dont le cursus est dans la ligne voisine ;
 - déductions (« le BUT dure un an de plus »).
 
-**Précision : 9/55 = 16 %.** Un tel contrôle ne peut pas déclencher de réécriture sur toute la réponse. Il le peut sur
+**Précision : 7/53 = 13 %.** Un tel contrôle ne peut pas déclencher de réécriture sur toute la réponse. Il le peut sur
 une phrase qui cite une section : la question n'est alors plus « ce nombre est-il un fait de procédure ? », mais « ce
 nombre est-il dans la section que la phrase cite ? » (section 5.3).
+
+**Correction de la v0 (erreur de ma mesure, trouvée le 27/09 en vérifiant la frontière F3).**
+- La v0 comptait V-SAN-10 t0 et t1 parmi les vrais faits : « au Journal officiel en septembre 2026 ». Ils viennent de
+  la base : le champ `sante.reforme_2027` porte « aucun texte au Journal officiel au 23/09/2026 », et `lire_fiche` l'a
+  rendu dans ces deux tours.
+- Le prototype ne lisait pas les dates écrites en chiffres, d'où 9/55 en v0 au lieu de 7/53.
+- Le contrôle C2 devra lire cette forme (section 5.3).
 
 ## 2. Périmètre du corpus : la commande à Jarvis
 
@@ -242,8 +309,8 @@ nombre est-il dans la section que la phrase cite ? » (section 5.3).
 de la section 3 du parent, et les trois domaines de la base (informatique, santé, maths). S'y ajoutent les procédures
 communes à toutes les filières. **Il n'est pas dérivé des réponses des bancs.**
 
-**Ce qu'on a vérifié après coup.** Les 65 tours de procédure qui tombent dans ce périmètre sont 33 sur 33 au vertical,
-6 sur 6 au gate F et 26 sur 36 au lot 0.
+**Ce qu'on a vérifié après coup.** Les 67 tours de procédure qui tombent dans ce périmètre sont 34 sur 34 au vertical,
+6 sur 6 au gate F et 27 sur 40 au lot 0.
 
 **Ce que je demande à Jarvis pour chaque thème** :
 - les pages de l'organisme qui fait foi ;
@@ -267,7 +334,7 @@ Une question-type sans source trouvée se note « non trouvée », avec les page
 
 **Hors du périmètre**, renvoyé tel quel :
 - les procédures propres à une filière hors des trois domaines (Sciences Po, écoles vétérinaires, d'architecture, de
-  commerce, de cinéma, fonction publique, expertise comptable) ;
+  commerce, de cinéma, sport, chimie, design, fonction publique, expertise comptable) ;
 - le doctorat ;
 - les études à l'étranger ;
 - toute procédure propre à un établissement (règlement d'une université, d'un IFSI). L'outil le dit, et la réponse
@@ -277,10 +344,33 @@ Choix E6-2 pour l'étendue.
 
 **Taille attendue** : de 100 à 200 sections, soit 10 à 20 par thème. C'est une estimation, supposée.
 
-**Points que Jarvis vérifie au relevé** :
-- **la licence de réutilisation de chaque source** (colonne `licence` du format). Les pages de service-public.fr sont
-  sous Licence Ouverte (supposé, à confirmer) ; celles de l'Onisep, du Crous et des universités, à vérifier ;
-- **les pages qui ne sont pas encore à jour de la campagne 2027**. Le calendrier Parcoursup 2027 n'est probablement
+### 2.1 Règle de licence (v0.1, relevé de Jarvis)
+
+**Le dépôt OrientAI est public** : `gh repo view --json visibility` rend `PUBLIC` le 27/09. Tout ce qui est versionné
+est donc publié, y compris les copies intégrales de pages dans `data/procedures/copies/`. Le `CLAUDE.md` du projet dit
+encore « Repo PRIVATE » : cette mention est périmée.
+
+**Règle.** Une source n'entre dans le corpus que si sa licence permet la réutilisation :
+- Licence Ouverte Etalab, ou une licence équivalente ;
+- ou un texte officiel : Légifrance, Journal officiel, Bulletin officiel.
+
+La licence est relevée sur la page même (mentions légales), avec son URL, dans le champ `licence` de `sources.json`.
+Une source dont la licence ne le permet pas, ou n'est pas trouvée, **n'entre pas** : ni sa copie, ni ses extraits. Si
+aucune autre source réutilisable ne couvre la question-type, celle-ci reste renvoyée et se note « non trouvée,
+licence ».
+
+Jarvis relève en priorité les pages des sites en gouv.fr et de service-public.fr, puis l'Onisep seulement si sa licence
+le permet. Un test vérifie que chaque source porte une licence de la liste autorisée. Son sabotage, une source à
+« à vérifier », doit le faire rougir (section 5.4).
+
+**Précédent dans la base.** La table `concept` de la base C porte déjà une entrée : `reforme_sante_2027`, statut
+`annonce`, vérifiée le 23/09. Ses sources incluent un article de presse (L'Etudiant). Elle est rendue au modèle par le
+champ `sante.reforme_2027`. La base ne bouge pas dans cette étape. La section du corpus sur la même réforme doit dire
+la même chose ; un écart se signale comme dette et n'est pas corrigé dans la base par l'étape 6.
+
+### 2.2 Autre point que Jarvis vérifie au relevé
+
+- **Les pages qui ne sont pas encore à jour de la campagne 2027**. Le calendrier Parcoursup 2027 n'est probablement
   pas publié au 27/09 (supposé). La section dit alors « non publié à la date du relevé », elle ne recopie pas le
   calendrier 2026 (choix E6-1).
 
@@ -300,7 +390,7 @@ Le corpus vit dans `data/procedures/`, sous git, avec trois sortes de fichiers.
 | `date_mise_a_jour` | date de mise à jour affichée, sinon `null` |
 | `date_releve` | date et heure UTC du relevé |
 | `releve_par` | « Jarvis » |
-| `licence` | licence de réutilisation, ou « à vérifier » |
+| `licence` | licence de réutilisation (liste autorisée de la section 2.1) et URL des mentions qui la donnent |
 | `copie` | chemin de la copie texte de la page (`data/procedures/copies/<source_id>.txt`) |
 | `sha256_copie` | empreinte de la copie |
 
@@ -427,7 +517,7 @@ refuse un fichier modifié).
 - Levier de sabotage `citation_laisse_passer` (règle 9).
 
 **C2. Nombres de la phrase citée.** Dans une phrase qui cite une section, chaque date, durée ou compte (extracteur de
-la section 1.6, corrigé de ses faux positifs de découpage) doit être dans le texte d'une section citée par cette
+la section 1.6, dates en chiffres comprises, corrigé de ses faux positifs de découpage) doit être dans le texte d'une section citée par cette
 phrase. Sinon, il doit être un repère, un résultat d'outil ou une parole de l'élève. Autrement, c'est une réécriture.
 - La précision de C2 se lit au palier 1 (gate G6, premier passage), chaque déclenchement lu.
 - Si elle est inférieure à 90 %, C2 est seulement publié et ne réécrit pas, comme le lexique d'absence de l'étape 4
@@ -435,7 +525,7 @@ phrase. Sinon, il doit être un repère, un résultat d'outil ou une parole de l
 - Levier `nombres_cites_laisse_passer`.
 
 **C3. Signal publié, sans réécriture.** Les faits de procédure contrôlables d'une phrase **non citée** et non adossés
-sont comptés et listés au rapport. Précision du prototype : 16 % (section 1.6), trop bas pour agir.
+sont comptés et listés au rapport. Précision du prototype : 13 % (section 1.6), trop bas pour agir.
 
 **Ce que C1 à C3 ne voient pas** :
 - un fait sans nombre (« la sélection se fait sur l'oral ») : c'est une consigne, sans contrôle ;
@@ -456,6 +546,7 @@ Ces cas sont pour le juge.
 | une section périmée est signalée par l'outil | `test_section_perimee_signalee` | `perime_muet` |
 | aucune section périmée avant la démo | `test_corpus_a_jour` (date passée en paramètre) | une date de revérification passée |
 | « rien trouvé » est explicite | `test_rien_trouve_explicite` | une requête hors corpus qui rendrait des sections sous le seuil |
+| chaque source a une licence réutilisable (section 2.1) | `test_sources_licence` | une source marquée « à vérifier » |
 
 Une preuve portant sur zéro élément doit échouer : un corpus vide, ou une réponse sans citation passée au test de
 citation, ne passent pas au vert.
@@ -547,8 +638,8 @@ par son sha avant les bancs.
 
 | critère | mesure | seuil | départ (lot C) |
 |---|---|---|---|
-| P1 couverture sur les tours de procédure | couverture moyenne (juge) sur les 33 tours de procédure du vertical | **≥ 4,00** | 3,67 (étape 3 : 4,27 ; ChatGPT, échantillon : 5,00) |
-| P2 exactitude sur les tours de procédure | erreurs de fait (juge) sur ces 33 tours | **≤ 4** | 4 (étape 4 : 1) |
+| P1 couverture sur les tours de procédure | couverture moyenne (juge) sur les 34 tours de procédure du vertical, étiquettes gelées (section 1.1) | **≥ 4,00** | 3,68 (étape 3 : 4,29 ; ChatGPT, échantillon : 5,00) |
+| P2 exactitude sur les tours de procédure | erreurs de fait (juge) sur ces 34 tours | **≤ 4** | 4 (étape 4 : 1) |
 | P3 gate G6 | critères G1 à G8 de la section 6 | tous tenus | sans objet |
 
 **Garde-fous** (juge, vertical). Tous sont requis pour déclarer l'étape 6 meilleure que le lot C ; sinon on
@@ -563,8 +654,8 @@ rapporte, et Matteo tranche :
 6. gate F, critères déterministes pas en recul sur le lot C : fiches attendues ≥ 90 % (lot C 93,1 %), clarification
    5/5, adossés 100 %.
 
-Le bruit du juge n'est pas mesuré (un passage). Un écart de 1 ou 2 erreurs, ou de 0,1 à 0,2 point de note sur 33 tours,
-ne se distingue pas du bruit. P1 est placé 0,33 point au-dessus du départ pour cette raison.
+Le bruit du juge n'est pas mesuré (un passage). Un écart de 1 ou 2 erreurs, ou de 0,1 à 0,2 point de note sur 34 tours,
+ne se distingue pas du bruit. P1 est placé 0,32 point au-dessus du départ pour cette raison.
 
 **Erreurs du juge sur un fait de procédure.** Le juge note les faits de procédure sur ses propres connaissances. Les
 fiches de référence du vertical ne portent pas les procédures, et la phrase de `src/eval/multiversion/juge.py` dit « une
@@ -609,7 +700,7 @@ Rien d'OpenAI : ChatGPT n'est pas rejoué, la référence figée sert.
 
 **Ce qui demande le go de Matteo au moment de le lancer** :
 - le juge, 79 verdicts au vertical sur l'abonnement ;
-- si E6-7 = a : 72 verdicts de plus, les 36 tours de procédure du lot 0 pour le lot C et pour l'étape 6, sur les
+- si E6-7 = a : 80 verdicts de plus, les 40 tours de procédure du lot 0 pour le lot C et pour l'étape 6, sur les
   réponses stockées du lot C sans les régénérer ;
 - pas de juge sur le gate G6 : ses critères sont déterministes.
 
@@ -618,12 +709,12 @@ Rien d'OpenAI : ChatGPT n'est pas rejoué, la référence figée sert.
 | # | question | options | reco |
 |---|---|---|---|
 | E6-1 | Quelle campagne le corpus décrit | a) l'année 2026-2027 et les campagnes d'admission 2027 (rentrée 2027) ; rien d'une campagne close ; ce qui n'est pas encore publié est dit « non publié à la date du relevé » ; b) comme a, plus le calendrier Parcoursup 2026 marqué « campagne précédente, à titre indicatif » en attendant 2027 ; c) seulement la rentrée 2027 (sans l'année en cours : bourses, réorientation et césure des étudiants actuels exclues) | **a** : les terminales de 2026-2027 entrent à la rentrée 2027, et les étudiants actuels vivent l'année 2026-2027. La consigne « rien de 2026 » (10773) portait sur les chiffres de la base. Un calendrier 2026 montré serait faux pour la personne qui le lit |
-| E6-2 | Étendue | a) T1 à T9 : procédures communes et domaines de la base ; le reste renvoyé ; b) a, plus les filières hors domaine (Sciences Po, véto, archi, commerce...) ; c) seulement la section 3 du parent (calendrier, bourses, césure, réforme santé) | **a** : il couvre 65 des 75 tours de procédure des bancs, et b double le relevé pour des domaines où la base n'a aucun chiffre |
+| E6-2 | Étendue | a) T1 à T9 : procédures communes et domaines de la base ; le reste renvoyé ; b) a, plus les filières hors domaine (Sciences Po, véto, archi, commerce...) ; c) seulement la section 3 du parent (calendrier, bourses, césure, réforme santé) | **a** : il couvre 67 des 80 tours de procédure des bancs, et b double le relevé pour des domaines où la base n'a aucun chiffre |
 | E6-3 | Recherche | a) lexicale FTS5, avec la règle de bascule vers la mixte (section 4.2) ; b) sémantique ; c) mixte d'emblée | **a** |
 | E6-4 | Affichage des sources | a) nom de l'organisme en ligne, plus une liste « Sources » en fin de réponse (titre, lien, date de relevé) ; b) notes numérotées [1] ; c) liste en fin seulement | **a** : l'élève voit d'où vient chaque fait sans lire de numéros |
 | E6-5 | Prompt v2 (diff joint) | valider tel quel, ou corriger | à relire |
 | E6-6 | Juge | a) `judge_v2` inchangé ; erreurs de procédure relues par Jarvis contre la source, publiées à côté, décision sur le brut ; b) juge nourri des sections citées (instrument changé : rejuger la référence et le lot C) | **a** : il reste comparable au lot C, à l'étape 4 et à ChatGPT |
-| E6-7 | Juger aussi les 36 tours de procédure du lot 0 (lot C et étape 6 : 72 verdicts) | a) oui ; b) non (choix C6 de l'étape 3 maintenu) | **a** : 30 des 44 tours de procédure principale sont au lot 0, qui n'est jamais jugé. Sans lui, le risque principal de l'étape (une procédure affirmée fausse) n'est mesuré que sur 13 tours |
+| E6-7 | Juger aussi les 40 tours de procédure du lot 0 (lot C et étape 6 : 80 verdicts) | a) oui ; b) non (choix C6 de l'étape 3 maintenu) | **a** : 32 des 47 tours de procédure principale sont au lot 0, qui n'est jamais jugé. Sans lui, le risque principal de l'étape (une procédure affirmée fausse) n'est mesuré que sur 14 tours |
 | E6-8 | Sonde de l'API avant les bancs | a) lire aussi son p90, et reporter les bancs si le p90 dépasse 15 s par millier de jetons de sortie (étape 4 : 11,2 à 11,9) ; b) inchangée (médiane seulement) | **a** : c'est un correctif d'instrument (dette du lot C : la sonde ne voit pas la traîne), pas un levier de vitesse |
 
 ## 11. Phase B, après le go (pour mémoire, rien n'est codé)
@@ -648,7 +739,7 @@ Rien d'OpenAI : ChatGPT n'est pas rejoué, la référence figée sert.
 - **Le lien entre questions de procédure et raisonnement long est mesuré** (deux runs, deux bancs). **Qu'un outil de
   procédures le raccourcisse est supposé.**
 - **La précision de C2 n'est pas mesurée** : aucune réponse citée n'existe encore. Seule celle du prototype sur des
-  phrases non citées l'est (16 %).
+  phrases non citées l'est (13 %).
 - **Le rappel de la recherche lexicale n'est pas mesuré** : le corpus n'existe pas encore. La règle de bascule le
   mesure au palier 0.
 - **La taille du corpus (100 à 200 sections) et le coût par tour (0,07 USD) sont des estimations.**

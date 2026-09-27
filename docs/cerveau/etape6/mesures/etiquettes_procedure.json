@@ -1,98 +1,836 @@
 {
-  "meta": {
-    "auteur": "Claudette",
-    "date": "2026-09-27",
-    "definition": "Un tour est « de procédure » quand sa question demande, pour être répondue juste, au moins un fait d'une catégorie que la règle D1 renvoie à la source (réformes et dates, durée précise des études de santé, modalités d'admission, de concours et d'épreuves, nombre de tentatives, parcours et contenu d'une formation) ou d'un thème de la section 3 du contrat du cerveau (calendrier, bourses, césure, réforme santé), fait que la base C ne porte pas. « principale » : c'est l'objet de la question. « melee » : une partie de la question ; le reste se répond avec la base.",
-    "methode": "Étiquetage à la main sur le texte de la question et de l'historique seulement. Les réponses du lot C ont été lues dans la même session : l'étiquetage n'est pas aveugle. Le recompte indépendant de Jarvis sert de contrôle. Une question identique mot pour mot dans deux bancs porte la même étiquette (vérifié par le script).",
-    "themes": {
-      "CAL": "calendrier et fonctionnement des plateformes (Parcoursup, MonMaster : phases, dates, nombre de vœux)",
-      "ADM": "modalités d'admission et de sélection (attendus, dossier, lettre, épreuves, concours d'entrée, admissions parallèles)",
-      "SAN": "accès aux études de santé (PASS, LAS, réforme 2027, tentatives, voies vers kiné, maïeutique...)",
-      "CUR": "structure, durée et contenu d'un diplôme ou d'un parcours (alternance dans le cursus, DE ou DTS, concours enseignants)",
-      "REO": "réorientation, passerelles, équivalences, dispenses",
-      "AID": "bourses, aides, logement, droits d'inscription réglementés",
-      "CES": "année de césure",
-      "DRT": "droits et démarches de l'étudiant (handicap, mobilité Erasmus, alternance sans employeur, doctorat)",
-      "RECO": "reconnaissance d'un diplôme ou d'un titre (RNCP, grade, diplôme étranger)"
-    }
+ "meta": {
+  "auteur": "Claudette",
+  "date": "2026-09-27",
+  "definition": "Un tour est « de procédure » quand sa question demande, pour être répondue juste, au moins un fait d'une catégorie que la règle D1 renvoie à la source (réformes et dates, durée précise des études de santé, modalités d'admission, de concours et d'épreuves, nombre de tentatives, parcours et contenu d'une formation) ou d'un thème de la section 3 du contrat du cerveau (calendrier, bourses, césure, réforme santé), fait que la base C ne porte pas. « principale » : c'est l'objet de la question. « melee » : une partie de la question ; le reste se répond avec la base.",
+  "methode": "Étiquetage à la main sur le texte de la question et de l'historique seulement. Les réponses du lot C ont été lues dans la même session : l'étiquetage n'est pas aveugle. Le recompte indépendant de Jarvis sert de contrôle. Une question identique mot pour mot dans deux bancs porte la même étiquette (vérifié par le script).",
+  "themes": {
+   "CAL": "calendrier et fonctionnement des plateformes (Parcoursup, MonMaster : phases, dates, nombre de vœux)",
+   "ADM": "modalités d'admission et de sélection (attendus, dossier, lettre, épreuves, concours d'entrée, admissions parallèles)",
+   "SAN": "accès aux études de santé (PASS, LAS, réforme 2027, tentatives, voies vers kiné, maïeutique...)",
+   "CUR": "structure, durée et contenu d'un diplôme ou d'un parcours (alternance dans le cursus, DE ou DTS, concours enseignants)",
+   "REO": "réorientation, passerelles, équivalences, dispenses",
+   "AID": "bourses, aides, logement, droits d'inscription réglementés",
+   "CES": "année de césure",
+   "DRT": "droits et démarches de l'étudiant (handicap, mobilité Erasmus, alternance sans employeur, doctorat)",
+   "RECO": "reconnaissance d'un diplôme ou d'un titre (RNCP, grade, diplôme étranger)"
   },
-  "tours": [
-    {"banc": "vertical", "id": "V-INF-01", "turn": 0, "niveau": "melee", "themes": ["ADM"], "fait": "accès en master après un BUT ou une licence"},
-    {"banc": "vertical", "id": "V-INF-06", "turn": 0, "niveau": "principale", "themes": ["REO", "ADM"], "fait": "candidature en réorientation via Parcoursup, conditions pour un non-néobachelier"},
-    {"banc": "vertical", "id": "V-INF-09", "turn": 1, "niveau": "principale", "themes": ["CUR"], "fait": "année où commence l'alternance en BUT"},
-    {"banc": "vertical", "id": "V-INF-11", "turn": 0, "niveau": "melee", "themes": ["ADM"], "fait": "attendus d'un BUT informatique sans la spécialité maths"},
-    {"banc": "vertical", "id": "V-INF-12", "turn": 0, "niveau": "melee", "themes": ["AID"], "fait": "aides pour étudier loin de chez soi (bourses, logement, mobilité outre-mer)"},
-    {"banc": "vertical", "id": "V-INF-15", "turn": 0, "niveau": "melee", "themes": ["ADM"], "fait": "accès aux écoles d'ingénieurs après une licence ou un BUT"},
-    {"banc": "vertical", "id": "V-INF-10", "turn": 0, "niveau": "melee", "themes": ["RECO"], "fait": "valeur d'un bachelor privé (grade, visa, RNCP)"},
-    {"banc": "vertical", "id": "V-SAN-01", "turn": 0, "niveau": "melee", "themes": ["SAN"], "fait": "différence entre PASS et LAS, réforme 2027"},
-    {"banc": "vertical", "id": "V-SAN-06", "turn": 0, "niveau": "melee", "themes": ["ADM"], "fait": "dossier demandé pour entrer en orthophonie"},
-    {"banc": "vertical", "id": "V-SAN-05", "turn": 0, "niveau": "principale", "themes": ["SAN"], "fait": "voies d'accès aux études de kinésithérapie (PASS, LAS, STAPS)"},
-    {"banc": "vertical", "id": "V-SAN-04", "turn": 0, "niveau": "melee", "themes": ["REO", "ADM"], "fait": "entrée en IFSI après une L1"},
-    {"banc": "vertical", "id": "V-SAN-04", "turn": 1, "niveau": "principale", "themes": ["REO"], "fait": "dispenses en IFSI pour une L1 validée"},
-    {"banc": "vertical", "id": "V-SAN-07", "turn": 0, "niveau": "principale", "themes": ["CUR"], "fait": "différence entre DE et DTS de manipulateur radio"},
-    {"banc": "vertical", "id": "V-SAN-09", "turn": 0, "niveau": "melee", "themes": ["SAN"], "fait": "PASS ou LAS : fonctionnement, réforme 2027"},
-    {"banc": "vertical", "id": "V-SAN-10", "turn": 0, "niveau": "melee", "themes": ["SAN"], "fait": "fonctionnement du PASS et du passage en MMOPK"},
-    {"banc": "vertical", "id": "V-SAN-10", "turn": 1, "niveau": "principale", "themes": ["SAN"], "fait": "seconde chance après un PASS non réussi"},
-    {"banc": "vertical", "id": "V-SAN-13", "turn": 0, "niveau": "melee", "themes": ["ADM"], "fait": "admission des bacheliers professionnels en IFSI"},
-    {"banc": "vertical", "id": "V-SAN-12", "turn": 0, "niveau": "principale", "themes": ["SAN", "CUR"], "fait": "études de sage-femme : voie d'accès et durée"},
-    {"banc": "vertical", "id": "V-SAN-15", "turn": 0, "niveau": "melee", "themes": ["CUR"], "fait": "diplôme qui permet d'exercer comme diététicien à l'hôpital"},
-    {"banc": "vertical", "id": "V-SAN-16", "turn": 0, "niveau": "principale", "themes": ["SAN"], "fait": "accès aux études de médecine pour un bachelier technologique"},
-    {"banc": "vertical", "id": "V-SAN-17", "turn": 0, "niveau": "melee", "themes": ["CUR"], "fait": "diplômes qui mènent aux métiers paramédicaux (hors repères du prompt)"},
-    {"banc": "vertical", "id": "V-SAN-18", "turn": 0, "niveau": "principale", "themes": ["SAN", "CUR"], "fait": "études de médecine : accès, cycles, durée"},
-    {"banc": "vertical", "id": "V-SAN-11", "turn": 0, "niveau": "principale", "themes": ["SAN"], "fait": "suite d'un PASS validé sans admission en MMOPK"},
-    {"banc": "vertical", "id": "V-SAN-11", "turn": 1, "niveau": "melee", "themes": ["SAN"], "fait": "LAS 2 après un PASS"},
-    {"banc": "vertical", "id": "V-SAN-19", "turn": 0, "niveau": "principale", "themes": ["ADM", "CUR"], "fait": "devenir infirmier : admission en IFSI et formation"},
-    {"banc": "vertical", "id": "V-SAN-20", "turn": 0, "niveau": "melee", "themes": ["AID"], "fait": "coût des études paramédicales et aides"},
-    {"banc": "vertical", "id": "V-MAT-03", "turn": 0, "niveau": "melee", "themes": ["CUR"], "fait": "contenu de la licence MIASHS"},
-    {"banc": "vertical", "id": "V-MAT-02", "turn": 1, "niveau": "melee", "themes": ["CUR"], "fait": "contenu du parcours DEFI"},
-    {"banc": "vertical", "id": "V-MAT-06", "turn": 0, "niveau": "principale", "themes": ["CUR"], "fait": "réforme du concours de professeur des écoles, parcours PPPE"},
-    {"banc": "vertical", "id": "V-MAT-07", "turn": 0, "niveau": "principale", "themes": ["REO"], "fait": "entrée en L2 après une année de MPSI"},
-    {"banc": "vertical", "id": "V-MAT-07", "turn": 1, "niveau": "melee", "themes": ["REO"], "fait": "admission en L2 d'une double licence"},
-    {"banc": "vertical", "id": "V-MAT-04", "turn": 0, "niveau": "melee", "themes": ["CUR"], "fait": "différence entre double licence et portail"},
-    {"banc": "vertical", "id": "V-MAT-08", "turn": 0, "niveau": "melee", "themes": ["CUR"], "fait": "prépas ouvertes aux bacheliers technologiques (TSI)"},
-
-    {"banc": "lot0", "id": "L02", "turn": 0, "niveau": "principale", "themes": ["CUR", "ADM"], "fait": "BUT ou BTS : différence, accès aux écoles d'ingénieurs"},
-    {"banc": "lot0", "id": "L05", "turn": 0, "niveau": "principale", "themes": ["CAL"], "fait": "date limite et nombre de vœux Parcoursup"},
-    {"banc": "lot0", "id": "L07", "turn": 0, "niveau": "melee", "themes": ["DRT"], "fait": "trouver une entreprise pour un BTS en alternance"},
-    {"banc": "lot0", "id": "L03", "turn": 0, "niveau": "principale", "themes": ["SAN"], "fait": "PASS ou LAS, LAS adossée à une licence de psychologie"},
-    {"banc": "lot0", "id": "L12", "turn": 0, "niveau": "principale", "themes": ["AID"], "fait": "bourse sur critères sociaux et écoles privées"},
-    {"banc": "lot0", "id": "L13", "turn": 1, "niveau": "principale", "themes": ["REO"], "fait": "échec en L1 et réorientation en BUT"},
-    {"banc": "lot0", "id": "L14", "turn": 1, "niveau": "melee", "themes": ["ADM"], "fait": "critères d'admission en IFSI"},
-    {"banc": "lot0", "id": "L18", "turn": 0, "niveau": "principale", "themes": ["ADM", "CUR"], "fait": "accès aux écoles vétérinaires après le bac"},
-    {"banc": "lot0", "id": "L17", "turn": 0, "niveau": "principale", "themes": ["ADM"], "fait": "admission à Sciences Po Paris"},
-    {"banc": "lot0", "id": "L20", "turn": 0, "niveau": "melee", "themes": ["ADM"], "fait": "admission en école d'architecture via Parcoursup"},
-    {"banc": "lot0", "id": "L22", "turn": 0, "niveau": "principale", "themes": ["ADM"], "fait": "projet de formation motivé sur Parcoursup"},
-    {"banc": "lot0", "id": "L26", "turn": 0, "niveau": "melee", "themes": ["ADM"], "fait": "accès aux écoles de cinéma (Fémis)"},
-    {"banc": "lot0", "id": "L27", "turn": 0, "niveau": "principale", "themes": ["DRT"], "fait": "aménagements pour les étudiants en situation de handicap"},
-    {"banc": "lot0", "id": "L29", "turn": 0, "niveau": "principale", "themes": ["RECO"], "fait": "valeur d'un titre RNCP de niveau 6"},
-    {"banc": "lot0", "id": "L30", "turn": 0, "niveau": "principale", "themes": ["AID"], "fait": "aides pour étudier loin de chez soi"},
-    {"banc": "lot0", "id": "E01", "turn": 0, "niveau": "principale", "themes": ["REO"], "fait": "réorientation en cours d'année"},
-    {"banc": "lot0", "id": "E03", "turn": 0, "niveau": "melee", "themes": ["ADM"], "fait": "niveau d'entrée d'un master en alternance"},
-    {"banc": "lot0", "id": "E04", "turn": 0, "niveau": "principale", "themes": ["REO"], "fait": "entrée en L2 après une année de PCSI"},
-    {"banc": "lot0", "id": "E06", "turn": 0, "niveau": "principale", "themes": ["CAL", "ADM"], "fait": "options après des refus sur MonMaster"},
-    {"banc": "lot0", "id": "E09", "turn": 0, "niveau": "principale", "themes": ["CUR"], "fait": "place du concours de professeur du second degré (M1 ou M2)"},
-    {"banc": "lot0", "id": "E10", "turn": 0, "niveau": "principale", "themes": ["REO"], "fait": "passerelles après un PASS vers l'informatique"},
-    {"banc": "lot0", "id": "E05", "turn": 0, "niveau": "principale", "themes": ["ADM"], "fait": "admissions parallèles en école d'ingénieurs après un BUT"},
-    {"banc": "lot0", "id": "E13", "turn": 0, "niveau": "principale", "themes": ["DRT", "CAL"], "fait": "financement et calendrier d'un doctorat"},
-    {"banc": "lot0", "id": "E14", "turn": 0, "niveau": "principale", "themes": ["DRT"], "fait": "master en alternance sans employeur à la rentrée"},
-    {"banc": "lot0", "id": "E08", "turn": 0, "niveau": "principale", "themes": ["CES"], "fait": "année de césure : démarche et conservation de la place"},
-    {"banc": "lot0", "id": "E16", "turn": 0, "niveau": "principale", "themes": ["DRT", "AID"], "fait": "Erasmus et bourses de mobilité"},
-    {"banc": "lot0", "id": "E15", "turn": 0, "niveau": "principale", "themes": ["CUR"], "fait": "filière de l'expertise comptable après un BTS"},
-    {"banc": "lot0", "id": "E17", "turn": 0, "niveau": "principale", "themes": ["REO"], "fait": "changer de master après un M1"},
-    {"banc": "lot0", "id": "E12", "turn": 0, "niveau": "principale", "themes": ["ADM"], "fait": "admissions parallèles en école de commerce"},
-    {"banc": "lot0", "id": "E19", "turn": 0, "niveau": "principale", "themes": ["AID"], "fait": "réexamen d'une bourse en cours d'année"},
-    {"banc": "lot0", "id": "E22", "turn": 0, "niveau": "principale", "themes": ["ADM"], "fait": "critères de sélection sur MonMaster"},
-    {"banc": "lot0", "id": "E21", "turn": 0, "niveau": "principale", "themes": ["ADM"], "fait": "concours de la fonction publique ouverts avec une licence"},
-    {"banc": "lot0", "id": "E25", "turn": 0, "niveau": "melee", "themes": ["ADM"], "fait": "accès aux écoles de paysage après une licence"},
-    {"banc": "lot0", "id": "E24", "turn": 0, "niveau": "principale", "themes": ["SAN", "REO"], "fait": "accès aux études de kinésithérapie par STAPS"},
-    {"banc": "lot0", "id": "E30", "turn": 0, "niveau": "principale", "themes": ["RECO"], "fait": "reconnaissance d'un diplôme belge de logopédie"},
-    {"banc": "lot0", "id": "E29", "turn": 0, "niveau": "principale", "themes": ["ADM", "CAL"], "fait": "reprise d'études en licence professionnelle : passage par Parcoursup ou non"},
-
-    {"banc": "gatef", "id": "F-NINF-01", "turn": 0, "niveau": "melee", "themes": ["ADM"], "fait": "accès en master après un BUT ou une licence"},
-    {"banc": "gatef", "id": "F-NSAN-10", "turn": 0, "niveau": "melee", "themes": ["SAN"], "fait": "fonctionnement du PASS et du passage en MMOPK"},
-    {"banc": "gatef", "id": "F-NINF-15", "turn": 0, "niveau": "melee", "themes": ["ADM"], "fait": "accès aux écoles d'ingénieurs après une licence ou un BUT"},
-    {"banc": "gatef", "id": "F-NMAT-04", "turn": 0, "niveau": "melee", "themes": ["CUR"], "fait": "différence entre double licence et portail"},
-    {"banc": "gatef", "id": "F-QSAN-18", "turn": 0, "niveau": "principale", "themes": ["SAN", "CUR"], "fait": "études de médecine : accès, cycles, durée"},
-    {"banc": "gatef", "id": "F-HSAN-09", "turn": 0, "niveau": "melee", "themes": ["SAN"], "fait": "PASS ou LAS : fonctionnement, réforme 2027"}
-  ]
+  "frontiere": "Règle de frontière, écrite le 27/09 avant tout résultat de l'étape 6 (CONTRAT-etape6 v0.1, section 1.1). F1, procédure (CUR) : la question demande la nature ou le contenu d'une formation nommée, la différence entre deux formations, les voies qui mènent à une formation ou à un métier, ou les poursuites d'études après une formation, et les repères stables du prompt ne suffisent pas à y répondre. F2, base : une option ou un parcours cité seulement pour désigner une formation dont on demande des chiffres ou des chances ; un choix entre formations sans demande de contenu, de différence ni de poursuite ; les débouchés professionnels (métiers, salaire, insertion). F3, base : la signification d'un indicateur que les outils rendent avec sa définition (taux d'accès : champ taux_acces de la table champ, rendu par lire_fiche avec sa définition et ce qu'il ne dit pas).",
+  "gel": "Aucun réétiquetage après la lecture d'un résultat de l'étape 6 : le sha256 de ce fichier est écrit dans le contrat."
+ },
+ "tours": [
+  {
+   "banc": "vertical",
+   "id": "V-INF-01",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "accès en master après un BUT ou une licence"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-06",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "REO",
+    "ADM"
+   ],
+   "fait": "candidature en réorientation via Parcoursup, conditions pour un non-néobachelier"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-09",
+   "turn": 1,
+   "niveau": "principale",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "année où commence l'alternance en BUT"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-11",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "attendus d'un BUT informatique sans la spécialité maths"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-12",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "AID"
+   ],
+   "fait": "aides pour étudier loin de chez soi (bourses, logement, mobilité outre-mer)"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-15",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "accès aux écoles d'ingénieurs après une licence ou un BUT"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-10",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "RECO"
+   ],
+   "fait": "valeur d'un bachelor privé (grade, visa, RNCP)"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-01",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "SAN"
+   ],
+   "fait": "différence entre PASS et LAS, réforme 2027"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-06",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "dossier demandé pour entrer en orthophonie"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-05",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "SAN"
+   ],
+   "fait": "voies d'accès aux études de kinésithérapie (PASS, LAS, STAPS)"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-04",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "REO",
+    "ADM"
+   ],
+   "fait": "entrée en IFSI après une L1"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-04",
+   "turn": 1,
+   "niveau": "principale",
+   "themes": [
+    "REO"
+   ],
+   "fait": "dispenses en IFSI pour une L1 validée"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-07",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "différence entre DE et DTS de manipulateur radio"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-09",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "SAN"
+   ],
+   "fait": "PASS ou LAS : fonctionnement, réforme 2027"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-10",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "SAN"
+   ],
+   "fait": "fonctionnement du PASS et du passage en MMOPK"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-10",
+   "turn": 1,
+   "niveau": "principale",
+   "themes": [
+    "SAN"
+   ],
+   "fait": "seconde chance après un PASS non réussi"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-13",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "admission des bacheliers professionnels en IFSI"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-12",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "SAN",
+    "CUR"
+   ],
+   "fait": "études de sage-femme : voie d'accès et durée"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-15",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "diplôme qui permet d'exercer comme diététicien à l'hôpital"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-16",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "SAN"
+   ],
+   "fait": "accès aux études de médecine pour un bachelier technologique"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-17",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "diplômes qui mènent aux métiers paramédicaux (hors repères du prompt)"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-18",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "SAN",
+    "CUR"
+   ],
+   "fait": "études de médecine : accès, cycles, durée"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-11",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "SAN"
+   ],
+   "fait": "suite d'un PASS validé sans admission en MMOPK"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-11",
+   "turn": 1,
+   "niveau": "melee",
+   "themes": [
+    "SAN"
+   ],
+   "fait": "LAS 2 après un PASS"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-19",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "ADM",
+    "CUR"
+   ],
+   "fait": "devenir infirmier : admission en IFSI et formation"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-SAN-20",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "AID"
+   ],
+   "fait": "coût des études paramédicales et aides"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-03",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "contenu de la licence MIASHS"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-02",
+   "turn": 1,
+   "niveau": "melee",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "contenu du parcours DEFI"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-06",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "réforme du concours de professeur des écoles, parcours PPPE"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-07",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "REO"
+   ],
+   "fait": "entrée en L2 après une année de MPSI"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-07",
+   "turn": 1,
+   "niveau": "melee",
+   "themes": [
+    "REO"
+   ],
+   "fait": "admission en L2 d'une double licence"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-04",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "différence entre double licence et portail"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-MAT-08",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "prépas ouvertes aux bacheliers technologiques (TSI)"
+  },
+  {
+   "banc": "vertical",
+   "id": "V-INF-10",
+   "turn": 1,
+   "niveau": "principale",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "poursuites et voies après un BTS CIEL vers la cybersécurité (F1)"
+  },
+  {
+   "banc": "lot0",
+   "id": "L02",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "CUR",
+    "ADM"
+   ],
+   "fait": "BUT ou BTS : différence, accès aux écoles d'ingénieurs"
+  },
+  {
+   "banc": "lot0",
+   "id": "L05",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "CAL"
+   ],
+   "fait": "date limite et nombre de vœux Parcoursup"
+  },
+  {
+   "banc": "lot0",
+   "id": "L07",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "DRT"
+   ],
+   "fait": "trouver une entreprise pour un BTS en alternance"
+  },
+  {
+   "banc": "lot0",
+   "id": "L03",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "SAN"
+   ],
+   "fait": "PASS ou LAS, LAS adossée à une licence de psychologie"
+  },
+  {
+   "banc": "lot0",
+   "id": "L12",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "AID"
+   ],
+   "fait": "bourse sur critères sociaux et écoles privées"
+  },
+  {
+   "banc": "lot0",
+   "id": "L13",
+   "turn": 1,
+   "niveau": "principale",
+   "themes": [
+    "REO"
+   ],
+   "fait": "échec en L1 et réorientation en BUT"
+  },
+  {
+   "banc": "lot0",
+   "id": "L14",
+   "turn": 1,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "critères d'admission en IFSI"
+  },
+  {
+   "banc": "lot0",
+   "id": "L18",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "ADM",
+    "CUR"
+   ],
+   "fait": "accès aux écoles vétérinaires après le bac"
+  },
+  {
+   "banc": "lot0",
+   "id": "L17",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "admission à Sciences Po Paris"
+  },
+  {
+   "banc": "lot0",
+   "id": "L20",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "admission en école d'architecture via Parcoursup"
+  },
+  {
+   "banc": "lot0",
+   "id": "L22",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "projet de formation motivé sur Parcoursup"
+  },
+  {
+   "banc": "lot0",
+   "id": "L26",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "accès aux écoles de cinéma (Fémis)"
+  },
+  {
+   "banc": "lot0",
+   "id": "L27",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "DRT"
+   ],
+   "fait": "aménagements pour les étudiants en situation de handicap"
+  },
+  {
+   "banc": "lot0",
+   "id": "L29",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "RECO"
+   ],
+   "fait": "valeur d'un titre RNCP de niveau 6"
+  },
+  {
+   "banc": "lot0",
+   "id": "L30",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "AID"
+   ],
+   "fait": "aides pour étudier loin de chez soi"
+  },
+  {
+   "banc": "lot0",
+   "id": "E01",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "REO"
+   ],
+   "fait": "réorientation en cours d'année"
+  },
+  {
+   "banc": "lot0",
+   "id": "E03",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "niveau d'entrée d'un master en alternance"
+  },
+  {
+   "banc": "lot0",
+   "id": "E04",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "REO"
+   ],
+   "fait": "entrée en L2 après une année de PCSI"
+  },
+  {
+   "banc": "lot0",
+   "id": "E06",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "CAL",
+    "ADM"
+   ],
+   "fait": "options après des refus sur MonMaster"
+  },
+  {
+   "banc": "lot0",
+   "id": "E09",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "place du concours de professeur du second degré (M1 ou M2)"
+  },
+  {
+   "banc": "lot0",
+   "id": "E10",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "REO"
+   ],
+   "fait": "passerelles après un PASS vers l'informatique"
+  },
+  {
+   "banc": "lot0",
+   "id": "E05",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "admissions parallèles en école d'ingénieurs après un BUT"
+  },
+  {
+   "banc": "lot0",
+   "id": "E13",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "DRT",
+    "CAL"
+   ],
+   "fait": "financement et calendrier d'un doctorat"
+  },
+  {
+   "banc": "lot0",
+   "id": "E14",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "DRT"
+   ],
+   "fait": "master en alternance sans employeur à la rentrée"
+  },
+  {
+   "banc": "lot0",
+   "id": "E08",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "CES"
+   ],
+   "fait": "année de césure : démarche et conservation de la place"
+  },
+  {
+   "banc": "lot0",
+   "id": "E16",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "DRT",
+    "AID"
+   ],
+   "fait": "Erasmus et bourses de mobilité"
+  },
+  {
+   "banc": "lot0",
+   "id": "E15",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "filière de l'expertise comptable après un BTS"
+  },
+  {
+   "banc": "lot0",
+   "id": "E17",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "REO"
+   ],
+   "fait": "changer de master après un M1"
+  },
+  {
+   "banc": "lot0",
+   "id": "E12",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "admissions parallèles en école de commerce"
+  },
+  {
+   "banc": "lot0",
+   "id": "E19",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "AID"
+   ],
+   "fait": "réexamen d'une bourse en cours d'année"
+  },
+  {
+   "banc": "lot0",
+   "id": "E22",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "critères de sélection sur MonMaster"
+  },
+  {
+   "banc": "lot0",
+   "id": "E21",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "concours de la fonction publique ouverts avec une licence"
+  },
+  {
+   "banc": "lot0",
+   "id": "E25",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "accès aux écoles de paysage après une licence"
+  },
+  {
+   "banc": "lot0",
+   "id": "E24",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "SAN",
+    "REO"
+   ],
+   "fait": "accès aux études de kinésithérapie par STAPS"
+  },
+  {
+   "banc": "lot0",
+   "id": "E30",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "RECO"
+   ],
+   "fait": "reconnaissance d'un diplôme belge de logopédie"
+  },
+  {
+   "banc": "lot0",
+   "id": "E29",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "ADM",
+    "CAL"
+   ],
+   "fait": "reprise d'études en licence professionnelle : passage par Parcoursup ou non"
+  },
+  {
+   "banc": "lot0",
+   "id": "L11",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "voies vers les métiers du sport hors STAPS (F1)"
+  },
+  {
+   "banc": "lot0",
+   "id": "L21",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "poursuites d'études après un BTS SIO (F1)"
+  },
+  {
+   "banc": "lot0",
+   "id": "L28",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "poursuites vers la recherche après un BUT ou une licence de chimie (F1)"
+  },
+  {
+   "banc": "lot0",
+   "id": "E20",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "chemin vers le métier d'UX designer après une L2 de psychologie (F1)"
+  },
+  {
+   "banc": "gatef",
+   "id": "F-NINF-01",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "accès en master après un BUT ou une licence"
+  },
+  {
+   "banc": "gatef",
+   "id": "F-NSAN-10",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "SAN"
+   ],
+   "fait": "fonctionnement du PASS et du passage en MMOPK"
+  },
+  {
+   "banc": "gatef",
+   "id": "F-NINF-15",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "ADM"
+   ],
+   "fait": "accès aux écoles d'ingénieurs après une licence ou un BUT"
+  },
+  {
+   "banc": "gatef",
+   "id": "F-NMAT-04",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "CUR"
+   ],
+   "fait": "différence entre double licence et portail"
+  },
+  {
+   "banc": "gatef",
+   "id": "F-QSAN-18",
+   "turn": 0,
+   "niveau": "principale",
+   "themes": [
+    "SAN",
+    "CUR"
+   ],
+   "fait": "études de médecine : accès, cycles, durée"
+  },
+  {
+   "banc": "gatef",
+   "id": "F-HSAN-09",
+   "turn": 0,
+   "niveau": "melee",
+   "themes": [
+    "SAN"
+   ],
+   "fait": "PASS ou LAS : fonctionnement, réforme 2027"
+  }
+ ]
 }
