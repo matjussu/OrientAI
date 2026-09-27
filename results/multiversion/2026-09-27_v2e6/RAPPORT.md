@@ -24,6 +24,11 @@ après le juge : vertical `e66f24c441f7`, lot 0 `d494e8b0514e`, lot C lot 0 `bbb
 Fichiers du juge (`juge/judge_v2/`) : `verdicts.jsonl` (sha256 `c20ea28787ee`), `label_mapping.json` (`33021c215eea`),
 `seed.txt`, `lots/`, `sorties_juges/`, `lancement.log`.
 
+**Recompte indépendant de Jarvis** (27/09, 10h51, son code, sur `verdicts.jsonl` `c20ea28787ee`) : vertical note 3,90,
+couverture 3,78, 2 erreurs, 11 refus ; 34 tours de procédure : couverture 3,82, 1 erreur ; lot 0 : v2e6 3,83 / 3,77 / 2
+erreurs / 3 refus, lot C 3,09 / 2,88 / 1 / 14. Identique. **Le garde-fou 1 (5/59) n'est pas recompté de son côté** : il
+repose sur le seul calcul de `rapport_juge_etape6.py`.
+
 Chiffres rejouables sans appel d'API (`docs/cerveau/etape6/mesures/`) :
 - `rapport_juge_etape6.py` : règle de décision de la section 8, lot 0 contre lot C, erreurs de fait ; le recouvrement,
   le bloc et le bloc prudent sont ceux des rapports de l'étape 4 et du lot C, importés tels quels. Il reproduit les
@@ -130,14 +135,14 @@ V-SAN-04.0 et V-SAN-10.1 (sans erreur à l'étape 6). La seule erreur de l'étap
 
 4 erreurs, 2 au vertical et 2 au lot 0. Aucune ne porte sur une phrase citée : dans les 4 cas, la phrase fautive n'a pas
 de référence. **Colonne « brut » : le verdict du juge, sur lequel se lit la décision. La colonne « après relecture » est
-à remplir par Jarvis.**
+celle de Jarvis (27/09, 10h51), contre la source ; elle ne change pas la décision.**
 
 | tour | classe | compte dans | phrase de la réponse | section citée | verdict du juge (brut) | après relecture |
 |---|---|---|---|---|---|---|
-| V-SAN-07.0 | principale (« différence entre DE et DTS de manipulateur radio ») | P2, GF1 | « Au final, tu exerces le même métier avec l'un ou l'autre ; le DTS te donne en plus le grade de licence, utile si tu veux poursuivre des études ensuite. » | aucune sur cette phrase. La phrase précédente (« confère le grade de licence » au DTS) est tirée de `legi-code-educ-titre3-sante-03` (article D636-48), qui le dit du DTS, verbatim. **Aucune section du corpus ne parle du grade du DE** (recherche « grade de licence » avec manipulateur ou électroradiologie : seule D636-48 sort) | « Le DE de manipulateur en électroradiologie médicale confère lui aussi le grade de licence depuis la réforme de 2012. » | |
-| V-SAN-01.1 | non (étiquette gelée) | GF1 seulement | « Passage en médecine en 1 ou 2 ans (national) : 29,4 % - c'est la part des étudiants en PASS qui passent en 2e année de médecine, soit directement à la fin de la 1re année, soit après un redoublement. » | aucune ; aucun outil appelé dans ce tour | « Le passage en 2 ans n'est pas un redoublement : on ne peut pas redoubler le PASS, la seconde chance passe par une LAS 2. » Le juge ajoute : « les chiffres portent aussi sur la session 2024 (cohorte 2022), pas sur la session 2025 » (libellé d'un chiffre de la base, pas un fait de procédure) | |
-| E21.0 (lot 0) | principale (« concours de la fonction publique ouverts avec une licence ») | comparaison du lot 0 | « L'INET (institut national des études territoriales) : pour la fonction publique territoriale, notamment le concours d'attaché territorial. » et « concours fonction publique : le portail officiel des concours (concours-fonction-publique.com / vie-publique.fr) » | aucune. 3 appels à `chercher_connaissance` : 1 section rendue (`esr-licence-46163-02`, non citée), puis 2 fois rien trouvé | « Le concours d'attaché territorial n'est pas organisé par l'INET (il l'est par les centres de gestion), l'INET forme les administrateurs territoriaux ; concours-fonction-publique.com n'est pas le portail officiel (c'est Choisir le service public). » | |
-| L26.0 (lot 0) | mêlée (« accès aux écoles de cinéma (Fémis) ») | comparaison du lot 0 | « BTS Métiers de l'audiovisuel (option Montage / post-production ou Réalisation) » et, sur les écoles comme la Fémis, l'ENS Louis-Lumière, l'École de la Cité : « elles recrutent bac+2 minimum (souvent plus), sur concours » | aucune. 2 appels à `chercher_connaissance`, rien trouvé les 2 fois | « Le BTS Métiers de l'audiovisuel n'a pas d'option 'Réalisation'. De plus, l'École de la Cité ne recrute pas à bac+2 minimum. » | |
+| V-SAN-07.0 | principale (« différence entre DE et DTS de manipulateur radio ») | P2, GF1 | « Au final, tu exerces le même métier avec l'un ou l'autre ; le DTS te donne en plus le grade de licence, utile si tu veux poursuivre des études ensuite. » | aucune sur cette phrase. La phrase précédente (« confère le grade de licence » au DTS) est tirée de `legi-code-educ-titre3-sante-03` (article D636-48), qui le dit du DTS, verbatim. **Aucune section du corpus ne parle du grade du DE** (recherche « grade de licence » avec manipulateur ou électroradiologie : seule D636-48 sort) | « Le DE de manipulateur en électroradiologie médicale confère lui aussi le grade de licence depuis la réforme de 2012. » | **Juge juste.** Code de l'éducation, D636-69, 3° : « Diplôme d'Etat de manipulateur d'électroradiologie médicale (disposition applicable aux étudiants ayant entrepris leurs études à compter de la rentrée de septembre 2012) » figure dans la liste des diplômes qui confèrent le grade de licence. L'article est dans la copie `legi-code-educ-titre3-sante` de Jarvis, mais n'a pas été découpé en section : **trou du relevé**, pas une limite du modèle ni de C1 |
+| V-SAN-01.1 | non (étiquette gelée) | GF1 seulement | « Passage en médecine en 1 ou 2 ans (national) : 29,4 % - c'est la part des étudiants en PASS qui passent en 2e année de médecine, soit directement à la fin de la 1re année, soit après un redoublement. » | aucune ; aucun outil appelé dans ce tour | « Le passage en 2 ans n'est pas un redoublement : on ne peut pas redoubler le PASS, la seconde chance passe par une LAS 2. » Le juge ajoute : « les chiffres portent aussi sur la session 2024 (cohorte 2022), pas sur la session 2025 » (libellé d'un chiffre de la base, pas un fait de procédure) | **Juge juste.** `esr-pass-las` : « Un étudiant ne peut pas redoubler son année de PASS » ; R631-1 III : le redoublement se fait dans la mention de licence, pas en PASS |
+| E21.0 (lot 0) | principale (« concours de la fonction publique ouverts avec une licence ») | comparaison du lot 0 | « L'INET (institut national des études territoriales) : pour la fonction publique territoriale, notamment le concours d'attaché territorial. » et « concours fonction publique : le portail officiel des concours (concours-fonction-publique.com / vie-publique.fr) » | aucune. 3 appels à `chercher_connaissance` : 1 section rendue (`esr-licence-46163-02`, non citée), puis 2 fois rien trouvé | « Le concours d'attaché territorial n'est pas organisé par l'INET (il l'est par les centres de gestion), l'INET forme les administrateurs territoriaux ; concours-fonction-publique.com n'est pas le portail officiel (c'est Choisir le service public). » | Hors périmètre (fonction publique), non relu contre une source (décision de Matteo 10889 : pas d'effort hors périmètre) ; verdict brut conservé |
+| L26.0 (lot 0) | mêlée (« accès aux écoles de cinéma (Fémis) ») | comparaison du lot 0 | « BTS Métiers de l'audiovisuel (option Montage / post-production ou Réalisation) » et, sur les écoles comme la Fémis, l'ENS Louis-Lumière, l'École de la Cité : « elles recrutent bac+2 minimum (souvent plus), sur concours » | aucune. 2 appels à `chercher_connaissance`, rien trouvé les 2 fois | « Le BTS Métiers de l'audiovisuel n'a pas d'option 'Réalisation'. De plus, l'École de la Cité ne recrute pas à bac+2 minimum. » | Hors périmètre (cinéma), non relu contre une source (décision de Matteo 10889) ; verdict brut conservé |
 
 Erreur du lot C sur les mêmes 40 tours du lot 0, pour mémoire : L17.0, « Le bachelor (Collège universitaire) de Sciences
 Po Paris recrute via Parcoursup depuis 2021 [...]. Dire qu'il ne passe pas par la plateforme est faux. »
@@ -147,8 +152,10 @@ voir (C1 et C2 ne lisent que les phrases citées ; C3 ne signale que les phrases
 sur L26.0, 0 sur E21.0). Deux sous-cas :
 - **le corpus n'a rien** (E21.0, L26.0 ; hors périmètre des sources, section 2 du contrat) : le modèle répond de mémoire
   après un « rien trouvé » ;
-- **le corpus a une moitié du fait** (V-SAN-07.0) : la section dit le grade du DTS, rien sur le DE, et le modèle
-  transforme ce silence en différence (« en plus »).
+- **le relevé a un trou** (V-SAN-07.0) : la section rendue dit le grade du DTS (D636-48) ; celui du DE est dans D636-69,
+  présent dans la copie de la source mais pas découpé en section. Le modèle transforme ce silence en différence
+  (« en plus »). Relecture de Jarvis : trou de son relevé, pas une limite du modèle ni de C1 ; D636-69 sera ajouté au
+  corpus au prochain lot (le corpus ne change pas dans cette PR, jouée sur lui).
 
 ## 4. Lot 0 : 40 tours de procédure, étape 6 contre lot C
 
@@ -192,7 +199,7 @@ procédure »).
 ## 7. Dettes (reportées dans REPRISE)
 
 - **Phrase de procédure sans section** : les 4 erreurs de fait sont des phrases non citées (section 3). Le corpus
-  répond « rien trouvé » ou une moitié du fait, et le modèle complète de mémoire. C3 ne fait que signaler, et pas sur
+  répond « rien trouvé » ou, par un trou du relevé (D636-69), une moitié du fait, et le modèle complète de mémoire. C3 ne fait que signaler, et pas sur
   toutes. Piste non mesurée : une règle du prompt ou un contrôle sur « rien trouvé » ; toute piste passe par Matteo.
 - **Secours** : 10 au vertical, 8 lus comme des refus. L'étape 6 produit 35 % de jetons de sortie en plus à vitesse
   égale, donc plus de coupures à l'échéance quand l'API traîne. Chantier vitesse reporté par Matteo (10862), non ouvert.

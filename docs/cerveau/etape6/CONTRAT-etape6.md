@@ -1364,7 +1364,9 @@ Règle de la section 8, sur le brut : P1 **3,82** (seuil 4,00, départ 3,68) non
 garde-fous 1 (5/59) et 2 tenus, 3 (note 3,90) et 4 (refus 11) non tenus, 5 non tenu en brut (E17.0), 6 tenu. **L'étape 6
 n'est pas déclarée meilleure que le lot C ; Matteo tranche.** 8 des 11 refus sont des secours ; sur les tours sans
 secours des deux côtés, couverture de procédure 4,26 contre 3,67 (lecture annexe, pas la règle). Lot 0 : couverture 3,77
-contre 2,88, refus 3 contre 14. Les 4 erreurs de fait sont listées pour la relecture de Jarvis (rapport, section 3).
+contre 2,88, refus 3 contre 14. Recompte de Jarvis identique (garde-fou 1 non recompté de son côté). Relecture des 4
+erreurs de fait contre la source (rapport, section 3) : juge juste sur V-SAN-07.0 (D636-69, absent du corpus par un trou
+du relevé) et V-SAN-01.1 ; E21.0 et L26.0 hors périmètre, non relus (10889). La décision reste lue sur le brut.
 
 ## 7. Périmètre du lot
 
