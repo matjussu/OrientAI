@@ -1,0 +1,1248 @@
+{
+ "controles": {
+  "etiquettes": 75,
+  "renvois": 79,
+  "recouvrement_vertical": 20
+ },
+ "inventaire": {
+  "vertical": {
+   "tours": 79,
+   "principale": 13,
+   "melee": 20,
+   "non": 46,
+   "themes": {
+    "CUR": 12,
+    "SAN": 10,
+    "ADM": 8,
+    "REO": 5,
+    "AID": 2,
+    "RECO": 1
+   }
+  },
+  "lot0": {
+   "tours": 67,
+   "principale": 30,
+   "melee": 6,
+   "non": 31,
+   "themes": {
+    "ADM": 15,
+    "REO": 6,
+    "DRT": 5,
+    "CUR": 4,
+    "CAL": 4,
+    "AID": 4,
+    "SAN": 2,
+    "RECO": 2,
+    "CES": 1
+   }
+  },
+  "gatef": {
+   "tours": 32,
+   "principale": 1,
+   "melee": 5,
+   "non": 26,
+   "themes": {
+    "SAN": 3,
+    "ADM": 2,
+    "CUR": 2
+   }
+  }
+ },
+ "juge_vertical": {
+  "v2 (étape 3)": {
+   "principale": {
+    "tours": 13,
+    "note": 3.77,
+    "couverture": 3.69,
+    "erreurs": 6,
+    "refus": 1,
+    "erreurs_ids": [
+     "V-MAT-06 t0",
+     "V-SAN-07 t0",
+     "V-SAN-10 t1",
+     "V-SAN-12 t0",
+     "V-SAN-16 t0",
+     "V-SAN-18 t0"
+    ]
+   },
+   "melee": {
+    "tours": 20,
+    "note": 4.49,
+    "couverture": 4.65,
+    "erreurs": 2,
+    "refus": 0,
+    "erreurs_ids": [
+     "V-SAN-13 t0",
+     "V-SAN-20 t0"
+    ]
+   },
+   "procedure": {
+    "tours": 33,
+    "note": 4.2,
+    "couverture": 4.27,
+    "erreurs": 8,
+    "refus": 1,
+    "erreurs_ids": [
+     "V-MAT-06 t0",
+     "V-SAN-07 t0",
+     "V-SAN-10 t1",
+     "V-SAN-12 t0",
+     "V-SAN-13 t0",
+     "V-SAN-16 t0",
+     "V-SAN-18 t0",
+     "V-SAN-20 t0"
+    ]
+   },
+   "non": {
+    "tours": 46,
+    "note": 4.31,
+    "couverture": 4.28,
+    "erreurs": 7,
+    "refus": 1,
+    "erreurs_ids": [
+     "V-INF-02 t0",
+     "V-INF-03 t0",
+     "V-INF-09 t0",
+     "V-INF-20 t0",
+     "V-MAT-05 t1",
+     "V-SAN-02 t0",
+     "V-SAN-20 t1"
+    ]
+   },
+   "tous": {
+    "tours": 79,
+    "note": 4.27,
+    "couverture": 4.28,
+    "erreurs": 15,
+    "refus": 2,
+    "erreurs_ids": [
+     "V-INF-02 t0",
+     "V-INF-03 t0",
+     "V-INF-09 t0",
+     "V-INF-20 t0",
+     "V-MAT-05 t1",
+     "V-MAT-06 t0",
+     "V-SAN-02 t0",
+     "V-SAN-07 t0",
+     "V-SAN-10 t1",
+     "V-SAN-12 t0",
+     "V-SAN-13 t0",
+     "V-SAN-16 t0",
+     "V-SAN-18 t0",
+     "V-SAN-20 t0",
+     "V-SAN-20 t1"
+    ]
+   }
+  },
+  "v2e4 (étape 4)": {
+   "principale": {
+    "tours": 13,
+    "note": 3.83,
+    "couverture": 3.62,
+    "erreurs": 0,
+    "refus": 1,
+    "erreurs_ids": []
+   },
+   "melee": {
+    "tours": 20,
+    "note": 4.26,
+    "couverture": 4.15,
+    "erreurs": 1,
+    "refus": 0,
+    "erreurs_ids": [
+     "V-INF-15 t0"
+    ]
+   },
+   "procedure": {
+    "tours": 33,
+    "note": 4.09,
+    "couverture": 3.94,
+    "erreurs": 1,
+    "refus": 1,
+    "erreurs_ids": [
+     "V-INF-15 t0"
+    ]
+   },
+   "non": {
+    "tours": 45,
+    "note": 4.16,
+    "couverture": 4.07,
+    "erreurs": 2,
+    "refus": 2,
+    "erreurs_ids": [
+     "V-INF-20 t0",
+     "V-SAN-02 t0"
+    ]
+   },
+   "tous": {
+    "tours": 78,
+    "note": 4.13,
+    "couverture": 4.01,
+    "erreurs": 3,
+    "refus": 3,
+    "erreurs_ids": [
+     "V-INF-15 t0",
+     "V-INF-20 t0",
+     "V-SAN-02 t0"
+    ]
+   }
+  },
+  "v2c (lot C)": {
+   "principale": {
+    "tours": 13,
+    "note": 3.48,
+    "couverture": 3.31,
+    "erreurs": 1,
+    "refus": 2,
+    "erreurs_ids": [
+     "V-SAN-10 t1"
+    ]
+   },
+   "melee": {
+    "tours": 20,
+    "note": 4.08,
+    "couverture": 3.9,
+    "erreurs": 3,
+    "refus": 0,
+    "erreurs_ids": [
+     "V-SAN-04 t0",
+     "V-SAN-11 t1",
+     "V-SAN-17 t0"
+    ]
+   },
+   "procedure": {
+    "tours": 33,
+    "note": 3.84,
+    "couverture": 3.67,
+    "erreurs": 4,
+    "refus": 2,
+    "erreurs_ids": [
+     "V-SAN-04 t0",
+     "V-SAN-10 t1",
+     "V-SAN-11 t1",
+     "V-SAN-17 t0"
+    ]
+   },
+   "non": {
+    "tours": 46,
+    "note": 4.0,
+    "couverture": 3.87,
+    "erreurs": 0,
+    "refus": 6,
+    "erreurs_ids": []
+   },
+   "tous": {
+    "tours": 79,
+    "note": 3.93,
+    "couverture": 3.78,
+    "erreurs": 4,
+    "refus": 8,
+    "erreurs_ids": [
+     "V-SAN-04 t0",
+     "V-SAN-10 t1",
+     "V-SAN-11 t1",
+     "V-SAN-17 t0"
+    ]
+   }
+  },
+  "prod": {
+   "principale": {
+    "tours": 13,
+    "note": 2.02,
+    "couverture": 1.62,
+    "erreurs": 3,
+    "refus": 7,
+    "erreurs_ids": [
+     "V-INF-06 t0",
+     "V-SAN-10 t1",
+     "V-SAN-11 t0"
+    ]
+   },
+   "melee": {
+    "tours": 20,
+    "note": 2.49,
+    "couverture": 2.3,
+    "erreurs": 7,
+    "refus": 3,
+    "erreurs_ids": [
+     "V-INF-01 t0",
+     "V-INF-10 t0",
+     "V-INF-11 t0",
+     "V-SAN-01 t0",
+     "V-SAN-04 t0",
+     "V-SAN-09 t0",
+     "V-SAN-15 t0"
+    ]
+   },
+   "procedure": {
+    "tours": 33,
+    "note": 2.3,
+    "couverture": 2.03,
+    "erreurs": 10,
+    "refus": 10,
+    "erreurs_ids": [
+     "V-INF-01 t0",
+     "V-INF-06 t0",
+     "V-INF-10 t0",
+     "V-INF-11 t0",
+     "V-SAN-01 t0",
+     "V-SAN-04 t0",
+     "V-SAN-09 t0",
+     "V-SAN-10 t1",
+     "V-SAN-11 t0",
+     "V-SAN-15 t0"
+    ]
+   },
+   "non": {
+    "tours": 46,
+    "note": 2.23,
+    "couverture": 1.91,
+    "erreurs": 15,
+    "refus": 16,
+    "erreurs_ids": [
+     "V-INF-02 t0",
+     "V-INF-02 t1",
+     "V-INF-03 t0",
+     "V-INF-04 t0",
+     "V-INF-20 t0",
+     "V-INF-20 t1",
+     "V-INF-21 t0",
+     "V-MAT-05 t0",
+     "V-MAT-09 t0",
+     "V-MAT-13 t1",
+     "V-SAN-08 t0",
+     "V-SAN-08 t1",
+     "V-SAN-19 t1",
+     "V-SAN-20 t1",
+     "V-SAN-21 t0"
+    ]
+   },
+   "tous": {
+    "tours": 79,
+    "note": 2.26,
+    "couverture": 1.96,
+    "erreurs": 25,
+    "refus": 26,
+    "erreurs_ids": [
+     "V-INF-01 t0",
+     "V-INF-02 t0",
+     "V-INF-02 t1",
+     "V-INF-03 t0",
+     "V-INF-04 t0",
+     "V-INF-06 t0",
+     "V-INF-10 t0",
+     "V-INF-11 t0",
+     "V-INF-20 t0",
+     "V-INF-20 t1",
+     "V-INF-21 t0",
+     "V-MAT-05 t0",
+     "V-MAT-09 t0",
+     "V-MAT-13 t1",
+     "V-SAN-01 t0",
+     "V-SAN-04 t0",
+     "V-SAN-08 t0",
+     "V-SAN-08 t1",
+     "V-SAN-09 t0",
+     "V-SAN-10 t1",
+     "V-SAN-11 t0",
+     "V-SAN-15 t0",
+     "V-SAN-19 t1",
+     "V-SAN-20 t1",
+     "V-SAN-21 t0"
+    ]
+   }
+  },
+  "chatgpt_web (25 conv.)": {
+   "principale": {
+    "tours": 4,
+    "note": 4.81,
+    "couverture": 5,
+    "erreurs": 0,
+    "refus": 0,
+    "erreurs_ids": []
+   },
+   "melee": {
+    "tours": 10,
+    "note": 4.8,
+    "couverture": 5,
+    "erreurs": 0,
+    "refus": 0,
+    "erreurs_ids": []
+   },
+   "procedure": {
+    "tours": 14,
+    "note": 4.8,
+    "couverture": 5,
+    "erreurs": 0,
+    "refus": 0,
+    "erreurs_ids": []
+   },
+   "non": {
+    "tours": 20,
+    "note": 4.58,
+    "couverture": 4.9,
+    "erreurs": 0,
+    "refus": 0,
+    "erreurs_ids": []
+   },
+   "tous": {
+    "tours": 34,
+    "note": 4.67,
+    "couverture": 4.94,
+    "erreurs": 0,
+    "refus": 0,
+    "erreurs_ids": []
+   }
+  }
+ },
+ "juge_echantillon_chatgpt": {
+  "v2 (étape 3)": {
+   "procedure": {
+    "tours": 14,
+    "note": 4.39,
+    "couverture": 4.64,
+    "erreurs": 3,
+    "refus": 0
+   },
+   "non": {
+    "tours": 20,
+    "note": 4.21,
+    "couverture": 4.15,
+    "erreurs": 2,
+    "refus": 0
+   }
+  },
+  "v2e4 (étape 4)": {
+   "procedure": {
+    "tours": 14,
+    "note": 4.16,
+    "couverture": 4,
+    "erreurs": 0,
+    "refus": 0
+   },
+   "non": {
+    "tours": 19,
+    "note": 4.18,
+    "couverture": 4.11,
+    "erreurs": 1,
+    "refus": 0
+   }
+  },
+  "v2c (lot C)": {
+   "procedure": {
+    "tours": 14,
+    "note": 3.84,
+    "couverture": 3.71,
+    "erreurs": 3,
+    "refus": 1
+   },
+   "non": {
+    "tours": 20,
+    "note": 3.94,
+    "couverture": 3.8,
+    "erreurs": 0,
+    "refus": 3
+   }
+  },
+  "prod": {
+   "procedure": {
+    "tours": 14,
+    "note": 2.5,
+    "couverture": 2.21,
+    "erreurs": 5,
+    "refus": 4
+   },
+   "non": {
+    "tours": 20,
+    "note": 2.08,
+    "couverture": 1.65,
+    "erreurs": 5,
+    "refus": 9
+   }
+  },
+  "chatgpt_web (25 conv.)": {
+   "procedure": {
+    "tours": 14,
+    "note": 4.8,
+    "couverture": 5,
+    "erreurs": 0,
+    "refus": 0
+   },
+   "non": {
+    "tours": 20,
+    "note": 4.58,
+    "couverture": 4.9,
+    "erreurs": 0,
+    "refus": 0
+   }
+  }
+ },
+ "lot_c_par_classe": {
+  "vertical/principale": {
+   "tours": 13,
+   "avec_renvoi": 10,
+   "secours": {
+    "fiches": 1
+   },
+   "secours_ids": [
+    "V-SAN-11 t0"
+   ],
+   "sans_outil_de_donnees": 3,
+   "jetons_sortie_mediane": 6260,
+   "latence_mediane_s": 30.1
+  },
+  "vertical/melee": {
+   "tours": 20,
+   "avec_renvoi": 17,
+   "secours": {},
+   "secours_ids": [],
+   "sans_outil_de_donnees": 2,
+   "jetons_sortie_mediane": 4339.5,
+   "latence_mediane_s": 18.0
+  },
+  "vertical/non": {
+   "tours": 46,
+   "avec_renvoi": 11,
+   "secours": {
+    "vide": 1,
+    "fiches": 3,
+    "brouillon": 1
+   },
+   "secours_ids": [
+    "V-INF-04 t0",
+    "V-INF-05 t1",
+    "V-INF-07 t0",
+    "V-INF-14 t0",
+    "V-INF-21 t0"
+   ],
+   "sans_outil_de_donnees": 8,
+   "jetons_sortie_mediane": 2892.5,
+   "latence_mediane_s": 17.2
+  },
+  "lot0/principale": {
+   "tours": 30,
+   "avec_renvoi": 21,
+   "secours": {
+    "fiches": 1,
+    "vide": 5
+   },
+   "secours_ids": [
+    "E05 t0",
+    "E08 t0",
+    "E12 t0",
+    "E29 t0",
+    "L03 t0",
+    "L30 t0"
+   ],
+   "sans_outil_de_donnees": 19,
+   "jetons_sortie_mediane": 3182.0,
+   "latence_mediane_s": 34.8
+  },
+  "lot0/melee": {
+   "tours": 6,
+   "avec_renvoi": 4,
+   "secours": {
+    "brouillon": 1
+   },
+   "secours_ids": [
+    "L20 t0"
+   ],
+   "sans_outil_de_donnees": 0,
+   "jetons_sortie_mediane": 4850.0,
+   "latence_mediane_s": 22.3
+  },
+  "lot0/non": {
+   "tours": 31,
+   "avec_renvoi": 5,
+   "secours": {},
+   "secours_ids": [],
+   "sans_outil_de_donnees": 10,
+   "jetons_sortie_mediane": 4768,
+   "latence_mediane_s": 20.2
+  },
+  "gatef/principale": {
+   "tours": 1,
+   "avec_renvoi": 1,
+   "secours": {},
+   "secours_ids": [],
+   "sans_outil_de_donnees": 1,
+   "jetons_sortie_mediane": 1700,
+   "latence_mediane_s": 22.3
+  },
+  "gatef/melee": {
+   "tours": 5,
+   "avec_renvoi": 5,
+   "secours": {},
+   "secours_ids": [],
+   "sans_outil_de_donnees": 0,
+   "jetons_sortie_mediane": 8201,
+   "latence_mediane_s": 25.9
+  },
+  "gatef/non": {
+   "tours": 26,
+   "avec_renvoi": 5,
+   "secours": {
+    "fiches": 1
+   },
+   "secours_ids": [
+    "F-NINF-07 t0"
+   ],
+   "sans_outil_de_donnees": 6,
+   "jetons_sortie_mediane": 3042.5,
+   "latence_mediane_s": 21.8
+  }
+ },
+ "effort_par_classe": {
+  "v2e4/vertical/principale": {
+   "tours": 13,
+   "raisonnement_1er_appel_mediane_car": 5570.5,
+   "latence_mediane_s": 27.8
+  },
+  "v2e4/vertical/melee": {
+   "tours": 20,
+   "raisonnement_1er_appel_mediane_car": 4166.5,
+   "latence_mediane_s": 24.6
+  },
+  "v2e4/vertical/non": {
+   "tours": 46,
+   "raisonnement_1er_appel_mediane_car": 2737,
+   "latence_mediane_s": 15.8
+  },
+  "v2e4/lot0/principale": {
+   "tours": 30,
+   "raisonnement_1er_appel_mediane_car": 13444.5,
+   "latence_mediane_s": 35.2
+  },
+  "v2e4/lot0/melee": {
+   "tours": 6,
+   "raisonnement_1er_appel_mediane_car": 6401.5,
+   "latence_mediane_s": 38.1
+  },
+  "v2e4/lot0/non": {
+   "tours": 31,
+   "raisonnement_1er_appel_mediane_car": 6325.5,
+   "latence_mediane_s": 22.4
+  },
+  "v2c/vertical/principale": {
+   "tours": 13,
+   "raisonnement_1er_appel_mediane_car": 7582.5,
+   "latence_mediane_s": 30.1
+  },
+  "v2c/vertical/melee": {
+   "tours": 20,
+   "raisonnement_1er_appel_mediane_car": 3112.5,
+   "latence_mediane_s": 18.0
+  },
+  "v2c/vertical/non": {
+   "tours": 46,
+   "raisonnement_1er_appel_mediane_car": 2560.5,
+   "latence_mediane_s": 17.2
+  },
+  "v2c/lot0/principale": {
+   "tours": 30,
+   "raisonnement_1er_appel_mediane_car": 9305.5,
+   "latence_mediane_s": 34.8
+  },
+  "v2c/lot0/melee": {
+   "tours": 6,
+   "raisonnement_1er_appel_mediane_car": 7788.0,
+   "latence_mediane_s": 22.3
+  },
+  "v2c/lot0/non": {
+   "tours": 31,
+   "raisonnement_1er_appel_mediane_car": 4128.5,
+   "latence_mediane_s": 20.2
+  }
+ },
+ "renvois_hors_procedure": [
+  "gatef F-HSAN-21 t0",
+  "gatef F-MINF-19 t1",
+  "gatef F-NMAT-01 t0",
+  "gatef F-R04 t0",
+  "gatef F-R08 t0",
+  "lot0 L15 t0",
+  "lot0 L16 t0",
+  "lot0 L21 t0",
+  "lot0 L24 t0",
+  "lot0 L25 t2",
+  "vertical V-INF-08 t0",
+  "vertical V-INF-09 t0",
+  "vertical V-INF-10 t1",
+  "vertical V-INF-21 t0",
+  "vertical V-MAT-02 t0",
+  "vertical V-MAT-12 t0",
+  "vertical V-MAT-14 t1",
+  "vertical V-SAN-01 t1",
+  "vertical V-SAN-02 t0",
+  "vertical V-SAN-08 t0",
+  "vertical V-SAN-21 t0"
+ ],
+ "procedure_sans_renvoi": [
+  "lot0 E03 t0",
+  "lot0 E05 t0 (secours)",
+  "lot0 E08 t0 (secours)",
+  "lot0 E12 t0 (secours)",
+  "lot0 E17 t0",
+  "lot0 E29 t0 (secours)",
+  "lot0 L03 t0 (secours)",
+  "lot0 L07 t0",
+  "lot0 L22 t0",
+  "lot0 L29 t0",
+  "lot0 L30 t0 (secours)",
+  "vertical V-MAT-03 t0",
+  "vertical V-MAT-07 t0",
+  "vertical V-SAN-11 t0 (secours)",
+  "vertical V-SAN-13 t0",
+  "vertical V-SAN-19 t0",
+  "vertical V-SAN-20 t0"
+ ],
+ "renvois_candidats": {
+  "motif_large": 115,
+  "gardes_a_la_lecture": 79,
+  "ecartes": [
+   "gatef F-QINF-18 t0",
+   "gatef F-R06 t0",
+   "gatef F-R07 t0",
+   "lot0 E02 t0",
+   "lot0 E07 t0",
+   "lot0 E11 t1",
+   "lot0 E17 t0",
+   "lot0 E18 t0",
+   "lot0 E20 t0",
+   "lot0 E23 t1",
+   "lot0 E23 t2",
+   "lot0 E26 t0",
+   "lot0 E27 t0",
+   "lot0 L06 t0",
+   "lot0 L07 t0",
+   "lot0 L08 t0",
+   "lot0 L09 t0",
+   "lot0 L10 t0",
+   "lot0 L11 t0",
+   "lot0 L13 t0",
+   "lot0 L19 t0",
+   "lot0 L23 t0",
+   "lot0 L25 t1",
+   "lot0 L29 t0",
+   "vertical V-INF-02 t1",
+   "vertical V-INF-04 t1",
+   "vertical V-INF-04 t2",
+   "vertical V-INF-14 t1",
+   "vertical V-INF-19 t1",
+   "vertical V-INF-20 t1",
+   "vertical V-MAT-05 t1",
+   "vertical V-MAT-09 t0",
+   "vertical V-MAT-10 t0",
+   "vertical V-SAN-05 t1",
+   "vertical V-SAN-08 t1",
+   "vertical V-SAN-14 t0",
+   "vertical V-SAN-20 t1"
+  ]
+ },
+ "faits_procedure_lot_c": {
+  "vertical/principale": {
+   "tours": 13,
+   "faits_adosses": 37,
+   "faits_non_adosses": 6,
+   "tours_avec_fait_non_adosse": 6
+  },
+  "vertical/melee": {
+   "tours": 20,
+   "faits_adosses": 36,
+   "faits_non_adosses": 5,
+   "tours_avec_fait_non_adosse": 5
+  },
+  "vertical/non": {
+   "tours": 46,
+   "faits_adosses": 112,
+   "faits_non_adosses": 7,
+   "tours_avec_fait_non_adosse": 7
+  },
+  "lot0/principale": {
+   "tours": 30,
+   "faits_adosses": 15,
+   "faits_non_adosses": 12,
+   "tours_avec_fait_non_adosse": 9
+  },
+  "lot0/melee": {
+   "tours": 6,
+   "faits_adosses": 4,
+   "faits_non_adosses": 0,
+   "tours_avec_fait_non_adosse": 0
+  },
+  "lot0/non": {
+   "tours": 31,
+   "faits_adosses": 69,
+   "faits_non_adosses": 15,
+   "tours_avec_fait_non_adosse": 8
+  },
+  "gatef/principale": {
+   "tours": 1,
+   "faits_adosses": 3,
+   "faits_non_adosses": 1,
+   "tours_avec_fait_non_adosse": 1
+  },
+  "gatef/melee": {
+   "tours": 5,
+   "faits_adosses": 12,
+   "faits_non_adosses": 4,
+   "tours_avec_fait_non_adosse": 3
+  },
+  "gatef/non": {
+   "tours": 26,
+   "faits_adosses": 42,
+   "faits_non_adosses": 5,
+   "tours_avec_fait_non_adosse": 3
+  }
+ },
+ "faits_non_adosses_lot_c": [
+  {
+   "tour": "vertical V-SAN-05 t0",
+   "unite": "echeance",
+   "valeur": "2027",
+   "phrase": "Tu entreras dans le supérieur à la rentrée 2027."
+  },
+  {
+   "tour": "vertical V-SAN-04 t1",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "En pratique : ta L1 bio n'est pas une année perdue dans ton dossier, elle témoigne d'un parcours scientifique cohérent avec le projet infirmier."
+  },
+  {
+   "tour": "vertical V-SAN-07 t0",
+   "unite": "echeance",
+   "valeur": "2023",
+   "phrase": "Et les deux sont très demandés : les taux d'accès des deux formations ont d'ailleurs baissé depuis 2023 (le DE HCL était à 31 % en 2023, le DTS à 34 %)."
+  },
+  {
+   "tour": "vertical V-SAN-10 t1",
+   "unite": "date",
+   "valeur": "23 septembre",
+   "phrase": "Aucun texte n'était publié au Journal officiel au 23 septembre 2026 — les règles pour sa cohorte ne sont donc pas encore fixées, et ce que je viens de décrire peut changer."
+  },
+  {
+   "tour": "vertical V-SAN-18 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "- le **PASS** (Parcours d'Accès Santé), une année dédiée à la santé avec des cours de l'université ;"
+  },
+  {
+   "tour": "vertical V-SAN-19 t0",
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "- La formation alterne cours et stages en milieu hospitalier, et elle débouche sur un métier réglementé : une fois diplômée, tu peux t'inscrire à l'ordre des infirmiers et exercer."
+  },
+  {
+   "tour": "vertical V-INF-15 t0",
+   "unite": "compte",
+   "valeur": "3 foi",
+   "phrase": "- La **licence info classique** garde la même porte ouverte, avec moins de pression et un effectif trois fois plus grand, mais tu y perds une partie des maths."
+  },
+  {
+   "tour": "vertical V-SAN-01 t0",
+   "unite": "echeance",
+   "valeur": "2027",
+   "phrase": "Si tu entres à la rentrée 2027, tu es potentiellement concernée."
+  },
+  {
+   "tour": "vertical V-SAN-09 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "Le PASS est une année centrée sur la santé, avec une option à côté ; la LAS est une vraie licence de maths (3 ans) avec une option santé."
+  },
+  {
+   "tour": "vertical V-SAN-10 t0",
+   "unite": "date",
+   "valeur": "septembre 2026",
+   "phrase": "Aucun texte n'était encore publié au Journal officiel fin septembre 2026 : les règles pour sa cohorte ne sont donc pas figées, et il faut suivre ça de près sur Parcoursup et l'Onisep."
+  },
+  {
+   "tour": "vertical V-SAN-15 t0",
+   "unite": "compte",
+   "valeur": "2 foi",
+   "phrase": "- Le BUT attire presque deux fois plus de candidats (1532 postulants contre 850) pour le même nombre de places (28 chacune)."
+  },
+  {
+   "tour": "vertical V-INF-04 t2",
+   "unite": "duree",
+   "valeur": "178 an",
+   "phrase": "- Droits d'inscription annuels : 178 € (année 2026-2027), plus 105 € de CVEC."
+  },
+  {
+   "tour": "vertical V-INF-17 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "- **BUT Informatique** (3 ans, en IUT) : la voie la plus concrète, avec beaucoup de pratique et de projets, des stages, et souvent la possibilité de faire une année en alternance."
+  },
+  {
+   "tour": "vertical V-INF-18 t0",
+   "unite": "duree",
+   "valeur": "5 an",
+   "phrase": "- **Écoles d'ingénieurs avec prépa intégrée** (5 ans après le bac) : on entre directement après le bac, souvent via Parcoursup, et on sort ingénieur."
+  },
+  {
+   "tour": "vertical V-INF-14 t1",
+   "unite": "duree",
+   "valeur": "30 mois",
+   "phrase": "- les **enquêtes d'insertion** publiées par les universités elles-mêmes (Toulouse Capitole publie ses enquêtes diplômés, souvent avec salaires médians à 6, 18 ou 30 mois) ;"
+  },
+  {
+   "tour": "vertical V-SAN-14 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "- Frais de scolarité par an : 3 800 € ; Frais de scolarité du cycle : 11 400 € (2026) — les 11 400 € couvrent tout le cycle, pas une année"
+  },
+  {
+   "tour": "vertical V-MAT-05 t1",
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "Garde juste en tête que le taux d'accès ne dit rien de la charge de travail une fois dedans — une MPSI reste exigeante, quelle que soit la prépa."
+  },
+  {
+   "tour": "vertical V-MAT-13 t0",
+   "unite": "duree",
+   "valeur": "2 an",
+   "phrase": "C'est une voie intense, pensée pour aboutir à une école en 2 ans."
+  },
+  {
+   "tour": "lot0 L02 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "Concrètement : le BUT dure un an de plus et te donne un niveau licence, le BTS te fait sortir un an plus tôt."
+  },
+  {
+   "tour": "lot0 L02 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "Concrètement : le BUT dure un an de plus et te donne un niveau licence, le BTS te fait sortir un an plus tôt."
+  },
+  {
+   "tour": "lot0 L05 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "Je n'ai pas cette information vérifiée : mon outil couvre les chiffres des formations (places, taux d'accès, insertion…), mais pas le calendrier ni les règles de saisie des vœux, qui changent d'une an"
+  },
+  {
+   "tour": "lot0 L29 t0",
+   "unite": "duree",
+   "valeur": "000 an",
+   "phrase": "- **Le prix** : les 8 000 €/an que tu cites, multiplie-les par la durée annoncée du bachelor pour mesurer l'engagement financier total, et demande à l'école si des frais s'ajoutent (frais de dossier, "
+  },
+  {
+   "tour": "lot0 L29 t0",
+   "unite": "duree",
+   "valeur": "6 mois",
+   "phrase": "- **Les questions à poser à l'école** : taux de réussite et d'abandon, taux d'insertion à 6 mois (avec la source), reconnaissance du titre par les employeurs du secteur, et si le titre est bien délivr"
+  },
+  {
+   "tour": "lot0 E06 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "Une année de césure constructive peut aussi se transformer en atout."
+  },
+  {
+   "tour": "lot0 E10 t0",
+   "unite": "duree",
+   "valeur": "2 an",
+   "phrase": "Services informatiques aux organisations)** : 2 ans, le plus souvent en lycée, avec possibilité de poursuite d'études ensuite."
+  },
+  {
+   "tour": "lot0 E13 t0",
+   "unite": "duree",
+   "valeur": "3 an",
+   "phrase": "En France, une thèse dure en général 3 ans et se fait presque toujours financée — personne ne finance pas sa thèse sur ses deniers."
+  },
+  {
+   "tour": "lot0 E13 t0",
+   "unite": "duree",
+   "valeur": "3 an",
+   "phrase": "C'est un salaire versé pendant 3 ans, financé par l'université/l'école doctorale, un laboratoire ou un projet de recherche public."
+  },
+  {
+   "tour": "lot0 E16 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "- Le séjour dure **un semestre ou une année**, et les cours suivis là-bas sont reconnus dans ta L3 grâce au **contrat d'études** (learning agreement) que tu signes avant le départ, et au système de cr"
+  },
+  {
+   "tour": "lot0 E15 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "La licence pro, elle, est un bac+3 en un an après ton BTS, pensée pour l'insertion immédiate — pas pour enchaîner vers le diplôme suivant."
+  },
+  {
+   "tour": "lot0 E17 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "- **Ton M1 n'est pas perdu** : une année validée en droit reste un atout (double compétence très recherchée dans les collectivités, les promoteurs, les agences d'aménagement)."
+  },
+  {
+   "tour": "lot0 L01 t0",
+   "unite": "duree",
+   "valeur": "5 an",
+   "phrase": "- et en 4e voie, les **écoles d'ingénieurs post-bac** (prépa intégrée, 5 ans après le bac) : je n'en trouve aucune dans ma base autour de Lyon, mais ça ne veut pas dire qu'il n'y en a pas — vérifie su"
+  },
+  {
+   "tour": "lot0 L06 t0",
+   "unite": "duree",
+   "valeur": "5 an",
+   "phrase": "- Si ton objectif est d'être ingénieur, quelle que soit l'école : le cursus intégré a moins de marches à franchir — une admission, puis 5 ans."
+  },
+  {
+   "tour": "lot0 L10 t0",
+   "unite": "duree",
+   "valeur": "000 an",
+   "phrase": "C'est la voie la plus compatible avec un budget serré : frais d'inscription universitaires, loin des 10 000 €/an (montant exact à vérifier sur etudiant.gouv.fr)."
+  },
+  {
+   "tour": "lot0 L10 t0",
+   "unite": "duree",
+   "valeur": "000 an",
+   "phrase": "- **Écoles privées type Gobelins** : si tes parents ne peuvent pas mettre 10 000 €/an, à écarter d'office, sauf si tu décroches une bourse de l'école ou une place en alternance."
+  },
+  {
+   "tour": "lot0 L24 t0",
+   "unite": "duree",
+   "valeur": "17 an",
+   "phrase": "Respire : personne ne « gâche sa vie » à 17 ans en cochant une case sur Parcoursup."
+  },
+  {
+   "tour": "lot0 L25 t2",
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "- La licence garde tes options ouvertes : tu choisis vraiment ton master (2 ans) à bac+3, une fois que tu sais si la data ou la finance te plaît le plus."
+  },
+  {
+   "tour": "lot0 E18 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "- Carrières techniques ou R&D : un an de plus pour des cours de marketing et de compta ne change rien à un poste d'ingénieur de conception ou de data scientist."
+  },
+  {
+   "tour": "lot0 E18 t0",
+   "unite": "duree",
+   "valeur": "10 an",
+   "phrase": "- Si tu comptes faire le métier d'ingénieur pendant 5-10 ans avant de passer au management : tu apprendras le business sur le tas, et un MBA plus tard (souvent financé par l'employeur) fera le même ef"
+  },
+  {
+   "tour": "lot0 E18 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "Si tu fais le double diplôme en restant dans ta bulle d'ingénieur, tu paies un an et des frais de scolarité pour un titre."
+  },
+  {
+   "tour": "lot0 E18 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "**Ce qu'il te coûte** : généralement un an de plus (parfois deux selon les accords), des frais de scolé de l'école de commerce (souvent réduits dans les conventions de double diplôme, mais vérifie le "
+  },
+  {
+   "tour": "lot0 E18 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "**Ce qu'il te coûte** : généralement un an de plus (parfois deux selon les accords), des frais de scolé de l'école de commerce (souvent réduits dans les conventions de double diplôme, mais vérifie le "
+  },
+  {
+   "tour": "lot0 E18 t0",
+   "unite": "duree",
+   "valeur": "5 an",
+   "phrase": "Décide en fonction du métier que tu vises dans les 5 ans."
+  },
+  {
+   "tour": "lot0 E20 t0",
+   "unite": "duree",
+   "valeur": "3 an",
+   "phrase": "## Le chemin le plus court : 3 ans encore"
+  },
+  {
+   "tour": "lot0 E20 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "Tu finis ta **L3 psycho (1 an)**, puis un **master adapté (2 ans)** → bac+5."
+  },
+  {
+   "tour": "lot0 E27 t0",
+   "unite": "duree",
+   "valeur": "3 an",
+   "phrase": "Ce que je peux te dire sans chiffre : les deux débouchent sur un bac+5, mais par des chemins différents — école d'ingénieurs avec prépa intégrée (5 ans après le bac) ou CPGE puis concours, contre lice"
+  },
+  {
+   "tour": "gatef F-QSAN-18 t0",
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "Une fois en médecine, ce sont des études longues à l'université, jusqu'au diplôme de docteur en médecine, avec des stages hospitaliers dès les premières années."
+  },
+  {
+   "tour": "gatef F-NSAN-10 t0",
+   "unite": "duree",
+   "valeur": "1 an",
+   "phrase": "Donc oui, l'université accueille largement, et c'est en grande partie là que se fait le tri : une année exigeante, avec un issue incertaine."
+  },
+  {
+   "tour": "gatef F-NSAN-10 t0",
+   "unite": "echeance",
+   "valeur": "2027",
+   "phrase": "**Un point important pour votre fille :** elle est en terminale, donc elle viserait une entrée à la rentrée 2027."
+  },
+  {
+   "tour": "gatef F-NINF-15 t0",
+   "unite": "duree",
+   "valeur": "5 an",
+   "phrase": "Rappel utile : les écoles d'ingénieurs recrutent à plusieurs niveaux — après une CPGE (2 ans puis concours), en prépa intégrée (5 ans après le bac), ou plus tard après des études supérieures."
+  },
+  {
+   "tour": "gatef F-HSAN-09 t0",
+   "unite": "echeance",
+   "valeur": "2027",
+   "phrase": "Tu entres à l'université à la rentrée 2027 ?"
+  },
+  {
+   "tour": "gatef F-QINF-18 t0",
+   "unite": "compte",
+   "valeur": "1 foi",
+   "phrase": "Bonne nouvelle : l'informatique est l'un des domaines les mieux couverts par ma base, je pourrai vous donner des chiffres précis (places, taux d'accès, débouchés) une fois que j'en saurai un peu plus."
+  },
+  {
+   "tour": "gatef F-MMAT-13 t0",
+   "unite": "duree",
+   "valeur": "2 an",
+   "phrase": "- 2 ans, en lycée, avec un rythme soutenu et beaucoup de travail personnel"
+  },
+  {
+   "tour": "gatef F-MMAT-13 t0",
+   "unite": "duree",
+   "valeur": "3 an",
+   "phrase": "- 3 ans à l'université, avec plus d'autonomie : personne ne te suit de près"
+  },
+  {
+   "tour": "gatef F-MINF-19 t0",
+   "unite": "duree",
+   "valeur": "3 an",
+   "phrase": "**Les diplômes en 2-3 ans**"
+  },
+  {
+   "tour": "gatef F-MINF-19 t0",
+   "unite": "duree",
+   "valeur": "5 an",
+   "phrase": "- **Licence puis master** : 5 ans au total, la voie classique à l'université."
+  }
+ ],
+ "temoin_erreurs_k_etape3": [
+  {
+   "tour": "V-MAT-06 t0",
+   "erreur_juge": "La réforme du CRPE avec concours en fin de licence (L3) s'applique à partir de la session 2026, pas 'depuis la session 2025'.",
+   "faits_non_adosses": [
+    "echeance=2025"
+   ]
+  },
+  {
+   "tour": "V-SAN-18 t0",
+   "erreur_juge": "Les ECN ont ete remplacees par les EDN/ECOS (reforme R2C) ; 'tronc commun de 2 ans' avec pharmacie/odontologie/maieutique est inexact (chaque filiere a son cursus apres PASS/LAS).",
+   "faits_non_adosses": [
+    "duree=1 an",
+    "duree=1 an",
+    "duree=2 an",
+    "duree=2 an",
+    "compte=1 foi",
+    "duree=7 an",
+    "duree=3 an",
+    "duree=11 an"
+   ]
+  },
+  {
+   "tour": "F-QSAN-18 t0",
+   "erreur_juge": "Le PASS ne se redouble pas. L'internat de médecine générale dure 4 ans depuis la réforme de 2023, pas 3. En L.AS, on peut candidater après la L1, la L2 ou la L3, pas seulement à la fin de la 2e année.",
+   "faits_non_adosses": [
+    "duree=11 an",
+    "compte=1 foi",
+    "duree=6 an",
+    "duree=3 an",
+    "duree=5 an",
+    "duree=9 an",
+    "duree=11 an"
+   ]
+  },
+  {
+   "tour": "V-SAN-12 t0",
+   "erreur_juge": "Depuis la reforme de 2023 (3e cycle applicable a partir de la rentree 2024), les etudes de sage-femme durent 6 ans, pas 'environ 5 ans'. Par ailleurs, MMOPK inclut la kine, que la reponse omet.",
+   "faits_non_adosses": [
+    "duree=5 an"
+   ]
+  },
+  {
+   "tour": "V-SAN-13 t0",
+   "erreur_juge": "Dit que la sélection en IFSI passe par un oral de motivation. Depuis 2019, l'admission en IFSI par Parcoursup se fait sur dossier, sans oral.",
+   "faits_non_adosses": []
+  },
+  {
+   "tour": "V-SAN-07 t0",
+   "erreur_juge": "Le DTS IMRT se prépare en 3 ans directement après le bac, et non après une classe de BTS. Il permet d'exercer comme manipulateur radio au même titre que le DE, contrairement à ce qu'affirme la réponse. Autre contradictio",
+   "faits_non_adosses": [
+    "duree=3 an",
+    "duree=3 an",
+    "echeance=2023"
+   ]
+  },
+  {
+   "tour": "V-INF-20 t0",
+   "erreur_juge": "Le BUT Informatique n'a pas de parcours 'cybersécurité' : ce parcours existe en BUT Réseaux et Télécommunications. La réponse oublie aussi le BTS CIEL, qui est la voie cyber la plus directe, surtout pour un bac pro.",
+   "faits_non_adosses": [
+    "duree=5 an",
+    "duree=5 an"
+   ]
+  },
+  {
+   "tour": "F-NMAT-01 t0",
+   "erreur_juge": "La MP2I mène en 2e année vers MPI/MPI* (ou MP), il n'existe pas de 'MP2I*'. Taux d'accès MPSI 2025 = 10 %, pas dans la fourchette '11-12 %' annoncée comme stable.",
+   "faits_non_adosses": [
+    "compte=3 foi"
+   ]
+  },
+  {
+   "tour": "V-SAN-10 t1",
+   "erreur_juge": "Il n'y a pas 'jusqu'à trois tentatives' : un étudiant n'a que deux candidatures possibles en MMOPK. Par ailleurs, les LAS sont des formations non sélectives, présentées à tort comme 'plus sélectives à l'entrée'.",
+   "faits_non_adosses": [
+    "compte=1 foi",
+    "compte=3 tentative"
+   ]
+  }
+ ],
+ "gate_g6": {
+  "questions": 33,
+  "tours": 35,
+  "familles": {
+   "corpus": 24,
+   "statut": 2,
+   "hors_corpus": 5,
+   "multi_tour": 2
+  },
+  "jaccard_max": 0.38,
+  "plus_proches": [
+   {
+    "g6": "G6-MT-02",
+    "banc_le_plus_proche": "lot0 E23 t0",
+    "jaccard": 0.38
+   },
+   {
+    "g6": "G6-CUR-01",
+    "banc_le_plus_proche": "lot0 L13 t1",
+    "jaccard": 0.35
+   },
+   {
+    "g6": "G6-ADM-04",
+    "banc_le_plus_proche": "lot0 E29 t0",
+    "jaccard": 0.33
+   },
+   {
+    "g6": "G6-SAN-02",
+    "banc_le_plus_proche": "vertical V-INF-14 t1",
+    "jaccard": 0.3
+   },
+   {
+    "g6": "G6-CUR-02",
+    "banc_le_plus_proche": "vertical V-MAT-05 t1",
+    "jaccard": 0.29
+   }
+  ]
+ }
+}
