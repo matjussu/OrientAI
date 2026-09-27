@@ -27,7 +27,7 @@ Commande : `run --version v2e5 --banc g5 --tag 2026-09-27_v2e5 --limite G5-02,G5
   - G5-06 t1 : secours « fiches », 120,58 s.
 - **Garanties** : chiffres adossés 9/9, citations rendues 9/9.
 - **Instrument** : `python -m src.eval.multiversion.gate_g5 --tag 2026-09-27_v2e5 --fichier v2e5__g5.jsonl --limite
-  G5-02,G5-06`, sortie `palier0_gate_g5.json`, témoins rouges. B n'a pas de tour vert à falsifier : ces 2 conversations
+  G5-02,G5-06`, sortie `palier0/gate_g5.json` (traces rangées dans `palier0/v2e5__g5.jsonl` avant le palier 1), témoins rouges. B n'a pas de tour vert à falsifier : ces 2 conversations
   n'ont aucun tour « liste interdite ».
 
 | contrôle | résultat |
@@ -48,3 +48,12 @@ E6-8 (report au-delà de 15 s par millier au p90).
 
 Correctif d'instrument fait après la fumée, avant toute lecture de critère : option `--limite` de `gate_g5.py`. Sans
 elle, les 10 conversations non jouées étaient comptées en panne. Le fichier ainsi produit a été retiré.
+
+## Sonde avant le palier 1 (27/09, 20h24 UTC, autorisée par Jarvis à 20h23)
+
+`docs/cerveau/etape5/mesures/sonde_vitesse.py` (copie de celle de l'étape 6, prompt v3, 10 appels), sortie
+`sonde_vitesse.json` à côté du script. Résultat :
+- médiane 4,39 s par millier de jetons de sortie ;
+- p90 4,68, sous le seuil de 15 (E6-8) : palier 1 possible ;
+- coût 0,0753 USD, au registre du tag. L'estimation était de 0,02 : je n'ai pas relu le coût réel de la sonde de
+  l'étape 6 avant d'écrire ce chiffre.

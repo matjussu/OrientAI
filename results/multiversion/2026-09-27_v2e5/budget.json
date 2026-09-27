@@ -4,7 +4,7 @@
   "mistral": 1.0
  },
  "depense_usd": {
-  "mistral": 0.479959
+  "mistral": 0.555258
  },
  "max_conversation_usd": {
   "mistral": 0.32639555
@@ -49,6 +49,18 @@
    "secondes_par_k_sortie_mediane": 28.18,
    "appels_mesures": 22,
    "tours_ecartes": 0
+  },
+  {
+   "hors_tours": "sonde de vitesse (avant le palier 1)",
+   "usage": {
+    "zai-glm-5-3": {
+     "appels": 10,
+     "entree": 20260,
+     "sortie": 10667,
+     "non_mesures": 0
+    }
+   },
+   "cout_usd": 0.075299
   }
  ],
  "estimations": []
