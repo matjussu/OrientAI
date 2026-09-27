@@ -94,14 +94,52 @@ def banc(recs: list[dict], nom: str, lab: dict) -> dict:
     }
 
 
+def _lotc():
+    """Fonctions du lot C réutilisées telles quelles (même code pour les deux lots) : vitesse appel par appel et latence
+    à vitesse égale (loi par appel de l'étape 4)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bancs_lotC", RACINE / "docs/cerveau/lotC/mesures/bancs_lotC.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def secours_par_cause(recs: list[dict]) -> list[dict]:
+    out = []
+    for r in recs:
+        t = r.get("trace") or {}
+        if not t.get("secours"):
+            continue
+        motif = (t.get("echeance") or {}).get("motif", "")
+        cause = ("appel coupé par l'échéance (API lente)" if "Timeout" in motif or "timed out" in motif
+                 else "échéance atteinte avant un appel" if "avant l'appel" in motif
+                 else "attente après une erreur de l'API" if "attente" in motif else motif[:80])
+        coupes = t.get("appels_coupes") or []
+        out.append({"tour": f"{r['id']}.{r['turn']}", "type": t["secours"], "cause": cause,
+                    "latence_s": r.get("latency_s"), "appels_aboutis": len(t.get("appels_modele") or []),
+                    "secondes_appels_aboutis": round(sum(a["secondes"] for a in t.get("appels_modele") or []), 1),
+                    "appels_coupes": [{"secondes": c.get("secondes"), "motif": c.get("motif", "")[:60]} for c in coupes]})
+    return out
+
+
+def _renomme(r: dict) -> dict:
+    return {"tours_apparies": r["tours_apparies"], "etape6": r["lot_c"], "lot_c": r["etape4"]}
+
+
 def main() -> None:
     lab = classes()
+    lc = _lotc()
     out = {}
     for nom in ("vertical", "lot0"):
-        out[nom] = {"etape6": banc(lire(E6 / f"v2e6__{nom}.jsonl"), nom, lab),
-                    "lot_c": {k: v for k, v in banc(lire(LOTC / f"v2c__{nom}.jsonl"), nom, lab).items()
+        e6, c = lire(E6 / f"v2e6__{nom}.jsonl"), lire(LOTC / f"v2c__{nom}.jsonl")
+        out[nom] = {"etape6": banc(e6, nom, lab) | {"vitesse_par_appel": lc.vitesse_par_appel(e6),
+                                                    "secours_par_cause": secours_par_cause(e6)},
+                    "lot_c": {k: v for k, v in banc(c, nom, lab).items()
                               if k in ("latence_mediane_s", "latence_p90_s", "latence_max_s", "par_classe", "secours",
-                                       "sans_reponse", "cout_usd")}}
+                                       "sans_reponse", "cout_usd")} | {"vitesse_par_appel": lc.vitesse_par_appel(c)},
+                    # Même loi par appel (étape 4) appliquée aux deux lots, tours présents des deux côtés, sans panne,
+                    # court-circuit ni secours ; clés renommées depuis la fonction du lot C.
+                    "a_vitesse_egale": _renomme(lc.a_vitesse_egale(nom, e6, c))}
     (ICI / "bancs_etape6.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str) + "\n",
                                            encoding="utf-8")
     for nom, x in out.items():
