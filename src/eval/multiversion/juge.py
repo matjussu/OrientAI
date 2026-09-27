@@ -100,6 +100,11 @@ def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), doss
     (juge / "lots").mkdir(parents=True, exist_ok=True)
     n_lots = 0
     for banc, ts in taches.items():
+        if not ts:
+            # Étape 6 (27/09) : le banc g6 ajouté au lanceur n'a pas de taille de lot et n'est jamais jugé ; un banc
+            # sans tâche est sauté (KeyError relevé à la première préparation du juge de l'étape 6, rien n'était écrit
+            # dans label_mapping.json).
+            continue
         random.Random(f"{graine}|{banc}").shuffle(ts)
         for k in range(0, len(ts), TAILLE_LOT[banc]):
             lot = ts[k:k + TAILLE_LOT[banc]]

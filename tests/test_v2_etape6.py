@@ -474,3 +474,19 @@ def test_chemin_du_secours_brouillon_d_e17(corpus):
     a_retirer = vf.phrases_a_retirer_procedure(v["citations_invalides"], v["nombres_cites"])
     propre, _ = vf.retirer_phrases(t["brouillons"][0], [], [], a_retirer)
     assert "[[mm-info-plateau-" not in propre and "[[mm-info-plateau-03]]" in t["reponse_citee"]
+
+
+def test_preparation_du_juge_saute_les_bancs_sans_tache(tmp_path, monkeypatch):
+    """Le banc g6 ajouté au lanceur n'a pas de taille de lot : la préparation du juge ne doit pas en dépendre."""
+    from src.base_c import outils as bc
+    if not Path(bc.BASE_DEFAUT).exists():
+        pytest.skip("base de l'étape C non construite")
+    from src.eval.multiversion import juge
+    monkeypatch.setattr(juge, "RESULTATS", tmp_path)
+    d = tmp_path / "t"
+    d.mkdir()
+    rec = {"id": "L05", "turn": 0, "question": "Quand finir mes vœux ?", "history": [], "answer": "Réponse.",
+           "error": None}
+    (d / "v2e6__lot0.jsonl").write_text(json.dumps(rec, ensure_ascii=False) + "\n", encoding="utf-8")
+    r = juge.preparer("t", "graine-test", ("lot0",), "judge_v2")
+    assert r["taches"] == 1 and r["par_banc"]["lot0"] == 1 and "g6" in juge.BANCS
