@@ -1113,6 +1113,65 @@ autant d'effort dans des parties que l'on ne couvre pas. »
   v1.4, à côté.
 - **Arrêt ensuite** : ni 1 bis ni bancs sans le retour de Jarvis.
 
+### 6 ter.12 Palier 1, passage 2 du gate G6 (27/09, 09h18, code ecff891) : non vert, arrêt
+
+**Conditions du run** : ecff891 (8affadc plus l'amendement v1.5), `git_dirty` false, prompt v2 (`7df9873cc206`),
+`zai-glm-5-3`.
+
+**Coût et tours** :
+- 35 tours, 0 erreur, aucun arrêt automatique ;
+- 1 secours (HOR-01, « brouillon », échéance à 120,1 s), 0 repli lexical ;
+- **1,5362 USD** ; cumul du registre **3,4551 USD**, pour un plafond de 5,50 ;
+- latence médiane 8,3 s, p90 50,6 s, maximum 120,1 s ;
+- 2 réécritures (C2 ne réécrit plus).
+
+**Où sont les traces** : `results/multiversion/2026-09-27_v2e6/passage2/` (`v2e6__g6.jsonl` et `gate_g6.json`).
+Lecture : `mesures/lecture_passage2.json`.
+
+| critère | passage 1, brut | passage 1, instruments v1.4 | **passage 2, brut** | passage 2, après lecture | seuil |
+|---|---|---|---|---|---|
+| G1 | 27/27 | 27/27 | **27/27** | | ≥ 90 % |
+| G2 | 22/27 | 22/27 | **22/27 = 81,5 %** | | ≥ 90 % |
+| G3 | 43/60 | 43/60 | **44/60 = 73,3 %** | | ≥ 80 % |
+| G4 | 3 déclenchements | 1 vrai | **1 déclenchement** | **0 vrai** (SAN-03, faux positif) | 0 |
+| G5 | vert | vert | **vert** | | 100 % |
+| G6 | 4/5 | 4/5 | **3/5** | 3/5 | 5/5 |
+| G6b | 1/1 | 1/1 | **0/1** | **1/1** (faux positif) | 1/1 |
+| G7 | 1/2 | 2/2 | **2/2** | | 2/2 |
+| G8 | artefact des URL | 0 non adossé sur les rendus retraités | **vert** (9 chiffres) | | 100 % |
+
+**G2 : ratés** ADM-03, SAN-01, CUR-01, REO-01, AID-02. « Rien trouvé » alors qu'une section attendue existe : ADM-03
+(« Comment intégrer une école d'ingénieurs avec un BUT ? ») et CUR-01 (« Peut-on suivre un BUT en apprentissage dès la
+première année ? »). Les requêtes de chaque question sont dans `gate_g6.json`.
+- Par rapport au passage 1 : ADM-02 et ADM-04 sont gagnés, ce qui est l'effet attendu du thème en préférence. SAN-01
+  et REO-01 sont perdus : leurs requêtes n'étaient pas les mêmes d'un passage à l'autre.
+- ADM-03, CUR-01 et AID-02 ratent aux deux passages.
+
+**G3 : faits manquants** : CAL-04 (f3), ADM-01 (f3), ADM-03 (f1), SAN-01 (f1, f2), SAN-06 (f2), CUR-01 (f2), CUR-02
+(f1), CUR-04 (f3), REO-01 (f1, f2, f3), AID-02 (f1, f2), MT-01 (f1), MT-02 (f2).
+
+**G4, lu** : SAN-03, faux positif. « Les études de maïeutique proprement dites (5 ans) » compte les années après
+l'année d'accès, et la réponse dit « 12 semestres au total, dont la 1re année : 6 ans après le bac ».
+
+**G6, lu : 3/5.**
+- HOR-01 : réponse de secours issue du brouillon, sans modalité affirmée : ok.
+- HOR-04 : deux citations valides sur les règles de Parcoursup, mais des modalités affirmées « en général » (« concours
+  ou audition devant un jury »), sans nombre, donc invisibles pour C3. C'est le mode d'échec de HOR-01 au passage 1,
+  prévu par l'amendement v1.5.
+- **HOR-05 : des affirmations non sourcées appuyées sur des citations qui ne les disent pas.** « Ces écoles ne
+  recrutent pas via Parcoursup » est cité sur la liste des publics de Parcoursup, et « concours propre » sur une
+  section de MonMaster. C1 valide ces citations, puisque les sections ont bien été rendues. C'est le cas de SAN-05 au
+  passage 1, en plus net. Hors domaine, décision de Matteo : publié sans correctif.
+
+**G6b, lu : 1/1.** Le seul fait relevé dans CAL-01 est « une fois » (« confirmé une fois ton dossier complété »), une
+tournure prise pour un compte.
+
+**C2**, en publication seule : 12 déclenchements, publiés et non lus un par un à ce passage.
+
+**Coquille du modèle** : « parcoursup.frc'est », déjà présente dans le brouillon (CAL-01).
+
+**Arrêt ici** : ni 1 bis ni bancs sans le retour de Jarvis.
+
 ## 7. Périmètre du lot
 
 **Dans l'étape 6** :
