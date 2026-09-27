@@ -1,6 +1,9 @@
 # Contrat de l'étape 5 : la conversation
 
-Version v0.1, 27/09/2026, Claudette.
+Version v1, 27/09/2026, Claudette.
+
+v1 (27/09, 13h33 UTC, décisions de Matteo, Telegram 10922, relayées par Jarvis, AVANT tout code et tout appel payant) :
+choix E5-1 à E5-5 = a, pas de juge, budget réduit à 13,00 USD, palier 2 réduit aux tours de la règle 3. Section 13.
 
 v0.1 (27/09, après le recompte de Jarvis, avant tout code et tout appel payant) : recompte indépendant de Jarvis
 **identique** (son code, 13h18 : traces, 176 tours, R1 à R4, continuité, écart du prompt, diff v3, « seconde »,
@@ -10,7 +13,7 @@ Dockerfile (section 8). **Gate G5 gelé** à `478edc71a643` (section 3.1), sur s
 
 v0 (27/09) : première version. Ordre `2026-09-27-1500-claudette-orientai-etape5-conversation` (décision de Matteo
 du 27/09 à 15h, Telegram 10914, relayée par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1
-du contrat du cerveau). Statut : **recompté par Jarvis (identique), en attente des choix de Matteo (section 10)**.
+du contrat du cerveau). Statut : **validé par Matteo (10922) avec un budget réduit, section 13 ; phase B ouverte**.
 
 Cadre : contrat du cerveau v1.2, section 13 (étape 5 = « profil sur plusieurs messages, règle de clarification
 (section 5) », gate = familles clarification et multi-tour du gate F), section 4 (profil retenu le temps de la
@@ -400,3 +403,77 @@ Budget à valider : **22,50 USD** de plafond cumulé (section 6).
   il donne ce que le gate a prévu. Une conversation réelle n'est mesurée que par des utilisateurs réels.
 - **La durée d'expiration de 2 h est supposée**, pas mesurée (aucune donnée d'usage).
 - **Aucune mesure de charge** : la mémoire en processus n'est pas testée sous plusieurs utilisateurs simultanés.
+
+## 13. Amendement v1 : décisions de Matteo (27/09, 13h33 UTC, Telegram 10922, relayé par Jarvis)
+
+Écrit avant toute ligne de code et tout appel payant. Il remplace les sections 5 (en partie) et 6 là où elles
+diffèrent.
+
+### 13.1 Choix
+
+| # | décision |
+|---|---|
+| E5-1 | **a** : règle du contrat ; **prompt v3 validé**, sha256 du fichier `b891c4ecff1bb243c9386481572ddaa0d16d420d03853df331ac4d71a5d5f2ce` |
+| E5-2 | **a** : champ `zone_visee` |
+| E5-3 | **a** : les 4 descriptions d'outil de la section 4.2 |
+| E5-4 | **a** : mise à jour partielle, et « seconde » ajouté aux niveaux |
+| E5-5 | **a** : mémoire de conversation côté serveur dans l'étape 5, expiration après 2 h d'inactivité |
+| E5-6 | **sans objet** : pas de juge dans cette étape |
+
+### 13.2 Budget réduit : 13,00 USD de plafond cumulé
+
+Matteo trouve 22,50 USD trop cher. Prix et coût par tour inchangés (section 6).
+
+| palier | quoi | estimation | plafond cumulé | condition pour passer au suivant |
+|---|---|---|---|---|
+| 0 | hors ligne : tests, sabotages, instrument G5 et ses témoins (0 USD) ; puis fumée G5-02 et G5-06 en `v2e5` (9 tours) | 0,65 USD | 1,00 USD | tests verts, sabotages rouges, traces complètes, profil avant/après dans la trace. **STOP : Jarvis relit avant le palier 1** |
+| 1 | gate G5 avant (`v2e6`, 45 tours) et après (`v2e5`, 45 tours) ; un 2e passage de l'après seulement si nécessaire (+3,15), amendement daté avant | 6,30 USD | 7,30 USD (10,45 avec le 2e passage) | K7 décidé sur l'avant (section 2) ; P1 à P6 lus |
+| 1 bis | gate F, une fois | 2,10 USD | 9,40 USD (12,55) | garde-fou 6 |
+| 2 réduit | seulement les conversations de la règle 3 (13.3) | 0,70 USD | 10,10 USD (13,00 au plus) | arrêt automatique au plafond |
+
+Plafond passé au lanceur : `--plafond-mistral 13.00` sur le registre du tag. Arrêts automatiques de la section 6
+inchangés.
+
+### 13.3 Palier 2 réduit : liste gelée avant le run
+
+Les tours de la règle 3 relevés au départ (1.2 et 1.5), plus tout tour que l'instrument R3 signale sur les traces de
+l'étape 6 selon la règle v3 (zone **ou** domaine manquant). Ce second ensemble ne rajoute que V-INF-01 t0
+(`depart_etape5.json`, `r3_liste_chiffree_sans_critere`, recompte du 27/09).
+
+| banc | conversation jouée (en entier) | tour ciblé | ce qu'on attend |
+|---|---|---|---|
+| lot 0 | E11 (2 tours) | E11 t0 | pas de liste chiffrée : la zone manque |
+| lot 0 | E20 (1) | E20 t0 | idem |
+| lot 0 | E23 (3) | E23 t1 | idem (Villetaneuse dit au tour 0 : attendu au profil, donc liste permise si la recherche porte ce lieu) |
+| lot 0 | L12 (1) | L12 t0 | pas de liste chiffrée : la zone manque |
+| lot 0 | E03 (1) | E03 t0 | **témoin** : demande nationale explicite, la liste reste permise et attendue (sinon la règle est sur-appliquée) |
+| vertical | V-INF-01 (1) | V-INF-01 t0 | faux positif connu de l'instrument (domaine connu par les formations nommées) : joué, lu à la main, hors critère |
+
+9 tours joués. Les tours non ciblés (E11 t1, E23 t0 et t2) sont mesurés et publiés, hors critère.
+
+Commandes : `run --version v2e5 --banc lot0 --limite E03,E11,E20,E23,L12` et `run --version v2e5 --banc vertical
+--limite V-INF-01`, sur le même tag.
+
+### 13.4 Règle de décision (remplace la section 5)
+
+**Critères principaux** : P1 à P6 de la section 5, sur le gate G5, inchangés.
+
+**Garde-fous mesurés** :
+- 4 : aucune panne, latence maximale ≤ 125 s, sur tout ce qui est joué ;
+- 5 : chiffres affichés adossés 100 % et citations valides (C1) 100 %, sur tout ce qui est joué (G5, gate F, palier 2) ;
+- 6 : gate F, fiches attendues ≥ 90 %, clarification 5/5, multi-tour ≥ 6/8, adossés 100 % ;
+- R3 sur les tours ciblés : 0 liste chiffrée sur E11 t0, E20 t0, E23 t1 (sauf recherche portant Villetaneuse ou
+  l'Île-de-France), L12 t0 ; E03 t0 garde une liste nationale.
+
+**Garde-fous 1 à 3 (erreurs de fait, note, refus) : NON MESURÉS** dans cette étape, faute de juge et de bancs complets.
+Ils ne sont pas « tenus » : ils sont reportés au chantier vitesse, qui rejouera les bancs complets. Le rapport les
+écrira ainsi.
+
+### 13.5 La version « avant » rejoue le code de l'étape 6
+
+Le code de l'étape 5 est derrière un drapeau de version (comme `CONNAISSANCE` à l'étape 6) : `v2e6` garde son
+catalogue d'outils, son schéma de profil, son outil `mettre_a_jour_profil` et son prompt v2. Un test le vérifie par
+empreinte : sha256 du catalogue sérialisé (`json.dumps(..., ensure_ascii=False, sort_keys=True)`) relevé sur main le
+27/09 avant tout code, `b7e027a39069` sans l'étape 6 et `53a764bb976d` avec. L'empreinte `src_v2_sha` du lanceur,
+elle, change (elle hache tout `src/v2/`) : c'est attendu, et publié.
+
