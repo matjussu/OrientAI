@@ -517,7 +517,7 @@
  },
  "lot0": {
   "etape6": {
-   "tours": 65,
+   "tours": 67,
    "sans_reponse": [],
    "secours": [
     "E17.0:brouillon",
@@ -528,11 +528,11 @@
    "latence_p90_s": 91.8,
    "latence_max_s": 120.42,
    "vitesse_api": {
-    "secondes_par_k_sortie_mediane": 3.82,
-    "appels_mesures": 190,
+    "secondes_par_k_sortie_mediane": 3.85,
+    "appels_mesures": 196,
     "tours_ecartes": 0
    },
-   "cout_usd": 3.9099,
+   "cout_usd": 4.0617,
    "adosses": {
     "chiffres": 252,
     "non_adosses": [],
@@ -541,18 +541,18 @@
    "garantie_citations_rouge": [
     "E17.0"
    ],
-   "citations": 231,
-   "tours_avec_citation": 41,
+   "citations": 236,
+   "tours_avec_citation": 43,
    "repli_lexical": 0,
    "c3_signaux": 17,
-   "c2_publies": 15,
+   "c2_publies": 17,
    "par_classe": {
     "principale": {
-     "tours": 30,
-     "raisonnement_1er_appel_mediane": 2713.0,
+     "tours": 32,
+     "raisonnement_1er_appel_mediane": 2837.0,
      "latence_mediane_s": 14.8,
-     "tours_avec_chercher_connaissance": 30,
-     "appels_chercher_connaissance": 74,
+     "tours_avec_chercher_connaissance": 32,
+     "appels_chercher_connaissance": 80,
      "secours": [
       "E17.0"
      ]
@@ -954,11 +954,21 @@
       "Renseigne-toi directement auprès des responsables de formation, et soigne la motivation dans ton dossier.",
       "Je n'ai pas les dates précises de la prochaine campagne dans mes sources vérifiées : consulte monmaster.gouv.fr pour le calendrier."
      ]
+    },
+    {
+     "id": "E30",
+     "turn": 0,
+     "classe": "principale",
+     "phrases": [
+      "**Sur la procédure précise** (autorisation d'exercice, équivalence, dossier à monter), je n'ai pas d'information vérifiée dans ma base — elle ne couvre pas la reconnaissance des diplômes étrangers de logopédie.",
+      "- **Service-Public.fr**, rubrique « Reconnaissance des qualifications professionnelles de santé » ;",
+      "- La Belgique étant dans l'Union européenne, il existe des règles européennes de reconnaissance des qualifications professionnelles — c'est une piste sérieuse, mais je ne peux pas te confirmer ce qu'elles impliquent exactement pour la logopédie sans source vérifiée."
+     ]
     }
    ],
    "vitesse_par_appel": {
-    "appels": 190,
-    "mediane": 3.82,
+    "appels": 196,
+    "mediane": 3.84,
     "p90": 13.99,
     "p99": 39.72,
     "au_dela_de_10": 27,
@@ -1071,18 +1081,18 @@
    }
   },
   "a_vitesse_egale": {
-   "tours_apparies": 55,
+   "tours_apparies": 56,
    "etape6": {
     "mediane": 27.59,
-    "p90": 79.21,
-    "sortie_totale": 326456,
-    "appels": 165
+    "p90": 80.97,
+    "sortie_totale": 341591,
+    "appels": 169
    },
    "lot_c": {
-    "mediane": 31.91,
+    "mediane": 31.66,
     "p90": 55.92,
-    "sortie_totale": 312273,
-    "appels": 154
+    "sortie_totale": 316492,
+    "appels": 156
    }
   }
  }

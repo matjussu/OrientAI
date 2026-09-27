@@ -1306,6 +1306,54 @@ tours sur 67 ont été joués (E29 t0 et E30 t0 non joués).
 4. Ensuite : lecture des renvois de procédure (les 54 candidats, un par un, comme en 1.4), puis gel des réponses des
    deux bancs. Arrêt avant le juge.
 
+### 6 ter.18 Bancs de l'étape 6 : chiffres déterministes, avant le juge (27/09)
+
+**En tête, deux constats mesurés, dans les deux sens** :
+- **Sur les questions de procédure, le raisonnement du premier appel chute.** Tours de procédure principale du lot 0 :
+  9 402 → **2 713** caractères, latence médiane 34,8 → **14,8 s**, secours 6 → **1**. Au vertical : 6 300 → 2 594.
+  L'hypothèse de la section 1.5 (un outil à lire raccourcit la délibération) est confirmée sur ces tours.
+- **Au vertical, à vitesse d'API égale, v2e6 est plus lent que le lot C.** Il produit **35 % de jetons de sortie en
+  plus** (403 269 contre 298 718 sur 63 tours appariés), pour un p90 de **56,1 s contre 43,8 s**.
+
+**Conditions du run** : code b3c207a (`src_v2_sha` 87ce14c7a439), `git_dirty` false, prompt v2, `zai-glm-5-3`.
+- Vertical : 79 tours.
+- Lot 0 : **arrêt automatique à 65/67** (garantie « citations rendues » rouge sur E17.0), puis E29 t0 et E30 t0 joués
+  sur 29f44f1 (correctif de la puce, 6 ter.17). Correspondance de chaque tour avec son code :
+  `results/multiversion/2026-09-27_v2e6/code_des_tours_lot0.json`.
+- Mesures : `mesures/bancs_etape6.json` (script `bancs_etape6.py`), `mesures/critere1_etape6.json`,
+  `mesures/renvois_v2e6.json`.
+- Gel des réponses : `results/multiversion/2026-09-27_v2e6/GEL_JUGE.json`.
+
+| | vertical, étape 6 | vertical, lot C | lot 0, étape 6 | lot 0, lot C |
+|---|---|---|---|---|
+| tours sans réponse | 0 | 0 | 0 | 0 |
+| secours (dont vides) | **10 (3)** | 6 (1) | **3 (1)** | 7 (5) |
+| cause des secours | 10 appels coupés à l'échéance (API lente) | | 3 appels coupés à l'échéance | |
+| latence médiane / p90 / max (s) | 26,7 / **120,0** / 120,9 | 19,4 / 74,7 / 120,1 | 20,2 / 91,8 / 120,4 | 24,4 / 120,0 / 120,4 |
+| appels au-delà de 15 s/k (part) | 25 / 255 (9,8 %) | 38 / 251 (15,1 %) | 17 / 190 (8,9 %) | 29 / 171 (17,0 %) |
+| à vitesse égale, médiane / p90 (s) | 25,9 / 56,1 | 21,9 / 43,8 | 27,6 / 79,2 | 31,9 / 55,9 |
+| critère 1 | **62,5 %** (202/323) | 62,9 % | | |
+| critère 1 bis | **74,0 %** (199/269) | 74,0 % | | |
+| chiffres adossés | 1 111 / 1 111 | 100 % | 252 / 252 | 100 % |
+| citations C1 rouges | 0 | | **1 (E17)** | |
+| tours avec au moins une citation | 33 / 79 | 0 | 43 / 67 | 0 |
+| tours de procédure principale avec `chercher_connaissance` | 13 / 14 (28 appels) | 0 | 30 / 30 (74 appels) | 0 |
+| renvois de procédure (tours de procédure avec une réponse du modèle) | **12 / 29** | 28 / 33 | **20 / 40** | 26 / 34 |
+| repli lexical | 0 | | 0 | |
+| C3 (signal) / C2 (publié) | 24 / 30 | | 17 / 15 | |
+| coût (USD) | 5,5503 | 4,626 | 4,0617 | 3,374 |
+
+- **Les p90** sont pris au rang le plus proche (6 ter.13). La « vitesse égale » applique la loi par appel de l'étape 4
+  aux deux lots, sur les tours présents des deux côtés, sans panne, court-circuit ni secours (fonction reprise du lot C).
+- **E17, publié tel quel, garantie rouge.** L'élève lit « - Sur chaque fiche MonMaster, tu trouves les places
+  disponibles, le taux d'accès de l'an dernier, les critères de recrutement et les taux d'insertion [...] » sans source, alors que la phrase se présentait comme citée
+  (`[[mm-info-plateau-03]]`, identifiant inventé).
+
+**Budget** : cumul du registre **15,2069 USD**, pour un plafond de 17,50.
+
+**Arrêt avant le juge** : les 79 verdicts du vertical et les 80 du lot 0 (lot C et étape 6, 40 tours de procédure
+chacun) attendent un go séparé de Matteo.
+
 ## 7. Périmètre du lot
 
 **Dans l'étape 6** :

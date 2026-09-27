@@ -1,0 +1,57 @@
+{
+ "ecrit_le": "2026-09-27T10:29:33+00:00",
+ "raison": "gel des réponses des bancs de l'étape 6 avant la préparation du juge judge_v2 (CONTRAT-etape6, 6 ter.16 et 6 ter.17) ; le juge attend un go séparé de Matteo",
+ "code_v2": "b3c207a (src_v2_sha 87ce14c7a439) pour le vertical et 65 tours du lot 0 ; 29f44f1 pour E29 t0 et E30 t0 (code_des_tours_lot0.json) ; version v2e6, prompt v2 7df9873cc206, base 54f8aab3110f, corpus fd3d2ac321f1, index page, seuil 0,82",
+ "provenance": {
+  "v2e6__vertical.jsonl": "banc du 27/09 ~09h50-10h20 UTC, un passage, aucun rejeu",
+  "v2e6__lot0.jsonl": "banc du 27/09, arrêt automatique à 65/67 (garantie citations rouge E17.0), puis E29 et E30 seulement sur le code corrigé ; E17 publié tel quel"
+ },
+ "fichiers": {
+  "v2e6__vertical.jsonl": {
+   "sha256": "e66f24c441f77945b2f00678c1ab8018b94510ed37f52c24a01eb496e87200d9",
+   "tours": 79,
+   "tours_en_panne": [],
+   "tours_juges": 79,
+   "tours_en_secours": [
+    "V-INF-02.0",
+    "V-INF-09.1",
+    "V-INF-14.0",
+    "V-INF-15.0",
+    "V-SAN-01.0",
+    "V-SAN-05.0",
+    "V-SAN-05.1",
+    "V-SAN-13.0",
+    "V-SAN-17.0",
+    "V-MAT-10.0"
+   ],
+   "dont_secours_vides": [
+    "V-SAN-05.0",
+    "V-SAN-05.1",
+    "V-SAN-17.0"
+   ],
+   "garantie_citations_rouge": []
+  },
+  "v2e6__lot0.jsonl": {
+   "sha256": "d494e8b0514e5e267bc1ddda63850f4c0bf2d9228b88a18f06838e418829d32b",
+   "tours": 67,
+   "tours_en_panne": [],
+   "tours_juges": 67,
+   "tours_en_secours": [
+    "L01.0",
+    "L25.2",
+    "E17.0"
+   ],
+   "dont_secours_vides": [
+    "L01.0"
+   ],
+   "garantie_citations_rouge": [
+    "E17.0"
+   ]
+  }
+ },
+ "verdicts_attendus": {
+  "vertical": 79,
+  "lot0_tours_de_procedure": 40
+ },
+ "lecture": "les tours en secours sont jugés comme des réponses ; un secours vide compte comme un échec en lecture prudente (règle du lot C). E17.0 est jugé tel que rendu (phrase dont la citation invalide a disparu au rendu)."
+}
