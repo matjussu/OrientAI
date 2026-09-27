@@ -1,6 +1,7 @@
 {
  "gate_sha": "8fd481c6aeca221c38350c21969c7d35d0a4107433a8f0e46b1a829c5ada7bfc",
  "corpus_sha": "fd3d2ac321f106db23ffeb6c5e24425732808b024b245e08aaae8d8b9dee126a",
+ "config_index": "section",
  "rrf_k": 60,
  "seuil_regle": 0.82,
  "meilleurs_cosinus_hors_corpus": {

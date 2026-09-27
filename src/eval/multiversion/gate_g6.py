@@ -100,7 +100,7 @@ def rappel_lexicale() -> dict:
 
 
 # ── embeddings (payant) ────────────────────────────────────────────────────────────────────────
-def embeddings() -> dict:
+def embeddings(config: str = "section") -> dict:
     import numpy as np
     from mistralai.client import Mistral
 
@@ -110,7 +110,7 @@ def embeddings() -> dict:
     from src.v2.pipeline import SERVEUR
 
     gate = charger_gate()
-    c = K.Corpus()
+    c = K.Corpus(config_index=config)
     budget = Budget(RESULTATS / TAG, plafonds={"mistral": PLAFOND_TAG_USD})
     client = ClientCompte(Mistral(api_key=_cle_mistral(), server_url=SERVEUR))
     faits = {}
@@ -127,9 +127,9 @@ def embeddings() -> dict:
                           "usage": releve.par_modele()}
         return vecteurs
 
-    p = c.dossier / K.INDEX_EMBED
+    p = c.dossier / K.INDEX_EMBED[config]
     if not p.exists():
-        v = lot("index du corpus (306 sections)", [f"{s['titre']}\n{s['texte']}" for s in c.sections])
+        v = lot(f"index du corpus (306 sections, configuration {config})", [K.texte_indexe(c, s, config) for s in c.sections])
         np.savez(p, ids=np.array([s["id"] for s in c.sections]), vecteurs=np.array(v, dtype="float32"),
                  empreinte=np.array(c.empreinte), modele=np.array(K.MODELE_EMBED))
     avec, hors = _requetes(gate)
@@ -159,10 +159,10 @@ def seuil_selon_la_regle(meilleurs_hors: list[float]) -> float:
     return round(s, 3)
 
 
-def rappel_mixte() -> dict:
+def rappel_mixte(config: str = "section") -> dict:
     import numpy as np
     gate = charger_gate()
-    c = K.Corpus()
+    c = K.Corpus(config_index=config)
     ids, m = c.index_semantique()
     vq = _vecteurs_questions()
     avec, hors = _requetes(gate)
@@ -188,7 +188,7 @@ def rappel_mixte() -> dict:
     finally:
         K.SEUIL_COSINUS = ancien
     n = sum(x["trouve"] for x in lignes)
-    return {"gate_sha": GATE_SHA, "corpus_sha": c.empreinte, "rrf_k": K.RRF_K, "seuil_regle": seuil,
+    return {"gate_sha": GATE_SHA, "corpus_sha": c.empreinte, "config_index": config, "rrf_k": K.RRF_K, "seuil_regle": seuil,
             "meilleurs_cosinus_hors_corpus": meilleurs, "rappel_4": f"{n}/{len(lignes)}", "part": round(n / len(lignes), 4),
             "sous_90": n / len(lignes) < 0.90, "hors_corpus_rien": f"{sum(not x['rendues'] for x in hc)}/{len(hc)}",
             "rates": [x["id"] for x in lignes if not x["trouve"]], "questions": lignes, "hors_corpus": hc}
@@ -199,15 +199,18 @@ def main() -> None:
     sp = ap.add_subparsers(dest="cmd", required=True)
     r = sp.add_parser("rappel")
     r.add_argument("--mode", choices=("lexicale", "mixte"), required=True)
-    sp.add_parser("embeddings")
+    r.add_argument("--index", choices=("section", "page"), default="section")
+    e = sp.add_parser("embeddings")
+    e.add_argument("--index", choices=("section", "page"), default="section")
     a = ap.parse_args()
     MESURES.mkdir(parents=True, exist_ok=True)
     if a.cmd == "embeddings":
-        res = embeddings()
+        res = embeddings(a.index)
         print(json.dumps(res, ensure_ascii=False, indent=1))
         return
-    res = rappel_lexicale() if a.mode == "lexicale" else rappel_mixte()
-    (MESURES / f"rappel_{a.mode}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n",
+    res = rappel_lexicale() if a.mode == "lexicale" else rappel_mixte(a.index)
+    suffixe = "" if a.mode == "lexicale" or a.index == "section" else "_page"
+    (MESURES / f"rappel_{a.mode}{suffixe}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n",
                                                    encoding="utf-8")
     if a.mode == "lexicale":
         for v, x in res["variantes"].items():

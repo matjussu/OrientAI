@@ -41,12 +41,18 @@ from src.v2.verificateur import chiffres
 RACINE = Path(__file__).resolve().parents[2]
 CORPUS_DEFAUT = RACINE / "data/procedures"
 MODELE_EMBED = "mistral-embed-2312"
-INDEX_EMBED = f"embeddings-{MODELE_EMBED}.npz"
+# Deux configurations de l'index sémantique (amendement v1.3, 6 ter.4) : « section » = intertitre + texte ;
+# « page » = titre de la page + intertitre + texte. Celle qui est servie est `CONFIG_INDEX`, choisie par la règle écrite.
+INDEX_EMBED = {"section": f"embeddings-{MODELE_EMBED}.npz", "page": f"embeddings-{MODELE_EMBED}-page.npz"}
+# Choix de la règle 6 ter.4 (27/09) : « page » 18/25 contre « section » 17/25 au rappel à 4 des phrases d'élève du G6.
+CONFIG_INDEX = "page"
 MAX_SECTIONS = 4
 RRF_K = 60
 CANDIDATS_SEMANTIQUES = 30
-# Réglé au palier 0 sur le gate G6 (amendement daté du contrat). None : le mode mixte refuse de chercher.
-SEUIL_COSINUS: float | None = None
+# Règle 6 ter.2, recalculée pour la configuration « page » (6 ter.5) : meilleurs cosinus hors corpus du G6 0,8159,
+# 0,8142, 0,8088, 0,8058, 0,8117 ; plus petite valeur de la grille de 0,005 strictement au-dessus : 0,82.
+# (`docs/cerveau/etape6/mesures/rappel_mixte_page.json`). None ferait refuser le mode mixte.
+SEUIL_COSINUS: float | None = 0.82
 LICENCES = ("Licence Ouverte", "texte officiel")      # section 2.1 : Etalab 2.0 ou équivalente ; Légifrance, JO, BO
 THEMES = {"T1": "calendrier et règles de Parcoursup", "T2": "MonMaster et droit à la poursuite d'études",
           "T3": "admission et examen des candidatures", "T4": "accès aux études de santé et formations paramédicales",
@@ -112,8 +118,9 @@ class Trouvees:
 
 
 class Corpus:
-    def __init__(self, dossier: Path | str = CORPUS_DEFAUT):
+    def __init__(self, dossier: Path | str = CORPUS_DEFAUT, config_index: str | None = None):
         self.dossier = Path(dossier)
+        self.config_index = config_index or CONFIG_INDEX
         self.sources = {s["source_id"]: s for s in json.loads((self.dossier / "sources.json").read_text(encoding="utf-8"))}
         brut = (self.dossier / "sections.jsonl").read_bytes()
         self.sections = [json.loads(x) for x in brut.decode("utf-8").splitlines() if x.strip()]
@@ -131,7 +138,7 @@ class Corpus:
         """(ids, matrice normalisée) de l'index pré-calculé ; refuse un index d'une autre version du corpus."""
         if self._vecteurs is None:
             import numpy as np
-            p = self.dossier / INDEX_EMBED
+            p = self.dossier / INDEX_EMBED[self.config_index]
             if not p.exists():
                 raise RechercheIndisponible(f"index sémantique absent : {p} (python -m src.v2.connaissance indexer)")
             z = np.load(p, allow_pickle=False)
@@ -274,12 +281,18 @@ def embedder(client, textes: list[str]) -> list[list[float]]:
     return out
 
 
-def indexer(client, dossier: Path | str = CORPUS_DEFAUT) -> Path:
-    """Calcule et écrit l'index sémantique (intertitre + texte de chaque section). PAYANT : sur feu vert seulement."""
+def texte_indexe(c: "Corpus", s: dict, config: str) -> str:
+    if config == "page":
+        return f"{c.sources[s['source_id']]['titre_page']}\n{s['titre']}\n{s['texte']}"
+    return f"{s['titre']}\n{s['texte']}"
+
+
+def indexer(client, dossier: Path | str = CORPUS_DEFAUT, config: str = CONFIG_INDEX) -> Path:
+    """Calcule et écrit l'index sémantique d'une configuration. PAYANT : sur feu vert seulement."""
     import numpy as np
-    c = Corpus(dossier)
-    vecteurs = embedder(client, [f"{s['titre']}\n{s['texte']}" for s in c.sections])
-    p = c.dossier / INDEX_EMBED
+    c = Corpus(dossier, config)
+    vecteurs = embedder(client, [texte_indexe(c, s, config) for s in c.sections])
+    p = c.dossier / INDEX_EMBED[config]
     np.savez(p, ids=np.array([s["id"] for s in c.sections]), vecteurs=np.array(vecteurs, dtype="float32"),
              empreinte=np.array(c.empreinte), modele=np.array(MODELE_EMBED))
     return p

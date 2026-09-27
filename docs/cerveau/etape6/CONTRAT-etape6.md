@@ -839,6 +839,22 @@ Au palier 1, on publie :
 **c (6 sections) : pas maintenant.** Un correctif général entre deux passages du G6 se proposera à ce moment-là, par
 amendement daté, relu par Jarvis avant.
 
+### 6 ter.5 Mesure de la variante b (27/09) et choix selon la règle
+
+**Appel d'embedding** : index « page », 306 sections, 81 655 jetons, 0,00817 USD. **Cumul des embeddings : 0,01538
+USD**, pour un plafond de 0,05 (registre `results/multiversion/2026-09-27_v2e6/budget.json`).
+
+**Mesure**, par `python -m src.eval.multiversion.gate_g6 rappel --mode mixte --index page`, qui écrit
+`mesures/rappel_mixte_page.json` :
+- meilleurs cosinus hors corpus : 0,8159, 0,8142, 0,8088, 0,8058 et 0,8117, d'où un seuil de **0,82** selon la règle ;
+- hors corpus : 5/5 ;
+- **rappel à 4 : 18/25 = 72,0 %** ;
+- ratés : ADM-02, ADM-03 (meilleur cosinus 0,8021), SAN-01, SAN-03, CUR-01, REO-01, DRT-02.
+
+**Choix selon la règle 6 ter.4** : « page », 18/25, contre « section », 17/25. Dans le code : `CONFIG_INDEX = "page"`
+et `SEUIL_COSINUS = 0.82`. **Plus aucun réglage sur ces 25 phrases.** La mesure qui décide est G2 au palier 1, avec
+les requêtes du modèle, au seuil inchangé de 90 %.
+
 ## 7. Périmètre du lot
 
 **Dans l'étape 6** :

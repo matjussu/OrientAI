@@ -3,7 +3,7 @@
   "mistral": 17.5
  },
  "depense_usd": {
-  "mistral": 0.007217
+  "mistral": 0.015383
  },
  "max_conversation_usd": {},
  "non_mesures": 0,
@@ -31,6 +31,18 @@
     }
    },
    "cout_usd": 9.1e-05
+  },
+  {
+   "hors_tours": "embed : index du corpus (306 sections, configuration page)",
+   "usage": {
+    "mistral-embed-2312": {
+     "appels": 10,
+     "entree": 81655,
+     "sortie": 0,
+     "non_mesures": 0
+    }
+   },
+   "cout_usd": 0.008165
   }
  ],
  "estimations": []
