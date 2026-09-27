@@ -439,3 +439,38 @@ def test_gate_f_ne_compte_pas_les_questions_du_bloc_sources():
     corps, bloc = rep.split(gate_f.SOURCES_AJOUTEES, 1)
     assert "?" in bloc and len(gate_f._questions(corps + " " + bloc)) == 3     # témoin : l'ancien comptage rougit
     assert len(gate_f._questions("Tu vises quoi ? Où ? En alternance ?")) == 3    # de vraies questions restent comptées
+
+
+# ── Amendement v1.10 (6 ter.17) : citation invalide dans une ligne à puce ──────────────────────────────────────────
+def test_citation_invalide_en_ligne_a_puce_retiree_au_nettoyage():
+    p, _ = _pipeline([
+        _msg(appels=[("chercher_connaissance", {"question": "montant de la CVEC"})]),
+        _msg(f"La CVEC coûte 105 € [[{CVEC}]].\n- Sur chaque fiche tu vois tout [[mm-info-invente-03]].\n- Fin."),
+        _msg(f"La CVEC coûte 105 € [[{CVEC}]].\n- Sur chaque fiche tu vois tout [[mm-info-invente-03]].\n- Fin."),
+    ])
+    r = p.repondre("La CVEC ?", EtatConversation())
+    assert r["trace"]["garantie_citations"] and "invente" not in r["trace"]["reponse_citee"]
+    assert "Sur chaque fiche" not in r["reponse"] and "Fin." in r["reponse"]
+
+
+def test_temoin_l_ancien_retrait_laissait_la_ligne_a_puce():
+    inval = [{"id": "x-01", "phrase": "- Sur chaque fiche tu vois tout [[x-01]]."}]
+    texte = "Intro.\n- Sur chaque fiche tu vois tout [[x-01]].\n- Fin."
+    ancien = {x["phrase"] for x in inval}
+    assert "[[x-01]]" in vf.retirer_phrases(texte, [], [], ancien)[0]                               # l'ancien rougit
+    assert "[[x-01]]" not in vf.retirer_phrases(texte, [], [], vf.phrases_a_retirer_procedure(inval, []))[0]
+
+
+LOT0 = RACINE / "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl"
+
+
+@pytest.mark.skipif(not LOT0.exists(), reason="traces du lot 0 absentes")
+def test_chemin_du_secours_brouillon_d_e17(corpus):
+    """Le secours « brouillon » nettoie le 1er brouillon avec la 1re vérification : sur E17, le marqueur de
+    `mm-info-plateau-03` (ligne à puce) doit disparaître avec le correctif."""
+    r = next(json.loads(x) for x in LOT0.read_text(encoding="utf-8").splitlines() if json.loads(x)["id"] == "E17")
+    t = r["trace"]
+    v = t["verifications"][0]
+    a_retirer = vf.phrases_a_retirer_procedure(v["citations_invalides"], v["nombres_cites"])
+    propre, _ = vf.retirer_phrases(t["brouillons"][0], [], [], a_retirer)
+    assert "[[mm-info-plateau-" not in propre and "[[mm-info-plateau-03]]" in t["reponse_citee"]

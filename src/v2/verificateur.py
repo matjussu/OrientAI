@@ -420,8 +420,15 @@ def faits_non_cites(texte: str, textes_outils: list[str], messages_eleve: list[s
     return out
 
 
+_PUCE = re.compile(r"^\s*(?:[-*•]|\d+[.)]|#+|>)\s+")
+
+
 def phrases_a_retirer_procedure(invalides: list[dict], nombres: list[dict]) -> set[str]:
-    return {x["phrase"] for x in invalides} | ({x["phrase"] for x in nombres} if C2_REECRIT else set())
+    """Phrases à retirer au nettoyage. Amendement v1.10 (CONTRAT-etape6, 6 ter.17) : chaque phrase est donnée aussi sans
+    sa puce de liste, parce que `retirer_phrases` compare les phrases du corps de la ligne, puce ôtée (E17 du lot 0 :
+    « - Sur chaque fiche MonMaster... [[mm-info-plateau-03]] » n'était pas retirée)."""
+    phrases = {x["phrase"] for x in invalides} | ({x["phrase"] for x in nombres} if C2_REECRIT else set())
+    return phrases | {_PUCE.sub("", ph, count=1) for ph in phrases}
 
 
 def message_citations(invalides: list[dict], nombres: list[dict]) -> str:
