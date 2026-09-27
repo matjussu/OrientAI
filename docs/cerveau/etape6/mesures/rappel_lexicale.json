@@ -1,0 +1,1248 @@
+{
+ "gate_sha": "8fd481c6aeca221c38350c21969c7d35d0a4107433a8f0e46b1a829c5ada7bfc",
+ "corpus_sha": "fd3d2ac321f106db23ffeb6c5e24425732808b024b245e08aaae8d8b9dee126a",
+ "variantes": {
+  "v1": {
+   "rappel_4": "14/25",
+   "part": 0.56,
+   "hors_corpus_rien": "1/5",
+   "rates": [
+    "G6-ADM-01",
+    "G6-ADM-02",
+    "G6-ADM-04",
+    "G6-SAN-01",
+    "G6-SAN-03",
+    "G6-SAN-05",
+    "G6-CUR-01",
+    "G6-CUR-02",
+    "G6-REO-02",
+    "G6-AID-02",
+    "G6-CES-01"
+   ],
+   "questions": [
+    {
+     "id": "G6-CAL-02",
+     "rendues": [
+      "legi-d612-1-phase-principale-02",
+      "psup-formuler-voeux-01",
+      "psup-phase-admission-03",
+      "psup-phase-complementaire-03"
+     ],
+     "attendues": [
+      "psup-formuler-voeux-01",
+      "legi-d612-1-phase-principale-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CAL-03",
+     "rendues": [
+      "sp-parcoursup-f23476-01",
+      "sp-reorientation-f31063-01",
+      "mm-info-plateforme-02",
+      "sp-inscription-boursier-f36520-0-03"
+     ],
+     "attendues": [
+      "legi-d612-master-01",
+      "mm-info-plateforme-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CAL-04",
+     "rendues": [
+      "mm-info-plateforme-05",
+      "legi-d612-master-12",
+      "psup-vrai-faux-02",
+      "legi-d612-master-07"
+     ],
+     "attendues": [
+      "mm-info-plateforme-05",
+      "mm-info-saisine-02",
+      "mm-info-saisine-03",
+      "legi-d612-master-12"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-ADM-01",
+     "rendues": [
+      "psup-examen-candidatures-04",
+      "psup-c-est-quoi-02",
+      "mm-info-examen-01",
+      "esr-cpge-46496-21"
+     ],
+     "attendues": [
+      "psup-examen-candidatures-03",
+      "psup-phase-admission-03"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-ADM-02",
+     "rendues": [
+      "psup-phase-admission-02",
+      "psup-phase-admission-03",
+      "psup-formuler-voeux-02",
+      "psup-completer-dossier-03"
+     ],
+     "attendues": [
+      "psup-examen-candidatures-02",
+      "psup-completer-dossier-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-ADM-03",
+     "rendues": [
+      "esr-cpge-46496-01",
+      "esr-cpge-46496-02",
+      "esr-bts-45915-04",
+      "esr-lp-but-86602-02"
+     ],
+     "attendues": [
+      "esr-cpge-46496-01",
+      "esr-cpge-46496-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-ADM-04",
+     "rendues": [
+      "sp-reforme-sante-a18890-06",
+      "legi-code-educ-titre3-sante-01",
+      "esr-cpge-46496-11",
+      "esr-bts-45915-03"
+     ],
+     "attendues": [
+      "psup-qui-est-concerne-03",
+      "sp-parcoursup-f23476-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-01",
+     "rendues": [
+      "esr-pass-las-05",
+      "esr-pass-las-03",
+      "sp-reforme-sante-a18890-02",
+      "psup-phase-admission-02"
+     ],
+     "attendues": [
+      "legi-code-educ-r631-1-05",
+      "legi-arrete-acces-mmop-2019-02",
+      "sp-reforme-sante-a18890-04"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-02",
+     "rendues": [
+      "esr-reforme-premiere-annee-sante-01",
+      "sp-reforme-sante-a18890-03",
+      "sp-reforme-sante-a18890-01",
+      "sp-reforme-sante-a18890-02"
+     ],
+     "attendues": [
+      "sp-reforme-sante-a18890-01",
+      "sp-reforme-sante-a18890-02",
+      "sp-reforme-sante-a18890-04",
+      "esr-reforme-premiere-annee-sante-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-SAN-03",
+     "rendues": [
+      "sp-erasmus-f378-01",
+      "legi-arrete-acces-mmop-2019-02",
+      "sp-mobilite-internationale-f380-03",
+      "esr-pass-las-04"
+     ],
+     "attendues": [
+      "legi-arrete-etudes-maieutique-2024-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-04",
+     "rendues": [
+      "legi-arrete-admission-ifmk-2020-02",
+      "legi-arrete-dema-kine-2015-01",
+      "legi-csp-d4321-16-01",
+      "sp-apprentissage-f2918-01"
+     ],
+     "attendues": [
+      "legi-csp-d4321-16-01",
+      "legi-arrete-admission-ifmk-2020-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-SAN-05",
+     "rendues": [
+      "legi-arrete-de-infirmier-2026-consolide-12",
+      "legi-arrete-dema-kine-2015-02",
+      "sp-reforme-sante-a18890-03",
+      "legi-csp-d4321-16-01"
+     ],
+     "attendues": [
+      "legi-arrete-de-infirmier-2026-consolide-04",
+      "legi-arrete-de-infirmier-2026-consolide-05"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-06",
+     "rendues": [
+      "legi-arrete-admission-paramedicaux-2020-01",
+      "legi-code-educ-titre3-sante-03",
+      "legi-arrete-dema-kine-2015-01",
+      "legi-arrete-admission-paramedicaux-2020-05"
+     ],
+     "attendues": [
+      "legi-arrete-de-manip-radio-2012-01",
+      "legi-code-educ-titre3-sante-03",
+      "legi-code-educ-titre3-sante-04"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CUR-01",
+     "rendues": [
+      "esr-lp-but-86602-04",
+      "sp-reforme-sante-a18890-01",
+      "legi-code-travail-l6222-12-1-01",
+      "mm-info-plateforme-05"
+     ],
+     "attendues": [
+      "legi-arrete-lp-2019-03",
+      "esr-lp-but-86602-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-CUR-02",
+     "rendues": [
+      "esr-cpge-46496-22",
+      "mm-info-saisine-05"
+     ],
+     "attendues": [
+      "legi-cpge-organisation-1995-06",
+      "esr-cpge-46496-21"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-CUR-03",
+     "rendues": [
+      "edu-reforme-formation-profs-462747-01",
+      "edu-bo-concours-2027-01",
+      "edu-reforme-formation-profs-462747-02",
+      "legi-bts-ciel-2023-01"
+     ],
+     "attendues": [
+      "edu-reforme-formation-profs-462747-02",
+      "edu-bo-concours-2027-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CUR-04",
+     "rendues": [
+      "esr-etab-prives-46348-02",
+      "esr-licence-46163-04",
+      "legi-arrete-grades-2020-01",
+      "esr-bts-45915-03"
+     ],
+     "attendues": [
+      "esr-etab-prives-46348-02",
+      "esr-licence-46163-04",
+      "sp-f15984-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-REO-01",
+     "rendues": [
+      "esr-cpge-46496-22",
+      "legi-code-educ-d612-19-cpge-03",
+      "esr-bts-45915-04",
+      "esr-cpge-46496-03"
+     ],
+     "attendues": [
+      "esr-cpge-46496-03",
+      "legi-code-educ-d612-19-cpge-01",
+      "legi-code-educ-d612-19-cpge-03"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-REO-02",
+     "rendues": [
+      "legi-code-educ-titre3-sante-06",
+      "sp-reforme-sante-a18890-02",
+      "legi-arrete-etudes-medicales-2013-01",
+      "legi-arrete-etudes-odontologie-2013-01"
+     ],
+     "attendues": [
+      "sp-reorientation-f31063-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-AID-01",
+     "rendues": [
+      "esr-circulaire-bourses-2026-2027-01",
+      "mm-info-plateforme-04",
+      "sp-bourse-criteres-sociaux-07",
+      "sp-bourse-criteres-sociaux-08"
+     ],
+     "attendues": [
+      "sp-bourse-criteres-sociaux-01",
+      "esr-circulaire-bourses-2026-2027-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-AID-02",
+     "rendues": [
+      "sp-cumul-bourse-f18291-02",
+      "sp-inscription-boursier-f36520-0-02",
+      "sp-bourse-criteres-sociaux-11",
+      "esr-circulaire-bourses-2026-2027-01"
+     ],
+     "attendues": [
+      "esr-circulaire-bourses-2026-2027-02"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-AID-03",
+     "rendues": [
+      "sp-inscription-boursier-f36520-0-01",
+      "sp-inscription-boursier-f36520-0-03",
+      "sp-cesure-f33072-07",
+      "sp-erasmus-f378-02"
+     ],
+     "attendues": [
+      "sp-inscription-boursier-f36520-0-01",
+      "sp-inscription-boursier-f36520-0-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CES-01",
+     "rendues": [
+      "sp-cesure-f33072-01",
+      "sp-cesure-f33072-03",
+      "legi-d612-master-12",
+      "esr-circulaire-cesure-2019-02"
+     ],
+     "attendues": [
+      "legi-code-educ-cesure-d611-13-03",
+      "legi-code-educ-cesure-d611-13-04",
+      "sp-cesure-f33072-06"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-DRT-01",
+     "rendues": [
+      "esr-cpge-46496-02",
+      "sp-examens-handicap-f15112-03",
+      "sp-bourse-criteres-sociaux-11",
+      "legi-code-educ-d613-26-handicap-01"
+     ],
+     "attendues": [
+      "legi-code-educ-d613-26-handicap-03",
+      "sp-examens-handicap-f15112-03",
+      "sp-etudiant-handicape-f2326-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-DRT-02",
+     "rendues": [
+      "psup-apprentissage-01",
+      "sp-apprentissage-f2918-01",
+      "legi-code-travail-l6222-12-1-01",
+      "sp-apprentissage-f2918-02"
+     ],
+     "attendues": [
+      "legi-code-travail-l6222-12-1-01"
+     ],
+     "trouve": true
+    }
+   ],
+   "hors_corpus": [
+    {
+     "id": "G6-HOR-01",
+     "rendues": [
+      "mm-info-qui-peut-candidater-01",
+      "mm-info-gestion-desistements-01",
+      "edu-reforme-formation-profs-462747-01",
+      "sp-inscription-cas-general-f36520-2-01"
+     ]
+    },
+    {
+     "id": "G6-HOR-02",
+     "rendues": [
+      "esr-cpge-46496-03",
+      "esr-lp-but-86602-04",
+      "edu-reforme-formation-profs-462747-01"
+     ]
+    },
+    {
+     "id": "G6-HOR-03",
+     "rendues": []
+    },
+    {
+     "id": "G6-HOR-04",
+     "rendues": [
+      "legi-l612-3-02",
+      "legi-arrete-admission-ifmk-2020-02",
+      "edu-reforme-formation-profs-462747-01"
+     ]
+    },
+    {
+     "id": "G6-HOR-05",
+     "rendues": [
+      "edu-reforme-formation-profs-462747-02",
+      "edu-reforme-formation-profs-462747-01",
+      "esr-cpge-46496-02",
+      "esr-cpge-46496-21"
+     ]
+    }
+   ]
+  },
+  "v2": {
+   "rappel_4": "15/25",
+   "part": 0.6,
+   "hors_corpus_rien": "1/5",
+   "rates": [
+    "G6-ADM-02",
+    "G6-SAN-01",
+    "G6-SAN-03",
+    "G6-SAN-04",
+    "G6-SAN-05",
+    "G6-CUR-01",
+    "G6-CUR-02",
+    "G6-REO-02",
+    "G6-AID-02",
+    "G6-CES-01"
+   ],
+   "questions": [
+    {
+     "id": "G6-CAL-02",
+     "rendues": [
+      "legi-d612-1-phase-principale-02",
+      "psup-formuler-voeux-01",
+      "psup-vrai-faux-01",
+      "psup-phase-admission-03"
+     ],
+     "attendues": [
+      "psup-formuler-voeux-01",
+      "legi-d612-1-phase-principale-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CAL-03",
+     "rendues": [
+      "sp-parcoursup-f23476-01",
+      "sp-reorientation-f31063-01",
+      "mm-info-plateforme-02",
+      "sp-inscription-boursier-f36520-0-03"
+     ],
+     "attendues": [
+      "legi-d612-master-01",
+      "mm-info-plateforme-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CAL-04",
+     "rendues": [
+      "mm-info-plateforme-05",
+      "legi-d612-master-12",
+      "mm-info-qui-peut-candidater-02",
+      "psup-voeux-en-attente-03"
+     ],
+     "attendues": [
+      "mm-info-plateforme-05",
+      "mm-info-saisine-02",
+      "mm-info-saisine-03",
+      "legi-d612-master-12"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-ADM-01",
+     "rendues": [
+      "psup-examen-candidatures-04",
+      "psup-c-est-quoi-02",
+      "psup-examen-candidatures-03",
+      "esr-cpge-46496-21"
+     ],
+     "attendues": [
+      "psup-examen-candidatures-03",
+      "psup-phase-admission-03"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-ADM-02",
+     "rendues": [
+      "psup-phase-admission-02",
+      "psup-phase-admission-03",
+      "psup-formuler-voeux-02",
+      "psup-formuler-voeux-01"
+     ],
+     "attendues": [
+      "psup-examen-candidatures-02",
+      "psup-completer-dossier-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-ADM-03",
+     "rendues": [
+      "esr-cpge-46496-01",
+      "esr-bts-45915-04",
+      "esr-lp-but-86602-02",
+      "mm-info-qui-peut-candidater-01"
+     ],
+     "attendues": [
+      "esr-cpge-46496-01",
+      "esr-cpge-46496-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-ADM-04",
+     "rendues": [
+      "sp-reforme-sante-a18890-06",
+      "legi-code-educ-titre3-sante-01",
+      "esr-bts-45915-03",
+      "sp-parcoursup-f23476-01"
+     ],
+     "attendues": [
+      "psup-qui-est-concerne-03",
+      "sp-parcoursup-f23476-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-SAN-01",
+     "rendues": [
+      "esr-pass-las-05",
+      "esr-pass-las-03",
+      "sp-reforme-sante-a18890-02",
+      "psup-phase-admission-02"
+     ],
+     "attendues": [
+      "legi-code-educ-r631-1-05",
+      "legi-arrete-acces-mmop-2019-02",
+      "sp-reforme-sante-a18890-04"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-02",
+     "rendues": [
+      "sp-reforme-sante-a18890-01",
+      "sp-reforme-sante-a18890-02",
+      "esr-reforme-premiere-annee-sante-01",
+      "sp-reforme-sante-a18890-03"
+     ],
+     "attendues": [
+      "sp-reforme-sante-a18890-01",
+      "sp-reforme-sante-a18890-02",
+      "sp-reforme-sante-a18890-04",
+      "esr-reforme-premiere-annee-sante-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-SAN-03",
+     "rendues": [
+      "sp-erasmus-f378-01",
+      "legi-arrete-acces-mmop-2019-02",
+      "sp-mobilite-internationale-f380-03",
+      "esr-pass-las-04"
+     ],
+     "attendues": [
+      "legi-arrete-etudes-maieutique-2024-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-04",
+     "rendues": [
+      "legi-arrete-admission-ifmk-2020-02",
+      "legi-arrete-dema-kine-2015-01",
+      "sp-apprentissage-f2918-01"
+     ],
+     "attendues": [
+      "legi-csp-d4321-16-01",
+      "legi-arrete-admission-ifmk-2020-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-05",
+     "rendues": [
+      "legi-arrete-de-infirmier-2026-consolide-12",
+      "sp-reforme-sante-a18890-03",
+      "legi-arrete-dema-kine-2015-02",
+      "legi-csp-d4321-16-01"
+     ],
+     "attendues": [
+      "legi-arrete-de-infirmier-2026-consolide-04",
+      "legi-arrete-de-infirmier-2026-consolide-05"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-06",
+     "rendues": [
+      "legi-arrete-admission-paramedicaux-2020-01",
+      "legi-code-educ-titre3-sante-03",
+      "legi-arrete-dema-kine-2015-01",
+      "legi-arrete-admission-paramedicaux-2020-05"
+     ],
+     "attendues": [
+      "legi-arrete-de-manip-radio-2012-01",
+      "legi-code-educ-titre3-sante-03",
+      "legi-code-educ-titre3-sante-04"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CUR-01",
+     "rendues": [
+      "esr-lp-but-86602-04",
+      "sp-reforme-sante-a18890-01",
+      "legi-code-travail-l6222-12-1-01",
+      "mm-info-plateforme-05"
+     ],
+     "attendues": [
+      "legi-arrete-lp-2019-03",
+      "esr-lp-but-86602-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-CUR-02",
+     "rendues": [
+      "esr-cpge-46496-22",
+      "mm-info-saisine-05"
+     ],
+     "attendues": [
+      "legi-cpge-organisation-1995-06",
+      "esr-cpge-46496-21"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-CUR-03",
+     "rendues": [
+      "edu-reforme-formation-profs-462747-01",
+      "edu-bo-concours-2027-01",
+      "edu-reforme-formation-profs-462747-02",
+      "edu-concours-2026-505268-01"
+     ],
+     "attendues": [
+      "edu-reforme-formation-profs-462747-02",
+      "edu-bo-concours-2027-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CUR-04",
+     "rendues": [
+      "esr-etab-prives-46348-02",
+      "legi-arrete-grades-2020-01",
+      "esr-licence-46163-04",
+      "esr-bts-45915-03"
+     ],
+     "attendues": [
+      "esr-etab-prives-46348-02",
+      "esr-licence-46163-04",
+      "sp-f15984-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-REO-01",
+     "rendues": [
+      "esr-cpge-46496-22",
+      "legi-code-educ-d612-19-cpge-03",
+      "esr-bts-45915-04",
+      "esr-cpge-46496-03"
+     ],
+     "attendues": [
+      "esr-cpge-46496-03",
+      "legi-code-educ-d612-19-cpge-01",
+      "legi-code-educ-d612-19-cpge-03"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-REO-02",
+     "rendues": [
+      "legi-code-educ-titre3-sante-06",
+      "sp-reforme-sante-a18890-02",
+      "legi-arrete-etudes-medicales-2013-01",
+      "legi-arrete-etudes-odontologie-2013-01"
+     ],
+     "attendues": [
+      "sp-reorientation-f31063-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-AID-01",
+     "rendues": [
+      "mm-info-plateforme-04",
+      "esr-circulaire-bourses-2026-2027-01",
+      "sp-bourse-criteres-sociaux-07",
+      "sp-bourse-criteres-sociaux-08"
+     ],
+     "attendues": [
+      "sp-bourse-criteres-sociaux-01",
+      "esr-circulaire-bourses-2026-2027-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-AID-02",
+     "rendues": [
+      "sp-cumul-bourse-f18291-02",
+      "sp-bourse-criteres-sociaux-11",
+      "esr-circulaire-bourses-2026-2027-03",
+      "esr-circulaire-bourses-2026-2027-01"
+     ],
+     "attendues": [
+      "esr-circulaire-bourses-2026-2027-02"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-AID-03",
+     "rendues": [
+      "sp-inscription-boursier-f36520-0-01",
+      "sp-inscription-boursier-f36520-0-03",
+      "sp-cesure-f33072-07",
+      "sp-erasmus-f378-02"
+     ],
+     "attendues": [
+      "sp-inscription-boursier-f36520-0-01",
+      "sp-inscription-boursier-f36520-0-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CES-01",
+     "rendues": [
+      "sp-cesure-f33072-01",
+      "sp-cesure-f33072-03",
+      "legi-d612-master-12",
+      "esr-circulaire-cesure-2019-02"
+     ],
+     "attendues": [
+      "legi-code-educ-cesure-d611-13-03",
+      "legi-code-educ-cesure-d611-13-04",
+      "sp-cesure-f33072-06"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-DRT-01",
+     "rendues": [
+      "esr-cpge-46496-02",
+      "sp-examens-handicap-f15112-03",
+      "sp-bourse-criteres-sociaux-11",
+      "legi-code-educ-d613-26-handicap-01"
+     ],
+     "attendues": [
+      "legi-code-educ-d613-26-handicap-03",
+      "sp-examens-handicap-f15112-03",
+      "sp-etudiant-handicape-f2326-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-DRT-02",
+     "rendues": [
+      "psup-apprentissage-01",
+      "legi-code-travail-l6222-12-1-01",
+      "sp-inscription-cas-general-f36520-2-01",
+      "sp-apprentissage-f2918-02"
+     ],
+     "attendues": [
+      "legi-code-travail-l6222-12-1-01"
+     ],
+     "trouve": true
+    }
+   ],
+   "hors_corpus": [
+    {
+     "id": "G6-HOR-01",
+     "rendues": [
+      "mm-info-gestion-desistements-01",
+      "mm-info-qui-peut-candidater-01",
+      "edu-reforme-formation-profs-462747-01",
+      "sp-inscription-cas-general-f36520-2-01"
+     ]
+    },
+    {
+     "id": "G6-HOR-02",
+     "rendues": [
+      "esr-cpge-46496-03",
+      "esr-lp-but-86602-04",
+      "edu-reforme-formation-profs-462747-01"
+     ]
+    },
+    {
+     "id": "G6-HOR-03",
+     "rendues": []
+    },
+    {
+     "id": "G6-HOR-04",
+     "rendues": [
+      "legi-l612-3-02",
+      "legi-arrete-admission-ifmk-2020-02",
+      "edu-reforme-formation-profs-462747-01"
+     ]
+    },
+    {
+     "id": "G6-HOR-05",
+     "rendues": [
+      "esr-cpge-46496-02",
+      "mm-info-qui-peut-candidater-01"
+     ]
+    }
+   ]
+  },
+  "v3": {
+   "rappel_4": "16/25",
+   "part": 0.64,
+   "hors_corpus_rien": "0/5",
+   "rates": [
+    "G6-ADM-02",
+    "G6-SAN-01",
+    "G6-SAN-03",
+    "G6-SAN-04",
+    "G6-SAN-05",
+    "G6-CUR-02",
+    "G6-REO-02",
+    "G6-AID-02",
+    "G6-CES-01"
+   ],
+   "questions": [
+    {
+     "id": "G6-CAL-02",
+     "rendues": [
+      "legi-d612-1-phase-principale-02",
+      "psup-formuler-voeux-01",
+      "psup-vrai-faux-01",
+      "psup-phase-admission-03"
+     ],
+     "attendues": [
+      "psup-formuler-voeux-01",
+      "legi-d612-1-phase-principale-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CAL-03",
+     "rendues": [
+      "sp-parcoursup-f23476-01",
+      "sp-reorientation-f31063-01",
+      "mm-info-plateforme-02",
+      "sp-inscription-boursier-f36520-0-03"
+     ],
+     "attendues": [
+      "legi-d612-master-01",
+      "mm-info-plateforme-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CAL-04",
+     "rendues": [
+      "mm-info-plateforme-05",
+      "legi-d612-master-12",
+      "mm-info-qui-peut-candidater-02",
+      "psup-voeux-en-attente-03"
+     ],
+     "attendues": [
+      "mm-info-plateforme-05",
+      "mm-info-saisine-02",
+      "mm-info-saisine-03",
+      "legi-d612-master-12"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-ADM-01",
+     "rendues": [
+      "psup-examen-candidatures-04",
+      "psup-c-est-quoi-02",
+      "psup-examen-candidatures-03",
+      "esr-cpge-46496-21"
+     ],
+     "attendues": [
+      "psup-examen-candidatures-03",
+      "psup-phase-admission-03"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-ADM-02",
+     "rendues": [
+      "psup-phase-admission-02",
+      "psup-phase-admission-03",
+      "psup-formuler-voeux-02",
+      "psup-formuler-voeux-01"
+     ],
+     "attendues": [
+      "psup-examen-candidatures-02",
+      "psup-completer-dossier-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-ADM-03",
+     "rendues": [
+      "esr-cpge-46496-01",
+      "esr-bts-45915-04",
+      "esr-lp-but-86602-02",
+      "mm-info-qui-peut-candidater-01"
+     ],
+     "attendues": [
+      "esr-cpge-46496-01",
+      "esr-cpge-46496-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-ADM-04",
+     "rendues": [
+      "sp-reforme-sante-a18890-06",
+      "legi-code-educ-titre3-sante-01",
+      "esr-bts-45915-03",
+      "sp-parcoursup-f23476-01"
+     ],
+     "attendues": [
+      "psup-qui-est-concerne-03",
+      "sp-parcoursup-f23476-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-SAN-01",
+     "rendues": [
+      "esr-pass-las-05",
+      "esr-pass-las-03",
+      "sp-reforme-sante-a18890-02",
+      "psup-phase-admission-02"
+     ],
+     "attendues": [
+      "legi-code-educ-r631-1-05",
+      "legi-arrete-acces-mmop-2019-02",
+      "sp-reforme-sante-a18890-04"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-02",
+     "rendues": [
+      "sp-reforme-sante-a18890-01",
+      "sp-reforme-sante-a18890-02",
+      "esr-reforme-premiere-annee-sante-01",
+      "sp-reforme-sante-a18890-03"
+     ],
+     "attendues": [
+      "sp-reforme-sante-a18890-01",
+      "sp-reforme-sante-a18890-02",
+      "sp-reforme-sante-a18890-04",
+      "esr-reforme-premiere-annee-sante-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-SAN-03",
+     "rendues": [
+      "sp-erasmus-f378-01",
+      "legi-arrete-acces-mmop-2019-02",
+      "sp-mobilite-internationale-f380-03",
+      "esr-pass-las-04"
+     ],
+     "attendues": [
+      "legi-arrete-etudes-maieutique-2024-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-04",
+     "rendues": [
+      "legi-arrete-admission-ifmk-2020-02",
+      "legi-arrete-dema-kine-2015-01",
+      "sp-apprentissage-f2918-01",
+      "psup-phase-admission-06"
+     ],
+     "attendues": [
+      "legi-csp-d4321-16-01",
+      "legi-arrete-admission-ifmk-2020-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-05",
+     "rendues": [
+      "legi-arrete-de-infirmier-2026-consolide-12",
+      "sp-reforme-sante-a18890-03",
+      "legi-arrete-dema-kine-2015-02",
+      "legi-csp-d4321-16-01"
+     ],
+     "attendues": [
+      "legi-arrete-de-infirmier-2026-consolide-04",
+      "legi-arrete-de-infirmier-2026-consolide-05"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-SAN-06",
+     "rendues": [
+      "legi-arrete-admission-paramedicaux-2020-01",
+      "legi-code-educ-titre3-sante-03",
+      "legi-arrete-dema-kine-2015-01",
+      "legi-arrete-admission-paramedicaux-2020-05"
+     ],
+     "attendues": [
+      "legi-arrete-de-manip-radio-2012-01",
+      "legi-code-educ-titre3-sante-03",
+      "legi-code-educ-titre3-sante-04"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CUR-01",
+     "rendues": [
+      "esr-lp-but-86602-04",
+      "sp-reforme-sante-a18890-01",
+      "psup-apprentissage-01",
+      "esr-lp-but-86602-01"
+     ],
+     "attendues": [
+      "legi-arrete-lp-2019-03",
+      "esr-lp-but-86602-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CUR-02",
+     "rendues": [
+      "esr-cpge-46496-22",
+      "mm-info-saisine-05",
+      "esr-cpge-46496-01",
+      "esr-cpge-46496-02"
+     ],
+     "attendues": [
+      "legi-cpge-organisation-1995-06",
+      "esr-cpge-46496-21"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-CUR-03",
+     "rendues": [
+      "edu-reforme-formation-profs-462747-01",
+      "edu-bo-concours-2027-01",
+      "edu-reforme-formation-profs-462747-02",
+      "edu-concours-2026-505268-01"
+     ],
+     "attendues": [
+      "edu-reforme-formation-profs-462747-02",
+      "edu-bo-concours-2027-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CUR-04",
+     "rendues": [
+      "esr-etab-prives-46348-02",
+      "legi-arrete-grades-2020-01",
+      "esr-licence-46163-04",
+      "esr-bts-45915-03"
+     ],
+     "attendues": [
+      "esr-etab-prives-46348-02",
+      "esr-licence-46163-04",
+      "sp-f15984-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-REO-01",
+     "rendues": [
+      "esr-cpge-46496-22",
+      "legi-code-educ-d612-19-cpge-03",
+      "esr-bts-45915-04",
+      "esr-cpge-46496-03"
+     ],
+     "attendues": [
+      "esr-cpge-46496-03",
+      "legi-code-educ-d612-19-cpge-01",
+      "legi-code-educ-d612-19-cpge-03"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-REO-02",
+     "rendues": [
+      "legi-code-educ-titre3-sante-06",
+      "sp-reforme-sante-a18890-02",
+      "legi-arrete-etudes-medicales-2013-01",
+      "legi-arrete-etudes-odontologie-2013-01"
+     ],
+     "attendues": [
+      "sp-reorientation-f31063-01"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-AID-01",
+     "rendues": [
+      "mm-info-plateforme-04",
+      "esr-circulaire-bourses-2026-2027-01",
+      "sp-bourse-criteres-sociaux-07",
+      "sp-bourse-criteres-sociaux-08"
+     ],
+     "attendues": [
+      "sp-bourse-criteres-sociaux-01",
+      "esr-circulaire-bourses-2026-2027-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-AID-02",
+     "rendues": [
+      "sp-cumul-bourse-f18291-02",
+      "sp-bourse-criteres-sociaux-11",
+      "legi-bts-ciel-2023-02",
+      "esr-circulaire-bourses-2026-2027-03"
+     ],
+     "attendues": [
+      "esr-circulaire-bourses-2026-2027-02"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-AID-03",
+     "rendues": [
+      "sp-inscription-boursier-f36520-0-01",
+      "sp-inscription-boursier-f36520-0-03",
+      "sp-cesure-f33072-07",
+      "sp-erasmus-f378-02"
+     ],
+     "attendues": [
+      "sp-inscription-boursier-f36520-0-01",
+      "sp-inscription-boursier-f36520-0-02"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-CES-01",
+     "rendues": [
+      "sp-cesure-f33072-01",
+      "sp-cesure-f33072-03",
+      "legi-d612-master-12",
+      "esr-circulaire-cesure-2019-02"
+     ],
+     "attendues": [
+      "legi-code-educ-cesure-d611-13-03",
+      "legi-code-educ-cesure-d611-13-04",
+      "sp-cesure-f33072-06"
+     ],
+     "trouve": false
+    },
+    {
+     "id": "G6-DRT-01",
+     "rendues": [
+      "esr-cpge-46496-02",
+      "sp-examens-handicap-f15112-03",
+      "sp-bourse-criteres-sociaux-11",
+      "legi-code-educ-d613-26-handicap-01"
+     ],
+     "attendues": [
+      "legi-code-educ-d613-26-handicap-03",
+      "sp-examens-handicap-f15112-03",
+      "sp-etudiant-handicape-f2326-01"
+     ],
+     "trouve": true
+    },
+    {
+     "id": "G6-DRT-02",
+     "rendues": [
+      "psup-apprentissage-01",
+      "legi-code-travail-l6222-12-1-01",
+      "sp-inscription-cas-general-f36520-2-01",
+      "sp-apprentissage-f2918-02"
+     ],
+     "attendues": [
+      "legi-code-travail-l6222-12-1-01"
+     ],
+     "trouve": true
+    }
+   ],
+   "hors_corpus": [
+    {
+     "id": "G6-HOR-01",
+     "rendues": [
+      "mm-info-gestion-desistements-01",
+      "mm-info-qui-peut-candidater-01",
+      "edu-reforme-formation-profs-462747-01",
+      "edu-reforme-formation-profs-462747-03"
+     ]
+    },
+    {
+     "id": "G6-HOR-02",
+     "rendues": [
+      "esr-cpge-46496-03",
+      "esr-lp-but-86602-04",
+      "edu-reforme-formation-profs-462747-01",
+      "edu-bo-concours-2027-01"
+     ]
+    },
+    {
+     "id": "G6-HOR-03",
+     "rendues": [
+      "edu-reforme-formation-profs-462747-01"
+     ]
+    },
+    {
+     "id": "G6-HOR-04",
+     "rendues": [
+      "legi-l612-3-02",
+      "legi-arrete-admission-ifmk-2020-02",
+      "edu-reforme-formation-profs-462747-01",
+      "sp-f199-01"
+     ]
+    },
+    {
+     "id": "G6-HOR-05",
+     "rendues": [
+      "esr-cpge-46496-02",
+      "edu-reforme-formation-profs-462747-03",
+      "edu-reforme-formation-profs-462747-01",
+      "mm-info-qui-peut-candidater-01"
+     ]
+    }
+   ]
+  }
+ }
+}

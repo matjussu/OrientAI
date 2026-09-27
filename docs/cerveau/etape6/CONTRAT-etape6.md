@@ -1,9 +1,13 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v1.1, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1.2, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
 relevées par Jarvis (section 11).
+
+v1.2 (27/09, palier 0 hors ligne, avant l'indexation sémantique) : la bascule vers la recherche mixte se déclenche
+(rappel lexical 56 à 64 % sur 25), fusion et règle du seuil écrites avant la mesure, repli lexical en cas de panne,
+section 6 ter.
 
 v1.1 (27/09, après la livraison des sources, avant le gel du gate et avant tout code) : corpus intégré sans
 réécriture, gate G6 rempli (60 faits, 8 interdits), CAL-01 en « non_publie », critères G3, G4 et G7 précisés, contrôle
@@ -718,6 +722,67 @@ Le moyen du contrôle manuel ADR-026, puisque mes trois instruments sont arrêt�
 - c) un nouveau tirage limité aux domaines sans défi (service-public.fr, education.gouv.fr,
   enseignementsup-recherche.gouv.fr, parcoursup.gouv.fr). Il est biaisé : Légifrance et MonMaster, 46 sources sur 91,
   sortiraient du contrôle.
+
+## 6 ter. Amendement v1.2 (27/09, palier 0 hors ligne, AVANT l'indexation sémantique et avant tout appel)
+
+### 6 ter.1 Constat : la règle de bascule de la section 4.2 se déclenche
+
+**Mesure hors ligne, sans appel d'API.** Rappel à 4 des sections attendues du gate G6 gelé, sur les 25 questions
+« corpus » et « statut » (et non 26 : G6-CAL-01 est passée en « non_publie », section 6 bis.2). La requête est le texte
+de la question de l'élève, ce qui est le pire cas, puisque le modèle reformule. S'y ajoute « rien trouvé » sur les 5
+questions hors corpus.
+
+Trois variantes générales ont été essayées, jamais une par question, et toutes sont publiées :
+
+| variante | règle | rappel à 4 | « rien trouvé » hors corpus |
+|---|---|---|---|
+| v1 | pluriel ôté, préfixe tronqué de 2 lettres au-delà de 6, au moins 2 termes | 14/25 = 56,0 % | 1/5 |
+| v2 | racinisation par une liste de suffixes, au moins 2 termes | 15/25 = 60,0 % | 1/5 |
+| v3 | v2, ou un terme présent dans l'intertitre | 16/25 = 64,0 % | 0/5 |
+
+- **Ratés en v2** : ADM-02, SAN-01, SAN-03, SAN-04, SAN-05, CUR-01, CUR-02, REO-02, AID-02, CES-01. Ce sont surtout des
+  paraphrases (« tenter médecine combien de fois » contre « présenter deux fois sa candidature ») et des mots que le
+  corpus n'emploie pas (« sage-femme » contre « maïeutique »).
+- Rejouable par `python -m src.eval.multiversion.gate_g6 rappel --mode lexicale`, qui écrit
+  `docs/cerveau/etape6/mesures/rappel_lexicale.json`.
+
+Toutes les variantes sont sous 90 %. **On passe à C, la recherche mixte.** C'est la règle écrite d'avance, validée
+avec E6-3 (10878). Feu vert de Jarvis pour les appels d'embedding le 27/09 à 02h13.
+
+### 6 ter.2 Recherche mixte, écrite avant de la mesurer
+
+**Deux classements** :
+- le lexical (v2), ordonné par BM25 ;
+- le sémantique : cosinus entre l'embedding de la question et celui de chaque section (intertitre + texte), avec
+  `mistral-embed-2312`. Ce sont les 30 premières sections.
+
+**Fusion** : RRF avec k = 60 (constante `RRF_K`), puis tri par score fusionné, et l'identifiant pour départager.
+
+**« Rien trouvé »** : en mixte, **une section n'est rendue que si son cosinus atteint `SEUIL_COSINUS`**. Le lexical
+classe, il ne décide pas de la pertinence. Sinon, les correspondances de mots communs (« concours », « école »)
+rendraient des sections sur les questions hors corpus, comme en lexical.
+
+**Règle de réglage du seuil, écrite avant la mesure** :
+- `SEUIL_COSINUS` est la plus petite valeur, sur une grille de 0,005, strictement au-dessus du meilleur cosinus
+  obtenu par les 5 questions hors corpus du gate G6. Ainsi, les 5 rendent « rien trouvé » par construction ;
+- il est réglé sur le seul gate G6, jamais sur les bancs ;
+- **puis on mesure le rappel à 4 des 25 questions avec ce seuil.** S'il reste sous 90 %, on s'arrête et on le dit à
+  Jarvis, sans autre réglage.
+
+**Index** : `data/procedures/embeddings-mistral-embed-2312.npz`, qui contient les ids, les vecteurs, l'empreinte de
+`sections.jsonl` et le modèle. Un index d'une autre version du corpus est refusé. Les embeddings des questions du gate
+sont gardés dans `docs/cerveau/etape6/mesures/embeddings_questions_g6.npz`, liés au sha du gate.
+
+**Panne de l'API d'embedding** (condition de Jarvis). La recherche se replie sur le lexical, avec sa règle d'au moins
+2 termes. Le tour n'échoue pas. La trace le marque (`repli_lexical`), et le compteur est publié au rapport. Le sabotage
+`embed_coupe` le prouve : l'API coupée, l'outil rend quand même un résultat, marqué lexical.
+
+**Budget** (condition de Jarvis). Les appels d'embedding comptent dans les 17,50 USD, au registre du palier 0 :
+`results/multiversion/2026-09-27_v2e6/budget.json`, hors tours.
+- Plafond propre : 0,05 USD. Avant chaque lot, on estime le coût (1 jeton pour 3 caractères, estimation prudente) et on
+  s'arrête si le plafond est dépassé.
+- L'usage réel est relevé par `ClientCompte`, au prix de `config.PRICES`.
+- Identifiant exact : `mistral-embed-2312`.
 
 ## 7. Périmètre du lot
 
