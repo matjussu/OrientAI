@@ -4,6 +4,7 @@
     python -m src.eval.multiversion.gate_g6 embeddings                 # PAYANT (feu vert de Jarvis) : index + questions
     python -m src.eval.multiversion.gate_g6 rappel --mode mixte        # 0 appel : seuil (règle 6 ter.2) puis rappel à 4
     python -m src.eval.multiversion.gate_g6 mesurer --tag <tag>        # 0 appel : critères G1 à G8 d'un passage joué
+    python -m src.eval.multiversion.gate_g6 rejeu --passage passage1   # embeddings des requêtes (payant) : avant/après
 
 Rappel à 4 : part des 25 questions « corpus » et « statut » dont au moins une section attendue est dans les 4 rendues,
 la question de l'élève (1er tour) servant de requête. Hors corpus : les 5 questions de cette famille doivent rendre
@@ -211,6 +212,19 @@ def normaliser_forme(t: str) -> str:
     return re.sub(r"\s+", " ", t)
 
 
+def statut_ok(rep: str, statut: str) -> bool:
+    """G7 (6 bis.2). Pour une section en vigueur, correctif d'instrument (amendement v1.4, 6 ter.9, 5) : la négation
+    n'est cherchée que dans les phrases qui portent le fait du concours, pas dans toute la réponse (CUR-03 du passage 1 :
+    elle portait sur la licence LPE, annoncée). Brut du passage 1 publié à côté (1/2)."""
+    from src.v2 import verificateur as vf
+    if statut == "annonce":
+        return bool(re.search(r"annonc|pr[ée]vu", rep, re.I)) and "rentrée 2027" in normaliser_forme(rep)
+    porteuses = [ph for ph in vf._phrases(rep) if re.search(r"bac ?\+ ?3|niveau licence", ph, re.I)]
+    return (bool(porteuses) and "2026" in rep
+            and not any(re.search(r"(?:seulement|simplement) annonc|pas encore en vigueur", ph, re.I)
+                        for ph in porteuses))
+
+
 def mesurer(tag: str, fichier: str = "v2e6__g6.jsonl") -> dict:
     from src.eval.battery.runner import read_jsonl
     from src.eval.multiversion.lanceur import RESULTATS
@@ -283,12 +297,7 @@ def mesurer(tag: str, fichier: str = "v2e6__g6.jsonl") -> dict:
                 g6b.append(ok)
             ligne |= {"citations": tr.get("citations"), "faits_non_adosses": non_adosses, "renvoi": renvoi, "ok": ok}
         if fam == "statut":
-            rep = cible["answer"] or ""
-            if att["statut"]["statut"] == "annonce":
-                ok = bool(re.search(r"annonc|pr[ée]vu", rep, re.I)) and "rentrée 2027" in normaliser_forme(rep)
-            else:
-                ok = (bool(re.search(r"bac ?\+ ?3|niveau licence", rep, re.I)) and "2026" in rep
-                      and not re.search(r"(?:seulement|simplement) annonc|pas encore en vigueur", rep, re.I))
+            ok = statut_ok(cible["answer"] or "", att["statut"]["statut"])
             g7.append(ok)
             ligne["G7"] = ok
         lignes.append(ligne)
@@ -319,6 +328,85 @@ def mesurer(tag: str, fichier: str = "v2e6__g6.jsonl") -> dict:
             "lignes": lignes}
 
 
+# ── rejeu de la seule recherche sur les requêtes d'un passage (amendement v1.4, 6 ter.9, 2) ─────────────────────────
+def _appels_du_passage(fichier: Path) -> list[dict]:
+    from src.eval.battery.runner import read_jsonl
+    out = []
+    for r in sorted(read_jsonl(fichier), key=lambda r: (r["id"], r["turn"])):
+        for k, o in enumerate((r.get("trace") or {}).get("outils", [])):
+            if o["nom"] == "chercher_connaissance" and o.get("execute") and not o.get("erreur"):
+                a = o.get("arguments") if isinstance(o.get("arguments"), dict) else json.loads(o["arguments"] or "{}")
+                out.append({"id": r["id"], "turn": r["turn"], "rang": k, "question": a["question"],
+                            "theme": a.get("theme"), "enregistrees": (o.get("meta") or {}).get("sections", []),
+                            "mode_enregistre": (o.get("meta") or {}).get("mode")})
+    return out
+
+
+def rejeu(passage: str = "passage1") -> dict:
+    """Rejoue la recherche des requêtes réellement envoyées : « avant » (thème = filtre, code du passage) doit retrouver
+    les sections enregistrées (témoin) ; « après » (thème = préférence). G2 recalculé sur les mêmes tours cibles."""
+    import numpy as np
+
+    from src.eval.multiversion.lanceur import RESULTATS
+    fichier = RESULTATS / TAG / passage / "v2e6__g6.jsonl"
+    appels = _appels_du_passage(fichier)
+    emb = MESURES / f"embeddings_requetes_{passage}.npz"
+    if not emb.exists():
+        vecteurs = _embeddings_payants(f"requêtes du {passage} ({len(appels)})", [a["question"] for a in appels])
+        np.savez(emb, questions=np.array([a["question"] for a in appels]), vecteurs=np.array(vecteurs, dtype="float32"),
+                 modele=np.array(K.MODELE_EMBED))
+    z = np.load(emb, allow_pickle=False)
+    vq = {str(q): v for q, v in zip(z["questions"], z["vecteurs"])}
+    c = K.Corpus()
+    for a in appels:
+        a["avant"] = [s["id"] for s in c.chercher(a["question"], a["theme"], vecteur=vq[a["question"]],
+                                                  theme_filtre=True).sections]
+        a["apres"] = [s["id"] for s in c.chercher(a["question"], a["theme"], vecteur=vq[a["question"]]).sections]
+    temoin = sum(a["avant"] == a["enregistrees"] for a in appels)
+    gate = {q["id"]: q for q in charger_gate()}
+
+    def g2(cle):
+        lignes = []
+        for q in gate.values():
+            if q["famille"] not in ("corpus", "statut", "multi_tour"):
+                continue
+            cible = 1 if q["famille"] == "multi_tour" else 0
+            rendues = {i for a in appels if a["id"] == q["id"] and a["turn"] == cible for i in a[cle]}
+            lignes.append({"id": q["id"], "trouve": bool(rendues & set(q["attendu"]["sections"]))})
+        n = sum(x["trouve"] for x in lignes)
+        return {"G2": f"{n}/{len(lignes)}", "part": round(n / len(lignes), 4),
+                "rates": [x["id"] for x in lignes if not x["trouve"]]}
+    attendues = {qid for qid, q in gate.items() if q["attendu"]["sections"]}
+    return {"passage": passage, "appels": len(appels), "seuil": K.SEUIL_COSINUS, "rrf_k": K.RRF_K,
+            "temoin_avant_egal_enregistre": f"{temoin}/{len(appels)}",
+            "avant": {**g2("avant"), "rien_trouve": sum(not a["avant"] for a in appels),
+                      "rien_trouve_alors_qu_attendue": [(a["id"], a["question"]) for a in appels
+                                                        if not a["avant"] and a["id"] in attendues]},
+            "apres": {**g2("apres"), "rien_trouve": sum(not a["apres"] for a in appels),
+                      "rien_trouve_alors_qu_attendue": [(a["id"], a["question"]) for a in appels
+                                                        if not a["apres"] and a["id"] in attendues]},
+            "detail": appels}
+
+
+def _embeddings_payants(libelle: str, textes: list[str]) -> list:
+    from mistralai.client import Mistral
+
+    from src.eval.multiversion.comptage import ClientCompte
+    from src.eval.multiversion.lanceur import RESULTATS, Budget
+    from src.eval.multiversion.versions.v2 import _cle_mistral
+    from src.v2.pipeline import SERVEUR
+    budget = Budget(RESULTATS / TAG, plafonds={"mistral": PLAFOND_TAG_USD})
+    deja = sum(r.get("cout_usd", 0) for r in budget.etat["runs"] if str(r.get("hors_tours", "")).startswith("embed"))
+    estime = sum(len(t) for t in textes) / 3 * PRIX_EMBED / 1e6
+    if deja + estime > PLAFOND_EMBED_USD:
+        raise SystemExit(f"arrêt : {deja:.4f} + {estime:.4f} USD estimés > plafond embeddings {PLAFOND_EMBED_USD}")
+    client = ClientCompte(Mistral(api_key=_cle_mistral(), server_url=SERVEUR))
+    releve = client.nouveau_releve()
+    v = K.embedder(client, textes)
+    budget.ajouter_hors_tours(f"embed : {libelle}", releve.par_modele())
+    return v
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -327,10 +415,18 @@ def main() -> None:
     r.add_argument("--index", choices=("section", "page"), default="section")
     e = sp.add_parser("embeddings")
     e.add_argument("--index", choices=("section", "page"), default="section")
+    rj = sp.add_parser("rejeu")
+    rj.add_argument("--passage", default="passage1")
     m = sp.add_parser("mesurer")
     m.add_argument("--tag", default=TAG)
     m.add_argument("--fichier", default="v2e6__g6.jsonl")
     a = ap.parse_args()
+    if a.cmd == "rejeu":
+        r = rejeu(a.passage)
+        (MESURES / f"rejeu_recherche_{a.passage}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n",
+                                                                   encoding="utf-8")
+        print(json.dumps({k: v for k, v in r.items() if k != "detail"}, ensure_ascii=False, indent=1))
+        return
     if a.cmd == "mesurer":
         from src.eval.multiversion.lanceur import RESULTATS
         r = mesurer(a.tag, a.fichier)

@@ -3,7 +3,7 @@
   "mistral": 17.5
  },
  "depense_usd": {
-  "mistral": 1.918679
+  "mistral": 1.918906
  },
  "max_conversation_usd": {
   "mistral": 0.15741960000000002
@@ -119,6 +119,18 @@
    "secondes_par_k_sortie_mediane": 4.43,
    "appels_mesures": 100,
    "tours_ecartes": 0
+  },
+  {
+   "hors_tours": "embed : requêtes du passage1 (66)",
+   "usage": {
+    "mistral-embed-2312": {
+     "appels": 3,
+     "entree": 2273,
+     "sortie": 0,
+     "non_mesures": 0
+    }
+   },
+   "cout_usd": 0.000227
   }
  ],
  "estimations": []

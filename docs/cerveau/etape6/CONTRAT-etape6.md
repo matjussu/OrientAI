@@ -1043,6 +1043,54 @@ est publiée.
 
 **Ensuite, arrêt** : pas de passage 2 avant le feu vert de Jarvis, qui attend la réponse de Matteo sur le prompt.
 
+### 6 ter.10 Correctifs v1.4 : réalisés et vérifiés (27/09, sans GLM)
+
+**1. Thème en préférence.**
+- Code : `Corpus._lexicale` et `Corpus.chercher`. Le thème passe avant l'identifiant dans le tri, sans filtre.
+  L'ancien comportement (`theme_filtre=True`) ne sert qu'au rejeu.
+- Témoin : `test_theme_est_une_preference_pas_un_filtre`. La question de AID-03 avec le mauvais thème (T8) perd sa
+  section avec le filtre, et la retrouve sans.
+
+**2. Rejeu de la recherche** (`python -m src.eval.multiversion.gate_g6 rejeu --passage passage1`, qui écrit
+`mesures/rejeu_recherche_passage1.json`).
+- Il porte sur **66 requêtes**, pas 67 : la 67e (ADM-04) n'a pas été exécutée, plafond de 6 outils atteint.
+- Embeddings : 2 273 jetons, 0,00023 USD. Cumul des embeddings : 0,01561 USD.
+- **Témoin « avant » : 64/66 requêtes retrouvent exactement les sections enregistrées.** Les 2 écarts viennent de la
+  variation de l'API d'embedding, pas du code : REO-01 (`psup-qui-est-concerne-03` à 0,8201 au run, 0,8199
+  aujourd'hui, de part et d'autre du seuil) et SAN-04 (deux sections à égalité, 0,8606 et 0,8609, qui échangent leur
+  rang). **La marge autour du seuil est de l'ordre de ce bruit (±0,0003)** : c'est un constat, pas un réglage.
+
+| | avant (thème = filtre) | après (thème = préférence) |
+|---|---|---|
+| G2 recalculé | 22/27 = 81,5 % | **23/27 = 85,2 %** |
+| ratés | ADM-02, ADM-03, ADM-04, CUR-01, AID-02 | ADM-03, SAN-04, CUR-01, AID-02 |
+| « rien trouvé » (66 appels) | 13 | **9** |
+
+- ADM-02 et ADM-04 sont gagnés. SAN-04 est perdu : sans le filtre T4, deux sections de l'arrêté de dispense de kiné
+  (T6) passent devant la section attendue.
+- **Toujours sous 90 %.** Conformément à 6 ter.9, on n'ajuste rien d'autre sur ces requêtes. G2 au passage 2, avec
+  les nouvelles requêtes du modèle, reste la mesure qui décide.
+
+**3. C2 en publication seule** : `C2_REECRIT = False`. Témoin : `test_c2_publie_sans_reecrire`, où un nombre hors
+section est tracé mais ne déclenche plus de réécriture.
+
+**4. URL décodées** dans la liste « Sources ».
+- Sur les 35 rendus du passage 1 retraités hors ligne, G8 compte 0 non adossé (`test_g8_sur_les_rendus_du_passage1_retraites`).
+- Nouveau levier `url_encodee` : il rend les URL encodées, et G8 rougit (`test_sabotage_url_encodee_fait_rougir_g8`).
+
+**5. G7, correctif d'instrument** (`gate_g6.statut_ok`).
+- Recompte du passage 1 avec les instruments v1.4 : G7 = **2/2**, contre 1/2 en brut, toujours publié
+  (`mesures/gate_g6_passage1_recompte_v14.json`).
+- Témoin : la même réponse, avec une négation portée par la phrase du concours, échoue.
+
+**6. Prompt v2.1 préparé, NON chargé** : `prompt_conseiller_v2_1.txt` (sha256 `6a0670df8843`, 7 626 octets) et
+`prompt_v2_v2_1.diff`. Une phrase est ajoutée à « Hors de l'informatique... » : « Une réponse générale ne donne ni
+modalités d'admission, ni concours ou épreuves, ni durées d'études : ce qui n'est pas dans une section rendue par
+chercher_connaissance, tu le renvoies vers la source officielle. » Il sera enregistré dans `src/v2/prompt.py` et figé
+seulement avec l'accord de Matteo.
+
+**Tests** : 42 pour l'étape 6. **Arrêt** : pas de passage 2 avant le feu vert de Jarvis.
+
 ## 7. Périmètre du lot
 
 **Dans l'étape 6** :

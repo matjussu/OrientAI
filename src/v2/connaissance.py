@@ -152,19 +152,26 @@ class Corpus:
         return self._vecteurs
 
     # recherche
-    def _lexicale(self, termes: list[str], theme: str | None) -> list[str]:
+    def _lexicale(self, termes: list[str], theme: str | None, filtre: bool = False) -> list[str]:
+        """Amendement v1.4 (6 ter.9, 1) : le thème ne filtre plus, il départage à score égal (avant l'identifiant).
+        `filtre=True` rejoue l'ancien comportement, pour le rejeu « avant » du passage 1 seulement."""
         if not termes:
             return []
         requete = " OR ".join(f'"{t}"*' for t in termes)
-        sql = "SELECT id FROM s WHERE s MATCH ?" + (" AND theme = ?" if theme else "") + \
-              " ORDER BY bm25(s, 0.0, 0.0, 2.0, 1.0), id"
-        return [r[0] for r in self.con.execute(sql, (requete, theme) if theme else (requete,))]
+        if filtre and theme:
+            sql, args = ("SELECT id FROM s WHERE s MATCH ? AND theme = ? ORDER BY bm25(s, 0.0, 0.0, 2.0, 1.0), id",
+                         (requete, theme))
+        else:
+            sql, args = ("SELECT id FROM s WHERE s MATCH ? ORDER BY bm25(s, 0.0, 0.0, 2.0, 1.0), theme != ?, id",
+                         (requete, theme or ""))
+        return [r[0] for r in self.con.execute(sql, args)]
 
     def chercher(self, question: str, theme: str | None = None, aujourdhui: dt.date | None = None,
-                 vecteur=None) -> Trouvees:
-        """`vecteur` (embedding de la question) : mode mixte ; None : mode lexical."""
+                 vecteur=None, theme_filtre: bool = False) -> Trouvees:
+        """`vecteur` (embedding de la question) : mode mixte ; None : mode lexical. `theme_filtre` : ancien
+        comportement (thème = filtre dur), gardé pour le rejeu du passage 1 (6 ter.9, 2) ; jamais servi."""
         termes = termes_requete(question)
-        lex = self._lexicale(termes, theme)
+        lex = self._lexicale(termes, theme, theme_filtre)
         requis = min(2, len(termes)) if termes else 1
         nb = {i: sum(_contient(self._norm[i], t) for t in termes) for i in lex}
         scores: dict[str, dict] = {i: {"lexical": r + 1, "termes": nb[i]} for r, i in enumerate(lex)}
@@ -180,7 +187,8 @@ class Corpus:
             ids, m = self.index_semantique()
             v = np.asarray(vecteur, dtype="float32")
             cos = m @ (v / np.linalg.norm(v))
-            sem = [ids[k] for k in np.argsort(-cos) if not theme or self.par_id[ids[k]]["theme"] == theme]
+            sem = [ids[k] for k in np.argsort(-cos)
+                   if not (theme_filtre and theme) or self.par_id[ids[k]]["theme"] == theme]
             sem = sem[:CANDIDATS_SEMANTIQUES]
             cos_par = {ids[k]: float(cos[k]) for k in range(len(ids))}
             fusion: dict[str, float] = {}
@@ -191,7 +199,8 @@ class Corpus:
                 scores.setdefault(i, {"lexical": None, "termes": sum(_contient(self._norm[i], t) for t in termes)})
             for i in fusion:
                 scores[i]["cosinus"] = round(cos_par[i], 4)
-            candidats = sorted(fusion, key=lambda i: (-fusion[i], i))
+            # Thème demandé : départage à score fusionné égal, avant l'identifiant (6 ter.9, 1).
+            candidats = sorted(fusion, key=lambda i: (-fusion[i], self.par_id[i]["theme"] != theme, i))
             # Amendement v1.2 (6 ter.2) : en mixte, le cosinus seul décide de la pertinence ; le lexical classe.
             ordre = [i for i in candidats if seuil_ignore or cos_par[i] >= SEUIL_COSINUS]
         rendues = [self.par_id[i] for i in ordre[:MAX_SECTIONS]]
@@ -204,8 +213,8 @@ class Corpus:
         """Texte que voit le modèle."""
         couverts = "; ".join(f"{k} {v}" for k, v in THEMES.items())
         if t.rien_trouve:
-            return (f"Aucune section du corpus de procédures ne répond à « {t.question} »"
-                    + (f" (thème {theme})" if theme else "") + f". Thèmes couverts : {couverts}.\n"
+            return (f"Aucune section du corpus de procédures ne répond à « {t.question} » (tous thèmes confondus)"
+                    f". Thèmes couverts : {couverts}.\n"
                     "N'affirme rien sur ce point : dis que tu n'as pas cette information vérifiée et renvoie vers la "
                     "source officielle.")
         blocs = [f"{len(t.sections)} section(s) trouvée(s) pour « {t.question} ». Cite chaque fait tiré d'une section "

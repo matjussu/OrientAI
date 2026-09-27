@@ -28,7 +28,8 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `libelle_laisse_passer` : aucun chiffre n'est déclaré mal nommé ;
 - `absence_laisse_passer` : aucune absence n'est relevée ;
 - `citation_laisse_passer` : aucune citation n'est déclarée invalide ;
-- `nombres_cites_laisse_passer` : aucun nombre de phrase citée n'est relevé.
+- `nombres_cites_laisse_passer` : aucun nombre de phrase citée n'est relevé ;
+- `url_encodee` : les URL de la liste « Sources » restent encodées (artefact « 3 % » du passage 1).
 """
 from __future__ import annotations
 
@@ -38,7 +39,7 @@ import re
 from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
 
 SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
-             "citation_laisse_passer", "nombres_cites_laisse_passer")
+             "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -298,7 +299,9 @@ def _ligne_tableau_fautive(ligne: str, texte: str, valeurs: list[dict], eleve) -
 
 # ── Étape 6 : faits de procédure (CONTRAT-etape6, section 5.3) ────────────────────────────────
 # C2 réécrit tant que sa précision n'est pas mesurée sous 90 % au palier 1 (section 5.3) ; sinon il est seulement tracé.
-C2_REECRIT = True
+# Passage 1 du G6 (27/09) : précision 0/9, lue un par un (CONTRAT-etape6 6 ter.8) ; par la règle, publication seule
+# (amendement v1.4, 6 ter.9, 3). C1 reste en réécriture.
+C2_REECRIT = False
 CITATION = re.compile(r"\[\[([A-Za-z0-9][A-Za-z0-9_.-]*)\]\]")
 REECRITURE_CITATION = ("Ces références ne viennent d'aucun résultat de chercher_connaissance de cette conversation : "
                        "{liste}. Retire les phrases qui les portent, ou cherche la section qui les donne.")
@@ -465,7 +468,10 @@ def rendre_citations(texte: str, sections: dict, sources: dict) -> tuple[str, li
     corps = "\n".join(une_ligne(lg) if CITATION.search(lg) else lg for lg in (texte or "").split("\n"))
     if not citees:
         return corps, []
+    from urllib.parse import unquote
     liste = [sources[s] for s in citees]
-    bloc = "\n".join(f"- {x['organisme']} : « {x['titre_page']} », {x['url']} (relevé le {x['date_releve'][:10]})"
-                      for x in liste)
+    # URL décodées (amendement v1.4, 6 ter.9, 4) : « compl%C3%A9mentaire » faisait lire « 3 % » au recompte de G8.
+    decoder = unquote if _sabotage() != "url_encodee" else (lambda u: u)
+    bloc = "\n".join(f"- {x['organisme']} : « {x['titre_page']} », {decoder(x['url'])} "
+                      f"(relevé le {x['date_releve'][:10]})" for x in liste)
     return corps.rstrip() + "\n\nSources :\n" + bloc, [{"source_id": x["source_id"], "url": x["url"]} for x in liste]

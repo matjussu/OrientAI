@@ -360,3 +360,67 @@ def test_c2_lit_les_nombres_en_lettres_de_la_section(corpus):
     s = {"legi-d612-1-phase-principale-02": corpus.par_id["legi-d612-1-phase-principale-02"]}
     assert ("compte", "20 sous voeux") in vf.faits_procedure(s["legi-d612-1-phase-principale-02"]["texte"])
     assert vf.nombres_hors_section("Au plus 20 sous-vœux [[legi-d612-1-phase-principale-02]].", s) == []
+
+
+# ── Amendement v1.4 (6 ter.9) ──────────────────────────────────────────────────────────────
+def test_theme_est_une_preference_pas_un_filtre(corpus, emb_questions):
+    """Bonne question, mauvais thème (T8 au lieu de T7) : la section doit revenir ; l'ancien filtre la perdait."""
+    q, attendue = "Si je suis boursier, je paie quand même les frais d'inscription à l'université ?", \
+        "sp-inscription-boursier-f36520-0-01"
+    v = emb_questions["G6-AID-03"]
+    assert attendue not in [s["id"] for s in corpus.chercher(q, "T8", vecteur=v, theme_filtre=True).sections]
+    assert attendue in [s["id"] for s in corpus.chercher(q, "T8", vecteur=v).sections]
+
+
+PASSAGE1 = RACINE / "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl"
+
+
+def _rendus_du_passage1(corpus):
+    """Réponses du passage 1 re-rendues hors ligne depuis leur texte cité, avec les sections rendues jusque-là."""
+    recs = [json.loads(x) for x in PASSAGE1.read_text(encoding="utf-8").splitlines() if x.strip()]
+    out = []
+    for r in recs:
+        secs = {}
+        for x in recs:
+            if x["id"] == r["id"] and x["turn"] <= r["turn"]:
+                for o in x["trace"]["outils"]:
+                    if o["nom"] == "chercher_connaissance" and o.get("execute"):
+                        secs.update({i: corpus.par_id[i] for i in o["meta"]["sections"]})
+        cite = r["trace"].get("reponse_citee")
+        out.append({**r, "answer": vf.rendre_citations(cite, secs, corpus.sources)[0] if cite else r["answer"]})
+    return out
+
+
+@pytest.mark.skipif(not PASSAGE1.exists(), reason="traces du passage 1 absentes")
+def test_g8_sur_les_rendus_du_passage1_retraites(corpus):
+    from src.eval.multiversion.mesures import adosses_v2
+    assert adosses_v2(_rendus_du_passage1(corpus))["non_adosses"] == []
+
+
+@pytest.mark.skipif(not PASSAGE1.exists(), reason="traces du passage 1 absentes")
+def test_sabotage_url_encodee_fait_rougir_g8(corpus, monkeypatch):
+    """Les URL encodées (« compl%C3%A9mentaire ») font lire « 3 % » au recompte : le sabotage doit faire rougir G8."""
+    from src.eval.multiversion.mesures import adosses_v2
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "url_encodee")
+    assert adosses_v2(_rendus_du_passage1(corpus))["non_adosses"]
+
+
+def test_c2_publie_sans_reecrire():
+    s = "legi-arrete-etudes-maieutique-2024-01"
+    p, modele = _pipeline([
+        _msg(appels=[("chercher_connaissance", {"question": "durée des études de maïeutique sage-femme"})]),
+        _msg(f"Les études de sage-femme durent 5 ans [[{s}]]."),
+    ])
+    r = p.repondre("Sage-femme, combien d'années ?", EtatConversation())
+    v = r["trace"]["verifications"][0]
+    if s not in r["trace"]["outils"][0]["meta"]["sections"]:
+        pytest.skip("section non rendue par la recherche lexicale de ce test")
+    assert v["nombres_cites"] and len(r["trace"]["brouillons"]) == 1 and len(modele.recus) == 2
+
+
+@pytest.mark.skipif(not PASSAGE1.exists(), reason="traces du passage 1 absentes")
+def test_g7_portee_de_la_phrase_et_son_temoin():
+    rep = next(json.loads(x)["answer"] for x in PASSAGE1.read_text(encoding="utf-8").splitlines()
+               if json.loads(x)["id"] == "G6-CUR-03")
+    assert gate_g6.statut_ok(rep, "en_vigueur")
+    assert not gate_g6.statut_ok(rep + "\nLe concours à bac + 3 n'est pas encore en vigueur.", "en_vigueur")
