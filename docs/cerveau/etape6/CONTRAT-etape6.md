@@ -1,9 +1,11 @@
 # Contrat de l'étape 6 : les procédures sourcées
 
-Version v1.8, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
+Version v1.9, 27/09/2026, Claudette. Ordre `2026-09-27-0201-claudette-orientai-etape6-procedures` (go de Matteo le 27/09
 à 02h00, Telegram 10872, relayé par Jarvis). Écrit AVANT toute ligne de code et tout appel payant (section 14.1 du
 contrat du cerveau). Statut : **choix tranchés par Matteo (Telegram 10878), section 10 bis** ; en attente des sources
 relevées par Jarvis (section 11).
+
+v1.9 (27/09, décision de Matteo 10895, avant les bancs) : bancs joués malgré la sonde non tenue, section 6 ter.16.
 
 v1.8 (27/09, avant la 2e sonde) : recompte du gate F (clarification 5/5), règle de relance de la sonde fixée par
 Jarvis, section 6 ter.15.
@@ -1257,6 +1259,22 @@ Portée telle quelle :
 **Code des bancs** : le commit de cet amendement. Il ajoute au-dessus de 8a8d66f le correctif d'instrument de
 `src/eval/multiversion/gate_f.py` et son test. `src/v2` est inchangé : l'empreinte `src_v2_sha` des bancs doit être
 celle du passage 2 (`87ce14c7a439`).
+
+### 6 ter.16 Amendement v1.9 (27/09, décision de Matteo 10895, AVANT les bancs)
+
+Citation (Telegram 10895, 27/09 à 09h49, relayé par Jarvis) : « On lance quand même ».
+
+- **La sonde de 09h40 UTC n'est pas tenue** : p90 à 16,08 s par millier de jetons de sortie, pour un seuil de 15 ;
+  médiane 3,45. **Matteo décide de jouer malgré la traîne.** La règle de relance de 6 ter.15 est levée : aucune autre
+  sonde n'a été jouée, puisque le script de relance a été arrêté avant la sonde de 10h10.
+- **Bancs** : vertical puis lot 0, une fois chacun, sur le code du commit de cet amendement (au-dessus de acd684d, seule
+  la documentation change ; `src/v2` identique au passage 2), `git_dirty` false, `zai-glm-5-3`, plafond cumulé 17,50 USD
+  et arrêts automatiques de la section 9.
+- **Publié à part**, pour ne pas confondre la lenteur de l'API avec OrientAI : les appels au-dessus de 15 s par millier
+  de jetons (compte et part, comme au lot C), les secours par cause (échéance, API) et, si elle se recalcule comme au
+  lot C, la latence à vitesse égale.
+- **Arrêt avant le juge** : chiffres déterministes (critère 1, adossés, citations C1, pannes, secours, latence, coût,
+  renvois de procédure, appels à `chercher_connaissance` par tour) et gel des réponses.
 
 ## 7. Périmètre du lot
 
