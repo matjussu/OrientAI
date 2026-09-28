@@ -8,6 +8,21 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
+## Reprise au 28/09/2026, fin d'après-midi (lot 1 : ménage fait, rien sur la prod)
+
+Go 10967 (« go reco » sur C1 à C12). Compte rendu mesuré : `docs/prod/mesures/lot1_menage_2026-09-28.md`.
+- Branches : 27 étiquettes `archive/*` poussées (contrôle `ls-remote` = 27), 8 PR fermées, 193 refs supprimées sous
+  condition de sha ; restent `main`, `docs/contrat-prod-v2` (#203), `chore/lot1-menage`.
+- Tests hors ligne par défaut (`ORIENTIA_TESTS_RESEAU=1` pour le réseau) : réseau coupé, avant 9 échecs en 17 min,
+  après 0 échec, 3 818 réussis en 68 s ; levier `ORIENTIA_SABOTAGE_HORS_LIGNE` rouge.
+- Canary : `/health` + empreintes (`docs/prod/empreintes_attendues.json`), rouge sans armement ; contrôle positif GitHub
+  (issue #204 ouverte puis fermée). Armé dès son merge (écart au contrat, à valider). Ne voit pas une clé Mistral
+  rejetée : contrôle gratuit proposé pour le lot 2.
+- `docs/` et racine rangés dans `docs/archive/` (95 `git mv`), `CLAUDE.md` réécrit, clé Langfuse retirée du README,
+  `DEPLOY_LOT1_RUN_ME.sh` supprimé. Front : `.env-prod-debug` et 21 captures supprimés, 3 scripts en PR #52.
+- `src_v2_sha` inchangé (`e7a56e1904ce`). Merges (#203, lot 1, front #52) : sur go Matteo, tête vérifiée. Puis STOP
+  avant le lot 2.
+
 ## Reprise au 28/09/2026 (mise en prod propre de la v2, phase A : contrat livré, rien sur la prod)
 
 1. Ordre 2026-09-28-1525 (3 lots sur go Matteo : 1 ménage, 2 v2 en prod, 3 retrait du v1). Contrat :
@@ -586,9 +601,9 @@ l'explorateur, validation de Matteo avant merge.
 | Le Mistral du pipeline ne remonte pas ses tokens | `results/battery/2026-09-23_lot0/manifest.json` l.22-24 : `local` (mistral-medium-2604) a `tokens_in`, `tokens_out`, `cost_usd` a null, alors que `mistral_large_norag` a les siens (l.42-43) |
 | 2 385 niveaux bac+N encore deduits par l'heuristique historique | `results/donnee_etape_a/RAPPORT.md` l.99 |
 | 252 questions du set de pertinence a labelliser (recall@10 actuel = borne basse) | `scripts/relevance_set/STATE.md` l.41 |
-| Test du juge qui appelle un vrai modele hors CI : lancer la suite avec `OFFLINE_JUDGE_TESTS=1` et sans cles, le rendre hors ligne par defaut (**à décider avec Matteo**, 27/09). Constat du 26/09 : `tests/test_judge_faithfulness.py` rend 2 echecs (pas toujours les memes) sur main comme sur la branche de l'etape 4 ; le 27/09, lancée sans la variable, la suite a fait de vrais appels Haiku (arrêtée) | `results/donnee_etape_b/RAPPORT.md` l.171 ; run du 26/09 (3 724 verts, 2 echecs) |
+| ~~Test du juge qui appelle un vrai modele hors CI~~ **soldé au lot 1 du 28/09** : suite hors ligne par défaut, adhésion `ORIENTIA_TESTS_RESEAU=1` ; réseau coupé, 0 échec (avant : 9). Historique : lancer la suite avec `OFFLINE_JUDGE_TESTS=1` et sans cles, le rendre hors ligne par defaut (27/09). Constat du 26/09 : `tests/test_judge_faithfulness.py` rend 2 echecs (pas toujours les memes) sur main comme sur la branche de l'etape 4 ; le 27/09, lancée sans la variable, la suite a fait de vrais appels Haiku (arrêtée) | `results/donnee_etape_b/RAPPORT.md` l.171 ; run du 26/09 (3 724 verts, 2 echecs) |
 | ~~Pas de `.venv` dans `~/projets/OrientIA`~~ **périmé** : `.venv/bin/python` fonctionne le 27/09 (suite complète jouée avec) | constat du 23/09 ; relu le 27/09 (étape 5) |
-| Menage : `DEPLOY_LOT1_RUN_ME.sh` non suivi a jeter ; branche `jarvis/analyse-2026-09-05` a ne jamais merger, a supprimer | `git status`, `git branch -a` le 23/09 |
+| ~~Menage : `DEPLOY_LOT1_RUN_ME.sh` non suivi a jeter ; branche `jarvis/analyse-2026-09-05` a ne jamais merger, a supprimer~~ **soldé au lot 1 du 28/09** : script supprimé, branche archivée en `archive/jarvis/analyse-2026-09-05` puis supprimée | `git status`, `git branch -a` le 23/09 |
 | Texte MonMaster sans capacite d'accueil (5 chiffres du banc absents) ; 53 domaines hors verticale non revus | section 0 bis |
 | Table A, regle M01 : 5 fiches « ENS Paris-Saclay arts et design » classees prepa scientifique (exclues par C, a corriger dans la table) | `src/collect/base_etape_c.py` EXCLUSIONS ; CONTRACT.md de C section 2 |
 | 18 masters sans coordonnees (lieux MonMaster qui ne sont pas des communes, Evry fusionnee absente du COG) | `results/donnee_etape_c/audit/audit.json`, info_lieux_sans_coordonnees |
