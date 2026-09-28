@@ -8,6 +8,23 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
+## Reprise au 28/09/2026 (mise en prod propre de la v2, phase A : contrat livré, rien sur la prod)
+
+1. Ordre 2026-09-28-1525 (3 lots sur go Matteo : 1 ménage, 2 v2 en prod, 3 retrait du v1). Contrat :
+   `docs/prod/CONTRAT-prod.md`, interface `docs/prod/CONTRAT-interface-v2.md` et `vecteurs_sse_v2.json`, mesures dans
+   `docs/prod/mesures/`. Branche `docs/contrat-prod-v2`, **non poussée** : le dépôt `matjussu/OrientAI` est PUBLIC
+   (`gh repo view`, 28/09), question posée à Matteo par Jarvis (10963).
+2. Mesures clés :
+   - build Railway rouge : `COPY data/processed/formations.json` introuvable (fichier ignoré par git) ; prod = image
+     du 10/09 poussée par `railway up`, v1 `601adcee86b9` ;
+   - le v2 n'a pas de route, et l'image n'a ni la base C (61 Mo), ni les prompts (`docs/` exclu), ni `data/procedures/` ;
+   - `src_v2_sha` de main = celui des 12 manifestes de l'étape 5 (`e7a56e1904ce`) : c'est le critère R1 ;
+   - front : client coupé à 60 s en silence, message vide enregistré sur un `done` sans texte, identifiant de
+     conversation jamais envoyé ;
+   - canary GitHub vert et non armé (0 secret) ; `tests/test_golden_ci.py` appelle Mistral dès la collecte, hors
+     `OFFLINE_JUDGE_TESTS`.
+3. Suite : contrat-ready envoyé à Jarvis ; 13 choix pour Matteo (contrat, section 12). Rien à lancer sans go.
+
 ## Reprise au 27/09/2026, soir (étape 5 : la conversation, livrée, mesurée, validée et mergée)
 
 1. Code : version `v2e5` = `v2e6`, plus :
