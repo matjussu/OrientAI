@@ -8,7 +8,7 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
-## Reprise au 27/09/2026, soir (étape 5 : la conversation, livrée et mesurée, PR à merger sur go de Matteo)
+## Reprise au 27/09/2026, soir (étape 5 : la conversation, livrée, mesurée, validée et mergée)
 
 1. Code : version `v2e5` = `v2e6`, plus :
    - le prompt v3 (`b891c4ecff1b`, une ligne : règle 3 alignée sur le contrat) ;
@@ -40,11 +40,14 @@
    - la mise en prod doit transmettre un identifiant de conversation (rapport, section 6).
 5. Où on en est :
    - étape prise telle quelle par Matteo (10937), P4 publié non tenu ;
-   - PR ouverte, **pas de merge sans le go de Matteo** relayé par Jarvis.
-6. Suite décidée (10905, 10914) :
-   - mise en prod de toute la v2 en une fois, avec la réparation du déploiement Railway : ordre séparé, après le merge ;
-     le rapport, section 6, liste ce que l'étape 5 change pour la prod ;
-   - chantier vitesse repoussé ; il rejouera les bancs complets et le juge.
+   - **validée et mergée** (Matteo, 10941, « on valide et on merge ») : #201, merge e592279, tête 48045af vérifiée par
+     Jarvis ; branches de l'étape supprimées.
+6. Suite décidée (10905, 10914, 10941) :
+   - **prochain chantier, demain (28/09)** : mise en prod de toute la v2 en une fois, avec la réparation du build
+     Railway (dette de la section 5), par un ordre séparé. La section 6 du rapport de l'étape 5 liste ce que l'étape
+     change pour la prod ;
+   - chantier vitesse **repoussé** (10914), à ne pas ouvrir sans décision de Matteo. Il rejouera les bancs complets et
+     le juge (garde-fous 1 à 3 de l'étape 5).
 
 ## Reprise au 27/09/2026, midi (étape 6 : procédures sourcées, livrée, mesurée, validée et mergée)
 
