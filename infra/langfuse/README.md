@@ -62,8 +62,8 @@ Les API keys sont dans `.env` (côté infra) et doivent être également disponi
 côté process Python OrientIA. Ajouter à `~/projets/OrientIA/.env` :
 
 ```bash
-LANGFUSE_PUBLIC_KEY=pk-lf-8506f194-1698d64c15c2647acd3d3f86
-LANGFUSE_SECRET_KEY=sk-lf-5fdae191a85d3fd5660d7de000a146044762d8996b01c9d2
+LANGFUSE_PUBLIC_KEY=pk-lf-...   # lire infra/langfuse/.env, jamais la copier ici
+LANGFUSE_SECRET_KEY=sk-lf-...
 LANGFUSE_HOST=http://localhost:3000
 ```
 

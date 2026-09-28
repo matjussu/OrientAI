@@ -1,0 +1,146 @@
+# Contrat d'interface `/v2/answer/stream` : backend OrientIA et front OrientAI_Platform (v1.0, 28/09/2026)
+
+Ordre 2026-09-28-1525 (phase A). Écrit avant le code. S'applique aux deux dépôts : le backend
+(`matjussu/OrientAI`, route à écrire dans `src/api/`) et le front (`matjussu/OrientAI_Platform`, relais Hono et client
+SSE). Mesures d'appui : `mesures/back_railway_2026-09-28.md` (B) et `mesures/front_2026-09-28.md` (F).
+
+Principe : **le cerveau ne change pas.** La route appelle `Pipeline.repondre` de `src/v2/` tel que mergé (empreinte
+`src_v2_sha e7a56e1904ce`, B section 5). Tout ce qui suit est de la plomberie autour.
+
+## 1. Requête
+
+`POST /v2/answer/stream`, `Content-Type: application/json`, `Authorization: Bearer <ORIENTIA_API_KEY>` (même clé et
+même contrôle que `/answer/stream`), `X-Request-Id` facultatif.
+
+```json
+{ "question": "…", "conversation_id": "3f1c…", "history": [{"role": "user", "content": "…"}], "audience": "lyceen" }
+```
+
+| Champ | Règle | Pourquoi |
+|---|---|---|
+| `question` | chaîne, 3 à 500 caractères, même nettoyage que le v1 (`_sanitize_question`) | bornes déjà appliquées des deux côtés (`schemas.py:66`, F section 3) |
+| `conversation_id` | **obligatoire**, `^[A-Za-z0-9_-]{8,64}$` | l'état du v2 est rangé par cet identifiant (`src/v2/conversations.py`) ; un UUID v4 passe, le repli de `generateId()` aussi (à vérifier sur son code au lot 2) |
+| `history` | facultatif, au plus 6 messages ; **ignoré si le serveur a déjà un état pour cet identifiant** | le serveur garde son propre historique (rapport de l'étape 5, section 6) ; l'historique client ne sert qu'à reprendre après une perte d'état (choix C4) |
+| `audience` | accepté, ignoré | le v2 ne le lit pas ; le refuser casserait le front actuel |
+| autres champs | ignorés (`extra="ignore"`, comme `AnswerRequest`) | tolérance du v1 |
+
+**Qui crée l'identifiant** : le front, au premier message d'une conversation. C'est l'`id` de conversation qui existe
+déjà (`generateId()`, `crypto.randomUUID`, F section 5) et qui vit déjà en `localStorage` : rien de nouveau à stocker,
+il suffit de l'envoyer. Le backend n'en crée jamais : sans identifiant, 422.
+
+**Ce que l'identifiant n'est pas** : ni une identité, ni une session d'authentification. Il n'ouvre aucune lecture
+(aucune route ne rend l'état d'une conversation). Qui le connaît peut seulement ajouter des tours à cette conversation.
+Il n'est jamais écrit en clair dans les journaux (seulement ses 8 premiers caractères de sha256, pour relier les tours
+d'une même conversation).
+
+## 2. Réponses HTTP avant le flux
+
+Même forme que le v1 (`ErrorResponse {error, code, request_id}`) :
+
+| Statut | `code` | Cas |
+|---|---|---|
+| 400 | `VALIDATION_ERROR` | question refusée par le nettoyage |
+| 401 | `UNAUTHORIZED` | clé absente ou fausse |
+| 409 | `CONVERSATION_OCCUPEE` | un tour de cette conversation est déjà en cours (verrou par identifiant) |
+| 422 | `VALIDATION_ERROR` | corps invalide, `conversation_id` absent ou mal formé |
+| 429 | `RATE_LIMITED` | limite par IP, la même que le v1 |
+| 503 | `V2_INDISPONIBLE` | le v2 n'a pas démarré (base absente ou empreinte fausse, CONTRAT-prod section 3), le v1 continue de répondre |
+
+Le 409 est nouveau : l'état d'une conversation n'est pas fait pour deux tours simultanés (`EtatConversation` est
+modifié pendant le tour). Le front bloque déjà la saisie pendant une réponse ; le 409 couvre deux onglets.
+
+## 3. Le flux SSE
+
+`200`, `Content-Type: text/event-stream`, `Cache-Control: no-cache, no-transform`, `X-Accel-Buffering: no`. Trames
+`data: <JSON>\n\n`, type dans le JSON, sans champ `event:` ; commentaire `: keepalive\n\n` toutes les 15 s (même
+cadrage que `/answer/stream`, `server.py:593-605`).
+
+### Ordre garanti
+
+```
+etape*  ->  sources  ->  token  ->  done
+etape*  ->  error
+```
+
+| Type | Champs | Émis quand |
+|---|---|---|
+| `etape` | `texte: string` (phrase d'étape du v2, ex. « Je cherche les formations… ») | à chaque appel d'outil (`on_etape`, `pipeline.py:282`) ; 0 à 7 fois |
+| `sources` | `sources: Source[]`, chaque source `{source, id, nom?, etablissement?, ville?, provenance?}` ; `source` = identifiant de la donnée officielle, `id` = identifiant de la fiche ; les sources de procédure portent `provenance` (URL officielle) | une fois, juste avant `token` ; liste vide permise |
+| `token` | `content: string`, **jamais vide** | **une seule fois**, la réponse entière déjà vérifiée |
+| `done` | `latency_ms`, `conversation_id`, `version: "v2e5"`, `secours: "aucun"\|"brouillon"\|"fiches"\|"vide"`, `court_circuit: bool` | fin normale |
+| `error` | `error`, `code`, `request_id` | fin anormale, voir section 4 |
+
+Pourquoi un seul `token` : le v2 n'émet sa réponse qu'une fois vérifiée (contrat du cerveau, étage 4). Découper en faux
+jetons n'apporterait rien au contenu ; l'effet machine à écrire, si on le garde, est l'affaire du front.
+
+Pourquoi `sources` juste avant `token` : dans le front actuel, `sources` ouvre une bulle vide avec curseur (F section 4).
+Émis tôt, il laisserait l'élève devant une bulle vide jusqu'à 2 minutes. Émis juste avant `token`, le front actuel
+affiche la réponse **sans aucune modification** : il ignore `etape` (type inconnu, F section 3) et reçoit sa séquence
+habituelle. C'est ce qui rend la bascule réversible sans changer le client (C2).
+
+Pas d'événement `faithfulness` ni `structured` : le v2 n'a pas de score d'honnêteté ni de réponse structurée. Leur
+absence est déjà gérée par le front (champs facultatifs) : à vérifier par les vecteurs V1 et V2.
+
+Le texte de `token` est la réponse du v2 telle quelle, en Markdown, avec ses sources de procédure rendues en fin de
+texte (`vf.rendre_citations`, étape 6). La route ne réécrit rien.
+
+## 4. Erreurs, secours, délais
+
+| Situation | Ce que voit le front | Mesure ou raison |
+|---|---|---|
+| Le modèle dépasse l'échéance de 120 s | **pas une erreur** : la réponse de secours arrive en `token`, `done.secours` ≠ `aucun` | lot C : échéance puis secours écrit par le code (`pipeline.py:316-321`) ; maximum mesuré 121,01 s (B section 6) |
+| Question hors sujet ou urgence | réponse écrite d'avance en `token`, `done.court_circuit: true` | filtre du v1 inchangé (`pipeline.py:305-310`) |
+| Panne du modèle (`PanneModele`) | `error`, `code: "MODELE_EN_PANNE"` | l'état de la conversation n'a pas reçu ce tour dans son historique ; le message de l'élève, lui, est déjà compté (`pipeline.py:303`) : dit ici, non corrigé (le cerveau ne change pas) |
+| Réponse vide malgré tout | `error`, `code: "REPONSE_VIDE"`, jamais un `done` sans `token` | protège le défaut mesuré du front (F section 4) |
+| Budget total de la route dépassé | `error`, `code: "ORIENTIA_TIMEOUT"` | `ORIENTIA_V2_STREAM_TIMEOUT_S`, 150 s par défaut : échéance 120 s + filtre + marge |
+| Exception imprévue | `error`, `code: "INTERNAL"`, message tronqué à 200 caractères, sans trace | comme `/answer/stream` |
+
+**Chaîne des délais**, chaque étage au-dessus du précédent :
+
+```
+échéance v2 120 s  <  route 150 s  <  client front 180 s  <  fonction Vercel du relais >= 200 s
+```
+
+- Côté front, le client v2 prend `timeoutMs: 180_000` et, à l'expiration, **affiche une erreur** au lieu de traiter
+  l'arrêt comme un Stop (défaut mesuré, F section 3).
+- La durée maximale d'une fonction Vercel sur ce projet **n'est pas mesurée**. Elle se mesure au lot 2 sur une
+  prévisualisation, avant la bascule (CONTRAT-prod, section 5). Si elle est sous 200 s, la chaîne ne tient pas et la
+  bascule est bloquée : on revient vers Matteo.
+- Un abandon côté navigateur **ne coupe pas** le tour côté serveur : le relais ne propage pas l'annulation (F
+  section 2) et `repondre` est synchrone dans un fil. Le tour va au bout, son coût est payé, l'état est mis à jour. Le
+  front, lui, n'enregistre pas la réponse abandonnée : au tour suivant, le serveur connaît un échange que l'élève n'a
+  pas vu. Accepté pour cette mise en ligne, dit ici.
+
+## 5. Mémoire et perte d'état
+
+- L'état vit en mémoire du processus, 2 h d'inactivité (`ORIENTIA_V2_TTL_S`), 5 000 conversations au plus, rien sur
+  disque (`src/v2/conversations.py`). Condition : **une seule instance et un seul worker** (mesuré : `numReplicas: 1`,
+  `--workers 1`, B section 1). Passer à 2 instances casse la mémoire sans erreur visible : interdit tant que cette
+  mémoire est en processus (règle écrite dans CONTRAT-prod, section 3).
+- Un redéploiement ou un redémarrage efface toutes les conversations en cours. Au tour suivant, l'état est neuf :
+  choix C4 (reprendre l'historique client ou repartir à zéro).
+- `ORIENTIA_SABOTAGE_V2` ne doit jamais être posée en prod ; la route refuse de démarrer le v2 si elle l'est
+  (`V2_INDISPONIBLE`), pour qu'un levier de test oublié ne dégrade pas la prod en silence.
+
+## 6. Journaux
+
+Une ligne JSON par tour, sans la question ni la réponse : `request_id`, empreinte courte de l'identifiant de
+conversation, `latence_s` (filtre, cerveau, total), nombre d'outils, `secours`, `court_circuit`, `garantie_adosses`,
+`garantie_citations`, jetons et coût estimé par modèle (le relevé existe dans le lanceur, `ClientCompte`). Ces lignes
+sont la matière de la règle de la section 7 de CONTRAT-prod et de la fumée.
+
+## 7. Vecteurs de test
+
+`vecteurs_sse_v2.json` (même dossier) : séquences de trames exactes, chacune avec ce que le back doit émettre et ce
+que le front doit afficher et enregistrer. **Validés des deux côtés** au lot 2 :
+
+- back : un test pytest par vecteur, pipeline v2 remplacé par une doublure qui rejoue la situation (pas d'appel
+  payant), trames comparées octet pour octet au vecteur ;
+- front : un test Vitest par vecteur sur le client SSE et le reducer de `home-chat`, flux simulé à partir du même
+  fichier (copié dans le front avec son sha256 ; un test du front échoue si la copie diverge) ;
+- falsification (règle 9) : pour chaque garantie, un levier qui la casse et le test qui doit rougir (un `done` sans
+  `token` doit rougir côté back ; un message vide enregistré doit rougir côté front ; un `etape` qui fait planter le
+  vieux client doit rougir).
+
+Le vecteur V1 est aussi joué contre le **front de production actuel** (client inchangé) : c'est la preuve que la bascule
+peut se faire, et se défaire, sans toucher au client.

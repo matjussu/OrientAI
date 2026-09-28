@@ -1,94 +1,84 @@
-# Canary prod /answer (H0 rallumer-securiser, ordre 2026-07-15-1220)
+# Canary de la prod (ordre 2026-09-28-1525, lot 1 ; docs/prod/CONTRAT-prod.md, section 6)
 #
-# Pose une VRAIE question au POST /answer de prod chaque heure (le /health est
-# reste vert pendant toute la panne du 15/07 : il ne suffit pas). Verifie que la
-# reponse est generee (texte substantiel + sources non vides), pas juste un 200.
+# GET /health de la prod, sans clé ni appel payant, par scripts/prod/canary_health.py : rouge si la prod ne répond pas,
+# si le pipeline n'est pas chargé, ou si une empreinte diffère de docs/prod/empreintes_attendues.json (v1 aujourd'hui,
+# v2 à partir du lot 2). Sans fichier d'empreintes, il est ROUGE : un canary non armé ne sort plus vert.
 #
-# Notification : en echec, ouvre (ou commente) une issue GitHub labelisee
-# `canary-prod` -> notification GitHub a Matteo. Quand le canary repasse vert,
-# l'issue ouverte est fermee automatiquement.
+# Remplace le canary /answer du 15/07, qui n'a jamais tourné (secret ORIENTIA_API_KEY jamais posé : 100 runs verts sur
+# 100 sans rien vérifier, mesure du 28/09). Limite connue : une clé Mistral rejetée pendant que /health reste vert
+# (panne du 15/07) n'est pas vue ; contrôle gratuit de la clé proposé pour le lot 2.
 #
-# Sobriete credits Mistral : 1 question/heure, 1 retry uniquement en cas d'echec.
+# Cadence : le cron horaire tourne en réalité 6 à 7 fois par jour (mesure du 28/09) ; l'alerte « la prod est tombée »
+# passe par un moniteur externe (choix C5), ce canary vérifie surtout les empreintes.
 #
-# Secrets requis : ORIENTIA_API_KEY (bearer API Railway, meme valeur que Vercel).
+# Notification : en échec, ouvre (ou commente) une issue `canary-prod` ; fermée au retour au vert.
+# Contrôle positif : workflow_dispatch avec api_url cassée -> run rouge + issue.
+# Le nom du fichier est gardé pour que le déclenchement manuel reste possible depuis une branche.
 
-name: Canary prod /answer
+name: Canary prod /health
 
 on:
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
+    inputs:
+      api_url:
+        description: "URL à sonder à la place de la prod (contrôle positif)"
+        required: false
+        default: ""
 
 permissions:
+  contents: read
   issues: write
 
 jobs:
   canary:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      API_URL: https://orientia-api-production.up.railway.app
-      QUESTION: "Quelles etudes pour devenir infirmier apres le bac ?"
+    timeout-minutes: 5
     steps:
-      - name: Question canary sur /answer
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/prod
+            docs/prod/empreintes_attendues.json
+          sparse-checkout-cone-mode: false
+
+      - name: Sonde /health et empreintes
         id: probe
         env:
-          ORIENTIA_API_KEY: ${{ secrets.ORIENTIA_API_KEY }}
+          API_URL: ${{ inputs.api_url }}
         run: |
           set -u
-          if [ -z "$ORIENTIA_API_KEY" ]; then
-            echo "::warning title=Canary non arme::Secret ORIENTIA_API_KEY absent du repo GitHub (Settings > Secrets > Actions). Le canary ne surveille RIEN tant qu'il n'est pas pose (valeur lisible dans le dashboard Railway, variable ORIENTIA_API_KEY du service orientia-api)."
-            echo "status=unarmed" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          probe() {
-            HTTP=$(curl -sS -m 120 -o /tmp/canary.json -w '%{http_code}' \
-              -X POST "$API_URL/answer" \
-              -H "Authorization: Bearer $ORIENTIA_API_KEY" \
-              -H 'Content-Type: application/json' \
-              -d "{\"question\":\"$QUESTION\"}" || echo "000")
-            echo "HTTP=$HTTP"
-            if [ "$HTTP" != "200" ]; then return 1; fi
-            python3 - <<'EOF'
-          import json, sys
-          d = json.load(open('/tmp/canary.json'))
-          answer = d.get('answer') or ''
-          sources = d.get('sources') or []
-          print(f"answer_len={len(answer)} sources={len(sources)}")
-          if len(answer) < 100:
-              sys.exit('FAIL: reponse trop courte (pipeline degrade ?)')
-          if not sources:
-              sys.exit('FAIL: aucune source retournee')
-          EOF
-          }
-          if probe; then
+          ARGS=""
+          if [ -n "$API_URL" ]; then ARGS="--url $API_URL"; fi
+          if python3 scripts/prod/canary_health.py $ARGS; then
             echo "status=ok" >> "$GITHUB_OUTPUT"
           else
-            echo "Premier essai en echec, retry dans 60s..."
+            echo "Premier essai rouge, nouvel essai dans 60 s..."
             sleep 60
-            if probe; then
+            if python3 scripts/prod/canary_health.py $ARGS; then
               echo "status=ok" >> "$GITHUB_OUTPUT"
             else
               echo "status=fail" >> "$GITHUB_OUTPUT"
-              head -c 500 /tmp/canary.json || true
             fi
           fi
 
-      - name: Ouvrir ou commenter l'issue canary en cas d'echec
+      - name: Ouvrir ou commenter l'issue canary en cas d'échec
         if: steps.probe.outputs.status == 'fail'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           NOW=$(date -u '+%Y-%m-%d %H:%M UTC')
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           EXISTING=$(gh issue list --label canary-prod --state open --json number --jq '.[0].number // empty')
           if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body "Canary toujours en echec au $NOW (run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+            gh issue comment "$EXISTING" --body "Canary toujours rouge au $NOW (run : $RUN)"
           else
-            gh label create canary-prod --color B60205 --description "Alerte canary prod /answer" 2>/dev/null || true
+            gh label create canary-prod --color B60205 --description "Alerte canary prod" 2>/dev/null || true
             gh issue create --label canary-prod \
-              --title "ALERTE canary : POST /answer prod ne genere plus de reponse ($NOW)" \
-              --body "Le canary horaire a echoue 2 fois de suite : /answer ne retourne pas une reponse generee avec sources. Le /health peut etre vert malgre tout (vu le 15/07). Verifier les logs Railway du service orientia-api (premier suspect historique : cle Mistral rejetee 401). Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              --title "ALERTE canary : /health de la prod rouge ($NOW)" \
+              --body "Deux essais rouges de suite : prod injoignable, pipeline non chargé ou empreinte différente de docs/prod/empreintes_attendues.json. Le détail est dans le journal du run : $RUN"
           fi
           exit 1
 
@@ -100,5 +90,5 @@ jobs:
         run: |
           EXISTING=$(gh issue list --label canary-prod --state open --json number --jq '.[0].number // empty')
           if [ -n "$EXISTING" ]; then
-            gh issue close "$EXISTING" --comment "Canary de nouveau vert : /answer regenere des reponses avec sources."
+            gh issue close "$EXISTING" --comment "Canary de nouveau vert : /health et empreintes conformes."
           fi

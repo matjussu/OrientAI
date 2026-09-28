@@ -1,0 +1,143 @@
+{
+  "contrat": "docs/prod/CONTRAT-interface-v2.md v1.0",
+  "note": "Trames exactes attendues du back (cle 'flux' : liste de trames brutes, chacune terminee par une ligne vide dans le flux reel) et comportement attendu du front. Les textes de reponse sont des exemples ; les tests comparent la STRUCTURE (types, ordre, champs) et les textes marques 'exact'. Valides des deux cotes au lot 2 (section 7 du contrat).",
+  "vecteurs": [
+    {
+      "id": "V1",
+      "nom": "tour nominal avec etapes",
+      "requete": {"question": "Quelles licences d'informatique pres de Lille ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"},
+      "flux": [
+        "data: {\"type\": \"etape\", \"texte\": \"je cherche la commune Lille\"}",
+        "data: {\"type\": \"etape\", \"texte\": \"je cherche les formations licence informatique pres de Lille (30 km)\"}",
+        ": keepalive",
+        "data: {\"type\": \"sources\", \"sources\": [{\"source\": \"parcoursup:2025\", \"id\": \"psup:12345\", \"nom\": \"Licence Informatique\", \"etablissement\": \"Universite de Lille\", \"ville\": \"Villeneuve-d'Ascq\"}]}",
+        "data: {\"type\": \"token\", \"content\": \"Pres de Lille, voici ...\"}",
+        "data: {\"type\": \"done\", \"latency_ms\": 41250.0, \"conversation_id\": \"0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90\", \"version\": \"v2e5\", \"secours\": \"aucun\", \"court_circuit\": false}"
+      ],
+      "back": "ordre etape* -> sources -> token -> done ; un seul token, non vide ; keepalive en commentaire",
+      "front_actuel": "client de prod inchange : ignore etape et keepalive, affiche la reponse, enregistre un message assistant non vide avec sa source",
+      "front_v2": "le texte de chaque etape remplace celui du loader tant qu'aucun token n'est arrive ; puis meme rendu que le front actuel"
+    },
+    {
+      "id": "V2",
+      "nom": "hors sujet, reponse ecrite d'avance",
+      "requete": {"question": "Tu peux me donner une recette de crepes ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c91"},
+      "flux": [
+        "data: {\"type\": \"sources\", \"sources\": []}",
+        "data: {\"type\": \"token\", \"content\": \"<pre_written_response du filtre>\"}",
+        "data: {\"type\": \"done\", \"latency_ms\": 1800.0, \"conversation_id\": \"0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c91\", \"version\": \"v2e5\", \"secours\": \"aucun\", \"court_circuit\": true}"
+      ],
+      "back": "aucune etape ; sources vide ; court_circuit true",
+      "front_actuel": "affiche la reponse sans bloc sources et sans bandeau de fiabilite",
+      "front_v2": "idem"
+    },
+    {
+      "id": "V3",
+      "nom": "echeance atteinte, secours sur les fiches lues",
+      "requete": {"question": "Compare les PASS de Lille et d'Amiens", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c92"},
+      "flux": [
+        "data: {\"type\": \"etape\", \"texte\": \"je retrouve « PASS Lille »\"}",
+        "data: {\"type\": \"etape\", \"texte\": \"je lis 2 fiches\"}",
+        ": keepalive",
+        ": keepalive",
+        "data: {\"type\": \"sources\", \"sources\": [{\"source\": \"parcoursup:2025\", \"id\": \"psup:27163\"}]}",
+        "data: {\"type\": \"token\", \"content\": \"<SECOURS_TETE>\\n\\n- **...**\\n  - ...\\n\\n<SECOURS_FIN>\"}",
+        "data: {\"type\": \"done\", \"latency_ms\": 120900.0, \"conversation_id\": \"0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c92\", \"version\": \"v2e5\", \"secours\": \"fiches\", \"court_circuit\": false}"
+      ],
+      "back": "l'echeance n'est PAS une erreur : token + done avec secours = fiches",
+      "front_actuel": "affiche le secours comme une reponse ; attention : a 120 s, le client actuel (60 s) a deja abandonne, d'ou le client v2 a 180 s",
+      "front_v2": "affiche le secours comme une reponse normale"
+    },
+    {
+      "id": "V4",
+      "nom": "echeance sans rien lu, secours vide",
+      "requete": {"question": "Quelles etudes pour devenir kine en alternance a Brest ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c93"},
+      "flux": [
+        "data: {\"type\": \"sources\", \"sources\": []}",
+        "data: {\"type\": \"token\", \"content\": \"Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.\"}",
+        "data: {\"type\": \"done\", \"latency_ms\": 120400.0, \"conversation_id\": \"0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c93\", \"version\": \"v2e5\", \"secours\": \"vide\", \"court_circuit\": false}"
+      ],
+      "exact": ["token.content"],
+      "back": "texte exact = SECOURS_RIEN + espace + SECOURS_FIN (src/v2/pipeline.py:68-69)",
+      "front_actuel": "affiche la phrase",
+      "front_v2": "affiche la phrase"
+    },
+    {
+      "id": "V5",
+      "nom": "panne du modele",
+      "requete": {"question": "Quels BTS informatiques a Rennes ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c94"},
+      "flux": [
+        "data: {\"type\": \"etape\", \"texte\": \"je cherche la commune Rennes\"}",
+        "data: {\"type\": \"error\", \"error\": \"Le modele n'a pas repondu.\", \"code\": \"MODELE_EN_PANNE\", \"request_id\": \"r-0001\"}"
+      ],
+      "back": "error termine le flux ; ni sources ni token ni done",
+      "front_actuel": "affiche le bloc d'erreur avec l'identifiant technique ; n'enregistre aucun message assistant",
+      "front_v2": "idem"
+    },
+    {
+      "id": "V6",
+      "nom": "reponse vide : jamais de done sans token",
+      "requete": {"question": "Et en alternance ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c95"},
+      "flux": [
+        "data: {\"type\": \"error\", \"error\": \"Reponse vide.\", \"code\": \"REPONSE_VIDE\", \"request_id\": \"r-0002\"}"
+      ],
+      "back": "si le texte final est vide apres strip, la route emet error REPONSE_VIDE et jamais done. Falsification : levier qui force un texte vide, le test doit voir error et pas done",
+      "front_actuel": "affiche l'erreur ; la conversation reste utilisable au tour suivant",
+      "front_v2": "defense en profondeur : si un done arrive sans aucun token, afficher une erreur et NE PAS enregistrer de message vide (defaut mesure : home-chat.tsx:200-206 + schemas.ts:15). Falsification : flux done sans token, le test doit voir 0 message vide enregistre et un tour suivant accepte"
+    },
+    {
+      "id": "V7",
+      "nom": "budget de la route depasse",
+      "requete": {"question": "Toutes les formations de sante en France ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c96"},
+      "flux": [
+        "data: {\"type\": \"etape\", \"texte\": \"je cherche les formations de sante\"}",
+        ": keepalive",
+        "data: {\"type\": \"error\", \"error\": \"Stream exceeded 150.0s total budget.\", \"code\": \"ORIENTIA_TIMEOUT\"}"
+      ],
+      "back": "ORIENTIA_V2_STREAM_TIMEOUT_S (150 s par defaut) ; ne doit pas arriver si l'echeance de 120 s tient",
+      "front_actuel": "hors d'atteinte : le client actuel a abandonne a 60 s",
+      "front_v2": "affiche l'erreur ; a 180 s sans done ni error, le client v2 affiche une erreur de delai (et non un Stop silencieux)"
+    },
+    {
+      "id": "V8",
+      "nom": "conversation deja occupee",
+      "requete": {"question": "Et a Lyon ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"},
+      "http": {"statut": 409, "corps": {"error": "Un tour de cette conversation est deja en cours.", "code": "CONVERSATION_OCCUPEE", "request_id": "r-0003"}},
+      "back": "verrou par conversation_id ; le second appel simultane recoit 409 sans toucher l'etat",
+      "front_actuel": "converti en evenement error par le client (orientia-stream-client.ts:243-281)",
+      "front_v2": "message clair : une reponse est deja en cours pour cette conversation"
+    },
+    {
+      "id": "V9",
+      "nom": "v2 indisponible",
+      "requete": {"question": "Quelles licences a Lille ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c97"},
+      "http": {"statut": 503, "corps": {"error": "Le v2 n'a pas demarre.", "code": "V2_INDISPONIBLE", "request_id": "r-0004"}},
+      "back": "base absente, empreinte fausse ou levier de sabotage pose : le v2 refuse de servir, /answer v1 continue",
+      "front_actuel": "erreur affichee",
+      "front_v2": "erreur affichee ; PAS de repli automatique vers le v1 au milieu d'une conversation (deux cerveaux dans un meme fil)"
+    },
+    {
+      "id": "V10",
+      "nom": "requete sans identifiant",
+      "requete": {"question": "Quelles licences a Lille ?"},
+      "http": {"statut": 422, "corps": {"code": "VALIDATION_ERROR"}},
+      "back": "conversation_id obligatoire",
+      "front_actuel": "sans objet (le front actuel n'appelle pas /v2)",
+      "front_v2": "le client v2 envoie toujours l'id de la conversation active ; test : aucun appel /v2 sans conversation_id"
+    },
+    {
+      "id": "V11",
+      "nom": "type inconnu tolere",
+      "requete": {"question": "Quelles licences a Lille ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c98"},
+      "flux": [
+        "data: {\"type\": \"futur\", \"x\": 1}",
+        "data: {\"type\": \"sources\", \"sources\": []}",
+        "data: {\"type\": \"token\", \"content\": \"...\"}",
+        "data: {\"type\": \"done\", \"latency_ms\": 1.0, \"conversation_id\": \"0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c98\", \"version\": \"v2e5\", \"secours\": \"aucun\", \"court_circuit\": false}"
+      ],
+      "back": "sans objet (le back n'emet pas ce type) ; vecteur de tolerance du client",
+      "front_actuel": "ignore la trame inconnue (orientia-stream-client.ts:307-316)",
+      "front_v2": "idem ; falsification : si le client v2 rejetait les types inconnus, V1 (etape) casserait le front actuel"
+    }
+  ]
+}

@@ -10,9 +10,10 @@ Couvre :
 4. Parser unit tests (_parse_judge_output, _score_from_parsed,
    build_fiches_text).
 
-Tests réels appelant Haiku via subprocess : skippables via
-`OFFLINE_JUDGE_TESTS=1 pytest tests/test_judge_faithfulness.py` pour itération
-rapide. Coût : ~$0.001 × 5 tests = $0.005 + ~3 min wall-clock.
+Tests réels appelant Haiku via subprocess : ignorés par défaut depuis le 28/09
+(tests hors ligne, `tests/conftest.py`) ; les lancer avec
+`ORIENTIA_TESTS_RESEAU=1 pytest tests/test_judge_faithfulness.py`.
+Coût : ~$0.001 × 5 tests = $0.005 + ~3 min wall-clock.
 """
 from __future__ import annotations
 
@@ -35,10 +36,12 @@ from scripts.judge_faithfulness import (
 )
 
 
-SKIP_REAL = os.environ.get("OFFLINE_JUDGE_TESTS") == "1"
+from tests.conftest import reseau_autorise
+
+SKIP_REAL = not reseau_autorise()
 skip_real = pytest.mark.skipif(
     SKIP_REAL,
-    reason="OFFLINE_JUDGE_TESTS=1 — skipping real Haiku calls",
+    reason="appel réel à Haiku : ORIENTIA_TESTS_RESEAU=1 pour le lancer",
 )
 
 
