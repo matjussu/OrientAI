@@ -30,8 +30,11 @@ servie est égale à celle des bancs (section 7, R1).
    sans texte, identifiant de conversation présent mais jamais envoyé, résumé par le Vercel AI Gateway (F).
 7. **Surveillance** : le canary GitHub est vert depuis 100 runs et ne surveille rien (aucun secret, sortie 0 quand il
    n'est pas armé) ; cadence réelle 6 à 7 runs par jour pour un cron horaire (M section 6).
-8. **Le dépôt backend `matjussu/OrientAI` est PUBLIC** (`gh repo view`, 28/09), contrairement à ce que dit son
-   `CLAUDE.md`. Signalé à Jarvis, question posée à Matteo (10963). Rien n'est poussé sur ce dépôt d'ici sa réponse.
+8. **Le dépôt backend `matjussu/OrientAI` était PUBLIC** (`gh repo view`, 28/09), contrairement à ce que dit son
+   `CLAUDE.md`. **C0 tranché** : repassé en privé par Jarvis sur go de Matteo (10964) ; témoins : API `visibility:
+   private`, visite anonyme en 404. Scan gitleaks de tout l'historique (Jarvis, 28/09 13h58 UTC) : une vraie paire de
+   clés Langfuse de l'instance locale dans `infra/langfuse/README.md` l.66 (commit d4a4469), à retirer au lot 1
+   (section 10, point 10) ; l'autre trouvaille est un sha256 de fichier (faux positif).
 
 ## 2. Découpage et règles
 
@@ -132,7 +135,7 @@ Aucun geste ne commence sans le témoin du précédent. En cas d'écart : on s'a
 
 | # | Geste (qui) | Témoin attendu |
 |---|---|---|
-| 0 | dépôt public tranché ; PR back et front relues, vertes, **pas encore mergées** | `gh pr checks` verts sauf Railway |
+| 0 | PR back et front relues, vertes, **pas encore mergées** | `gh pr checks` verts sauf Railway |
 | 1 | envoi sur le volume de `formations.json`, `base_etape_c.sqlite`, son manifeste (Jarvis ou Matteo) ; rien n'est écrasé ni supprimé | `railway volume files list /` : 3 fichiers de plus, tailles exactes |
 | 2 | variables Railway : `ORIENTIA_FICHES_PATH`, `ORIENTIA_BASE_C_PATH` ; retrait des clés inutiles (C11) | redémarrage de l'image du 10/09 ; `/health` v1 identique à B section 2 |
 | 3 | merge de la PR back (go Matteo), build GitHub | build vert ; `/health` v1 identique ; bloc v2 = R1 |
@@ -230,10 +233,13 @@ Environ 9 tours payants. Pas de juge, pas de banc : ce n'est pas une mesure de q
 7. **`DEPLOY_LOT1_RUN_ME.sh`** : non suivi, sans secret, périmé (il s'arrêterait à sa première vérification, `f10d47d`
    attendu) ; une version voisine suivie existe dans `audit_empirique_2026-06-09/`. Choix C10.
 8. **Copie locale du front** (F section 1) : liste soumise, rien jeté sans accord (choix C12).
-9. **Dépôt public** (si Matteo le garde public) : `research/r-analysis-pilote-2026-05/donnees_brutes.csv`, 179 réponses à
+9. **Données du pilote** (le dépôt a été public jusqu'au 28/09) : `research/r-analysis-pilote-2026-05/donnees_brutes.csv`, 179 réponses à
    un questionnaire, 20 colonnes, **aucune colonne identifiante directe** (nom, e-mail, contact : mesure du 28/09 sur les
    en-têtes seulement), mais des quasi-identifiants (horodatage, genre, bac, mention, niveau d'études des parents).
-   À trancher avec la question du dépôt.
+   À garder dans un dépôt privé, ou à retirer de l'historique si le dépôt redevient public un jour.
+10. **Clé Langfuse** (scan gitleaks de Jarvis) : `infra/langfuse/README.md` l.66 porte une vraie paire de clés de
+   l'instance locale (`localhost:3000`, aucun conteneur actif le 28/09). La remplacer par un exemple vide ; si
+   l'instance est relancée un jour, régénérer les clés (elles restent dans l'historique).
 
 ## 11. Lot 3, retrait du v1
 
@@ -247,7 +253,7 @@ sont supprimés sur go (refroidir avant de supprimer). `src/rag/` reste : le v2 
 
 | # | Question | Reco | Autre |
 |---|---|---|---|
-| C0 | Le dépôt backend est public : volontaire ? | repasser en privé et scanner tout l'historique (reco de Jarvis, 10963) | le garder public et assumer ce qui y est |
+| C0 | Le dépôt backend est public : volontaire ? | **tranché** : repassé en privé (10964), historique scanné | - |
 | C1 | Où vivent les données du v2 sur Railway ? | a, le volume existant, empreinte vérifiée au démarrage | b, dans l'image (61 Mo dans git) ; c, téléchargées au démarrage (hébergement à trouver) |
 | C2 | Bascule v1/v2 | a, variable + redéploiement ; retour arrière instantané Vercel sans build | b, Edge Config sans redéploiement (nouvelle dépendance) |
 | C3 | Déploiement à chaque merge sur main | a, automatique, CI attendue, chemins surveillés | b, à la main |
@@ -277,4 +283,4 @@ le moniteur externe de C5 a une offre gratuite). Lot 3 : 0.
 - Le repli de `generateId()` du front respecte-t-il `^[A-Za-z0-9_-]{8,64}$` (lecture de code au lot 2).
 - Charge simultanée ; mémoire de 5 000 conversations.
 - Si un module importé au démarrage lit une des clés dites inutiles (avant de les retirer).
-- Date du passage du dépôt en public.
+- Date à laquelle le dépôt était devenu public (sans objet pour la suite, il est privé depuis le 28/09).

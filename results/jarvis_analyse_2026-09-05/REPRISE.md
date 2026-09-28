@@ -12,8 +12,9 @@
 
 1. Ordre 2026-09-28-1525 (3 lots sur go Matteo : 1 ménage, 2 v2 en prod, 3 retrait du v1). Contrat :
    `docs/prod/CONTRAT-prod.md`, interface `docs/prod/CONTRAT-interface-v2.md` et `vecteurs_sse_v2.json`, mesures dans
-   `docs/prod/mesures/`. Branche `docs/contrat-prod-v2`, **non poussée** : le dépôt `matjussu/OrientAI` est PUBLIC
-   (`gh repo view`, 28/09), question posée à Matteo par Jarvis (10963).
+   `docs/prod/mesures/`. Branche `docs/contrat-prod-v2`. Le dépôt `matjussu/OrientAI` était PUBLIC (`gh repo view`,
+   28/09) : repassé en privé par Jarvis sur go de Matteo (10964), historique scanné (gitleaks : une clé Langfuse
+   locale dans `infra/langfuse/README.md`, à retirer au lot 1).
 2. Mesures clés :
    - build Railway rouge : `COPY data/processed/formations.json` introuvable (fichier ignoré par git) ; prod = image
      du 10/09 poussée par `railway up`, v1 `601adcee86b9` ;
