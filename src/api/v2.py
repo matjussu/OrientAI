@@ -254,7 +254,7 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
     return Tour(tache=asyncio.ensure_future(asyncio.to_thread(travail)), file=file, t0=time.perf_counter())
 
 
-async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str):
+async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure_cout: bool = False):
     """Trames du contrat : `etape*` puis `sources`, `token`, `done` ; ou `etape*` puis `error`."""
     loop = asyncio.get_running_loop()
     tache, file, t0 = tour.tache, tour.file, tour.t0
@@ -299,9 +299,15 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str):
         trace = r.get("trace") or {}
         yield trame({"type": "sources", "sources": sources_de(r, service.outils)})
         yield trame({"type": "token", "content": texte})
-        yield trame({"type": "done", "latency_ms": round((time.perf_counter() - t0) * 1000, 1), "conversation_id": cid,
-                     "version": VERSION, "secours": trace.get("secours") or "aucun",
-                     "court_circuit": bool(trace.get("court_circuit"))})
+        fin_tour = {"type": "done", "latency_ms": round((time.perf_counter() - t0) * 1000, 1), "conversation_id": cid,
+                    "version": VERSION, "secours": trace.get("secours") or "aucun",
+                    "court_circuit": bool(trace.get("court_circuit"))}
+        if mesure_cout:
+            # Fumée plafonnée (CONTRAT-prod, section 8) : le coût du tour, seulement pour qui le demande avec la clé.
+            fin_tour["cout_usd"] = cout_usd(usage)
+            fin_tour["profil_champs"] = sorted(k for k, v in (trace.get("profil_apres") or {}).items() if v)
+            fin_tour["garanties"] = {"adosses": trace.get("garantie_adosses"), "citations": trace.get("garantie_citations")}
+        yield trame(fin_tour)
         _journal(request_id, cid, t0, r=r, usage=usage)
     finally:
         if not tache.done():

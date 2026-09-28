@@ -96,6 +96,8 @@ class HealthResponse(BaseModel):
     # Lot 2 de l'ordre 2026-09-28-1525 : état et empreintes du cerveau v2 (CONTRAT-prod, section 6.1), ou la raison
     # pour laquelle il n'a pas démarré.
     v2: dict | None = None
+    # Contrôle de la clé Mistral (src/api/controle_cle.py) : `{"actif": False}` tant qu'il n'est pas activé.
+    mistral_cle: dict | None = None
 
 
 class V2Request(BaseModel):

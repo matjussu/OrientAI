@@ -111,6 +111,14 @@ def test_v1_nominal_ordre_et_champs(api):
     assert fin["conversation_id"] == "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90" and fin["latency_ms"] >= 0
 
 
+def test_cout_seulement_sur_demande(api):
+    c, _, _ = api({"reponse": "ok"})
+    assert "cout_usd" not in trames(poster(c).text)[-1]
+    fin = trames(c.post("/v2/answer/stream", headers={"x-orientia-mesure-cout": "1"},
+                        json={"question": "Quelles licences ?", "conversation_id": "mesure-cout-01"}).text)[-1]
+    assert fin["cout_usd"] == round((1000 * 1.4 + 200 * 4.4) / 1e6, 6) and fin["profil_champs"] == ["commune"]
+
+
 def test_v2_court_circuit(api):
     c, _, _ = api({"reponse": "Je réponds aux questions d'orientation.", "court_circuit": True})
     t = trames(poster(c, question="Tu peux me donner une recette de crêpes ?").text)

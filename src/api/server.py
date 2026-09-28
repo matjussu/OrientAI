@@ -48,6 +48,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from mistralai.client import Mistral
 
 from src.api import v2 as service_v2
+from src.api.controle_cle import ControleCle
 from src.api.schemas import (
     AnswerRequest,
     AnswerResponse,
@@ -119,6 +120,7 @@ _provenance: dict | None = None
 # même et `/health` dit pourquoi (docs/prod/CONTRAT-prod.md, section 3.2).
 _v2: "service_v2.ServiceV2 | None" = None
 _v2_raison: str | None = "non démarré"
+_controle_cle = ControleCle()
 
 # Timeouts H2 (audit-pont-orientia-platform-2026-05-13 §H2)
 # - Mistral SDK : 25s — borne basse, le SDK lui-même fail proprement à 25s
@@ -441,6 +443,7 @@ async def health() -> HealthResponse:
         time=datetime.now(timezone.utc).isoformat(),
         provenance=_provenance,
         v2=_v2.sante() if _v2 is not None else {"ok": False, "raison": _v2_raison},
+        mistral_cle=await asyncio.to_thread(_controle_cle.etat),
     )
 
 
@@ -818,7 +821,8 @@ async def v2_answer_stream(request: V2Request, http_request: Request):
     except Exception:
         _v2.rendre(request.conversation_id)
         raise
-    gen = service_v2.flux(_v2, tour, request.conversation_id, request_id)
+    gen = service_v2.flux(_v2, tour, request.conversation_id, request_id,
+                          mesure_cout=http_request.headers.get("x-orientia-mesure-cout") == "1")
     return StreamingResponse(gen, media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no",
                                       "Connection": "keep-alive"})
