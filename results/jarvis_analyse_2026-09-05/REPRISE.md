@@ -8,6 +8,17 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
+## Reprise au 28/09/2026, soir (lot 2 : tout ce qui ne touche pas la prod est livré ; STOP avant le premier geste)
+
+Go 10973. Compte rendu : `docs/prod/mesures/lot2_hors_prod_2026-09-28.md` ; gestes restants, dans l'ordre, avec témoin et
+retour arrière : `docs/prod/GESTES-lot2.md` (G1 volume, G2 variables, ... G11 bascule).
+- PR back #206 (brouillon, **ne pas merger avant G1 et G2** : le build GitHub est désormais vert et déploierait une image
+  sans `formations.json`, mesuré sur l'environnement de PR Railway) ; PR front #53 (brouillon).
+- Mesures : suite back 3 851 réussis réseau coupé ; build Docker d'un clone propre vert ; conteneur v1 + v2 aux
+  empreintes R1, RSS 1,06 Go ; front 216 Vitest, 8 E2E, verify-kit vert ; flux de 190 s tenu sur Vercel.
+- Contrôle de clé Mistral écrit mais désactivé (gratuité non établie, G8).
+- Local front : ne jamais lancer `pnpm <script>` (pnpm 11 réécrit `pnpm-workspace.yaml`), binaires directs.
+
 ## Reprise au 28/09/2026, fin d'après-midi (lot 1 : ménage fait, rien sur la prod)
 
 Go 10967 (« go reco » sur C1 à C12). Compte rendu mesuré : `docs/prod/mesures/lot1_menage_2026-09-28.md`.

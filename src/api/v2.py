@@ -1,0 +1,332 @@
+"""Service du cerveau v2 derrière `POST /v2/answer/stream` (ordre 2026-09-28-1525, lot 2).
+
+Contrat : `docs/prod/CONTRAT-interface-v2.md` (trames, erreurs, délais) et `docs/prod/CONTRAT-prod.md` (sections 3 et 7).
+Le cerveau n'est pas modifié : ce module construit le `Pipeline` de `src/v2/` comme la version `v2e5` du lanceur
+(`src/eval/multiversion/versions/v2e5.py`) et l'entoure de plomberie. `src/v2/` n'est pas touché, pour que
+`src_v2_sha` servi reste celui des bancs de l'étape 5.
+
+Démarrage vérifié par empreinte (CONTRAT-prod, 3.2) : si le code v2, le prompt, la base C ou le corpus de procédures
+diffère de ce qui a été mesuré, le v2 ne démarre pas (`V2_INDISPONIBLE`) et le v1 continue de servir.
+
+Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posés en prod :
+- `garde_reponse_vide` : une réponse vide part en `token` + `done` au lieu de `REPONSE_VIDE` ;
+- `verrou_absent` : deux tours simultanés d'une même conversation passent tous les deux ;
+- `empreinte_ignoree` : le démarrage accepte une base ou un code qui n'est pas celui mesuré.
+"""
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import logging
+import os
+import re
+import threading
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable
+
+logger = logging.getLogger("orientia.api.v2")
+
+RACINE = Path(__file__).resolve().parents[2]
+VERSION = "v2e5"
+PROMPT = "v3"
+
+# Empreintes du cerveau mesuré aux bancs de l'étape 5 (12 manifestes de results/multiversion/2026-09-27_v2e5/ ;
+# docs/prod/mesures/back_railway_2026-09-28.md, section 5). Les changer, c'est servir autre chose que ce qui a été mesuré.
+ATTENDU = {
+    "src_v2_sha": "e7a56e1904ce",
+    "prompt_fichier_sha": "b891c4ecff1b",
+    "base_sha256": "2472b5f03105f447c8aefbf90683d560bfef986666b75d5994dcfff5e06fa2f8",
+    "corpus_sha": "fd3d2ac321f1",
+}
+
+ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
+HEARTBEAT_S = 15.0
+BUDGET_S_DEFAUT = 150.0     # échéance du v2 (120 s) + filtre + marge (CONTRAT-interface-v2, section 4)
+SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree")
+
+
+def _sabotage() -> str | None:
+    s = os.environ.get("ORIENTIA_SABOTAGE_PROD") or None
+    return s if s in SABOTAGES else None
+
+
+def budget_s() -> float:
+    brut = os.environ.get("ORIENTIA_V2_STREAM_TIMEOUT_S")
+    return float(brut) if brut else BUDGET_S_DEFAUT
+
+
+def chemin_base() -> Path:
+    """`ORIENTIA_BASE_C_PATH` (le volume en prod), sinon le chemin du dépôt."""
+    brut = os.environ.get("ORIENTIA_BASE_C_PATH")
+    return Path(brut) if brut else RACINE / "data/processed/base_etape_c.sqlite"
+
+
+def sha_src_v2(dossier: Path = RACINE / "src/v2") -> str:
+    """Même calcul que `V2.empreinte()` du lanceur (`src/eval/multiversion/versions/v2.py`) ; l'égalité des deux est
+    testée (`tests/api/test_v2_route.py`)."""
+    paquet = hashlib.sha256()
+    for p in sorted(dossier.glob("*")):
+        if p.is_file() and p.suffix in (".py", ".json"):
+            paquet.update(p.name.encode() + p.read_bytes())
+    return paquet.hexdigest()[:12]
+
+
+def _sha256_fichier(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for bloc in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloc)
+    return h.hexdigest()
+
+
+class V2Indisponible(RuntimeError):
+    pass
+
+
+def verifier_empreintes(base: Path) -> dict:
+    """Contrôle tout ce que le v2 lit avant de le servir. Lève `V2Indisponible` à la première différence."""
+    if os.environ.get("ORIENTIA_SABOTAGE_V2"):
+        raise V2Indisponible("ORIENTIA_SABOTAGE_V2 est posée : un levier de test ne doit jamais tourner en prod")
+    from src.v2 import connaissance as kn
+    from src.v2 import prompt as prompts
+    mesure = {"src_v2_sha": sha_src_v2(), "prompt_fichier_sha": prompts.SHAS_FICHIER[PROMPT][:12]}
+    if not base.exists():
+        raise V2Indisponible(f"base C absente : {base}")
+    mesure["base_sha256"] = _sha256_fichier(base)
+    if kn.SEUIL_COSINUS is None:
+        raise V2Indisponible("SEUIL_COSINUS non réglé")
+    erreurs = kn.controler_corpus()
+    if erreurs:
+        raise V2Indisponible(f"corpus de procédures en défaut : {erreurs[:3]}")
+    mesure["corpus_sha"] = hashlib.sha256((kn.CORPUS_DEFAUT / "sections.jsonl").read_bytes()).hexdigest()[:12]
+    ecarts = [f"{k} = {mesure[k][:12]} au lieu de {v[:12]}" for k, v in ATTENDU.items() if mesure.get(k) != v]
+    if ecarts and _sabotage() != "empreinte_ignoree":
+        raise V2Indisponible("ce n'est pas le cerveau mesuré : " + " ; ".join(ecarts))
+    return mesure
+
+
+def fabrique_mistral(outils) -> Callable[[], tuple[Any, Any]]:
+    """Un client compté et un pipeline par fil : `ClientCompte` n'a qu'un relevé et `Pipeline` garde l'échéance du tour
+    en cours dans un attribut, donc ni l'un ni l'autre ne se partage entre deux tours simultanés."""
+    from mistralai.client import Mistral
+
+    from src.eval.multiversion.comptage import ClientCompte
+    from src.v2.pipeline import ECHEANCE_S, SERVEUR, TIMEOUT_MS, Pipeline
+
+    cle = os.environ.get("MISTRAL_API_KEY")
+    if not cle:
+        raise V2Indisponible("MISTRAL_API_KEY absente")
+
+    def fabriquer():
+        client = ClientCompte(Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS))
+        return client, Pipeline(client, outils=outils, prompt=PROMPT, echeance_s=ECHEANCE_S, connaissance=True,
+                                conversation=True)
+    return fabriquer
+
+
+def cout_usd(usage: dict) -> float | None:
+    from src.eval.battery.config import PRICES
+    total = 0.0
+    for modele, u in usage.items():
+        if modele not in PRICES:
+            return None
+        pin, pout = PRICES[modele]
+        total += (u.get("entree", 0) * pin + u.get("sortie", 0) * pout) / 1e6
+    return round(total, 6)
+
+
+@dataclass
+class ServiceV2:
+    outils: Any
+    fabriquer: Callable[[], tuple[Any, Any]]
+    memoire: Any
+    empreinte: dict
+    _local: threading.local = field(default_factory=threading.local)
+    _occupees: set = field(default_factory=set)
+    _verrou: threading.Lock = field(default_factory=threading.Lock)
+
+    def fil(self) -> tuple[Any, Any]:
+        if getattr(self._local, "pipeline", None) is None:
+            self._local.client, self._local.pipeline = self.fabriquer()
+        return self._local.client, self._local.pipeline
+
+    def prendre(self, cid: str) -> bool:
+        with self._verrou:
+            if cid in self._occupees and _sabotage() != "verrou_absent":
+                return False
+            self._occupees.add(cid)
+            return True
+
+    def rendre(self, cid: str) -> None:
+        with self._verrou:
+            self._occupees.discard(cid)
+
+    def sante(self) -> dict:
+        return {"ok": True, "version": VERSION, **self.empreinte, "memoire_ttl_s": self.memoire.ttl_s,
+                "conversations_actives": len(self.memoire), "instances_attendues": 1}
+
+
+def demarrer() -> ServiceV2:
+    """Construit le service v2 de prod. Lève `V2Indisponible` si une empreinte ou un fichier manque."""
+    from src.v2 import connaissance as kn
+    from src.v2.conversations import Memoire
+    from src.v2.outils import Outils
+    from src.v2.pipeline import MODELE, MODELE_FILTRE, SERVEUR
+
+    base = chemin_base()
+    mesure = verifier_empreintes(base)
+    outils = Outils(chemin_base=base, conversation=True)
+    outils.corpus.index_semantique()          # refuse un index d'une autre version du corpus (comme v2e6)
+    empreinte = {"modele": MODELE, "modele_filtre": MODELE_FILTRE, "serveur": SERVEUR, "prompt": PROMPT,
+                 "prompt_fichier_sha": mesure["prompt_fichier_sha"], "src_v2_sha": mesure["src_v2_sha"],
+                 "base_sha_fichier": mesure["base_sha256"][:12], "corpus_sha": mesure["corpus_sha"],
+                 "config_index": outils.corpus.config_index, "seuil_cosinus": kn.SEUIL_COSINUS}
+    manifeste = base.with_name("base_etape_c.manifest.json")
+    if manifeste.exists():
+        empreinte["base_empreinte"] = json.loads(manifeste.read_text(encoding="utf-8"))["sortie"]["empreinte_canonique"][:12]
+    return ServiceV2(outils=outils, fabriquer=fabrique_mistral(outils), memoire=Memoire(), empreinte=empreinte)
+
+
+# ───────────────────────────── Flux SSE ─────────────────────────────
+
+
+def trame(payload: dict) -> bytes:
+    return f"data: {json.dumps(payload, ensure_ascii=False)}\n\n".encode("utf-8")
+
+
+KEEPALIVE = b": keepalive\n\n"
+
+
+def sources_de(r: dict, outils) -> list[dict]:
+    par_id = getattr(outils, "par_id", None) or {}
+    out = []
+    for s in r.get("sources") or []:
+        f = par_id.get(s["id"]) or {}
+        out.append({k: v for k, v in {"source": s.get("source_id") or "base_c", "id": s["id"],
+                                       "nom": f.get("intitule"), "etablissement": f.get("etablissement"),
+                                       "ville": f.get("commune")}.items() if v})
+    for p in (r.get("trace") or {}).get("sources_procedures") or []:
+        out.append({"source": "procedure", "id": p["source_id"], "provenance": p["url"]})
+    return out
+
+
+def empreinte_conversation(cid: str) -> str:
+    return hashlib.sha256(cid.encode("utf-8")).hexdigest()[:8]
+
+
+@dataclass
+class Tour:
+    tache: Any
+    file: asyncio.Queue
+    t0: float
+
+
+def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | None) -> Tour:
+    """Lance le tour dans un fil, AVANT que le flux ne soit lu. Le verrou de la conversation, pris par l'appelant, est
+    rendu par ce fil à la fin du tour : même si le client part avant la première trame (générateur jamais lu), le tour
+    va au bout et libère la conversation. Sans ça, une conversation resterait occupée jusqu'au redémarrage."""
+    loop = asyncio.get_running_loop()
+    file: asyncio.Queue = asyncio.Queue()
+
+    def on_etape(texte: str) -> None:
+        loop.call_soon_threadsafe(file.put_nowait, ("etape", texte))
+
+    def travail():
+        try:
+            client, pipeline = service.fil()
+            releve = client.nouveau_releve()
+            etat = service.memoire.etat(cid)
+            if history and not etat.historique and not etat.messages_eleve:
+                # C4 = a : après une perte d'état (redémarrage, expiration), reprendre les 6 derniers messages du front.
+                etat.historique = [{"role": m["role"], "content": m["content"]} for m in history[-6:]]
+            try:
+                r = pipeline.repondre(question, etat, on_etape=on_etape)
+            except Exception as exc:
+                exc.usage = releve.par_modele()      # une panne garde ce qu'elle a déjà consommé, pour le journal
+                raise
+            return r, releve.par_modele()
+        finally:
+            service.rendre(cid)
+
+    return Tour(tache=asyncio.ensure_future(asyncio.to_thread(travail)), file=file, t0=time.perf_counter())
+
+
+async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure_cout: bool = False):
+    """Trames du contrat : `etape*` puis `sources`, `token`, `done` ; ou `etape*` puis `error`."""
+    loop = asyncio.get_running_loop()
+    tache, file, t0 = tour.tache, tour.file, tour.t0
+    fin = loop.time() + budget_s()
+    try:
+        while True:
+            reste = fin - loop.time()
+            if reste <= 0:
+                yield trame({"type": "error", "error": f"Stream exceeded {budget_s()}s total budget.",
+                             "code": "ORIENTIA_TIMEOUT", "request_id": request_id})
+                _journal(request_id, cid, t0, erreur="ORIENTIA_TIMEOUT")
+                return
+            attente = asyncio.ensure_future(file.get())
+            fait, _ = await asyncio.wait({attente, tache}, timeout=min(HEARTBEAT_S, reste),
+                                         return_when=asyncio.FIRST_COMPLETED)
+            if attente in fait:
+                _, texte = attente.result()
+                yield trame({"type": "etape", "texte": texte})
+                continue
+            attente.cancel()
+            if tache in fait:
+                break
+            yield KEEPALIVE
+        while not file.empty():
+            _, texte = file.get_nowait()
+            yield trame({"type": "etape", "texte": texte})
+        try:
+            r, usage = tache.result()
+        except Exception as exc:  # noqa: BLE001 (fin de flux : l'erreur devient une trame)
+            from src.v2.pipeline import PanneModele
+            code = "MODELE_EN_PANNE" if isinstance(exc, PanneModele) else "INTERNAL"
+            logger.exception("v2 : tour en échec (%s)", request_id)
+            yield trame({"type": "error", "error": "Le modèle n'a pas répondu." if code == "MODELE_EN_PANNE"
+                         else str(exc)[:200], "code": code, "request_id": request_id})
+            _journal(request_id, cid, t0, usage=getattr(exc, "usage", None), erreur=code)
+            return
+        texte = (r.get("reponse") or "").strip()
+        if not texte and _sabotage() != "garde_reponse_vide":
+            yield trame({"type": "error", "error": "Réponse vide.", "code": "REPONSE_VIDE", "request_id": request_id})
+            _journal(request_id, cid, t0, r=r, usage=usage, erreur="REPONSE_VIDE")
+            return
+        trace = r.get("trace") or {}
+        yield trame({"type": "sources", "sources": sources_de(r, service.outils)})
+        yield trame({"type": "token", "content": texte})
+        fin_tour = {"type": "done", "latency_ms": round((time.perf_counter() - t0) * 1000, 1), "conversation_id": cid,
+                    "version": VERSION, "secours": trace.get("secours") or "aucun",
+                    "court_circuit": bool(trace.get("court_circuit"))}
+        if mesure_cout:
+            # Fumée plafonnée (CONTRAT-prod, section 8) : le coût du tour, seulement pour qui le demande avec la clé.
+            fin_tour["cout_usd"] = cout_usd(usage)
+            fin_tour["profil_champs"] = sorted(k for k, v in (trace.get("profil_apres") or {}).items() if v)
+            fin_tour["garanties"] = {"adosses": trace.get("garantie_adosses"), "citations": trace.get("garantie_citations")}
+        yield trame(fin_tour)
+        _journal(request_id, cid, t0, r=r, usage=usage)
+    finally:
+        if not tache.done():
+            logger.info(json.dumps({"route": "/v2/answer/stream", "request_id": request_id,
+                                    "evenement": "flux_quitte_avant_la_fin_du_tour"}))
+
+
+def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage: dict | None = None,
+             erreur: str | None = None) -> None:
+    """Une ligne par tour, sans la question ni la réponse (CONTRAT-interface-v2, section 6)."""
+    trace = (r or {}).get("trace") or {}
+    logger.info(json.dumps({
+        "route": "/v2/answer/stream", "request_id": request_id, "conversation": empreinte_conversation(cid),
+        "version": VERSION, "latence_s": round(time.perf_counter() - t0, 2), "latences_pipeline": trace.get("latence_s"),
+        "outils": len(trace.get("outils") or []), "secours": trace.get("secours") or "aucun",
+        "court_circuit": bool(trace.get("court_circuit")), "garantie_adosses": trace.get("garantie_adosses"),
+        "garantie_citations": trace.get("garantie_citations"),
+        # Noms des champs du profil remplis, jamais leurs valeurs : de quoi vérifier la continuité (R2) sans rien
+        # garder de ce que l'élève a dit.
+        "profil_champs": sorted(k for k, v in (trace.get("profil_apres") or {}).items() if v),
+        "usage": usage,
+        "cout_usd": cout_usd(usage) if usage else None, "erreur": erreur}, ensure_ascii=False))

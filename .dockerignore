@@ -50,6 +50,11 @@ tests/
 
 # Docs pas en runtime
 docs/
+# Exceptions : les prompts du v2, lus par src/v2/prompt.py (ordre 2026-09-28-1525, lot 2)
+!docs/cerveau/etape3/prompt_conseiller_v0.txt
+!docs/cerveau/etape4/prompt_conseiller_v1.txt
+!docs/cerveau/etape6/prompt_conseiller_v2.txt
+!docs/cerveau/etape5/prompt_conseiller_v3.txt
 *.md
 LICENSE
 

@@ -31,6 +31,12 @@ def test_v2_attendu_absent_rougit():
     assert not ecarts({**SAIN, "v2": {"src_v2_sha": "e7a56e1904ce"}}, att)
 
 
+def test_cle_mistral_refusee_rougit():
+    assert ecarts({**SAIN, "mistral_cle": {"actif": True, "ok": False, "statut": 401}}, ATT)
+    assert not ecarts({**SAIN, "mistral_cle": {"actif": True, "ok": True, "statut": 200}}, ATT)
+    assert not ecarts({**SAIN, "mistral_cle": {"actif": False}}, ATT)
+
+
 def test_fichier_sans_v1_rougit():
     assert ecarts(SAIN, {"v2": None})
 

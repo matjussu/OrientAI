@@ -35,6 +35,9 @@ def ecarts(sante: dict, attendu: dict) -> list[str]:
     for k, v in (v1.get("provenance") or {}).items():
         if prov.get(k) != v:
             e.append(f"provenance.{k} = {prov.get(k)} au lieu de {v}")
+    cle = sante.get("mistral_cle") or {}
+    if cle.get("actif") and cle.get("ok") is False:
+        e.append(f"clé Mistral refusée ({cle.get('statut')})")
     v2 = attendu.get("v2")
     if v2 is not None:
         servi = sante.get("v2")
