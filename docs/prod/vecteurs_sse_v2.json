@@ -5,7 +5,10 @@
     {
       "id": "V1",
       "nom": "tour nominal avec etapes",
-      "requete": {"question": "Quelles licences d'informatique pres de Lille ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"},
+      "requete": {
+        "question": "Quelles licences d'informatique pres de Lille ?",
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
       "flux": [
         "data: {\"type\": \"etape\", \"texte\": \"je cherche la commune Lille\"}",
         "data: {\"type\": \"etape\", \"texte\": \"je cherche les formations licence informatique pres de Lille (30 km)\"}",
@@ -21,7 +24,10 @@
     {
       "id": "V2",
       "nom": "hors sujet, reponse ecrite d'avance",
-      "requete": {"question": "Tu peux me donner une recette de crepes ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c91"},
+      "requete": {
+        "question": "Tu peux me donner une recette de crepes ?",
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c91"
+      },
       "flux": [
         "data: {\"type\": \"sources\", \"sources\": []}",
         "data: {\"type\": \"token\", \"content\": \"<pre_written_response du filtre>\"}",
@@ -34,7 +40,10 @@
     {
       "id": "V3",
       "nom": "echeance atteinte, secours sur les fiches lues",
-      "requete": {"question": "Compare les PASS de Lille et d'Amiens", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c92"},
+      "requete": {
+        "question": "Compare les PASS de Lille et d'Amiens",
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c92"
+      },
       "flux": [
         "data: {\"type\": \"etape\", \"texte\": \"je retrouve « PASS Lille »\"}",
         "data: {\"type\": \"etape\", \"texte\": \"je lis 2 fiches\"}",
@@ -51,13 +60,18 @@
     {
       "id": "V4",
       "nom": "echeance sans rien lu, secours vide",
-      "requete": {"question": "Quelles etudes pour devenir kine en alternance a Brest ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c93"},
+      "requete": {
+        "question": "Quelles etudes pour devenir kine en alternance a Brest ?",
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c93"
+      },
       "flux": [
         "data: {\"type\": \"sources\", \"sources\": []}",
         "data: {\"type\": \"token\", \"content\": \"Je n'ai pas pu terminer ma réponse à temps. Repose-moi la question, ou précise-la (une formation, une ville), et je reprends.\"}",
         "data: {\"type\": \"done\", \"latency_ms\": 120400.0, \"conversation_id\": \"0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c93\", \"version\": \"v2e5\", \"secours\": \"vide\", \"court_circuit\": false}"
       ],
-      "exact": ["token.content"],
+      "exact": [
+        "token.content"
+      ],
       "back": "texte exact = SECOURS_RIEN + espace + SECOURS_FIN (src/v2/pipeline.py:68-69)",
       "front_actuel": "affiche la phrase",
       "front_v2": "affiche la phrase"
@@ -65,7 +79,10 @@
     {
       "id": "V5",
       "nom": "panne du modele",
-      "requete": {"question": "Quels BTS informatiques a Rennes ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c94"},
+      "requete": {
+        "question": "Quels BTS informatiques a Rennes ?",
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c94"
+      },
       "flux": [
         "data: {\"type\": \"etape\", \"texte\": \"je cherche la commune Rennes\"}",
         "data: {\"type\": \"error\", \"error\": \"Le modele n'a pas repondu.\", \"code\": \"MODELE_EN_PANNE\", \"request_id\": \"r-0001\"}"
@@ -77,7 +94,10 @@
     {
       "id": "V6",
       "nom": "reponse vide : jamais de done sans token",
-      "requete": {"question": "Et en alternance ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c95"},
+      "requete": {
+        "question": "Et en alternance ?",
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c95"
+      },
       "flux": [
         "data: {\"type\": \"error\", \"error\": \"Reponse vide.\", \"code\": \"REPONSE_VIDE\", \"request_id\": \"r-0002\"}"
       ],
@@ -88,7 +108,10 @@
     {
       "id": "V7",
       "nom": "budget de la route depasse",
-      "requete": {"question": "Toutes les formations de sante en France ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c96"},
+      "requete": {
+        "question": "Toutes les formations de sante en France ?",
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c96"
+      },
       "flux": [
         "data: {\"type\": \"etape\", \"texte\": \"je cherche les formations de sante\"}",
         ": keepalive",
@@ -101,8 +124,18 @@
     {
       "id": "V8",
       "nom": "conversation deja occupee",
-      "requete": {"question": "Et a Lyon ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"},
-      "http": {"statut": 409, "corps": {"error": "Un tour de cette conversation est deja en cours.", "code": "CONVERSATION_OCCUPEE", "request_id": "r-0003"}},
+      "requete": {
+        "question": "Et a Lyon ?",
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90"
+      },
+      "http": {
+        "statut": 409,
+        "corps": {
+          "error": "Un tour de cette conversation est deja en cours.",
+          "code": "CONVERSATION_OCCUPEE",
+          "request_id": "r-0003"
+        }
+      },
       "back": "verrou par conversation_id ; le second appel simultane recoit 409 sans toucher l'etat",
       "front_actuel": "converti en evenement error par le client (orientia-stream-client.ts:243-281)",
       "front_v2": "message clair : une reponse est deja en cours pour cette conversation"
@@ -110,8 +143,18 @@
     {
       "id": "V9",
       "nom": "v2 indisponible",
-      "requete": {"question": "Quelles licences a Lille ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c97"},
-      "http": {"statut": 503, "corps": {"error": "Le v2 n'a pas demarre.", "code": "V2_INDISPONIBLE", "request_id": "r-0004"}},
+      "requete": {
+        "question": "Quelles licences a Lille ?",
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c97"
+      },
+      "http": {
+        "statut": 503,
+        "corps": {
+          "error": "Le v2 n'a pas demarre.",
+          "code": "V2_INDISPONIBLE",
+          "request_id": "r-0004"
+        }
+      },
       "back": "base absente, empreinte fausse ou levier de sabotage pose : le v2 refuse de servir, /answer v1 continue",
       "front_actuel": "erreur affichee",
       "front_v2": "erreur affichee ; PAS de repli automatique vers le v1 au milieu d'une conversation (deux cerveaux dans un meme fil)"
@@ -119,8 +162,13 @@
     {
       "id": "V10",
       "nom": "requete sans identifiant",
-      "requete": {"question": "Quelles licences a Lille ?"},
-      "http": {"statut": 422, "corps": {"code": "VALIDATION_ERROR"}},
+      "requete": {
+        "question": "Quelles licences a Lille ?"
+      },
+      "http": {
+        "statut": 422,
+        "corps": "format FastAPI par defaut {detail: [...]}, comme /answer ; le relais du front le convertit en VALIDATION_ERROR"
+      },
       "back": "conversation_id obligatoire",
       "front_actuel": "sans objet (le front actuel n'appelle pas /v2)",
       "front_v2": "le client v2 envoie toujours l'id de la conversation active ; test : aucun appel /v2 sans conversation_id"
@@ -128,7 +176,10 @@
     {
       "id": "V11",
       "nom": "type inconnu tolere",
-      "requete": {"question": "Quelles licences a Lille ?", "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c98"},
+      "requete": {
+        "question": "Quelles licences a Lille ?",
+        "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c98"
+      },
       "flux": [
         "data: {\"type\": \"futur\", \"x\": 1}",
         "data: {\"type\": \"sources\", \"sources\": []}",

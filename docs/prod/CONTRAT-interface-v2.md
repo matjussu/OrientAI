@@ -42,7 +42,7 @@ Même forme que le v1 (`ErrorResponse {error, code, request_id}`) :
 | 400 | `VALIDATION_ERROR` | question refusée par le nettoyage |
 | 401 | `UNAUTHORIZED` | clé absente ou fausse |
 | 409 | `CONVERSATION_OCCUPEE` | un tour de cette conversation est déjà en cours (verrou par identifiant) |
-| 422 | `VALIDATION_ERROR` | corps invalide, `conversation_id` absent ou mal formé |
+| 422 | (corps FastAPI par défaut, comme `/answer` ; le relais du front le convertit en `VALIDATION_ERROR`) | corps invalide, `conversation_id` absent ou mal formé |
 | 429 | `RATE_LIMITED` | limite par IP, la même que le v1 |
 | 503 | `V2_INDISPONIBLE` | le v2 n'a pas démarré (base absente ou empreinte fausse, CONTRAT-prod section 3), le v1 continue de répondre |
 

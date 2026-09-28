@@ -47,11 +47,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from mistralai.client import Mistral
 
+from src.api import v2 as service_v2
 from src.api.schemas import (
     AnswerRequest,
     AnswerResponse,
     ErrorResponse,
     HealthResponse,
+    V2Request,
 )
 from src.rag.factory import make_production_pipeline
 
@@ -113,6 +115,10 @@ _index_size: int | None = None
 # Fingerprint de provenance (H1 lot 1.5) : hashes prompt/corpus/index + modeles
 # pinnes, calcule UNE FOIS au lifespan, joint aux logs de chaque reponse.
 _provenance: dict | None = None
+# Cerveau v2 (ordre 2026-09-28-1525, lot 2) : démarré au lifespan après le v1 ; s'il ne démarre pas, le v1 sert quand
+# même et `/health` dit pourquoi (docs/prod/CONTRAT-prod.md, section 3.2).
+_v2: "service_v2.ServiceV2 | None" = None
+_v2_raison: str | None = "non démarré"
 
 # Timeouts H2 (audit-pont-orientia-platform-2026-05-13 §H2)
 # - Mistral SDK : 25s — borne basse, le SDK lui-même fail proprement à 25s
@@ -194,6 +200,14 @@ async def lifespan(_app: FastAPI):
 
     _pipeline = pipeline
     logger.info(f"Pipeline ready, {_index_size} fiches indexed")
+
+    global _v2, _v2_raison
+    try:
+        _v2, _v2_raison = service_v2.demarrer(), None
+        logger.info("v2 prêt : %s", json.dumps(_v2.empreinte))
+    except Exception as exc:  # noqa: BLE001 (le v2 ne doit jamais empêcher le v1 de servir)
+        _v2, _v2_raison = None, str(exc)[:300]
+        logger.error("v2 indisponible : %s", _v2_raison)
     yield
     logger.info("Shutting down OrientIA pipeline")
     _pipeline = None
@@ -426,6 +440,7 @@ async def health() -> HealthResponse:
         index_size=_index_size,
         time=datetime.now(timezone.utc).isoformat(),
         provenance=_provenance,
+        v2=_v2.sante() if _v2 is not None else {"ok": False, "raison": _v2_raison},
     )
 
 
@@ -776,3 +791,57 @@ async def answer_stream(request: AnswerRequest, http_request: Request):
             "Connection": "keep-alive",
         },
     )
+
+
+# ───────────────────────────── /v2 (ordre 2026-09-28-1525, lot 2) ────────────
+
+
+def _erreur(statut: int, code: str, message: str, request_id: str | None) -> JSONResponse:
+    return JSONResponse(status_code=statut,
+                        content=ErrorResponse(error=message, code=code, request_id=request_id).model_dump())
+
+
+@app.post("/v2/answer/stream", dependencies=[Depends(verify_bearer)])
+async def v2_answer_stream(request: V2Request, http_request: Request):
+    """Cerveau v2 en SSE : docs/prod/CONTRAT-interface-v2.md (trames, erreurs, délais, vecteurs)."""
+    _check_rate_limit(http_request)
+    request_id = http_request.headers.get("x-request-id") or str(uuid.uuid4())
+    http_request.state.request_id = request_id
+    if _v2 is None:
+        return _erreur(503, "V2_INDISPONIBLE", f"Le v2 n'a pas démarré : {_v2_raison}", request_id)
+    question = _sanitize_question(request.question)
+    if not _v2.prendre(request.conversation_id):
+        return _erreur(409, "CONVERSATION_OCCUPEE", "Un tour de cette conversation est déjà en cours.", request_id)
+    history = [m.model_dump() for m in request.history] if request.history else None
+    try:
+        tour = service_v2.lancer(_v2, question, request.conversation_id, history)
+    except Exception:
+        _v2.rendre(request.conversation_id)
+        raise
+    gen = service_v2.flux(_v2, tour, request.conversation_id, request_id)
+    return StreamingResponse(gen, media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no",
+                                      "Connection": "keep-alive"})
+
+
+_SONDE_MAX_S = 300
+
+
+@app.get("/v2/sonde", dependencies=[Depends(verify_bearer)])
+async def v2_sonde(duree: int = 190):
+    """Sonde de durée gratuite (CONTRAT-prod, section 5, étape 4) : un flux de keepalive pendant `duree` secondes,
+    puis `done`. Aucun modèle appelé. Sert à mesurer si la chaîne navigateur, relais Vercel, Railway tient un flux
+    aussi long que le pire tour du v2."""
+    duree = max(1, min(int(duree), _SONDE_MAX_S))
+
+    async def gen():
+        t0 = time.perf_counter()
+        yield service_v2.trame({"type": "etape", "texte": f"sonde de {duree} s"})
+        while (reste := duree - (time.perf_counter() - t0)) > 0:
+            await asyncio.sleep(min(service_v2.HEARTBEAT_S, reste))
+            yield service_v2.KEEPALIVE
+        yield service_v2.trame({"type": "done", "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
+                                "sonde": True})
+
+    return StreamingResponse(gen(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no"})

@@ -93,6 +93,19 @@ class HealthResponse(BaseModel):
     # H1 lot 1.5 — fingerprint de provenance (hash prompt/corpus/index +
     # modeles pinnes), calcule au boot. None avant le lifespan (tests).
     provenance: dict | None = None
+    # Lot 2 de l'ordre 2026-09-28-1525 : état et empreintes du cerveau v2 (CONTRAT-prod, section 6.1), ou la raison
+    # pour laquelle il n'a pas démarré.
+    v2: dict | None = None
+
+
+class V2Request(BaseModel):
+    """Corps de `POST /v2/answer/stream` (docs/prod/CONTRAT-interface-v2.md, section 1)."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    question: str = Field(min_length=3, max_length=500)
+    conversation_id: str = Field(pattern=r"^[A-Za-z0-9_-]{8,64}$")
+    history: list[HistoryMessage] | None = Field(default=None, max_length=6)
 
 
 class ErrorResponse(BaseModel):

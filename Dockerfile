@@ -30,8 +30,19 @@ COPY src/ ./src/
 # volume (le volume EST la seule source d'index). Le manifest quad se résout via
 # parents[2]=/app + chemins relatifs (data/embeddings/...) = /app/data/embeddings = volume.
 # Fail-fast au boot si index/corpus absent (_require_artifacts dans server.py).
-COPY data/processed/formations.json ./data/processed/formations.json
+# Ordre 2026-09-28-1525, lot 2 : formations.json (ignoré par git) n'est plus copié. Un build depuis GitHub ne l'a jamais
+# eu (« /data/processed/formations.json: not found », journal du build b3c42a6b du 28/09) : il vit sur le volume, et
+# ORIENTIA_FICHES_PATH pointe vers lui. golden_qa_meta.json, lui, est suivi par git.
 COPY data/processed/golden_qa_meta.json ./data/processed/golden_qa_meta.json
+
+# Cerveau v2 (docs/prod/CONTRAT-prod.md, 3.2) : le corpus de procédures (suivi, 6,5 Mo) et les prompts validés, que
+# src/v2/prompt.py lit dans docs/cerveau/ avec leur sha256 figé. La base C (61 Mo, hors git) vit sur le volume
+# (ORIENTIA_BASE_C_PATH), vérifiée par empreinte au démarrage (src/api/v2.py).
+COPY data/procedures/ ./data/procedures/
+COPY docs/cerveau/etape3/prompt_conseiller_v0.txt ./docs/cerveau/etape3/
+COPY docs/cerveau/etape4/prompt_conseiller_v1.txt ./docs/cerveau/etape4/
+COPY docs/cerveau/etape6/prompt_conseiller_v2.txt ./docs/cerveau/etape6/
+COPY docs/cerveau/etape5/prompt_conseiller_v3.txt ./docs/cerveau/etape5/
 
 # Railway injecte $PORT automatiquement
 ENV PYTHONPATH=/app \
@@ -41,6 +52,6 @@ COPY scripts/build_quad_subindexes.py ./scripts/build_quad_subindexes.py
 
 EXPOSE 8000
 
-# --workers 1 OBLIGATOIRE : `_pipeline.last_validation` est mutable + global.
-# Multi-worker = OOM (chaque worker recharge ~280 MB) + race conditions.
+# --workers 1 OBLIGATOIRE : la mémoire des conversations du v2 vit dans le processus (src/v2/conversations.py) ; deux
+# workers ou deux instances la couperaient en deux sans erreur visible (CONTRAT-prod, 3.3). Garder numReplicas = 1.
 CMD ["sh", "-c", "uvicorn src.api.server:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]
