@@ -29,7 +29,7 @@ Three properties matter:
 1. **Honesty over fluency** : the system *refuses* requests it cannot
    ground in its corpus (ranking superlatives, fictional schools, pure
    medical advice, celebrity questions). Honesty is measured: see Gate 4
-   in [`docs/BENCH_GATES.md`](docs/BENCH_GATES.md).
+   in [`docs/archive/BENCH_GATES.md`](docs/archive/BENCH_GATES.md).
 2. **Public-data sovereignty** : every numeric claim is traceable to an
    official open dataset. No private rankings, no SEO-boosted private
    schools, no scraped LinkedIn salary data.
@@ -122,7 +122,7 @@ Target end-to-end latency (production): **p50 ≈ 6 s**, **p95 ≤ 12 s**,
 measured on the 65–71-question evaluation set.
 
 For the full step-by-step description see
-[`docs/ARCHITECTURE_EXPLICATIVE.md`](docs/ARCHITECTURE_EXPLICATIVE.md)
+[`docs/archive/ARCHITECTURE_EXPLICATIVE.md`](docs/archive/ARCHITECTURE_EXPLICATIVE.md)
 (32 KB, fully aligned with the current v4.1 production code).
 
 ---
@@ -130,7 +130,7 @@ For the full step-by-step description see
 ## 3. Corpus : what powers the answers
 
 The retrieval corpus (`data/processed/formations_v7.json`,
-[aliased](docs/SESSION_HANDOFF_2026-05-08_VERROUILLAGE.md) as
+[aliased](docs/archive/SESSION_HANDOFF_2026-05-08_VERROUILLAGE.md) as
 `formations.json`, ~89 MB) contains **47 214 records** consolidated from
 multiple open French datasets, of which **43 185 (91.5%) are
 retrieval-eligible** (the remainder are excluded by the Vague 1.C
@@ -210,7 +210,7 @@ benchmark uses:
   `reorientation`, `metier`, `calendaire`, `geographique`,
   `vie_etudiante`, `vie_etudiante_periph`, `adversarial`, `cross_domain`,
   `live` (bugs reproduced from the live platform), `paraphrase`.
-- **6 GO/NO-GO gates** in [`docs/BENCH_GATES.md`](docs/BENCH_GATES.md):
+- **6 GO/NO-GO gates** in [`docs/archive/BENCH_GATES.md`](docs/archive/BENCH_GATES.md):
   retrieval (recall@5 ≥ 75%, MRR ≥ 0.55, nDCG@10 ≥ 0.65), honesty
   (validator avg ≥ 0.95), latency (p95 ≤ 12 s), adversarial refusal
   (≥ 80% on superlatives / fake schools / prompt injection), cross-vendor
@@ -229,7 +229,7 @@ benchmark uses:
 
 The original Phase F methodology (Run F+G, April 2026, 100q) is
 preserved as historical reference in
-[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
+[`docs/archive/METHODOLOGY.md`](docs/archive/METHODOLOGY.md).
 
 ---
 
@@ -321,7 +321,7 @@ Known structural limitations are documented in
   v4.1 strict mode (≤ 250 words, factual-first) may score lower on
   "discovery" and "agency" criteria that reward open-ended prose — this
   trade-off is intentional and documented in
-  [`docs/SESSION_HANDOFF_2026-05-08_VERROUILLAGE.md`](docs/SESSION_HANDOFF_2026-05-08_VERROUILLAGE.md).
+  [`docs/archive/SESSION_HANDOFF_2026-05-08_VERROUILLAGE.md`](docs/archive/SESSION_HANDOFF_2026-05-08_VERROUILLAGE.md).
 
 ---
 
