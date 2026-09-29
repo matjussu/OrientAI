@@ -8,6 +8,31 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
+## Reprise au 29/09/2026, matin (lot 2 : v2 EN PROD depuis le 28/09 au soir ; restent G8, G3, C2, moniteur, R3)
+
+Gestes faits le 28/09 (détail, témoins et retours arrière : `docs/prod/GESTES-lot2.md`) :
+- A (go 10978, 10982) :
+  - G1 : 3 fichiers sur le volume, empreintes relues ;
+  - G2 : premier essai en écart (une variable Railway = un build de main, pas une relance de l'image), retour arrière ; G2+G4 fusionnés ;
+  - G4 : merge #206 `1e4e455`, déploiement Railway `52beac4c`, v1 inchangé + v2 = R1 ; rollback prêt vers `2dc97da8` (`scripts/prod/rollback_railway.py`) ;
+  - G5 : flux de 190 s tenu à travers Railway.
+- B (go 10986) :
+  - G6 : variables de preview ;
+  - G7 : fumée, R2 tenue, 0,6991 USD. Traces : `results/prod/fumee_2026-09-28.json`, `registre_couts_G7_2026-09-28.json`, `captures/`.
+- C (go 10989) :
+  - front #53 mergé en `--squash` `8085bfa` ;
+  - bascule : `ORIENTIA_BACKEND_VERSION=v2` en Production Vercel, déploiement `dpl_apJWnstUybvfqX9zbyQ9RfmeoBAx` ;
+  - verify-kit prod vert (en-tête `x-orientia-backend: v2`, étape affichée par le loader), tour de vérif 0,035 USD.
+  - Retour arrière : `vercel rollback dpl_93NNCkGajzrfzAwSWmnXqEWJsMFj`, puis `vercel env rm ORIENTIA_BACKEND_VERSION production`.
+- Mesuré en route : l'intégration Vercel « railway » (`icfg_UjL4vgimnLslhLyqRD7bGHCl`) recopie 35 variables de Railway dans Vercel. Qu'un retrait se propage n'est pas mesuré : à établir avant G14.
+- Restent :
+  - G8 : gratuité de `GET /v1/models`, console Mistral ;
+  - G3 : Wait for CI + 11 chemins surveillés ;
+  - C2 : cette PR de docs, dont le merge est le témoin de G3 ;
+  - le moniteur externe ;
+  - l'ouverture de la fenêtre R3 ;
+  - G14.
+
 ## Reprise au 28/09/2026, soir (lot 2 : tout ce qui ne touche pas la prod est livré ; STOP avant le premier geste)
 
 Go 10973. Compte rendu : `docs/prod/mesures/lot2_hors_prod_2026-09-28.md` ; gestes restants, dans l'ordre, avec témoin et
@@ -658,6 +683,7 @@ l'explorateur, validation de Matteo avant merge.
 | v2 (étape 5) : la même question de ville posée 3 tours de suite quand l'élève n'y répond pas | G5-10 t0 à t2, même rapport, section 2 |
 | v2 (étape 5) : la règle 3 du prompt v3 n'empêche pas une liste nationale non demandée ; piste non mesurée : contrôle déterministe avec réécriture | E11 t0 et E20 t0, 17 formations chiffrées sans zone, même rapport, section 4 |
 | v2 (étape 5) : garde-fous 1 à 3 (erreurs de fait, note, refus) non mesurés ; à rejouer avec les bancs complets et le juge au chantier vitesse | contrat de l'étape 5, 13.4 |
+| v2 en prod (28/09, fumée G7) : caractères chinois au milieu d'une réponse (« du général au具体 de Lille », tour B1), raté de génération de GLM 5.3 que ni la garantie des chiffres ni celle des citations ne voient. Candidat : filtre déterministe des caractères hors alphabet latin + mesure de sa fréquence sur les bancs | `results/prod/fumee_2026-09-28.json`, tour B1 (`debut_reponse`) |
 | Compteur de questions corrigé (gate G5) : une question d'ouverture rhétorique (« Franchement ? », « Honnêtement ? ») est comptée | E18 t0 (départ), E23 t1 (palier 2), même rapport, section 4 |
 
 Suite de tests : 3 485 reussis, 45 ignores, 0 echec (branche B-2, commit b9554e4, 23/09/2026, meme

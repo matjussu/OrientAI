@@ -1,0 +1,226 @@
+{
+  "url": "https://orientia-api-production.up.railway.app",
+  "debut": "2026-09-28T17:27:47Z",
+  "arret_usd": 0.85,
+  "gratuits": {
+    "sans_cle": 401,
+    "sans_id": 422,
+    "sante_v2": {
+      "ok": true,
+      "version": "v2e5",
+      "modele": "zai-glm-5-3",
+      "modele_filtre": "mistral-small-2603",
+      "serveur": "https://api.eu.mistral.ai",
+      "prompt": "v3",
+      "prompt_fichier_sha": "b891c4ecff1b",
+      "src_v2_sha": "e7a56e1904ce",
+      "base_sha_fichier": "2472b5f03105",
+      "corpus_sha": "fd3d2ac321f1",
+      "config_index": "page",
+      "seuil_cosinus": 0.82,
+      "base_empreinte": "54f8aab3110f",
+      "memoire_ttl_s": 7200.0,
+      "conversations_actives": 0,
+      "instances_attendues": 1
+    }
+  },
+  "tours": [
+    {
+      "conv": "A",
+      "question": "Je suis en terminale à Lille et j'aime les maths.",
+      "statut": 200,
+      "latence_s": 4.43,
+      "types": [
+        "etape",
+        "sources",
+        "token",
+        "done"
+      ],
+      "secours": "aucun",
+      "cout_usd": 0.024556,
+      "profil_champs": [
+        "code_insee",
+        "commune",
+        "interets",
+        "niveau_actuel",
+        "statut"
+      ],
+      "garanties": {
+        "adosses": true,
+        "citations": true
+      },
+      "ecarts": [],
+      "debut_reponse": "Bien noté : terminale à Lille, les maths te plaisent. Voilà les grandes voies qui s'ouvrent avec ça :\n\n- **CPGE scientifique** (MPSI, MP2I...) : 2 ans de prépa "
+    },
+    {
+      "conv": "A",
+      "question": "Quelles licences d'informatique ?",
+      "statut": 200,
+      "latence_s": 8.7,
+      "types": [
+        "etape",
+        "etape",
+        "sources",
+        "token",
+        "done"
+      ],
+      "secours": "aucun",
+      "cout_usd": 0.0331,
+      "profil_champs": [
+        "code_insee",
+        "commune",
+        "interets",
+        "niveau_actuel",
+        "statut"
+      ],
+      "garanties": {
+        "adosses": true,
+        "citations": true
+      },
+      "ecarts": [],
+      "debut_reponse": "Voilà les licences d'informatique dans un rayon de 50 km autour de Lille (session 2025) — j'en trouve 3 :\n\n| Formation | Établissement | Ville | Places | Taux d"
+    },
+    {
+      "conv": "A",
+      "question": "Et en alternance ?",
+      "statut": 200,
+      "latence_s": 35.75,
+      "types": [
+        "etape",
+        "etape",
+        "etape",
+        "etape",
+        "etape",
+        "etape",
+        "sources",
+        "token",
+        "done"
+      ],
+      "secours": "aucun",
+      "cout_usd": 0.122457,
+      "profil_champs": [
+        "alternance",
+        "code_insee",
+        "commune",
+        "interets",
+        "niveau_actuel",
+        "statut"
+      ],
+      "garanties": {
+        "adosses": true,
+        "citations": true
+      },
+      "ecarts": [],
+      "debut_reponse": "Sur les licences d'informatique en alternance, voilà exactement ce que j'ai vérifié dans ma base (session 2025), et ce que je n'ai pas vérifié :\n\n**Ce que j'ai "
+    },
+    {
+      "conv": "B",
+      "question": "Comment marche le PASS à Lille ?",
+      "statut": 200,
+      "latence_s": 31.7,
+      "types": [
+        "etape",
+        "etape",
+        "etape",
+        "etape",
+        "etape",
+        "etape",
+        "sources",
+        "token",
+        "done"
+      ],
+      "secours": "aucun",
+      "cout_usd": 0.137943,
+      "profil_champs": [
+        "formations_citees",
+        "interets",
+        "zone_visee"
+      ],
+      "garanties": {
+        "adosses": true,
+        "citations": true
+      },
+      "ecarts": [],
+      "debut_reponse": "Voici comment ça marche, du général au具体 de Lille.\n\n## Le principe du PASS\n\nLe PASS est une année post-bac proposée uniquement par les universités ayant une UFR"
+    },
+    {
+      "conv": "B",
+      "question": "Quand se font les voeux Parcoursup ?",
+      "statut": 200,
+      "latence_s": 27.36,
+      "types": [
+        "etape",
+        "etape",
+        "etape",
+        "etape",
+        "etape",
+        "etape",
+        "sources",
+        "token",
+        "done"
+      ],
+      "secours": "aucun",
+      "cout_usd": 0.166463,
+      "profil_champs": [
+        "formations_citees",
+        "interets",
+        "zone_visee"
+      ],
+      "garanties": {
+        "adosses": true,
+        "citations": true
+      },
+      "ecarts": [],
+      "debut_reponse": "Voici comment la procédure s'organise. Pour les dates précises, je dois être honnête : mes sources vérifiées décrivent le déroulement et les règles, mais pas le"
+    },
+    {
+      "conv": "C",
+      "question": "Tu peux me donner une recette de crêpes ?",
+      "statut": 200,
+      "latence_s": 0.53,
+      "types": [
+        "sources",
+        "token",
+        "done"
+      ],
+      "secours": "aucun",
+      "cout_usd": 0.000326,
+      "profil_champs": [],
+      "garanties": {
+        "adosses": true,
+        "citations": true
+      },
+      "ecarts": [],
+      "debut_reponse": "Cette question sort du cadre d'OrientAI, qui est spécialisé dans l'**orientation académique et professionnelle post-bac** (formations, métiers, parcours, choix "
+    },
+    {
+      "conv": "D",
+      "question": "Quels masters d'informatique à Lyon ?",
+      "statut": 200,
+      "latence_s": 8.81,
+      "types": [
+        "etape",
+        "etape",
+        "sources",
+        "token",
+        "done"
+      ],
+      "secours": "aucun",
+      "cout_usd": 0.033599,
+      "profil_champs": [
+        "zone_visee"
+      ],
+      "garanties": {
+        "adosses": true,
+        "citations": true
+      },
+      "ecarts": [],
+      "debut_reponse": "J'en trouve 7 dans un rayon de 20 km autour de Lyon, tous à l'université (MonMaster). Voici la liste, avec les chiffres publiés :\n\n**Université Claude Bernard –"
+    }
+  ],
+  "cout_total_usd": 0.5184,
+  "arret": null,
+  "fin": "2026-09-28T17:29:41Z",
+  "ecarts_gratuits": [],
+  "r2_sur_ce_qui_est_joue": true
+}

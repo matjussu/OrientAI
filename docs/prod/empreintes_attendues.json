@@ -1,5 +1,5 @@
 {
-  "note": "Empreintes que le canary (.github/workflows/canary-answer.yml) exige sur GET /health de la prod. Mesurées le 28/09/2026 (docs/prod/mesures/back_railway_2026-09-28.md, section 2). Le bloc v2 est rempli au lot 2 (CONTRAT-prod, section 7, R1) ; tant qu'il vaut null, le canary ne le vérifie pas.",
+  "note": "Empreintes que le canary (.github/workflows/canary-answer.yml) exige sur GET /health de la prod. v1 mesurée le 28/09/2026 (docs/prod/mesures/back_railway_2026-09-28.md, section 2) ; v2 = R1 (CONTRAT-prod, section 7), relevée sur la prod le 28/09 après le merge de #206 (déploiement Railway 52beac4c).",
   "url": "https://orientia-api-production.up.railway.app",
   "v1": {
     "version": "v4.1",
@@ -12,5 +12,15 @@
       "model_embed": "mistral-embed-2312"
     }
   },
-  "v2": null
+  "v2": {
+    "ok": true,
+    "version": "v2e5",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt_fichier_sha": "b891c4ecff1b",
+    "src_v2_sha": "e7a56e1904ce",
+    "base_sha_fichier": "2472b5f03105",
+    "base_empreinte": "54f8aab3110f",
+    "corpus_sha": "fd3d2ac321f1"
+  }
 }

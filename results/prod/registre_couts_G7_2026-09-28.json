@@ -1,0 +1,40 @@
+{
+  "ordre": "2026-09-28-1525, lot 2, G7 (go B, Matteo 10986)",
+  "plafond_usd": 1.0,
+  "arret_usd": 0.85,
+  "fumee_directe": {
+    "rapport": "results/prod/fumee_2026-09-28.json",
+    "tours": 7,
+    "cout_usd": 0.5184
+  },
+  "preview_vrai_front": {
+    "source": "journal Railway /v2/answer/stream (lignes par request_id)",
+    "relais": "x-orientia-backend: v2, HTTP 200 x2",
+    "tours": [
+      {
+        "request_id": "42eb5d8a-670e-4df7-a180-1898ac2e8242",
+        "conversation": "a2da6fb8",
+        "latence_s": 12.83,
+        "outils": 5,
+        "secours": "aucun",
+        "erreur": null,
+        "cout_usd": 0.064846
+      },
+      {
+        "request_id": "80fcf609-4e78-4c5d-bc7a-2dea02fd9f5e",
+        "conversation": "a2da6fb8",
+        "latence_s": 38.16,
+        "outils": 7,
+        "secours": "aucun",
+        "erreur": null,
+        "cout_usd": 0.115893
+      }
+    ],
+    "cout_usd": 0.180739,
+    "captures": [
+      "results/prod/captures/fumee-preview-tour1.png",
+      "results/prod/captures/fumee-preview-tour2.png"
+    ]
+  },
+  "total_usd": 0.6991
+}
