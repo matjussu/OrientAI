@@ -8,6 +8,28 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
+## Reprise au 29/09/2026, 9h15 Paris : ordre 2026-09-28-1525 CLOS (lots 1 et 2 livrés, décision de Matteo 11011)
+
+État réel, relu le 29/09 à 07h16 UTC :
+- La prod sert la v2. Front Vercel en `ORIENTIA_BACKEND_VERSION=v2` depuis le 28/09 à 19h52 Paris.
+- Backend Railway `2ef8de12` (main `1ed017d`) :
+  - v1 et v2 chargés, empreintes R1 (`src_v2_sha e7a56e1904ce`, prompt `b891c4ecff1b`, base `54f8aab3110f`,
+    corpus `fd3d2ac321f1`) ;
+  - contrôle de clé Mistral actif (`mistral_cle ok`).
+- G3 en place, et prouvé par deux merges de docs sans redéploiement (#207, #208) : Wait for CI + 11 chemins surveillés.
+- Surveillance : 2 moniteurs externes (`"v2":{"ok":true,`, `"mistral_cle":{"actif":true,"ok":true,`) + canary v1/v2.
+- Rollback de référence : Railway `4eab694c` (même code, sans contrôle de clé) ; front `vercel rollback dpl_93NNCkGajzrfzAwSWmnXqEWJsMFj`.
+
+Carry-over, à re-dispatcher par un nouvel /order :
+1. Relire le coût Mistral au centime le 30/09 au matin (verdict G8 « gratuit » fondé sur le compteur de requêtes).
+2. Test du retrait de la synchronisation Railway vers Vercel (variable factice), puis G14 :
+   - retrait d'`AI_GATEWAY_API_KEY` sur Vercel ;
+   - retrait des clés inutiles sur Railway ET de leurs copies Vercel ;
+   - retrait des 2 variables de preview de `feat/v2-branchement`.
+3. Lot 3 : retrait du v1 quand R3 tient (au plus tôt le 05/10 à 19h52 Paris, et au moins 30 tours réels, fenêtre
+   ci-dessous), sur go de Matteo.
+4. Backlog qualité : caractères chinois de GLM (fumée G7, tour B1, table des dettes).
+
 ## Fenêtre R3 ouverte (critère de retrait du v1, CONTRAT-prod section 7) : depuis le 28/09/2026 à 19h52 Paris
 
 - Début : bascule du front en v2, déploiement Vercel `dpl_apJWnstUybvfqX9zbyQ9RfmeoBAx` Ready à 19h51:53 Paris (17h51:53 UTC).
@@ -34,7 +56,7 @@
   - moniteur 2 : `"mistral_cle":{"actif":true,"ok":true,` ;
   - canary GitHub (empreintes v1 + v2).
 
-## Reprise au 29/09/2026, matin (lot 2 : v2 EN PROD depuis le 28/09 au soir ; restent G8, G3, C2, moniteur, R3)
+## Reprise au 29/09/2026, matin (lot 2 : v2 EN PROD depuis le 28/09 au soir ; état intermédiaire, voir l'entrée de 9h15 au-dessus)
 
 Gestes faits le 28/09 (détail, témoins et retours arrière : `docs/prod/GESTES-lot2.md`) :
 - A (go 10978, 10982) :
