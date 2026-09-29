@@ -30,3 +30,26 @@ Environnements de PR Railway : chaque PR du back crée un environnement `OrientA
 build réparé, celui de #206 démarre puis s'arrête sur « Artefacts volume absents » (volume vide), sans appel au modèle
 (mesuré le 28/09). Il disparaît à la fermeture de la PR. Option (non demandée) : s'en servir comme répétition complète
 de G1 à G5 sur un volume jetable avant la prod ; coût Railway de quelques minutes d'instance.
+
+## Go C, liste finale (préparée le 28/09 au soir, après A et B)
+
+État mesuré en entrée : prod Railway = déploiement `52beac4c` (main `1e4e455`, v1 + v2 aux empreintes R1) ; fumée G7 tenue
+(0,6991 USD) ; front de prod = `dpl_2ZwnqqrUsrSRwRJnJMRfcLCJJngd` (033aa7d, v1). **G9 déjà satisfait** : `MISTRAL_API_KEY`
+existe en Production sur Vercel avec la même empreinte que sur Railway (mesuré, synchronisée par l'intégration
+« railway »). Les variables posées à la main sur Vercel survivent à une synchronisation (`ORIENTIA_API_URL` et
+`AI_GATEWAY_API_KEY` de Production, sans configuration d'intégration, toujours présentes après celle de 16h46).
+
+| # | Geste | Qui | Témoin | Retour arrière |
+|---|---|---|---|---|
+| C1 (G3) | Tableau de bord Railway : « Wait for CI » et les 11 chemins surveillés | Matteo | lu par moi : `railway status --json`, `serviceManifest.build.watchPatterns` = les 11 chemins ; puis C2 ne redéploie pas | vider les chemins |
+| C2 | PR de docs (traces de G7, REPRISE, ce fichier, bloc `v2` de `docs/prod/empreintes_attendues.json`) mergée sur go | moi | aucun nouveau déploiement Railway (`railway status`), canary lancé à la main sur main : vert avec le bloc v2 | revert de la PR |
+| C3 (G10) | Merge de #53 (front) sur go, avec `--match-head-commit` | moi | déploiement de prod Vercel `READY` pour le commit de merge ; `ATTENDU=v1 node verify/v2-prod.verif.mjs` vert (gratuit : accueil 200, sonde refusée en 404, 0 erreur console) | `vercel rollback dpl_2ZwnqqrUsrSRwRJnJMRfcLCJJngd` (instantané, sans build) |
+| C4 (G11) | Bascule : `printf v2 \| vercel env add ORIENTIA_BACKEND_VERSION production --no-sensitive --yes`, puis `vercel redeploy <URL du déploiement C3> --target production` | moi (ou Jarvis) sur go | `ATTENDU=v2 QUESTION="…" node verify/v2-prod.verif.mjs` (1 tour payant : en-tête `x-orientia-backend: v2`, étape vue par le loader, réponse, 0 bloc d'erreur, 0 erreur console), puis la conversation de Matteo, en desktop et en mobile | `vercel rollback <id du déploiement C3>` (instantané), puis `vercel env rm ORIENTIA_BACKEND_VERSION production` |
+| C5 (G12) | Moniteur externe gratuit sur `https://orientia-api-production.up.railway.app/health` (compte de Matteo) | Matteo | contrôle positif : le moniteur, pointé sur une URL cassée, alerte ; remis sur la bonne URL, vert | supprimer le moniteur |
+| C6 (G13) | Ouverture de la fenêtre R3 (7 jours et 30 tours réels) | moi | date écrite dans REPRISE (PR de docs, sans redéploiement grâce à C1) | - |
+
+Budget de C : un tour de vérif en C4 (0,03 à 0,17 USD d'après G7), plus la conversation de Matteo. Plafond proposé 1,00 USD
+pour C, coût relevé dans le journal Railway (`cout_usd` par `request_id`).
+Hors C, plus tard : G8 (gratuité du contrôle de clé, console Mistral) ; test de retrait de la synchronisation Railway vers
+Vercel (variable factice) avant G14 ; G14 (retrait de `AI_GATEWAY_API_KEY`, des clés inutiles sur Railway ET de leurs
+copies Vercel) ; retrait des variables de prévisualisation de la branche une fois #53 mergée.
