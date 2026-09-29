@@ -8,6 +8,32 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
+## Fenêtre R3 ouverte (critère de retrait du v1, CONTRAT-prod section 7) : depuis le 28/09/2026 à 19h52 Paris
+
+- Début : bascule du front en v2, déploiement Vercel `dpl_apJWnstUybvfqX9zbyQ9RfmeoBAx` Ready à 19h51:53 Paris (17h51:53 UTC).
+- Fin au plus tôt : 05/10/2026 à 19h52 Paris, ET au moins 30 tours réels. Si le trafic est plus faible, la fenêtre
+  s'allonge jusqu'aux 30 tours.
+- Règle de décompte, écrite avant la mesure :
+  - un tour = une ligne `"route": "/v2/answer/stream"` du journal Railway postérieure au début ;
+  - sont exclus les tours scriptés, par leur `request_id` ou leur empreinte de conversation : la fumée G7 (conversations
+    `fumee-*`, `a2da6fb8`) et la vérif C4 (`1b8f6945-b0aa-4a63-83ac-d7c6450f9a98`) ;
+  - la conversation de Matteo compte.
+- Seuils R3 :
+  - 0 redémarrage non voulu (`railway status` : déploiements hors gestes tracés) ;
+  - moniteurs externes jamais en alerte hors geste voulu ;
+  - tours en `error` au plus 5 % ;
+  - secours au plus 15 %.
+- Gestes voulus pendant la fenêtre, déjà tracés : `4eab694c` (Deploy de G3, 29/09 06h53 UTC), `2ef8de12` (activation du
+  contrôle de clé, 29/09 07h07 UTC).
+- Non établi : la durée de rétention des journaux Railway. Relever les lignes au moins tous les 3 jours.
+- Suivi : relire le COÛT Mistral au centime le 30/09 au matin. Le verdict « `GET /v1/models` gratuit » (G8) repose sur
+  le compteur de requêtes de la console (aucune requête nouvelle le 29/09), pas sur le coût ; le contrôle de clé en fait
+  au plus 144 par jour.
+- Surveillance en place :
+  - moniteur 1 : `"v2":{"ok":true,` sur `/health`, contrôle positif fait ;
+  - moniteur 2 : `"mistral_cle":{"actif":true,"ok":true,` ;
+  - canary GitHub (empreintes v1 + v2).
+
 ## Reprise au 29/09/2026, matin (lot 2 : v2 EN PROD depuis le 28/09 au soir ; restent G8, G3, C2, moniteur, R3)
 
 Gestes faits le 28/09 (détail, témoins et retours arrière : `docs/prod/GESTES-lot2.md`) :
