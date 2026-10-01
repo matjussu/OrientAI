@@ -1,6 +1,7 @@
-# Forme des réponses, lot B : contrat (ordre 2026-10-01-1750, v0.2 du 01/10/2026)
+# Forme des réponses, lot B : contrat (ordre 2026-10-01-1750, v1.0 du 01/10/2026)
 
-v0.2 : réserve de déploiement de Jarvis ajoutée en section 7, rien d'autre ne change.
+- v0.2 : réserve de déploiement de Jarvis ajoutée en section 7.
+- **v1.0 : validé par Matteo (Telegram 11080, 01/10, relayé par Jarvis)**, avec les 5 recommandations (section 0).
 
 Claudette. Phase A : ce document et rien d'autre. 0 appel API, 0 ligne de code, prod en lecture seule. Base :
 `docs/forme/FAISABILITE-forme.md` (PR #213, 5b770d8), désignée ci-dessous « la faisabilité ».
@@ -48,6 +49,16 @@ vérification indépendante par Jarvis ; merge et prod sur go de Matteo, relayé
 | L5 | Tableau markdown écrit par le modèle | remplacé par le bloc, à sa place ; replié sous « tableau rédigé par OrientAI » | **remplacé** (2.3) |
 
 Le reste est fixé par les décisions de Matteo ci-dessus, ou relève de l'exécution.
+
+**Choix de Matteo (11080)** :
+- L1 = R1 ;
+- L2 = oui, sur un go séparé au moment du palier J ;
+- L3 = P-a, ligne de remplacement mot pour mot (texte lu dans le message 11077 de Jarvis) ;
+- L4 = toujours une fiche ;
+- L5 = le bloc remplace le tableau, à sa place.
+
+Avec P-a, back et front se déploient le même jour (section 7). Aucun palier ne part sans le go de Matteo, palier par
+palier.
 
 ## 1. Mécanisme de désignation : le marqueur
 
