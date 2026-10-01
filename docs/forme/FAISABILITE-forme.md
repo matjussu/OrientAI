@@ -223,6 +223,10 @@ réponses v2e5 :
   - même valeur partagée par des formations sans rapport.
 
   Conclusion : le texte seul ne suffit pas à dire quelles formations la réponse cite. Voir 6.
+- Cas F-R08 (relevé par Jarvis) : la réponse nomme 16 formations, (b) en garde 10. Les 6 perdues sont toutes nommées
+  dans des lignes de tableau dont le type est dans l'en-tête (« | Mathématiques | 40 | 26 % | » sous un en-tête PASS).
+  Ici, la borne haute (16) tombe juste. Lire l'en-tête du tableau rattraperait ce cas, mais ce serait une heuristique
+  de plus, non mesurée.
 
 ## 5. Page de rendu et vérification
 

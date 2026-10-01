@@ -106,7 +106,10 @@ def colonnes(c: sqlite3.Connection, d: dict, ids: list[str], espace: str) -> lis
     choisis = [ch for ch, _ in compte.most_common(3)]
     if not choisis:
         choisis = DEFAUT.get(espace, ["places"])
-    return [(ch, sessions[ch].most_common(1)[0][0] if ch in sessions else None) for ch in choisis]
+    # Un chiffre identique sur plusieurs millésimes les porte tous (26 places en 2023, 2024 et 2025 pour F-HSAN-21) :
+    # à égalité, le plus récent. Sans ça, l'ordre d'insertion affichait 2023 (relevé par Jarvis le 01/10).
+    return [(ch, max(sessions[ch].items(), key=lambda kv: (kv[1], kv[0]))[0] if ch in sessions else None)
+            for ch in choisis]
 
 
 def libelle_champ(c: sqlite3.Connection, champ: str) -> str:
