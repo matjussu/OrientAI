@@ -122,8 +122,11 @@ Limites :
 ## 6. Outils, mesurés à sec
 
 - `railway` 5.63.1 :
-  - **`railway variable delete` n'a pas `--skip-deploys`**. Chaque suppression déclenche donc un déploiement du dernier
-    commit de main, comme mesuré le 29/09 ;
+  - **`railway variable delete` n'a pas d'option `--skip-deploys`.** Son comportement n'est donc fixé par aucune option.
+    Le 28/09, un `delete` (le retour arrière du premier essai de G2) n'a lancé aucun déploiement. Trace :
+    `railway deployment list` ne montre rien entre `0e714d79` (16:19:38 UTC, ce premier essai) et `52beac4c`
+    (16:46:26). `set` sans `--skip-deploys`, lui, déploie main (mesuré le 28/09 et le 29/09). Un `delete` par clé
+    ferait en plus 6 changements séparés : on préfère un seul `edit --skip-deploys`, qui dit l'intention ;
   - `railway variable edit --skip-deploys --yes --confirm-destructive` existe. Essayé en `--demo` (hors ligne, données
     factices), avec un éditeur scripté qui supprime des lignes par nom exact sans afficher le fichier : le plan sort
     masqué (`«hidden» → ∅`) et indique « deploys would be skipped ». Le comportement réel contre l'API n'est pas mesuré ;
@@ -209,7 +212,7 @@ jeton valide sur toute l'équipe. Le gain est plus petit.
 | # | Geste et commande | Redéploie ? | Témoin | Retour arrière |
 |---|---|---|---|---|
 | G14.1 | T1 (section 7) | non (`--skip-deploys`, vérifié par le témoin A) | latence L ; suppression propagée oui ou non | rien à défaire |
-| G14.2 | Railway : retirer les 6 clés en un seul `edit`, avec `G='ANTHROPIC_API_KEY\|OPENAI_API_KEY\|ONISEP_APP_ID\|ONISEP_EMAIL\|ONISEP_PASSWORD\|ONISEP_USERNAME'` | non : `--skip-deploys`. Le conteneur actif garde ses variables jusqu'au prochain démarrage. **Ne pas utiliser `variable delete`**, qui déploie main | `noms_variables.py railway` = 27 ; aucun déploiement nouveau ; `/health` inchangé. Si T1 a dit « propagé » : Vercel = 31 | pour chaque clé, depuis `~/projets/OrientIA` : `.venv/bin/python -c "from dotenv import dotenv_values;print(dotenv_values('.env')['K'],end='')" \| railway variable set K --stdin --skip-deploys` (valeurs locales identiques, section 5) |
+| G14.2 | Railway : retirer les 6 clés en un seul `edit`, avec `G='ANTHROPIC_API_KEY\|OPENAI_API_KEY\|ONISEP_APP_ID\|ONISEP_EMAIL\|ONISEP_PASSWORD\|ONISEP_USERNAME'` | non : `--skip-deploys`. Le conteneur actif garde ses variables jusqu'au prochain démarrage. `variable delete` évité : aucune option pour garantir l'absence de déploiement (section 6) | `noms_variables.py railway` = 27 ; aucun déploiement nouveau ; `/health` inchangé. Si T1 a dit « propagé » : Vercel = 31 | pour chaque clé, depuis `~/projets/OrientIA` : `.venv/bin/python -c "from dotenv import dotenv_values;print(dotenv_values('.env')['K'],end='')" \| railway variable set K --stdin --skip-deploys` (valeurs locales identiques, section 5) |
 | G14.3 | Témoin de démarrage sans les clés : `railway redeploy -y` (même image `1ed017d`) | **oui**, 1 redémarrage tracé (à inscrire comme geste voulu de la fenêtre R3) | `/health` R1 : `ok`, `v2.ok`, `mistral_cle.ok`, empreintes ; canary vert. Option : `railway ssh -- sh -c 'env \| cut -d= -f1 \| sort'` ne liste plus les 6 noms | reposer les 6 clés (ligne G14.2) puis `railway redeploy -y` ; code : `rollback_railway.py --deploiement 2ef8de12` |
 | G14.4 | T2 : désinstaller l'intégration (section 7) | non : une variable Vercel ne touche pas le déploiement en cours (supposé, section 14) | témoins (a) à (d) de T2 | réinstaller l'intégration |
 | G14.5 | Vercel : `vercel env rm AI_GATEWAY_API_KEY production -y` ; pour chacune des 6 clés encore présentes : `vercel env rm K production -y` et `vercel env rm K preview -y` ; branche de #53 (mergée, `8085bfa`) : `vercel env rm ORIENTIA_API_URL preview feat/v2-branchement -y` et `vercel env rm ORIENTIA_BACKEND_VERSION preview feat/v2-branchement -y` ; orphelines de T1 s'il y en a | non : aucun code ne lit ces variables (section 4), donc aucun effet même si la règle de la section 14 était fausse | `noms_variables.py vercel` = 28 ; prod : en-tête `x-orientia-backend: v2` (verify-kit prod) | les 6 clés : `vercel env add K <cible>` depuis `.env` local ; `AI_GATEWAY_API_KEY` : nouvelle clé AI Gateway ; variables de preview : `ORIENTIA_API_URL` = URL publique Railway et `ORIENTIA_BACKEND_VERSION` = `v2`, sur la branche |

@@ -22,7 +22,8 @@
     modules `src` et 662 fichiers chargés ; contrôle positif sur `src.config` ;
   - le bundle du front non plus ;
   - les 6 valeurs Railway sont identiques au `.env` local ;
-  - `railway variable delete` n'a pas `--skip-deploys`, alors que `railway variable edit --skip-deploys` l'a.
+  - `railway variable delete` n'a pas d'option `--skip-deploys` (le 28/09 il n'a pourtant rien déployé) ; on retire
+    les 6 clés en un seul `railway variable edit --skip-deploys`.
 - **Non établis, que T1 et T2 mesureront** : qu'une suppression sur Railway se propage à Vercel, et ce que la
   désinstallation de l'intégration fait de ses 37 copies. Deux d'entre elles servent le front (`MISTRAL_API_KEY`, et
   `ORIENTIA_API_KEY` en preview).
