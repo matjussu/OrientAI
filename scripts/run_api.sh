@@ -2,7 +2,7 @@
 # Lance le wrapper FastAPI OrientIA en local pour smoke E2E.
 #
 # Usage : ./scripts/run_api.sh [PORT]
-# Defaults : PORT=8000, single worker (état mutable `_pipeline.last_validation`).
+# Defaults : PORT=8000, un seul worker (la mémoire des conversations du v2 vit dans le processus).
 #
 # Auth : si ORIENTIA_API_KEY est set dans .env, Bearer auth est activée.
 # Sinon, auth désactivée (dev local sans token).

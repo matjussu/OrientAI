@@ -1,17 +1,6 @@
 {
-  "note": "Empreintes que le canary (.github/workflows/canary-answer.yml) exige sur GET /health de la prod. v1 mesurée le 28/09/2026 (docs/prod/mesures/back_railway_2026-09-28.md, section 2) ; v2 = R1 (CONTRAT-prod, section 7), relevée sur la prod le 28/09 après le merge de #206 (déploiement Railway 52beac4c).",
+  "note": "Empreintes que le canary (.github/workflows/canary-answer.yml) exige sur GET /health de la prod. Depuis le lot 3 (retrait du v1, ordre 2026-10-01-1412), seul le bloc v2 est vérifié ; v2 = R1 (CONTRAT-prod, section 7), relevée sur la prod le 28/09 après le merge de #206 (déploiement Railway 52beac4c). Les empreintes du v1 (version v4.1, prompt 601adcee86b9, corpus 2e4276e6155b, index 8c91dfcf5323) sont dans l'historique git de ce fichier.",
   "url": "https://orientia-api-production.up.railway.app",
-  "v1": {
-    "version": "v4.1",
-    "provenance": {
-      "prompt": "601adcee86b9",
-      "corpus": "2e4276e6155b",
-      "index": "8c91dfcf5323",
-      "model_gen": "mistral-medium-2604",
-      "model_aux": "mistral-small-2603",
-      "model_embed": "mistral-embed-2312"
-    }
-  },
   "v2": {
     "ok": true,
     "version": "v2e5",

@@ -1,4 +1,7 @@
-"""Le canary de prod rougit sur chaque écart et ne sort jamais vert sans empreintes (règle 9 : il sait échouer)."""
+"""Le canary de prod rougit sur chaque écart et ne sort jamais vert sans empreintes (règle 9 : il sait échouer).
+
+Depuis le lot 3 (retrait du v1, ordre 2026-10-01-1412), il ne vérifie plus que le v2.
+"""
 from __future__ import annotations
 
 import json
@@ -6,38 +9,32 @@ import json
 from scripts.prod.canary_health import ATTENDU, ecarts, main
 
 ATT = json.loads(ATTENDU.read_text(encoding="utf-8"))
-SAIN_SANS_V2 = {"ok": True, "pipeline_loaded": True, "version": ATT["v1"]["version"],
-                "provenance": dict(ATT["v1"]["provenance"])}
-# Le /health sain porte le bloc v2 dès que le fichier d'empreintes l'exige (lot 2, depuis la bascule du 28/09).
-SAIN = {**SAIN_SANS_V2, **({"v2": dict(ATT["v2"])} if ATT.get("v2") else {})}
+# /health sain après le lot 3 : forme rendue par src/api/server.py (champs du v1 à null).
+SAIN = {"ok": True, "version": "v2e5", "pipeline_loaded": False, "index_size": None, "provenance": None,
+        "v2": dict(ATT["v2"])}
 
 
 def test_sain_est_vert():
     assert ecarts(SAIN, ATT) == []
 
 
-def test_chaque_empreinte_v1_fausse_rougit():
-    for k in ATT["v1"]["provenance"]:
-        faux = {**SAIN, "provenance": {**SAIN["provenance"], k: "000000000000"}}
-        assert ecarts(faux, ATT), k
+def test_le_fichier_ne_porte_plus_le_v1():
+    assert "v1" not in ATT and ATT["v2"]["ok"] is True
 
 
-def test_pipeline_non_charge_rougit():
-    assert ecarts({**SAIN, "pipeline_loaded": False}, ATT)
-
-
-def test_v2_attendu_absent_rougit():
-    att = {**ATT, "v2": {"src_v2_sha": "e7a56e1904ce"}}
-    assert ecarts(SAIN_SANS_V2, att)
-    assert ecarts({**SAIN_SANS_V2, "v2": {"src_v2_sha": "autre"}}, att)
-    assert not ecarts({**SAIN_SANS_V2, "v2": {"src_v2_sha": "e7a56e1904ce"}}, att)
+def test_ok_faux_rougit():
+    assert ecarts({**SAIN, "ok": False}, ATT)
 
 
 def test_chaque_empreinte_v2_fausse_rougit():
-    assert ATT.get("v2"), "le fichier d'empreintes doit porter le bloc v2 depuis la bascule du 28/09"
     for k in ATT["v2"]:
         faux = {**SAIN, "v2": {**SAIN["v2"], k: "000000000000"}}
         assert ecarts(faux, ATT), k
+
+
+def test_bloc_v2_absent_de_health_rougit():
+    assert ecarts({k: v for k, v in SAIN.items() if k != "v2"}, ATT)
+    assert ecarts({**SAIN, "v2": {"ok": False, "raison": "base C absente"}}, ATT)
 
 
 def test_cle_mistral_refusee_rougit():
@@ -46,8 +43,10 @@ def test_cle_mistral_refusee_rougit():
     assert not ecarts({**SAIN, "mistral_cle": {"actif": False}}, ATT)
 
 
-def test_fichier_sans_v1_rougit():
+def test_fichier_sans_v2_rougit():
+    assert ecarts(SAIN, {"url": ATT["url"]})
     assert ecarts(SAIN, {"v2": None})
+    assert ecarts(SAIN, {"v2": {}})
 
 
 def test_non_arme_ou_injoignable_rougit(tmp_path):
