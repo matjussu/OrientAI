@@ -4,14 +4,17 @@ Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable 
 FastAPI sur Railway, modèles Mistral (point d'accès UE). Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (28/09/2026)
+## 1. Statut (01/10/2026)
 
-- **Prod** : `https://orientia-api-production.up.railway.app` sert le **v1** (pipeline RAG `v4.1`, prompt
-  `601adcee86b9`, corpus `2e4276e6155b`), image du 10/09. Témoin : `GET /health` (public).
-- **Cerveau v2** : construit par étapes (3, 4, lot C, 6, 5), toutes mergées ; code dans `src/v2/`, **servi par aucune
-  route** au 28/09. Sa mise en prod est l'ordre 2026-09-28-1525 : `docs/prod/CONTRAT-prod.md`.
-- **Build Railway** rouge à chaque merge tant que le lot 2 de cet ordre n'est pas fait (le `Dockerfile` copie
-  `data/processed/formations.json`, ignoré par git). Rouge connu, pas une régression de la PR.
+- **Prod : le cerveau v2 seul.** `https://orientia-api-production.up.railway.app` sert `/v2/answer/stream` (v2e5,
+  GLM 5.3, point d'accès Mistral UE). Le front Vercel le relaie depuis le 28/09. Témoin : `GET /health` (public), dont le
+  bloc `v2` porte les empreintes R1 (`docs/prod/CONTRAT-prod.md`, section 7).
+- **Le v1 est retiré depuis le 01/10/2026** (lot 3, décision de Matteo 11043, PR #211) :
+  - `/answer` et `/answer/stream` rendent 410 ;
+  - le serveur ne charge plus le pipeline v1, et ne construit aucun client Mistral hors UE.
+  - Le code du v1 (`src/rag/`) reste : le v2 en garde le filtre de sujet, et les bancs le rejouent.
+  - Les fichiers du v1 sur le volume restent jusqu'au 31/10.
+- **Chantier mise en prod : CLOS le 01/10/2026.** Détail et témoins : `results/jarvis_analyse_2026-09-05/REPRISE.md`.
 
 ## 2. Par où reprendre
 
@@ -23,7 +26,7 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
 
 | Chemin | Contenu |
 |---|---|
-| `src/api/` | serveur FastAPI (`/health`, `/answer`, `/answer/stream` : v1) |
+| `src/api/` | serveur FastAPI : `/health`, `/v2/answer/stream` (le v2), `/answer` et `/answer/stream` en 410 depuis le lot 3 |
 | `src/v2/` | cerveau v2 : pipeline 4 étages, outils, profil, vérificateur, mémoire des conversations |
 | `src/base_c/` | outils de la base SQLite C (`data/processed/base_etape_c.sqlite`, hors git) |
 | `src/rag/` | pipeline v1 ; le v2 en garde le filtre de sujet (`ScopeClassifier`) |
@@ -73,8 +76,11 @@ ORIENTIA_TESTS_RESEAU=1 .venv/bin/python -m pytest tests/...        # adhésion 
 - Tout geste de prod (Railway, Vercel, variables, volume, déploiement) se fait sur go de Matteo, par Jarvis ou sur
   délégation nommée. Plan et témoins : `docs/prod/CONTRAT-prod.md`.
 - Une seule instance et `--workers 1` : la mémoire des conversations du v2 vit dans le processus.
-- Canary : `.github/workflows/canary-answer.yml` lit `/health` et compare `docs/prod/empreintes_attendues.json` ;
-  rouge s'il n'est pas armé. Il ne voit pas une clé Mistral rejetée (panne du 15/07).
+- Canary : `.github/workflows/canary-answer.yml` lit `/health` et compare le bloc `v2` à
+  `docs/prod/empreintes_attendues.json` (le v1 n'est plus vérifié depuis le lot 3) ; rouge s'il n'est pas armé, et rouge
+  si le contrôle de clé (bloc `mistral_cle`) dit la clé Mistral refusée.
+- Moniteurs externes (UptimeRobot) : ils cherchent `"v2":{"ok":true,` et `"mistral_cle":{"actif":true,"ok":true,` dans
+  le JSON brut de `/health`. Ne pas changer l'ordre des clés de ces blocs : `tests/api/test_lot3_retrait_v1.py` le garde.
 
 ## 8. Git
 
