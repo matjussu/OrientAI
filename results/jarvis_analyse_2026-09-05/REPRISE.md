@@ -8,6 +8,18 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
+## 01/10/2026, soir : forme des réponses, lot B (ordre 2026-10-01-1750), contrat écrit, en attente des choix de Matteo
+
+Point d'entrée : `docs/forme/CONTRAT-forme-lotB.md` v0.1. Phase A seulement : 0 appel API, 0 code, prod intacte.
+- Voie B (Matteo 11074) : désignation par marqueur `[[psup:2495]]` dans le texte, pas par outil. 24 tours v2e5 sur 85
+  épuisent les 6 outils, et leur dernier appel part sans outil permis (`docs/forme/mesures/designation.py`).
+- Contrat SSE v1.1 par ajout : trames `etape_fin` et `formations`, `done.verification`, `sources` dédoublonnée et
+  nommée ; vecteurs V12 à V15 ; garanties G1 à G11.
+- Re-banc écrit avant tout run. Planchers corrigés : v2e5 n'a jamais mesuré les erreurs de fait, les refus ni le
+  critère 1. R1 recommandé (≈ 5,6 USD, plafond 6,30) avec juge du gate F avant et après sur go ; R2 et R3 couvrent le
+  critère 1.
+- Choix L1 à L5 pour Matteo (contrat, section 0). Pas de code avant son go.
+
 ## Chantier ouvert le 01/10/2026 : forme des réponses (ordre 2026-10-01-1630, phase de faisabilité)
 
 Point d'entrée : `docs/forme/FAISABILITE-forme.md`. Rien en prod, prompt et `src/` intacts, 0 appel API.
