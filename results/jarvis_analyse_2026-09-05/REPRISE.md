@@ -94,6 +94,18 @@ Carry-over, à re-dispatcher par un nouvel /order :
   - Prochain relevé au plus tard le 04/10. Il manque ~23 tours pour atteindre 30 (Matteo et Ella, option a).
 - Geste voulu du 01/10 : `17c21f30` (G14.3, `railway redeploy` de l'image `1ed017d`, créé à 07:20:50 UTC, SUCCESS à
   07:22:09). `2ef8de12` est passé à REMOVED. C'est un redémarrage tracé, il ne compte pas comme redémarrage non voulu.
+- Relevé du 01/10 vers 12h05 Paris (Jarvis, 11038 ; `railway logs -d 17c21f30... --lines 5000`, 313 lignes, journal
+  complet depuis le démarrage). Recompté de façon indépendante par Claudette sur le même journal, résultat identique.
+  - Tours de test de Matteo, de 07:57 à 08:45 UTC : 23 tours sur `/v2/answer/stream`, en 9 conversations (`1049b163`,
+    `8a57b932`, `09fc0c29`, `d2afbd9e`, `875be105`, `1ce422e2`, `570a9906`, `caa832c9`, `f572c76f`) ;
+  - 0 `error` ; garanties adossés et citations 23/23 ; 0 court-circuit ;
+  - 1 secours « brouillon » : `d2afbd9e`, tour 0, à 08:11:45, 120,03 s, 8 outils ;
+  - latence hors court-circuit : médiane 9,13 s, p90 27,81 s (rang le plus proche), maximum 120,03 s ;
+  - `cout_usd` cumulé 1,1825. C'est l'estimateur des journaux, qui surestime d'après G8.
+  - 0 caractère CJK dans les journaux. Ce n'est pas un témoin : le texte des réponses n'y figure pas.
+- **Cumul R3 depuis la bascule : 30 tours réels sur 30.** 0 `error` ; 1 secours (3,3 %, seuil 15 %) ; aucun
+  redémarrage hors gestes tracés (`17c21f30` = G14.3). Moniteurs : aucune alerte signalée. **Reste la condition de date :
+  le 05/10/2026 à 19h52 Paris.**
 - Non établi : la durée de rétention des journaux Railway. Relever les lignes au moins tous les 3 jours.
 - **G8 CLOS (01/10).** Capture de la console Mistral par Matteo (11023), du 29/09 00h au 01/10 09h02 heure de Paris :
   - 28 requêtes, toutes de type Completion, 0,13 EUR au total ;
