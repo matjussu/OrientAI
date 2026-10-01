@@ -44,7 +44,7 @@ PROMPT = "v4"
 # b891c4ecff1b (bancs de l'étape 5, results/multiversion/2026-09-27_v2e5/). Les changer, c'est servir autre chose que ce
 # qui a été mesuré.
 ATTENDU = {
-    "src_v2_sha": "e10595533f9e",
+    "src_v2_sha": "54c2ee199c5c",
     "prompt_fichier_sha": "380505e5c9ff",
     "base_sha256": "2472b5f03105f447c8aefbf90683d560bfef986666b75d5994dcfff5e06fa2f8",
     "corpus_sha": "fd3d2ac321f1",

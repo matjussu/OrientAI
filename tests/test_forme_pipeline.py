@@ -241,6 +241,9 @@ def test_repetition_dite_une_seule_fois_encore():
     ("lire_fiche", Resultat(texte="", ids=["psup:1", "psup:2"]), "2 fiches lues"),
     ("chercher_connaissance", Resultat(texte="", meta={"sections": []}), "aucune page officielle ne couvre la question"),
     ("mettre_a_jour_profil", Resultat(texte="", meta={"profil": {}}), ""),
+    ("trouver_formation", Resultat(texte="", ids=[f"psup:{i}" for i in range(10)], meta={"nb_candidats": 287}),
+     "10 formations proches"),
+    ("trouver_formation", Resultat(texte="", ids=[], meta={"nb_candidats": 0}), "aucune formation ne correspond"),
 ])
 def test_phrases_de_resultat(nom, res, attendu):
     assert phrase_resultat(nom, res, trouve(nom, res)) == attendu

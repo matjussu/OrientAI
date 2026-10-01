@@ -180,7 +180,9 @@ def trouve(nom: str, res) -> int | None:
     if nom in ("chercher_formations", "chercher_masters"):
         return m.get("nb_resultats")
     if nom == "trouver_formation":
-        return m.get("nb_candidats", len(res.ids))
+        # Les candidats montrés, pas `nb_candidats` (toutes les correspondances) : palier 0 du lot B, « je retrouve
+        # « PASS Limoges » » suivi de « 287 formations trouvées » pour 10 candidats rendus (F-HSAN-21, 01/10).
+        return len(res.ids)
     if nom in ("lire_fiche", "comparer"):
         return len(res.ids)
     if nom == "chercher_connaissance":
@@ -200,8 +202,10 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
         return PHRASE_ERREUR
     if n is None or nom == "mettre_a_jour_profil":
         return ""
-    if nom in ("chercher_formations", "chercher_masters", "trouver_formation"):
+    if nom in ("chercher_formations", "chercher_masters"):
         return "aucune formation ne passe ces filtres" if n == 0 else _pluriel(n, "formation", "trouvée")
+    if nom == "trouver_formation":
+        return "aucune formation ne correspond" if n == 0 else f"{n} formation{'s' if n > 1 else ''} proche{'s' if n > 1 else ''}"
     if nom in ("lire_fiche", "comparer"):
         return _pluriel(n, "fiche", "lue")
     if nom == "chercher_connaissance":
