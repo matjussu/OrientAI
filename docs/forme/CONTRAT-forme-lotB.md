@@ -2,6 +2,8 @@
 
 - v0.2 : réserve de déploiement de Jarvis ajoutée en section 7.
 - **v1.0 : validé par Matteo (Telegram 11080, 01/10, relayé par Jarvis)**, avec les 5 recommandations (section 0).
+- v1.1 (01/10, soir, **avant tout run**) : 3 amendements d'exécution, section 11. Aucun ne touche un seuil ni la
+  règle de décision.
 
 Claudette. Phase A : ce document et rien d'autre. 0 appel API, 0 ligne de code, prod en lecture seule. Base :
 `docs/forme/FAISABILITE-forme.md` (PR #213, 5b770d8), désignée ci-dessous « la faisabilité ».
@@ -538,3 +540,26 @@ Dans ces cas, on s'arrête, on fait un rapport et on attend Matteo.
 - L'effet du marqueur sur la façon de citer les chiffres (8.5).
 - Le confort de l'animation A au-delà de 30 s : jugé sur maquette, pas sur un élève (faisabilité, 7).
 - La validité du critère (c) comme référence de D2 au-delà des 64 couples contrôlés à la main (faisabilité, 4.6).
+
+## 11. Amendements d'exécution (v1.1, 01/10/2026, écrits avant tout run)
+
+1. **Composition du palier 0 (8.6)**. Le lanceur joue des conversations entières (`--limite` prend des identifiants
+   de conversation), pas des tours isolés. Mesure du 01/10 : G5-08 a 3 tours et G5-09 en a 5, d'où 13 tours pour
+   environ 1,05 USD aux coûts v2e5, au-delà du plafond de 0,80. G5-09 (absence) est remplacé par **F-R02** : un seul
+   tour, environ 0,05 USD, une absence affirmée relevée par le lexique, et c'est aussi le cas « je lis la fiche None »
+   de la section 4.2.
+   - Palier 0 : F-R16, G5-08 (3 tours), F-HSAN-21, F-HSAN-02, V-INF-01, F-R10, F-R02, soit **9 tours, environ
+     0,65 USD** aux coûts v2e5.
+   - Plafond inchangé : 0,80 USD.
+2. **Libellés de type des phrases d'étape (4.2)**. Le contrat disait « libellé du type lu dans la base, le plus
+   fréquent ». Or, mesuré le 01/10, le libellé le plus fréquent de `diplome_sante` est « DTS Imagerie médicale et
+   radiologie thérapeutique » (36 formations sur 185) : il nommerait mal toute la catégorie. On utilise donc une
+   table fixe de 11 libellés courts (`TYPES_PHRASE`, `src/v2/pipeline.py`).
+3. **`done.verification.etapes`** porte aussi `texte_fin`, la phrase de résultat, que le front affiche dans le
+   « Vérifié » déplié.
+
+Instrument du re-banc : `docs/forme/mesures/rebanc_lotB.py`, écrit et contrôlé avant tout run.
+- Témoin négatif : sur les traces v2e5, dont le prompt ne demande aucun marqueur, D2 = 0/65.
+- Témoin positif : les mêmes traces, avec les formations de (c) injectées comme désignées, donnent D2 = 59/59.
+- Les valeurs « avant » qu'il recalcule retrouvent celles du rapport v2e5.
+
