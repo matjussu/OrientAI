@@ -1,4 +1,6 @@
-# Forme des réponses, lot B : contrat (ordre 2026-10-01-1750, v0.1 du 01/10/2026)
+# Forme des réponses, lot B : contrat (ordre 2026-10-01-1750, v0.2 du 01/10/2026)
+
+v0.2 : réserve de déploiement de Jarvis ajoutée en section 7, rien d'autre ne change.
 
 Claudette. Phase A : ce document et rien d'autre. 0 appel API, 0 ligne de code, prod en lecture seule. Base :
 `docs/forme/FAISABILITE-forme.md` (PR #213, 5b770d8), désignée ci-dessous « la faisabilité ».
@@ -383,6 +385,13 @@ Reste hors du headless : la recette téléphone de Matteo sur la prévisualisati
 - **Retour arrière** : chaque côté revient indépendamment.
   - Back : redéploiement de 669d3974, l'image actuelle. L'ancien `ATTENDU` revient avec son code.
   - Front : le déploiement précédent, `dpl_F8av`. Ce front, avec un back v2f, affiche le texte sans marqueurs.
+- **Réserve de Jarvis (01/10, relecture du contrat), valable si L3 = P-a** : le prompt v4 ne demande plus au modèle
+  l'établissement ni la ville, que seul le bloc affiche. Un back v2f derrière le front de prod actuel, qui ignore
+  `formations`, montrerait donc des noms de formation sans établissement. Le flux reste correct (V15), c'est la
+  lisibilité qui baisse. Conséquences :
+  - back et front se déploient **le même jour**, le front au plus tard quelques minutes après le canary vert du back ;
+  - un retour arrière du front seul laisse cette lisibilité dégradée : on replie alors le back avec lui ;
+  - avec P-b, la ligne 58 reste et le texte garde établissement et ville : l'indépendance des deux côtés tient.
 
 ## 8. Re-banc, écrit avant tout run
 
