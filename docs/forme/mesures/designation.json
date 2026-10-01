@@ -1,0 +1,50 @@
+{
+ "tours": 85,
+ "fin_annoncee": 24,
+ "reecritures": 7,
+ "appels_a_outils": {
+  "n": 168,
+  "mediane_s": 5.2,
+  "p90_s": 18.9
+ },
+ "sortie_moyenne": 5501,
+ "par_banc": {
+  "g5": {
+   "tours": 44,
+   "appels_mediane": 3.0,
+   "sortie_moyenne": 4740
+  },
+  "gatef": {
+   "tours": 32,
+   "appels_mediane": 3.0,
+   "sortie_moyenne": 6060
+  }
+ },
+ "critere_c": {
+  "tours_au_moins_1": 69,
+  "moyenne": 4.7,
+  "max": 14
+ },
+ "outils_executes": 301,
+ "outils_en_erreur": {
+  "filtre_invalide": 11
+ },
+ "tours_avec_erreur": 9,
+ "etapes": 301,
+ "repetitions_consecutives": 18,
+ "sonde_marqueurs": {
+  "identifiants": 3945,
+  "nombres_lus": 0,
+  "c2": 0,
+  "c1": 0,
+  "temoin_chiffres": [
+   [
+    52.0,
+    "places"
+   ]
+  ],
+  "temoin_c2": [
+   "3 an"
+  ]
+ }
+}
