@@ -244,3 +244,13 @@ def test_repetition_dite_une_seule_fois_encore():
 ])
 def test_phrases_de_resultat(nom, res, attendu):
     assert phrase_resultat(nom, res, trouve(nom, res)) == attendu
+
+
+# ── arrêts du re-banc (contrat 8.6) ────────────────────────────────────────────────────────
+def test_arrets_v2f_marqueur_affiche_et_deux_pannes():
+    from src.eval.multiversion.versions.v2f import V2F
+    ok = {"trace": {"garantie_adosses": True}, "error": None, "turn": 0, "answer": "Rodez."}
+    assert V2F.arret([ok | {"id": "a"}, ok | {"id": "b"}]) is None
+    assert "marqueur" in V2F.arret([ok | {"id": "a", "answer": "Rodez [[psup:101]]."}])
+    assert V2F.arret([ok | {"id": "a", "error": "x"}]) is None
+    assert "2 pannes" in V2F.arret([ok | {"id": "a", "error": "x"}, ok | {"id": "b", "error": "y"}])
