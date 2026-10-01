@@ -243,6 +243,12 @@ Environ 9 tours payants. Pas de juge, pas de banc : ce n'est pas une mesure de q
 
 ## 11. Lot 3, retrait du v1
 
+**Fait le 01/10/2026** (décision de Matteo 11043, qui tranche R3 avant la date ; front #54, back #211). Témoins dans
+REPRISE, entrée du 01/10 « lot 3 ». Restent au 31/10, sur go : suppression des fichiers v1 du volume, des variables
+Railway du v1 (`ORIENTIA_FICHES_PATH`, `ORIENTIA_INDEX_PATH`, `ORIENTIA_NARRATIVE_MODE`) et des `COPY` du v1 dans le
+`Dockerfile`.
+
+
 Sur R1, R2, R3 tenues et go de Matteo : le serveur ne charge plus le pipeline v1 (démarrage plus court, mémoire rendue),
 `/answer` et `/answer/stream` rendent 410 avec un message clair, le relais front perd le chemin v1, le canary ne vérifie
 plus que le v2. Les fichiers du v1 sur le volume (`formations.json`, index FAISS, 520 Mo environ) restent 30 jours puis

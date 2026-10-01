@@ -8,6 +8,69 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
+## Reprise au 01/10/2026, après-midi : lot 3 fait, v1 RETIRÉ, chantier mise en prod CLOS (décision de Matteo 11043)
+
+**Décision (11043, 01/10 14h12 Paris).** Matteo ordonne le retrait du v1 tout de suite. Il tranche R3 lui-même : selon le
+contrat (section 7), si R3 échoue, c'est lui qui décide. État de R3 au moment de la décision :
+- 30 vrais tours sur 30, 0 `error`, 1 secours (3,3 %) ;
+- condition de date (05/10 19h52) **non atteinte** ;
+- une **alerte réelle** UptimeRobot (ci-dessous).
+Ordre 2026-10-01-1412.
+
+**Incident UptimeRobot du 30/09 (relevé par Jarvis, cause non établie).**
+- Alerte de 07:37:02 à 07:43:59 UTC : 404 sur `https://orientia-api-production.up.railway.app/health`, vue depuis
+  Ashburn.
+- Elle venait de l'edge Railway : 0 x 404 dans le journal de `2ef8de12`, 2 requêtes reçues seulement entre 07:25 et
+  07:42, aucun redémarrage.
+- Le DOWN du 29/09 à 07:00 était le contrôle positif sur `/inexistant/health`.
+- Le 2e moniteur (`mistral_cle`) n'a envoyé aucun mail. Ce n'est pas expliqué.
+- Observation du 01/10 (Claudette), sans conclusion : `/health` reçoit des requêtes HEAD, 134 en 12 h, toutes en 4xx.
+  Le journal de `669d3974` montre « HEAD /health 405 Method Not Allowed » ; la route n'accepte que GET, déjà avant le
+  lot 3. Un moniteur UptimeRobot en mode HTTP(s) envoie des HEAD par défaut, et les moniteurs à mot-clé des GET.
+  L'origine des HEAD n'est pas établie.
+
+**Gestes (go 11046 puis 11048).**
+- P1 : merge de #210 (`7882057`). Témoin : déploiement Railway `30c38496` SKIPPED.
+- P2 : front #54 mergé en squash (`549a8e7`), déploiement Vercel `dpl_F8avuojAe64RSwcSjBXFJywBtk2T`.
+  - Le relais sert toujours `/v2/answer/stream` ; `ORIENTIA_BACKEND_VERSION` n'est plus lue.
+  - `/api/v1/ask` rend 410 (vu depuis le navigateur).
+  - Verify prod vert ; 1 tour réel avec `x-orientia-backend: v2`.
+- P3 : back #211 mergé (`c47305f`), déploiement Railway `669d3974`, SUCCESS, seul actif (`17c21f30` REMOVED).
+  - `/health` : R1 identique, les 2 mots-clés des moniteurs présents dans le brut.
+  - Canary local et GitHub (run 36865295655) verts.
+  - `POST /answer` et `POST /answer/stream` rendent 410 GONE.
+  - Journal de démarrage : 0 appel à `api.mistral.ai`. Contrôle positif : 6 appels dans le journal de `4eab694c`.
+  - 1 tour réel de bout en bout vert.
+- **Mémoire de l'instance : 1,31 Go avant, 0,13 à 0,15 Go après** (`railway metrics --memory`, série brute, tour réel
+  compris), soit environ -1,16 Go.
+- Coût : 2 tours réels, environ 0,07 USD estimés.
+- Retours arrière préparés, non utilisés : front `vercel rollback dpl_EUJoaYyApuzMyDmavq2xJyE3Aps6` ; back
+  `scripts/prod/rollback_railway.py --deploiement 17c21f30`.
+
+**Mesures avant de retirer `/api/v1/ask`.**
+- Côté front : **non mesurable**, et ce n'est pas une absence. Le projet Vercel est en offre Hobby (API teams :
+  `billing.plan = hobby`), et ses journaux d'exécution sont trop courts : une requête vue sur une fenêtre de 5 min ne
+  l'était plus sur 5 h, alors que les 23 tours de Matteo y étaient passés. D'où un 410 explicite plutôt qu'un 404.
+- Côté back (`railway metrics --http --path`, fenêtres de 12 h) : 0 appel à `/answer` et `/answer/stream` du 27/09 au
+  01/10. Le contrôle sur `/v2/answer/stream` retrouve exactement le trafic connu (23, 6, 14). Limite : aucun trafic v1
+  connu ne sert de contrôle positif sur ces chemins.
+
+**Chantier mise en prod : CLOS le 01/10/2026.** Le v2 sert seul, depuis le point d'accès UE ; G14 est complet ; le v1 est
+retiré.
+
+**Liste du lot 3 (notée le 01/10), rien n'est fait sans go.**
+- Au 31/10, sur go :
+  - suppression des fichiers v1 du volume (`formations.json`, index FAISS, environ 520 Mo) ;
+  - suppression des variables Railway du v1 (`ORIENTIA_FICHES_PATH`, `ORIENTIA_INDEX_PATH`, `ORIENTIA_NARRATIVE_MODE`) ;
+  - suppression des `COPY` du v1 dans le `Dockerfile`.
+- Vercel : `ORIENTIA_BACKEND_VERSION` n'est plus lue. Elle peut être retirée sur go ; elle est inoffensive en attendant.
+- Front : suppression de la branche distante `feat/v2-branchement` (mergée par #53). Je la propose, Matteo choisit.
+- `docs/prod/vecteurs_sse_v2.json`, vecteur V9 : il dit encore « /answer v1 continue ». Le fichier n'a pas été modifié,
+  parce que son sha est figé par un test du front ; à corriger avec ce test si l'interface bouge.
+- Fait le 01/10 :
+  - `CLAUDE.md` §1 réécrit (cette PR) ;
+  - `OrientIA/.env` passé en 600 (stat avant : 644, après : 600).
+
 ## Reprise au 01/10/2026 : chantier cerveau CLOS, prod en option a (décision de Matteo 11021, 08h57)
 
 - **Chantier cerveau clos** : feuille de route livrée (étapes 0 à 6). Les planchers tenus et non tenus sont écrits dans la
