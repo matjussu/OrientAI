@@ -6,9 +6,13 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
 
 ## 1. Statut (01/10/2026)
 
-- **Prod : le cerveau v2 seul.** `https://orientia-api-production.up.railway.app` sert `/v2/answer/stream` (v2e5,
-  GLM 5.3, point d'accès Mistral UE). Le front Vercel le relaie depuis le 28/09. Témoin : `GET /health` (public), dont le
-  bloc `v2` porte les empreintes R1 (`docs/prod/CONTRAT-prod.md`, section 7).
+- **Prod : le cerveau v2 seul, version v2f depuis le 01/10 au soir** (lot B « forme », `docs/forme/`).
+  `https://orientia-api-production.up.railway.app` sert `/v2/answer/stream` (v2f : GLM 5.3, prompt v4, point d'accès
+  Mistral UE). Le front Vercel le relaie depuis le 28/09. Témoin : `GET /health` (public), dont le bloc `v2` porte les
+  empreintes que le canary exige (`docs/prod/empreintes_attendues.json`). Relu le 01/10 à 18:49Z : `version` v2f,
+  `prompt_fichier_sha` 380505e5c9ff, `src_v2_sha` 54c2ee199c5c (déploiement Railway 669c5c42).
+- **Retour arrière du lot B : back et front ensemble** (back 669d3974, front `dpl_F8av`). Raison :
+  `docs/forme/CONTRAT-forme-lotB.md`, section 7.
 - **Le v1 est retiré depuis le 01/10/2026** (lot 3, décision de Matteo 11043, PR #211) :
   - `/answer` et `/answer/stream` rendent 410 ;
   - le serveur ne charge plus le pipeline v1, et ne construit aucun client Mistral hors UE.
@@ -19,7 +23,8 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
 ## 2. Par où reprendre
 
 1. `results/jarvis_analyse_2026-09-05/REPRISE.md` : journal de reprise, le plus récent en haut.
-2. `docs/cerveau/README.md` puis `docs/cerveau/CONTRAT-cerveau.md` : le plan du cerveau v2 (fait foi en cas d'écart).
+2. `docs/cerveau/README.md` puis `docs/cerveau/CONTRAT-cerveau.md` : le plan du cerveau v2 (fait foi en cas d'écart) ;
+   `docs/forme/` pour la forme des réponses (contrat et rapport du lot B).
 3. `docs/prod/` : contrat de la mise en prod, interface back/front, mesures.
 
 ## 3. Carte du dépôt
@@ -33,13 +38,20 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
 | `src/eval/` | instruments de mesure (`multiversion` = lanceur des bancs, gates F, G5, G6) ; le v2 en importe des modules |
 | `src/collect/` | construction de la donnée (`python -m src.collect.pipeline_donnee`) |
 | `data/procedures/` | corpus de procédures sourcées de l'étape 6 (suivi) |
-| `docs/cerveau/`, `docs/prod/` | contrats vivants ; `docs/archive/` : l'historique d'avril à juillet |
+| `docs/cerveau/`, `docs/prod/`, `docs/forme/` | contrats vivants ; `docs/archive/` : l'historique d'avril à juillet |
 | `results/` | rapports et traces de chaque banc |
 
 ## 4. Fichiers porteurs (ne pas modifier sans contrat)
 
-- `docs/cerveau/etape*/prompt_conseiller_v*.txt` : **lus par le code** (`src/v2/prompt.py`), sha256 figés ; un octet
-  changé et le v2 refuse de démarrer. Le prompt v2.1 est refusé (Matteo, 10889).
+- `docs/cerveau/etape*/prompt_conseiller_v*.txt` et `docs/cerveau/forme/prompt_conseiller_v4.txt` (le prompt de
+  prod) : **lus par le code** (`src/v2/prompt.py`, dictionnaire `CHEMINS`), sha256 figés ; un octet changé et le v2
+  refuse de démarrer. Le prompt v2.1 est refusé (Matteo, 10889).
+- **Tout prompt lu au démarrage doit figurer dans le `Dockerfile` (COPY) ET dans le `.dockerignore` (ligne `!chemin`)**.
+  `prompt.py` lit tous les prompts de `CHEMINS` à l'import : un seul fichier absent de l'image coupe tout le v2
+  (incident du 01/10, 9 min 18 s, REPRISE entrée de 20h15). `tests/api/test_image_prompts.py` le garde pour les
+  prompts de `CHEMINS`, et pour eux seulement ; les autres fichiers lus au démarrage n'ont pas été inventoriés contre
+  l'image (non vérifié). Les
+  tests lisent le dépôt, pas l'image : le témoin reste une image construite qui démarre (`docker build` puis `/health`).
 - `data/processed/formations.json` (sha `2e4276e6155b`) : corpus de la prod v1, ne pas toucher.
 - `data/processed/base_etape_c.sqlite` : empreinte canonique `54f8aab3110f`, reconstruite par
   `python -m src.collect.base_etape_c`.
@@ -47,8 +59,9 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
 - `docs/sprint10-E-raw-results-2026-04-29.jsonl` et 3 autres `.jsonl` de `docs/` : lus par des tests et des scripts
   (`docs/prod/mesures/inventaire_menage_2026-09-28.md`, section 3). Un test ignoré parce que son fichier a bougé est un
   faux vert.
-- Empreinte du cerveau mesuré aux bancs de l'étape 5 : `src_v2_sha e7a56e1904ce` ; la changer, c'est servir autre
-  chose que ce qui a été mesuré.
+- Empreinte du cerveau mesuré au re-banc du lot B (v2f) : `src_v2_sha 54c2ee199c5c` (`docs/forme/RAPPORT-forme-lotB.md`,
+  `docs/prod/empreintes_attendues.json`) ; la changer, c'est servir autre chose que ce qui a été mesuré. Celle de
+  l'étape 5 (v2e5, `e7a56e1904ce`) n'est plus servie.
 
 ## 5. Tests
 

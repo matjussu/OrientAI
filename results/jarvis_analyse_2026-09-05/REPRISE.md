@@ -7,15 +7,33 @@
 > (`lotC/CONTRAT-lotC.md` v1.2), de l'étape 6 (`etape6/CONTRAT-etape6.md` v1.10) et de l'étape 5
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
+>
+> **Forme des réponses (depuis le 01/10/2026)** : `docs/forme/` - contrat du lot B (`CONTRAT-forme-lotB.md` v1.1, en
+> prod), rapport du re-banc (`RAPPORT-forme-lotB.md`), faisabilité (`FAISABILITE-forme.md`). Il fait foi pour la
+> désignation `[[id]]`, les blocs du front, le prompt v4 et la version v2f.
 
 ## 01/10/2026, 20h15 Paris : lot B « forme » EN PROD (back v2f et front), après un incident de 9 min 18 s
 
-**Prod actuelle** :
-- back : Railway 669c5c42 (merge 8f94a81), `/health` v2f, src_v2_sha 54c2ee199c5c, prompt v4 380505e5c9ff, clé
-  Mistral ok, canary 36903044648 vert ;
-- front : Vercel `dpl_AHoj5gd9AefMvPR6Mfwh5ZdfNpwz` (merge b7cb351), alias orientai-platform.fr.
+**Aucun ordre actif** (au 01/10, 20h50 Paris).
 
-Retour arrière : back vers 669d3974, front vers dpl_F8av, toujours ensemble.
+**Prod actuelle**, relue le 01/10 à 18:49Z :
+- back : Railway 669c5c42 (merge 8f94a81), SUCCESS et dernier actif (`railway deployment list` ; le 8c081efa de
+  20:21 est SKIPPED). `/health` : version v2f, src_v2_sha 54c2ee199c5c, prompt v4 380505e5c9ff, clé Mistral ok.
+  Canary 36903044648 vert (non revérifié ce soir) ;
+- front : Vercel `dpl_7F7x4S81XcGMixUULC3JbsPhhPbL`, commit 75a823a (merge de OrientAI_Platform #56, la vérif de
+  prod, mergée à 18:23Z), alias orientai-platform.fr (`vercel inspect orientai-platform.fr`). Il a remplacé
+  `dpl_AHoj5gd9…` (b7cb351, merge de #55), premier front du lot B ; #56 ne touche que le script de vérif et les
+  captures, le code servi est celui de #55.
+
+**Retour arrière : back vers 669d3974, front vers `dpl_F8avuojAe64RSwcSjBXFJywBtk2T` (549a8e7), toujours ENSEMBLE.**
+Raison (`docs/forme/CONTRAT-forme-lotB.md` section 7, réserve de Jarvis ; Matteo a choisi L3 = P-a) : le prompt v4 ne
+demande plus au modèle l'établissement ni la ville, seul le bloc du nouveau front les affiche. Un back v2f derrière
+le front d'avant, qui ignore la trame `formations`, montrerait des noms de formation sans établissement. Le flux reste
+correct (V15), c'est la lisibilité qui tombe. Un retour arrière du front seul impose donc celui du back.
+
+**Suite prévue** (pas d'ordre) : un lot « panneau latéral » et « Mes possibilités » en frise, sur la maquette de
+Jarvis ; retour de Matteo attendu. Nom du lot à choisir : `docs/cerveau/lotC/` existe déjà
+(lot C du cerveau, 26/09), ne pas l'appeler « lot C ». La trame `formations` du lot B en sera la source.
 
 - **Incident** : le premier déploiement du back (32ce3b6b, merge de #215, 17:37:04Z) a démarré sans
   `docs/cerveau/forme/prompt_conseiller_v4.txt`, absent du COPY du Dockerfile et de la liste blanche du
@@ -68,7 +86,8 @@ Mis en prod le 01/10 au soir : voir l'entrée de 20h15 au-dessus.
   - **garde de budget du lanceur** : il réserve le coût de la plus chère conversation vue, et a arrêté les 3 paliers
     avant la fin ;
   - **juge** : il s'est trompé sur F-HSAN-09 (il croit à un PASS à Poitiers). N10 corrigé : 0 avant, 1 après ;
-  - **lot C** (panneau de fiche, page « Mes formations ») : la trame `formations` en sera la source ;
+  - **lot du panneau** (panneau de fiche, page « Mes formations » ; appelé « lot C » au départ, nom déjà pris par
+    `docs/cerveau/lotC/`) : la trame `formations` en sera la source. Suite prévue : voir l'entrée de 20h15 ;
   - **puces « Sources »** sous les blocs : elles en doublent une partie (oracle vision du front).
 
 ## Chantier ouvert le 01/10/2026 : forme des réponses (ordre 2026-10-01-1630, phase de faisabilité)
