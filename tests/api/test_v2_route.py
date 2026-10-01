@@ -188,7 +188,7 @@ def test_v8_falsification_verrou_absent(api, monkeypatch):
     assert poster(c, cid=cid).status_code == 200   # le levier laisse passer : le test précédent le voit
 
 
-def test_v9_v2_indisponible_v1_intact(api, monkeypatch):
+def test_v9_v2_indisponible(api, monkeypatch):
     c, _, _ = api({"reponse": "ok"})
     monkeypatch.setattr(server, "_v2", None)
     monkeypatch.setattr(server, "_v2_raison", "base C absente : /x")

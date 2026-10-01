@@ -1,11 +1,9 @@
 """Canary de la prod (ordre 2026-09-28-1525, lot 1 ; CONTRAT-prod, section 6) : GET /health, sans clé, sans appel payant.
 
-Rouge (code 1) si : la prod ne répond pas 200 ; `ok` ou `pipeline_loaded` est faux ; une empreinte du v1 diffère de
-`docs/prod/empreintes_attendues.json` ; le bloc v2 attendu n'est pas null et une de ses valeurs diffère (ou le bloc
-manque) ; le fichier d'empreintes est absent ou illisible (canary non armé = rouge, jamais vert).
-
-Ce que ce canary ne voit pas : une clé Mistral rejetée pendant que `/health` reste vert (panne du 15/07). Proposition au
-lot 2 : un contrôle gratuit de la clé exposé par `/health` (voir docs/prod/mesures/lot1_menage_2026-09-28.md).
+Depuis le lot 3 (retrait du v1, ordre 2026-10-01-1412), il ne vérifie plus que le v2. Rouge (code 1) si : la prod ne
+répond pas 200 ; `ok` est faux ; le fichier d'empreintes (`docs/prod/empreintes_attendues.json`) n'a pas de bloc v2
+(canary non armé = rouge, jamais vert), est absent ou illisible ; `/health` n'a pas de bloc v2, ou une de ses valeurs
+diffère du fichier ; le contrôle de la clé Mistral, actif, dit la clé refusée.
 
 Usage : python scripts/prod/canary_health.py [--url URL] [--attendu FICHIER]
 """
@@ -24,29 +22,22 @@ ATTENDU = RACINE / "docs/prod/empreintes_attendues.json"
 
 def ecarts(sante: dict, attendu: dict) -> list[str]:
     e = []
-    if sante.get("ok") is not True or sante.get("pipeline_loaded") is not True:
-        e.append(f"ok={sante.get('ok')} pipeline_loaded={sante.get('pipeline_loaded')}")
-    v1 = attendu.get("v1") or {}
-    if not v1:
-        e.append("empreintes v1 absentes du fichier attendu : canary non armé")
-    if v1.get("version") and sante.get("version") != v1["version"]:
-        e.append(f"version {sante.get('version')} au lieu de {v1['version']}")
-    prov = sante.get("provenance") or {}
-    for k, v in (v1.get("provenance") or {}).items():
-        if prov.get(k) != v:
-            e.append(f"provenance.{k} = {prov.get(k)} au lieu de {v}")
+    if sante.get("ok") is not True:
+        e.append(f"ok={sante.get('ok')}")
     cle = sante.get("mistral_cle") or {}
     if cle.get("actif") and cle.get("ok") is False:
         e.append(f"clé Mistral refusée ({cle.get('statut')})")
-    v2 = attendu.get("v2")
-    if v2 is not None:
-        servi = sante.get("v2")
-        if not isinstance(servi, dict):
-            e.append("bloc v2 attendu, absent de /health")
-        else:
-            for k, v in v2.items():
-                if servi.get(k) != v:
-                    e.append(f"v2.{k} = {servi.get(k)} au lieu de {v}")
+    v2 = attendu.get("v2") or {}
+    if not v2:
+        e.append("empreintes v2 absentes du fichier attendu : canary non armé")
+        return e
+    servi = sante.get("v2")
+    if not isinstance(servi, dict):
+        e.append("bloc v2 attendu, absent de /health")
+        return e
+    for k, v in v2.items():
+        if servi.get(k) != v:
+            e.append(f"v2.{k} = {servi.get(k)} au lieu de {v}")
     return e
 
 

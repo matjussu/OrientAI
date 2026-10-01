@@ -1,12 +1,11 @@
 # Canary de la prod (ordre 2026-09-28-1525, lot 1 ; docs/prod/CONTRAT-prod.md, section 6)
 #
 # GET /health de la prod, sans clé ni appel payant, par scripts/prod/canary_health.py : rouge si la prod ne répond pas,
-# si le pipeline n'est pas chargé, ou si une empreinte diffère de docs/prod/empreintes_attendues.json (v1 aujourd'hui,
-# v2 à partir du lot 2). Sans fichier d'empreintes, il est ROUGE : un canary non armé ne sort plus vert.
+# si `ok` est faux, ou si une empreinte du v2 diffère de docs/prod/empreintes_attendues.json (le v1 n'est plus vérifié
+# depuis son retrait, lot 3 du 01/10/2026). Sans empreintes v2, il est ROUGE : un canary non armé ne sort plus vert.
 #
 # Remplace le canary /answer du 15/07, qui n'a jamais tourné (secret ORIENTIA_API_KEY jamais posé : 100 runs verts sur
-# 100 sans rien vérifier, mesure du 28/09). Limite connue : une clé Mistral rejetée pendant que /health reste vert
-# (panne du 15/07) n'est pas vue ; contrôle gratuit de la clé proposé pour le lot 2.
+# 100 sans rien vérifier, mesure du 28/09). La clé Mistral refusée est vue depuis le lot 2 (bloc `mistral_cle`).
 #
 # Cadence : le cron horaire tourne en réalité 6 à 7 fois par jour (mesure du 28/09) ; l'alerte « la prod est tombée »
 # passe par un moniteur externe (choix C5), ce canary vérifie surtout les empreintes.
