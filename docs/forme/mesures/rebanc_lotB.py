@@ -76,7 +76,7 @@ def forme_rendue(t: dict, con: sqlite3.Connection, texte: str) -> str:
 
 
 def lire(tag: str, version: str, banc: str) -> list[dict]:
-    chemins = [R / tag / f"{version}__{banc}.jsonl"] if banc != "palier0" else sorted((R / tag / "palier0").glob("*.jsonl"))
+    chemins = [R / tag / f"{version}__{banc}.jsonl"] if banc != "palier0" else sorted((R / tag / "palier0").glob("*__*.jsonl"))
     out = []
     for c in chemins:
         if c.exists():
