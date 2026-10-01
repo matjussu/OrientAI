@@ -104,7 +104,7 @@ Carry-over, à re-dispatcher par un nouvel /order :
   - `cout_usd` cumulé 1,1825. C'est l'estimateur des journaux, qui surestime d'après G8.
   - 0 caractère CJK dans les journaux. Ce n'est pas un témoin : le texte des réponses n'y figure pas.
 - **Cumul R3 depuis la bascule : 30 tours réels sur 30.** 0 `error` ; 1 secours (3,3 %, seuil 15 %) ; aucun
-  redémarrage hors gestes tracés (`17c21f30` = G14.3). Moniteurs : aucune alerte signalée. **Reste la condition de date :
+  redémarrage hors gestes tracés (`17c21f30` = G14.3). Moniteurs externes : non relevés dans ce relevé. **Reste la condition de date :
   le 05/10/2026 à 19h52 Paris.**
 - Non établi : la durée de rétention des journaux Railway. Relever les lignes au moins tous les 3 jours.
 - **G8 CLOS (01/10).** Capture de la console Mistral par Matteo (11023), du 29/09 00h au 01/10 09h02 heure de Paris :
