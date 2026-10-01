@@ -8,6 +8,30 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
+## 01/10/2026, 20h15 Paris : lot B « forme » EN PROD (back v2f et front), après un incident de 9 min 18 s
+
+**Prod actuelle** :
+- back : Railway 669c5c42 (merge 8f94a81), `/health` v2f, src_v2_sha 54c2ee199c5c, prompt v4 380505e5c9ff, clé
+  Mistral ok, canary 36903044648 vert ;
+- front : Vercel `dpl_AHoj5gd9AefMvPR6Mfwh5ZdfNpwz` (merge b7cb351), alias orientai-platform.fr.
+
+Retour arrière : back vers 669d3974, front vers dpl_F8av, toujours ensemble.
+
+- **Incident** : le premier déploiement du back (32ce3b6b, merge de #215, 17:37:04Z) a démarré sans
+  `docs/cerveau/forme/prompt_conseiller_v4.txt`, absent du COPY du Dockerfile et de la liste blanche du
+  .dockerignore.
+  - v2 indisponible de 17:37:04Z à 17:46:22Z, puis rollback vers 669d3974. 0 requête élève dans le journal du
+    déploiement retiré.
+  - Correctif : #216 (8f94a81), avec un test qui lie `prompt.CHEMINS` à l'image, son levier, et un témoin Docker
+    local (image corrigée v2f ok ; image de main en FileNotFound).
+  - Leçon : les tests et le lanceur lisent le dépôt, jamais l'image. Un fichier ajouté hors des dossiers déjà copiés
+    doit se vérifier dans l'image construite.
+- **Constat au backlog** : `src/v2/prompt.py` lit tous les prompts à l'import, si bien qu'un seul fichier absent coupe
+  tout le v2 (test de constat dans `tests/api/test_image_prompts.py`).
+- **Vérif de prod** : 2 tours réels par le navigateur, 13/13 chacun (liste en ordinateur, fiche en téléphone), aucun
+  marqueur, 0 erreur console, 0,0805 USD (journal Railway). Script : PR OrientAI_Platform #56.
+- Branches du lot supprimées après vérification d'ancêtre.
+
 ## 01/10/2026, soir : forme des réponses, lot B (ordre 2026-10-01-1750) codé, re-banc joué, ACCEPTÉ par Matteo (11097)
 
 Points d'entrée :
@@ -15,7 +39,7 @@ Points d'entrée :
 - rapport : `docs/forme/RAPPORT-forme-lotB.md` ;
 - code : PR #215 (back) et OrientAI_Platform #55 (front).
 
-**Rien en prod.** Merge et mise en prod sur go de Matteo seulement, **back et front le même jour** (contrat, section 7).
+Mis en prod le 01/10 au soir : voir l'entrée de 20h15 au-dessus.
 
 - Voie B : le modèle marque `[[id]]` les formations qu'il présente. Le code retire les marqueurs et affiche des blocs
   qu'il construit lui-même : fiche, liste, tableau triable, deux plateformes, tableau du modèle remplacé. S'y ajoutent
