@@ -33,7 +33,18 @@
   - Railway : 27 variables. Vercel : 31 (les 12 copies des 6 clés sont parties, les 6 variables manuelles gardent leurs
     ids) ;
   - redémarrage `17c21f30` : `/health` R1, canary local et GitHub verts ; dans le conteneur, 0 des 6 noms.
-- **Restent G14.4 à G14.6**, qui attendent Matteo au PC, après ses tours de test.
+- **G14.4 à G14.6 faits, G14 COMPLET** (go 11029 et 11035, de 07h29 à 07h48 UTC ; `docs/prod/GESTES-G14.md`,
+  section 10) :
+  - l'intégration Railway de Vercel est désinstallée par Matteo. Elle a supprimé ses 25 copies ; les 3 utiles au front
+    ont été reposées à la main 23 s plus tard (valeurs identiques par sha256) ;
+  - recopie arrêtée : aucune copie après 600 s ;
+  - `AI_GATEWAY_API_KEY` et les 2 variables de preview de `feat/v2-branchement` sont retirées ;
+  - front redéployé, même commit `8085bfa` : `dpl_EUJoaYyApuzMyDmavq2xJyE3Aps6`, verify-kit prod vert,
+    `/api/v1/summarize` 200 servi par ce déploiement ;
+  - rollback front de référence : `vercel rollback dpl_apJWnstUybvfqX9zbyQ9RfmeoBAx`.
+- État final : Railway 27 variables, Vercel 6 variables manuelles, aucune intégration ne recopie plus rien.
+- Liste du lot 3, hors G14 : §1 du `CLAUDE.md` d'OrientIA périmé (la prod sert le v2) ; `OrientIA/.env` en 644 à
+  passer en 600 ; branche distante `feat/v2-branchement` du front à supprimer (mergée par #53).
 
 ## Reprise au 29/09/2026, 9h15 Paris : ordre 2026-09-28-1525 CLOS (lots 1 et 2 livrés, décision de Matteo 11011)
 

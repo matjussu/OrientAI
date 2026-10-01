@@ -272,6 +272,58 @@ Hors G14, au choix de Matteo :
 - Dans le conteneur, `railway ssh -- sh -c 'env | cut -d= -f1 | grep -cE ...'` : 0 des 6 noms visés ; témoin : 2 sur 2
   pour `MISTRAL_API_KEY` et `ORIENTIA_API_KEY`.
 
-STOP après G14.3, comme demandé. G14.4 à G14.6 attendent Matteo. Ce qui change pour eux :
-- les 6 clés n'ont plus de copie sur Vercel : G14.5 se réduit à `AI_GATEWAY_API_KEY` et aux 2 variables de preview ;
-- attendu après G14.5 : 28 variables.
+STOP après G14.3, comme demandé.
+
+## 10. G14.4 à G14.6 et redéploiement du front (go 11029 puis 11035, 01/10/2026) : témoins bruts
+
+**T2, étape 1** (07:29:35 UTC) : Vercel 31 variables, dont 25 de l'intégration ; la configuration `icfg_UjL4...`
+répond HTTP 200. Les 3 copies utiles au front : `MISTRAL_API_KEY` production (`YAYyDjUv4xZ5xF7D`) et preview
+(`0qpkeZfL0hNiTZLh`), `ORIENTIA_API_KEY` preview (`0LhTlZDVPjL32CwC`).
+
+**G14.4 (T2)** : Matteo désinstalle l'intégration à 07:33:12 (11032).
+- (a) 07:33:23 : la configuration répond HTTP 404.
+- (b) Les 6 variables manuelles sont présentes avec les mêmes ids.
+- (c) « 6 variables, 0 venues d'une intégration ». **La désinstallation a supprimé les 25 copies**, y compris les 3
+  utiles au front.
+- Branche 4, jouée de 07:33:30 à 07:33:35. Script par l'API Vercel (`POST /v10/projects/{id}/env`, valeurs lues sur
+  Railway, jamais affichées), plutôt que `vercel env add`, dont la forme preview sans branche n'avait pas été essayée :
+  - `MISTRAL_API_KEY` production, id `mREK0SXbY5qOAzww` ;
+  - `MISTRAL_API_KEY` preview, id `rz7V3dsTplllX01h` ;
+  - `ORIENTIA_API_KEY` preview, id `U7ECHMhYbeSxnfpB`.
+  - Trou côté variables : 23 s. Contrôle par sha256 contre Railway : « identique » pour les 3 ; le témoin croisé rend
+    « DIFFERENTE ».
+- (d) 07:34:03 : `railway variable set G14_SONDE_SYNC2=1 --skip-deploys`. « NON atteint après 200 s », puis « NON
+  atteint après 400 s », soit 600 s au total. La copie mesurée en T1 prenait 9 s au plus. **La recopie est arrêtée.**
+  Variable factice retirée à 07:44:57 par `edit --skip-deploys`. Aucun déploiement Railway.
+
+**G14.5** (07:37:51 à 07:38:03) :
+- `vercel env rm AI_GATEWAY_API_KEY production -y` ;
+- `vercel env rm ORIENTIA_API_URL preview feat/v2-branchement -y` ;
+- `vercel env rm ORIENTIA_BACKEND_VERSION preview feat/v2-branchement -y` ;
+- « Removed Environment Variable » pour les trois. Vercel : 6 variables, toutes manuelles.
+
+**G14.6** : sans objet. Les 22 lignes étaient parties avec la désinstallation, et l'état final visé (6 variables) est
+atteint.
+
+**Vérification sur le déploiement en cours** (`dpl_apJWnstUybvfqX9zbyQ9RfmeoBAx`) :
+- `ATTENDU=v2 node verify/v2-prod.verif.mjs`, sans QUESTION : vert ;
+- `/api/v1/summarize` par curl : 429 de l'anti-bot Vercel, la fonction n'est pas atteinte ;
+- rejoué une fois depuis le navigateur du verify-kit : 200.
+- Ce 200 ne prouvait pas que les nouvelles variables étaient lues, d'où le redéploiement.
+
+**Redéploiement du front** (go 11035) :
+- 07:46:02 : `vercel redeploy dpl_apJWnstUybvfqX9zbyQ9RfmeoBAx --target production` donne
+  `dpl_EUJoaYyApuzMyDmavq2xJyE3Aps6`, READY, commit `8085bfa`, alias `orientai-platform.fr` à 07:47:27.
+- Retour arrière préparé, non utilisé : `vercel rollback dpl_apJWnstUybvfqX9zbyQ9RfmeoBAx`.
+- 07:47:44 : `verify/v2-prod.verif.mjs`, « VERIF COMPLETE : tout est vert ».
+- 07:47:57 : un appel `/api/v1/summarize` depuis le navigateur, 200 en 1 935 ms. Journal Vercel du nouveau
+  déploiement : `07:47:59 POST /api/v1/summarize 200 dep=dpl_EUJoaYyApuzMyDmavq2xJyE3Aps6`, avec `model`
+  `mistral-small-2603` et `tokens_used` 561. **Le nouveau déploiement lit la `MISTRAL_API_KEY` posée à la main.**
+
+État final :
+- Railway : 27 variables ;
+- Vercel : 6 variables manuelles (`MISTRAL_API_KEY` x2, `ORIENTIA_API_KEY` x2, `ORIENTIA_API_URL` et
+  `ORIENTIA_BACKEND_VERSION` en Production) ;
+- plus aucune intégration n'écrit dans les variables du front.
+- Ce qui reste non mesuré : la règle « une variable Vercel ne s'applique qu'au déploiement suivant » (CONTRAT-prod
+  section 14). Le 200 du déploiement en cours ne la tranche pas, puisque la valeur reposée était identique.
