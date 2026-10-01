@@ -8,6 +8,20 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
+## Chantier ouvert le 01/10/2026 : forme des réponses (ordre 2026-10-01-1630, phase de faisabilité)
+
+Point d'entrée : `docs/forme/FAISABILITE-forme.md`. Rien en prod, prompt et `src/` intacts, 0 appel API.
+- La trame `etape` existe déjà de bout en bout ; l'animation A est un travail de front.
+- Les composants `structured` du front ne sont pas branchés sur la v2 (aucune trame `structured`). Les composants de
+  liste, de tableau et de fiche sont à écrire.
+- Lien MonMaster établi au navigateur : `monmaster.gouv.fr/formation/{uai}/{ifc}/detail`.
+- Règle rejouée sur v2e5 (85 réponses hors court-circuit), critère (c) : texte seul 16, liste 38, tableau 31. La classe
+  ne dépend pas de l'attribution pour 69 réponses sur 85.
+- Choix pour Matteo : le code déduit les formations (prompt intact, environ 6,5 jours d'agent), ou le modèle les
+  désigne (re-banc d'environ 5,4 USD supposé, environ 8 jours d'agent).
+- Backlog du chantier : contrat d'interface v1.1 (trames `formations` et `done.verification`, `sources` corrigée),
+  back, front, recette. Lancement sur go de Matteo.
+
 ## Reprise au 01/10/2026, après-midi : lot 3 fait, v1 RETIRÉ, chantier mise en prod CLOS (décision de Matteo 11043)
 
 **Décision (11043, 01/10 14h12 Paris).** Matteo ordonne le retrait du v1 tout de suite. Il tranche R3 lui-même : selon le
