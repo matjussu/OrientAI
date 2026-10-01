@@ -1,0 +1,24 @@
+{
+ "ecrit_le": "2026-10-01T17:15:08+00:00",
+ "raison": "gel des réponses avant la préparation du juge du lot B (CONTRAT-forme-lotB 8.4, N10 et N11), go de Matteo 11099",
+ "graine": "lotB-juge-gatef-2026-10-01",
+ "juge": "src/eval/multiversion/juge.py, banc gatef (fiches attendues en carte B), phrase du protocole, CONSIGNE_NOMMAGE ; claude -p par judge/juge_stdin.sh, Opus 5.5 effort low, un seul passage, sans rejugement",
+ "provenance": {
+  "v2e5__gatef.jsonl": "avant : copie de results/multiversion/2026-09-27_v2e5/v2e5__gatef.jsonl (27/09, code 459de55, src_v2_sha e7a56e1904ce, prompt v3)",
+  "v2f__gatef.jsonl": "après : 30 conversations du palier 1 (results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl, code 94049ea, src_v2_sha 54c2ee199c5c, prompt v4) et F-HSAN-02, F-HSAN-21 du palier 0 (results/multiversion/2026-10-01_v2f/palier0/v2f__gatef.jsonl, code 13ba998, src_v2_sha e10595533f9e : seule la phrase de résultat de trouver_formation diffère)"
+ },
+ "fichiers": {
+  "v2e5__gatef.jsonl": {
+   "sha256": "7e3267ecb42fe796d031cd9418bfcd9cd4af33079fc784f2a8ccfc44606623bf",
+   "tours": 32,
+   "tours_en_panne": [],
+   "tours_en_secours": []
+  },
+  "v2f__gatef.jsonl": {
+   "sha256": "7669a25a3c0da32fe323b6af4cb37f0f1a5e746669c305544d112c081d33282b",
+   "tours": 32,
+   "tours_en_panne": [],
+   "tours_en_secours": []
+  }
+ }
+}

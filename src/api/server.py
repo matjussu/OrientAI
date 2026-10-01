@@ -58,8 +58,9 @@ logger = logging.getLogger("orientia.api")
 
 # ───────────────────────────── Config / globals ─────────────────────────────
 
-# Version du service : celle du cerveau servi (bloc `v2` de `/health`). L'ancienne valeur `v4.1` était celle du v1.
-_VERSION = "v2e5"
+# Version du service : celle du cerveau servi (bloc `v2` de `/health`), lue à sa seule source (lot B : une constante
+# recopiée ici disait encore « v2e5 » après le passage à v2f). L'ancienne valeur `v4.1` était celle du v1.
+from src.api.v2 import VERSION as _VERSION  # noqa: E402
 
 # Message des routes du v1, retirées au lot 3.
 _V1_RETIRE = "Le v1 est retiré depuis le 01/10/2026 ; la plateforme utilise /v2/answer/stream."

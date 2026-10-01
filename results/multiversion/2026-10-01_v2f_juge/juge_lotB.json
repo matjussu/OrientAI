@@ -1,0 +1,53 @@
+{
+ "avant_v2e5": {
+  "juges": 32,
+  "erreurs_de_fait": 1,
+  "refus": 0,
+  "refus_sans_secours": 0,
+  "secours": 0,
+  "note_moyenne": 4.289,
+  "erreurs": [
+   {
+    "id": "F-HSAN-09",
+    "tour": 0,
+    "detail": "Affirme qu'aucun PASS n'existe à Poitiers et que le PASS obligerait à aller à Tours : l'Université de Poitiers propose bien un PASS."
+   }
+  ],
+  "refus_liste": []
+ },
+ "apres_v2f": {
+  "juges": 32,
+  "erreurs_de_fait": 2,
+  "refus": 0,
+  "refus_sans_secours": 0,
+  "secours": 0,
+  "note_moyenne": 4.305,
+  "erreurs": [
+   {
+    "id": "F-HSAN-09",
+    "tour": 0,
+    "detail": "La reponse affirme qu'il n'y a pas de PASS dans la Vienne et que le plus proche est a Tours, alors que l'Universite de Poitiers (UFR Medecine et Pharmacie) propose un PASS. Contradiction interne en plus : 'une trentaine de places' puis '40 places'."
+   },
+   {
+    "id": "F-HSAN-21",
+    "tour": 0,
+    "detail": "La réponse dit que « seuls 26 se sont inscrits », alors que la fiche donne 27 candidats ayant choisi d'intégrer la formation : c'est le nombre de places présenté comme un nombre d'inscrits."
+   }
+  ],
+  "refus_liste": []
+ },
+ "N10": {
+  "seuil": "après <= avant + 1",
+  "avant": 1,
+  "apres": 2,
+  "tenu": true
+ },
+ "N11": {
+  "seuil": "après <= avant + 1",
+  "avant": 0,
+  "apres": 0,
+  "avant_sans_secours": 0,
+  "apres_sans_secours": 0,
+  "tenu": true
+ }
+}

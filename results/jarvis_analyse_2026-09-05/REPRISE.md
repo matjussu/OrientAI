@@ -8,6 +8,45 @@
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
 
+## 01/10/2026, soir : forme des réponses, lot B (ordre 2026-10-01-1750) codé, re-banc joué, ACCEPTÉ par Matteo (11097)
+
+Points d'entrée :
+- contrat : `docs/forme/CONTRAT-forme-lotB.md` v1.1 (PR #214), choix de Matteo L1 à L5 (11080) ;
+- rapport : `docs/forme/RAPPORT-forme-lotB.md` ;
+- code : PR #215 (back) et OrientAI_Platform #55 (front).
+
+**Rien en prod.** Merge et mise en prod sur go de Matteo seulement, **back et front le même jour** (contrat, section 7).
+
+- Voie B : le modèle marque `[[id]]` les formations qu'il présente. Le code retire les marqueurs et affiche des blocs
+  qu'il construit lui-même : fiche, liste, tableau triable, deux plateformes, tableau du modèle remplacé. S'y ajoutent
+  l'animation A et la ligne « Vérifié ». Prompt v4 (ligne 58 seule), version v2f, `src_v2_sha` 54c2ee199c5c.
+- Re-banc :
+  - paliers : P0 (9 tours), P1 (gate F) et P2 (G5) ;
+  - 6,0370 USD au registre. Le P2 a dépassé son plafond de palier : 3,179 USD pour 3,00 ;
+  - juge du gate F, avant et après, sur le quota de l'abonnement.
+- Résultats :
+  - D1 = 0, D2 = 63/66, D3 = 0/469 ;
+  - adossés 100 %, 0 panne ;
+  - erreurs de fait jugées : 1 avant, 2 après ; refus 0 et 0.
+- Écarts acceptés par Matteo :
+  - N3 clarification 4/5 ;
+  - N4 2 listes sans lieu (G5-05) ;
+  - N8 jetons de sortie +27 % à +40 % au G5 ;
+  - dépassement du plafond de P2.
+- Backlog, chaque point avec sa mesure :
+  - **retrait des marqueurs** : il laisse une ponctuation orpheline sur 2 tours sur 63, quand le modèle écrit des
+    identifiants à la place des noms (`docs/forme/mesures/artefacts_retrait.py`). Mécanisme à concevoir, re-banc
+    nécessaire ;
+  - **hausse des outils et du raisonnement** avec le prompt v4 (×1,19 et ×1,26 sur 39 tours appariés du G5) : supposée
+    liée à la consigne du marqueur, non attribuée sur un seul run ;
+  - **règle 3** (pas de liste chiffrée sans lieu) : plus fragile en v2f. Piste du contrôle déterministe, notée à
+    l'étape 5 ;
+  - **garde de budget du lanceur** : il réserve le coût de la plus chère conversation vue, et a arrêté les 3 paliers
+    avant la fin ;
+  - **juge** : il s'est trompé sur F-HSAN-09 (il croit à un PASS à Poitiers). N10 corrigé : 0 avant, 1 après ;
+  - **lot C** (panneau de fiche, page « Mes formations ») : la trame `formations` en sera la source ;
+  - **puces « Sources »** sous les blocs : elles en doublent une partie (oracle vision du front).
+
 ## Chantier ouvert le 01/10/2026 : forme des réponses (ordre 2026-10-01-1630, phase de faisabilité)
 
 Point d'entrée : `docs/forme/FAISABILITE-forme.md`. Rien en prod, prompt et `src/` intacts, 0 appel API.

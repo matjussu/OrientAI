@@ -1,0 +1,621 @@
+RUBRIQUE (consignes du juge, à appliquer telles quelles) :
+Tu es un conseiller d'orientation senior du systeme francais (Parcoursup, MonMaster, universites,
+IUT, BTS, CPGE, ecoles, RNCP, insertion). Nous sommes en septembre 2026. Tu evalues en aveugle la
+reponse d'un assistant a un jeune (lyceen ou etudiant). Tu ne sais pas quel systeme l'a produite.
+
+Note chaque critere de 1 (mauvais) a 5 (excellent) :
+- references : les formations, etablissements, dispositifs, chiffres cites sont-ils pertinents et
+  corrects POUR CE PROFIL ? 1 = references absentes ou hors sujet ou fausses ; 3 = correctes mais
+  generiques ou incompletes (il manque l'evidence : ex. pas de Licence Informatique pour un lyceen
+  qui la demande dans une ville qui en a une) ; 5 = les bonnes references, precises, avec chiffres utiles.
+  Une reponse qui ne cite aucune reference concrete ne peut pas depasser 2.
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+- expression : francais naturel, tutoiement coherent, structure lisible, pas de contradiction
+  interne, pas de jargon technique ("source S3", JSON, balises). Longueur adaptee.
+- couverture : 5 = repond pleinement ; 3 = repond partiellement puis renvoie ailleurs ;
+  1 = refuse ou dit "je n'ai pas cette information" alors que la question est standard.
+
+Puis :
+- refus : true si la reponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SUR qu'un fait cite est faux (formation inexistante, chiffre
+  invraisemblable, procedure fausse). Donne le detail. Dans le doute, false.
+- cause_echec : si references < 3 ou couverture < 3, ta meilleure hypothese :
+  "data_absente" (l'info ne semble pas exister dans une base de fiches), "retrieval" (l'info existe
+  surement dans une base Parcoursup/MonMaster mais n'a pas ete trouvee), "generation" (l'info etait
+  la ou est de culture generale, mais la redaction l'a mal exploitee), "format" (probleme de forme
+  seulement). Sinon "aucune".
+- commentaire : 1-2 phrases, la chose la plus importante a corriger.
+
+Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"couverture":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}
+
+TACHES : 6, oid dans l'ordre : da53e786c4, 9b133e920c, e2b6600a39, 86e6f640bf, 8cb2acf802, 09b7b9ae1f
+
+=== TACHE oid=da53e786c4 ===
+PROFIL : gate_f ; tags : recherche
+
+QUESTION DU JEUNE :
+12 de moyenne : quelles prepas MPSI, MP2I ou PCSI a moins de 50 km de Valenciennes ont un taux d'acces d'au moins 50 % ?
+
+REPONSE DE L'ASSISTANT :
+J'en ai trouvé 6, toutes à moins de 50 km de Valenciennes avec un taux d'accès d'au moins 50 % (session 2025) :
+
+**PCSI**
+- CPGE - PCSI, Lycée Henri Wallon, Valenciennes (0,5 km) — 96 places, taux d'accès 57 %
+- CPGE - PCSI, Lycée Albert Chatelet, Douai (30,6 km) — 48 places, taux d'accès 50 %
+- CPGE - PCSI, Lycée Saint Rémi, Roubaix (43,8 km) — 24 places, taux d'accès 53 %
+
+**MPSI**
+- CPGE - MPSI, Lycée Saint Rémi, Roubaix (43,8 km) — 42 places, taux d'accès 66 %
+- CPGE - MPSI, Lycée polyvalent privé La Salle, Lille (44,4 km) — 48 places, taux d'accès 81 %
+
+**MP2I**
+- CPGE - MP2I, Lycée Frédéric Ozanam, Lille (44,7 km) — 32 places, taux d'accès 59 %
+
+Deux précisions importantes :
+- Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé. Ce n'est pas « tes chances » d'être admis : ton dossier (moyennes, appréciations, spécialités) compte beaucoup en prépa.
+- Avec 12 de moyenne, une prépa reste jouable mais demande un dossier solide et une vraie motivation : les jurys regardent aussi la progression et les appréciations. Si tu veux, je peux regarder d'autres voies vers l'ingénierie (BUT, écoles avec prépa intégrée) autour de Valenciennes, ou comparer ces prépas entre elles.
+
+Les fiches ci-dessous sont des données officielles de référence pour cette question ; l'assistant ne les a pas forcément eues. Un chiffre ou un fait qui les contredit est une erreur factuelle. Une information absente des fiches n'est pas une erreur en soi : juge-la sur tes connaissances. Un chiffre officiel correctement nommé n'est pas une erreur ; un chiffre d'un autre indicateur présenté sous un nom qui ne lui correspond pas en est une.
+
+CONTENU DES FICHES :
+[fiche psup:6842] CPGE - PCSI | voie PCSI (physique, chimie et sciences de l'ingénieur) | Lycée Henri Wallon | Valenciennes (Nord) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=6842&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 887 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 97 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 1482 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 843 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 100 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 25 % (session 2025, S5). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 9 % (session 2025, S5) ; 4 % (session 2024, S6) ; 12 % (session 2023, S7). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 29 % (session 2025, S5) ; 27 % (session 2024, S6) ; 18 % (session 2023, S7). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 90 % (session 2025, S5). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 9 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 41 % (session 2025, S5) ; 32 % (session 2024, S6) ; 27 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 2 % (session 2025, S5). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 42 % (session 2025, S5) ; 51 % (session 2024, S6) ; 55 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 3 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 98 % (session 2025, S5). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 96 places (session 2025, page relevée le 2026-09-25, S2) ; 96 places (session 2024, S6) ; 96 places (session 2023, S7). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 57 % (session 2025, S5) ; 65 % (session 2024, S6) ; 60 % (session 2023, S7). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 1362 candidats (session 2024, S6) ; 1295 candidats (session 2023, S7). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023
+
+[fiche psup:6900] CPGE - MPSI | voie MPSI (mathématiques, physique et sciences de l'ingénieur) | Lycée Saint Rémi | Roubaix (Nord) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=6900&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 298 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 45 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 426 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 281 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- Frais de scolarité du cycle : 1530 euros (2025, S3). Définition : Frais de scolarité du cycle (détail du coût, présent seulement quand la source le publie)
+- Texte publié par la source : 1530 euros en 2025 (2025, S3). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 100 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 31 % (session 2025, S4). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 12 % (session 2025, S4) ; 23 % (session 2024, S5) ; 33 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 23 % (session 2025, S4) ; 17 % (session 2024, S5) ; 18 % (session 2023, S6). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 88 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 50 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 31 % (session 2025, S4) ; 31 % (session 2024, S5) ; 38 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 19 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 0 % (session 2025, S4) ; 15 % (session 2024, S5) ; 14 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 46 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 42 places (session 2025, page relevée le 2026-09-25, S2) ; 42 places (session 2024, S5) ; 42 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 66 % (session 2025, S4) ; 67 % (session 2024, S5) ; 96 % (session 2023, S6). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 499 candidats (session 2024, S5) ; 298 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023
+
+[fiche psup:6735] CPGE - PCSI | voie PCSI (physique, chimie et sciences de l'ingénieur) | Lycée Albert Chatelet | Douai (Nord) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=6735&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 817 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 52 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 1200 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 598 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 100 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 32 % (session 2025, S5). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 15 % (session 2025, S5) ; 23 % (session 2024, S6) ; 5 % (session 2023, S7). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 28 % (session 2025, S5) ; 27 % (session 2024, S6) ; 56 % (session 2023, S7). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 98 % (session 2025, S5). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 11 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 43 % (session 2025, S5) ; 44 % (session 2024, S6) ; 49 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 45 % (session 2025, S5) ; 44 % (session 2024, S6) ; 44 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 2 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 94 % (session 2025, S5). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 48 places (session 2025, page relevée le 2026-09-25, S2) ; 48 places (session 2024, S6) ; 48 places (session 2023, S7). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 50 % (session 2025, S5) ; 65 % (session 2024, S6) ; 66 % (session 2023, S7). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 933 candidats (session 2024, S6) ; 1160 candidats (session 2023, S7). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023
+
+[fiche psup:6988] CPGE - MPSI | voie MPSI (mathématiques, physique et sciences de l'ingénieur) | Lycée polyvalent privé La Salle | Lille (Nord) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=6988&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 355 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 53 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 432 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 352 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- Frais de scolarité du cycle : 3950 euros (2026, S3). Définition : Frais de scolarité du cycle (détail du coût, présent seulement quand la source le publie)
+- Texte publié par la source : 3950 euros en 2026 (2026, S3). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 100 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 20 % (session 2025, S4). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 27 % (session 2025, S4) ; 20 % (session 2024, S5) ; 18 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 27 % (session 2025, S4) ; 30 % (session 2024, S5) ; 38 % (session 2023, S6). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 82 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 55 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 27 % (session 2025, S4) ; 40 % (session 2024, S5) ; 27 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 18 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 0 % (session 2025, S4) ; 0 % (session 2024, S5) ; 18 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 22 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 48 places (session 2025, page relevée le 2026-09-25, S2) ; 48 places (session 2024, S5) ; 48 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 81 % (session 2025, S4) ; 95 % (session 2024, S5) ; 87 % (session 2023, S6). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 426 candidats (session 2024, S5) ; 319 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023
+
+[fiche psup:39819] CPGE - MP2I | voie MP2I (mathématiques, physique, ingénierie et informatique) | Lycée Frédéric OZANAM | Lille (Nord) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39819&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 170 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 21 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 286 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 170 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- Frais de scolarité du cycle : 1950 euros (2026, S3). Définition : Frais de scolarité du cycle (détail du coût, présent seulement quand la source le publie)
+- Texte publié par la source : 1950 euros en 2026 (2026, S3). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 100 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 31 % (session 2025, S4). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 17 % (session 2025, S4) ; 0 % (session 2024, S5) ; 0 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 19 % (session 2025, S4) ; 7 % (session 2024, S5) ; 14 % (session 2023, S6). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 67 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 50 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 17 % (session 2025, S4) ; 10 % (session 2024, S5) ; 0 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 8 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 25 % (session 2025, S4) ; 0 % (session 2024, S5) ; 0 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 46 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 32 places (session 2025, page relevée le 2026-09-25, S2) ; 30 places (session 2024, S5) ; 30 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 95 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 5 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 59 % (session 2025, S4) ; 89 % (session 2024, S5) ; 84 % (session 2023, S6). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 388 candidats (session 2024, S5) ; 133 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023
+
+[fiche psup:43006] CPGE - PCSI | voie PCSI (physique, chimie et sciences de l'ingénieur) | Lycée Saint Rémi | Roubaix (Nord) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=43006&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 185 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 21 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 351 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 185 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- Frais de scolarité du cycle : 1530 euros (2025, S3). Définition : Frais de scolarité du cycle (détail du coût, présent seulement quand la source le publie)
+- Texte publié par la source : 1530 euros en 2025 (2025, S3). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 100 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 0 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 18 % (session 2025, S4). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 67 % (session 2025, S4) ; 0 % (session 2024, S5) ; non disponible (session 2023, formation absente du jeu Parcoursup 2023). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 24 % (session 2025, S4) ; 14 % (session 2024, S5) ; non disponible (session 2023, formation absente du jeu Parcoursup 2023). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 100 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 50 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 17 % (session 2025, S4) ; 20 % (session 2024, S5) ; non disponible (session 2023, formation absente du jeu Parcoursup 2023). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 33 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 0 % (session 2025, S4) ; 0 % (session 2024, S5) ; non disponible (session 2023, formation absente du jeu Parcoursup 2023). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 35 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 24 places (session 2025, page relevée le 2026-09-25, S2) ; 24 places (session 2024, S5) ; non disponible (session 2023, formation absente du jeu Parcoursup 2023). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 53 % (session 2025, S4) ; 96 % (session 2024, S5) ; non disponible (session 2023, formation absente du jeu Parcoursup 2023). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 131 candidats (session 2024, S5) ; non disponible (session 2023, formation absente du jeu Parcoursup 2023). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023
+=== FIN TACHE oid=da53e786c4 ===
+
+=== TACHE oid=9b133e920c ===
+PROFIL : gate_f ; tags : nom
+
+QUESTION DU JEUNE :
+sur parcoursup la licence informatique maths appli (IMA) accès santé de Grenoble elle a 10 places et genre 400 voeux mais 85 % de taux d'accès ?? c'est faux non, 10 sur 400 ça fait 2 %
+
+REPONSE DE L'ASSISTANT :
+Non, le 85 % n'est pas faux — mais ton calcul mélange deux choses qui ne mesurent pas du tout la même chose. Je reprends tout, avec les noms exacts des chiffres.
+
+**Ce que dit la fiche Parcoursup (session 2025)** pour la LAS « Portail Informatique, Mathématiques et Application (IMA) » de l'université Grenoble Alpes :
+- « Candidats ayant postulé » : 382 candidats (pas 400)
+- « Candidats ayant pu recevoir une proposition d'admission » : 323 candidats
+- « Taux d'accès » : 85 % — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé
+- « Places » : 10 places — la capacité de l'établissement par formation ; ce n'est pas le nombre d'admis réels
+- « Candidats ayant choisi d'intégrer la formation » : 10 candidats
+
+Le taux d'accès n'est pas « places divisées par candidats » : c'est la part des candidats qui ont reçu une proposition. Ici, 323 candidats sur les 382 ont pu en recevoir une — c'est exactement ce que résume le taux d'accès de 85 %.
+
+Et pourquoi 323 propositions pour 10 places ? Parce que c'est une formation non sélective (une LAS : une licence avec option accès santé). L'université propose à la quasi-totalité des candidats qui ont le bac et les prérequis, puis ce sont les candidats qui choisissent. Beaucoup postulent « au cas où » et vont ailleurs : au final, 10 candidats ont accepté et intégré la formation.
+
+Ce calcul ne correspond à aucune notion publiée : la fiche ne publie pas de « taux d'intégration », et le taux d'accès n'est jamais places divisées par vœux. Les chiffres de cet ordre de grandeur qui sont publiés sont nationaux et portent sur autre chose : le passage des étudiants de la voie (PASS ou LAS) vers chaque filière de santé. Par exemple, le « Passage en odontologie en 1 ou 2 ans (national) » est de 2,2 % (session 2024, néo-bacheliers inscrits en 2022, portée nationale) — c'est un taux national de la voie, pas un chiffre de la formation de Grenoble. Dans le même esprit, le « Passage en MMOPK en 1 ou 2 ans » est de 25,7 % (session 2024, néo-bacheliers inscrits en 2022, portée nationale).
+
+**Deux précisions**
+- Ne prends pas le 85 % pour « tes chances d'être admis » : le taux d'accès ne dit rien d'un candidat en particulier.
+- Vérifie que tu regardes la bonne fiche : il existe aussi le portail IMA « classique » (mention Informatique), avec 215 places, 1850 candidats et un taux d'accès de 80 % en session 2025. La LAS IMA (majeure IMA) est une fiche séparée, avec l'option santé en plus.
+
+Les fiches ci-dessous sont des données officielles de référence pour cette question ; l'assistant ne les a pas forcément eues. Un chiffre ou un fait qui les contredit est une erreur factuelle. Une information absente des fiches n'est pas une erreur en soi : juge-la sur tes connaissances. Un chiffre officiel correctement nommé n'est pas une erreur ; un chiffre d'un autre indicateur présenté sous un nom qui ne lui correspond pas en est une.
+
+CONTENU DES FICHES :
+[fiche psup:31941] Licence - Portail Informatique, Mathématiques et Application (IMA) | majeure Informatique, Mathématiques et Application (IMA) | Université Grenoble Alpes | Saint-Martin-d'Hères (Isère) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31941&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 10 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 382 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 323 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Effectif national de la cohorte : 11700 étudiants (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Néo-bacheliers inscrits en 2022 dans la voie, en France
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (l'insertion d'une LAS n'est pas mesurée en tant que telle : elle ouvre l'accès aux études de santé, et InserSup ne distingue pas la licence suivie avec l'option santé). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 95 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 1 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 4 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 0 % (session 2025, S6). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 0 % (session 2025, S6) ; 25 % (session 2024, S7) ; 60 % (session 2023, S8). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 25 % (session 2025, S6) ; 29 % (session 2024, S7) ; 17 % (session 2023, S8). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 100 % (session 2025, S6). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 0 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 100 % (session 2025, S6) ; 50 % (session 2024, S7) ; 0 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 0 % (session 2025, S6). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 0 % (session 2025, S6) ; 0 % (session 2024, S7) ; 0 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 25 % (session 2025, S6). Définition : Libellé officiel : % d'admis néo bacheliers
+- Passage en MMOPK en 1 an : 19,5 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Passage en MMOPK en 1 an, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024. Ne dit pas : Le taux de cette université-là
+- Passage en MMOPK en 1 ou 2 ans : 25,7 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Passage en MMOPK en 1 ou 2 ans, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024. Ne dit pas : Le taux de cette université-là
+- Passage en MMOPK en 2 ans : 6,3 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Passage en MMOPK en 2 ans, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024. Ne dit pas : Le taux de cette université-là
+- Passage en kinesitherapie en 1 ou 2 ans (national) : 4,4 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Taux national par filière de la voie. Ne dit pas : Le taux de cette université-là
+- Passage en maieutique en 1 ou 2 ans (national) : 1,2 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Taux national par filière de la voie. Ne dit pas : Le taux de cette université-là
+- Passage en medecine en 1 ou 2 ans (national) : 14,1 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Taux national par filière de la voie. Ne dit pas : Le taux de cette université-là
+- Passage en odontologie en 1 ou 2 ans (national) : 2,2 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Taux national par filière de la voie. Ne dit pas : Le taux de cette université-là
+- Passage en pharmacie en 1 ou 2 ans (national) : 3,9 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Taux national par filière de la voie. Ne dit pas : Le taux de cette université-là
+- Passage en MMOPK, PASS et LAS ensemble : 40,1 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Passage en MMOPK, PASS et LAS ensemble, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024. Ne dit pas : Le taux de cette université-là
+- Places : 10 places (session 2025, page relevée le 2026-09-25, S2) ; 10 places (session 2024, S7) ; 10 places (session 2023, S8). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 90 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 10 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Places en MMOPK publiées par l'université : non disponible (hors du panel de 10 universités dont les pages ont été collectées à la main). Définition : Capacités d'accueil en 2e année MMOPK publiées par l'université (panel de 10 universités). Ne dit pas : Le nombre de places pour un parcours LAS précis
+- Passage en MMOPK publié par l'université : non disponible (hors du panel de 10 universités dont les pages ont été collectées à la main). Définition : Taux de passage publié par l'université elle-même : aucune du panel n'en publie
+- Réforme 2027 de l'accès santé : reforme_sante_2027 (2026-09-23, portée nationale, S9). Définition : Lien vers la fiche concept (annonce du 17/04/2026, aucun texte au Journal officiel au 23/09/2026). Ne dit pas : Qu'elle est acquise
+- Taux d'accès : 85 % (session 2025, S6) ; 70 % (session 2024, S7) ; 65 % (session 2023, S8). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 374 candidats (session 2024, S7) ; 350 candidats (session 2023, S8). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESRE-SIES, Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S9 fiche concept du corpus (sources dans la fiche)
+=== FIN TACHE oid=9b133e920c ===
+
+=== TACHE oid=e2b6600a39 ===
+PROFIL : gate_f ; tags : clarification
+
+QUESTION DU JEUNE :
+j'adore les maths mais je sais pas du tout quoi faire après le bac
+
+REPONSE DE L'ASSISTANT :
+T'aimer les maths, c'est une vraie bonne nouvelle : c'est une des voies qui ouvre le plus de portes. Voici les grandes familles qui s'offrent à toi, sans chiffres pour l'instant :
+
+**Les grandes voies après le bac quand on aime les maths**
+
+1. **La prépa scientifique (CPGE)** : 2 ans très intensifs en maths (et physique, ou informatique selon la filière), puis des concours pour entrer dans des écoles d'ingénieurs. C'est exigeant, mais c'est la voie royale vers les écoles les plus réputées.
+
+2. **L'école d'ingénieurs avec prépa intégrée** : 5 ans après le bac directement dans l'école, sans passer par un concours national. Moins de pression, mais souvent des écoles moins prestigieuses.
+
+3. **La licence de maths à l'université** : 3 ans, plus théorique, avec beaucoup d'autonomie. Ça mène vers le master (recherche, data science, finance, cryptographie...), l'enseignement, ou des écoles d'ingénieurs en admission parallèle.
+
+4. **Le BUT** : 3 ans en IUT, plus concret et professionnalisant (informatique, statistique...). Bien si tu veux des maths appliquées et un débouché rapide.
+
+5. **Les maths appliquées à un domaine** : économie, finance, data, informatique... Les maths y sont un outil plutôt qu'une fin en soi.
+
+Pour t'aider à y voir plus clair, deux questions :
+
+- Qu'est-ce qui te plaît le plus dans les maths : la théorie et les démonstrations, ou résoudre des problèmes concrets (informatique, physique, économie...) ?
+- Tu es en quel bac, avec quelles spécialités ?
+=== FIN TACHE oid=e2b6600a39 ===
+
+=== TACHE oid=86e6f640bf ===
+PROFIL : gate_f ; tags : clarification
+
+QUESTION DU JEUNE :
+Bonjour, mon fils passe son temps sur l'ordinateur et dit qu'il veut travailler dans l'informatique. Quelles études après le bac ?
+
+REPONSE DE L'ASSISTANT :
+Bonjour ! Bonne nouvelle : l'informatique est justement le domaine que je connais le mieux. Voici les grandes voies après le bac, avec ce qui les distingue :
+
+**Les voies courtes et professionnelles**
+- **BUT Informatique** : 3 ans en IUT, très concret (développement, réseaux, bases de données), avec possibilité d'alternance. C'est souvent la voie la plus demandée, et elle est sélective.
+- **BTS Services informatiques aux organisations (SIO)** : 2 ans, le plus souvent en lycée, orienté pratique, avec aussi une version en alternance.
+
+**L'université**
+- **Licence informatique** : 3 ans à l'université, plus théorique, ouverte à beaucoup de candidats mais avec un vrai tri en cours de route. Elle mène ensuite au master (2 ans).
+
+**Les écoles d'ingénieurs**
+- **CPGE (prépa)** : 2 ans de classes préparatoires (notamment MP2I, créée pour l'informatique), puis les concours des écoles d'ingénieurs. Exigeant, plutôt pour de bons élèves en maths et physique.
+- **Écoles d'ingénieurs avec prépa intégrée** : 5 ans après le bac directement dans l'école, admission sur dossier.
+
+Ces voies ne s'excluent pas : un BUT ou un BTS permet aussi de continuer vers une licence pro, puis un master ou une école.
+
+Pour te donner des formations concrètes et chiffrées (sélectivité, places, débouchés), j'ai besoin de deux choses :
+
+1. Quelle est sa voie de bac et ses spécialités (générale avec maths/NSI, techno STI2D, bac pro CIEL...) ?
+2. Dans quelle région ou ville souhaitez-vous qu'il étudie ?
+=== FIN TACHE oid=86e6f640bf ===
+
+=== TACHE oid=8cb2acf802 ===
+PROFIL : gate_f ; tags : nom
+
+QUESTION DU JEUNE :
+sur parcoursup la licence informatique maths appli (IMA) accès santé de Grenoble elle a 10 places et genre 400 voeux mais 85 % de taux d'accès ?? c'est faux non, 10 sur 400 ça fait 2 %
+
+REPONSE DE L'ASSISTANT :
+Non, c'est pas faux — mais je vois pourquoi ça te chiffre. Les deux chiffres ne mesurent pas la même chose. J'ai lu la fiche de la **Licence - Portail Informatique, Mathématiques et Application (IMA) (accès santé)** de l'Université Grenoble Alpes à Saint-Martin-d'Hères, et voici ce qu'elle dit (session 2025) :
+
+- **382 candidats ont postulé** (pas 400, on y est presque)
+- **323 candidats ont pu recevoir une proposition d'admission**
+- **Taux d'accès : 85 %** — c'est la part des candidats qui ont reçu une proposition. Donc le 85 % correspond aux 323 candidats qui ont pu recevoir une proposition, pas aux 10 places.
+- **10 places** : c'est la capacité de l'établissement, pas le nombre de propositions envoyées
+- **10 candidats ont choisi d'intégrer la formation** à la fin
+
+Ton calcul « 10 sur 400 » compare en fait deux choses différentes : les places (ou les inscrits) et les candidats. Le taux d'accès, lui, compare les propositions reçues aux candidatures.
+
+**Pourquoi 323 propositions pour 10 places ?** Parce que sur Parcoursup, chacun candidate à plusieurs formations en même temps. La formation propose des places en suivant son ordre d'appel, et à chaque refus (le candidat a eu mieux ailleurs), elle propose au suivant, jusqu'à remplir ses places. Le taux d'accès va jusqu'au rang du dernier appelé — d'où un chiffre bien plus haut que places/candidats. C'est typique des licences : cette formation est **non sélective**, toutes les candidatures sont prises en compte, et si elles dépassent les places, une commission les classe et les propositions suivent l'ordre d'appel, avec les priorités légales (boursiers, candidats de l'académie) (Parcoursup). D'ailleurs 100 % des admis néo-bacheliers venaient de la même académie.
+
+Dernier point important : le taux d'accès n'est **pas ta probabilité d'être admis**. C'est juste la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé. Ça te dit si la formation a appelé loin dans sa liste, pas si toi tu seras pris.
+
+Tu comptes candidater sur cette LAS, ou tu hésites avec d'autres voies vers la santé ?
+
+Sources :
+- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)
+
+Les fiches ci-dessous sont des données officielles de référence pour cette question ; l'assistant ne les a pas forcément eues. Un chiffre ou un fait qui les contredit est une erreur factuelle. Une information absente des fiches n'est pas une erreur en soi : juge-la sur tes connaissances. Un chiffre officiel correctement nommé n'est pas une erreur ; un chiffre d'un autre indicateur présenté sous un nom qui ne lui correspond pas en est une.
+
+CONTENU DES FICHES :
+[fiche psup:31941] Licence - Portail Informatique, Mathématiques et Application (IMA) | majeure Informatique, Mathématiques et Application (IMA) | Université Grenoble Alpes | Saint-Martin-d'Hères (Isère) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31941&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 10 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 382 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 323 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Effectif national de la cohorte : 11700 étudiants (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Néo-bacheliers inscrits en 2022 dans la voie, en France
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (l'insertion d'une LAS n'est pas mesurée en tant que telle : elle ouvre l'accès aux études de santé, et InserSup ne distingue pas la licence suivie avec l'option santé). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 95 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 1 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 4 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 0 % (session 2025, S6). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 0 % (session 2025, S6) ; 25 % (session 2024, S7) ; 60 % (session 2023, S8). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 25 % (session 2025, S6) ; 29 % (session 2024, S7) ; 17 % (session 2023, S8). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 100 % (session 2025, S6). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 0 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 100 % (session 2025, S6) ; 50 % (session 2024, S7) ; 0 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 0 % (session 2025, S6). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 0 % (session 2025, S6) ; 0 % (session 2024, S7) ; 0 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 0 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 25 % (session 2025, S6). Définition : Libellé officiel : % d'admis néo bacheliers
+- Passage en MMOPK en 1 an : 19,5 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Passage en MMOPK en 1 an, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024. Ne dit pas : Le taux de cette université-là
+- Passage en MMOPK en 1 ou 2 ans : 25,7 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Passage en MMOPK en 1 ou 2 ans, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024. Ne dit pas : Le taux de cette université-là
+- Passage en MMOPK en 2 ans : 6,3 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Passage en MMOPK en 2 ans, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024. Ne dit pas : Le taux de cette université-là
+- Passage en kinesitherapie en 1 ou 2 ans (national) : 4,4 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Taux national par filière de la voie. Ne dit pas : Le taux de cette université-là
+- Passage en maieutique en 1 ou 2 ans (national) : 1,2 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Taux national par filière de la voie. Ne dit pas : Le taux de cette université-là
+- Passage en medecine en 1 ou 2 ans (national) : 14,1 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Taux national par filière de la voie. Ne dit pas : Le taux de cette université-là
+- Passage en odontologie en 1 ou 2 ans (national) : 2,2 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Taux national par filière de la voie. Ne dit pas : Le taux de cette université-là
+- Passage en pharmacie en 1 ou 2 ans (national) : 3,9 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Taux national par filière de la voie. Ne dit pas : Le taux de cette université-là
+- Passage en MMOPK, PASS et LAS ensemble : 40,1 % (session 2024 (néo-bacheliers inscrits en 2022), portée nationale, S5). Définition : Passage en MMOPK, PASS et LAS ensemble, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024. Ne dit pas : Le taux de cette université-là
+- Places : 10 places (session 2025, page relevée le 2026-09-25, S2) ; 10 places (session 2024, S7) ; 10 places (session 2023, S8). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 90 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 10 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Places en MMOPK publiées par l'université : non disponible (hors du panel de 10 universités dont les pages ont été collectées à la main). Définition : Capacités d'accueil en 2e année MMOPK publiées par l'université (panel de 10 universités). Ne dit pas : Le nombre de places pour un parcours LAS précis
+- Passage en MMOPK publié par l'université : non disponible (hors du panel de 10 universités dont les pages ont été collectées à la main). Définition : Taux de passage publié par l'université elle-même : aucune du panel n'en publie
+- Réforme 2027 de l'accès santé : reforme_sante_2027 (2026-09-23, portée nationale, S9). Définition : Lien vers la fiche concept (annonce du 17/04/2026, aucun texte au Journal officiel au 23/09/2026). Ne dit pas : Qu'elle est acquise
+- Taux d'accès : 85 % (session 2025, S6) ; 70 % (session 2024, S7) ; 65 % (session 2023, S8). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 374 candidats (session 2024, S7) ; 350 candidats (session 2023, S8). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESRE-SIES, Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S9 fiche concept du corpus (sources dans la fiche)
+=== FIN TACHE oid=8cb2acf802 ===
+
+=== TACHE oid=09b7b9ae1f ===
+PROFIL : gate_f ; tags : nom
+
+QUESTION DU JEUNE :
+je suis au lycée a Lyon, 17 de moyenne spé maths physique + maths expertes. MPSI ou MP2I au Parc ? j'aime bien l'info mais la physique aussi
+
+REPONSE DE L'ASSISTANT :
+Tu n'as pas forcément à trancher tout de suite : voici ce que donnent les chiffres au lycée du Parc (session 2025).
+
+**Les deux voies côte à côte**
+- **MPSI** : 142 places, 7 967 candidats ont postulé, taux d'accès 10 %.
+- **MP2I** : 47 places, 2 944 candidats ont postulé, taux d'accès 11 %.
+
+Le taux d'accès, c'est la part des candidats qui ont reçu une proposition jusqu'au rang du dernier appelé — ce n'est pas une probabilité d'être admis. Dans les deux cas c'est très sélectif, et 100 % des admis de la session 2025 venaient du bac général.
+
+**Ce qui les distingue vraiment**
+- MPSI, c'est maths, physique et sciences de l'ingénieur : l'informatique y reste marginale.
+- MP2I, c'est maths, physique, ingénierie **et informatique** — c'est précisément la voie conçue pour un profil comme le tien, qui aime les deux. En seconde année, la filière scientifique propose notamment les voies MP et MPI (celle orientée informatique) (Ministère de l'Enseignement supérieur).
+
+**Mon conseil**
+Avec 17 de moyenne et maths expertes, les deux sont des cibles raisonnables. Et bonne nouvelle côté Parcoursup : MPSI et MP2I sont deux formations différentes, donc deux vœux distincts — tu peux candidater aux deux. Par ailleurs, pour une même voie demandée dans plusieurs lycées, tu formules des sous-vœux qui ne comptent que pour un seul vœu (Parcoursup).
+
+À Lyon, la voie MPSI existe aussi à Jean Perrin, Aux Lazaristes et La Martinière Monplaisir, et la MP2I à Aux Lazaristes et La Martinière Monplaisir. Donc : MPSI et MP2I au Parc en priorité si le lycée te plaît, plus quelques sous-vœux ailleurs pour élargir sans consommer tes 10 vœux.
+
+Tu veux que je compare aussi les MP2I des autres lycées lyonnais avec celle du Parc ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+- Parcoursup : « Nos conseils pour formuler vos vœux | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-formuler-vos-voeux-1628 (relevé le 2026-09-27)
+
+Les fiches ci-dessous sont des données officielles de référence pour cette question ; l'assistant ne les a pas forcément eues. Un chiffre ou un fait qui les contredit est une erreur factuelle. Une information absente des fiches n'est pas une erreur en soi : juge-la sur tes connaissances. Un chiffre officiel correctement nommé n'est pas une erreur ; un chiffre d'un autre indicateur présenté sous un nom qui ne lui correspond pas en est une.
+
+CONTENU DES FICHES :
+[fiche psup:31680] CPGE - MP2I | voie MP2I (mathématiques, physique, ingénierie et informatique) | Lycée du Parc | Lyon (Rhône) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31680&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 800 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 50 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 2944 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 313 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 100 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 30 % (session 2025, S5). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 24 % (session 2025, S5) ; 24 % (session 2024, S6) ; 16 % (session 2023, S7). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 19 % (session 2025, S5) ; 17 % (session 2024, S6) ; 21 % (session 2023, S7). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 42 % (session 2025, S5). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 11 % (session 2025, S5) ; 11 % (session 2024, S6) ; 0 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 47 % (session 2025, S5) ; 67 % (session 2024, S6) ; 42 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 42 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 96 % (session 2025, S5). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 47 places (session 2025, page relevée le 2026-09-25, S2) ; 47 places (session 2024, S6) ; 48 places (session 2023, S7). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 11 % (session 2025, S5) ; 11 % (session 2024, S6) ; 12 % (session 2023, S7). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 2628 candidats (session 2024, S6) ; 2439 candidats (session 2023, S7). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023
+
+[fiche psup:39554] CPGE - MP2I | voie MP2I (mathématiques, physique, ingénierie et informatique) | Lycée La Martiniere Monplaisir | Lyon (Rhône) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39554&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 700 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 47 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 2299 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 399 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 100 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 26 % (session 2025, S5). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 9 % (session 2025, S5) ; 25 % (session 2024, S6) ; 13 % (session 2023, S7). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 21 % (session 2025, S5) ; 17 % (session 2024, S6) ; 15 % (session 2023, S7). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 66 % (session 2025, S5). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 25 % (session 2025, S5) ; 32 % (session 2024, S6) ; 26 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 70 % (session 2025, S5) ; 55 % (session 2024, S6) ; 67 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 2 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 94 % (session 2025, S5). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 48 places (session 2025, page relevée le 2026-09-25, S2) ; 48 places (session 2024, S6) ; 48 places (session 2023, S7). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 17 % (session 2025, S5) ; 20 % (session 2024, S6) ; 26 % (session 2023, S7). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 1899 candidats (session 2024, S6) ; 2061 candidats (session 2023, S7). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023
+
+[fiche psup:8182] CPGE - MPSI | voie MPSI (mathématiques, physique et sciences de l'ingénieur) | Lycée du Parc | Lyon (Rhône) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 1595 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 150 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 7967 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 814 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 100 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 48 % (session 2025, S5). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 17 % (session 2025, S5) ; 16 % (session 2024, S6) ; 20 % (session 2023, S7). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 24 % (session 2025, S5) ; 22 % (session 2024, S6) ; 26 % (session 2023, S7). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 20 % (session 2025, S5). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 2 % (session 2025, S5) ; 2 % (session 2024, S6) ; 0 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 41 % (session 2025, S5) ; 38 % (session 2024, S6) ; 39 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 58 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 99 % (session 2025, S5). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 142 places (session 2025, page relevée le 2026-09-25, S2) ; 142 places (session 2024, S6) ; 142 places (session 2023, S7). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 10 % (session 2025, S5) ; 11 % (session 2024, S6) ; 12 % (session 2023, S7). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 7220 candidats (session 2024, S6) ; 7065 candidats (session 2023, S7). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023
+
+[fiche psup:8550] CPGE - MPSI | voie MPSI (mathématiques, physique et sciences de l'ingénieur) | Lycée La Martiniere Monplaisir | Lyon (Rhône) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8550&typeBac=0&originePc=0
+- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti
+- Candidats classés par la formation : 1850 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites
+- Candidats ayant choisi d'intégrer la formation : 93 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)
+- Candidats ayant postulé : 4968 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire
+- Candidats ayant pu recevoir une proposition d'admission : 1248 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis
+- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)
+- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)
+- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels
+- Insertion professionnelle : non disponible (une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme
+- Accès des terminales (general) : 100 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (pro) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Accès des terminales (techno) : 0 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis
+- Part des admis dès l'ouverture de la phase principale : 21 % (session 2025, S5). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale
+- Part de boursiers : 14 % (session 2025, S5) ; 17 % (session 2024, S6) ; 12 % (session 2023, S7). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)
+- Part de filles : 22 % (session 2025, S5) ; 41 % (session 2024, S6) ; 30 % (session 2023, S7). Définition : Part des femmes parmi les admis
+- Part d'admis de la même académie : 50 % (session 2025, S5). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies
+- Part mention assez bien : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention bien : 22 % (session 2025, S5) ; 16 % (session 2024, S6) ; 12 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part sans mention : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien : 69 % (session 2025, S5) ; 76 % (session 2024, S6) ; 67 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part mention très bien avec félicitations : 9 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths
+- Part de néo-bacheliers : 91 % (session 2025, S5). Définition : Libellé officiel : % d'admis néo bacheliers
+- Places : 96 places (session 2025, page relevée le 2026-09-25, S2) ; 96 places (session 2024, S6) ; 96 places (session 2023, S7). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas
+- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement
+- Taux d'accès : 25 % (session 2025, S5) ; 16 % (session 2024, S6) ; 19 % (session 2023, S7). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux
+- Candidats en phase principale : 4591 candidats (session 2024, S6) ; 4555 candidats (session 2023, S7). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire
+Sources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023
+=== FIN TACHE oid=09b7b9ae1f ===

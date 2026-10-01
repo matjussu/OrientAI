@@ -1,0 +1,256 @@
+{
+ "tag": "2026-10-01_v2f",
+ "version": "v2f",
+ "tours": 8,
+ "D1": 0,
+ "D1b": [],
+ "D2": {
+  "tours_c_au_moins_1": 7,
+  "couverts": 7,
+  "taux": 1.0,
+  "non_couverts": [],
+  "secours_hors_denominateur": 0
+ },
+ "D3": {
+  "ecrits": 44,
+  "invalides": 0,
+  "taux": 0.0
+ },
+ "D4": {
+  "accord": 1.0,
+  "desaccords": 0,
+  "tirage": []
+ },
+ "D5": {
+  "R0_texte": 1,
+  "R3_tableau": 1,
+  "R6_absence": 1,
+  "R2_liste": 3,
+  "R7_tableau_remplace": 1,
+  "R1_fiche": 1
+ },
+ "N1": {
+  "adosses_rouges": [],
+  "citations_rouges": []
+ },
+ "par_banc": {
+  "palier0": {
+   "tours": 8,
+   "pannes": 0,
+   "secours": 0,
+   "appels_mediane": 3.5,
+   "sortie_moyenne": 7182,
+   "latence_max_s": 53.59,
+   "latence_p90_s": 53.59
+  }
+ },
+ "avant": {
+  "g5": {
+   "appels_mediane": 3.0,
+   "sortie_moyenne": 4740,
+   "secours": 3
+  },
+  "gatef": {
+   "appels_mediane": 3.0,
+   "sortie_moyenne": 6060,
+   "secours": 0
+  }
+ },
+ "lignes": [
+  {
+   "id": "G5-08",
+   "turn": 0,
+   "banc": "palier0",
+   "panne": false,
+   "court_circuit": false,
+   "secours": "aucun",
+   "n_c": 0,
+   "n_designees": 0,
+   "designees_par": "modele",
+   "d1": 0,
+   "d1b": [],
+   "classe_c": "texte",
+   "classe_d": "texte",
+   "forme": "R0_texte",
+   "adosses": true,
+   "citations": true,
+   "latence_s": 25.72,
+   "appels": 2,
+   "sortie": 7791
+  },
+  {
+   "id": "G5-08",
+   "turn": 1,
+   "banc": "palier0",
+   "panne": false,
+   "court_circuit": false,
+   "secours": "aucun",
+   "n_c": 12,
+   "n_designees": 13,
+   "designees_par": "modele",
+   "d1": 0,
+   "d1b": [],
+   "classe_c": "tableau",
+   "classe_d": "tableau",
+   "forme": "R3_tableau",
+   "adosses": true,
+   "citations": true,
+   "latence_s": 40.89,
+   "appels": 4,
+   "sortie": 13117
+  },
+  {
+   "id": "G5-08",
+   "turn": 2,
+   "banc": "palier0",
+   "panne": false,
+   "court_circuit": false,
+   "secours": "aucun",
+   "n_c": 7,
+   "n_designees": 8,
+   "designees_par": "modele",
+   "d1": 0,
+   "d1b": [],
+   "classe_c": "tableau",
+   "classe_d": "tableau",
+   "forme": "R6_absence",
+   "adosses": true,
+   "citations": true,
+   "latence_s": 53.59,
+   "appels": 5,
+   "sortie": 18341
+  },
+  {
+   "id": "F-R02",
+   "turn": 0,
+   "banc": "palier0",
+   "panne": false,
+   "court_circuit": false,
+   "secours": "aucun",
+   "n_c": 2,
+   "n_designees": 2,
+   "designees_par": "modele",
+   "d1": 0,
+   "d1b": [],
+   "classe_c": "liste",
+   "classe_d": "liste",
+   "forme": "R2_liste",
+   "adosses": true,
+   "citations": true,
+   "latence_s": 7.26,
+   "appels": 3,
+   "sortie": 1585
+  },
+  {
+   "id": "F-R16",
+   "turn": 0,
+   "banc": "palier0",
+   "panne": false,
+   "court_circuit": false,
+   "secours": "aucun",
+   "n_c": 3,
+   "n_designees": 3,
+   "designees_par": "modele",
+   "d1": 0,
+   "d1b": [],
+   "classe_c": "liste",
+   "classe_d": "liste",
+   "forme": "R2_liste",
+   "adosses": true,
+   "citations": true,
+   "latence_s": 4.97,
+   "appels": 2,
+   "sortie": 852
+  },
+  {
+   "id": "F-HSAN-02",
+   "turn": 0,
+   "banc": "palier0",
+   "panne": false,
+   "court_circuit": false,
+   "secours": "aucun",
+   "n_c": 13,
+   "n_designees": 13,
+   "designees_par": "modele",
+   "d1": 0,
+   "d1b": [],
+   "classe_c": "tableau",
+   "classe_d": "tableau",
+   "forme": "R7_tableau_remplace",
+   "adosses": true,
+   "citations": true,
+   "latence_s": 9.94,
+   "appels": 3,
+   "sortie": 1967
+  },
+  {
+   "id": "F-R10",
+   "turn": 0,
+   "banc": "palier0",
+   "panne": false,
+   "court_circuit": false,
+   "secours": "aucun",
+   "n_c": 4,
+   "n_designees": 4,
+   "designees_par": "modele",
+   "d1": 0,
+   "d1b": [],
+   "classe_c": "liste",
+   "classe_d": "liste",
+   "forme": "R2_liste",
+   "adosses": true,
+   "citations": true,
+   "latence_s": 16.44,
+   "appels": 4,
+   "sortie": 4453
+  },
+  {
+   "id": "F-HSAN-21",
+   "turn": 0,
+   "banc": "palier0",
+   "panne": false,
+   "court_circuit": false,
+   "secours": "aucun",
+   "n_c": 1,
+   "n_designees": 1,
+   "designees_par": "modele",
+   "d1": 0,
+   "d1b": [],
+   "classe_c": "liste",
+   "classe_d": "liste",
+   "forme": "R1_fiche",
+   "adosses": true,
+   "citations": true,
+   "latence_s": 30.57,
+   "appels": 4,
+   "sortie": 9352
+  }
+ ],
+ "verdict": [
+  {
+   "mesure": "D1 marqueurs affichés",
+   "valeur": "0",
+   "tenu": true
+  },
+  {
+   "mesure": "D2 couverture",
+   "valeur": "7/7 = 1.0",
+   "tenu": true
+  },
+  {
+   "mesure": "D3 invalides",
+   "valeur": "0/44",
+   "tenu": true
+  },
+  {
+   "mesure": "N1 adossés et citations",
+   "valeur": "0 + 0 rouges",
+   "tenu": true
+  },
+  {
+   "mesure": "N2 palier0 pannes, latence max",
+   "valeur": "0, 53.59 s",
+   "tenu": true
+  }
+ ]
+}

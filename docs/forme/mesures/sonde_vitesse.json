@@ -1,0 +1,170 @@
+[
+ {
+  "at": "2026-10-01T18:42:22+02:00",
+  "libelle": "avant le palier 1",
+  "modele": "zai-glm-5-3",
+  "prompt": "v4",
+  "appels": [
+   {
+    "secondes": 3.2,
+    "entree": 2081,
+    "sortie": 524,
+    "raisonnement_caracteres": 1590,
+    "s_par_k": 6.1
+   },
+   {
+    "secondes": 5.31,
+    "entree": 2081,
+    "sortie": 950,
+    "raisonnement_caracteres": 3349,
+    "s_par_k": 5.59
+   },
+   {
+    "secondes": 2.63,
+    "entree": 2081,
+    "sortie": 373,
+    "raisonnement_caracteres": 804,
+    "s_par_k": 7.05
+   },
+   {
+    "secondes": 3.91,
+    "entree": 2081,
+    "sortie": 638,
+    "raisonnement_caracteres": 2022,
+    "s_par_k": 6.13
+   },
+   {
+    "secondes": 7.53,
+    "entree": 2081,
+    "sortie": 1315,
+    "raisonnement_caracteres": 4681,
+    "s_par_k": 5.73
+   },
+   {
+    "secondes": 3.39,
+    "entree": 2081,
+    "sortie": 633,
+    "raisonnement_caracteres": 2090,
+    "s_par_k": 5.36
+   },
+   {
+    "secondes": 3.31,
+    "entree": 2081,
+    "sortie": 584,
+    "raisonnement_caracteres": 1704,
+    "s_par_k": 5.66
+   },
+   {
+    "secondes": 10.57,
+    "entree": 2081,
+    "sortie": 1728,
+    "raisonnement_caracteres": 6376,
+    "s_par_k": 6.11
+   },
+   {
+    "secondes": 3.58,
+    "entree": 2081,
+    "sortie": 459,
+    "raisonnement_caracteres": 1476,
+    "s_par_k": 7.8
+   },
+   {
+    "secondes": 5.23,
+    "entree": 2081,
+    "sortie": 976,
+    "raisonnement_caracteres": 3285,
+    "s_par_k": 5.36
+   }
+  ],
+  "mediane_s_par_k": 5.92,
+  "p90_s_par_k": 7.05,
+  "seuil_mediane": 11.3,
+  "seuil_p90": 15.0,
+  "repere_etape5": "sous le seuil",
+  "cout_usd": 0.0651
+ },
+ {
+  "at": "2026-10-01T18:55:38+02:00",
+  "libelle": "avant le palier 2",
+  "modele": "zai-glm-5-3",
+  "prompt": "v4",
+  "appels": [
+   {
+    "secondes": 4.05,
+    "entree": 2081,
+    "sortie": 928,
+    "raisonnement_caracteres": 3256,
+    "s_par_k": 4.36
+   },
+   {
+    "secondes": 7.03,
+    "entree": 2081,
+    "sortie": 2123,
+    "raisonnement_caracteres": 8046,
+    "s_par_k": 3.31
+   },
+   {
+    "secondes": 14.7,
+    "entree": 2081,
+    "sortie": 3054,
+    "raisonnement_caracteres": 11999,
+    "s_par_k": 4.81
+   },
+   {
+    "secondes": 3.51,
+    "entree": 2081,
+    "sortie": 711,
+    "raisonnement_caracteres": 2521,
+    "s_par_k": 4.94
+   },
+   {
+    "secondes": 2.52,
+    "entree": 2081,
+    "sortie": 471,
+    "raisonnement_caracteres": 1391,
+    "s_par_k": 5.34
+   },
+   {
+    "secondes": 4.25,
+    "entree": 2081,
+    "sortie": 862,
+    "raisonnement_caracteres": 2947,
+    "s_par_k": 4.93
+   },
+   {
+    "secondes": 6.83,
+    "entree": 2081,
+    "sortie": 1454,
+    "raisonnement_caracteres": 5448,
+    "s_par_k": 4.7
+   },
+   {
+    "secondes": 3.35,
+    "entree": 2081,
+    "sortie": 758,
+    "raisonnement_caracteres": 2438,
+    "s_par_k": 4.42
+   },
+   {
+    "secondes": 9.34,
+    "entree": 2081,
+    "sortie": 2072,
+    "raisonnement_caracteres": 7972,
+    "s_par_k": 4.51
+   },
+   {
+    "secondes": 1.52,
+    "entree": 2081,
+    "sortie": 408,
+    "raisonnement_caracteres": 1234,
+    "s_par_k": 3.72
+   }
+  ],
+  "mediane_s_par_k": 4.61,
+  "p90_s_par_k": 4.94,
+  "seuil_mediane": 11.3,
+  "seuil_p90": 15.0,
+  "repere_etape5": "sous le seuil",
+  "cout_usd": 0.0856
+ }
+]
