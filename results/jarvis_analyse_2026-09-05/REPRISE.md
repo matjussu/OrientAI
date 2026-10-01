@@ -1,4 +1,4 @@
-# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 27/09/2026 (Claudette)
+# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 01/10/2026 (Claudette)
 
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
@@ -7,6 +7,44 @@
 > (`lotC/CONTRAT-lotC.md` v1.2), de l'étape 6 (`etape6/CONTRAT-etape6.md` v1.10) et de l'étape 5
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
+
+## Reprise au 01/10/2026 : chantier cerveau CLOS, prod en option a (décision de Matteo 11021, 08h57)
+
+- **Chantier cerveau clos** : feuille de route livrée (étapes 0 à 6). Les planchers tenus et non tenus sont écrits dans la
+  clôture de `docs/cerveau/CONTRAT-cerveau.md`, section 13. Les non tenus (refus, critère 1 bis, latence) passent au
+  chantier vitesse.
+- **Prod, option a** :
+  - aujourd'hui : G14 et le relevé du coût Mistral (Matteo ; fait, G8 clos, voir la fenêtre R3) ;
+  - Matteo et Ella jouent les ~23 vrais tours qui manquent dans l'app ;
+  - lot 3 (retrait du v1) le 05/10 au soir, si R3 tient.
+- **G14 préparé, rien n'est fait** (ordre 2026-10-01-0855) : `docs/prod/GESTES-G14.md`. Mesuré en lecture seule :
+  - aucun module chargé par le serveur ne lit les clés visées. Fermeture statique : 83 modules ; import réel : 58
+    modules `src` et 662 fichiers chargés ; contrôle positif sur `src.config` ;
+  - le bundle du front non plus ;
+  - les 6 valeurs Railway sont identiques au `.env` local ;
+  - `railway variable delete` n'a pas d'option `--skip-deploys` (le 28/09 il n'a pourtant rien déployé) ; on retire
+    les 6 clés en un seul `railway variable edit --skip-deploys`.
+- **Non établis, que T1 et T2 mesureront** : qu'une suppression sur Railway se propage à Vercel, et ce que la
+  désinstallation de l'intégration fait de ses 37 copies. Deux d'entre elles servent le front (`MISTRAL_API_KEY`, et
+  `ORIENTIA_API_KEY` en preview).
+- **G14.1 à G14.3 faits** (go 11026, 01/10 de 07h19 à 07h22 UTC ; témoins bruts dans `docs/prod/GESTES-G14.md`,
+  section 9) :
+  - une suppression sur Railway se propage à Vercel en moins de 20 s ;
+  - Railway : 27 variables. Vercel : 31 (les 12 copies des 6 clés sont parties, les 6 variables manuelles gardent leurs
+    ids) ;
+  - redémarrage `17c21f30` : `/health` R1, canary local et GitHub verts ; dans le conteneur, 0 des 6 noms.
+- **G14.4 à G14.6 faits, G14 COMPLET** (go 11029 et 11035, de 07h29 à 07h48 UTC ; `docs/prod/GESTES-G14.md`,
+  section 10) :
+  - l'intégration Railway de Vercel est désinstallée par Matteo. Elle a supprimé ses 25 copies ; les 3 utiles au front
+    ont été reposées à la main 23 s plus tard (valeurs identiques par sha256) ;
+  - recopie arrêtée : aucune copie après 600 s ;
+  - `AI_GATEWAY_API_KEY` et les 2 variables de preview de `feat/v2-branchement` sont retirées ;
+  - front redéployé, même commit `8085bfa` : `dpl_EUJoaYyApuzMyDmavq2xJyE3Aps6`, verify-kit prod vert,
+    `/api/v1/summarize` 200 servi par ce déploiement ;
+  - rollback front de référence : `vercel rollback dpl_apJWnstUybvfqX9zbyQ9RfmeoBAx`.
+- État final : Railway 27 variables, Vercel 6 variables manuelles, aucune intégration ne recopie plus rien.
+- Liste du lot 3, hors G14 : §1 du `CLAUDE.md` d'OrientIA périmé (la prod sert le v2) ; `OrientIA/.env` en 644 à
+  passer en 600 ; branche distante `feat/v2-branchement` du front à supprimer (mergée par #53).
 
 ## Reprise au 29/09/2026, 9h15 Paris : ordre 2026-09-28-1525 CLOS (lots 1 et 2 livrés, décision de Matteo 11011)
 
@@ -47,10 +85,38 @@ Carry-over, à re-dispatcher par un nouvel /order :
   - secours au plus 15 %.
 - Gestes voulus pendant la fenêtre, déjà tracés : `4eab694c` (Deploy de G3, 29/09 06h53 UTC), `2ef8de12` (activation du
   contrôle de clé, 29/09 07h07 UTC).
+- Relevé du 01/10 au matin (Jarvis, `railway logs -d <id> --lines 5000` sur `52beac4c`, `4eab694c` et `2ef8de12` ;
+  `--lines 20000` est refusé) :
+  - après la bascule, 7 tours réels : `34b40a7c` le 28/09 à 18h29 UTC, et `7c713cd7` le 30/09 de 06h49 à 06h55 UTC
+    (6 tours) ;
+  - 0 `error`, 0 secours ;
+  - 1 démarrage par déploiement, aucun déploiement hors gestes tracés.
+  - Prochain relevé au plus tard le 04/10. Il manque ~23 tours pour atteindre 30 (Matteo et Ella, option a).
+- Geste voulu du 01/10 : `17c21f30` (G14.3, `railway redeploy` de l'image `1ed017d`, créé à 07:20:50 UTC, SUCCESS à
+  07:22:09). `2ef8de12` est passé à REMOVED. C'est un redémarrage tracé, il ne compte pas comme redémarrage non voulu.
+- Relevé du 01/10 vers 12h05 Paris (Jarvis, 11038 ; `railway logs -d 17c21f30... --lines 5000`, 313 lignes, journal
+  complet depuis le démarrage). Recompté de façon indépendante par Claudette sur le même journal, résultat identique.
+  - Tours de test de Matteo, de 07:57 à 08:45 UTC : 23 tours sur `/v2/answer/stream`, en 9 conversations (`1049b163`,
+    `8a57b932`, `09fc0c29`, `d2afbd9e`, `875be105`, `1ce422e2`, `570a9906`, `caa832c9`, `f572c76f`) ;
+  - 0 `error` ; garanties adossés et citations 23/23 ; 0 court-circuit ;
+  - 1 secours « brouillon » : `d2afbd9e`, tour 0, à 08:11:45, 120,03 s, 8 outils ;
+  - latence hors court-circuit : médiane 9,13 s, p90 27,81 s (rang le plus proche), maximum 120,03 s ;
+  - `cout_usd` cumulé 1,1825. C'est l'estimateur des journaux, qui surestime d'après G8.
+  - 0 caractère CJK dans les journaux. Ce n'est pas un témoin : le texte des réponses n'y figure pas.
+- **Cumul R3 depuis la bascule : 30 tours réels sur 30.** 0 `error` ; 1 secours (3,3 %, seuil 15 %) ; aucun
+  redémarrage hors gestes tracés (`17c21f30` = G14.3). Moniteurs externes : non relevés dans ce relevé. **Reste la condition de date :
+  le 05/10/2026 à 19h52 Paris.**
 - Non établi : la durée de rétention des journaux Railway. Relever les lignes au moins tous les 3 jours.
-- Suivi : relire le COÛT Mistral au centime le 30/09 au matin. Le verdict « `GET /v1/models` gratuit » (G8) repose sur
-  le compteur de requêtes de la console (aucune requête nouvelle le 29/09), pas sur le coût ; le contrôle de clé en fait
-  au plus 144 par jour.
+- **G8 CLOS (01/10).** Capture de la console Mistral par Matteo (11023), du 29/09 00h au 01/10 09h02 heure de Paris :
+  - 28 requêtes, toutes de type Completion, 0,13 EUR au total ;
+  - les ~300 `GET /v1/models` du contrôle de clé ne sont pas comptées : le contrôle est gratuit ;
+  - les 28 requêtes : la conversation `7c713cd7` du 30/09 (16) et les 2 démarrages du 29/09 (`4eab694c` et `2ef8de12`).
+    Au démarrage, le v1 fait 4 completions + 2 embeddings sur `api.mistral.ai`, point d'accès NON-UE (journal
+    `4eab694c`, 06:55 UTC). C'est un argument de plus pour le lot 3.
+  - Écart signalé, sans conclusion : la somme des `cout_usd` des journaux pour `7c713cd7` fait 0,21 USD, au-dessus des
+    0,13 EUR que la console compte pour toute la période. Cause non établie.
+  - Décomposition non recomptée : 16 + 2 x 6 = 28 suppose que les 2 embeddings de chaque démarrage figurent parmi les
+    « Completion » de la console. Avec 4 completions seulement par démarrage, on arrive à 24.
 - Surveillance en place :
   - moniteur 1 : `"v2":{"ok":true,` sur `/health`, contrôle positif fait ;
   - moniteur 2 : `"mistral_cle":{"actif":true,"ok":true,` ;
