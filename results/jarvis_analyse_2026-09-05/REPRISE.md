@@ -27,7 +27,13 @@
 - **Non établis, que T1 et T2 mesureront** : qu'une suppression sur Railway se propage à Vercel, et ce que la
   désinstallation de l'intégration fait de ses 37 copies. Deux d'entre elles servent le front (`MISTRAL_API_KEY`, et
   `ORIENTIA_API_KEY` en preview).
-- Attend le go de Matteo, relayé par Jarvis, geste par geste : G14.1 à G14.5 (G14.6 en option).
+- **G14.1 à G14.3 faits** (go 11026, 01/10 de 07h19 à 07h22 UTC ; témoins bruts dans `docs/prod/GESTES-G14.md`,
+  section 9) :
+  - une suppression sur Railway se propage à Vercel en moins de 20 s ;
+  - Railway : 27 variables. Vercel : 31 (les 12 copies des 6 clés sont parties, les 6 variables manuelles gardent leurs
+    ids) ;
+  - redémarrage `17c21f30` : `/health` R1, canary local et GitHub verts ; dans le conteneur, 0 des 6 noms.
+- **Restent G14.4 à G14.6**, qui attendent Matteo au PC, après ses tours de test.
 
 ## Reprise au 29/09/2026, 9h15 Paris : ordre 2026-09-28-1525 CLOS (lots 1 et 2 livrés, décision de Matteo 11011)
 
@@ -75,7 +81,8 @@ Carry-over, à re-dispatcher par un nouvel /order :
   - 0 `error`, 0 secours ;
   - 1 démarrage par déploiement, aucun déploiement hors gestes tracés.
   - Prochain relevé au plus tard le 04/10. Il manque ~23 tours pour atteindre 30 (Matteo et Ella, option a).
-- Si G14.3 est joué (`railway redeploy`), c'est un redémarrage voulu, à inscrire ici avec son id.
+- Geste voulu du 01/10 : `17c21f30` (G14.3, `railway redeploy` de l'image `1ed017d`, créé à 07:20:50 UTC, SUCCESS à
+  07:22:09). `2ef8de12` est passé à REMOVED. C'est un redémarrage tracé, il ne compte pas comme redémarrage non voulu.
 - Non établi : la durée de rétention des journaux Railway. Relever les lignes au moins tous les 3 jours.
 - **G8 CLOS (01/10).** Capture de la console Mistral par Matteo (11023), du 29/09 00h au 01/10 09h02 heure de Paris :
   - 28 requêtes, toutes de type Completion, 0,13 EUR au total ;

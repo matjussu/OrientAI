@@ -48,13 +48,15 @@ Les dates `createdAt` et `updatedAt` côté Vercel, rapprochées des déploiemen
   temps que G2 sur Railway.
 - Les variables posées à la main survivent aux synchronisations. C'était déjà mesuré au lot 2. On le voit aussi ici :
   `ORIENTIA_API_KEY` Production est restée manuelle, et l'intégration n'en a pas créé de copie.
-- **Non établi : qu'une suppression se propage.** Aucune copie orpheline n'existe : les 19 noms copiés sont tous encore
+- **Mesuré le 01/10 par T1 (section 9) : une suppression se propage, en moins de 20 s, même avec `--skip-deploys`.**
+  Ce qui suit est la lecture d'avant T1, gardée telle quelle. **Non établi à ce moment-là : qu'une suppression se propage.** Aucune copie orpheline n'existe : les 19 noms copiés sont tous encore
   sur Railway. Ce constat est compatible avec les deux hypothèses : soit les suppressions se propagent, soit rien n'a
   jamais été supprimé. La documentation Railway (https://docs.railway.com/variables) n'en dit rien. Elle dit seulement
   que les variables scellées (sealed) ne sont pas copiées.
 - **Non établi : ce que la désinstallation de l'intégration fait de ses 37 copies.** Elle peut les supprimer ou les
   laisser orphelines. C'est le risque principal du test, parce que le front lit 2 de ces copies (section 4).
-- **Non établi : qu'une modification faite avec `--skip-deploys` déclenche la copie.** Les cas datés ci-dessus étaient
+- **Mesuré le 01/10 par T1 : une modification faite avec `--skip-deploys` déclenche bien la copie (1 à 9 s).** Lecture d'avant T1 :
+  **non établi : qu'une modification faite avec `--skip-deploys` déclenche la copie.** Les cas datés ci-dessus étaient
   tous accompagnés d'un déploiement. La copie précédant le déploiement suggère un déclenchement sur l'événement
   « variable », sans le prouver.
 
@@ -215,7 +217,7 @@ jeton valide sur toute l'équipe. Le gain est plus petit.
 | G14.2 | Railway : retirer les 6 clés en un seul `edit`, avec `G='ANTHROPIC_API_KEY\|OPENAI_API_KEY\|ONISEP_APP_ID\|ONISEP_EMAIL\|ONISEP_PASSWORD\|ONISEP_USERNAME'` | non : `--skip-deploys`. Le conteneur actif garde ses variables jusqu'au prochain démarrage. `variable delete` évité : aucune option pour garantir l'absence de déploiement (section 6) | `noms_variables.py railway` = 27 ; aucun déploiement nouveau ; `/health` inchangé. Si T1 a dit « propagé » : Vercel = 31 | pour chaque clé, depuis `~/projets/OrientIA` : `.venv/bin/python -c "from dotenv import dotenv_values;print(dotenv_values('.env')['K'],end='')" \| railway variable set K --stdin --skip-deploys` (valeurs locales identiques, section 5) |
 | G14.3 | Témoin de démarrage sans les clés : `railway redeploy -y` (même image `1ed017d`) | **oui**, 1 redémarrage tracé (à inscrire comme geste voulu de la fenêtre R3) | `/health` R1 : `ok`, `v2.ok`, `mistral_cle.ok`, empreintes ; canary vert. Option : `railway ssh -- sh -c 'env \| cut -d= -f1 \| sort'` ne liste plus les 6 noms | reposer les 6 clés (ligne G14.2) puis `railway redeploy -y` ; code : `rollback_railway.py --deploiement 2ef8de12` |
 | G14.4 | T2 : désinstaller l'intégration (section 7) | non : une variable Vercel ne touche pas le déploiement en cours (supposé, section 14) | témoins (a) à (d) de T2 | réinstaller l'intégration |
-| G14.5 | Vercel : `vercel env rm AI_GATEWAY_API_KEY production -y` ; pour chacune des 6 clés encore présentes : `vercel env rm K production -y` et `vercel env rm K preview -y` ; branche de #53 (mergée, `8085bfa`) : `vercel env rm ORIENTIA_API_URL preview feat/v2-branchement -y` et `vercel env rm ORIENTIA_BACKEND_VERSION preview feat/v2-branchement -y` ; orphelines de T1 s'il y en a | non : aucun code ne lit ces variables (section 4), donc aucun effet même si la règle de la section 14 était fausse | `noms_variables.py vercel` = 28 ; prod : en-tête `x-orientia-backend: v2` (verify-kit prod) | les 6 clés : `vercel env add K <cible>` depuis `.env` local ; `AI_GATEWAY_API_KEY` : nouvelle clé AI Gateway ; variables de preview : `ORIENTIA_API_URL` = URL publique Railway et `ORIENTIA_BACKEND_VERSION` = `v2`, sur la branche |
+| G14.5 | Vercel : `vercel env rm AI_GATEWAY_API_KEY production -y` ; pour chacune des 6 clés encore présentes : `vercel env rm K production -y` et `vercel env rm K preview -y` ; branche de #53 (mergée, `8085bfa`) : `vercel env rm ORIENTIA_API_URL preview feat/v2-branchement -y` et `vercel env rm ORIENTIA_BACKEND_VERSION preview feat/v2-branchement -y` ; orphelines de T1 s'il y en a | non : aucun code ne lit ces variables (section 4), donc aucun effet même si la règle de la section 14 était fausse | `noms_variables.py vercel` = 28 (31 - 3, les copies étant déjà parties en G14.2) ; prod : en-tête `x-orientia-backend: v2` (verify-kit prod) | les 6 clés : `vercel env add K <cible>` depuis `.env` local ; `AI_GATEWAY_API_KEY` : nouvelle clé AI Gateway ; variables de preview : `ORIENTIA_API_URL` = URL publique Railway et `ORIENTIA_BACKEND_VERSION` = `v2`, sur la branche |
 | G14.6 (option, hors G14 strict) | Vercel : retirer les 11 autres copies inutiles au front, Production et Preview (22 lignes) : `ENV`, `PYTHONPATH`, `PYTHONUNBUFFERED`, `DEPLOY_TIMESTAMP`, `RAILWAY_RUN_UID`, `ORIENTIA_BASE_C_PATH`, `ORIENTIA_FICHES_PATH`, `ORIENTIA_INDEX_PATH`, `ORIENTIA_NARRATIVE_MODE`, `ORIENTIA_CONTROLE_CLE`, `PLATFORM_ORIGIN` | non | Vercel = 6 : `MISTRAL_API_KEY` x2, `ORIENTIA_API_KEY` x2, `ORIENTIA_API_URL` et `ORIENTIA_BACKEND_VERSION` en Production | valeurs toujours sur Railway, à recopier par `vercel env add` |
 
 État attendu à la fin :
@@ -229,3 +231,47 @@ prochain déploiement, c'est-à-dire au lot 3 : un échec y mêlerait deux cause
 Hors G14, au choix de Matteo :
 - supprimer la branche distante `feat/v2-branchement` du front (mergée par #53) ;
 - `chmod 600` sur `OrientIA/.env` local.
+
+## 9. Gestes faits le 01/10/2026 (go de Matteo 11026, G14.1 à G14.3 seulement) : témoins bruts
+
+État de départ, à 07:18:45 UTC :
+- derniers déploiements : `211c29dc` SKIPPED, `a2e3ee14` SKIPPED, `2ef8de12` SUCCESS (`1ed017d`) ;
+- Railway : 33 variables ; Vercel : 43, dont 37 de l'intégration ;
+- `canary_health.py` : « VERT : .../health, version v4.1, empreintes conformes ».
+
+**G14.1 (T1)**
+- 07:19:00 : `railway variable set G14_SONDE_SYNC=1 --skip-deploys --json`, réponse `{"keys":["G14_SONDE_SYNC"],"set":true}`.
+- Témoin B : « atteint 07:19:09Z, cibles ['preview', 'production'] ». Copies Vercel créées à 07:19:01, avec
+  `configurationId` = `icfg_UjL4vgimnLslhLyqRD7bGHCl`.
+- Témoin A : aucun déploiement nouveau.
+- 07:19:20 : `railway variable edit --skip-deploys --yes --confirm-destructive` (éditeur scripté), réponse « Plan: 0 to
+  add, 0 to change, 1 to destroy ». Railway revient à 33.
+- Le fichier temporaire de la CLI (`/tmp/railway-vars-*`, valeurs en clair) n'existe plus après la commande.
+- Témoin C : « atteint 07:19:43Z » pour absent, au premier relevé. Aucun déploiement.
+- **Une suppression se propage.**
+
+**G14.2**
+- 07:19:59 : même commande, `G` = les 6 clés. Réponse : « Plan: 0 to add, 0 to change, 6 to destroy », les 6 noms
+  listés, valeurs masquées.
+- Railway : 27 variables (`noms_variables.py railway`).
+- Vercel : 31 variables, dont 25 de l'intégration. Les 12 copies sont parties. Les 6 variables manuelles gardent leurs
+  ids (`AOFrogbsJtRxpE9B`, `3cbTSTXxSmj3fFiN`, `oWOdIri1hn4VLLd9`, `sYydhcfb3K9Kqe75`, `aUxqbfuvKXHBhEMH`,
+  `hvnOQAYw8a3I9jJ2`).
+- Aucun déploiement nouveau. Canary local vert.
+
+**G14.3**
+- 07:20:49 : `railway redeploy -y --json`, réponse `{"id":"17c21f30-33fb-4dc9-8b9a-15e24656261e"}`.
+- `17c21f30` SUCCESS à 07:22:09, sur `1ed017d`. `2ef8de12` REMOVED.
+- `/health`, à 07:22:20 :
+  - `ok: true`, `version: v4.1`, provenance prompt `601adcee86b9`, corpus `2e4276e6155b` ;
+  - `v2.ok: true`, `src_v2_sha e7a56e1904ce`, prompt `b891c4ecff1b`, base `54f8aab3110f`, corpus `fd3d2ac321f1` ;
+  - `mistral_cle: {actif: true, ok: true, statut: 200, il_y_a_s: 0.0}` ;
+  - `conversations_actives: 0`.
+- Canary local vert. Canary GitHub (workflow_dispatch) : run `36829952833`, success, « VERT : ... empreintes
+  conformes ».
+- Dans le conteneur, `railway ssh -- sh -c 'env | cut -d= -f1 | grep -cE ...'` : 0 des 6 noms visés ; témoin : 2 sur 2
+  pour `MISTRAL_API_KEY` et `ORIENTIA_API_KEY`.
+
+STOP après G14.3, comme demandé. G14.4 à G14.6 attendent Matteo. Ce qui change pour eux :
+- les 6 clés n'ont plus de copie sur Vercel : G14.5 se réduit à `AI_GATEWAY_API_KEY` et aux 2 variables de preview ;
+- attendu après G14.5 : 28 variables.
