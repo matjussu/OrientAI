@@ -7,15 +7,33 @@
 > (`lotC/CONTRAT-lotC.md` v1.2), de l'étape 6 (`etape6/CONTRAT-etape6.md` v1.10) et de l'étape 5
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
+>
+> **Forme des réponses (depuis le 01/10/2026)** : `docs/forme/` - contrat du lot B (`CONTRAT-forme-lotB.md` v1.1, en
+> prod), rapport du re-banc (`RAPPORT-forme-lotB.md`), faisabilité (`FAISABILITE-forme.md`). Il fait foi pour la
+> désignation `[[id]]`, les blocs du front, le prompt v4 et la version v2f.
 
 ## 01/10/2026, 20h15 Paris : lot B « forme » EN PROD (back v2f et front), après un incident de 9 min 18 s
 
-**Prod actuelle** :
-- back : Railway 669c5c42 (merge 8f94a81), `/health` v2f, src_v2_sha 54c2ee199c5c, prompt v4 380505e5c9ff, clé
-  Mistral ok, canary 36903044648 vert ;
-- front : Vercel `dpl_AHoj5gd9AefMvPR6Mfwh5ZdfNpwz` (merge b7cb351), alias orientai-platform.fr.
+**Aucun ordre actif** (au 01/10, 20h50 Paris).
 
-Retour arrière : back vers 669d3974, front vers dpl_F8av, toujours ensemble.
+**Prod actuelle**, relue le 01/10 à 18:49Z :
+- back : Railway 669c5c42 (merge 8f94a81), SUCCESS et dernier actif (`railway deployment list` ; le 8c081efa de
+  20:21 est SKIPPED). `/health` : version v2f, src_v2_sha 54c2ee199c5c, prompt v4 380505e5c9ff, clé Mistral ok.
+  Canary 36903044648 vert (non revérifié ce soir) ;
+- front : Vercel `dpl_7F7x4S81XcGMixUULC3JbsPhhPbL`, commit 75a823a (merge de OrientAI_Platform #56, la vérif de
+  prod, mergée à 18:23Z), alias orientai-platform.fr (`vercel inspect orientai-platform.fr`). Il a remplacé
+  `dpl_AHoj5gd9…` (b7cb351, merge de #55), premier front du lot B ; #56 ne touche que le script de vérif et les
+  captures, le code servi est celui de #55.
+
+**Retour arrière : back vers 669d3974, front vers `dpl_F8avuojAe64RSwcSjBXFJywBtk2T` (549a8e7), toujours ENSEMBLE.**
+Raison (`docs/forme/CONTRAT-forme-lotB.md` section 7, réserve de Jarvis ; Matteo a choisi L3 = P-a) : le prompt v4 ne
+demande plus au modèle l'établissement ni la ville, seul le bloc du nouveau front les affiche. Un back v2f derrière
+le front d'avant, qui ignore la trame `formations`, montrerait des noms de formation sans établissement. Le flux reste
+correct (V15), c'est la lisibilité qui tombe. Un retour arrière du front seul impose donc celui du back.
+
+**Suite prévue** (pas d'ordre) : un lot « panneau latéral » et « Mes possibilités » en frise, sur la maquette de
+Jarvis ; retour de Matteo attendu. Nom du lot à choisir : `docs/cerveau/lotC/` existe déjà
+(lot C du cerveau, 26/09), ne pas l'appeler « lot C ». La trame `formations` du lot B en sera la source.
 
 - **Incident** : le premier déploiement du back (32ce3b6b, merge de #215, 17:37:04Z) a démarré sans
   `docs/cerveau/forme/prompt_conseiller_v4.txt`, absent du COPY du Dockerfile et de la liste blanche du
@@ -57,7 +75,8 @@ Mis en prod le 01/10 au soir : voir l'entrée de 20h15 au-dessus.
   - N4 2 listes sans lieu (G5-05) ;
   - N8 jetons de sortie +27 % à +40 % au G5 ;
   - dépassement du plafond de P2.
-- Backlog, chaque point avec sa mesure :
+- Backlog, chaque point avec sa mesure (les points ouverts sont repris au tableau des dettes, section 5, le 01/10 au
+  soir) :
   - **retrait des marqueurs** : il laisse une ponctuation orpheline sur 2 tours sur 63, quand le modèle écrit des
     identifiants à la place des noms (`docs/forme/mesures/artefacts_retrait.py`). Mécanisme à concevoir, re-banc
     nécessaire ;
@@ -68,7 +87,8 @@ Mis en prod le 01/10 au soir : voir l'entrée de 20h15 au-dessus.
   - **garde de budget du lanceur** : il réserve le coût de la plus chère conversation vue, et a arrêté les 3 paliers
     avant la fin ;
   - **juge** : il s'est trompé sur F-HSAN-09 (il croit à un PASS à Poitiers). N10 corrigé : 0 avant, 1 après ;
-  - **lot C** (panneau de fiche, page « Mes formations ») : la trame `formations` en sera la source ;
+  - **lot du panneau** (panneau de fiche, page « Mes possibilités », nom donné par Matteo en 11078, relayé par Jarvis ; appelé « lot C »
+    au départ, nom déjà pris par `docs/cerveau/lotC/`) : la trame `formations` en sera la source. Suite prévue : voir l'entrée de 20h15 ;
   - **puces « Sources »** sous les blocs : elles en doublent une partie (oracle vision du front).
 
 ## Chantier ouvert le 01/10/2026 : forme des réponses (ordre 2026-10-01-1630, phase de faisabilité)
@@ -935,10 +955,18 @@ l'explorateur, validation de Matteo avant merge.
 | Filtre de sujet (`ScopeClassifier`, v1 et v2) : « Bonjour, je m'appelle [...], en première, et j'adore les maths » coupé hors sujet (« salutation sans question d'orientation »). Touche aussi la prod v1 | G5-07 t0, avant et après, `results/multiversion/2026-09-27_v2e5/RAPPORT.md` section 2 |
 | v2 (étape 5) : « Ma fille est en seconde » noté `statut: lyceen` ; correctif possible : une description de `statut`, à soumettre à Matteo | G5-08 t0 et t1, même rapport, section 2 |
 | v2 (étape 5) : la même question de ville posée 3 tours de suite quand l'élève n'y répond pas | G5-10 t0 à t2, même rapport, section 2 |
-| v2 (étape 5) : la règle 3 du prompt v3 n'empêche pas une liste nationale non demandée ; piste non mesurée : contrôle déterministe avec réécriture | E11 t0 et E20 t0, 17 formations chiffrées sans zone, même rapport, section 4 |
+| v2 (étape 5) : la règle 3 du prompt v3 n'empêche pas une liste nationale non demandée ; piste non mesurée : contrôle déterministe avec réécriture. **Plus fragile en v2f (lot B, 01/10)** : 2 listes chiffrées sans lieu au G5 (G5-05 t0 et t1), 0 en v2e5 (plancher N4/P2 non tenu, accepté par Matteo 11097) | E11 t0 et E20 t0, 17 formations chiffrées sans zone, même rapport, section 4 ; v2f : `docs/forme/RAPPORT-forme-lotB.md` sections 1 et 2 (N4) |
 | v2 (étape 5) : garde-fous 1 à 3 (erreurs de fait, note, refus) non mesurés ; à rejouer avec les bancs complets et le juge au chantier vitesse | contrat de l'étape 5, 13.4 |
 | v2 en prod (28/09, fumée G7) : caractères chinois au milieu d'une réponse (« du général au具体 de Lille », tour B1), raté de génération de GLM 5.3 que ni la garantie des chiffres ni celle des citations ne voient. Candidat : filtre déterministe des caractères hors alphabet latin + mesure de sa fréquence sur les bancs | `results/prod/fumee_2026-09-28.json`, tour B1 (`debut_reponse`) |
 | Compteur de questions corrigé (gate G5) : une question d'ouverture rhétorique (« Franchement ? », « Honnêtement ? ») est comptée | E18 t0 (départ), E23 t1 (palier 2), même rapport, section 4 |
+| v2f (lot B) : le retrait des marqueurs `[[id]]` laisse une ponctuation orpheline quand le modèle écrit des identifiants à la place des noms : 2 tours sur 63 (F-HSAN-09.0 « au nombre de 7 :, avec » ; G5-06.2 « 42 % ;, 116 places »). Les formations sont bien dans le bloc. Correctif dans `src/v2`, donc re-banc | `docs/forme/RAPPORT-forme-lotB.md` section 4 ; `docs/forme/mesures/artefacts_retrait.py` (témoin positif F-HSAN-09) |
+| v2f (lot B) : jetons de sortie par tour en hausse au G5, plancher N8 (v2e5 × 1,05) non tenu, accepté par Matteo (11097). Deux recomptes, deux ensembles de tours : **+27 %** (médiane +13 %) sur 39 tours appariés, même id et même tour joués des deux côtés, sans secours ni court-circuit d'un côté ou de l'autre (Claudette, 3 944 contre 5 014) ; **+40 %** (médiane +18 %) sur 41 tours hors secours des deux côtés (Jarvis, 4 036 contre 5 642 ; 0,057 contre 0,075 USD par tour). Sur les 39 tours appariés : texte ×0,99, raisonnement ×1,26, appels au modèle ×1,17, outils ×1,19 (141 contre 118). Cause **supposée** (la consigne du marqueur pousse à chercher des formations précises), non attribuée sur un seul run | `docs/forme/RAPPORT-forme-lotB.md` sections 1 et 3 |
+| v2f (lot B) : clarification 4/5 au gate F (plancher N3 non tenu, accepté) : le compteur compte l'intertitre « **Comment choisir grossièrement ?** » de F-QINF-17 comme une question | `docs/forme/RAPPORT-forme-lotB.md` sections 1 et 2 (N3) |
+| `src/v2/prompt.py` lit TOUS les prompts de `CHEMINS` à l'import, pas seulement celui de la version servie : un seul fichier absent de l'image coupe tout le v2 (incident du 01/10, 17:37Z, 9 min 18 s). Garde posé (COPY et `.dockerignore` vérifiés), cause non retirée | `tests/api/test_image_prompts.py`, `test_constat_un_prompt_absent_coupe_tout_le_v2` ; entrée du 01/10, 20h15 |
+| Lanceur : la garde de budget réserve le coût de la plus chère conversation déjà vue (0,296 puis 0,452 USD) ; elle a arrêté P0, P1 et P2 du re-banc du lot B avant la fin alors que la dépense réelle de P0 et P1 restait sous leur plafond (G5-12 non jouée). À revoir avant le prochain banc à paliers serrés | `docs/forme/RAPPORT-forme-lotB.md` section 4 et note (**) de la section 2 |
+| Juge : erreur sur F-HSAN-09, avant et après (il croit à un PASS à Poitiers ; l'université ne propose que des LAS, 0 PASS dans le 86 de la base C). Verdict brut non changé faute de rejugement : N10 brut 1 puis 2, corrigé 0 puis 1 | `docs/forme/RAPPORT-forme-lotB.md` section 4 ; message de Jarvis du 01/10, 19h19 |
+| v2f : la réponse de F-HSAN-09 dit « une trentaine de places » puis « 40 places » pour la même LAS ; incohérence du texte du modèle, le retrait n'y est pour rien | `docs/forme/RAPPORT-forme-lotB.md` section 4 |
+| Front (lot B) : les puces « Sources » sous les blocs en doublent une partie. **Mesure non retrouvée** : relevé attribué à l'oracle vision du verify-kit du front (01/10), dont le verdict n'est pas versionné (ni dans `verify/` de OrientAI_Platform, ni dans `docs/forme/`). À re-mesurer avant d'en faire un correctif | entrée du 01/10 au soir (lot B, backlog) |
 
 Suite de tests : 3 485 reussis, 45 ignores, 0 echec (branche B-2, commit b9554e4, 23/09/2026, meme
 code que main a0ee8a6).
