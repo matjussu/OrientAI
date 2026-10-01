@@ -178,12 +178,26 @@ Reste ouvert :
 | 0 (**fait 25/09**, #187) | Claudette | ce contrat et le gate F versionnés dans le dépôt OrientIA (`docs/cerveau/`), REPRISE.md qui pointe dessus | PR docs mergée |
 | 1. Instrument (**fait 25/09**, #188 ; données alignées sur la page publique, #189) | Claudette | un lanceur unique qui joue une version du pipeline (v2, prod, ChatGPT seul) sur le banc vertical (57 conversations) et le banc lot 0 (67 tours) ; traces au format de l'onglet « État des lieux » ; critère 1 (chiffres justes, `numbers.py`, extracteur corrigé pour les tableaux), juge à l'aveugle qui voit les fiches, coût, latence ; premier run : la prod (une fois) et ChatGPT seul | Jarvis vérifie, Matteo voit les runs dans l'explorateur (sélecteur de version) |
 | 2. Contrat | Jarvis | ce document et le gate F | **fait, validé le 24/09** |
-| 3. v2 minimal (**prochaine**) | Claudette | `src/v2/` : filtre de sécurité repris, boucle GLM 5.3 + outils base C (dont les 3 à créer : `trouver_formation`, `comparer`, `mettre_a_jour_profil`), vérificateur de chiffres, prompt de conseiller v0 simple | gate F (section 9) + bancs, dans l'explorateur |
-| 4. Réponse | Jarvis + Matteo, puis Claudette | prompt de conseiller travaillé, vérificateur réglé | bancs : planchers de la section 8 |
-| 5. Conversation | Claudette | profil sur plusieurs messages, règle de clarification (section 5) | familles clarification et multi-tour du gate F |
-| 6. Procédures | Jarvis (sources) + Claudette | petit corpus sourcé (calendrier Parcoursup, bourses, réforme santé), `chercher_connaissance` | questions de procédure des bancs |
+| 3. v2 minimal (**fait 26/09**, #192) | Claudette | `src/v2/` : filtre de sécurité repris, boucle GLM 5.3 + outils base C (dont les 3 à créer : `trouver_formation`, `comparer`, `mettre_a_jour_profil`), vérificateur de chiffres, prompt de conseiller v0 simple | gate F (section 9) + bancs, dans l'explorateur |
+| 4. Réponse (**fait 26/09**, #194 ; lot C #196) | Jarvis + Matteo, puis Claudette | prompt de conseiller travaillé, vérificateur réglé | bancs : planchers de la section 8 |
+| 5. Conversation (**fait 27/09**, #201) | Claudette | profil sur plusieurs messages, règle de clarification (section 5) | familles clarification et multi-tour du gate F |
+| 6. Procédures (**fait 27/09**, #199) | Jarvis (sources) + Claudette | petit corpus sourcé (calendrier Parcoursup, bourses, réforme santé), `chercher_connaissance` | questions de procédure des bancs |
 
 Ensuite : prod propre (déploiement automatique, point d'accès Europe, Langfuse), vrais utilisateurs (lycéens, conseillers), pack démo.
+
+**Clôture du chantier cerveau (Matteo, 01/10/2026, Telegram 11021) : feuille de route livrée.**
+
+- Planchers de la section 8 tenus :
+  - erreurs de fait 3,4 % (2/59 hors recouvrement, lecture prudente, étape 4,
+    `results/multiversion/2026-09-26_v2e4/RAPPORT.md`) ;
+  - chiffres affichés adossés 100 % ;
+  - gate F 97,1 % des fiches attendues (99/102, étape 5, `results/multiversion/2026-09-27_v2e5/RAPPORT.md`).
+- Non tenus, transférés au chantier vitesse :
+  - refus 11/79, dont 8 secours (étape 6, `results/multiversion/2026-09-27_v2e6/RAPPORT.md`) ;
+  - chiffres attendus cités justes 73,0 % (critère 1 bis, 195/267, étape 4) ;
+  - latence p90 50,4 s au vertical et 72,2 s au lot 0 (étape 4).
+- Prod propre : faite par l'ordre 2026-09-28-1525 (v2 en prod depuis le 28/09). Reste G14 (`docs/prod/GESTES-G14.md`),
+  puis le lot 3 (retrait du v1).
 
 ## 14. Méthode de travail (à respecter à chaque session, sans exception)
 

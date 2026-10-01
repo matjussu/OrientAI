@@ -1,4 +1,4 @@
-# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 27/09/2026 (Claudette)
+# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 01/10/2026 (Claudette)
 
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
@@ -7,6 +7,26 @@
 > (`lotC/CONTRAT-lotC.md` v1.2), de l'étape 6 (`etape6/CONTRAT-etape6.md` v1.10) et de l'étape 5
 > (`etape5/CONTRAT-etape5.md` v1.1, gate G5 `etape5/gate_g5/conversations_g5.json`). Ce fichier reste le journal de
 > reprise ; en cas d'écart, c'est `docs/cerveau/` qui fait foi pour le plan.
+
+## Reprise au 01/10/2026 : chantier cerveau CLOS, prod en option a (décision de Matteo 11021, 08h57)
+
+- **Chantier cerveau clos** : feuille de route livrée (étapes 0 à 6). Les planchers tenus et non tenus sont écrits dans la
+  clôture de `docs/cerveau/CONTRAT-cerveau.md`, section 13. Les non tenus (refus, critère 1 bis, latence) passent au
+  chantier vitesse.
+- **Prod, option a** :
+  - aujourd'hui : G14 et le relevé du coût Mistral (Matteo ; fait, G8 clos, voir la fenêtre R3) ;
+  - Matteo et Ella jouent les ~23 vrais tours qui manquent dans l'app ;
+  - lot 3 (retrait du v1) le 05/10 au soir, si R3 tient.
+- **G14 préparé, rien n'est fait** (ordre 2026-10-01-0855) : `docs/prod/GESTES-G14.md`. Mesuré en lecture seule :
+  - aucun module chargé par le serveur ne lit les clés visées. Fermeture statique : 83 modules ; import réel : 58
+    modules `src` et 662 fichiers chargés ; contrôle positif sur `src.config` ;
+  - le bundle du front non plus ;
+  - les 6 valeurs Railway sont identiques au `.env` local ;
+  - `railway variable delete` n'a pas `--skip-deploys`, alors que `railway variable edit --skip-deploys` l'a.
+- **Non établis, que T1 et T2 mesureront** : qu'une suppression sur Railway se propage à Vercel, et ce que la
+  désinstallation de l'intégration fait de ses 37 copies. Deux d'entre elles servent le front (`MISTRAL_API_KEY`, et
+  `ORIENTIA_API_KEY` en preview).
+- Attend le go de Matteo, relayé par Jarvis, geste par geste : G14.1 à G14.5 (G14.6 en option).
 
 ## Reprise au 29/09/2026, 9h15 Paris : ordre 2026-09-28-1525 CLOS (lots 1 et 2 livrés, décision de Matteo 11011)
 
@@ -47,10 +67,25 @@ Carry-over, à re-dispatcher par un nouvel /order :
   - secours au plus 15 %.
 - Gestes voulus pendant la fenêtre, déjà tracés : `4eab694c` (Deploy de G3, 29/09 06h53 UTC), `2ef8de12` (activation du
   contrôle de clé, 29/09 07h07 UTC).
+- Relevé du 01/10 au matin (Jarvis, `railway logs -d <id> --lines 5000` sur `52beac4c`, `4eab694c` et `2ef8de12` ;
+  `--lines 20000` est refusé) :
+  - après la bascule, 7 tours réels : `34b40a7c` le 28/09 à 18h29 UTC, et `7c713cd7` le 30/09 de 06h49 à 06h55 UTC
+    (6 tours) ;
+  - 0 `error`, 0 secours ;
+  - 1 démarrage par déploiement, aucun déploiement hors gestes tracés.
+  - Prochain relevé au plus tard le 04/10. Il manque ~23 tours pour atteindre 30 (Matteo et Ella, option a).
+- Si G14.3 est joué (`railway redeploy`), c'est un redémarrage voulu, à inscrire ici avec son id.
 - Non établi : la durée de rétention des journaux Railway. Relever les lignes au moins tous les 3 jours.
-- Suivi : relire le COÛT Mistral au centime le 30/09 au matin. Le verdict « `GET /v1/models` gratuit » (G8) repose sur
-  le compteur de requêtes de la console (aucune requête nouvelle le 29/09), pas sur le coût ; le contrôle de clé en fait
-  au plus 144 par jour.
+- **G8 CLOS (01/10).** Capture de la console Mistral par Matteo (11023), du 29/09 00h au 01/10 09h02 heure de Paris :
+  - 28 requêtes, toutes de type Completion, 0,13 EUR au total ;
+  - les ~300 `GET /v1/models` du contrôle de clé ne sont pas comptées : le contrôle est gratuit ;
+  - les 28 requêtes : la conversation `7c713cd7` du 30/09 (16) et les 2 démarrages du 29/09 (`4eab694c` et `2ef8de12`).
+    Au démarrage, le v1 fait 4 completions + 2 embeddings sur `api.mistral.ai`, point d'accès NON-UE (journal
+    `4eab694c`, 06:55 UTC). C'est un argument de plus pour le lot 3.
+  - Écart signalé, sans conclusion : la somme des `cout_usd` des journaux pour `7c713cd7` fait 0,21 USD, au-dessus des
+    0,13 EUR que la console compte pour toute la période. Cause non établie.
+  - Décomposition non recomptée : 16 + 2 x 6 = 28 suppose que les 2 embeddings de chaque démarrage figurent parmi les
+    « Completion » de la console. Avec 4 completions seulement par démarrage, on arrive à 24.
 - Surveillance en place :
   - moniteur 1 : `"v2":{"ok":true,` sur `/health`, contrôle positif fait ;
   - moniteur 2 : `"mistral_cle":{"actif":true,"ok":true,` ;

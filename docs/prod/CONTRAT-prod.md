@@ -282,5 +282,6 @@ le moniteur externe de C5 a une offre gratuite). Lot 3 : 0.
 - Tenue d'une connexion SSE de plus de 60 s à travers Railway (la sonde de durée le mesure).
 - Le repli de `generateId()` du front respecte-t-il `^[A-Za-z0-9_-]{8,64}$` (lecture de code au lot 2).
 - Charge simultanée ; mémoire de 5 000 conversations.
-- Si un module importé au démarrage lit une des clés dites inutiles (avant de les retirer).
+- ~~Si un module importé au démarrage lit une des clés dites inutiles (avant de les retirer).~~ Mesuré le 01/10 : non,
+  ni au démarrage ni sur les chemins servis, contrôle positif à l'appui (`docs/prod/GESTES-G14.md`, section 3).
 - Date à laquelle le dépôt était devenu public (sans objet pour la suite, il est privé depuis le 28/09).
