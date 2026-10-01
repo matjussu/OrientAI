@@ -1,4 +1,18 @@
-# Contrat d'interface `/v2/answer/stream` : backend OrientIA et front OrientAI_Platform (v1.0, 28/09/2026)
+# Contrat d'interface `/v2/answer/stream` : backend OrientIA et front OrientAI_Platform (v1.1, 01/10/2026)
+
+> **v1.1 (lot B « forme », ordre 2026-10-01-1750, validé par Matteo 11080)** : ajouts seulement, décrits dans
+> `docs/forme/CONTRAT-forme-lotB.md`, section 3, qui fait foi pour eux. En résumé :
+> - ordre : `etape (etape | etape_fin)* -> sources -> formations? -> token -> done` ;
+> - `etape` gagne `n` et `outil` (le champ `texte` ne change pas) ; `etape_fin` est nouvelle (`n`, `trouve`,
+>   `erreur`, `texte`) ;
+> - `formations` est nouvelle (blocs par plateforme, forme choisie par le code, chiffres sourcés, liens,
+>   `tableaux_remplaces`) ;
+> - `sources` : une entrée par formation, toutes ses sources dans `sources_ids`, chaque entrée nommée ;
+> - `done` : `version: "v2f"` et `verification` (étapes, chiffres vérifiés, fiches, pages de procédure, `ouvrir`) ;
+> - `token` ne contient jamais de marqueur `[[id]]` ;
+> - vecteurs V12 à V15 ; V9 mis à jour (le v1 est retiré).
+>
+> Le reste de ce document est la v1.0, inchangée.
 
 Ordre 2026-09-28-1525 (phase A). Écrit avant le code. S'applique aux deux dépôts : le backend
 (`matjussu/OrientAI`, route à écrire dans `src/api/`) et le front (`matjussu/OrientAI_Platform`, relais Hono et client

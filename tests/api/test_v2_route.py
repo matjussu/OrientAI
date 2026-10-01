@@ -104,10 +104,11 @@ def test_v1_nominal_ordre_et_champs(api):
     t = trames(r.text)
     assert [x["type"] for x in t] == types_attendus("V1")
     assert t[2]["sources"][0] == {"source": "parcoursup:2025", "id": "psup:12345", "nom": "Licence Informatique",
-                                  "etablissement": "Université de Lille", "ville": "Villeneuve-d'Ascq"}
+                                  "etablissement": "Université de Lille", "ville": "Villeneuve-d'Ascq",
+                                  "sources_ids": ["parcoursup:2025"]}
     assert t[3]["content"] == "Près de Lille, voici ..."
     fin = t[4]
-    assert fin["version"] == "v2e5" and fin["secours"] == "aucun" and fin["court_circuit"] is False
+    assert fin["version"] == sv2.VERSION == "v2f" and fin["secours"] == "aucun" and fin["court_circuit"] is False
     assert fin["conversation_id"] == "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90" and fin["latency_ms"] >= 0
 
 
@@ -233,7 +234,7 @@ def test_c4_historique_client_repris_seulement_si_etat_neuf(api):
 def test_sante_v2(api):
     c, s, _ = api({"reponse": "ok"})
     v2 = c.get("/health").json()["v2"]
-    assert v2["ok"] is True and v2["version"] == "v2e5" and v2["instances_attendues"] == 1
+    assert v2["ok"] is True and v2["version"] == "v2f" and v2["instances_attendues"] == 1
     assert v2["src_v2_sha"] == "e7a56e1904ce" and "conversations_actives" in v2
 
 

@@ -11,7 +11,12 @@ diffère de ce qui a été mesuré, le v2 ne démarre pas (`V2_INDISPONIBLE`) et
 Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posés en prod :
 - `garde_reponse_vide` : une réponse vide part en `token` + `done` au lieu de `REPONSE_VIDE` ;
 - `verrou_absent` : deux tours simultanés d'une même conversation passent tous les deux ;
-- `empreinte_ignoree` : le démarrage accepte une base ou un code qui n'est pas celui mesuré.
+- `empreinte_ignoree` : le démarrage accepte une base ou un code qui n'est pas celui mesuré ;
+- `formations_apres_token` : la trame `formations` part après `token` (G5, CONTRAT-forme-lotB 3.1).
+Leviers de la forme (blocs, liens, sources, règle) : `src/api/forme.py`.
+
+Lot B « forme » (docs/forme/CONTRAT-forme-lotB.md v1.0, contrat d'interface v1.1) : trames `etape_fin` et
+`formations`, `done.verification`, `sources` dédoublonnée et nommée ; version v2f (prompt v4).
 """
 from __future__ import annotations
 
@@ -30,14 +35,17 @@ from typing import Any, Callable
 logger = logging.getLogger("orientia.api.v2")
 
 RACINE = Path(__file__).resolve().parents[2]
-VERSION = "v2e5"
-PROMPT = "v3"
+VERSION = "v2f"
+PROMPT = "v4"
 
-# Empreintes du cerveau mesuré aux bancs de l'étape 5 (12 manifestes de results/multiversion/2026-09-27_v2e5/ ;
-# docs/prod/mesures/back_railway_2026-09-28.md, section 5). Les changer, c'est servir autre chose que ce qui a été mesuré.
+# Empreintes du cerveau v2f (lot B « forme », CONTRAT-forme-lotB v1.0, section 7) : celles du code qui jouera le re-banc
+# (results/multiversion/2026-10-xx_v2f/). Si le code change avant les bancs, elles changent avec lui, et la mise en prod
+# exige qu'elles égalent celles des manifestes du re-banc. Avant le lot B : src_v2_sha e7a56e1904ce et prompt
+# b891c4ecff1b (bancs de l'étape 5, results/multiversion/2026-09-27_v2e5/). Les changer, c'est servir autre chose que ce
+# qui a été mesuré.
 ATTENDU = {
-    "src_v2_sha": "e7a56e1904ce",
-    "prompt_fichier_sha": "b891c4ecff1b",
+    "src_v2_sha": "e10595533f9e",
+    "prompt_fichier_sha": "380505e5c9ff",
     "base_sha256": "2472b5f03105f447c8aefbf90683d560bfef986666b75d5994dcfff5e06fa2f8",
     "corpus_sha": "fd3d2ac321f1",
 }
@@ -45,7 +53,7 @@ ATTENDU = {
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 HEARTBEAT_S = 15.0
 BUDGET_S_DEFAUT = 150.0     # échéance du v2 (120 s) + filtre + marge (CONTRAT-interface-v2, section 4)
-SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree")
+SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree", "formations_apres_token")
 
 
 def _sabotage() -> str | None:
@@ -200,17 +208,29 @@ def trame(payload: dict) -> bytes:
 KEEPALIVE = b": keepalive\n\n"
 
 
+def trame_etape(e: dict) -> bytes:
+    """`etape` avant l'outil (champ `texte` inchangé, lu par le front de prod ; `n` et `outil` ajoutés), `etape_fin`
+    après (contrat d'interface v1.1, section 3.2)."""
+    if e.get("moment") == "fin":
+        return trame({"type": "etape_fin", "n": e.get("n"), "trouve": e.get("trouve"), "erreur": e.get("erreur"),
+                      "texte": e.get("texte") or ""})
+    return trame({k: v for k, v in {"type": "etape", "texte": e.get("texte") or "", "n": e.get("n"),
+                                    "outil": e.get("outil")}.items() if v is not None})
+
+
 def sources_de(r: dict, outils) -> list[dict]:
-    par_id = getattr(outils, "par_id", None) or {}
-    out = []
-    for s in r.get("sources") or []:
-        f = par_id.get(s["id"]) or {}
-        out.append({k: v for k, v in {"source": s.get("source_id") or "base_c", "id": s["id"],
-                                       "nom": f.get("intitule"), "etablissement": f.get("etablissement"),
-                                       "ville": f.get("commune")}.items() if v})
-    for p in (r.get("trace") or {}).get("sources_procedures") or []:
-        out.append({"source": "procedure", "id": p["source_id"], "provenance": p["url"]})
-    return out
+    """Trame `sources` v1.1 (CONTRAT-forme-lotB 3.2) : une entrée par formation, chaque source nommée."""
+    from src.api import forme
+    corpus = outils.corpus if hasattr(type(outils), "corpus") else None
+    sources_corpus = getattr(corpus, "sources", None) if corpus is not None else None
+    return forme.sources(r, _connexion(outils), sources_corpus if isinstance(sources_corpus, dict) else {},
+                         getattr(outils, "par_id", None))
+
+
+def _connexion(outils):
+    """Connexion du fil à la base C (`Outils.base`), ou None pour une doublure de test sans base."""
+    base = getattr(type(outils), "base", None)
+    return outils.base.con if isinstance(base, property) else None
 
 
 def empreinte_conversation(cid: str) -> str:
@@ -231,8 +251,10 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
     loop = asyncio.get_running_loop()
     file: asyncio.Queue = asyncio.Queue()
 
-    def on_etape(texte: str) -> None:
-        loop.call_soon_threadsafe(file.put_nowait, ("etape", texte))
+    def on_etape(e) -> None:
+        # Pipeline du lot B : un dict {moment: debut|fin, ...} ; une doublure peut encore passer une phrase seule.
+        e = e if isinstance(e, dict) else {"moment": "debut", "texte": e}
+        loop.call_soon_threadsafe(file.put_nowait, ("etape", e))
 
     def travail():
         try:
@@ -271,16 +293,14 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             fait, _ = await asyncio.wait({attente, tache}, timeout=min(HEARTBEAT_S, reste),
                                          return_when=asyncio.FIRST_COMPLETED)
             if attente in fait:
-                _, texte = attente.result()
-                yield trame({"type": "etape", "texte": texte})
+                yield trame_etape(attente.result()[1])
                 continue
             attente.cancel()
             if tache in fait:
                 break
             yield KEEPALIVE
         while not file.empty():
-            _, texte = file.get_nowait()
-            yield trame({"type": "etape", "texte": texte})
+            yield trame_etape(file.get_nowait()[1])
         try:
             r, usage = tache.result()
         except Exception as exc:  # noqa: BLE001 (fin de flux : l'erreur devient une trame)
@@ -297,11 +317,18 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             _journal(request_id, cid, t0, r=r, usage=usage, erreur="REPONSE_VIDE")
             return
         trace = r.get("trace") or {}
+        from src.api import forme
+        con = _connexion(service.outils)
+        bloc = forme.formations(trace, con) if con is not None else None
         yield trame({"type": "sources", "sources": sources_de(r, service.outils)})
+        if bloc and _sabotage() != "formations_apres_token":
+            yield trame(bloc)
         yield trame({"type": "token", "content": texte})
+        if bloc and _sabotage() == "formations_apres_token":
+            yield trame(bloc)
         fin_tour = {"type": "done", "latency_ms": round((time.perf_counter() - t0) * 1000, 1), "conversation_id": cid,
                     "version": VERSION, "secours": trace.get("secours") or "aucun",
-                    "court_circuit": bool(trace.get("court_circuit"))}
+                    "court_circuit": bool(trace.get("court_circuit")), "verification": forme.verification(trace, texte)}
         if mesure_cout:
             # Fumée plafonnée (CONTRAT-prod, section 8) : le coût du tour, seulement pour qui le demande avec la clé.
             fin_tour["cout_usd"] = cout_usd(usage)

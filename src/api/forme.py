@@ -1,0 +1,207 @@
+"""Forme des réponses, côté route (docs/forme/CONTRAT-forme-lotB.md v1.0, sections 2 et 3).
+
+À partir de la trace d'un tour (désignations lues par `src/v2/designation.py`, valeurs rendues par les outils) et de
+la base C, construit :
+- la trame `formations` : blocs par plateforme, forme choisie par le code (R0 à R7), chiffres sourcés, liens ;
+- `done.verification` : étapes lisibles, chiffres vérifiés, fiches, pages de procédure, ouverture d'office ;
+- la trame `sources` corrigée : une entrée par formation, chaque source nommée.
+
+Rien n'est inventé : un chiffre est une valeur rendue par un outil pour cette formation, un lien vient de la base
+(`lien_officiel`, ou l'URL MonMaster construite de `uai` et `identifiant_source`), une source est nommée par la table
+`source` ou par le corpus de procédures. Fonctions pures sur (trace, connexion) : les mesures du re-banc les rejouent
+hors ligne.
+
+Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_PROD, jamais posés en prod :
+- `chiffre_bloc_invente` : chaque chiffre d'un bloc est décalé de 1 (G3) ;
+- `lien_invente` : chaque lien est fabriqué depuis l'identifiant (G4) ;
+- `sources_brutes` : la trame `sources` de la v1.0, une entrée par couple (formation, source), sans nom (G6) ;
+- `forme_ignoree` : toujours une liste (G10).
+"""
+from __future__ import annotations
+
+import os
+import re
+import sqlite3
+
+SABOTAGES = ("chiffre_bloc_invente", "lien_invente", "sources_brutes", "forme_ignoree")
+URL_MM = "https://monmaster.gouv.fr/formation/{uai}/{ifc}/detail"   # vérifié au navigateur le 01/10 (faisabilité, 3)
+SEUIL_TABLEAU = 6
+SEUIL_GROUPE = 20          # page validée de la faisabilité (page_rendu.gabarit.html:217)
+LISTE_MAX_CHIFFRES = 3
+# Notions de l'essentiel affichées en liste et en tableau, dans l'ordre (contrat 2.4) ; la fiche montre tout.
+NOTIONS_BLOC = ("taux_acces", "places", "capacite_accueil", "candidatures_campagne_precedente", "candidats_ont_postule",
+                "repartition_admis_bac_general", "repartition_admis_bac_techno", "repartition_admis_bac_pro")
+PLATEFORME = {"psup": "parcoursup", "psup_app": "parcoursup", "mm": "monmaster"}
+SOURCES_COURTES = {
+    "parcoursup_2025": "Parcoursup 2025 (MESR)", "parcoursup_2024": "Parcoursup 2024 (MESR)",
+    "parcoursup_2023": "Parcoursup 2023 (MESR)", "page_publique_parcoursup": "fiche Parcoursup",
+    "page_publique_monmaster": "fiche MonMaster", "monmaster_2025": "MonMaster 2025 (MESR)",
+    "parcoursup_apprentissage_2025": "Parcoursup apprentissage 2025 (MESR)", "insersup": "InserSup (MESR)",
+    "inserjeunes_bts": "InserJeunes", "onisep_ideo_actions_es": "Onisep",
+}
+
+
+def _sabotage() -> str | None:
+    s = os.environ.get("ORIENTIA_SABOTAGE_PROD") or None
+    return s if s in SABOTAGES else None
+
+
+# ───────────────────────────── base ─────────────────────────────
+
+def fiche(con: sqlite3.Connection, id_: str) -> dict | None:
+    r = con.execute("SELECT id, espace, identifiant_source, intitule, specialite, etablissement, uai, apprentissage, "
+                    "lien_officiel FROM formation WHERE id = ?", (id_,)).fetchone()
+    if not r:
+        return None
+    f = dict(zip(("id", "espace", "identifiant_source", "intitule", "specialite", "etablissement", "uai",
+                  "apprentissage", "lien_officiel"), r))
+    lieu = con.execute("SELECT commune FROM lieu WHERE id = ? ORDER BY rang LIMIT 1", (id_,)).fetchone()
+    f["commune"] = lieu[0] if lieu else None
+    return f
+
+
+def lien(f: dict) -> str | None:
+    if _sabotage() == "lien_invente":
+        return f"https://www.parcoursup.fr/formation/{f['id']}"
+    if f["espace"] == "mm":
+        return URL_MM.format(uai=f["uai"], ifc=f["identifiant_source"]) if f.get("uai") and f.get("identifiant_source") \
+            else None
+    return f.get("lien_officiel") or None
+
+
+def nom_affiche(f: dict) -> str:
+    """Intitulé officiel ; les intitulés MonMaster sont en capitales dans la base, mis en casse de phrase."""
+    t = re.sub(r"\s*-\s*$", "", (f["intitule"] or "").strip())
+    return t[:1] + t[1:].lower() if f["espace"] == "mm" and t.isupper() else t
+
+
+def source(con: sqlite3.Connection, source_id: str, f: dict | None = None) -> dict:
+    r = con.execute("SELECT libelle, url FROM source WHERE source_id = ?", (source_id,)).fetchone()
+    url = lien(f) if f and source_id.startswith("page_publique") else (r[1] if r else None)
+    return {"id": source_id, "libelle": SOURCES_COURTES.get(source_id) or (r[0] if r else source_id), "url": url}
+
+
+# ───────────────────────────── blocs ─────────────────────────────
+
+def _cle(v: dict) -> tuple[str, str | None]:
+    notion, _, session = v["cle"].partition("@")
+    return notion, session or None
+
+
+def chiffres(con: sqlite3.Connection, f: dict, valeurs: list[dict], toutes: bool) -> list[dict]:
+    """Une valeur par notion, rendue par un outil pour cette formation : la session la plus récente, et à égalité la
+    fiche publique (base concordante, PR #189). Portée nationale exclue : elle ne dit rien de la formation."""
+    par_notion: dict[str, tuple[tuple, dict]] = {}
+    for v in valeurs:
+        if v.get("id") != f["id"] or v.get("portee") == "nationale" or v.get("cle") == "procedure":
+            continue
+        notion, session = _cle(v)
+        if not toutes and notion not in NOTIONS_BLOC:
+            continue
+        rang = (session or "", str(v.get("source_id") or "").startswith("page_publique"))
+        if notion not in par_notion or rang > par_notion[notion][0]:
+            par_notion[notion] = (rang, v)
+    ordre = {n: k for k, n in enumerate(NOTIONS_BLOC)}
+    out = []
+    for notion in sorted(par_notion, key=lambda n: (ordre.get(n, len(ordre)), par_notion[n][1].get("libelle") or n)):
+        v = par_notion[notion][1]
+        valeur = v["valeur"] + (1 if _sabotage() == "chiffre_bloc_invente" else 0)
+        out.append({"champ": notion, "libelle": v.get("libelle") or notion, "session": _cle(v)[1],
+                    "valeur": int(valeur) if float(valeur).is_integer() else valeur, "unite": v["unite"],
+                    "source": source(con, v.get("source_id") or "", f)})
+    return out
+
+
+def forme(n: int, plateformes: int) -> str:
+    if _sabotage() == "forme_ignoree":
+        return "liste"
+    if n == 1 and plateformes == 1:
+        return "fiche"                       # L4 : toujours une fiche (Matteo 11080)
+    return "liste" if n < SEUIL_TABLEAU else "tableau"
+
+
+def formations(trace: dict, con: sqlite3.Connection) -> dict | None:
+    """Trame `formations`, ou None (R0 : court-circuit, secours vide, aucune désignation)."""
+    if trace.get("court_circuit") or trace.get("secours") == "vide":
+        return None
+    fiches = [f for f in (fiche(con, i) for i in trace.get("designees") or []) if f]
+    if not fiches:
+        return None
+    valeurs = trace.get("valeurs_designees") or []
+    groupes: dict[str, list[dict]] = {}
+    for f in fiches:
+        groupes.setdefault(PLATEFORME.get(f["espace"], "parcoursup"), []).append(f)
+    ordre = [p for p in ("parcoursup", "monmaster") if p in groupes]
+    blocs = []
+    for p in ordre:
+        fs = groupes[p]
+        fo = forme(len(fs), len(ordre))
+        blocs.append({"plateforme": p, "forme": fo, "groupe_par_etablissement": fo == "tableau" and len(fs) >= SEUIL_GROUPE,
+                      "formations": [{"id": f["id"], "espace": f["espace"], "nom": nom_affiche(f),
+                                      "specialite": f.get("specialite"), "etablissement": f.get("etablissement"),
+                                      "commune": f.get("commune"), "apprentissage": f["espace"] == "psup_app"
+                                      or bool(f.get("apprentissage")), "lien": lien(f),
+                                      "chiffres": chiffres(con, f, valeurs, toutes=fo == "fiche")[
+                                          :None if fo != "liste" else LISTE_MAX_CHIFFRES]}
+                                     for f in fs]})
+    return {"type": "formations", "blocs": blocs, "tableaux_remplaces": list(trace.get("tableaux_designes") or [])}
+
+
+# ───────────────────────────── vérification ─────────────────────────────
+
+def verification(trace: dict, texte: str) -> dict:
+    from src.v2 import verificateur as vf
+    adosses = (trace.get("verification_finale") or {}).get("adosses") or []
+    porteuses = {p["id"] for c in adosses for p in c.get("porteurs") or [] if p.get("cle") != "procedure"
+                 and ":" in str(p.get("id"))}
+    return {"etapes": [{"n": e["n"], "outil": e["outil"], "texte": e["texte"], "trouve": e.get("trouve"),
+                        "erreur": e.get("erreur"), "texte_fin": e.get("texte_fin") or ""}
+                       for e in trace.get("etapes_detail") or []],
+            "chiffres_verifies": len(adosses),
+            "fiches": len(porteuses | set(trace.get("designees") or [])),
+            "pages_procedure": len(trace.get("sources_procedures") or []),
+            "ouvrir": bool(vf.absences(texte))}
+
+
+# ───────────────────────────── sources ─────────────────────────────
+
+def sources(r: dict, con: sqlite3.Connection | None, corpus_sources: dict | None, par_id: dict | None = None) -> list[dict]:
+    """Une entrée par formation (toutes ses sources dans `sources_ids`), une par source de procédure ; chaque entrée a
+    un `nom`. Un chiffre adossé à une section de procédure renvoie à sa source de procédure, jamais à un id brut."""
+    par_id = par_id or {}
+    corpus_sources = corpus_sources or {}
+    trace = r.get("trace") or {}
+    if _sabotage() == "sources_brutes":
+        out = [{"source": s.get("source_id") or "base_c", "id": s["id"]} for s in r.get("sources") or []]
+        return out + [{"source": "procedure", "id": p["source_id"], "provenance": p["url"]}
+                      for p in trace.get("sources_procedures") or []]
+    formations_: dict[str, dict] = {}
+    procedures: dict[str, dict] = {}
+
+    def procedure(sid: str, url: str | None = None):
+        if sid in procedures:
+            return
+        s = corpus_sources.get(sid) or {}
+        procedures[sid] = {k: v for k, v in {"source": "procedure", "id": sid, "nom": s.get("organisme") or "page officielle",
+                                              "titre": s.get("titre_page"), "provenance": url or s.get("url")}.items() if v}
+
+    for s in r.get("sources") or []:
+        sid = s.get("source_id") or "base_c"
+        if ":" not in str(s["id"]):                        # section de procédure portant un chiffre
+            procedure(sid)
+            continue
+        e = formations_.get(s["id"])
+        if e:
+            if sid not in e["sources_ids"]:
+                e["sources_ids"].append(sid)
+            continue
+        f = (fiche(con, s["id"]) if con is not None else None) or {}
+        p = par_id.get(s["id"]) or {}
+        nom = (nom_affiche(f) if f else None) or p.get("intitule") or s["id"]
+        formations_[s["id"]] = {k: v for k, v in {"source": sid, "id": s["id"], "nom": nom,
+                                                   "etablissement": f.get("etablissement") or p.get("etablissement"),
+                                                   "ville": f.get("commune") or p.get("commune"),
+                                                   "sources_ids": [sid]}.items() if v}
+    for p in trace.get("sources_procedures") or []:
+        procedure(p["source_id"], p.get("url"))
+    return list(formations_.values()) + list(procedures.values())
