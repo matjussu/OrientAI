@@ -1,0 +1,1101 @@
+{
+ "base": {
+  "sha256_fichier": "2472b5f03105",
+  "manifeste_sha256_fichier": "2472b5f03105",
+  "egal": true,
+  "formations": 3945
+ },
+ "M1_par_type": {
+  "requetes": {
+   "type": "SELECT f.type, count(*) n, sum(v.statut = 'disponible') dispo\n                FROM formation f JOIN valeur v ON v.id = f.id AND v.champ = 'insertion' GROUP BY f.type",
+   "emploi_12m": "SELECT f.type, count(DISTINCT i.id) FROM insertion_ligne i JOIN formation f ON f.id = i.id\n                  WHERE coalesce(i.taux_emploi_12m, i.taux_emploi_salarie_fr_12m) IS NOT NULL GROUP BY f.type",
+   "poursuite": "SELECT f.type, count(DISTINCT i.id) FROM insertion_ligne i JOIN formation f ON f.id = i.id\n                 WHERE i.taux_poursuite_etudes IS NOT NULL OR i.effectif_poursuivants IS NOT NULL GROUP BY f.type",
+   "raisons": "SELECT f.type, v.raison FROM formation f JOIN valeur v ON v.id = f.id AND v.champ = 'insertion'\n                   WHERE v.statut = 'non_disponible'"
+  },
+  "par_type": {
+   "bts": {
+    "fiches": 985,
+    "insertion_disponible": 167,
+    "emploi_12m": 37,
+    "poursuite": 167,
+    "raisons_non_disponible": {
+     "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 433,
+     "InserJeunes ne publie pas ce BTS pour ce lycée (effectif trop faible ou lycée hors dispositif)": 365,
+     "InserJeunes ne diffuse aucun taux pour ce BTS dans ce lycée (effectif trop faible)": 20
+    }
+   },
+   "las": {
+    "fiches": 513,
+    "insertion_disponible": 0,
+    "emploi_12m": 0,
+    "poursuite": 0,
+    "raisons_non_disponible": {
+     "l'insertion d'une LAS n'est pas mesurée en tant que telle : elle ouvre l'accès aux études de santé, et InserSup ne distingue pas la licence suivie avec l'option santé": 513
+    }
+   },
+   "cpge": {
+    "fiches": 485,
+    "insertion_disponible": 0,
+    "emploi_12m": 0,
+    "poursuite": 0,
+    "raisons_non_disponible": {
+     "une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre": 485
+    }
+   },
+   "master": {
+    "fiches": 480,
+    "insertion_disponible": 0,
+    "emploi_12m": 0,
+    "poursuite": 0,
+    "raisons_non_disponible": {
+     "insertion des masters non collectée (l'étape B-1 couvre le post-bac)": 480
+    }
+   },
+   "ifsi": {
+    "fiches": 344,
+    "insertion_disponible": 0,
+    "emploi_12m": 0,
+    "poursuite": 0,
+    "raisons_non_disponible": {
+     "aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales": 344
+    }
+   },
+   "pass": {
+    "fiches": 287,
+    "insertion_disponible": 0,
+    "emploi_12m": 0,
+    "poursuite": 0,
+    "raisons_non_disponible": {
+     "l'insertion professionnelle n'est pas mesurée pour une première année d'accès aux études de santé": 287
+    }
+   },
+   "licence": {
+    "fiches": 284,
+    "insertion_disponible": 40,
+    "emploi_12m": 40,
+    "poursuite": 40,
+    "raisons_non_disponible": {
+     "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (N sortants, effectif trop faible)": 190,
+     "InserSup ne publie pas ce diplôme pour cet établissement (effectif trop faible ou diplôme absent du dispositif)": 27,
+     "établissement de la formation non identifié dans la cartographie Parcoursup": 27
+    }
+   },
+   "diplome_sante": {
+    "fiches": 185,
+    "insertion_disponible": 0,
+    "emploi_12m": 0,
+    "poursuite": 0,
+    "raisons_non_disponible": {
+     "aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales": 181,
+     "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 4
+    }
+   },
+   "autre": {
+    "fiches": 140,
+    "insertion_disponible": 0,
+    "emploi_12m": 0,
+    "poursuite": 0,
+    "raisons_non_disponible": {
+     "aucune source d'insertion par formation rattachée pour ce type de formation": 100,
+     "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 25,
+     "aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales": 15
+    }
+   },
+   "but": {
+    "fiches": 131,
+    "insertion_disponible": 49,
+    "emploi_12m": 49,
+    "poursuite": 49,
+    "raisons_non_disponible": {
+     "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (N sortants, effectif trop faible)": 70,
+     "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 7,
+     "InserSup ne publie pas ce diplôme pour cet établissement (effectif trop faible ou diplôme absent du dispositif)": 5
+    }
+   },
+   "titre_pro": {
+    "fiches": 57,
+    "insertion_disponible": 0,
+    "emploi_12m": 0,
+    "poursuite": 0,
+    "raisons_non_disponible": {
+     "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 57
+    }
+   },
+   "ecole_ingenieur": {
+    "fiches": 40,
+    "insertion_disponible": 19,
+    "emploi_12m": 19,
+    "poursuite": 19,
+    "raisons_non_disponible": {
+     "N diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac": 16,
+     "établissement de la formation non identifié dans la cartographie Parcoursup": 5
+    }
+   },
+   "cupge": {
+    "fiches": 14,
+    "insertion_disponible": 0,
+    "emploi_12m": 0,
+    "poursuite": 0,
+    "raisons_non_disponible": {
+     "aucune source d'insertion par formation rattachée pour ce type de formation": 14
+    }
+   }
+  },
+  "total": {
+   "fiches": 3945,
+   "insertion_disponible": 275,
+   "emploi_12m": 145,
+   "poursuite": 275
+  },
+  "raisons_toutes": {
+   "aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales": 540,
+   "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 526,
+   "l'insertion d'une LAS n'est pas mesurée en tant que telle : elle ouvre l'accès aux études de santé, et InserSup ne distingue pas la licence suivie avec l'option santé": 513,
+   "une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre": 485,
+   "insertion des masters non collectée (l'étape B-1 couvre le post-bac)": 480,
+   "InserJeunes ne publie pas ce BTS pour ce lycée (effectif trop faible ou lycée hors dispositif)": 365,
+   "l'insertion professionnelle n'est pas mesurée pour une première année d'accès aux études de santé": 287,
+   "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (N sortants, effectif trop faible)": 260,
+   "aucune source d'insertion par formation rattachée pour ce type de formation": 114,
+   "InserSup ne publie pas ce diplôme pour cet établissement (effectif trop faible ou diplôme absent du dispositif)": 32,
+   "établissement de la formation non identifié dans la cartographie Parcoursup": 32,
+   "InserJeunes ne diffuse aucun taux pour ce BTS dans ce lycée (effectif trop faible)": 20,
+   "N diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac": 16
+  }
+ },
+ "M2_lignes_insertion": {
+  "requete": "SELECT f.type, i.source_id, i.promotion, i.regime, count(*), count(DISTINCT i.id), sum(effectif_sortants IS NOT NULL), sum(effectif_poursuivants IS NOT NULL), sum(taux_emploi_6m IS NOT NULL), sum(taux_emploi_12m IS NOT NULL), sum(taux_poursuite_etudes IS NOT NULL), sum(taux_emploi_salarie_fr_6m IS NOT NULL), sum(taux_emploi_salarie_fr_12m IS NOT NULL), sum(taux_emploi_salarie_fr_18m IS NOT NULL), sum(taux_emploi_stable_12m IS NOT NULL), sum(salaire_median_net_12m_eur IS NOT NULL) FROM insertion_ligne i JOIN formation f ON f.id = i.id GROUP BY 1, 2, 3, 4 ORDER BY 1, 3",
+  "lignes": [
+   {
+    "type": "bts",
+    "source_id": "inserjeunes_bts",
+    "promotion": "cumul 2023-2024",
+    "regime": "voie scolaire",
+    "lignes": 299,
+    "formations": 167,
+    "effectif_sortants": 0,
+    "effectif_poursuivants": 0,
+    "taux_emploi_6m": 45,
+    "taux_emploi_12m": 45,
+    "taux_poursuite_etudes": 256,
+    "taux_emploi_salarie_fr_6m": 0,
+    "taux_emploi_salarie_fr_12m": 0,
+    "taux_emploi_salarie_fr_18m": 0,
+    "taux_emploi_stable_12m": 0,
+    "salaire_median_net_12m_eur": 0
+   },
+   {
+    "type": "but",
+    "source_id": "insersup",
+    "promotion": "2024",
+    "regime": "ensemble",
+    "lignes": 49,
+    "formations": 49,
+    "effectif_sortants": 49,
+    "effectif_poursuivants": 49,
+    "taux_emploi_6m": 0,
+    "taux_emploi_12m": 0,
+    "taux_poursuite_etudes": 0,
+    "taux_emploi_salarie_fr_6m": 49,
+    "taux_emploi_salarie_fr_12m": 49,
+    "taux_emploi_salarie_fr_18m": 49,
+    "taux_emploi_stable_12m": 49,
+    "salaire_median_net_12m_eur": 0
+   },
+   {
+    "type": "ecole_ingenieur",
+    "source_id": "insersup",
+    "promotion": "2024",
+    "regime": "ensemble",
+    "lignes": 19,
+    "formations": 19,
+    "effectif_sortants": 19,
+    "effectif_poursuivants": 19,
+    "taux_emploi_6m": 0,
+    "taux_emploi_12m": 0,
+    "taux_poursuite_etudes": 0,
+    "taux_emploi_salarie_fr_6m": 19,
+    "taux_emploi_salarie_fr_12m": 19,
+    "taux_emploi_salarie_fr_18m": 19,
+    "taux_emploi_stable_12m": 19,
+    "salaire_median_net_12m_eur": 0
+   },
+   {
+    "type": "licence",
+    "source_id": "insersup",
+    "promotion": "2023,2024",
+    "regime": "ensemble",
+    "lignes": 20,
+    "formations": 20,
+    "effectif_sortants": 20,
+    "effectif_poursuivants": 20,
+    "taux_emploi_6m": 0,
+    "taux_emploi_12m": 0,
+    "taux_poursuite_etudes": 0,
+    "taux_emploi_salarie_fr_6m": 20,
+    "taux_emploi_salarie_fr_12m": 20,
+    "taux_emploi_salarie_fr_18m": 20,
+    "taux_emploi_stable_12m": 20,
+    "salaire_median_net_12m_eur": 0
+   },
+   {
+    "type": "licence",
+    "source_id": "insersup",
+    "promotion": "2024",
+    "regime": "ensemble",
+    "lignes": 20,
+    "formations": 20,
+    "effectif_sortants": 20,
+    "effectif_poursuivants": 20,
+    "taux_emploi_6m": 0,
+    "taux_emploi_12m": 0,
+    "taux_poursuite_etudes": 0,
+    "taux_emploi_salarie_fr_6m": 20,
+    "taux_emploi_salarie_fr_12m": 20,
+    "taux_emploi_salarie_fr_18m": 20,
+    "taux_emploi_stable_12m": 20,
+    "salaire_median_net_12m_eur": 0
+   }
+  ],
+  "requete_valeur": "SELECT source_id, millesime, portee, count(*) FROM valeur WHERE champ = 'insertion' AND statut = 'disponible' GROUP BY 1, 2, 3",
+  "valeur_insertion": [
+   {
+    "source_id": "inserjeunes_bts",
+    "millesime": "cumul 2023-2024",
+    "portee": "formation",
+    "n": 167
+   },
+   {
+    "source_id": "insersup",
+    "millesime": "promotion 2023,2024",
+    "portee": "formation",
+    "n": 20
+   },
+   {
+    "source_id": "insersup",
+    "millesime": "promotion 2024",
+    "portee": "formation",
+    "n": 88
+   }
+  ],
+  "non_diffuse": {
+   "[\"taux_emploi_6m\", \"taux_emploi_12m\"]": 211,
+   "[\"taux_emploi_6m\", \"taux_emploi_12m\", \"taux_poursuite_etudes\"]": 43,
+   "[]": 45,
+   "[\"salaire_median_net_12m_eur\"]": 108
+  }
+ },
+ "M3_sante": {
+  "requete": "SELECT f.type, count(DISTINCT f.id),\n             count(DISTINCT CASE WHEN v.champ LIKE 'passage_mmopk%' OR v.champ = 'passage_pass_las_ensemble_national'\n                                 THEN f.id END),\n             count(DISTINCT CASE WHEN v.champ = 'sante.passage_universite' THEN f.id END),\n             count(DISTINCT CASE WHEN v.champ LIKE 'capacites_mmopk%' THEN f.id END),\n             count(DISTINCT CASE WHEN v.champ = 'insertion' THEN f.id END)\n           FROM formation f LEFT JOIN valeur v ON v.id = f.id AND v.statut = 'disponible'\n           WHERE f.domaine = 'sante' GROUP BY f.type ORDER BY 2 DESC",
+  "par_type": {
+   "las": {
+    "fiches": 513,
+    "passage_mmopk_national": 513,
+    "passage_universite": 0,
+    "capacites_universite": 100,
+    "insertion": 0
+   },
+   "ifsi": {
+    "fiches": 344,
+    "passage_mmopk_national": 0,
+    "passage_universite": 0,
+    "capacites_universite": 0,
+    "insertion": 0
+   },
+   "pass": {
+    "fiches": 287,
+    "passage_mmopk_national": 287,
+    "passage_universite": 0,
+    "capacites_universite": 116,
+    "insertion": 0
+   },
+   "diplome_sante": {
+    "fiches": 185,
+    "passage_mmopk_national": 0,
+    "passage_universite": 0,
+    "capacites_universite": 0,
+    "insertion": 0
+   },
+   "bts": {
+    "fiches": 111,
+    "passage_mmopk_national": 0,
+    "passage_universite": 0,
+    "capacites_universite": 0,
+    "insertion": 27
+   },
+   "but": {
+    "fiches": 30,
+    "passage_mmopk_national": 0,
+    "passage_universite": 0,
+    "capacites_universite": 0,
+    "insertion": 24
+   },
+   "licence": {
+    "fiches": 27,
+    "passage_mmopk_national": 0,
+    "passage_universite": 0,
+    "capacites_universite": 0,
+    "insertion": 6
+   },
+   "autre": {
+    "fiches": 15,
+    "passage_mmopk_national": 0,
+    "passage_universite": 0,
+    "capacites_universite": 0,
+    "insertion": 0
+   }
+  },
+  "libelles_paramedical": {
+   "DTS Imagerie médicale et radiologie thérapeutique": 36,
+   "D.E Ergothérapeute": 29,
+   "D.E manipulateur/trice en électroradiologie médicale": 28,
+   "Certificat de capacité d'Orthophoniste": 22,
+   "D.E Psychomotricien": 21,
+   "Certificat de capacité d'Orthoptiste": 21,
+   "D.E Pédicure-Podologue": 14,
+   "D.E Audioprothésiste": 11,
+   "FCIL": 9,
+   "Formation Bac+6": 6,
+   "D.E Technicien de Laboratoire Médical": 3
+  },
+  "passage_universite_raisons": {
+   "faculté partenaire non identifiée dans les données ouvertes": 205,
+   "hors du panel de 10 universités dont les pages ont été collectées à la main": 364,
+   "l'université ne publie pas de taux de passage sur les pages consultées": 231
+  },
+  "passage_national": [
+   {
+    "champ": "passage_mmopk_1_an_national",
+    "valeur": 19.5,
+    "millesime": "session 2024 (néo-bacheliers inscrits en 2022)",
+    "source_id": "sies_nf_2025_31"
+   },
+   {
+    "champ": "passage_mmopk_1_ou_2_ans_national",
+    "valeur": 25.7,
+    "millesime": "session 2024 (néo-bacheliers inscrits en 2022)",
+    "source_id": "sies_nf_2025_31"
+   },
+   {
+    "champ": "passage_mmopk_2_ans_national",
+    "valeur": 6.3,
+    "millesime": "session 2024 (néo-bacheliers inscrits en 2022)",
+    "source_id": "sies_nf_2025_31"
+   },
+   {
+    "champ": "passage_mmopk_kinesitherapie_national",
+    "valeur": 4.4,
+    "millesime": "session 2024 (néo-bacheliers inscrits en 2022)",
+    "source_id": "sies_nf_2025_31"
+   },
+   {
+    "champ": "passage_mmopk_maieutique_national",
+    "valeur": 1.2,
+    "millesime": "session 2024 (néo-bacheliers inscrits en 2022)",
+    "source_id": "sies_nf_2025_31"
+   },
+   {
+    "champ": "passage_mmopk_medecine_national",
+    "valeur": 14.1,
+    "millesime": "session 2024 (néo-bacheliers inscrits en 2022)",
+    "source_id": "sies_nf_2025_31"
+   },
+   {
+    "champ": "passage_mmopk_odontologie_national",
+    "valeur": 2.2,
+    "millesime": "session 2024 (néo-bacheliers inscrits en 2022)",
+    "source_id": "sies_nf_2025_31"
+   },
+   {
+    "champ": "passage_mmopk_pharmacie_national",
+    "valeur": 3.9,
+    "millesime": "session 2024 (néo-bacheliers inscrits en 2022)",
+    "source_id": "sies_nf_2025_31"
+   },
+   {
+    "champ": "passage_pass_las_ensemble_national",
+    "valeur": 40.1,
+    "millesime": "session 2024 (néo-bacheliers inscrits en 2022)",
+    "source_id": "sies_nf_2025_31"
+   }
+  ]
+ },
+ "M4_masters": {
+  "requete_origine": "SELECT champ, count(*), sum(statut = 'disponible'), group_concat(DISTINCT millesime) FROM valeur WHERE champ LIKE 'part_acceptes%' GROUP BY champ",
+  "origine_admis": {
+   "part_acceptes_but": {
+    "fiches": 480,
+    "disponible": 447,
+    "millesime": "session 2025"
+   },
+   "part_acceptes_femmes": {
+    "fiches": 480,
+    "disponible": 447,
+    "millesime": "session 2025"
+   },
+   "part_acceptes_licence_generale": {
+    "fiches": 480,
+    "disponible": 447,
+    "millesime": "session 2025"
+   },
+   "part_acceptes_licence_pro": {
+    "fiches": 480,
+    "disponible": 447,
+    "millesime": "session 2025"
+   },
+   "part_acceptes_meme_etablissement": {
+    "fiches": 480,
+    "disponible": 447,
+    "millesime": "session 2025"
+   }
+  },
+  "insersup_exploratoire": {
+   "masters_base": 480,
+   "retrouves_dans_brut_monmaster": 480,
+   "rattachables_paysage_mention": 453,
+   "dont_taux_emploi_12m_diffuse": 421,
+   "regle": "(id_paysage ou id_paysage_actuel, mention normée) == (Paysage, libelle_diplome normé) d'une ligne InserSup « Master LMD » ; grain mention x établissement, pas le parcours"
+  }
+ },
+ "M5_ecoles_ingenieurs": {
+  "requete_base": "SELECT type_libelle, filiere, count(*) FROM formation WHERE type = 'ecole_ingenieur' GROUP BY 1, 2",
+  "base": [
+   {
+    "type_libelle": "Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3)",
+    "filiere": "Formation Bac + 3",
+    "n": 30
+   },
+   {
+    "type_libelle": "Formation d'ingénieur en école d'ingénieurs, recrutement post-bac (bac + 5)",
+    "filiere": "Formation Bac + 4",
+    "n": 1
+   },
+   {
+    "type_libelle": "Formation d'ingénieur en école d'ingénieurs, recrutement post-bac (bac + 5)",
+    "filiere": "Formation d'ingénieur Bac + 5",
+    "n": 9
+   }
+  ],
+  "base_total": 40,
+  "open_data_parcoursup_2025": {
+   "lignes_fili_ecole_ingenieur": 585,
+   "par_filiere": {
+    "Formation d'ingénieur Bac + 5": 508,
+    "Formation Bac + 3": 76,
+    "Formation Bac + 4": 1
+   },
+   "uai_distincts": 242
+  },
+  "corpus_b2": {
+   "fiches": 585,
+   "domaine": {
+    "cyber": 15,
+    "ingenierie_industrielle": 540,
+    "informatique": 18,
+    "data_ia": 7,
+    "lettres_arts": 1,
+    "sciences_fondamentales": 4
+   },
+   "domaine_regle": {
+    "I08": 15,
+    "anterieur": 520,
+    "I10": 18,
+    "I09": 7,
+    "I07": 25
+   },
+   "dans_base": 40
+  }
+ },
+ "M6_bruts": {
+  "insersup_brut": {
+   "lignes": 20166,
+   "par_type_diplome": {
+    "Diplôme visé niveau bac + 3": 248,
+    "Diplôme visé niveau bac + 5 grade master": 1126,
+    "Diplôme visé niveau bac + 3 ou bac + 4 grade licence": 876,
+    "Diplôme visé niveau bac + 5": 92,
+    "Diplôme d'ingénieurs": 2673,
+    "Licence générale": 3433,
+    "Licence professionnelle": 3437,
+    "Master LMD": 7202,
+    "Diplôme visé niveau bac + 4": 21,
+    "Master MEEF": 350,
+    "Bachelor universitaire de technologie": 708
+   },
+   "promo": {
+    "2023,2024": 4634,
+    "2024": 5507,
+    "2023": 5075,
+    "2022,2023": 4950
+   },
+   "regime_genre_nationalite": {
+    "ensemble|ensemble|ensemble": 20166
+   },
+   "rempli": {
+    "tx_sortants_en_emploi_sal_fr_12": 13626,
+    "tx_sortants_en_emploi_sal_fr_24": 6810,
+    "tx_sortants_en_emploi_sal_fr_30": 6810,
+    "tx_sortants_en_emploi_stable_12": 13626,
+    "nb_poursuivants_6": 13607,
+    "salaire_q2_12": 0,
+    "salaire_q2_30": 0
+   }
+  },
+  "inserjeunes_bts_brut": {
+   "lignes": 35679,
+   "annee": {
+    "cumul 2022-2023": 5959,
+    "cumul 2019-2020": 6411,
+    "cumul 2020-2021": 5898,
+    "cumul 2021-2022": 5985,
+    "cumul 2023-2024": 6233,
+    "cumul 2018-2019": 5193
+   },
+   "rempli": {
+    "taux_poursuite_etudes": 26109,
+    "taux_emploi_6_mois": 14584,
+    "taux_emploi_12_mois": 14584,
+    "taux_emploi_18_mois": 12755,
+    "taux_emploi_24_mois": 12755
+   }
+  },
+  "inserjeunes_cfa_corpus": {
+   "lignes": 11314,
+   "cles": [
+    "annee",
+    "etablissement",
+    "niveau_orientia",
+    "part_autres_situations",
+    "part_emploi_6_mois_post",
+    "part_poursuite_etudes",
+    "region",
+    "source",
+    "taux_contrats_interrompus",
+    "taux_emploi",
+    "taux_emploi_6_mois_attendu",
+    "taux_poursuite_etudes",
+    "uai",
+    "valeur_ajoutee_emploi_6_mois"
+   ],
+   "annee": {
+    "cumul 2023-2024": 2758,
+    "cumul 2022-2023": 2527,
+    "cumul 2020-2021": 1767,
+    "cumul 2021-2022": 2288,
+    "cumul 2018-2019": 851,
+    "cumul 2019-2020": 1123
+   }
+  }
+ },
+ "M7_pages_publiques": {
+  "pages": 3465,
+  "non_rattachees": 0,
+  "releve": [
+   "2026-09-25T13:26:25+00:00",
+   "2026-09-25T15:01:00+00:00"
+  ],
+  "par_type": {
+   "psup:bts": {
+    "pages": 552,
+    "Poursuite d'études": {
+     "avec_texte": 545,
+     "textes_distincts": 518
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 545,
+     "textes_distincts": 535
+    }
+   },
+   "psup:las": {
+    "pages": 513,
+    "Poursuite d'études": {
+     "avec_texte": 449,
+     "textes_distincts": 353
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 449,
+     "textes_distincts": 358
+    }
+   },
+   "psup:cpge": {
+    "pages": 485,
+    "Poursuite d'études": {
+     "avec_texte": 485,
+     "textes_distincts": 464
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 485,
+     "textes_distincts": 452
+    }
+   },
+   "psup_app:bts": {
+    "pages": 433,
+    "Poursuite d'études": {
+     "avec_texte": 345,
+     "textes_distincts": 295
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 345,
+     "textes_distincts": 304
+    }
+   },
+   "psup:ifsi": {
+    "pages": 344,
+    "Poursuite d'études": {
+     "avec_texte": 336,
+     "textes_distincts": 119
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 336,
+     "textes_distincts": 100
+    }
+   },
+   "psup:pass": {
+    "pages": 287,
+    "Poursuite d'études": {
+     "avec_texte": 271,
+     "textes_distincts": 120
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 271,
+     "textes_distincts": 107
+    }
+   },
+   "psup:licence": {
+    "pages": 284,
+    "Poursuite d'études": {
+     "avec_texte": 263,
+     "textes_distincts": 247
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 263,
+     "textes_distincts": 239
+    }
+   },
+   "psup:diplome_sante": {
+    "pages": 181,
+    "Poursuite d'études": {
+     "avec_texte": 178,
+     "textes_distincts": 151
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 178,
+     "textes_distincts": 153
+    }
+   },
+   "psup:but": {
+    "pages": 124,
+    "Poursuite d'études": {
+     "avec_texte": 124,
+     "textes_distincts": 121
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 124,
+     "textes_distincts": 123
+    }
+   },
+   "psup:autre": {
+    "pages": 115,
+    "Poursuite d'études": {
+     "avec_texte": 107,
+     "textes_distincts": 100
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 106,
+     "textes_distincts": 102
+    }
+   },
+   "psup_app:titre_pro": {
+    "pages": 57,
+    "Poursuite d'études": {
+     "avec_texte": 17,
+     "textes_distincts": 14
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 17,
+     "textes_distincts": 14
+    }
+   },
+   "psup:ecole_ingenieur": {
+    "pages": 40,
+    "Poursuite d'études": {
+     "avec_texte": 34,
+     "textes_distincts": 26
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 34,
+     "textes_distincts": 29
+    }
+   },
+   "psup_app:autre": {
+    "pages": 25,
+    "Poursuite d'études": {
+     "avec_texte": 17,
+     "textes_distincts": 17
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 17,
+     "textes_distincts": 17
+    }
+   },
+   "psup:cupge": {
+    "pages": 14,
+    "Poursuite d'études": {
+     "avec_texte": 12,
+     "textes_distincts": 12
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 12,
+     "textes_distincts": 12
+    }
+   },
+   "psup_app:but": {
+    "pages": 7,
+    "Poursuite d'études": {
+     "avec_texte": 6,
+     "textes_distincts": 6
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 6,
+     "textes_distincts": 6
+    }
+   },
+   "psup_app:diplome_sante": {
+    "pages": 4,
+    "Poursuite d'études": {
+     "avec_texte": 3,
+     "textes_distincts": 3
+    },
+    "Débouchés professionnels": {
+     "avec_texte": 3,
+     "textes_distincts": 3
+    }
+   }
+  },
+  "reussite": {
+   "psup:autre | Taux de passage en 2ème année": {
+    "pages": 1,
+    "valeurs_distinctes": 1,
+    "non_disponible": 1,
+    "exemples": [
+     "Données non disponibles"
+    ]
+   },
+   "psup:autre | Taux de réussite en 2 ou 3 ans": {
+    "pages": 1,
+    "valeurs_distinctes": 1,
+    "non_disponible": 1,
+    "exemples": [
+     "Donnée non disponible"
+    ]
+   },
+   "psup:bts | Taux de passage en 2ème année": {
+    "pages": 472,
+    "valeurs_distinctes": 3,
+    "non_disponible": 271,
+    "exemples": [
+     "Données non disponibles",
+     "Taux : 85.3% tous bacs confondus",
+     "Taux : 86% tous bacs confondus"
+    ]
+   },
+   "psup:bts | Taux de réussite en 2 ou 3 ans": {
+    "pages": 545,
+    "valeurs_distinctes": 3,
+    "non_disponible": 344,
+    "exemples": [
+     "51.2% tous bacs confondus",
+     "54.6% tous bacs confondus",
+     "Donnée non disponible"
+    ]
+   },
+   "psup:but | Taux de passage en 2ème année": {
+    "pages": 113,
+    "valeurs_distinctes": 4,
+    "non_disponible": 0,
+    "exemples": [
+     "Taux : 64.3% tous bacs confondus",
+     "Taux : 64.4% tous bacs confondus",
+     "Taux : 72.6% tous bacs confondus",
+     "Taux : 75.8% tous bacs confondus"
+    ]
+   },
+   "psup:but | Taux de réussite en 2 ou 3 ans": {
+    "pages": 113,
+    "valeurs_distinctes": 4,
+    "non_disponible": 0,
+    "exemples": [
+     "46.4% tous bacs confondus",
+     "49.2% tous bacs confondus",
+     "53% tous bacs confondus",
+     "64.8% tous bacs confondus"
+    ]
+   },
+   "psup:cpge | Taux de passage en 2ème année": {
+    "pages": 485,
+    "valeurs_distinctes": 8,
+    "non_disponible": 0,
+    "exemples": [
+     "Taux : 79.5% tous bacs confondus",
+     "Taux : 82.1% tous bacs confondus",
+     "Taux : 82.6% tous bacs confondus",
+     "Taux : 84.6% tous bacs confondus"
+    ]
+   },
+   "psup:las | Taux de passage en 2ème année": {
+    "pages": 447,
+    "valeurs_distinctes": 30,
+    "non_disponible": 48,
+    "exemples": [
+     "Données non disponibles",
+     "Taux : 0% tous bacs confondus",
+     "Taux : 1,4% tous bacs confondus",
+     "Taux : 10% tous bacs confondus"
+    ]
+   },
+   "psup:licence | Taux de passage en 2ème année": {
+    "pages": 263,
+    "valeurs_distinctes": 18,
+    "non_disponible": 27,
+    "exemples": [
+     "Données non disponibles",
+     "Taux : 36.4% tous bacs confondus",
+     "Taux : 39.1% tous bacs confondus",
+     "Taux : 41.1% tous bacs confondus"
+    ]
+   },
+   "psup:licence | Taux de réussite en 3 ou 4 ans": {
+    "pages": 263,
+    "valeurs_distinctes": 17,
+    "non_disponible": 27,
+    "exemples": [
+     "23.4% tous bacs confondus",
+     "25.1% tous bacs confondus",
+     "29.8% tous bacs confondus",
+     "30.3% tous bacs confondus"
+    ]
+   },
+   "psup:pass | Taux de passage en 2ème année": {
+    "pages": 271,
+    "valeurs_distinctes": 1,
+    "non_disponible": 0,
+    "exemples": [
+     "Taux : 31,0% tous bacs confondus"
+    ]
+   },
+   "psup:pass | Taux de réussite en 3 ou 4 ans": {
+    "pages": 271,
+    "valeurs_distinctes": 1,
+    "non_disponible": 271,
+    "exemples": [
+     "Donnée non disponible"
+    ]
+   }
+  },
+  "pages_avec_section_reussite": 2125,
+  "grain_taux_de_passage": {
+   "psup:autre": {
+    "cles_filiere_specialite": 1,
+    "cles_a_plus_d_une_valeur": 0,
+    "etablissements": 1,
+    "etablissements_a_plus_d_une_valeur": 0
+   },
+   "psup:bts": {
+    "cles_filiere_specialite": 5,
+    "cles_a_plus_d_une_valeur": 0,
+    "etablissements": 343,
+    "etablissements_a_plus_d_une_valeur": 33
+   },
+   "psup:but": {
+    "cles_filiere_specialite": 4,
+    "cles_a_plus_d_une_valeur": 0,
+    "etablissements": 90,
+    "etablissements_a_plus_d_une_valeur": 20
+   },
+   "psup:cpge": {
+    "cles_filiere_specialite": 8,
+    "cles_a_plus_d_une_valeur": 0,
+    "etablissements": 249,
+    "etablissements_a_plus_d_une_valeur": 128
+   },
+   "psup:las": {
+    "cles_filiere_specialite": 271,
+    "cles_a_plus_d_une_valeur": 0,
+    "etablissements": 110,
+    "etablissements_a_plus_d_une_valeur": 65
+   },
+   "psup:licence": {
+    "cles_filiere_specialite": 28,
+    "cles_a_plus_d_une_valeur": 0,
+    "etablissements": 94,
+    "etablissements_a_plus_d_une_valeur": 59
+   },
+   "psup:pass": {
+    "cles_filiere_specialite": 137,
+    "cles_a_plus_d_une_valeur": 0,
+    "etablissements": 42,
+    "etablissements_a_plus_d_une_valeur": 0
+   }
+  },
+  "temoin_poursuite": {
+   "pages_avec_la_chaine": 3192,
+   "ratees": 0,
+   "texte_trop_court": 0
+  },
+  "total_avec_texte": {
+   "Poursuite d'études": 3192,
+   "Débouchés professionnels": 3191
+  }
+ },
+ "M8_rome_corpus": {
+  "fiches_psup_base_retrouvees": 2939,
+  "fiches_psup_base": 2939,
+  "debouches_rome_par_type": {
+   "bts": 380,
+   "but": 45,
+   "autre": 58,
+   "diplome_sante": 181,
+   "ifsi": 344,
+   "licence": 36,
+   "ecole_ingenieur": 8,
+   "pass": 287,
+   "las": 2
+  },
+  "provenance": {
+   "rome_4_0": 1089,
+   "None": 252
+  }
+ },
+ "M9_corpus_v1": {
+  "corpus": {
+   "insersup_corpus": {
+    "lignes": 368,
+    "lu_par": [
+     "src/collect/build_insersup_corpus.py",
+     "src/collect/insersup_attach.py",
+     "src/collect/run_merge_v3.py",
+     "src/rag/embeddings.py"
+    ],
+    "lu_par_le_code_servi": []
+   },
+   "inserjeunes_cfa": {
+    "lignes": 11314,
+    "lu_par": [
+     "src/collect/inserjeunes.py",
+     "src/collect/merge.py",
+     "src/collect/run_merge_v2.py",
+     "src/collect/run_merge_v3.py",
+     "src/rag/embeddings.py",
+     "src/rag/fact_card.py"
+    ],
+    "lu_par_le_code_servi": []
+   },
+   "inserjeunes_lycee_pro_corpus": {
+    "lignes": 2693,
+    "lu_par": [
+     "src/collect/build_inserjeunes_lycee_pro_corpus.py",
+     "src/collect/run_merge_v3.py"
+    ],
+    "lu_par_le_code_servi": []
+   },
+   "cereq_insertion_stats": {
+    "lignes": 43,
+    "lu_par": [
+     "src/collect/cereq.py",
+     "src/collect/run_merge_v2.py"
+    ],
+    "lu_par_le_code_servi": []
+   },
+   "parcours_bacheliers_licence": {
+    "lignes": 5508,
+    "lu_par": [
+     "src/collect/parcours_bacheliers.py",
+     "src/rag/fact_card.py"
+    ],
+    "lu_par_le_code_servi": []
+   },
+   "parcours_bacheliers_corpus": {
+    "lignes": 151,
+    "lu_par": [
+     "src/collect/parcours_bacheliers.py",
+     "src/collect/run_merge_v3.py",
+     "src/experimental/multi_corpus.py"
+    ],
+    "lu_par_le_code_servi": []
+   },
+   "ip_doc_doctorat": {
+    "lignes": 240,
+    "lu_par": [
+     "src/collect/build_doctorat_corpus.py",
+     "src/collect/ip_doc_doctorat.py",
+     "src/collect/run_merge_v3.py",
+     "src/rag/fact_card.py"
+    ],
+    "lu_par_le_code_servi": []
+   },
+   "metiers_corpus": {
+    "lignes": 1075,
+    "lu_par": [
+     "src/collect/build_metiers_corpus.py",
+     "src/collect/build_onisep_metiers_corpus.py",
+     "src/collect/build_rome_corpus.py",
+     "src/collect/parcours_bacheliers.py",
+     "src/collect/run_merge_v3.py",
+     "src/experimental/multi_corpus.py",
+     "src/rag/fact_card.py"
+    ],
+    "lu_par_le_code_servi": []
+   },
+   "ideo_fiches_metiers": {
+    "lignes": 1075,
+    "lu_par": [
+     "src/collect/build_metiers_corpus.py",
+     "src/collect/ideo_fiches.py"
+    ],
+    "lu_par_le_code_servi": []
+   },
+   "onisep_metiers": {
+    "lignes": 1518,
+    "lu_par": [
+     "src/collect/build_onisep_metiers_corpus.py",
+     "src/collect/ideo_fiches.py",
+     "src/collect/onisep_metiers.py",
+     "src/collect/run_merge_v3.py",
+     "src/rag/fact_card.py"
+    ],
+    "lu_par_le_code_servi": []
+   },
+   "dares_metiers_2030": {
+    "lignes": 1049,
+    "lu_par": [
+     "src/collect/build_dares_corpus.py",
+     "src/collect/dares_metiers_2030.py",
+     "src/rag/fact_card.py"
+    ],
+    "lu_par_le_code_servi": []
+   },
+   "apec_stats_2025": {
+    "lignes": 7,
+    "lu_par": [],
+    "lu_par_le_code_servi": []
+   },
+   "rncp_certifications": {
+    "lignes": 6590,
+    "lu_par": [
+     "src/collect/build_france_comp_blocs_corpus.py",
+     "src/collect/rncp.py",
+     "src/collect/run_merge_v2.py",
+     "src/collect/run_merge_v3.py"
+    ],
+    "lu_par_le_code_servi": []
+   }
+  }
+ },
+ "M10_monmaster": {
+  "cache_fichiers": 178,
+  "cache_cles": 69,
+  "cache_cles_suites": [],
+  "open_data_cles": 144,
+  "open_data_cles_suites": []
+ }
+}
