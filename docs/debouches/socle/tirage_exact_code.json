@@ -1,0 +1,44 @@
+{
+ "graine": 20261002,
+ "par_strate": {
+  "bts (uai_specialite)": {
+   "liens": 299,
+   "tires": 30,
+   "par_domaine": {
+    "informatique": 27,
+    "sante": 3
+   }
+  },
+  "but (paysage_etablissement)": {
+   "liens": 49,
+   "tires": 30,
+   "par_domaine": {
+    "informatique": 15,
+    "sante": 15
+   }
+  },
+  "las (universite_de_la_fiche)": {
+   "liens": 100,
+   "tires": 30,
+   "par_domaine": {
+    "sante": 30
+   }
+  },
+  "licence (paysage_etablissement)": {
+   "liens": 20,
+   "tires": 20,
+   "par_domaine": {
+    "informatique": 16,
+    "sante": 3,
+    "sciences_fondamentales": 1
+   }
+  },
+  "pass (universite_de_la_fiche)": {
+   "liens": 116,
+   "tires": 30,
+   "par_domaine": {
+    "sante": 30
+   }
+  }
+ }
+}

@@ -45,7 +45,12 @@ CREATE TABLE source (
     licence TEXT,
     collecte TEXT,
     sha256 TEXT,
-    lignes INTEGER
+    lignes INTEGER,
+    niveau TEXT NOT NULL CHECK (niveau IN ('etat', 'organisme', 'etablissement')),
+    licence_statut TEXT NOT NULL CHECK (licence_statut IN ('ouverte', 'ouverte_info_publique', 'accord_ecrit',
+        'non_etablie', 'interdite')),
+    licence_etablie INTEGER NOT NULL CHECK (licence_etablie IN (0, 1)),
+    licence_motif TEXT NOT NULL
 );
 CREATE TABLE champ (
     champ TEXT PRIMARY KEY,
@@ -124,30 +129,6 @@ CREATE TABLE valeur (
     CHECK (statut = 'non_disponible' OR source_id IS NOT NULL),
     CHECK (source_id IS NOT NULL OR identifiant_source IS NULL)
 );
-CREATE TABLE insertion_ligne (
-    id TEXT NOT NULL REFERENCES formation(id),
-    rang INTEGER NOT NULL,
-    dispositif TEXT,
-    promotion TEXT,
-    regime TEXT,
-    granularite TEXT,
-    etablissement TEXT,
-    diplome TEXT,
-    effectif_sortants NUMERIC,
-    effectif_poursuivants NUMERIC,
-    taux_emploi_6m NUMERIC,
-    taux_emploi_12m NUMERIC,
-    taux_poursuite_etudes NUMERIC,
-    taux_emploi_salarie_fr_6m NUMERIC,
-    taux_emploi_salarie_fr_12m NUMERIC,
-    taux_emploi_salarie_fr_18m NUMERIC,
-    taux_emploi_stable_12m NUMERIC,
-    salaire_median_net_12m_eur NUMERIC,
-    non_diffuse TEXT,
-    perimetre_json TEXT,
-    source_id TEXT NOT NULL REFERENCES source(source_id),
-    PRIMARY KEY (id, rang)
-);
 CREATE TABLE alternance_lien (
     id TEXT NOT NULL REFERENCES formation(id),
     id_apprentissage TEXT NOT NULL,
@@ -182,10 +163,136 @@ CREATE INDEX lieu_insee ON lieu(code_insee);
 CREATE INDEX commune_cle ON commune(cle);
 """
 
+# Tables du graphe des débouchés (contrat docs/debouches/CONTRAT-donnees-debouches.md v1.1, section 2), construites
+# par `src.collect.graphe_debouches` ; les vues de lecture (`valeur_lue`, `insertion_lue`) sont écrites par ce module.
+SCHEMA_GRAPHE = """
+CREATE TABLE noeud (
+    noeud_id TEXT PRIMARY KEY,
+    type_noeud TEXT NOT NULL CHECK (type_noeud IN ('formation', 'etablissement', 'diplome_etablissement',
+        'diplome_national', 'filiere', 'groupe', 'classe_seconde_annee', 'cible', 'national')),
+    libelle TEXT NOT NULL,
+    type_formation TEXT,
+    formation_id TEXT REFERENCES formation(id),
+    cree_par_regle TEXT NOT NULL,
+    attributs_json TEXT,
+    CHECK ((type_noeud = 'formation') = (formation_id IS NOT NULL))
+);
+CREATE TABLE identifiant (
+    noeud_id TEXT NOT NULL REFERENCES noeud(noeud_id),
+    systeme TEXT NOT NULL,
+    valeur TEXT NOT NULL,
+    source_id TEXT REFERENCES source(source_id),
+    PRIMARY KEY (noeud_id, systeme, valeur)
+);
+CREATE TABLE indicateur (
+    indicateur TEXT PRIMARY KEY,
+    famille TEXT NOT NULL CHECK (famille IN ('poursuite', 'insertion', 'reussite', 'capacite', 'contexte')),
+    unite TEXT NOT NULL,
+    type_portee TEXT NOT NULL,
+    definition TEXT NOT NULL,
+    ne_dit_pas TEXT NOT NULL
+);
+CREATE TABLE regle (
+    regle_id TEXT PRIMARY KEY,
+    version TEXT NOT NULL,
+    nomenclature TEXT NOT NULL CHECK (nomenclature <> ''),
+    description TEXT NOT NULL
+);
+CREATE TABLE fait (
+    fait_id TEXT PRIMARY KEY,
+    portee TEXT NOT NULL REFERENCES noeud(noeud_id),
+    indicateur TEXT NOT NULL REFERENCES indicateur(indicateur),
+    famille TEXT NOT NULL,
+    valeur_num NUMERIC,
+    valeur_texte TEXT,
+    unite TEXT,
+    horizon_mois INTEGER,
+    population TEXT,
+    denominateur_type TEXT CHECK (denominateur_type IN ('effectif_classe', 'candidats', 'repondants', 'sortants',
+        'inscrits', 'inconnu')),
+    effectif NUMERIC,
+    millesime TEXT,
+    methode_code TEXT,
+    methode_texte TEXT,
+    source_id TEXT REFERENCES source(source_id),
+    cible TEXT REFERENCES noeud(noeud_id),
+    origine TEXT,
+    date_releve TEXT,
+    derive_de TEXT,
+    formule TEXT,
+    statistique TEXT CHECK (statistique IN ('mediane', 'moyenne', 'q1', 'q3', 'taux', 'effectif', 'nombre', 'texte')),
+    primes TEXT CHECK (primes IN ('avec', 'sans', 'non_dit')),
+    domaine_portee TEXT,
+    comparateur TEXT NOT NULL DEFAULT '=' CHECK (comparateur IN ('=', '>=', '<=', 'environ')),
+    periode_debut TEXT,
+    periode_fin TEXT,
+    voie_admission TEXT,
+    ligne_regroupement INTEGER NOT NULL DEFAULT 0,
+    groupe_parent TEXT,
+    double_comptage_possible INTEGER NOT NULL DEFAULT 0,
+    denombre_par_nous INTEGER NOT NULL DEFAULT 0,
+    non_diffuse INTEGER NOT NULL DEFAULT 0 CHECK (non_diffuse IN (0, 1)),
+    fin_observation INTEGER,
+    courant INTEGER NOT NULL CHECK (courant IN (0, 1)),
+    CHECK (non_diffuse = 1 OR valeur_num IS NOT NULL OR valeur_texte IS NOT NULL),
+    CHECK (non_diffuse = 0 OR (valeur_num IS NULL AND valeur_texte IS NULL))
+);
+CREATE TABLE lien (
+    de TEXT NOT NULL REFERENCES noeud(noeud_id),
+    vers TEXT NOT NULL REFERENCES noeud(noeud_id),
+    nature TEXT NOT NULL CHECK (nature IN ('releve_de', 'mene_a_observe', 'mene_a_reglementaire',
+        'compatible_reglementaire', 'alimente')),
+    statut TEXT NOT NULL CHECK (statut IN ('exact_code', 'propose', 'valide', 'rejete')),
+    regle_id TEXT NOT NULL REFERENCES regle(regle_id),
+    regle_version TEXT NOT NULL,
+    relu_par TEXT,
+    relu_le TEXT,
+    preuve TEXT,
+    motif TEXT,
+    ordre INTEGER,
+    PRIMARY KEY (de, vers, nature)
+);
+CREATE TABLE compatibilite (
+    indicateur TEXT NOT NULL REFERENCES indicateur(indicateur),
+    type_source TEXT NOT NULL,
+    type_formation TEXT NOT NULL,
+    espace TEXT NOT NULL,
+    autorise INTEGER NOT NULL CHECK (autorise = 1),
+    PRIMARY KEY (indicateur, type_source, type_formation, espace)
+);
+CREATE TABLE compatibilite_domaine (
+    systeme TEXT NOT NULL,
+    discipline TEXT NOT NULL,
+    domaine TEXT NOT NULL,
+    statut TEXT NOT NULL CHECK (statut IN ('concorde', 'suppose')),
+    note TEXT,
+    PRIMARY KEY (systeme, discipline, domaine)
+);
+CREATE TABLE projection_lecture (
+    indicateur TEXT NOT NULL REFERENCES indicateur(indicateur),
+    horizon_mois INTEGER,
+    cible TEXT NOT NULL CHECK (cible IN ('valeur', 'insertion')),
+    colonne TEXT NOT NULL,
+    ordre INTEGER NOT NULL,
+    PRIMARY KEY (indicateur, horizon_mois, cible)
+);
+CREATE INDEX lien_de ON lien(de);
+CREATE INDEX fait_portee ON fait(portee);
+"""
+
+# Clés primaires des tables du graphe : ordre d'écriture et empreinte canonique (src.base_c.CLES).
+CLES_GRAPHE = {
+    "noeud": ("noeud_id",), "identifiant": ("noeud_id", "systeme", "valeur"), "indicateur": ("indicateur",),
+    "regle": ("regle_id",), "fait": ("fait_id",), "lien": ("de", "vers", "nature"),
+    "compatibilite": ("indicateur", "type_source", "type_formation", "espace"),
+    "compatibilite_domaine": ("systeme", "discipline", "domaine"),
+    "projection_lecture": ("indicateur", "horizon_mois", "cible"),
+}
+
 # Clés primaires par table : ordre d'insertion et empreinte canonique.
 CLES = {
     "source": ("source_id",), "champ": ("champ",), "formation": ("id",), "lieu": ("id", "rang"),
-    "valeur": ("id", "champ", "session"), "insertion_ligne": ("id", "rang"),
+    "valeur": ("id", "champ", "session"),
     "alternance_lien": ("id", "id_apprentissage"), "concept": ("concept_id",),
     "commune": ("code_insee",), "meta": ("cle",),
 }

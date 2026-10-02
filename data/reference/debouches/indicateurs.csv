@@ -1,0 +1,41 @@
+indicateur;famille;unite;type_portee;definition;ne_dit_pas
+capacites_mmopk_kinesitherapie_las;capacite;places;etablissement;Places en kinesitherapie (voie LAS) publiées par l'université.;
+capacites_mmopk_kinesitherapie_pass;capacite;places;etablissement;Places en kinesitherapie (voie PASS) publiées par l'université.;
+capacites_mmopk_kinesitherapie_total;capacite;places;etablissement;Places en kinesitherapie (toutes voies) publiées par l'université.;
+capacites_mmopk_maieutique_las;capacite;places;etablissement;Places en maieutique (voie LAS) publiées par l'université.;
+capacites_mmopk_maieutique_pass;capacite;places;etablissement;Places en maieutique (voie PASS) publiées par l'université.;
+capacites_mmopk_maieutique_passerelles;capacite;places;etablissement;Places en maieutique (passerelles) publiées par l'université.;
+capacites_mmopk_maieutique_total;capacite;places;etablissement;Places en maieutique (toutes voies) publiées par l'université.;
+capacites_mmopk_medecine_las;capacite;places;etablissement;Places en medecine (voie LAS) publiées par l'université.;
+capacites_mmopk_medecine_pass;capacite;places;etablissement;Places en medecine (voie PASS) publiées par l'université.;
+capacites_mmopk_medecine_passerelles;capacite;places;etablissement;Places en medecine (passerelles) publiées par l'université.;
+capacites_mmopk_medecine_total;capacite;places;etablissement;Places en medecine (toutes voies) publiées par l'université.;
+capacites_mmopk_odontologie_las;capacite;places;etablissement;Places en odontologie (voie LAS) publiées par l'université.;
+capacites_mmopk_odontologie_pass;capacite;places;etablissement;Places en odontologie (voie PASS) publiées par l'université.;
+capacites_mmopk_odontologie_passerelles;capacite;places;etablissement;Places en odontologie (passerelles) publiées par l'université.;
+capacites_mmopk_odontologie_total;capacite;places;etablissement;Places en odontologie (toutes voies) publiées par l'université.;
+capacites_mmopk_pharmacie_las;capacite;places;etablissement;Places en pharmacie (voie LAS) publiées par l'université.;
+capacites_mmopk_pharmacie_pass;capacite;places;etablissement;Places en pharmacie (voie PASS) publiées par l'université.;
+capacites_mmopk_pharmacie_passerelles;capacite;places;etablissement;Places en pharmacie (passerelles) publiées par l'université.;
+capacites_mmopk_pharmacie_total;capacite;places;etablissement;Places en pharmacie (toutes voies) publiées par l'université.;
+capacites_mmopk_total;capacite;places;etablissement;Total des places publiées par l'université.;
+effectif_cohorte_national;reussite;étudiants;filiere;Néo-bacheliers inscrits en 2022 dans la voie, en France.;
+effectif_poursuivants;poursuite;effectif;diplome_etablissement;InserSup : nombre de diplômés qui ont poursuivi des études (nb_poursuivants).;Ne dit pas dans quelle formation.
+effectif_sortants;insertion;effectif;diplome_etablissement;InserSup : nombre de diplômés qui n'ont pas poursuivi d'études (nb_sortants).;Dénombrement, pas un taux.
+passage_mmopk_1_an_national;reussite;%;filiere;Passage en MMOPK en 1 an, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024.;Le taux de cette université-là.
+passage_mmopk_1_ou_2_ans_national;reussite;%;filiere;Passage en MMOPK en 1 ou 2 ans, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024.;Le taux de cette université-là.
+passage_mmopk_2_ans_national;reussite;%;filiere;Passage en MMOPK en 2 ans, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024.;Le taux de cette université-là.
+passage_mmopk_kinesitherapie_national;reussite;%;filiere;Taux national par filière de la voie.;Le taux de cette université-là.
+passage_mmopk_maieutique_national;reussite;%;filiere;Taux national par filière de la voie.;Le taux de cette université-là.
+passage_mmopk_medecine_national;reussite;%;filiere;Taux national par filière de la voie.;Le taux de cette université-là.
+passage_mmopk_odontologie_national;reussite;%;filiere;Taux national par filière de la voie.;Le taux de cette université-là.
+passage_mmopk_pharmacie_national;reussite;%;filiere;Taux national par filière de la voie.;Le taux de cette université-là.
+passage_pass_las_ensemble_national;reussite;%;filiere;Passage en MMOPK, PASS et LAS ensemble, taux national de la voie (PASS ou LAS), néo-bacheliers inscrits en 2022, résultats de la session 2024.;Le taux de cette université-là.
+salaire_median_net;insertion;eur_net_mensuel;diplome_etablissement;InserSup : salaire net mensuel médian des sortants en emploi salarié, n mois après le diplôme (salaire_q2).;"Médiane des salariés seulement ; ne décrit pas les non-salariés."
+sante.capacites_universite;capacite;détails;etablissement;Capacités d'accueil en 2e année MMOPK publiées par l'université (panel de 10 universités).;Le nombre de places pour un parcours LAS précis.
+sante.passage_national;reussite;détails;filiere;Taux national de passage en 2e année de médecine, maïeutique, odontologie, pharmacie ou kiné (SIES, Note Flash n°31).;Le taux de cette université-là.
+sante.reforme_2027;contexte;texte;national;Lien vers la fiche concept (annonce du 17/04/2026, aucun texte au Journal officiel au 23/09/2026).;Qu'elle est acquise.
+taux_emploi;insertion;%;diplome_etablissement;InserJeunes : part des sortants de la formation en emploi salarié en France, n mois après la sortie.;"Ne compte pas les élèves qui poursuivent leurs études ; ne dit rien de la nature ni de la durée du contrat."
+taux_emploi_salarie_fr;insertion;%;diplome_etablissement;InserSup : part des sortants diplômés en emploi salarié en France, n mois après le diplôme.;Ne compte ni les poursuivants ni l'emploi non salarié ou à l'étranger.
+taux_emploi_stable;insertion;%;diplome_etablissement;InserSup : part des sortants diplômés en emploi stable (CDI, fonctionnaire, non salarié), n mois après le diplôme.;Ne compte pas les poursuivants.
+taux_poursuite_etudes;poursuite;%;diplome_etablissement;InserJeunes : part des inscrits en dernière année qui poursuivent des études l'année suivante.;Ne dit pas dans quelle formation.

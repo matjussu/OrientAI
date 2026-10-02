@@ -1,0 +1,724 @@
+"""Socle du graphe des débouchés dans la base C (étape 3 du chantier débouchés).
+
+Contrat : `docs/debouches/CONTRAT-donnees-debouches.md` v1.1 (sections 2, 5, 6, 7, 13). Ordre
+2026-10-02-2125 (Jarvis), plan court validé avec les décisions D1 à D7.
+
+Ce module :
+- construit les tables du graphe (noeud, identifiant, indicateur, fait, lien, regle, compatibilite,
+  compatibilite_domaine, projection_lecture) à partir des lignes déjà calculées par `base_etape_c` ;
+- y migre les débouchés existants (D1) : l'insertion (ex-`insertion_ligne`), les taux nationaux de passage en
+  MMOPK et le concept de la réforme 2027 (ex-`valeur` de portée nationale), les capacités MMOPK des universités
+  (ex-`valeur` de portée université). Les lignes migrées sortent de `valeur` ; `insertion_ligne` disparaît : une
+  donnée, un seul endroit ;
+- écrit les vues de lecture (`fait_expose`, `valeur_lue`, `insertion_lue`) qui remettent les faits à la forme que
+  lisent les outils, de sorte que leurs sorties restent identiques à l'octet (preuve : docs/debouches/socle/) ;
+- contrôle la base construite (contrôles bloquants du contrat, 7.4) et liste les alarmes non bloquantes.
+
+Non migré, et pourquoi (D1, décision Jarvis du 02/10) : le coût, l'alternance et les chiffres d'admission
+(règles constante_type_statut, onisep_uai*, regle_legale_apprentissage, meme_diplome_meme_uai_ou_meme_commune)
+ne sont pas des débouchés ; ils restent dans `valeur`, hors du graphe. Les absences (`non_disponible` et leur
+raison) restent aussi dans `valeur` : elles ne portent aucun chiffre.
+
+Levier de falsification (jamais en prod) : `ORIENTIA_SABOTAGE_SOCLE=<nom>` (liste dans SABOTAGES) ; chaque
+sabotage casse une garantie dans la base construite et le contrôle qui la garde doit arrêter la construction.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import os
+import re
+import sqlite3
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from src.base_c import CLES_GRAPHE, SCHEMA_GRAPHE  # noqa: F401 - réexportés pour la construction
+from src.collect.insertion import norme_libelle
+
+RACINE = Path(__file__).resolve().parents[2]
+REFERENCES = RACINE / "data/reference/debouches"
+
+STATUTS_EXPOSES = ("exact_code", "valide")
+LICENCES_EXPOSEES = ("ouverte", "ouverte_info_publique", "accord_ecrit")
+# Fraîcheur (contrat 8, Q10 validée) : un fait dont l'observation a fini il y a plus de 8 ans n'est jamais rendu.
+FRAICHEUR_MAX_ANS = 8
+# Raison écrite quand tous les liens d'insertion d'une fiche attendent une relecture. Texte provisoire : aucune mise
+# en prod tant que Matteo n'a pas relu ces liens (Q8, décision Jarvis D2) ; le libellé définitif est au lot d'affichage.
+RAISON_A_RELIRE = "rattachement de cette formation à la ligne de la source en cours de relecture"
+# Prédicat des doubles diplômes, repris de la mesure C11 (docs/debouches/mesures/contrat.py).
+MOTS_DOUBLE = ("double", "bi-licence", "bidisciplinaire")
+SYSTEMES_SUPPOSES = ("nsf_mefstat11_supposee",)
+
+COLONNES_INSERTION = ("id", "rang", "dispositif", "promotion", "regime", "granularite", "etablissement", "diplome",
+                      "effectif_sortants", "effectif_poursuivants", "taux_emploi_6m", "taux_emploi_12m",
+                      "taux_poursuite_etudes", "taux_emploi_salarie_fr_6m", "taux_emploi_salarie_fr_12m",
+                      "taux_emploi_salarie_fr_18m", "taux_emploi_stable_12m", "salaire_median_net_12m_eur",
+                      "non_diffuse", "perimetre_json", "source_id")
+COLONNES_VALEUR = ("id", "champ", "session", "valeur_num", "valeur_texte", "unite", "statut", "raison", "source_id",
+                   "millesime", "identifiant_source", "rattachement", "portee")
+
+SABOTAGES = {
+    "matrice": "S1 : les taux de passage en MMOPK (filière PASS) reliés à un master d'informatique",
+    "domaine_cle": "S1 bis : une licence d'informatique reliée en exact_code au noeud InserSup d'une mention de santé",
+    "domaine_large": "S1 ter : une fiche de santé reliée par un lien valide (relu à tort) à un noeud d'informatique",
+    "portee": "S2 : un fait de la filière PASS porté par une formation",
+    "origine": "S3 : un fait sans origine",
+    "niveau": "S4 : un fait dérivé de deux sources de niveaux différents",
+    "statut": "S5 : la vue de lecture rend aussi les liens propose",
+    "relecteur": "S6 : un lien valide sans relecteur",
+    "derive": "S7 : un taux d'emploi d'un même millésime modifié (+1)",
+    "b1": "S9 : une LAS reliée à une ligne InserSup « Licence générale »",
+    "qualificatifs": "S10 : un taux sans millésime ni population",
+    "licence": "S15 : la vue de lecture rend une source « interdite »",
+    "sous_type": "S16 : un bachelor relié au diplôme d'ingénieur de son école",
+    "resume": "un résumé d'insertion qui ne dit plus le nombre de lignes rendues",
+}
+
+
+def sabotage() -> str | None:
+    s = os.environ.get("ORIENTIA_SABOTAGE_SOCLE") or None
+    if s is not None and s not in SABOTAGES:
+        raise ValueError(f"ORIENTIA_SABOTAGE_SOCLE={s!r} inconnu ; connus : {', '.join(SABOTAGES)}")
+    return s
+
+
+# ── Références versionnées ─────────────────────────────────────────────────────────────────
+def lire_csv(p: Path) -> list[dict]:
+    with p.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter=";"))
+
+
+def _horizon(texte: str) -> int | None:
+    return int(texte) if texte not in ("", None) else None
+
+
+@dataclass
+class References:
+    dossier: Path = REFERENCES
+    indicateurs: list[dict] = field(default_factory=list)
+    projection: list[dict] = field(default_factory=list)
+    compatibilite: list[dict] = field(default_factory=list)
+    compatibilite_domaine: list[dict] = field(default_factory=list)
+    regles: dict[str, dict] = field(default_factory=dict)
+    sources: dict[str, dict] = field(default_factory=dict)
+    liens_releves: list[dict] = field(default_factory=list)
+    derive: list[dict] = field(default_factory=list)
+    acquittements: list[dict] = field(default_factory=list)
+
+    @classmethod
+    def charger(cls, dossier: Path = REFERENCES) -> "References":
+        r = cls(dossier=dossier)
+        r.indicateurs = lire_csv(dossier / "indicateurs.csv")
+        r.projection = lire_csv(dossier / "projection_lecture.csv")
+        r.compatibilite = lire_csv(dossier / "compatibilite.csv")
+        r.compatibilite_domaine = lire_csv(dossier / "compatibilite_domaine.csv")
+        r.regles = {x["regle_id"]: x for x in lire_csv(dossier / "regles.csv")}
+        r.sources = {x["source_id"]: x for x in lire_csv(dossier / "sources_statut.csv")}
+        r.liens_releves = lire_csv(dossier / "liens_releves.csv")
+        r.derive = lire_csv(dossier / "derive_reference.csv") if (dossier / "derive_reference.csv").exists() else []
+        r.acquittements = lire_csv(dossier / "acquittements.csv")
+        return r
+
+    def fichiers(self) -> list[Path]:
+        return sorted(p for p in self.dossier.glob("*.csv"))
+
+
+def colonnes_source(sources: list[dict], refs: References) -> list[dict]:
+    """Ajoute niveau et statut de licence à chaque source ; une source sans statut écrit arrête la construction."""
+    manquantes = sorted({s["source_id"] for s in sources} - set(refs.sources))
+    if manquantes:
+        raise ValueError(f"sources sans niveau ni statut de licence dans sources_statut.csv : {manquantes}")
+    out = []
+    for s in sources:
+        st = refs.sources[s["source_id"]]
+        out.append({**s, "niveau": st["niveau"], "licence_statut": st["licence_statut"],
+                    "licence_etablie": int(st["licence_etablie"]), "licence_motif": st["motif"]})
+    return out
+
+
+# ── Construction ───────────────────────────────────────────────────────────────────────────
+def type_matrice(formation: dict) -> str:
+    """Type de la fiche sur l'axe niveau (contrat 0) : les écoles d'ingénieurs se coupent en sous-types d'après
+    `type_libelle` (mesure E-M5 : 10 cycles « (bac + 5) », 30 bachelors « (bac + 3) »)."""
+    if formation["type"] != "ecole_ingenieur":
+        return formation["type"]
+    tl = formation.get("type_libelle") or ""
+    if "(bac + 5)" in tl:
+        return "ingenieur_cycle"
+    if "(bac + 3)" in tl:
+        return "bachelor_ecole"
+    return "ecole_autre"
+
+
+def fin_observation(millesime: str | None, horizon: int | None) -> int | None:
+    """Année de fin d'observation, approchée à l'année (contrat 8) : dernière année citée par le millésime, plus
+    l'horizon en années entamées. InserSup « 2024 » à 18 mois : 2026 ; InserJeunes « cumul 2023-2024 » à 12 mois :
+    2025 ; « rentrée 2026/27 » : 2026."""
+    annees = [int(a) for a in re.findall(r"(?<!\d)(20\d\d)(?!\d)", millesime or "")]
+    if not annees:
+        return None
+    return max(annees) + (-(-horizon // 12) if horizon else 0)
+
+
+class Graphe:
+    """Lignes des tables du graphe, avec dédoublonnage contrôlé : un noeud, un fait ou un lien vus deux fois doivent
+    être identiques, sinon la construction s'arrête (deux fiches qui partagent une ligne de source en partagent la
+    valeur, P2)."""
+
+    def __init__(self) -> None:
+        self.noeud: dict[str, dict] = {}
+        self.identifiant: dict[tuple, dict] = {}
+        self.fait: dict[str, dict] = {}
+        self.lien: dict[tuple, dict] = {}
+
+    @staticmethod
+    def _une_fois(table: dict, cle, ligne: dict, quoi: str) -> None:
+        if cle in table:
+            if table[cle] != ligne:
+                diff = {k: (table[cle].get(k), ligne.get(k)) for k in ligne if table[cle].get(k) != ligne.get(k)}
+                raise ValueError(f"{quoi} {cle} vu deux fois avec des valeurs différentes : {diff}")
+            return
+        table[cle] = ligne
+
+    def ajouter_noeud(self, noeud_id: str, type_noeud: str, libelle: str, regle: str, *, type_formation=None,
+                      formation_id=None, attributs: dict | None = None) -> None:
+        self._une_fois(self.noeud, noeud_id, {
+            "noeud_id": noeud_id, "type_noeud": type_noeud, "libelle": libelle, "type_formation": type_formation,
+            "formation_id": formation_id, "cree_par_regle": regle,
+            "attributs_json": json.dumps(attributs, ensure_ascii=False, sort_keys=True) if attributs else None}, "noeud")
+
+    def ajouter_identifiant(self, noeud_id: str, systeme: str, valeur, source_id: str | None = None) -> None:
+        if valeur in (None, ""):
+            return
+        cle = (noeud_id, systeme, str(valeur))
+        self._une_fois(self.identifiant, cle, {"noeud_id": noeud_id, "systeme": systeme, "valeur": str(valeur),
+                                               "source_id": source_id}, "identifiant")
+
+    def ajouter_fait(self, ligne: dict) -> None:
+        base = {k: None for k in ("valeur_num", "valeur_texte", "unite", "horizon_mois", "population",
+                                  "denominateur_type", "effectif", "millesime", "methode_code", "methode_texte",
+                                  "source_id", "cible", "origine", "date_releve", "derive_de", "formule", "statistique",
+                                  "primes", "domaine_portee", "periode_debut", "periode_fin", "voie_admission",
+                                  "groupe_parent", "fin_observation")}
+        base.update({"comparateur": "=", "ligne_regroupement": 0, "double_comptage_possible": 0,
+                     "denombre_par_nous": 0, "non_diffuse": 0, "courant": 1})
+        base.update(ligne)
+        base["fait_id"] = f"{base['portee']}|{base['indicateur']}|{base['horizon_mois'] if base['horizon_mois'] is not None else '-'}|{base['millesime']}"
+        self._une_fois(self.fait, base["fait_id"], base, "fait")
+
+    def ajouter_lien(self, de: str, vers: str, regle: str, version: str, *, ordre=None, preuve=None,
+                     nature: str = "releve_de") -> None:
+        self._une_fois(self.lien, (de, vers, nature), {
+            "de": de, "vers": vers, "nature": nature, "statut": "exact_code", "regle_id": regle,
+            "regle_version": version, "relu_par": None, "relu_le": None, "preuve": preuve, "motif": None,
+            "ordre": ordre}, "lien")
+
+
+class ConstructeurGraphe:
+    """Migration des débouchés de `valeur` et `insertion_ligne` vers le graphe (contrat 2.6 et 13)."""
+
+    def __init__(self, formations: list[dict], valeurs: list[dict], insertion_lignes: list[dict], corpus: list[dict],
+                 insersup: list[dict], inserjeunes: list[dict], refs: References) -> None:
+        self.formations = {f["id"]: f for f in formations}
+        self.valeurs = valeurs
+        self.insertion_lignes = insertion_lignes
+        self.corpus = {f"psup:{f['cod_aff_form']}": f for f in corpus if f.get("source") == "parcoursup"}
+        self.refs = refs
+        self.ind = {i["indicateur"]: i for i in refs.indicateurs}
+        self.proj_insertion = sorted((p for p in refs.projection if p["cible"] == "insertion"), key=lambda p: int(p["ordre"]))
+        self.g = Graphe()
+        self.alarmes: list[str] = []
+        # InserSup : la ligne brute d'une ligne du corpus (code SISE, libellé d'établissement, libellé, promo).
+        self.insersup: dict[tuple, list[dict]] = defaultdict(list)
+        for r in insersup:
+            self.insersup[(r["diplome"], r["uo_lib"], r["libelle_diplome"], r["promo"])].append(r)
+        self.insersup_par_noeud: dict[tuple, list[dict]] = defaultdict(list)
+        for r in insersup:
+            self.insersup_par_noeud[(r["id_paysage_actuel"], r["diplome"])].append(r)
+        self.inserjeunes: dict[tuple, list[dict]] = defaultdict(list)
+        for r in inserjeunes:
+            self.inserjeunes[(r["uai"], r["code_formation_mefstat11"], r["annee"])].append(r)
+
+    def version(self, regle: str) -> str:
+        if regle not in self.refs.regles:
+            raise ValueError(f"règle {regle!r} absente de regles.csv")
+        return self.refs.regles[regle]["version"]
+
+    # formations
+    def formations_noeuds(self) -> None:
+        for fid, f in sorted(self.formations.items()):
+            self.g.ajouter_noeud(fid, "formation", f["intitule"], "formation_de_la_base", type_formation=type_matrice(f),
+                                 formation_id=fid)
+            self.g.ajouter_identifiant(fid, "uai", f.get("uai"))
+            cle = {"psup": "cod_aff_form", "psup_app": "cod_aff_form", "mm": "ifc"}[f["espace"]]
+            self.g.ajouter_identifiant(fid, cle, f["identifiant_source"])
+            fiche = self.corpus.get(fid)
+            if fiche and fiche.get("filiere_detaillee"):
+                self.g.ajouter_identifiant(fid, "cle_fine", norme_libelle(fiche["filiere_detaillee"]))
+
+    # insertion
+    def _faits_ligne(self, noeud: str, ligne: dict, communs: dict, effectifs: dict) -> None:
+        non_diffuse = json.loads(ligne["non_diffuse"])
+        for p in self.proj_insertion:
+            col, h = p["colonne"], _horizon(p["horizon_mois"])
+            v = ligne[col]
+            ind = self.ind[p["indicateur"]]
+            if col in non_diffuse:
+                if v is not None:
+                    raise ValueError(f"{ligne['id']} : {col} à la fois publié ({v}) et non diffusé")
+                fait = {"non_diffuse": 1}
+            elif v is not None:
+                fait = {"valeur_num": v}
+            else:
+                continue
+            taux = ind["unite"] == "%"
+            fait.update(communs)
+            fait.update({"portee": noeud, "indicateur": p["indicateur"], "famille": ind["famille"],
+                         "unite": ind["unite"], "horizon_mois": h,
+                         "statistique": "taux" if taux else ("mediane" if p["indicateur"] == "salaire_median_net" else "effectif"),
+                         "primes": "non_dit" if p["indicateur"] == "salaire_median_net" else None,
+                         "fin_observation": fin_observation(communs["millesime"], h)})
+            if taux:
+                fait["denominateur_type"], fait["effectif"] = effectifs.get(h, ("inconnu", None))
+            self.g.ajouter_fait(fait)
+
+    def insertion(self) -> None:
+        resume = {v["id"]: v for v in self.valeurs if v["champ"] == "insertion" and v["statut"] == "disponible"}
+        for ligne in sorted(self.insertion_lignes, key=lambda x: (x["id"], x["rang"])):
+            fid = ligne["id"]
+            regle = resume[fid]["rattachement"]
+            per = json.loads(ligne["perimetre_json"])
+            attributs = {k: ligne[k] for k in ("dispositif", "regime", "granularite", "etablissement", "diplome",
+                                               "perimetre_json")}
+            if ligne["dispositif"] == "InserSup":
+                m = self.insersup.get((per["code_diplome_sise"], per["etablissement"], per["diplome"], ligne["promotion"]), [])
+                if len(m) != 1:
+                    raise ValueError(f"{fid} : {len(m)} lignes InserSup brutes pour {per}")
+                r = m[0]
+                noeud = f"de:insersup:{r['id_paysage_actuel']}:{r['diplome']}"
+                self.g.ajouter_noeud(noeud, "diplome_etablissement", f"{r['libelle_diplome']} ({r['uo_lib']})", regle,
+                                     type_formation=r["type_diplome"], attributs=attributs)
+                for sys_, val in (("paysage", r["id_paysage"]), ("paysage", r["id_paysage_actuel"]),
+                                  ("uai", r["etablissement"]), ("sise_diplome", r["diplome"]),
+                                  ("libelle_officiel_norme", norme_libelle(r["libelle_diplome"]))):
+                    self.g.ajouter_identifiant(noeud, sys_, val, "insersup")
+                communs = {"millesime": ligne["promotion"], "source_id": ligne["source_id"],
+                           "population": "diplômés sortants, ensemble (genre, nationalité, régime d'inscription)",
+                           "methode_code": "insersup_appariement", "origine": f"insersup:id={r['id']}",
+                           "domaine_portee": f"insersup_sectdis:{r['sectdis_lib']}"}
+                effectifs = {h: ("sortants", _nombre(r.get(f"nb_sortants_{h}"))) for h in (6, 12, 18)}
+            elif ligne["dispositif"] == "InserJeunes":
+                uai = self.formations[fid]["uai"]
+                mef = per["code_formation_mefstat11"]
+                m = self.inserjeunes.get((uai, mef, ligne["promotion"]), [])
+                if len(m) != 1:
+                    raise ValueError(f"{fid} : {len(m)} lignes InserJeunes brutes pour {(uai, mef, ligne['promotion'])}")
+                r = m[0]
+                noeud = f"de:inserjeunes:{uai}:{mef}"
+                self.g.ajouter_noeud(noeud, "diplome_etablissement", f"BTS {r['libelle_formation']} ({r['libelle']})",
+                                     regle, type_formation=r["type_diplome"], attributs=attributs)
+                for sys_, val in (("uai", uai), ("mefstat11", mef),
+                                  ("libelle_officiel_norme",
+                                   re.sub(r"\s+OPTION\s+.*$", "", norme_libelle(r["libelle_formation"])))):
+                    self.g.ajouter_identifiant(noeud, sys_, val, "inserjeunes_bts")
+                communs = {"millesime": ligne["promotion"], "source_id": ligne["source_id"],
+                           "population": "sortants de la voie scolaire",
+                           "methode_code": "inserjeunes_appariement",
+                           "origine": f"inserjeunes:uai={uai};mefstat11={mef};annee={r['annee']}",
+                           # Position du groupe NSF dans le MEFSTAT11 : SUPPOSÉE (D5), alarme seulement.
+                           "domaine_portee": f"nsf_mefstat11_supposee:{mef[6:9]}"}
+                effectifs = {}
+            else:
+                raise ValueError(f"{fid} : dispositif {ligne['dispositif']!r} inconnu")
+            self._faits_ligne(noeud, ligne, communs, effectifs)
+            self.g.ajouter_lien(fid, noeud, regle, self.version(regle), ordre=ligne["rang"], preuve=communs["origine"])
+
+    # santé : taux nationaux, concept, capacités
+    def sante(self) -> list[dict]:
+        restent = []
+        for v in self.valeurs:
+            if not (v["portee"] in ("nationale", "universite") and v["statut"] == "disponible"):
+                restent.append(v)
+                continue
+            f = self.formations[v["id"]]
+            regle = v["rattachement"]
+            # La portée écrite par le corpus doit être celle qu'implique la règle : le graphe ne la corrige pas en
+            # silence (levier ORIENTIA_SABOTAGE_C=portee : un taux national présenté comme propre à l'université).
+            attendue = {"voie_nationale": "nationale", "concept_national": "nationale",
+                        "universite_de_la_fiche": "universite"}.get(regle)
+            if attendue is not None and v["portee"] != attendue:
+                raise ValueError(f"{v['id']} {v['champ']} : portée {v['portee']!r} contraire à la règle {regle} ({attendue})")
+            if regle == "voie_nationale":
+                voie = f["type"].upper()
+                noeud, type_noeud, libelle, type_source = f"filiere:{voie}", "filiere", voie, voie
+                domaine = f"voie_sies:{voie}"
+            elif regle == "concept_national":
+                noeud, type_noeud, libelle, type_source = "national", "national", "France", "national"
+                domaine = "concept:systeme_pass_las"
+            elif regle == "universite_de_la_fiche":
+                nom = dict(x.split("=", 1) for x in v["identifiant_source"].split(";"))["universite"]
+                noeud, type_noeud, libelle, type_source = f"etab:univ:{nom}", "etablissement", nom, "universite_panel"
+                domaine = "panel_sante:universite"
+            else:
+                raise ValueError(f"{v['id']} {v['champ']} : rattachement {regle!r} sans traduction dans le graphe")
+            self.g.ajouter_noeud(noeud, type_noeud, libelle, regle, type_formation=type_source)
+            if type_noeud == "etablissement":
+                self.g.ajouter_identifiant(noeud, "nom_panel_sante", libelle)
+            ind = self.ind[v["champ"]]
+            taux = v["unite"] == "%"
+            self.g.ajouter_fait({
+                "portee": noeud, "indicateur": v["champ"], "famille": ind["famille"], "valeur_num": v["valeur_num"],
+                "valeur_texte": v["valeur_texte"], "unite": v["unite"], "millesime": v["millesime"],
+                "source_id": v["source_id"], "origine": v["identifiant_source"], "domaine_portee": domaine,
+                "statistique": "taux" if taux else ("texte" if v["valeur_num"] is None else "nombre"),
+                "population": "néo-bacheliers inscrits dans la voie" if taux else None,
+                "denominateur_type": "inscrits" if taux else None,
+                "fin_observation": fin_observation(v["millesime"], None)})
+            self.g.ajouter_lien(v["id"], noeud, regle, self.version(regle))
+        return restent
+
+    # statuts
+    def statuts(self) -> None:
+        domaines = {(d["systeme"], d["discipline"], d["domaine"]): d["statut"] for d in self.refs.compatibilite_domaine}
+        domaine_noeud: dict[str, set] = defaultdict(set)
+        for fa in self.g.fait.values():
+            domaine_noeud[fa["portee"]].add(fa["domaine_portee"])
+        for (de, vers, _), li in sorted(self.g.lien.items()):
+            f = self.formations[de]
+            motifs = []
+            if f["type"] == "licence" and any(m in (f["intitule"] or "").lower() for m in MOTS_DOUBLE):
+                motifs.append(("intitule_double_diplome",
+                               "intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions"))
+            for dp in sorted(domaine_noeud.get(vers, ())):
+                systeme, _, discipline = dp.partition(":")
+                st = domaines.get((systeme, discipline, f["domaine"]))
+                if st is None and systeme in SYSTEMES_SUPPOSES:
+                    self.alarmes.append(f"domaine supposé non concordant : {de} ({f['domaine']}) vers {vers} ({dp})")
+                elif st is None:
+                    motifs.append(("discipline_non_concordante",
+                                   f"discipline de la source « {discipline} » non concordante avec le domaine "
+                                   f"« {f['domaine']} » de la fiche"))
+            if motifs:
+                # regle_id reste la règle qui a créé le lien (contrat 2.2) ; la règle qui le met à relire est dans le motif.
+                for r, _ in motifs:
+                    self.version(r)
+                li.update({"statut": "propose", "motif": " ; ".join(f"{r} : {m}" for r, m in motifs)})
+        for d in self.refs.liens_releves:
+            cle = (d["de"], d["vers"], d["nature"])
+            if d["vers"] not in self.g.noeud:
+                self._noeud_releve(d["vers"])
+            li = self.g.lien.get(cle) or {"de": d["de"], "vers": d["vers"], "nature": d["nature"], "ordre": None,
+                                          "preuve": None}
+            li.update({"statut": d["statut"], "regle_id": d["regle_id"], "regle_version": self.version(d["regle_id"]), "relu_par": d["relu_par"] or None, "relu_le": d["relu_le"] or None,
+                       "preuve": d["preuve"] or li.get("preuve"), "motif": d["motif"] or None})
+            self.g.lien[cle] = li
+
+    def _noeud_releve(self, noeud: str) -> None:
+        """Noeud cible d'une décision humaine qui n'a pas de fait (ex. le diplôme d'ingénieur refusé à un bachelor)."""
+        _, sys_, paysage, diplome = noeud.split(":")
+        lignes = self.insersup_par_noeud.get((paysage, diplome), [])
+        if sys_ != "insersup" or not lignes:
+            raise ValueError(f"liens_releves.csv : noeud {noeud!r} introuvable dans InserSup")
+        r = lignes[0]
+        self.g.ajouter_noeud(noeud, "diplome_etablissement", f"{r['libelle_diplome']} ({r['uo_lib']})",
+                             "liens_releves", type_formation=r["type_diplome"])
+        self.g.ajouter_identifiant(noeud, "paysage", paysage, "insersup")
+        self.g.ajouter_identifiant(noeud, "sise_diplome", diplome, "insersup")
+
+    def resumes(self, valeurs: list[dict]) -> list[dict]:
+        """Le résumé d'insertion de chaque fiche (champ `insertion`, « n lignes ») suit les liens rendus."""
+        rendus: dict[str, int] = defaultdict(int)
+        for (de, vers, _), li in self.g.lien.items():
+            if li["statut"] in STATUTS_EXPOSES and vers.startswith("de:"):
+                rendus[de] += 1
+        out = []
+        for v in valeurs:
+            if v["champ"] == "insertion" and v["statut"] == "disponible" and rendus[v["id"]] != v["valeur_num"]:
+                if rendus[v["id"]] == 0:
+                    v = {**v, "statut": "non_disponible", "raison": RAISON_A_RELIRE, "valeur_num": None,
+                         "valeur_texte": None, "unite": None}
+                else:
+                    v = {**v, "valeur_num": rendus[v["id"]]}
+            out.append(v)
+        return out
+
+    def construire(self) -> tuple[dict[str, list[dict]], list[dict]]:
+        self.formations_noeuds()
+        self.insertion()
+        restent = self.sante()
+        self.statuts()
+        restent = self.resumes(restent)
+        tables = {
+            "noeud": list(self.g.noeud.values()), "identifiant": list(self.g.identifiant.values()),
+            "indicateur": self.refs.indicateurs, "regle": list(self.refs.regles.values()),
+            "fait": list(self.g.fait.values()), "lien": list(self.g.lien.values()),
+            "compatibilite": [{**c, "autorise": 1} for c in self.refs.compatibilite],
+            "compatibilite_domaine": [{**d, "note": d["note"] or None} for d in self.refs.compatibilite_domaine],
+            "projection_lecture": [{**p, "horizon_mois": _horizon(p["horizon_mois"]), "ordre": int(p["ordre"])}
+                                   for p in self.refs.projection],
+        }
+        return tables, restent
+
+
+def _nombre(texte) -> int | None:
+    try:
+        return int(float(str(texte).replace(",", ".")))
+    except (TypeError, ValueError):
+        return None
+
+
+# ── Vues de lecture ────────────────────────────────────────────────────────────────────────
+def vues(con: sqlite3.Connection, *, filtre_statut: bool = True, filtre_licence: bool = True) -> str:
+    """DDL des vues, écrite depuis la table projection_lecture (ordre des colonnes et des listes non_diffuse)."""
+    statuts = ", ".join(f"'{s}'" for s in STATUTS_EXPOSES)
+    licences = ", ".join(f"'{s}'" for s in LICENCES_EXPOSEES)
+    proj = con.execute("SELECT indicateur, horizon_mois, colonne FROM projection_lecture WHERE cible = 'insertion' "
+                       "ORDER BY ordre").fetchall()
+    pivots = {col: f"MAX(CASE WHEN p.colonne = '{col}' AND fe.non_diffuse = 0 THEN fe.valeur_num END)"
+              for _, _, col in proj}
+    nd = " || ".join(f"(CASE WHEN MAX(CASE WHEN p.colonne = '{col}' AND fe.non_diffuse = 1 THEN 1 END) = 1 "
+                     f"THEN ', \"{col}\"' ELSE '' END)" for _, _, col in proj)
+    attr = lambda k: f"json_extract(n.attributs_json, '$.{k}')"  # noqa: E731
+    cols_ins = {"id": "fe.id", "rang": "MAX(fe.ordre)", "dispositif": attr("dispositif"),
+                "promotion": "MAX(fe.millesime)", "regime": attr("regime"), "granularite": attr("granularite"),
+                "etablissement": attr("etablissement"), "diplome": attr("diplome"), **pivots,
+                "non_diffuse": f"'[' || substr({nd}, 3) || ']'", "perimetre_json": attr("perimetre_json"),
+                "source_id": "MAX(fe.source_id)"}
+    manquantes = set(COLONNES_INSERTION) - set(cols_ins)
+    if manquantes:
+        raise ValueError(f"projection_lecture ne couvre pas les colonnes {sorted(manquantes)}")
+    select_ins = ",\n    ".join(f"{cols_ins[c]} AS {c}" for c in COLONNES_INSERTION)
+    cond_statut = f"AND l.statut IN ({statuts})" if filtre_statut else ""
+    cond_licence = f"AND s.licence_statut IN ({licences})" if filtre_licence else ""
+    return f"""
+CREATE VIEW fait_expose AS
+SELECT l.de AS id, l.vers AS vers, l.regle_id AS regle_id, l.ordre AS ordre, l.statut AS statut_lien,
+       v.type_noeud AS type_noeud_portee, v.type_formation AS type_source, f.*
+FROM lien l
+JOIN noeud fo ON fo.noeud_id = l.de AND fo.type_noeud = 'formation'
+JOIN formation fm ON fm.id = fo.formation_id
+JOIN noeud v ON v.noeud_id = l.vers
+JOIN fait f ON f.portee = l.vers
+JOIN source s ON s.source_id = f.source_id
+WHERE l.nature = 'releve_de' {cond_statut} AND f.courant = 1 {cond_licence}
+  AND (f.fin_observation IS NULL OR f.fin_observation >= CAST(strftime('%Y', 'now') AS INTEGER) - {FRAICHEUR_MAX_ANS})
+  AND EXISTS (SELECT 1 FROM compatibilite c WHERE c.indicateur = f.indicateur AND c.type_source = v.type_formation
+              AND c.type_formation = fo.type_formation AND c.espace = fm.espace);
+
+CREATE VIEW valeur_lue AS
+SELECT {", ".join(COLONNES_VALEUR)} FROM valeur
+UNION ALL
+SELECT fe.id, p.colonne, '-', fe.valeur_num, fe.valeur_texte, fe.unite, 'disponible', NULL, fe.source_id,
+       fe.millesime, fe.origine, fe.regle_id,
+       CASE fe.type_noeud_portee WHEN 'etablissement' THEN 'universite' ELSE 'nationale' END
+FROM fait_expose fe
+JOIN projection_lecture p ON p.indicateur = fe.indicateur AND p.cible = 'valeur' AND p.horizon_mois IS fe.horizon_mois
+WHERE fe.non_diffuse = 0;
+
+CREATE VIEW insertion_lue AS
+SELECT
+    {select_ins}
+FROM fait_expose fe
+JOIN noeud n ON n.noeud_id = fe.vers
+JOIN projection_lecture p ON p.indicateur = fe.indicateur AND p.cible = 'insertion' AND p.horizon_mois IS fe.horizon_mois
+GROUP BY fe.id, fe.vers;
+"""
+
+
+def ecrire_vues(con: sqlite3.Connection, **kw) -> None:
+    con.executescript(vues(con, **kw))
+
+
+def base_vide(con: sqlite3.Connection, refs: References | None = None) -> None:
+    """Schéma complet (étape C, graphe, vues) d'une base sans formation : pour les bases miniatures des tests."""
+    from src.base_c import SCHEMA
+    refs = refs or References.charger()
+    con.executescript(SCHEMA)
+    con.executescript(SCHEMA_GRAPHE)
+    con.executemany("INSERT INTO indicateur VALUES (:indicateur, :famille, :unite, :type_portee, :definition, :ne_dit_pas)",
+                    refs.indicateurs)
+    con.executemany("INSERT INTO projection_lecture VALUES (?, ?, ?, ?, ?)",
+                    [(p["indicateur"], _horizon(p["horizon_mois"]), p["cible"], p["colonne"], int(p["ordre"]))
+                     for p in refs.projection])
+    ecrire_vues(con)
+
+
+# ── Sabotages : chacun casse une garantie dans la base construite ──────────────────────────
+def saboter(con: sqlite3.Connection, nom: str) -> None:
+    un = lambda sql, *a: con.execute(sql, a).fetchone()  # noqa: E731
+    if nom == "matrice":
+        master = un("SELECT id FROM formation WHERE type = 'master' AND intitule LIKE '%nformatique%' ORDER BY id")[0]
+        con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version) "
+                    "VALUES (?, 'filiere:PASS', 'releve_de', 'exact_code', 'voie_nationale', 'sabotage')", (master,))
+    elif nom == "domaine_cle":
+        de = un("SELECT l.de FROM lien l JOIN formation f ON f.id = l.de WHERE f.type = 'licence' AND f.domaine = "
+                "'informatique' AND l.statut = 'exact_code' AND l.vers LIKE 'de:insersup:%' ORDER BY l.de")[0]
+        vers = un("SELECT DISTINCT portee FROM fait WHERE domaine_portee = 'insersup_sectdis:Sciences de la vie, biologie, "
+                  "santé' AND portee IN (SELECT noeud_id FROM noeud WHERE type_formation = 'Licence générale') "
+                  "ORDER BY portee")[0]
+        con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers LIKE 'de:insersup:%'", (vers, de))
+    elif nom == "domaine_large":
+        de = un("SELECT l.de FROM lien l JOIN formation f ON f.id = l.de WHERE f.type = 'but' AND f.domaine = 'sante' "
+                "AND l.statut = 'exact_code' ORDER BY l.de")[0]
+        vers = un("SELECT DISTINCT portee FROM fait WHERE domaine_portee = 'insersup_sectdis:Informatique' "
+                  "AND portee IN (SELECT noeud_id FROM noeud WHERE type_formation = 'but') ORDER BY portee")[0]
+        con.execute("UPDATE lien SET vers = ?, statut = 'valide', relu_par = 'sabotage', relu_le = '2026-10-02' "
+                    "WHERE de = ? AND vers LIKE 'de:insersup:%'", (vers, de))
+    elif nom == "portee":
+        con.execute("UPDATE fait SET portee = (SELECT de FROM lien WHERE vers = 'filiere:PASS' ORDER BY de LIMIT 1) "
+                    "WHERE fait_id = (SELECT min(fait_id) FROM fait WHERE portee = 'filiere:PASS')")
+    elif nom == "origine":
+        con.execute("UPDATE fait SET origine = NULL WHERE fait_id = (SELECT min(fait_id) FROM fait)")
+    elif nom == "niveau":
+        etat = un("SELECT fait_id FROM fait WHERE source_id = 'insersup' ORDER BY fait_id")[0]
+        etab = un("SELECT fait_id FROM fait WHERE source_id LIKE 'univ_%' ORDER BY fait_id")[0]
+        con.execute("UPDATE fait SET derive_de = ?, formule = 'a / b' WHERE fait_id = ?", (json.dumps([etat, etab]), etat))
+    elif nom == "statut":
+        con.executescript("DROP VIEW insertion_lue; DROP VIEW valeur_lue; DROP VIEW fait_expose;")
+        ecrire_vues(con, filtre_statut=False)
+    elif nom == "relecteur":
+        con.execute("UPDATE lien SET statut = 'valide', relu_par = NULL WHERE (de, vers) = "
+                    "(SELECT de, vers FROM lien WHERE statut = 'exact_code' ORDER BY de, vers LIMIT 1)")
+    elif nom == "derive":
+        con.execute("UPDATE fait SET valeur_num = valeur_num + 1 WHERE fait_id = (SELECT min(fait_id) FROM fait "
+                    "WHERE indicateur = 'taux_emploi_salarie_fr' AND non_diffuse = 0)")
+    elif nom == "b1":
+        las = un("SELECT id FROM formation WHERE type = 'las' ORDER BY id")[0]
+        vers = un("SELECT noeud_id FROM noeud WHERE type_formation = 'Licence générale' AND noeud_id IN "
+                  "(SELECT portee FROM fait) ORDER BY noeud_id")[0]
+        con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version) "
+                    "VALUES (?, ?, 'releve_de', 'exact_code', 'paysage_etablissement', 'sabotage')", (las, vers))
+    elif nom == "qualificatifs":
+        con.execute("UPDATE fait SET millesime = NULL, population = NULL WHERE fait_id = (SELECT min(fait_id) FROM fait "
+                    "WHERE unite = '%' AND non_diffuse = 0)")
+    elif nom == "licence":
+        con.execute("UPDATE source SET licence_statut = 'interdite' WHERE source_id = 'insersup'")
+        con.executescript("DROP VIEW insertion_lue; DROP VIEW valeur_lue; DROP VIEW fait_expose;")
+        ecrire_vues(con, filtre_licence=False)
+    elif nom == "sous_type":
+        de, vers = un("SELECT de, vers FROM lien WHERE statut = 'rejete' ORDER BY de")
+        con.execute("UPDATE lien SET statut = 'exact_code' WHERE de = ? AND vers = ?", (de, vers))
+        # Le noeud refusé n'a pas de fait : on lui en donne un, celui que le bachelor recevait avant le correctif.
+        con.execute("INSERT INTO fait (fait_id, portee, indicateur, famille, valeur_num, unite, horizon_mois, millesime, "
+                    "source_id, origine, population, denominateur_type, statistique, courant) VALUES (?, ?, "
+                    "'taux_emploi_salarie_fr', 'insertion', 80, '%', 12, '2024', 'insersup', 'sabotage', 'x', "
+                    "'sortants', 'taux', 1)", (f"{vers}|sabotage", vers))
+    elif nom == "resume":
+        con.execute("UPDATE valeur SET valeur_num = valeur_num + 1 WHERE champ = 'insertion' AND statut = 'disponible' "
+                    "AND id = (SELECT min(id) FROM valeur WHERE champ = 'insertion' AND statut = 'disponible')")
+    else:
+        raise ValueError(f"sabotage {nom!r} inconnu")
+    con.commit()
+
+
+# ── Contrôles bloquants (contrat 7.4) et alarmes ───────────────────────────────────────────
+def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list], list[str]]:
+    """{contrôle: [exemples de fautes]} (vide = vert) et la liste des alarmes non bloquantes."""
+    q = lambda sql, *a: [tuple(r) for r in con.execute(sql, a).fetchall()]  # noqa: E731
+    statuts = ", ".join(f"'{s}'" for s in STATUTS_EXPOSES)
+    licences = ", ".join(f"'{s}'" for s in LICENCES_EXPOSEES)
+    # Paires (fiche, fait) qu'un lien rendu fait atteindre, AVANT tout filtre de la vue : la vue filtre aussi la
+    # matrice, mais un filtre qui cache n'est pas un contrôle (contrat 1) ; la construction doit échouer.
+    paires = f"""FROM lien l JOIN noeud fo ON fo.noeud_id = l.de JOIN formation fm ON fm.id = fo.formation_id
+                 JOIN noeud v ON v.noeud_id = l.vers JOIN fait f ON f.portee = l.vers
+                 WHERE l.nature = 'releve_de' AND l.statut IN ({statuts}) AND f.courant = 1"""
+    supposes = ", ".join(f"'{s}'" for s in SYSTEMES_SUPPOSES)
+    fautes = {
+        "T-MATRICE": q(f"""SELECT l.de, f.fait_id, v.type_formation, fo.type_formation {paires} AND NOT EXISTS (
+            SELECT 1 FROM compatibilite c WHERE c.indicateur = f.indicateur AND c.type_source = v.type_formation
+            AND c.type_formation = fo.type_formation AND c.espace = fm.espace) LIMIT 5"""),
+        "T-DOMAINE": q(f"""SELECT l.de, fm.domaine, f.domaine_portee {paires}
+            AND substr(f.domaine_portee, 1, instr(f.domaine_portee, ':') - 1) NOT IN ({supposes})
+            AND NOT EXISTS (SELECT 1 FROM compatibilite_domaine d WHERE d.systeme || ':' || d.discipline = f.domaine_portee
+            AND d.domaine = fm.domaine) LIMIT 5"""),
+        "T-COHERENCE": q(f"""SELECT l.de, l.vers, a.valeur, b.valeur FROM lien l
+            JOIN noeud v ON v.noeud_id = l.vers AND v.type_noeud = 'diplome_etablissement'
+            LEFT JOIN identifiant a ON a.noeud_id = l.de AND a.systeme = 'cle_fine'
+            LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme'
+            WHERE l.statut = 'exact_code' AND (a.valeur IS NULL OR b.valeur IS NULL OR a.valeur <> b.valeur) LIMIT 5"""),
+        "T-PORTEE": q("""SELECT f.fait_id, n.type_noeud, i.type_portee FROM fait f JOIN noeud n ON n.noeud_id = f.portee
+            JOIN indicateur i ON i.indicateur = f.indicateur WHERE n.type_noeud <> i.type_portee LIMIT 5"""),
+        "T-ORIGINE": q("""SELECT fait_id FROM fait WHERE source_id IS NULL OR origine IS NULL OR origine = ''
+            OR (derive_de IS NOT NULL AND (formule IS NULL OR formule = '')) LIMIT 5"""),
+        "T-NIVEAU": q("""SELECT f.fait_id, count(DISTINCT s.niveau) FROM fait f, json_each(f.derive_de) j
+            JOIN fait g ON g.fait_id = j.value JOIN source s ON s.source_id = g.source_id
+            WHERE f.derive_de IS NOT NULL GROUP BY f.fait_id HAVING count(DISTINCT s.niveau) > 1 LIMIT 5"""),
+        "T-STATUT": q(f"""SELECT fe.id, fe.vers, l.statut FROM fait_expose fe JOIN lien l ON l.de = fe.id
+            AND l.vers = fe.vers AND l.nature = 'releve_de' WHERE l.statut NOT IN ({statuts}) LIMIT 5"""),
+        "T-LICENCE": q(f"""SELECT fe.id, fe.source_id, s.licence_statut FROM fait_expose fe JOIN source s
+            ON s.source_id = fe.source_id WHERE s.licence_statut NOT IN ({licences}) LIMIT 5"""),
+        "T-RELECTEUR": q("""SELECT de, vers, statut FROM lien WHERE statut IN ('valide', 'rejete')
+            AND (relu_par IS NULL OR relu_par = '' OR relu_le IS NULL OR relu_le = '') LIMIT 5"""),
+        "T-QUALIFICATIFS": q("""SELECT fait_id FROM fait WHERE millesime IS NULL OR millesime = ''
+            OR (unite = '%' AND non_diffuse = 0 AND (population IS NULL OR denominateur_type IS NULL)) LIMIT 5"""),
+        "T-FAMILLE": q("""SELECT f.fait_id FROM fait f JOIN indicateur i ON i.indicateur = f.indicateur
+            WHERE f.famille <> i.famille LIMIT 5"""),
+        "T-REGLE": q("""SELECT DISTINCT l.regle_id FROM lien l LEFT JOIN regle r ON r.regle_id = l.regle_id
+            WHERE r.regle_id IS NULL LIMIT 5"""),
+        "T-RESUME": q("""SELECT v.id, v.valeur_num, (SELECT count(*) FROM insertion_lue i WHERE i.id = v.id)
+            FROM valeur v WHERE v.champ = 'insertion' AND v.statut = 'disponible'
+            AND v.valeur_num <> (SELECT count(*) FROM insertion_lue i WHERE i.id = v.id) LIMIT 5""")
+            + q("""SELECT DISTINCT i.id, 'lignes sans résumé disponible', NULL FROM insertion_lue i WHERE NOT EXISTS
+            (SELECT 1 FROM valeur v WHERE v.id = i.id AND v.champ = 'insertion' AND v.statut = 'disponible') LIMIT 5"""),
+        "T-DOUBLON": q("""SELECT id, champ, session, count(*) FROM valeur_lue GROUP BY id, champ, session
+            HAVING count(*) > 1 LIMIT 5"""),
+        "T-DERIVE": controle_derive(con, refs),
+    }
+    fautes = {k: v for k, v in fautes.items() if v}
+    alarmes = [f"source au statut de licence SUPPOSÉ : {sid} ({st}) : {motif}" for sid, st, motif in q(
+        "SELECT source_id, licence_statut, licence_motif FROM source WHERE licence_etablie = 0 ORDER BY source_id")]
+    alarmes += [f"lien à relire (propose) : {de} -> {vers} : {motif}" for de, vers, motif in q(
+        "SELECT de, vers, motif FROM lien WHERE statut = 'propose' ORDER BY de, vers")]
+    alarmes += [f"règle exact_code sur une liste non officielle : {r} ({n})" for r, n in q(
+        "SELECT DISTINCT l.regle_id, count(*) FROM lien l WHERE l.statut = 'exact_code' "
+        "AND l.regle_id = 'universite_de_la_fiche' GROUP BY 1")]
+    return fautes, alarmes
+
+
+def cle_derive(r) -> tuple:
+    return (r["source_id"], r["millesime"], r["portee"], r["indicateur"], "" if r["horizon_mois"] in (None, "") else str(r["horizon_mois"]))
+
+
+def valeur_derive(r) -> str:
+    v = r["valeur_num"] if r["valeur_num"] not in (None, "") else r["valeur_texte"]
+    return "nd" if str(r["non_diffuse"]) == "1" else repr(v) if not isinstance(v, str) else v
+
+
+def controle_derive(con: sqlite3.Connection, refs: References) -> list:
+    """P9 : même source, même millésime, même portée, même indicateur : la valeur ne change jamais. Nouveau millésime :
+    plus de 20 points d'écart avec le précédent exige un acquittement écrit (seuil SUPPOSÉ, contrat 7.4)."""
+    cur = con.cursor()
+    cur.row_factory = sqlite3.Row
+    faits = cur.execute("SELECT * FROM fait").fetchall()
+    ref = {cle_derive(r): r["valeur"] for r in refs.derive}
+    acq = {(a["source_id"], a["millesime"], a["portee"], a["indicateur"], a["horizon_mois"], a["nouvelle_valeur"])
+           for a in refs.acquittements}
+    fautes = []
+    precedent = defaultdict(list)
+    for r in refs.derive:
+        precedent[(r["portee"], r["indicateur"], r["horizon_mois"])].append(r)
+    for f in faits:
+        k = cle_derive(f)
+        v = valeur_derive(f)
+        if k in ref and ref[k] != v and (*k, v) not in acq:
+            fautes.append((*k, ref[k], v))
+        if k not in ref and f["unite"] == "%" and f["valeur_num"] is not None:
+            for p in precedent[(f["portee"], f["indicateur"], k[4])]:
+                if p["millesime"] != f["millesime"] and p["valeur"] not in ("nd", "") and \
+                        abs(float(p["valeur"]) - float(f["valeur_num"])) > 20 and (*k, v) not in acq:
+                    fautes.append((*k, f"millésime précédent {p['millesime']} : {p['valeur']}", v))
+    return fautes[:5]
+
+
+def ecrire_reference_derive(con: sqlite3.Connection, cible: Path) -> int:
+    """Geste nommé (`--ecrire-reference-derive`) : fige les valeurs de la base construite comme référence."""
+    cur = con.cursor()
+    cur.row_factory = sqlite3.Row
+    faits = cur.execute("SELECT * FROM fait ORDER BY fait_id").fetchall()
+    with cible.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter=";", lineterminator="\n")
+        w.writerow(["source_id", "millesime", "portee", "indicateur", "horizon_mois", "valeur"])
+        for f in faits:
+            w.writerow([*cle_derive(f), valeur_derive(f)])
+    return len(faits)

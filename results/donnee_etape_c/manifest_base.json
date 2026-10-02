@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-10-02T19:31:46+02:00",
+  "genere_le": "2026-10-02T22:03:01+02:00",
   "commande": "python -m src.collect.base_etape_c",
   "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
   "sabotage": null,
@@ -26,7 +26,20 @@
       "parcoursup_apprentissage_2025": "f628835107411e69e990a8615a908b29b724249a0b087e44b7163bdf48cc0e4f",
       "monmaster_2025": "1c82acd573e8c765988795bfb2e56182af5b713d3da1d9e35bd2b9c6a282da72",
       "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c",
-      "insee_cog_communes_2025": "3f8d2913fb0bdee1f72f54706854dc0cd626ed4089bd5761ec9292db0cb12e7e"
+      "insee_cog_communes_2025": "3f8d2913fb0bdee1f72f54706854dc0cd626ed4089bd5761ec9292db0cb12e7e",
+      "insersup": "4845bf46822621cfcec540c66a6dbabb96cb117510379f3a693ee2d5ddb9253e",
+      "inserjeunes_bts": "54543bde79c287dc34e144f716146fb7f278f01c56ba34cccdb93a36bc9bf547"
+    },
+    "references_debouches": {
+      "acquittements.csv": "77c66cb53e7fa1128bf901bf37577d643d30c180fe9b28bfb4a5473c27305d9b",
+      "compatibilite.csv": "5f7bab5396038aa3f210cc4ffc67605aa312179dda995f92b167b1c7e1db52e1",
+      "compatibilite_domaine.csv": "08388929daa961821c4f3eaf9a9a5cc96183d0aa953af322be96f0aa0b01db2f",
+      "derive_reference.csv": "2e65313c4d77ae4e4780848d9c38e60fd98ef0f27f2fdf67bcda4a5df2e11de7",
+      "indicateurs.csv": "1cea3c9f20478469e82102fe28c52faeb532610bbb0e2e623552b0f4c7d153ea",
+      "liens_releves.csv": "510daae883a93686d1a2a905d5d4ed3f74071e977e9caf2bf7908f7704c3ac8e",
+      "projection_lecture.csv": "e7b21539cca0030defd7896a9976f96b85a2a0c57b7af4fdd9ed070f2c6d1b66",
+      "regles.csv": "802c420084ad6927379fb57f3745a19b4f800f7960e8a0bcdfa5b5445c350ca4",
+      "sources_statut.csv": "b8e8d247d4411033460b86ed2d708b0d7010afc0121e2e9512c2ea15bb29646c"
     },
     "pages_publiques": {
       "manifeste": "results/concordance/manifeste_releve.json",
@@ -51,25 +64,71 @@
       "motif": "préparation ENS arts et design classée en prépa scientifique par la règle M01 (défaut de la table A)"
     }
   ],
+  "controles_socle": {
+    "fautes": {},
+    "alarmes": [
+      "source au statut de licence SUPPOSÉ : reforme_sante_2027 (ouverte) : SUPPOSÉ : même statut que sa source (texte rédigé par nous à partir de Légifrance, ouverte ",
+      "source au statut de licence SUPPOSÉ : sies_nf_2025_31 (ouverte) : SUPPOSÉ : la note du même type NI 25.11 porte « Reproduction autorisée à la condition expresse de mentionner la source » (relevé de l'agent de Jarvis), à relire sur la NF 31 elle-même",
+      "source au statut de licence SUPPOSÉ : tableau_droits_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement",
+      "source au statut de licence SUPPOSÉ : univ_amu_mmop_rentree_2024 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_bordeaux_mmop_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_lille_mmopk_2026 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_lyon1_mmop_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_montpellier_mmop_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_nantes_mmopk_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_paris_cite_jpo_2026 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_spn_mmop_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_toulouse_mmopk_2025_2026 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "lien à relire (propose) : psup:14513 -> de:insersup:vb71K:2300005 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions ; discipline_non_concordante : discipline de la source « Pluridisciplinaire sciences économiques et gestion » non concordante avec le domaine « cyber » de la fiche",
+      "lien à relire (propose) : psup:23564 -> de:insersup:5cZyU:2300030 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions",
+      "lien à relire (propose) : psup:24026 -> de:insersup:5cZyU:2300027 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions ; discipline_non_concordante : discipline de la source « Langues et littératures étrangères » non concordante avec le domaine « informatique » de la fiche",
+      "lien à relire (propose) : psup:24139 -> de:insersup:8k883:2300020 : discipline_non_concordante : discipline de la source « Sciences du langage, linguistique » non concordante avec le domaine « informatique » de la fiche",
+      "lien à relire (propose) : psup:24465 -> de:insersup:g6rwB:2300005 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions ; discipline_non_concordante : discipline de la source « Pluridisciplinaire sciences économiques et gestion » non concordante avec le domaine « informatique » de la fiche",
+      "lien à relire (propose) : psup:27089 -> de:insersup:g6rwB:2300005 : discipline_non_concordante : discipline de la source « Pluridisciplinaire sciences économiques et gestion » non concordante avec le domaine « data_ia » de la fiche",
+      "lien à relire (propose) : psup:27233 -> de:insersup:g6rwB:2300005 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions ; discipline_non_concordante : discipline de la source « Pluridisciplinaire sciences économiques et gestion » non concordante avec le domaine « informatique » de la fiche",
+      "lien à relire (propose) : psup:28456 -> de:insersup:bxPQe:2300026 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions ; discipline_non_concordante : discipline de la source « Langues et littératures françaises » non concordante avec le domaine « informatique » de la fiche",
+      "lien à relire (propose) : psup:35342 -> de:insersup:CUBKB:2300005 : discipline_non_concordante : discipline de la source « Pluridisciplinaire sciences économiques et gestion » non concordante avec le domaine « informatique » de la fiche",
+      "lien à relire (propose) : psup:39937 -> de:insersup:gap5Q:2300004 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions ; discipline_non_concordante : discipline de la source « Sciences de gestion » non concordante avec le domaine « informatique » de la fiche",
+      "lien à relire (propose) : psup:43498 -> de:insersup:91D9w:2300036 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions ; discipline_non_concordante : discipline de la source « Sciences de la vie, biologie, santé » non concordante avec le domaine « data_ia » de la fiche",
+      "lien à relire (propose) : psup:44534 -> de:insersup:bxPQe:2300036 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions ; discipline_non_concordante : discipline de la source « Sciences de la vie, biologie, santé » non concordante avec le domaine « data_ia » de la fiche",
+      "lien à relire (propose) : psup:47242 -> de:insersup:5cZyU:2300030 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions",
+      "lien à relire (propose) : psup:47244 -> de:insersup:5cZyU:2300030 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions",
+      "lien à relire (propose) : psup:47245 -> de:insersup:5cZyU:2300235 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions",
+      "lien à relire (propose) : psup:47246 -> de:insersup:5cZyU:2300235 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions",
+      "lien à relire (propose) : psup:47247 -> de:insersup:5cZyU:2300235 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions",
+      "lien à relire (propose) : psup:47248 -> de:insersup:5cZyU:2300235 : intitule_double_diplome : intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions",
+      "lien à relire (propose) : psup:47331 -> de:insersup:bxPQe:2300032 : discipline_non_concordante : discipline de la source « Mathématiques » non concordante avec le domaine « informatique » de la fiche",
+      "lien à relire (propose) : psup:48526 -> de:insersup:8k883:2300026 : discipline_non_concordante : discipline de la source « Langues et littératures françaises » non concordante avec le domaine « informatique » de la fiche",
+      "règle exact_code sur une liste non officielle : universite_de_la_fiche (216)"
+    ]
+  },
   "sortie": {
     "chemin": "/home/matteo_linux/projets/OrientIA/data/processed/base_etape_c.sqlite",
-    "sha256_fichier": "338a2e7c648281e6bd3d8525fa598891eb027c704e1dee644661e284ba6b6899",
-    "empreinte_canonique": "6e6200d75985bd723b9f424cad66dc4193f8254c030ed0d2680b4aded0c80010",
+    "sha256_fichier": "b0fd26ccc912ac475b26f9f803a40f25e3ca4e82de36362699a000ceff29e183",
+    "empreinte_canonique": "58c9fff0abe02b4125a762a791131f898b0dc97dff7a3e05571fe09a6dbe94c3",
     "lignes": {
       "source": 25,
       "champ": 102,
       "formation": 3945,
       "lieu": 3996,
-      "valeur": 213141,
-      "insertion_ligne": 388,
+      "valeur": 199582,
       "alternance_lien": 503,
       "concept": 1,
-      "commune": 34969
+      "commune": 34969,
+      "noeud": 4315,
+      "identifiant": 11958,
+      "indicateur": 40,
+      "regle": 8,
+      "fait": 1443,
+      "lien": 2223,
+      "compatibilite": 83,
+      "compatibilite_domaine": 17,
+      "projection_lecture": 43
     }
   },
   "exports": {
-    "json_octets": 18815808,
-    "json_sha256": "6b00bfc5d740b34539bd184b69aec04dada71bcc8251878575d3f98a926565b9",
+    "json_octets": 18804618,
+    "json_sha256": "657298db17ad905a359578be3c2c81c85d346516d475bd1ebf87cf7d2ba1c71a",
     "csv_octets": 1890731,
     "csv_sha256": "e6afeb246901790fea0a800d1b7a016aea7056c22ae59b51b37efec8800c94a5"
   }

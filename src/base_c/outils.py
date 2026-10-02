@@ -115,7 +115,7 @@ def _valeurs(base: Base, ids: list[str], champs: list[tuple[str, str]]) -> dict[
     for i in range(0, len(ids), 500):
         lot = ids[i:i + 500]
         for champ, session in champs:
-            sql = (f"SELECT * FROM valeur WHERE id IN ({','.join('?' * len(lot))}) AND champ = ?"
+            sql = (f"SELECT * FROM valeur_lue WHERE id IN ({','.join('?' * len(lot))}) AND champ = ?"
                    + ("" if session is None else " AND session = ?"))
             args = [*lot, champ] + ([] if session is None else [session])
             for r in base.con.execute(sql, args):
@@ -350,7 +350,7 @@ def lire_fiche(base: Base, id_: str) -> dict:
     if f is None:
         raise FiltreInvalide(f"formation {id_!r} inconnue")
     valeurs = {}
-    for r in base.con.execute("SELECT * FROM valeur WHERE id = ? ORDER BY champ, session", (id_,)):
+    for r in base.con.execute("SELECT * FROM valeur_lue WHERE id = ? ORDER BY champ, session", (id_,)):
         valeurs[_cle(r["champ"], r["session"])] = {
             "valeur": r["valeur_num"] if r["valeur_num"] is not None else r["valeur_texte"], "unite": r["unite"],
             "statut": r["statut"], "raison": r["raison"], "portee": r["portee"], "source_id": r["source_id"],
@@ -361,7 +361,7 @@ def lire_fiche(base: Base, id_: str) -> dict:
         "formation": dict(f),
         "lieux": [dict(r) for r in base.con.execute("SELECT * FROM lieu WHERE id = ? ORDER BY rang", (id_,))],
         "valeurs": valeurs,
-        "insertion": [dict(r) for r in base.con.execute("SELECT * FROM insertion_ligne WHERE id = ? ORDER BY rang", (id_,))],
+        "insertion": [dict(r) for r in base.con.execute("SELECT * FROM insertion_lue WHERE id = ? ORDER BY rang", (id_,))],
         "alternance_liens": [dict(r) for r in base.con.execute("SELECT * FROM alternance_lien WHERE id = ?", (id_,))],
         "sources": {r["source_id"]: dict(r) for r in base.con.execute(
             f"SELECT * FROM source WHERE source_id IN ({','.join('?' * len(sids))})", sids)},

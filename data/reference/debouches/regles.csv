@@ -1,0 +1,9 @@
+regle_id;version;nomenclature;description
+uai_specialite;B-1 2026-09-23;libellé officiel de la spécialité de BTS (InserJeunes libelle_formation, option retirée), comparé normé au libellé de la filière détaillée Parcoursup ; même UAI (InserJeunes uai = UAI de la fiche) ; une ligne par option;src/collect/insertion.py, CalculInsertion._inserjeunes
+paysage_etablissement;B-1 2026-10-02;libellé officiel du diplôme InserSup (libelle_diplome, parcours retiré), comparé normé à la filière détaillée Parcoursup ; même identifiant Paysage (cartographie Parcoursup) ; type InserSup du même diplôme;src/collect/insertion.py, CalculInsertion._insersup
+niveau_ingenieur;B-1 2026-10-02;sous-type de la fiche (filière détaillée « Formation d'ingénieur Bac + 5 » seule, liste blanche) ;correctif des bachelors, src/collect/insertion.py
+voie_nationale;B-2 2026-09-23;type de formation Parcoursup (fili_code PASS ou Licence_Las) = voie de la note SIES;src/collect/sante.py, CalculSante._national
+concept_national;B-2 2026-09-23;type de formation Parcoursup (PASS ou LAS) : le système PASS/LAS que décrit le concept;src/collect/sante.py, CalculSante._reforme
+universite_de_la_fiche;B-2 2026-09-23;liste fermée des universités du panel santé écrite dans le code (src/collect/sante.py, universite_de) : PAS une nomenclature officielle, à relire au lot santé;src/collect/sante.py, CalculSante._capacites
+intitule_double_diplome;socle 2026-10-02;intitulé de licence contenant « double », « bi-licence » ou « bidisciplinaire » (prédicat de C11, docs/debouches/mesures/contrat.py) : le lien naît propose (contrat 10.3);src/collect/graphe_debouches.py
+discipline_non_concordante;socle 2026-10-02;table compatibilite_domaine (data/reference/debouches/compatibilite_domaine.csv) : le lien naît propose (contrat 6.2);src/collect/graphe_debouches.py

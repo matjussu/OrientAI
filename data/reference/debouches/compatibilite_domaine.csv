@@ -1,0 +1,18 @@
+systeme;discipline;domaine;statut;note
+insersup_sectdis;Informatique;informatique;concorde;
+insersup_sectdis;Informatique;cyber;concorde;
+insersup_sectdis;Informatique;data_ia;concorde;
+insersup_sectdis;Mathématiques;sciences_fondamentales;concorde;
+insersup_sectdis;Mathématiques;data_ia;concorde;
+insersup_sectdis;Électronique, génie électrique, électronique - électrotechnique - automatique;informatique;concorde;le domaine informatique de la base réunit SIO, CIEL et l'électronique (contrat 6.2, table A)
+insersup_sectdis;Sciences de la vie, biologie, santé;sante;concorde;
+insersup_sectdis;Pluridisciplinaire sciences de la vie, de la santé, de la Terre et de l'univers;sante;concorde;
+insersup_sectdis;Pluridisciplinaire sciences de la vie, de la santé, de la Terre et de l'univers;sciences_fondamentales;concorde;
+nsf_mefstat11_supposee;326;informatique;suppose;groupe NSF 326 (informatique) lu aux positions 7 à 9 du MEFSTAT11 : position SUPPOSÉE, non vérifiée sur la BCN (absente du dépôt) ; alarme seulement, aucun rejet
+nsf_mefstat11_supposee;326;cyber;suppose;idem
+nsf_mefstat11_supposee;326;data_ia;suppose;idem
+nsf_mefstat11_supposee;331;sante;suppose;groupe NSF 331 (santé), même réserve
+voie_sies;PASS;sante;concorde;une PASS est du domaine santé (règle S02 de la table A)
+voie_sies;LAS;sante;concorde;une LAS est du domaine santé quelle que soit sa majeure (règle S02 de la table A, contrat 6.2)
+panel_sante;universite;sante;concorde;capacités MMOPK : places en études de santé
+concept;systeme_pass_las;sante;concorde;le concept de la réforme 2027 décrit le système PASS/LAS (domaine santé)

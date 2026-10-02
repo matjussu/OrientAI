@@ -36,7 +36,7 @@ def repartitions_mal_definies(con: sqlite3.Connection, definitions: dict[str, st
     fautes = []
     for prefixe, champs in familles(con).items():
         sommes: dict[tuple[str, str], list[float]] = defaultdict(list)
-        q = f"SELECT id, champ, session, valeur_num FROM valeur WHERE champ IN ({','.join('?' * len(champs))})"
+        q = f"SELECT id, champ, session, valeur_num FROM valeur_lue WHERE champ IN ({','.join('?' * len(champs))})"
         for id_, champ, session, valeur in con.execute(q, champs):
             if isinstance(valeur, (int, float)):
                 sommes[(id_, session)].append(float(valeur))
