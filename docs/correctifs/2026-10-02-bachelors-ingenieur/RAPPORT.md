@@ -122,3 +122,18 @@ Dans cet ordre :
 Témoin du retour : `/health` retrouve `2472b5f03105` et `54f8aab3110f` ; canary vert après le revert.
 
 Copies locales de l'état d'avant : `data/processed/*.avant-fix-bachelors-2026-10-02` (10 fichiers, hors git).
+
+## 7. Mise en prod (02/10/2026, go de Matteo 11261, délégation nommée à Claudette)
+
+| # | Geste | Témoin |
+|---|---|---|
+| 1 | Envoi sur le volume `orientia-api-volume` (production, monté sur `/app/data/embeddings`) : `/base_c_20261002/base_etape_c.sqlite` et son manifeste, sans `--overwrite` | 61 407 232 o et 3 009 o, égaux aux fichiers locaux ; l'ancienne base `/base_etape_c.sqlite` intacte (61 415 424 o) ; `/health` inchangé |
+| 2 | `railway variables --set ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261002/base_etape_c.sqlite --skip-deploys` | variable lue à la nouvelle valeur ; production toujours sur `eb65483e`, aucun déploiement |
+| 3 | `gh pr merge 226 --merge --match-head-commit 2bd58bf3…`, aussitôt après 2 | merge `589ff356` ; statut Railway « Success » à 19:55:12 (pending dès 19:52:49) ; actif `2a2fe9bb-6e30-4e54-b1ae-e9a66e4ef687` |
+| 4 | Témoins | `/health` : v2 ok, `base_sha_fichier 338a2e7c6482`, `base_empreinte 6e6200d75985`, `src_v2_sha 54c2ee199c5c`, clé Mistral 200 ; canary (run 37044004654 sur `589ff356`) vert ; un tour réel (`temoin_prod.py`, sortie `temoin_prod.json`) sur psup:26467 : HTTP 200, 5,2 s, garanties vertes, 0,0401 USD, **aucun 70,86 %**, la réponse dit que le taux publié est celui du diplôme d'ingénieur, pas du bachelor |
+
+Observation, pas un écart : la réponse propose ensuite le taux du diplôme d'ingénieur comme « l'indicateur le plus
+proche pour se faire une idée de l'école », en le nommant comme tel. Aucun chiffre ne glisse, mais c'est un pont entre
+niveaux suggéré par le modèle, à garder en tête pour le lot d'affichage du contrat débouchés (principe P1).
+
+Voie de retour toujours prête : l'ancienne base reste sur le volume ; section 6.
