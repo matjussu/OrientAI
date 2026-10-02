@@ -16,6 +16,23 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 02/10/2026, après-midi : lot du panneau, paliers 3 et 4 (front) livrés en préversion, rien en prod (go Matteo 11159 et 11169)
+
+**Aucun merge, aucun déploiement, 0 appel payant.** OrientAI_Platform #58 (`feat/panneau-p3-frise`, tête 9da645b), empilée
+sur #57 : au P5, merger #57, relire la base de #58 et la re-cibler sur `main` si besoin, puis la merger. Captures
+validées par Matteo (11188).
+
+- P3.0 : 3 erreurs eslint préexistantes corrigées (dont un défaut réel : réglage d'accessibilité non partagé entre
+  les paramètres et la conversation) ; axe de la feuille mobile sur `document.body`.
+- P3 : page « Mes possibilités » (frise ordinateur sans encadré, frise téléphone repensée, états 0/1/6/30, poursuites),
+  table des durées sourcées (G-P10). Amendements : contrat, section 16.
+- P4 allégé (dérogation 11169 : ni baselines ni oracle) : noms lisibles testés sur les 3 945 formations, axe dans un
+  vrai Chromium (0 violation sur 13 passes, témoin positif), `packageManager` pnpm@10.28.0 (Vercel et CI en 10.28.0,
+  `version` retirée de `a11y.yml`), recette par captures dans `_orientai-ref`. Contrat, section 17 (dont 17.6, décision
+  de Jarvis sur la console route en panne).
+- Dettes ajoutées au tableau (section 5) : sigles SIO et CIEL absents de la base, mentions MonMaster sans accents,
+  quotas par IP étendus à `/v2/fiches`.
+
 ## 02/10/2026, midi : lot du panneau, palier 2 (front) codé, OrientAI_Platform #57, rien en prod (go Matteo 11155)
 
 **Préversion seulement, aucun merge.** #220 (back) et #57 (front) restent ouvertes. Durées : voie b de Matteo (11155),
@@ -1035,8 +1052,10 @@ l'explorateur, validation de Matteo avant merge.
 | v2f : la réponse de F-HSAN-09 dit « une trentaine de places » puis « 40 places » pour la même LAS ; incohérence du texte du modèle, le retrait n'y est pour rien | `docs/forme/RAPPORT-forme-lotB.md` section 4 |
 | Front (lot B) : les puces « Sources » sous les blocs en doublent une partie. **Mesure non retrouvée** : relevé attribué à l'oracle vision du verify-kit du front (01/10), dont le verdict n'est pas versionné (ni dans `verify/` de OrientAI_Platform, ni dans `docs/forme/`). À re-mesurer avant d'en faire un correctif | entrée du 01/10 au soir (lot B, backlog) |
 | Railway : le prompt de prod `docs/cerveau/forme/prompt_conseiller_v4.txt` n'est pas dans les 11 chemins surveillés (les prompts v0 à v3 y sont). Un changement de ce seul fichier ne redéploierait pas. Effet limité aujourd'hui : son sha est figé dans `src/v2/prompt.py`, donc le changer impose aussi de toucher `src/**`. À ajouter au prochain réglage du service, sur go | `railway status --json`, `serviceManifest.build.watchPatterns`, relu le 02/10 (lot du panneau, phase A) |
-| Quota de `/v2/answer/stream` (10 par minute et par IP) : le relais du front n'envoie pas l'IP de l'élève (`src/app/api/[[...route]]/route.ts` d'OrientAI_Platform, aucun `x-forwarded-for`). Railway voit donc probablement l'IP de sortie de Vercel, partagée par tous les élèves (**supposé, non mesuré**) : à 11 questions par minute sur tout le site, la 11e rendrait 429. À mesurer (journal Railway : IP vues par `/v2/answer/stream`) avant toute démo à plusieurs | lecture du code, lot du panneau P1 (02/10) ; contrat du lot du panneau, section 13.2 |
+| Quotas par IP de `/v2/answer/stream` (10 par minute) **et de `/v2/fiches` (60 par minute, lot du panneau)** : le relais du front n'envoie pas l'IP de l'élève (`src/app/api/[[...route]]/route.ts` d'OrientAI_Platform, aucun `x-forwarded-for`, sur les deux routes). Railway voit donc probablement l'IP de sortie de Vercel, partagée par tous les élèves (**supposé, non mesuré**) : les deux limites vaudraient pour tout le site, la 11e question ou la 61e lecture de fiches de la minute rendrait 429. À mesurer (journal Railway : IP vues par les deux routes) avant toute démo à plusieurs (Matteo, 11188) | lecture du code, lot du panneau P1 (02/10) ; contrat du lot du panneau, section 13.2 |
 | Base C : MonMaster ne publie ni les mentions ni le type de bac des admis (0 sur 480), aucun coût pour les masters (0 sur 480), aucun taux d'accès pour l'apprentissage (0 sur 526, ni valeur ni raison). La fiche du panneau le dira, rien n'est à corriger dans la base | `docs/panneau/mesures/source_fiche.json` (M1) |
+| Noms lisibles du front (lot du panneau, P4) : les sigles « SIO » et « CIEL » ne sont écrits nulle part dans la base (0 occurrence dans intitulé, spécialité, filière et libellé de type, pour 416 BTS « Services informatiques aux organisations » et 458 « Cybersécurité, Informatique et réseaux, ELectronique »). Les noms BTS restent en toutes lettres tant qu'une source officielle du sigle n'est pas relevée (Matteo, 11188) ; pas de table tapée de mémoire | relevé par script sur `base_etape_c.sqlite`, 02/10 ; `src/lib/panneau/noms.ts` d'OrientAI_Platform ; contrat du lot du panneau, 17.1 |
+| Base C : les 14 mentions de master MonMaster sont toutes en capitales sans aucun accent (480 masters) ; le front affiche « Master Mathematiques appliquees, statistique ». Restauration des accents à sourcer sur la nomenclature officielle des mentions de master, pas à la main (Matteo, 11188) | même relevé, 02/10 ; contrat du lot du panneau, 17.1 |
 | Base C : pas de durée d'études. `ecole_ingenieur` mêle bachelors (bac+3, 30) et cycles d'ingénieur (bac+5, 10) ; `diplome_sante` mêle des diplômes de 3 ans et l'orthophonie (5 ans, supposé) ; `titre_pro` (57) et `autre` (140) n'ont aucune durée. Le lot du panneau porte une table éditoriale, chaque ligne sourcée au palier 1 | `docs/panneau/mesures/durees.json` ; contrat du lot du panneau, section 6 |
 
 Suite de tests : 3 485 reussis, 45 ignores, 0 echec (branche B-2, commit b9554e4, 23/09/2026, meme
