@@ -656,3 +656,33 @@ Le CUPGE reste en « durée non précisée », faute de durée nationale.
 en prod au palier 5 : juste après le déploiement du back, avant celui du front. Aucune variable de préversion n'est
 posée. L'échéance de 8 s du relais reste supposée d'ici là ; si la mesure du P5 la contredit, elle est corrigée avant le
 déploiement du front.
+
+## 16. Amendements d'exécution (palier 3, front, 02/10/2026)
+
+Aucun ne touche un choix de Matteo ni une garantie. Code : OrientAI_Platform #58, empilée sur #57.
+
+1. **Écoles d'ingénieurs, genre de source.** G-P10 admet deux genres, `texte` et `deduction`. La durée d'une école
+   d'ingénieurs vient du libellé de type de la base, repris de Parcoursup (« recrutement post-bac (bac + 3) » ou
+   « (bac + 5) », 30 et 10 formations, relu le 02/10). Elle est classée `texte`, avec ce libellé pour citation et
+   « Libellé du type de formation, Parcoursup (base) » pour référence.
+2. **Lien du BUT.** L'adresse Légifrance de l'arrêté du 6 décembre 2019 n'est pas dans la section 14. La ligne porte la
+   référence et la citation, sans lien, plutôt qu'un lien deviné. Les 17 autres adresses et les 15 citations de la
+   table du front ont été comparées par script à la section 14 : 0 absente.
+3. **Rubrique « Durée » dans la fiche.** La section 5.1 ne la listait pas, mais G-P10 exige que la mention « déduit de
+   180 crédits » soit affichée, et une durée est un chiffre : elle est donc dans la fiche, avec sa source (« 3 ans après
+   le bac », « 2 ans, de bac+4 à bac+5 »).
+4. **Poursuites dans la fiche, sur toutes les tailles.** La section 5.1 les réservait au téléphone, la section 5.4 dit
+   qu'elles sont « aussi dans la fiche, donc jamais réservées à la souris ». Elles y sont sur ordinateur aussi.
+5. **« Retirer » sur téléphone.** La section 5.2 met « Retirer » sur chaque barre d'ordinateur ; la section 5.3 n'en
+   parle pas. Sur téléphone, le retrait passe par la fiche (« Enregistrée »), une ligne ne porte qu'un bouton.
+6. **Domaine inconnu.** Une formation enregistrée depuis un message d'avant la v1.2, que la route n'a pas encore
+   complétée, n'a pas de domaine : elle va dans un dernier couloir « Domaine non précisé », sans barre, jusqu'au
+   rafraîchissement. Les 5 domaines de la base sont tous rangés dans les 3 de K2 : ce couloir n'apparaît pas autrement.
+7. **Repli.** Sur ordinateur, un domaine de plus de 6 formations ne se replie que s'il occupe plus de 4 rangées
+   (« Voir les 0 autres » n'existe pas). Sur le jeu de 30, Informatique (14) et Santé (13) se replient, Maths et
+   sciences (3) non.
+8. **Thème sombre.** La section 10 prévoit des captures de téléphone « sombre ». Le front n'a pas de thème sombre :
+   `.dark` hérite de `:root` (`src/app/globals.css`, relu le 02/10). Les couleurs de domaine n'existent donc qu'en
+   clair. À trancher au palier 4 : captures téléphone en clair, ou thème sombre ajouté au lot.
+9. **Fil d'Ariane.** La barre du haut affiche « Conversation · Nouveau » sur la page « Mes possibilités » (capture du
+   02/10). Comportement préexistant de `TopBar`, hors de ce palier, porté en dette.
