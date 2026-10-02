@@ -32,6 +32,19 @@ def main() -> None:
             "effectif_reference_rempli": sum(1 for x in lignes if x.get("effectif_reference") is not None),
             "methode_nulle": sum(1 for x in lignes if "methode_texte" in x and not x.get("methode_texte")),
         }
+    controle = ETUDES / "masters_controle_50.csv"
+    if controle.exists():
+        import csv
+        with controle.open(encoding="utf-8") as fh:
+            lignes = list(csv.DictReader(fh))
+        out[controle.name] = {
+            "lignes": len(lignes), "verdict": dict(Counter(x["verdict"] for x in lignes)),
+            "liens_distincts_etablissement_mention": len({(x["insersup_id_paysage"], x["insersup_libelle"])
+                                                          for x in lignes}),
+            "valeurs_relues_identiques": sum(1 for x in lignes if x["valeur_relue_sortants"] == x["insersup_nb_sortants_12"]
+                                             and x["valeur_relue_tx12"] == x["insersup_tx_emploi_sal_fr_12"]),
+            "mentions_distinctes": len({x["insersup_libelle"] for x in lignes}),
+        }
     SORTIE.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))
 

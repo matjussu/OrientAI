@@ -121,5 +121,14 @@
   "sans_extrait": 0,
   "effectif_reference_rempli": 0,
   "methode_nulle": 0
+ },
+ "masters_controle_50.csv": {
+  "lignes": 50,
+  "verdict": {
+   "correct": 50
+  },
+  "liens_distincts_etablissement_mention": 40,
+  "valeurs_relues_identiques": 50,
+  "mentions_distinctes": 7
  }
 }

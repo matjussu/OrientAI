@@ -1,6 +1,8 @@
 # Contrat de données débouchés
 
-**Version 0.2, proposition du 02/10/2026, à valider par Matteo avant tout code.** v0.1 : première rédaction ; v0.2 :
+**Version 1.0, proposition du 02/10/2026, à valider par Matteo avant tout code.** v1.0 : contrôle des 50 masters
+intégré (11.5, durcissements de la règle en section 5 et 10.4), les 4 confrontations faites. v0.1 : première rédaction ;
+v0.2 :
 matrice à deux axes niveau x domaine (Matteo 11250, principe P1), confrontations prépas et écoles d'ingénieurs
 (section 11), noeud de classe de 2e année, sous-types d'école, statut de licence des sources, qualificatifs de salaire,
 règle nominative. Ordre 2026-10-02-1845 (Jarvis),
@@ -236,8 +238,10 @@ code.
 
 ## 5. Rattachement : l'entonnoir
 
-1. **Blocage** : même établissement (UAI ; Paysage pour InserSup et MonMaster) **et** même type de formation, et même
-   espace (scolaire ou apprentissage). Aucune comparaison hors bloc.
+1. **Blocage** : même établissement (UAI pour InserJeunes ; **Paysage actuel** pour InserSup et MonMaster, l'UAI en
+   contrôle ; clé (UAI, Paysage) pour les écoles d'ingénieurs) **et** même niveau, même domaine large (6.2) et même
+   espace (scolaire ou apprentissage). Aucune comparaison hors bloc. Plusieurs lignes candidates après la clé fine :
+   `propose`, rien n'est montré (on refuse plutôt que de choisir).
 2. **Comparaison sur nomenclature fermée** : égalité de code, ou de libellé officiel normalisé (accents, casse,
    ponctuation, préfixes « spécialité », « mention »), avec les retraits écrits de la règle (option, parcours). Pas de
    similarité, pas de score, pas de seuil de distance : une règle `exact_code` est vraie ou fausse.
@@ -341,7 +345,10 @@ Trois conséquences :
 ### 7.1 Jeu de liens vérifiés à la main
 
 - Par type et par source, **30 liens `exact_code` tirés au hasard (graine écrite), ou tous s'il y en a moins**, relus
-  contre la source (ligne, page) avant le premier affichage du lot. Critère : 0 erreur ; une erreur arrête le lot et
+  contre la source (ligne, page) avant le premier affichage du lot ; **tirage stratifié par domaine large** (6.2) dès
+  qu'un type en couvre plusieurs (leçon du contrôle masters : 50 liens corrects ne disaient rien hors de leurs 7
+  mentions) ; la précision se cite sur les **liens distincts**, pas sur les fiches ; le **rappel** (fiches restées sans
+  lien alors qu'une ligne existait) se mesure sur un tirage des non rattachés. Critère : 0 erreur ; une erreur arrête le lot et
   fait réécrire la règle (une règle exacte qui se trompe une fois sur 30 n'est pas exacte).
 - **100 % des `propose`** relus avant affichage (5.4).
 - Le contrôle de 50 rattachements masters de l'étape 2 (Jarvis) sert de premier jeu pour le type master.
@@ -494,6 +501,9 @@ Pour chaque type : noeuds, faits attendus, sources candidates (niveau), pièges.
   [E-M6]), poursuivants (doctorat non distingué).
 - Sources : InserSup (État) ; observatoires d'universités (établissement), jamais mélangés à InserSup (définitions
   différentes, Jarvis A6).
+- Règle (11.5) : clé `id_paysage_actuel` et mention ; UAI en contrôle ; refus si plusieurs lignes ; contrôle de la
+  population diplômée ; précision mesurée 50 sur 50, borne basse 91,2 % sur 40 liens distincts, sur 7 mentions
+  seulement.
 - Pièges : grain mention et pas parcours (Q4) ; mentions sans accents dans la base (dette du tableau) ; 27 masters
   sans correspondance [C4].
 
@@ -554,8 +564,7 @@ Les études de l'étape 2 (Jarvis : prépas, PASS/LAS, écoles d'ingénieurs, sa
 rendent chacune une fiche exemple complète et leurs relevés dans `~/projets/_orientai-ref/debouches/etudes/` (hors
 dépôt). Pour chacune : ce qui entre sans forcer, ce qui force, et l'amendement du contrat qui en découle. Comptes :
 `docs/debouches/mesures/confrontation.py` [K] (lecture des relevés, 0 appel ; il compte ce que le format refuserait,
-il ne juge pas l'exactitude des valeurs). **Le contrat n'est pas proposé à la validation finale de Matteo avant les 4
-confrontations.**
+il ne juge pas l'exactitude des valeurs). Les 4 confrontations sont faites (v1.0).
 
 ### 11.1 Santé (rendue le 02/10 : `sante-etude.md`, 22 suites par filière, 26 faits de 15 instituts)
 
@@ -666,11 +675,39 @@ Ce qui force, et l'amendement :
 7. **Valeurs d'État relayées par un relevé** : 63 valeurs InserSup sont passées par l'outil de lecture de l'agent.
    Amendement : P3, une open data d'État entre par son fichier, jamais par un relevé (S17).
 
-### 11.5 Contrôle des 50 masters
+### 11.5 Contrôle des 50 masters (rendu le 02/10 : `masters_controle_50.csv` et `.md`)
 
-Échantillon tiré par graine écrite (`docs/debouches/mesures/masters_exploratoire.py`, graine 20261002) dans la liste
-des 453 rattachements exploratoires (`masters_exploratoire.csv`) ; contrôle en cours chez Jarvis. **La version 1.0
-n'est proposée à Matteo qu'après ce contrôle.**
+Échantillon tiré par graine écrite (`docs/debouches/mesures/masters_exploratoire.py`, graine 20261002) dans les 453
+rattachements exploratoires (`masters_exploratoire.csv`), relu sur les API officielles (MonMaster, référentiel des
+établissements, InserSup) par l'agent de Jarvis ; une ligne rejouée au hasard par Jarvis (Cnam, AMNJ : 25 sortants,
+52,0 %, identique).
+
+Comptes [K] : **50 corrects sur 50**, 50 valeurs relues identiques à l'échantillon, **40 liens distincts**
+(établissement, mention : plusieurs parcours partagent la ligne de leur mention), **7 mentions** seulement. Intervalle de
+Wilson à 95 % : [92,9 % ; 100 %] sur 50, **[91,2 % ; 100 %] sur les 40 liens distincts, la borne à citer** (les 50 ne
+sont pas indépendants).
+
+Entre sans forcer : le grain mention x établissement (un code SISE par mention, jamais le parcours) ; les fusions
+d'établissements passent par l'identifiant Paysage actuel (Université de Toulouse, décret 2024-1156 ; Marie et Louis
+Pasteur ; Bourgogne Europe).
+
+Ce qui durcit la règle (amendements, section 5 et 10.4) :
+1. **Clé : `id_paysage_actuel`**, l'UAI en contrôle seulement (Cnam : UAI différents, même Paysage, la ligne Enjmin
+   Angoulême est le lieu du parcours) ;
+2. **refuser plutôt que choisir** : plusieurs lignes InserSup possibles pour la promo retenue (même Paysage actuel,
+   même libellé) rendent le lien `propose` et rien n'est montré (cas INSA Hauts-de-France et UPHF à valeurs
+   identiques) ;
+3. **contrôle de la population diplômée** : si le rapport diplômés sur sortants « ensemble » de la promo retenue
+   s'effondre par rapport aux promos précédentes (Paris-Saclay informatique 132 contre 293 ; AMU MAS 29 contre 47 ;
+   seuil proposé par l'étude : 70 %, **supposé**), on le signale et on retombe sur la dernière promo complète. Notre
+   brut du dépôt ne porte que `obtention_diplome = diplômé` [E-M6] : ce contrôle exige un extrait plus large, à
+   prévoir au premier lot ;
+4. **libellé** : « chiffre de la mention, tous parcours et tous sites, promo X (ou X et Y cumulées) » ; rien si « nd »
+   (2 liens de l'échantillon) ; les promos cumulées (7 lignes) le disent.
+
+Limites, écrites : 7 mentions de sciences et technologies ; la précision n'est **pas établie** pour la santé, le
+droit, les mentions co-accréditées, les grands établissements ; le **rappel** (les 27 masters sans rattachement) n'est
+pas mesuré. D'où la règle de 7.1 : **tirage stratifié par domaine** au premier lot de chaque type.
 
 ## 12. Passage à l'échelle
 
