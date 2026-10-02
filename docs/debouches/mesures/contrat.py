@@ -16,7 +16,9 @@ que `docs/debouches/CONTRAT-donnees-debouches.md` cite clé par clé.
 - C8 BTS rénovés : fiches au nouveau nom, InserJeunes à l'ancien ;
 - C9 BTS scolaires par spécialité ;
 - C10 portée et rattachement existants (`champ.portee`, `valeur.rattachement`) ;
-- C11 doubles licences (intitulé) et statut de leur insertion actuelle.
+- C11 doubles licences (intitulé) et statut de leur insertion actuelle ;
+- C12 la colonne `formation.domaine` comme axe (couverture, finesse, origine) ;
+- C13 écoles d'ingénieurs : sous-type des fiches qui portent une insertion, et diplôme porté.
 """
 from __future__ import annotations
 
@@ -244,6 +246,31 @@ def c8(c) -> dict:
     return out
 
 
+def c12(c) -> dict:
+    """La colonne `formation.domaine` comme axe de séparation : couverture, finesse, origine (règle de la table A,
+    héritage du corpus historique, cascade de mots-clés, secteur MonMaster)."""
+    def famille(r):
+        if r is None:
+            return "(nul)"
+        if r.startswith("MM:"):
+            return "MM:secteur_disciplinaire"
+        if r in ("anterieur", "cascade"):
+            return r
+        return "regle_table_A"
+    par = defaultdict(Counter)
+    for t, d, r in c.execute("SELECT type, domaine, domaine_regle FROM formation"):
+        par[t][(d, famille(r))] += 1
+    return {"valeurs": dict(c.execute("SELECT domaine, count(*) FROM formation GROUP BY 1").fetchall()),
+            "rempli": c.execute("SELECT count(*), sum(domaine IS NOT NULL AND domaine <> '') FROM formation").fetchone(),
+            "origine": dict(Counter(famille(r) for (r,) in c.execute("SELECT domaine_regle FROM formation"))),
+            "regles_table_A": dict(c.execute(
+                "SELECT domaine_regle, count(*) FROM formation WHERE domaine_regle NOT LIKE 'MM:%' "
+                "AND domaine_regle NOT IN ('anterieur', 'cascade') GROUP BY 1 ORDER BY 2 DESC").fetchall()),
+            "secteurs_monmaster": dict(c.execute(
+                "SELECT domaine_regle, count(*) FROM formation WHERE domaine_regle LIKE 'MM:%' GROUP BY 1").fetchall()),
+            "par_type": {t: {f"{d} | {o}": n for (d, o), n in v.most_common()} for t, v in sorted(par.items())}}
+
+
 def main() -> None:
     c = con()
     carto = cartographie()
@@ -257,6 +284,17 @@ def main() -> None:
                   "SELECT coalesce(v.statut, '(absent)'), count(*) FROM formation f LEFT JOIN valeur v ON v.id = f.id "
                   "AND v.champ = 'insertion' WHERE f.type = 'licence' AND (lower(f.intitule) LIKE '%double%' "
                   "OR lower(f.intitule) LIKE '%bi-licence%' OR lower(f.intitule) LIKE '%bidisciplinaire%') "
+                  "GROUP BY 1").fetchall()),
+              "C12_axe_domaine": c12(c),
+              # Écoles d'ingénieurs avec insertion disponible, par libellé de type : un bachelor (bac+3) qui porte
+              # l'insertion d'un diplôme d'ingénieur traverse les niveaux.
+              "C13_ecoles_insertion_par_sous_type": dict(c.execute(
+                  "SELECT f.type_libelle, count(*) FROM formation f JOIN valeur v ON v.id = f.id "
+                  "AND v.champ = 'insertion' AND v.statut = 'disponible' WHERE f.type = 'ecole_ingenieur' "
+                  "GROUP BY 1").fetchall()),
+              "C13_diplomes_portes_par_les_bachelors": dict(c.execute(
+                  "SELECT i.diplome LIKE 'INGENIEUR%', count(DISTINCT f.id) FROM formation f JOIN insertion_ligne i "
+                  "ON i.id = f.id WHERE f.type = 'ecole_ingenieur' AND f.type_libelle LIKE 'Bachelor%' "
                   "GROUP BY 1").fetchall()),
               "C9_bts_par_specialite": dict(c.execute(
                   "SELECT filiere, count(*) FROM formation WHERE type = 'bts' AND espace = 'psup' GROUP BY filiere "

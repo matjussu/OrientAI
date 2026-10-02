@@ -1,6 +1,9 @@
 # Contrat de données débouchés
 
-**Version 0.1, proposition du 02/10/2026, à valider par Matteo avant tout code.** Ordre 2026-10-02-1845 (Jarvis),
+**Version 0.2, proposition du 02/10/2026, à valider par Matteo avant tout code.** v0.1 : première rédaction ; v0.2 :
+matrice à deux axes niveau x domaine (Matteo 11250, principe P1), confrontations prépas et écoles d'ingénieurs
+(section 11), noeud de classe de 2e année, sous-types d'école, statut de licence des sources, qualificatifs de salaire,
+règle nominative. Ordre 2026-10-02-1845 (Jarvis),
 plan de Matteo 11245 (go 11246). Écrit par Claudette avec Jarvis ; plan court validé par Jarvis le 02/10 avec 6 ajouts
 (ambiguïté de l'UAI, nomenclatures nommées, cycle de vie, confrontation au réel, recommandations, horizons).
 
@@ -18,7 +21,10 @@ contient aucune donnée de débouché et ne décide pas de l'affichage final (se
 - **Formation** : une fiche de la base C (`formation`, 3 945 aujourd'hui). C'est le **référentiel maître** : toute
   donnée externe se rattache à une formation ou à un noeud relié à des formations, jamais l'inverse.
 - **Type de formation** : la typologie de la base (`formation.type` : bts, but, licence, las, pass, cpge, cupge,
-  ecole_ingenieur, ifsi, diplome_sante, master, titre_pro, autre), plus l'espace (`psup`, `psup_app`, `mm`).
+  ecole_ingenieur, ifsi, diplome_sante, master, titre_pro, autre), plus l'espace (`psup`, `psup_app`, `mm`). Pour la
+  matrice, `ecole_ingenieur` se coupe en deux **sous-types** d'après `type_libelle` : `ingenieur_cycle` (bac+5, 10
+  fiches) et `bachelor_ecole` (bac+3, 30 fiches) [E-M5] ; un fait d'insertion de diplôme d'ingénieur n'atteint jamais un
+  bachelor (confrontation 11.4).
 - **Noeud** : une entité du graphe (formation, établissement, diplôme national, groupe, cible de débouché...).
 - **Fait** : une valeur qualifiée (valeur, unité, indicateur, horizon, population, millésime, méthode, source) qui
   **appartient à un noeud** : sa **portée**.
@@ -35,9 +41,10 @@ construction de la base s'arrête, pas qu'un filtre cache la donnée à la lectu
 
 | N° | Règle (Matteo 11234, 11236, 11242, 11244, 11246) | Test qui la garde |
 |---|---|---|
-| P1 | **Types séparés.** Un fait ne peut atteindre qu'une formation d'un type que sa ligne de la matrice autorise (section 6). | T-MATRICE : construction en échec sur toute paire hors matrice ; sabotage S1 |
+| P1 | **Deux axes, jamais un seul : le niveau ET le domaine** (Matteo 11250 : « Master, licence, BTS, DUT ne veulent rien dire à part le niveau d'étude, le but et la durée ; il en existe pour toutes les filières et tous les domaines »). Un fait n'atteint une fiche que si **son niveau** (type de formation, section 6.1) **et son domaine** (section 6.2) concordent tous les deux avec ceux de la fiche. Concorder sur un seul axe ne vaut rien. | T-MATRICE (niveau) et T-DOMAINE (domaine) : construction en échec dès qu'un des deux axes ne concorde pas ; sabotages S1 et S1 bis |
+| P1 bis | **Le domaine se lit à deux étages.** Étage large : `formation.domaine` (5 valeurs) et la discipline de la source, condition nécessaire, jamais suffisante. Étage fin : la mention, la spécialité ou la voie officielle, qui seule crée un lien `exact_code`. | T-COHERENCE : un lien `exact_code` sans égalité de mention ou spécialité échoue ; alarme de discipline (6.2) |
 | P2 | **Propre sur la fiche, général sur un noeud.** Un fait appartient au noeud dont la source mesure le grain réel ; il n'est jamais recopié sur chaque formation. | T-PORTEE : la portée d'un fait est le noeud du grain déclaré par sa source ; un fait de portée nationale relié comme « formation » échoue (S2) |
-| P3 | **Jamais de chiffre inventé.** Toute valeur vient d'une ligne de source identifiée (fichier, sha, ligne) ou d'un relevé avec URL et extrait cité. Aucun calcul n'est montré comme une donnée publiée, sauf déclaré comme dérivé avec sa formule. | T-ORIGINE : tout fait a `source_id` et `origine` (ligne ou relevé) ; un dérivé sans formule échoue |
+| P3 | **Jamais de chiffre inventé.** Toute valeur vient d'une ligne de source identifiée (fichier, sha, ligne) ou d'un relevé avec URL et extrait cité. Une valeur d'une open data d'État (InserSup, InserJeunes...) entre **par son fichier**, jamais par un relevé, même exact. Aucun calcul n'est montré comme une donnée publiée, sauf déclaré comme dérivé avec sa formule. | T-ORIGINE : tout fait a `source_id` et `origine` (ligne ou relevé) ; un dérivé sans formule échoue |
 | P4 | **Trois niveaux affichés, jamais mélangés.** Une valeur montrée porte un seul niveau ; deux niveaux ne se combinent pas dans un même chiffre. | T-NIVEAU : un fait dérivé de deux sources de niveaux différents échoue |
 | P5 | **Seuls les liens sûrs atteignent l'élève.** Statuts `exact_code` et `valide` seulement. | T-STATUT : la vue de lecture (section 9) ne rend aucun fait relié par un lien `propose` ou `rejete` (S5) |
 | P6 | **L'IA lit, elle ne décide pas des liens.** Un lien `valide` porte un relecteur humain nommé et une date. | T-RELECTEUR : `valide` sans relecteur échoue |
@@ -45,6 +52,7 @@ construction de la base s'arrête, pas qu'un filtre cache la donnée à la lectu
 | P8 | **Couches.** Brut jamais modifié (sha au manifeste), normalisé, rattaché ; tout rejouable depuis les bruts et les fichiers de validation du dépôt. | T-REJEU : deux constructions sur les mêmes entrées donnent la même empreinte canonique |
 | P9 | **Contrôles qualité bloquants.** Un chiffre qui dérive sans changement de source déclaré bloque la mise en ligne. | T-DERIVE (section 7.4) ; sabotage S7 |
 | P10 | **Le millésime, l'horizon et la population voyagent avec la valeur.** Aucun fait sans millésime ; un taux sans population ni dénominateur déclaré (même « inconnu ») échoue. | T-QUALIFICATIFS |
+| P11 | **Jamais de donnée nominative.** Aucun nom, prénom, note ou ligne par élève n'entre dans la base, le dépôt ou un relevé. Une liste nominative ne peut donner qu'un compte, marqué `denombre_par_nous`, et seulement selon la décision Q11. | T-NOMINATIF : un relevé dont l'extrait ou un champ contient une ligne par élève échoue (S13) |
 
 ## 2. Modèle : un graphe DANS la base C
 
@@ -68,7 +76,7 @@ migration (section 13).
 | `fait` | une valeur qualifiée | voir 2.4 |
 | `lien` | relation entre deux noeuds | `de`, `vers`, `nature` (2.5), `statut`, `regle_id`, `regle_version`, `relu_par`, `relu_le`, `preuve`, `motif` |
 | `compatibilite` | la matrice de la section 6 | `indicateur`, `type_formation`, `espace`, `autorise` (1 seulement : ce qui n'y est pas est interdit) |
-| `source` (existante, étendue) | une colonne de plus | `niveau` (`etat`, `organisme`, `etablissement`) |
+| `source` (existante, étendue) | deux colonnes de plus | `niveau` (`etat`, `organisme`, `etablissement`) ; `licence_statut` (`ouverte`, `accord_ecrit`, `non_etablie`, `interdite`) : seules `ouverte` et `accord_ecrit` peuvent atteindre l'élève (S15) |
 
 ### 2.3 Types de noeuds (liste fermée)
 
@@ -80,6 +88,7 @@ migration (section 13).
 | `diplome_national` | BTS SIO, mention de master Informatique | `sise_diplome`, `mefstat11`, mention officielle |
 | `filiere` | « BTS, toutes spécialités », « PASS » (grain national) | libellé de la nomenclature |
 | `groupe` | « CPGE scientifiques du décile D10 de sélectivité » (SIES NI 25.11) | règle d'appartenance écrite |
+| `classe_seconde_annee` | « MP* du lycée Fénelon » : la classe de 2e année de prépa, grain réel des résultats publiés par les lycées (ajout de la confrontation prépas, 11.3) | `uai` + filière de 2e année (MP, MP*, MPI, PC, PC*, PSI, PT, PT*, BCPST, TSI...) |
 | `cible` | école (`cible_ecole`), mention de master (`cible_mention_master`), spécialisation santé (`cible_specialisation` : IADE, IBODE...), métier (`cible_metier`, code ROME) | code de la nomenclature de la cible |
 | `national` | le noeud « France » des faits nationaux tous types | aucun |
 
@@ -92,6 +101,14 @@ migration (section 13).
 cohorte, session, telle que la source l'écrit), `methode_code` (liste fermée) et `methode_texte`, `source_id`,
 `cible` (un `noeud_id` de type `cible`, pour un fait de destination ; nul sinon), `origine` (fichier + ligne, ou
 relevé + URL + extrait), `date_releve`, `derive_de` et `formule` (si dérivé, P3),
+`statistique` (`mediane`, `moyenne`, `q1`, `q3`, `taux`, `effectif`), `primes` (`avec`, `sans`, `non_dit` : salaires),
+l'unité précise pour un salaire (`eur_net_mensuel_eqtp`, `eur_brut_annuel` : InserSup publie un net mensuel médian,
+la CTI un brut annuel médian, les écoles souvent un brut annuel moyen), `domaine_portee` (un des 5 domaines, `tous`, ou la discipline de la source : axe domaine, 6.2), `comparateur` (`=`, `>=`, `<=`, `environ` :
+« plus de 90 % » n'est pas 90), `periode_debut` et `periode_fin` (cumuls
+pluriannuels), `voie_admission` (concours nommé, ou sur dossier), `ligne_regroupement` et `groupe_parent` (une ligne
+de total ou de regroupement du publiant, jamais sommée avec ses lignes de détail), `double_comptage_possible` (un même
+élève compté dans deux écoles : « aussi admis à »), `denombre_par_nous` (valeur comptée par le releveur sur une liste,
+donc un dérivé au sens de P3),
 `courant` (1 pour le millésime le plus récent du triplet portée-indicateur-horizon, section 8).
 
 Le niveau n'est pas recopié dans le fait : il vient de `source.niveau` (un seul endroit, P4).
@@ -104,6 +121,7 @@ Le niveau n'est pas recopié dans le fait : il vient de `source.niveau` (un seul
 | `mene_a_observe` | formation, groupe ou filière vers `cible` | une destination mesurée ; le chiffre est un fait de portée `de` et de cible `vers` (2.4), le lien dit seulement que la destination existe et par quelle règle elle a été reconnue |
 | `mene_a_reglementaire` | filière ou diplôme national vers `cible` | une suite possible d'après un texte (arrêté, article), sans chiffre ; le fait est un `valeur_texte` citant la référence |
 | `compatible_reglementaire` | mention de licence vers mention de master | compatibilité réglementaire de 2017 (`fr_esr_mentions_de_licence_vers_master`), pas un flux observé |
+| `alimente` | formation de 1re année de prépa (MPSI, PCSI, MP2I, PTSI, BCPST, TSI) vers `classe_seconde_annee` du même lycée | plusieurs-à-plusieurs : la MPSI alimente MP, MP* et PSI ; la PCSI alimente PC, PC* et PSI. `exact_code` seulement si la voie est dans la table officielle des voies ET si la classe de 2e année existe dans ce lycée (relevé) ; sinon `propose` |
 
 Une formation hérite des faits des noeuds auxquels elle est reliée par `releve_de`, **dans l'ordre de précision**
 (section 9.1). Le fait n'est jamais recopié (P2).
@@ -184,7 +202,9 @@ Lignes candidates **par fiche**, au blocage puis après la clé [C4] :
 **Témoins** : ces comptes retrouvent ceux du rattachement actuel de B-1 (`src/collect/insertion.py`) quand on applique
 ses règles (option retirée côté InserJeunes, parcours retiré pour le BUT, agrégats « Tout... » exclus) : BUT 119 (= 49
 avec taux + 70 sous le secret), licence 230 (= 40 + 190), écoles d'ingénieurs 19, BTS 188 contre 187 dans la base
-(167 + 20 ; écart de 1 non expliqué, à lire à l'étape 3).
+(167 + 20 ; écart de 1 non expliqué, à lire à l'étape 3). **Les 19 fiches d'écoles rattachées sont toutes des
+bachelors (bac+3) qui portent l'insertion du diplôme d'ingénieur de l'école** [C13] : erreur de niveau servie
+aujourd'hui, signalée à Jarvis le 02/10 (section 13).
 
 **Les BTS sans correspondance sont surtout des diplômes rénovés** [C8] : 269 fiches CIEL (« Cybersécurité,
 informatique et réseaux, électronique ») n'ont qu'une ligne InserJeunes à leur nom, contre 256 lignes « Systèmes
@@ -206,7 +226,7 @@ code.
 | las | majeures de LAS = mentions de licence | idem licence | « majeure » (`specialite`) | aucune source de débouché par LAS (décision B-1) | aucun lien d'insertion ; faits `filiere` LAS seulement |
 | pass | PASS (une filière) | - | « option » de PASS (`specialite`) | Note Flash SIES : national par voie | `releve_de` vers `filiere` PASS, `exact_code` par le type |
 | cpge | voies de CPGE (MPSI, PCSI, PTSI, BCPST, TSI, TPC, MP2I...) | arrêtés des voies ; SIES NI 25.11 | `filiere` = voie | SIES par voie et par décile ; relevés des lycées par filière de 2e année | `exact_code` vers `groupe` (voie, décile) ; `propose` pour tout relevé de lycée avant relecture |
-| ecole_ingenieur | diplômes d'ingénieur accrédités (titre et spécialité) | arrêté annuel de la CTI (11/12/2025) | **aucune clé** : « Formation d'ingénieur Bac + 5 », « Formation Bac + 3 » [C2] | InserSup `diplome` par école | `exact_code` seulement quand l'école n'a qu'un diplôme (19) ; sinon `propose`, table relue à la main (déjà prévue en B-1) |
+| ecole_ingenieur | diplômes d'ingénieur accrédités (titre et spécialité) | arrêté annuel de la CTI (11/12/2025) | **aucune clé** : « Formation d'ingénieur Bac + 5 », « Formation Bac + 3 » [C2] ; seul le sous-type (cycle ou bachelor) se lit sur `type_libelle` | InserSup `diplome` par école, et la ligne « Tout diplôme d'ingénieur » | cycle d'ingénieur : fait d'école (« Tout diplôme ») par la clé (UAI, Paysage), `exact_code` ; fait de diplôme seulement par table relue (`propose` puis `valide`) ; bachelor : aucun fait InserSup d'ingénieur, jamais (S16) |
 | ifsi | diplôme d'État d'infirmier (un seul) | arrêté du 31/07/2009 et du 20/02/2026 | aucune clé utile (un seul diplôme) | aucune source d'insertion par institut | `releve_de` vers `diplome_national` DEI par le type ; suites réglementaires |
 | diplome_sante | diplômes d'État et certificats de capacité par profession | code de la santé publique ; arrêtés par profession | `type_libelle` (« D.E Ergothérapeute »...) | aucune source d'insertion par institut | `releve_de` vers `diplome_national` de la profession, `exact_code` sur la liste fermée des professions |
 | titre_pro, autre (apprentissage) | titres RNCP | France compétences (RNCP) | libellé seulement | InserJeunes CFA : grain CFA x formation (Jarvis) ; notre corpus CFA n'a pas de clé de formation [E-M6] | `propose` seulement ; aucune source dans le dépôt |
@@ -236,11 +256,18 @@ code.
 6. **Ce qu'un agent peut faire** : lire des sites, remplir le format de relevé (annexe A), proposer un lien avec sa
    preuve. **Ce qu'il ne peut pas faire** : écrire `valide`.
 
-## 6. Matrice de compatibilité des types
+## 6. Matrice de compatibilité : niveau x domaine
+
+Un fait n'atteint une fiche que si **les deux axes** concordent (P1). La section 6.1 dit, par indicateur, quels
+niveaux (types de formation) il peut atteindre ; la section 6.2 dit comment le domaine doit concorder. Les deux tables
+sont dans la base (`compatibilite` pour le niveau, `compatibilite_domaine` pour le domaine) et contrôlées à la
+construction.
+
+### 6.1 Axe niveau
 
 Une ligne = un indicateur (ou une famille d'indicateurs d'une même source). Une croix = le fait peut atteindre ce type
-de formation. **Tout ce qui n'est pas coché est rejeté par construction (P1).** La colonne « portée » dit le noeud
-auquel le fait appartient.
+de formation. **Tout ce qui n'est pas coché est rejeté par construction.** La colonne « portée » dit le noeud auquel
+le fait appartient.
 
 | Indicateur (source, niveau) | Portée | bts | but | lic. | las | pass | cpge | cupge | ingé | ifsi | d.santé | master | titre/autre (app.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -248,15 +275,16 @@ auquel le fait appartient.
 | emploi, poursuite InserJeunes CFA (État) | diplome_etablissement (UAI CFA x code apprentissage) | x (app.) | x (app., à vérifier) | | | | | | | | | | x (app., à vérifier) |
 | emploi salarié FR, stable, salaire, poursuivants InserSup « BUT » (État) | diplome_etablissement | | x | | | | | | | | | | |
 | idem InserSup « Licence générale » (État) | diplome_etablissement | | | x | | | | | | | | | |
-| idem InserSup « Diplôme d'ingénieurs » (État) | diplome_etablissement | | | | | | | | x | | | | |
+| idem InserSup « Diplôme d'ingénieurs », par diplôme (État) | diplome_etablissement | | | | | | | | x (`ingenieur_cycle` seulement) | | | | |
+| idem InserSup « Tout diplôme d'ingénieur » de l'école (État) | etablissement (école, tous diplômes) | | | | | | | | x (`ingenieur_cycle` seulement) | | | | |
 | idem InserSup « Master LMD » (État) | diplome_etablissement (mention) | | | | | | | | | | | x | |
 | réussite SIES par filière, pages Parcoursup (État) | filiere | x | x | x | à vérifier (grain non établi) | x | x | | | | | | |
 | passage en MMOPK (SIES NF 31, État) | filiere PASS ou LAS | | | | x | x | | | | | | | |
 | capacités MMOPK par université (établissement) | etablissement | | | | x | x | | | | | | | |
 | devenir après CPGE par voie et décile (SIES NI 25.11, État) | groupe | | | | | | x (voies scientifiques) | | | | | | |
-| intégrations publiées par le lycée (établissement) | formation, `mene_a_observe` vers cible école | | | | | | x | x | | | | | |
-| insertion certifiée CTI (organisme) | diplome_etablissement | | | | | | | | x | | | | |
-| stats publiées par l'école (établissement) | formation | | | | | | | | x | | | | |
+| intégrations publiées par le lycée (établissement) | `classe_seconde_annee` (CPGE) ou formation (CUPGE), `mene_a_observe` vers cible école ; atteint la fiche de 1re année par `alimente` | | | | | | x | x | | | | | |
+| insertion certifiée CTI (organisme) | diplome_etablissement | | | | | | | | suspendu : licence `interdite` sans accord écrit (Q12) | | | | |
+| stats publiées par l'école (établissement) | etablissement ou formation, selon ce que dit la page | | | | | | | | x (sous-type nommé par la page) | | | | |
 | suites réglementaires IDE (IADE, IBODE, puériculture, IPA, cadre de santé) (État) | diplome_national DEI, `mene_a_reglementaire` | | | | | | | | | x | | | |
 | suites réglementaires par profession paramédicale (État) | diplome_national de la profession | | | | | | | | | | x | | |
 | accès à une profession réglementée par un diplôme non paramédical (ex. BTS Diététique et nutrition vers le titre de diététicien) (État) | diplome_national, `mene_a_reglementaire` | x (spécialité nommée) | x (spécialité nommée) | | | | | | | | | | |
@@ -268,24 +296,45 @@ auquel le fait appartient.
 | origine des admis MonMaster (État, déjà dans la base) | formation | | | | | | | | | | | x | |
 | texte « Poursuite d'études » de la page Parcoursup (établissement) | formation | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | | selon Q1 |
 
-Règles qui complètent la matrice :
+Règles qui complètent l'axe niveau :
 - **Le type de la source doit correspondre au type de la fiche** : une ligne InserSup de type « Licence
   professionnelle » ne peut atteindre aucune fiche de la base (aucun type `licence_pro` aujourd'hui) ; une ligne
   « Licence générale » ne peut atteindre une LAS (décision B-1 de Matteo, `results/donnee_etape_b/RAPPORT.md`,
   l.181-185).
-- **Le domaine n'ouvre aucun droit** : un fait de santé n'atteint jamais un master d'informatique, parce que la
-  matrice est indexée par type et par indicateur, pas par domaine ni par mot-clé (sabotage S1, section 7.3).
 - **Une case cochée n'autorise que des liens `exact_code` ou `valide`** (P5). Une case « à vérifier » vaut **non**
   tant que la vérification n'est pas écrite dans ce contrat.
-- **La matrice ne suffit pas à l'intérieur d'un type.** Un master de santé publique et un master d'informatique sont
-  tous deux du type `master` : la matrice laisse passer un fait InserSup de l'un vers l'autre. Deux gardes s'ajoutent :
-  - **cohérence de nomenclature au lien** (bloquante) : un lien `exact_code` entre une fiche et un
-    `diplome_etablissement` exige l'égalité de la clé de la fiche et de celle du noeud (mention, spécialité, voie) ;
-    contrôlée à la construction, pas seulement par la règle qui a créé le lien (T-COHERENCE) ;
-  - **alarme de discipline** : la discipline de la ligne source (InserSup `dom_lib`, `discipli_lib`, `sectdis_lib`)
-    est comparée au domaine de la fiche ; un écart (« santé » contre « informatique ») ne crée aucun droit mais
-    bloque le lien jusqu'à relecture. C'est un fil de détente, pas une règle de rattachement : le domaine n'ouvre
-    jamais un lien, il peut seulement en arrêter un.
+- **L'axe niveau ne suffit jamais** : un master de santé publique et un master d'informatique sont tous deux du
+  niveau `master`. C'est l'axe domaine (6.2) qui les sépare.
+
+### 6.2 Axe domaine
+
+**Ce que vaut `formation.domaine` aujourd'hui** [C12] : rempli pour 3 945 fiches sur 3 945, mais **5 valeurs
+seulement** (informatique 1 595, santé 1 512, sciences fondamentales 730, cyber 64, data et IA 44). Origine : 3 295
+fiches par une règle de la table A (`data/reference/domaines_parcoursup.csv`, 17 règles employées, la première qui
+s'applique gagne), 480 masters par le secteur disciplinaire MonMaster, et **170 par héritage du corpus historique**
+(`anterieur`), jamais relus : 111 BTS, 30 BUT, 16 `autre`, 13 licences ; 167 classés santé, 3 data et IA. C'est un axe
+**large** : « santé » réunit des IFSI, des BTS Diététique et des LAS à majeure Droit (règle S02 : une LAS est
+classée santé quelle que soit sa majeure) ; « informatique » réunit SIO, CIEL et MIAGE. Il suffit pour arrêter une
+erreur grossière, pas pour décider d'un lien.
+
+D'où deux étages, tous deux obligatoires :
+- **étage large, condition nécessaire** : chaque fait porte un `domaine_portee`, soit un des 5 domaines, soit `tous`
+  (fait déclaré valable pour tous les domaines d'un niveau, ex. « réussite en BTS toutes spécialités »), soit la
+  discipline de sa source. La table `compatibilite_domaine` dit quelles disciplines de source (InserSup
+  `discipli_lib`, `sectdis_lib` ; secteurs MonMaster ; famille de diplômes d'État) concordent avec quel domaine de la
+  base. Une discipline qui ne concorde pas arrête le lien (alarme de discipline, bloquante jusqu'à relecture). Un fait
+  `tous` est montré avec ce libellé (« pour l'ensemble des BTS, toutes spécialités »), jamais comme un fait du domaine
+  de la fiche. Cette table est à écrire au premier lot ; elle n'existe pas dans le dépôt ;
+- **étage fin, seul créateur de lien** : la mention, la spécialité ou la voie officielle (section 4). Un lien
+  `exact_code` exige l'égalité de la clé de la fiche et de celle du noeud, contrôlée à la construction et pas
+  seulement par la règle qui a créé le lien (T-COHERENCE).
+
+Trois conséquences :
+- un fait n'atteint une fiche que si niveau, domaine large et clé fine concordent ;
+- les 170 domaines hérités sont relus avant que leurs fiches ne reçoivent un fait (ils deviennent une règle de la
+  table A ou sont corrigés) ;
+- une LAS reste du domaine santé pour l'accès aux études de santé ; sa majeure (Droit, Biologie...) n'est jamais un
+  domaine qui lui ouvre des faits de licence (cohérent avec la décision B-1, Q6).
 
 ## 7. Preuves et contrôles
 
@@ -307,7 +356,8 @@ Rapportée par lot et par type : liens relus, erreurs, précision, intervalle de
 | N° | Sabotage | Garantie visée |
 |---|---|---|
 | S1 | un taux de passage en MMOPK (filière PASS) relié à un master d'informatique | matrice (P1) |
-| S1 bis | un fait InserSup d'une mention de santé relié par un lien `exact_code` à un master Informatique du même établissement | cohérence de nomenclature et alarme de discipline (section 6) |
+| S1 bis | un fait InserSup d'une mention de santé relié par un lien `exact_code` à un master Informatique du même établissement | axe domaine : clé fine et alarme de discipline (6.2) |
+| S1 ter | un fait d'un domaine `informatique` relié à une fiche `sante` du même niveau par un lien `valide` (relu à tort) | axe domaine, étage large (6.2) : même un lien relu ne passe pas |
 | S2 | un fait national relié avec la portée « formation » | portée (P2) |
 | S3 | un fait sans source ou sans origine | origine (P3) |
 | S4 | un dérivé de deux niveaux de source | niveau (P4) |
@@ -319,10 +369,15 @@ Rapportée par lot et par type : liens relus, erreurs, précision, intervalle de
 | S10 | un fait sans millésime ou sans population | qualificatifs (P10) |
 | S11 | un relevé dont l'extrait ne figure pas littéralement dans le texte brut de la page archivée, ou dont la valeur ne figure pas dans l'extrait | relevé verbatim (annexe A) |
 | S12 | un relevé dont l'indicateur n'est pas dans la liste fermée (ex. « autre:validation_PASS ») | indicateurs fermés |
+| S13 | un relevé qui porte une ligne nominative (prénom et école) | P11 |
+| S14 | une ligne de regroupement sommée avec ses lignes de détail, ou deux lignes `double_comptage_possible` additionnées | regroupements (2.4) |
+| S15 | un fait d'une source dont `licence_statut` est `non_etablie` ou `interdite` exposé par la vue de lecture | licence des sources |
+| S16 | un fait InserSup « Diplôme d'ingénieurs » relié à un bachelor (bac+3) de la même école | sous-types (section 0) |
+| S17 | une valeur d'une open data d'État entrée par un relevé au lieu de son fichier | origine (P3) |
 
 ### 7.4 Contrôles bloquants à la construction
 
-Matrice, cohérence de nomenclature au lien, alarme de discipline, portée, statut, relecteur, qualificatifs, origine,
+Matrice des deux axes (niveau, domaine large, clé fine au lien), alarme de discipline, portée, statut, relecteur, qualificatifs, origine,
 relevé verbatim (l'extrait se retrouve littéralement dans
 le texte brut de la page archivée, dont le sha est au relevé, et la valeur se retrouve dans l'extrait), indicateur
 dans la liste fermée, et dérive :
@@ -443,22 +498,27 @@ Pour chaque type : noeuds, faits attendus, sources candidates (niveau), pièges.
   sans correspondance [C4].
 
 ### 10.5 CPGE (485) et CUPGE (14)
-- Noeuds : formation, `groupe` (voie x décile de sélectivité, règle sur le taux d'accès Parcoursup), cibles écoles.
-- Faits : devenir national par voie et par décile (État) ; intégrations publiées par le lycée (établissement),
-  en `mene_a_observe` vers des cibles écoles.
+- Noeuds : formation (1re année), `classe_seconde_annee` (MP*, PC*, PSI... du même lycée, reliée par `alimente`),
+  `groupe` (voie x décile de sélectivité, règle sur le taux d'accès Parcoursup), cibles écoles.
+- Faits : devenir national par voie et par décile (État) ; intégrations publiées par le lycée (établissement), portée
+  `classe_seconde_annee`, en `mene_a_observe` vers des cibles écoles ; indicateurs fermés `integres`, `admis`,
+  `classes`, `admissibles`, `propose`, `choix_final`, `redoublent_5_2`, `demissionnaires`, `reorientation` (11.3).
 - Pièges : aucun devenir par lycée en source publique (Jarvis 2.2) ; relevés de lycées non comparables (dénominateur,
-  admis ou intégrés, 3/2 et 5/2) : jamais de classement, jamais de comparaison ; listes nominatives (Fabert) jamais
-  reprises ; la décile se calcule sur la session de la note SIES (2019), pas sur la session courante (**supposé** :
-  méthode à confirmer).
+  admis ou intégrés, 3/2 et 5/2, regroupements d'écoles propres au lycée, doubles comptes) : jamais de classement,
+  jamais de somme, jamais de comparaison ; listes nominatives jamais reprises (P11, Q11) ; la décile se calcule sur la
+  session de la note SIES (2019), pas sur la session courante (**supposé** : méthode à confirmer) ; la session
+  Parcoursup d'entrée précède de deux ans les résultats de la même cohorte.
 
-### 10.6 Écoles d'ingénieurs (40 dans la base ; 585 lignes Parcoursup 2025 [E-M5])
-- Noeuds : formation, `diplome_etablissement` (diplôme d'ingénieur x école), `etablissement`.
-- Faits : InserSup ingénieurs (État) ; données certifiées CTI (organisme, charte d'usage non lue) ; stats d'école
-  (établissement).
-- Pièges : aucune clé de diplôme sur la fiche [C2] : liens `exact_code` seulement pour les 19 écoles à un diplôme,
-  table relue pour les autres ; bachelors (bac+3) et cycles d'ingénieur (bac+5) dans le même type ; définitions
-  d'insertion divergentes entre InserSup, CTI, CGE et les écoles (Jarvis 3.5) : ne jamais comparer ; post-prépa hors
-  Parcoursup (Q3).
+### 10.6 Écoles d'ingénieurs (40 dans la base : 10 cycles, 30 bachelors ; 585 lignes Parcoursup 2025 [E-M5])
+- Noeuds : formation (sous-type `ingenieur_cycle` ou `bachelor_ecole`), `diplome_etablissement` (diplôme d'ingénieur x
+  école), `etablissement` (école, clé UAI et Paysage).
+- Faits : InserSup ingénieurs (État), par diplôme et pour l'école entière (« Tout diplôme ») ; données certifiées CTI
+  (organisme, `interdite` sans accord écrit, Q12) ; stats d'école (établissement, salaire qualifié : statistique,
+  primes, unité).
+- Pièges : aucune clé de diplôme sur la fiche [C2] ; **les 19 bachelors qui portent aujourd'hui l'insertion du
+  diplôme d'ingénieur** [C13] ; clé UAI seule ou Paysage seul insuffisante (11.4) ; définitions d'insertion
+  divergentes entre InserSup, CTI, CGE et les écoles (Jarvis 3.5) : ne jamais comparer ; sortants minoritaires
+  (Polytechnique) ; post-prépa hors Parcoursup (Q3).
 
 ### 10.7 PASS (287) et LAS (513)
 - Noeuds : formation, `filiere` PASS, `filiere` LAS, `etablissement` (capacités MMOPK par université).
@@ -542,9 +602,75 @@ Ce qui force (à confirmer quand Jarvis annoncera l'étude finie) :
   195 places PASS, ce qui n'est pas le dénominateur d'un taux. `denominateur_type` le dit ; sans lui, un lecteur en
   tirerait 46 %.
 
-### 11.3 Prépas, écoles d'ingénieurs, contrôle de 50 masters
+### 11.3 Prépas (rendue le 02/10 : `prepas-etude.md`, 179 faits de 30 prépas, fiche exemple Fénelon)
 
-À venir.
+Comptes [K] : 179 relevés, 0 sans UAI, 19 sans extrait (pages lues par résumé, marquées « NON VERBATIM »), 6
+indicateurs dont 11 relevés « autre:... » (redoublent en 5/2, choix final, intégrés sur dossier) ; 160 « intégrés ».
+Jarvis a contre-vérifié en texte brut (pdftotext) une ligne Fénelon MP* 2025 : « 1 à Polytechnique (aussi admis à ENS
+Ulm) » est littéralement dans le PDF.
+
+Entre sans forcer : niveau établissement, extrait, URL, date ; `mene_a_observe` vers des cibles écoles ; le zéro
+explicite (« 0 intégration » aux écoles de physique-chimie, Fénelon BCPST) est un fait, distinct de « non listé » ;
+la fiche Fénelon s'affiche exactement comme le contrat le prévoit (pas de total, pas de pourcentage sans effectif, pas
+de comparaison).
+
+Ce qui force, et l'amendement :
+1. **Le grain des résultats n'est pas la fiche** : les lycées publient par classe de 2e année (MP*, PC*, PSI, BCPST2),
+   la fiche Parcoursup est la 1re année (MPSI, PCSI, MP2I). Le premier relevé dit « Lycée Henri-IV (Paris) - MP* ».
+   Amendement : noeud `classe_seconde_annee` et lien `alimente`, plusieurs-à-plusieurs (2.3, 2.5).
+2. **Tableaux nominatifs** (Douai, Dautet, Joffre PC, Fabert : prénoms, parfois notes de bac). Amendement : principe
+   P11, sabotage S13, question Q11 ; un compte tiré d'une liste est un dérivé `denombre_par_nous`.
+3. **Regroupements et doubles comptes** : « avec Centrale depuis 2019 » (ESTP et Arts et Métiers rangés avec
+   Centrale), « aussi admis à », démissionnaires, totaux qui ne somment pas (Loritz 99 %, Dupuy 377 contre 384).
+   Amendement : `ligne_regroupement`, `groupe_parent`, `double_comptage_possible`, sabotage S14 (jamais de somme) ;
+   un regroupement propre au lycée n'est pas une nomenclature de cible : la cible reste son libellé brut, lien
+   `propose`.
+4. **Qualificatifs absents du format** : année de concours ou de rentrée, cumuls pluriannuels (Cannes 2016-2025),
+   « plus de 90 % », sur dossier ou par concours, 5/2 inclus ou non. Amendement : `periode_debut`, `periode_fin`,
+   `comparateur`, `voie_admission`, `population` (2.4, annexe A).
+5. **Lecture sur image** : une partie des 160 extraits sont lus visuellement (Stanislas Paris, Loritz, Guérin) ; S11
+   ne peut pas les retrouver dans un texte. Ils restent `propose` jusqu'à relecture humaine sur l'image archivée
+   (annexe A, règle déjà écrite).
+
+### 11.4 Écoles d'ingénieurs (rendue le 02/10 : `ecoles-ingenieurs-etude.md`, 20 écoles, fiche exemple INSA Lyon informatique)
+
+Comptes [K] : le fichier porte 104 relevés (l'étude en annonce 107 ; écart non expliqué, à lire avec Jarvis), 4 sans
+UAI, 83 sans extrait, **32 indicateurs distincts**, dont 8 variantes de salaire qui codent la statistique et les
+primes dans le nom (« salaire_annuel_brut_moyen_primes_comprises »...).
+
+Entre sans forcer : trois niveaux côte à côte sans fusion (9.1), exactement la fiche INSA Lyon de l'étude ; écarts
+entre niveaux explicables par les définitions (InserSup 75,45 % contre CTI 92 sur 94 répondants pour INSA Lyon
+informatique) ; InserSup présent pour 20 écoles sur 20.
+
+Ce qui force, et l'amendement :
+1. **CTI** : les mentions légales du site interdisent de « collecter et d'utiliser les informations disponibles sur le
+   site à des fins commerciales » (relu en brut par Jarvis). Amendement : colonne `source.licence_statut`, sabotage
+   S15 ; la CTI est `interdite` sans accord écrit (Q12).
+2. **Bachelors et cycles d'ingénieur au même UAI** (INSA Lyon : 3 formations d'ingénieur et 2 bac+3 ; EFREI 7
+   formations d'ingénieur plus bachelors et BTS) : un bac+3 recevrait l'insertion d'un ingénieur. Amendement :
+   sous-types `ingenieur_cycle` et `bachelor_ecole` (section 0), sabotage S16.
+3. **Lignes « Tout diplôme d'ingénieur »** d'InserSup : c'est un fait valide de l'école entière. Je l'avais écarté
+   comme « pas un diplôme » ; c'est un fait de portée `etablissement` (école, tous diplômes), plus général que le
+   diplôme et donc pris après lui (9.1). Il couvre les écoles à plusieurs diplômes sans table, avec le libellé « pour
+   l'ensemble des diplômes d'ingénieur de l'école ».
+4. **Clé composite** : un UAI porte plusieurs Paysage (Centrale Lyon et ENISE), un Paysage plusieurs UAI (EPF, CY),
+   et des doublons de série (EPF promo 2023 : deux lignes « Tout diplôme » pour le même Paysage). Amendement : clé
+   (UAI, Paysage), jamais l'un seul, pour les écoles ; deux lignes pour une même clé et une même promo ne se somment
+   pas, elles rendent le lien `propose`. ESTP et CY Tech ne sont pas rattachables par l'UAI Parcoursup : table relue.
+5. **Salaires incomparables** : net mensuel médian (InserSup, et seulement jusqu'à la promo 2022), brut annuel médian
+   (CTI), brut annuel moyen avec ou sans primes (écoles). Amendement : `statistique`, `primes`, unité précise (2.4) ;
+   la liste fermée d'indicateurs a un seul « salaire », qualifié.
+6. **Sortants minoritaires** : Polytechnique, 22 sortants pour 521 poursuivants ; le taux d'emploi InserSup (54,55 %)
+   ne décrit pas la promotion. Amendement : un taux d'emploi se montre toujours avec la part des sortants dans les
+   diplômés ; sous un seuil de sortants (proposé : 20, celui de diffusion d'InserSup), il ne se montre pas (Q9).
+7. **Valeurs d'État relayées par un relevé** : 63 valeurs InserSup sont passées par l'outil de lecture de l'agent.
+   Amendement : P3, une open data d'État entre par son fichier, jamais par un relevé (S17).
+
+### 11.5 Contrôle des 50 masters
+
+Échantillon tiré par graine écrite (`docs/debouches/mesures/masters_exploratoire.py`, graine 20261002) dans la liste
+des 453 rattachements exploratoires (`masters_exploratoire.csv`) ; contrôle en cours chez Jarvis. **La version 1.0
+n'est proposée à Matteo qu'après ce contrôle.**
 
 ## 12. Passage à l'échelle
 
@@ -581,10 +707,11 @@ démarrage et l'envoi deviennent un problème de déploiement. Rien de cela n'es
   (`insertion_ligne`) et la nouvelle (la vue). 0 appel modèle. Témoin positif : un fait modifié dans le graphe doit
   faire différer la sortie (sinon la comparaison ne prouve rien).
 - Les liens actuels entrent avec leur statut réel : `exact_code` pour les égalités de libellé officiel (BUT, licence,
-  BTS au même nom) ; entrent en `propose`, donc **cessent d'être montrés** jusqu'à relecture : les 19 écoles à diplôme
-  unique (candidat unique, pas une nomenclature) et les 15 doubles licences qui montrent l'insertion d'une seule
-  mention [C11]. Ce sont les seuls changements visibles de la migration (34 liens), à faire accepter par Matteo ou à
-  relire avant (Q8).
+  BTS au même nom) ; **`rejete`** pour les 19 bachelors d'écoles d'ingénieurs qui portent l'insertion du diplôme
+  d'ingénieur [C13] (erreur de niveau ; à corriger avant la migration si Matteo choisit le correctif immédiat signalé
+  le 02/10) ; `propose`, donc **plus montrés** jusqu'à relecture, pour les 15 doubles licences qui montrent
+  l'insertion d'une seule mention [C11]. Ce sont les seuls changements visibles de la migration (34 fiches), listés
+  dans son rapport (Q8).
 - Gestes de prod (sur go) : la base change de sha, donc `ATTENDU["base_sha256"]` dans `src/api/v2.py`,
   `docs/prod/empreintes_attendues.json`, et l'envoi sur le volume. `src/v2/` n'est pas touché à l'étape 3 si la vue
   est lue par `src/base_c/` (à confirmer au plan de l'étape 3).
@@ -600,14 +727,21 @@ démarrage et l'envoi deviennent un problème de déploiement. Rien de cela n'es
 | Q5 | Seuil d'effectif sous lequel un chiffre « selon l'établissement » ne se montre pas ? | **20**, le seuil de diffusion d'InserSup (vérifié par Jarvis, 2.1) et d'InserJeunes (relevé de seconde main, 2.2) : même exigence pour une donnée déclarée que pour une donnée publique ; sous 20, on montre le relevé sans pourcentage (« 3 élèves sur 12 ont intégré... »), ou rien. |
 | Q6 | LAS : garde-t-on la décision B-1 (pas d'insertion de la licence de la majeure) ? | **Oui** : la LAS sert à l'accès santé ; la majeure se lit sur la fiche de la licence correspondante, pas sur la LAS. |
 | Q7 | BTS rénovés (CIEL, Biologie médicale : 305 fiches [C8]) : montrer l'insertion du diplôme qu'ils remplacent ? | **Oui, sous condition** : filiation lue dans la nomenclature officielle (BCN, à verser au dépôt), lien `valide`, libellé « chiffres de l'ancien BTS [nom], remplacé en [année] ». Sans la BCN, rien. |
-| Q8 | La migration fait passer 34 liens en `propose` (19 écoles d'ingénieurs à diplôme unique, 15 doubles licences [C11]) : ils ne montrent plus leur insertion jusqu'à relecture. Accepté, ou relecture avant la migration ? | **Relire les 34 avant**, pour que la migration reste à réponses identiques sur tout ce qui est juste ; une double licence dont l'insertion est celle d'une seule mention se corrige (lien `rejete`), c'est alors un changement voulu, listé dans le rapport de migration. |
-| Q9 | Quels horizons montrer, lequel par défaut, par type ? Mesure [C6] : InserJeunes 2023-2024 n'a que 6 et 12 mois ; InserSup promo 2024 a 6, 12, 18 mois (24 et 30 seulement sur les promos plus anciennes : BUT 0 ligne à 24 et 30). | **12 mois par défaut pour tous les types** (le seul horizon commun aux deux sources sur le dernier millésime) ; 6 et 18 mois en détail ; 30 mois seulement avec sa promotion écrite à côté (elle diffère de celle à 12 mois). Pour BUT et licence, **la poursuite d'études avant l'emploi**. |
+| Q8 | 19 bachelors d'écoles d'ingénieurs montrent aujourd'hui l'insertion du diplôme d'ingénieur de leur école [C13], et 15 doubles licences celle d'une seule de leurs mentions [C11]. Corrige-t-on les 19 tout de suite (hors chantier, geste de prod) ou à la migration ? Et les 15 ? | **Les 19 tout de suite** : c'est une erreur de fait servie (un bac+3 présenté avec le taux d'emploi d'un bac+5) ; correctif de B-1, petite reconstruction, sur ton go. **Les 15 relues avant la migration** : une insertion d'une seule mention devient `rejete`, sinon `valide` avec le libellé de la mention. |
+| Q9 | Quels horizons montrer, lequel par défaut, par type ? Et quand un taux d'emploi ne décrit qu'une petite part de la promotion (Polytechnique : 22 sortants pour 521 poursuivants, 11.4) ? Mesure [C6] : InserJeunes 2023-2024 n'a que 6 et 12 mois ; InserSup promo 2024 a 6, 12, 18 mois (24 et 30 seulement sur les promos plus anciennes : BUT 0 ligne à 24 et 30). | **12 mois par défaut pour tous les types** (le seul horizon commun aux deux sources sur le dernier millésime) ; 6 et 18 mois en détail ; 30 mois seulement avec sa promotion écrite à côté (elle diffère de celle à 12 mois). Pour BUT et licence, **la poursuite d'études avant l'emploi**. Un taux d'emploi toujours avec la part des sortants dans les diplômés ; **sous 20 sortants, pas de taux** (seuil de diffusion d'InserSup). |
 
 Et une dixième :
 
 | N° | Question | Recommandation |
 |---|---|---|
 | Q10 | Fraîcheur : à partir de quel âge un fait est-il marqué « donnée ancienne », puis plus montré (section 8) ? | **Moins de 5 ans : montré ; 5 à 8 ans : « donnée ancienne » ; plus de 8 ans : jamais montré**, l'âge compté depuis la fin de l'observation. La cohorte CPGE 2019 de la note SIES (observée en 2023-2024) reste montrée ; l'enquête DREES sur les infirmiers diplômés en 2013 ne l'est plus. |
+
+Et deux questions nées des confrontations prépas et écoles :
+
+| N° | Question | Recommandation |
+|---|---|---|
+| Q11 | Listes nominatives (4 prépas sur 30 publient des lignes par élève, parfois avec la note de bac) : en tirer des comptes ? | **Non au premier lot de prépas.** Un compte tiré d'une liste suppose d'avoir lu, et pour le contrôle S11 archivé, une page de données personnelles. On s'en tient aux sources agrégées ; on rouvre la question après un avis sur la protection des données. |
+| Q12 | CTI : ses mentions légales interdisent la collecte à des fins commerciales. Demande-t-on un accord écrit ? | **Oui, demander l'accord** (contact@cti-commission.fr, démarche possible par Ella) ; d'ici là, la CTI reste `interdite` dans la base et n'atteint pas l'élève. InserSup couvre 20 écoles sur 20 de l'échantillon au niveau État : le lot écoles d'ingénieurs ne dépend pas de la réponse. |
 
 ## 15. Ce que ce contrat ne décide pas
 
@@ -638,6 +772,16 @@ ligne par fait. Les agents de l'étape 2 remplissent ce format ; leur format pro
 | `population` | oui | ex. `3/2`, `5/2`, `ensemble`, `inconnu` (prépas) ; « diplômés de la promotion » (écoles) | - |
 | `annee` | oui | millésime tel qu'écrit (session de concours, promotion) | `annee` |
 | `horizon_mois` | si insertion | 6, 12, 18... ou nul | - |
+| `classe_seconde_annee` | prépas | filière de 2e année à laquelle le résultat se rapporte (MP*, PC*, PSI, BCPST...), distincte de la formation d'entrée | dans `formation_ref` |
+| `annee_type` | oui | `session_concours`, `rentree`, `promotion`, `annee_universitaire` : ce que l'année désigne | - |
+| `periode_debut`, `periode_fin` | si cumul | bornes d'un cumul pluriannuel (ex. 2016 et 2025) | - |
+| `comparateur` | oui | `=`, `>=`, `<=`, `environ` (« plus de 90 % » : `>=` 90) | - |
+| `statistique`, `primes` | si salaire | `mediane`, `moyenne`... ; `avec`, `sans`, `non_dit` ; unité précise (`eur_brut_annuel`, `eur_net_mensuel_eqtp`) | dans `indicateur` |
+| `voie_admission` | prépas, écoles | concours nommé (CCINP, Mines-Ponts, X-ENS, Agro-Véto...) ou `sur_dossier` | - |
+| `ligne_regroupement`, `groupe_parent` | si total ou regroupement | la ligne est un total ou un regroupement du publiant (jamais sommée avec ses lignes de détail) | - |
+| `double_comptage_possible` | si la page le dit | un même élève compté dans deux lignes (« aussi admis à ») | - |
+| `mode_lecture` | oui | `texte_brut_html`, `texte_pdf`, `image_lue` (un relevé `image_lue` reste `propose` jusqu'à relecture humaine) | dans `methode_texte` |
+| `page_date` | si connue | date de publication de la page ou du PDF | - |
 | `methode_texte` | oui | la méthode telle que la source la dit, ou « non dite » | `methode_texte` |
 | `taux_reponse` | si enquête | en pourcentage, nul si non publié | - |
 | `url` | oui | page exacte | `url` |
@@ -652,5 +796,7 @@ Règles du format : un extrait paraphrasé, résumé ou traduit rend le relevé 
 (cas mesuré par Jarvis sur l'étude santé du 02/10 : les 26 valeurs des instituts sont exactes, la page de l'IFMS CHU
 Montpellier porte bien 70,55 % et 98,65 %, mais les « extraits » sont des résumés en anglais de l'outil de lecture) ;
 aucune donnée nominative (listes d'élèves) ; une valeur calculée par le releveur est interdite
-(on relève, on ne calcule pas : un pourcentage non publié reste deux nombres) ; une page en image sans texte se relève
+(on relève, on ne calcule pas : un pourcentage non publié reste deux nombres) ; un zéro explicite (« 0 intégration »)
+se relève, il est différent d'une école non listée ; une valeur d'open data d'État (InserSup, InserJeunes) ne se relève
+jamais, elle entre par son fichier (P3) ; une page en image sans texte se relève
 avec `methode_texte` « lu sur image » et reste `propose`.

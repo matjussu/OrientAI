@@ -1,4 +1,32 @@
 {
+ "ecoles-ingenieurs-releves.jsonl": {
+  "lignes": 104,
+  "cles": [
+   "annee",
+   "champ_source",
+   "cible",
+   "date_releve",
+   "effectif_reference",
+   "extrait",
+   "formation_ref",
+   "id_paysage",
+   "indicateur",
+   "methode_texte",
+   "niveau_source",
+   "type_formation",
+   "uai",
+   "unite",
+   "url",
+   "valeur"
+  ],
+  "uai_nul": 4,
+  "indicateurs_distincts": 32,
+  "indicateurs_autre": 0,
+  "extraits_marques_paraphrase": 0,
+  "sans_extrait": 83,
+  "effectif_reference_rempli": 90,
+  "methode_nulle": 0
+ },
  "pass-las-releves.jsonl": {
   "lignes": 135,
   "cles": [
@@ -22,6 +50,31 @@
   "extraits_marques_paraphrase": 0,
   "sans_extrait": 21,
   "effectif_reference_rempli": 118,
+  "methode_nulle": 0
+ },
+ "prepas-releves.jsonl": {
+  "lignes": 179,
+  "cles": [
+   "annee",
+   "cible",
+   "date_releve",
+   "effectif_reference",
+   "extrait",
+   "formation_ref",
+   "indicateur",
+   "methode_texte",
+   "type_formation",
+   "uai",
+   "unite",
+   "url",
+   "valeur"
+  ],
+  "uai_nul": 0,
+  "indicateurs_distincts": 6,
+  "indicateurs_autre": 11,
+  "extraits_marques_paraphrase": 0,
+  "sans_extrait": 19,
+  "effectif_reference_rempli": 133,
   "methode_nulle": 0
  },
  "sante-instituts-releves.jsonl": {

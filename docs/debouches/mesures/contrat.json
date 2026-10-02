@@ -347,7 +347,7 @@
   }
  },
  "C5_echelle": {
-  "sha256_secondes_local": 0.039,
+  "sha256_secondes_local": 0.042,
   "fichier_octets": 61415424,
   "octets_par_table": {
    "alternance_lien": 49152,
@@ -538,6 +538,118 @@
  "C11_doubles_licences": {
   "disponible": 15,
   "non_disponible": 43
+ },
+ "C12_axe_domaine": {
+  "valeurs": {
+   "cyber": 64,
+   "data_ia": 44,
+   "informatique": 1595,
+   "sante": 1512,
+   "sciences_fondamentales": 730
+  },
+  "rempli": [
+   3945,
+   3945
+  ],
+  "origine": {
+   "MM:secteur_disciplinaire": 480,
+   "regle_table_A": 3295,
+   "anterieur": 170
+  },
+  "regles_table_A": {
+   "S02": 513,
+   "I06": 458,
+   "M01": 444,
+   "I05": 416,
+   "S03": 344,
+   "S01": 287,
+   "I10": 276,
+   "S04": 185,
+   "M03": 106,
+   "I08": 64,
+   "I02": 50,
+   "I11": 40,
+   "I04": 36,
+   "I09": 26,
+   "M02": 19,
+   "S05": 16,
+   "I03": 15
+  },
+  "secteurs_monmaster": {
+   "MM:Informatique": 300,
+   "MM:Mathématique et informatique": 19,
+   "MM:Mathématiques": 145,
+   "MM:Mathématiques appliquées et sciences sociales": 16
+  },
+  "par_type": {
+   "autre": {
+    "informatique | regle_table_A": 59,
+    "cyber | regle_table_A": 45,
+    "sante | anterieur": 15,
+    "data_ia | regle_table_A": 12,
+    "sciences_fondamentales | regle_table_A": 8,
+    "data_ia | anterieur": 1
+   },
+   "bts": {
+    "informatique | regle_table_A": 874,
+    "sante | anterieur": 111
+   },
+   "but": {
+    "informatique | regle_table_A": 86,
+    "sante | anterieur": 30,
+    "data_ia | regle_table_A": 15
+   },
+   "cpge": {
+    "sciences_fondamentales | regle_table_A": 444,
+    "informatique | regle_table_A": 41
+   },
+   "cupge": {
+    "sciences_fondamentales | regle_table_A": 11,
+    "informatique | regle_table_A": 2,
+    "cyber | regle_table_A": 1
+   },
+   "diplome_sante": {
+    "sante | regle_table_A": 185
+   },
+   "ecole_ingenieur": {
+    "informatique | regle_table_A": 18,
+    "cyber | regle_table_A": 15,
+    "data_ia | regle_table_A": 7
+   },
+   "ifsi": {
+    "sante | regle_table_A": 344
+   },
+   "las": {
+    "sante | regle_table_A": 513
+   },
+   "licence": {
+    "informatique | regle_table_A": 143,
+    "sciences_fondamentales | regle_table_A": 106,
+    "sante | regle_table_A": 16,
+    "sante | anterieur": 11,
+    "data_ia | regle_table_A": 5,
+    "data_ia | anterieur": 2,
+    "cyber | regle_table_A": 1
+   },
+   "master": {
+    "informatique | MM:secteur_disciplinaire": 319,
+    "sciences_fondamentales | MM:secteur_disciplinaire": 161
+   },
+   "pass": {
+    "sante | regle_table_A": 287
+   },
+   "titre_pro": {
+    "informatique | regle_table_A": 53,
+    "data_ia | regle_table_A": 2,
+    "cyber | regle_table_A": 2
+   }
+  }
+ },
+ "C13_ecoles_insertion_par_sous_type": {
+  "Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3)": 19
+ },
+ "C13_diplomes_portes_par_les_bachelors": {
+  "1": 19
  },
  "C9_bts_par_specialite": {
   "Services informatiques aux organisations": 172,
