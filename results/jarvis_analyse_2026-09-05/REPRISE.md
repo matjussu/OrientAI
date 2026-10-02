@@ -1,4 +1,4 @@
-# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 01/10/2026 (Claudette)
+# Point de reprise OrientAI, ecrit le 05/09/2026 (Jarvis), mis a jour le 02/10/2026 (Claudette)
 
 > **Plan de référence du cerveau v2 (depuis le 25/09/2026)** : `docs/cerveau/` - contrat v1.2
 > (`CONTRAT-cerveau.md`, feuille de route section 13, méthode section 14), gate F
@@ -11,6 +11,31 @@
 > **Forme des réponses (depuis le 01/10/2026)** : `docs/forme/` - contrat du lot B (`CONTRAT-forme-lotB.md` v1.1, en
 > prod), rapport du re-banc (`RAPPORT-forme-lotB.md`), faisabilité (`FAISABILITE-forme.md`). Il fait foi pour la
 > désignation `[[id]]`, les blocs du front, le prompt v4 et la version v2f.
+>
+> **Lot du panneau (depuis le 02/10/2026, contrat en relecture)** : `docs/panneau/CONTRAT-panneau.md` - panneau de
+> fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
+> rejouables dans `docs/panneau/mesures/`.
+
+## 02/10/2026, matin : lot du panneau, phase A (ordre 2026-10-02-0925), contrat écrit, rien en prod
+
+**Aucun code, aucun appel API, prod en lecture.** Contrat : `docs/panneau/CONTRAT-panneau.md` v0.1, en relecture par
+Jarvis, puis choix K1 à K6 de Matteo. Phase B sur go seulement, palier par palier.
+
+Prod inchangée depuis le 01/10 au soir (relue par Jarvis le 02/10 à 08h45) : back Railway 669c5c42 v2f, front
+`dpl_7F7x4S81`. Retour arrière du lot B inchangé (back 669d3974 et front `dpl_F8av`, ensemble).
+
+- **La trame `formations` ne suffit pas pour la fiche** : fiche complète pour 47 formations désignées sur 419 (55
+  tours réels v2f, gate F et G5), pas de `type` ni de `domaine` (`docs/panneau/mesures/source_fiche.json`). D'où une
+  route de lecture `GET /v2/fiches` dans `src/api/` : `src_v2_sha` inchangé, pas de re-banc (accord de Jarvis sur le
+  plan court, 02/10).
+- **La table des durées de la maquette est fausse pour deux familles** : 10 cycles d'ingénieur en 5 ans rangés à 3 ans,
+  22 formations d'orthophonie rangées à 3 ans (5 ans, supposé). 197 formations sur 3 945 sans durée établie
+  (`docs/panneau/mesures/durees.json`).
+- **`pnpm-workspace.yaml` d'OrientAI_Platform** : pnpm 11 a retiré `ignoredBuiltDependencies` (doc pnpm, via context7)
+  et réécrit le fichier à chaque commande. Décision proposée dans le lot : `allowBuilds` à `false` (contrat, section
+  8). Le fichier reste modifié dans l'arbre de travail du front d'ici là, sans commit.
+- **Constat, en lecture seule** : le prompt de prod `docs/cerveau/forme/prompt_conseiller_v4.txt` n'est pas dans les
+  11 chemins surveillés de Railway (v0 à v3 y sont). Ajouté au tableau des dettes.
 
 ## 01/10/2026, 20h15 Paris : lot B « forme » EN PROD (back v2f et front), après un incident de 9 min 18 s
 
@@ -967,6 +992,9 @@ l'explorateur, validation de Matteo avant merge.
 | Juge : erreur sur F-HSAN-09, avant et après (il croit à un PASS à Poitiers ; l'université ne propose que des LAS, 0 PASS dans le 86 de la base C). Verdict brut non changé faute de rejugement : N10 brut 1 puis 2, corrigé 0 puis 1 | `docs/forme/RAPPORT-forme-lotB.md` section 4 ; message de Jarvis du 01/10, 19h19 |
 | v2f : la réponse de F-HSAN-09 dit « une trentaine de places » puis « 40 places » pour la même LAS ; incohérence du texte du modèle, le retrait n'y est pour rien | `docs/forme/RAPPORT-forme-lotB.md` section 4 |
 | Front (lot B) : les puces « Sources » sous les blocs en doublent une partie. **Mesure non retrouvée** : relevé attribué à l'oracle vision du verify-kit du front (01/10), dont le verdict n'est pas versionné (ni dans `verify/` de OrientAI_Platform, ni dans `docs/forme/`). À re-mesurer avant d'en faire un correctif | entrée du 01/10 au soir (lot B, backlog) |
+| Railway : le prompt de prod `docs/cerveau/forme/prompt_conseiller_v4.txt` n'est pas dans les 11 chemins surveillés (les prompts v0 à v3 y sont). Un changement de ce seul fichier ne redéploierait pas. Effet limité aujourd'hui : son sha est figé dans `src/v2/prompt.py`, donc le changer impose aussi de toucher `src/**`. À ajouter au prochain réglage du service, sur go | `railway status --json`, `serviceManifest.build.watchPatterns`, relu le 02/10 (lot du panneau, phase A) |
+| Base C : MonMaster ne publie ni les mentions ni le type de bac des admis (0 sur 480), aucun coût pour les masters (0 sur 480), aucun taux d'accès pour l'apprentissage (0 sur 526, ni valeur ni raison). La fiche du panneau le dira, rien n'est à corriger dans la base | `docs/panneau/mesures/source_fiche.json` (M1) |
+| Base C : pas de durée d'études. `ecole_ingenieur` mêle bachelors (bac+3, 30) et cycles d'ingénieur (bac+5, 10) ; `diplome_sante` mêle des diplômes de 3 ans et l'orthophonie (5 ans, supposé) ; `titre_pro` (57) et `autre` (140) n'ont aucune durée. Le lot du panneau porte une table éditoriale, chaque ligne sourcée au palier 1 | `docs/panneau/mesures/durees.json` ; contrat du lot du panneau, section 6 |
 
 Suite de tests : 3 485 reussis, 45 ignores, 0 echec (branche B-2, commit b9554e4, 23/09/2026, meme
 code que main a0ee8a6).

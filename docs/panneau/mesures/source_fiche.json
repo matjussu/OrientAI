@@ -1,0 +1,84 @@
+{
+  "base": {
+    "chemin": "data/processed/base_etape_c.sqlite",
+    "formations": 3945,
+    "par_espace": {
+      "mm": 480,
+      "psup": 2939,
+      "psup_app": 526
+    }
+  },
+  "M1_base_par_rubrique": {
+    "mm": {
+      "taux_acces": 372,
+      "places": 480,
+      "candidats": 471,
+      "mentions_admis": 0,
+      "bac_admis": 0,
+      "cout": 0
+    },
+    "psup": {
+      "taux_acces": 2937,
+      "places": 2939,
+      "candidats": 2800,
+      "mentions_admis": 2939,
+      "bac_admis": 2788,
+      "cout": 2549
+    },
+    "psup_app": {
+      "taux_acces": 0,
+      "places": 526,
+      "candidats": 526,
+      "mentions_admis": 0,
+      "bac_admis": 0,
+      "cout": 526
+    }
+  },
+  "M2_trame": {
+    "runs": [
+      "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl",
+      "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl"
+    ],
+    "tours_avec_designation": 55,
+    "formations_designees": 419,
+    "trame_porte_tout_ce_que_la_base_sait": 47,
+    "par_rubrique": {
+      "taux_acces": {
+        "base": 377,
+        "trame": 376
+      },
+      "places": {
+        "base": 419,
+        "trame": 418
+      },
+      "candidats": {
+        "base": 416,
+        "trame": 135
+      },
+      "mentions_admis": {
+        "base": 371,
+        "trame": 40
+      },
+      "bac_admis": {
+        "base": 368,
+        "trame": 128
+      },
+      "cout": {
+        "base": 374,
+        "trame": 38
+      }
+    }
+  },
+  "M3_taille_projection_octets": {
+    "min": 658,
+    "mediane": 3991,
+    "p90": 4485,
+    "max": 4798
+  },
+  "structure_dans_la_trame": {
+    "type": false,
+    "domaine": false,
+    "statut": false,
+    "lu_dans": "src/api/forme.py, fonction formations() : clés id, espace, nom, specialite, etablissement, commune, apprentissage, lien, chiffres"
+  }
+}

@@ -25,6 +25,7 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
 1. `results/jarvis_analyse_2026-09-05/REPRISE.md` : journal de reprise, le plus récent en haut.
 2. `docs/cerveau/README.md` puis `docs/cerveau/CONTRAT-cerveau.md` : le plan du cerveau v2 (fait foi en cas d'écart) ;
    `docs/forme/` pour la forme des réponses (contrat et rapport du lot B).
+   `docs/panneau/` pour le lot du panneau (fiche en panneau, « Mes possibilités », route `GET /v2/fiches`).
 3. `docs/prod/` : contrat de la mise en prod, interface back/front, mesures.
 
 ## 3. Carte du dépôt
