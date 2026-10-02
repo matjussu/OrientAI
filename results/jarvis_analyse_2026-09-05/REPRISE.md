@@ -16,6 +16,27 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 02/10/2026, fin de matinée : lot du panneau, palier 1 (back) codé, PR ouverte, rien en prod (go Matteo 11145)
+
+**Aucun merge, aucun déploiement, 0 appel payant.** Contrat v1.0 mergé (#219, 5d08dda, Railway a7734fe6 SKIPPED,
+relu par Jarvis).
+
+- **Route `GET /v2/fiches`** (`src/api/fiches.py`, `src/api/server.py`) : bearer, 1 à 50 ids validés, inconnus
+  comptés, quota séparé (60 par minute), aucun modèle, aucune donnée d'insertion. Trame `formations` v1.2 :
+  `type`, `type_libelle`, `domaine` (`src/api/forme.py`). `src_v2_sha` reste 54c2ee199c5c.
+- **Garanties G-P1 à G-P6**, chacune avec son levier `ORIENTIA_SABOTAGE_PROD` (`tests/api/test_fiches_route.py`,
+  `tests/api/test_image_fichiers.py`). Les tests principaux rejoués sous chaque levier rougissent tous sur leur
+  garantie. G-P6 a un témoin positif dans le même test.
+- **Vraie base** (`docs/panneau/mesures/route_fiches.json`) : 3 945 fiches, 40 148 chiffres contrôlés contre `valeur`,
+  0 écart, 0 hors règle de concordance, 0 débouché sur les 275 formations qui en ont. Témoin positif : sous
+  `fiche_chiffre_invente`, 39 089 écarts (les 1 059 restants sont des textes, que le levier ne modifie pas). Paquet de
+  50 : médiane 230 Ko, 8,8 ms en processus.
+- **Témoin Docker** (images construites depuis `git archive`, clé factice, `--network none`) : l'image de la branche
+  sert `/health` aux empreintes de prod et `/v2/fiches` en 200 (14 ms, BUT Informatique de Carquefou : accès 30 %,
+  78 places). L'image de `main` aux mêmes empreintes rend 404.
+- Vecteurs V12, V13 et V15 réécrits en v1.2, identiques hors des 3 clés. V16 ajouté. La copie du front suit au P2.
+- Amendements d'exécution : contrat, section 13.
+
 ## 02/10/2026, matin : lot du panneau, phase A (ordre 2026-10-02-0925), contrat écrit, rien en prod
 
 **Aucun code, aucun appel API, prod en lecture.** Contrat : `docs/panneau/CONTRAT-panneau.md` **v1.0, validé par Matteo
@@ -995,6 +1016,7 @@ l'explorateur, validation de Matteo avant merge.
 | v2f : la réponse de F-HSAN-09 dit « une trentaine de places » puis « 40 places » pour la même LAS ; incohérence du texte du modèle, le retrait n'y est pour rien | `docs/forme/RAPPORT-forme-lotB.md` section 4 |
 | Front (lot B) : les puces « Sources » sous les blocs en doublent une partie. **Mesure non retrouvée** : relevé attribué à l'oracle vision du verify-kit du front (01/10), dont le verdict n'est pas versionné (ni dans `verify/` de OrientAI_Platform, ni dans `docs/forme/`). À re-mesurer avant d'en faire un correctif | entrée du 01/10 au soir (lot B, backlog) |
 | Railway : le prompt de prod `docs/cerveau/forme/prompt_conseiller_v4.txt` n'est pas dans les 11 chemins surveillés (les prompts v0 à v3 y sont). Un changement de ce seul fichier ne redéploierait pas. Effet limité aujourd'hui : son sha est figé dans `src/v2/prompt.py`, donc le changer impose aussi de toucher `src/**`. À ajouter au prochain réglage du service, sur go | `railway status --json`, `serviceManifest.build.watchPatterns`, relu le 02/10 (lot du panneau, phase A) |
+| Quota de `/v2/answer/stream` (10 par minute et par IP) : le relais du front n'envoie pas l'IP de l'élève (`src/app/api/[[...route]]/route.ts` d'OrientAI_Platform, aucun `x-forwarded-for`). Railway voit donc probablement l'IP de sortie de Vercel, partagée par tous les élèves (**supposé, non mesuré**) : à 11 questions par minute sur tout le site, la 11e rendrait 429. À mesurer (journal Railway : IP vues par `/v2/answer/stream`) avant toute démo à plusieurs | lecture du code, lot du panneau P1 (02/10) ; contrat du lot du panneau, section 13.2 |
 | Base C : MonMaster ne publie ni les mentions ni le type de bac des admis (0 sur 480), aucun coût pour les masters (0 sur 480), aucun taux d'accès pour l'apprentissage (0 sur 526, ni valeur ni raison). La fiche du panneau le dira, rien n'est à corriger dans la base | `docs/panneau/mesures/source_fiche.json` (M1) |
 | Base C : pas de durée d'études. `ecole_ingenieur` mêle bachelors (bac+3, 30) et cycles d'ingénieur (bac+5, 10) ; `diplome_sante` mêle des diplômes de 3 ans et l'orthophonie (5 ans, supposé) ; `titre_pro` (57) et `autre` (140) n'ont aucune durée. Le lot du panneau porte une table éditoriale, chaque ligne sourcée au palier 1 | `docs/panneau/mesures/durees.json` ; contrat du lot du panneau, section 6 |
 

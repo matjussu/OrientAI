@@ -536,3 +536,79 @@ au lot B, plafond proposé 0,30 USD).
 - Taille d'un instantané (0,4 Ko) et plafond de 200 enregistrements.
 - Version de pnpm utilisée par Vercel.
 - Un titre professionnel « Bac +3 » préparé en un an après un bac+2 (argument de K3 contre l'option c).
+
+## 13. Amendements d'exécution (palier 1, 02/10/2026)
+
+Aucun ne touche un choix de Matteo ni une garantie. Chacun est écrit avec ce qui l'a imposé.
+
+1. **La route ne passe pas par `lire_fiche`.** `lire_fiche` lit aussi `insertion_ligne`
+   (`src/base_c/outils.py:364`), ce que G-P5 interdit. La route lit donc `valeur` elle-même, en se limitant aux
+   champs des rubriques (`src/api/fiches.py`, `CHAMPS_LUS`). Elle applique la même fonction de filtre que
+   `_montrees`, `montre_au_modele` de `src/base_c`, champ par champ et session par session. Contrôle sur la vraie base
+   (`docs/panneau/mesures/route_fiches.json`) : 0 chiffre rendu hors règle de concordance sur 40 148.
+2. **Quota propre aux fiches**, 60 requêtes par minute et par IP, séparé des 10 de la conversation. Sans cela,
+   parcourir des fiches aurait entamé le quota des questions (`_check_rate_limit`, préfixe `fiches:`). La valeur 60
+   est supposée suffisante, elle n'est pas mesurée.
+   **Constat** en lisant ce code : le relais du front n'envoie pas l'IP de l'élève (`route.ts`, aucun
+   `x-forwarded-for`). Le quota de 10 par minute de `/v2/answer/stream` s'applique donc probablement à l'IP de sortie
+   de Vercel, partagée par tous les élèves (supposé, non mesuré). Hors de ce lot, porté au tableau des dettes.
+3. **Absences** : `raison` vaut `null` quand la base n'en donne pas, c'est le cas des rubriques qu'une plateforme ne
+   publie pas. Le front choisit alors la phrase selon la plateforme (section 2.2).
+4. **Vecteurs** : V12, V13 et V15 sont réécrits en v1.2. Leurs flux sont identiques à ceux du lot B hors des trois
+   clés ajoutées, comparés trame par trame. V16 est ajouté. La copie du front et sa garde de sha suivent au palier 2.
+   D'ici là, la garde du front (`orientia-stream-client.v2.test.ts:16`) compare l'ancienne copie à son propre sha, et
+   reste donc verte sur `main`.
+5. **Témoin Docker** : le v2 refuse de démarrer sans `MISTRAL_API_KEY`. Le témoin tourne avec une clé factice et
+   `--network none`, ce qui rend tout appel sortant impossible.
+
+## 14. Textes officiels de la table des durées, relevés au palier 1 (02/10/2026)
+
+Relevé fait par un sous-agent de recherche, avec la règle « aucune citation non lue sur la page ». **Limite de
+l'instrument** : les pages ont été lues par WebFetch, qui passe par un modèle de lecture et non par le HTML brut. Les
+citations sont celles que ce lecteur a rendues ; les plus porteuses (D643-6, D612-23, D636-52, D636-18, D612-36-1,
+arrêté infirmier art. 12) ont été relues deux fois ou recoupées, les autres sont à lecture unique. L'Onisep et la
+plupart des pages du ministère ont répondu 403, et n'ont donc pas été lues. Aucune durée lue ne contredit la table de
+la section 6.2.
+
+| Ligne | Durée | Texte | Citation relevée | Statut |
+|---|---|---|---|---|
+| BTS | 2 ans | Code de l'éducation, D643-6 ([Légifrance](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027865564/)) | « organisée en un cycle d'études [...] d'une durée de deux ans » | sourcée |
+| BUT | 3 ans supposés | D642-66 ([Légifrance](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047695327)) : « 180 crédits européens » | aucune phrase de durée lue (annexes de l'arrêté du 15/04/2022 non reproduites, ministère en 403) | **non sourcée** |
+| Licence | 3 ans | arrêté du 30/07/2018, art. 2 (180 crédits) ; etudiant.gouv.fr ([page](https://www.etudiant.gouv.fr/fr/formation-generale-544)) | « structurées en six semestres (3 années universitaires) après le baccalauréat » | sourcée |
+| LAS | 3 ans | R631-1 I 1° ([Légifrance](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049907046)) ; arrêté du 04/11/2019, art. 2 | « une formation du premier cycle conduisant à un diplôme national de licence » ; « au cours d'une des trois années d'une formation » | sourcée |
+| PASS | 1 an | R631-1 I 2° (même page) | « une année de formation » (le sigle PASS n'est pas dans le texte) | sourcée, réserve sur le sigle |
+| CPGE | 2 ans | D612-23 ([Légifrance](https://www.legifrance.gouv.fr/codes/id/LEGIARTI000027864450/2013-08-21/)) ; note SIES 25.10 | « Les classes préparatoires aux grandes écoles sont organisées en deux ans. » | sourcée |
+| CUPGE | 2 ou 3 ans selon l'établissement (indices) | aucun texte réglementaire trouvé ; fiche Parcoursup de Paris Cité : « formation sur 2 ans après le bac » | | **non sourcée** |
+| Infirmier (IFSI) | 3 ans | arrêté du 31/07/2009, art. 12 ([Légifrance](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000020961044)) | « La durée de la formation est de trois années, soit six semestres » | sourcée |
+| Master | bac+4 à bac+5 | D612-36-1 ([Légifrance](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000032587051)) | « 120 crédits européens au-delà du grade de licence [...] organisés sur deux années » | sourcée |
+| DTS imagerie médicale | 3 ans | D636-52 ([Légifrance](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042359231)) | « La durée de la formation est de trois années, soit six semestres. » | sourcée |
+| DE ergothérapeute | 3 ans | arrêté du 05/07/2010, art. 3 ([Légifrance](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000022447668)) | « trois années, soit six semestres » | sourcée |
+| DE manipulateur ERM | 3 ans | arrêté du 14/06/2012, art. 4 ([Légifrance](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000026162488)) | « trois années, soit six semestres » (numéro d'article à relire) | sourcée, lecture unique |
+| Orthophoniste | **5 ans** | D636-18 ([Légifrance](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027865389/)) | « comportent dix semestres de formation et se composent de deux cycles » | sourcée : **la correction de la maquette est confirmée** |
+| DE psychomotricien | 3 ans | arrêté du 07/04/1998, annexe I ([Légifrance](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000027993563)) | « se déroule sur trois ans » | sourcée |
+| Orthoptiste | 3 ans | arrêté du 20/10/2014, art. 1 ([Légifrance](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000029913536)) | « sanctionne trois années d'études après le baccalauréat » | sourcée |
+| DE pédicure-podologue | 3 ans supposés | arrêté du 05/07/2012 ([Légifrance](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000026170393)) : « 180 crédits », « semestre 6 » | aucune phrase de durée dans le corps du texte | **non sourcée** |
+| DE audioprothésiste | 3 ans | D636-4 ([Légifrance](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027865353/)) | « ont une durée de trois ans » | sourcée |
+| DE technicien de laboratoire médical | 3 ans | arrêté du 31/07/2024, art. 12 ([Légifrance](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050066848)) | « organisée en six semestres » | sourcée (six semestres) |
+| École d'ingénieurs | 1-3 ou 1-5 | libellé de type de la base (« recrutement post-bac (bac + 3) » ou « (bac + 5) ») | | sourcée par la base |
+
+**Conséquence, règle K4 appliquée telle quelle** : trois lignes passent en « durée non précisée » tant qu'un texte
+n'est pas lu.
+
+| Ligne | Formations | Mesure |
+|---|---|---|
+| BUT | 131 | `durees.json` |
+| CUPGE | 14 | `durees.json` |
+| pédicure-podologue | 14 | libellés de `diplome_sante` |
+
+Cela ferait 356 formations sans barre au lieu de 197. Le BUT est l'un des types les plus présents dans les réponses
+(la maquette en montre trois).
+
+Deux voies, à trancher par Matteo :
+- relire les textes du BUT et de la podologie dans un vrai navigateur. Le ministère et l'Onisep bloquent WebFetch,
+  mais pas le navigateur connecté de Jarvis : arrêté du 15/04/2022 et ses annexes pour le BUT, référentiel en annexe de
+  l'arrêté du 05/07/2012 pour la podologie ;
+- ou admettre « 180 crédits européens = 3 ans » comme source. C'est une déduction : la règle de 60 crédits par année
+  n'a pas été relue dans un texte.
+
+Le CUPGE reste en « durée non précisée », faute de durée nationale.
