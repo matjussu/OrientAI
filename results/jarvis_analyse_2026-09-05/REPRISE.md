@@ -16,6 +16,12 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 02/10/2026, soir : contrat de données débouchés v1.1 VALIDÉ par Matteo (11263)
+
+Toutes les recommandations retenues. Retouches : libellés en langage d'élève et règle P12 (liste relue par Matteo avant
+le lot d'affichage) ; Q11 (listes nominatives) reportée avec son déclencheur ; Q12 validée (accord CTI à demander) et
+recherche en cours sur les autres organismes (France compétences, HCERES, CEFDG, Céreq). Suite : étape 3, le socle.
+
 ## 02/10/2026, 19h55 Paris : correctif des bachelors EN PROD (ordre 2026-10-02-1910, go Matteo 11261)
 
 **Prod actuelle** : back Railway `2a2fe9bb` (merge `589ff356` de #226), base C `338a2e7c6482` / empreinte canonique
@@ -33,6 +39,34 @@ reconstruite : 31 valeurs d'insertion (19 de statut, 12 de raison seule), 19 lig
 d'autre ; empreinte canonique `6e6200d75985`, fichier `338a2e7c6482`. Preuves (reproductibilité, diff, falsification,
 suite hors ligne 3 929 verts, image qui démarre et témoin négatif) et séquence de prod en un déploiement :
 `docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md`. Mise en prod sur go séparé de Matteo.
+
+## 02/10/2026, soir : débouchés, contrat v0.2 et ERREUR DE NIVEAU servie en prod (19 bachelors d'écoles d'ingénieurs)
+
+- **Constat** : les 19 fiches d'écoles d'ingénieurs qui affichent une insertion sont toutes des bachelors (bac+3) qui
+  portent l'insertion du diplôme d'ingénieur de leur école (ESILV, ESIEA, EFREI, ESEO, ISEP...) : `contrat.json`,
+  C13. Cause : la règle de B-1 attache le diplôme unique d'une école sans regarder le sous-type de la fiche. Signalé à
+  Jarvis pour Matteo le 02/10, reco : correctif immédiat (19 en non disponible, reconstruction, geste de prod sur go).
+  Aucun geste fait.
+- Contrat v0.2 : matrice à deux axes niveau x domaine (Matteo 11250 : P1), domaine mesuré (5 valeurs, 170 hérités non
+  relus), confrontations prépas (classe de 2e année, nominatif, regroupements) et écoles (sous-types cycle et
+  bachelor, ligne « Tout diplôme » au grain école, CTI interdite sans accord, salaires qualifiés). 19 sabotages, 12
+  questions. Reste le contrôle des 50 masters (échantillon `masters_echantillon_50.csv`, graine 20261002).
+
+## 02/10/2026, soir : débouchés, contrat de données v0.1 (ordre 2026-10-02-1845), docs seules, rien en prod
+
+`docs/debouches/CONTRAT-donnees-debouches.md`, proposition à valider par Matteo avant tout code (plan 11245, go 11246) :
+graphe dans la base C (noeuds, faits qualifiés, liens à statut, matrice de compatibilité des types), rattachement en
+entonnoir sur nomenclatures fermées, 13 sabotages, cycle de vie annuel, migration des 275 à réponses identiques,
+10 questions avec recommandation. Mesures : `docs/debouches/mesures/contrat.py` et `confrontation.py`.
+- UAI rempli à 100 %, Paysage à 50 % des fiches Parcoursup (0 IFSI) : l'UAI est la colonne vertébrale ; mais 0 BUT
+  sur 124 ont leur UAI dans InserSup, Paysage les retrouve tous.
+- 305 BTS sans correspondance InserJeunes sont des diplômes rénovés (CIEL, Biologie médicale) : filiation à lire dans
+  la BCN, absente du dépôt (Q7).
+- La matrice par type ne suffit pas dans un type (master santé contre master info) : cohérence de nomenclature au lien
+  et alarme de discipline ajoutées.
+- Confrontation santé et PASS/LAS faite : 5 amendements (extraits verbatim contrôlés, UAI absent des 161 relevés,
+  indicateurs fermés, 4 lignes de matrice, grade du diplôme). Prépas, écoles d'ingénieurs et masters à venir ; pas de
+  validation finale avant.
 
 ## 02/10/2026, soir : chantier DÉBOUCHÉS ouvert, état de la base (ordre 2026-10-02-1745), docs seules
 
@@ -1134,7 +1168,8 @@ l'explorateur, validation de Matteo avant merge.
 | Base C : les 14 mentions de master MonMaster sont toutes en capitales sans aucun accent (480 masters) ; le front affiche « Master Mathematiques appliquees, statistique ». Restauration des accents à sourcer sur la nomenclature officielle des mentions de master, pas à la main (Matteo, 11188) | même relevé, 02/10 ; contrat du lot du panneau, 17.1 |
 | ~~**Erreur de niveau (02/10) : 19 bachelors d'écoles d'ingénieurs portaient l'insertion du diplôme d'ingénieur.**~~ **soldé le 02/10 à 19h55** : correctif en prod (merge `589ff356`, déploiement `2a2fe9bb`), témoins verts | `docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md`, section 7 |
 | B-1 n'est pas rejouable à l'octet depuis main : rejouée le 02/10, elle sort `087d4799` contre `9863d2b4` pour le fichier du 23/09 (deux commits de B-1 le 23/09 à 12:05, postérieurs à sa construction). Sans effet sur la base C (empreinte canonique reproduite), mais un écart à connaître avant le prochain lot de données | `docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md`, section 4 |
-| **Chantier débouchés, ouvert le 02/10 (Matteo 11238)** : 275 formations sur 3 945 avec une ligne d'insertion, dont 145 avec un taux d'emploi à 12 mois (BTS 37, BUT 49, licence 40, école 19) ; 0 salaire ; poursuite d'études en chiffre pour 275, jamais sa destination. Trous par type : masters 480 (non collectés, brut InserSup déjà sur le disque), paramédical 540, apprentissage 526, LAS 513, CPGE 485, PASS 287. Gisements non exposés : section débouchés des pages Parcoursup en cache (3 192 pages), InserSup masters et horizons 24-30 mois. Écoles d'ingénieurs : 40 contre 585 (périmètre). Contrat du lot de données à écrire après le croisement avec les sources externes de Jarvis | `docs/debouches/ETAT-BASE-2026-10-02.md` ; `docs/debouches/mesures/etat_base.json` (script rejouable, 02/10) |
+| **Débouchés, listes nominatives des prépas (Q11 du contrat) : REPORTÉ, pas abandonné** (Matteo, 11263). Raison : données personnelles de jeunes, archivage de la page exigé par le contrôle S11, base légale RGPD non établie, gain de 4 prépas sur 30. **Déclencheur : rouvrir AVANT le lot prépas, avec un avis sur la protection des données** | `docs/debouches/CONTRAT-donnees-debouches.md`, Q11 et P11 |
+| **Chantier débouchés, ouvert le 02/10 (Matteo 11238)** : 275 formations sur 3 945 avec une ligne d'insertion, dont 145 avec un taux d'emploi à 12 mois (BTS 37, BUT 49, licence 40, école 19) ; 0 salaire ; poursuite d'études en chiffre pour 275, jamais sa destination. Trous par type : masters 480 (non collectés, brut InserSup déjà sur le disque), paramédical 540, apprentissage 526, LAS 513, CPGE 485, PASS 287. Gisements non exposés : section débouchés des pages Parcoursup en cache (3 192 pages), InserSup masters et horizons 24-30 mois. Écoles d'ingénieurs : 40 contre 585 (périmètre). Contrat de données v1.1 VALIDÉ par Matteo le 02/10 (11263, toutes les recos, libellés en langage d'élève P12, Q11 reportée) ; prochaine étape : le socle (étape 3) | `docs/debouches/ETAT-BASE-2026-10-02.md` ; `docs/debouches/mesures/etat_base.json`, `contrat.json` (scripts rejouables, 02/10) |
 | Base C : pas de durée d'études. `ecole_ingenieur` mêle bachelors (bac+3, 30) et cycles d'ingénieur (bac+5, 10) ; `diplome_sante` mêle des diplômes de 3 ans et l'orthophonie (5 ans, supposé) ; `titre_pro` (57) et `autre` (140) n'ont aucune durée. Le lot du panneau porte une table éditoriale, chaque ligne sourcée au palier 1 | `docs/panneau/mesures/durees.json` ; contrat du lot du panneau, section 6 |
 
 Suite de tests : 3 485 reussis, 45 ignores, 0 echec (branche B-2, commit b9554e4, 23/09/2026, meme
