@@ -721,4 +721,7 @@ statique, harness d'interactions, axe dans un vrai Chromium, 0 erreur console, r
 6. **« 0 erreur console » quand la route est en panne : intenable tel qu'écrit.** Chromium journalise de lui-même
    « Failed to load resource: ... 503 » pour chaque réponse en échec du relais : 2 messages sur le parcours sans back
    (mesure du 02/10), aucun venant du code de l'application. La garantie de la section 10 vaut donc pour les parcours
-   où la route répond ; route en panne, elle se lit « aucune erreur hors du journal réseau du navigateur ». À valider.
+   où la route répond ; route en panne, elle se lit « aucune erreur hors du journal réseau du navigateur ».
+   **Décision de Jarvis (02/10, relecture du palier 4) : retenu tel quel.** « 0 erreur console » vaut quand la route
+   répond ; route en panne, rien hors du journal réseau du navigateur. La vérification compte ces messages et les
+   affiche, elle ne les filtre pas en silence.
