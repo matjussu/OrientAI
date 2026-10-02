@@ -67,7 +67,7 @@ def _onisep(action: str) -> dict:
 
 
 def test_fixture_non_vide():
-    assert len(FICHES) == 15 and SOURCES["onisep"] and SOURCES["apprentissage"] and SOURCES["insersup"]
+    assert len(FICHES) == 17 and SOURCES["onisep"] and SOURCES["apprentissage"] and SOURCES["insersup"]
 
 
 # ── lecture du texte Onisep ──────────────────────────────────────────────────────────────────
@@ -247,7 +247,63 @@ def test_insertion_sans_source_dite(par_code, cod, mot):
 
 
 def test_ingenieur_plusieurs_diplomes_non_disponible(par_code):
-    assert "diplômes d'ingénieur" in par_code["47188"]["insertion"]["raison"]
+    # 29189 : cycle d'ingénieur (bac + 5) d'une école à plusieurs diplômes InserSup. Jusqu'au 02/10, ce test portait
+    # sur 47188, qui est un bachelor : il gardait une raison fausse (« impossible de dire lequel »).
+    assert par_code["29189"]["filiere_detaillee"] == "Formation d'ingénieur Bac + 5"
+    assert "diplômes d'ingénieur" in par_code["29189"]["insertion"]["raison"]
+
+
+# ── concordance de niveau (correctif du 02/10/2026, ordre 2026-10-02-1910) ──────────────────────
+def _diplomes_ingenieur(code: str) -> set[str]:
+    """Diplômes d'ingénieur InserSup de l'école de la fiche, lus dans les lignes brutes de la fixture."""
+    pid = SOURCES["paysage"][code]
+    return {l["libelle_diplome"] for l in SOURCES["insersup"]
+            if l["type_diplome"] == "Formation ingénieur" and pid in (l["id_paysage"], l["id_paysage_actuel"])
+            and not l["libelle_diplome"].startswith("Tout")}
+
+
+def _bachelor_sans_taux_d_ingenieur(fiche: dict) -> bool:
+    ins = fiche["insertion"]
+    return ins["statut"] == "non_disponible" and ins["rattachement"] == "niveau_ingenieur" \
+        and "pas d'un bachelor" in ins["raison"]
+
+
+@pytest.mark.parametrize("code", ["39030", "47188"])
+def test_bachelor_ne_recoit_jamais_un_taux_d_ingenieur(par_code, code):
+    assert par_code[code]["filiere_detaillee"] == "Formation Bac + 3"
+    assert _bachelor_sans_taux_d_ingenieur(par_code[code])
+
+
+def test_bachelor_dont_l_ecole_a_un_seul_diplome(par_code):
+    """Le cas qui a servi l'erreur en prod : l'ancienne règle « diplôme unique » attachait ce diplôme au bachelor."""
+    assert len(_diplomes_ingenieur("39030")) == 1
+    assert _bachelor_sans_taux_d_ingenieur(par_code["39030"])
+
+
+def test_cycle_a_diplome_unique_garde_son_lien(par_code):
+    """Le lien légitime survit au correctif : un cycle d'ingénieur dont l'école n'a qu'un diplôme le reçoit."""
+    fiche = par_code["38"]
+    (diplome,) = _diplomes_ingenieur("38")
+    assert fiche["filiere_detaillee"] == "Formation d'ingénieur Bac + 5"
+    assert fiche["insertion"]["statut"] == "disponible"
+    assert fiche["insertion"]["valeur"]["lignes"][0]["perimetre"]["diplome"] == diplome
+
+
+def test_niveau_sabote_rougit(monkeypatch, ref):
+    """Falsification (règle 9) : le levier rebranche l'ancienne règle ; la garantie doit tomber sur la fiche fautive."""
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_INSERTION", "niveau_ignore")
+    calcul = CalculInsertion(SOURCES["insersup"], SOURCES["inserjeunes"], SOURCES["paysage"], ref)
+    fiche = dict(FICHES["39030"])
+    fiche["insertion"] = calcul.calculer(fiche)
+    assert fiche["insertion"]["statut"] == "disponible"
+    assert not _bachelor_sans_taux_d_ingenieur(fiche)
+
+
+def test_levier_inconnu_refuse(monkeypatch, ref):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_INSERTION", "niveau_ignorer")
+    calcul = CalculInsertion(SOURCES["insersup"], SOURCES["inserjeunes"], SOURCES["paysage"], ref)
+    with pytest.raises(ValueError):
+        calcul.calculer(dict(FICHES["39030"]))
 
 
 # ── corpus ───────────────────────────────────────────────────────────────────────────────────
