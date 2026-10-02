@@ -651,3 +651,8 @@ Le CUPGE reste en « durée non précisée », faute de durée nationale.
    axe ; le palier 4 rejoue axe dans un vrai Chromium. Constat au passage : le test axe de la barre latérale mobile
    (`SidebarMobile.a11y.test.tsx`) passe axe sur son `container`, sans le contenu du portail. Il n'a donc jamais
    vérifié la feuille ouverte.
+
+**Décision sur le point 3 (Jarvis, 02/10, Matteo informé) : voie a.** La latence de la route se mesure de bout en bout
+en prod au palier 5 : juste après le déploiement du back, avant celui du front. Aucune variable de préversion n'est
+posée. L'échéance de 8 s du relais reste supposée d'ici là ; si la mesure du P5 la contredit, elle est corrigée avant le
+déploiement du front.
