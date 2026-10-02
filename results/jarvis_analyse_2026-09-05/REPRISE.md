@@ -16,6 +16,25 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 02/10/2026, midi : lot du panneau, palier 2 (front) codé, OrientAI_Platform #57, rien en prod (go Matteo 11155)
+
+**Préversion seulement, aucun merge.** #220 (back) et #57 (front) restent ouvertes. Durées : voie b de Matteo (11155),
+contrat section 14.
+
+- Front :
+  - relais `GET /api/v2/fiches` ;
+  - `PanneauFiche` (dialogue Base UI, droite ou feuille du bas, précédent/suivant, Échap, glissement, focus rendu) ;
+  - signets dans les blocs ;
+  - stockage `orientai_possibilites_v1` (G-P8, G-P9 avec leviers) ;
+  - V16 contre le client du lot B (G-P7 avec levier) ;
+  - `allowBuilds` à false.
+- Mesures : 280 tests verts, `next build` vert, 4 checks de la PR verts. Fiches réelles de la base en fixture
+  (`docs/panneau/mesures/fixture_fiches.py`).
+- Amendements d'exécution : contrat, section 15. Les plus porteurs :
+  - unité nulle dans la base, rattrapée par les fiches réelles ;
+  - témoin pnpm remplacé : l'ancien ne discriminait pas ;
+  - latence de la route non mesurable sur la préversion, deux voies à trancher.
+
 ## 02/10/2026, fin de matinée : lot du panneau, palier 1 (back) codé, PR ouverte, rien en prod (go Matteo 11145)
 
 **Aucun merge, aucun déploiement, 0 appel payant.** Contrat v1.0 mergé (#219, 5d08dda, Railway a7734fe6 SKIPPED,

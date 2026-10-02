@@ -624,3 +624,30 @@ Le CUPGE reste en « durée non précisée », faute de durée nationale.
   - `texte` : citation officielle de la durée ;
   - `deduction` : déduction déclarée, avec son texte d'appui et la mention affichée « déduit de 180 crédits ».
   Une ligne sans aucune source reste interdite.
+
+## 15. Amendements d'exécution (palier 2, front, 02/10/2026)
+
+1. **Unité nulle dans la base.** Le texte de coût publié par la source (`cout.texte_source`) a `unite: null`. Le
+   schéma du front le refusait : le jeu de fiches réelles l'a montré (`src/lib/api/__fixtures__/fiches_reelles.json`
+   d'OrientAI_Platform, 2 fiches sur 30). Le schéma de la fiche ramène désormais `null` à `""`. Pour le lot B en prod :
+   0 unité nulle dans les trames `formations` des 55 tours réels v2f (relu le 02/10), donc aucune exposition mesurée.
+2. **pnpm.** Vercel installe pnpm 10.28.0 (journal de build de la préversion : « Using pnpm@10.x based on project
+   creation date »), la CI pnpm 10. Témoin, sur une installation neuve en pnpm 11.25 : `main` échoue
+   (`ERR_PNPM_IGNORED_BUILDS`) et réécrit le fichier ; la branche passe (code 0), fichier intact. Sur une
+   installation déjà à jour, aucune version ne réécrit : le témoin de la section 8 (« `pnpm install` laisse `git
+   status` vide ») ne discriminait pas, et il a été remplacé par celui-ci. pnpm 10.28 affiche encore « Ignored build
+   scripts: msw » : c'est un message, le script ne tourne pas.
+3. **Latence de la route sur la préversion : non mesurable à ce palier.** `ORIENTIA_API_URL` n'est posée qu'en
+   Production côté Vercel (`vercel env ls`, 02/10), et la route n'existe pas encore en prod (#220 non mergée). Deux
+   voies, à trancher :
+   - poser `ORIENTIA_API_URL` en Preview pour la branche (geste Vercel, sur go). On mesurerait alors le trajet relais
+     puis Railway, sur une route qui rend 404, plus les 8,8 à 14 ms de lecture déjà mesurés ;
+   - mesurer de bout en bout en prod, juste après le déploiement du back (P5), avant celui du front.
+4. **Focus rendu au nom** par un déclencheur mémorisé. Un clic ne donne pas le focus à un bouton sous Safari, donc le
+   « dernier élément focalisé » de Base UI ne suffit pas (supposé pour Safari ; mesuré dans jsdom, où le focus restait
+   sur `body`).
+5. **axe dans jsdom.** Les gardes de focus de Base UI y prennent `role="button"` sans nom, parce que jsdom se déclare
+   Safari (`navigator.vendor`, relevé le 02/10). Le test les remet dans leur état non-Safari, celui de Chromium, avant
+   axe ; le palier 4 rejoue axe dans un vrai Chromium. Constat au passage : le test axe de la barre latérale mobile
+   (`SidebarMobile.a11y.test.tsx`) passe axe sur son `container`, sans le contenu du portail. Il n'a donc jamais
+   vérifié la feuille ouverte.
