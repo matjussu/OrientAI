@@ -1,0 +1,551 @@
+{
+ "C1_identifiants": {
+  "uai_rempli": {
+   "mm": [
+    480,
+    480
+   ],
+   "psup": [
+    2939,
+    2939
+   ],
+   "psup_app": [
+    526,
+    526
+   ]
+  },
+  "open_data_parcoursup_paysage_rempli": {
+   "etablissement_id_paysage": 0,
+   "composante_id_paysage": 0
+  },
+  "open_data_parcoursup_fiches": 2939,
+  "cartographie_par_type": {
+   "psup:bts": {
+    "fiches": 552,
+    "dans_cartographie": 551,
+    "paysage_etablissement": 96
+   },
+   "psup:las": {
+    "fiches": 513,
+    "dans_cartographie": 513,
+    "paysage_etablissement": 462
+   },
+   "psup:cpge": {
+    "fiches": 485,
+    "dans_cartographie": 485,
+    "paysage_etablissement": 133
+   },
+   "psup_app:bts": {
+    "fiches": 433,
+    "dans_cartographie": 423,
+    "paysage_etablissement": 31
+   },
+   "psup:ifsi": {
+    "fiches": 344,
+    "dans_cartographie": 344,
+    "paysage_etablissement": 0
+   },
+   "psup:pass": {
+    "fiches": 287,
+    "dans_cartographie": 287,
+    "paysage_etablissement": 238
+   },
+   "psup:licence": {
+    "fiches": 284,
+    "dans_cartographie": 284,
+    "paysage_etablissement": 257
+   },
+   "psup:diplome_sante": {
+    "fiches": 181,
+    "dans_cartographie": 181,
+    "paysage_etablissement": 67
+   },
+   "psup:but": {
+    "fiches": 124,
+    "dans_cartographie": 124,
+    "paysage_etablissement": 124
+   },
+   "psup:autre": {
+    "fiches": 115,
+    "dans_cartographie": 114,
+    "paysage_etablissement": 48
+   },
+   "psup_app:titre_pro": {
+    "fiches": 57,
+    "dans_cartographie": 57,
+    "paysage_etablissement": 7
+   },
+   "psup:ecole_ingenieur": {
+    "fiches": 40,
+    "dans_cartographie": 40,
+    "paysage_etablissement": 35
+   },
+   "psup_app:autre": {
+    "fiches": 25,
+    "dans_cartographie": 23,
+    "paysage_etablissement": 4
+   },
+   "psup:cupge": {
+    "fiches": 14,
+    "dans_cartographie": 14,
+    "paysage_etablissement": 10
+   },
+   "psup_app:but": {
+    "fiches": 7,
+    "dans_cartographie": 7,
+    "paysage_etablissement": 7
+   },
+   "psup_app:diplome_sante": {
+    "fiches": 4,
+    "dans_cartographie": 4,
+    "paysage_etablissement": 0
+   }
+  },
+  "monmaster_open_data": {
+   "lignes": 8167,
+   "id_paysage": 8167,
+   "inm": 8167,
+   "eta_uai": 8167
+  }
+ },
+ "C2_ambiguite_uai": {
+  "bts": {
+   "fiches": 985,
+   "cle_fiche": "filiere",
+   "blocs_uai": 783,
+   "blocs_uai_a_plusieurs": 180,
+   "fiches_dans_un_bloc_a_plusieurs": 382,
+   "blocs_apres_cle": 980,
+   "blocs_apres_cle_a_plusieurs": 5,
+   "fiches_ambigues_apres_cle": 10
+  },
+  "but": {
+   "fiches": 131,
+   "cle_fiche": "filiere",
+   "blocs_uai": 99,
+   "blocs_uai_a_plusieurs": 24,
+   "fiches_dans_un_bloc_a_plusieurs": 56,
+   "blocs_apres_cle": 131,
+   "blocs_apres_cle_a_plusieurs": 0,
+   "fiches_ambigues_apres_cle": 0
+  },
+  "licence": {
+   "fiches": 284,
+   "cle_fiche": "specialite",
+   "blocs_uai": 95,
+   "blocs_uai_a_plusieurs": 68,
+   "fiches_dans_un_bloc_a_plusieurs": 257,
+   "blocs_apres_cle": 199,
+   "blocs_apres_cle_a_plusieurs": 53,
+   "fiches_ambigues_apres_cle": 138
+  },
+  "las": {
+   "fiches": 513,
+   "cle_fiche": "specialite",
+   "blocs_uai": 122,
+   "blocs_uai_a_plusieurs": 77,
+   "fiches_dans_un_bloc_a_plusieurs": 468,
+   "blocs_apres_cle": 513,
+   "blocs_apres_cle_a_plusieurs": 0,
+   "fiches_ambigues_apres_cle": 0
+  },
+  "cpge": {
+   "fiches": 485,
+   "cle_fiche": "filiere",
+   "blocs_uai": 267,
+   "blocs_uai_a_plusieurs": 132,
+   "fiches_dans_un_bloc_a_plusieurs": 350,
+   "blocs_apres_cle": 482,
+   "blocs_apres_cle_a_plusieurs": 3,
+   "fiches_ambigues_apres_cle": 6
+  },
+  "master": {
+   "fiches": 480,
+   "cle_fiche": "intitule",
+   "blocs_uai": 67,
+   "blocs_uai_a_plusieurs": 60,
+   "fiches_dans_un_bloc_a_plusieurs": 473,
+   "blocs_apres_cle": 407,
+   "blocs_apres_cle_a_plusieurs": 67,
+   "fiches_ambigues_apres_cle": 140
+  },
+  "pass": {
+   "fiches": 287,
+   "cle_fiche": "specialite",
+   "blocs_uai": 43,
+   "blocs_uai_a_plusieurs": 38,
+   "fiches_dans_un_bloc_a_plusieurs": 282,
+   "blocs_apres_cle": 286,
+   "blocs_apres_cle_a_plusieurs": 1,
+   "fiches_ambigues_apres_cle": 2
+  },
+  "ifsi": {
+   "fiches": 344,
+   "cle_fiche": null,
+   "blocs_uai": 341,
+   "blocs_uai_a_plusieurs": 3,
+   "fiches_dans_un_bloc_a_plusieurs": 6,
+   "blocs_apres_cle": 341,
+   "blocs_apres_cle_a_plusieurs": 3,
+   "fiches_ambigues_apres_cle": 6
+  },
+  "diplome_sante": {
+   "fiches": 185,
+   "cle_fiche": "type_libelle",
+   "blocs_uai": 147,
+   "blocs_uai_a_plusieurs": 22,
+   "fiches_dans_un_bloc_a_plusieurs": 60,
+   "blocs_apres_cle": 182,
+   "blocs_apres_cle_a_plusieurs": 2,
+   "fiches_ambigues_apres_cle": 5
+  },
+  "ecole_ingenieur": {
+   "fiches": 40,
+   "cle_fiche": null,
+   "blocs_uai": 27,
+   "blocs_uai_a_plusieurs": 9,
+   "fiches_dans_un_bloc_a_plusieurs": 22,
+   "blocs_apres_cle": 27,
+   "blocs_apres_cle_a_plusieurs": 9,
+   "fiches_ambigues_apres_cle": 22
+  },
+  "titre_pro": {
+   "fiches": 57,
+   "cle_fiche": "type_libelle",
+   "blocs_uai": 40,
+   "blocs_uai_a_plusieurs": 16,
+   "fiches_dans_un_bloc_a_plusieurs": 33,
+   "blocs_apres_cle": 57,
+   "blocs_apres_cle_a_plusieurs": 0,
+   "fiches_ambigues_apres_cle": 0
+  },
+  "autre": {
+   "fiches": 140,
+   "cle_fiche": "type_libelle",
+   "blocs_uai": 129,
+   "blocs_uai_a_plusieurs": 10,
+   "fiches_dans_un_bloc_a_plusieurs": 21,
+   "blocs_apres_cle": 136,
+   "blocs_apres_cle_a_plusieurs": 3,
+   "fiches_ambigues_apres_cle": 7
+  },
+  "cupge": {
+   "fiches": 14,
+   "cle_fiche": "type_libelle",
+   "blocs_uai": 9,
+   "blocs_uai_a_plusieurs": 4,
+   "fiches_dans_un_bloc_a_plusieurs": 9,
+   "blocs_apres_cle": 13,
+   "blocs_apres_cle_a_plusieurs": 1,
+   "fiches_ambigues_apres_cle": 2
+  }
+ },
+ "C3_uai_fiche_contre_source": {
+  "bts": {
+   "fiches": 552,
+   "source": "inserjeunes",
+   "uai_de_la_fiche_dans_la_source": 520
+  },
+  "but": {
+   "fiches": 124,
+   "source": "insersup",
+   "uai_de_la_fiche_dans_la_source": 0
+  },
+  "licence": {
+   "fiches": 284,
+   "source": "insersup",
+   "uai_de_la_fiche_dans_la_source": 204
+  },
+  "ecole_ingenieur": {
+   "fiches": 40,
+   "source": "insersup",
+   "uai_de_la_fiche_dans_la_source": 24
+  },
+  "master": {
+   "fiches": 480,
+   "source": "insersup",
+   "uai_de_la_fiche_dans_la_source": 480
+  }
+ },
+ "C4_nomenclature": {
+  "bts": {
+   "fiches": 552,
+   "etablissement_retrouve_dans_la_source": 520,
+   "cle_fiche_egale_a_un_libelle_de_la_source": 188,
+   "candidats_par_fiche_au_blocage": {
+    "0": 32,
+    "1": 18,
+    "2": 37,
+    "3+": 465
+   },
+   "candidats_par_fiche_apres_cle": {
+    "0": 364,
+    "1": 43,
+    "2": 144,
+    "3+": 1
+   },
+   "regle": "libellé normé (accents, casse, ponctuation, préfixe spécialité/mention retirés) de la clé de la fiche, égal à un libellé de la source au même établissement (UAI pour InserJeunes, Paysage pour InserSup)"
+  },
+  "but": {
+   "fiches": 124,
+   "etablissement_retrouve_dans_la_source": 122,
+   "cle_fiche_egale_a_un_libelle_de_la_source": 119,
+   "candidats_par_fiche_au_blocage": {
+    "0": 2,
+    "3+": 122
+   },
+   "candidats_par_fiche_apres_cle": {
+    "0": 5,
+    "1": 119
+   },
+   "regle": "libellé normé (accents, casse, ponctuation, préfixe spécialité/mention retirés) de la clé de la fiche, égal à un libellé de la source au même établissement (UAI pour InserJeunes, Paysage pour InserSup)"
+  },
+  "licence": {
+   "fiches": 284,
+   "etablissement_retrouve_dans_la_source": 255,
+   "cle_fiche_egale_a_un_libelle_de_la_source": 230,
+   "candidats_par_fiche_au_blocage": {
+    "0": 29,
+    "1": 1,
+    "3+": 254
+   },
+   "candidats_par_fiche_apres_cle": {
+    "0": 54,
+    "1": 230
+   },
+   "regle": "libellé normé (accents, casse, ponctuation, préfixe spécialité/mention retirés) de la clé de la fiche, égal à un libellé de la source au même établissement (UAI pour InserJeunes, Paysage pour InserSup)"
+  },
+  "ecole_ingenieur": {
+   "fiches": 40,
+   "etablissement_retrouve_dans_la_source": 35,
+   "cle_fiche_egale_a_un_libelle_de_la_source": 0,
+   "candidats_par_fiche_au_blocage": {
+    "0": 5,
+    "1": 19,
+    "2": 4,
+    "3+": 12
+   },
+   "candidats_par_fiche_apres_cle": {
+    "0": 40
+   },
+   "regle": "libellé normé (accents, casse, ponctuation, préfixe spécialité/mention retirés) de la clé de la fiche, égal à un libellé de la source au même établissement (UAI pour InserJeunes, Paysage pour InserSup)"
+  },
+  "master": {
+   "fiches": 480,
+   "etablissement_retrouve_dans_la_source": 476,
+   "cle_fiche_egale_a_un_libelle_de_la_source": 453,
+   "candidats_par_fiche_au_blocage": {
+    "0": 4,
+    "2": 13,
+    "3+": 463
+   },
+   "candidats_par_fiche_apres_cle": {
+    "0": 27,
+    "1": 453
+   },
+   "regle": "libellé normé (accents, casse, ponctuation, préfixe spécialité/mention retirés) de la clé de la fiche, égal à un libellé de la source au même établissement (UAI pour InserJeunes, Paysage pour InserSup)"
+  }
+ },
+ "C5_echelle": {
+  "sha256_secondes_local": 0.039,
+  "fichier_octets": 61415424,
+  "octets_par_table": {
+   "alternance_lien": 49152,
+   "champ": 40960,
+   "commune": 2678784,
+   "commune_cle": 770048,
+   "concept": 8192,
+   "formation": 1748992,
+   "insertion_ligne": 233472,
+   "lieu": 630784,
+   "lieu_insee": 61440,
+   "meta": 4096,
+   "source": 16384,
+   "sqlite_autoindex_alternance_lien_1": 24576,
+   "sqlite_autoindex_champ_1": 4096,
+   "sqlite_autoindex_commune_1": 524288,
+   "sqlite_autoindex_concept_1": 4096,
+   "sqlite_autoindex_formation_1": 90112,
+   "sqlite_autoindex_insertion_ligne_1": 12288,
+   "sqlite_autoindex_lieu_1": 94208,
+   "sqlite_autoindex_meta_1": 4096,
+   "sqlite_autoindex_source_1": 4096,
+   "sqlite_autoindex_valeur_1": 11345920,
+   "sqlite_schema": 12288,
+   "valeur": 34484224,
+   "valeur_champ": 8568832
+  },
+  "octets_valeur_et_index": 54398976,
+  "octets_communes": 3973120,
+  "formations": 3945,
+  "valeurs": 213141,
+  "octets_valeur_par_valeur": 255.2,
+  "valeurs_par_formation": 54.0,
+  "octets_hors_communes_par_formation": 14561,
+  "volumes_nationaux_open_data": {
+   "parcoursup_2025": 14252,
+   "parcoursup_apprentissage_2025": 11536,
+   "monmaster_2025": 8167,
+   "insersup_brut_lignes": 20166
+  }
+ },
+ "C6_horizons": {
+  "insersup_taux_emploi_salarie_fr_par_horizon": {
+   "Diplôme visé niveau bac + 3": {
+    "6": 169,
+    "12": 169,
+    "18": 169,
+    "lignes": 248,
+    "24": 82,
+    "30": 82
+   },
+   "Diplôme visé niveau bac + 5 grade master": {
+    "6": 789,
+    "12": 790,
+    "18": 790,
+    "lignes": 1126,
+    "24": 374,
+    "30": 374
+   },
+   "Diplôme visé niveau bac + 3 ou bac + 4 grade licence": {
+    "6": 339,
+    "12": 339,
+    "18": 339,
+    "lignes": 876,
+    "24": 164,
+    "30": 164
+   },
+   "Diplôme visé niveau bac + 5": {
+    "6": 83,
+    "12": 86,
+    "18": 86,
+    "24": 42,
+    "30": 42,
+    "lignes": 92
+   },
+   "Diplôme d'ingénieurs": {
+    "6": 2473,
+    "12": 2473,
+    "18": 2473,
+    "24": 1216,
+    "30": 1216,
+    "lignes": 2673
+   },
+   "Licence générale": {
+    "6": 1684,
+    "12": 1686,
+    "18": 1686,
+    "24": 855,
+    "30": 855,
+    "lignes": 3433
+   },
+   "Licence professionnelle": {
+    "6": 2001,
+    "12": 2002,
+    "18": 2002,
+    "lignes": 3437,
+    "24": 1201,
+    "30": 1201
+   },
+   "Master LMD": {
+    "6": 5465,
+    "12": 5477,
+    "18": 5477,
+    "lignes": 7202,
+    "24": 2722,
+    "30": 2722
+   },
+   "Diplôme visé niveau bac + 4": {
+    "lignes": 21,
+    "6": 19,
+    "12": 19,
+    "18": 19,
+    "24": 10,
+    "30": 10
+   },
+   "Master MEEF": {
+    "6": 286,
+    "12": 286,
+    "18": 286,
+    "24": 144,
+    "30": 144,
+    "lignes": 350
+   },
+   "Bachelor universitaire de technologie": {
+    "6": 299,
+    "12": 299,
+    "18": 299,
+    "lignes": 708
+   }
+  },
+  "inserjeunes_bts_cumul_2023_2024_par_horizon": {
+   "lignes": 6233,
+   "6": 1829,
+   "12": 1829
+  }
+ },
+ "C7_millesimes": {
+  "insersup_promo": {
+   "2023,2024": 4634,
+   "2024": 5507,
+   "2023": 5075,
+   "2022,2023": 4950
+  },
+  "inserjeunes_bts_annee": {
+   "cumul 2022-2023": 5959,
+   "cumul 2019-2020": 6411,
+   "cumul 2020-2021": 5898,
+   "cumul 2021-2022": 5985,
+   "cumul 2023-2024": 6233,
+   "cumul 2018-2019": 5193
+  }
+ },
+ "C8_bts_renoves": {
+  "cybersecurite informatique et reseaux electronique": {
+   "fiches_psup": 269,
+   "lignes_inserjeunes_nouveau_nom": 1,
+   "ancien_nom_suppose": "systemes numeriques",
+   "lignes_inserjeunes_ancien_nom": 256
+  },
+  "biologie medicale": {
+   "fiches_psup": 36,
+   "lignes_inserjeunes_nouveau_nom": 0,
+   "ancien_nom_suppose": "analyses de biologie medicale",
+   "lignes_inserjeunes_ancien_nom": 36
+  }
+ },
+ "C10_portee_existante": {
+  "champ_portee": {
+   "formation": 67,
+   "nationale": 12,
+   "universite": 23
+  },
+  "valeur_rattachement": {
+   "(nul)": 185894,
+   "voie_nationale": 8800,
+   "constante_type_statut": 5650,
+   "universite_de_la_fiche": 4205,
+   "meme_diplome_meme_uai_ou_meme_commune": 2939,
+   "onisep_uai_intitule": 2185,
+   "regle_legale_apprentissage": 1578,
+   "concept_national": 800,
+   "uai_specialite": 552,
+   "paysage_etablissement": 448,
+   "onisep_uai": 87,
+   "onisep_uai_famille": 3
+  }
+ },
+ "C11_doubles_licences": {
+  "disponible": 15,
+  "non_disponible": 43
+ },
+ "C9_bts_par_specialite": {
+  "Services informatiques aux organisations": 172,
+  "Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux": 157,
+  "Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux": 112,
+  "Diététique et nutrition": 38,
+  "Biologie médicale": 36,
+  "Opticien-Lunetier": 30,
+  "Prothésiste dentaire": 7
+ }
+}

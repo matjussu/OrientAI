@@ -1,0 +1,72 @@
+{
+ "pass-las-releves.jsonl": {
+  "lignes": 135,
+  "cles": [
+   "annee",
+   "cible",
+   "date_releve",
+   "effectif_reference",
+   "extrait",
+   "formation_ref",
+   "indicateur",
+   "methode_texte",
+   "type_formation",
+   "uai",
+   "unite",
+   "url",
+   "valeur"
+  ],
+  "uai_nul": 135,
+  "indicateurs_distincts": 9,
+  "indicateurs_autre": 19,
+  "extraits_marques_paraphrase": 0,
+  "sans_extrait": 21,
+  "effectif_reference_rempli": 118,
+  "methode_nulle": 0
+ },
+ "sante-instituts-releves.jsonl": {
+  "lignes": 26,
+  "cles": [
+   "annee",
+   "cible",
+   "date_releve",
+   "effectif_reference",
+   "extrait",
+   "formation_ref",
+   "indicateur",
+   "methode_texte",
+   "type_formation",
+   "uai",
+   "unite",
+   "url",
+   "valeur"
+  ],
+  "uai_nul": 26,
+  "indicateurs_distincts": 26,
+  "indicateurs_autre": 0,
+  "extraits_marques_paraphrase": 0,
+  "sans_extrait": 0,
+  "effectif_reference_rempli": 10,
+  "methode_nulle": 11
+ },
+ "sante-suites-filiere.jsonl": {
+  "lignes": 22,
+  "cles": [
+   "cible",
+   "condition",
+   "date_releve",
+   "extrait",
+   "filiere",
+   "texte_officiel",
+   "type_formation",
+   "url"
+  ],
+  "uai_nul": 22,
+  "indicateurs_distincts": 0,
+  "indicateurs_autre": 0,
+  "extraits_marques_paraphrase": 2,
+  "sans_extrait": 0,
+  "effectif_reference_rempli": 0,
+  "methode_nulle": 0
+ }
+}
