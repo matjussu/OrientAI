@@ -41,6 +41,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 
+from src.api import fiches as fiches_base
 from src.api import v2 as service_v2
 from src.api.controle_cle import ControleCle
 from src.api.schemas import ErrorResponse, HealthResponse, V2Request
@@ -168,19 +169,21 @@ def _client_ip(request: Request) -> str:
     return request.client.host if request.client else "anon"
 
 
-def _check_rate_limit(request: Request) -> None:
-    """Raise 429 si l'IP a dépassé son quota fenêtre glissante."""
+def _check_rate_limit(request: Request, prefixe: str = "", maximum: int | None = None) -> None:
+    """Raise 429 si l'IP a dépassé son quota fenêtre glissante. `prefixe` sépare le compteur d'une route (les fiches
+    du panneau ne doivent pas entamer le quota de la conversation)."""
     ip = _client_ip(request)
     now = time.monotonic()
-    bucket = _rate_buckets[ip]
+    bucket = _rate_buckets[prefixe + ip]
+    limite = maximum or _RATE_LIMIT_MAX
     # Drop les hits hors-fenêtre
     while bucket and bucket[0] < now - _RATE_LIMIT_WINDOW_S:
         bucket.popleft()
-    if len(bucket) >= _RATE_LIMIT_MAX:
+    if len(bucket) >= limite:
         raise HTTPException(
             status_code=429,
             detail=(
-                f"Rate limit exceeded: max {_RATE_LIMIT_MAX} requests per "
+                f"Rate limit exceeded: max {limite} requests per "
                 f"{_RATE_LIMIT_WINDOW_S}s. Retry shortly."
             ),
         )
@@ -312,6 +315,31 @@ async def v2_answer_stream(request: V2Request, http_request: Request):
     return StreamingResponse(gen, media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no",
                                       "Connection": "keep-alive"})
+
+
+# Quota propre aux fiches : ouvrir le panneau, faire défiler précédent et suivant, rafraîchir la frise. 60 par minute
+# (supposé suffisant pour un élève ; lecture SQLite d'environ 16 ms pour 50 fiches, contrat section 3.2).
+_FICHES_RATE_MAX = 60
+
+
+@app.get("/v2/fiches", dependencies=[Depends(verify_bearer)])
+async def v2_fiches(http_request: Request, ids: str = ""):
+    """Fiches du panneau, tirées de la base C (docs/panneau/CONTRAT-panneau.md, section 3) : aucun modèle appelé.
+    `ids` : 1 à 50 identifiants `espace:code` séparés par des virgules ; un id inconnu de la base est rendu dans
+    `inconnus`, sans erreur."""
+    _check_rate_limit(http_request, prefixe="fiches:", maximum=_FICHES_RATE_MAX)
+    request_id = http_request.headers.get("x-request-id") or str(uuid.uuid4())
+    if _v2 is None:
+        return _erreur(503, "V2_INDISPONIBLE", f"Le v2 n'a pas démarré : {_v2_raison}", request_id)
+    try:
+        liste = fiches_base.lire_ids(ids)
+    except fiches_base.IdsInvalides as exc:
+        return _erreur(400, "IDS_INVALIDES", str(exc), request_id)
+    service = _v2
+    corps = await asyncio.to_thread(lambda: fiches_base.lire(service_v2._connexion(service.outils), liste,
+                                                             appeler_modele=service.fil))
+    corps["base_sha_fichier"] = service.empreinte.get("base_sha_fichier")
+    return JSONResponse(corps, headers={"Cache-Control": "no-store"})
 
 
 _SONDE_MAX_S = 300

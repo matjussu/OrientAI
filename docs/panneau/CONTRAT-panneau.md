@@ -428,7 +428,7 @@ Leviers : `ORIENTIA_SABOTAGE_PROD` (route, back), injection dans les tests (fron
 | G-P7 | trame v1.2 lue par le front de prod (ajout seul) | front : `FormationBlocSchema` en `.strict()` injecté | V16 |
 | G-P8 | stockage : illisible non écrasé, bloqué sans erreur, version inconnue non effacée | front : stockage qui lève, valeur corrompue, version 99 | tests de `possibilites.ts` |
 | G-P9 | la route l'emporte sur l'instantané, une formation disparue n'est jamais supprimée seule | front : rafraîchissement qui ignore la route, ou qui retire les inconnus | tests de rafraîchissement |
-| G-P10 | aucune frise ne place une formation sans durée sourcée | front : table où une ligne n'a pas de source | test : chaque ligne utilisée porte une source, sinon la formation passe en « durée non précisée » |
+| G-P10 | aucune frise ne place une formation sans durée sourcée (texte officiel, ou déduction déclarée : section 14, décision 11155) | front : table où une ligne n'a pas de source | test : chaque ligne utilisée porte une source de type `texte` ou `deduction`, sinon la formation passe en « durée non précisée » |
 
 ## 8. `pnpm-workspace.yaml` d'OrientAI_Platform (K6)
 
@@ -536,3 +536,192 @@ au lot B, plafond proposé 0,30 USD).
 - Taille d'un instantané (0,4 Ko) et plafond de 200 enregistrements.
 - Version de pnpm utilisée par Vercel.
 - Un titre professionnel « Bac +3 » préparé en un an après un bac+2 (argument de K3 contre l'option c).
+
+## 13. Amendements d'exécution (palier 1, 02/10/2026)
+
+Aucun ne touche un choix de Matteo ni une garantie. Chacun est écrit avec ce qui l'a imposé.
+
+1. **La route ne passe pas par `lire_fiche`.** `lire_fiche` lit aussi `insertion_ligne`
+   (`src/base_c/outils.py:364`), ce que G-P5 interdit. La route lit donc `valeur` elle-même, en se limitant aux
+   champs des rubriques (`src/api/fiches.py`, `CHAMPS_LUS`). Elle applique la même fonction de filtre que
+   `_montrees`, `montre_au_modele` de `src/base_c`, champ par champ et session par session. Contrôle sur la vraie base
+   (`docs/panneau/mesures/route_fiches.json`) : 0 chiffre rendu hors règle de concordance sur 40 148.
+2. **Quota propre aux fiches**, 60 requêtes par minute et par IP, séparé des 10 de la conversation. Sans cela,
+   parcourir des fiches aurait entamé le quota des questions (`_check_rate_limit`, préfixe `fiches:`). La valeur 60
+   est supposée suffisante, elle n'est pas mesurée.
+   **Constat** en lisant ce code : le relais du front n'envoie pas l'IP de l'élève (`route.ts`, aucun
+   `x-forwarded-for`). Le quota de 10 par minute de `/v2/answer/stream` s'applique donc probablement à l'IP de sortie
+   de Vercel, partagée par tous les élèves (supposé, non mesuré). Hors de ce lot, porté au tableau des dettes.
+3. **Absences** : `raison` vaut `null` quand la base n'en donne pas, c'est le cas des rubriques qu'une plateforme ne
+   publie pas. Le front choisit alors la phrase selon la plateforme (section 2.2).
+4. **Vecteurs** : V12, V13 et V15 sont réécrits en v1.2. Leurs flux sont identiques à ceux du lot B hors des trois
+   clés ajoutées, comparés trame par trame. V16 est ajouté. La copie du front et sa garde de sha suivent au palier 2.
+   D'ici là, la garde du front (`orientia-stream-client.v2.test.ts:16`) compare l'ancienne copie à son propre sha, et
+   reste donc verte sur `main`.
+5. **Témoin Docker** : le v2 refuse de démarrer sans `MISTRAL_API_KEY`. Le témoin tourne avec une clé factice et
+   `--network none`, ce qui rend tout appel sortant impossible.
+
+## 14. Textes officiels de la table des durées, relevés au palier 1 (02/10/2026)
+
+Relevé fait par un sous-agent de recherche, avec la règle « aucune citation non lue sur la page ». **Limite de
+l'instrument** : les pages ont été lues par WebFetch, qui passe par un modèle de lecture et non par le HTML brut. Les
+citations sont celles que ce lecteur a rendues ; les plus porteuses (D643-6, D612-23, D636-52, D636-18, D612-36-1,
+arrêté infirmier art. 12) ont été relues deux fois ou recoupées, les autres sont à lecture unique. L'Onisep et la
+plupart des pages du ministère ont répondu 403, et n'ont donc pas été lues. Aucune durée lue ne contredit la table de
+la section 6.2.
+
+| Ligne | Durée | Texte | Citation relevée | Statut |
+|---|---|---|---|---|
+| BTS | 2 ans | Code de l'éducation, D643-6 ([Légifrance](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027865564/)) | « organisée en un cycle d'études [...] d'une durée de deux ans » | sourcée |
+| BUT | 3 ans supposés | D642-66 ([Légifrance](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047695327)) : « 180 crédits européens » | aucune phrase de durée lue (annexes de l'arrêté du 15/04/2022 non reproduites, ministère en 403) | **non sourcée** |
+| Licence | 3 ans | arrêté du 30/07/2018, art. 2 (180 crédits) ; etudiant.gouv.fr ([page](https://www.etudiant.gouv.fr/fr/formation-generale-544)) | « structurées en six semestres (3 années universitaires) après le baccalauréat » | sourcée |
+| LAS | 3 ans | R631-1 I 1° ([Légifrance](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049907046)) ; arrêté du 04/11/2019, art. 2 | « une formation du premier cycle conduisant à un diplôme national de licence » ; « au cours d'une des trois années d'une formation » | sourcée |
+| PASS | 1 an | R631-1 I 2° (même page) | « une année de formation » (le sigle PASS n'est pas dans le texte) | sourcée, réserve sur le sigle |
+| CPGE | 2 ans | D612-23 ([Légifrance](https://www.legifrance.gouv.fr/codes/id/LEGIARTI000027864450/2013-08-21/)) ; note SIES 25.10 | « Les classes préparatoires aux grandes écoles sont organisées en deux ans. » | sourcée |
+| CUPGE | 2 ou 3 ans selon l'établissement (indices) | aucun texte réglementaire trouvé ; fiche Parcoursup de Paris Cité : « formation sur 2 ans après le bac » | | **non sourcée** |
+| Infirmier (IFSI) | 3 ans | arrêté du 31/07/2009, art. 12 ([Légifrance](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000020961044)) | « La durée de la formation est de trois années, soit six semestres » | sourcée |
+| Master | bac+4 à bac+5 | D612-36-1 ([Légifrance](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000032587051)) | « 120 crédits européens au-delà du grade de licence [...] organisés sur deux années » | sourcée |
+| DTS imagerie médicale | 3 ans | D636-52 ([Légifrance](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042359231)) | « La durée de la formation est de trois années, soit six semestres. » | sourcée |
+| DE ergothérapeute | 3 ans | arrêté du 05/07/2010, art. 3 ([Légifrance](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000022447668)) | « trois années, soit six semestres » | sourcée |
+| DE manipulateur ERM | 3 ans | arrêté du 14/06/2012, art. 4 ([Légifrance](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000026162488)) | « trois années, soit six semestres » (numéro d'article à relire) | sourcée, lecture unique |
+| Orthophoniste | **5 ans** | D636-18 ([Légifrance](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027865389/)) | « comportent dix semestres de formation et se composent de deux cycles » | sourcée : **la correction de la maquette est confirmée** |
+| DE psychomotricien | 3 ans | arrêté du 07/04/1998, annexe I ([Légifrance](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000027993563)) | « se déroule sur trois ans » | sourcée |
+| Orthoptiste | 3 ans | arrêté du 20/10/2014, art. 1 ([Légifrance](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000029913536)) | « sanctionne trois années d'études après le baccalauréat » | sourcée |
+| DE pédicure-podologue | 3 ans supposés | arrêté du 05/07/2012 ([Légifrance](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000026170393)) : « 180 crédits », « semestre 6 » | aucune phrase de durée dans le corps du texte | **non sourcée** |
+| DE audioprothésiste | 3 ans | D636-4 ([Légifrance](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027865353/)) | « ont une durée de trois ans » | sourcée |
+| DE technicien de laboratoire médical | 3 ans | arrêté du 31/07/2024, art. 12 ([Légifrance](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050066848)) | « organisée en six semestres » | sourcée (six semestres) |
+| École d'ingénieurs | 1-3 ou 1-5 | libellé de type de la base (« recrutement post-bac (bac + 3) » ou « (bac + 5) ») | | sourcée par la base |
+
+**Conséquence, règle K4 appliquée telle quelle** : trois lignes passent en « durée non précisée » tant qu'un texte
+n'est pas lu.
+
+| Ligne | Formations | Mesure |
+|---|---|---|
+| BUT | 131 | `durees.json` |
+| CUPGE | 14 | `durees.json` |
+| pédicure-podologue | 14 | libellés de `diplome_sante` |
+
+Cela ferait 356 formations sans barre au lieu de 197. Le BUT est l'un des types les plus présents dans les réponses
+(la maquette en montre trois).
+
+Deux voies, à trancher par Matteo :
+- relire les textes du BUT et de la podologie dans un vrai navigateur. Le ministère et l'Onisep bloquent WebFetch,
+  mais pas le navigateur connecté de Jarvis : arrêté du 15/04/2022 et ses annexes pour le BUT, référentiel en annexe de
+  l'arrêté du 05/07/2012 pour la podologie ;
+- ou admettre « 180 crédits européens = 3 ans » comme source. C'est une déduction : la règle de 60 crédits par année
+  n'a pas été relue dans un texte.
+
+Le CUPGE reste en « durée non précisée », faute de durée nationale.
+
+**Décision de Matteo (11155, 02/10, relayée par Jarvis) : voie b.**
+- **BUT** et **pédicure-podologue** sont affichés en 3 ans, et la table les marque « déduit de 180 crédits ». Source
+  lue par Jarvis dans Chrome le 02/10 : arrêté du 6 décembre 2019, article 17, « parcours de licence professionnelle
+  organisés en 180 crédits européens » (le DUT y est « les 120 premiers crédits européens »). Aucun semestre ni aucune
+  année n'est écrit dans tout le texte (recherche plein texte de Jarvis). Pour la podologie : arrêté du 5 juillet 2012,
+  article 21, « 180 crédits ».
+- **CUPGE** : « durée non précisée ».
+- **G-P10 amendée** : une ligne est livrable si elle porte une source de l'un de deux types.
+  - `texte` : citation officielle de la durée ;
+  - `deduction` : déduction déclarée, avec son texte d'appui et la mention affichée « déduit de 180 crédits ».
+  Une ligne sans aucune source reste interdite.
+
+## 15. Amendements d'exécution (palier 2, front, 02/10/2026)
+
+1. **Unité nulle dans la base.** Le texte de coût publié par la source (`cout.texte_source`) a `unite: null`. Le
+   schéma du front le refusait : le jeu de fiches réelles l'a montré (`src/lib/api/__fixtures__/fiches_reelles.json`
+   d'OrientAI_Platform, 2 fiches sur 30). Le schéma de la fiche ramène désormais `null` à `""`. Pour le lot B en prod :
+   0 unité nulle dans les trames `formations` des 55 tours réels v2f (relu le 02/10), donc aucune exposition mesurée.
+2. **pnpm.** Vercel installe pnpm 10.28.0 (journal de build de la préversion : « Using pnpm@10.x based on project
+   creation date »), la CI pnpm 10. Témoin, sur une installation neuve en pnpm 11.25 : `main` échoue
+   (`ERR_PNPM_IGNORED_BUILDS`) et réécrit le fichier ; la branche passe (code 0), fichier intact. Sur une
+   installation déjà à jour, aucune version ne réécrit : le témoin de la section 8 (« `pnpm install` laisse `git
+   status` vide ») ne discriminait pas, et il a été remplacé par celui-ci. pnpm 10.28 affiche encore « Ignored build
+   scripts: msw » : c'est un message, le script ne tourne pas.
+3. **Latence de la route sur la préversion : non mesurable à ce palier.** `ORIENTIA_API_URL` n'est posée qu'en
+   Production côté Vercel (`vercel env ls`, 02/10), et la route n'existe pas encore en prod (#220 non mergée). Deux
+   voies, à trancher :
+   - poser `ORIENTIA_API_URL` en Preview pour la branche (geste Vercel, sur go). On mesurerait alors le trajet relais
+     puis Railway, sur une route qui rend 404, plus les 8,8 à 14 ms de lecture déjà mesurés ;
+   - mesurer de bout en bout en prod, juste après le déploiement du back (P5), avant celui du front.
+4. **Focus rendu au nom** par un déclencheur mémorisé. Un clic ne donne pas le focus à un bouton sous Safari, donc le
+   « dernier élément focalisé » de Base UI ne suffit pas (supposé pour Safari ; mesuré dans jsdom, où le focus restait
+   sur `body`).
+5. **axe dans jsdom.** Les gardes de focus de Base UI y prennent `role="button"` sans nom, parce que jsdom se déclare
+   Safari (`navigator.vendor`, relevé le 02/10). Le test les remet dans leur état non-Safari, celui de Chromium, avant
+   axe ; le palier 4 rejoue axe dans un vrai Chromium. Constat au passage : le test axe de la barre latérale mobile
+   (`SidebarMobile.a11y.test.tsx`) passe axe sur son `container`, sans le contenu du portail. Il n'a donc jamais
+   vérifié la feuille ouverte.
+
+**Décision sur le point 3 (Jarvis, 02/10, Matteo informé) : voie a.** La latence de la route se mesure de bout en bout
+en prod au palier 5 : juste après le déploiement du back, avant celui du front. Aucune variable de préversion n'est
+posée. L'échéance de 8 s du relais reste supposée d'ici là ; si la mesure du P5 la contredit, elle est corrigée avant le
+déploiement du front.
+
+## 16. Amendements d'exécution (palier 3, front, 02/10/2026)
+
+Aucun ne touche un choix de Matteo ni une garantie. Code : OrientAI_Platform #58, empilée sur #57.
+
+1. **Écoles d'ingénieurs, genre de source.** G-P10 admet deux genres, `texte` et `deduction`. La durée d'une école
+   d'ingénieurs vient du libellé de type de la base, repris de Parcoursup (« recrutement post-bac (bac + 3) » ou
+   « (bac + 5) », 30 et 10 formations, relu le 02/10). Elle est classée `texte`, avec ce libellé pour citation et
+   « Libellé du type de formation, Parcoursup (base) » pour référence.
+2. **Lien du BUT.** L'adresse Légifrance de l'arrêté du 6 décembre 2019 n'est pas dans la section 14. La ligne porte la
+   référence et la citation, sans lien, plutôt qu'un lien deviné. Les 17 autres adresses et les 15 citations de la
+   table du front ont été comparées par script à la section 14 : 0 absente.
+3. **Rubrique « Durée » dans la fiche.** La section 5.1 ne la listait pas, mais G-P10 exige que la mention « déduit de
+   180 crédits » soit affichée, et une durée est un chiffre : elle est donc dans la fiche, avec sa source (« 3 ans après
+   le bac », « 2 ans, de bac+4 à bac+5 »).
+4. **Poursuites dans la fiche, sur toutes les tailles.** La section 5.1 les réservait au téléphone, la section 5.4 dit
+   qu'elles sont « aussi dans la fiche, donc jamais réservées à la souris ». Elles y sont sur ordinateur aussi.
+5. **« Retirer » sur téléphone.** La section 5.2 met « Retirer » sur chaque barre d'ordinateur ; la section 5.3 n'en
+   parle pas. Sur téléphone, le retrait passe par la fiche (« Enregistrée »), une ligne ne porte qu'un bouton.
+6. **Domaine inconnu.** Une formation enregistrée depuis un message d'avant la v1.2, que la route n'a pas encore
+   complétée, n'a pas de domaine : elle va dans un dernier couloir « Domaine non précisé », sans barre, jusqu'au
+   rafraîchissement. Les 5 domaines de la base sont tous rangés dans les 3 de K2 : ce couloir n'apparaît pas autrement.
+7. **Repli.** Sur ordinateur, un domaine de plus de 6 formations ne se replie que s'il occupe plus de 4 rangées
+   (« Voir les 0 autres » n'existe pas). Sur le jeu de 30, Informatique (14) et Santé (13) se replient, Maths et
+   sciences (3) non.
+8. **Thème sombre.** La section 10 prévoit des captures de téléphone « sombre ». Le front n'a pas de thème sombre :
+   `.dark` hérite de `:root` (`src/app/globals.css`, relu le 02/10). Les couleurs de domaine n'existent donc qu'en
+   clair. À trancher au palier 4 : captures téléphone en clair, ou thème sombre ajouté au lot.
+9. **Fil d'Ariane.** La barre du haut affiche « Conversation · Nouveau » sur la page « Mes possibilités » (capture du
+   02/10). Comportement préexistant de `TopBar`, hors de ce palier, porté en dette.
+
+## 17. Palier 4 allégé (Matteo, 11169, 02/10/2026)
+
+**Dérogation au verify-kit, décidée par Matteo (11169).** Pour ce lot, ni baselines de régression visuelle ni oracle
+vision versionné : Matteo fait lui-même le contrôle visuel. La section 10 est amendée en conséquence. Restent : gate
+statique, harness d'interactions, axe dans un vrai Chromium, 0 erreur console, recette de Matteo.
+
+1. **Noms lisibles (voie b).** `src/lib/panneau/noms.ts` d'OrientAI_Platform : une règle par type, appliquée à
+   l'intitulé et à la spécialité de la base, sur le modèle de `nom()` de la maquette v1 (« BUT Informatique », « Prépa
+   MP2I (...) », « Master MIAGE, ... », « Infirmier (IFSI) »). La fiche garde l'intitulé officiel sous le titre.
+   Jeu de test : les 3 945 formations, noms rendus par la route, extraits par `mesures/noms_base.py` (1 231 lignes
+   distinctes). Tests sur tout le jeu : aucun nom vide, aucune spécialité perdue, aucun mot de l'intitulé perdu hors
+   des mots de type déclarés par règle, « en apprentissage » une fois au plus. Deux limites, mesurées :
+   - les sigles sont ceux que la base écrit (MIAGE, MIASHS, PASS, CUPGE, IFSI). « BTS SIO » n'y figure nulle part
+     (intitulé, spécialité, filière) : le nom reste « BTS Services informatiques aux organisations », plutôt qu'un sigle
+     tapé de mémoire ;
+   - les mentions MonMaster sont en capitales sans accents dans la base : « Master Mathematiques appliquees,
+     statistique ». Les accents ne se devinent pas.
+2. **Thème sombre : hors lot** (11169). Captures et vérification en clair (voir 16.8).
+3. **axe dans un vrai Chromium** (`verify/possibilites.verif.mjs`, axe-core 4.11.4, règles wcag2a à wcag22aa et
+   best-practice) : 13 passes, états 0, 1, 6, 30 en 1280 et 390 px, panneau ouvert, feuille du panneau et feuille du
+   menu sur téléphone : 0 violation. Témoin dans le même run : une image sans alternative posée dans la page est vue.
+4. **pnpm.** `packageManager: pnpm@10.28.0`. Mesures du 02/10 : Corepack bascule le pnpm 11 local sur 10.28.0 et
+   `pnpm install --frozen-lockfile` y passe sans réécrire `pnpm-workspace.yaml` ni le lockfile (copie jetable) ;
+   journal de build Vercel de la préversion (commit 219ab63) : « from package.json#packageManager pnpm@10.28.0 », « Done
+   in 1.2s using pnpm v10.28.0 » (au palier 2 : « based on project creation date ») ; CI : `pnpm/action-setup@v4`
+   refuse `version: 10` en plus du champ (« Multiple versions of pnpm specified », run 36990987918), `version` est
+   retirée du workflow.
+5. **Recette de Matteo.** La préversion n'a pas de back (`ORIENTIA_API_URL` en Production seulement, 15.3). Choix de
+   Jarvis : captures du harness (13, ordinateur et téléphone, clair) et, sur ordinateur, une ligne à coller dans la
+   console qui remplit le stockage avec les 30 instantanés réels. Aucun code de démonstration dans la branche. Sur la
+   préversion, la frise se dessine, le panneau dit « Fiche complète indisponible pour l'instant ».
+6. **« 0 erreur console » quand la route est en panne : intenable tel qu'écrit.** Chromium journalise de lui-même
+   « Failed to load resource: ... 503 » pour chaque réponse en échec du relais : 2 messages sur le parcours sans back
+   (mesure du 02/10), aucun venant du code de l'application. La garantie de la section 10 vaut donc pour les parcours
+   où la route répond ; route en panne, elle se lit « aucune erreur hors du journal réseau du navigateur ».
+   **Décision de Jarvis (02/10, relecture du palier 4) : retenu tel quel.** « 0 erreur console » vaut quand la route
+   répond ; route en panne, rien hors du journal réseau du navigateur. La vérification compte ces messages et les
+   affiche, elle ne les filtre pas en silence.

@@ -1,0 +1,29 @@
+{
+  "base": {
+    "chemin": "data/processed/base_etape_c.sqlite",
+    "formations": 3945
+  },
+  "fiches_rendues": 3945,
+  "chiffres_controles": 40148,
+  "G_P2_ecarts": 0,
+  "G_P2_exemples": [],
+  "concordance_hors_regle": 0,
+  "concordance_exemples": [],
+  "G_P5_formations_avec_insertion": 275,
+  "G_P5_reponses_avec_debouches": 0,
+  "fiches_par_rubrique": {
+    "bac_admis": 2788,
+    "candidats": 3797,
+    "cout": 3075,
+    "mentions_admis": 2939,
+    "places": 3945,
+    "taux_acces": 3309
+  },
+  "paquet_de_50": {
+    "octets_mediane": 229673,
+    "octets_max": 243838,
+    "ms_mediane": 8.8,
+    "ms_max": 13.7,
+    "paquets": 79
+  }
+}
