@@ -42,11 +42,13 @@ PROMPT = "v4"
 # (results/multiversion/2026-10-xx_v2f/). Si le code change avant les bancs, elles changent avec lui, et la mise en prod
 # exige qu'elles égalent celles des manifestes du re-banc. Avant le lot B : src_v2_sha e7a56e1904ce et prompt
 # b891c4ecff1b (bancs de l'étape 5, results/multiversion/2026-09-27_v2e5/). Les changer, c'est servir autre chose que ce
-# qui a été mesuré.
+# qui a été mesuré. Base C : 338a2e7c6482 depuis le correctif des bachelors d'écoles d'ingénieurs (ordre
+# 2026-10-02-1910, docs/correctifs/2026-10-02-bachelors-ingenieur/) ; avant, 2472b5f03105. Seule l'insertion de 31
+# fiches change (diff.json), le cerveau mesuré (src_v2_sha) est le même.
 ATTENDU = {
     "src_v2_sha": "54c2ee199c5c",
     "prompt_fichier_sha": "380505e5c9ff",
-    "base_sha256": "2472b5f03105f447c8aefbf90683d560bfef986666b75d5994dcfff5e06fa2f8",
+    "base_sha256": "338a2e7c648281e6bd3d8525fa598891eb027c704e1dee644661e284ba6b6899",
     "corpus_sha": "fd3d2ac321f1",
 }
 

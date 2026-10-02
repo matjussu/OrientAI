@@ -13,9 +13,19 @@ Rattachement, mesuré le 23/09/2026 :
   (797 BUT sur 820). La valeur couvre donc tous les sites de l'université, et le dit.
 - InserJeunes (BTS en lycée) : UAI du lycée + libellé de la spécialité. Une spécialité à
   options (BTS SIO option A / option B) donne une ligne par option ; toutes sont gardées.
+
+Concordance de niveau (correctif du 02/10/2026, ordre 2026-10-02-1910) : InserSup ne publie, pour une école
+d'ingénieurs, que ses diplômes d'ingénieur. Seule une fiche de cycle d'ingénieur peut les recevoir ; un bachelor
+(bac + 3) de la même école ne le peut pas. Mesure qui a fait poser la règle : les 19 fiches d'écoles de la base C avec
+une insertion étaient toutes des bachelors portant le taux du diplôme d'ingénieur de leur école
+(`docs/debouches/mesures/contrat.json`, C13).
+
+Levier de falsification (jamais en usage normal) : `ORIENTIA_SABOTAGE_INSERTION=niveau_ignore` rebranche l'ancienne
+règle (aucun contrôle de niveau).
 """
 from __future__ import annotations
 
+import os
 import re
 import unicodedata
 from collections import defaultdict
@@ -37,6 +47,21 @@ TYPES_INSERSUP = {
     "Licence": frozenset({"Licence générale"}),
     "Ecole d'Ingénieur": frozenset({"Formation ingénieur"}),
 }
+
+# Filière détaillée Parcoursup (`fil_lib_voe_acc`) des cycles d'ingénieur : la seule, dans la filière « Ecole
+# d'Ingénieur », dont le diplôme est un diplôme d'ingénieur. Mesure du 02/10 (corpus de l'étape B-2, 585 fiches de la
+# filière) : 508 « Formation d'ingénieur Bac + 5 », 76 « Formation Bac + 3 » (bachelors), 1 « Formation Bac + 4 ».
+# Liste blanche : une filière détaillée inconnue n'est jamais tenue pour un cycle d'ingénieur.
+NIVEAU_INGENIEUR = frozenset({"Formation d'ingénieur Bac + 5"})
+NIVEAU_LIBELLE = {"Formation Bac + 3": "d'un bachelor (bac + 3)", "Formation Bac + 4": "d'une formation en bac + 4"}
+SABOTAGES = ("niveau_ignore",)
+
+
+def _sabotage() -> str | None:
+    s = os.environ.get("ORIENTIA_SABOTAGE_INSERTION") or None
+    if s is not None and s not in SABOTAGES:
+        raise ValueError(f"ORIENTIA_SABOTAGE_INSERTION={s!r} inconnu ; connus : {', '.join(SABOTAGES)}")
+    return s
 
 # Filières sans source d'insertion par formation : la raison est écrite telle quelle.
 SANS_SOURCE = {
@@ -157,6 +182,15 @@ class CalculInsertion:
 
     def _insersup(self, fiche: dict) -> dict:
         fili = fiche.get("fili_code")
+        filiere = fiche.get("filiere_detaillee")
+        # Le niveau d'abord, avant même l'établissement : aucun diplôme d'ingénieur ne décrit un bachelor, quelle que
+        # soit l'école.
+        if fili == "Ecole d'Ingénieur" and filiere not in NIVEAU_INGENIEUR and _sabotage() != "niveau_ignore":
+            return self.ref.non_disponible(
+                "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas "
+                + NIVEAU_LIBELLE.get(filiere, f"de cette formation ({filiere})"),
+                INSERSUP, rattachement="niveau_ingenieur",
+            )
         pid = self.paysage.get(str(fiche.get("cod_aff_form")))
         if not pid:
             return self.ref.non_disponible(

@@ -32,10 +32,10 @@ CODES = [
     "8296",   # CPGE privée, coût Onisep par intitulé (la voie BCPST)
     "31664",  # CPGE privée ECG, coût Onisep commun aux prépas du lycée (règle « même famille »)
     "4960",   # coûts Onisep différents dans la famille : non disponible
-    "47188",  # école d'ingénieurs sans ligne Onisep à son UAI
+    "47188",  # bachelor d'école d'ingénieurs sans ligne Onisep à son UAI
     "32446",  # coût Onisep en fourchette
     "14476",  # CPGE publique : constante
-    "39030",  # école d'ingénieurs, un seul diplôme InserSup
+    "39030",  # bachelor (bac + 3) d'une école à un seul diplôme InserSup : aucun taux d'ingénieur (correctif du 02/10)
     "43422",  # licence dont InserSup ne diffuse aucun taux
     "8587",   # alternance rattachée par la commune
     "5399",   # BTS SIO privé, alternance au même UAI, InserJeunes à deux options
@@ -43,6 +43,8 @@ CODES = [
     "4974",   # BUT R&T, InserSup par l'université
     "31712",  # PASS public : constante
     "8882",   # BTS SIO privé, coût Onisep avec « gratuit en apprentissage »
+    "38",     # cycle d'ingénieur (bac + 5), un seul diplôme InserSup : lien légitime (correctif du 02/10)
+    "29189",  # cycle d'ingénieur (bac + 5), 8 diplômes InserSup : non disponible, ambigu
 ]
 APPRENTISSAGE_DEMO = ["28094"]  # BTS SIO en apprentissage (fiche de la démo)
 

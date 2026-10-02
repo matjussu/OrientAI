@@ -16,6 +16,15 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 02/10/2026, soir : correctif des bachelors d'écoles d'ingénieurs (ordre 2026-10-02-1910), PR prête, RIEN EN PROD
+
+Erreur de niveau servie : 19 bachelors (bac + 3) portaient le taux du diplôme d'ingénieur de leur école (règle B-1
+« diplôme unique »). Correctif : contrôle de niveau par liste blanche dans `src/collect/insertion.py`. Base
+reconstruite : 31 valeurs d'insertion (19 de statut, 12 de raison seule), 19 lignes d'insertion retirées, rien
+d'autre ; empreinte canonique `6e6200d75985`, fichier `338a2e7c6482`. Preuves (reproductibilité, diff, falsification,
+suite hors ligne 3 929 verts, image qui démarre et témoin négatif) et séquence de prod en un déploiement :
+`docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md`. Mise en prod sur go séparé de Matteo.
+
 ## 02/10/2026, soir : chantier DÉBOUCHÉS ouvert, état de la base (ordre 2026-10-02-1745), docs seules
 
 Matteo ouvre le chantier (11234, 11236, go 11238) : juger une formation par ce qu'elle ouvre (poursuites d'études et
@@ -1114,6 +1123,8 @@ l'explorateur, validation de Matteo avant merge.
 | Base C : MonMaster ne publie ni les mentions ni le type de bac des admis (0 sur 480), aucun coût pour les masters (0 sur 480), aucun taux d'accès pour l'apprentissage (0 sur 526, ni valeur ni raison). La fiche du panneau le dira, rien n'est à corriger dans la base | `docs/panneau/mesures/source_fiche.json` (M1) |
 | Noms lisibles du front (lot du panneau, P4) : les sigles « SIO » et « CIEL » ne sont écrits nulle part dans la base (0 occurrence dans intitulé, spécialité, filière et libellé de type, pour 416 BTS « Services informatiques aux organisations » et 458 « Cybersécurité, Informatique et réseaux, ELectronique »). Les noms BTS restent en toutes lettres tant qu'une source officielle du sigle n'est pas relevée (Matteo, 11188) ; pas de table tapée de mémoire | relevé par script sur `base_etape_c.sqlite`, 02/10 ; `src/lib/panneau/noms.ts` d'OrientAI_Platform ; contrat du lot du panneau, 17.1 |
 | Base C : les 14 mentions de master MonMaster sont toutes en capitales sans aucun accent (480 masters) ; le front affiche « Master Mathematiques appliquees, statistique ». Restauration des accents à sourcer sur la nomenclature officielle des mentions de master, pas à la main (Matteo, 11188) | même relevé, 02/10 ; contrat du lot du panneau, 17.1 |
+| **Erreur de niveau (02/10) : 19 bachelors d'écoles d'ingénieurs portaient l'insertion du diplôme d'ingénieur.** Correctif codé et prouvé, PR distincte du contrat ; en prod seulement après le go de Matteo (base sur le volume, variable, merge, témoins) | `docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md` |
+| B-1 n'est pas rejouable à l'octet depuis main : rejouée le 02/10, elle sort `087d4799` contre `9863d2b4` pour le fichier du 23/09 (deux commits de B-1 le 23/09 à 12:05, postérieurs à sa construction). Sans effet sur la base C (empreinte canonique reproduite), mais un écart à connaître avant le prochain lot de données | `docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md`, section 4 |
 | **Chantier débouchés, ouvert le 02/10 (Matteo 11238)** : 275 formations sur 3 945 avec une ligne d'insertion, dont 145 avec un taux d'emploi à 12 mois (BTS 37, BUT 49, licence 40, école 19) ; 0 salaire ; poursuite d'études en chiffre pour 275, jamais sa destination. Trous par type : masters 480 (non collectés, brut InserSup déjà sur le disque), paramédical 540, apprentissage 526, LAS 513, CPGE 485, PASS 287. Gisements non exposés : section débouchés des pages Parcoursup en cache (3 192 pages), InserSup masters et horizons 24-30 mois. Écoles d'ingénieurs : 40 contre 585 (périmètre). Contrat du lot de données à écrire après le croisement avec les sources externes de Jarvis | `docs/debouches/ETAT-BASE-2026-10-02.md` ; `docs/debouches/mesures/etat_base.json` (script rejouable, 02/10) |
 | Base C : pas de durée d'études. `ecole_ingenieur` mêle bachelors (bac+3, 30) et cycles d'ingénieur (bac+5, 10) ; `diplome_sante` mêle des diplômes de 3 ans et l'orthophonie (5 ans, supposé) ; `titre_pro` (57) et `autre` (140) n'ont aucune durée. Le lot du panneau porte une table éditoriale, chaque ligne sourcée au palier 1 | `docs/panneau/mesures/durees.json` ; contrat du lot du panneau, section 6 |
 

@@ -1,0 +1,1130 @@
+{
+ "avant": "data/processed/base_etape_c.sqlite.avant-fix-bachelors-2026-10-02",
+ "apres": "data/processed/base_etape_c.sqlite",
+ "tables": {
+  "source": {
+   "lignes_avant": 25,
+   "lignes_apres": 25,
+   "ajoutees": [],
+   "retirees": [],
+   "modifiees": []
+  },
+  "champ": {
+   "lignes_avant": 102,
+   "lignes_apres": 102,
+   "ajoutees": [],
+   "retirees": [],
+   "modifiees": []
+  },
+  "formation": {
+   "lignes_avant": 3945,
+   "lignes_apres": 3945,
+   "ajoutees": [],
+   "retirees": [],
+   "modifiees": []
+  },
+  "lieu": {
+   "lignes_avant": 3996,
+   "lignes_apres": 3996,
+   "ajoutees": [],
+   "retirees": [],
+   "modifiees": []
+  },
+  "valeur": {
+   "lignes_avant": 213141,
+   "lignes_apres": 213141,
+   "ajoutees": [],
+   "retirees": [],
+   "modifiees": [
+    {
+     "cle": [
+      "psup:26467",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:30818",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:30824",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:30827",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:33152",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "7 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:35153",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "2 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:35154",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "2 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:35156",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:36037",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:36038",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:36040",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:36041",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:39030",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:39031",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "2 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:39319",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "4 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:39320",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "établissement de la formation non identifié dans la cartographie Parcoursup",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:42823",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:44399",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:44425",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "10 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:44427",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "10 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:44428",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "10 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:45550",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "établissement de la formation non identifié dans la cartographie Parcoursup",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'une formation en bac + 4",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:47188",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "2 diplômes d'ingénieur de cette école dans InserSup : impossible de dire lequel suit cette formation post-bac",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:47189",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:47190",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:47191",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:47193",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "raison",
+      "rattachement"
+     ],
+     "avant": {
+      "raison": "établissement de la formation non identifié dans la cartographie Parcoursup",
+      "rattachement": "paysage_etablissement"
+     },
+     "apres": {
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur"
+     }
+    },
+    {
+     "cle": [
+      "psup:47595",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:48277",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:48340",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    },
+    {
+     "cle": [
+      "psup:48341",
+      "insertion",
+      "-"
+     ],
+     "colonnes": [
+      "millesime",
+      "raison",
+      "rattachement",
+      "statut",
+      "unite",
+      "valeur_num",
+      "valeur_texte"
+     ],
+     "avant": {
+      "millesime": "promotion 2024",
+      "raison": null,
+      "rattachement": "paysage_etablissement",
+      "statut": "disponible",
+      "unite": "lignes",
+      "valeur_num": 1,
+      "valeur_texte": "InserSup"
+     },
+     "apres": {
+      "millesime": null,
+      "raison": "le taux publié par InserSup est celui du diplôme d'ingénieur de l'école, pas d'un bachelor (bac + 3)",
+      "rattachement": "niveau_ingenieur",
+      "statut": "non_disponible",
+      "unite": null,
+      "valeur_num": null,
+      "valeur_texte": null
+     }
+    }
+   ]
+  },
+  "insertion_ligne": {
+   "lignes_avant": 407,
+   "lignes_apres": 388,
+   "ajoutees": [],
+   "retirees": [
+    [
+     "psup:26467",
+     1
+    ],
+    [
+     "psup:30818",
+     1
+    ],
+    [
+     "psup:30824",
+     1
+    ],
+    [
+     "psup:30827",
+     1
+    ],
+    [
+     "psup:35156",
+     1
+    ],
+    [
+     "psup:36037",
+     1
+    ],
+    [
+     "psup:36038",
+     1
+    ],
+    [
+     "psup:36040",
+     1
+    ],
+    [
+     "psup:36041",
+     1
+    ],
+    [
+     "psup:39030",
+     1
+    ],
+    [
+     "psup:42823",
+     1
+    ],
+    [
+     "psup:44399",
+     1
+    ],
+    [
+     "psup:47189",
+     1
+    ],
+    [
+     "psup:47190",
+     1
+    ],
+    [
+     "psup:47191",
+     1
+    ],
+    [
+     "psup:47595",
+     1
+    ],
+    [
+     "psup:48277",
+     1
+    ],
+    [
+     "psup:48340",
+     1
+    ],
+    [
+     "psup:48341",
+     1
+    ]
+   ],
+   "modifiees": []
+  },
+  "alternance_lien": {
+   "lignes_avant": 503,
+   "lignes_apres": 503,
+   "ajoutees": [],
+   "retirees": [],
+   "modifiees": []
+  },
+  "concept": {
+   "lignes_avant": 1,
+   "lignes_apres": 1,
+   "ajoutees": [],
+   "retirees": [],
+   "modifiees": []
+  },
+  "commune": {
+   "lignes_avant": 34969,
+   "lignes_apres": 34969,
+   "ajoutees": [],
+   "retirees": [],
+   "modifiees": []
+  },
+  "meta": {
+   "lignes_avant": 6,
+   "lignes_apres": 6,
+   "ajoutees": [],
+   "retirees": [],
+   "modifiees": [
+    {
+     "cle": [
+      "entrees"
+     ],
+     "colonnes": [
+      "valeur"
+     ],
+     "avant": {
+      "valeur": "{\"bruts\": {\"geo_api_communes\": \"f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c\", \"insee_cog_communes_2025\": \"3f8d2913fb0bdee1f72f54706854dc0cd626ed4089bd5761ec9292db0cb12e7e\", \"monmaster_2025\": \"1c82acd573e8c765988795bfb2e56182af5b713d3da1d9e35bd2b9c6a282da72\", \"parcoursup_2025\": \"5bb0e6604c7d87a01d7bbcae4aa00cab3677e59679cdda38add2af2aa0f87807\", \"parcoursup_apprentissage_2025\": \"f628835107411e69e990a8615a908b29b724249a0b087e44b7163bdf48cc0e4f\"}, \"corpus\": {\"chemin\": \"/home/matteo_linux/projets/OrientIA/data/processed/formations_etape_b2.json\", \"fiches\": 53808, \"sha256\": \"2e6a93a5cda6d26119259248d0e7bbe7d103037608d471604aa359c66ce73c07\"}, \"pages_publiques\": {\"empreinte_cache\": \"05492e1eff778f0ce64a357eee3deb884b6fdfd5400227b07838c90bf25e50a3\", \"manifeste\": \"results/concordance/manifeste_releve.json\", \"sha256\": \"17a44f31da9569c0f5221168c35bb90fc1ea70eeb262b4416a740ab279e1c543\"}, \"table_champs\": {\"sha256\": \"e029fe122daf8edc2c02f2ff0426ff135b997fcf19c7c6e1af4adca0699e0bf9\"}, \"table_domaines\": {\"sha256\": \"1fc3a447dfbfc539db54f7bd56475a9fbeab607ab3aaf61060fe782450d74e6c\"}, \"table_types\": {\"sha256\": \"9fe5c13fce6bfac5f4e189185dcd1c1ab8d2094ac7b2a2c88917073dcd621266\"}, \"verrou\": {\"sha256\": \"6d1f7343f40e3b147102b63c26bf89944a31402a6d03ccf4c7250360ec0bb435\"}}"
+     },
+     "apres": {
+      "valeur": "{\"bruts\": {\"geo_api_communes\": \"f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c\", \"insee_cog_communes_2025\": \"3f8d2913fb0bdee1f72f54706854dc0cd626ed4089bd5761ec9292db0cb12e7e\", \"monmaster_2025\": \"1c82acd573e8c765988795bfb2e56182af5b713d3da1d9e35bd2b9c6a282da72\", \"parcoursup_2025\": \"5bb0e6604c7d87a01d7bbcae4aa00cab3677e59679cdda38add2af2aa0f87807\", \"parcoursup_apprentissage_2025\": \"f628835107411e69e990a8615a908b29b724249a0b087e44b7163bdf48cc0e4f\"}, \"corpus\": {\"chemin\": \"/home/matteo_linux/projets/OrientIA/data/processed/formations_etape_b2.json\", \"fiches\": 53808, \"sha256\": \"116ea87089c543fc1a18d533ff2179701b388d3cc83c9a7d7ff537311adecf8d\"}, \"pages_publiques\": {\"empreinte_cache\": \"05492e1eff778f0ce64a357eee3deb884b6fdfd5400227b07838c90bf25e50a3\", \"manifeste\": \"results/concordance/manifeste_releve.json\", \"sha256\": \"17a44f31da9569c0f5221168c35bb90fc1ea70eeb262b4416a740ab279e1c543\"}, \"table_champs\": {\"sha256\": \"e029fe122daf8edc2c02f2ff0426ff135b997fcf19c7c6e1af4adca0699e0bf9\"}, \"table_domaines\": {\"sha256\": \"1fc3a447dfbfc539db54f7bd56475a9fbeab607ab3aaf61060fe782450d74e6c\"}, \"table_types\": {\"sha256\": \"9fe5c13fce6bfac5f4e189185dcd1c1ab8d2094ac7b2a2c88917073dcd621266\"}, \"verrou\": {\"sha256\": \"6d1f7343f40e3b147102b63c26bf89944a31402a6d03ccf4c7250360ec0bb435\"}}"
+     }
+    }
+   ]
+  }
+ },
+ "fiches_statut_change": [
+  "psup:26467",
+  "psup:30818",
+  "psup:30824",
+  "psup:30827",
+  "psup:35156",
+  "psup:36037",
+  "psup:36038",
+  "psup:36040",
+  "psup:36041",
+  "psup:39030",
+  "psup:42823",
+  "psup:44399",
+  "psup:47189",
+  "psup:47190",
+  "psup:47191",
+  "psup:47595",
+  "psup:48277",
+  "psup:48340",
+  "psup:48341"
+ ],
+ "fiches_raison_seule": [
+  "psup:33152",
+  "psup:35153",
+  "psup:35154",
+  "psup:39031",
+  "psup:39319",
+  "psup:39320",
+  "psup:44425",
+  "psup:44427",
+  "psup:44428",
+  "psup:45550",
+  "psup:47188",
+  "psup:47193"
+ ],
+ "resume": {
+  "source": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0
+  },
+  "champ": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0
+  },
+  "formation": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0
+  },
+  "lieu": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0
+  },
+  "valeur": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 31
+  },
+  "insertion_ligne": {
+   "ajoutees": 0,
+   "retirees": 19,
+   "modifiees": 0
+  },
+  "alternance_lien": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0
+  },
+  "concept": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0
+  },
+  "commune": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0
+  },
+  "meta": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 1
+  }
+ }
+}
