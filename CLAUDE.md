@@ -59,8 +59,9 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
   l'image (non vérifié). Les
   tests lisent le dépôt, pas l'image : le témoin reste une image construite qui démarre (`docker build` puis `/health`).
 - `data/processed/formations.json` (sha `2e4276e6155b`) : corpus de la prod v1, ne pas toucher.
-- `data/processed/base_etape_c.sqlite` : empreinte canonique `54f8aab3110f`, reconstruite par
-  `python -m src.collect.base_etape_c`.
+- `data/processed/base_etape_c.sqlite` : empreinte canonique `6e6200d75985` (fichier `338a2e7c6482`) depuis le
+  correctif des bachelors d'écoles d'ingénieurs du 02/10 (`docs/correctifs/2026-10-02-bachelors-ingenieur/`), avant
+  `54f8aab3110f` ; reconstruite par `python -m src.collect.pipeline_donnee`.
 - `prompts/persona_conseiller_v1.txt` : lu par `src/agents/hierarchical/empathic_agent.py`.
 - `docs/sprint10-E-raw-results-2026-04-29.jsonl` et 3 autres `.jsonl` de `docs/` : lus par des tests et des scripts
   (`docs/prod/mesures/inventaire_menage_2026-09-28.md`, section 3). Un test ignoré parce que son fichier a bougé est un

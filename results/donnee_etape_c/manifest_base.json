@@ -1,12 +1,12 @@
 {
-  "genere_le": "2026-09-26T18:21:45+02:00",
+  "genere_le": "2026-10-02T19:31:46+02:00",
   "commande": "python -m src.collect.base_etape_c",
   "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
   "sabotage": null,
   "entrees": {
     "corpus": {
       "chemin": "/home/matteo_linux/projets/OrientIA/data/processed/formations_etape_b2.json",
-      "sha256": "2e6a93a5cda6d26119259248d0e7bbe7d103037608d471604aa359c66ce73c07",
+      "sha256": "116ea87089c543fc1a18d533ff2179701b388d3cc83c9a7d7ff537311adecf8d",
       "fiches": 53808
     },
     "verrou": {
@@ -53,23 +53,23 @@
   ],
   "sortie": {
     "chemin": "/home/matteo_linux/projets/OrientIA/data/processed/base_etape_c.sqlite",
-    "sha256_fichier": "2472b5f03105f447c8aefbf90683d560bfef986666b75d5994dcfff5e06fa2f8",
-    "empreinte_canonique": "54f8aab3110f8f8cae0450fbcac5369dc6e7e0e37b4b469394878fde941c83bf",
+    "sha256_fichier": "338a2e7c648281e6bd3d8525fa598891eb027c704e1dee644661e284ba6b6899",
+    "empreinte_canonique": "6e6200d75985bd723b9f424cad66dc4193f8254c030ed0d2680b4aded0c80010",
     "lignes": {
       "source": 25,
       "champ": 102,
       "formation": 3945,
       "lieu": 3996,
       "valeur": 213141,
-      "insertion_ligne": 407,
+      "insertion_ligne": 388,
       "alternance_lien": 503,
       "concept": 1,
       "commune": 34969
     }
   },
   "exports": {
-    "json_octets": 18827668,
-    "json_sha256": "062fdac23cf3d3ad1633fc49335fac591b4782f3dedd7ef7897281db10e143cb",
+    "json_octets": 18815808,
+    "json_sha256": "6b00bfc5d740b34539bd184b69aec04dada71bcc8251878575d3f98a926565b9",
     "csv_octets": 1890731,
     "csv_sha256": "e6afeb246901790fea0a800d1b7a016aea7056c22ae59b51b37efec8800c94a5"
   }
