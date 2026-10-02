@@ -686,3 +686,39 @@ Aucun ne touche un choix de Matteo ni une garantie. Code : OrientAI_Platform #58
    clair. À trancher au palier 4 : captures téléphone en clair, ou thème sombre ajouté au lot.
 9. **Fil d'Ariane.** La barre du haut affiche « Conversation · Nouveau » sur la page « Mes possibilités » (capture du
    02/10). Comportement préexistant de `TopBar`, hors de ce palier, porté en dette.
+
+## 17. Palier 4 allégé (Matteo, 11169, 02/10/2026)
+
+**Dérogation au verify-kit, décidée par Matteo (11169).** Pour ce lot, ni baselines de régression visuelle ni oracle
+vision versionné : Matteo fait lui-même le contrôle visuel. La section 10 est amendée en conséquence. Restent : gate
+statique, harness d'interactions, axe dans un vrai Chromium, 0 erreur console, recette de Matteo.
+
+1. **Noms lisibles (voie b).** `src/lib/panneau/noms.ts` d'OrientAI_Platform : une règle par type, appliquée à
+   l'intitulé et à la spécialité de la base, sur le modèle de `nom()` de la maquette v1 (« BUT Informatique », « Prépa
+   MP2I (...) », « Master MIAGE, ... », « Infirmier (IFSI) »). La fiche garde l'intitulé officiel sous le titre.
+   Jeu de test : les 3 945 formations, noms rendus par la route, extraits par `mesures/noms_base.py` (1 231 lignes
+   distinctes). Tests sur tout le jeu : aucun nom vide, aucune spécialité perdue, aucun mot de l'intitulé perdu hors
+   des mots de type déclarés par règle, « en apprentissage » une fois au plus. Deux limites, mesurées :
+   - les sigles sont ceux que la base écrit (MIAGE, MIASHS, PASS, CUPGE, IFSI). « BTS SIO » n'y figure nulle part
+     (intitulé, spécialité, filière) : le nom reste « BTS Services informatiques aux organisations », plutôt qu'un sigle
+     tapé de mémoire ;
+   - les mentions MonMaster sont en capitales sans accents dans la base : « Master Mathematiques appliquees,
+     statistique ». Les accents ne se devinent pas.
+2. **Thème sombre : hors lot** (11169). Captures et vérification en clair (voir 16.8).
+3. **axe dans un vrai Chromium** (`verify/possibilites.verif.mjs`, axe-core 4.11.4, règles wcag2a à wcag22aa et
+   best-practice) : 13 passes, états 0, 1, 6, 30 en 1280 et 390 px, panneau ouvert, feuille du panneau et feuille du
+   menu sur téléphone : 0 violation. Témoin dans le même run : une image sans alternative posée dans la page est vue.
+4. **pnpm.** `packageManager: pnpm@10.28.0`. Mesures du 02/10 : Corepack bascule le pnpm 11 local sur 10.28.0 et
+   `pnpm install --frozen-lockfile` y passe sans réécrire `pnpm-workspace.yaml` ni le lockfile (copie jetable) ;
+   journal de build Vercel de la préversion (commit 219ab63) : « from package.json#packageManager pnpm@10.28.0 », « Done
+   in 1.2s using pnpm v10.28.0 » (au palier 2 : « based on project creation date ») ; CI : `pnpm/action-setup@v4`
+   refuse `version: 10` en plus du champ (« Multiple versions of pnpm specified », run 36990987918), `version` est
+   retirée du workflow.
+5. **Recette de Matteo.** La préversion n'a pas de back (`ORIENTIA_API_URL` en Production seulement, 15.3). Choix de
+   Jarvis : captures du harness (13, ordinateur et téléphone, clair) et, sur ordinateur, une ligne à coller dans la
+   console qui remplit le stockage avec les 30 instantanés réels. Aucun code de démonstration dans la branche. Sur la
+   préversion, la frise se dessine, le panneau dit « Fiche complète indisponible pour l'instant ».
+6. **« 0 erreur console » quand la route est en panne : intenable tel qu'écrit.** Chromium journalise de lui-même
+   « Failed to load resource: ... 503 » pour chaque réponse en échec du relais : 2 messages sur le parcours sans back
+   (mesure du 02/10), aucun venant du code de l'application. La garantie de la section 10 vaut donc pour les parcours
+   où la route répond ; route en panne, elle se lit « aucune erreur hors du journal réseau du navigateur ». À valider.
