@@ -9,8 +9,9 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
 - **Prod : le cerveau v2 seul, version v2f depuis le 01/10 au soir** (lot B « forme », `docs/forme/`).
   `https://orientia-api-production.up.railway.app` sert `/v2/answer/stream` (v2f : GLM 5.3, prompt v4, point d'accès
   Mistral UE). Le front Vercel le relaie depuis le 28/09. Témoin : `GET /health` (public), dont le bloc `v2` porte les
-  empreintes que le canary exige (`docs/prod/empreintes_attendues.json`). Relu le 02/10 à 10:39Z : `version` v2f,
-  `prompt_fichier_sha` 380505e5c9ff, `src_v2_sha` 54c2ee199c5c (déploiement Railway eb65483e).
+  empreintes que le canary exige (`docs/prod/empreintes_attendues.json`). Relu le 02/10 à 17:55Z, après le correctif
+  des bachelors d'écoles d'ingénieurs : `version` v2f, `prompt_fichier_sha` 380505e5c9ff, `src_v2_sha` 54c2ee199c5c,
+  base `338a2e7c6482` lue dans `data/embeddings/base_c_20261002/` (déploiement Railway 2a2fe9bb).
 - **Lot du panneau en prod depuis le 02/10/2026** (`docs/panneau/`, go de Matteo 11191) : route de lecture
   `GET /v2/fiches` (bearer, 1 à 50 ids, aucun modèle) et trame `formations` v1.2 (`type`, `type_libelle`, `domaine`).
   Le cerveau mesuré ne change pas. Front : Vercel `dpl_5L1oQZYCU75Hvt7h7s5Usq1AtaMN` (panneau de fiche, « Mes

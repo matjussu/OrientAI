@@ -1,0 +1,25 @@
+{
+ "statut_http": 200,
+ "latence_s": 5.2,
+ "question": "Quel est le taux d'insertion professionnelle du bachelor de l'ESILV à Paris La Défense ?",
+ "types_de_trames": [
+  "etape",
+  "etape_fin",
+  "etape",
+  "etape_fin",
+  "sources",
+  "formations",
+  "token",
+  "done"
+ ],
+ "reponse": "Le taux d'insertion professionnelle du bachelor de l'ESILV à Paris La Défense n'est pas publié dans ma base : le taux d'emploi que publie InserSup pour cette école est celui du diplôme d'ingénieur de l'ESILV, pas celui du bachelor (bac + 3). Je ne peux donc pas te donner ce chiffre pour le bachelor lui-même.\n\nQuelques repères sur cette formation (session 2025) : 55 places, 70 % de taux d'accès (la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé), formation privée et sélective, sans alternance.\n\nSi ça t'intéresse, je peux te donner le taux d'insertion du diplôme d'ingénieur de l'ESILV, qui lui est publié — c'est souvent l'indicateur le plus proche pour se faire une idée de l'école. Tu veux que je le cherche ?",
+ "cite_70_86": false,
+ "formations_du_bloc": [
+  "psup:26467"
+ ],
+ "cout_usd": 0.040062,
+ "garanties": {
+  "adosses": true,
+  "citations": true
+ }
+}

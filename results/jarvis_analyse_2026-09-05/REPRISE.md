@@ -22,7 +22,16 @@ Toutes les recommandations retenues. Retouches : libellés en langage d'élève 
 le lot d'affichage) ; Q11 (listes nominatives) reportée avec son déclencheur ; Q12 validée (accord CTI à demander) et
 recherche en cours sur les autres organismes (France compétences, HCERES, CEFDG, Céreq). Suite : étape 3, le socle.
 
-## 02/10/2026, soir : correctif des bachelors d'écoles d'ingénieurs (ordre 2026-10-02-1910), PR prête, RIEN EN PROD
+## 02/10/2026, 19h55 Paris : correctif des bachelors EN PROD (ordre 2026-10-02-1910, go Matteo 11261)
+
+**Prod actuelle** : back Railway `2a2fe9bb` (merge `589ff356` de #226), base C `338a2e7c6482` / empreinte canonique
+`6e6200d75985` lue dans `data/embeddings/base_c_20261002/` (`ORIENTIA_BASE_C_PATH`), `src_v2_sha 54c2ee199c5c`
+inchangé ; front inchangé. Témoins : `/health`, canary vert, un tour réel sur psup:26467 sans le taux faux (0,04 USD).
+**Retour arrière** : variable remise sur `data/embeddings/base_etape_c.sqlite` (`--skip-deploys`, l'ancienne base est
+restée sur le volume), puis revert du merge. Détail : `docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md`,
+sections 6 et 7.
+
+## 02/10/2026, soir : correctif des bachelors d'écoles d'ingénieurs (ordre 2026-10-02-1910), PR prête, rien en prod alors
 
 Erreur de niveau servie : 19 bachelors (bac + 3) portaient le taux du diplôme d'ingénieur de leur école (règle B-1
 « diplôme unique »). Correctif : contrôle de niveau par liste blanche dans `src/collect/insertion.py`. Base
@@ -1157,7 +1166,7 @@ l'explorateur, validation de Matteo avant merge.
 | Base C : MonMaster ne publie ni les mentions ni le type de bac des admis (0 sur 480), aucun coût pour les masters (0 sur 480), aucun taux d'accès pour l'apprentissage (0 sur 526, ni valeur ni raison). La fiche du panneau le dira, rien n'est à corriger dans la base | `docs/panneau/mesures/source_fiche.json` (M1) |
 | Noms lisibles du front (lot du panneau, P4) : les sigles « SIO » et « CIEL » ne sont écrits nulle part dans la base (0 occurrence dans intitulé, spécialité, filière et libellé de type, pour 416 BTS « Services informatiques aux organisations » et 458 « Cybersécurité, Informatique et réseaux, ELectronique »). Les noms BTS restent en toutes lettres tant qu'une source officielle du sigle n'est pas relevée (Matteo, 11188) ; pas de table tapée de mémoire | relevé par script sur `base_etape_c.sqlite`, 02/10 ; `src/lib/panneau/noms.ts` d'OrientAI_Platform ; contrat du lot du panneau, 17.1 |
 | Base C : les 14 mentions de master MonMaster sont toutes en capitales sans aucun accent (480 masters) ; le front affiche « Master Mathematiques appliquees, statistique ». Restauration des accents à sourcer sur la nomenclature officielle des mentions de master, pas à la main (Matteo, 11188) | même relevé, 02/10 ; contrat du lot du panneau, 17.1 |
-| **Erreur de niveau (02/10) : 19 bachelors d'écoles d'ingénieurs portaient l'insertion du diplôme d'ingénieur.** Correctif codé et prouvé, PR distincte du contrat ; en prod seulement après le go de Matteo (base sur le volume, variable, merge, témoins) | `docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md` |
+| ~~**Erreur de niveau (02/10) : 19 bachelors d'écoles d'ingénieurs portaient l'insertion du diplôme d'ingénieur.**~~ **soldé le 02/10 à 19h55** : correctif en prod (merge `589ff356`, déploiement `2a2fe9bb`), témoins verts | `docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md`, section 7 |
 | B-1 n'est pas rejouable à l'octet depuis main : rejouée le 02/10, elle sort `087d4799` contre `9863d2b4` pour le fichier du 23/09 (deux commits de B-1 le 23/09 à 12:05, postérieurs à sa construction). Sans effet sur la base C (empreinte canonique reproduite), mais un écart à connaître avant le prochain lot de données | `docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md`, section 4 |
 | **Débouchés, listes nominatives des prépas (Q11 du contrat) : REPORTÉ, pas abandonné** (Matteo, 11263). Raison : données personnelles de jeunes, archivage de la page exigé par le contrôle S11, base légale RGPD non établie, gain de 4 prépas sur 30. **Déclencheur : rouvrir AVANT le lot prépas, avec un avis sur la protection des données** | `docs/debouches/CONTRAT-donnees-debouches.md`, Q11 et P11 |
 | **Chantier débouchés, ouvert le 02/10 (Matteo 11238)** : 275 formations sur 3 945 avec une ligne d'insertion, dont 145 avec un taux d'emploi à 12 mois (BTS 37, BUT 49, licence 40, école 19) ; 0 salaire ; poursuite d'études en chiffre pour 275, jamais sa destination. Trous par type : masters 480 (non collectés, brut InserSup déjà sur le disque), paramédical 540, apprentissage 526, LAS 513, CPGE 485, PASS 287. Gisements non exposés : section débouchés des pages Parcoursup en cache (3 192 pages), InserSup masters et horizons 24-30 mois. Écoles d'ingénieurs : 40 contre 585 (périmètre). Contrat de données v1.1 VALIDÉ par Matteo le 02/10 (11263, toutes les recos, libellés en langage d'élève P12, Q11 reportée) ; prochaine étape : le socle (étape 3) | `docs/debouches/ETAT-BASE-2026-10-02.md` ; `docs/debouches/mesures/etat_base.json`, `contrat.json` (scripts rejouables, 02/10) |
