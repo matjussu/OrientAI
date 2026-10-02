@@ -1,4 +1,8 @@
-# Lot du panneau : contrat (ordre 2026-10-02-0925, v0.1 du 02/10/2026)
+# Lot du panneau : contrat (ordre 2026-10-02-0925, v1.0 du 02/10/2026)
+
+- v0.1 : contrat écrit, relu par Jarvis (PR #219).
+- **v1.0 : validé par Matteo (Telegram 11143, 02/10, « go reco », relayé par Jarvis)**, avec les 6 recommandations
+  (section 0). Phase B palier par palier, chacun sur go explicite ; le palier 1 n'est pas encore lancé.
 
 Claudette. Phase A : ce document et deux scripts de mesure, rien d'autre. 0 ligne de code applicatif, 0 appel API,
 prod en lecture seule. Nom « lot du panneau » : `docs/cerveau/lotC/` existe déjà (lot C du cerveau, 26/09).
@@ -55,6 +59,14 @@ En langage simple :
 | K4 | Table des durées et des suites générales | valider la table de la section 6, avec ses deux corrections (cycles d'ingénieur à 5 ans lus dans le libellé, orthophonie à 5 ans) | **valider**. Une ligne sans texte officiel relevé au palier 1 n'est pas livrée : ses formations passent en « durée non précisée » |
 | K5 | Mise en prod | back puis front le même jour ; ou front d'abord derrière un drapeau | **back puis front** : le back n'ajoute que des champs et une route que l'ancien front ignore (section 9) |
 | K6 | `pnpm-workspace.yaml` d'OrientAI_Platform | `allowBuilds` à `false` pour msw, sharp, unrs-resolver, commité dans ce lot ; ou rien | **false**. C'est le comportement actuel : ces scripts n'ont jamais tourné (section 8) |
+
+**Choix de Matteo (11143)** :
+- K1 = a, la route de lecture ;
+- K2 = a, 3 domaines ;
+- K3 = a, sans barre, « durée non précisée dans nos données » ;
+- K4 = table validée, avec sa règle : une ligne sans texte officiel relevé au palier 1 passe en « durée non précisée » ;
+- K5 = back puis front, le même jour ;
+- K6 = `allowBuilds` à `false`.
 
 Le reste découle des décisions de Matteo ou relève de l'exécution.
 

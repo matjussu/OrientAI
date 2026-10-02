@@ -12,14 +12,16 @@
 > prod), rapport du re-banc (`RAPPORT-forme-lotB.md`), faisabilité (`FAISABILITE-forme.md`). Il fait foi pour la
 > désignation `[[id]]`, les blocs du front, le prompt v4 et la version v2f.
 >
-> **Lot du panneau (depuis le 02/10/2026, contrat en relecture)** : `docs/panneau/CONTRAT-panneau.md` - panneau de
+> **Lot du panneau (depuis le 02/10/2026, contrat v1.0 validé par Matteo, 11143)** : `docs/panneau/CONTRAT-panneau.md` - panneau de
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
 ## 02/10/2026, matin : lot du panneau, phase A (ordre 2026-10-02-0925), contrat écrit, rien en prod
 
-**Aucun code, aucun appel API, prod en lecture.** Contrat : `docs/panneau/CONTRAT-panneau.md` v0.1, en relecture par
-Jarvis, puis choix K1 à K6 de Matteo. Phase B sur go seulement, palier par palier.
+**Aucun code, aucun appel API, prod en lecture.** Contrat : `docs/panneau/CONTRAT-panneau.md` **v1.0, validé par Matteo
+(11143, « go reco »)** : K1 route de lecture, K2 3 domaines, K3 sans barre, K4 table des durées (ligne non sourcée au
+palier 1 = « durée non précisée »), K5 back puis front le même jour, K6 `allowBuilds` à false. Phase B sur go
+seulement, palier par palier ; palier 1 non lancé.
 
 Prod inchangée depuis le 01/10 au soir (relue par Jarvis le 02/10 à 08h45) : back Railway 669c5c42 v2f, front
 `dpl_7F7x4S81`. Retour arrière du lot B inchangé (back 669d3974 et front `dpl_F8av`, ensemble).
