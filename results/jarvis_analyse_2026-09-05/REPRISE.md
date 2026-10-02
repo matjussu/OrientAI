@@ -16,6 +16,21 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 02/10/2026, soir : chantier DÉBOUCHÉS ouvert, état de la base (ordre 2026-10-02-1745), docs seules
+
+Matteo ouvre le chantier (11234, 11236, go 11238) : juger une formation par ce qu'elle ouvre (poursuites d'études et
+insertion pro), avec trois niveaux de source (État, organisme reconnu, déclaré par l'établissement). Côté interne :
+`docs/debouches/ETAT-BASE-2026-10-02.md`, chiffres rejouables par `docs/debouches/mesures/etat_base.py` (lecture
+seule, 0 appel). Les sources externes sont cartographiées par Jarvis ; le contrat du lot de données suivra.
+- 275 formations sur 3 945 ont une ligne d'insertion, **145 un taux d'emploi à 12 mois** ; aucun salaire (base et
+  brut InserSup au grain diplôme x établissement) ; aucune donnée sur « vers quoi » l'on poursuit.
+- Déjà dans le dépôt, jamais exposés : la section débouchés des 3 465 pages Parcoursup en cache (textes
+  d'établissement sur 3 192 pages, taux de réussite SIES sur 2 125) ; InserSup brut des masters (rattachement
+  exploratoire : 421 masters sur 480 avec un taux à 12 mois) ; les horizons 24 et 30 mois.
+- Écoles d'ingénieurs : 40 dans la base contre 585 dans l'open data Parcoursup 2025 ; écart de périmètre (540
+  classées `ingenierie_industrielle`), pas d'import.
+- Santé : 544 formations paramédicales sans aucune suite dans la base ; PASS et LAS n'ont que des taux nationaux.
+
 ## 02/10/2026, soir : finitions de la réponse (ordre 2026-10-02-1541), front seul, PR en préversion
 
 OrientAI_Platform #61, rien en prod. Défilement (la question monte en haut, la réponse ne fait plus sauter la vue,
@@ -1099,6 +1114,7 @@ l'explorateur, validation de Matteo avant merge.
 | Base C : MonMaster ne publie ni les mentions ni le type de bac des admis (0 sur 480), aucun coût pour les masters (0 sur 480), aucun taux d'accès pour l'apprentissage (0 sur 526, ni valeur ni raison). La fiche du panneau le dira, rien n'est à corriger dans la base | `docs/panneau/mesures/source_fiche.json` (M1) |
 | Noms lisibles du front (lot du panneau, P4) : les sigles « SIO » et « CIEL » ne sont écrits nulle part dans la base (0 occurrence dans intitulé, spécialité, filière et libellé de type, pour 416 BTS « Services informatiques aux organisations » et 458 « Cybersécurité, Informatique et réseaux, ELectronique »). Les noms BTS restent en toutes lettres tant qu'une source officielle du sigle n'est pas relevée (Matteo, 11188) ; pas de table tapée de mémoire | relevé par script sur `base_etape_c.sqlite`, 02/10 ; `src/lib/panneau/noms.ts` d'OrientAI_Platform ; contrat du lot du panneau, 17.1 |
 | Base C : les 14 mentions de master MonMaster sont toutes en capitales sans aucun accent (480 masters) ; le front affiche « Master Mathematiques appliquees, statistique ». Restauration des accents à sourcer sur la nomenclature officielle des mentions de master, pas à la main (Matteo, 11188) | même relevé, 02/10 ; contrat du lot du panneau, 17.1 |
+| **Chantier débouchés, ouvert le 02/10 (Matteo 11238)** : 275 formations sur 3 945 avec une ligne d'insertion, dont 145 avec un taux d'emploi à 12 mois (BTS 37, BUT 49, licence 40, école 19) ; 0 salaire ; poursuite d'études en chiffre pour 275, jamais sa destination. Trous par type : masters 480 (non collectés, brut InserSup déjà sur le disque), paramédical 540, apprentissage 526, LAS 513, CPGE 485, PASS 287. Gisements non exposés : section débouchés des pages Parcoursup en cache (3 192 pages), InserSup masters et horizons 24-30 mois. Écoles d'ingénieurs : 40 contre 585 (périmètre). Contrat du lot de données à écrire après le croisement avec les sources externes de Jarvis | `docs/debouches/ETAT-BASE-2026-10-02.md` ; `docs/debouches/mesures/etat_base.json` (script rejouable, 02/10) |
 | Base C : pas de durée d'études. `ecole_ingenieur` mêle bachelors (bac+3, 30) et cycles d'ingénieur (bac+5, 10) ; `diplome_sante` mêle des diplômes de 3 ans et l'orthophonie (5 ans, supposé) ; `titre_pro` (57) et `autre` (140) n'ont aucune durée. Le lot du panneau porte une table éditoriale, chaque ligne sourcée au palier 1 | `docs/panneau/mesures/durees.json` ; contrat du lot du panneau, section 6 |
 
 Suite de tests : 3 485 reussis, 45 ignores, 0 echec (branche B-2, commit b9554e4, 23/09/2026, meme
