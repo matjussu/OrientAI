@@ -50,11 +50,11 @@ def _sabotage() -> str | None:
 
 def fiche(con: sqlite3.Connection, id_: str) -> dict | None:
     r = con.execute("SELECT id, espace, identifiant_source, intitule, specialite, etablissement, uai, apprentissage, "
-                    "lien_officiel FROM formation WHERE id = ?", (id_,)).fetchone()
+                    "lien_officiel, type, type_libelle, domaine FROM formation WHERE id = ?", (id_,)).fetchone()
     if not r:
         return None
     f = dict(zip(("id", "espace", "identifiant_source", "intitule", "specialite", "etablissement", "uai",
-                  "apprentissage", "lien_officiel"), r))
+                  "apprentissage", "lien_officiel", "type", "type_libelle", "domaine"), r))
     lieu = con.execute("SELECT commune FROM lieu WHERE id = ? ORDER BY rang LIMIT 1", (id_,)).fetchone()
     f["commune"] = lieu[0] if lieu else None
     return f
@@ -141,6 +141,10 @@ def formations(trace: dict, con: sqlite3.Connection) -> dict | None:
                                       "specialite": f.get("specialite"), "etablissement": f.get("etablissement"),
                                       "commune": f.get("commune"), "apprentissage": f["espace"] == "psup_app"
                                       or bool(f.get("apprentissage")), "lien": lien(f),
+                                      # v1.2 (lot du panneau, contrat section 4) : de quoi ranger la formation sur
+                                      # la frise dès l'enregistrement, sans appel réseau.
+                                      "type": f.get("type"), "type_libelle": f.get("type_libelle"),
+                                      "domaine": f.get("domaine"),
                                       "chiffres": chiffres(con, f, valeurs, toutes=fo == "fiche")[
                                           :None if fo != "liste" else LISTE_MAX_CHIFFRES]}
                                      for f in fs]})

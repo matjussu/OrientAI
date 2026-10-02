@@ -12,22 +12,26 @@ from types import SimpleNamespace
 CID = "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c{:02d}"
 
 FORMATIONS = [
-    # id, espace, identifiant_source, intitule, specialite, etablissement, uai, apprentissage, lien_officiel, commune
+    # id, espace, identifiant_source, intitule, specialite, etablissement, uai, apprentissage, lien_officiel, commune,
+    # type, type_libelle, domaine (v1.2, lot du panneau)
     ("psup:101", "psup", "101", "BUT - Informatique", None, "IUT de Rodez", "0120001A", 0,
-     "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=101", "Rodez"),
+     "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=101", "Rodez",
+     "but", "BUT (bachelor universitaire de technologie)", "informatique"),
     ("psup:102", "psup", "102", "Licence - Informatique", "Parcours informatique", "Universite de Toulouse", "0310001A", 0,
-     "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=102", "Toulouse"),
+     "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=102", "Toulouse",
+     "licence", "Licence", "informatique"),
     ("psup_app:103", "psup_app", "103", "BTS - Services informatiques aux organisations", "Option SLAM",
-     "CFA de Rodez", "0120002B", 1, None, "Rodez"),
+     "CFA de Rodez", "0120002B", 1, None, "Rodez", "bts", "BTS (brevet de technicien superieur)", "informatique"),
 ] + [
     (f"psup:2{i:02d}", "psup", f"2{i:02d}", "BUT - Informatique", None, f"IUT numero {i}", f"03100{i:02d}C", 0,
-     f"https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2{i:02d}", f"Ville {i}")
+     f"https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2{i:02d}", f"Ville {i}",
+     "but", "BUT (bachelor universitaire de technologie)", "informatique")
     for i in range(1, 8)
 ] + [
     ("mm:0900828A12M7", "mm", "0900828A12M7", "MASTER INFORMATIQUE", "Parcours MIAGE", "Universite Paris Cite",
-     "0931238R", 0, None, "Paris"),
+     "0931238R", 0, None, "Paris", "master", "Master", "informatique"),
     ("mm:0900830CUA2R", "mm", "0900830CUA2R", "MASTER MIAGE", None, "Universite Paris Nanterre", "0931238R", 0, None,
-     "Nanterre"),
+     "Nanterre", "master", "Master", "informatique"),
 ]
 SOURCES = [("parcoursup_2025", "Parcoursup 2025, open data MESR", "https://data.enseignementsup-recherche.gouv.fr/psup2025"),
            ("page_publique_parcoursup", "Fiches publiques Parcoursup", "https://dossierappel.parcoursup.fr"),
@@ -37,11 +41,11 @@ SOURCES = [("parcoursup_2025", "Parcoursup 2025, open data MESR", "https://data.
 def base_miniature() -> sqlite3.Connection:
     con = sqlite3.connect(":memory:", check_same_thread=False)
     con.execute("CREATE TABLE formation (id, espace, identifiant_source, intitule, specialite, etablissement, uai, "
-                "apprentissage, lien_officiel)")
+                "apprentissage, lien_officiel, type, type_libelle, domaine)")
     con.execute("CREATE TABLE lieu (id, rang, commune)")
     con.execute("CREATE TABLE source (source_id, libelle, url)")
     for f in FORMATIONS:
-        con.execute("INSERT INTO formation VALUES (?,?,?,?,?,?,?,?,?)", f[:9])
+        con.execute("INSERT INTO formation VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", f[:9] + f[10:13])
         con.execute("INSERT INTO lieu VALUES (?,?,?)", (f[0], 0, f[9]))
     con.executemany("INSERT INTO source VALUES (?,?,?)", SOURCES)
     return con

@@ -223,8 +223,9 @@ def test_g10_r0_court_circuit_et_secours_vide(con):
 def test_g10_r4_groupement_a_20(monkeypatch, con):
     monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
     for i in range(20):
-        con.execute("INSERT INTO formation VALUES (?,?,?,?,?,?,?,?,?)",
-                    (f"psup:9{i:02d}", "psup", str(i), "BTS SIO", None, f"Lycee {i % 4}", None, 0, None))
+        con.execute("INSERT INTO formation VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (f"psup:9{i:02d}", "psup", str(i), "BTS SIO", None, f"Lycee {i % 4}", None, 0, None,
+                     "bts", "BTS (brevet de technicien superieur)", "informatique"))
     ids = [f"psup:9{i:02d}" for i in range(20)]
     assert _formes(_bloc(con, ids)) == [("parcoursup", "tableau", True)]
     assert _formes(_bloc(con, ids[:19])) == [("parcoursup", "tableau", False)]
