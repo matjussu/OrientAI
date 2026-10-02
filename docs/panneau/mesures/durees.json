@@ -1,0 +1,106 @@
+{
+  "formations": 3945,
+  "par_regle": {
+    "type": 3708,
+    "non_etablie": 197,
+    "libelle": 40
+  },
+  "par_type": {
+    "autre": {
+      "non_etablie": 140
+    },
+    "bts": {
+      "1-2": 985
+    },
+    "but": {
+      "1-3": 131
+    },
+    "cpge": {
+      "1-2": 485
+    },
+    "cupge": {
+      "1-2": 14
+    },
+    "diplome_sante": {
+      "1-3": 185
+    },
+    "ecole_ingenieur": {
+      "1-3": 30,
+      "1-5": 10
+    },
+    "ifsi": {
+      "1-3": 344
+    },
+    "las": {
+      "1-3": 513
+    },
+    "licence": {
+      "1-3": 284
+    },
+    "master": {
+      "4-5": 480
+    },
+    "pass": {
+      "1-1": 287
+    },
+    "titre_pro": {
+      "non_etablie": 57
+    }
+  },
+  "non_etablies_par_libelle": {
+    "autre | Cybersécurité": 43,
+    "autre | Services numériques aux organisations": 39,
+    "titre_pro | Titre professionnel - Concepteur développeur d'applications (Bac +3)": 18,
+    "titre_pro | Titre professionnel - Développeur web et web mobile (Bac +2)": 15,
+    "autre | FCIL": 9,
+    "autre | Informatique": 8,
+    "titre_pro | Concepteur développeur d'applications (Bac +3)": 7,
+    "autre | Formation Bac+6": 6,
+    "autre | Licence professionnelle": 4,
+    "titre_pro | Titre professionnel - Technicien Supérieur en Automatique et Informatique Industrielle (Bac +2)": 4,
+    "autre | Mathématiques": 3,
+    "autre | Formation valant grade de licence": 3,
+    "autre | Diplôme d'Université": 2,
+    "autre | DSP - Développement et exploitation de parcs informatiques": 2,
+    "autre | École de commerce, recrutement post-bac": 2,
+    "autre | Diplôme d'Etablissement": 2,
+    "titre_pro | Développeur intégrateur de solutions intranet/internet (Bac +2)": 2,
+    "titre_pro | Coordinateur de projets informatiques (infrastructures cloud, applicatives ou data)": 2,
+    "titre_pro | Administrateur systèmes,réseaux et cybersécurité (Bac +3)": 2,
+    "autre | Mathématique - Préparation aux écoles d'ingénieurs": 1,
+    "autre | Prep'ISIMA": 1,
+    "autre | Parcours scientifique renforcé": 1,
+    "autre | Sciences de la Vie et de la Terre : préparation aux concours B Agro et Véto (Sites Saint Charles)": 1,
+    "autre | Parcours mathématiques-physique": 1,
+    "autre | Parcours Informatique / Mathématiques": 1,
+    "autre | Cycle pluridisciplinaire d'Études Supérieures - Sciences Des Données, Société et Santé": 1,
+    "autre | Sciences pour l'ingénieur": 1,
+    "autre | Infrastructures numériques": 1,
+    "autre | Graphisme": 1,
+    "autre | Cycle pluridisciplinaire d'Études Supérieures - Sciences des données, arts et cultures": 1,
+    "autre | Sciences de la Vie/Sciences de l'environnement (SVSE) option Prépa concours Agro Véto (PCAV)": 1,
+    "autre | Cycle pluridisciplinaire d'Études Supérieures - Sciences des données, environnement et gestion des ressources naturelles": 1,
+    "autre | Année préparatoire": 1,
+    "autre | Cycle préparatoire Physique Chimie, parcours renforcé": 1,
+    "titre_pro | Gestionnaire en maintenance et support informatique (Bac +2)": 1,
+    "titre_pro | Technicien d'infrastructure informatique et sécurité (Bac +2)": 1,
+    "autre | Services informatiques aux organisations": 1,
+    "titre_pro | Développeur commercial et marketing (Bac +3)": 1,
+    "titre_pro | Développeur de solutions numériques sécurisées (Bac +3)": 1,
+    "autre | Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux": 1,
+    "titre_pro | Développeur full stack (Bac+3)": 1,
+    "titre_pro | Concepteur développeur web full stack (Bac+3)": 1,
+    "titre_pro | Développeur Informatique (Bac +2)": 1
+  },
+  "diplome_sante_libelles": {
+    "DTS Imagerie médicale et radiologie thérapeutique": 36,
+    "D.E Ergothérapeute": 29,
+    "D.E manipulateur/trice en électroradiologie médicale": 28,
+    "Certificat de capacité d'Orthophoniste": 22,
+    "D.E Psychomotricien": 21,
+    "Certificat de capacité d'Orthoptiste": 21,
+    "D.E Pédicure-Podologue": 14,
+    "D.E Audioprothésiste": 11,
+    "D.E Technicien de Laboratoire Médical": 3
+  }
+}

@@ -1,0 +1,538 @@
+# Lot du panneau : contrat (ordre 2026-10-02-0925, v1.0 du 02/10/2026)
+
+- v0.1 : contrat écrit, relu par Jarvis (PR #219).
+- **v1.0 : validé par Matteo (Telegram 11143, 02/10, « go reco », relayé par Jarvis)**, avec les 6 recommandations
+  (section 0). Phase B palier par palier, chacun sur go explicite ; le palier 1 n'est pas encore lancé.
+
+Claudette. Phase A : ce document et deux scripts de mesure, rien d'autre. 0 ligne de code applicatif, 0 appel API,
+prod en lecture seule. Nom « lot du panneau » : `docs/cerveau/lotC/` existe déjà (lot C du cerveau, 26/09).
+
+Décisions déjà prises par Matteo (11080, 11137, 11140, relayées par Jarvis le 02/10) :
+- **panneau de fiche** : notre fiche, tirée de la base, glisse de la droite (du bas sur téléphone). Le lien officiel
+  s'ouvre dans un onglet. Parcoursup interdit l'iframe (`frame-ancestors *.parcoursup.fr`, mesuré le 01/10) ;
+- **« Mes possibilités » en frise par années** : une ligne par domaine, chaque formation posée sur ses années bac+1 à
+  bac+5, poursuites éclairées au survol ;
+- **les états de la première maquette** (0, 1, 30), dont l'état vide d'origine : frise en pointillés et « Revenir à la
+  conversation » ;
+- **sans l'encadré récapitulatif** (nombre de formations, plateformes, villes, phrase sur les 10 vœux) ;
+- **version téléphone repensée** (section 5.3) ;
+- **stockage dans le navigateur, sans compte** (11080) ;
+- **débouchés exclus du lot** (11140), y compris la ligne « % des diplômés poursuivent leurs études » de la maquette v1.
+
+Maquettes de référence, en lecture seule, dans `~/projets/_orientai-ref/maquettes-lot-panneau/` :
+- `frise-retenue-ordi-telephone-2026-10-02.html` : **la cible validée** (fonctions `renderFrise`, `renderFrisePhone`,
+  `emptyFrise`, `fiche`) ;
+- `maquette-v1-panneau-et-frise-2026-10-01.html` : conversation, panneau et interactions (fonctions `openDrawer`,
+  `fillDrawer`, `toggleSave`, glissement, Échap) ;
+- `comparaison-4-designs-2026-10-02.html` : archive du choix, rien n'en est repris.
+
+Mesures de ce contrat, rejouables, 0 appel API :
+- `docs/panneau/mesures/source_fiche.py` → `source_fiche.json` (sections 2 et 3) ;
+- `docs/panneau/mesures/durees.py` → `durees.json` (section 6).
+Base mesurée : `data/processed/base_etape_c.sqlite`, sha256 `2472b5f03105`, celui que la prod exige
+(`src/api/v2.py:49`).
+
+## 0. En bref, et ce que Matteo choisit
+
+En langage simple :
+- **La fiche du panneau ne peut pas venir de la réponse seule.** La réponse du conseiller ne transporte que les
+  chiffres que le modèle a lus pendant la conversation. Mesuré sur les 55 tours réels de la v2f qui désignent des
+  formations : la fiche complète n'y est que pour **47 formations sur 419**. Il manque surtout les candidats, les
+  mentions des admis, le type de bac et le coût (section 2). La base, elle, a tout.
+- **Il faut donc une petite route de lecture côté serveur** : on lui donne des identifiants de formation, elle rend
+  leurs fiches tirées de la base. Pas de modèle, pas de coût d'API, environ 16 ms pour 50 fiches en local. Elle ne
+  touche pas au cerveau mesuré, donc **pas de nouveau banc** (section 3).
+- **La réponse gagne trois champs** (le type de formation, son libellé, son domaine), sans rien changer d'autre. C'est ce
+  qui permet de ranger une formation sur la frise dès qu'on l'enregistre depuis la conversation (section 4).
+- **La frise place chaque formation sur ses années d'études grâce à une table de durées écrite à la main.** La base ne
+  donne pas de durée. La maquette se trompe pour deux familles : les écoles d'ingénieurs (10 cycles en 5 ans rangés à
+  3 ans) et l'orthophonie (22 formations rangées à 3 ans). 197 formations sur 3 945 (5 %) n'ont pas de durée établie.
+  La table est à valider par Matteo (section 6).
+- **Mise en prod comme au lot B** : le serveur d'abord, puis le site, le même jour. Le site peut revenir en arrière
+  seul. Le serveur aussi, mais alors le panneau dit « fiche indisponible » (section 9).
+
+| # | Choix | Options | Recommandation |
+|---|---|---|---|
+| K1 | D'où vient la fiche du panneau | a : une route de lecture de la base (section 3) ; b : la réponse du conseiller porte la fiche complète de chaque formation désignée | **a**. b changerait la garantie G3 du lot B : des chiffres que le modèle n'a jamais lus arriveraient dans le flux. Chaque réponse grossirait de 4,8 Ko par formation au plus (jusqu'à 30 dans un tableau), et une formation enregistrée n'aurait plus de fiche hors de sa conversation |
+| K2 | Lignes de la frise | a : 3 domaines comme la maquette (cybersécurité, données et IA rangées en Informatique) ; b : les 5 domaines de la base | **a** : la maquette validée en a 3, et cyber (64) et data_ia (70) sont des sous-familles de l'informatique (`durees.json`, base `formation.domaine`) |
+| K3 | Formation sans durée établie (197 sur 3 945) | a : rangée sous son domaine, sans barre, avec « durée non précisée dans nos données » ; b : retirée de la frise, listée à part en bas de page ; c : posée à son niveau de sortie quand le libellé le donne (titres professionnels « Bac +3 ») | **a** : rien d'inventé, rien de caché. c confond niveau de sortie et durée : un titre « Bac +3 » se prépare souvent en un an après un bac+2 (supposé, non mesuré) |
+| K4 | Table des durées et des suites générales | valider la table de la section 6, avec ses deux corrections (cycles d'ingénieur à 5 ans lus dans le libellé, orthophonie à 5 ans) | **valider**. Une ligne sans texte officiel relevé au palier 1 n'est pas livrée : ses formations passent en « durée non précisée » |
+| K5 | Mise en prod | back puis front le même jour ; ou front d'abord derrière un drapeau | **back puis front** : le back n'ajoute que des champs et une route que l'ancien front ignore (section 9) |
+| K6 | `pnpm-workspace.yaml` d'OrientAI_Platform | `allowBuilds` à `false` pour msw, sharp, unrs-resolver, commité dans ce lot ; ou rien | **false**. C'est le comportement actuel : ces scripts n'ont jamais tourné (section 8) |
+
+**Choix de Matteo (11143)** :
+- K1 = a, la route de lecture ;
+- K2 = a, 3 domaines ;
+- K3 = a, sans barre, « durée non précisée dans nos données » ;
+- K4 = table validée, avec sa règle : une ligne sans texte officiel relevé au palier 1 passe en « durée non précisée » ;
+- K5 = back puis front, le même jour ;
+- K6 = `allowBuilds` à `false`.
+
+Le reste découle des décisions de Matteo ou relève de l'exécution.
+
+## 1. Périmètre
+
+**Le lot livre :**
+- le panneau de fiche, ouvert depuis un bloc de la conversation (fiche, liste, tableau du lot B) et depuis la frise ;
+- le signet à côté de chaque formation d'un bloc, et « Enregistrer » dans le panneau ;
+- la page « Mes possibilités » : frise sur ordinateur, frise repensée sur téléphone, états 0, 1, 6 et 30 ;
+- la route de lecture `GET /v2/fiches` (back) et son relais `GET /api/v2/fiches` (front) ;
+- les champs `type`, `type_libelle`, `domaine` dans la trame `formations` (contrat d'interface v1.2) ;
+- le stockage dans le navigateur ;
+- la décision `allowBuilds` de `pnpm-workspace.yaml`, commitée.
+
+**Le lot ne livre pas :**
+- **les débouchés**, sous aucune forme : ni rubrique « débouchés » dans la fiche, ni taux d'emploi, ni salaire, ni la
+  ligne « % des diplômés poursuivent leurs études » de la maquette v1 (Matteo, 11140). Chantier débouchés après ce
+  lot. **Garantie** : la route ne rend aucune donnée d'insertion (`insertion_ligne` n'est pas lue), le front ne peut
+  donc pas l'afficher par accident (G-P5, section 7) ;
+- l'encadré récapitulatif de la frise (Matteo) ;
+- les comptes, la synchronisation entre appareils, tout stockage côté serveur de ce que l'élève enregistre ;
+- l'affichage de la fiche Parcoursup ou MonMaster dans le site (iframe interdite par Parcoursup, 01/10) ;
+- tout changement du cerveau : `src/v2/`, prompt, version v2f, `src_v2_sha 54c2ee199c5c` restent tels quels ;
+- les noms de formation dans le texte libre de la réponse : ils ne sont pas cliquables. Seuls les blocs le sont, parce
+  que seuls eux portent un identifiant (lot B, 1.3 : les marqueurs sont retirés du texte).
+
+## 2. Source des données de la fiche : mesure
+
+### 2.1 Rubriques de la fiche et champs de la base
+
+Rubriques de la maquette v1 (`fillDrawer`), sans l'insertion (débouchés exclus). Pour chacune, le champ de la base, sa
+source et sa session, relus dans la base le 02/10 (`valeur` jointe à `source`) :
+
+| Rubrique | Parcoursup | Apprentissage (psup_app) | MonMaster | Source et année (la plus récente) |
+|---|---|---|---|---|
+| Taux d'accès | `taux_acces` | aucun | `taux_acces` | MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; fiche MonMaster |
+| Places | `places` | `places` | `capacite_accueil` | fiche publique Parcoursup, session 2025 (relevé du 25/09) ; fiche MonMaster, campagne en cours (2026) |
+| Candidats | `candidats_ont_postule` | `voeux_toutes_phases_bilan_final` | `candidatures_campagne_precedente` | fiche publique Parcoursup 2025 ; MESR 2025 ; fiche MonMaster, campagne précédente |
+| Mentions des admis | `part_mention_tbf`, `_tb`, `_b`, `_ab`, `_sans_mention` | aucun | aucun | MESR (SIES), session 2025 |
+| Type de bac des admis | `repartition_admis_bac_general`, `_techno`, `_pro` | aucun | aucun | fiche publique Parcoursup, session 2025 |
+| Coût | `cout.droits_inscription_eur`, `cout.cvec_eur`, `cout.scolarite_annuel_eur`, `cout.gratuit_pour_l_apprenti`… | idem | idem | tableau ministériel des droits 2026-2027 ; Service-Public F36520 (CVEC) ; Onisep (scolarité des écoles) ; code du travail L6211-1 (apprenti) |
+| Lien officiel | `formation.lien_officiel` | idem | construit (`uai`, `identifiant_source`), lot B 2.5 | |
+| Structure | `formation.type`, `type_libelle`, `domaine`, `statut`, `apprentissage` | idem | idem (`statut` vide pour les 480 masters) | |
+
+Règle de session, reprise du lot B (`src/api/forme.py`, `chiffres`) : pour chaque notion, la session la plus récente,
+et à égalité la fiche publique. Quand la base dit `non_disponible`, elle donne une **raison** (ex. « taux d'accès non
+affiché pour un master en alternance (règle de la page) », 30 cas ; « la fiche publique n'affiche pas ce chiffre pour
+ce master », 77 cas). La fiche l'affiche telle quelle au lieu d'un tiret muet.
+
+### 2.2 Ce que la base sait (M1, `source_fiche.json`)
+
+Formations avec une valeur montrée par `lire_fiche` (filtre de concordance `_montrees`, celui du modèle) :
+
+| Rubrique | Parcoursup (2 939) | Apprentissage (526) | MonMaster (480) |
+|---|---|---|---|
+| Taux d'accès | 2 937 | 0 | 372 |
+| Places | 2 939 | 526 | 480 |
+| Candidats | 2 800 | 526 | 471 |
+| Mentions des admis | 2 939 | 0 | 0 |
+| Type de bac des admis | 2 788 | 0 | 0 |
+| Coût | 2 549 | 526 | 0 |
+
+Ce qui manque **dans la base** (pas seulement dans la trame), et que la fiche dit :
+- MonMaster ne publie ni les mentions ni le type de bac des admis (0 sur 480) : « MonMaster ne publie pas le profil
+  des admis » (phrase de la maquette v1) ;
+- aucun coût pour les 480 masters : « Non renseigné dans nos données : à vérifier sur la fiche officielle » (maquette) ;
+- pas de taux d'accès pour les 526 formations en apprentissage : la base n'en porte aucune ligne, ni valeur ni raison
+  (relevé du 02/10). Que la plateforme ne le publie pas pour elles est supposé, à relire au palier 1 ;
+- 108 masters sans taux d'accès (480 - 372), chacun avec sa raison.
+
+### 2.3 Ce que la trame `formations` porterait (M2)
+
+Formations désignées dans les tours réels v2f (gate F et G5 complets, 01/10) : 55 tours, 419 formations. Pour chacune,
+les rubriques que la trame porterait **dans le cas le plus riche** (bloc fiche, toutes les notions rendues par les
+outils, `chiffres(..., toutes=True)`), contre ce que la base en sait :
+
+| Rubrique | Base | Trame |
+|---|---|---|
+| Taux d'accès | 377 | 376 |
+| Places | 419 | 418 |
+| Candidats | 416 | 135 |
+| Mentions des admis | 371 | 40 |
+| Type de bac des admis | 368 | 128 |
+| Coût | 374 | 38 |
+| **Fiche complète** (toutes les rubriques que la base sait) | | **47 sur 419** |
+
+En liste, la trame est coupée à 3 chiffres (`LISTE_MAX_CHIFFRES`), et en tableau aux notions de `NOTIONS_BLOC` : le
+cas réel est plus pauvre que ce tableau.
+
+La trame ne porte pas non plus `type`, `domaine` ni `statut` : ses clés sont `id, espace, nom, specialite,
+etablissement, commune, apprentissage, lien, chiffres` (`src/api/forme.py`, `formations()`). Sans `type` et
+`domaine`, pas de frise.
+
+**Conclusion** : la trame ne suffit pas, il faut une route de lecture (K1 = a). Plan court envoyé à Jarvis le 02/10,
+accord le même jour.
+
+## 3. Route de lecture `GET /v2/fiches`
+
+### 3.1 Interface
+
+```
+GET /v2/fiches?ids=psup:5482,mm:1603218DIU47        (bearer ORIENTIA_API_KEY, comme /v2/answer/stream)
+200 {"fiches": [Fiche, ...], "inconnus": ["psup:999999"], "base_sha_fichier": "2472b5f03105"}
+400 {"error": {"code": "ids_invalides", ...}}       (aucun id valide, plus de 50 ids, format refusé)
+```
+
+- **Validation** : `ids` obligatoire, séparés par des virgules, 1 à 50 après dédoublonnage. Format accepté :
+  `^(psup|psup_app|mm):[A-Za-z0-9]{1,24}$`. Un id bien formé mais absent de la base est **ignoré et compté** dans
+  `inconnus`, sans erreur : c'est le cas d'une formation disparue entre deux bases (section 5.5). Un id mal formé
+  rend 400 pour toute la requête.
+- **Ordre** : celui de la requête, inconnus retirés.
+- `Fiche` :
+  ```
+  {id, espace, plateforme, nom, specialite, etablissement, commune, statut, apprentissage, type, type_libelle,
+   domaine, lien,
+   rubriques: {taux_acces?, places?, candidats?, mentions_admis?, bac_admis?, cout?},
+   absences: [{rubrique, raison}]}
+  ```
+  Chaque chiffre a la forme du lot B, `{champ, libelle, session, valeur, unite, source: {id, libelle, url}}`.
+  `mentions_admis` et `bac_admis` sont des listes de chiffres d'une même session et d'une même source. `cout` garde
+  les champs `cout.*` rendus et la source de chacun. `nom` passe par `nom_affiche` du lot B (MonMaster en casse de
+  phrase).
+- **Lecture** : `lire_fiche` (`src/base_c/outils.py:347`), donc le même filtre de concordance que le modèle, puis la
+  règle de session de 2.1. Aucune ligne de `insertion_ligne` n'est lue ni rendue (G-P5).
+- **Relais front** : `GET /api/v2/fiches` dans `src/app/api/[[...route]]/route.ts`, sur le modèle du relais du flux
+  (bearer côté serveur, jamais exposé au navigateur). Échéance de 8 s (supposée, à mesurer sur la préversion), puis
+  503 `ORIENTIA_UNAVAILABLE`.
+- **Coût** : aucun appel de modèle (G-P1). Lecture SQLite seule, sur la base déjà ouverte et déjà vérifiée par
+  empreinte au démarrage (`verifier_empreintes`).
+
+### 3.2 Mesures de départ
+
+- Taille d'une fiche projetée (rubriques et sources) : médiane 3 991 octets, p90 4 485, max 4 798, min 658, sur les
+  3 945 formations (M3). 50 fiches au plus : environ 240 Ko au pire.
+- Latence de lecture en local, 50 fiches tirées au hasard, 20 répétitions : médiane 16,4 ms, max 20,5 ms (mesuré le
+  02/10, `lire_fiche` en processus, disque WSL). La latence de bout en bout (Vercel, Railway) n'est pas mesurée :
+  elle le sera sur la préversion au palier 2, avant d'en déduire l'échéance.
+
+### 3.3 Empreinte, image, fichiers lus au démarrage
+
+- La route vit dans `src/api/`, pas dans `src/v2/`. `sha_src_v2` ne hache que `src/v2/*.py|json`
+  (`src/api/v2.py:74-82`, relu par Jarvis le 02/10) : **`src_v2_sha` reste 54c2ee199c5c, pas de re-banc.**
+- La route n'ajoute **aucun fichier lu au démarrage** : elle lit la base déjà chargée. Les tables éditoriales (durées,
+  suites) vivent dans le front (section 6), pas dans l'image du back. Leçon de l'incident du 01/10 : un test le garde
+  quand même. `tests/api/test_image_prompts.py` est étendu, ou doublé, d'un inventaire des fichiers que `src/api/`
+  ouvre au démarrage, comparé au `COPY` du `Dockerfile` et à la liste blanche du `.dockerignore`, avec son levier.
+  Témoin au palier 1 : `docker build`, puis `/health` et `GET /v2/fiches` sur l'image construite.
+
+## 4. Contrat d'interface SSE v1.2 (ajout seul)
+
+- Chaque formation de la trame `formations` gagne `type`, `type_libelle` et `domaine`, lus dans `formation`. Rien
+  d'autre ne change, aucune trame n'est ajoutée.
+- Rétrocompatibilité, mesurée sur le code du front : `FormationBlocSchema` est en `.passthrough()`
+  (`src/lib/api/forme-schemas.ts:25-37`). Le front de prod garde les clés inconnues, il ne les rejette pas.
+- **Vecteur V16** (`docs/prod/vecteurs_sse_v2.json`, copie du front et garde de sha mises à jour dans la même PR) : flux
+  V12 en v1.2 joué contre le client de prod inchangé. Attendu : la réponse s'affiche, le message est enregistré, le
+  flux finit par `done`. C'est la preuve qu'on peut déployer le back seul.
+- La version reste v2f : `src/api/forme.py` n'entre pas dans `src_v2_sha`, et le texte de la réponse ne change pas.
+
+## 5. Front (`OrientAI_Platform`)
+
+### 5.1 Panneau de fiche
+
+**Ouverture**
+- Toucher le **nom** d'une formation dans un bloc (fiche, liste, tableau) ouvre le panneau. Au lot B, ce nom était un
+  lien vers la fiche officielle : le lien passe dans le panneau (bouton « Fiche officielle »).
+- Toucher une barre de la frise, ou une ligne de la frise téléphone, ouvre le panneau.
+- **Contexte de précédent/suivant** : les formations du bloc d'où l'on vient, dans leur ordre ; depuis la frise, les
+  barres visibles dans l'ordre de lecture. Compteur « 2 / 5 », masqué s'il n'y en a qu'une.
+- Le panneau s'ouvre tout de suite sur ce que le front sait déjà (nom, établissement, ville, chiffres de la trame ou de
+  l'instantané), puis se complète quand la route répond. Aucun chiffre n'apparaît sans sa source.
+
+**Interactions**
+- **Enregistrer** : bouton à `aria-pressed`, libellé « Enregistrer » ou « Enregistrée ». Le signet d'un bloc fait la
+  même chose. Toast `aria-live="polite"` : « Ajoutée à Mes possibilités », action « Voir » ; ou « Retirée de Mes
+  possibilités », action « Annuler ». Il disparaît après 3,8 s (valeur de la maquette).
+- **Précédent / suivant** : boutons, et flèches gauche et droite du clavier, sauf dans un champ de saisie.
+- **Fermer** : bouton, Échap, toucher le fond (voile), glisser vers la droite au doigt (seuil 90 px, valeurs de la
+  maquette), glisser vers le bas en feuille sur téléphone. Le focus revient à l'élément d'origine.
+- Pendant l'ouverture : défilement de la page bloqué, reste de l'application `inert`.
+- `prefers-reduced-motion` : ni glissement ni animation, ouverture et fermeture immédiates.
+
+**Contenu**, dans l'ordre de la maquette v1, sans la rubrique débouchés :
+1. étiquettes : domaine, plateforme, statut (Public, Privé ; rien pour un master, la base n'en a pas), « Apprentissage » ;
+2. titre (nom officiel, puis nom distinctif), établissement et ville ;
+3. actions : Enregistrer, Fiche officielle (nouvel onglet ; absente sans lien, lot B G4) ;
+4. trois chiffres : taux d'accès (avec la définition au bouton « i », texte de la maquette), places ou capacité,
+   candidats ou candidatures. Chaque chiffre avec sa source et sa session, en lien quand la source a une URL ;
+5. « Qui a été admis » : mentions des admis néo-bacheliers (MESR, session), type de bac des admis (fiche Parcoursup,
+   session). Barres empilées, avec la légende en texte (la couleur ne porte pas seule l'information) ;
+6. « Coût » : droits d'inscription et CVEC, ou scolarité annuelle, ou « gratuit pour l'apprenti », avec la source ;
+   sinon la phrase « non renseigné » ;
+7. « Et après » : les **suites générales** du type de formation (table de la section 6), avec la mention « Repères
+   généraux, à vérifier sur la fiche officielle ». Sur téléphone, s'y ajoutent les formations enregistrées vers
+   lesquelles celle-ci mène (section 5.3) ;
+8. lien « Voir la fiche officielle, dans un nouvel onglet ».
+
+Une rubrique absente affiche la raison de la base (2.1), sinon « non publié ».
+
+### 5.2 « Mes possibilités », ordinateur
+
+- **Page** `/mes-possibilites`, entrée dans la barre latérale et dans le menu téléphone, avec le compteur des
+  formations enregistrées (0 en gris).
+- **Frise** (`renderFrise` de la maquette retenue) :
+  - colonnes « 1re année Bac+1 » à « 5e année Bac+5 », puis « Ensuite et après » ;
+  - une ligne par domaine (K2) : Informatique, Santé, Maths et sciences, chacune avec son libellé et son nombre ;
+  - chaque formation est une barre de ses années (section 6). Les barres d'un domaine partagent une rangée quand
+    leurs années ne se chevauchent pas ;
+  - une barre affiche le nom, l'établissement et la ville, l'accès et les places ;
+  - au-delà de 6 formations dans un domaine, il se replie à 4 rangées, avec « Voir les N autres », puis « Réduire » ;
+  - puces de filtre par domaine quand il y en a plus d'un ;
+  - **poursuites** : au survol ou au focus d'une licence, d'un BUT, d'une LAS ou d'un bachelor d'école d'ingénieurs,
+    les masters enregistrés du même domaine s'éclairent, reliés par un trait, et inversement depuis un master (8
+    liens au plus, règle `VERS_MASTER` de la maquette). C'est un repère général, jamais une passerelle propre à un
+    établissement ;
+  - bouton « Retirer » sur chaque barre ;
+  - formations sans durée établie (K3 = a) : une rangée « Durée non précisée dans nos données » sous leur domaine,
+    sans barre, ouvrable comme les autres.
+- **Sans l'encadré récapitulatif.**
+
+**États** (sélecteur de la maquette retiré, ce sont les vrais états) :
+
+| État | Rendu |
+|---|---|
+| 0 | état vide d'origine : frise en pointillés bac+1 à bac+5, « Aucune formation enregistrée », phrase d'aide sur le signet, bouton « Revenir à la conversation » (`emptyFrise`, maquette v1 `renderMes` cas vide) |
+| 1 | la formation, et en pointillés ses deux premières suites générales (« suite générale »), avec la phrase d'aide « En pointillés : les suites générales… » |
+| 6 | frise pleine, domaines dépliés (aucun ne dépasse 6 dans le jeu de vérification) |
+| 30 | domaines repliés au-delà de 6, puces de filtre, poursuites au survol |
+
+### 5.3 « Mes possibilités », téléphone
+
+En dessous de 600 px de largeur de conteneur (`renderFrisePhone`, requêtes de conteneur comme la maquette) :
+- **une formation par ligne**, avec son nom entier (jamais tronqué), l'établissement, la ville, l'accès et les places ;
+- sous chacune, **sa barre posée sur une règle** bac+1 à bac+5 et « après ». La règle reste **collée en haut** pendant
+  le défilement. Toutes les barres sont alignées sur elle, et les suites sont en pointillés de la fin de la barre à
+  « après » ;
+- **aucun défilement latéral**, ni de la page ni de la frise ;
+- domaine en titre au-dessus de ses formations ; **replié au-delà de 6** (5 visibles, « Voir les N autres ») ;
+- puces de filtre défilant d'un doigt ;
+- **poursuites dans la fiche** et non au survol : la rubrique « Et après » du panneau liste aussi les formations
+  enregistrées vers lesquelles celle-ci mène (même règle `VERS_MASTER`) ;
+- le panneau est une **feuille qui monte du bas**, fermée en la glissant vers le bas.
+
+### 5.4 Accessibilité (RGAA 4.1, WCAG 2.2 AA)
+
+- Panneau : `role="dialog"`, `aria-modal="true"`, `aria-labelledby` sur le titre. Le focus est piégé dans le panneau,
+  posé sur « Fermer » à l'ouverture, rendu à l'élément d'origine à la fermeture. Échap ferme.
+- Barres et lignes de frise : boutons natifs ou `role="button"` avec Entrée et Espace. `aria-label` complet : nom,
+  établissement, ville, durée, puis « Ouvrir la fiche ».
+- Frise exposée comme une liste de formations par domaine (titre de domaine, puis liste), pas comme un dessin. La
+  grille des années est `aria-hidden`, et la durée est dite dans le libellé.
+- Poursuites : déclenchées au focus clavier comme au survol. Elles sont aussi dans la fiche, donc jamais réservées à
+  la souris.
+- Signets : `aria-pressed`, libellé « Enregistrer X » ou « Retirer X ».
+- Cibles tactiles de 44 × 44 px au moins (le signet de la maquette est plus petit : sa zone de toucher est agrandie).
+- Contrastes AA en clair et en sombre, couleurs de domaine doublées d'un libellé.
+- Toast : `aria-live="polite"`. L'action « Annuler » est atteignable au clavier avant que le toast disparaisse, et le
+  délai est suspendu tant qu'il a le focus.
+- `prefers-reduced-motion` respecté partout (panneau, barres, compteur, toast, trait des poursuites).
+
+### 5.5 Stockage dans le navigateur
+
+**Clé et schéma** : `orientai_possibilites_v1`, à part de `orientai_history_v2` (l'historique des conversations peut
+être purgé sans perdre les enregistrements, et inversement).
+
+```
+{version: 1,
+ items: [{id, ajoute_le, maj_le,
+          instantane: {nom, specialite, etablissement, commune, espace, apprentissage, lien,
+                       type, type_libelle, domaine,
+                       taux_acces: {valeur, session} | null, places: {valeur, session, libelle} | null},
+          disparue_le?: string}]}
+```
+
+- Taille : l'instantané est un sous-ensemble de la fiche, environ 0,4 Ko (supposé, à mesurer au palier 2). Plafond de
+  200 formations, au-delà « Enregistrer » est refusé avec un message (supposé large : Parcoursup permet 10 vœux plus 10
+  en apprentissage, phrase de la maquette).
+- **D'où vient l'instantané** : du bloc pour un signet de la conversation (trame v1.2 : nom, type, domaine, et taux et
+  places quand le bloc les porte), de la route pour « Enregistrer » dans le panneau. Il est rafraîchi par la route à
+  chaque ouverture de « Mes possibilités » (un seul appel, 50 ids par requête).
+- **Un chiffre a changé entre l'instantané et la route** : la route l'emporte, sans message. L'instantané est réécrit
+  avec la valeur et la session de la route. Raison : c'est la même base, plus récente ; l'élève voit la valeur
+  sourcée du jour.
+- **Une formation a disparu de la base** (id dans `inconnus`) : elle reste enregistrée, `disparue_le` est posé. Sa barre
+  s'affiche d'après l'instantané, grisée, avec « Cette formation n'est plus dans nos données ». Le panneau propose la
+  fiche officielle (lien de l'instantané) et « Retirer ». Elle n'est jamais supprimée sans geste de l'élève.
+- **Route en échec ou hors ligne** : la frise s'affiche sur les instantanés. Le panneau montre ce qu'il a, puis
+  « Fiche complète indisponible pour l'instant », avec le lien officiel.
+- **Valeur illisible** (JSON invalide, schéma refusé, version inconnue) : la page affiche l'état vide avec « Tes
+  enregistrements n'ont pas pu être relus sur ce navigateur ». La valeur n'est **pas** écrasée tant que l'élève
+  n'enregistre rien. Au premier enregistrement, elle est remplacée et l'ancienne copiée une fois sous
+  `orientai_possibilites_v1_illisible`.
+- **Stockage bloqué** (accès qui lève une exception, navigation privée stricte) : les enregistrements vivent en
+  mémoire le temps de la visite, avec un message unique « Enregistrement limité à cette visite : ton navigateur bloque
+  le stockage ». Aucune erreur console.
+- **Plusieurs onglets** : l'événement `storage` resynchronise le compteur et la frise.
+- **Purge** : seulement par l'élève (« Retirer », un par un). Pas de « Tout effacer » dans ce lot (absent de la
+  maquette). Montée de version future : `orientai_possibilites_v2` lit la v1 et la convertit, sans jamais l'effacer
+  avant la réussite de l'écriture.
+- **Anciens messages** (stockés avant la v1.2, sans `type` ni `domaine`) : le signet marche. L'instantané est complété
+  par la route au moment de l'enregistrement, ou à la prochaine ouverture de « Mes possibilités » si la route ne
+  répond pas. D'ici là, la formation est rangée en « durée non précisée ».
+
+## 6. Données éditoriales : durées et suites générales
+
+La base ne porte ni durée ni suites. La maquette les écrit à la main (`SPAN`, `SUITE`). Elles vivent dans le front
+(un module de données versionné, sans fichier lu au démarrage côté back). **Aucune ligne n'est livrée sans un texte
+officiel relevé au palier 1** (Légifrance, Onisep ou le site du ministère) : une ligne sans source passe en « durée
+non précisée ». D'ici là, toutes les valeurs ci-dessous sont **supposées** (durée réglementaire connue, texte non
+relu).
+
+### 6.1 Règle de placement, mesurée (`durees.json`)
+
+1. Durée par type quand le type est un diplôme de durée unique : 3 708 formations.
+2. Sinon, durée lue dans `type_libelle` quand la base la donne (« recrutement post-bac (bac + 5) ») : 40 formations,
+   les écoles d'ingénieurs (30 bachelors en 1 à 3, 10 cycles d'ingénieur en 1 à 5). La maquette les mettait toutes à
+   1-3.
+3. Sinon, durée non précisée : 197 formations (140 `autre`, 57 `titre_pro`).
+
+### 6.2 Table proposée à Matteo (K4)
+
+| Type (base) | Formations | Années (maquette) | Proposé | Source à relever (palier 1) | Suites générales (maquette, retouchées) |
+|---|---|---|---|---|---|
+| `bts` | 985 | 1-2 | 1-2 | supposé | BUT en 3e année, licence professionnelle ou prépa ATS |
+| `but` | 131 | 1-3 | 1-3 | supposé | Master ; école d'ingénieurs, en admission parallèle |
+| `licence` | 284 | 1-3 | 1-3 | supposé | Master |
+| `las` | 513 | 1-3 | 1-3 | supposé (la LAS est une licence avec une option santé) | Études de santé, après validation ; master |
+| `pass` | 287 | 1 | 1 | supposé | 2e année d'études de santé, ou L2 en LAS |
+| `cpge` | 485 | 1-2 | 1-2 | supposé | Écoles d'ingénieurs, sur concours |
+| `cupge` | 14 | 1-2 | 1-2 | supposé | Écoles d'ingénieurs, sur concours ou sur dossier |
+| `ifsi` | 344 | 1-3 | 1-3 | supposé | Exercice, puis spécialisations |
+| `diplome_sante` | 185 | 1-3 | **par libellé** : 1-3, sauf orthophoniste 1-5 | supposé ; à relever **par libellé** (9 libellés) | Exercice, ou spécialisation |
+| `ecole_ingenieur` | 40 | 1-3 | **par libellé** : 1-3 (30) ou 1-5 (10) | libellé de la base | Master ou cycle ingénieur (bachelor) ; emploi (cycle ingénieur) |
+| `master` | 480 | 4-5 | 4-5 | supposé | Emploi, ou doctorat |
+| `titre_pro` | 57 | absent | durée non précisée | | |
+| `autre` | 140 | absent | durée non précisée | | |
+
+Libellés de `diplome_sante` (base) : DTS imagerie médicale et radiologie thérapeutique (36), DE ergothérapeute (29),
+DE manipulateur en électroradiologie médicale (28), certificat de capacité d'orthophoniste (22), DE psychomotricien
+(21), certificat de capacité d'orthoptiste (21), DE pédicure-podologue (14), DE audioprothésiste (11), DE technicien de
+laboratoire médical (3). **L'orthophonie à 5 ans est supposée** (connaissance générale, non relue) : c'est une
+correction de la maquette, à confirmer par le texte avant la livraison. Les 8 autres sont supposés à 3 ans.
+
+Les suites générales sont des repères éditoriaux, pas des données : la fiche les présente comme tels (« Repères
+généraux, à vérifier sur la fiche officielle »), sans chiffre ni nom d'établissement.
+
+## 7. Garanties et ce qui les falsifie (règle 9)
+
+Leviers : `ORIENTIA_SABOTAGE_PROD` (route, back), injection dans les tests (front), jamais posés en prod.
+
+| # | Garantie | Levier qui la casse | Test qui doit rougir |
+|---|---|---|---|
+| G-P1 | la route n'appelle aucun modèle | `PROD=fiches_appel_modele` (la route construit un client Mistral) | test qui remplace le client Mistral par une doublure qui compte les appels : 0 exigé, et le levier doit donner 1 |
+| G-P2 | chaque chiffre rendu par la route est une valeur de la base pour cet id, avec sa source et sa session | `PROD=fiche_chiffre_invente` | contrôle de chaque chiffre contre `valeur` (porté depuis le contrôle de bloc G3 du lot B) ; une fiche sans chiffre contrôlé rougit aussi |
+| G-P3 | ids validés : format, 50 au plus, inconnus comptés et non inventés | `PROD=fiches_sans_validation` | table de cas : id mal formé (400), 51 ids (400), id inconnu (dans `inconnus`, absent de `fiches`) |
+| G-P4 | lien de la fiche = celui du lot B (G4) | `PROD=lien_invente` (existant) | même contrôle que G4 |
+| G-P5 | aucune donnée d'insertion ou de débouchés rendue | `PROD=fiches_avec_insertion` | test : aucune clé d'`insertion_ligne` ni de taux d'emploi dans la réponse, sur les 275 formations qui ont une insertion dans la base (table `valeur`, champ `insertion`, relevé du 02/10) |
+| G-P6 | aucun nouveau fichier lu au démarrage hors de l'image | levier de l'inventaire (3.3) | test de l'inventaire contre `Dockerfile` et `.dockerignore`, plus le témoin `docker build` |
+| G-P7 | trame v1.2 lue par le front de prod (ajout seul) | front : `FormationBlocSchema` en `.strict()` injecté | V16 |
+| G-P8 | stockage : illisible non écrasé, bloqué sans erreur, version inconnue non effacée | front : stockage qui lève, valeur corrompue, version 99 | tests de `possibilites.ts` |
+| G-P9 | la route l'emporte sur l'instantané, une formation disparue n'est jamais supprimée seule | front : rafraîchissement qui ignore la route, ou qui retire les inconnus | tests de rafraîchissement |
+| G-P10 | aucune frise ne place une formation sans durée sourcée | front : table où une ligne n'a pas de source | test : chaque ligne utilisée porte une source, sinon la formation passe en « durée non précisée » |
+
+## 8. `pnpm-workspace.yaml` d'OrientAI_Platform (K6)
+
+**Constat** (relu le 02/10) :
+- le fichier de `main` porte `ignoredBuiltDependencies: [sharp, unrs-resolver]` (commit initial e7e7d8f) ;
+- pnpm 11.25 en local y ajoute à chaque commande un bloc `allowBuilds` avec la valeur fictive « set this to true or
+  false » pour msw, sharp et unrs-resolver. D'après Jarvis, il l'a restauré le 01/10 à 20h50 et le bloc est revenu le
+  02/10 à 08:49:29 ; il est présent dans l'arbre de travail le 02/10 (`git diff pnpm-workspace.yaml`) ;
+- la CI installe pnpm 10 (`.github/workflows/a11y.yml`, `version: 10`).
+
+**Cause**, d'après la doc pnpm (context7 `/websites/pnpm_io`, pages `settings/build` et notes de version 11.0 et
+11.23) :
+- pnpm 11 a **retiré** `ignoredBuiltDependencies` et l'ignore sans bruit ;
+- un paquet au script de construction non tranché dans `allowBuilds` est inscrit avec cette valeur fictive ;
+- `allowBuilds` existe depuis pnpm 10.26.
+
+**Décision proposée** : `allowBuilds: {msw: false, sharp: false, unrs-resolver: false}`, et garder
+`ignoredBuiltDependencies` tant que la CI est en pnpm 10. C'est le comportement d'aujourd'hui : sharp et unrs-resolver
+étaient déjà ignorés, et pnpm 10 ne lance aucun script non autorisé. msw n'est qu'une dépendance transitive des tests
+(vitest), sans `workerDirectory` configuré dans `package.json` (relu le 02/10).
+
+**Témoins**, au palier 2 :
+- `pnpm install` en 11.25 laisse `git status` vide (le fichier n'est plus réécrit) ;
+- `pnpm install --frozen-lockfile` en CI (pnpm 10) reste vert ;
+- le build Vercel de la préversion est Ready.
+
+La version de pnpm utilisée par Vercel n'est pas établie (supposée déduite du lockfile) : elle sera lue dans le
+journal de build de la préversion.
+
+## 9. Mise en prod
+
+Ordre (K5), sur go de Matteo, le même jour :
+1. **Back** : merge de la PR back. Railway redéploie : `/src/**` est dans les 11 chemins surveillés
+   (`railway status --json`, `serviceManifest.build.watchPatterns`, relu en lecture seule le 02/10).
+   Témoins :
+   - `/health` : v2f, `src_v2_sha` 54c2ee199c5c et `prompt_fichier_sha` 380505e5c9ff inchangés, clé Mistral ok ;
+   - `GET /v2/fiches` sur 3 ids connus et 1 inconnu, plus un tour réel dont la trame porte `type` et `domaine` ;
+   - canary vert.
+   Le front de prod (dpl_7F7x4S81) continue de fonctionner (V16).
+2. **Front** : merge de la PR front, déploiement Vercel. Témoins : verify-kit contre la prod, ordinateur et téléphone,
+   un enregistrement, une ouverture de panneau, la frise à 1 formation, 0 erreur console.
+
+**Retour arrière**
+- **Front seul** (vers dpl_7F7x4S81) : possible à tout moment. Le back v1.2 n'ajoute que des champs et une route que
+  l'ancien front ignore. Les enregistrements restent dans le navigateur, non lus, et reviennent au redéploiement.
+- **Back seul** (vers 669c5c42, l'actif d'aujourd'hui) : possible, mais dégradé. La trame perd `type` et `domaine`, et
+  la route disparaît : les nouveaux enregistrements passent en « durée non précisée » et le panneau dit « fiche
+  complète indisponible ». Rien ne casse (5.5), mais le lot est éteint de fait. **Reco : back et front ensemble pour un
+  retour du back**, comme au lot B.
+- Le retour arrière du lot B (back 669d3974 et front dpl_F8av, ensemble) reste valable derrière celui-ci.
+
+## 10. Vérification
+
+**Back** (palier 1) :
+- tests de la route (G-P1 à G-P6), chacun avec son levier ;
+- V16 ;
+- suite complète hors ligne (`OFFLINE_JUDGE_TESTS=1`) ;
+- témoin Docker (image construite, `/health` et `/v2/fiches`).
+
+**Front** (paliers 2 à 4) : verify-kit v2 (`/verify-web`), soit :
+- **gate statique**, et `npx impeccable detect` sur le HTML construit ;
+- **harness** sur deux doublures locales, 0 appel API :
+  - SSE : le rejeu des trames réelles du palier 0 du lot B (`trames_v11.jsonl`), régénéré en v1.2 par
+    `trames_rejeu.py` ;
+  - route : un jeu de fiches réelles tiré de la base par un script (les 30 formations de la maquette v1), servi par la
+    doublure. Les chiffres de vérification sont donc ceux de la base, pas ceux de la maquette ;
+- **régression visuelle**, baselines neuves pour :
+  - « Mes possibilités » aux **états 0, 1, 6 et 30**, en **ordinateur** (1280 px, clair) et en **téléphone** (390 px,
+    sombre) ;
+  - le panneau ouvert, en ordinateur et en téléphone (feuille) ;
+  - la conversation avec signets ;
+- **oracle vision**, avec verdict JSON versionné. Au lot B, le verdict n'était pas versionné, et la mesure des puces
+  « Sources » s'est perdue (REPRISE, dettes) ;
+- **0 erreur console** sur tous les parcours, stockage bloqué compris ;
+- **captures commitées** ;
+- tests unitaires du stockage (G-P8, G-P9), de la table des durées (G-P10) et de V16 côté client ;
+- axe sur le panneau et sur la page.
+
+Parcours clavier joués par le harness : ouvrir, précédent/suivant, Échap, retour du focus. La recette tactile
+(glissements, feuille) reste celle de Matteo sur la préversion : le headless ne mesure pas un geste du doigt.
+
+## 11. Paliers et estimation
+
+Chaque palier part sur go de Matteo, relayé par Jarvis, et s'arrête sur un rapport. Les jours d'agent sont une
+estimation, pas une mesure.
+
+| Palier | Contenu | Jours d'agent (estimé) | Prod |
+|---|---|---|---|
+| P1 | back : route, trame v1.2, garanties G-P1 à G-P6, V16, inventaire de l'image, témoin Docker ; relevé des textes officiels de la table des durées (section 6) | 1,5 | non (PR) |
+| P2 | front : relais, panneau, signets, stockage (G-P7 à G-P9), `pnpm-workspace.yaml` ; latence de la route mesurée sur la préversion | 1,5 | non (préversion) |
+| P3 | front : « Mes possibilités », ordinateur et téléphone, états 0/1/6/30, poursuites, G-P10 | 2 | non (préversion) |
+| P4 | verify-kit complet, baselines, oracle, a11y, recette téléphone de Matteo | 1 | non |
+| P5 | mise en prod (section 9) | 0,5 | **oui, sur go** |
+| | **Total** | **6,5** | |
+
+Aucun appel payant n'est prévu : le flux réel n'est joué qu'aux témoins de prod de P5 (1 à 2 tours, environ 0,08 USD
+au lot B, plafond proposé 0,30 USD).
+
+## 12. Non établi (supposé)
+
+- Les durées de la section 6, toutes, tant que le texte n'est pas relevé ; l'orthophonie à 5 ans en particulier.
+- Taux d'accès des formations en apprentissage : la base n'en porte aucun ; « la plateforme ne le publie pas » est à
+  relire avant d'écrire la phrase de la fiche.
+- Latence de bout en bout de la route (Vercel puis Railway) et échéance de 8 s du relais.
+- Taille d'un instantané (0,4 Ko) et plafond de 200 enregistrements.
+- Version de pnpm utilisée par Vercel.
+- Un titre professionnel « Bac +3 » préparé en un an après un bac+2 (argument de K3 contre l'option c).
