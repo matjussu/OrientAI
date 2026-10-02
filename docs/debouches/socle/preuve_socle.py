@@ -20,7 +20,7 @@ Sorties prises, pour chacune des fiches de la base (3 945) :
 Usage :
     python docs/debouches/socle/preuve_socle.py dump --racine <arbre> --base <sqlite> --sortie <f.jsonl>
     python docs/debouches/socle/preuve_socle.py comparer <ancien.jsonl> <nouveau.jsonl> --sortie <ecarts.json>
-    python docs/debouches/socle/preuve_socle.py resumer <dossier> --base <sqlite> --sortie docs/debouches/socle/mesures/preuve.json
+    python docs/debouches/socle/preuve_socle.py resumer <dossier> --base <sqlite> --ancienne-base <sqlite> --sortie docs/debouches/socle/mesures/preuve.json
 
 Témoins positifs (sinon la comparaison ne prouve rien, contrat 13) : `dump --modifier "<SQL>"` copie la base à côté
 du dump, y applique le SQL, et lit la copie. Un fait modifié doit faire différer la sortie des fiches qui le lisent.
@@ -156,11 +156,19 @@ def comparer(ancien: Path, nouveau: Path, sortie: Path) -> int:
 NEUVES_SOURCE = ("niveau", "licence_statut", "licence_etablie", "licence_motif")
 
 
-def resumer(dossier: Path, base: Path, sortie: Path) -> int:
+def resumer(dossier: Path, base: Path, sortie: Path, ancienne: Path) -> int:
     """Résumé versionné de la preuve (les dumps restent hors dépôt) : comptes, fiches en écart, témoins, et contrôle
-    que les écarts côté élève portent exactement sur les liens à relire de la base."""
+    que les écarts côté élève portent exactement sur les fiches dont l'insertion est désormais cachée (aucun lien
+    rendu, au moins un lien propose ou rejete) ET qui en avaient une dans l'ancienne base ; et que les fiches à lien
+    relu « valide » ne changent pas."""
     con = sqlite3.connect(f"file:{base}?mode=ro", uri=True)
-    propose = sorted(r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'propose'"))
+    avant = {r[0] for r in sqlite3.connect(f"file:{ancienne}?mode=ro", uri=True).execute(
+        "SELECT DISTINCT id FROM insertion_ligne")}
+    caches = {r[0] for r in con.execute(
+        "SELECT DISTINCT de FROM lien WHERE vers LIKE 'de:%' AND statut IN ('propose', 'rejete') AND de NOT IN "
+        "(SELECT de FROM lien WHERE vers LIKE 'de:%' AND statut IN ('exact_code', 'valide'))")}
+    propose = sorted(caches & avant)
+    valides = sorted(r[0] for r in con.execute("SELECT DISTINCT de FROM lien WHERE statut = 'valide'"))
 
     def res(nom: str) -> dict:
         d = json.loads((dossier / nom).read_text(encoding="utf-8"))
@@ -184,18 +192,20 @@ def resumer(dossier: Path, base: Path, sortie: Path) -> int:
     une = {t: sorted(v) for t, v in p["_par"].items() if t in ("v2_lire_fiche", "trame")}
     paires = [k for k in p["_d"]["detail"] if k.startswith(("comparer", "bc_chercher"))]
     verdict = {
-        "bc_lire_fiche_hors_colonnes_neuves_egal_liens_a_relire": sorted(bc_reste) == propose,
-        "v2_lire_fiche_et_trame_egal_liens_a_relire": all(v == propose for v in une.values()),
-        "chaque_paire_ou_recherche_en_ecart_contient_un_lien_a_relire": all(
+        "bc_lire_fiche_hors_colonnes_neuves_egal_fiches_cachees": sorted(bc_reste) == propose,
+        "v2_lire_fiche_et_trame_egal_fiches_cachees": all(v == propose for v in une.values()),
+        "chaque_paire_ou_recherche_en_ecart_contient_une_fiche_cachee": all(
             set(k.split("|")[1:]) & set(propose) or k.startswith("bc_chercher") for k in paires),
         "aucun_ecart_sur_fiches_v2_ni_chercher": not ({"fiches", "chercher"} & set(p["ecarts_par_sortie"])),
+        "liens_valides_sans_aucun_ecart": not any(set(k.split("|")[1:]) & set(valides) for k in p["_d"]["detail"]
+                                                  if not k.startswith("bc_lire_fiche")) and not (bc_reste & set(valides)),
     }
     doc = {"commande": "docs/debouches/socle/preuve_socle.py dump (ancien, nouveau, témoins), comparer, resumer",
            "ancien": {"code": "git archive e0f8ae16 (main), copie jetable", "base": "338a2e7c6482"},
            "nouveau": {"code": "branche feat/debouches-socle",
                        "base": hashlib.sha256(base.read_bytes()).hexdigest()[:12]},
            "preuve": {k: v for k, v in p.items() if not k.startswith("_")}, "verdict": verdict,
-           "liens_a_relire": propose,
+           "fiches_dont_l_insertion_est_cachee": propose, "fiches_a_lien_valide_inchangees": valides,
            "cles_en_ecart_hors_bc_lire_fiche": sorted(k for k in p["_d"]["detail"] if not k.startswith("bc_lire_fiche")),
            "temoins_positifs": {}, "temoin_d_instrument":
                "l'ancien code lancé sur la nouvelle base échoue (sqlite3.OperationalError: no such table: "
@@ -229,9 +239,10 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("dossier", type=Path, help="dossier des fichiers ecarts.json, temoin_*_ecarts.json, image_ecarts.json")
     r.add_argument("--base", type=Path, required=True)
     r.add_argument("--sortie", type=Path, required=True)
+    r.add_argument("--ancienne-base", type=Path, required=True)
     args = ap.parse_args(argv)
     if args.cmd == "resumer":
-        return resumer(args.dossier, args.base, args.sortie)
+        return resumer(args.dossier, args.base, args.sortie, args.ancienne_base)
     if args.cmd == "dump":
         return dump(args.racine.resolve(), args.base.resolve(), args.sortie.resolve(), args.modifier)
     return comparer(args.ancien, args.nouveau, args.sortie)

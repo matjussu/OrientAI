@@ -1,5 +1,10 @@
 # Contrat de données débouchés
 
+**Version 1.2 (03/10/2026) : AMENDEMENT D'UNE RÈGLE VALIDÉE, À VALIDER PAR MATTEO avant toute mise en prod (P1 bis,
+étage large au grain de la mention, section 6.2 ; décisions Q8 sur les 20 liens, section 14).** L'amendement est un
+relâchement : il est décrit, avec ce qu'il autorise et ce qu'il laisse impossible, en 6.2. Tranché par Jarvis (option
+A3, 02/10) après la mesure Légifrance qui a écarté l'option A (aucune table nationale mention vers domaine).
+
 **Version 1.1, VALIDÉE par Matteo le 02/10/2026 (11263), avec toutes les recommandations de la section 14.** v1.1 :
 les 3 retouches de la validation (libellés en langage d'élève et règle P12, Q11 reportée avec son déclencheur, Q12 et
 la recherche sur les autres organismes). v1.0 : contrôle des 50 masters
@@ -46,7 +51,7 @@ construction de la base s'arrête, pas qu'un filtre cache la donnée à la lectu
 | N° | Règle (Matteo 11234, 11236, 11242, 11244, 11246) | Test qui la garde |
 |---|---|---|
 | P1 | **Deux axes, jamais un seul : le niveau ET le domaine** (Matteo 11250 : « Master, licence, BTS, DUT ne veulent rien dire à part le niveau d'étude, le but et la durée ; il en existe pour toutes les filières et tous les domaines »). Un fait n'atteint une fiche que si **son niveau** (type de formation, section 6.1) **et son domaine** (section 6.2) concordent tous les deux avec ceux de la fiche. Concorder sur un seul axe ne vaut rien. | T-MATRICE (niveau) et T-DOMAINE (domaine) : construction en échec dès qu'un des deux axes ne concorde pas ; sabotages S1 et S1 bis |
-| P1 bis | **Le domaine se lit à deux étages.** Étage large : `formation.domaine` (5 valeurs) et la discipline de la source, condition nécessaire, jamais suffisante. Étage fin : la mention, la spécialité ou la voie officielle, qui seule crée un lien `exact_code`. | T-COHERENCE : un lien `exact_code` sans égalité de mention ou spécialité échoue ; alarme de discipline (6.2) |
+| P1 bis | **Le domaine se lit à deux étages.** Étage large : **domaine de la portée du fait** ; pour un fait de portée filière, nationale, groupe ou établissement, c'est `formation.domaine` (5 valeurs) comparé à la discipline de la source, condition nécessaire, jamais suffisante ; pour un fait au grain de la mention ou de la spécialité accréditée (v1.2, 6.2), c'est le domaine de cette mention, gardé par l'égalité de mention au même établissement. Étage fin : la mention, la spécialité ou la voie officielle, qui seule crée un lien `exact_code`. | T-COHERENCE : un lien `exact_code` (et `valide` au grain de la mention) sans égalité de mention ou spécialité au même établissement échoue ; T-DOMAINE hors grain de la mention ; alarme de discipline (6.2) |
 | P2 | **Propre sur la fiche, général sur un noeud.** Un fait appartient au noeud dont la source mesure le grain réel ; il n'est jamais recopié sur chaque formation. | T-PORTEE : la portée d'un fait est le noeud du grain déclaré par sa source ; un fait de portée nationale relié comme « formation » échoue (S2) |
 | P3 | **Jamais de chiffre inventé.** Toute valeur vient d'une ligne de source identifiée (fichier, sha, ligne) ou d'un relevé avec URL et extrait cité. Une valeur d'une open data d'État (InserSup, InserJeunes...) entre **par son fichier**, jamais par un relevé, même exact. Aucun calcul n'est montré comme une donnée publiée, sauf déclaré comme dérivé avec sa formule. | T-ORIGINE : tout fait a `source_id` et `origine` (ligne ou relevé) ; un dérivé sans formule échoue |
 | P4 | **Trois niveaux affichés, jamais mélangés.** Une valeur montrée porte un seul niveau ; deux niveaux ne se combinent pas dans un même chiffre. | T-NIVEAU : un fait dérivé de deux sources de niveaux différents échoue |
@@ -336,6 +341,29 @@ D'où deux étages, tous deux obligatoires :
   `exact_code` exige l'égalité de la clé de la fiche et de celle du noeud, contrôlée à la construction et pas
   seulement par la règle qui a créé le lien (T-COHERENCE).
 
+**Amendement v1.2 (03/10/2026, à valider par Matteo) : étage large au grain de la mention.**
+- *Mesure qui l'impose* (Légifrance, 02/10, relevés et sha dans `data/reference/debouches/sources/`) : l'arrêté du
+  22/01/2014 fixant la nomenclature des mentions de licence ne range pas les mentions par domaine (liste à plat de
+  50 mentions, version modifiée le 11/12/2025 comme version initiale) ; l'arrêté cadre national du même jour fixe
+  4 domaines et précise : « Une architecture différente des domaines peut être proposée pour traduire, au niveau d'un
+  établissement ou d'un site, la déclinaison de la stratégie en matière d'offre de formation. » Le domaine d'une
+  mention se fixe à l'accréditation ; la seule source publiée de ce domaine pour une mention dans un établissement est
+  SISE, donc la ligne InserSup elle-même : aucune comparaison indépendante n'est possible.
+- *Règle* : étage large = domaine de la portée du fait. Pour un fait au grain de la mention ou de la spécialité
+  accréditée (InserSup « Licence générale » et « BUT », plus tard les masters), ce domaine est fixé par l'accréditation
+  de l'établissement et n'est publié que par la source elle-même : il est gardé par l'égalité de mention sur la
+  nomenclature, au même établissement (T-COHERENCE, liens `exact_code` ET `valide`), jamais comparé au domaine de la
+  fiche, qui décrit son parcours. Pour un fait de portée filière, nationale, groupe ou établissement, l'étage large
+  reste comparé à `formation.domaine` (T-DOMAINE). Les faits InserJeunes gardent leur alarme de domaine supposé.
+- *Garde-fous maintenus* : la contrainte de niveau (P1, T-MATRICE) reste entière ; l'égalité de mention se fait au
+  même établissement (Paysage pour InserSup, UAI pour InserJeunes) ; une mention hors de la liste nationale générique
+  (mention spécifique) est listée à chaque construction, sans blocage.
+- *Ce qu'il autorise qui était refusé* : une licence rangée « informatique » par son parcours (ex. psup:35342,
+  « Economie et gestion - Informatique ») reçoit le chiffre InserSup de sa mention Économie et gestion, tous parcours
+  (Q4). *Ce qui reste impossible* : un chiffre de santé sur un master d'informatique (niveau et mention différents),
+  une ligne d'une mention sur une fiche d'une autre mention, même relue « valide » (sabotages S1 bis et
+  `mention_relue_a_tort`, rougis par T-COHERENCE), et une ligne DEG sur une mention ALL (`mention_autre_domaine`).
+
 Trois conséquences :
 - un fait n'atteint une fiche que si niveau, domaine large et clé fine concordent ;
 - les 170 domaines hérités sont relus avant que leurs fiches ne reçoivent un fait (ils deviennent une règle de la
@@ -367,7 +395,7 @@ Rapportée par lot et par type : liens relus, erreurs, précision, intervalle de
 |---|---|---|
 | S1 | un taux de passage en MMOPK (filière PASS) relié à un master d'informatique | matrice (P1) |
 | S1 bis | un fait InserSup d'une mention de santé relié par un lien `exact_code` à un master Informatique du même établissement | axe domaine : clé fine et alarme de discipline (6.2) |
-| S1 ter | un fait d'un domaine `informatique` relié à une fiche `sante` du même niveau par un lien `valide` (relu à tort) | axe domaine, étage large (6.2) : même un lien relu ne passe pas |
+| S1 ter | un fait d'un domaine `informatique` relié à une fiche `sante` du même niveau par un lien `valide` (relu à tort) | axe domaine, étage large (6.2) : même un lien relu ne passe pas. v1.2 : hors grain de la mention, rougi par T-DOMAINE ; au grain de la mention, rougi par T-COHERENCE (égalité de mention exigée aussi des liens `valide`) |
 | S2 | un fait national relié avec la portée « formation » | portée (P2) |
 | S3 | un fait sans source ou sans origine | origine (P3) |
 | S4 | un dérivé de deux niveaux de source | niveau (P4) |
@@ -783,6 +811,7 @@ dans les lignes concernées (Q4 : libellé ; Q11 : reportée avec son déclenche
 | Q5 | Seuil d'effectif sous lequel un chiffre « selon l'établissement » ne se montre pas ? | **20**, le seuil de diffusion d'InserSup (vérifié par Jarvis, 2.1) et d'InserJeunes (relevé de seconde main, 2.2) : même exigence pour une donnée déclarée que pour une donnée publique ; sous 20, on montre le relevé sans pourcentage (« 3 élèves sur 12 ont intégré... »), ou rien. |
 | Q6 | LAS : garde-t-on la décision B-1 (pas d'insertion de la licence de la majeure) ? | **Oui** : la LAS sert à l'accès santé ; la majeure se lit sur la fiche de la licence correspondante, pas sur la LAS. |
 | Q7 | BTS rénovés (CIEL, Biologie médicale : 305 fiches [C8]) : montrer l'insertion du diplôme qu'ils remplacent ? | **Oui, sous condition** : filiation lue dans la nomenclature officielle (BCN, à verser au dépôt), lien `valide`, libellé « chiffres de l'ancien BTS [nom], remplacé en [année] ». Sans la BCN, rien. |
+| Q8 (décidée) | **Décision de Matteo (11277, 02/10, « ok recos ») sur les 20 liens mis à relire par le socle** : les 15 doubles diplômes en `rejete` (« la ligne InserSup ne décrit qu'une des deux formations du double diplôme » ; à l'écran, pas de chiffre officiel pour ce double diplôme, sans avertissement ni chiffre de l'une des mentions) ; les 5 licences simples en `valide` (chiffre de la mention, tous parcours, Q4), avec l'amendement P1 bis v1.2 plutôt qu'une correction de leur domaine (6.2). | Question d'origine ci-dessous. |
 | Q8 | 19 bachelors d'écoles d'ingénieurs montrent aujourd'hui l'insertion du diplôme d'ingénieur de leur école [C13], et 15 doubles licences celle d'une seule de leurs mentions [C11]. Corrige-t-on les 19 tout de suite (hors chantier, geste de prod) ou à la migration ? Et les 15 ? | **Les 19 tout de suite** : c'est une erreur de fait servie (un bac+3 présenté avec le taux d'emploi d'un bac+5) ; correctif de B-1, petite reconstruction, sur ton go. **Les 15 relues avant la migration** : une insertion d'une seule mention devient `rejete`, sinon `valide` avec le libellé de la mention. |
 | Q9 | Quels horizons montrer, lequel par défaut, par type ? Et quand un taux d'emploi ne décrit qu'une petite part de la promotion (Polytechnique : 22 sortants pour 521 poursuivants, 11.4) ? Mesure [C6] : InserJeunes 2023-2024 n'a que 6 et 12 mois ; InserSup promo 2024 a 6, 12, 18 mois (24 et 30 seulement sur les promos plus anciennes : BUT 0 ligne à 24 et 30). | **12 mois par défaut pour tous les types** (le seul horizon commun aux deux sources sur le dernier millésime) ; 6 et 18 mois en détail ; 30 mois seulement avec sa promotion écrite à côté (elle diffère de celle à 12 mois). Pour BUT et licence, **la poursuite d'études avant l'emploi**. Un taux d'emploi toujours avec la part des sortants dans les diplômés ; **sous 20 sortants, pas de taux** (seuil de diffusion d'InserSup). |
 

@@ -1079,9 +1079,12 @@ def main(argv: list[str] | None = None) -> int:
     lignes = c.construire()
     refs = graphe_debouches.References.charger()
     sources = graphe_debouches.colonnes_source(c.table_sources(), refs)
-    graphe, lignes.valeur = graphe_debouches.ConstructeurGraphe(
+    constructeur_graphe = graphe_debouches.ConstructeurGraphe(
         lignes.formation, lignes.valeur, lignes.insertion_ligne, corpus,
-        lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), refs).construire()
+        lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), refs,
+        {l["gta"]: l["etablissement_id_paysage"] for l in lire_csv(chemin_verifie("cartographie_parcoursup_2025"))
+         if l.get("etablissement_id_paysage")})
+    graphe, lignes.valeur = constructeur_graphe.construire()
     entrees = {
         "corpus": {"chemin": str(args.corpus), "sha256": hashlib.sha256(corpus_octets).hexdigest(), "fiches": len(corpus)},
         "verrou": {"sha256": sha256_fichier(RACINE / "data/reference/sources_officielles.json")},
@@ -1090,7 +1093,7 @@ def main(argv: list[str] | None = None) -> int:
         "table_champs": {"sha256": sha256_fichier(TABLE_CHAMPS)},
         "bruts": {k: c.verrou[k]["sha256"] for k in ("parcoursup_2025", "parcoursup_apprentissage_2025",
                                                      "monmaster_2025", "geo_api_communes", "insee_cog_communes_2025",
-                                                     "insersup", "inserjeunes_bts")},
+                                                     "insersup", "inserjeunes_bts", "cartographie_parcoursup_2025")},
         "references_debouches": {p.name: sha256_fichier(p) for p in refs.fichiers()},
         "pages_publiques": {"manifeste": str(MANIFESTE_PAGES.relative_to(RACINE)),
                             "sha256": sha256_fichier(MANIFESTE_PAGES),
@@ -1111,6 +1114,7 @@ def main(argv: list[str] | None = None) -> int:
         if sabotage_socle:
             graphe_debouches.saboter(con, sabotage_socle)
         fautes, alarmes = graphe_debouches.controler(con, refs)
+        alarmes = constructeur_graphe.alarmes + alarmes
         if not refs.derive:
             fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]
         meta["controles_socle"] = {"fautes": {k: [list(map(str, x)) for x in v] for k, v in fautes.items()},

@@ -183,3 +183,32 @@ Généré par `docs/debouches/socle/relecture.py` depuis la base construite. Ces
 - Pourquoi douteux : discipline_non_concordante : discipline de la source « Langues et littératures françaises » non concordante avec le domaine « informatique » de la fiche
 - Constat : la discipline de la ligne ne recoupe pas le domaine de la fiche dans la base : même relu « valide », le lien reste refusé par l'axe domaine (contrat 6.2, S1 ter) ; il faudrait soit une ligne dans compatibilite_domaine.csv, soit corriger le domaine de la fiche (table A), soit rejeter
 - Fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48526&typeBac=0&originePc=0
+
+## Décision de Matteo (11277, 02/10/2026, « ok recos », relayée par Jarvis)
+
+Écrite dans `data/reference/debouches/liens_releves.csv` (extrait ci-dessous, tiré du fichier par script).
+
+| Fiche | Décision | Motif | À l'écran |
+|---|---|---|---|
+| psup:14513 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:23564 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:24026 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:24465 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:27233 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:28456 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:39937 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:43498 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:44534 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:47242 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:47244 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:47245 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:47246 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:47247 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:47248 | rejete | la ligne InserSup ne décrit qu'une des deux formations du double diplôme | pas de chiffre officiel publié pour ce double diplôme |
+| psup:24139 | valide | chiffre de la mention, tous parcours (Q4) ; le domaine de la fiche décrit son parcours (amendement P1 bis v1.2, à valider par Matteo) | le chiffre de la mention, comme avant |
+| psup:27089 | valide | chiffre de la mention, tous parcours (Q4) ; le domaine de la fiche décrit son parcours (amendement P1 bis v1.2, à valider par Matteo) | le chiffre de la mention, comme avant |
+| psup:35342 | valide | chiffre de la mention, tous parcours (Q4) ; le domaine de la fiche décrit son parcours (amendement P1 bis v1.2, à valider par Matteo) | le chiffre de la mention, comme avant |
+| psup:47331 | valide | chiffre de la mention, tous parcours (Q4) ; le domaine de la fiche décrit son parcours (amendement P1 bis v1.2, à valider par Matteo) | le chiffre de la mention, comme avant |
+| psup:48526 | valide | chiffre de la mention, tous parcours (Q4) ; le domaine de la fiche décrit son parcours (amendement P1 bis v1.2, à valider par Matteo) | le chiffre de la mention, comme avant |
+
+Pour les 5 liens valides, la discipline non concordante ne venait pas d'un chiffre faux mais du domaine de la fiche, qui décrit son parcours : amendement P1 bis v1.2 du contrat (section 6.2), à valider par Matteo avant la prod.

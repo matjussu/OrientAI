@@ -1,9 +1,9 @@
 # Socle du graphe des débouchés (étape 3) : rapport
 
 Ordre 2026-10-02-2125 (Jarvis), go de Matteo 11269, plan court validé par Jarvis le 02/10 avec ses décisions D1 à D7.
-Contrat de référence : `docs/debouches/CONTRAT-donnees-debouches.md` v1.1 (sections 2, 5, 6, 7, 13). 0 appel modèle,
-0 USD. **Rien n'est en prod** : la mise en prod de la nouvelle base reste sur un go séparé de Matteo, après sa relecture
-des 20 liens de la section 6.
+Contrat de référence : `docs/debouches/CONTRAT-donnees-debouches.md` v1.1, amendé en **v1.2** (P1 bis, section 6.2),
+amendement à valider par Matteo. 0 appel modèle, 0 USD. **Rien n'est en prod** : la mise en prod reste sur un go
+séparé de Matteo, qui doit aussi valider l'amendement P1 bis v1.2 (un relâchement d'une règle validée, section 6).
 
 Mesures citées : `docs/debouches/socle/mesures/preuve.json` (preuve, rejouable par `preuve_socle.py`), les fichiers de
 `data/reference/debouches/`, et les sorties de construction et d'audit relevées le 02/10 au soir sur la branche
@@ -18,12 +18,15 @@ Mesures citées : `docs/debouches/socle/mesures/preuve.json` (preuve, rejouable 
   `valeur`.
 - Contrôles bloquants à la construction, et 14 sabotages qui font chacun rougir le leur. Une base refusée ne prend
   jamais la place de la base attendue.
-- **Preuve** : sur 27 711 sorties des outils lus par l'élève, toutes celles des 3 925 autres fiches sont identiques à
-  l'octet entre l'ancienne base et la nouvelle. Seules 20 fiches changent : leur lien d'insertion passe « à relire »
-  (15 doubles licences, 5 disciplines non concordantes) et leur insertion n'est plus montrée. Liste, cause et chiffres
-  dans `relecture_liens.md`, pour Matteo.
-- Empreinte de la nouvelle base : fichier `b0fd26ccc912`, empreinte canonique `58c9fff0abe0` (avant : `338a2e7c6482`,
-  `6e6200d75985`). **Elle changera encore** quand les décisions de Matteo sur les 20 liens seront écrites.
+- Les 20 liens mis à relire par la construction ont été tranchés par Matteo (11277) : **15 doubles diplômes rejetés**
+  (« pas de chiffre officiel publié pour ce double diplôme »), **5 licences simples validées** (chiffre de la mention,
+  tous parcours). Ces 5 ne passaient pas l'axe domaine : la cause n'était pas le chiffre mais le domaine de la fiche,
+  qui décrit son parcours. D'où l'**amendement P1 bis v1.2** (A3), section 6.
+- **Preuve** : sur 27 711 sorties des outils lus par l'élève, tout est identique à l'octet entre l'ancienne base et la
+  nouvelle, sauf les **15 doubles diplômes**, qui ne montrent plus l'insertion d'une seule de leurs deux mentions. Les
+  5 licences validées gardent leur chiffre à l'identique.
+- Empreinte de la nouvelle base : fichier `c84404ba22aa`, empreinte canonique `8d8779ae7e31` (avant : `338a2e7c6482`,
+  `6e6200d75985`).
 
 ## 1. Ce qui est construit
 
@@ -69,7 +72,7 @@ Lecteurs rebranchés, tous hors de `src/v2` (le `src_v2_sha` mesuré, `54c2ee199
 | Existant | Devient | Règle (lien) | Statut |
 |---|---|---|---|
 | 299 lignes InserJeunes (167 BTS) | faits de 299 noeuds `de:inserjeunes:<UAI>:<MEFSTAT11>` | `uai_specialite` | 299 `exact_code` |
-| 89 lignes InserSup (49 BUT, 40 licences) | faits de 51 noeuds `de:insersup:<Paysage actuel>:<code SISE>` (plusieurs fiches partagent une mention, P2) | `paysage_etablissement` | 69 `exact_code`, 20 `propose` (section 6) |
+| 89 lignes InserSup (49 BUT, 40 licences) | faits de 51 noeuds `de:insersup:<Paysage actuel>:<code SISE>` (plusieurs fiches partagent une mention, P2) | `paysage_etablissement` | 69 `exact_code`, 15 `rejete` et 5 `valide` relus par Matteo (11277, section 6) |
 | 19 bachelors corrigés le 02/10 | liens vers le diplôme d'ingénieur de leur école | `niveau_ingenieur` | 19 `rejete`, relus par Matteo (11253, go 11261) |
 | taux nationaux de passage en MMOPK, 11 champs x 800 fiches | 22 faits, portée `filiere:PASS` et `filiere:LAS` | `voie_nationale` | 800 `exact_code` |
 | concept de la réforme 2027, 800 fiches | 1 fait, portée `national` | `concept_national` | 800 `exact_code` |
@@ -82,7 +85,7 @@ avec leur raison) restent dans `valeur`. Les résumés sont recalculés depuis l
 (T-RESUME).
 
 Comptes après migration : `valeur` 213 141 lignes, puis 199 582 ; `valeur_lue` 213 141. Lignes d'insertion rendues :
-388, puis 368. Fiches avec une insertion rendue : 256, puis 236. Base : 61 407 232 octets, puis 60 063 744.
+388, puis 373. Fiches avec une insertion rendue : 256, puis 241. Base : 61 407 232 octets, puis environ 60,1 Mo.
 
 ## 3. Non migré, et pourquoi (D1, décision Jarvis du 02/10)
 
@@ -104,8 +107,8 @@ indépendant (`socle_debouches`).
 | Contrôle | Garde | Sabotage (`ORIENTIA_SABOTAGE_SOCLE`) | Rougit |
 |---|---|---|---|
 | T-MATRICE | axe niveau : indicateur x type de la source x type de la fiche (sous-types d'écoles d'ingénieurs) x espace | `matrice` (S1), `b1` (S9), `sous_type` (S16) | oui, les trois |
-| T-DOMAINE | axe domaine, étage large ; tout lien rendu, même `valide` | `domaine_large` (S1 ter), `domaine_cle` (S1 bis) | oui |
-| T-COHERENCE | `exact_code` vers un diplôme x établissement : clé fine de la fiche égale au libellé officiel du noeud | `domaine_cle` (S1 bis) | oui |
+| T-DOMAINE | axe domaine, étage large, pour les faits hors grain de la mention (filière, national, établissement) : tout lien rendu, même `valide` | `domaine_large` (S1 ter : une LAS rangée informatique, lien relu à tort) | oui |
+| T-COHERENCE | lien vers un diplôme x établissement, `exact_code` et aussi `valide` au grain de la mention : clé fine de la fiche égale au libellé officiel du noeud, au même établissement (Paysage pour InserSup, UAI pour InserJeunes) | `domaine_cle` (S1 bis), `mention_relue_a_tort` (S1 ter au grain de la mention), `mention_autre_domaine` (DEG sur une mention ALL) | oui, les trois |
 | T-PORTEE | la portée d'un fait est du type déclaré par son indicateur | `portee` (S2) | oui |
 | T-ORIGINE | source et origine, formule si dérivé | `origine` (S3) | oui |
 | T-NIVEAU | aucun dérivé de deux niveaux de source | `niveau` (S4) | oui |
@@ -118,9 +121,10 @@ indépendant (`socle_debouches`).
 | T-FAMILLE, T-REGLE, T-DOUBLON | famille du fait = celle de l'indicateur ; règle déclarée ; une seule valeur par (fiche, champ, session) | (structurels) | - |
 
 Mesures :
-- les 14 sabotages font rougir leur cible dans `tests/test_socle_debouches.py` (copie de la base, sabotage, contrôles) ;
+- les 16 sabotages font rougir leur cible dans `tests/test_socle_debouches.py` (copie de la base, sabotage, contrôles) ;
 - la base propre est verte (témoin) ;
-- un lien `valide` relu à tort n'échappe qu'à T-COHERENCE, T-DOMAINE l'arrête ;
+- au grain de la mention, `mention_autre_domaine` et `mention_relue_a_tort` rougissent T-COHERENCE et pas T-DOMAINE
+  (le test le vérifie) ; hors de ce grain, `domaine_large` rougit T-DOMAINE ;
 - le levier traverse la vraie commande : `ORIENTIA_SABOTAGE_SOCLE=derive` donne le code de sortie 1, la base est mise
   de côté en `.refusee`, aucune base n'est écrite à sa place.
 
@@ -135,12 +139,16 @@ deux leviers sont désormais arrêtés à la construction, avant que l'audit ne 
   valeurs.
 
 Leur cible déclarée passe à `construction` (`src/eval/audit_base_c.py`, `CIBLES`). Les autres leviers rougissent leur
-cible comme avant.
+cible comme avant. Régression trouvée et corrigée le 03/10 en rejouant cet audit après les décisions de Matteo : le
+levier `perimetre` (sélection des fiches remplacée) plantait sur une clé étrangère, parce que `liens_releves.csv` porte
+des décisions sur des fiches absentes de ce périmètre. Une telle décision est désormais une alarme (« fiche absente de
+la base »), et les alarmes du constructeur (domaine supposé, fiche absente), qui n'étaient ni affichées ni écrites,
+le sont maintenant, dans la sortie et dans `meta`. Audit rejoué : 12 leviers rouges sur leur cible.
 
 Audit indépendant (`python -m src.eval.audit_base_c`) sur la nouvelle base : 25 contrôles verts sur 25 avec le déterminisme (`results/donnee_etape_c/audit/audit.json`) ; audit des sabotages de la base C : les 12 leviers rouges sur leur cible (`results/donnee_etape_c/audit/sabotages.json`).
-- `base_contre_corpus` accepte 20 écarts au corpus, et seulement ceux que le graphe explique (aucun lien d'insertion
-  rendu, au moins un lien `propose` ou `rejete`).
-- `insertion_contre_corpus` compte 20 fiches masquées, pour la même raison.
+- `base_contre_corpus` accepte 15 écarts au corpus, et seulement ceux que le graphe explique (aucun lien d'insertion
+  rendu, au moins un lien `propose` ou `rejete`) : les 15 doubles diplômes.
+- `insertion_contre_corpus` compte 15 fiches masquées, pour la même raison.
 
 ## 5. Preuve à l'octet (livrable 4)
 
@@ -159,24 +167,28 @@ Méthode (`docs/debouches/socle/preuve_socle.py`) :
   recherche côté élève. Une recherche en erreur arrête la preuve ; c'était le cas de 8 recherches au premier essai,
   corrigées.
 
-Résultat : 27 711 sorties, 23 670 identiques, 4 041 écarts. Tous sont expliqués, aucun n'est absorbé :
+Résultat (après les décisions de Matteo) : 27 711 sorties, 23 695 identiques, 4 016 écarts. Tous sont expliqués,
+aucun n'est absorbé ; le verdict est calculé par `preuve_socle.py resumer` (5 conditions, toutes vraies) :
 
 | Sortie | Écarts | Explication |
 |---|---:|---|
-| `bc_lire_fiche` | 3 945 | le dict interne gagne les 4 colonnes neuves de `source` (aucune sortie élève ne les lit) ; une fois retirées, restent exactement les 20 fiches à relire |
-| `v2_lire_fiche` | 40 | les 20 fiches à relire, essentiel et détail |
-| `trame` | 20 | les mêmes 20 |
-| `comparer_debouches` | 35 | 35 paires, chacune contient une des 20 |
-| `bc_chercher` | 1 | la recherche des licences avec le champ `insertion` sort psup:14513, une des 20 |
+| `bc_lire_fiche` | 3 945 | le dict interne gagne les 4 colonnes neuves de `source` (aucune sortie élève ne les lit) ; une fois retirées, restent exactement les 15 doubles diplômes |
+| `v2_lire_fiche` | 30 | les 15 doubles diplômes, essentiel et détail |
+| `trame` | 15 | les mêmes 15 |
+| `comparer_debouches` | 25 | 25 paires, chacune contient un des 15 |
+| `bc_chercher` | 1 | la recherche des licences avec le champ `insertion` sort psup:14513, un des 15 |
 | `/v2/fiches`, `chercher` (cerveau), `comparer` par défaut, `trame_paire` | 0 | |
 
-Ce que voient ces 20 fiches, par exemple psup:28456 en essentiel :
-- la ligne d'insertion InserSup (LETTRES, Sorbonne Université, 38,75 % à 12 mois) n'est plus rendue ;
-- à sa place : « Insertion professionnelle : non disponible (promotion 2024, rattachement de cette formation à la ligne
-  de la source en cours de relecture) ».
+Les 5 licences validées (psup:24139, 27089, 35342, 47331, 48526) n'ont **aucun écart** : leur chiffre est rendu à
+l'identique d'aujourd'hui (condition `liens_valides_sans_aucun_ecart`).
 
-Ce texte est provisoire (`RAISON_A_RELIRE`) : il n'atteint la prod que si Matteo laisse des liens en relecture. Après
-sa décision, un lien `valide` rend la ligne exactement comme avant, un lien `rejete` demande une raison écrite avec lui.
+Ce que voit un double diplôme, par exemple psup:28456 en essentiel :
+- la ligne d'insertion InserSup (LETTRES, Sorbonne Université, 38,75 % à 12 mois) n'est plus rendue, et la source
+  InserSup disparaît de la légende ;
+- à sa place : « Insertion professionnelle : non disponible (pas de chiffre officiel publié pour ce double diplôme) »,
+  sans millésime ni source, sans avertissement ni chiffre de l'une des mentions (décision 11277, même logique que les
+  bachelors, 11272). Le texte vient de la colonne `raison_affichee` de `liens_releves.csv` ; un rejet qui cache un
+  chiffre affiché sans cette colonne arrête la construction.
 
 Témoins, pour que la comparaison prouve quelque chose :
 - **un taux InserSup modifié** (+1) dans une copie de la base : seule psup:6091 diffère (4 sorties) ;
@@ -190,22 +202,22 @@ Contrôles en plus :
 - **SQLite de prod** : le nouveau code, dans l'image construite par le `Dockerfile` (`python:3.12-slim`, SQLite
   3.46.1), rend 27 711 sorties identiques à l'octet au dump local (SQLite 3.45.1).
 - **Exports de l'explorateur** : CSV identique à l'octet. JSON identique une fois les indices du dictionnaire décodés,
-  sauf les 20 mêmes fiches ; la raison nouvelle décale les indices du dictionnaire, d'où 1 558 fiches différentes avant
-  décodage.
-- **T-REJEU** : deux constructions depuis le commit, dans une copie jetable, donnent la même empreinte canonique
-  `58c9fff0abe0`, égale à celle de l'arbre de travail. Le sha du fichier dépend du dossier de construction : la table
+  sauf les 15 mêmes fiches (la raison nouvelle décale les indices du dictionnaire, d'où des fiches différentes avant
+  décodage).
+- **T-REJEU** : deux constructions depuis le commit, dans une copie jetable, donnent la même empreinte canonique,
+  égale à celle de l'arbre de travail (joué sur le premier commit, `58c9fff0abe0` ; rejoué sur le commit des décisions,
+  voir le message de code-ready). Le sha du fichier dépend du dossier de construction : la table
   `meta` écrit le chemin du corpus, et `meta` est exclue de l'empreinte, comme avant. Deux constructions au même
   endroit donnent le même fichier.
 - **Latence**, mesurée localement sur les 3 945 fiches :
   - `lire_fiche` : médiane 0,31 ms, puis 0,37 ms ; p95 0,43 à 0,62 ms avant, 0,59 à 0,60 ms après ;
   - `/v2/fiches`, 79 lots de 50 : 0,67 s, puis 0,89 s (environ 11 ms le lot).
-- **Suite de tests** : 3 952 réussis, 44 ignorés, 0 échec. Sous `unshare -rn`, les 4 tests de `test_fumee_v2.py`
+- **Suite de tests** : 3 956 réussis, 44 ignorés, 0 échec. Sous `unshare -rn`, les 4 tests de `test_fumee_v2.py`
   échouent faute de boucle locale, sur `main` comme sur la branche (préexistant).
 
-## 6. Liens à relire (livrable 5), pour Matteo
+## 6. Les 20 liens à relire, la décision de Matteo et l'amendement P1 bis v1.2
 
-`docs/debouches/socle/relecture_liens.md` (lisible) et `relecture_liens.csv` (colonnes de décision vides), générés
-par `relecture.py`. Je ne tranche aucun lien.
+La construction a mis 20 liens « à relire » (`relecture_liens.md`, générée par `relecture.py`, gardée comme trace) :
 
 | Cause | Liens | Fiches |
 |---|---:|---|
@@ -213,16 +225,38 @@ par `relecture.py`. Je ne tranche aucun lien.
 | double diplôme et discipline non concordante | 8 | psup:14513, 24026, 24465, 27233, 28456, 39937, 43498, 44534 |
 | discipline non concordante seule | 5 | psup:24139, 27089, 35342, 47331, 48526 |
 
-Deux constats pour la décision :
-- **3 des 15 doubles diplômes sont une licence plus un diplôme d'université** (psup:14513, 43498, 44534). La ligne
-  InserSup est celle de la mention de licence ; un DU n'a pas de ligne InserSup.
-- **Pour les 13 liens à discipline non concordante, « valide » ne suffit pas.** Le contrat (6.2, S1 ter) refuse un lien
-  relu dont le domaine ne concorde pas. Il faudrait soit une ligne dans `compatibilite_domaine.csv` (la discipline
-  concorde avec ce domaine), soit corriger le domaine de la fiche (table A ; ces 5 licences simples sont classées
-  informatique ou data et IA), soit rejeter. Ce sont trois décisions différentes.
+**Décision de Matteo (11277, 02/10, « ok recos »)**, écrite dans `data/reference/debouches/liens_releves.csv`
+(relu_par Matteo, preuve, motif, raison affichée) :
+- les **15 doubles diplômes en `rejete`** : « la ligne InserSup ne décrit qu'une des deux formations du double diplôme ».
+- les **5 licences simples en `valide`** : chiffre de la mention, tous parcours (Q4). Leur rangement (domaine de la
+  fiche) avait été désigné comme la faute ; mesure faite, il décrit leur parcours (psup:35342 « Economie et gestion -
+  Informatique », 27089 CMI Data science, 47331 Portail Mathématiques-Informatique ; 24139 et 48526 sont rangées
+  informatique par une mineure optionnelle, au tableau des dettes).
 
-La décision s'écrit dans `data/reference/debouches/liens_releves.csv` ; la base se reconstruit, l'empreinte change, et
-la preuve se rejoue (scripts rejouables, 25 s par dump).
+**Amendement P1 bis v1.2 (option A3, tranchée par Jarvis ; à valider par Matteo avant la prod).** L'option A (une
+table mention vers grand domaine tirée de l'arrêté des mentions) a été écartée par la mesure (Légifrance, 02/10,
+relevés archivés avec leur sha dans `data/reference/debouches/sources/`) :
+- l'annexe de l'arrêté du 22/01/2014 fixant la nomenclature des mentions de licence est une liste à plat de
+  50 mentions, sans domaine ;
+- l'arrêté cadre national du même jour fixe 4 domaines et précise qu'« une architecture différente des domaines peut
+  être proposée [...] au niveau d'un établissement ou d'un site ».
+
+Le domaine d'une mention se fixe donc à l'accréditation et n'est publié que par la source elle-même (SISE, la ligne
+InserSup). Règle amendée (contrat, 6.2) : étage large = domaine de la portée du fait.
+- **Au grain de la mention ou de la spécialité accréditée** (InserSup licence générale et BUT, plus tard les masters) :
+  gardé par l'égalité de mention au même établissement, exigée des liens `exact_code` ET `valide` ; jamais comparé au
+  domaine de la fiche.
+- **Pour tout autre fait** (filière, national, établissement) : inchangé, comparé à `formation.domaine`.
+- La contrainte de niveau reste entière.
+
+**Pour Matteo, en une phrase.** A3 autorise ce qui était refusé : une licence rangée « informatique » par son parcours
+reçoit le chiffre InserSup de sa mention (psup:35342 reçoit celui de la mention Économie et gestion de Lyon 2). Restent
+impossibles :
+- un chiffre de santé sur un master d'informatique (niveau et mention différents) ;
+- la ligne d'une autre mention, même relue « valide » ;
+- une ligne DEG sur une mention ALL (les trois rougissent).
+
+`formation.domaine`, l'affichage et le périmètre de la base ne changent pas.
 
 ## 7. Tirage de relecture des exact_code (D6, non bloquant)
 
@@ -250,7 +284,9 @@ source.
   Elles restent montrées (statu quo) et sont listées à chaque construction, dans la sortie et dans `meta`.
 - **`universite_de_la_fiche` est un `exact_code` sur une liste qui n'est pas une nomenclature officielle** : la liste
   fermée des 10 universités du panel, écrite dans `src/collect/sante.py`. 216 liens. Statu quo, à relire au lot santé.
-- Les 20 liens à relire.
+- **2 liens rendus vers une mention spécifique** (hors de la liste nationale générique de l'arrêté des mentions) :
+  psup:28557 (Sciences biomédicales), psup:36361 (Sciences des systèmes communicants). L'arrêté cadre autorise des
+  mentions spécifiques ; non bloquant, listé à chaque construction.
 - Domaine supposé (groupe NSF dans le MEFSTAT11, D5) : aucune non-concordance. Les 299 lignes InserJeunes portent
   deux groupes supposés, 326 (BTS SIO) et 331 (opticien lunetier, prothésiste dentaire), concordants avec leur fiche.
   Position non vérifiée sur la BCN, absente du dépôt : alarme seulement, aucun rejet sur cette base.
@@ -278,15 +314,18 @@ Décidés au plan (D1 à D7) ou nécessaires à la migration, aucun n'élargit c
 - `noeud.attributs_json` : la description de la ligne de source (périmètre), rendue à l'identique ;
 - familles `capacite` et `contexte` ajoutées à `poursuite`, `insertion`, `reussite` ;
 - la fraîcheur se lit au moment de la lecture (année courante moins 8), pas à la construction ;
-- `lien.regle_id` garde la règle qui a créé le lien ; la règle qui le met à relire est dans `motif`.
+- `lien.regle_id` garde la règle qui a créé le lien ; la règle qui le met à relire est dans `motif` ;
+- `lien.raison_affichee` : la raison montrée quand un rejet cache un chiffre (décision humaine, versionnée) ;
+- **amendement P1 bis v1.2** (section 6) : un relâchement d'une règle validée, à valider par Matteo avant la prod.
 
-## 11. Mise en prod (go séparé de Matteo, après sa relecture)
+## 11. Mise en prod (go séparé de Matteo, avec sa validation de l'amendement P1 bis v1.2)
 
 **Ne pas merger la PR avant l'envoi de la base sur le volume.** Le code de la branche ne lit plus l'ancienne base (vues
 absentes), et `ATTENDU["base_sha256"]` (`src/api/v2.py`) épingle la nouvelle : un merge seul couperait le v2. Même
 séquence que le correctif des bachelors (`docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md`, section 7) :
 
-1. décisions de Matteo dans `liens_releves.csv`, puis reconstruction, preuve et épingles mises à jour dans la PR ;
+1. fait : décisions de Matteo dans `liens_releves.csv`, reconstruction, preuve et épingles à jour dans la PR ; reste sa
+   validation de l'amendement P1 bis v1.2 ;
 2. envoi sur le volume, dans un dossier neuf (ex. `/base_c_2026100x/`), sans `--overwrite` ; l'ancienne base reste ;
 3. `railway variables --set ORIENTIA_BASE_C_PATH=... --skip-deploys` ;
 4. merge, aussitôt après ;

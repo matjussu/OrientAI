@@ -49,6 +49,14 @@ RAISON_A_RELIRE = "rattachement de cette formation à la ligne de la source en c
 # Prédicat des doubles diplômes, repris de la mesure C11 (docs/debouches/mesures/contrat.py).
 MOTS_DOUBLE = ("double", "bi-licence", "bidisciplinaire")
 SYSTEMES_SUPPOSES = ("nsf_mefstat11_supposee",)
+# Amendement P1 bis (contrat v1.2, socle du 02/10/2026, A3 tranché par Jarvis, à valider par Matteo avant toute prod) :
+# un fait au grain de la mention ou de la spécialité accréditée (InserSup « Licence générale » et « but », plus tard
+# les masters) a pour domaine celui de la mention, fixé par l'accréditation de l'établissement et publié par la seule
+# source (arrêté cadre national du 22/01/2014, relevé dans data/reference/debouches/sources/). Son étage large est
+# gardé par l'égalité de mention au même établissement (T-COHERENCE, liens exact_code ET valide), jamais comparé au
+# domaine de la fiche, qui décrit son parcours. La contrainte de niveau (T-MATRICE) reste entière.
+TYPES_MENTION = ("Licence générale", "but")
+NOMENCLATURE_LICENCE = REFERENCES / "sources/legifrance_JORFTEXT000028543633_annexe.txt"
 
 COLONNES_INSERTION = ("id", "rang", "dispositif", "promotion", "regime", "granularite", "etablissement", "diplome",
                       "effectif_sortants", "effectif_poursuivants", "taux_emploi_6m", "taux_emploi_12m",
@@ -61,7 +69,10 @@ COLONNES_VALEUR = ("id", "champ", "session", "valeur_num", "valeur_texte", "unit
 SABOTAGES = {
     "matrice": "S1 : les taux de passage en MMOPK (filière PASS) reliés à un master d'informatique",
     "domaine_cle": "S1 bis : une licence d'informatique reliée en exact_code au noeud InserSup d'une mention de santé",
-    "domaine_large": "S1 ter : une fiche de santé reliée par un lien valide (relu à tort) à un noeud d'informatique",
+    "domaine_large": "S1 ter : une LAS rangée informatique reliée par un lien valide (relu à tort) à la filière LAS : hors "
+                     "grain de la mention, l'étage large reste comparé au domaine de la fiche",
+    "mention_relue_a_tort": "S1 ter au grain de la mention : un BUT de santé relié par un lien valide au BUT Informatique",
+    "mention_autre_domaine": "une ligne InserSup « Economie et gestion » (DEG) reliée à une licence de mention Lettres (ALL)",
     "portee": "S2 : un fait de la filière PASS porté par une formation",
     "origine": "S3 : un fait sans origine",
     "niveau": "S4 : un fait dérivé de deux sources de niveaux différents",
@@ -212,15 +223,18 @@ class Graphe:
         self._une_fois(self.lien, (de, vers, nature), {
             "de": de, "vers": vers, "nature": nature, "statut": "exact_code", "regle_id": regle,
             "regle_version": version, "relu_par": None, "relu_le": None, "preuve": preuve, "motif": None,
-            "ordre": ordre}, "lien")
+            "ordre": ordre, "raison_affichee": None}, "lien")
 
 
 class ConstructeurGraphe:
     """Migration des débouchés de `valeur` et `insertion_ligne` vers le graphe (contrat 2.6 et 13)."""
 
     def __init__(self, formations: list[dict], valeurs: list[dict], insertion_lignes: list[dict], corpus: list[dict],
-                 insersup: list[dict], inserjeunes: list[dict], refs: References) -> None:
+                 insersup: list[dict], inserjeunes: list[dict], refs: References,
+                 paysage_par_formation: dict[str, str] | None = None) -> None:
         self.formations = {f["id"]: f for f in formations}
+        # Paysage de chaque fiche Parcoursup (cartographie, même table que B-1) : contrôle « même établissement ».
+        self.paysage = paysage_par_formation or {}
         self.valeurs = valeurs
         self.insertion_lignes = insertion_lignes
         self.corpus = {f"psup:{f['cod_aff_form']}": f for f in corpus if f.get("source") == "parcoursup"}
@@ -256,6 +270,8 @@ class ConstructeurGraphe:
             fiche = self.corpus.get(fid)
             if fiche and fiche.get("filiere_detaillee"):
                 self.g.ajouter_identifiant(fid, "cle_fine", norme_libelle(fiche["filiere_detaillee"]))
+            if f["espace"] == "psup" and self.paysage.get(f["identifiant_source"]):
+                self.g.ajouter_identifiant(fid, "paysage", self.paysage[f["identifiant_source"]])
 
     # insertion
     def _faits_ligne(self, noeud: str, ligne: dict, communs: dict, effectifs: dict) -> None:
@@ -390,7 +406,8 @@ class ConstructeurGraphe:
             if f["type"] == "licence" and any(m in (f["intitule"] or "").lower() for m in MOTS_DOUBLE):
                 motifs.append(("intitule_double_diplome",
                                "intitulé de double diplôme : la ligne de source ne décrit peut-être qu'une des deux mentions"))
-            for dp in sorted(domaine_noeud.get(vers, ())):
+            mention = self.g.noeud[vers]["type_formation"] in TYPES_MENTION
+            for dp in ([] if mention else sorted(domaine_noeud.get(vers, ()))):
                 systeme, _, discipline = dp.partition(":")
                 st = domaines.get((systeme, discipline, f["domaine"]))
                 if st is None and systeme in SYSTEMES_SUPPOSES:
@@ -405,13 +422,18 @@ class ConstructeurGraphe:
                     self.version(r)
                 li.update({"statut": "propose", "motif": " ; ".join(f"{r} : {m}" for r, m in motifs)})
         for d in self.refs.liens_releves:
+            if d["de"] not in self.formations:
+                # Décision sur une fiche absente de cette construction (périmètre changé) : rien à rendre, on le dit.
+                self.alarmes.append(f"décision de liens_releves.csv sur une fiche absente de la base : {d['de']} -> {d['vers']}")
+                continue
             cle = (d["de"], d["vers"], d["nature"])
             if d["vers"] not in self.g.noeud:
                 self._noeud_releve(d["vers"])
             li = self.g.lien.get(cle) or {"de": d["de"], "vers": d["vers"], "nature": d["nature"], "ordre": None,
-                                          "preuve": None}
+                                          "preuve": None, "raison_affichee": None}
             li.update({"statut": d["statut"], "regle_id": d["regle_id"], "regle_version": self.version(d["regle_id"]), "relu_par": d["relu_par"] or None, "relu_le": d["relu_le"] or None,
-                       "preuve": d["preuve"] or li.get("preuve"), "motif": d["motif"] or None})
+                       "preuve": d["preuve"] or li.get("preuve"), "motif": d["motif"] or None,
+                       "raison_affichee": d.get("raison_affichee") or None})
             self.g.lien[cle] = li
 
     def _noeud_releve(self, noeud: str) -> None:
@@ -429,15 +451,27 @@ class ConstructeurGraphe:
     def resumes(self, valeurs: list[dict]) -> list[dict]:
         """Le résumé d'insertion de chaque fiche (champ `insertion`, « n lignes ») suit les liens rendus."""
         rendus: dict[str, int] = defaultdict(int)
+        caches: dict[str, list[dict]] = defaultdict(list)
         for (de, vers, _), li in self.g.lien.items():
-            if li["statut"] in STATUTS_EXPOSES and vers.startswith("de:"):
-                rendus[de] += 1
+            if vers.startswith("de:"):
+                if li["statut"] in STATUTS_EXPOSES:
+                    rendus[de] += 1
+                else:
+                    caches[de].append(li)
         out = []
         for v in valeurs:
             if v["champ"] == "insertion" and v["statut"] == "disponible" and rendus[v["id"]] != v["valeur_num"]:
                 if rendus[v["id"]] == 0:
-                    v = {**v, "statut": "non_disponible", "raison": RAISON_A_RELIRE, "valeur_num": None,
-                         "valeur_texte": None, "unite": None}
+                    # Rien de rendu : la raison écrite par le relecteur pour un rejet (décision de Matteo 11277 pour
+                    # les doubles diplômes), sinon la raison provisoire d'un lien à relire. Sans source ni millésime :
+                    # aucun chiffre de la ligne cachée n'est évoqué.
+                    rejets = sorted({li["raison_affichee"] for li in caches[v["id"]] if li["statut"] == "rejete"} - {None})
+                    if any(li["statut"] == "rejete" and not li["raison_affichee"] for li in caches[v["id"]]):
+                        raise ValueError(f"{v['id']} : rejet qui cache un chiffre affiché sans raison_affichee "
+                                         "(liens_releves.csv)")
+                    raison = rejets[0] if len(rejets) == 1 else RAISON_A_RELIRE
+                    v = {**v, "statut": "non_disponible", "raison": raison, "valeur_num": None,
+                         "valeur_texte": None, "unite": None, "source_id": None, "millesime": None}
                 else:
                     v = {**v, "valeur_num": rendus[v["id"]]}
             out.append(v)
@@ -559,12 +593,25 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
                   "ORDER BY portee")[0]
         con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers LIKE 'de:insersup:%'", (vers, de))
     elif nom == "domaine_large":
+        # Fait hors du grain de la mention (filière LAS) : l'étage large reste comparé au domaine de la fiche.
+        de = un("SELECT de FROM lien WHERE vers = 'filiere:LAS' ORDER BY de")[0]
+        con.execute("UPDATE formation SET domaine = 'informatique' WHERE id = ?", (de,))
+        con.execute("UPDATE lien SET statut = 'valide', relu_par = 'sabotage', relu_le = '2026-10-02' "
+                    "WHERE de = ? AND vers = 'filiere:LAS'", (de,))
+    elif nom == "mention_relue_a_tort":
         de = un("SELECT l.de FROM lien l JOIN formation f ON f.id = l.de WHERE f.type = 'but' AND f.domaine = 'sante' "
                 "AND l.statut = 'exact_code' ORDER BY l.de")[0]
         vers = un("SELECT DISTINCT portee FROM fait WHERE domaine_portee = 'insersup_sectdis:Informatique' "
                   "AND portee IN (SELECT noeud_id FROM noeud WHERE type_formation = 'but') ORDER BY portee")[0]
         con.execute("UPDATE lien SET vers = ?, statut = 'valide', relu_par = 'sabotage', relu_le = '2026-10-02' "
                     "WHERE de = ? AND vers LIKE 'de:insersup:%'", (vers, de))
+    elif nom == "mention_autre_domaine":
+        # Une ligne InserSup d'une mention DEG (Economie et gestion) reliée à une fiche de mention ALL (Lettres).
+        de = un("SELECT l.de FROM lien l JOIN formation f ON f.id = l.de WHERE f.specialite = 'mention Lettres' "
+                "AND l.vers LIKE 'de:insersup:%' ORDER BY l.de")[0]
+        vers = un("SELECT noeud_id FROM noeud WHERE type_formation = 'Licence générale' AND libelle LIKE 'ECONOMIE ET GESTION%' "
+                  "ORDER BY noeud_id")[0]
+        con.execute("UPDATE lien SET vers = ?, statut = 'exact_code' WHERE de = ? AND vers LIKE 'de:insersup:%'", (vers, de))
     elif nom == "portee":
         con.execute("UPDATE fait SET portee = (SELECT de FROM lien WHERE vers = 'filiere:PASS' ORDER BY de LIMIT 1) "
                     "WHERE fait_id = (SELECT min(fait_id) FROM fait WHERE portee = 'filiere:PASS')")
@@ -597,7 +644,8 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         con.executescript("DROP VIEW insertion_lue; DROP VIEW valeur_lue; DROP VIEW fait_expose;")
         ecrire_vues(con, filtre_licence=False)
     elif nom == "sous_type":
-        de, vers = un("SELECT de, vers FROM lien WHERE statut = 'rejete' ORDER BY de")
+        de, vers = un("SELECT l.de, l.vers FROM lien l JOIN noeud v ON v.noeud_id = l.vers WHERE l.statut = 'rejete' "
+                      "AND v.type_formation = 'Formation ingénieur' ORDER BY l.de")
         con.execute("UPDATE lien SET statut = 'exact_code' WHERE de = ? AND vers = ?", (de, vers))
         # Le noeud refusé n'a pas de fait : on lui en donne un, celui que le bachelor recevait avant le correctif.
         con.execute("INSERT INTO fait (fait_id, portee, indicateur, famille, valeur_num, unite, horizon_mois, millesime, "
@@ -624,11 +672,13 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
                  JOIN noeud v ON v.noeud_id = l.vers JOIN fait f ON f.portee = l.vers
                  WHERE l.nature = 'releve_de' AND l.statut IN ({statuts}) AND f.courant = 1"""
     supposes = ", ".join(f"'{s}'" for s in SYSTEMES_SUPPOSES)
+    mentions = ", ".join(f"'{s}'" for s in TYPES_MENTION)
     fautes = {
         "T-MATRICE": q(f"""SELECT l.de, f.fait_id, v.type_formation, fo.type_formation {paires} AND NOT EXISTS (
             SELECT 1 FROM compatibilite c WHERE c.indicateur = f.indicateur AND c.type_source = v.type_formation
             AND c.type_formation = fo.type_formation AND c.espace = fm.espace) LIMIT 5"""),
         "T-DOMAINE": q(f"""SELECT l.de, fm.domaine, f.domaine_portee {paires}
+            AND v.type_formation NOT IN ({mentions})
             AND substr(f.domaine_portee, 1, instr(f.domaine_portee, ':') - 1) NOT IN ({supposes})
             AND NOT EXISTS (SELECT 1 FROM compatibilite_domaine d WHERE d.systeme || ':' || d.discipline = f.domaine_portee
             AND d.domaine = fm.domaine) LIMIT 5"""),
@@ -636,7 +686,11 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             JOIN noeud v ON v.noeud_id = l.vers AND v.type_noeud = 'diplome_etablissement'
             LEFT JOIN identifiant a ON a.noeud_id = l.de AND a.systeme = 'cle_fine'
             LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme'
-            WHERE l.statut = 'exact_code' AND (a.valeur IS NULL OR b.valeur IS NULL OR a.valeur <> b.valeur) LIMIT 5"""),
+            WHERE (l.statut = 'exact_code' OR (l.statut = 'valide' AND v.type_formation IN ({mentions})))
+            AND (a.valeur IS NULL OR b.valeur IS NULL OR a.valeur <> b.valeur OR NOT EXISTS (
+                SELECT 1 FROM identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = x.systeme
+                AND y.valeur = x.valeur WHERE x.noeud_id = l.de
+                AND x.systeme = CASE WHEN l.vers LIKE 'de:insersup:%' THEN 'paysage' ELSE 'uai' END)) LIMIT 5"""),
         "T-PORTEE": q("""SELECT f.fait_id, n.type_noeud, i.type_portee FROM fait f JOIN noeud n ON n.noeud_id = f.portee
             JOIN indicateur i ON i.indicateur = f.indicateur WHERE n.type_noeud <> i.type_portee LIMIT 5"""),
         "T-ORIGINE": q("""SELECT fait_id FROM fait WHERE source_id IS NULL OR origine IS NULL OR origine = ''
@@ -670,10 +724,28 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
         "SELECT source_id, licence_statut, licence_motif FROM source WHERE licence_etablie = 0 ORDER BY source_id")]
     alarmes += [f"lien à relire (propose) : {de} -> {vers} : {motif}" for de, vers, motif in q(
         "SELECT de, vers, motif FROM lien WHERE statut = 'propose' ORDER BY de, vers")]
+    nationales = mentions_nationales()
+    alarmes += [f"mention spécifique (hors liste nationale des mentions de licence) rendue : {de} « {spe} »"
+                for de, spe in q("""SELECT DISTINCT l.de, fm.specialite FROM lien l JOIN formation fm ON fm.id = l.de
+                    JOIN noeud v ON v.noeud_id = l.vers WHERE v.type_formation = 'Licence générale'
+                    AND l.statut IN ('exact_code', 'valide') ORDER BY l.de""")
+                if norme_libelle(re.sub(r"^mention\s+", "", spe or "", flags=re.I)) not in nationales]
     alarmes += [f"règle exact_code sur une liste non officielle : {r} ({n})" for r, n in q(
         "SELECT DISTINCT l.regle_id, count(*) FROM lien l WHERE l.statut = 'exact_code' "
         "AND l.regle_id = 'universite_de_la_fiche' GROUP BY 1")]
     return fautes, alarmes
+
+
+def mentions_nationales(chemin: Path = NOMENCLATURE_LICENCE) -> set[str]:
+    """Mentions génériques nationales de licence, normées, depuis le relevé archivé de l'annexe de l'arrêté du
+    22/01/2014 (version en vigueur, modifiée le 11/12/2025 ; sha dans sources/releves.json). Une ligne « X : Y » donne
+    aussi « X » (STAPS, théologie)."""
+    out = set()
+    for ligne in chemin.read_text(encoding="utf-8").splitlines()[1:]:
+        ligne = ligne.strip().rstrip(".")
+        if ligne:
+            out |= {norme_libelle(ligne), norme_libelle(ligne.split(" : ")[0])}
+    return out
 
 
 def cle_derive(r) -> tuple:

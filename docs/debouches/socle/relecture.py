@@ -152,7 +152,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base", type=Path, default=RACINE / "data/processed/base_etape_c.sqlite")
     args = ap.parse_args(argv)
     con = sqlite3.connect(f"file:{args.base}?mode=ro", uri=True)
-    n = relecture(con, ICI)
+    if not con.execute("SELECT 1 FROM lien WHERE statut = 'propose'").fetchone():
+        # Plus rien à relire : les fichiers existants sont la trace de la dernière relecture, on ne les écrase pas.
+        print("aucun lien à relire : relecture_liens.* conservés tels quels")
+        n = 0
+    else:
+        n = relecture(con, ICI)
     comptes = tirage(con, ICI)
     print(f"relecture : {n} liens")
     print(json.dumps({"graine": GRAINE, "par_strate": comptes}, ensure_ascii=False, indent=1))

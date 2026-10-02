@@ -29,7 +29,10 @@ SANS_BASE = pytest.mark.skipif(not _base_socle(), reason="base de l'étape C ave
 
 # Sabotage -> contrôle(s) qui doivent rougir (contrat 7.3).
 CIBLES = {
-    "matrice": {"T-MATRICE"}, "domaine_cle": {"T-DOMAINE", "T-COHERENCE"}, "domaine_large": {"T-DOMAINE"},
+    # Amendement P1 bis (v1.2) : au grain de la mention, l'axe domaine est gardé par T-COHERENCE (égalité de mention
+    # au même établissement, exact_code et valide) ; hors de ce grain, par T-DOMAINE.
+    "matrice": {"T-MATRICE"}, "domaine_cle": {"T-COHERENCE"}, "domaine_large": {"T-DOMAINE"},
+    "mention_relue_a_tort": {"T-COHERENCE"}, "mention_autre_domaine": {"T-COHERENCE"},
     "portee": {"T-PORTEE"}, "origine": {"T-ORIGINE"}, "niveau": {"T-NIVEAU"}, "statut": {"T-STATUT"},
     "relecteur": {"T-RELECTEUR"}, "derive": {"T-DERIVE"}, "b1": {"T-MATRICE"}, "qualificatifs": {"T-QUALIFICATIFS"},
     "licence": {"T-LICENCE"}, "sous_type": {"T-MATRICE"}, "resume": {"T-RESUME"},
@@ -97,26 +100,48 @@ def test_sabotage_rougit_sa_cible(nom, refs, tmp_path):
     assert CIBLES[nom] <= set(fautes), f"{nom} : rouges {sorted(fautes)}, attendus {sorted(CIBLES[nom])}"
 
 
-@SANS_BASE
-def test_lien_valide_relu_a_tort_n_echappe_pas_au_domaine(refs, tmp_path):
-    # S1 ter : T-COHERENCE ne juge que les exact_code ; seul l'axe domaine arrête un lien relu à tort.
+def _fautes(nom, refs, tmp_path):
     copie = tmp_path / "base.sqlite"
     shutil.copyfile(VRAIE_BASE, copie)
     con = sqlite3.connect(copie)
-    gd.saboter(con, "domaine_large")
+    gd.saboter(con, nom)
     fautes, _ = gd.controler(con, refs)
-    assert "T-DOMAINE" in fautes and "T-COHERENCE" not in fautes
+    con.close()
+    return set(fautes)
+
+
+@SANS_BASE
+def test_hors_grain_de_la_mention_le_domaine_de_la_fiche_reste_compare(refs, tmp_path):
+    # S1 ter (fait de filière) : un lien relu à tort n'échappe pas à l'étage large comparé au domaine de la fiche.
+    assert "T-DOMAINE" in _fautes("domaine_large", refs, tmp_path)
+
+
+@SANS_BASE
+def test_au_grain_de_la_mention_c_est_l_egalite_de_mention_qui_garde(refs, tmp_path):
+    # Amendement P1 bis : DEG sur une mention ALL, et un lien valide relu à tort, rougissent par T-COHERENCE ;
+    # T-DOMAINE ne compare plus ces faits au domaine de la fiche.
+    for nom in ("mention_autre_domaine", "mention_relue_a_tort"):
+        f = _fautes(nom, refs, tmp_path)
+        assert "T-COHERENCE" in f and "T-DOMAINE" not in f, (nom, f)
 
 
 @SANS_BASE
 def test_vue_ne_rend_aucun_lien_a_relire():
     con = sqlite3.connect(f"file:{VRAIE_BASE}?mode=ro", uri=True)
-    propose = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'propose'")}
-    rejete = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'rejete'")}
-    # Témoins : il y a bien des liens à relire et des liens rejetés, sinon le test ne dit rien.
-    assert len(propose) == 20 and len(rejete) == 19
+    caches = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut IN ('propose', 'rejete')")}
+    valides = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'valide'")}
+    # Témoins : 34 rejets (19 bachelors, 15 doubles diplômes) et 5 liens relus valides (décisions de Matteo 11277).
+    assert len(caches) == 34 and len(valides) == 5
     rendus = {r[0] for r in con.execute("SELECT DISTINCT id FROM insertion_lue")}
-    assert not (propose | rejete) & rendus
+    assert not caches & rendus and valides <= rendus
+
+
+@SANS_BASE
+def test_double_diplome_rejete_dit_seulement_qu_il_n_y_a_pas_de_chiffre():
+    con = sqlite3.connect(f"file:{VRAIE_BASE}?mode=ro", uri=True)
+    r = con.execute("SELECT statut, raison, source_id, millesime FROM valeur WHERE id = 'psup:28456' "
+                    "AND champ = 'insertion'").fetchone()
+    assert r == ("non_disponible", "pas de chiffre officiel publié pour ce double diplôme", None, None)
 
 
 @SANS_BASE

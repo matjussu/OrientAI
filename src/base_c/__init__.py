@@ -250,6 +250,7 @@ CREATE TABLE lien (
     preuve TEXT,
     motif TEXT,
     ordre INTEGER,
+    raison_affichee TEXT,
     PRIMARY KEY (de, vers, nature)
 );
 CREATE TABLE compatibilite (

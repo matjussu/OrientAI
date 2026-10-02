@@ -1,5 +1,5 @@
 {
-  "note": "Empreintes que le canary (.github/workflows/canary-answer.yml) exige sur GET /health de la prod. Depuis le lot 3 (retrait du v1, ordre 2026-10-01-1412), seul le bloc v2 est vérifié ; v2 = R1 (CONTRAT-prod, section 7), relevée sur la prod le 28/09 après le merge de #206 (déploiement Railway 52beac4c). Les empreintes du v1 (version v4.1, prompt 601adcee86b9, corpus 2e4276e6155b, index 8c91dfcf5323) sont dans l'historique git de ce fichier. Lot B « forme » (CONTRAT-forme-lotB, section 7) : version v2f, prompt v4, src_v2_sha du code du re-banc ; à merger avec le déploiement du back (le canary lit ce fichier sur main). Correctif des bachelors d'écoles d'ingénieurs (ordre 2026-10-02-1910) : base 338a2e7c6482, empreinte canonique 6e6200d75985 (avant : 2472b5f03105, 54f8aab3110f) ; à merger avec l'envoi de la base sur le volume et la variable ORIENTIA_BASE_C_PATH (docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md). Socle du graphe des débouchés (ordre 2026-10-02-2125) : base b0fd26ccc912, empreinte canonique 58c9fff0abe0 (avant : 338a2e7c6482, 6e6200d75985) ; le code lit les vues du graphe et ne lit plus l'ancienne base : à merger avec l'envoi de la base sur le volume et la variable ORIENTIA_BASE_C_PATH, jamais avant (docs/debouches/socle/RAPPORT.md).",
+  "note": "Empreintes que le canary (.github/workflows/canary-answer.yml) exige sur GET /health de la prod. Depuis le lot 3 (retrait du v1, ordre 2026-10-01-1412), seul le bloc v2 est vérifié ; v2 = R1 (CONTRAT-prod, section 7), relevée sur la prod le 28/09 après le merge de #206 (déploiement Railway 52beac4c). Les empreintes du v1 (version v4.1, prompt 601adcee86b9, corpus 2e4276e6155b, index 8c91dfcf5323) sont dans l'historique git de ce fichier. Lot B « forme » (CONTRAT-forme-lotB, section 7) : version v2f, prompt v4, src_v2_sha du code du re-banc ; à merger avec le déploiement du back (le canary lit ce fichier sur main). Correctif des bachelors d'écoles d'ingénieurs (ordre 2026-10-02-1910) : base 338a2e7c6482, empreinte canonique 6e6200d75985 (avant : 2472b5f03105, 54f8aab3110f) ; à merger avec l'envoi de la base sur le volume et la variable ORIENTIA_BASE_C_PATH (docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md). Socle du graphe des débouchés (ordre 2026-10-02-2125) : base c84404ba22aa, empreinte canonique 8d8779ae7e31 (avant : 338a2e7c6482, 6e6200d75985) ; le code lit les vues du graphe et ne lit plus l'ancienne base : à merger avec l'envoi de la base sur le volume et la variable ORIENTIA_BASE_C_PATH, jamais avant (docs/debouches/socle/RAPPORT.md).",
   "url": "https://orientia-api-production.up.railway.app",
   "v2": {
     "ok": true,
@@ -8,8 +8,8 @@
     "serveur": "https://api.eu.mistral.ai",
     "prompt_fichier_sha": "380505e5c9ff",
     "src_v2_sha": "54c2ee199c5c",
-    "base_sha_fichier": "b0fd26ccc912",
-    "base_empreinte": "58c9fff0abe0",
+    "base_sha_fichier": "c84404ba22aa",
+    "base_empreinte": "8d8779ae7e31",
     "corpus_sha": "fd3d2ac321f1"
   }
 }

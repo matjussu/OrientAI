@@ -42,7 +42,7 @@ PROMPT = "v4"
 # (results/multiversion/2026-10-xx_v2f/). Si le code change avant les bancs, elles changent avec lui, et la mise en prod
 # exige qu'elles égalent celles des manifestes du re-banc. Avant le lot B : src_v2_sha e7a56e1904ce et prompt
 # b891c4ecff1b (bancs de l'étape 5, results/multiversion/2026-09-27_v2e5/). Les changer, c'est servir autre chose que ce
-# qui a été mesuré. Base C : b0fd26ccc912 depuis le socle du graphe des débouchés (ordre 2026-10-02-2125,
+# qui a été mesuré. Base C : c84404ba22aa depuis le socle du graphe des débouchés (ordre 2026-10-02-2125,
 # docs/debouches/socle/) ; avant, 338a2e7c6482 (correctif des bachelors d'écoles d'ingénieurs, ordre 2026-10-02-1910),
 # et 2472b5f03105. Le socle ne change la sortie des outils que pour les 20 fiches dont le lien d'insertion attend une
 # relecture (preuve à l'octet, docs/debouches/socle/RAPPORT.md) ; le cerveau mesuré (src_v2_sha) est le même.
@@ -50,7 +50,7 @@ PROMPT = "v4"
 ATTENDU = {
     "src_v2_sha": "54c2ee199c5c",
     "prompt_fichier_sha": "380505e5c9ff",
-    "base_sha256": "b0fd26ccc912ac475b26f9f803a40f25e3ca4e82de36362699a000ceff29e183",
+    "base_sha256": "c84404ba22aa860401c93778237faf0e74563ca535daabe260b459d4379dc292",
     "corpus_sha": "fd3d2ac321f1",
 }
 
