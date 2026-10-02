@@ -1,6 +1,8 @@
 # Contrat de données débouchés
 
-**Version 1.0, proposition du 02/10/2026, à valider par Matteo avant tout code.** v1.0 : contrôle des 50 masters
+**Version 1.1, VALIDÉE par Matteo le 02/10/2026 (11263), avec toutes les recommandations de la section 14.** v1.1 :
+les 3 retouches de la validation (libellés en langage d'élève et règle P12, Q11 reportée avec son déclencheur, Q12 et
+la recherche sur les autres organismes). v1.0 : contrôle des 50 masters
 intégré (11.5, durcissements de la règle en section 5 et 10.4), les 4 confrontations faites. v0.1 : première rédaction ;
 v0.2 :
 matrice à deux axes niveau x domaine (Matteo 11250, principe P1), confrontations prépas et écoles d'ingénieurs
@@ -55,6 +57,7 @@ construction de la base s'arrête, pas qu'un filtre cache la donnée à la lectu
 | P9 | **Contrôles qualité bloquants.** Un chiffre qui dérive sans changement de source déclaré bloque la mise en ligne. | T-DERIVE (section 7.4) ; sabotage S7 |
 | P10 | **Le millésime, l'horizon et la population voyagent avec la valeur.** Aucun fait sans millésime ; un taux sans population ni dénominateur déclaré (même « inconnu ») échoue. | T-QUALIFICATIFS |
 | P11 | **Jamais de donnée nominative.** Aucun nom, prénom, note ou ligne par élève n'entre dans la base, le dépôt ou un relevé. Une liste nominative ne peut donner qu'un compte, marqué `denombre_par_nous`, et seulement selon la décision Q11. | T-NOMINATIF : un relevé dont l'extrait ou un champ contient une ligne par élève échoue (S13) |
+| P12 | **Tout libellé montré à l'élève est en langage d'élève**, sans jargon administratif (« parcours », « portée », « millésime », « promotion », « sortants », « cohorte », « EQTP », « granularité »...). Les libellés sont une liste fermée, dans un fichier versionné, **relue par Matteo avant le lot d'affichage** (Matteo, 11263). | T-LIBELLES : un libellé hors de la liste relue, ou qui contient un mot de la liste de jargon, échoue ; la date de relecture de Matteo est dans le fichier |
 
 ## 2. Modèle : un graphe DANS la base C
 
@@ -117,7 +120,7 @@ Le niveau n'est pas recopié dans le fait : il vient de `source.niveau` (un seul
 
 ### 2.5 Liens
 
-| `nature` | De vers | Sens pour l'élève |
+| `nature` | De vers | Sens (les libellés montrés à l'élève sont en 9.4, règle P12) |
 |---|---|---|
 | `releve_de` | formation vers `diplome_etablissement`, `etablissement`, `filiere`, `groupe` | « ce chiffre décrit le diplôme dont relève ta formation » |
 | `mene_a_observe` | formation, groupe ou filière vers `cible` | une destination mesurée ; le chiffre est un fait de portée `de` et de cible `vers` (2.4), le lien dit seulement que la destination existe et par quelle règle elle a été reconnue |
@@ -446,19 +449,31 @@ La route `/v2/fiches` lit la même vue. Elle exclut aujourd'hui toute insertion 
 l.8-9) : l'ouvrir aux débouchés lève G-P5, et son test de falsification est **remplacé** par un test du lot (seuls les
 faits de la vue sortent), pas retiré.
 
-### 9.4 Libellés montrés à l'élève (proposition)
+### 9.4 Libellés montrés à l'élève (proposition, règle P12)
 
-| Ce qu'on montre | Libellé |
+En langage d'élève, sans jargon administratif. Liste à relire par Matteo avant le lot d'affichage (P12) ; les crochets
+sont remplis par le code, jamais rédigés par le modèle.
+
+| Ce qu'on montre | Libellé proposé |
 |---|---|
-| niveau `etat` | « Données publiques (ministère) » |
-| niveau `organisme` | « Organisme reconnu : [nom] » (ex. « Organisme reconnu : CTI, données certifiées par l'école ») |
-| niveau `etablissement` | « Selon l'établissement », avec le lien de la page et la date du relevé |
-| portée `formation` | (rien de plus : c'est la fiche) |
-| portée `diplome_etablissement` | « Pour le diplôme [nom] de [établissement], tous sites » |
-| portée `groupe` | « Pour les prépas [voie] de ce niveau de sélectivité, pas pour cette prépa » |
-| portée `filiere` ou `national` | « Pour l'ensemble des [BTS / PASS...] en France » |
-| suite réglementaire | « Possible après ce diplôme, d'après [texte] » (aucun chiffre) |
-| compatibilité 2017 | « Master compatible selon la liste officielle de 2017, pas un parcours observé » |
+| chiffre de niveau `etat` | « Chiffre officiel du ministère » |
+| chiffre de niveau `organisme` | « Chiffre publié par [nom de l'organisme] » |
+| chiffre de niveau `etablissement` | « Chiffre publié par l'établissement lui-même (page consultée le [date]) », avec le lien |
+| fait de la formation elle-même | (rien de plus : c'est la fiche) |
+| fait d'une licence ou d'un BUT pour toute l'université | « Ce chiffre concerne l'ensemble des diplômés de la licence [Mention] de [université], tous sites confondus. » (BUT : « du BUT [spécialité] ») |
+| fait d'un master pour toute la mention (Matteo, 11263) | « Ce chiffre concerne l'ensemble des diplômés du master [Mention] de [université], toutes spécialités confondues. » |
+| fait d'une école d'ingénieurs entière | « Ce chiffre concerne l'ensemble des diplômés ingénieurs de [école]. » |
+| fait d'un groupe de prépas | « Ce chiffre décrit les prépas [voie] aussi sélectives que celle-ci, en France ; il ne décrit pas cette prépa en particulier. » |
+| fait national d'une filière | « Ce chiffre concerne l'ensemble des [BTS, PASS...] en France, pas cette formation en particulier. » |
+| année | « diplômés en [année] » (jamais « promotion » ni « millésime ») ; deux années réunies : « diplômés en [année] et [année] » |
+| horizon | « [12] mois après le diplôme » |
+| taux d'emploi InserSup | « [x] % sont en emploi salarié en France, [12] mois après le diplôme » |
+| part de ceux qui cherchent un emploi | « Sur [M] diplômés, [N] sont entrés dans la vie active ; les autres ont continué leurs études. » |
+| salaire médian | « Salaire net médian : [x] euros par mois (la moitié gagne plus, la moitié moins) » |
+| donnée ancienne (8) | « Chiffre de [année] : il est ancien. » |
+| aucun chiffre | « Pas de chiffre officiel publié pour cette formation. » (avec la raison en clair si elle aide) |
+| suite prévue par les textes | « Après ce diplôme, il est possible de devenir [métier ou spécialisation], sous conditions : [conditions]. » avec le texte en lien |
+| compatibilité licence vers master de 2017 | « D'après une liste officielle de 2017, cette licence permet de candidater au master [Mention]. Ce n'est pas un relevé de ce que font vraiment les diplômés. » |
 
 ## 10. Par type de formation
 
@@ -702,8 +717,9 @@ Ce qui durcit la règle (amendements, section 5 et 10.4) :
    seuil proposé par l'étude : 70 %, **supposé**), on le signale et on retombe sur la dernière promo complète. Notre
    brut du dépôt ne porte que `obtention_diplome = diplômé` [E-M6] : ce contrôle exige un extrait plus large, à
    prévoir au premier lot ;
-4. **libellé** : « chiffre de la mention, tous parcours et tous sites, promo X (ou X et Y cumulées) » ; rien si « nd »
-   (2 liens de l'échantillon) ; les promos cumulées (7 lignes) le disent.
+4. **libellé** (retouché par Matteo, 11263, règle P12) : « Ce chiffre concerne l'ensemble des diplômés du master
+   [Mention] de [université], toutes spécialités confondues », avec l'année des diplômés (deux années quand elles sont
+   réunies, 7 lignes de l'échantillon) ; rien si la source ne diffuse pas le taux (2 liens de l'échantillon).
 
 Limites, écrites : 7 mentions de sciences et technologies ; la précision n'est **pas établie** pour la santé, le
 droit, les mentions co-accréditées, les grands établissements ; le **rappel** (les 27 masters sans rattachement) n'est
@@ -755,12 +771,15 @@ démarrage et l'envoi deviennent un problème de déploiement. Rien de cela n'es
 
 ## 14. Questions pour Matteo, avec recommandation
 
+**Validées par Matteo le 02/10/2026 (11263) : toutes les recommandations sont retenues**, avec trois retouches écrites
+dans les lignes concernées (Q4 : libellé ; Q11 : reportée avec son déclencheur ; Q12 : validée, et Q12 bis ajoutée).
+
 | N° | Question | Recommandation |
 |---|---|---|
 | Q1 | Les textes « Poursuite d'études » et « Débouchés professionnels » des pages Parcoursup (3 192 pages) : que montrer ? Jarvis a lu les mentions légales de Parcoursup (21/01/2026) : les contenus des partenaires (les établissements) relèvent de leurs propres conditions, **pas** de la Licence Ouverte. Point juridique non tranché (aucun avis d'avocat). | **(c) puis (a)** : en tirer des faits structurés (« poursuite possible en [cible] », niveau établissement, avec le lien de la fiche), sans reproduire le texte ; à défaut, le lien vers la section de la fiche officielle. Pas de reproduction en masse. L'extrait court cité (b) seulement après avis juridique. Les taux SIES de ces pages sont des données publiques : utilisables. |
 | Q2 | Le devenir national par voie et décile de sélectivité (SIES NI 25.11) comme repère « pour les prépas de ce niveau » ? | **Oui**, en portée `groupe`, libellé « pas pour cette prépa », cohorte 2019 affichée, et seulement si la méthode de décile est reproduite à l'identique de la note (sinon on ne montre que le chiffre par voie). |
 | Q3 | Écoles d'ingénieurs post-bac et post-prépa : tu as dit qu'elles entrent dans le focus (11234). Confirmes-tu le périmètre (les 545 lignes Parcoursup hors base, classées ingénierie industrielle, et les écoles post-prépa hors Parcoursup) et l'ordre : un lot à part, après le socle ? | **Oui, lot à part**, en deux temps : d'abord les écoles post-bac de Parcoursup (inventaire mesuré : 585 lignes, 242 UAI), ensuite les post-prépa (hors Parcoursup, inventaire à construire depuis l'arrêté CTI). |
-| Q4 | Masters : un chiffre au grain mention x établissement, montré « pour la mention [X] de [université], tous parcours » ? | **Oui**, c'est le grain de la source (InserSup) ; jamais présenté comme le chiffre du parcours. |
+| Q4 | Masters : un chiffre au grain mention x établissement, montré pour toute la mention ? | **Oui**, c'est le grain de la source (InserSup) ; jamais présenté comme le chiffre du parcours. **Décision de Matteo (11263)** : oui, avec le libellé « Ce chiffre concerne l'ensemble des diplômés du master [Mention] de [université], toutes spécialités confondues » (9.4) ; « tous parcours » est du jargon (P12). |
 | Q5 | Seuil d'effectif sous lequel un chiffre « selon l'établissement » ne se montre pas ? | **20**, le seuil de diffusion d'InserSup (vérifié par Jarvis, 2.1) et d'InserJeunes (relevé de seconde main, 2.2) : même exigence pour une donnée déclarée que pour une donnée publique ; sous 20, on montre le relevé sans pourcentage (« 3 élèves sur 12 ont intégré... »), ou rien. |
 | Q6 | LAS : garde-t-on la décision B-1 (pas d'insertion de la licence de la majeure) ? | **Oui** : la LAS sert à l'accès santé ; la majeure se lit sur la fiche de la licence correspondante, pas sur la LAS. |
 | Q7 | BTS rénovés (CIEL, Biologie médicale : 305 fiches [C8]) : montrer l'insertion du diplôme qu'ils remplacent ? | **Oui, sous condition** : filiation lue dans la nomenclature officielle (BCN, à verser au dépôt), lien `valide`, libellé « chiffres de l'ancien BTS [nom], remplacé en [année] ». Sans la BCN, rien. |
@@ -777,8 +796,9 @@ Et deux questions nées des confrontations prépas et écoles :
 
 | N° | Question | Recommandation |
 |---|---|---|
-| Q11 | Listes nominatives (4 prépas sur 30 publient des lignes par élève, parfois avec la note de bac) : en tirer des comptes ? | **Non au premier lot de prépas.** Un compte tiré d'une liste suppose d'avoir lu, et pour le contrôle S11 archivé, une page de données personnelles. On s'en tient aux sources agrégées ; on rouvre la question après un avis sur la protection des données. |
-| Q12 | CTI : ses mentions légales interdisent la collecte à des fins commerciales. Demande-t-on un accord écrit ? | **Oui, demander l'accord** (contact@cti-commission.fr, démarche possible par Ella) ; d'ici là, la CTI reste `interdite` dans la base et n'atteint pas l'élève. InserSup couvre 20 écoles sur 20 de l'échantillon au niveau État : le lot écoles d'ingénieurs ne dépend pas de la réponse. |
+| Q11 | Listes nominatives (4 prépas sur 30 publient des lignes par élève, parfois avec la note de bac) : en tirer des comptes ? | **Décision de Matteo (11263) : reporté, pas abandonné.** Raison : ce sont des données personnelles de jeunes ; le contrôle S11 exige d'archiver la page ; la base légale (RGPD) n'est pas établie ; le gain est de 4 prépas sur 30. **Déclencheur** : rouvrir la question AVANT le lot prépas, avec un avis sur la protection des données. Inscrit au tableau des dettes du dépôt avec ce déclencheur. |
+| Q12 | CTI : ses mentions légales interdisent la collecte à des fins commerciales. Demande-t-on un accord écrit ? | **Oui, demander l'accord** (contact@cti-commission.fr, démarche possible par Ella) ; d'ici là, la CTI reste `interdite` dans la base et n'atteint pas l'élève. InserSup couvre 20 écoles sur 20 de l'échantillon au niveau État : le lot écoles d'ingénieurs ne dépend pas de la réponse. **Validé par Matteo (11263).** |
+| Q12 bis | Autres organismes du même type (France compétences et RNCP, HCERES, CEFDG, Céreq...) : quelles conditions de réutilisation, quelles données ? | **Recherche en cours** (Jarvis, lancée le 02/10 après la validation). Chaque organisme entre dans la table `source` avec son `licence_statut` mesuré, `non_etablie` tant que la recherche n'a pas conclu. |
 
 ## 15. Ce que ce contrat ne décide pas
 
