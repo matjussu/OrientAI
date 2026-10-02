@@ -428,7 +428,7 @@ Leviers : `ORIENTIA_SABOTAGE_PROD` (route, back), injection dans les tests (fron
 | G-P7 | trame v1.2 lue par le front de prod (ajout seul) | front : `FormationBlocSchema` en `.strict()` injecté | V16 |
 | G-P8 | stockage : illisible non écrasé, bloqué sans erreur, version inconnue non effacée | front : stockage qui lève, valeur corrompue, version 99 | tests de `possibilites.ts` |
 | G-P9 | la route l'emporte sur l'instantané, une formation disparue n'est jamais supprimée seule | front : rafraîchissement qui ignore la route, ou qui retire les inconnus | tests de rafraîchissement |
-| G-P10 | aucune frise ne place une formation sans durée sourcée | front : table où une ligne n'a pas de source | test : chaque ligne utilisée porte une source, sinon la formation passe en « durée non précisée » |
+| G-P10 | aucune frise ne place une formation sans durée sourcée (texte officiel, ou déduction déclarée : section 14, décision 11155) | front : table où une ligne n'a pas de source | test : chaque ligne utilisée porte une source de type `texte` ou `deduction`, sinon la formation passe en « durée non précisée » |
 
 ## 8. `pnpm-workspace.yaml` d'OrientAI_Platform (K6)
 
@@ -612,3 +612,15 @@ Deux voies, à trancher par Matteo :
   n'a pas été relue dans un texte.
 
 Le CUPGE reste en « durée non précisée », faute de durée nationale.
+
+**Décision de Matteo (11155, 02/10, relayée par Jarvis) : voie b.**
+- **BUT** et **pédicure-podologue** sont affichés en 3 ans, et la table les marque « déduit de 180 crédits ». Source
+  lue par Jarvis dans Chrome le 02/10 : arrêté du 6 décembre 2019, article 17, « parcours de licence professionnelle
+  organisés en 180 crédits européens » (le DUT y est « les 120 premiers crédits européens »). Aucun semestre ni aucune
+  année n'est écrit dans tout le texte (recherche plein texte de Jarvis). Pour la podologie : arrêté du 5 juillet 2012,
+  article 21, « 180 crédits ».
+- **CUPGE** : « durée non précisée ».
+- **G-P10 amendée** : une ligne est livrable si elle porte une source de l'un de deux types.
+  - `texte` : citation officielle de la durée ;
+  - `deduction` : déduction déclarée, avec son texte d'appui et la mention affichée « déduit de 180 crédits ».
+  Une ligne sans aucune source reste interdite.
