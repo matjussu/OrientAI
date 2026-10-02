@@ -4,15 +4,20 @@ Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable 
 FastAPI sur Railway, modèles Mistral (point d'accès UE). Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (01/10/2026)
+## 1. Statut (02/10/2026)
 
 - **Prod : le cerveau v2 seul, version v2f depuis le 01/10 au soir** (lot B « forme », `docs/forme/`).
   `https://orientia-api-production.up.railway.app` sert `/v2/answer/stream` (v2f : GLM 5.3, prompt v4, point d'accès
   Mistral UE). Le front Vercel le relaie depuis le 28/09. Témoin : `GET /health` (public), dont le bloc `v2` porte les
-  empreintes que le canary exige (`docs/prod/empreintes_attendues.json`). Relu le 01/10 à 18:49Z : `version` v2f,
-  `prompt_fichier_sha` 380505e5c9ff, `src_v2_sha` 54c2ee199c5c (déploiement Railway 669c5c42).
-- **Retour arrière du lot B : back et front ensemble** (back 669d3974, front `dpl_F8av`). Raison :
-  `docs/forme/CONTRAT-forme-lotB.md`, section 7.
+  empreintes que le canary exige (`docs/prod/empreintes_attendues.json`). Relu le 02/10 à 10:39Z : `version` v2f,
+  `prompt_fichier_sha` 380505e5c9ff, `src_v2_sha` 54c2ee199c5c (déploiement Railway eb65483e).
+- **Lot du panneau en prod depuis le 02/10/2026** (`docs/panneau/`, go de Matteo 11191) : route de lecture
+  `GET /v2/fiches` (bearer, 1 à 50 ids, aucun modèle) et trame `formations` v1.2 (`type`, `type_libelle`, `domaine`).
+  Le cerveau mesuré ne change pas. Front : Vercel `dpl_5L1oQZYCU75Hvt7h7s5Usq1AtaMN` (panneau de fiche, « Mes
+  possibilités »).
+- **Retour arrière du lot du panneau : back et front ensemble** (back 669c5c42, front `dpl_7F7x4S81`), commandes dans
+  `docs/panneau/CONTRAT-panneau.md`, section 9, et sur la PR #220. Derrière lui, celui du lot B (back 669d3974, front
+  `dpl_F8av`, `docs/forme/CONTRAT-forme-lotB.md`, section 7).
 - **Le v1 est retiré depuis le 01/10/2026** (lot 3, décision de Matteo 11043, PR #211) :
   - `/answer` et `/answer/stream` rendent 410 ;
   - le serveur ne charge plus le pipeline v1, et ne construit aucun client Mistral hors UE.

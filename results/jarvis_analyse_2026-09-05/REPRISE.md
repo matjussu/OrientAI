@@ -16,6 +16,39 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 02/10/2026, 12h50 Paris : lot du panneau EN PROD (back et front), ordre 2026-10-02-0925 (go Matteo 11191)
+
+**Prod actuelle**, relue le 02/10 :
+- back : Railway eb65483e (merge d983318 de #220), SUCCESS et actif. `/health` : v2f, src_v2_sha 54c2ee199c5c, prompt
+  380505e5c9ff, clé Mistral 200. Canary 36996740050 vert ;
+- front : Vercel `dpl_5L1oQZYCU75Hvt7h7s5Usq1AtaMN`, commit 2eb7b71 (merges de OrientAI_Platform #57 puis #58),
+  pnpm v10.28.0, alias orientai-platform.fr.
+
+**Retour arrière : back vers 669c5c42 et front vers `dpl_7F7x4S81`, ENSEMBLE** (contrat, section 9 ; commentaire
+5950490438 sur #220). Back : `scripts/prod/rollback_railway.py --deploiement 669c5c42-4229-4977-a053-c21b874f6803
+--executer` (lu `canRollback: true` avant le premier geste) ; front : `vercel rollback dpl_7F7x4S81XcGMixUULC3JbsPhhPbL`.
+
+- **Ordre des gestes** : #220, puis #57. La base de #58 était restée `feat/panneau-p2-front` : re-ciblée sur `main`
+  par l'API REST et relue, puis #58 mergée. Têtes imposées à chaque merge.
+- **Témoins du back** :
+  - avec l'ANCIEN front encore en prod (V16) : un tour réel par orientai-platform.fr, trame `formations` v1.2 sur
+    4 formations sur 4, bloc affiché, 0 erreur console ;
+  - `/v2/fiches` : 401 sans bearer ; avec bearer, 3 ids connus rendus et 1 inconnu compté, aucune donnée d'insertion.
+- **Témoins du front** (`verify/panneau-prod.verif.mjs` d'OrientAI_Platform, ordinateur et téléphone, un tour réel
+  chacun), 9 sur 9 verts : signet depuis une vraie réponse, panneau avec fiche complète, frise à 1 formation, retrait
+  puis état vide, 0 erreur console (au sens de 17.6).
+- **Latence** (voie a, 15.3) :
+  - relais compris, navigateur vers Vercel vers Railway : 241 à 312 ms, un appel à 1 004 ms ;
+  - back direct depuis WSL : médiane 158 ms pour 3 ids, 196 ms pour 30.
+  L'échéance de 8 s du relais n'est pas contredite.
+- **Coût** : 4 tours réels, 0,1948 USD (journal Railway ; plafond 0,30). Le 4e tour rejoue l'ordinateur après un rouge
+  de scénario (localisateur du signet), le code n'était pas en cause.
+- **Instrument** : curl sur orientai-platform.fr reçoit 429 `x-vercel-mitigated: challenge` (pare-feu Vercel, même
+  sur `GET /`). Le front ne se vérifie qu'au navigateur.
+- **Backlog** (tableau des dettes, section 5) : sigles SIO et CIEL absents de la base ; mentions MonMaster sans
+  accents ; quotas par IP de `/v2/answer/stream` et `/v2/fiches` probablement partagés par tout le site (à mesurer
+  dans le journal Railway avant toute démo à plusieurs).
+
 ## 02/10/2026, après-midi : lot du panneau, paliers 3 et 4 (front) livrés en préversion, rien en prod (go Matteo 11159 et 11169)
 
 **Aucun merge, aucun déploiement, 0 appel payant.** OrientAI_Platform #58 (`feat/panneau-p3-frise`, tête 9da645b), empilée
