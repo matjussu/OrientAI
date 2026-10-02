@@ -34,11 +34,16 @@ SORTIE = RACINE / "results/donnee_etape_c/audit"
 TEMOIN = {"id": "psup:7596", "taux_acces@2025": 34, "places@2025": 96}  # banc vertical, vérifié contre l'API le 23/09
 
 # Contrôle visé par chaque sabotage ; « construction » = la base doit refuser de se construire.
+# Depuis le socle débouchés (02/10/2026), deux leviers sont arrêtés à la construction, avant que l'audit ne lise une
+# base : `portee` (la portée écrite par le corpus contredit la règle de rattachement, src/collect/graphe_debouches.py,
+# ConstructeurGraphe.sante) et `insertion` (la ligne modifiée de psup:7596 est partagée par une autre fiche : un même
+# fait vu avec deux valeurs, Graphe._une_fois ; sinon le contrôle de dérive l'arrêterait). Mesuré le 02/10 :
+# docs/debouches/socle/RAPPORT.md, section 5.
 CIBLES = {
-    "valeur": "base_contre_corpus", "source": "construction", "portee": "portee_sante",
+    "valeur": "base_contre_corpus", "source": "construction", "portee": "construction",
     "geo": "coordonnees_contre_brut", "perimetre": "couverture_gate", "absent": "completude",
     "insee": "insee_apprentissage", "null_muet": "construction",
-    "insertion": "insertion_contre_corpus", "indicateur_inconnu": "construction",
+    "insertion": "construction", "indicateur_inconnu": "construction",
     "alternance": "alternance_contre_corpus", "table_orpheline": "inventaire_tables",
 }
 # Leviers dont la cible est un contrôle hors de cet audit : listés dans le résultat, joués là où vit leur cible.

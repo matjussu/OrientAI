@@ -1,6 +1,6 @@
 {
- "verts": 24,
- "juges": 24,
+ "verts": 25,
+ "juges": 25,
  "controles": {
   "base_contre_corpus": {
    "vert": true,
@@ -12,6 +12,29 @@
    "valeurs_base_sans_correspondant_corpus": 0,
    "exemples_sans_corpus": [],
    "formations_absentes_du_corpus": 0,
+   "ecarts_expliques_par_statut_de_lien": 20,
+   "exemples_expliques": [
+    "('psup:14513', 'insertion', '-')",
+    "('psup:23564', 'insertion', '-')",
+    "('psup:24026', 'insertion', '-')",
+    "('psup:24139', 'insertion', '-')",
+    "('psup:24465', 'insertion', '-')",
+    "('psup:27089', 'insertion', '-')",
+    "('psup:27233', 'insertion', '-')",
+    "('psup:28456', 'insertion', '-')",
+    "('psup:35342', 'insertion', '-')",
+    "('psup:39937', 'insertion', '-')",
+    "('psup:43498', 'insertion', '-')",
+    "('psup:44534', 'insertion', '-')",
+    "('psup:47242', 'insertion', '-')",
+    "('psup:47244', 'insertion', '-')",
+    "('psup:47245', 'insertion', '-')",
+    "('psup:47246', 'insertion', '-')",
+    "('psup:47247', 'insertion', '-')",
+    "('psup:47248', 'insertion', '-')",
+    "('psup:47331', 'insertion', '-')",
+    "('psup:48526', 'insertion', '-')"
+   ],
    "tables": [
     "formation",
     "valeur",
@@ -62,7 +85,7 @@
   },
   "source_de_chaque_chiffre": {
    "vert": true,
-   "compares": 198998,
+   "compares": 198959,
    "sans_source": 0,
    "tables": [
     "source",
@@ -213,7 +236,7 @@
    "ecarts": 0,
    "exemples": [],
    "meta_complete": true,
-   "octets": 18827356,
+   "octets": 18804618,
    "tables": [
     "valeur",
     "formation"
@@ -221,25 +244,50 @@
   },
   "insertion_contre_corpus": {
    "vert": true,
-   "compares": 5507,
-   "lignes_base": 407,
-   "lignes_vues": 407,
+   "compares": 4922,
+   "lignes_base": 368,
+   "lignes_vues": 368,
    "ecarts": 0,
    "exemples": [],
    "lignes_base_sans_corpus": 0,
    "valeurs_numeriques_par_colonne": {
-    "effectif_poursuivants": 108,
-    "effectif_sortants": 108,
+    "effectif_poursuivants": 69,
+    "effectif_sortants": 69,
     "taux_emploi_12m": 45,
     "taux_emploi_6m": 45,
-    "taux_emploi_salarie_fr_12m": 108,
-    "taux_emploi_salarie_fr_18m": 108,
-    "taux_emploi_salarie_fr_6m": 108,
-    "taux_emploi_stable_12m": 108,
+    "taux_emploi_salarie_fr_12m": 69,
+    "taux_emploi_salarie_fr_18m": 69,
+    "taux_emploi_salarie_fr_6m": 69,
+    "taux_emploi_stable_12m": 69,
     "taux_poursuite_etudes": 256
    },
+   "fiches_masquees_par_statut_de_lien": 20,
+   "exemples_masquees": [
+    "psup:14513",
+    "psup:23564",
+    "psup:24026",
+    "psup:24139",
+    "psup:24465",
+    "psup:27089",
+    "psup:27233",
+    "psup:28456",
+    "psup:35342",
+    "psup:39937",
+    "psup:43498",
+    "psup:44534",
+    "psup:47242",
+    "psup:47244",
+    "psup:47245",
+    "psup:47246",
+    "psup:47247",
+    "psup:47248",
+    "psup:47331",
+    "psup:48526"
+   ],
    "tables": [
-    "insertion_ligne"
+    "fait",
+    "noeud",
+    "lien"
    ]
   },
   "alternance_contre_corpus": {
@@ -273,11 +321,28 @@
     "commune"
    ]
   },
+  "socle_debouches": {
+   "vert": true,
+   "compares": 1443,
+   "fautes": {},
+   "alarmes": 33,
+   "tables": [
+    "noeud",
+    "identifiant",
+    "indicateur",
+    "regle",
+    "fait",
+    "lien",
+    "compatibilite",
+    "compatibilite_domaine",
+    "projection_lecture"
+   ]
+  },
   "meta_contre_entrees": {
    "vert": true,
    "compares": 1,
-   "sha_meta": "2e6a93a5cda6",
-   "sha_corpus_audite": "2e6a93a5cda6",
+   "sha_meta": "116ea87089c5",
+   "sha_corpus_audite": "116ea87089c5",
    "fiches_ok": true,
    "tables": [
     "meta"
@@ -285,17 +350,25 @@
   },
   "inventaire_tables": {
    "vert": true,
-   "compares": 10,
+   "compares": 18,
    "tables": [],
    "tables_base": [
     "alternance_lien",
     "champ",
     "commune",
+    "compatibilite",
+    "compatibilite_domaine",
     "concept",
+    "fait",
     "formation",
-    "insertion_ligne",
+    "identifiant",
+    "indicateur",
+    "lien",
     "lieu",
     "meta",
+    "noeud",
+    "projection_lecture",
+    "regle",
     "source",
     "valeur"
    ],
@@ -304,8 +377,8 @@
   "determinisme": {
    "vert": true,
    "compares": 1,
-   "empreinte_1": "bfb26cdddfc6f4382ca87146aaba5d9d8180b1f8dd78805cc240b45193d0b192",
-   "empreinte_2": "bfb26cdddfc6f4382ca87146aaba5d9d8180b1f8dd78805cc240b45193d0b192",
+   "empreinte_1": "58c9fff0abe02b4125a762a791131f898b0dc97dff7a3e05571fe09a6dbe94c3",
+   "empreinte_2": "58c9fff0abe02b4125a762a791131f898b0dc97dff7a3e05571fe09a6dbe94c3",
    "fichier_identique_octet_pour_octet": true
   }
  }

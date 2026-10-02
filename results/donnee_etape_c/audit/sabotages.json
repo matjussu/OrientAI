@@ -19,12 +19,10 @@
  },
  "portee": {
   "description": "un taux national de santé présenté comme propre à l'université",
-  "cible": "portee_sante",
+  "cible": "construction",
   "rouge_sur_sa_cible": true,
-  "resultat": "base construite",
-  "controles_rouges": [
-   "portee_sante"
-  ]
+  "resultat": "construction refusée",
+  "erreur": "ValueError: psup:27163 sante.passage_national : portée 'universite' contraire à la règle voie_nationale (nationale)"
  },
  "geo": {
   "description": "une coordonnée décalée d'un degré de latitude (environ 111 km)",
@@ -72,12 +70,10 @@
  },
  "insertion": {
   "description": "un taux d'emploi InserSup à 6 mois modifié (+1) : psup:7596, ligne 1",
-  "cible": "insertion_contre_corpus",
+  "cible": "construction",
   "rouge_sur_sa_cible": true,
-  "resultat": "base construite",
-  "controles_rouges": [
-   "insertion_contre_corpus"
-  ]
+  "resultat": "construction refusée",
+  "erreur": "ValueError: fait de:insersup:K4lR3:2400235|taux_emploi_salarie_fr|6|2024 vu deux fois avec des valeurs différentes : {'valeur_num': (64.71, 65.71)}"
  },
  "indicateur_inconnu": {
   "description": "un indicateur d'insertion sans colonne ajouté (doit être refusé à la construction)",
