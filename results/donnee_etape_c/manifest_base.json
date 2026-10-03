@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-10-03T14:22:17+02:00",
+  "genere_le": "2026-10-03T17:50:30+02:00",
   "commande": "python -m src.collect.base_etape_c",
   "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
   "sabotage": null,
@@ -43,13 +43,14 @@
       "sources_statut.csv": "b8e8d247d4411033460b86ed2d708b0d7010afc0121e2e9512c2ea15bb29646c"
     },
     "references_domaines": {
-      "affichage.csv": "a166a6223330b3078e061696b40ff318cb173b95c020c987d079e3b37a2a1a43",
-      "affiche_comme.csv": "91a1325f5d30105f0a8b909c19ae84370495f6149efae82652cd13567157dc5d",
-      "alias_mention.csv": "47ff28c18f0d2d770df13f68f90e74c5cb441bcc76b2429a23bba0e45003f645",
-      "doubles_licences.csv": "d51fdfe3354c2f72d8c313e930c6077f04a1e2afd49470e869cf60db2eed76e2",
-      "nsf.csv": "6140a8bfa6f427b65dd669353dc598f740c347c6e41fcfde5741935a916d6583",
-      "regles_par_type.csv": "6ac395905c785ea0a857750bad0594bff1324ce72952570044e7533818c04713",
-      "secondaires_table_a.csv": "2d0b78750ade5bb1c6b03b89e36e6443bb0b6e0a8b77270df62f190f8b752d1d"
+      "affichage.csv": "27b8f3d45a38571cd7fe9b6ab228b2ef7ec31a749fb12bd47b23575b9053445b",
+      "affiche_comme.csv": "0c790f8700066743a6ca82eab63389abaa3c1cad52647711daf917532c8456a4",
+      "alias_mention.csv": "fda71edd254a07ba11a6b5e467b88c1857a143326ca5c2c1000e5e04eebb56b4",
+      "bts_nsf.csv": "8eefc05f7d41638a0727ca1319b61707b07b1d49dbf950b0fbf957796a8335e9",
+      "doubles_licences.csv": "80fd106fca3a96c2ebbb1c64c59e5ac4c76b084456456ab27a815bbfd81d99cf",
+      "nsf.csv": "75edfe5e0b3af0fa7245e9acdeca22c27060d16a305b6f5084c56a7f0bb08870",
+      "regles_par_type.csv": "787d021e3fb3258d40fa740277f42d7ef40c9d838acbad4c254ad2fc60fa49c7",
+      "secondaires_table_a.csv": "7cc6a4ee1fcf9008f77dcab477514b433e94a1b39f87b75b64d2118b3de552b1"
     },
     "pages_publiques": {
       "manifeste": "results/concordance/manifeste_releve.json",
@@ -90,14 +91,6 @@
       "source au statut de licence SUPPOSÉ : univ_paris_cite_jpo_2026 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
       "source au statut de licence SUPPOSÉ : univ_spn_mmop_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
       "source au statut de licence SUPPOSÉ : univ_toulouse_mmopk_2025_2026 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
-      "rangements à relire (propose) : 100 principal(s) par la règle domaine_double_licence",
-      "rangements à relire (propose) : 12 principal(s) par la règle domaine_mention_alias",
-      "rangements à relire (propose) : 911 principal(s) par la règle domaine_nsf_mefstat11",
-      "rangements à relire (propose) : 810 principal(s) par la règle domaine_par_type",
-      "rangements à relire (propose) : 143 secondaire(s) par la règle domaine_secondaire_inclusion",
-      "rangements à relire (propose) : 601 secondaire(s) par la règle domaine_secondaire_intitule",
-      "rangements à relire (propose) : 59 secondaire(s) par la règle domaine_secondaire_mention",
-      "libellés d'affichage à relire (P12) : 11",
       "mention spécifique (hors liste nationale des mentions de licence) rendue : psup:28557 « mention Sciences biomédicales »",
       "mention spécifique (hors liste nationale des mentions de licence) rendue : psup:36361 « mention Sciences des systèmes communicants »",
       "règle exact_code sur une liste non officielle : universite_de_la_fiche (216)"
@@ -105,8 +98,8 @@
   },
   "sortie": {
     "chemin": "/home/matteo_linux/projets/OrientIA/data/processed/base_etape_c.sqlite",
-    "sha256_fichier": "76d1a9dd51df34e73cecee4e0d1f15c09cf8a683c6ae3d76c978d6d4c47e91b9",
-    "empreinte_canonique": "3e14bdda5f3d04b5a029c0de91526b5032eb179e7a680d3732fdeb57f3b8d1ad",
+    "sha256_fichier": "43bd6039c36d9bda7ff7756da42f803ce7da08b6a4585d45a466bc0b8c3c2545",
+    "empreinte_canonique": "204770a60d9ba156a1163ad055b0e1fee2328add57695b727d01152322f4264b",
     "lignes": {
       "source": 25,
       "champ": 102,
@@ -116,12 +109,12 @@
       "alternance_lien": 503,
       "concept": 1,
       "commune": 34969,
-      "noeud": 4511,
+      "noeud": 4512,
       "identifiant": 13428,
       "indicateur": 40,
       "regle": 23,
       "fait": 1443,
-      "lien": 7828,
+      "lien": 7868,
       "compatibilite": 83,
       "compatibilite_domaine": 17,
       "projection_lecture": 43
@@ -129,7 +122,7 @@
   },
   "exports": {
     "json_octets": 18807470,
-    "json_sha256": "683d7288872a91849189712b07dc1b8a3ddb45c381d9e146b3b9ddb3e0ea9f5f",
+    "json_sha256": "4d7d7ed4594059f1ebb6498c4aa7388773a8fbe24326930dac94e5f6d50d0ccb",
     "csv_octets": 1890731,
     "csv_sha256": "e6afeb246901790fea0a800d1b7a016aea7056c22ae59b51b37efec8800c94a5"
   }

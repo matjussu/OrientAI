@@ -16,7 +16,21 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
-## 03/10/2026, après-midi : domaines, marche M1 prête, rien en prod (ordre 2026-10-03-1255, go M1 Matteo 11295)
+## 03/10/2026, soir : domaines, marche M2 (affichage) prête, rien en prod
+
+Back (`feat/domaines-m2`) : bloc `domaines` dans `/v2/fiches` et la trame v1.3, vue `rangement_lu` (P5), validation
+par règle (T-REGLE-RELUE), décisions de Matteo 11302 et 11307 ; base 2a80b99a9137 / b322d40e7599. Front
+(`OrientAI_Platform`, `feat/domaines-m2`) : frise et panneau par domaines principaux. Rapport et preuves :
+`docs/domaines/m2/RAPPORT.md`. Prod : back d'abord (même séquence volume, variable, merge), puis front.
+
+## 03/10/2026, 15h : domaines, marche M1 EN PROD (go Matteo 11298)
+
+Merge #229 b51087c6, déploiement e66ef565 ; base 76d1a9dd51df / 3e14bdda5f3d lue dans
+`data/embeddings/base_c_20261003_m1/` (variable `ORIENTIA_BASE_C_PATH`) ; cerveau 54c2ee199c5c inchangé ; canary vert ;
+`/v2/fiches` identique à l'avant sur 3 fiches ; 0 tour réel. Retour arrière : variable sur `base_c_20261003`, puis
+revert. Suite : plan de M2 (affichage), `docs/domaines/m2/PLAN-M2.md`.
+
+## 03/10/2026, après-midi : domaines, marche M1 prête (ordre 2026-10-03-1255, go M1 Matteo 11295)
 
 **L'étape 3 des débouchés est en prod depuis le 03/10 à 12h58** (merge #228 6af9a47b, déploiement 6c4f5c11, base
 c84404ba22aa dans `data/embeddings/base_c_20261003/`, témoins verts, 0 tour réel).

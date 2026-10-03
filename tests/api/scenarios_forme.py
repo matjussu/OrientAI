@@ -48,6 +48,10 @@ def base_miniature() -> sqlite3.Connection:
         con.execute("INSERT INTO formation VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", f[:9] + f[10:13])
         con.execute("INSERT INTO lieu VALUES (?,?,?)", (f[0], 0, f[9]))
     con.executemany("INSERT INTO source VALUES (?,?,?)", SOURCES)
+    # Domaines (marche M2) : vue et attributs tenus par des tables du même nom, vides. Sans rangement relu, la trame
+    # n'a pas de bloc `domaines` : les vecteurs du lot B restent rejoués octet pour octet.
+    con.execute("CREATE TABLE rangement_lu (id, role, ordre, cle, libelle, rang)")
+    con.execute("CREATE TABLE noeud (noeud_id, attributs_json)")
     return con
 
 

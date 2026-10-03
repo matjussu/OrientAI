@@ -315,7 +315,7 @@
    "vert": true,
    "compares": 1443,
    "fautes": {},
-   "alarmes": 23,
+   "alarmes": 15,
    "tables": [
     "noeud",
     "identifiant",
@@ -367,8 +367,8 @@
   "determinisme": {
    "vert": true,
    "compares": 1,
-   "empreinte_1": "3e14bdda5f3d04b5a029c0de91526b5032eb179e7a680d3732fdeb57f3b8d1ad",
-   "empreinte_2": "3e14bdda5f3d04b5a029c0de91526b5032eb179e7a680d3732fdeb57f3b8d1ad",
+   "empreinte_1": "204770a60d9ba156a1163ad055b0e1fee2328add57695b727d01152322f4264b",
+   "empreinte_2": "204770a60d9ba156a1163ad055b0e1fee2328add57695b727d01152322f4264b",
    "fichier_identique_octet_pour_octet": true
   }
  }

@@ -15,8 +15,8 @@ docs/domaines/m1/).
   `affiche_comme` d'un poste officiel vers son libellé, hérité par les postes enfants.
 - `rangee_dans` : formation vers un poste officiel, `role` principal ou secondaire. Principal = la mention, la
   spécialité ou le diplôme (deux pour une double licence, marquée `double_diplome` dans les attributs de la
-  formation) ; secondaire = parcours, option, majeure. La raison d'inclusion reste `formation.domaine` et
-  `domaine_regle`, sans changement.
+  formation ; `ordre` 1 et 2 dans l'ordre de l'intitulé, Matteo 11313) ; secondaire = parcours, option,
+  majeure. La raison d'inclusion reste `formation.domaine` et `domaine_regle`, sans changement.
 
 Levier de falsification : les sabotages `rangement_*` de `ORIENTIA_SABOTAGE_SOCLE` (src.collect.graphe_debouches).
 """
@@ -76,6 +76,7 @@ class ReferencesDomaines:
     alias_mention: dict[str, dict] = field(default_factory=dict)
     doubles: dict[str, dict] = field(default_factory=dict)
     secondaires: dict[str, dict] = field(default_factory=dict)
+    bts_nsf: dict[str, dict] = field(default_factory=dict)
 
     @classmethod
     def charger(cls, dossier: Path = REFERENCES) -> "ReferencesDomaines":
@@ -84,9 +85,13 @@ class ReferencesDomaines:
         r.affichage = lire_csv(dossier / "affichage.csv")
         r.affiche_comme = lire_csv(dossier / "affiche_comme.csv")
         r.par_type = lire_csv(dossier / "regles_par_type.csv")
+        ids = [x["id"] for x in r.par_type]
+        if len(ids) != len(set(ids)) or "" in ids:
+            raise ValueError("regles_par_type.csv : identifiant vide ou en double (clé de preuve des liens)")
         r.alias_mention = {x["mention"]: x for x in lire_csv(dossier / "alias_mention.csv")}
         r.doubles = {x["id"]: x for x in lire_csv(dossier / "doubles_licences.csv")}
         r.secondaires = {x["regle_table_a"]: x for x in lire_csv(dossier / "secondaires_table_a.csv")}
+        r.bts_nsf = {x["specialite"]: x for x in lire_csv(dossier / "bts_nsf.csv")}
         return r
 
     def fichiers(self) -> list[Path]:
@@ -97,7 +102,8 @@ class Rangement:
     """Ajoute au graphe (`graphe_debouches.Graphe`) les noeuds de domaine et les liens de rangement."""
 
     def __init__(self, g, formations: list[dict], insersup: list[dict], monmaster: list[dict],
-                 inserjeunes: list[dict], refs: ReferencesDomaines, version) -> None:
+                 inserjeunes: list[dict], refs: ReferencesDomaines, version,
+                 details: dict[str, str] | None = None) -> None:
         self.g = g
         self.formations = sorted(formations, key=lambda f: f["id"])
         self.refs = refs
@@ -108,6 +114,10 @@ class Rangement:
         self.monmaster = {str(r["ifc"]): r for r in monmaster}
         self.inserjeunes = inserjeunes
         self.regles_a = {r.regle: r for r in table_a.charger_table()}
+        # Intitulé officiel et détail Parcoursup (corpus), plus riches que `formation.intitule` : 30 bachelors
+        # d'écoles d'ingénieurs n'y ont que « Formation Bac + 3 » (mesuré le 03/10). Lus par les règles par type.
+        self.details = details or {}
+        self.regle_type: dict[str, dict] = {}
 
     # ── Nomenclatures ──────────────────────────────────────────────────────────────────────
     def _noeud(self, noeud_id: str, libelle: str, regle: str, attributs: dict) -> None:
@@ -157,15 +167,17 @@ class Rangement:
     def affichage(self) -> None:
         for a in self.refs.affichage:
             self._noeud(id_affichage(a["cle"]), a["libelle"], "affichage_eleve",
-                        {"ordre": int(a["ordre"]), "statut": a["statut"]})
+                        {"ordre": int(a["ordre"]), "statut": a["statut"], "relu_par": a["relu_par"] or None,
+                         "relu_le": a["relu_le"] or None})
         for m in self.refs.affiche_comme:
             poste = id_poste(m["nomenclature"], m["niveau"], m["code"])
             if poste not in self.g.noeud:
                 raise ValueError(f"affiche_comme.csv : poste {poste} absent des nomenclatures")
             if id_affichage(m["affichage"]) not in self.g.noeud:
                 raise ValueError(f"affiche_comme.csv : libellé {m['affichage']} absent d'affichage.csv")
-            self._lien(poste, id_affichage(m["affichage"]), "affiche_comme", "affichage_eleve", statut="propose",
-                       motif="libellés d'élève à relire par Matteo avant M2 (P12, Q7)")
+            self._lien(poste, id_affichage(m["affichage"]), "affiche_comme", "affichage_eleve", statut=m["statut"],
+                       relu_par=m["relu_par"], relu_le=m["relu_le"], preuve=f"affiche_comme.csv:{poste}",
+                       motif=m["note"] or None)
 
     # ── Correspondances officielles ───────────────────────────────────────────────────────
     def _secteur_par_libelle(self, types: tuple[str, ...]) -> dict[str, set]:
@@ -192,7 +204,8 @@ class Rangement:
         return None
 
     def _par_type(self, f: dict) -> dict | None:
-        texte = " | ".join(x for x in (f.get("intitule"), f.get("filiere"), f.get("specialite")) if x)
+        texte = " | ".join(x for x in (f.get("intitule"), f.get("filiere"), f.get("specialite"),
+                                       self.details.get(f["id"])) if x)
         for r in self.refs.par_type:
             if r["type"] == f["type"] and r["domaine_regle"] in ("*", f.get("domaine_regle")) \
                     and re.search(r["motif"], texte, re.I):
@@ -235,15 +248,27 @@ class Rangement:
             spe = re.sub(r"\s+-\s+option\s+.*$", "", sans_prefixe(f.get("specialite"), "spécialité"), flags=re.I)
             grp = self.bts.get(norme_libelle(spe))
             if grp and len(grp) == 1:
-                # Position du groupe NSF dans le MEFSTAT11 SUPPOSÉE (D5 du socle) : lien à relire, jamais exact_code.
-                return [{"poste": id_poste("nsf", "grp", next(iter(grp))), "regle": "domaine_nsf_mefstat11",
-                         "statut": "propose", "preuve": f"inserjeunes:{spe}",
+                # Position du groupe NSF dans le MEFSTAT11 SUPPOSÉE (D5 du socle) : le classement d'une spécialité est
+                # relu dans bts_nsf.csv ; sans ligne, le lien reste à relire, jamais exact_code.
+                lu = next(iter(grp))
+                ligne = self.refs.bts_nsf.get(spe)
+                if ligne and ligne["groupe"] != lu:
+                    raise ValueError(f"bts_nsf.csv : {spe} au groupe {ligne['groupe']}, InserJeunes lu {lu}")
+                return [{"poste": id_poste("nsf", "grp", lu), "regle": "domaine_nsf_mefstat11",
+                         "statut": ligne["statut"] if ligne else "propose",
+                         "relu_par": ligne["relu_par"] if ligne else None, "relu_le": ligne["relu_le"] if ligne else None,
+                         "preuve": f"bts_nsf.csv:{spe}",
                          "motif": "groupe NSF lu en positions 7 à 9 du MEFSTAT11 : position supposée (D5)"}]
         r = self._par_type(f)
         if r:
-            return [{"poste": id_poste(r["nomenclature"], r["niveau"], r["code"]), "regle": r["regle"],
-                     "statut": r["statut"], "relu_par": r["relu_par"], "relu_le": r["relu_le"],
-                     "preuve": f"regles_par_type.csv:{r['type']}:{r['motif']}", "motif": r["note"] or None}]
+            self.regle_type[fid] = r
+            postes = [id_poste(r["nomenclature"], r["niveau"], r["code"])]
+            if r.get("code_2"):
+                # Double diplôme d'école (deux principaux, comme une double licence).
+                postes.append(id_poste(r["nomenclature_2"], r["niveau_2"], r["code_2"]))
+            return [{"poste": p, "regle": r["regle"], "statut": r["statut"], "relu_par": r["relu_par"],
+                     "relu_le": r["relu_le"], "preuve": f"regles_par_type.csv:{r['id']}", "motif": r["note"] or None}
+                    for p in postes]
         return []
 
     def secondaires(self, f: dict, principaux: list[str]) -> list[dict]:
@@ -259,10 +284,16 @@ class Rangement:
                     break
             if p:
                 out.append({"poste": p[0], "regle": "domaine_secondaire_mention",
-                            "statut": p[2].get("statut", "exact_code"), "preuve": p[2].get("preuve"),
-                            "motif": p[2].get("motif")})
+                            "statut": p[2].get("statut", "exact_code"), "relu_par": p[2].get("relu_par"),
+                            "relu_le": p[2].get("relu_le"), "preuve": p[2].get("preuve"), "motif": p[2].get("motif")})
             elif m:
                 self.sans_secondaire.append((f["id"], m))
+        r = self.regle_type.get(f["id"])
+        if r and r.get("sec_code"):
+            out.append({"poste": id_poste(r["sec_nomenclature"], r["sec_niveau"], r["sec_code"]),
+                        "regle": "domaine_par_type", "statut": r["statut"], "relu_par": r["relu_par"],
+                        "relu_le": r["relu_le"], "preuve": f"regles_par_type.csv:{r['id']}",
+                        "motif": r["note"] or None})
         # La raison d'inclusion (règle de la table A qui a fait entrer la fiche, lue sur l'intitulé complet de la
         # cartographie et le détail Parcoursup, plus riches que `intitule`) : psup:35342, Économie et gestion parcours
         # Informatique, n'a « informatique » que là.
@@ -270,33 +301,37 @@ class Rangement:
         if regle_inclusion in self.refs.secondaires:
             s = self.refs.secondaires[regle_inclusion]
             out.append({"poste": id_poste(s["nomenclature"], s["niveau"], s["code"]),
-                        "regle": "domaine_secondaire_inclusion", "statut": "propose",
-                        "preuve": f"domaine_regle {regle_inclusion}",
-                        "motif": "raison d'inclusion dans la base (table A), à relire"})
+                        "regle": "domaine_secondaire_inclusion", "statut": s["statut"], "relu_par": s["relu_par"],
+                        "relu_le": s["relu_le"], "preuve": f"domaine_regle {regle_inclusion}",
+                        "motif": "raison d'inclusion dans la base (table A)"})
         texte = " | ".join(x for x in (f.get("intitule"), f.get("specialite")) if x)
         for regle_id in REGLES_SECONDAIRES:
             r = self.regles_a[regle_id]
             if r.intitule and r.intitule.search(table_a._norm(texte)):
                 s = self.refs.secondaires[regle_id]
                 out.append({"poste": id_poste(s["nomenclature"], s["niveau"], s["code"]),
-                            "regle": "domaine_secondaire_intitule", "statut": "propose",
-                            "preuve": f"table A {regle_id}", "motif": "secondaire tiré de l'intitulé, à relire"})
+                            "regle": "domaine_secondaire_intitule", "statut": s["statut"], "relu_par": s["relu_par"],
+                            "relu_le": s["relu_le"], "preuve": f"table A {regle_id}",
+                            "motif": "secondaire tiré de l'intitulé"})
         vus, garde = set(principaux), []
-        aff_p = {self.affiche(p) for p in principaux}
+        montres = set().union(*(self.affiche(p) for p in principaux))
         for s in out:
-            if s["poste"] in vus or self.affiche(s["poste"]) in aff_p:
+            # Un secondaire n'est gardé que s'il montre un libellé de plus que les principaux et les secondaires déjà
+            # gardés (dans l'ordre des sources) ; un poste peut porter deux libellés (Matteo 11302 : secteur 42).
+            if s["poste"] in vus or self.affiche(s["poste"]) <= montres:
                 continue
             vus.add(s["poste"])
+            montres |= self.affiche(s["poste"])
             garde.append(s)
         return garde
 
-    def affiche(self, poste: str) -> str | None:
-        """Libellé d'affichage d'un poste : le sien, sinon celui du plus proche parent (héritage)."""
+    def affiche(self, poste: str) -> frozenset[str]:
+        """Libellés d'affichage d'un poste (un ou plusieurs) : les siens, sinon ceux du plus proche parent (héritage)."""
         while poste:
             if poste in self.aff:
                 return self.aff[poste]
             poste = self.parent.get(poste)
-        return None
+        return frozenset()
 
     def construire(self) -> None:
         self.nomenclature_sise()
@@ -309,12 +344,18 @@ class Rangement:
             spe = re.sub(r",?\s+option\s+.*$", "", r["libelle_formation"], flags=re.I)
             self.bts[norme_libelle(spe)].add(r["code_formation_mefstat11"][6:9])
         self.parent = {de: vers for (de, vers, nat) in self.g.lien if nat == "sous_domaine_de"}
-        self.aff = {de: vers for (de, vers, nat) in self.g.lien if nat == "affiche_comme"}
+        aff: dict[str, set] = defaultdict(set)
+        for (de, vers, nat) in self.g.lien:
+            if nat == "affiche_comme":
+                aff[de].add(vers)
+        self.aff = {k: frozenset(v) for k, v in aff.items()}
         for f in self.formations:
             ps = self.principaux(f)
-            for p in ps:
+            # Deux principaux d'un double diplôme : même niveau (rôle principal tous les deux, marque double_diplome) ;
+            # `ordre` suit l'intitulé (« Mathématiques / Informatique » : Maths puis Informatique), Matteo 11313.
+            for i, p in enumerate(ps, 1):
                 self._lien(f["id"], p["poste"], "rangee_dans", p["regle"], statut=p["statut"], role="principal",
-                           ordre=1, relu_par=p.get("relu_par"), relu_le=p.get("relu_le"), preuve=p.get("preuve"),
+                           ordre=i, relu_par=p.get("relu_par"), relu_le=p.get("relu_le"), preuve=p.get("preuve"),
                            motif=p.get("motif"))
             if len(ps) == 2:
                 n = self.g.noeud[f["id"]]
@@ -323,7 +364,8 @@ class Rangement:
                                                  sort_keys=True)
             for i, s in enumerate(self.secondaires(f, [p["poste"] for p in ps]), 1):
                 self._lien(f["id"], s["poste"], "rangee_dans", s["regle"], statut=s["statut"], role="secondaire",
-                           ordre=i, preuve=s.get("preuve"), motif=s.get("motif"))
+                           ordre=i, relu_par=s.get("relu_par"), relu_le=s.get("relu_le"), preuve=s.get("preuve"),
+                           motif=s.get("motif"))
         if self.sans_secondaire:
             self.alarmes.append(f"{len(self.sans_secondaire)} PASS ou LAS sans secondaire (option ou majeure hors "
                                 f"mention de licence), ex. {self.sans_secondaire[:3]}")
@@ -334,13 +376,63 @@ AFFICHE = """WITH RECURSIVE monte(depart, poste, n) AS (
     SELECT noeud_id, noeud_id, 0 FROM noeud WHERE type_noeud = 'domaine' AND noeud_id NOT LIKE 'dom:aff:%'
     UNION ALL SELECT m.depart, l.vers, m.n + 1 FROM monte m
     JOIN lien l ON l.de = m.poste AND l.nature = 'sous_domaine_de' WHERE m.n < 6),
+porte(depart, n, aff) AS (
+    SELECT m.depart, m.n, a.vers FROM monte m JOIN lien a ON a.de = m.poste AND a.nature = 'affiche_comme'),
 affiche(poste, aff) AS (
-    SELECT m.depart, (SELECT a.vers FROM monte m2 JOIN lien a ON a.de = m2.poste AND a.nature = 'affiche_comme'
-                      WHERE m2.depart = m.depart ORDER BY m2.n LIMIT 1)
-    FROM monte m WHERE m.n = 0)"""
+    SELECT p.depart, p.aff FROM porte p WHERE p.n = (SELECT min(q.n) FROM porte q WHERE q.depart = p.depart))"""
 
 
-def controler(con: sqlite3.Connection) -> dict[str, list]:
+# Vue de lecture des domaines (marche M2) : P5 appliqué aux rangements. Seuls les rangements exact_code ou valide,
+# affichés par un rattachement exact_code ou valide vers un libellé relu (statut « valide » dans affichage.csv), sortent.
+VUE_RANGEMENT = """
+CREATE VIEW rangement_lu AS
+WITH RECURSIVE monte(depart, poste, n) AS (
+    SELECT noeud_id, noeud_id, 0 FROM noeud WHERE type_noeud = 'domaine' AND noeud_id NOT LIKE 'dom:aff:%'
+    UNION ALL SELECT m.depart, l.vers, m.n + 1 FROM monte m
+    JOIN lien l ON l.de = m.poste AND l.nature = 'sous_domaine_de' WHERE m.n < 6),
+porte(depart, n, aff) AS (
+    SELECT m.depart, m.n, a.vers FROM monte m JOIN lien a ON a.de = m.poste AND a.nature = 'affiche_comme'
+    AND a.statut IN ('exact_code', 'valide')),
+affiche(poste, aff) AS (
+    SELECT p.depart, p.aff FROM porte p WHERE p.n = (SELECT min(q.n) FROM porte q WHERE q.depart = p.depart))
+SELECT l.de AS id, l.role AS role, l.ordre AS ordre, l.vers AS poste, substr(af.aff, 9) AS cle, n.libelle AS libelle,
+       CAST(json_extract(n.attributs_json, '$.ordre') AS INTEGER) AS rang
+FROM lien l JOIN affiche af ON af.poste = l.vers JOIN noeud n ON n.noeud_id = af.aff
+WHERE l.nature = 'rangee_dans' AND l.statut IN ('exact_code', 'valide')
+  AND json_extract(n.attributs_json, '$.statut') = 'valide';
+"""
+
+
+EXACTS = ("domaine_mention_insersup", "domaine_secteur_monmaster", "domaine_specialite_but")
+
+
+def regle_relue(refs: ReferencesDomaines, de: str, vers: str, nature: str, regle: str, preuve: str | None) -> tuple:
+    """(statut, relu_par, relu_le) que la ligne de référence d'un lien de domaine lui impose (validation par règle)."""
+    def de_ligne(r: dict | None) -> tuple:
+        return (r["statut"], r["relu_par"] or None, r["relu_le"] or None) if r else ("propose", None, None)
+    preuve = preuve or ""
+    if nature == "sous_domaine_de" or regle in EXACTS:
+        return ("exact_code", None, None)
+    if nature == "affiche_comme":
+        return de_ligne(next((m for m in refs.affiche_comme if f"dom:{m['nomenclature']}:{m['niveau']}:{m['code']}"
+                              == de and id_affichage(m["affichage"]) == vers), None))
+    if preuve.startswith("regles_par_type.csv:"):
+        return de_ligne(next((r for r in refs.par_type if r["id"] == preuve.split(":", 1)[1]), None))
+    if preuve.startswith("bts_nsf.csv:"):
+        return de_ligne(refs.bts_nsf.get(preuve.split(":", 1)[1]))
+    if regle == "domaine_double_licence":
+        return de_ligne(refs.doubles.get(de))
+    if regle in ("domaine_secondaire_inclusion", "domaine_secondaire_intitule"):
+        return de_ligne(refs.secondaires.get((preuve.split() or [""])[-1]))
+    if regle in ("domaine_mention_alias", "domaine_secondaire_mention"):
+        alias = next((a for a in refs.alias_mention.values()
+                      if preuve.endswith(":" + a["libelle_insersup"])), None)
+        return de_ligne(alias) if alias or regle == "domaine_mention_alias" else ("exact_code", None, None)
+    return ("?", None, None)
+
+
+def controler(con: sqlite3.Connection, refs: ReferencesDomaines | None = None) -> dict[str, list]:
+    refs = refs or ReferencesDomaines.charger()
     q = lambda sql: [tuple(r) for r in con.execute(sql).fetchall()]  # noqa: E731
 
     def principal(a: str) -> str:
@@ -366,11 +458,12 @@ def controler(con: sqlite3.Connection) -> dict[str, list]:
                LIMIT 5"""),
         "T-AFFICHAGE": q(f"""{AFFICHE} SELECT l.de, l.vers FROM lien l LEFT JOIN affiche a ON a.poste = l.vers
             WHERE {principal('l')} AND a.aff IS NULL LIMIT 5"""),
-        "T-SECONDAIRE": q(f"""{AFFICHE} SELECT s.de, s.vers, p.vers FROM lien s
-            JOIN lien p ON p.de = s.de AND {principal('p')}
-            LEFT JOIN affiche sa ON sa.poste = s.vers LEFT JOIN affiche pa ON pa.poste = p.vers
-            WHERE s.nature = 'rangee_dans' AND s.role = 'secondaire'
-            AND (s.vers = p.vers OR sa.aff = pa.aff) LIMIT 5"""),
+        # Un secondaire doit montrer au moins un libellé que les principaux ne montrent pas (contrat 16.4).
+        "T-SECONDAIRE": q(f"""{AFFICHE} SELECT s.de, s.vers FROM lien s
+            WHERE s.nature = 'rangee_dans' AND s.role = 'secondaire' AND NOT EXISTS (
+                SELECT 1 FROM affiche sa WHERE sa.poste = s.vers AND sa.aff NOT IN (
+                    SELECT pa.aff FROM lien p JOIN affiche pa ON pa.poste = p.vers
+                    WHERE p.de = s.de AND {principal('p')})) LIMIT 5"""),
         "T-NATURES": q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
             JOIN noeud b ON b.noeud_id = l.vers WHERE
             (l.nature = 'rangee_dans' AND NOT (a.type_noeud = 'formation' AND b.type_noeud = 'domaine'
@@ -380,6 +473,13 @@ def controler(con: sqlite3.Connection) -> dict[str, list]:
             OR (l.nature = 'affiche_comme' AND NOT (a.type_noeud = 'domaine' AND b.noeud_id LIKE 'dom:aff:%'))
             LIMIT 5"""),
     }
+    # Validation par règle (plan M2, 1.1) : un lien ne change de statut que par sa ligne de référence.
+    fautes["T-REGLE-RELUE"] = [
+        (de, vers, nature, (statut, relu_par, relu_le), attendu)
+        for de, vers, nature, regle, preuve, statut, relu_par, relu_le in con.execute(
+            "SELECT de, vers, nature, regle_id, preuve, statut, relu_par, relu_le FROM lien "
+            "WHERE nature IN ('rangee_dans', 'sous_domaine_de', 'affiche_comme') ORDER BY de, vers")
+        if (attendu := regle_relue(refs, de, vers, nature, regle, preuve)) != (statut, relu_par, relu_le)][:5]
     return {k: v for k, v in fautes.items() if v}
 
 
@@ -421,6 +521,10 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version, role, ordre) VALUES "
                     "(?, 'dom:nsf:grp:326', 'rangee_dans', 'propose', 'domaine_secondaire_intitule', 'sabotage', "
                     "'secondaire', 9)", (de,))
+    elif nom == "rangement_relu_sans_regle":
+        # Un rattachement d'affichage passé « valide » dans la base sans que sa ligne de référence le soit.
+        con.execute("UPDATE lien SET statut = 'valide', relu_par = 'sabotage', relu_le = '2026-10-03' WHERE rowid = "
+                    "(SELECT min(rowid) FROM lien WHERE nature = 'affiche_comme' AND statut = 'propose')")
     elif nom == "rangement_nature":
         con.execute("UPDATE lien SET vers = 'dom:aff:info' WHERE rowid = (SELECT min(rowid) FROM lien "
                     "WHERE nature = 'rangee_dans' AND role = 'principal')")

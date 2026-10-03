@@ -19,7 +19,7 @@ import re
 import sqlite3
 from pathlib import Path
 
-from src.api import forme
+from src.api import domaines, forme
 from src.base_c import SANS_SESSION, montre_au_modele
 
 SABOTAGES = ("fiches_appel_modele", "fiche_chiffre_invente", "fiches_sans_validation", "fiches_avec_insertion",
@@ -157,4 +157,9 @@ def lire(con: sqlite3.Connection, ids: list[str], appeler_modele=None) -> dict:
     for i in ids:
         fi = fiche(con, i, regles, libelles)
         (fiches.append(fi) if fi else inconnus.append(i))
+    # Domaines (marche M2, trame v1.3) : bloc absent quand aucun principal n'est relu ; le front garde `domaine`.
+    blocs = domaines.lire(con, [fi["id"] for fi in fiches])
+    for fi in fiches:
+        if blocs.get(fi["id"]):
+            fi["domaines"] = blocs[fi["id"]]
     return {"fiches": fiches, "inconnus": inconnus}

@@ -725,3 +725,32 @@ statique, harness d'interactions, axe dans un vrai Chromium, 0 erreur console, r
    **Décision de Jarvis (02/10, relecture du palier 4) : retenu tel quel.** « 0 erreur console » vaut quand la route
    répond ; route en panne, rien hors du journal réseau du navigateur. La vérification compte ces messages et les
    affiche, elle ne les filtre pas en silence.
+
+## 17. Amendement v1.3 : domaines (marche M2, ordre 2026-10-03-1255, 03/10/2026)
+
+Plan : `docs/domaines/m2/PLAN-M2.md` ; décisions de Matteo : 11295, 11302 et 11307, relayées par Jarvis.
+
+1. **Interface (ajout seul).** Dans la trame `formations` (v1.3) et dans chaque fiche de `GET /v2/fiches`, un bloc
+   `domaines` : `{principaux: [{cle, libelle}], secondaires: [{cle, libelle}], double_diplome}`. Il est lu dans la vue
+   `rangement_lu` (`src/api/domaines.py`) et n'apparaît que si un rangement principal est relu (P5 du contrat des
+   débouchés). Les 12 clés sont celles de `data/reference/domaines/affichage.csv`. Le champ `domaine` (5 valeurs) reste,
+   pour les messages et les favoris déjà stockés.
+2. **Rétrocompatibilité.** `FormationBlocSchema` et le schéma de `/v2/fiches` sont en `passthrough` : le front de prod
+   garde la clé sans effet. Vecteur V17 : le flux V16 avec le bloc, rejoué octet pour octet par la route
+   (`tests/api/test_forme_route.py`). Côté front, le test de V17 est le même que celui de V16 : lu par le client de
+   prod, et levier `.strict()` qui le fait rougir. C'est la preuve que le back de M2 se déploie seul.
+3. **Garantie G-P11 : aucun rangement non relu n'est affiché.** Levier : une copie de la base où un rattachement, un
+   libellé ou un rangement principal repasse « propose » ; la fiche n'a plus de bloc (`tests/test_domaines.py`,
+   `test_p5_un_rangement_non_relu_ne_s_affiche_pas`, avec son témoin positif sur la base propre).
+4. **Garantie G-P12 : un secondaire ne répète jamais un principal** (vérifié sur les 3 945 fiches de la base).
+5. **Libellés d'interface relus par Matteo (11313, relayé par Jarvis)** : « Avec aussi : » (secondaires) et
+   « Double licence : A et B », dans l'ordre de l'intitulé (« Mathématiques / Informatique » : « Double licence :
+   Maths et Informatique »). Pour les deux doubles diplômes d'école (psup:31250, psup:42873), le front écrit « Double
+   diplôme : A et B », variante non soumise en tant que telle. Teintes : celles des captures, gardées (11313).
+6. **Poursuites** : seulement entre formations qui partagent un domaine principal (11313).
+7. **Front (palier suivant)** : la frise range par domaine principal (une double licence dans ses deux couloirs, comptée
+   une fois), les filtres et le panneau suivent les 12 libellés, avec les secondaires en « Avec aussi : » ; sans bloc,
+   le champ `domaine` comme avant.
+8. **Le cerveau ne change pas** : `src/v2/` intact, `src_v2_sha` 54c2ee199c5c ; `src/api/` n'entre pas dans cette
+   empreinte.
+

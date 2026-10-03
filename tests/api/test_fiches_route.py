@@ -90,6 +90,12 @@ def base_miniature() -> sqlite3.Connection:
     # Vues de lecture de la vraie base (socle débouchés) : la miniature les tient par une vue et une table du même nom.
     con.execute("CREATE VIEW valeur_lue AS SELECT * FROM valeur")
     con.execute("CREATE TABLE insertion_lue (id, taux_emploi_12m, taux_poursuite_etudes)")
+    # Domaines (marche M2) : la vue `rangement_lu` et les attributs des noeuds, tenus par des tables du même nom.
+    con.execute("CREATE TABLE rangement_lu (id, role, ordre, cle, libelle, rang)")
+    con.execute("CREATE TABLE noeud (noeud_id, attributs_json)")
+    con.executemany("INSERT INTO rangement_lu VALUES (?,?,?,?,?,?)",
+                    [("psup:101", "principal", 1, "maths", "Maths", 2),
+                     ("psup:101", "secondaire", 1, "info", "Informatique", 1)])
     for f in FORMATIONS:
         con.execute("INSERT INTO formation VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", f[:13])
         con.execute("INSERT INTO lieu VALUES (?,?,?)", (f[0], 0, f[13]))
@@ -195,6 +201,16 @@ def test_lecture_ordre_inconnus_et_rubriques(client):
     assert [c["valeur"] for c in rub["bac_admis"]] == [61, 39, 0]
     assert {c["champ"] for c in rub["cout"]} == {"cout.droits_inscription_eur", "cout.cvec_eur"}
     assert f["absences"] == []
+
+
+def test_bloc_domaines_seulement_quand_un_principal_est_relu(client):
+    # Marche M2 (trame v1.3) : psup:101 a un principal et un secondaire relus ; les autres fiches n'ont pas de bloc,
+    # le front garde alors le champ `domaine`.
+    fiches = {f["id"]: f for f in get(client).json()["fiches"]}
+    assert fiches["psup:101"]["domaines"] == {"principaux": [{"cle": "maths", "libelle": "Maths"}],
+                                              "secondaires": [{"cle": "info", "libelle": "Informatique"}],
+                                              "double_diplome": False}
+    assert "domaines" not in fiches["mm:0900828A12M7"] and "domaines" not in fiches["psup_app:103"]
 
 
 def test_absences_avec_la_raison_de_la_base(client):

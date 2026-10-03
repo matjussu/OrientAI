@@ -88,6 +88,21 @@ def test_v15_meme_flux_que_v12():
     assert VECTEURS["V15"]["flux"] == VECTEURS["V12"]["flux"]
 
 
+def test_v17_trame_v13_rejouee_avec_rangements(monkeypatch, con):
+    # Marche M2 des domaines (contrat du panneau, section 17) : le scénario de V12 (= V16) sur une base dont psup:101 et
+    # psup:102 ont un rangement relu, psup_app:103 aucun ; le flux est V17 octet pour octet.
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
+    con.executemany("INSERT INTO rangement_lu VALUES (?,?,?,?,?,?)",
+                    [("psup:101", "principal", 1, "info", "Informatique", 1),
+                     ("psup:102", "principal", 1, "info", "Informatique", 1),
+                     ("psup:102", "secondaire", 1, "maths", "Maths", 2)])
+    attendu = [f for f in VECTEURS["V17"]["flux"] if f.startswith("data: ")]
+    assert jouer(monkeypatch, con, "V12") == attendu
+    # Témoin : sans rangement, le même scénario redonne V16, sans bloc.
+    con.execute("DELETE FROM rangement_lu")
+    assert jouer(monkeypatch, con, "V12") == [f for f in VECTEURS["V16"]["flux"] if f.startswith("data: ")]
+
+
 # ─────────────────────────── G5 : ordre ───────────────────────────
 
 def _ordre_v11(types: list[str]) -> bool:
