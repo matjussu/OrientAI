@@ -130,10 +130,13 @@ def test_licence_de_maths_avec_de_l_info():
 @SANS_BASE
 def test_double_licence_deux_principaux_au_meme_rang():
     con = lecture(VRAIE_BASE)
-    for fid in ("psup:28912", "psup:47244"):  # Droit et Informatique, deux formes d'intitulé
+    # Même niveau (deux principaux), `ordre` dans l'ordre de l'intitulé (Matteo 11313) : « Droit, Informatique » puis
+    # « Informatique / Droit ».
+    for fid, attendu in (("psup:28912", [("dom:sise:sect:36", 1), ("dom:sise:sect:14", 2)]),
+                         ("psup:47244", [("dom:sise:sect:14", 1), ("dom:sise:sect:36", 2)])):
         r = con.execute("SELECT vers, ordre FROM lien WHERE de = ? AND nature = 'rangee_dans' AND role = 'principal' "
-                        "ORDER BY vers", (fid,)).fetchall()
-        assert r == [("dom:sise:sect:14", 1), ("dom:sise:sect:36", 1)]
+                        "ORDER BY ordre", (fid,)).fetchall()
+        assert r == attendu
         attributs = con.execute("SELECT attributs_json FROM noeud WHERE noeud_id = ?", (fid,)).fetchone()[0]
         assert '"double_diplome": true' in attributs
 
@@ -185,7 +188,8 @@ def test_bloc_domaines_des_cas_de_matteo():
     assert d["psup:35342"] == {"principaux": [{"cle": "eco_gestion", "libelle": "Économie et gestion"}],
                                "secondaires": [{"cle": "info", "libelle": "Informatique"}], "double_diplome": False}
     assert [p["cle"] for p in d["psup:11638"]["principaux"]] == ["maths"]
-    assert {p["cle"] for p in d["psup:28912"]["principaux"]} == {"info", "droit"} and d["psup:28912"]["double_diplome"]
+    # Ordre de l'intitulé (Matteo 11313) : « Licence Droit, Informatique ».
+    assert [p["cle"] for p in d["psup:28912"]["principaux"]] == ["droit", "info"] and d["psup:28912"]["double_diplome"]
     # CY Tech (Matteo 11302) : Sciences de l'ingénieur, puis Mathématique et informatique affiché Maths et Informatique.
     assert [p["cle"] for p in d["psup:31236"]["principaux"]] == ["ingenieur"]
     assert {s["cle"] for s in d["psup:31236"]["secondaires"]} == {"maths", "info"}
@@ -227,7 +231,7 @@ def test_trame_et_fiches_portent_le_bloc():
     from src.api import fiches, forme
     con = lecture(VRAIE_BASE)
     r = fiches.lire(con, ["psup:28912", "psup:35342"])
-    assert [f["domaines"]["principaux"][0]["cle"] for f in r["fiches"]] == ["info", "eco_gestion"]
+    assert [f["domaines"]["principaux"][0]["cle"] for f in r["fiches"]] == ["droit", "eco_gestion"]
     t = forme.formations({"designees": ["psup:28912"], "valeurs_designees": []}, con)
     f = t["blocs"][0]["formations"][0]
     assert f["domaine"] == "informatique" and f["domaines"]["double_diplome"] is True

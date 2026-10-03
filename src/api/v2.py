@@ -50,7 +50,7 @@ PROMPT = "v4"
 ATTENDU = {
     "src_v2_sha": "54c2ee199c5c",
     "prompt_fichier_sha": "380505e5c9ff",
-    "base_sha256": "2a80b99a91371eddb55847c7c149e699fe8826599f45ec677fa514d4ed825c55",
+    "base_sha256": "43bd6039c36d9bda7ff7756da42f803ce7da08b6a4585d45a466bc0b8c3c2545",
     "corpus_sha": "fd3d2ac321f1",
 }
 

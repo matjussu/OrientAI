@@ -15,8 +15,8 @@ docs/domaines/m1/).
   `affiche_comme` d'un poste officiel vers son libellé, hérité par les postes enfants.
 - `rangee_dans` : formation vers un poste officiel, `role` principal ou secondaire. Principal = la mention, la
   spécialité ou le diplôme (deux pour une double licence, marquée `double_diplome` dans les attributs de la
-  formation) ; secondaire = parcours, option, majeure. La raison d'inclusion reste `formation.domaine` et
-  `domaine_regle`, sans changement.
+  formation ; `ordre` 1 et 2 dans l'ordre de l'intitulé, Matteo 11313) ; secondaire = parcours, option,
+  majeure. La raison d'inclusion reste `formation.domaine` et `domaine_regle`, sans changement.
 
 Levier de falsification : les sabotages `rangement_*` de `ORIENTIA_SABOTAGE_SOCLE` (src.collect.graphe_debouches).
 """
@@ -351,9 +351,11 @@ class Rangement:
         self.aff = {k: frozenset(v) for k, v in aff.items()}
         for f in self.formations:
             ps = self.principaux(f)
-            for p in ps:
+            # Deux principaux d'un double diplôme : même niveau (rôle principal tous les deux, marque double_diplome) ;
+            # `ordre` suit l'intitulé (« Mathématiques / Informatique » : Maths puis Informatique), Matteo 11313.
+            for i, p in enumerate(ps, 1):
                 self._lien(f["id"], p["poste"], "rangee_dans", p["regle"], statut=p["statut"], role="principal",
-                           ordre=1, relu_par=p.get("relu_par"), relu_le=p.get("relu_le"), preuve=p.get("preuve"),
+                           ordre=i, relu_par=p.get("relu_par"), relu_le=p.get("relu_le"), preuve=p.get("preuve"),
                            motif=p.get("motif"))
             if len(ps) == 2:
                 n = self.g.noeud[f["id"]]

@@ -870,8 +870,9 @@ l'autre. Les domaines Onisep ne sont pas un ancrage (ODbL, Q8).
 
 - Principal : la mention (licence), la spécialité (BUT, BTS), le secteur MonMaster (master), sinon une règle par type
   (`regles_par_type.csv`). PASS, LAS, IFSI et paramédical : Santé (NSF 331), décisions Q3 et Q4.
-- Double licence (`doubles_licences.csv`) : deux principaux d'ordre 1 et `double_diplome` dans les attributs de la
-  formation ; une licence avec un autre diplôme (DU, parcours d'établissement) garde un seul principal (Q6).
+- Double licence (`doubles_licences.csv`) : deux principaux de même niveau et `double_diplome` dans les attributs de
+  la formation ; leur `ordre` (1 puis 2) suit l'intitulé, et l'affichage aussi (« Double licence : Maths et
+  Informatique » pour « Mathématiques / Informatique », Matteo 11313) ; une licence avec un autre diplôme (DU, parcours d'établissement) garde un seul principal (Q6).
 - Secondaire : la raison d'inclusion (`formation.domaine_regle`), les règles d'intitulé de la table A, la majeure ou
   l'option des LAS et PASS ; jamais un secondaire affiché comme un principal.
 - La raison d'inclusion reste `formation.domaine` et `domaine_regle`, sans changement : elle définit le périmètre.
