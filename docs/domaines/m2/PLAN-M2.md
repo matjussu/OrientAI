@@ -169,7 +169,8 @@ mot de la liste de jargon, échoue ; la date de relecture de Matteo est dans le 
 
 Validées : toutes les règles selon la reco, y compris les deux « à trancher » (formations data d'écoles de commerce
 et de Centrale Lyon : principal Économie et gestion, secondaire Informatique) et le secondaire Informatique des MP2I.
-Relecteur posé sur chaque ligne de référence (« Matteo (11302, ...) », 03/10). Ce qui reste `propose` : les 31
+Relecteur posé sur chaque ligne de référence (« Matteo (11302, ...) », 03/10). Ce qui reste `propose` : les 28 (31 avant que les 3 rattachements artistiques demandés par Matteo soient posés
+valides)
 rattachements d'affichage qu'aucun principal n'utilise ; un seul porte des secondaires (discipline 33
 « Pluridisciplinaire sciences ») depuis la règle MICA de 11307 (le secteur 12 « Génie civil » n'en porte plus). Ces
 secondaires ne s'affichent pas tant que leur rattachement n'est pas relu (P5).

@@ -107,6 +107,7 @@ type:C-MPSI;cpge;oui;valider (déjà approuvé);validé (11302) selon la reco
 type:C-PCSI-TPC;cpge;oui;valider (déjà approuvé);validé (11302) selon la reco
 type:C-PTSI-TSI;cpge;oui;valider (déjà approuvé);validé (11302) selon la reco
 type:C-TB;cpge;non;valider : technologie et biologie, Sciences de la vie, comme la BCPST;validé (11302) selon la reco
+type:E-CPI-NUMERIQUE;ecole_ingenieur;non;valider : principal Sciences de l'ingénieur, secondaire Informatique (plan M2, section 8);ajouté et validé (Matteo 11307)
 type:E-DATA-BUSINESS;ecole_ingenieur;non;"à trancher : Centrale Lyon, data science pour l'entreprise ; reco principal Économie et gestion, Informatique en secondaire";validé (11302) : principal Économie et gestion, secondaire Informatique
 type:E-DATA-IA;ecole_ingenieur;non;valider;validé (11302) selon la reco
 type:E-DEFAUT;ecole_ingenieur;non;valider;validé (11302) selon la reco
@@ -115,7 +116,7 @@ type:E-DOUBLE-HUMANITES;ecole_ingenieur;non;"valider : double diplôme d'école,
 type:E-EMIR;ecole_ingenieur;non;valider : électronique d'abord, Informatique en secondaire;validé (11302) selon la reco
 type:E-INFO-ELECTRONIQUE;ecole_ingenieur;non;valider : Informatique d'abord, électronique en secondaire;validé (11302) selon la reco
 type:E-MATHS-INFO;ecole_ingenieur;non;valider : secteur Mathématique et informatique (affiché Informatique);modifié (11302 commentaires) : principal Sciences de l'ingénieur, secondaire Mathématique et informatique
-type:E-MICA;ecole_ingenieur;non;valider : mathématiques et informatique d'abord, génie civil en secondaire;validé (11302) selon la reco
+type:E-MICA;ecole_ingenieur;non;valider : principal Sciences de l'ingénieur, secondaire Mathématique et informatique (plan M2, section 8);modifié et validé (Matteo 11307) : principal Sciences de l'ingénieur, secondaire Mathématique et informatique
 type:E-ROBOTIQUE;ecole_ingenieur;non;valider : robotique d'abord, Informatique en secondaire;validé (11302) selon la reco
 type:S-DIPLOME-ETAT;diplome_sante;non;déjà validé (Matteo 11295);déjà validé (11295)
 type:S-IFSI;ifsi;non;déjà validé (Matteo 11295);déjà validé (11295)

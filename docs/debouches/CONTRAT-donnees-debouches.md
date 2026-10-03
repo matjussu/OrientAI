@@ -908,7 +908,7 @@ Garantie structurelle, non sabotable sans réécrire le schéma : `role` est rem
 - `rangement_lu` rend les rangements `exact_code` ou `valide`, affichés par un rattachement `exact_code` ou `valide`
   vers un libellé relu. Une formation sans principal affichable n'a pas de bloc `domaines` : l'élève voit l'affichage
   d'avant.
-- Rattachements non relus au 03/10 (base 1ecf21bbc076 et suivantes) : 31, dont aucun ne porte de principal ; un porte
+- Rattachements non relus au 03/10 (base 2a80b99a9137) : 28, dont aucun ne porte de principal ; un porte
   des secondaires (discipline 33 « Pluridisciplinaire sciences »), qui ne s'affichent donc pas.
 
 ## Annexe A. Format de relevé « selon l'établissement »

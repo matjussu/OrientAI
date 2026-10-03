@@ -1,0 +1,24 @@
+{
+ "sorties_comparees": 27711,
+ "cles_seulement_ancien": [],
+ "cles_seulement_nouveau": [],
+ "ecarts_hors_bloc_domaines": 11,
+ "exemples_ecarts": [
+  "bc_lire_fiche|psup:35342",
+  "comparer_debouches|psup:35324|psup:35342",
+  "comparer_debouches|psup:35342|psup:35359",
+  "comparer|psup:35324|psup:35342",
+  "comparer|psup:35342|psup:35359",
+  "fiches|02250",
+  "trame_paire|psup:35324|psup:35342",
+  "trame_paire|psup:35342|psup:35359",
+  "trame|psup:35342",
+  "v2_lire_fiche|psup:35342|detail"
+ ],
+ "sorties_portant_le_bloc": {
+  "fiches": 79,
+  "trame_paire": 3944,
+  "trame": 3945
+ },
+ "sorties_du_cerveau_portant_le_bloc": []
+}
