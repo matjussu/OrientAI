@@ -1090,7 +1090,9 @@ def main(argv: list[str] | None = None) -> int:
     rangement = graphe_domaines.Rangement(
         constructeur_graphe.g, lignes.formation, lire_csv(chemin_verifie("insersup")),
         json.loads(chemin_verifie("monmaster_2025").read_text(encoding="utf-8")),
-        lire_csv(chemin_verifie("inserjeunes_bts")), refs_domaines, constructeur_graphe.version)
+        lire_csv(chemin_verifie("inserjeunes_bts")), refs_domaines, constructeur_graphe.version,
+        {f"psup:{f['cod_aff_form']}": " ".join(str(f.get(k) or "") for k in ("intitule_officiel", "detail"))
+         for f in corpus if f.get("source") == "parcoursup" and f.get("cod_aff_form")})
     rangement.construire()
     graphe["noeud"] = list(constructeur_graphe.g.noeud.values())
     graphe["lien"] = list(constructeur_graphe.g.lien.values())

@@ -28,6 +28,18 @@ script, `regles_a_valider.csv`).
 
 ### 1.2 Règles à valider (52, regroupées par ligne de référence)
 
+**Mise à jour (03/10, demande de Jarvis) : la liste qui fait foi est `regles_a_valider.csv`**, générée par
+`regles_a_valider.py` sur la base de la branche. Elle a 128 lignes : 84 règles de rangement, une ligne par règle et par
+type, plus les 33 rattachements d'affichage et les 11 libellés effectivement appliqués. 2 629 liens à relire sur 2 026
+formations.
+- Chaque ligne de `regles_par_type.csv` a un identifiant unique, qui est la clé de preuve de ses liens. L'ancienne
+  ligne « ecole_ingenieur » en cachait deux.
+- Règles fines ajoutées : 8 pour les écoles (dont 2 doubles diplômes d'école à deux principaux) et une pour les
+  formations data d'écoles de commerce, marquée « à trancher ».
+- Colonnes `deja_valide_11298` (16 règles) et `reco_claudette`, tirées de `avis_regles.csv` ; une règle sans avis fait
+  échouer le script.
+- Le tableau ci-dessous est l'état d'avant cette mise à jour, gardé comme trace.
+
 État de la base de prod : 2 026 formations ont au moins un rangement `propose` (2 636 liens). Les 13 règles du haut
 couvrent 1 756 de ces 2 026 formations (86,7 %). Les cinq marquées (*) ont déjà été approuvées à l'oral par Matteo (« ce que tu me dis me
 semble très bien », relayé par Jarvis) ; il faut le numéro de son message pour les tracer.

@@ -84,6 +84,9 @@ class ReferencesDomaines:
         r.affichage = lire_csv(dossier / "affichage.csv")
         r.affiche_comme = lire_csv(dossier / "affiche_comme.csv")
         r.par_type = lire_csv(dossier / "regles_par_type.csv")
+        ids = [x["id"] for x in r.par_type]
+        if len(ids) != len(set(ids)) or "" in ids:
+            raise ValueError("regles_par_type.csv : identifiant vide ou en double (clé de preuve des liens)")
         r.alias_mention = {x["mention"]: x for x in lire_csv(dossier / "alias_mention.csv")}
         r.doubles = {x["id"]: x for x in lire_csv(dossier / "doubles_licences.csv")}
         r.secondaires = {x["regle_table_a"]: x for x in lire_csv(dossier / "secondaires_table_a.csv")}
@@ -97,7 +100,8 @@ class Rangement:
     """Ajoute au graphe (`graphe_debouches.Graphe`) les noeuds de domaine et les liens de rangement."""
 
     def __init__(self, g, formations: list[dict], insersup: list[dict], monmaster: list[dict],
-                 inserjeunes: list[dict], refs: ReferencesDomaines, version) -> None:
+                 inserjeunes: list[dict], refs: ReferencesDomaines, version,
+                 details: dict[str, str] | None = None) -> None:
         self.g = g
         self.formations = sorted(formations, key=lambda f: f["id"])
         self.refs = refs
@@ -108,6 +112,10 @@ class Rangement:
         self.monmaster = {str(r["ifc"]): r for r in monmaster}
         self.inserjeunes = inserjeunes
         self.regles_a = {r.regle: r for r in table_a.charger_table()}
+        # Intitulé officiel et détail Parcoursup (corpus), plus riches que `formation.intitule` : 30 bachelors
+        # d'écoles d'ingénieurs n'y ont que « Formation Bac + 3 » (mesuré le 03/10). Lus par les règles par type.
+        self.details = details or {}
+        self.regle_type: dict[str, dict] = {}
 
     # ── Nomenclatures ──────────────────────────────────────────────────────────────────────
     def _noeud(self, noeud_id: str, libelle: str, regle: str, attributs: dict) -> None:
@@ -192,7 +200,8 @@ class Rangement:
         return None
 
     def _par_type(self, f: dict) -> dict | None:
-        texte = " | ".join(x for x in (f.get("intitule"), f.get("filiere"), f.get("specialite")) if x)
+        texte = " | ".join(x for x in (f.get("intitule"), f.get("filiere"), f.get("specialite"),
+                                       self.details.get(f["id"])) if x)
         for r in self.refs.par_type:
             if r["type"] == f["type"] and r["domaine_regle"] in ("*", f.get("domaine_regle")) \
                     and re.search(r["motif"], texte, re.I):
@@ -241,9 +250,14 @@ class Rangement:
                          "motif": "groupe NSF lu en positions 7 à 9 du MEFSTAT11 : position supposée (D5)"}]
         r = self._par_type(f)
         if r:
-            return [{"poste": id_poste(r["nomenclature"], r["niveau"], r["code"]), "regle": r["regle"],
-                     "statut": r["statut"], "relu_par": r["relu_par"], "relu_le": r["relu_le"],
-                     "preuve": f"regles_par_type.csv:{r['type']}:{r['motif']}", "motif": r["note"] or None}]
+            self.regle_type[fid] = r
+            postes = [id_poste(r["nomenclature"], r["niveau"], r["code"])]
+            if r.get("code_2"):
+                # Double diplôme d'école (deux principaux, comme une double licence).
+                postes.append(id_poste(r["nomenclature_2"], r["niveau_2"], r["code_2"]))
+            return [{"poste": p, "regle": r["regle"], "statut": r["statut"], "relu_par": r["relu_par"],
+                     "relu_le": r["relu_le"], "preuve": f"regles_par_type.csv:{r['id']}", "motif": r["note"] or None}
+                    for p in postes]
         return []
 
     def secondaires(self, f: dict, principaux: list[str]) -> list[dict]:
@@ -263,6 +277,12 @@ class Rangement:
                             "motif": p[2].get("motif")})
             elif m:
                 self.sans_secondaire.append((f["id"], m))
+        r = self.regle_type.get(f["id"])
+        if r and r.get("sec_code"):
+            out.append({"poste": id_poste(r["sec_nomenclature"], r["sec_niveau"], r["sec_code"]),
+                        "regle": "domaine_par_type", "statut": r["statut"], "relu_par": r["relu_par"],
+                        "relu_le": r["relu_le"], "preuve": f"regles_par_type.csv:{r['id']}",
+                        "motif": r["note"] or None})
         # La raison d'inclusion (règle de la table A qui a fait entrer la fiche, lue sur l'intitulé complet de la
         # cartographie et le détail Parcoursup, plus riches que `intitule`) : psup:35342, Économie et gestion parcours
         # Informatique, n'a « informatique » que là.
@@ -284,9 +304,11 @@ class Rangement:
         vus, garde = set(principaux), []
         aff_p = {self.affiche(p) for p in principaux}
         for s in out:
+            # Ni un principal, ni deux secondaires affichés pareil : le premier dans l'ordre des sources est gardé.
             if s["poste"] in vus or self.affiche(s["poste"]) in aff_p:
                 continue
             vus.add(s["poste"])
+            aff_p.add(self.affiche(s["poste"]))
             garde.append(s)
         return garde
 
@@ -323,7 +345,8 @@ class Rangement:
                                                  sort_keys=True)
             for i, s in enumerate(self.secondaires(f, [p["poste"] for p in ps]), 1):
                 self._lien(f["id"], s["poste"], "rangee_dans", s["regle"], statut=s["statut"], role="secondaire",
-                           ordre=i, preuve=s.get("preuve"), motif=s.get("motif"))
+                           ordre=i, relu_par=s.get("relu_par"), relu_le=s.get("relu_le"), preuve=s.get("preuve"),
+                           motif=s.get("motif"))
         if self.sans_secondaire:
             self.alarmes.append(f"{len(self.sans_secondaire)} PASS ou LAS sans secondaire (option ou majeure hors "
                                 f"mention de licence), ex. {self.sans_secondaire[:3]}")
