@@ -1,0 +1,115 @@
+niveau;code;libelle;parent
+domaine;1;Domaines disciplinaires;
+domaine;2;Domaines technico-professionnels de la production;
+domaine;3;Domaines technico-professionnels des services;
+domaine;4;Domaines du développement personnel;
+sous_domaine;10;Formations générales;1
+sous_domaine;11;Mathématiques et sciences;1
+sous_domaine;12;Sciences humaines et droit;1
+sous_domaine;13;Lettres et arts;1
+sous_domaine;20;Spécialités pluri-technologiques de production;2
+sous_domaine;21;Agriculture, pêche, forêt et espaces verts;2
+sous_domaine;22;Transformations;2
+sous_domaine;23;Génie civil, construction et bois;2
+sous_domaine;24;Matériaux souples;2
+sous_domaine;25;Mécanique, électricité, électronique;2
+sous_domaine;30;Spécialités plurivalentes des services;3
+sous_domaine;31;Echanges et gestion;3
+sous_domaine;32;Communication et information;3
+sous_domaine;33;Services aux personnes;3
+sous_domaine;34;Services à la collectivité;3
+sous_domaine;41;Capacités individuelles et sociales;4
+sous_domaine;42;Activités quotidiennes et loisirs;4
+groupe;100;Formations générales;10
+groupe;110;Spécialités pluriscientifiques;11
+groupe;111;Physique-chimie;11
+groupe;112;Chimie-biologie, biochimie;11
+groupe;113;Sciences naturelles (biologie-géologie);11
+groupe;114;Mathématiques;11
+groupe;115;Physique;11
+groupe;116;Chimie;11
+groupe;117;Sciences de la terre;11
+groupe;118;Sciences de la vie;11
+groupe;120;Spécialités pluridisciplinaires sciences humaines et droit;12
+groupe;121;Géographie;12
+groupe;122;Economie;12
+groupe;123;Sciences sociales (y compris démographie, anthropologie);12
+groupe;124;Psychologie;12
+groupe;125;Linguistique;12
+groupe;126;Histoire;12
+groupe;127;Philosophie, éthique et théologie;12
+groupe;128;Droit, sciences politiques;12
+groupe;130;Spécialités littéraires et artistiques plurivalentes;13
+groupe;131;Français, littérature et civilisation étrangère;13
+groupe;132;Arts plastiques;13
+groupe;133;Musique;13
+groupe;134;Autres disciplines artistiques et spéc. Artis. plurivalentes;13
+groupe;135;Langues et civilisations anciennes;13
+groupe;136;Langues vivantes, civilisations étrangères et régionales;13
+groupe;200;Technologies industrielles fondamentales (génie industriel et procédés de transformation, spécialités à dominante fonctionnelle);20
+groupe;201;Technologies de commandes des transformations industrielles (automatismes et robotique industriels, informatique industrielle);20
+groupe;210;Spécialités plurivalentes de l’agronomie et de l’agriculture;21
+groupe;211;Productions végétales, cultures spécialisées et protection des cultures (horticulture, viticulture, arboriculture fruitière…);21
+groupe;212;Productions animales, élevage spécialisé, aquaculture, soins aux animaux y compris vétérinaire;21
+groupe;213;Forêt, espaces naturels, faune sauvage, pêche;21
+groupe;214;Aménagement paysager (parcs, jardins, espaces verts, terrains de sport);21
+groupe;220;Spécialités pluritechnologiques des transformations;22
+groupe;221;Agro-alimentaire, alimentation, cuisine;22
+groupe;222;Transformations chimiques et apparentées (y compris industrie pharmaceutique);22
+groupe;223;Métallurgie (y compris sidérurgie, fonderie, non ferreux…);22
+groupe;224;Matériaux de construction, verre, céramique;22
+groupe;225;Plasturgie, matériaux composites;22
+groupe;226;Papier, carton;22
+groupe;227;"Energie, génie climatique (y compris énergie nucléaire, thermique, hydraulique ; utilités : froid, climatisation, chauffage)";22
+groupe;230;Spécialités pluritechnologiques, génie civil, construction, bois;23
+groupe;231;Mines et carrières, génie civil, topographe;23
+groupe;232;Bâtiment : construction et couverture;23
+groupe;233;Bâtiment : finitions;23
+groupe;234;Travail du bois et de l’ameublement;23
+groupe;240;Spécialités pluritechnologiques matériaux souples;24
+groupe;241;Textile;24
+groupe;242;Habillement (y compris mode, couture);24
+groupe;243;Cuirs et peaux;24
+groupe;250;Spécialités pluritechnologiques mécanique-électricité (y compris maintenance mécano-électrique);25
+groupe;251;Mécanique générale et de précision, usinage;25
+groupe;252;Moteurs et mécanique auto;25
+groupe;253;Mécanique aéronautique et spatiale;25
+groupe;254;Structures métalliques (y compris soudure, carrosserie, coque bateau, cellule avion);25
+groupe;255;Electricité, électronique (non c. automatismes, productique);25
+groupe;300;Spécialités plurivalentes des services;30
+groupe;310;Spécialités plurivalentes des échanges et de la gestion (y compris administration générale des entreprises et des collectivités);31
+groupe;311;Transport, manutention, magasinage;31
+groupe;312;Commerce, vente;31
+groupe;313;Finances, banque, assurances;31
+groupe;314;Comptabilité, gestion;31
+groupe;315;Ressources humaines, gestion du personnel, gestion de l’emploi;31
+groupe;320;Spécialités plurivalentes de la communication;32
+groupe;321;Journalisme et communication (y compris comm. graphique et publicité);32
+groupe;322;Techniques de l’imprimerie et de l’édition;32
+groupe;323;Techniques de l’image et du son, métiers connexes du spectacle;32
+groupe;324;Secrétariat, bureautique;32
+groupe;325;Documentation, bibliothèques, administration des données;32
+groupe;326;Informatique, traitement de l’information, réseaux de transmission des données;32
+groupe;330;Spécialités plurivalentes sanitaires et sociales;33
+groupe;331;Santé;33
+groupe;332;Travail social;33
+groupe;333;Enseignement, formation;33
+groupe;334;Accueil, hôtellerie, tourisme;33
+groupe;335;Animation culturelle, sportive et de loisirs;33
+groupe;336;Coiffure, esthétique et autres spécialités des services aux personnes;33
+groupe;340;Spécialités plurivalentes des services à la collectivité;34
+groupe;341;Aménagement du territoire, développement, urbanisme;34
+groupe;342;Protection et développement du patrimoine;34
+groupe;343;Nettoyage, assainissement, protection de l’environnement;34
+groupe;344;Sécurité des biens et des personnes, police, surveillance (y compris hygiène et sécurité);34
+groupe;345;Application des droits et statuts des personnes;34
+groupe;346;Spécialités militaires;34
+groupe;410;Spécialités concernant plusieurs capacités;41
+groupe;411;Pratiques sportives (y compris arts martiaux);41
+groupe;412;Développement des capacités mentales et apprentissage de base;41
+groupe;413;Développement des capacités comportementales et relationnelles;41
+groupe;414;Développement des capacités individuelles d’organisation;41
+groupe;415;Développement des capacités d’orientation, d’insertion ou de réinsertion sociales et professionnelles;41
+groupe;421;Jeux et activités spécifiques de loisirs;42
+groupe;422;Economie et activités domestiques;42
+groupe;423;Vie familiale, vie sociale et autres formations au développement personnel;42

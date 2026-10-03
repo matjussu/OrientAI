@@ -1,5 +1,11 @@
 # Contrat de données débouchés
 
+**Version 1.3 (03/10/2026) : DOMAINES, validée par Matteo (11295, « ok recos » sur le plan
+`docs/domaines/PLAN-rangement-par-domaine.md`).** Ajout du type de noeud `domaine` (2.3), des natures
+`sous_domaine_de`, `affiche_comme` et `rangee_dans` (2.5) et de la section 16. Rien ne relâche une règle existante :
+aucune vue ni aucun outil ne lit ces noeuds et ces liens (marche M1). L'axe domaine (6.2) n'est PAS modifié : son
+amendement (étage large lu sur les rangements principaux) sera présenté avant la marche M3.
+
 **Version 1.2 (03/10/2026) : AMENDEMENT D'UNE RÈGLE VALIDÉE, À VALIDER PAR MATTEO avant toute mise en prod (P1 bis,
 étage large au grain de la mention, section 6.2 ; décisions Q8 sur les 20 liens, section 14).** L'amendement est un
 relâchement : il est décrit, avec ce qu'il autorise et ce qu'il laisse impossible, en 6.2. Tranché par Jarvis (option
@@ -101,6 +107,7 @@ migration (section 13).
 | `classe_seconde_annee` | « MP* du lycée Fénelon » : la classe de 2e année de prépa, grain réel des résultats publiés par les lycées (ajout de la confrontation prépas, 11.3) | `uai` + filière de 2e année (MP, MP*, MPI, PC, PC*, PSI, PT, PT*, BCPST, TSI...) |
 | `cible` | école (`cible_ecole`), mention de master (`cible_mention_master`), spécialisation santé (`cible_specialisation` : IADE, IBODE...), métier (`cible_metier`, code ROME) | code de la nomenclature de la cible |
 | `national` | le noeud « France » des faits nationaux tous types | aucun |
+| `domaine` (v1.3, section 16) | secteur SISE « Informatique » (`dom:sise:sect:14`), groupe NSF « Santé » (`dom:nsf:grp:331`), libellé d'élève « Informatique » (`dom:aff:info`) | code de la nomenclature officielle (`attributs_json` : nomenclature, niveau, code, source) ; aucun pour un libellé d'élève |
 
 ### 2.4 Un fait, ses qualificatifs (modèle Wikidata, version légère)
 
@@ -132,6 +139,10 @@ Le niveau n'est pas recopié dans le fait : il vient de `source.niveau` (un seul
 | `mene_a_reglementaire` | filière ou diplôme national vers `cible` | une suite possible d'après un texte (arrêté, article), sans chiffre ; le fait est un `valeur_texte` citant la référence |
 | `compatible_reglementaire` | mention de licence vers mention de master | compatibilité réglementaire de 2017 (`fr_esr_mentions_de_licence_vers_master`), pas un flux observé |
 | `alimente` | formation de 1re année de prépa (MPSI, PCSI, MP2I, PTSI, BCPST, TSI) vers `classe_seconde_annee` du même lycée | plusieurs-à-plusieurs : la MPSI alimente MP, MP* et PSI ; la PCSI alimente PC, PC* et PSI. `exact_code` seulement si la voie est dans la table officielle des voies ET si la classe de 2e année existe dans ce lycée (relevé) ; sinon `propose` |
+
+| `sous_domaine_de` (v1.3) | poste officiel vers son parent dans la même nomenclature (secteur vers discipline vers domaine SISE ; groupe vers sous-domaine vers domaine NSF) | hiérarchie officielle, un parent au plus, sans cycle |
+| `affiche_comme` (v1.3) | poste officiel vers un libellé d'élève `dom:aff:*` | libellé montré à l'élève (P12), hérité par les postes enfants |
+| `rangee_dans` (v1.3) | formation vers un poste officiel | colonne `role` : `principal` (mention, spécialité, diplôme ; deux pour une double licence) ou `secondaire` (parcours, option, majeure) ; `ordre` = rang |
 
 Une formation hérite des faits des noeuds auxquels elle est reliée par `releve_de`, **dans l'ordre de précision**
 (section 9.1). Le fait n'est jamais recopié (P2).
@@ -833,6 +844,48 @@ Et deux questions nées des confrontations prépas et écoles :
 
 L'affichage fin (maquette du panneau), le prompt et le comportement du cerveau, le re-banc, et le contenu de chaque
 lot de l'étape 4 : chacun aura son contrat de lot, avec sa preuve et le go de Matteo.
+
+## 16. Domaines (v1.3, ordre 2026-10-03-1255)
+
+Plan et mesures : `docs/domaines/PLAN-rangement-par-domaine.md` ; code : `src/collect/graphe_domaines.py` ;
+références : `data/reference/domaines/`.
+
+### 16.1 Ancrage (décision de Matteo, Q1)
+
+SISE pour les diplômes universitaires, lue dans InserSup (codes `dom`, `discipli`, `sectdis`), la nomenclature de nos
+faits ; NSF pour le reste, extraite du document INSEE (`docs/domaines/extraire_nsf.py`). Chaque nomenclature est
+chargée en entier depuis sa source : élargir le périmètre n'ajoute que des liens. Aucune conversion de l'une dans
+l'autre. Les domaines Onisep ne sont pas un ancrage (ODbL, Q8).
+
+### 16.2 Rangement
+
+- Principal : la mention (licence), la spécialité (BUT, BTS), le secteur MonMaster (master), sinon une règle par type
+  (`regles_par_type.csv`). PASS, LAS, IFSI et paramédical : Santé (NSF 331), décisions Q3 et Q4.
+- Double licence (`doubles_licences.csv`) : deux principaux d'ordre 1 et `double_diplome` dans les attributs de la
+  formation ; une licence avec un autre diplôme (DU, parcours d'établissement) garde un seul principal (Q6).
+- Secondaire : la raison d'inclusion (`formation.domaine_regle`), les règles d'intitulé de la table A, la majeure ou
+  l'option des LAS et PASS ; jamais un secondaire affiché comme un principal.
+- La raison d'inclusion reste `formation.domaine` et `domaine_regle`, sans changement : elle définit le périmètre.
+- Statuts : `exact_code` quand la source porte le code ; `valide` sur décision relue ; `propose` sinon (à relire avant
+  la marche M2). Les libellés d'élève sont à relire par Matteo (Q7).
+
+### 16.3 Ce que M1 ne fait pas
+
+Aucune vue, aucun outil, aucune route ne lit ces noeuds et ces liens. Les sorties restent identiques à l'octet
+(preuve : `docs/domaines/m1/`). L'affichage (M2) et la recherche (M3) auront chacun leur go.
+
+### 16.4 Contrôles bloquants
+
+| Contrôle | Garde | Sabotage (`ORIENTIA_SABOTAGE_SOCLE`) |
+|---|---|---|
+| T-PRINCIPAL | toute formation a un principal ; deux exactement si et seulement si `double_diplome` | `rangement_sans_principal`, `rangement_double_un_principal` |
+| T-HIERARCHIE | tout poste officiel remonte à un domaine racine, un parent au plus, sans cycle | `rangement_cycle`, `rangement_orphelin` |
+| T-AFFICHAGE | tout poste qui porte un principal a un libellé d'élève (le sien ou hérité) | `rangement_sans_affichage` |
+| T-SECONDAIRE | aucun secondaire égal à un principal ni affiché comme lui | `rangement_secondaire_egal` |
+| T-NATURES | `rangee_dans` va d'une formation vers un poste officiel ; `sous_domaine_de` reste dans une nomenclature ; `affiche_comme` va vers un libellé | `rangement_nature` |
+
+Garantie structurelle, non sabotable sans réécrire le schéma : `role` est rempli si et seulement si la nature est
+`rangee_dans` (CHECK de la table `lien`), vérifiée par un test d'insertion refusée.
 
 ## Annexe A. Format de relevé « selon l'établissement »
 

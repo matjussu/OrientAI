@@ -33,7 +33,7 @@ from zoneinfo import ZoneInfo
 from src.base_c import (
     ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
 )
-from src.collect import graphe_debouches
+from src.collect import graphe_debouches, graphe_domaines
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.valeur_sourcee import SOURCES_LUES
@@ -1085,6 +1085,15 @@ def main(argv: list[str] | None = None) -> int:
         {l["gta"]: l["etablissement_id_paysage"] for l in lire_csv(chemin_verifie("cartographie_parcoursup_2025"))
          if l.get("etablissement_id_paysage")})
     graphe, lignes.valeur = constructeur_graphe.construire()
+    # Domaines (ordre 2026-10-03-1255, M1) : ajoutés au graphe, lus par rien.
+    refs_domaines = graphe_domaines.ReferencesDomaines.charger()
+    rangement = graphe_domaines.Rangement(
+        constructeur_graphe.g, lignes.formation, lire_csv(chemin_verifie("insersup")),
+        json.loads(chemin_verifie("monmaster_2025").read_text(encoding="utf-8")),
+        lire_csv(chemin_verifie("inserjeunes_bts")), refs_domaines, constructeur_graphe.version)
+    rangement.construire()
+    graphe["noeud"] = list(constructeur_graphe.g.noeud.values())
+    graphe["lien"] = list(constructeur_graphe.g.lien.values())
     entrees = {
         "corpus": {"chemin": str(args.corpus), "sha256": hashlib.sha256(corpus_octets).hexdigest(), "fiches": len(corpus)},
         "verrou": {"sha256": sha256_fichier(RACINE / "data/reference/sources_officielles.json")},
@@ -1095,6 +1104,7 @@ def main(argv: list[str] | None = None) -> int:
                                                      "monmaster_2025", "geo_api_communes", "insee_cog_communes_2025",
                                                      "insersup", "inserjeunes_bts", "cartographie_parcoursup_2025")},
         "references_debouches": {p.name: sha256_fichier(p) for p in refs.fichiers()},
+        "references_domaines": {p.name: sha256_fichier(p) for p in refs_domaines.fichiers()},
         "pages_publiques": {"manifeste": str(MANIFESTE_PAGES.relative_to(RACINE)),
                             "sha256": sha256_fichier(MANIFESTE_PAGES),
                             "empreinte_cache": c.releve_pages.get("empreinte_cache")},
@@ -1114,7 +1124,7 @@ def main(argv: list[str] | None = None) -> int:
         if sabotage_socle:
             graphe_debouches.saboter(con, sabotage_socle)
         fautes, alarmes = graphe_debouches.controler(con, refs)
-        alarmes = constructeur_graphe.alarmes + alarmes
+        alarmes = constructeur_graphe.alarmes + rangement.alarmes + alarmes
         if not refs.derive:
             fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]
         meta["controles_socle"] = {"fautes": {k: [list(map(str, x)) for x in v] for k, v in fautes.items()},

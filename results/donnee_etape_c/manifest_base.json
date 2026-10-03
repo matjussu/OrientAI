@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-10-03T00:18:49+02:00",
+  "genere_le": "2026-10-03T14:22:17+02:00",
   "commande": "python -m src.collect.base_etape_c",
   "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
   "sabotage": null,
@@ -39,8 +39,17 @@
       "indicateurs.csv": "1cea3c9f20478469e82102fe28c52faeb532610bbb0e2e623552b0f4c7d153ea",
       "liens_releves.csv": "6e97df06149a1d23b39a8a7f0fd78a90345288ac5d373f63a03c77cb700a8491",
       "projection_lecture.csv": "e7b21539cca0030defd7896a9976f96b85a2a0c57b7af4fdd9ed070f2c6d1b66",
-      "regles.csv": "802c420084ad6927379fb57f3745a19b4f800f7960e8a0bcdfa5b5445c350ca4",
+      "regles.csv": "024723920453763cad03263c59160941679b1ab2ab10d4cdbdb49922f16bdacb",
       "sources_statut.csv": "b8e8d247d4411033460b86ed2d708b0d7010afc0121e2e9512c2ea15bb29646c"
+    },
+    "references_domaines": {
+      "affichage.csv": "a166a6223330b3078e061696b40ff318cb173b95c020c987d079e3b37a2a1a43",
+      "affiche_comme.csv": "91a1325f5d30105f0a8b909c19ae84370495f6149efae82652cd13567157dc5d",
+      "alias_mention.csv": "47ff28c18f0d2d770df13f68f90e74c5cb441bcc76b2429a23bba0e45003f645",
+      "doubles_licences.csv": "d51fdfe3354c2f72d8c313e930c6077f04a1e2afd49470e869cf60db2eed76e2",
+      "nsf.csv": "6140a8bfa6f427b65dd669353dc598f740c347c6e41fcfde5741935a916d6583",
+      "regles_par_type.csv": "6ac395905c785ea0a857750bad0594bff1324ce72952570044e7533818c04713",
+      "secondaires_table_a.csv": "2d0b78750ade5bb1c6b03b89e36e6443bb0b6e0a8b77270df62f190f8b752d1d"
     },
     "pages_publiques": {
       "manifeste": "results/concordance/manifeste_releve.json",
@@ -68,6 +77,7 @@
   "controles_socle": {
     "fautes": {},
     "alarmes": [
+      "170 PASS ou LAS sans secondaire (option ou majeure hors mention de licence), ex. [('psup:26630', 'Biologie'), ('psup:26635', \"Physique Sciences pour l'Ingénieur\"), ('psup:26642', 'Histoire Philosophie Lettres')]",
       "source au statut de licence SUPPOSÉ : reforme_sante_2027 (ouverte) : SUPPOSÉ : même statut que sa source (texte rédigé par nous à partir de Légifrance, ouverte ",
       "source au statut de licence SUPPOSÉ : sies_nf_2025_31 (ouverte) : SUPPOSÉ : la note du même type NI 25.11 porte « Reproduction autorisée à la condition expresse de mentionner la source » (relevé de l'agent de Jarvis), à relire sur la NF 31 elle-même",
       "source au statut de licence SUPPOSÉ : tableau_droits_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement",
@@ -80,6 +90,14 @@
       "source au statut de licence SUPPOSÉ : univ_paris_cite_jpo_2026 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
       "source au statut de licence SUPPOSÉ : univ_spn_mmop_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
       "source au statut de licence SUPPOSÉ : univ_toulouse_mmopk_2025_2026 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "rangements à relire (propose) : 100 principal(s) par la règle domaine_double_licence",
+      "rangements à relire (propose) : 12 principal(s) par la règle domaine_mention_alias",
+      "rangements à relire (propose) : 911 principal(s) par la règle domaine_nsf_mefstat11",
+      "rangements à relire (propose) : 810 principal(s) par la règle domaine_par_type",
+      "rangements à relire (propose) : 143 secondaire(s) par la règle domaine_secondaire_inclusion",
+      "rangements à relire (propose) : 601 secondaire(s) par la règle domaine_secondaire_intitule",
+      "rangements à relire (propose) : 59 secondaire(s) par la règle domaine_secondaire_mention",
+      "libellés d'affichage à relire (P12) : 11",
       "mention spécifique (hors liste nationale des mentions de licence) rendue : psup:28557 « mention Sciences biomédicales »",
       "mention spécifique (hors liste nationale des mentions de licence) rendue : psup:36361 « mention Sciences des systèmes communicants »",
       "règle exact_code sur une liste non officielle : universite_de_la_fiche (216)"
@@ -87,8 +105,8 @@
   },
   "sortie": {
     "chemin": "/home/matteo_linux/projets/OrientIA/data/processed/base_etape_c.sqlite",
-    "sha256_fichier": "c84404ba22aa860401c93778237faf0e74563ca535daabe260b459d4379dc292",
-    "empreinte_canonique": "8d8779ae7e31db4908a867ea6ad2fde914c3bdd2cd556572a1c60377f61a6f82",
+    "sha256_fichier": "76d1a9dd51df34e73cecee4e0d1f15c09cf8a683c6ae3d76c978d6d4c47e91b9",
+    "empreinte_canonique": "3e14bdda5f3d04b5a029c0de91526b5032eb179e7a680d3732fdeb57f3b8d1ad",
     "lignes": {
       "source": 25,
       "champ": 102,
@@ -98,12 +116,12 @@
       "alternance_lien": 503,
       "concept": 1,
       "commune": 34969,
-      "noeud": 4315,
+      "noeud": 4511,
       "identifiant": 13428,
       "indicateur": 40,
-      "regle": 8,
+      "regle": 23,
       "fait": 1443,
-      "lien": 2223,
+      "lien": 7828,
       "compatibilite": 83,
       "compatibilite_domaine": 17,
       "projection_lecture": 43
@@ -111,7 +129,7 @@
   },
   "exports": {
     "json_octets": 18807470,
-    "json_sha256": "799e94fdb8360762b5b3e8e9a760c08d08f9fad7f8c406223200a5d4f9575b0d",
+    "json_sha256": "683d7288872a91849189712b07dc1b8a3ddb45c381d9e146b3b9ddb3e0ea9f5f",
     "csv_octets": 1890731,
     "csv_sha256": "e6afeb246901790fea0a800d1b7a016aea7056c22ae59b51b37efec8800c94a5"
   }

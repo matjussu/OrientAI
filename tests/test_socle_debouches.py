@@ -37,10 +37,12 @@ CIBLES = {
     "relecteur": {"T-RELECTEUR"}, "derive": {"T-DERIVE"}, "b1": {"T-MATRICE"}, "qualificatifs": {"T-QUALIFICATIFS"},
     "licence": {"T-LICENCE"}, "sous_type": {"T-MATRICE"}, "resume": {"T-RESUME"},
 }
+# Les sabotages des domaines (rangement_*) ont leurs cibles dans tests/test_domaines.py.
+SABOTAGES_SOCLE = {n for n in gd.SABOTAGES if not n.startswith("rangement_")}
 
 
 def test_chaque_sabotage_a_sa_cible():
-    assert set(CIBLES) == set(gd.SABOTAGES)
+    assert set(CIBLES) == SABOTAGES_SOCLE
 
 
 def test_type_matrice_coupe_les_ecoles_d_ingenieurs():
@@ -89,7 +91,7 @@ def test_base_propre_verte(refs):
 
 
 @SANS_BASE
-@pytest.mark.parametrize("nom", sorted(gd.SABOTAGES))
+@pytest.mark.parametrize("nom", sorted(SABOTAGES_SOCLE))
 def test_sabotage_rougit_sa_cible(nom, refs, tmp_path):
     copie = tmp_path / "base.sqlite"
     shutil.copyfile(VRAIE_BASE, copie)
@@ -128,8 +130,10 @@ def test_au_grain_de_la_mention_c_est_l_egalite_de_mention_qui_garde(refs, tmp_p
 @SANS_BASE
 def test_vue_ne_rend_aucun_lien_a_relire():
     con = sqlite3.connect(f"file:{VRAIE_BASE}?mode=ro", uri=True)
-    caches = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut IN ('propose', 'rejete')")}
-    valides = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'valide'")}
+    # Liens vers des faits seulement : les rangements de domaine (v1.3) ont aussi des statuts, sans aucun fait.
+    caches = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut IN ('propose', 'rejete') "
+                                        "AND nature = 'releve_de'")}
+    valides = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'valide' AND nature = 'releve_de'")}
     # Témoins : 34 rejets (19 bachelors, 15 doubles diplômes) et 5 liens relus valides (décisions de Matteo 11277).
     assert len(caches) == 34 and len(valides) == 5
     rendus = {r[0] for r in con.execute("SELECT DISTINCT id FROM insertion_lue")}
