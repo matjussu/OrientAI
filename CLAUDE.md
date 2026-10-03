@@ -61,7 +61,8 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
   tests lisent le dépôt, pas l'image : le témoin reste une image construite qui démarre (`docker build` puis `/health`).
 - `data/processed/formations.json` (sha `2e4276e6155b`) : corpus de la prod v1, ne pas toucher.
 - `data/processed/base_etape_c.sqlite` : empreinte canonique `3e14bdda5f3d` (fichier `76d1a9dd51df`) depuis les
-  domaines, marche M1 du 03/10 (`docs/domaines/`, pas encore en prod à l'écriture) ; avant `8d8779ae7e31` (socle des
+  domaines, marche M1, en prod depuis le 03/10 à 15h04 (`docs/domaines/m1/`, merge b51087c6, déploiement
+  e66ef565, volume `base_c_20261003_m1/`) ; avant `8d8779ae7e31` (socle des
   débouchés, `docs/debouches/socle/`, en prod le 03/10) et `6e6200d75985` (correctif des bachelors du 02/10) ;
   reconstruite par `python -m src.collect.pipeline_donnee`.
 - `prompts/persona_conseiller_v1.txt` : lu par `src/agents/hierarchical/empathic_agent.py`.
