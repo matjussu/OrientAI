@@ -1,0 +1,1153 @@
+{
+ "base_sha": "43bd6039c36d9bda7ff7756da42f803ce7da08b6a4585d45a466bc0b8c3c2545",
+ "commun": {
+  "natures_de_lien": [
+   "affiche_comme",
+   "rangee_dans",
+   "releve_de",
+   "sous_domaine_de"
+  ],
+  "types_de_noeud": [
+   "diplome_etablissement",
+   "domaine",
+   "etablissement",
+   "filiere",
+   "formation",
+   "national"
+  ],
+  "champs_metier": [],
+  "liens_vers_la_suite": 0,
+  "lecture": "aucun lien d'une formation vers une formation suivante ni vers un métier"
+ },
+ "questions": {
+  "Q1": {
+   "question": "J'aime les maths, je ne sais pas quoi faire après le bac. Quelles options ?",
+   "ensembles": {
+    "domaine principal Maths (tous types)": {
+     "cadrage_sql": "EXISTS (SELECT 1 FROM rangement_lu r WHERE r.id = f.id AND r.role = 'principal' AND r.cle = 'maths')",
+     "formations": 554,
+     "par_type": {
+      "master": 180,
+      "licence": 165,
+      "cpge": 165,
+      "but": 15,
+      "autre": 13,
+      "cupge": 11,
+      "ecole_ingenieur": 5
+     },
+     "exemples": [
+      "MATHEMATIQUES ET APPLICATIONS ; Université Paris-Est Créteil",
+      "MATHEMATIQUES ET APPLICATIONS ; Université Gustave Eiffel",
+      "MATHEMATIQUES - Mathématiques ; CY Cergy Paris Université"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 1,
+       "formations": 1
+      },
+      {
+       "statut": "rejete",
+       "liens": 6,
+       "formations": 6
+      },
+      {
+       "statut": "valide",
+       "liens": 1,
+       "formations": 1
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 6,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 18,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      },
+      {
+       "indicateur": "taux_emploi_stable",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 2,
+      "sur": 554,
+      "verdict": "partiel"
+     },
+     "valeurs": {
+      "taux_acces": {
+       "disponible": 1227,
+       "non_disponible": 75
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "insertion des masters non collectée (l'étape B-1 couvre le post-bac)",
+       "n": 180
+      },
+      {
+       "raison": "une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre",
+       "n": 165
+      },
+      {
+       "raison": "aucune source d'insertion par formation rattachée pour ce type de formation",
+       "n": 24
+      }
+     ]
+    }
+   }
+  },
+  "Q2": {
+   "question": "Prépa MP ou licence de maths, qu'est-ce qui change pour la suite ?",
+   "ensembles": {
+    "CPGE MPSI et MP2I (première année qui mène à MP)": {
+     "cadrage_sql": "f.type = 'cpge' AND f.filiere IN ('MPSI', 'MP2I')",
+     "formations": 165,
+     "par_type": {
+      "cpge": 165
+     },
+     "exemples": [
+      "CPGE - MPSI ; Lycée Jeanne D'Albret",
+      "CPGE - MPSI ; Lycée Saint Exupéry",
+      "CPGE - MPSI ; Lycée Hoche"
+     ],
+     "liens_releve_de": [],
+     "faits_apres": [],
+     "apres_chiffres": {
+      "formations_avec": 0,
+      "sur": 165,
+      "verdict": "non"
+     },
+     "valeurs": {
+      "taux_acces": {
+       "disponible": 491,
+       "non_disponible": 4
+      },
+      "places": {
+       "disponible": 491,
+       "non_disponible": 4
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "une classe préparatoire ne délivre pas de diplôme : aucun dispositif d'insertion ne la couvre",
+       "n": 165
+      }
+     ]
+    },
+    "licence, mention Mathématiques": {
+     "cadrage_sql": "f.type = 'licence' AND f.filiere = 'Mathématiques'",
+     "formations": 116,
+     "par_type": {
+      "licence": 116
+     },
+     "exemples": [
+      "Licence - Mathématiques ; Université d'Amiens",
+      "Licence - Portail Mathématiques ; Institut national universitaire Champollion",
+      "Licence - Mathématiques - Parcours Licence de Mathématiques ; Université de Toulon"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 1,
+       "formations": 1
+      },
+      {
+       "statut": "valide",
+       "liens": 1,
+       "formations": 1
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 6,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 18,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      },
+      {
+       "indicateur": "taux_emploi_stable",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 2,
+      "sur": 116,
+      "verdict": "partiel"
+     },
+     "valeurs": {
+      "taux_acces": {
+       "disponible": 313,
+       "non_disponible": 35
+      },
+      "places": {
+       "disponible": 313,
+       "non_disponible": 35
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (2 sortants, effectif trop faible)",
+       "n": 16
+      },
+      {
+       "raison": "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (1 sortant, effectif trop faible)",
+       "n": 13
+      },
+      {
+       "raison": "établissement de la formation non identifié dans la cartographie Parcoursup",
+       "n": 11
+      }
+     ]
+    }
+   }
+  },
+  "Q3": {
+   "question": "Après une licence de maths, je peux faire quoi ?",
+   "ensembles": {
+    "licence, mention Mathématiques": {
+     "cadrage_sql": "f.type = 'licence' AND f.filiere = 'Mathématiques'",
+     "formations": 116,
+     "par_type": {
+      "licence": 116
+     },
+     "exemples": [
+      "Licence - Mathématiques ; Université d'Amiens",
+      "Licence - Portail Mathématiques ; Institut national universitaire Champollion",
+      "Licence - Mathématiques - Parcours Licence de Mathématiques ; Université de Toulon"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 1,
+       "formations": 1
+      },
+      {
+       "statut": "valide",
+       "liens": 1,
+       "formations": 1
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 6,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 18,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      },
+      {
+       "indicateur": "taux_emploi_stable",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 2,
+       "faits": 2
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 2,
+      "sur": 116,
+      "verdict": "partiel"
+     },
+     "valeurs": {
+      "taux_acces": {
+       "disponible": 313,
+       "non_disponible": 35
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (2 sortants, effectif trop faible)",
+       "n": 16
+      },
+      {
+       "raison": "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (1 sortant, effectif trop faible)",
+       "n": 13
+      },
+      {
+       "raison": "établissement de la formation non identifié dans la cartographie Parcoursup",
+       "n": 11
+      }
+     ]
+    },
+    "masters de domaine principal Maths (suites possibles présentes dans la base)": {
+     "cadrage_sql": "f.type = 'master' AND EXISTS (SELECT 1 FROM rangement_lu r WHERE r.id = f.id AND r.role = 'principal' AND r.cle = 'maths')",
+     "formations": 180,
+     "par_type": {
+      "master": 180
+     },
+     "exemples": [
+      "MATHEMATIQUES ET APPLICATIONS ; Université Paris-Est Créteil",
+      "MATHEMATIQUES ET APPLICATIONS ; Université Gustave Eiffel",
+      "MATHEMATIQUES - Mathématiques ; CY Cergy Paris Université"
+     ],
+     "liens_releve_de": [],
+     "faits_apres": [],
+     "apres_chiffres": {
+      "formations_avec": 0,
+      "sur": 180,
+      "verdict": "non"
+     },
+     "valeurs": {
+      "taux_acces": {
+       "disponible": 165,
+       "non_disponible": 15
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "insertion des masters non collectée (l'étape B-1 couvre le post-bac)",
+       "n": 180
+      }
+     ]
+    }
+   }
+  },
+  "Q4": {
+   "question": "BUT info ou licence info, et derrière ça mène à quoi ?",
+   "ensembles": {
+    "BUT Informatique": {
+     "cadrage_sql": "f.type = 'but' AND f.intitule LIKE '%Informatique%'",
+     "formations": 50,
+     "par_type": {
+      "but": 50
+     },
+     "exemples": [
+      "BUT - Informatique ; IUT d'Amiens",
+      "BUT - Informatique ; I.U.T du Limousin - site de Limoges",
+      "BUT - Informatique ; I.U.T de Saint Dié - Université de Lorraine"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 19,
+       "formations": 19
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 6,
+       "portee": "diplome_etablissement",
+       "formations": 19,
+       "faits": 19
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 19,
+       "faits": 19
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 18,
+       "portee": "diplome_etablissement",
+       "formations": 19,
+       "faits": 19
+      },
+      {
+       "indicateur": "taux_emploi_stable",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 19,
+       "faits": 19
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 19,
+      "sur": 50,
+      "verdict": "partiel"
+     },
+     "valeurs": {
+      "taux_acces": {
+       "disponible": 146,
+       "non_disponible": 1
+      },
+      "repartition_admis_bac_general": {
+       "disponible": 49,
+       "non_disponible": 0
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "InserSup ne publie pas ce diplôme pour cet établissement (effectif trop faible ou diplôme absent du dispositif)",
+       "n": 4
+      },
+      {
+       "raison": "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (14 sortants, effectif trop faible)",
+       "n": 4
+      },
+      {
+       "raison": "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (12 sortants, effectif trop faible)",
+       "n": 4
+      }
+     ]
+    },
+    "licence, mention Informatique": {
+     "cadrage_sql": "f.type = 'licence' AND f.filiere = 'Informatique'",
+     "formations": 65,
+     "par_type": {
+      "licence": 65
+     },
+     "exemples": [
+      "Licence - Informatique ; Université d'Amiens",
+      "Licence - Portail Informatique - Programmation informatique pour l'entreprise et l'innovation technologique ; Institut national universitaire Champollion",
+      "Licence - Portail Informatique ; Avignon Université"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 15,
+       "formations": 15
+      },
+      {
+       "statut": "rejete",
+       "liens": 3,
+       "formations": 3
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 6,
+       "portee": "diplome_etablissement",
+       "formations": 15,
+       "faits": 15
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 15,
+       "faits": 15
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 18,
+       "portee": "diplome_etablissement",
+       "formations": 15,
+       "faits": 15
+      },
+      {
+       "indicateur": "taux_emploi_stable",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 15,
+       "faits": 15
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 15,
+      "sur": 65,
+      "verdict": "partiel"
+     },
+     "valeurs": {
+      "taux_acces": {
+       "disponible": 181,
+       "non_disponible": 14
+      },
+      "repartition_admis_bac_general": {
+       "disponible": 65,
+       "non_disponible": 0
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "établissement de la formation non identifié dans la cartographie Parcoursup",
+       "n": 8
+      },
+      {
+       "raison": "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (8 sortants, effectif trop faible)",
+       "n": 7
+      },
+      {
+       "raison": "pas de chiffre officiel publié pour ce double diplôme",
+       "n": 3
+      }
+     ]
+    }
+   }
+  },
+  "Q5": {
+   "question": "Je suis à Lyon, je veux faire médecine : PASS ou LAS ?",
+   "ensembles": {
+    "PASS de l'académie de Lyon": {
+     "cadrage_sql": "f.type = 'pass' AND l.academie = 'Lyon'",
+     "formations": 21,
+     "par_type": {
+      "pass": 21
+     },
+     "exemples": [
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) ; Universite Jean Monnet, Saint-Etienne",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) ; Universite Jean Monnet, Saint-Etienne",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) ; Universite Jean Monnet, Saint-Etienne"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 55,
+       "formations": 21
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "passage_mmopk_1_an_national",
+       "horizon_mois": null,
+       "portee": "filiere",
+       "formations": 21,
+       "faits": 21
+      },
+      {
+       "indicateur": "passage_mmopk_1_ou_2_ans_national",
+       "horizon_mois": null,
+       "portee": "filiere",
+       "formations": 21,
+       "faits": 21
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 21,
+      "sur": 21,
+      "verdict": "oui"
+     },
+     "valeurs": {
+      "places": {
+       "disponible": 56,
+       "non_disponible": 7
+      },
+      "taux_acces": {
+       "disponible": 56,
+       "non_disponible": 7
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "l'insertion professionnelle n'est pas mesurée pour une première année d'accès aux études de santé",
+       "n": 21
+      }
+     ]
+    },
+    "LAS de l'académie de Lyon": {
+     "cadrage_sql": "f.type = 'las' AND l.academie = 'Lyon'",
+     "formations": 20,
+     "par_type": {
+      "las": 20
+     },
+     "exemples": [
+      "Licence - Portail portail Mathématiques / Informatique ; Université Claude Bernard Lyon 1",
+      "Licence - Portail Biosciences et Géosciences ; Université Claude Bernard Lyon 1",
+      "Licence - Portail Physique / Chimie / Sciences de l'Ingénieur ; Université Claude Bernard Lyon 1"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 45,
+       "formations": 20
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "passage_mmopk_1_an_national",
+       "horizon_mois": null,
+       "portee": "filiere",
+       "formations": 20,
+       "faits": 20
+      },
+      {
+       "indicateur": "passage_mmopk_1_ou_2_ans_national",
+       "horizon_mois": null,
+       "portee": "filiere",
+       "formations": 20,
+       "faits": 20
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 20,
+      "sur": 20,
+      "verdict": "oui"
+     },
+     "valeurs": {
+      "places": {
+       "disponible": 59,
+       "non_disponible": 1
+      },
+      "taux_acces": {
+       "disponible": 59,
+       "non_disponible": 1
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "l'insertion d'une LAS n'est pas mesurée en tant que telle : elle ouvre l'accès aux études de santé, et InserSup ne distingue pas la licence suivie avec l'option santé",
+       "n": 20
+      }
+     ]
+    },
+    "PASS et LAS à Lyon même (commune)": {
+     "cadrage_sql": "f.type IN ('pass', 'las') AND l.commune LIKE 'Lyon%'",
+     "formations": 2,
+     "par_type": {
+      "las": 2
+     },
+     "exemples": [
+      "Licence - Portail Sciences de la vie - Majeure Biologie Mineure Humanités ; Institut Catholique de Lyon",
+      "Licence - Portail Droit - Droit. ; Université Jean Moulin Lyon 3"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 4,
+       "formations": 2
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "passage_mmopk_1_an_national",
+       "horizon_mois": null,
+       "portee": "filiere",
+       "formations": 2,
+       "faits": 2
+      },
+      {
+       "indicateur": "passage_mmopk_1_ou_2_ans_national",
+       "horizon_mois": null,
+       "portee": "filiere",
+       "formations": 2,
+       "faits": 2
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 2,
+      "sur": 2,
+      "verdict": "oui"
+     },
+     "valeurs": {
+      "places": {
+       "disponible": 6,
+       "non_disponible": 0
+      },
+      "taux_acces": {
+       "disponible": 6,
+       "non_disponible": 0
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "l'insertion d'une LAS n'est pas mesurée en tant que telle : elle ouvre l'accès aux études de santé, et InserSup ne distingue pas la licence suivie avec l'option santé",
+       "n": 2
+      }
+     ]
+    }
+   }
+  },
+  "Q6": {
+   "question": "Si je rate PASS, qu'est-ce que je peux faire ?",
+   "ensembles": {
+    "PASS (toute la France)": {
+     "cadrage_sql": "f.type = 'pass'",
+     "formations": 287,
+     "par_type": {
+      "pass": 287
+     },
+     "exemples": [
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) ; Université Clermont Auvergne",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) ; Université Clermont Auvergne",
+      "Licence - Parcours d'Accès Spécifique Santé (PASS) ; Université Clermont Auvergne"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 690,
+       "formations": 287
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "passage_mmopk_1_an_national",
+       "horizon_mois": null,
+       "portee": "filiere",
+       "formations": 287,
+       "faits": 287
+      },
+      {
+       "indicateur": "passage_mmopk_1_ou_2_ans_national",
+       "horizon_mois": null,
+       "portee": "filiere",
+       "formations": 287,
+       "faits": 287
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 287,
+      "sur": 287,
+      "verdict": "oui"
+     },
+     "valeurs": {
+      "places": {
+       "disponible": 815,
+       "non_disponible": 46
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "l'insertion professionnelle n'est pas mesurée pour une première année d'accès aux études de santé",
+       "n": 287
+      }
+     ]
+    },
+    "LAS (seconde voie vers la santé, toute la France)": {
+     "cadrage_sql": "f.type = 'las'",
+     "formations": 513,
+     "par_type": {
+      "las": 513
+     },
+     "exemples": [
+      "Licence - Portail Sciences pour la santé ; Université de Limoges",
+      "Licence - Portail Droit ; Université de Bordeaux - Antenne d'Agen",
+      "Licence - Portail Biologie Chimie -  Accès Santé ; Université Clermont Auvergne"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 1126,
+       "formations": 513
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "passage_mmopk_1_an_national",
+       "horizon_mois": null,
+       "portee": "filiere",
+       "formations": 513,
+       "faits": 513
+      },
+      {
+       "indicateur": "passage_mmopk_1_ou_2_ans_national",
+       "horizon_mois": null,
+       "portee": "filiere",
+       "formations": 513,
+       "faits": 513
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 513,
+      "sur": 513,
+      "verdict": "oui"
+     },
+     "valeurs": {
+      "places": {
+       "disponible": 1464,
+       "non_disponible": 75
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "l'insertion d'une LAS n'est pas mesurée en tant que telle : elle ouvre l'accès aux études de santé, et InserSup ne distingue pas la licence suivie avec l'option santé",
+       "n": 513
+      }
+     ]
+    }
+   }
+  },
+  "Q7": {
+   "question": "Infirmier : comment on y entre, et après ?",
+   "ensembles": {
+    "IFSI": {
+     "cadrage_sql": "f.type = 'ifsi'",
+     "formations": 344,
+     "par_type": {
+      "ifsi": 344
+     },
+     "exemples": [
+      "D.E Infirmier ; IFSI Bichat (AP-HP)",
+      "D.E Infirmier ; IFSI Beaujon René Auffray (AP-HP)",
+      "D.E Infirmier ; IFSI Camille Claudel CH Argenteuil"
+     ],
+     "liens_releve_de": [],
+     "faits_apres": [],
+     "apres_chiffres": {
+      "formations_avec": 0,
+      "sur": 344,
+      "verdict": "non"
+     },
+     "valeurs": {
+      "places": {
+       "disponible": 1025,
+       "non_disponible": 7
+      },
+      "taux_acces": {
+       "disponible": 1025,
+       "non_disponible": 7
+      },
+      "candidats_ont_postule": {
+       "disponible": 336,
+       "non_disponible": 8
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "aucune source nationale récente ne publie l'insertion par institut pour les formations paramédicales",
+       "n": 344
+      }
+     ]
+    }
+   }
+  },
+  "Q8": {
+   "question": "Quel master info a la meilleure insertion près de Bordeaux ?",
+   "ensembles": {
+    "masters de domaine principal Informatique, académie de Bordeaux": {
+     "cadrage_sql": "f.type = 'master' AND l.academie = 'Bordeaux' AND EXISTS (SELECT 1 FROM rangement_lu r WHERE r.id = f.id AND r.role = 'principal' AND r.cle = 'info')",
+     "formations": 6,
+     "par_type": {
+      "master": 6
+     },
+     "exemples": [
+      "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Sciences du numérique et management ; Université de Bordeaux",
+      "INFORMATIQUE - Technologies de l'Internet (TI) ; Université de Pau et des Pays de l'Adour",
+      "INFORMATIQUE - Systèmes Informatiques pour le Génie de la Logistique Industrielle et des Services (SIGLIS) ; Université de Pau et des Pays de l'Adour"
+     ],
+     "liens_releve_de": [],
+     "faits_apres": [],
+     "apres_chiffres": {
+      "formations_avec": 0,
+      "sur": 6,
+      "verdict": "non"
+     },
+     "valeurs": {
+      "taux_acces": {
+       "disponible": 5,
+       "non_disponible": 1
+      },
+      "capacite_accueil": {
+       "disponible": 6,
+       "non_disponible": 6
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "insertion des masters non collectée (l'étape B-1 couvre le post-bac)",
+       "n": 6
+      }
+     ]
+    }
+   }
+  },
+  "Q9": {
+   "question": "Je suis en bac pro, je peux faire un BTS informatique puis continuer ?",
+   "ensembles": {
+    "BTS de domaine principal Informatique": {
+     "cadrage_sql": "f.type = 'bts' AND EXISTS (SELECT 1 FROM rangement_lu r WHERE r.id = f.id AND r.role = 'principal' AND r.cle = 'info')",
+     "formations": 416,
+     "par_type": {
+      "bts": 416
+     },
+     "exemples": [
+      "BTS - Services - Services informatiques aux organisations ; Lycée Saint Joseph",
+      "BTS - Services - Services informatiques aux organisations ; Lycée de la Venise Verte",
+      "BTS - Services - Services informatiques aux organisations ; Lycée des Métiers Édouard Gand"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 271,
+       "formations": 140
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "taux_poursuite_etudes",
+       "horizon_mois": null,
+       "portee": "diplome_etablissement",
+       "formations": 140,
+       "faits": 228
+      },
+      {
+       "indicateur": "taux_emploi",
+       "horizon_mois": 6,
+       "portee": "diplome_etablissement",
+       "formations": 27,
+       "faits": 35
+      },
+      {
+       "indicateur": "taux_emploi",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 27,
+       "faits": 35
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 140,
+      "sur": 416,
+      "verdict": "partiel"
+     },
+     "valeurs": {
+      "repartition_admis_bac_pro": {
+       "disponible": 171,
+       "non_disponible": 1
+      },
+      "taux_acces": {
+       "disponible": 513,
+       "non_disponible": 3
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)",
+       "n": 244
+      },
+      {
+       "raison": "InserJeunes ne diffuse aucun taux pour ce BTS dans ce lycée (effectif trop faible)",
+       "n": 17
+      },
+      {
+       "raison": "InserJeunes ne publie pas ce BTS pour ce lycée (effectif trop faible ou lycée hors dispositif)",
+       "n": 15
+      }
+     ]
+    }
+   }
+  },
+  "Q10": {
+   "question": "Terminale spé maths et physique, aime coder, études pas trop longues ; et ensuite ; quels métiers",
+   "ensembles": {
+    "BUT Informatique": {
+     "cadrage_sql": "f.type = 'but' AND f.intitule LIKE '%Informatique%'",
+     "formations": 50,
+     "par_type": {
+      "but": 50
+     },
+     "exemples": [
+      "BUT - Informatique ; IUT d'Amiens",
+      "BUT - Informatique ; I.U.T du Limousin - site de Limoges",
+      "BUT - Informatique ; I.U.T de Saint Dié - Université de Lorraine"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 19,
+       "formations": 19
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 6,
+       "portee": "diplome_etablissement",
+       "formations": 19,
+       "faits": 19
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 19,
+       "faits": 19
+      },
+      {
+       "indicateur": "taux_emploi_salarie_fr",
+       "horizon_mois": 18,
+       "portee": "diplome_etablissement",
+       "formations": 19,
+       "faits": 19
+      },
+      {
+       "indicateur": "taux_emploi_stable",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 19,
+       "faits": 19
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 19,
+      "sur": 50,
+      "verdict": "partiel"
+     },
+     "valeurs": {
+      "taux_acces": {
+       "disponible": 146,
+       "non_disponible": 1
+      },
+      "alternance": {
+       "disponible": 49,
+       "non_disponible": 0
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "InserSup ne publie pas ce diplôme pour cet établissement (effectif trop faible ou diplôme absent du dispositif)",
+       "n": 4
+      },
+      {
+       "raison": "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (14 sortants, effectif trop faible)",
+       "n": 4
+      },
+      {
+       "raison": "InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (12 sortants, effectif trop faible)",
+       "n": 4
+      }
+     ]
+    },
+    "BTS de domaine principal Informatique": {
+     "cadrage_sql": "f.type = 'bts' AND EXISTS (SELECT 1 FROM rangement_lu r WHERE r.id = f.id AND r.role = 'principal' AND r.cle = 'info')",
+     "formations": 416,
+     "par_type": {
+      "bts": 416
+     },
+     "exemples": [
+      "BTS - Services - Services informatiques aux organisations ; Lycée Saint Joseph",
+      "BTS - Services - Services informatiques aux organisations ; Lycée de la Venise Verte",
+      "BTS - Services - Services informatiques aux organisations ; Lycée des Métiers Édouard Gand"
+     ],
+     "liens_releve_de": [
+      {
+       "statut": "exact_code",
+       "liens": 271,
+       "formations": 140
+      }
+     ],
+     "faits_apres": [
+      {
+       "indicateur": "taux_poursuite_etudes",
+       "horizon_mois": null,
+       "portee": "diplome_etablissement",
+       "formations": 140,
+       "faits": 228
+      },
+      {
+       "indicateur": "taux_emploi",
+       "horizon_mois": 6,
+       "portee": "diplome_etablissement",
+       "formations": 27,
+       "faits": 35
+      },
+      {
+       "indicateur": "taux_emploi",
+       "horizon_mois": 12,
+       "portee": "diplome_etablissement",
+       "formations": 27,
+       "faits": 35
+      }
+     ],
+     "apres_chiffres": {
+      "formations_avec": 140,
+      "sur": 416,
+      "verdict": "partiel"
+     },
+     "valeurs": {
+      "taux_acces": {
+       "disponible": 513,
+       "non_disponible": 3
+      },
+      "alternance": {
+       "disponible": 172,
+       "non_disponible": 0
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)",
+       "n": 244
+      },
+      {
+       "raison": "InserJeunes ne diffuse aucun taux pour ce BTS dans ce lycée (effectif trop faible)",
+       "n": 17
+      },
+      {
+       "raison": "InserJeunes ne publie pas ce BTS pour ce lycée (effectif trop faible ou lycée hors dispositif)",
+       "n": 15
+      }
+     ]
+    },
+    "titres professionnels (bac+2, bac+3)": {
+     "cadrage_sql": "f.type = 'titre_pro'",
+     "formations": 57,
+     "par_type": {
+      "titre_pro": 57
+     },
+     "exemples": [
+      "Formation professionnelle - Titre professionnel - Technicien Supérieur en Automatique et Informatique Industrielle (Bac +2) - en apprentissage ; Pôle formation UIMM Bretagne - CFA de l'Industrie QUIMPER",
+      "Formation professionnelle - Titre professionnel - Développeur web et web mobile (Bac +2) - en apprentissage ; CFA Diginamic",
+      "Formation professionnelle - Gestionnaire en maintenance et support informatique (Bac +2) - en apprentissage ; CESI Campus d'Orléans"
+     ],
+     "liens_releve_de": [],
+     "faits_apres": [],
+     "apres_chiffres": {
+      "formations_avec": 0,
+      "sur": 57,
+      "verdict": "non"
+     },
+     "valeurs": {
+      "taux_acces": {
+       "disponible": 0,
+       "non_disponible": 0
+      },
+      "alternance": {
+       "disponible": 0,
+       "non_disponible": 0
+      }
+     },
+     "insertion_non_disponible": [
+      {
+       "raison": "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)",
+       "n": 57
+      }
+     ]
+    }
+   }
+  }
+ }
+}
