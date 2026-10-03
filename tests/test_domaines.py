@@ -116,7 +116,7 @@ def _rangements(fid: str) -> list[tuple]:
 def test_licence_eco_gestion_parcours_informatique():
     # Exemple de Matteo (11283) : principal Économie et gestion (secteur SISE 62), Informatique en secondaire.
     assert _rangements("psup:35342") == [("principal", "dom:sise:sect:62", "exact_code"),
-                                         ("secondaire", "dom:sise:sect:14", "propose")]
+                                         ("secondaire", "dom:sise:sect:14", "valide")]
 
 
 @SANS_BASE
@@ -124,7 +124,7 @@ def test_licence_de_maths_avec_de_l_info():
     # Matteo (11290) : une licence de maths avec de l'info en plus reste une licence de maths.
     r = _rangements("psup:11638")
     assert r[0] == ("principal", "dom:sise:sect:01", "exact_code")
-    assert ("secondaire", "dom:sise:sect:14", "propose") in r
+    assert ("secondaire", "dom:sise:sect:14", "valide") in r
 
 
 @SANS_BASE
@@ -165,3 +165,69 @@ def test_nsf_extraite_aux_comptes_du_decret():
     # Témoin : un groupe en moins ou un parent cassé fait échouer la vérification.
     assert extraire_nsf.verifier([r for r in lignes if r["code"] != "326"])
     assert extraire_nsf.verifier([{**r, "parent": "99"} if r["code"] == "331" else r for r in lignes])
+
+
+# ── Marche M2 : lecture des domaines (vue rangement_lu, bloc `domaines`) ──────────────────────────────────────
+def _vue_presente() -> bool:
+    if not VRAIE_BASE.exists():
+        return False
+    with lecture(VRAIE_BASE) as con:
+        return con.execute("SELECT 1 FROM sqlite_master WHERE name = 'rangement_lu'").fetchone() is not None
+
+
+SANS_VUE = pytest.mark.skipif(not _vue_presente(), reason="base sans la vue rangement_lu (marche M2)")
+
+
+@SANS_VUE
+def test_bloc_domaines_des_cas_de_matteo():
+    from src.api import domaines
+    d = domaines.lire(lecture(VRAIE_BASE), ["psup:35342", "psup:11638", "psup:28912", "psup:31236"])
+    assert d["psup:35342"] == {"principaux": [{"cle": "eco_gestion", "libelle": "Économie et gestion"}],
+                               "secondaires": [{"cle": "info", "libelle": "Informatique"}], "double_diplome": False}
+    assert [p["cle"] for p in d["psup:11638"]["principaux"]] == ["maths"]
+    assert {p["cle"] for p in d["psup:28912"]["principaux"]} == {"info", "droit"} and d["psup:28912"]["double_diplome"]
+    # CY Tech (Matteo 11302) : Sciences de l'ingénieur, puis Mathématique et informatique affiché Maths et Informatique.
+    assert [p["cle"] for p in d["psup:31236"]["principaux"]] == ["ingenieur"]
+    assert {s["cle"] for s in d["psup:31236"]["secondaires"]} == {"maths", "info"}
+
+
+@SANS_VUE
+def test_aucun_secondaire_ne_repete_un_principal():
+    from src.api import domaines
+    con = lecture(VRAIE_BASE)
+    blocs = domaines.lire(con, [r[0] for r in con.execute("SELECT id FROM formation")])
+    assert len(blocs) == 3945 and all(blocs.values())
+    for b in blocs.values():
+        assert not {p["cle"] for p in b["principaux"]} & {s["cle"] for s in b["secondaires"]}
+
+
+@SANS_VUE
+@pytest.mark.parametrize("geste", [
+    "UPDATE lien SET statut = 'propose', relu_par = NULL, relu_le = NULL WHERE nature = 'affiche_comme' "
+    "AND de = 'dom:sise:disc:02'",
+    "UPDATE noeud SET attributs_json = json_set(attributs_json, '$.statut', 'a_valider_par_matteo') "
+    "WHERE noeud_id = 'dom:aff:eco_gestion'",
+    "UPDATE lien SET statut = 'propose' WHERE de = 'psup:35342' AND nature = 'rangee_dans' AND role = 'principal'",
+])
+def test_p5_un_rangement_non_relu_ne_s_affiche_pas(geste, tmp_path):
+    # Témoin positif d'abord : la base propre affiche Économie et gestion pour psup:35342.
+    from src.api import domaines
+    assert domaines.lire(lecture(VRAIE_BASE), ["psup:35342"])["psup:35342"]["principaux"][0]["cle"] == "eco_gestion"
+    copie = tmp_path / "base.sqlite"
+    shutil.copyfile(VRAIE_BASE, copie)
+    con = sqlite3.connect(copie)
+    assert con.execute(geste).rowcount > 0, "geste sans effet : il ne prouverait rien"
+    con.commit()
+    # Principal non relu : plus de bloc, le front garde l'affichage d'avant (champ `domaine`).
+    assert domaines.lire(con, ["psup:35342"])["psup:35342"] is None
+
+
+@SANS_VUE
+def test_trame_et_fiches_portent_le_bloc():
+    from src.api import fiches, forme
+    con = lecture(VRAIE_BASE)
+    r = fiches.lire(con, ["psup:28912", "psup:35342"])
+    assert [f["domaines"]["principaux"][0]["cle"] for f in r["fiches"]] == ["info", "eco_gestion"]
+    t = forme.formations({"designees": ["psup:28912"], "valeurs_designees": []}, con)
+    f = t["blocs"][0]["formations"][0]
+    assert f["domaine"] == "informatique" and f["domaines"]["double_diplome"] is True

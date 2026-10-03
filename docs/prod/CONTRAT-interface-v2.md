@@ -1,5 +1,10 @@
 # Contrat d'interface `/v2/answer/stream` : backend OrientIA et front OrientAI_Platform (v1.1, 01/10/2026)
 
+> **v1.3 (domaines, marche M2, ordre 2026-10-03-1255)** : ajout seul. Chaque formation de la trame `formations` peut
+> porter un bloc `domaines` (`principaux`, `secondaires`, `double_diplome`), présent seulement quand un rangement
+> principal est relu. Le champ `domaine` reste. Détail : `docs/panneau/CONTRAT-panneau.md`, section 17. Vecteur
+> **V17** (flux V16 avec le bloc), rejoué octet pour octet par la route du back et lu par le client de prod inchangé.
+
 > **v1.1 (lot B « forme », ordre 2026-10-01-1750, validé par Matteo 11080)** : ajouts seulement, décrits dans
 > `docs/forme/CONTRAT-forme-lotB.md`, section 3, qui fait foi pour eux. En résumé :
 > - ordre : `etape (etape | etape_fin)* -> sources -> formations? -> token -> done` ;

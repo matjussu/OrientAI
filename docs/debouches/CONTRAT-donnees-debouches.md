@@ -1,5 +1,14 @@
 # Contrat de données débouchés
 
+**Version 1.4 (03/10/2026) : DOMAINES, marche M2, décisions de Matteo 11302 et 11307 (relayées par Jarvis).** Section
+16 complétée :
+- validation par règle (16.5) : le statut, le relecteur et la date d'un rangement viennent de sa ligne de référence,
+  gardés par T-REGLE-RELUE ;
+- un poste officiel peut porter deux libellés d'élève : le secteur 42, Mathématique et informatique, est affiché Maths
+  et Informatique ;
+- 12e libellé, « Arts, design et image » ;
+- vue de lecture `rangement_lu` (P5 appliqué aux rangements), lue par l'affichage, jamais par le cerveau avant M3.
+
 **Version 1.3 (03/10/2026) : DOMAINES, validée par Matteo (11295, « ok recos » sur le plan
 `docs/domaines/PLAN-rangement-par-domaine.md`).** Ajout du type de noeud `domaine` (2.3), des natures
 `sous_domaine_de`, `affiche_comme` et `rangee_dans` (2.5) et de la section 16. Rien ne relâche une règle existante :
@@ -871,7 +880,8 @@ l'autre. Les domaines Onisep ne sont pas un ancrage (ODbL, Q8).
 
 ### 16.3 Ce que M1 ne fait pas
 
-Aucune vue, aucun outil, aucune route ne lit ces noeuds et ces liens. Les sorties restent identiques à l'octet
+Aucune vue, aucun outil, aucune route ne lit ces noeuds et ces liens en M1 ; depuis M2 (16.5), seul l'affichage les
+lit, par la vue `rangement_lu`. Les sorties restent identiques à l'octet
 (preuve : `docs/domaines/m1/`). L'affichage (M2) et la recherche (M3) auront chacun leur go.
 
 ### 16.4 Contrôles bloquants
@@ -881,11 +891,25 @@ Aucune vue, aucun outil, aucune route ne lit ces noeuds et ces liens. Les sortie
 | T-PRINCIPAL | toute formation a un principal ; deux exactement si et seulement si `double_diplome` | `rangement_sans_principal`, `rangement_double_un_principal` |
 | T-HIERARCHIE | tout poste officiel remonte à un domaine racine, un parent au plus, sans cycle | `rangement_cycle`, `rangement_orphelin` |
 | T-AFFICHAGE | tout poste qui porte un principal a un libellé d'élève (le sien ou hérité) | `rangement_sans_affichage` |
-| T-SECONDAIRE | aucun secondaire égal à un principal ni affiché comme lui | `rangement_secondaire_egal` |
+| T-SECONDAIRE | un secondaire montre au moins un libellé que les principaux ne montrent pas (v1.4 : un poste peut en porter deux) | `rangement_secondaire_egal` |
+| T-REGLE-RELUE (v1.4) | statut, relecteur et date de chaque lien de domaine = ceux de sa ligne de référence | `rangement_relu_sans_regle` |
 | T-NATURES | `rangee_dans` va d'une formation vers un poste officiel ; `sous_domaine_de` reste dans une nomenclature ; `affiche_comme` va vers un libellé | `rangement_nature` |
 
 Garantie structurelle, non sabotable sans réécrire le schéma : `role` est rempli si et seulement si la nature est
 `rangee_dans` (CHECK de la table `lien`), vérifiée par un test d'insertion refusée.
+
+### 16.5 Validation par règle et lecture (v1.4, marche M2)
+
+- L'unité de validation est la ligne de référence, pas le lien. Ses colonnes `statut`, `relu_par` et `relu_le` sont
+  recopiées par la construction sur chacun de ses liens. Les fichiers concernés, dans `data/reference/domaines/` :
+  `regles_par_type.csv` (un identifiant par ligne, clé de preuve), `bts_nsf.csv`, `alias_mention.csv`,
+  `doubles_licences.csv`, `secondaires_table_a.csv`, `affiche_comme.csv` et `affichage.csv`. P6 : le relecteur est
+  toujours Matteo, nommé avec son message ; un agent ne valide jamais une ligne.
+- `rangement_lu` rend les rangements `exact_code` ou `valide`, affichés par un rattachement `exact_code` ou `valide`
+  vers un libellé relu. Une formation sans principal affichable n'a pas de bloc `domaines` : l'élève voit l'affichage
+  d'avant.
+- Rattachements non relus au 03/10 (base 1ecf21bbc076 et suivantes) : 31, dont aucun ne porte de principal ; un porte
+  des secondaires (discipline 33 « Pluridisciplinaire sciences »), qui ne s'affichent donc pas.
 
 ## Annexe A. Format de relevé « selon l'établissement »
 

@@ -170,9 +170,9 @@ mot de la liste de jargon, échoue ; la date de relecture de Matteo est dans le 
 Validées : toutes les règles selon la reco, y compris les deux « à trancher » (formations data d'écoles de commerce
 et de Centrale Lyon : principal Économie et gestion, secondaire Informatique) et le secondaire Informatique des MP2I.
 Relecteur posé sur chaque ligne de référence (« Matteo (11302, ...) », 03/10). Ce qui reste `propose` : les 31
-rattachements d'affichage qu'aucun principal n'utilise ; deux d'entre eux portent des secondaires (secteur 12 « Génie
-civil », discipline 33 « Pluridisciplinaire sciences »). Ces secondaires ne s'affichent pas tant que leur rattachement
-n'est pas relu (P5).
+rattachements d'affichage qu'aucun principal n'utilise ; un seul porte des secondaires (discipline 33
+« Pluridisciplinaire sciences ») depuis la règle MICA de 11307 (le secteur 12 « Génie civil » n'en porte plus). Ces
+secondaires ne s'affichent pas tant que leur rattachement n'est pas relu (P5).
 
 Trois changements :
 1. **Un poste officiel peut porter deux libellés** : le secteur 42 « Mathématique et informatique » s'affiche Maths

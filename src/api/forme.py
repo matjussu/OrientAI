@@ -23,6 +23,8 @@ import os
 import re
 import sqlite3
 
+from src.api import domaines
+
 SABOTAGES = ("chiffre_bloc_invente", "lien_invente", "sources_brutes", "forme_ignoree")
 URL_MM = "https://monmaster.gouv.fr/formation/{uai}/{ifc}/detail"   # vérifié au navigateur le 01/10 (faisabilité, 3)
 SEUIL_TABLEAU = 6
@@ -132,6 +134,8 @@ def formations(trace: dict, con: sqlite3.Connection) -> dict | None:
     for f in fiches:
         groupes.setdefault(PLATEFORME.get(f["espace"], "parcoursup"), []).append(f)
     ordre = [p for p in ("parcoursup", "monmaster") if p in groupes]
+    # Domaines (marche M2, trame v1.3) : bloc absent quand aucun principal n'est relu.
+    rangements = domaines.lire(con, [f["id"] for f in fiches])
     blocs = []
     for p in ordre:
         fs = groupes[p]
@@ -145,6 +149,7 @@ def formations(trace: dict, con: sqlite3.Connection) -> dict | None:
                                       # la frise dès l'enregistrement, sans appel réseau.
                                       "type": f.get("type"), "type_libelle": f.get("type_libelle"),
                                       "domaine": f.get("domaine"),
+                                      **({"domaines": rangements[f["id"]]} if rangements.get(f["id"]) else {}),
                                       "chiffres": chiffres(con, f, valeurs, toutes=fo == "fiche")[
                                           :None if fo != "liste" else LISTE_MAX_CHIFFRES]}
                                      for f in fs]})

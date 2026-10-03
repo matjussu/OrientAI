@@ -380,6 +380,27 @@ affiche(poste, aff) AS (
     SELECT p.depart, p.aff FROM porte p WHERE p.n = (SELECT min(q.n) FROM porte q WHERE q.depart = p.depart))"""
 
 
+# Vue de lecture des domaines (marche M2) : P5 appliqué aux rangements. Seuls les rangements exact_code ou valide,
+# affichés par un rattachement exact_code ou valide vers un libellé relu (statut « valide » dans affichage.csv), sortent.
+VUE_RANGEMENT = """
+CREATE VIEW rangement_lu AS
+WITH RECURSIVE monte(depart, poste, n) AS (
+    SELECT noeud_id, noeud_id, 0 FROM noeud WHERE type_noeud = 'domaine' AND noeud_id NOT LIKE 'dom:aff:%'
+    UNION ALL SELECT m.depart, l.vers, m.n + 1 FROM monte m
+    JOIN lien l ON l.de = m.poste AND l.nature = 'sous_domaine_de' WHERE m.n < 6),
+porte(depart, n, aff) AS (
+    SELECT m.depart, m.n, a.vers FROM monte m JOIN lien a ON a.de = m.poste AND a.nature = 'affiche_comme'
+    AND a.statut IN ('exact_code', 'valide')),
+affiche(poste, aff) AS (
+    SELECT p.depart, p.aff FROM porte p WHERE p.n = (SELECT min(q.n) FROM porte q WHERE q.depart = p.depart))
+SELECT l.de AS id, l.role AS role, l.ordre AS ordre, l.vers AS poste, substr(af.aff, 9) AS cle, n.libelle AS libelle,
+       CAST(json_extract(n.attributs_json, '$.ordre') AS INTEGER) AS rang
+FROM lien l JOIN affiche af ON af.poste = l.vers JOIN noeud n ON n.noeud_id = af.aff
+WHERE l.nature = 'rangee_dans' AND l.statut IN ('exact_code', 'valide')
+  AND json_extract(n.attributs_json, '$.statut') = 'valide';
+"""
+
+
 EXACTS = ("domaine_mention_insersup", "domaine_secteur_monmaster", "domaine_specialite_but")
 
 

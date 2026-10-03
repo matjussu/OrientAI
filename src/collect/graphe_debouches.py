@@ -570,7 +570,9 @@ GROUP BY fe.id, fe.vers;
 
 
 def ecrire_vues(con: sqlite3.Connection, **kw) -> None:
+    from src.collect import graphe_domaines
     con.executescript(vues(con, **kw))
+    con.executescript(graphe_domaines.VUE_RANGEMENT)
 
 
 def base_vide(con: sqlite3.Connection, refs: References | None = None) -> None:
@@ -636,7 +638,8 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         etab = un("SELECT fait_id FROM fait WHERE source_id LIKE 'univ_%' ORDER BY fait_id")[0]
         con.execute("UPDATE fait SET derive_de = ?, formule = 'a / b' WHERE fait_id = ?", (json.dumps([etat, etab]), etat))
     elif nom == "statut":
-        con.executescript("DROP VIEW insertion_lue; DROP VIEW valeur_lue; DROP VIEW fait_expose;")
+        con.executescript("DROP VIEW insertion_lue; DROP VIEW valeur_lue; DROP VIEW fait_expose; "
+                          "DROP VIEW rangement_lu;")
         ecrire_vues(con, filtre_statut=False)
     elif nom == "relecteur":
         con.execute("UPDATE lien SET statut = 'valide', relu_par = NULL WHERE (de, vers) = "
@@ -655,7 +658,8 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
                     "WHERE unite = '%' AND non_diffuse = 0)")
     elif nom == "licence":
         con.execute("UPDATE source SET licence_statut = 'interdite' WHERE source_id = 'insersup'")
-        con.executescript("DROP VIEW insertion_lue; DROP VIEW valeur_lue; DROP VIEW fait_expose;")
+        con.executescript("DROP VIEW insertion_lue; DROP VIEW valeur_lue; DROP VIEW fait_expose; "
+                          "DROP VIEW rangement_lu;")
         ecrire_vues(con, filtre_licence=False)
     elif nom == "sous_type":
         de, vers = un("SELECT l.de, l.vers FROM lien l JOIN noeud v ON v.noeud_id = l.vers WHERE l.statut = 'rejete' "
