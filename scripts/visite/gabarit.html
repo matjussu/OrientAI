@@ -1,0 +1,590 @@
+<title>Visite de la base OrientAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Mise en page : une colonne de lecture, une carte pleine largeur, des repères de sources comme sur une carte d'état-major. */
+:root {
+  --bg: #f5f7f9; --surface: #ffffff; --ink: #17212b; --muted: #56626e; --line: #d8dee5;
+  --accent: #1b5a8a; --accent-ink: #ffffff; --accent-soft: #e2edf6; --land: #d9e1e8; --land-edge: #c7d1db;
+  --ok: #2a7a4b; --ok-soft: #e1f1e7; --warn: #985600; --warn-soft: #f8ecd9; --no: #6b7480; --no-soft: #eceff2;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 6px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f151c; --surface: #161f29; --ink: #e5eaef; --muted: #9ba7b3; --line: #2a3643;
+  --accent: #72b1e0; --accent-ink: #0f151c; --accent-soft: #1a2c3c; --land: #253240; --land-edge: #2f3e4e;
+  --ok: #6cc28f; --ok-soft: #173025; --warn: #e3a64c; --warn-soft: #33270f; --no: #9aa3ad; --no-soft: #222b35;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f151c; --surface: #161f29; --ink: #e5eaef; --muted: #9ba7b3; --line: #2a3643;
+  --accent: #72b1e0; --accent-ink: #0f151c; --accent-soft: #1a2c3c; --land: #253240; --land-edge: #2f3e4e;
+  --ok: #6cc28f; --ok-soft: #173025; --warn: #e3a64c; --warn-soft: #33270f; --no: #9aa3ad; --no-soft: #222b35;
+  color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f-body); margin: 0; }
+.page { max-width: 68rem; margin: 0 auto; padding-inline: 16px; padding-block: 2rem 4rem; }
+.lecture { max-width: 44rem; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.45rem, 3.2vw, 1.9rem); font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chapo { font-size: 1.15rem; color: var(--muted); }
+.mono { font-family: var(--f-data); font-size: 0.86em; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.petit { font-size: 0.9rem; }
+.pile { display: flex; flex-direction: column; gap: 1rem; }
+.pile-l { display: flex; flex-direction: column; gap: 2rem; }
+
+header.tete { display: flex; flex-direction: column; gap: 1rem; padding-block-end: 1.5rem; border-bottom: 1px solid var(--line); }
+.empreinte { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.9rem; color: var(--muted); }
+.empreinte b { color: var(--ink); font-weight: 500; }
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.chiffres div { background: var(--surface); padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.chiffres strong { font-family: var(--f-display); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.chiffres span { color: var(--muted); font-size: 0.88rem; }
+@media (max-width: 640px) { .chiffres div:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+nav.sommaire { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  border-bottom: 1px solid var(--line); margin-inline: -16px; padding-inline: 16px; }
+nav.sommaire ol { list-style: none; margin: 0; padding: 0.55rem 0; display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; }
+nav.sommaire a { display: block; white-space: nowrap; text-decoration: none; color: var(--ink); padding: 0.3rem 0.7rem;
+  border-radius: 999px; font-size: 0.92rem; }
+nav.sommaire a:hover { background: var(--accent-soft); }
+nav.sommaire .n { font-family: var(--f-data); color: var(--muted); margin-right: 0.3rem; }
+
+section.partie { padding-block: 3rem 0; scroll-margin-top: 3.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.surtitre { font-family: var(--f-data); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.encart { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem 1.1rem; }
+.terme { border-bottom: 1px dotted var(--muted); }
+.def { font-size: 0.92rem; color: var(--muted); }
+
+/* Carte */
+.filtres { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: end; }
+.filtres label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.88rem; color: var(--muted); min-width: 0; flex: 1 1 14rem; }
+select, input[type="search"] { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 0.5rem 0.65rem; width: 100%; min-width: 0; }
+.compteur { font-size: 0.95rem; }
+.compteur strong { font-variant-numeric: tabular-nums; }
+.carte { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 1rem; align-items: start; }
+.carte-metro { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 0.5rem; }
+.carte svg { display: block; width: 100%; height: auto; }
+.terre { fill: var(--land); }
+.terre-encart { fill: var(--land); stroke: var(--land); stroke-width: 14; stroke-linejoin: round; }
+.pt { fill: var(--accent); fill-opacity: 0.55; stroke: var(--accent); stroke-width: 0.6; cursor: pointer; }
+.pt.choisi { fill: var(--warn); stroke: var(--warn); fill-opacity: 0.9; }
+.encarts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.encarts figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 0.35rem; min-width: 0; }
+.encarts figure { display: flex; flex-direction: column; gap: 0.2rem; }
+.encarts figcaption { font-size: 0.75rem; color: var(--muted); line-height: 1.3; order: -1; }
+.detail-lieu { min-height: 3rem; }
+.detail-lieu ul { margin: 0.5rem 0 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+@media (max-width: 760px) { .carte { grid-template-columns: minmax(0, 1fr); } .encarts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Plan */
+.plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.bloc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 0.9rem 1rem; display: flex;
+  flex-direction: column; gap: 0.35rem; min-width: 0; }
+.bloc .compte { font-family: var(--f-display); font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.bloc .nom { font-family: var(--f-data); font-size: 0.78rem; color: var(--muted); }
+.bloc.centre { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); grid-column: 2; grid-row: 1 / span 2; justify-content: center; }
+.bloc.centre .nom { color: inherit; opacity: 0.8; }
+.bloc.graphe { grid-column: 1 / -1; }
+.graphe-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.graphe-grille > div { min-width: 0; }
+.plan ul, .graphe-grille ul { margin: 0.2rem 0 0; padding-left: 1rem; font-size: 0.9rem; }
+@media (max-width: 760px) { .plan, .graphe-grille { grid-template-columns: minmax(0, 1fr); } .bloc.centre { grid-column: auto; grid-row: auto; } }
+
+/* Tableaux */
+.defile { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 700; font-size: 0.82rem; color: var(--muted); background: var(--bg); position: sticky; top: 0; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 640px) {
+  table.cartes thead { display: none; }
+  table.cartes tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.75rem; padding: 0.75rem; border-bottom: 1px solid var(--line); }
+  table.cartes td { border: 0; padding: 0; }
+  table.cartes td.large { grid-column: 1 / -1; }
+  table.cartes td.n { text-align: left; }
+  table.cartes td[data-l]::before { content: attr(data-l) " : "; color: var(--muted); font-size: 0.82rem; }
+}
+
+.pastille { display: inline-block; font-size: 0.78rem; line-height: 1.4; padding: 0.05rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+.p-etat { background: var(--accent-soft); color: var(--accent); }
+.p-etab { background: var(--warn-soft); color: var(--warn); }
+.p-ok { background: var(--ok-soft); color: var(--ok); }
+.p-warn { background: var(--warn-soft); color: var(--warn); }
+.p-no { background: var(--no-soft); color: var(--no); }
+
+/* Traitement */
+ol.etapes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; counter-reset: e; }
+ol.etapes > li { counter-increment: e; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0 0.9rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+ol.etapes > li::before { content: counter(e); font-family: var(--f-display); font-size: 1.35rem; color: var(--accent); line-height: 1.2; }
+ol.etapes > li > div { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.deux-comptes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+@media (max-width: 560px) { .deux-comptes { grid-template-columns: minmax(0, 1fr); } }
+details { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+details > summary { cursor: pointer; padding: 0.55rem 0.8rem; font-size: 0.92rem; }
+details > div { padding: 0 0.8rem 0.8rem; font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; overflow-wrap: anywhere; }
+details ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.fiches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+@media (max-width: 760px) { .fiches { grid-template-columns: minmax(0, 1fr); } }
+.fiche-ex { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.fiche-ex dl { margin: 0; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.35rem 0.75rem; font-size: 0.9rem; }
+.fiche-ex dt { color: var(--muted); }
+.fiche-ex dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+/* Recherche */
+.resultats { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.resultats li + li { border-top: 1px solid var(--line); }
+.resultats button { all: unset; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; padding: 0.6rem 0.8rem; cursor: pointer; }
+.resultats button:hover, .resultats button:focus-visible { background: var(--accent-soft); }
+.resultats .sous { font-size: 0.85rem; color: var(--muted); }
+.fiche-tete { display: flex; flex-direction: column; gap: 0.3rem; }
+td .raison { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+td.valeur { overflow-wrap: anywhere; }
+
+/* Glossaire */
+dl.glossaire { margin: 0; display: flex; flex-direction: column; gap: 0; }
+dl.glossaire > div { padding-block: 0.8rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.25rem; }
+dl.glossaire dt { font-weight: 700; }
+dl.glossaire dt .mono { font-weight: 400; color: var(--muted); margin-left: 0.4rem; }
+dl.glossaire dd { margin: 0; }
+dl.glossaire .nedit { color: var(--muted); font-size: 0.92rem; }
+
+footer.pied { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.5rem; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="page">
+  <header class="tete">
+    <p class="surtitre">OrientAI, diffusion interne</p>
+    <h1>Visite de la base</h1>
+    <p class="chapo lecture">Ce que sait OrientAI sur les formations de l'enseignement supérieur, d'où viennent ces informations, et comment on les a vérifiées. Tout ce qui est écrit en chiffres sur cette page est lu dans la base elle-même.</p>
+    <div class="empreinte" id="empreinte"></div>
+    <div class="chiffres" id="chiffres-cles"></div>
+  </header>
+
+  <nav class="sommaire" aria-label="Parties de la visite">
+    <ol>
+      <li><a href="#carte"><span class="n">1</span>La carte</a></li>
+      <li><a href="#plan"><span class="n">2</span>Le plan</a></li>
+      <li><a href="#sources"><span class="n">3</span>Les sources</a></li>
+      <li><a href="#traitement"><span class="n">4</span>Le traitement</a></li>
+      <li><a href="#recherche"><span class="n">5</span>Chercher une fiche</a></li>
+      <li><a href="#glossaire"><span class="n">+</span>Glossaire</a></li>
+    </ol>
+  </nav>
+
+  <section class="partie" id="carte" aria-labelledby="t-carte">
+    <p class="surtitre">Partie 1</p>
+    <h2 id="t-carte">Où sont les formations</h2>
+    <p class="lecture" id="carte-intro"></p>
+    <div class="filtres">
+      <label for="filtre-type">Type de formation<select id="filtre-type"></select></label>
+      <label for="filtre-domaine">Domaine (tel qu'il s'affiche à l'élève)<select id="filtre-domaine"></select></label>
+    </div>
+    <p class="compteur" id="compteur" aria-live="polite"></p>
+    <div class="carte">
+      <div class="carte-metro" id="carte-metro"></div>
+      <div class="pile">
+        <div class="encarts" id="encarts"></div>
+        <div class="encart detail-lieu" id="detail-lieu"><p class="muted petit">Touchez un point pour voir les formations de ce lieu.</p></div>
+      </div>
+    </div>
+    <p class="def lecture" id="carte-note"></p>
+  </section>
+
+  <section class="partie" id="plan" aria-labelledby="t-plan">
+    <p class="surtitre">Partie 2</p>
+    <h2 id="t-plan">Le plan de la base</h2>
+    <p class="lecture">La base est rangée autour d'une idée simple : une formation, et tout ce qu'on sait d'elle. Chaque case ci-dessous est une table de la base ; le petit nom gris est son nom technique, le grand chiffre son nombre de lignes.</p>
+    <div class="plan" id="plan-blocs"></div>
+  </section>
+
+  <section class="partie" id="sources" aria-labelledby="t-sources">
+    <p class="surtitre">Partie 3</p>
+    <h2 id="t-sources">D'où vient la donnée</h2>
+    <div class="lecture pile" id="sources-intro"></div>
+    <div class="defile"><table class="cartes" id="table-sources"></table></div>
+    <p class="def lecture" id="sources-note"></p>
+  </section>
+
+  <section class="partie" id="traitement" aria-labelledby="t-traitement">
+    <p class="surtitre">Partie 4</p>
+    <h2 id="t-traitement">Comment on l'a traitée</h2>
+    <p class="lecture">Six étapes, de la donnée publique brute à la fiche que voit l'élève. Elles tournent toutes à chaque construction de la base, sans intervention à la main, sauf la relecture.</p>
+    <ol class="etapes" id="etapes"></ol>
+    <h3>Quatre fiches réelles, suivies de bout en bout</h3>
+    <p class="def lecture">Elles sont choisies par le script selon le critère écrit en tête de chaque fiche (la première dans l'ordre des identifiants), pas à la main.</p>
+    <div class="fiches" id="fiches-exemples"></div>
+  </section>
+
+  <section class="partie" id="recherche" aria-labelledby="t-recherche">
+    <p class="surtitre">Partie 5</p>
+    <h2 id="t-recherche">Chercher une fiche</h2>
+    <p class="lecture">Tapez une partie d'un nom de formation, d'établissement ou de ville. La fiche affiche chaque chiffre avec sa source, son année (le millésime, c'est-à-dire la session ou l'année dont vient le chiffre) et son statut.</p>
+    <input type="search" id="champ-recherche" placeholder="ex. infirmier Lyon, services informatiques, master informatique" autocomplete="off" aria-label="Chercher une formation, un établissement ou une ville">
+    <p class="muted petit" id="recherche-etat" aria-live="polite"></p>
+    <ul class="resultats" id="resultats" hidden></ul>
+    <div id="fiche" class="pile"></div>
+  </section>
+
+  <section class="partie" id="glossaire" aria-labelledby="t-glossaire">
+    <p class="surtitre">Glossaire</p>
+    <h2 id="t-glossaire">Ce que veut dire chaque chiffre</h2>
+    <p class="lecture" id="glossaire-intro"></p>
+    <input type="search" id="glossaire-filtre" placeholder="Filtrer, ex. places, taux, coût" autocomplete="off" aria-label="Filtrer le glossaire">
+    <dl class="glossaire" id="liste-glossaire"></dl>
+  </section>
+
+  <footer class="pied" id="pied"></footer>
+</div>
+
+<script>
+const D = /*__DONNEES__*/null;
+(function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const nf = new Intl.NumberFormat("fr-FR");
+  const n = (x) => nf.format(x);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const C = D.comptes;
+  const P = D.plan;
+  const sourceParId = Object.fromEntries(D.sources.liste.map((s) => [s.source_id, s]));
+  const champParId = Object.fromEntries(D.glossaire.map((c) => [c.champ, c]));
+  const typeParCode = Object.fromEntries(D.types.map((t) => [t.code, t]));
+  const compte = (liste, cle, val) => (liste.find((r) => r[cle] === val) || { n: 0 }).n;
+  const dateFr = (iso) => iso ? iso.slice(0, 10).split("-").reverse().join("/") : "";
+
+  const NIVEAU = { etat: ["État", "p-etat"], organisme: ["Organisme reconnu", "p-etat"], etablissement: ["Établissement", "p-etab"] };
+  const NOEUD = { formation: "formations", diplome_etablissement: "diplômes d'un établissement (ex. la licence de droit d'une université)",
+    domaine: "domaines (nomenclatures officielles et noms d'élève)", etablissement: "établissements", filiere: "filières", national: "repère national" };
+  const LIEN = { rangee_dans: "range une formation dans un domaine", releve_de: "relie une formation au groupe dont on connaît l'insertion",
+    sous_domaine_de: "range un domaine dans un domaine plus large", affiche_comme: "donne à un domaine officiel son nom d'élève" };
+  const STATUT = { exact_code: ["posé par code officiel", "p-ok"], valide: ["validé par Matteo", "p-ok"], propose: ["proposé, pas encore validé", "p-warn"], rejete: ["écarté", "p-no"] };
+  const PRECISION = { formation: "à l'adresse de la formation", commune: "au centre de la commune", non_disponible: "sans position connue" };
+  const PERIMETRE = { informatique: "informatique", sante: "santé", sciences_fondamentales: "sciences fondamentales", cyber: "cybersécurité", data_ia: "données et IA" };
+  const ESPACE = { psup: "Parcoursup", psup_app: "Parcoursup apprentissage", mm: "MonMaster" };
+
+  // ── En-tête ──────────────────────────────────────────────────────────────
+  $("#empreinte").innerHTML =
+    `<span>Base décrite : <b class="mono">${esc(D.base.sha.slice(0, 12))}</b></span>` +
+    `<span>empreinte du contenu : <b class="mono">${esc(D.base.empreinte.slice(0, 12))}</b></span>` +
+    `<span>${D.base.est_la_prod ? "c'est la base en service" : "<b>ce n'est pas la base en service</b> (" + esc(D.base.epingle_prod.slice(0, 12)) + ")"}</span>` +
+    `<span>page générée le ${esc(dateFr(D.base.genere_le))}</span>`;
+  $("#chiffres-cles").innerHTML = [
+    [C.formation, "formations"], [C.valeur_lue, "chiffres lisibles par l'assistant"], [C.source, "sources publiques"],
+    [C.lieu, "lieux sur la carte"], [C.champ, "sortes de chiffres, définies"],
+  ].map(([v, l]) => `<div><strong>${n(v)}</strong><span>${l}</span></div>`).join("");
+
+  // ── 1. Carte ─────────────────────────────────────────────────────────────
+  const F = D.formations; // [id, intitulé, établissement, ville, type (indice), [domaines (indices)]]
+  const typesCodes = D.codes.types, domCles = D.codes.domaines;
+  const domParCle = Object.fromEntries(D.domaines.map((d) => [d.cle, d]));
+  const k = D.carte;
+  $("#carte-intro").innerHTML = `Chaque point est un lieu d'enseignement ; plus il est gros, plus il y a de formations à cet endroit. ` +
+    `${n(k.formations_placees)} formations sur ${n(C.formation)} ont une position. Le fond de carte n'est pas une image : il est dessiné à partir des centres des ${n(Object.values(D.fonds).reduce((a, f) => a + f.communes, 0))} communes que la base connaît.`;
+  const selType = $("#filtre-type"), selDom = $("#filtre-domaine");
+  selType.innerHTML = `<option value="">Tous les types (${n(C.formation)})</option>` +
+    D.types.map((t) => `<option value="${typesCodes.indexOf(t.code)}">${esc(t.libelle)} (${n(t.n)})</option>`).join("");
+  selDom.innerHTML = `<option value="">Tous les domaines</option>` +
+    D.domaines.map((d) => `<option value="${domCles.indexOf(d.cle)}">${esc(d.libelle)} (${n(d.n)})</option>`).join("");
+
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const cercles = [];
+  function dessinerCadre(cle, conteneur, legende) {
+    const f = D.fonds[cle];
+    const svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("viewBox", f.enveloppe ? `-8 -8 ${f.largeur + 16} ${f.hauteur + 16}` : `0 0 ${f.largeur} ${f.hauteur}`);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `Carte : ${f.libelle}`);
+    const terre = document.createElementNS(SVGNS, "path");
+    terre.setAttribute("d", f.d); terre.setAttribute("class", f.enveloppe ? "terre-encart" : "terre");
+    svg.appendChild(terre);
+    const echelle = cle === "metropole" ? 1 : 1.6;
+    k.points.forEach((p, i) => {
+      if (p[0] !== cle) return;
+      const c = document.createElementNS(SVGNS, "circle");
+      c.setAttribute("cx", p[1]); c.setAttribute("cy", p[2]); c.setAttribute("class", "pt");
+      c.dataset.i = i; c.dataset.e = echelle;
+      svg.appendChild(c); cercles.push(c);
+    });
+    svg.addEventListener("click", (ev) => choisirPres(svg, ev));
+    if (legende) {
+      const fig = document.createElement("figure");
+      const nb = k.points.filter((p) => p[0] === cle).reduce((a, p) => a + p[3].length, 0);
+      fig.appendChild(svg);
+      const cap = document.createElement("figcaption");
+      cap.textContent = `${f.libelle} (${n(nb)})`;
+      fig.appendChild(cap);
+      conteneur.appendChild(fig);
+    } else conteneur.appendChild(svg);
+  }
+  dessinerCadre("metropole", $("#carte-metro"), false);
+  Object.keys(D.fonds).filter((c) => c !== "metropole").forEach((c) => dessinerCadre(c, $("#encarts"), true));
+
+  const garde = (fi) => {
+    const t = selType.value, d = selDom.value;
+    const f = F[fi];
+    return (t === "" || f[4] === +t) && (d === "" || f[5].includes(+d));
+  };
+  let pointChoisi = null;
+  function filtrer() {
+    let nbF = 0, nbL = 0;
+    const vues = new Set();
+    cercles.forEach((c) => {
+      const p = k.points[c.dataset.i];
+      const gardees = p[3].filter(garde);
+      gardees.forEach((fi) => vues.add(fi));
+      if (gardees.length) nbL++;
+      c.setAttribute("r", gardees.length ? ((1.3 + Math.sqrt(gardees.length) * 0.85) * c.dataset.e).toFixed(2) : 0);
+      c.style.display = gardees.length ? "" : "none";
+    });
+    nbF = vues.size;
+    $("#compteur").innerHTML = `<strong>${n(nbF)}</strong> formations dans <strong>${n(nbL)}</strong> lieux.`;
+    if (pointChoisi != null) afficherLieu(pointChoisi);
+  }
+  function choisirPres(svg, ev) {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const m = svg.getScreenCTM(); if (!m) return;
+    const loc = pt.matrixTransform(m.inverse());
+    const tolerance = 14 / m.a; // environ 14 pixels d'écran autour du doigt
+    let meilleur = null, dmin = Infinity;
+    svg.querySelectorAll("circle.pt").forEach((c) => {
+      if (c.style.display === "none") return;
+      const d = Math.hypot(c.cx.baseVal.value - loc.x, c.cy.baseVal.value - loc.y) - c.r.baseVal.value;
+      if (d < dmin) { dmin = d; meilleur = c; }
+    });
+    if (meilleur && dmin <= tolerance) afficherLieu(+meilleur.dataset.i);
+  }
+  function afficherLieu(i) {
+    pointChoisi = i;
+    cercles.forEach((c) => c.classList.toggle("choisi", +c.dataset.i === i));
+    const p = k.points[i];
+    const fs = p[3].filter(garde);
+    const villes = p[4];
+    const MAX = 12;
+    $("#detail-lieu").innerHTML = `<h3>${esc(villes.join(", ") || "Lieu")}</h3>` +
+      `<p class="muted petit">${n(fs.length)} formation${fs.length > 1 ? "s" : ""} ici avec les filtres choisis.</p>` +
+      `<ul>${fs.slice(0, MAX).map((fi) => `<li><a href="#recherche" data-fi="${fi}">${esc(F[fi][1])}</a><br><span class="muted petit">${esc(F[fi][2])}</span></li>`).join("")}</ul>` +
+      (fs.length > MAX ? `<p class="muted petit">et ${n(fs.length - MAX)} autres.</p>` : "");
+  }
+  $("#detail-lieu").addEventListener("click", (ev) => {
+    const a = ev.target.closest("a[data-fi]"); if (!a) return;
+    ouvrirFiche(+a.dataset.fi);
+  });
+  selType.addEventListener("change", filtrer);
+  selDom.addEventListener("change", filtrer);
+  filtrer();
+  const prec = Object.fromEntries(P.lieux_precision.map((r) => [r.precision_geo, r.n]));
+  $("#carte-note").innerHTML = `Précision des lieux : ${Object.entries(prec).map(([kk, v]) => `${n(v)} ${PRECISION[kk] || kk}`).join(", ")}. ` +
+    `Un lieu placé au centre de sa commune est exact à la ville près, pas à la rue. Les domaines sont ceux que voit l'élève (12 noms, relus par Matteo) ; une double licence compte dans ses deux domaines.`;
+
+  // ── 2. Plan ──────────────────────────────────────────────────────────────
+  const espaces = P.espaces.map((e) => `${n(e.n)} ${ESPACE[e.espace] || e.espace}`).join(", ");
+  const ids = P.identifiants.slice(0, 4).map((r) => `${n(r.n)} ${esc(r.systeme)}`).join(", ");
+  $("#plan-blocs").innerHTML = `
+    <div class="bloc"><span class="nom">valeur</span><span class="compte">${n(C.valeur)}</span><strong>Les chiffres</strong>
+      <p class="petit">Places, candidats, taux d'accès, coût... S'y ajoutent ${n(D.valeurs_lignes_rattachees)} chiffres reliés par le graphe : ${n(C.valeur_lue)} chiffres lisibles en tout, ${n(P.valeurs_par_formation)} par formation en moyenne. Chacun garde sa source, son année et son statut (disponible ou non, et pourquoi).</p></div>
+    <div class="bloc centre"><span class="nom">formation</span><span class="compte">${n(C.formation)}</span><strong>Les formations</strong>
+      <p class="petit">Une formation, c'est un diplôme dans un établissement, à un endroit, tel que le publie Parcoursup ou MonMaster : ${espaces}.</p></div>
+    <div class="bloc"><span class="nom">source</span><span class="compte">${n(C.source)}</span><strong>Les sources</strong>
+      <p class="petit">Les jeux de données publics d'où viennent les chiffres. Détail en partie 3.</p></div>
+    <div class="bloc"><span class="nom">champ</span><span class="compte">${n(C.champ)}</span><strong>Le dictionnaire</strong>
+      <p class="petit">Pour chaque sorte de chiffre : ce qu'il veut dire et ce qu'il ne dit pas. Voir le glossaire.</p></div>
+    <div class="bloc"><span class="nom">lieu, identifiant</span><span class="compte">${n(C.lieu)}</span><strong>Où et sous quels numéros</strong>
+      <p class="petit">${n(C.lieu)} lieux, et ${n(C.identifiant)} numéros officiels (${ids}...) qui servent à relier un jeu de données à un autre.</p></div>
+    <div class="bloc graphe"><span class="nom">noeud, lien, fait</span><strong>Le graphe : ranger et relier</strong>
+      <p class="petit lecture">Le graphe range chaque formation dans un domaine, et la relie au groupe pour lequel on connaît l'insertion (ce que deviennent les diplômés). Un <span class="terme">fait</span> est un chiffre publié pour un groupe : un diplôme d'une université, une filière, la France entière.</p>
+      <div class="graphe-grille">
+        <div><span class="compte">${n(C.noeud)}</span> <strong>noeuds</strong> <span class="muted petit">(les choses qu'on relie)</span><ul>${P.noeuds.map((r) => `<li>${n(r.n)} ${esc(NOEUD[r.type_noeud] || r.type_noeud)}</li>`).join("")}</ul></div>
+        <div><span class="compte">${n(C.lien)}</span> <strong>liens</strong> <span class="muted petit">(chaque lien dit pourquoi il existe)</span><ul>${P.liens.map((r) => `<li>${n(r.n)} : ${esc(LIEN[r.nature] || r.nature)}</li>`).join("")}</ul></div>
+        <div><span class="compte">${n(C.fait)}</span> <strong>faits</strong><ul><li>${n(D.traitement.faits_relies)} rattachements d'un fait à une formation, après les contrôles</li><li>${n(C.regle)} règles de rattachement</li><li>${n(C.compatibilite)} lignes de compatibilité</li></ul></div>
+      </div></div>`;
+
+  // ── 3. Sources ───────────────────────────────────────────────────────────
+  const S = D.sources;
+  const cn = S.contrat_niveaux;
+  const absents = cn.niveaux.filter((x) => !S.niveaux[x]);
+  $("#sources-intro").innerHTML = `<p>Les ${n(C.source)} sources sont toutes publiques. Chacune porte un niveau, qui dit qui publie le chiffre :</p>
+    <p><span class="pastille p-etat">État</span> un ministère ou un service public (${n(S.niveaux.etat || 0)} sources) ;
+    <span class="pastille p-etab">Établissement</span> l'université elle-même, sur ses propres pages (${n(S.niveaux.etablissement || 0)} sources).</p>` +
+    (absents.length ? `<p class="def">Le contrat des débouchés (version ${esc(cn.version)} du ${esc(cn.date)}) prévoit un troisième niveau, ${absents.map((a) => (NIVEAU[a] || [a])[0].toLowerCase()).join(", ")} (par exemple un organisme qui délivre ou recense des titres) ; aucune source de la base ne l'a encore.</p>` : "") +
+    `<p>La <span class="terme">licence</span> dit ce qu'on a le droit de faire de la donnée. ${n(C.source - S.licence_supposee)} licences sont établies ; ${n(S.licence_supposee)} sont <span class="pastille p-warn">à confirmer</span> : on les croit réutilisables (documents publics d'administrations), sans l'avoir encore fait vérifier.</p>`;
+  $("#table-sources").innerHTML = `<thead><tr><th>Source</th><th>Niveau</th><th>Licence</th><th>Collecte</th><th class="n">Lignes lues</th><th class="n">Chiffres dans la base</th></tr></thead><tbody>` +
+    S.liste.map((s) => {
+      const niv = NIVEAU[s.niveau] || [s.niveau, "p-no"];
+      return `<tr><td class="large">${esc(s.libelle)}</td>
+        <td data-l="Niveau"><span class="pastille ${niv[1]}">${esc(niv[0])}</span></td>
+        <td data-l="Licence" class="large">${esc(s.licence || "non précisée")} ${s.licence_etablie ? "" : '<span class="pastille p-warn">à confirmer</span>'}</td>
+        <td data-l="Collecte">${esc(s.collecte ? dateFr(s.collecte) : "non datée")}</td>
+        <td class="n" data-l="Lignes lues">${s.lignes != null ? n(s.lignes) : "sans objet"}</td>
+        <td class="n" data-l="Chiffres">${n(s.valeurs + s.faits)}</td></tr>`;
+    }).join("") + `</tbody>`;
+  const tl = D.traitement.texte_le_plus_long;
+  $("#sources-note").innerHTML = `« Lignes lues » : la taille du jeu de données d'origine ; « sans objet » pour un texte officiel lu en entier. ` +
+    `${n(S.valeurs_sans_source)} chiffres n'ont pas de source : ce sont des chiffres marqués non disponibles, avec la raison. ` +
+    `Les textes rédigés par les établissements sur Parcoursup (présentation, attendus) ne sont pas dans la base : elle n'en garde que les chiffres. ` +
+    `Le plus long texte venu d'une source fait ${n(tl.n)} caractères (champ <span class="mono">${esc(tl.champ)}</span>, sur le coût).`;
+
+  // ── 4. Traitement ────────────────────────────────────────────────────────
+  const T = D.traitement, R = T.relecture;
+  const cc = T.comptes_construction;
+  const dispo = compte(T.statuts_valeur, "statut", "disponible"), nondispo = compte(T.statuts_valeur, "statut", "non_disponible");
+  const pagesPsup = (sourceParId.page_publique_parcoursup || {}).lignes, pagesMm = (sourceParId.page_publique_monmaster || {}).lignes;
+  const autorises = T.compatibilite.reduce((a, r) => a + r.autorises, 0);
+  const regleLarge = R.regle_la_plus_large;
+  $("#etapes").innerHTML = `
+    <li><div><h3>Collecte</h3>
+      <p>On télécharge ${n(T.bruts.length)} jeux de données publics (Parcoursup, MonMaster, InserSup, InserJeunes, les communes) et on relève les pages publiques des formations : ${n(pagesPsup || 0)} pages Parcoursup et ${n(pagesMm || 0)} pages MonMaster. Chaque fichier est gardé avec son <span class="terme">empreinte</span> (une signature qui change si un seul caractère change), pour savoir exactement d'où part la base.</p>
+      <p class="def">En amont, ${n(T.corpus_fiches)} fiches de formation sont lues ; la base en garde ${n(C.formation)}, celles du périmètre du projet (${P.perimetre.map((r) => `${esc(PERIMETRE[r.domaine] || r.domaine)} ${n(r.n)}`).join(", ")}).</p>
+      <details><summary>Les ${n(T.bruts.length)} jeux et leur empreinte</summary><div><ul>${T.bruts.map((b) => `<li>${esc(b.jeu)} <span class="mono muted">${esc(b.sha)}</span></li>`).join("")}</ul></div></details></div></li>
+    <li><div><h3>Mise au propre</h3>
+      <p>Chaque chiffre reçoit un nom commun (le même pour Parcoursup et MonMaster), une unité et une année. Quand un chiffre manque, on ne le devine pas : on écrit qu'il manque, et pourquoi. Résultat : ${n(dispo)} chiffres disponibles et ${n(nondispo)} marqués non disponibles.</p>
+      <details><summary>Les raisons les plus fréquentes d'un chiffre non disponible</summary><div><ul>${T.raisons.map((r) => `<li>${esc(r.raison)} <span class="muted">(${n(r.n)})</span></li>`).join("")}</ul></div></details>
+      <p class="def">Les lieux : ${n(cc["insee_du_corpus:psup"] || 0)} codes de commune lus dans Parcoursup, ${n(cc["insee_resolus_etape_c:psup_app"] || 0)} retrouvés pour l'apprentissage, ${n(T.lieux_centre_commune)} lieux placés au centre de leur commune faute d'adresse précise.</p></div></li>
+    <li><div><h3>Rattachement par règles</h3>
+      <p>Pour relier une formation à son domaine ou à ses chiffres d'insertion, on n'écrit pas les liens à la main : ${n(C.regle)} règles écrites les posent, et chaque lien garde le nom de la règle qui l'a posé. Une règle compare des numéros officiels (par exemple le même code d'établissement dans deux jeux), ou un libellé officiel avec un autre.</p>
+      <details><summary>Les ${n(C.regle)} règles</summary><div><ul>${T.regles.map((r) => `<li><span class="mono">${esc(r.regle_id)}</span> : ${esc(r.nomenclature)}</li>`).join("")}</ul></div></details></div></li>
+    <li><div><h3>Relecture humaine</h3>
+      <p>Un lien qui n'est pas sûr naît <span class="pastille p-warn">proposé</span> et n'est pas montré à l'élève tant qu'il n'est pas relu. Matteo relit de deux façons, qui ne veulent pas dire la même chose :</p>
+      <div class="deux-comptes">
+        <div class="encart"><span class="compte" style="font-family:var(--f-display);font-size:1.6rem">${n(R.un_par_un)}</span><p><strong>liens relus un par un.</strong> Chacun est nommé dans un document de relecture, et Matteo a décidé pour chacun.</p></div>
+        <div class="encart"><span class="compte" style="font-family:var(--f-display);font-size:1.6rem">${n(R.par_regle)}</span><p><strong>liens posés par une règle validée.</strong> Matteo a lu et validé ${n(R.lignes_de_regle_lues)} règles ; chaque règle pose ensuite ses liens toute seule. La plus large en pose ${n(regleLarge.liens)}. Ces liens ne sont pas relus un par un.</p></div>
+      </div>
+      <p class="def">Parmi ces liens relus, ${n(R.rejetes)} ont été écartés. Chaque lien garde le numéro du message de Matteo qui l'a décidé.</p>
+      <details><summary>Les décisions de Matteo et le nombre de liens de chacune</summary><div><ul>${R.decisions.map((d) => `<li>${esc(d.relu_par)} : ${n(d.liens)}</li>`).join("")}</ul></div></details></div></li>
+    <li><div><h3>Compatibilité</h3>
+      <p>Un chiffre d'insertion n'est montré pour une formation que si les deux vont ensemble : le taux d'emploi d'une licence ne doit pas s'afficher sur un BTS. Une table de compatibilité liste ${autorises === T.compatibilite_lignes ? `les ${n(T.compatibilite_lignes)} associations permises` : `${n(T.compatibilite_lignes)} associations, dont ${n(autorises)} marquées permises`}, par sorte de chiffre et type de formation. Une association qui n'y figure pas est refusée.</p></div></li>
+    <li><div><h3>Contrôles</h3>
+      <p>À chaque construction, des contrôles relisent toute la base. Une faute arrête la construction ; une alarme laisse passer mais doit être relue. Aujourd'hui : <span class="pastille ${Object.keys(T.fautes).length ? "p-warn" : "p-ok"}">${n(Object.keys(T.fautes).length)} faute${Object.keys(T.fautes).length > 1 ? "s" : ""}</span> et <span class="pastille p-warn">${n(T.alarmes.length)} alarmes à relire</span>.</p>
+      <details><summary>Les ${n(T.alarmes.length)} alarmes</summary><div><ul>${T.alarmes.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div></details></div></li>`;
+
+  const INDIC = { taux_emploi: "Part en emploi", taux_emploi_salarie_fr: "Part en emploi salarié en France", taux_emploi_stable: "Part en emploi stable",
+    taux_poursuite_etudes: "Part qui poursuit ses études", salaire_median_net: "Salaire net médian", effectif_sortants: "Diplômés sortis",
+    effectif_cohorte_national: "Étudiants de la promotion, en France", passage_mmopk_1_an_national: "Part admise en médecine, maïeutique, odontologie, pharmacie ou kiné en un an, en France" };
+  const ROLE = { principal: "principal", secondaire: "secondaire" };
+  $("#fiches-exemples").innerHTML = D.exemples.map((e) => {
+    const t = typeParCode[e.type];
+    const rang = e.rangements.map((r) => {
+      const st = STATUT[r.statut] || [r.statut, "p-no"];
+      return `${esc(r.affichage || r.domaine)} <span class="muted">(${esc(ROLE[r.role] || r.role || "")})</span> <span class="pastille ${st[1]}">${esc(st[0])}</span><br><span class="muted petit">règle <span class="mono">${esc(r.regle_id)}</span>${r.relu_par ? ", " + esc(r.relu_par) : ""}</span>`;
+    }).join("<br>");
+    const srcs = e.sources.filter((s) => s.source_id).map((s) => `${esc((sourceParId[s.source_id] || {}).libelle || s.source_id)} <span class="muted">(${n(s.n)})</span>`).join("<br>");
+    const faits = e.faits.map((f) => `${esc(INDIC[f.indicateur] || f.definition || f.indicateur)}${f.horizon_mois ? `, ${f.horizon_mois} mois après le diplôme` : ""} : <strong class="num">${n(f.valeur_num)} ${esc(f.unite || "")}</strong><br><span class="muted petit">${esc((sourceParId[f.source_id] || {}).libelle || f.source_id)}, ${esc(f.millesime || "")}, relié par la règle <span class="mono">${esc(f.regle_id)}</span></span>`).join("<br>");
+    const manque = e.non_disponibles.map((v) => `${esc(v.libelle)} : <span class="muted">${esc(v.raison)}</span>`).join("<br>");
+    return `<article class="fiche-ex">
+      <p class="surtitre">${esc(e.critere)}</p>
+      <h3>${esc(e.intitule)}</h3>
+      <p class="muted petit">${esc(e.etablissement)}${e.commune ? ", " + esc(e.commune) : ""} <span class="mono">${esc(e.id)}</span></p>
+      <dl>
+        <dt>Type</dt><dd>${esc(t ? t.libelle : e.type)}</dd>
+        <dt>Lieu</dt><dd>${esc(PRECISION[e.precision_geo] || e.precision_geo || "inconnu")}</dd>
+        <dt>Sources</dt><dd>${srcs || "aucune"}</dd>
+        <dt>Chiffres</dt><dd>${n(e.disponibles)} disponibles</dd>
+        ${manque ? `<dt>Manque</dt><dd>${manque}</dd>` : ""}
+        <dt>Domaines</dt><dd>${rang || "aucun"}</dd>
+        ${faits ? `<dt>Repères reliés</dt><dd>${faits}</dd>` : ""}
+        <dt>Numéros</dt><dd>${e.identifiants.map((i) => esc(i.systeme)).join(", ") || "aucun"}</dd>
+      </dl>
+      <p><a href="#recherche" data-fid="${esc(e.id)}">Voir tous ses chiffres</a></p></article>`;
+  }).join("");
+  $("#fiches-exemples").addEventListener("click", (ev) => {
+    const a = ev.target.closest("a[data-fid]"); if (!a) return;
+    const fi = F.findIndex((f) => f[0] === a.dataset.fid);
+    if (fi >= 0) ouvrirFiche(fi);
+  });
+
+  // ── 5. Recherche ─────────────────────────────────────────────────────────
+  const index = F.map((f) => norm(`${f[1]} ${f[2]} ${f[3]}`));
+  let V = null, chargement = null;
+  function valeurs() {
+    if (V) return Promise.resolve(V);
+    if (!chargement) {
+      $("#recherche-etat").textContent = "Chargement des chiffres de toutes les fiches...";
+      chargement = fetch("visite-valeurs.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((j) => { V = j; if ($("#recherche-etat").textContent.startsWith("Chargement")) $("#recherche-etat").textContent = ""; return j; })
+        .catch((e) => { chargement = null; $("#recherche-etat").textContent = `Les chiffres n'ont pas pu être chargés (${e.message}). Rechargez la page pour réessayer.`; throw e; });
+    }
+    return chargement;
+  }
+  const champRecherche = $("#champ-recherche"), liste = $("#resultats");
+  champRecherche.addEventListener("focus", () => { valeurs().catch(() => {}); }, { once: true });
+  champRecherche.addEventListener("input", () => {
+    const mots = norm(champRecherche.value).split(/\s+/).filter(Boolean);
+    if (!mots.length) { liste.hidden = true; $("#recherche-etat").textContent = ""; return; }
+    const trouves = [];
+    for (let i = 0; i < index.length; i++) if (mots.every((m) => index[i].includes(m))) trouves.push(i);
+    const MAX = 25;
+    liste.innerHTML = trouves.slice(0, MAX).map((fi) => `<li><button type="button" data-fi="${fi}"><span>${esc(F[fi][1])}</span><span class="sous">${esc(F[fi][2])}${F[fi][3] ? ", " + esc(F[fi][3]) : ""}</span></button></li>`).join("");
+    liste.hidden = !trouves.length;
+    $("#recherche-etat").textContent = trouves.length ? (trouves.length > MAX ? `${n(trouves.length)} fiches, les ${MAX} premières affichées.` : `${n(trouves.length)} fiche${trouves.length > 1 ? "s" : ""}.`) : "Aucune fiche ne contient ces mots.";
+  });
+  liste.addEventListener("click", (ev) => { const b = ev.target.closest("button[data-fi]"); if (b) ouvrirFiche(+b.dataset.fi); });
+
+  function libelleValeur(v, unite) {
+    if (v == null || v === "") return '<span class="muted">vide</span>';
+    if (unite === "0/1" && (v === 0 || v === 1)) return v ? "oui" : "non";
+    if (typeof v === "number") return `<span class="num">${n(v)}</span>${unite && unite !== "0/1" ? " " + esc(unite) : ""}`;
+    return esc(v);
+  }
+  function ouvrirFiche(fi) {
+    const f = F[fi];
+    const zone = $("#fiche");
+    liste.hidden = true;
+    $("#recherche-etat").textContent = "Fiche ouverte. Modifiez la recherche pour en choisir une autre.";
+    zone.innerHTML = `<p class="muted">Chargement de la fiche...</p>`;
+    $("#recherche").scrollIntoView();
+    valeurs().then((V) => {
+      const lignes = V.fiches[f[0]] || [];
+      const nd = lignes.filter((l) => !l[5]).length, rat = lignes.filter((l) => l[7]).length;
+      const doms = f[5].map((d) => esc((domParCle[domCles[d]] || {}).libelle || domCles[d])).join(", ");
+      zone.innerHTML = `<div class="fiche-tete"><h3>${esc(f[1])}</h3>
+        <p class="muted">${esc(f[2])}${f[3] ? ", " + esc(f[3]) : ""} <span class="mono">${esc(f[0])}</span></p>
+        <p class="petit">${esc((typeParCode[typesCodes[f[4]]] || {}).libelle || "")}${doms ? " ; domaine : " + doms : ""}</p>
+        <p class="petit">${n(lignes.length)} chiffres : ${n(lignes.length - nd)} disponible${lignes.length - nd > 1 ? "s" : ""}, ${n(nd)} non disponible${nd > 1 ? "s" : ""}${rat ? `, dont ${n(rat)} reliés par le graphe (un chiffre publié pour un groupe, rattaché à cette formation par une règle)` : ""}.</p></div>
+        <div class="defile"><table class="cartes"><thead><tr><th>Ce que c'est</th><th>Valeur</th><th>Source</th><th>Année</th><th>Statut</th></tr></thead><tbody>` +
+        lignes.map((l) => {
+          const champ = V.champs[l[0]], c = champParId[champ];
+          const src = V.sources[l[3]], s = src ? sourceParId[src] : null;
+          const mil = V.millesimes[l[4]];
+          const statut = l[5] ? (l[7] ? `<span class="pastille p-etat">relié par le graphe</span><span class="raison">règle <span class="mono">${esc(l[7])}</span></span>` : '<span class="pastille p-ok">disponible</span>')
+            : `<span class="pastille p-no">non disponible</span>${l[6] >= 0 ? `<span class="raison">${esc(V.raisons[l[6]])}</span>` : ""}`;
+          return `<tr><td class="large">${esc(c ? c.libelle : champ)} <span class="mono muted">${esc(champ)}</span></td>
+            <td class="valeur large" data-l="Valeur">${l[5] ? libelleValeur(l[1], l[2]) : '<span class="muted">pas de chiffre</span>'}</td>
+            <td class="large" data-l="Source">${s ? esc(s.libelle) + ` <span class="pastille ${(NIVEAU[s.niveau] || ["", "p-no"])[1]}">${esc((NIVEAU[s.niveau] || [s.niveau])[0])}</span>` : '<span class="muted">aucune</span>'}</td>
+            <td class="large" data-l="Année">${mil ? esc(mil) : '<span class="muted">sans année</span>'}</td>
+            <td class="large" data-l="Statut">${statut}</td></tr>`;
+        }).join("") + `</tbody></table></div>`;
+    }).catch(() => { zone.innerHTML = ""; });
+  }
+
+  // ── Glossaire ────────────────────────────────────────────────────────────
+  $("#glossaire-intro").textContent = `Les ${n(C.champ)} sortes de chiffres de la base, avec leur définition et ce qu'elles ne disent pas. Ces textes sont dans la base (table champ) ; ils servent aussi à l'assistant pour ne pas faire dire à un chiffre ce qu'il ne dit pas.`;
+  const G = D.glossaire;
+  $("#liste-glossaire").innerHTML = G.map((c, i) => `<div data-g="${i}"><dt>${esc(c.libelle)}<span class="mono">${esc(c.champ)}</span></dt>
+    <dd>${esc(c.definition)}</dd>${c.ne_dit_pas ? `<dd class="nedit">Ne dit pas : ${esc(c.ne_dit_pas)}</dd>` : ""}</div>`).join("");
+  const gIndex = G.map((c) => norm(`${c.libelle} ${c.champ} ${c.definition} ${c.ne_dit_pas}`));
+  $("#glossaire-filtre").addEventListener("input", (ev) => {
+    const mots = norm(ev.target.value).split(/\s+/).filter(Boolean);
+    document.querySelectorAll("#liste-glossaire > div").forEach((el) => { el.hidden = !mots.every((m) => gIndex[+el.dataset.g].includes(m)); });
+  });
+
+  // ── Pied ─────────────────────────────────────────────────────────────────
+  $("#pied").innerHTML = `<p>Page générée par <span class="mono">scripts/visite/generer_visite.py</span> (dépôt OrientIA), en lecture seule sur la base. Pour la refaire quand la base change :</p>
+    <p class="mono">.venv/bin/python -m scripts.visite.generer_visite --base data/processed/base_etape_c.sqlite --sortie docs/visite/sortie</p>
+    <p>Base : fichier <span class="mono">${esc(D.base.sha)}</span>, empreinte du contenu <span class="mono">${esc(D.base.empreinte)}</span>, contrat de la base ${esc(D.base.contrat || "")}. Chiffres des fiches : <span class="mono">visite-valeurs.json</span> (${esc(D.valeurs_sha)}).</p>`;
+})();
+</script>
