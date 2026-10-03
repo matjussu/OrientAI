@@ -5,8 +5,8 @@ Aucun modèle : lecture SQLite seule, sur la base déjà vérifiée par empreint
 concordance que celui du modèle (`montre_au_modele`, table `champ`), même règle de session que les blocs du lot B
 (la plus récente, à égalité la fiche publique), mêmes liens (`forme.lien`).
 
-Seuls les champs des rubriques de la fiche sont lus : la table `insertion_ligne` et le champ `insertion` ne le sont
-jamais, les débouchés étant hors du lot (Matteo, 11140 ; garantie G-P5).
+Seuls les champs des rubriques de la fiche sont lus : la vue `insertion_lue` (ex-table `insertion_ligne`) et le
+champ `insertion` ne le sont jamais, les débouchés étant hors du lot (Matteo, 11140 ; garantie G-P5).
 
 Leviers de falsification (`ORIENTIA_SABOTAGE_PROD`, jamais posé en prod) : `fiches_appel_modele`,
 `fiche_chiffre_invente`, `fiches_sans_validation`, `fiches_avec_insertion`, `fiches_fichier_hors_image`, et
@@ -95,7 +95,7 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
     statut = con.execute("SELECT statut FROM formation WHERE id = ?", (id_,)).fetchone()[0]
     espace = f["espace"]
     lignes = con.execute(
-        f"SELECT champ, session, valeur_num, valeur_texte, unite, statut, raison, source_id FROM valeur "
+        f"SELECT champ, session, valeur_num, valeur_texte, unite, statut, raison, source_id FROM valeur_lue "
         f"WHERE id = ? AND champ IN ({','.join('?' * len(CHAMPS_LUS))})", (id_, *CHAMPS_LUS)).fetchall()
     # Par champ : la valeur disponible préférée, sinon la raison de la session la plus récente.
     dispo: dict[str, tuple[tuple, tuple]] = {}
@@ -143,7 +143,7 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
               "lien": forme.lien(f), "rubriques": rubriques, "absences": absences}
     if _sabotage() == "fiches_avec_insertion":
         sortie["insertion"] = [dict(zip(("taux_emploi_12m", "taux_poursuite_etudes"), r)) for r in con.execute(
-            "SELECT taux_emploi_12m, taux_poursuite_etudes FROM insertion_ligne WHERE id = ?", (id_,))]
+            "SELECT taux_emploi_12m, taux_poursuite_etudes FROM insertion_lue WHERE id = ?", (id_,))]
     return sortie
 
 

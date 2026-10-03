@@ -1,0 +1,177 @@
+{
+ "commande": "docs/debouches/socle/preuve_socle.py dump (ancien, nouveau, témoins), comparer, resumer",
+ "ancien": {
+  "code": "git archive e0f8ae16 (main), copie jetable",
+  "base": "338a2e7c6482"
+ },
+ "nouveau": {
+  "code": "branche feat/debouches-socle",
+  "base": "c84404ba22aa"
+ },
+ "preuve": {
+  "sorties_comparees": 27711,
+  "identiques": 23695,
+  "ecarts": 4016,
+  "ecarts_par_sortie": {
+   "bc_chercher": 1,
+   "bc_lire_fiche": 3945,
+   "comparer_debouches": 25,
+   "trame": 15,
+   "v2_lire_fiche": 30
+  },
+  "fiches_par_sortie": {
+   "bc_chercher": 0,
+   "bc_lire_fiche": 3945,
+   "comparer_debouches": 35,
+   "trame": 15,
+   "v2_lire_fiche": 15
+  }
+ },
+ "verdict": {
+  "bc_lire_fiche_hors_colonnes_neuves_egal_fiches_cachees": true,
+  "v2_lire_fiche_et_trame_egal_fiches_cachees": true,
+  "chaque_paire_ou_recherche_en_ecart_contient_une_fiche_cachee": true,
+  "aucun_ecart_sur_fiches_v2_ni_chercher": true,
+  "liens_valides_sans_aucun_ecart": true
+ },
+ "fiches_dont_l_insertion_est_cachee": [
+  "psup:14513",
+  "psup:23564",
+  "psup:24026",
+  "psup:24465",
+  "psup:27233",
+  "psup:28456",
+  "psup:39937",
+  "psup:43498",
+  "psup:44534",
+  "psup:47242",
+  "psup:47244",
+  "psup:47245",
+  "psup:47246",
+  "psup:47247",
+  "psup:47248"
+ ],
+ "fiches_a_lien_valide_inchangees": [
+  "psup:24139",
+  "psup:27089",
+  "psup:35342",
+  "psup:47331",
+  "psup:48526"
+ ],
+ "cles_en_ecart_hors_bc_lire_fiche": [
+  "bc_chercher|06|chercher_formations",
+  "comparer_debouches|psup:14486|psup:14513",
+  "comparer_debouches|psup:14513|psup:14543",
+  "comparer_debouches|psup:23471|psup:23564",
+  "comparer_debouches|psup:23564|psup:2362",
+  "comparer_debouches|psup:23955|psup:24026",
+  "comparer_debouches|psup:24026|psup:2405",
+  "comparer_debouches|psup:24404|psup:24465",
+  "comparer_debouches|psup:24465|psup:2447",
+  "comparer_debouches|psup:27230|psup:27233",
+  "comparer_debouches|psup:27233|psup:27289",
+  "comparer_debouches|psup:28451|psup:28456",
+  "comparer_debouches|psup:28456|psup:28458",
+  "comparer_debouches|psup:39928|psup:39937",
+  "comparer_debouches|psup:39937|psup:39944",
+  "comparer_debouches|psup:43495|psup:43498",
+  "comparer_debouches|psup:43498|psup:43552",
+  "comparer_debouches|psup:44430|psup:44534",
+  "comparer_debouches|psup:44534|psup:44626",
+  "comparer_debouches|psup:47231|psup:47242",
+  "comparer_debouches|psup:47242|psup:47244",
+  "comparer_debouches|psup:47244|psup:47245",
+  "comparer_debouches|psup:47245|psup:47246",
+  "comparer_debouches|psup:47246|psup:47247",
+  "comparer_debouches|psup:47247|psup:47248",
+  "comparer_debouches|psup:47248|psup:47254",
+  "trame|psup:14513",
+  "trame|psup:23564",
+  "trame|psup:24026",
+  "trame|psup:24465",
+  "trame|psup:27233",
+  "trame|psup:28456",
+  "trame|psup:39937",
+  "trame|psup:43498",
+  "trame|psup:44534",
+  "trame|psup:47242",
+  "trame|psup:47244",
+  "trame|psup:47245",
+  "trame|psup:47246",
+  "trame|psup:47247",
+  "trame|psup:47248",
+  "v2_lire_fiche|psup:14513|detail",
+  "v2_lire_fiche|psup:14513|essentiel",
+  "v2_lire_fiche|psup:23564|detail",
+  "v2_lire_fiche|psup:23564|essentiel",
+  "v2_lire_fiche|psup:24026|detail",
+  "v2_lire_fiche|psup:24026|essentiel",
+  "v2_lire_fiche|psup:24465|detail",
+  "v2_lire_fiche|psup:24465|essentiel",
+  "v2_lire_fiche|psup:27233|detail",
+  "v2_lire_fiche|psup:27233|essentiel",
+  "v2_lire_fiche|psup:28456|detail",
+  "v2_lire_fiche|psup:28456|essentiel",
+  "v2_lire_fiche|psup:39937|detail",
+  "v2_lire_fiche|psup:39937|essentiel",
+  "v2_lire_fiche|psup:43498|detail",
+  "v2_lire_fiche|psup:43498|essentiel",
+  "v2_lire_fiche|psup:44534|detail",
+  "v2_lire_fiche|psup:44534|essentiel",
+  "v2_lire_fiche|psup:47242|detail",
+  "v2_lire_fiche|psup:47242|essentiel",
+  "v2_lire_fiche|psup:47244|detail",
+  "v2_lire_fiche|psup:47244|essentiel",
+  "v2_lire_fiche|psup:47245|detail",
+  "v2_lire_fiche|psup:47245|essentiel",
+  "v2_lire_fiche|psup:47246|detail",
+  "v2_lire_fiche|psup:47246|essentiel",
+  "v2_lire_fiche|psup:47247|detail",
+  "v2_lire_fiche|psup:47247|essentiel",
+  "v2_lire_fiche|psup:47248|detail",
+  "v2_lire_fiche|psup:47248|essentiel"
+ ],
+ "temoins_positifs": {
+  "insersup_un_taux_plus_1": {
+   "sorties_comparees": 27711,
+   "identiques": 27707,
+   "ecarts": 4,
+   "ecarts_par_sortie": {
+    "bc_lire_fiche": 1,
+    "trame": 1,
+    "v2_lire_fiche": 2
+   },
+   "fiches_par_sortie": {
+    "bc_lire_fiche": 1,
+    "trame": 1,
+    "v2_lire_fiche": 1
+   }
+  },
+  "pass_medecine_plus_1": {
+   "sorties_comparees": 27711,
+   "identiques": 26755,
+   "ecarts": 956,
+   "ecarts_par_sortie": {
+    "bc_chercher": 1,
+    "bc_lire_fiche": 287,
+    "comparer_debouches": 381,
+    "v2_lire_fiche": 287
+   },
+   "fiches_par_sortie": {
+    "bc_chercher": 0,
+    "bc_lire_fiche": 287,
+    "comparer_debouches": 458,
+    "v2_lire_fiche": 287
+   }
+  }
+ },
+ "temoin_d_instrument": "l'ancien code lancé sur la nouvelle base échoue (sqlite3.OperationalError: no such table: insertion_ligne) : les deux dumps lisent bien deux chemins de code différents",
+ "image_de_prod": {
+  "sorties_comparees": 27711,
+  "identiques": 27711,
+  "ecarts": 0,
+  "ecarts_par_sortie": {},
+  "fiches_par_sortie": {},
+  "note": "nouveau code dans l'image construite par le Dockerfile (python:3.12-slim, sqlite 3.46.1) contre le dump local (sqlite 3.45.1)"
+ }
+}

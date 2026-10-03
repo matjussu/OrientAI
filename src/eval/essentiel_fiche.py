@@ -126,7 +126,7 @@ def mesurer() -> dict:
     if not banc_sha.startswith(expo["banc_sha256"][:12]):
         raise SystemExit(f"exposition faite sur un autre banc ({expo['banc_sha256'][:12]} contre {banc_sha[:12]})")
     base = outils.Base.ouvrir()
-    notions_base = {r[0] for r in base.con.execute("SELECT DISTINCT champ FROM valeur")}
+    notions_base = {r[0] for r in base.con.execute("SELECT DISTINCT champ FROM valeur_lue")}
     inconnues = sorted({notion(c) for cs in CORRESPONDANCE.values() for c in cs if c != "insertion"} - notions_base)
     fiches, rendus, brutes, lignes = {}, {}, {}, []
     for item in items:
@@ -139,7 +139,7 @@ def mesurer() -> dict:
                     fiches[cible] = outils.lire_fiche(base, cible)
                     rendus[cible] = chiffres_rendus(fiches[cible])
                     brutes[cible] = {outils._cle(r["champ"], r["session"]) for r in base.con.execute(
-                        "SELECT champ, session FROM valeur WHERE id = ? AND statut = 'disponible'", (cible,))}
+                        "SELECT champ, session FROM valeur_lue WHERE id = ? AND statut = 'disponible'", (cible,))}
                 st, cle, vals = statut(a, fiches[cible], rendus[cible], brutes[cible])
                 ligne |= {"statut": st, "notion": cle, "valeurs_base": vals,
                           "champs_de_valeur_egale": sorted(k for k, (v, f) in rendus[cible].items() if _egal(a, v, f))}

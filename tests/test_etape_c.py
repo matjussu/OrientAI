@@ -12,7 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from src.base_c import SCHEMA, haversine_km, normaliser_departement
+from src.base_c import haversine_km, normaliser_departement
+from src.collect import graphe_debouches
 from src.base_c import outils
 from src.collect import base_etape_c as bc
 from src.collect import pipeline_donnee
@@ -30,8 +31,9 @@ CENTRE = (48.0, 2.0)  # commune de référence « 99001 »
 def _mini_base(tmp_path: Path) -> Path:
     p = tmp_path / "mini.sqlite"
     con = sqlite3.connect(p)
-    con.executescript(SCHEMA)
-    con.execute("INSERT INTO source VALUES ('s', 'source test', 'https://exemple.test', 'LO', '2026-09-23', NULL, NULL)")
+    graphe_debouches.base_vide(con)
+    con.execute("INSERT INTO source VALUES ('s', 'source test', 'https://exemple.test', 'LO', '2026-09-23', NULL, NULL, "
+                "'etat', 'ouverte', 1, 'test')")
     # Le filtre part_bac_pro_min porte sur l'open data (néo-bacheliers, bilan final), qui n'est pas montrée au modèle
     # (concordance du 25/09) : le seuil s'applique, la valeur ne sort pas.
     for champ, sessions, montre in (("taux_acces", "psup=2025", "psup=1"), ("places", "psup=2025", "psup=1"),
@@ -325,10 +327,11 @@ def test_insertion_insersup_garde_ses_taux_sous_leur_nom_officiel():
     assert ligne["taux_emploi_6m"] is None and ligne["taux_emploi_12m"] is None
 
 
-def test_insertion_colonnes_du_schema_egales_aux_cles_construites():
-    con = sqlite3.connect(":memory:")
-    con.executescript(SCHEMA)
-    colonnes = {r[1] for r in con.execute("PRAGMA table_info(insertion_ligne)")}
+def test_insertion_colonnes_de_la_vue_egales_aux_cles_construites():
+    # Depuis le socle débouchés, les lignes d'insertion sont des faits du graphe ; la vue `insertion_lue` les rend
+    # avec ces colonnes, dans cet ordre (src/collect/graphe_debouches.py, COLONNES_INSERTION).
+    from src.collect.graphe_debouches import COLONNES_INSERTION
+    colonnes = set(COLONNES_INSERTION)
     c = _constructeur_nu()
     c.insertion(_fiche_insersup(), "psup:7596")
     assert set(c.l.insertion_ligne[0]) == colonnes
@@ -349,6 +352,6 @@ def test_temoin_insersup_psup_7596_dans_la_vraie_base():
     # Témoin : jeu officiel InserSup relu par Jarvis le 23/09 (34 sortants ; 64,71 / 70,59 / 61,76).
     con = sqlite3.connect(VRAIE_BASE)
     r = con.execute("SELECT effectif_sortants, taux_emploi_salarie_fr_6m, taux_emploi_salarie_fr_12m, "
-                    "taux_emploi_salarie_fr_18m FROM insertion_ligne WHERE id = 'psup:7596' AND rang = 1").fetchone()
+                    "taux_emploi_salarie_fr_18m FROM insertion_lue WHERE id = 'psup:7596' AND rang = 1").fetchone()
     con.close()
     assert r == (34, 64.71, 70.59, 61.76)

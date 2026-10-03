@@ -178,7 +178,7 @@ def controler(base_chemin: Path) -> dict:
                 ecarts.append({"id": f["id"], "cause": cause})
                 continue
         if f["espace"] == "psup" and "places@2025" in page:
-            od = base.con.execute("SELECT valeur_num FROM valeur WHERE id = ? AND champ = 'places_open_data' "
+            od = base.con.execute("SELECT valeur_num FROM valeur_lue WHERE id = ? AND champ = 'places_open_data' "
                                   "AND session = '2025'", (f["id"],)).fetchone()
             if od and od[0] is not None and od[0] != page["places@2025"]:
                 places_od.append({"id": f["id"], "page": page["places@2025"], "open_data_capa_fin": od[0]})
@@ -212,19 +212,23 @@ def compte_vus(base_chemin: Path, filtre: bool = True) -> dict:
     import statistics
     con = sqlite3.connect(f"file:{base_chemin}?mode=ro", uri=True)
     cols = {r[1] for r in con.execute("PRAGMA table_info(champ)")}
+    # Base d'avant le socle débouchés (02/10/2026) : tables valeur et insertion_ligne ; après : vues de lecture.
+    vues = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'view'")}
+    t_valeur = "valeur_lue" if "valeur_lue" in vues else "valeur"
+    t_insertion = "insertion_lue" if "insertion_lue" in vues else "insertion_ligne"
     regles = (dict(con.execute("SELECT champ, montre_au_modele FROM champ")) if filtre and "montre_au_modele" in cols
               else None)
     from src.base_c import montre_au_modele
     par_fiche, champs = {}, {}
     for id_, esp, champ, session in con.execute(
-            "SELECT v.id, f.espace, v.champ, v.session FROM valeur v JOIN formation f ON f.id = v.id "
+            f"SELECT v.id, f.espace, v.champ, v.session FROM {t_valeur} v JOIN formation f ON f.id = v.id "
             "WHERE v.statut = 'disponible' AND v.valeur_num IS NOT NULL"):
         if regles is not None and not montre_au_modele(regles.get(champ, "0"), esp, session):
             continue
         par_fiche.setdefault((esp, id_), 0)
         par_fiche[(esp, id_)] += 1
         champs.setdefault(esp, set()).add(champ)
-    ins = dict(con.execute("SELECT id, COUNT(*) FROM insertion_ligne GROUP BY id"))
+    ins = dict(con.execute(f"SELECT id, COUNT(*) FROM {t_insertion} GROUP BY id"))
     con.close()
     out = {}
     for esp in sorted({e for e, _ in par_fiche}):

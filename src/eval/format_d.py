@@ -246,7 +246,7 @@ def _valeurs_cachees(base, id_: str) -> set[float]:
     esp = base.con.execute("SELECT espace FROM formation WHERE id = ?", (id_,)).fetchone()[0]
     regles = dict(base.con.execute("SELECT champ, montre_au_modele FROM champ").fetchall())
     return {float(v) for c, s, v in base.con.execute(
-        "SELECT champ, session, valeur_num FROM valeur WHERE id = ? AND valeur_num IS NOT NULL", (id_,))
+        "SELECT champ, session, valeur_num FROM valeur_lue WHERE id = ? AND valeur_num IS NOT NULL", (id_,))
         if not montre_au_modele(regles.get(c, "0"), esp, s)}
 
 

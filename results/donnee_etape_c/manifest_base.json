@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-10-02T19:31:46+02:00",
+  "genere_le": "2026-10-03T00:18:49+02:00",
   "commande": "python -m src.collect.base_etape_c",
   "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
   "sabotage": null,
@@ -26,7 +26,21 @@
       "parcoursup_apprentissage_2025": "f628835107411e69e990a8615a908b29b724249a0b087e44b7163bdf48cc0e4f",
       "monmaster_2025": "1c82acd573e8c765988795bfb2e56182af5b713d3da1d9e35bd2b9c6a282da72",
       "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c",
-      "insee_cog_communes_2025": "3f8d2913fb0bdee1f72f54706854dc0cd626ed4089bd5761ec9292db0cb12e7e"
+      "insee_cog_communes_2025": "3f8d2913fb0bdee1f72f54706854dc0cd626ed4089bd5761ec9292db0cb12e7e",
+      "insersup": "4845bf46822621cfcec540c66a6dbabb96cb117510379f3a693ee2d5ddb9253e",
+      "inserjeunes_bts": "54543bde79c287dc34e144f716146fb7f278f01c56ba34cccdb93a36bc9bf547",
+      "cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822"
+    },
+    "references_debouches": {
+      "acquittements.csv": "77c66cb53e7fa1128bf901bf37577d643d30c180fe9b28bfb4a5473c27305d9b",
+      "compatibilite.csv": "5f7bab5396038aa3f210cc4ffc67605aa312179dda995f92b167b1c7e1db52e1",
+      "compatibilite_domaine.csv": "08388929daa961821c4f3eaf9a9a5cc96183d0aa953af322be96f0aa0b01db2f",
+      "derive_reference.csv": "2e65313c4d77ae4e4780848d9c38e60fd98ef0f27f2fdf67bcda4a5df2e11de7",
+      "indicateurs.csv": "1cea3c9f20478469e82102fe28c52faeb532610bbb0e2e623552b0f4c7d153ea",
+      "liens_releves.csv": "6e97df06149a1d23b39a8a7f0fd78a90345288ac5d373f63a03c77cb700a8491",
+      "projection_lecture.csv": "e7b21539cca0030defd7896a9976f96b85a2a0c57b7af4fdd9ed070f2c6d1b66",
+      "regles.csv": "802c420084ad6927379fb57f3745a19b4f800f7960e8a0bcdfa5b5445c350ca4",
+      "sources_statut.csv": "b8e8d247d4411033460b86ed2d708b0d7010afc0121e2e9512c2ea15bb29646c"
     },
     "pages_publiques": {
       "manifeste": "results/concordance/manifeste_releve.json",
@@ -51,25 +65,53 @@
       "motif": "préparation ENS arts et design classée en prépa scientifique par la règle M01 (défaut de la table A)"
     }
   ],
+  "controles_socle": {
+    "fautes": {},
+    "alarmes": [
+      "source au statut de licence SUPPOSÉ : reforme_sante_2027 (ouverte) : SUPPOSÉ : même statut que sa source (texte rédigé par nous à partir de Légifrance, ouverte ",
+      "source au statut de licence SUPPOSÉ : sies_nf_2025_31 (ouverte) : SUPPOSÉ : la note du même type NI 25.11 porte « Reproduction autorisée à la condition expresse de mentionner la source » (relevé de l'agent de Jarvis), à relire sur la NF 31 elle-même",
+      "source au statut de licence SUPPOSÉ : tableau_droits_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement",
+      "source au statut de licence SUPPOSÉ : univ_amu_mmop_rentree_2024 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_bordeaux_mmop_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_lille_mmopk_2026 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_lyon1_mmop_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_montpellier_mmop_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_nantes_mmopk_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_paris_cite_jpo_2026 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_spn_mmop_2026_2027 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "source au statut de licence SUPPOSÉ : univ_toulouse_mmopk_2025_2026 (ouverte_info_publique) : SUPPOSÉ : information publique d'une administration (CRPA), à confirmer juridiquement (décision Jarvis 02/10, D3)",
+      "mention spécifique (hors liste nationale des mentions de licence) rendue : psup:28557 « mention Sciences biomédicales »",
+      "mention spécifique (hors liste nationale des mentions de licence) rendue : psup:36361 « mention Sciences des systèmes communicants »",
+      "règle exact_code sur une liste non officielle : universite_de_la_fiche (216)"
+    ]
+  },
   "sortie": {
     "chemin": "/home/matteo_linux/projets/OrientIA/data/processed/base_etape_c.sqlite",
-    "sha256_fichier": "338a2e7c648281e6bd3d8525fa598891eb027c704e1dee644661e284ba6b6899",
-    "empreinte_canonique": "6e6200d75985bd723b9f424cad66dc4193f8254c030ed0d2680b4aded0c80010",
+    "sha256_fichier": "c84404ba22aa860401c93778237faf0e74563ca535daabe260b459d4379dc292",
+    "empreinte_canonique": "8d8779ae7e31db4908a867ea6ad2fde914c3bdd2cd556572a1c60377f61a6f82",
     "lignes": {
       "source": 25,
       "champ": 102,
       "formation": 3945,
       "lieu": 3996,
-      "valeur": 213141,
-      "insertion_ligne": 388,
+      "valeur": 199582,
       "alternance_lien": 503,
       "concept": 1,
-      "commune": 34969
+      "commune": 34969,
+      "noeud": 4315,
+      "identifiant": 13428,
+      "indicateur": 40,
+      "regle": 8,
+      "fait": 1443,
+      "lien": 2223,
+      "compatibilite": 83,
+      "compatibilite_domaine": 17,
+      "projection_lecture": 43
     }
   },
   "exports": {
-    "json_octets": 18815808,
-    "json_sha256": "6b00bfc5d740b34539bd184b69aec04dada71bcc8251878575d3f98a926565b9",
+    "json_octets": 18807470,
+    "json_sha256": "799e94fdb8360762b5b3e8e9a760c08d08f9fad7f8c406223200a5d4f9575b0d",
     "csv_octets": 1890731,
     "csv_sha256": "e6afeb246901790fea0a800d1b7a016aea7056c22ae59b51b37efec8800c94a5"
   }

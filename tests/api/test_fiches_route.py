@@ -87,7 +87,9 @@ def base_miniature() -> sqlite3.Connection:
     con.execute("CREATE TABLE source (source_id, libelle, url)")
     con.execute("CREATE TABLE champ (champ, libelle, montre_au_modele)")
     con.execute("CREATE TABLE valeur (id, champ, session, valeur_num, valeur_texte, unite, statut, raison, source_id)")
-    con.execute("CREATE TABLE insertion_ligne (id, taux_emploi_12m, taux_poursuite_etudes)")
+    # Vues de lecture de la vraie base (socle débouchés) : la miniature les tient par une vue et une table du même nom.
+    con.execute("CREATE VIEW valeur_lue AS SELECT * FROM valeur")
+    con.execute("CREATE TABLE insertion_lue (id, taux_emploi_12m, taux_poursuite_etudes)")
     for f in FORMATIONS:
         con.execute("INSERT INTO formation VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", f[:13])
         con.execute("INSERT INTO lieu VALUES (?,?,?)", (f[0], 0, f[13]))
@@ -97,7 +99,7 @@ def base_miniature() -> sqlite3.Connection:
     # (id, champ, session), la miniature les distingue par un suffixe retiré ici.
     con.executemany("INSERT INTO valeur VALUES (?,?,?,?,?,?,?,?,?)",
                     [(v[0], v[1], v[2].split("@")[0], *v[3:]) for v in VALEURS])
-    con.execute("INSERT INTO insertion_ligne VALUES ('psup:101', 87, 62)")
+    con.execute("INSERT INTO insertion_lue VALUES ('psup:101', 87, 62)")
     return con
 
 
@@ -305,7 +307,7 @@ def ecarts_debouches(texte: str) -> list[str]:
 
 def test_gp5_aucune_donnee_d_insertion(client, con):
     # Témoin : la formation demandée a bien une insertion dans la base (ligne et champ), sinon le test ne prouve rien.
-    assert con.execute("SELECT count(*) FROM insertion_ligne WHERE id = 'psup:101'").fetchone()[0] == 1
+    assert con.execute("SELECT count(*) FROM insertion_lue WHERE id = 'psup:101'").fetchone()[0] == 1
     assert con.execute("SELECT count(*) FROM valeur WHERE id = 'psup:101' AND champ = 'insertion'").fetchone()[0] == 1
     assert ecarts_debouches(get(client).text) == []
 

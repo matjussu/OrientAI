@@ -31,8 +31,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from src.base_c import (
-    ALIAS_REGIONS, CLES, REGIONS, SANS_SESSION, SCHEMA, normaliser_departement,
+    ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
 )
+from src.collect import graphe_debouches
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.valeur_sourcee import SOURCES_LUES
@@ -879,22 +880,31 @@ class Constructeur:
 
 
 # ── Écriture ───────────────────────────────────────────────────────────────────────────────
-def ecrire_sqlite(l: Lignes, sources: list[dict], champs: dict[str, dict], meta: dict, cible: Path) -> None:
+TOUTES_CLES = {**CLES, **CLES_GRAPHE}
+
+
+def ecrire_sqlite(l: Lignes, sources: list[dict], champs: dict[str, dict], meta: dict, cible: Path,
+                  graphe: dict[str, list[dict]]) -> None:
+    """Tables de l'étape C, tables du graphe des débouchés, puis vues de lecture. `insertion_ligne` n'est plus une
+    table : ses lignes sont des faits du graphe, lus par la vue `insertion_lue` (socle débouchés, 02/10/2026)."""
     if cible.exists():
         cible.unlink()
     con = sqlite3.connect(cible)
     con.execute("PRAGMA foreign_keys = ON")
     con.executescript(SCHEMA)
+    con.executescript(SCHEMA_GRAPHE)
     tables = {
         "source": sources, "champ": list(champs.values()), "formation": l.formation, "lieu": l.lieu,
-        "valeur": l.valeur, "insertion_ligne": l.insertion_ligne, "alternance_lien": l.alternance_lien,
+        "valeur": l.valeur, "alternance_lien": l.alternance_lien,
         "concept": l.concept, "commune": l.commune,
         "meta": [{"cle": k, "valeur": json.dumps(v, ensure_ascii=False, sort_keys=True)} for k, v in meta.items()],
+        **graphe,
     }
     with con:
-        for table in ("source", "champ", "formation", "lieu", "valeur", "insertion_ligne", "alternance_lien",
-                      "concept", "commune", "meta"):
-            lignes = sorted(tables[table], key=lambda r: tuple(str(r[k]) for k in CLES[table]))
+        for table in ("source", "champ", "formation", "lieu", "valeur", "alternance_lien", "concept", "commune",
+                      "meta", "indicateur", "regle", "noeud", "identifiant", "fait", "lien", "compatibilite",
+                      "compatibilite_domaine", "projection_lecture"):
+            lignes = sorted(tables[table], key=lambda r: tuple(str(r[k]) for k in TOUTES_CLES[table]))
             if not lignes:
                 continue
             cols = list(lignes[0].keys())
@@ -902,6 +912,7 @@ def ecrire_sqlite(l: Lignes, sources: list[dict], champs: dict[str, dict], meta:
                             [tuple(r[c] for c in cols) for r in lignes])
     con.execute("PRAGMA foreign_key_check")
     fautes = con.execute("PRAGMA foreign_key_check").fetchall()
+    graphe_debouches.ecrire_vues(con)
     con.close()
     if fautes:
         raise sqlite3.IntegrityError(f"{len(fautes)} clés étrangères orphelines, ex. {fautes[:3]}")
@@ -912,7 +923,7 @@ def empreinte_canonique(base: Path, sauf=("meta",)) -> tuple[str, dict]:
     con = sqlite3.connect(base)
     h = hashlib.sha256()
     comptes = {}
-    for table, cles in CLES.items():
+    for table, cles in TOUTES_CLES.items():
         if table in sauf:
             continue
         cur = con.execute(f"SELECT * FROM {table} ORDER BY {', '.join(cles)}")
@@ -962,7 +973,7 @@ def exporter(base: Path, json_sortie: Path, csv_sortie: Path, meta: dict) -> dic
 
     espace_de = {r["id"]: r["espace"] for r in con.execute("SELECT id, espace FROM formation")}
     n_valeurs = 0
-    for r in con.execute("SELECT * FROM valeur ORDER BY id, champ, session"):
+    for r in con.execute("SELECT * FROM valeur_lue ORDER BY id, champ, session"):
         cle = r["champ"] if r["session"] == SANS_SESSION else f"{r['champ']}@{r['session']}"
         val = r["valeur_num"] if r["valeur_num"] is not None else r["valeur_texte"]
         # v1.3.1 : null = identifiant déduit par la règle ; "" = aucune ligne source ne porte ce chiffre.
@@ -974,7 +985,7 @@ def exporter(base: Path, json_sortie: Path, csv_sortie: Path, meta: dict) -> dic
         valeurs.setdefault(r["id"], {})[cle] = [val, indice("sources", r["source_id"]), indice("millesimes", r["millesime"]),
                                                 ident, indice("raisons", r["raison"]), indice("portees", r["portee"])]
         n_valeurs += 1
-    for r in con.execute("SELECT * FROM insertion_ligne ORDER BY id, rang"):
+    for r in con.execute("SELECT * FROM insertion_lue ORDER BY id, rang"):
         insertions.setdefault(r["id"], []).append({k: r[k] for k in r.keys() if k not in ("id", "perimetre_json")})
     for r in con.execute("SELECT * FROM alternance_lien ORDER BY id, id_apprentissage"):
         liens.setdefault(r["id"], []).append({k: r[k] for k in r.keys() if k != "id"})
@@ -1047,13 +1058,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--corpus", type=Path, default=CORPUS_DEFAUT)
     ap.add_argument("--sortie", type=Path, default=SORTIE_DEFAUT)
     ap.add_argument("--sans-copie-resultats", action="store_true", help="ne recopie pas le manifeste dans results/")
+    ap.add_argument("--ecrire-reference-derive", action="store_true",
+                    help="geste nommé : fige les faits de cette construction comme référence du contrôle de dérive "
+                         "(data/reference/debouches/derive_reference.csv)")
     args = ap.parse_args(argv)
 
     sabotage = os.environ.get("ORIENTIA_SABOTAGE_C") or None
     if sabotage and sabotage not in SABOTAGES:
         print(f"ORIENTIA_SABOTAGE_C={sabotage!r} inconnu ; connus : {', '.join(SABOTAGES)}", file=sys.stderr)
         return 2
-    suffixe = f".sabote-{sabotage}" if sabotage else ""
+    sabotage_socle = graphe_debouches.sabotage()
+    suffixe = f".sabote-{sabotage}" if sabotage else (f".sabote-socle-{sabotage_socle}" if sabotage_socle else "")
     args.sortie.mkdir(parents=True, exist_ok=True)
     base = args.sortie / f"base_etape_c{suffixe}.sqlite"
     manifeste = args.sortie / f"base_etape_c{suffixe}.manifest.json"
@@ -1062,7 +1077,14 @@ def main(argv: list[str] | None = None) -> int:
     corpus = json.loads(corpus_octets)
     c = Constructeur(corpus, sabotage=sabotage)
     lignes = c.construire()
-    sources = c.table_sources()
+    refs = graphe_debouches.References.charger()
+    sources = graphe_debouches.colonnes_source(c.table_sources(), refs)
+    constructeur_graphe = graphe_debouches.ConstructeurGraphe(
+        lignes.formation, lignes.valeur, lignes.insertion_ligne, corpus,
+        lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), refs,
+        {l["gta"]: l["etablissement_id_paysage"] for l in lire_csv(chemin_verifie("cartographie_parcoursup_2025"))
+         if l.get("etablissement_id_paysage")})
+    graphe, lignes.valeur = constructeur_graphe.construire()
     entrees = {
         "corpus": {"chemin": str(args.corpus), "sha256": hashlib.sha256(corpus_octets).hexdigest(), "fiches": len(corpus)},
         "verrou": {"sha256": sha256_fichier(RACINE / "data/reference/sources_officielles.json")},
@@ -1070,7 +1092,9 @@ def main(argv: list[str] | None = None) -> int:
         "table_types": {"sha256": sha256_fichier(TABLE_TYPES)},
         "table_champs": {"sha256": sha256_fichier(TABLE_CHAMPS)},
         "bruts": {k: c.verrou[k]["sha256"] for k in ("parcoursup_2025", "parcoursup_apprentissage_2025",
-                                                     "monmaster_2025", "geo_api_communes", "insee_cog_communes_2025")},
+                                                     "monmaster_2025", "geo_api_communes", "insee_cog_communes_2025",
+                                                     "insersup", "inserjeunes_bts", "cartographie_parcoursup_2025")},
+        "references_debouches": {p.name: sha256_fichier(p) for p in refs.fichiers()},
         "pages_publiques": {"manifeste": str(MANIFESTE_PAGES.relative_to(RACINE)),
                             "sha256": sha256_fichier(MANIFESTE_PAGES),
                             "empreinte_cache": c.releve_pages.get("empreinte_cache")},
@@ -1078,7 +1102,35 @@ def main(argv: list[str] | None = None) -> int:
     meta = {"commande": "python -m src.collect.base_etape_c", "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
             "exclusions": list(EXCLUSIONS)}
-    ecrire_sqlite(lignes, sources, c.champs, meta, base)
+    # Construction dans un fichier provisoire : une base refusée par un contrôle bloquant ne prend jamais la place
+    # de la base attendue (contrat 1 : « rejeté par construction », la construction s'arrête).
+    provisoire = base.with_name(base.name + ".en_construction")
+    ecrire_sqlite(lignes, sources, c.champs, meta, provisoire, graphe)
+    with sqlite3.connect(provisoire) as con:
+        if args.ecrire_reference_derive:
+            n = graphe_debouches.ecrire_reference_derive(con, graphe_debouches.REFERENCES / "derive_reference.csv")
+            print(f"référence de dérive figée : {n} faits")
+            refs = graphe_debouches.References.charger()
+        if sabotage_socle:
+            graphe_debouches.saboter(con, sabotage_socle)
+        fautes, alarmes = graphe_debouches.controler(con, refs)
+        alarmes = constructeur_graphe.alarmes + alarmes
+        if not refs.derive:
+            fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]
+        meta["controles_socle"] = {"fautes": {k: [list(map(str, x)) for x in v] for k, v in fautes.items()},
+                                   "alarmes": alarmes}
+        con.execute("INSERT OR REPLACE INTO meta VALUES ('controles_socle', ?)",
+                    (json.dumps(meta["controles_socle"], ensure_ascii=False, sort_keys=True),))
+    for a in alarmes:
+        print(f"alarme : {a}")
+    if fautes:
+        refusee = base.with_name(base.name + ".refusee")
+        provisoire.replace(refusee)
+        for k, v in fautes.items():
+            print(f"CONTRÔLE BLOQUANT {k} : {len(v)} faute(s), ex. {v[:3]}", file=sys.stderr)
+        print(f"construction refusée : {refusee}", file=sys.stderr)
+        return 1
+    provisoire.replace(base)
     if sabotage == "table_orpheline":
         with sqlite3.connect(base) as con:
             con.execute("CREATE TABLE fantome (cle TEXT PRIMARY KEY, valeur NUMERIC)")

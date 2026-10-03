@@ -34,11 +34,16 @@ SORTIE = RACINE / "results/donnee_etape_c/audit"
 TEMOIN = {"id": "psup:7596", "taux_acces@2025": 34, "places@2025": 96}  # banc vertical, vérifié contre l'API le 23/09
 
 # Contrôle visé par chaque sabotage ; « construction » = la base doit refuser de se construire.
+# Depuis le socle débouchés (02/10/2026), deux leviers sont arrêtés à la construction, avant que l'audit ne lise une
+# base : `portee` (la portée écrite par le corpus contredit la règle de rattachement, src/collect/graphe_debouches.py,
+# ConstructeurGraphe.sante) et `insertion` (la ligne modifiée de psup:7596 est partagée par une autre fiche : un même
+# fait vu avec deux valeurs, Graphe._une_fois ; sinon le contrôle de dérive l'arrêterait). Mesuré le 02/10 :
+# docs/debouches/socle/RAPPORT.md, section 5.
 CIBLES = {
-    "valeur": "base_contre_corpus", "source": "construction", "portee": "portee_sante",
+    "valeur": "base_contre_corpus", "source": "construction", "portee": "construction",
     "geo": "coordonnees_contre_brut", "perimetre": "couverture_gate", "absent": "completude",
     "insee": "insee_apprentissage", "null_muet": "construction",
-    "insertion": "insertion_contre_corpus", "indicateur_inconnu": "construction",
+    "insertion": "construction", "indicateur_inconnu": "construction",
     "alternance": "alternance_contre_corpus", "table_orpheline": "inventaire_tables",
 }
 # Leviers dont la cible est un contrôle hors de cet audit : listés dans le résultat, joués là où vit leur cible.
@@ -59,7 +64,9 @@ TABLES_PAR_CONTROLE = {
     "completude": ["formation", "champ", "valeur"], "details_sous_groupe_disponible": ["valeur"],
     "insee_apprentissage": ["lieu"], "temoin_psup_7596": ["valeur", "source"], "couverture_gate": ["formation"],
     "export_aller_retour": ["valeur", "formation"],
-    "insertion_contre_corpus": ["insertion_ligne"], "alternance_contre_corpus": ["alternance_lien"],
+    "insertion_contre_corpus": ["fait", "noeud", "lien"], "alternance_contre_corpus": ["alternance_lien"],
+    "socle_debouches": ["noeud", "identifiant", "indicateur", "regle", "fait", "lien", "compatibilite",
+                        "compatibilite_domaine", "projection_lecture"],
     "concepts_contre_corpus": ["concept"], "communes_contre_brut": ["commune"], "meta_contre_entrees": ["meta"],
 }
 
@@ -122,7 +129,13 @@ class Audit:
         self.controles: dict[str, dict] = {}
         self.champs = {r["champ"]: dict(r) for r in self.con.execute("SELECT * FROM champ")}
         self.formations = {r["id"]: dict(r) for r in self.con.execute("SELECT * FROM formation")}
-        self.valeurs = {(r["id"], r["champ"], r["session"]): dict(r) for r in self.con.execute("SELECT * FROM valeur")}
+        # Valeurs telles que les lisent les outils : `valeur` plus les faits du graphe remis à sa forme (socle débouchés).
+        self.valeurs = {(r["id"], r["champ"], r["session"]): dict(r) for r in self.con.execute("SELECT * FROM valeur_lue")}
+        # Fiches dont l'insertion est cachée par le statut de ses liens (propose, rejete) : écart au corpus voulu, à
+        # condition que le graphe le porte (aucun lien rendu, au moins un lien non rendu vers un noeud de source).
+        self.insertion_masquee = {r[0] for r in self.con.execute(
+            "SELECT DISTINCT de FROM lien WHERE vers LIKE 'de:%' AND statut IN ('propose', 'rejete') "
+            "AND de NOT IN (SELECT de FROM lien WHERE vers LIKE 'de:%' AND statut IN ('exact_code', 'valide'))")}
 
     def noter(self, nom: str, vert: bool, compares: int, **details) -> None:
         # Une comparaison sur zéro élément ne prouve rien : elle est rouge (règle 9 de Claudette).
@@ -138,7 +151,7 @@ class Audit:
                 fiches[f"psup:{f['cod_aff_form']}"] = f
             elif f.get("source") == "parcoursup_apprentissage":
                 fiches[f"psup_app:{f['cod_aff_form']}"] = f
-        ecarts, compares, manquantes_base, orphelines = [], 0, [], []
+        ecarts, compares, manquantes_base, orphelines, expliques = [], 0, [], [], []
         attendues = set()
         for fid, form in self.formations.items():
             if form["espace"] == "mm":
@@ -172,6 +185,9 @@ class Audit:
                         compares += 1
                         if b is None:
                             manquantes_base.append(cle)
+                        elif nom == "insertion" and fid in self.insertion_masquee and b["statut"] == "non_disponible" \
+                                and statut_corpus == "disponible":
+                            expliques.append(cle)
                         elif b["statut"] != statut_corpus or (b["statut"] == "non_disponible" and b["raison"] != env.get("raison")):
                             ecarts.append({"cle": cle, "base": [b["statut"], b["raison"]], "corpus": [statut_corpus, env.get("raison")]})
                         continue
@@ -206,7 +222,8 @@ class Audit:
                    ecarts=len(ecarts), exemples=[str(e) for e in ecarts[:5]], manquantes_dans_la_base=len(manquantes_base),
                    exemples_manquantes=[str(m) for m in manquantes_base[:5]],
                    valeurs_base_sans_correspondant_corpus=len(sans_corpus), exemples_sans_corpus=[str(k) for k in sans_corpus[:5]],
-                   formations_absentes_du_corpus=len(orphelines))
+                   formations_absentes_du_corpus=len(orphelines),
+                   ecarts_expliques_par_statut_de_lien=len(expliques), exemples_expliques=[str(e) for e in expliques[:25]])
 
     # 2. Base contre bruts verrouillés (témoin indépendant du corpus)
     def base_contre_bruts(self) -> None:
@@ -412,14 +429,17 @@ class Audit:
     def insertion_contre_corpus(self) -> None:
         fiches = self._fiches_postbac()
         base = {}
-        for r in self.con.execute("SELECT * FROM insertion_ligne"):
+        for r in self.con.execute("SELECT * FROM insertion_lue"):
             base[(r["id"], r["rang"])] = dict(r)
         colonnes = [c for c in next(iter(base.values()), {}) if c not in ("id", "rang", "source_id")]
-        compares, ecarts, vues, par_colonne = 0, [], set(), {}
+        compares, ecarts, vues, par_colonne, masquees = 0, [], set(), {}, []
         for fid, form in self.formations.items():
             f = fiches.get(fid)
             env = (f or {}).get("insertion")
             if not isinstance(env, dict) or env.get("statut") != "disponible":
+                continue
+            if fid in self.insertion_masquee:
+                masquees.append(fid)   # lignes cachées par le statut de leurs liens : portées par le graphe
                 continue
             val = env["valeur"]
             for rang, lg in enumerate(val.get("lignes") or [], 1):
@@ -458,7 +478,16 @@ class Audit:
         en_trop = sorted(set(base) - vues)
         self.noter("insertion_contre_corpus", not ecarts and not en_trop, compares, lignes_base=len(base),
                    lignes_vues=len(vues), ecarts=len(ecarts), exemples=[str(e) for e in ecarts[:5]],
-                   lignes_base_sans_corpus=len(en_trop), valeurs_numeriques_par_colonne=dict(sorted(par_colonne.items())))
+                   lignes_base_sans_corpus=len(en_trop), valeurs_numeriques_par_colonne=dict(sorted(par_colonne.items())),
+                   fiches_masquees_par_statut_de_lien=len(masquees), exemples_masquees=masquees[:25])
+
+    # 9 bis. Socle du graphe des débouchés : les contrôles bloquants de la construction, rejoués sur la base livrée.
+    def socle_debouches(self) -> None:
+        from src.collect import graphe_debouches as gd
+        fautes, alarmes = gd.controler(self.con, gd.References.charger())
+        n = self.con.execute("SELECT count(*) FROM fait").fetchone()[0]
+        self.noter("socle_debouches", not fautes, n, fautes={k: [str(x) for x in v] for k, v in fautes.items()},
+                   alarmes=len(alarmes))
 
     def alternance_contre_corpus(self) -> None:
         fiches = self._fiches_postbac()
@@ -554,6 +583,7 @@ class Audit:
             self.alternance_contre_corpus()
             self.concepts_contre_corpus()
         self.communes_contre_brut()
+        self.socle_debouches()
         self.meta_contre_entrees(self.corpus_path)
         self.inventaire_tables()  # en dernier : lit les tables déclarées par tous les autres contrôles
         juges = {k: v for k, v in self.controles.items() if v["vert"] is not None}
