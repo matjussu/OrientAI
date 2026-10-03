@@ -1,0 +1,286 @@
+{
+ "sorties_comparees": 27711,
+ "cles_differentes": [],
+ "sorties_en_ecart": 84,
+ "ecarts_hors_ordre_des_principaux": [],
+ "fiches_dont_l_ordre_change": [
+  {
+   "id": "psup:11477",
+   "intitule": "Double licence - Mathématiques / Informatique - Mathématiques et Informatique",
+   "avant": [
+    "info",
+    "maths"
+   ],
+   "apres": [
+    "maths",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:24026",
+   "intitule": "Double licence - Langues, littératures et civilisations étrangères et régionales / Informatique - Double licence Informatique-Japonais - Campus Grands Moulins",
+   "avant": [
+    "info",
+    "lettres_com"
+   ],
+   "apres": [
+    "lettres_com",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:24465",
+   "intitule": "Double licence - Economie et gestion / Mathématiques et informatique appliquées aux sciences humaines et sociales - Double Licence mention Economie et gestion [Economie] - mention MIASHS [Mathématiques]",
+   "avant": [
+    "maths",
+    "eco_gestion"
+   ],
+   "apres": [
+    "eco_gestion",
+    "maths"
+   ]
+  },
+  {
+   "id": "psup:27053",
+   "intitule": "Double licence - Physique / Mathématiques -",
+   "avant": [
+    "maths",
+    "physique_chimie"
+   ],
+   "apres": [
+    "physique_chimie",
+    "maths"
+   ]
+  },
+  {
+   "id": "psup:27233",
+   "intitule": "Double licence - Economie et gestion / Mathématiques et informatique appliquées aux sciences humaines et sociales - Double Licence mention Economie et gestion [Gestion] - mention MIASHS [Informatique]",
+   "avant": [
+    "maths",
+    "eco_gestion"
+   ],
+   "apres": [
+    "eco_gestion",
+    "maths"
+   ]
+  },
+  {
+   "id": "psup:28456",
+   "intitule": "Double licence - LETTRES - INFORMATIQUE",
+   "avant": [
+    "info",
+    "lettres_com"
+   ],
+   "apres": [
+    "lettres_com",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:28849",
+   "intitule": "Licence - Double diplôme - Licence Economie, Mathématiques - Parcours Licence Double-Diplôme Economie, Mathématiques",
+   "avant": [
+    "maths",
+    "eco_gestion"
+   ],
+   "apres": [
+    "eco_gestion",
+    "maths"
+   ]
+  },
+  {
+   "id": "psup:28912",
+   "intitule": "Licence - Double diplôme - Licence Droit, Informatique - Parcours Licence Double-Diplôme Droit, Informatique",
+   "avant": [
+    "info",
+    "droit"
+   ],
+   "apres": [
+    "droit",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:31726",
+   "intitule": "Double licence - Mathématiques / Informatique - Licence -  Double licence Mathématiques - Informatique",
+   "avant": [
+    "info",
+    "maths"
+   ],
+   "apres": [
+    "maths",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:31831",
+   "intitule": "Double licence - Mathématiques / Informatique - Mathématiques-Informatique en Double Licence (MIDL)",
+   "avant": [
+    "info",
+    "maths"
+   ],
+   "apres": [
+    "maths",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:35715",
+   "intitule": "Double licence - Mathématiques / Informatique -",
+   "avant": [
+    "info",
+    "maths"
+   ],
+   "apres": [
+    "maths",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:36106",
+   "intitule": "Double licence - Economie / Mathématiques - Double licence - Economie - Mathématiques",
+   "avant": [
+    "maths",
+    "eco_gestion"
+   ],
+   "apres": [
+    "eco_gestion",
+    "maths"
+   ]
+  },
+  {
+   "id": "psup:39830",
+   "intitule": "Double licence - Mathématiques / Informatique - Double Licence en Mathématiques et Informatique",
+   "avant": [
+    "info",
+    "maths"
+   ],
+   "apres": [
+    "maths",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:39937",
+   "intitule": "Double licence - Gestion / Mathématiques et informatique appliquées aux sciences humaines et sociales - Numérique et Management",
+   "avant": [
+    "maths",
+    "eco_gestion"
+   ],
+   "apres": [
+    "eco_gestion",
+    "maths"
+   ]
+  },
+  {
+   "id": "psup:4139",
+   "intitule": "Double licence - Economie / Mathématiques et informatique appliquées aux sciences humaines et sociales - parcours double diplômant en Economie et en Mathématiques et Informatique Appliquées aux SHS (MIASHS)",
+   "avant": [
+    "maths",
+    "eco_gestion"
+   ],
+   "apres": [
+    "eco_gestion",
+    "maths"
+   ]
+  },
+  {
+   "id": "psup:42855",
+   "intitule": "Double licence - Mathématiques / Informatique -",
+   "avant": [
+    "info",
+    "maths"
+   ],
+   "apres": [
+    "maths",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:43106",
+   "intitule": "Double licence - Economie / Mathématiques - Mathématiques - Economie",
+   "avant": [
+    "maths",
+    "eco_gestion"
+   ],
+   "apres": [
+    "eco_gestion",
+    "maths"
+   ]
+  },
+  {
+   "id": "psup:43226",
+   "intitule": "Double licence - Mathématiques / Informatique -",
+   "avant": [
+    "info",
+    "maths"
+   ],
+   "apres": [
+    "maths",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:44224",
+   "intitule": "Double licence - Mathématiques / Informatique - Double licence Mathématiques - Informatique",
+   "avant": [
+    "info",
+    "maths"
+   ],
+   "apres": [
+    "maths",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:47147",
+   "intitule": "Double licence - Mathématiques / Informatique -",
+   "avant": [
+    "info",
+    "maths"
+   ],
+   "apres": [
+    "maths",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:47187",
+   "intitule": "Double licence - Economie / Informatique - Intelligence Artificielle : Sciences des Données et des Organisations",
+   "avant": [
+    "info",
+    "eco_gestion"
+   ],
+   "apres": [
+    "eco_gestion",
+    "info"
+   ]
+  },
+  {
+   "id": "psup:47245",
+   "intitule": "Double licence - Sciences biomédicales / Mathématiques - Sciences biomédicales / Mathématiques",
+   "avant": [
+    "maths",
+    "vie"
+   ],
+   "apres": [
+    "vie",
+    "maths"
+   ]
+  },
+  {
+   "id": "psup:49111",
+   "intitule": "Double licence - Mathématiques / Informatique -",
+   "avant": [
+    "info",
+    "maths"
+   ],
+   "apres": [
+    "maths",
+    "info"
+   ]
+  }
+ ],
+ "toutes_sont_des_doubles": true,
+ "doubles_dans_la_base": 52
+}

@@ -743,9 +743,14 @@ Plan : `docs/domaines/m2/PLAN-M2.md` ; décisions de Matteo : 11295, 11302 et 11
    libellé ou un rangement principal repasse « propose » ; la fiche n'a plus de bloc (`tests/test_domaines.py`,
    `test_p5_un_rangement_non_relu_ne_s_affiche_pas`, avec son témoin positif sur la base propre).
 4. **Garantie G-P12 : un secondaire ne répète jamais un principal** (vérifié sur les 3 945 fiches de la base).
-5. **Front (palier suivant)** : la frise range par domaine principal (une double licence dans ses deux couloirs, comptée
+5. **Libellés d'interface relus par Matteo (11313, relayé par Jarvis)** : « Avec aussi : » (secondaires) et
+   « Double licence : A et B », dans l'ordre de l'intitulé (« Mathématiques / Informatique » : « Double licence :
+   Maths et Informatique »). Pour les deux doubles diplômes d'école (psup:31250, psup:42873), le front écrit « Double
+   diplôme : A et B », variante non soumise en tant que telle. Teintes : celles des captures, gardées (11313).
+6. **Poursuites** : seulement entre formations qui partagent un domaine principal (11313).
+7. **Front (palier suivant)** : la frise range par domaine principal (une double licence dans ses deux couloirs, comptée
    une fois), les filtres et le panneau suivent les 12 libellés, avec les secondaires en « Avec aussi : » ; sans bloc,
    le champ `domaine` comme avant.
-6. **Le cerveau ne change pas** : `src/v2/` intact, `src_v2_sha` 54c2ee199c5c ; `src/api/` n'entre pas dans cette
+8. **Le cerveau ne change pas** : `src/v2/` intact, `src_v2_sha` 54c2ee199c5c ; `src/api/` n'entre pas dans cette
    empreinte.
 
