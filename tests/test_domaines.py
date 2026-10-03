@@ -1,0 +1,166 @@
+"""Domaines du graphe (src/collect/graphe_domaines.py), marche M1 : contrôles, sabotages, cas témoins.
+
+Contrat débouchés v1.3, section 16 ; ordre 2026-10-03-1255. Chaque sabotage casse une garantie dans une copie de la
+base construite et le contrôle qui la garde doit rougir ; la base propre doit être verte.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import shutil
+import sqlite3
+import sys
+from pathlib import Path
+
+import pytest
+
+from src.collect import graphe_debouches as gd
+from src.collect import graphe_domaines as gdom
+
+RACINE = Path(__file__).resolve().parents[1]
+VRAIE_BASE = RACINE / "data/processed/base_etape_c.sqlite"
+sys.path.insert(0, str(RACINE / "docs/domaines"))
+import extraire_nsf  # noqa: E402
+
+
+def _base_domaines() -> bool:
+    if not VRAIE_BASE.exists():
+        return False
+    with sqlite3.connect(f"file:{VRAIE_BASE}?mode=ro", uri=True) as con:
+        return con.execute("SELECT 1 FROM noeud WHERE type_noeud = 'domaine' LIMIT 1").fetchone() is not None
+
+
+SANS_BASE = pytest.mark.skipif(not _base_domaines(), reason="base de l'étape C avec domaines non construite")
+
+CIBLES = {
+    "rangement_sans_principal": {"T-PRINCIPAL"}, "rangement_double_un_principal": {"T-PRINCIPAL"},
+    "rangement_cycle": {"T-HIERARCHIE"}, "rangement_orphelin": {"T-HIERARCHIE"},
+    "rangement_sans_affichage": {"T-AFFICHAGE"}, "rangement_secondaire_egal": {"T-SECONDAIRE"},
+    "rangement_nature": {"T-NATURES"},
+}
+
+
+def lecture(chemin: Path) -> sqlite3.Connection:
+    return sqlite3.connect(f"file:{chemin}?mode=ro", uri=True)
+
+
+def test_chaque_sabotage_de_rangement_a_sa_cible():
+    assert set(CIBLES) == {n for n in gd.SABOTAGES if n.startswith("rangement_")}
+
+
+@SANS_BASE
+def test_base_propre_verte():
+    assert gdom.controler(lecture(VRAIE_BASE)) == {}
+
+
+@SANS_BASE
+@pytest.mark.parametrize("nom", sorted(CIBLES))
+def test_sabotage_rougit_sa_cible(nom, tmp_path):
+    copie = tmp_path / "base.sqlite"
+    shutil.copyfile(VRAIE_BASE, copie)
+    con = sqlite3.connect(copie)
+    avant = con.total_changes
+    gd.saboter(con, nom)
+    assert con.total_changes > avant, f"{nom} : sabotage sans effet, il ne prouverait rien"
+    fautes, _ = gd.controler(con, gd.References.charger())
+    con.close()
+    assert CIBLES[nom] <= set(fautes), f"{nom} : rouges {sorted(fautes)}, attendus {sorted(CIBLES[nom])}"
+
+
+@SANS_BASE
+@pytest.mark.parametrize("nature, role", [("rangee_dans", None), ("releve_de", "principal"),
+                                          ("rangee_dans", "tertiaire")])
+def test_role_garanti_par_le_schema(nature, role, tmp_path):
+    # Garantie structurelle (contrat 16.4) : le CHECK de `lien` refuse un rôle hors rangement et un rangement sans rôle.
+    copie = tmp_path / "base.sqlite"
+    shutil.copyfile(VRAIE_BASE, copie)
+    con = sqlite3.connect(copie)
+    with pytest.raises(sqlite3.IntegrityError):
+        con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version, role) VALUES "
+                    "('psup:35342', 'dom:nsf:grp:331', ?, 'propose', 'domaine_par_type', 'test', ?)", (nature, role))
+
+
+def _empreinte_lecture(con: sqlite3.Connection) -> str:
+    h = hashlib.sha256()
+    for vue in ("valeur_lue", "insertion_lue", "fait_expose"):
+        for r in con.execute(f"SELECT * FROM {vue} ORDER BY 1, 2, 3"):
+            h.update(repr(tuple(r)).encode())
+    return h.hexdigest()
+
+
+@SANS_BASE
+def test_les_vues_ne_lisent_pas_les_domaines(tmp_path):
+    # M1 = ajout que rien ne lit : retirer tous les noeuds et liens de domaine ne change aucune ligne des vues.
+    copie = tmp_path / "base.sqlite"
+    shutil.copyfile(VRAIE_BASE, copie)
+    con = sqlite3.connect(copie)
+    avant = _empreinte_lecture(con)
+    n = con.execute("DELETE FROM lien WHERE nature IN ('rangee_dans', 'sous_domaine_de', 'affiche_comme')").rowcount
+    con.execute("DELETE FROM noeud WHERE type_noeud = 'domaine'")
+    assert n > 5000
+    assert _empreinte_lecture(con) == avant
+    # Témoin : l'empreinte des vues voit bien un changement de lien releve_de.
+    con.execute("DELETE FROM lien WHERE rowid = (SELECT min(rowid) FROM lien WHERE nature = 'releve_de' "
+                "AND statut = 'exact_code' AND vers LIKE 'de:%')")
+    assert _empreinte_lecture(con) != avant
+
+
+def _rangements(fid: str) -> list[tuple]:
+    con = lecture(VRAIE_BASE)
+    return con.execute("SELECT role, vers, statut FROM lien WHERE de = ? AND nature = 'rangee_dans' "
+                       "ORDER BY role, ordre, vers", (fid,)).fetchall()
+
+
+@SANS_BASE
+def test_licence_eco_gestion_parcours_informatique():
+    # Exemple de Matteo (11283) : principal Économie et gestion (secteur SISE 62), Informatique en secondaire.
+    assert _rangements("psup:35342") == [("principal", "dom:sise:sect:62", "exact_code"),
+                                         ("secondaire", "dom:sise:sect:14", "propose")]
+
+
+@SANS_BASE
+def test_licence_de_maths_avec_de_l_info():
+    # Matteo (11290) : une licence de maths avec de l'info en plus reste une licence de maths.
+    r = _rangements("psup:11638")
+    assert r[0] == ("principal", "dom:sise:sect:01", "exact_code")
+    assert ("secondaire", "dom:sise:sect:14", "propose") in r
+
+
+@SANS_BASE
+def test_double_licence_deux_principaux_au_meme_rang():
+    con = lecture(VRAIE_BASE)
+    for fid in ("psup:28912", "psup:47244"):  # Droit et Informatique, deux formes d'intitulé
+        r = con.execute("SELECT vers, ordre FROM lien WHERE de = ? AND nature = 'rangee_dans' AND role = 'principal' "
+                        "ORDER BY vers", (fid,)).fetchall()
+        assert r == [("dom:sise:sect:14", 1), ("dom:sise:sect:36", 1)]
+        attributs = con.execute("SELECT attributs_json FROM noeud WHERE noeud_id = ?", (fid,)).fetchone()[0]
+        assert '"double_diplome": true' in attributs
+
+
+@SANS_BASE
+def test_las_principal_sante_majeure_en_secondaire():
+    con = lecture(VRAIE_BASE)
+    fid = con.execute("SELECT id FROM formation WHERE type = 'las' AND specialite = 'majeure Droit' ORDER BY id").fetchone()[0]
+    r = _rangements(fid)
+    assert r[0] == ("principal", "dom:nsf:grp:331", "valide")
+    assert ("secondaire", "dom:sise:sect:36", "exact_code") in r
+
+
+@SANS_BASE
+def test_doubles_licences_couvre_exactement_les_intitules_de_double():
+    con = lecture(VRAIE_BASE)
+    attendus = {fid for fid, intitule in con.execute("SELECT id, intitule FROM formation WHERE type = 'licence'")
+                if gdom.EST_DOUBLE.search(intitule or "")}
+    with (RACINE / "data/reference/domaines/doubles_licences.csv").open(encoding="utf-8") as fh:
+        lignes = list(csv.DictReader(fh, delimiter=";"))
+    assert {r["id"] for r in lignes} == attendus and len(attendus) == 58
+    assert {r["classe"] for r in lignes} == {"double_licence", "licence_plus_autre"}
+
+
+def test_nsf_extraite_aux_comptes_du_decret():
+    with (RACINE / "data/reference/domaines/nsf.csv").open(encoding="utf-8") as fh:
+        lignes = list(csv.DictReader(fh, delimiter=";"))
+    assert extraire_nsf.verifier(lignes) == []
+    # Témoin : un groupe en moins ou un parent cassé fait échouer la vérification.
+    assert extraire_nsf.verifier([r for r in lignes if r["code"] != "326"])
+    assert extraire_nsf.verifier([{**r, "parent": "99"} if r["code"] == "331" else r for r in lignes])

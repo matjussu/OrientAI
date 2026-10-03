@@ -169,7 +169,7 @@ SCHEMA_GRAPHE = """
 CREATE TABLE noeud (
     noeud_id TEXT PRIMARY KEY,
     type_noeud TEXT NOT NULL CHECK (type_noeud IN ('formation', 'etablissement', 'diplome_etablissement',
-        'diplome_national', 'filiere', 'groupe', 'classe_seconde_annee', 'cible', 'national')),
+        'diplome_national', 'filiere', 'groupe', 'classe_seconde_annee', 'cible', 'national', 'domaine')),
     libelle TEXT NOT NULL,
     type_formation TEXT,
     formation_id TEXT REFERENCES formation(id),
@@ -241,7 +241,7 @@ CREATE TABLE lien (
     de TEXT NOT NULL REFERENCES noeud(noeud_id),
     vers TEXT NOT NULL REFERENCES noeud(noeud_id),
     nature TEXT NOT NULL CHECK (nature IN ('releve_de', 'mene_a_observe', 'mene_a_reglementaire',
-        'compatible_reglementaire', 'alimente')),
+        'compatible_reglementaire', 'alimente', 'sous_domaine_de', 'affiche_comme', 'rangee_dans')),
     statut TEXT NOT NULL CHECK (statut IN ('exact_code', 'propose', 'valide', 'rejete')),
     regle_id TEXT NOT NULL REFERENCES regle(regle_id),
     regle_version TEXT NOT NULL,
@@ -251,7 +251,10 @@ CREATE TABLE lien (
     motif TEXT,
     ordre INTEGER,
     raison_affichee TEXT,
-    PRIMARY KEY (de, vers, nature)
+    -- Domaines (contrat v1.3, 2.5 et 16) : le rôle d'un rangement, et seulement d'un rangement.
+    role TEXT CHECK (role IN ('principal', 'secondaire')),
+    PRIMARY KEY (de, vers, nature),
+    CHECK ((nature = 'rangee_dans') = (role IS NOT NULL))
 );
 CREATE TABLE compatibilite (
     indicateur TEXT NOT NULL REFERENCES indicateur(indicateur),

@@ -1,0 +1,39 @@
+type;domaine_regle;motif;nomenclature;niveau;code;regle;statut;relu_par;relu_le;note
+las;*;.;nsf;grp;331;domaine_acces_sante;valide;Matteo (11295, « ok recos » Q4, relayé par Jarvis);2026-10-03;principal Santé par l'accès santé, majeure en secondaire
+pass;*;.;nsf;grp;331;domaine_acces_sante;valide;Matteo (11295, « ok recos » Q3, relayé par Jarvis);2026-10-03;
+ifsi;*;.;nsf;grp;331;domaine_sante_paramedical;valide;Matteo (11295, « ok recos » Q3, relayé par Jarvis);2026-10-03;
+diplome_sante;*;.;nsf;grp;331;domaine_sante_paramedical;valide;Matteo (11295, « ok recos » Q3, relayé par Jarvis);2026-10-03;
+bts;*;Biologie médicale|Diététique;nsf;grp;331;domaine_par_type;propose;;;spécialité absente de l'extrait InserJeunes : groupe NSF non mesuré
+cpge;*;\bMP2I\b;nsf;grp;114;domaine_par_type;propose;;;
+cpge;*;\bMPSI\b;nsf;grp;114;domaine_par_type;propose;;;
+cpge;*;\bPCSI\b|\bTPC\b;nsf;grp;111;domaine_par_type;propose;;;
+cpge;*;\bPTSI\b|\bTSI\b;nsf;grp;200;domaine_par_type;propose;;;
+cpge;*;\bBCPST\b;nsf;grp;113;domaine_par_type;propose;;;
+cpge;*;\bTB\b;nsf;grp;112;domaine_par_type;propose;;;
+cupge;*;nformati;sise;sect;42;domaine_par_type;propose;;;
+cupge;*;Physique.{0,3}(et|-)?.{0,3}Chimie;sise;sect;43;domaine_par_type;propose;;;
+cupge;*;Mécanique;sise;sect;11;domaine_par_type;propose;;;
+cupge;*;.;sise;sect;68;domaine_par_type;propose;;;pluridisciplinaire sciences fondamentales
+autre;*;^C\.M\.I.*- Informatique;sise;sect;14;domaine_par_type;propose;;;
+autre;*;^C\.M\.I.*- Mathématiques;sise;sect;01;domaine_par_type;propose;;;
+autre;*;^CUPGE.*nformati;sise;sect;42;domaine_par_type;propose;;;
+autre;*;^CUPGE.*Physique Chimie;sise;sect;43;domaine_par_type;propose;;;
+autre;*;^CUPGE.*Sciences de la Vie;sise;sect;06;domaine_par_type;propose;;;
+autre;*;^CUPGE.*(ingénieur|ISIMA);sise;sect;41;domaine_par_type;propose;;;
+autre;*;^CUPGE;sise;sect;68;domaine_par_type;propose;;;
+autre;*;^Licence professionnelle.*Mécatronique;sise;sect;15;domaine_par_type;propose;;;
+autre;*;^Licence professionnelle;sise;sect;14;domaine_par_type;propose;;;
+autre;*;^Diplôme d'Université - informatique;sise;sect;14;domaine_par_type;propose;;;
+autre;*;^DEUST;sise;sect;14;domaine_par_type;propose;;;
+autre;*;^Cycle pluridisciplinaire|^Année Préparatoire|^Formation valant grade de licence;sise;sect;42;domaine_par_type;propose;;;
+autre;*;^BTS - Production - Cybersécurité;nsf;grp;201;domaine_par_type;propose;;;même groupe que les BTS CIEL (InserJeunes)
+autre;*;^DN MADE;nsf;grp;134;domaine_par_type;propose;;;design graphique
+autre;*;^FCIL - .*secrétariat;nsf;grp;324;domaine_par_type;propose;;;
+autre;*;^FCIL - Vendeurs;nsf;grp;312;domaine_par_type;propose;;;
+autre;*;^Formation Bac\+6;nsf;grp;212;domaine_par_type;propose;;;écoles vétérinaires
+autre;*;.;nsf;grp;326;domaine_par_type;propose;;;certificats de spécialisation, DSP, bachelors : informatique
+titre_pro;*;Automati;nsf;grp;201;domaine_par_type;propose;;;
+titre_pro;*;commercial et marketing;nsf;grp;312;domaine_par_type;propose;;;
+titre_pro;*;.;nsf;grp;326;domaine_par_type;propose;;;
+ecole_ingenieur;I09;.;sise;sect;42;domaine_par_type;propose;;;
+ecole_ingenieur;*;.;sise;sect;14;domaine_par_type;propose;;;cybersécurité et informatique

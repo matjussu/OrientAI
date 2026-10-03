@@ -60,9 +60,10 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
   l'image (non vérifié). Les
   tests lisent le dépôt, pas l'image : le témoin reste une image construite qui démarre (`docker build` puis `/health`).
 - `data/processed/formations.json` (sha `2e4276e6155b`) : corpus de la prod v1, ne pas toucher.
-- `data/processed/base_etape_c.sqlite` : empreinte canonique `6e6200d75985` (fichier `338a2e7c6482`) depuis le
-  correctif des bachelors d'écoles d'ingénieurs du 02/10 (`docs/correctifs/2026-10-02-bachelors-ingenieur/`), avant
-  `54f8aab3110f` ; reconstruite par `python -m src.collect.pipeline_donnee`.
+- `data/processed/base_etape_c.sqlite` : empreinte canonique `3e14bdda5f3d` (fichier `76d1a9dd51df`) depuis les
+  domaines, marche M1 du 03/10 (`docs/domaines/`, pas encore en prod à l'écriture) ; avant `8d8779ae7e31` (socle des
+  débouchés, `docs/debouches/socle/`, en prod le 03/10) et `6e6200d75985` (correctif des bachelors du 02/10) ;
+  reconstruite par `python -m src.collect.pipeline_donnee`.
 - `prompts/persona_conseiller_v1.txt` : lu par `src/agents/hierarchical/empathic_agent.py`.
 - `docs/sprint10-E-raw-results-2026-04-29.jsonl` et 3 autres `.jsonl` de `docs/` : lus par des tests et des scripts
   (`docs/prod/mesures/inventaire_menage_2026-09-28.md`, section 3). Un test ignoré parce que son fichier a bougé est un

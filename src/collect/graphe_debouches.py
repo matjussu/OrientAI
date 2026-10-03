@@ -84,6 +84,14 @@ SABOTAGES = {
     "licence": "S15 : la vue de lecture rend une source « interdite »",
     "sous_type": "S16 : un bachelor relié au diplôme d'ingénieur de son école",
     "resume": "un résumé d'insertion qui ne dit plus le nombre de lignes rendues",
+    # Domaines (contrat v1.3, section 16 ; src.collect.graphe_domaines).
+    "rangement_sans_principal": "une licence sans rangement principal",
+    "rangement_double_un_principal": "une double licence réduite à un seul principal",
+    "rangement_cycle": "un domaine SISE rendu enfant d'un de ses secteurs (cycle)",
+    "rangement_orphelin": "le groupe NSF 331 « Santé » détaché de son sous-domaine",
+    "rangement_sans_affichage": "plus aucun poste n'est affiché « Santé »",
+    "rangement_secondaire_egal": "un secondaire qui s'affiche comme le principal de la même formation",
+    "rangement_nature": "un rangement principal qui pointe vers un libellé d'affichage au lieu d'un poste officiel",
 }
 
 
@@ -223,7 +231,7 @@ class Graphe:
         self._une_fois(self.lien, (de, vers, nature), {
             "de": de, "vers": vers, "nature": nature, "statut": "exact_code", "regle_id": regle,
             "regle_version": version, "relu_par": None, "relu_le": None, "preuve": preuve, "motif": None,
-            "ordre": ordre, "raison_affichee": None}, "lien")
+            "ordre": ordre, "raison_affichee": None, "role": None}, "lien")
 
 
 class ConstructeurGraphe:
@@ -430,7 +438,7 @@ class ConstructeurGraphe:
             if d["vers"] not in self.g.noeud:
                 self._noeud_releve(d["vers"])
             li = self.g.lien.get(cle) or {"de": d["de"], "vers": d["vers"], "nature": d["nature"], "ordre": None,
-                                          "preuve": None, "raison_affichee": None}
+                                          "preuve": None, "raison_affichee": None, "role": None}
             li.update({"statut": d["statut"], "regle_id": d["regle_id"], "regle_version": self.version(d["regle_id"]), "relu_par": d["relu_par"] or None, "relu_le": d["relu_le"] or None,
                        "preuve": d["preuve"] or li.get("preuve"), "motif": d["motif"] or None,
                        "raison_affichee": d.get("raison_affichee") or None})
@@ -581,6 +589,11 @@ def base_vide(con: sqlite3.Connection, refs: References | None = None) -> None:
 # ── Sabotages : chacun casse une garantie dans la base construite ──────────────────────────
 def saboter(con: sqlite3.Connection, nom: str) -> None:
     un = lambda sql, *a: con.execute(sql, a).fetchone()  # noqa: E731
+    if nom.startswith("rangement_"):
+        from src.collect import graphe_domaines
+        graphe_domaines.saboter(con, nom)
+        con.commit()
+        return
     if nom == "matrice":
         master = un("SELECT id FROM formation WHERE type = 'master' AND intitule LIKE '%nformatique%' ORDER BY id")[0]
         con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version) "
@@ -719,11 +732,14 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             HAVING count(*) > 1 LIMIT 5"""),
         "T-DERIVE": controle_derive(con, refs),
     }
+    from src.collect import graphe_domaines
+    fautes.update(graphe_domaines.controler(con))
     fautes = {k: v for k, v in fautes.items() if v}
     alarmes = [f"source au statut de licence SUPPOSÉ : {sid} ({st}) : {motif}" for sid, st, motif in q(
         "SELECT source_id, licence_statut, licence_motif FROM source WHERE licence_etablie = 0 ORDER BY source_id")]
     alarmes += [f"lien à relire (propose) : {de} -> {vers} : {motif}" for de, vers, motif in q(
-        "SELECT de, vers, motif FROM lien WHERE statut = 'propose' ORDER BY de, vers")]
+        "SELECT de, vers, motif FROM lien WHERE statut = 'propose' AND nature = 'releve_de' ORDER BY de, vers")]
+    alarmes += graphe_domaines.alarmes(con)
     nationales = mentions_nationales()
     alarmes += [f"mention spécifique (hors liste nationale des mentions de licence) rendue : {de} « {spe} »"
                 for de, spe in q("""SELECT DISTINCT l.de, fm.specialite FROM lien l JOIN formation fm ON fm.id = l.de

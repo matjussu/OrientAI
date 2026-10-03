@@ -16,6 +16,17 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 03/10/2026, après-midi : domaines, marche M1 prête, rien en prod (ordre 2026-10-03-1255, go M1 Matteo 11295)
+
+**L'étape 3 des débouchés est en prod depuis le 03/10 à 12h58** (merge #228 6af9a47b, déploiement 6c4f5c11, base
+c84404ba22aa dans `data/embeddings/base_c_20261003/`, témoins verts, 0 tour réel).
+
+M1 des domaines : chaque formation est rangée dans une nomenclature officielle (SISE pour les diplômes universitaires,
+NSF pour le reste), avec des libellés d'élève par-dessus ; ajout que rien ne lit. Sorties des outils identiques à
+l'octet (27 711), T-REJEU, image, audit 25/25, suite 3 975 verts. Rapport : `docs/domaines/m1/RAPPORT.md` ; ce qui
+reste à relire avant M2 (affichage) : section 3. Base 76d1a9dd51df / 3e14bdda5f3d : **ne pas merger avant l'envoi
+de la base sur le volume** (séquence en section 4).
+
 ## 03/10/2026, nuit : débouchés, étape 3 (le socle), PR #228 prête, rien en prod (ordre 2026-10-02-2125, go Matteo 11269)
 
 Le graphe des débouchés vit dans la base C (9 tables, 3 vues de lecture) ; l'insertion, les taux nationaux MMOPK, le

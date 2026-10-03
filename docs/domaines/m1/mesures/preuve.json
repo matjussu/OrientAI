@@ -1,0 +1,276 @@
+{
+ "ordre": "2026-10-03-1255, marche M1 (ajout que rien ne lit)",
+ "commande": "docs/debouches/socle/preuve_socle.py dump (ancien, nouveau, témoin, image) puis comparer",
+ "ancien": {
+  "code": "git archive 6af9a47b (main, étape 3 en prod)",
+  "base_sha_fichier": "c84404ba22aa",
+  "empreinte": "8d8779ae7e31"
+ },
+ "nouveau": {
+  "code": "git archive f4105394 (feat/domaine-par-mention)",
+  "base_sha_fichier": "76d1a9dd51df",
+  "empreinte": "3e14bdda5f3d"
+ },
+ "preuve": {
+  "sorties_comparees": 27711,
+  "identiques": 27711,
+  "ecarts": 0,
+  "ecarts_par_sortie": {},
+  "fiches_dans_un_ecart": []
+ },
+ "temoin_positif": {
+  "modification": "établissement de psup:35342 suffixé « (témoin) »",
+  "sorties_comparees": 27711,
+  "identiques": 27700,
+  "ecarts": 11,
+  "ecarts_par_sortie": {
+   "bc_lire_fiche": 1,
+   "comparer_debouches": 2,
+   "comparer": 2,
+   "fiches": 1,
+   "trame_paire": 2,
+   "trame": 1,
+   "v2_lire_fiche": 2
+  },
+  "fiches_dans_un_ecart": [
+   "psup:35324",
+   "psup:35342",
+   "psup:35359"
+  ]
+ },
+ "image_de_prod": {
+  "note": "nouveau code dans l'image du Dockerfile (python:3.12-slim, SQLite 3.46.1), contre le dump local (SQLite 3.45.1)",
+  "sorties_comparees": 27711,
+  "identiques": 27711,
+  "ecarts": 0,
+  "ecarts_par_sortie": {},
+  "fiches_dans_un_ecart": []
+ },
+ "t_rejeu": {
+  "code": "git archive f4105394, bruts en lien dur, pipeline_donnee complet",
+  "empreinte": "3e14bdda5f3d",
+  "egale_a_la_base_livree": true,
+  "sha_fichier_du_rejeu": "43805f8e21b9"
+ },
+ "lignes": {
+  "avant": {
+   "source": 25,
+   "champ": 102,
+   "formation": 3945,
+   "lieu": 3996,
+   "valeur": 199582,
+   "alternance_lien": 503,
+   "concept": 1,
+   "commune": 34969,
+   "noeud": 4315,
+   "identifiant": 13428,
+   "indicateur": 40,
+   "regle": 8,
+   "fait": 1443,
+   "lien": 2223,
+   "compatibilite": 83,
+   "compatibilite_domaine": 17,
+   "projection_lecture": 43
+  },
+  "apres": {
+   "source": 25,
+   "champ": 102,
+   "formation": 3945,
+   "lieu": 3996,
+   "valeur": 199582,
+   "alternance_lien": 503,
+   "concept": 1,
+   "commune": 34969,
+   "noeud": 4511,
+   "identifiant": 13428,
+   "indicateur": 40,
+   "regle": 23,
+   "fait": 1443,
+   "lien": 7828,
+   "compatibilite": 83,
+   "compatibilite_domaine": 17,
+   "projection_lecture": 43
+  }
+ },
+ "diff_par_cle": {
+  "source": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "champ": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "formation": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "lieu": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "valeur": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "alternance_lien": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "concept": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "commune": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "noeud": {
+   "ajoutees": 196,
+   "retirees": 0,
+   "modifiees": 50,
+   "exemples_modifiees": [
+    "('psup:11477',)",
+    "('psup:12860',)",
+    "('psup:15246',)"
+   ],
+   "colonnes_neuves": []
+  },
+  "identifiant": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "indicateur": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "regle": {
+   "ajoutees": 15,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "fait": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "lien": {
+   "ajoutees": 5605,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": [
+    "role"
+   ]
+  },
+  "compatibilite": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "compatibilite_domaine": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  },
+  "projection_lecture": {
+   "ajoutees": 0,
+   "retirees": 0,
+   "modifiees": 0,
+   "exemples_modifiees": [],
+   "colonnes_neuves": []
+  }
+ },
+ "rangements": {
+  "par_role_et_statut": {
+   "principal|exact_code": 833,
+   "principal|propose": 1833,
+   "principal|valide": 1329,
+   "secondaire|exact_code": 571,
+   "secondaire|propose": 803
+  },
+  "principaux_par_type_et_affichage": {
+   "autre|eco_gestion": 9,
+   "autre|info": 111,
+   "autre|ingenieur": 5,
+   "autre|lettres_com": 1,
+   "autre|maths": 5,
+   "autre|physique_chimie": 1,
+   "autre|vie": 8,
+   "bts|info": 416,
+   "bts|ingenieur": 458,
+   "bts|sante": 111,
+   "but|info": 101,
+   "but|vie": 30,
+   "cpge|ingenieur": 115,
+   "cpge|maths": 165,
+   "cpge|physique_chimie": 143,
+   "cpge|vie": 62,
+   "cupge|info": 2,
+   "cupge|ingenieur": 1,
+   "cupge|maths": 9,
+   "cupge|physique_chimie": 2,
+   "diplome_sante|sante": 185,
+   "ecole_ingenieur|info": 40,
+   "ifsi|sante": 344,
+   "las|sante": 513,
+   "licence|droit": 3,
+   "licence|eco_gestion": 20,
+   "licence|info": 82,
+   "licence|ingenieur": 4,
+   "licence|lettres_com": 6,
+   "licence|maths": 165,
+   "licence|physique_chimie": 19,
+   "licence|sciences_humaines": 1,
+   "licence|sport": 11,
+   "licence|vie": 23,
+   "master|info": 319,
+   "master|maths": 161,
+   "pass|sante": 287,
+   "titre_pro|eco_gestion": 1,
+   "titre_pro|info": 52,
+   "titre_pro|ingenieur": 4
+  },
+  "formations_sans_principal": 0,
+  "formations_a_relire": 2026,
+  "doubles_diplomes": 50
+ }
+}
