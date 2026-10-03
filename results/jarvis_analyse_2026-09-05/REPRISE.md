@@ -16,6 +16,15 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 03/10/2026, soir : page « Visite de la base » (ordre 2026-10-03-1928), docs seules, rien en prod
+
+Page autonome pour montrer la base à un non-technicien (Ella et l'équipe) : carte des formations, plan, sources,
+traitement (relecture séparée en 39 liens relus un par un et 4 036 posés par 120 règles validées), recherche d'une fiche
+avec source, année et statut de chaque chiffre, glossaire des 102 champs. Générée en lecture seule depuis la base
+43bd6039c36d (empreinte 204770a60d9b) par `scripts/visite/generer_visite.py` ; mode d'emploi et vérification :
+`docs/visite/README.md`. Publiée en artifact privé par Jarvis. Deux défauts de base relevés au passage, au tableau des
+dettes (section 5) : un lieu de Paris placé à Mayotte, et la colonne `autorise` ignorée par la vue `fait_expose`.
+
 ## 03/10/2026, soir : domaines, marche M2 (affichage) prête, rien en prod
 
 Back (`feat/domaines-m2`) : bloc `domaines` dans `/v2/fiches` et la trame v1.3, vue `rangement_lu` (P5), validation
@@ -1220,6 +1229,9 @@ l'explorateur, validation de Matteo avant merge.
 | Définition du champ `insertion` montrée au modèle : « une ligne par diplôme source, dans la table insertion_ligne » (jargon, et la table n'existe plus depuis le socle). Gardée telle quelle pour ne rien changer à la sortie ; au lot d'affichage (P12) | table `champ`, `data/reference/champs_etape_c.csv` |
 | Tests : sous `unshare -rn`, les 4 tests de `tests/test_fumee_v2.py` échouent faute de boucle locale (serveur local), sur main comme sur la branche du socle ; la mesure hors ligne du 28/09 précède ce fichier. Lancés normalement, verts | rejeu du 02/10 sur `git archive e0f8ae16` |
 | Base C : pas de durée d'études. `ecole_ingenieur` mêle bachelors (bac+3, 30) et cycles d'ingénieur (bac+5, 10) ; `diplome_sante` mêle des diplômes de 3 ans et l'orthophonie (5 ans, supposé) ; `titre_pro` (57) et `autre` (140) n'ont aucune durée. Le lot du panneau porte une table éditoriale, chaque ligne sourcée au palier 1 | `docs/panneau/mesures/durees.json` ; contrat du lot du panneau, section 6 |
+| Base C, lieu mal placé : `psup:42672` (certificat de capacité d'orthoptiste, Université Paris Cité, commune « Paris », région Île-de-France) porte les coordonnées -12.8673, 45.20674, c'est-à-dire Mayotte. La carte de la page « Visite de la base » le montre donc dans l'encart Mayotte | base 43bd6039c36d, `SELECT id, region, commune, lat, lon FROM lieu WHERE region = 'Île-de-France' AND lat < 0` (1 ligne), relevé par Claudette le 03/10 (ordre 2026-10-03-1928) |
+| Base C, vue `fait_expose` : le filtre de compatibilité est un `EXISTS` sur `compatibilite` qui ne lit pas la colonne `autorise`. Une ligne de refus écrite (`autorise = 0`) laisserait donc passer le fait. Sans effet aujourd'hui : les 83 lignes ont `autorise = 1` | base 43bd6039c36d, `sqlite_master` (définition de la vue) et `SELECT SUM(autorise), COUNT(*) FROM compatibilite` (83, 83), relevé par Claudette le 03/10 (ordre 2026-10-03-1928) |
+| Page « Visite de la base » : décrit une base donnée (sha affiché en tête). À régénérer quand la base change (`python -m scripts.visite.generer_visite`), puis relire les captures et régénérer les baselines visuelles (`docs/visite/README.md`) | ordre 2026-10-03-1928 |
 
 Suite de tests : 3 485 reussis, 45 ignores, 0 echec (branche B-2, commit b9554e4, 23/09/2026, meme
 code que main a0ee8a6).

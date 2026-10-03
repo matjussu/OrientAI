@@ -1,0 +1,23 @@
+{
+  "ordre": "2026-10-03-1928",
+  "base": "43bd6039c36d",
+  "lu_par": "Claudette (oracle vision, captures de docs/visite/captures/ relues le 03/10)",
+  "verdict": "conforme",
+  "rendus": ["1200-clair", "1200-sombre", "390-clair", "390-sombre"],
+  "constats": [
+    "carte : silhouette métropolitaine lisible dans les deux thèmes, points à l'accent, encarts outre-mer avec légende en tête",
+    "plan : six cases et le graphe, la case formation au centre à l'accent, une colonne à 390 px",
+    "sources : tableau en cartes à 390 px, pastilles État, Établissement et à confirmer lisibles en sombre",
+    "traitement : six étapes numérotées, les deux comptes de relecture côte à côte (une colonne à 390 px)",
+    "fiche ouverte : chaque ligne porte libellé, valeur, source avec son niveau, année et statut ; aucun chevauchement à 390 px",
+    "aucun défilement horizontal, aucun texte coupé relevé"
+  ],
+  "corriges_pendant_la_relecture": [
+    "bande de chiffres à 390 px : une case vide sous le 5e chiffre (le 5e prend toute la ligne)",
+    "fiche à 390 px : année et statut se chevauchaient (chacun sur sa ligne)",
+    "encarts outre-mer : carrés épars remplacés par l'enveloppe des centres de commune",
+    "police de texte : zéros barrés d'Atkinson Hyperlegible remplacés par Public Sans",
+    "compte « reliés par le graphe » faux (31 810 au lieu de 13 559), corrigé dans le générateur et gardé par un test"
+  ],
+  "reste_hors_headless": "rendu dans le cadre de l'artifact claude.ai (squelette reproduit par apercu.mjs, non identique au pixel)"
+}
