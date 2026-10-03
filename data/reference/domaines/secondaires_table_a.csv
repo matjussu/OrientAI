@@ -1,7 +1,7 @@
-regle_table_a;nomenclature;niveau;code;note
-I08;sise;sect;14;cybersécurité : secteur Informatique
-I09;sise;sect;42;données et IA : secteur Mathématique et informatique
-I10;sise;sect;14;informatique, MIASHS, développeur
-I11;nsf;grp;326;services et infrastructures numériques
-M03;sise;sect;01;mathématiques
-S05;nsf;grp;331;profession de santé réglementée (kiné, sage-femme, orthophonie...)
+regle_table_a;nomenclature;niveau;code;statut;relu_par;relu_le;note
+I08;sise;sect;14;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;cybersécurité : secteur Informatique
+I09;sise;sect;42;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;données et IA : secteur Mathématique et informatique
+I10;sise;sect;14;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;informatique, MIASHS, développeur
+I11;nsf;grp;326;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;services et infrastructures numériques
+M03;sise;sect;01;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;mathématiques
+S05;nsf;grp;331;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;profession de santé réglementée (kiné, sage-femme, orthophonie...)

@@ -88,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
                        "secondaires": fmt("secondaire"),
                        "a_relire": int(any(st == "propose" for *_, st, _ in r))})
     with (ICI / "rangements.csv").open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(lignes[0]), delimiter=";")
+        w = csv.DictWriter(fh, fieldnames=list(lignes[0]), delimiter=";", lineterminator="\n")
         w.writeheader()
         w.writerows(lignes)
     par_type_aff = Counter()

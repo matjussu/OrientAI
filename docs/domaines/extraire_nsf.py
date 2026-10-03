@@ -93,7 +93,7 @@ def main() -> int:
         print("ÉCHEC : " + " ; ".join(fautes), file=sys.stderr)
         return 1
     with SORTIE.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["niveau", "code", "libelle", "parent"], delimiter=";")
+        w = csv.DictWriter(fh, fieldnames=["niveau", "code", "libelle", "parent"], delimiter=";", lineterminator="\n")
         w.writeheader()
         w.writerows(lignes_csv)
     print(f"{len(lignes_csv)} postes écrits dans {SORTIE.name}")

@@ -37,6 +37,7 @@ CIBLES = {
     "rangement_cycle": {"T-HIERARCHIE"}, "rangement_orphelin": {"T-HIERARCHIE"},
     "rangement_sans_affichage": {"T-AFFICHAGE"}, "rangement_secondaire_egal": {"T-SECONDAIRE"},
     "rangement_nature": {"T-NATURES"},
+    "rangement_relu_sans_regle": {"T-REGLE-RELUE"},
 }
 
 

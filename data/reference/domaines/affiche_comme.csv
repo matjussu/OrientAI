@@ -1,61 +1,67 @@
-nomenclature;niveau;code;affichage;note
-sise;disc;01;droit;
-sise;disc;02;eco_gestion;
-sise;disc;03;eco_gestion;
-sise;disc;31;eco_gestion;pluridisciplinaire droit, économie, AES
-sise;disc;04;lettres_com;
-sise;disc;05;lettres_com;
-sise;disc;32;lettres_com;
-sise;disc;20;sciences_humaines;théologie
-sise;disc;06;sciences_humaines;
-sise;sect;35;lettres_com;information-communication (Q2 : « Lettres, langues et communication »)
-sise;disc;09;vie;dont « Sciences pour la santé » et « Sciences biomédicales » (secteurs 06 et 69) : à relire
-sise;disc;10;sport;
-sise;disc;11;sante;
-sise;disc;13;sante;
-sise;sect;01;maths;
-sise;sect;04;maths;MIASHS : à relire (Maths ou Informatique)
-sise;sect;68;maths;pluridisciplinaire sciences fondamentales : à relire
-sise;disc;33;maths;pluridisciplinaire sciences : à relire
-sise;sect;14;info;
-sise;sect;42;info;mathématique et informatique : à relire (Informatique ou Maths)
-sise;sect;02;physique_chimie;
-sise;sect;03;physique_chimie;
-sise;sect;43;physique_chimie;
-sise;sect;11;ingenieur;
-sise;sect;12;ingenieur;
-sise;sect;13;ingenieur;
-sise;sect;15;ingenieur;
-sise;sect;16;ingenieur;
-sise;sect;41;ingenieur;
-nsf;grp;110;maths;spécialités pluriscientifiques : à relire
-nsf;grp;114;maths;
-nsf;grp;111;physique_chimie;
-nsf;grp;115;physique_chimie;
-nsf;grp;116;physique_chimie;
-nsf;grp;112;vie;
-nsf;grp;113;vie;
-nsf;grp;117;vie;
-nsf;grp;118;vie;
-nsf;sous;12;sciences_humaines;
-nsf;grp;122;eco_gestion;
-nsf;grp;125;lettres_com;
-nsf;grp;128;droit;
-nsf;sous;13;lettres_com;
-nsf;sous;20;ingenieur;dont 201 (BTS CIEL) : à relire
-nsf;sous;22;ingenieur;
-nsf;sous;23;ingenieur;
-nsf;sous;24;ingenieur;
-nsf;sous;25;ingenieur;
-nsf;sous;21;vie;dont 212 (écoles vétérinaires) : à relire
-nsf;sous;31;eco_gestion;
-nsf;sous;32;lettres_com;
-nsf;grp;324;eco_gestion;secrétariat (FCIL secrétariat médical) : à relire
-nsf;grp;326;info;
-nsf;grp;330;sante;
-nsf;grp;331;sante;
-nsf;grp;332;sciences_humaines;
-nsf;grp;333;sciences_humaines;
-nsf;grp;335;sport;
-nsf;grp;411;sport;
-sise;sect;69;vie;Sciences biomédicales (Matteo 11298)
+nomenclature;niveau;code;affichage;statut;relu_par;relu_le;note
+sise;disc;01;droit;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;disc;02;eco_gestion;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;disc;03;eco_gestion;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;disc;31;eco_gestion;propose;;;pluridisciplinaire droit, économie, AES
+sise;disc;04;lettres_com;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;disc;05;lettres_com;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;disc;32;lettres_com;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;disc;20;sciences_humaines;propose;;;théologie
+sise;disc;06;sciences_humaines;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;sect;35;lettres_com;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;information-communication (Q2 : « Lettres, langues et communication »)
+sise;disc;09;vie;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;dont « Sciences pour la santé » et « Sciences biomédicales » (secteurs 06 et 69) : à relire
+sise;disc;10;sport;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;disc;11;sante;propose;;;
+sise;disc;13;sante;propose;;;
+sise;sect;01;maths;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;sect;04;maths;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;MIASHS : à relire (Maths ou Informatique)
+sise;sect;68;maths;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;pluridisciplinaire sciences fondamentales : à relire
+sise;disc;33;maths;propose;;;pluridisciplinaire sciences : à relire
+sise;sect;14;info;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;sect;42;info;valide;Matteo (11302, commentaires, relayé par Jarvis);2026-10-03;Mathématique et informatique : affiché Maths ET Informatique (Matteo 11302)
+sise;sect;02;physique_chimie;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;sect;03;physique_chimie;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;sect;43;physique_chimie;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;sect;11;ingenieur;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;sect;12;ingenieur;propose;;;
+sise;sect;13;ingenieur;propose;;;
+sise;sect;15;ingenieur;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+sise;sect;16;ingenieur;propose;;;
+sise;sect;41;ingenieur;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+nsf;grp;110;maths;propose;;;spécialités pluriscientifiques : à relire
+nsf;grp;114;maths;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+nsf;grp;111;physique_chimie;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+nsf;grp;115;physique_chimie;propose;;;
+nsf;grp;116;physique_chimie;propose;;;
+nsf;grp;112;vie;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+nsf;grp;113;vie;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+nsf;grp;117;vie;propose;;;
+nsf;grp;118;vie;propose;;;
+nsf;sous;12;sciences_humaines;propose;;;
+nsf;grp;122;eco_gestion;propose;;;
+nsf;grp;125;lettres_com;propose;;;
+nsf;grp;128;droit;propose;;;
+nsf;sous;13;lettres_com;propose;;;
+nsf;sous;20;ingenieur;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;dont 201 (BTS CIEL) : à relire
+nsf;sous;22;ingenieur;propose;;;
+nsf;sous;23;ingenieur;propose;;;
+nsf;sous;24;ingenieur;propose;;;
+nsf;sous;25;ingenieur;propose;;;
+nsf;sous;21;vie;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;dont 212 (écoles vétérinaires) : à relire
+nsf;sous;31;eco_gestion;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+nsf;sous;32;lettres_com;propose;;;
+nsf;grp;324;eco_gestion;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;secrétariat (FCIL secrétariat médical) : à relire
+nsf;grp;326;info;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+nsf;grp;330;sante;propose;;;
+nsf;grp;331;sante;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+nsf;grp;332;sciences_humaines;propose;;;
+nsf;grp;333;sciences_humaines;propose;;;
+nsf;grp;335;sport;propose;;;
+nsf;grp;411;sport;propose;;;
+sise;sect;69;vie;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;Sciences biomédicales (Matteo 11298)
+sise;sect;42;maths;valide;Matteo (11302, commentaires, relayé par Jarvis);2026-10-03;Mathématique et informatique : affiché Maths ET Informatique (Matteo 11302)
+sise;sect;21;arts;valide;Matteo (11302, commentaires, relayé par Jarvis);2026-10-03;Arts (Matteo 11302 : libellé « Arts, design et image »)
+nsf;grp;132;arts;propose;;;arts plastiques (Matteo 11302 : libellé « Arts, design et image »)
+nsf;grp;133;arts;propose;;;musique (Matteo 11302 : libellé « Arts, design et image »)
+nsf;grp;134;arts;valide;Matteo (11302, commentaires, relayé par Jarvis);2026-10-03;autres disciplines artistiques, dont le design (DN MADE) (Matteo 11302 : libellé « Arts, design et image »)
+nsf;grp;323;arts;propose;;;techniques de l'image et du son (Matteo 11302 : libellé « Arts, design et image »)

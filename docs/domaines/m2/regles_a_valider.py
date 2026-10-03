@@ -4,8 +4,9 @@ plusieurs types), avec effectif, exemple, avis (ordre 2026-10-03-1255, plan M2).
     python docs/domaines/m2/regles_a_valider.py --base <sqlite> [--lister]
 
 Règle : la ligne de référence qui produit le lien, retrouvée par sa clé de preuve ; plus les rattachements d'affichage
-(`affiche_comme.csv`) et les libellés d'élève (`affichage.csv`), que Matteo valide aussi. Seuls les liens `propose`
-comptent. Les colonnes `deja_valide_11298` et `reco_claudette` viennent de `avis_regles.csv` : une règle sans avis
+(`affiche_comme.csv`) et les libellés d'élève (`affichage.csv`), que Matteo valide aussi. Les liens `exact_code` (le code
+officiel de la source) ne passent pas en relecture ; les autres sont listés avec leur statut et leur relecteur (après
+la décision 11302, la liste dit ce qui a été validé et par qui). Les colonnes `deja_valide_11298` et `reco_claudette` viennent de `avis_regles.csv` : une règle sans avis
 fait échouer le script (pas de ligne muette). Écrit docs/domaines/m2/regles_a_valider.csv.
 """
 from __future__ import annotations
@@ -29,9 +30,9 @@ def lire(p: Path) -> list[dict]:
 
 
 def cle_regle(regle: str, preuve: str, de: str, lecture: set[str]) -> str:
-    if regle in ("domaine_par_type",):
+    if preuve.startswith("regles_par_type.csv:"):
         return "type:" + preuve.split(":", 1)[1]
-    if regle == "domaine_nsf_mefstat11":
+    if preuve.startswith("bts_nsf.csv:"):
         return "bts_nsf:" + preuve.split(":", 1)[1]
     if regle in ("domaine_mention_alias", "domaine_secondaire_mention"):
         return "alias:" + preuve.split(":", 2)[2]
@@ -56,7 +57,11 @@ def main(argv: list[str] | None = None) -> int:
     libelle_aff = {f"dom:aff:{r['cle']}": r["libelle"] for r in lire(REFS / "affichage.csv")}
     lib = dict(con.execute("SELECT noeud_id, libelle FROM noeud WHERE type_noeud = 'domaine'"))
     parent = dict(con.execute("SELECT de, vers FROM lien WHERE nature = 'sous_domaine_de'"))
-    rattache = dict(con.execute("SELECT de, vers FROM lien WHERE nature = 'affiche_comme'"))
+    rattache: dict[str, set] = defaultdict(set)
+    relu_aff: dict[tuple, tuple] = {}
+    for de, vers, st, rp in con.execute("SELECT de, vers, statut, relu_par FROM lien WHERE nature = 'affiche_comme'"):
+        rattache[de].add(vers)
+        relu_aff[(de, vers)] = (st, rp or "")
 
     def rattachement(poste: str) -> str | None:
         while poste:
@@ -67,30 +72,35 @@ def main(argv: list[str] | None = None) -> int:
 
     def affiche(poste: str) -> str:
         r = rattachement(poste)
-        return libelle_aff[rattache[r]] if r else "(aucun)"
+        return " + ".join(sorted(libelle_aff[a] for a in rattache[r])) if r else "(aucun)"
 
-    groupes: dict[tuple, dict] = defaultdict(lambda: {"liens": 0, "formations": set(), "exemple": None, "cible": set()})
+    groupes: dict[tuple, dict] = defaultdict(lambda: {"liens": 0, "formations": set(), "exemple": None, "cible": set(),
+                                                      "statut": set(), "relu_par": set()})
 
-    def compter(cle: tuple, de: str, intitule: str, cible: str) -> None:
+    def compter(cle: tuple, de: str, intitule: str, cible: str, statut: str, relu_par: str) -> None:
         g = groupes[cle]
         g["liens"] += 1
         g["formations"].add(de)
         g["exemple"] = g["exemple"] or f"{de} : {intitule}"
         g["cible"].add(cible)
+        g["statut"].add(statut)
+        g["relu_par"].add(relu_par)
 
-    for de, role, regle, preuve, vers, typ, intitule, statut in con.execute("""
-            SELECT l.de, l.role, l.regle_id, l.preuve, l.vers, f.type, f.intitule, l.statut FROM lien l
+    statut_aff = {r["cle"]: (r["statut"], r["relu_par"]) for r in lire(REFS / "affichage.csv")}
+    for de, role, regle, preuve, vers, typ, intitule, statut, relu_par in con.execute("""
+            SELECT l.de, l.role, l.regle_id, l.preuve, l.vers, f.type, f.intitule, l.statut, l.relu_par FROM lien l
             JOIN formation f ON f.id = l.de WHERE l.nature = 'rangee_dans' ORDER BY l.de, l.vers"""):
-        if statut == "propose":
+        if statut != "exact_code":
             compter((cle_regle(regle, preuve, de, lecture), role, typ), de, intitule,
-                    f"{affiche(vers)} ({lib[vers]})")
+                    f"{affiche(vers)} ({lib[vers]})", statut, relu_par or "")
         if role == "principal":
             r = rattachement(vers)
-            if r:
+            for aff in sorted(rattache.get(r, ())):
                 compter((f"affichage:{r.removeprefix('dom:')}", "rattachement", "*"), de, intitule,
-                        f"{lib[r]} -> {libelle_aff[rattache[r]]}")
-                compter((f"libelle:{rattache[r].removeprefix('dom:aff:')}", "libelle", "*"), de, intitule,
-                        f"« {libelle_aff[rattache[r]]} »")
+                        f"{lib[r]} -> {libelle_aff[aff]}", *relu_aff[(r, aff)])
+                cle = aff.removeprefix("dom:aff:")
+                compter((f"libelle:{cle}", "libelle", "*"), de, intitule, f"« {libelle_aff[aff]} »",
+                        *statut_aff[cle])
     if a.lister:
         for cle in sorted(groupes):
             print(";".join(cle))
@@ -107,16 +117,16 @@ def main(argv: list[str] | None = None) -> int:
         av = avis[(cle, typ)]
         lignes.append({"regle": cle, "role": role, "type": typ, "formations": len(g["formations"]),
                        "liens": g["liens"], "range_dans": " | ".join(sorted(g["cible"]))[:200],
-                       "exemple": g["exemple"], "deja_valide_11298": av["deja_valide_11298"],
-                       "reco_claudette": av["reco_claudette"]})
+                       "exemple": g["exemple"], "statut": " | ".join(sorted(g["statut"])),
+                       "relu_par": " | ".join(sorted(g["relu_par"])), "deja_valide_11298": av["deja_valide_11298"],
+                       "reco_claudette": av["reco_claudette"], "decision_11302": av["decision_11302"]})
     with a.sortie.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(lignes[0]), delimiter=";")
+        w = csv.DictWriter(fh, fieldnames=list(lignes[0]), delimiter=";", lineterminator="\n")
         w.writeheader()
         w.writerows(lignes)
-    propose = con.execute("SELECT count(DISTINCT de), count(*) FROM lien WHERE nature = 'rangee_dans' "
-                          "AND statut = 'propose'").fetchone()
+    comptes = dict(con.execute("SELECT statut, count(*) FROM lien WHERE nature = 'rangee_dans' GROUP BY statut"))
     print(f"{len(lignes)} lignes ({sum(1 for x in lignes if x['role'] in ('principal', 'secondaire'))} règles de "
-          f"rangement), {propose[1]} liens à relire sur {propose[0]} formations -> {a.sortie.name}")
+          f"rangement), liens de rangement par statut {comptes} -> {a.sortie.name}")
     return 0
 
 

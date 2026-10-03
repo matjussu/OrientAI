@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
     if not lignes:
         raise SystemExit("aucune licence à intitulé de double diplôme : la liste ne prouverait rien")
     with SORTIE.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=CHAMPS, delimiter=";")
+        w = csv.DictWriter(fh, fieldnames=CHAMPS, delimiter=";", lineterminator="\n")
         w.writeheader()
         w.writerows(lignes)
     comptes = {}

@@ -3,46 +3,46 @@ S-LAS;las;*;.;nsf;grp;331;;;;;;;domaine_acces_sante;valide;Matteo (11295, « ok 
 S-PASS;pass;*;.;nsf;grp;331;;;;;;;domaine_acces_sante;valide;Matteo (11295, « ok recos » Q3, relayé par Jarvis);2026-10-03;
 S-IFSI;ifsi;*;.;nsf;grp;331;;;;;;;domaine_sante_paramedical;valide;Matteo (11295, « ok recos » Q3, relayé par Jarvis);2026-10-03;
 S-DIPLOME-ETAT;diplome_sante;*;.;nsf;grp;331;;;;;;;domaine_sante_paramedical;valide;Matteo (11295, « ok recos » Q3, relayé par Jarvis);2026-10-03;
-B-BIO-DIET;bts;*;Biologie médicale|Diététique;nsf;grp;331;;;;;;;domaine_par_type;propose;;;spécialité absente de l'extrait InserJeunes : groupe NSF non mesuré
-C-MP2I;cpge;*;\bMP2I\b;nsf;grp;114;;;;;;;domaine_par_type;propose;;;
-C-MPSI;cpge;*;\bMPSI\b;nsf;grp;114;;;;;;;domaine_par_type;propose;;;
-C-PCSI-TPC;cpge;*;\bPCSI\b|\bTPC\b;nsf;grp;111;;;;;;;domaine_par_type;propose;;;
-C-PTSI-TSI;cpge;*;\bPTSI\b|\bTSI\b;nsf;grp;200;;;;;;;domaine_par_type;propose;;;
-C-BCPST;cpge;*;\bBCPST\b;nsf;grp;113;;;;;;;domaine_par_type;propose;;;
-C-TB;cpge;*;\bTB\b;nsf;grp;112;;;;;;;domaine_par_type;propose;;;
-U-INFO;cupge;*;nformati;sise;sect;42;;;;;;;domaine_par_type;propose;;;
-U-PHYS-CHIMIE;cupge;*;Physique.{0,3}(et|-)?.{0,3}Chimie;sise;sect;43;;;;;;;domaine_par_type;propose;;;
-U-MECA;cupge;*;Mécanique;sise;sect;11;;;;;;;domaine_par_type;propose;;;
-U-DEFAUT;cupge;*;.;sise;sect;68;;;;;;;domaine_par_type;propose;;;pluridisciplinaire sciences fondamentales
-A-CMI-INFO;autre;*;^C\.M\.I.*- Informatique;sise;sect;14;;;;;;;domaine_par_type;propose;;;
-A-CMI-MATHS;autre;*;^C\.M\.I.*- Mathématiques;sise;sect;01;;;;;;;domaine_par_type;propose;;;
-A-CUPGE-INFO;autre;*;^CUPGE.*nformati;sise;sect;42;;;;;;;domaine_par_type;propose;;;
-A-CUPGE-PHYS-CHIMIE;autre;*;^CUPGE.*Physique Chimie;sise;sect;43;;;;;;;domaine_par_type;propose;;;
-A-CUPGE-SVT;autre;*;^CUPGE.*Sciences de la Vie;sise;sect;06;;;;;;;domaine_par_type;propose;;;
-A-CUPGE-INGE;autre;*;^CUPGE.*(ingénieur|ISIMA);sise;sect;41;;;;;;;domaine_par_type;propose;;;
-A-CUPGE;autre;*;^CUPGE;sise;sect;68;;;;;;;domaine_par_type;propose;;;
-A-LP-MECATRONIQUE;autre;*;^Licence professionnelle.*Mécatronique;sise;sect;15;;;;;;;domaine_par_type;propose;;;
-A-LP;autre;*;^Licence professionnelle;sise;sect;14;;;;;;;domaine_par_type;propose;;;
-A-DU-INFO;autre;*;^Diplôme d'Université - informatique;sise;sect;14;;;;;;;domaine_par_type;propose;;;
-A-DEUST;autre;*;^DEUST;sise;sect;14;;;;;;;domaine_par_type;propose;;;
-A-CPES-L0-GRADE;autre;*;^Cycle pluridisciplinaire|^Année Préparatoire|^Formation valant grade de licence;sise;sect;42;;;;;;;domaine_par_type;propose;;;
-A-BTS-CIEL;autre;*;^BTS - Production - Cybersécurité;nsf;grp;201;;;;;;;domaine_par_type;propose;;;même groupe que les BTS CIEL (InserJeunes)
-A-DN-MADE;autre;*;^DN MADE;nsf;grp;134;;;;;;;domaine_par_type;propose;;;design graphique
-A-FCIL-SECRETARIAT;autre;*;^FCIL - .*secrétariat;nsf;grp;324;;;;;;;domaine_par_type;propose;;;
-A-FCIL-VENTE;autre;*;^FCIL - Vendeurs;nsf;grp;312;;;;;;;domaine_par_type;propose;;;
-A-VETERINAIRE;autre;*;^Formation Bac\+6;nsf;grp;212;;;;;;;domaine_par_type;propose;;;écoles vétérinaires
-A-DATA-BUSINESS;autre;*;Management|Business|business;nsf;grp;310;;;;nsf;grp;326;domaine_par_type;propose;;;"à trancher : formation data d'école de commerce ou de gestion ; principal Économie et gestion, Informatique en secondaire"
-A-DEFAUT;autre;*;.;nsf;grp;326;;;;;;;domaine_par_type;propose;;;certificats de spécialisation, DSP, bachelors : informatique
-T-AUTOMATISME;titre_pro;*;Automati;nsf;grp;201;;;;;;;domaine_par_type;propose;;;
-T-COMMERCE;titre_pro;*;commercial et marketing;nsf;grp;312;;;;;;;domaine_par_type;propose;;;
-T-DEFAUT;titre_pro;*;.;nsf;grp;326;;;;;;;domaine_par_type;propose;;;
-E-MATHS-INFO;ecole_ingenieur;*;Ingénieur +(en )?Mathématiques (et )?Informatique;sise;sect;42;;;;;;;domaine_par_type;propose;;;CY Tech, ingénieur en mathématiques et informatique
-E-EMIR;ecole_ingenieur;*;\bEMIR\b;sise;sect;15;;;;sise;sect;14;domaine_par_type;propose;;;INSA Rennes EMIR : électronique, matériaux, informatique, réseaux
-E-MICA;ecole_ingenieur;*;\bMICA\b;sise;sect;42;;;;sise;sect;12;domaine_par_type;propose;;;INSA Rennes MICA : mathématiques, informatique, génie civil, automatique
-E-ROBOTIQUE;ecole_ingenieur;*;robotique;sise;sect;15;;;;sise;sect;14;domaine_par_type;propose;;;MIRA, robotique et informatique
-E-DOUBLE-DESIGN;ecole_ingenieur;*;informatique / Designer;sise;sect;14;sise;sect;21;;;;domaine_par_type;propose;;;double diplôme d'école : ingénieur informatique et designer (deux principaux)
-E-DOUBLE-HUMANITES;ecole_ingenieur;*;informatique / Data et humanités;sise;sect;14;sise;sect;66;;;;domaine_par_type;propose;;;double diplôme d'école : ingénieur informatique et data et humanités digitales (deux principaux)
-E-INFO-ELECTRONIQUE;ecole_ingenieur;*;Informatique et Electronique;sise;sect;14;;;;sise;sect;15;domaine_par_type;propose;;;bachelor ingénierie informatique et électronique
-E-DATA-BUSINESS;ecole_ingenieur;*;business;sise;sect;39;;;;sise;sect;42;domaine_par_type;propose;;;"à trancher : data science pour l'entreprise ; principal Économie et gestion, Informatique en secondaire"
-E-DATA-IA;ecole_ingenieur;I09;.;sise;sect;42;;;;;;;domaine_par_type;propose;;;raison d'inclusion données ou IA : Mathématique et informatique
-E-DEFAUT;ecole_ingenieur;*;.;sise;sect;14;;;;;;;domaine_par_type;propose;;;cybersécurité et informatique
+B-BIO-DIET;bts;*;Biologie médicale|Diététique;nsf;grp;331;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;spécialité absente de l'extrait InserJeunes : groupe NSF non mesuré
+C-MP2I;cpge;*;\bMP2I\b;nsf;grp;114;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+C-MPSI;cpge;*;\bMPSI\b;nsf;grp;114;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+C-PCSI-TPC;cpge;*;\bPCSI\b|\bTPC\b;nsf;grp;111;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+C-PTSI-TSI;cpge;*;\bPTSI\b|\bTSI\b;nsf;grp;200;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+C-BCPST;cpge;*;\bBCPST\b;nsf;grp;113;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+C-TB;cpge;*;\bTB\b;nsf;grp;112;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+U-INFO;cupge;*;nformati;sise;sect;42;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+U-PHYS-CHIMIE;cupge;*;Physique.{0,3}(et|-)?.{0,3}Chimie;sise;sect;43;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+U-MECA;cupge;*;Mécanique;sise;sect;11;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+U-DEFAUT;cupge;*;.;sise;sect;68;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;pluridisciplinaire sciences fondamentales
+A-CMI-INFO;autre;*;^C\.M\.I.*- Informatique;sise;sect;14;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-CMI-MATHS;autre;*;^C\.M\.I.*- Mathématiques;sise;sect;01;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-CUPGE-INFO;autre;*;^CUPGE.*nformati;sise;sect;42;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-CUPGE-PHYS-CHIMIE;autre;*;^CUPGE.*Physique Chimie;sise;sect;43;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-CUPGE-SVT;autre;*;^CUPGE.*Sciences de la Vie;sise;sect;06;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-CUPGE-INGE;autre;*;^CUPGE.*(ingénieur|ISIMA);sise;sect;41;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-CUPGE;autre;*;^CUPGE;sise;sect;68;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-LP-MECATRONIQUE;autre;*;^Licence professionnelle.*Mécatronique;sise;sect;15;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-LP;autre;*;^Licence professionnelle;sise;sect;14;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-DU-INFO;autre;*;^Diplôme d'Université - informatique;sise;sect;14;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-DEUST;autre;*;^DEUST;sise;sect;14;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-CPES-L0-GRADE;autre;*;^Cycle pluridisciplinaire|^Année Préparatoire|^Formation valant grade de licence;sise;sect;42;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-BTS-CIEL;autre;*;^BTS - Production - Cybersécurité;nsf;grp;201;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;même groupe que les BTS CIEL (InserJeunes)
+A-DN-MADE;autre;*;^DN MADE;nsf;grp;134;;;;;;;domaine_par_type;valide;Matteo (11302, commentaires, relayé par Jarvis);2026-10-03;design graphique
+A-FCIL-SECRETARIAT;autre;*;^FCIL - .*secrétariat;nsf;grp;324;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-FCIL-VENTE;autre;*;^FCIL - Vendeurs;nsf;grp;312;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+A-VETERINAIRE;autre;*;^Formation Bac\+6;nsf;grp;212;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;écoles vétérinaires
+A-DATA-BUSINESS;autre;*;Management|Business|business;nsf;grp;310;;;;nsf;grp;326;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;"tranché (11302) : formation data d'école de commerce ou de gestion ; principal Économie et gestion, Informatique en secondaire"
+A-DEFAUT;autre;*;.;nsf;grp;326;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;certificats de spécialisation, DSP, bachelors : informatique
+T-AUTOMATISME;titre_pro;*;Automati;nsf;grp;201;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+T-COMMERCE;titre_pro;*;commercial et marketing;nsf;grp;312;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+T-DEFAUT;titre_pro;*;.;nsf;grp;326;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;
+E-MATHS-INFO;ecole_ingenieur;*;Ingénieur +(en )?Mathématiques (et )?Informatique;sise;sect;41;;;;sise;sect;42;domaine_par_type;valide;Matteo (11302, commentaires, relayé par Jarvis);2026-10-03;CY Tech, ingénieur en mathématiques et informatique : principal Sciences de l'ingénieur, secondaire Mathématique et informatique (Matteo 11302)
+E-EMIR;ecole_ingenieur;*;\bEMIR\b;sise;sect;15;;;;sise;sect;14;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;INSA Rennes EMIR : électronique, matériaux, informatique, réseaux
+E-MICA;ecole_ingenieur;*;\bMICA\b;sise;sect;42;;;;sise;sect;12;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;INSA Rennes MICA : mathématiques, informatique, génie civil, automatique
+E-ROBOTIQUE;ecole_ingenieur;*;robotique;sise;sect;15;;;;sise;sect;14;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;MIRA, robotique et informatique
+E-DOUBLE-DESIGN;ecole_ingenieur;*;informatique / Designer;sise;sect;14;sise;sect;21;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;double diplôme d'école : ingénieur informatique et designer (deux principaux)
+E-DOUBLE-HUMANITES;ecole_ingenieur;*;informatique / Data et humanités;sise;sect;14;sise;sect;66;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;double diplôme d'école : ingénieur informatique et data et humanités digitales (deux principaux)
+E-INFO-ELECTRONIQUE;ecole_ingenieur;*;Informatique et Electronique;sise;sect;14;;;;sise;sect;15;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;bachelor ingénierie informatique et électronique
+E-DATA-BUSINESS;ecole_ingenieur;*;business;sise;sect;39;;;;sise;sect;42;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;"tranché (11302) : data science pour l'entreprise ; principal Économie et gestion, Informatique en secondaire"
+E-DATA-IA;ecole_ingenieur;I09;.;sise;sect;42;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;raison d'inclusion données ou IA : Mathématique et informatique
+E-DEFAUT;ecole_ingenieur;*;.;sise;sect;14;;;;;;;domaine_par_type;valide;Matteo (11302, « globalement ok recos », relayé par Jarvis);2026-10-03;cybersécurité et informatique

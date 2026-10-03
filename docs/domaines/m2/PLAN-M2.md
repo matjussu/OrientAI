@@ -164,3 +164,40 @@ mot de la liste de jargon, échoue ; la date de relecture de Matteo est dans le 
    que A3).
 3. **Libellés** : la liste de la section 2, mot pour mot, plus « Avec aussi : » et « Double licence : ».
 4. **Couleurs** : reco, je propose 11 teintes dans le thème existant ; il les voit sur les captures avant de valider.
+
+## 8. Décisions de Matteo (11302, 03/10) et ce qu'elles changent
+
+Validées : toutes les règles selon la reco, y compris les deux « à trancher » (formations data d'écoles de commerce
+et de Centrale Lyon : principal Économie et gestion, secondaire Informatique) et le secondaire Informatique des MP2I.
+Relecteur posé sur chaque ligne de référence (« Matteo (11302, ...) », 03/10). Ce qui reste `propose` : les 31
+rattachements d'affichage qu'aucun principal n'utilise ; deux d'entre eux portent des secondaires (secteur 12 « Génie
+civil », discipline 33 « Pluridisciplinaire sciences »). Ces secondaires ne s'affichent pas tant que leur rattachement
+n'est pas relu (P5).
+
+Trois changements :
+1. **Un poste officiel peut porter deux libellés** : le secteur 42 « Mathématique et informatique » s'affiche Maths
+   ET Informatique. Effets sur le modèle :
+   - deux liens `affiche_comme` pour un même poste ;
+   - T-AFFICHAGE exige au moins un libellé ;
+   - T-SECONDAIRE exige qu'un secondaire montre au moins un libellé de plus que les principaux ;
+   - côté code, un secondaire n'est gardé que s'il ajoute un libellé.
+   Conséquence mesurée : des secondaires « Mathématique et informatique » réapparaissent là où le principal est
+   Informatique (ils ajoutent Maths), par exemple les titres pro et les écoles d'IA.
+2. **12e libellé « Arts, design et image »** : rattachés le secteur SISE 21 « Arts » et les groupes NSF 132 (arts
+   plastiques), 133 (musique), 134 (autres disciplines artistiques, dont le DN MADE) et 323 (image et son). Le DN MADE
+   y va en principal. Le double diplôme ingénieur informatique / designer y a son second principal.
+3. **CY Tech « Ingénieur en Mathématiques et Informatique »** (psup:31236, 31237, 31239) : principal Sciences de
+   l'ingénieur (secteur 41), secondaire Mathématique et informatique (affiché Maths et Informatique).
+
+**Proposition pour les autres cycles d'ingénieur bac+5** (non appliquée, à valider) :
+
+| Fiche | Aujourd'hui | Proposé |
+|---|---|---|
+| psup:44413, ISA BTP, CPI orientée numérique | principal Informatique | principal Sciences de l'ingénieur, secondaire Informatique |
+| psup:29189, INSA Rennes MICA (maths, info, génie civil, automatique) | principal Mathématique et informatique, secondaire génie civil | principal Sciences de l'ingénieur, secondaire Mathématique et informatique |
+| psup:32061, INSA Rennes EMIR ; psup:44879, MIRA robotique | principal Sciences de l'ingénieur (électronique), secondaire Informatique | inchangé, déjà conforme |
+| psup:31250, ingénieur informatique / designer ; psup:42873, ingénieur informatique / data et humanités | deux principaux (Informatique ; Arts ou Sciences humaines) | inchangé (double diplôme : les deux diplômes au même rang) ; à confirmer |
+
+Contrôle neuf, codé : **T-REGLE-RELUE**. Le statut, le relecteur et la date de chaque lien de domaine doivent être ceux
+de sa ligne de référence. Sabotage `rangement_relu_sans_regle` : un rattachement passé valide dans la base sans sa
+ligne ; il rougit. Les 8 sabotages de rangement rougissent chacun leur cible sur la base de la branche.

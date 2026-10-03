@@ -1,123 +1,130 @@
-regle;type;deja_valide_11298;reco_claudette
-affichage:nsf:grp:111;*;oui;valider (déjà approuvé)
-affichage:nsf:grp:112;*;non;valider
-affichage:nsf:grp:113;*;oui;valider (déjà approuvé)
-affichage:nsf:grp:114;*;oui;valider (déjà approuvé)
-affichage:nsf:grp:324;*;non;valider : secrétariat affiché Économie et gestion
-affichage:nsf:grp:326;*;non;valider
-affichage:nsf:grp:331;*;non;valider
-affichage:nsf:sous:13;*;non;valider
-affichage:nsf:sous:20;*;oui;valider (déjà approuvé)
-affichage:nsf:sous:21;*;oui;valider (déjà approuvé)
-affichage:nsf:sous:31;*;non;valider
-affichage:sise:disc:01;*;non;valider
-affichage:sise:disc:02;*;non;valider
-affichage:sise:disc:03;*;non;valider
-affichage:sise:disc:04;*;non;valider
-affichage:sise:disc:05;*;non;valider
-affichage:sise:disc:06;*;non;valider
-affichage:sise:disc:09;*;non;valider : biologie, sciences de la vie et sciences pour la santé (licences) affichées Sciences de la vie
-affichage:sise:disc:10;*;non;valider
-affichage:sise:disc:32;*;non;valider
-affichage:sise:sect:01;*;non;valider
-affichage:sise:sect:02;*;non;valider
-affichage:sise:sect:03;*;non;valider
-affichage:sise:sect:04;*;oui;valider (déjà approuvé)
-affichage:sise:sect:11;*;non;valider
-affichage:sise:sect:14;*;non;valider
-affichage:sise:sect:15;*;non;valider
-affichage:sise:sect:35;*;non;valider
-affichage:sise:sect:41;*;non;valider
-affichage:sise:sect:42;*;non;valider : Mathématique et informatique affiché Informatique
-affichage:sise:sect:43;*;non;valider
-affichage:sise:sect:68;*;non;valider : sciences fondamentales pluridisciplinaires affichées Maths
-affichage:sise:sect:69;*;oui;valider (déjà approuvé)
-alias:INFORMATION-COMMUNICATION;licence;non;valider
-alias:INFORMATION-COMMUNICATION;las;non;valider
-alias:INFORMATION-COMMUNICATION;pass;non;valider
-alias:STAPS : ENTRAINEMENT SPORTIF;licence;non;valider
-alias:STAPS : ENTRAINEMENT SPORTIF;las;non;valider
-alias:STAPS : ENTRAINEMENT SPORTIF;pass;non;valider
-bts_nsf:Cybersécurité, Informatique et réseaux, ELectronique;bts;oui;valider (déjà approuvé)
-bts_nsf:Opticien-Lunetier;bts;non;valider
-bts_nsf:Prothésiste dentaire;bts;non;valider
-bts_nsf:Services informatiques aux organisations;bts;non;valider
-doubles:lecture;licence;non;valider : 5 doubles licences classées à la lecture de l'intitulé
-doubles:script;licence;non;valider : 45 doubles licences, deux mentions lisibles dans l'intitulé
-libelle:droit;*;non;valider le libellé mot pour mot (P12)
-libelle:eco_gestion;*;non;valider le libellé mot pour mot (P12)
-libelle:info;*;non;valider le libellé mot pour mot (P12)
-libelle:ingenieur;*;non;valider le libellé mot pour mot (P12)
-libelle:lettres_com;*;non;valider le libellé mot pour mot (P12)
-libelle:maths;*;non;valider le libellé mot pour mot (P12)
-libelle:physique_chimie;*;non;valider le libellé mot pour mot (P12)
-libelle:sante;*;non;valider le libellé mot pour mot (P12)
-libelle:sciences_humaines;*;non;valider le libellé mot pour mot (P12)
-libelle:sport;*;non;valider le libellé mot pour mot (P12)
-libelle:vie;*;non;valider le libellé mot pour mot (P12)
-secondaire_inclusion:I08;autre;non;valider
-secondaire_inclusion:I08;cupge;non;valider
-secondaire_inclusion:I08;licence;non;valider
-secondaire_inclusion:I09;autre;non;valider
-secondaire_inclusion:I09;licence;non;valider
-secondaire_inclusion:I10;autre;non;valider
-secondaire_inclusion:I10;cpge;non;valider
-secondaire_inclusion:I10;licence;non;valider
-secondaire_inclusion:I10;titre_pro;non;valider
-secondaire_inclusion:M03;licence;non;valider
-secondaire_inclusion:S05;licence;non;valider
-secondaire_intitule:I08;bts;oui;valider (déjà approuvé)
-secondaire_intitule:I08;master;non;valider
-secondaire_intitule:I09;master;non;valider
-secondaire_intitule:I10;las;non;valider
-secondaire_intitule:I10;master;non;valider
-secondaire_intitule:I10;pass;non;valider
-secondaire_intitule:M03;autre;non;valider
-secondaire_intitule:M03;cupge;non;valider
-secondaire_intitule:M03;las;non;valider
-secondaire_intitule:M03;licence;non;valider
-secondaire_intitule:M03;master;non;valider
-secondaire_intitule:M03;pass;non;valider
-type:A-BTS-CIEL;autre;oui;valider (déjà approuvé)
-type:A-CMI-INFO;autre;non;valider
-type:A-CMI-MATHS;autre;non;valider
-type:A-CPES-L0-GRADE;autre;non;valider
-type:A-CUPGE;autre;non;valider
-type:A-CUPGE-INFO;autre;non;valider
-type:A-CUPGE-INGE;autre;non;valider
-type:A-CUPGE-PHYS-CHIMIE;autre;non;valider
-type:A-CUPGE-SVT;autre;non;valider
-type:A-DATA-BUSINESS;autre;non;"à trancher : école de commerce ou de gestion qui enseigne la data ; reco principal Économie et gestion, Informatique en secondaire"
-type:A-DEFAUT;autre;non;valider
-type:A-DEUST;autre;non;valider
-type:A-DN-MADE;autre;non;valider : design graphique, affiché Lettres, langues et communication faute de libellé Arts
-type:A-DU-INFO;autre;non;valider
-type:A-FCIL-SECRETARIAT;autre;non;"valider : secrétariat médical affiché Économie et gestion ; la santé n'est que le contexte"
-type:A-FCIL-VENTE;autre;non;valider
-type:A-LP;autre;non;valider
-type:A-LP-MECATRONIQUE;autre;non;valider
-type:A-VETERINAIRE;autre;oui;valider (déjà approuvé)
-type:B-BIO-DIET;bts;non;"valider : Santé ; groupe NSF non mesuré dans InserJeunes pour ces deux spécialités"
-type:C-BCPST;cpge;oui;valider (déjà approuvé)
-type:C-MP2I;cpge;oui;valider (déjà approuvé)
-type:C-MPSI;cpge;oui;valider (déjà approuvé)
-type:C-PCSI-TPC;cpge;oui;valider (déjà approuvé)
-type:C-PTSI-TSI;cpge;oui;valider (déjà approuvé)
-type:C-TB;cpge;non;valider : technologie et biologie, Sciences de la vie, comme la BCPST
-type:E-DATA-BUSINESS;ecole_ingenieur;non;"à trancher : Centrale Lyon, data science pour l'entreprise ; reco principal Économie et gestion, Informatique en secondaire"
-type:E-DATA-IA;ecole_ingenieur;non;valider
-type:E-DEFAUT;ecole_ingenieur;non;valider
-type:E-DOUBLE-DESIGN;ecole_ingenieur;non;"valider : double diplôme d'école, deux principaux (Informatique ; Lettres, langues et communication pour le design)"
-type:E-DOUBLE-HUMANITES;ecole_ingenieur;non;"valider : double diplôme d'école, deux principaux (Informatique ; Sciences humaines)"
-type:E-EMIR;ecole_ingenieur;non;valider : électronique d'abord, Informatique en secondaire
-type:E-INFO-ELECTRONIQUE;ecole_ingenieur;non;valider : Informatique d'abord, électronique en secondaire
-type:E-MATHS-INFO;ecole_ingenieur;non;valider : secteur Mathématique et informatique (affiché Informatique)
-type:E-MICA;ecole_ingenieur;non;valider : mathématiques et informatique d'abord, génie civil en secondaire
-type:E-ROBOTIQUE;ecole_ingenieur;non;valider : robotique d'abord, Informatique en secondaire
-type:T-AUTOMATISME;titre_pro;non;valider
-type:T-COMMERCE;titre_pro;non;valider
-type:T-DEFAUT;titre_pro;non;valider
-type:U-DEFAUT;cupge;non;valider
-type:U-INFO;cupge;non;valider
-type:U-MECA;cupge;non;valider
-type:U-PHYS-CHIMIE;cupge;non;valider
+regle;type;deja_valide_11298;reco_claudette;decision_11302
+affichage:nsf:grp:111;*;oui;valider (déjà approuvé);validé (11302) selon la reco
+affichage:nsf:grp:112;*;non;valider;validé (11302) selon la reco
+affichage:nsf:grp:113;*;oui;valider (déjà approuvé);validé (11302) selon la reco
+affichage:nsf:grp:114;*;oui;valider (déjà approuvé);validé (11302) selon la reco
+affichage:nsf:grp:134;*;non;valider : design (DN MADE) affiché « Arts, design et image »;ajouté (11302 commentaires) : 12e libellé « Arts, design et image »
+affichage:nsf:grp:324;*;non;valider : secrétariat affiché Économie et gestion;validé (11302) selon la reco
+affichage:nsf:grp:326;*;non;valider;validé (11302) selon la reco
+affichage:nsf:grp:331;*;non;valider;validé (11302) selon la reco
+affichage:nsf:sous:20;*;oui;valider (déjà approuvé);validé (11302) selon la reco
+affichage:nsf:sous:21;*;oui;valider (déjà approuvé);validé (11302) selon la reco
+affichage:nsf:sous:31;*;non;valider;validé (11302) selon la reco
+affichage:sise:disc:01;*;non;valider;validé (11302) selon la reco
+affichage:sise:disc:02;*;non;valider;validé (11302) selon la reco
+affichage:sise:disc:03;*;non;valider;validé (11302) selon la reco
+affichage:sise:disc:04;*;non;valider;validé (11302) selon la reco
+affichage:sise:disc:05;*;non;valider;validé (11302) selon la reco
+affichage:sise:disc:06;*;non;valider;validé (11302) selon la reco
+affichage:sise:disc:09;*;non;valider : biologie, sciences de la vie et sciences pour la santé (licences) affichées Sciences de la vie;validé (11302) selon la reco
+affichage:sise:disc:10;*;non;valider;validé (11302) selon la reco
+affichage:sise:disc:32;*;non;valider;validé (11302) selon la reco
+affichage:sise:sect:01;*;non;valider;validé (11302) selon la reco
+affichage:sise:sect:02;*;non;valider;validé (11302) selon la reco
+affichage:sise:sect:03;*;non;valider;validé (11302) selon la reco
+affichage:sise:sect:04;*;oui;valider (déjà approuvé);validé (11302) selon la reco
+affichage:sise:sect:11;*;non;valider;validé (11302) selon la reco
+affichage:sise:sect:14;*;non;valider;validé (11302) selon la reco
+affichage:sise:sect:15;*;non;valider;validé (11302) selon la reco
+affichage:sise:sect:21;*;non;valider : Arts affiché « Arts, design et image »;ajouté (11302 commentaires) : 12e libellé « Arts, design et image »
+affichage:sise:sect:35;*;non;valider;validé (11302) selon la reco
+affichage:sise:sect:41;*;non;valider;validé (11302) selon la reco
+affichage:sise:sect:42;*;non;valider : Mathématique et informatique affiché Informatique;modifié (11302 commentaires) : affiché Maths ET Informatique
+affichage:sise:sect:43;*;non;valider;validé (11302) selon la reco
+affichage:sise:sect:68;*;non;valider : sciences fondamentales pluridisciplinaires affichées Maths;validé (11302) selon la reco
+affichage:sise:sect:69;*;oui;valider (déjà approuvé);validé (11302) selon la reco
+alias:INFORMATION-COMMUNICATION;las;non;valider;validé (11302) selon la reco
+alias:INFORMATION-COMMUNICATION;licence;non;valider;validé (11302) selon la reco
+alias:INFORMATION-COMMUNICATION;pass;non;valider;validé (11302) selon la reco
+alias:STAPS : ENTRAINEMENT SPORTIF;las;non;valider;validé (11302) selon la reco
+alias:STAPS : ENTRAINEMENT SPORTIF;licence;non;valider;validé (11302) selon la reco
+alias:STAPS : ENTRAINEMENT SPORTIF;pass;non;valider;validé (11302) selon la reco
+bts_nsf:Cybersécurité, Informatique et réseaux, ELectronique;bts;oui;valider (déjà approuvé);validé (11302) selon la reco
+bts_nsf:Opticien-Lunetier;bts;non;valider;validé (11302) selon la reco
+bts_nsf:Prothésiste dentaire;bts;non;valider;validé (11302) selon la reco
+bts_nsf:Services informatiques aux organisations;bts;non;valider;validé (11302) selon la reco
+doubles:lecture;licence;non;valider : 5 doubles licences classées à la lecture de l'intitulé;validé (11302) selon la reco
+doubles:script;licence;non;valider : 45 doubles licences, deux mentions lisibles dans l'intitulé;validé (11302) selon la reco
+libelle:arts;*;non;valider le libellé mot pour mot (P12);ajouté (11302 commentaires)
+libelle:droit;*;non;valider le libellé mot pour mot (P12);validé (11302) selon la reco
+libelle:eco_gestion;*;non;valider le libellé mot pour mot (P12);validé (11302) selon la reco
+libelle:info;*;non;valider le libellé mot pour mot (P12);validé (11302) selon la reco
+libelle:ingenieur;*;non;valider le libellé mot pour mot (P12);validé (11302) selon la reco
+libelle:lettres_com;*;non;valider le libellé mot pour mot (P12);validé (11302) selon la reco
+libelle:maths;*;non;valider le libellé mot pour mot (P12);validé (11302) selon la reco
+libelle:physique_chimie;*;non;valider le libellé mot pour mot (P12);validé (11302) selon la reco
+libelle:sante;*;non;valider le libellé mot pour mot (P12);validé (11302) selon la reco
+libelle:sciences_humaines;*;non;valider le libellé mot pour mot (P12);validé (11302) selon la reco
+libelle:sport;*;non;valider le libellé mot pour mot (P12);validé (11302) selon la reco
+libelle:vie;*;non;valider le libellé mot pour mot (P12);validé (11302) selon la reco
+secondaire_inclusion:I08;autre;non;valider;validé (11302) selon la reco
+secondaire_inclusion:I08;cupge;non;valider;validé (11302) selon la reco
+secondaire_inclusion:I08;licence;non;valider;validé (11302) selon la reco
+secondaire_inclusion:I09;autre;non;valider;validé (11302) selon la reco
+secondaire_inclusion:I09;ecole_ingenieur;non;valider;validé (11302) selon la reco
+secondaire_inclusion:I09;licence;non;valider;validé (11302) selon la reco
+secondaire_inclusion:I09;titre_pro;non;valider;validé (11302) selon la reco
+secondaire_inclusion:I10;autre;non;valider;validé (11302) selon la reco
+secondaire_inclusion:I10;cpge;non;valider;validé (11302) : secondaire Informatique des MP2I compris
+secondaire_inclusion:I10;licence;non;valider;validé (11302) selon la reco
+secondaire_inclusion:I10;titre_pro;non;valider;validé (11302) selon la reco
+secondaire_inclusion:M03;licence;non;valider;validé (11302) selon la reco
+secondaire_inclusion:S05;licence;non;valider;validé (11302) selon la reco
+secondaire_intitule:I08;bts;oui;valider (déjà approuvé);validé (11302) selon la reco
+secondaire_intitule:I08;master;non;valider;validé (11302) selon la reco
+secondaire_intitule:I09;master;non;valider;validé (11302) selon la reco
+secondaire_intitule:I10;las;non;valider;validé (11302) selon la reco
+secondaire_intitule:I10;master;non;valider;validé (11302) selon la reco
+secondaire_intitule:I10;pass;non;valider;validé (11302) selon la reco
+secondaire_intitule:M03;autre;non;valider;validé (11302) selon la reco
+secondaire_intitule:M03;las;non;valider;validé (11302) selon la reco
+secondaire_intitule:M03;licence;non;valider;validé (11302) selon la reco
+secondaire_intitule:M03;master;non;valider;validé (11302) selon la reco
+secondaire_intitule:M03;pass;non;valider;validé (11302) selon la reco
+type:A-BTS-CIEL;autre;oui;valider (déjà approuvé);validé (11302) selon la reco
+type:A-CMI-INFO;autre;non;valider;validé (11302) selon la reco
+type:A-CMI-MATHS;autre;non;valider;validé (11302) selon la reco
+type:A-CPES-L0-GRADE;autre;non;valider;validé (11302) selon la reco
+type:A-CUPGE;autre;non;valider;validé (11302) selon la reco
+type:A-CUPGE-INFO;autre;non;valider;validé (11302) selon la reco
+type:A-CUPGE-INGE;autre;non;valider;validé (11302) selon la reco
+type:A-CUPGE-PHYS-CHIMIE;autre;non;valider;validé (11302) selon la reco
+type:A-CUPGE-SVT;autre;non;valider;validé (11302) selon la reco
+type:A-DATA-BUSINESS;autre;non;"à trancher : école de commerce ou de gestion qui enseigne la data ; reco principal Économie et gestion, Informatique en secondaire";validé (11302) : principal Économie et gestion, secondaire Informatique
+type:A-DEFAUT;autre;non;valider;validé (11302) selon la reco
+type:A-DEUST;autre;non;valider;validé (11302) selon la reco
+type:A-DN-MADE;autre;non;valider : design graphique, affiché Lettres, langues et communication faute de libellé Arts;modifié (11302 commentaires) : principal « Arts, design et image » (NSF 134 rattaché au 12e libellé)
+type:A-DU-INFO;autre;non;valider;validé (11302) selon la reco
+type:A-FCIL-SECRETARIAT;autre;non;"valider : secrétariat médical affiché Économie et gestion ; la santé n'est que le contexte";validé (11302) selon la reco
+type:A-FCIL-VENTE;autre;non;valider;validé (11302) selon la reco
+type:A-LP;autre;non;valider;validé (11302) selon la reco
+type:A-LP-MECATRONIQUE;autre;non;valider;validé (11302) selon la reco
+type:A-VETERINAIRE;autre;oui;valider (déjà approuvé);validé (11302) selon la reco
+type:B-BIO-DIET;bts;non;"valider : Santé ; groupe NSF non mesuré dans InserJeunes pour ces deux spécialités";validé (11302) selon la reco
+type:C-BCPST;cpge;oui;valider (déjà approuvé);validé (11302) selon la reco
+type:C-MP2I;cpge;oui;valider (déjà approuvé);validé (11302) selon la reco
+type:C-MPSI;cpge;oui;valider (déjà approuvé);validé (11302) selon la reco
+type:C-PCSI-TPC;cpge;oui;valider (déjà approuvé);validé (11302) selon la reco
+type:C-PTSI-TSI;cpge;oui;valider (déjà approuvé);validé (11302) selon la reco
+type:C-TB;cpge;non;valider : technologie et biologie, Sciences de la vie, comme la BCPST;validé (11302) selon la reco
+type:E-DATA-BUSINESS;ecole_ingenieur;non;"à trancher : Centrale Lyon, data science pour l'entreprise ; reco principal Économie et gestion, Informatique en secondaire";validé (11302) : principal Économie et gestion, secondaire Informatique
+type:E-DATA-IA;ecole_ingenieur;non;valider;validé (11302) selon la reco
+type:E-DEFAUT;ecole_ingenieur;non;valider;validé (11302) selon la reco
+type:E-DOUBLE-DESIGN;ecole_ingenieur;non;"valider : double diplôme d'école, deux principaux (Informatique ; Lettres, langues et communication pour le design)";validé (11302) selon la reco
+type:E-DOUBLE-HUMANITES;ecole_ingenieur;non;"valider : double diplôme d'école, deux principaux (Informatique ; Sciences humaines)";validé (11302) selon la reco
+type:E-EMIR;ecole_ingenieur;non;valider : électronique d'abord, Informatique en secondaire;validé (11302) selon la reco
+type:E-INFO-ELECTRONIQUE;ecole_ingenieur;non;valider : Informatique d'abord, électronique en secondaire;validé (11302) selon la reco
+type:E-MATHS-INFO;ecole_ingenieur;non;valider : secteur Mathématique et informatique (affiché Informatique);modifié (11302 commentaires) : principal Sciences de l'ingénieur, secondaire Mathématique et informatique
+type:E-MICA;ecole_ingenieur;non;valider : mathématiques et informatique d'abord, génie civil en secondaire;validé (11302) selon la reco
+type:E-ROBOTIQUE;ecole_ingenieur;non;valider : robotique d'abord, Informatique en secondaire;validé (11302) selon la reco
+type:S-DIPLOME-ETAT;diplome_sante;non;déjà validé (Matteo 11295);déjà validé (11295)
+type:S-IFSI;ifsi;non;déjà validé (Matteo 11295);déjà validé (11295)
+type:S-LAS;las;non;déjà validé (Matteo 11295);déjà validé (11295)
+type:S-PASS;pass;non;déjà validé (Matteo 11295);déjà validé (11295)
+type:T-AUTOMATISME;titre_pro;non;valider;validé (11302) selon la reco
+type:T-COMMERCE;titre_pro;non;valider;validé (11302) selon la reco
+type:T-DEFAUT;titre_pro;non;valider;validé (11302) selon la reco
+type:U-DEFAUT;cupge;non;valider;validé (11302) selon la reco
+type:U-INFO;cupge;non;valider;validé (11302) selon la reco
+type:U-MECA;cupge;non;valider;validé (11302) selon la reco
+type:U-PHYS-CHIMIE;cupge;non;valider;validé (11302) selon la reco

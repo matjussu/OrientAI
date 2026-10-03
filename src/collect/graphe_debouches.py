@@ -92,6 +92,7 @@ SABOTAGES = {
     "rangement_sans_affichage": "plus aucun poste n'est affiché « Santé »",
     "rangement_secondaire_egal": "un secondaire qui s'affiche comme le principal de la même formation",
     "rangement_nature": "un rangement principal qui pointe vers un libellé d'affichage au lieu d'un poste officiel",
+    "rangement_relu_sans_regle": "un rattachement d'affichage passé valide sans sa ligne de référence (plan M2, 1.1)",
 }
 
 
