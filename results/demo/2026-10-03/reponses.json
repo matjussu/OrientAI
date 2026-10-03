@@ -1,0 +1,2407 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-03T19:36:44Z",
+ "arret_usd": 2.8,
+ "conversations": [
+  {
+   "id": "Q1",
+   "conversation_id": "demo-q1-83ac36b606d7",
+   "tours": [
+    {
+     "message": 1,
+     "question": "J'aime les maths, je ne sais pas quoi faire après le bac. Quelles options ?",
+     "statut": 200,
+     "latence_client_s": 12.45,
+     "cout_usd": 0.034804,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "sources",
+       "sources": []
+      },
+      {
+       "type": "token",
+       "content": "Aimer les maths, ça ouvre beaucoup de portes. Voici les grandes voies après le bac :\n\n**Les voies les plus « maths »**\n- **Licence de mathématiques** à l'université : 3 ans, la voie la plus théorique, puis master (2 ans) pour aller vers la recherche, l'enseignement, la data science ou la finance.\n- **CPGE scientifique** (2 ans, en lycée) : prépa intensive en maths et physique, puis concours pour intégrer une école d'ingénieurs.\n- **École d'ingénieurs avec prépa intégrée** : 5 ans après le bac, on entre directement, sans concours après une prépa séparée.\n\n**Les voies plus appliquées**\n- **BUT** (3 ans, en IUT) : par exemple informatique ou data, avec des maths appliquées et beaucoup de pratique.\n- **BTS** (2 ans, en lycée) : plus court et plus concret, mais moins de maths pures.\n- **Licence maths-éco ou maths-info** : pour combiner les maths avec un domaine d'application.\n\n**Côté débouchés** : recherche, enseignement, data science, intelligence artificielle, cryptographie, finance, actuariat, statistiques... Les profils solides en maths sont recherchés presque partout.\n\nPour t'aider à cibler, deux questions :\n\n1. Qu'est-ce qui t'attire dans les maths : la théorie et la recherche, ou plutôt les applications (données, informatique, finance, enseignement) ?\n\n2. Tu es en quelle filière et avec quelles spécialités (ex. maths expertes + physique, maths + NSI, maths + SES) ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 13027.8,
+       "conversation_id": "demo-q1-83ac36b606d7",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.034804,
+       "profil_champs": [
+        "interets"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q2",
+   "conversation_id": "demo-q2-973e79bb76ea",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Prépa MP ou licence de maths, qu'est-ce qui change pour la suite ?",
+     "statut": 200,
+     "latence_client_s": 22.33,
+     "cout_usd": 0.084306,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 1,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : l'admission",
+       "n": 2,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche encore dans les procédures officielles : l'admission",
+       "n": 3,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 4,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "esr-cpge-46496",
+         "nom": "Ministère de l'Enseignement supérieur",
+         "titre": "Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr",
+         "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+        },
+        {
+         "source": "procedure",
+         "id": "legi-cpge-organisation-1995",
+         "nom": "Légifrance",
+         "titre": "Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance",
+         "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373"
+        },
+        {
+         "source": "procedure",
+         "id": "esr-licence-46163",
+         "nom": "Ministère de l'Enseignement supérieur",
+         "titre": "La licence | enseignementsup-recherche.gouv.fr",
+         "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163"
+        },
+        {
+         "source": "procedure",
+         "id": "mm-info-qui-peut-candidater",
+         "nom": "MonMaster",
+         "titre": "Qui peut candidater sur Mon Master ? — La plateforme nationale des masters",
+         "provenance": "https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/"
+        },
+        {
+         "source": "procedure",
+         "id": "legi-l612-6",
+         "nom": "Légifrance",
+         "titre": "Article L612-6 - Code de l'éducation - Légifrance",
+         "provenance": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046774869"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "Bonne question : ces deux voies ne mènent pas du tout au même rythme d'études, ni à la même suite logique. Voici ce qui change.\n\n**Le principe de chaque voie**\n\n- **La prépa MP** (2 ans) est une voie de concours : la filière scientifique des CPGE prépare aux concours des écoles normales supérieures, des écoles d'ingénieurs, des écoles vétérinaires et militaires, organisés en 8 grandes banques d'épreuves (X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque PT, agro-véto, G2E), qui se subdivisent en plus d'une vingtaine de concours (Ministère de l'Enseignement supérieur). Tu y entres d'abord en MPSI ou MP2I, puis la seconde année MP (ou MPI/PSI) se choisit à la fin de la première année (Légifrance).\n- **La licence de maths** (3 ans) est une voie universitaire : elle commence par un socle pluridisciplinaire commun, puis se spécialise progressivement, pour te laisser mûrir ton orientation, y compris vers une licence professionnelle (Ministère de l'Enseignement supérieur).\n\n**Ce qui change pour la suite**\n\n- **Le diplôme** : la prépa ne délivre pas de diplôme, elle est faite pour décrocher une école en 2 ans. La licence, elle, est un diplôme national bac+3 à part entière : tu n'es jamais « les mains vides » si tu changes d'avis en cours de route.\n- **La suite naturelle** : après une licence, la voie directe est le master. La plateforme MonMaster est ouverte à tout titulaire (ou futur titulaire) d'un diplôme bac+3, et le diplôme national de licence confère le grade de licence qui permet de candidater (MonMaster). Et si tu es titulaire d'une licence et refusé partout en master malgré plusieurs demandes, tu as droit à une proposition d'inscription en master adaptée à ton projet (Légifrance).\n- **L'évaluation** : en prépa, tout est noté en continu et ta place aux concours se joue sur des épreuves écrites et orales. En licence, tu valides tes années par examens, avec plus de latitude dans ton rythme de travail.\n- **Les écoles d'ingénieurs après licence** : c'est possible dans la réalité (les écoles recrutent aussi des diplômés du premier cycle), mais je n'ai pas de section vérifiée sur ces modalités précises dans ma base — renseigne-toi directement sur les sites des écoles ou des concours qui t'intéressent.\n\n**En résumé** : la prépa MP est un pari à 2 ans sur les concours, très cadré, avec les écoles d'ingénieurs et les ENS en ligne de mire. La licence de maths est plus progressive, débouche naturellement sur le master (recherche, enseignement, data, etc.), et te laisse un diplôme à chaque étape.\n\nDeux questions pour t'aider plus concrètement : tu en es où aujourd'hui (terminale, bac déjà obtenu) ? Et tu vises plutôt ingénieur, ou plutôt maths appliquées à la recherche ou à la data ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « La licence | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163 (relevé le 2026-09-27)\n- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)\n- Légifrance : « Article L612-6 - Code de l'éducation - Légifrance », https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046774869 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 23405.8,
+       "conversation_id": "demo-q2-973e79bb76ea",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 2,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : l'admission",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 3,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche encore dans les procédures officielles : l'admission",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 4,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 5,
+        "ouvrir": false
+       },
+       "cout_usd": 0.084306,
+       "profil_champs": [
+        "interets"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q3",
+   "conversation_id": "demo-q3-10ab3e945f82",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Après une licence de maths, je peux faire quoi ?",
+     "statut": 200,
+     "latence_client_s": 13.9,
+     "cout_usd": 0.054442,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 1,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 3,
+       "erreur": null,
+       "texte": "3 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je regarde les secteurs de master",
+       "n": 2,
+       "outil": "lister_valeurs"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 22,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 3,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucune page officielle ne couvre la question"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+       "n": 4,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "esr-licence-46163",
+         "nom": "Ministère de l'Enseignement supérieur",
+         "titre": "La licence | enseignementsup-recherche.gouv.fr",
+         "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163"
+        },
+        {
+         "source": "procedure",
+         "id": "edu-reforme-formation-profs-462747",
+         "nom": "Ministère de l'Éducation nationale",
+         "titre": "La réforme de la formation initiale des professeurs | Ministère de l'Education nationale",
+         "provenance": "https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "Bonne question : une licence de maths ouvre beaucoup de portes. Voici les grandes suites possibles.\n\n## Le master, la suite la plus courante\nLa licence permet de solliciter une inscription en cursus master (Ministère de l'Enseignement supérieur) : c'est 2 ans après la licence, en général via la plateforme MonMaster. Dans ma base (session 2025), un profil maths peut viser par exemple :\n- **Mathématiques** (145 masters recensés) : recherche, maths fondamentales ou appliquées ;\n- **Informatique** (300 masters) : data science, IA, développement ;\n- **Mathématique et informatique** (19 masters) ;\n- **Mathématiques appliquées et sciences sociales** (16 masters) : économie, finance, statistiques.\n\n## L'enseignement\n- **Professeur des écoles** : le concours de recrutement (CRPE) est accessible à bac+3 dès la session 2026, avec des épreuves portant notamment sur les mathématiques et le français (Ministère de l'Éducation nationale). Une licence « professorat des écoles » (LPE) dédiée est annoncée pour la rentrée 2026 — c'est prévu mais pas encore en vigueur (Ministère de l'Éducation nationale).\n- **Second degré** : les concours de type Capes, CPE, Capet et CAPLP sont désormais accessibles à bac+3 (Ministère de l'Éducation nationale).\n\n## La licence professionnelle\nC'est un débouché naturel depuis une licence, via des parcours adaptés dès la 2e année, si tu veux une insertion plus rapide et plus appliquée (Ministère de l'Enseignement supérieur).\n\n## L'insertion directe\nLa licence prépare à la fois à la poursuite d'études et à l'insertion professionnelle (Ministère de l'Enseignement supérieur) — mais avec une licence générale de maths, la plupart des débouchés métiers passent plutôt par un master.\n\n## Les écoles d'ingénieurs\nBeaucoup d'étudiants y pensent après une licence, mais je n'ai pas d'information vérifiée dans ma base sur les modalités d'entrée à ce niveau : renseigne-toi directement sur les sites des écoles ou du ministère de l'Enseignement supérieur.\n\nDeux questions pour t'aider à préciser :\n1. Qu'est-ce qui t'attire le plus (data et IA, finance et statistiques, enseignement, recherche) ?\n2. Dans quelle ville ou région voudrais-tu étudier ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « La licence | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163 (relevé le 2026-09-27)\n- Ministère de l'Éducation nationale : « La réforme de la formation initiale des professeurs | Ministère de l'Education nationale », https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 14557.4,
+       "conversation_id": "demo-q3-10ab3e945f82",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 3,
+          "erreur": null,
+          "texte_fin": "3 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 2,
+          "outil": "lister_valeurs",
+          "texte": "je regarde les secteurs de master",
+          "trouve": 22,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 3,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucune page officielle ne couvre la question"
+         },
+         {
+          "n": 4,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 2,
+        "ouvrir": false
+       },
+       "cout_usd": 0.054442,
+       "profil_champs": [],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "conversation_id": "demo-q4-5be006da2359",
+   "tours": [
+    {
+     "message": 1,
+     "question": "BUT info ou licence info, et derrière ça mène à quoi ?",
+     "statut": 200,
+     "latence_client_s": 9.13,
+     "cout_usd": 0.034803,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 1,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+       "n": 2,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 2,
+       "erreur": null,
+       "texte": "2 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "esr-lp-but-86602",
+         "nom": "Ministère de l'Enseignement supérieur",
+         "titre": "LP-BUT | enseignementsup-recherche.gouv.fr",
+         "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602"
+        },
+        {
+         "source": "procedure",
+         "id": "mm-info-qui-peut-candidater",
+         "nom": "MonMaster",
+         "titre": "Qui peut candidater sur Mon Master ? — La plateforme nationale des masters",
+         "provenance": "https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/"
+        },
+        {
+         "source": "procedure",
+         "id": "mm-info-plateforme",
+         "nom": "MonMaster",
+         "titre": "La plateforme Mon Master — La plateforme nationale des masters",
+         "provenance": "https://information.monmaster.gouv.fr/la-plateforme-mon-master/"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "Bonne question — ce sont les deux grandes voies vers l'informatique après le bac, et elles ne mènent pas tout à fait aux mêmes portes.\n\n**Ce que c'est**\n\n- **BUT informatique** : 3 ans en IUT. C'est un diplôme de licence professionnelle à 180 ECTS, qui confère le grade de licence ; le DUT est délivré en cours de route comme diplôme intermédiaire à 120 crédits (Ministère de l'Enseignement supérieur). La formation repose sur l'approche par compétences : des mises en situation professionnelle en mode projet et des semaines de stage en plus des cours (Ministère de l'Enseignement supérieur). Elle couvre des parcours comme la réalisation d'applications, le déploiement d'applications sécurisées, l'administration et l'exploitation des données, ou l'intégration d'applications et le management du système d'information (Ministère de l'Enseignement supérieur).\n- **Licence informatique** : 3 ans à l'université. Plus théorique (algorithmique, maths, systèmes…), moins encadrée, et pensée comme la première marche d'un cursus long.\n\n**Ce que ça mène**\n\n- **Après un BUT** : tu peux t'insérer directement sur le marché du travail (développeur, administrateur réseaux/systèmes, etc.), c'est sa vocation première. Mais la poursuite d'études est ouverte : le BUT confère le grade de licence, donc tu peux candidater en master sur MonMaster (MonMaster). Une nuance à connaître : le dispositif de « droit à la poursuite d'études » (saisine du recteur si toutes tes candidatures en master échouent) est réservé aux titulaires du diplôme national de licence — pas au BUT ni à la licence professionnelle (MonMaster).\n- **Après une licence** : la voie naturelle est le master (2 ans), accessible via MonMaster, ouvert aux titulaires ou étudiants en cours d'obtention d'un bac+3 (MonMaster). Une licence seule, sans master, reste possible mais mène moins directement à l'emploi en informatique.\n\n**En résumé** : BUT = pratique, encadré, stages, débouché direct possible avec la porte master en plus. Licence = théorique, autonomie, conçue pour continuer en master. Les deux se rejoignent d'ailleurs : un BUT peut postuler en master comme un licencié.\n\nPour t'aider à choisir et te sortir des vraies formations avec leurs chiffres (taux d'accès, places), deux questions :\n\n1. Tu es en terminale générale, et avec quelles spécialités (par exemple maths + NSI) ?\n2. Tu veux étudier dans quelle ville ou quelle région ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « LP-BUT | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602 (relevé le 2026-09-27)\n- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)\n- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 9557.1,
+       "conversation_id": "demo-q4-5be006da2359",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 2,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+          "trouve": 2,
+          "erreur": null,
+          "texte_fin": "2 extraits trouvés dans les pages officielles"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 3,
+        "ouvrir": false
+       },
+       "cout_usd": 0.034803,
+       "profil_champs": [],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q5",
+   "conversation_id": "demo-q5-c951118f3847",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je suis à Lyon, je veux faire médecine : PASS ou LAS ?",
+     "statut": 200,
+     "latence_client_s": 20.45,
+     "cout_usd": 0.0562,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les études de santé",
+       "n": 2,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations PASS à Lyon",
+       "n": 3,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucune formation ne passe ces filtres"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations LAS à Lyon",
+       "n": 4,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 2,
+       "erreur": null,
+       "texte": "2 formations trouvées"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations PASS dans le département 69",
+       "n": 5,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 5,
+       "trouve": 10,
+       "erreur": null,
+       "texte": "10 formations trouvées"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations LAS dans le département 69",
+       "n": 6,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 6,
+       "trouve": 7,
+       "erreur": null,
+       "texte": "7 formations trouvées"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:28322",
+         "nom": "Licence - Parcours d'Accès Spécifique Santé (PASS)",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:28177",
+         "nom": "Licence - Parcours d'Accès Spécifique Santé (PASS)",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:32196",
+         "nom": "Licence - Portail Sciences pour la santé",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "parcoursup_2025",
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:27057",
+         "nom": "Licence - Portail Biosciences et Géosciences",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:27793",
+         "nom": "Licence - Portail Sciences de la vie - Majeure Biologie Mineure Humanités",
+         "etablissement": "Institut Catholique de Lyon",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:28564",
+         "nom": "Licence - Portail Droit - Droit.",
+         "etablissement": "Université Jean Moulin Lyon 3",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:35902",
+         "nom": "Licence - Parcours d'Accès Spécifique Santé (PASS)",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "procedure",
+         "id": "esr-pass-las",
+         "nom": "Ministère de l'Enseignement supérieur",
+         "titre": "Le parcours d'accès spécifique santé (PASS) et la licence \"accès santé\" (LAS) | enseignementsup-recherche.gouv.fr",
+         "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951"
+        },
+        {
+         "source": "procedure",
+         "id": "sp-reforme-sante-a18890",
+         "nom": "Service-public.fr",
+         "titre": "PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public",
+         "provenance": "https://www.service-public.gouv.fr/particuliers/actualites/A18890"
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "parcoursup",
+         "forme": "tableau",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "psup:28322",
+           "espace": "psup",
+           "nom": "Licence - Parcours d'Accès Spécifique Santé (PASS)",
+           "specialite": "option Sciences du Vivant et Environnement ((site de Lyon) proposée par l'Université Claude Bernard Lyon 1)",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=28322&typeBac=0&originePc=0",
+           "type": "pass",
+           "type_libelle": "PASS (parcours d'accès spécifique santé)",
+           "domaine": "sante",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "sante",
+              "libelle": "Santé"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 29,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 710,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=28322&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:28177",
+           "espace": "psup",
+           "nom": "Licence - Parcours d'Accès Spécifique Santé (PASS)",
+           "specialite": "option Chimie (site de Lyon) (proposée par l’Université Claude Bernard Lyon 1)",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=28177&typeBac=0&originePc=0",
+           "type": "pass",
+           "type_libelle": "PASS (parcours d'accès spécifique santé)",
+           "domaine": "sante",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "sante",
+              "libelle": "Santé"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 21,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 325,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=28177&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:27057",
+           "espace": "psup",
+           "nom": "Licence - Portail Biosciences et Géosciences",
+           "specialite": "majeure Biosciences et Géosciences",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27057&typeBac=0&originePc=0",
+           "type": "las",
+           "type_libelle": "LAS (licence avec option accès santé)",
+           "domaine": "sante",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "sante",
+              "libelle": "Santé"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 40,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 150,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27057&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:32196",
+           "espace": "psup",
+           "nom": "Licence - Portail Sciences pour la santé",
+           "specialite": "majeure Sciences pour la santé",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32196&typeBac=0&originePc=0",
+           "type": "las",
+           "type_libelle": "LAS (licence avec option accès santé)",
+           "domaine": "sante",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "sante",
+              "libelle": "Santé"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "vie",
+              "libelle": "Sciences de la vie"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 21,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 70,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32196&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:27055",
+           "espace": "psup",
+           "nom": "Licence - Portail portail Mathématiques / Informatique",
+           "specialite": "majeure portail Mathématiques / Informatique",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27055&typeBac=0&originePc=0",
+           "type": "las",
+           "type_libelle": "LAS (licence avec option accès santé)",
+           "domaine": "sante",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "sante",
+              "libelle": "Santé"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             },
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 44,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 35,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27055&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:27059",
+           "espace": "psup",
+           "nom": "Licence - Portail Physique / Chimie / Sciences de l'Ingénieur",
+           "specialite": "majeure Physique / Chimie / Sciences de l'Ingénieur",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27059&typeBac=0&originePc=0",
+           "type": "las",
+           "type_libelle": "LAS (licence avec option accès santé)",
+           "domaine": "sante",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "sante",
+              "libelle": "Santé"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 56,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 106,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27059&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:35991",
+           "espace": "psup",
+           "nom": "Licence - Portail Sciences et Techniques des Activités Physiques et Sportives - Licence STAPS - portail unique",
+           "specialite": "majeure Sciences et Techniques des Activités Physiques et Sportives - Licence STAPS - portail unique",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35991&typeBac=0&originePc=0",
+           "type": "las",
+           "type_libelle": "LAS (licence avec option accès santé)",
+           "domaine": "sante",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "sante",
+              "libelle": "Santé"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "sport",
+              "libelle": "Sport"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 5,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 30,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35991&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:27793",
+           "espace": "psup",
+           "nom": "Licence - Portail Sciences de la vie - Majeure Biologie Mineure Humanités",
+           "specialite": "majeure Sciences de la vie - Majeure Biologie Mineure Humanités",
+           "etablissement": "Institut Catholique de Lyon",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27793&typeBac=0&originePc=0",
+           "type": "las",
+           "type_libelle": "LAS (licence avec option accès santé)",
+           "domaine": "sante",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "sante",
+              "libelle": "Santé"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "vie",
+              "libelle": "Sciences de la vie"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 58,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 80,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27793&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:28564",
+           "espace": "psup",
+           "nom": "Licence - Portail Droit - Droit.",
+           "specialite": "majeure Droit - Droit.",
+           "etablissement": "Université Jean Moulin Lyon 3",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=28564&typeBac=0&originePc=0",
+           "type": "las",
+           "type_libelle": "LAS (licence avec option accès santé)",
+           "domaine": "sante",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "sante",
+              "libelle": "Santé"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "droit",
+              "libelle": "Droit"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 33,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 60,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=28564&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "Les deux voies mènent aux formations de santé dites MPOM (médecine, maïeutique, odontologie, pharmacie), mais elles fonctionnent très différemment.\n\n**Le PASS : une année santé, sans filet**\n- C'est une première année entièrement tournée vers la santé. Après validation d'au moins 60 crédits ECTS, tu peux te présenter à la sélection pour les formations MPOM (Ministère de l'Enseignement supérieur).\n- Point crucial : on ne peut pas redoubler son année de PASS. Si tu ne valides pas les 60 ECTS, tu peux toutefois te réorienter vers un autre parcours de licence (Ministère de l'Enseignement supérieur).\n- Si tu valides mais que tu n'es pas pris, tu peux poursuivre en 2e année de LAS pour tenter une seconde fois ta chance, ou en 2e année de licence si tu abandonnes l'idée santé (Ministère de l'Enseignement supérieur).\n\n**La LAS : une vraie licence + une option santé**\n- C'est une licence à part entière (biologie, droit, maths…) avec une option santé de 10 ECTS. Avec tes 60 ECTS de 1re année, tu peux candidater aux épreuves de sélection MPOM (Ministère de l'Enseignement supérieur).\n- Tu peux aussi ne valider que la moitié de tes ECTS santé et ne tenter ta première chance qu'en 2e année, ou ne pas candidater tout de suite et le faire en 2e ou 3e année (Ministère de l'Enseignement supérieur).\n\n**⚠️ La réforme à connaître avant de choisir**\nÀ partir de la rentrée 2027, le système PASS/LAS sera remplacé par un cursus unique : une même première année pour toutes les filières santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie), organisée en 3 blocs (santé, disciplinaire, transversal). C'est une mesure annoncée, pas encore en vigueur (Service-public.fr). Concrètement : rentrée 2026 → PASS/LAS ; rentrée 2027 → voie unique.\n\n**Ce qui existe autour de chez toi (session 2025)**\n- **PASS** : dans ma base, tous les PASS du Rhône sont à l'Université Claude Bernard Lyon 1 (Villeurbanne), avec 10 parcours au total. Les plus gros : (710 places, taux d'accès 29 %) et (325 places, taux d'accès 21 %).\n- **LAS** : à Lyon 1, plusieurs portails — Biosciences (150 places, taux d'accès 40 %), Sciences pour la santé (70 places, 21 %), Maths/Info, Physique/Chimie, STAPS — plus la licence Sciences de la vie de l'Institut Catholique de Lyon (80 places, taux d'accès 58 %) et le portail Droit de Lyon 3 (60 places, 33 %).\n\nAttention : le taux d'accès est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ce n'est pas ta probabilité d'être admis.\n\n**En résumé**\n- PASS si tu es certain·e de la médecine et prêt·e à une année intense, sans redoublement possible.\n- LAS si tu veux une discipline de secours solide (droit, bio…) ou espacer tes tentatives sur plusieurs années.\n\nDeux questions pour affiner : en quelle rentrée entrerais-tu dans le supérieur (2026 ou 2027) ? Et as-tu une discipline de secours qui t'attire, au cas où (droit, biologie, maths…) ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence \"accès santé\" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)\n- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 21424.1,
+       "conversation_id": "demo-q5-c951118f3847",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 2,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les études de santé",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 3,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations PASS à Lyon",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucune formation ne passe ces filtres"
+         },
+         {
+          "n": 4,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations LAS à Lyon",
+          "trouve": 2,
+          "erreur": null,
+          "texte_fin": "2 formations trouvées"
+         },
+         {
+          "n": 5,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations PASS dans le département 69",
+          "trouve": 10,
+          "erreur": null,
+          "texte_fin": "10 formations trouvées"
+         },
+         {
+          "n": 6,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations LAS dans le département 69",
+          "trouve": 7,
+          "erreur": null,
+          "texte_fin": "7 formations trouvées"
+         }
+        ],
+        "chiffres_verifies": 12,
+        "fiches": 10,
+        "pages_procedure": 2,
+        "ouvrir": false
+       },
+       "cout_usd": 0.0562,
+       "profil_champs": [
+        "code_insee",
+        "commune",
+        "interets"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q6",
+   "conversation_id": "demo-q6-c39aeb1290f3",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Si je rate PASS, qu'est-ce que je peux faire ?",
+     "statut": 200,
+     "latence_client_s": 7.16,
+     "cout_usd": 0.030483,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les études de santé",
+       "n": 1,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : la réorientation",
+       "n": 2,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 extrait trouvé dans les pages officielles"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "esr-pass-las",
+         "nom": "Ministère de l'Enseignement supérieur",
+         "titre": "Le parcours d'accès spécifique santé (PASS) et la licence \"accès santé\" (LAS) | enseignementsup-recherche.gouv.fr",
+         "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951"
+        },
+        {
+         "source": "procedure",
+         "id": "sp-reorientation-f31063",
+         "nom": "Service-public.fr",
+         "titre": "Un étudiant peut-il se réorienter pendant la première année d'université ? | Service Public",
+         "provenance": "https://www.service-public.gouv.fr/particuliers/vosdroits/F31063"
+        },
+        {
+         "source": "procedure",
+         "id": "sp-reforme-sante-a18890",
+         "nom": "Service-public.fr",
+         "titre": "PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public",
+         "provenance": "https://www.service-public.gouv.fr/particuliers/actualites/A18890"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "Bonne question, et il faut d'abord distinguer deux cas, car « rater le PASS » peut vouloir dire deux choses.\n\n**Cas 1 : tu ne valides pas les 60 crédits ECTS du PASS**\n\n- Tu ne peux pas redoubler ton année de PASS (Ministère de l'Enseignement supérieur).\n- Mais tu peux te réorienter vers un autre parcours de formation conduisant à un diplôme national de licence (Ministère de l'Enseignement supérieur).\n- Concrètement, deux portes existent : en général, l'université permet de se réorienter en fin de 1er semestre de 1re année de licence, en s'adressant au secrétariat de l'université avant la fin du mois de décembre pour connaître la procédure ; et si tu veux te réorienter plus tard dans l'année, tu peux passer par la procédure Parcoursup pour reprendre une nouvelle formation à la rentrée suivante (Service-public.fr). Certaines universités proposent aussi des ateliers d'aide à la réorientation (Service-public.fr).\n\n**Cas 2 : tu valides le PASS, mais tu n'obtiens pas de place en médecine, maïeutique, odontologie, pharmacie ou kiné (MMOPK)**\n\n- Avec tes 60 crédits ECTS, tu peux poursuivre en deuxième année de LAS pour tenter une seconde fois l'accès aux formations MMOPK (Ministère de l'Enseignement supérieur).\n- Ou, si tu ne vises plus ces formations, poursuivre en deuxième année de licence (Ministère de l'Enseignement supérieur).\n\n**À garder en tête : la réforme annoncée**\n\nUne réforme annoncée prévoit la fin du PASS et du LAS à partir de la rentrée 2027, remplacés par une voie unique : une même première année harmonisée au niveau national, divisée en 3 blocs (santé, disciplinaire, transversal) (Service-public.fr). Elle prévoit aussi des passerelles élargies pour les titulaires d'une licence complète et un renforcement des passerelles paramédicales (Service-public.fr). C'est une mesure annoncée, pas encore en vigueur : si tu entres en PASS avant, les règles ci-dessus s'appliquent pour toi.\n\nTu es en PASS cette année, ou tu prépares tes vœux Parcoursup ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence \"accès santé\" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)\n- Service-public.fr : « Un étudiant peut-il se réorienter pendant la première année d'université ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F31063 (relevé le 2026-09-27)\n- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 7485.1,
+       "conversation_id": "demo-q6-c39aeb1290f3",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les études de santé",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 2,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : la réorientation",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 extrait trouvé dans les pages officielles"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 3,
+        "ouvrir": false
+       },
+       "cout_usd": 0.030483,
+       "profil_champs": [],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q7",
+   "conversation_id": "demo-q7-471cb342380f",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Infirmier : comment on y entre, et après ?",
+     "statut": 200,
+     "latence_client_s": 11.21,
+     "cout_usd": 0.053005,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les études de santé",
+       "n": 1,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche encore dans les procédures officielles : les études de santé",
+       "n": 2,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche encore dans les procédures officielles : les études de santé",
+       "n": 3,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche encore dans les procédures officielles : les études de santé",
+       "n": 4,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "legi-arrete-de-infirmier-2026-consolide",
+         "nom": "Légifrance",
+         "titre": "Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance",
+         "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913"
+        },
+        {
+         "source": "procedure",
+         "id": "psup-examen-candidatures",
+         "nom": "Parcoursup",
+         "titre": "Comment les formations examinent les candidatures ? | Parcoursup",
+         "provenance": "https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "Voici l'essentiel, sourcé des textes officiels.\n\n## Comment on y entre\n\n**Les conditions d'entrée** : être titulaire du baccalauréat (ou d'une équivalence/dispense) et avoir au moins 17 ans au 31 décembre de l'année d'entrée en formation. La formation se fait par la voie de la formation initiale (dont l'apprentissage) ou de la formation professionnelle continue (Légifrance).\n\n**La sélection** : les IFSI sont des formations sélectives sur Parcoursup. Une commission examine et classe les candidatures à partir de critères définis à l'avance et affichés aux candidats ; certaines formations organisent en plus (ou à la place) des épreuves écrites et/ou orales, dont les modalités sont indiquées dans la fiche formation. Des candidatures peuvent être refusées sans être classées, et les places sont ensuite proposées en suivant l'ordre d'appel (Parcoursup). Dans un IFSI, c'est la commission d'admission de l'institut qui joue ce rôle : elle définit les critères d'examen des candidatures et publie un rapport des critères utilisés l'année précédente (Légifrance).\n\n## La formation\n\nC'est un diplôme d'État de 3 ans, préparé en IFSI, en lien avec l'université. Il s'acquiert par la validation de cinq domaines de compétences, il est délivré par les universités accréditées, et il est enregistré au niveau 6 du cadre national des certifications professionnelles — il confère le grade de licence (Légifrance).\n\nÀ savoir : un nouvel arrêté du 20 février 2026 s'applique aux étudiants entrant en formation à compter de septembre 2026 ; ceux qui ont commencé avant restent sous l'ancien cadre (Légifrance).\n\n## Des passerelles existent aussi en cours de route\n\n- Les étudiants d'une autre formation d'auxiliaire médical (niveau 6) peuvent entrer en 1re ou 2e année, après avis de la commission d'admission (Légifrance).\n- Les étudiants de 1re année de PASS ou de LAS peuvent accéder au 2e semestre de la 1re année (Légifrance).\n- Ceux qui ont validé la 1re année de PASS/LAS sans poursuivre en médecine, maïeutique, pharmacie ou odontologie peuvent entrer en 2e année avec un parcours spécifique (Légifrance) ; idem pour ceux qui ont validé la 2e ou 3e année du premier cycle de ces filières.\n\n## Après le diplôme\n\nLe DE infirmier étant un diplôme de niveau licence, il permet de poursuivre vers un master (Légifrance). Pour les spécialisations après le DE (infirmier anesthésiste, puériculture, infirmier de pratique avancée, cadre de santé…), je n'ai pas d'information vérifiée dans mes sources : renseigne-toi auprès de l'Onisep ou du site du ministère de la Santé.\n\nSi tu veux, je peux te chercher les IFSI près de chez toi avec leurs chiffres (places, taux d'accès). Tu es en quelle classe, et dans quelle ville ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 11736.9,
+       "conversation_id": "demo-q7-471cb342380f",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les études de santé",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 2,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche encore dans les procédures officielles : les études de santé",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 3,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche encore dans les procédures officielles : les études de santé",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 4,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche encore dans les procédures officielles : les études de santé",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 2,
+        "ouvrir": false
+       },
+       "cout_usd": 0.053005,
+       "profil_champs": [],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q8",
+   "conversation_id": "demo-q8-a5188cd63fc7",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Quel master info a la meilleure insertion près de Bordeaux ?",
+     "statut": 200,
+     "latence_client_s": 17.54,
+     "cout_usd": 0.093385,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche les masters informatique",
+       "n": 1,
+       "outil": "chercher_masters"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": "filtre_invalide",
+       "texte": "recherche refusée, je la reformule"
+      },
+      {
+       "type": "etape",
+       "texte": "je regarde les secteurs de master",
+       "n": 2,
+       "outil": "lister_valeurs"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 22,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les masters",
+       "n": 3,
+       "outil": "chercher_masters"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucune formation ne passe ces filtres"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les masters informatique",
+       "n": 4,
+       "outil": "chercher_masters"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 formations trouvées"
+      },
+      {
+       "type": "etape",
+       "texte": "je lis 4 fiches",
+       "n": 5,
+       "outil": "lire_fiche"
+      },
+      {
+       "type": "etape_fin",
+       "n": 5,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 fiches lues"
+      },
+      {
+       "type": "etape",
+       "texte": "je lis encore 4 fiches",
+       "n": 6,
+       "outil": "lire_fiche"
+      },
+      {
+       "type": "etape_fin",
+       "n": 6,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 fiches lues"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1601877WG3VE",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Sciences du numérique et management",
+         "etablissement": "Université de Bordeaux",
+         "ville": "Talence",
+         "sources_ids": [
+          "page_publique_monmaster",
+          "monmaster_2025"
+         ]
+        },
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1603218DIU47",
+         "nom": "INFORMATIQUE - Informatique",
+         "etablissement": "Université de Bordeaux",
+         "ville": "Talence",
+         "sources_ids": [
+          "page_publique_monmaster",
+          "monmaster_2025"
+         ]
+        },
+        {
+         "source": "monmaster_2025",
+         "id": "mm:1602849CF8Z5",
+         "nom": "MATHEMATIQUES ET APPLICATIONS - Cryptologie et sécurité informatique",
+         "etablissement": "Université de Bordeaux",
+         "ville": "Talence",
+         "sources_ids": [
+          "monmaster_2025",
+          "page_publique_monmaster"
+         ]
+        },
+        {
+         "source": "monmaster_2025",
+         "id": "mm:1603218DH2WG",
+         "nom": "INFORMATIQUE - Cryptologie et sécurité informatique",
+         "etablissement": "Université de Bordeaux",
+         "ville": "Talence",
+         "sources_ids": [
+          "monmaster_2025",
+          "page_publique_monmaster"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "monmaster",
+         "forme": "liste",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "mm:1601877WG3VE",
+           "espace": "mm",
+           "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Sciences du numérique et management",
+           "specialite": "Sciences du numérique et management",
+           "etablissement": "Université de Bordeaux",
+           "commune": "Talence",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0333298F/1601877WG3VE/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 25,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1601877WG3VE/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 51,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1601877WG3VE/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 830,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1601877WG3VE/detail"
+             }
+            }
+           ]
+          },
+          {
+           "id": "mm:1603218DIU47",
+           "espace": "mm",
+           "nom": "INFORMATIQUE - Informatique",
+           "specialite": "Informatique",
+           "etablissement": "Université de Bordeaux",
+           "commune": "Talence",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0333298F/1603218DIU47/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 27,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DIU47/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 125,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DIU47/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 1655,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DIU47/detail"
+             }
+            }
+           ]
+          },
+          {
+           "id": "mm:1603218DH2WG",
+           "espace": "mm",
+           "nom": "INFORMATIQUE - Cryptologie et sécurité informatique",
+           "specialite": "Cryptologie et sécurité informatique",
+           "etablissement": "Université de Bordeaux",
+           "commune": "Talence",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0333298F/1603218DH2WG/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 13,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DH2WG/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 13,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DH2WG/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 697,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DH2WG/detail"
+             }
+            }
+           ]
+          },
+          {
+           "id": "mm:1602849CF8Z5",
+           "espace": "mm",
+           "nom": "MATHEMATIQUES ET APPLICATIONS - Cryptologie et sécurité informatique",
+           "specialite": "Cryptologie et sécurité informatique",
+           "etablissement": "Université de Bordeaux",
+           "commune": "Talence",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0333298F/1602849CF8Z5/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 34,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1602849CF8Z5/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 15,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1602849CF8Z5/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 182,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0333298F/1602849CF8Z5/detail"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "Je ne peux pas te donner ce classement : pour les masters, l'insertion professionnelle n'est pas publiée dans ma base (elle indique que l'insertion des masters n'y est pas collectée). Ce n'est pas un taux à zéro, c'est une donnée absente — je ne peux donc pas te dire lequel insère le mieux, et je ne veux pas l'inventer.\n\nVoici ce que j'ai trouvé d'utile : 4 masters avec « informatique » dans l'intitulé, à moins de 100 km de Bordeaux, tous à l'Université de Bordeaux (Talence, 6,3 km) :\n\n- **MIAGE – Sciences du numérique et management** : 51 admis (session 2025) ; taux d'accès 25 % — part des candidats qui ont reçu une proposition, campagne précédente — pour 830 candidatures ; 11,8 % des admis venaient de BUT, 78,4 % d'une licence générale.\n- **Informatique – Informatique** : 109 admis (session 2025) ; taux d'accès 27 % (campagne précédente) pour 1 655 candidatures ; 89,9 % des admis venaient d'une licence générale, 0 % de BUT.\n- **Informatique – Cryptologie et sécurité informatique** : 13 admis (session 2025) ; taux d'accès 13 % (campagne précédente) ; 92,3 % des admis venaient d'une licence générale.\n- **Mathématiques et applications – Cryptologie et sécurité informatique** : 9 admis (session 2025) ; taux d'accès 34 % (campagne précédente).\n\nAucune des 4 n'existe en alternance (session 2025).\n\nDeux mises en garde :\n- Ma recherche portait sur le mot « informatique » dans l'intitulé : des masters proches (IA, données, réseaux…) peuvent exister sous d'autres noms autour de Bordeaux, je ne les ai pas tous balayés.\n- Pour l'insertion, la source officielle à consulter, ce sont les fiches publiques MonMaster et les enquêtes d'insertion de l'Université de Bordeaux.\n\nTu viens d'une licence info ou d'un BUT info ? (ça change les repères : le MIAGE est le seul des 4 à avoir recruté des BUT en 2025)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 18403.6,
+       "conversation_id": "demo-q8-a5188cd63fc7",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "chercher_masters",
+          "texte": "je cherche les masters informatique",
+          "trouve": null,
+          "erreur": "filtre_invalide",
+          "texte_fin": "recherche refusée, je la reformule"
+         },
+         {
+          "n": 2,
+          "outil": "lister_valeurs",
+          "texte": "je regarde les secteurs de master",
+          "trouve": 22,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 3,
+          "outil": "chercher_masters",
+          "texte": "je cherche les masters",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucune formation ne passe ces filtres"
+         },
+         {
+          "n": 4,
+          "outil": "chercher_masters",
+          "texte": "je cherche les masters informatique",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 formations trouvées"
+         },
+         {
+          "n": 5,
+          "outil": "lire_fiche",
+          "texte": "je lis 4 fiches",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 fiches lues"
+         },
+         {
+          "n": 6,
+          "outil": "lire_fiche",
+          "texte": "je lis encore 4 fiches",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 fiches lues"
+         }
+        ],
+        "chiffres_verifies": 13,
+        "fiches": 4,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.093385,
+       "profil_champs": [
+        "formations_citees"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q9",
+   "conversation_id": "demo-q9-9506d56f7081",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je suis en bac pro, je peux faire un BTS informatique puis continuer ?",
+     "statut": 200,
+     "latence_client_s": 7.75,
+     "cout_usd": 0.032332,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : l'admission",
+       "n": 2,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 3,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "esr-bts-45915",
+         "nom": "Ministère de l'Enseignement supérieur",
+         "titre": "Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr",
+         "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "Oui, tout à fait ! Voici comment ça marche :\n\n**Le BTS après un bac pro : c'est possible**\nL'accès à un BTS est conditionné à l'obtention du baccalauréat — professionnel, technologique ou général — donc ton bac pro te qualifie (Ministère de l'Enseignement supérieur). La formation dure en principe deux ans, avec un ou plusieurs stages en entreprise, par voie scolaire ou par apprentissage (Ministère de l'Enseignement supérieur). En informatique, le BTS le plus courant est le BTS SIO (Services informatiques aux organisations).\n\n**Et oui, tu peux continuer après le BTS**\nLe BTS s'inscrit dans le système Licence-Master-Doctorat et son obtention te donne 120 crédits européens, ce qui facilite les passerelles (Ministère de l'Enseignement supérieur). Après un BTS, tu peux notamment :\n- rejoindre une licence professionnelle ou une formation de type LP-BUT dans un domaine compatible avec ton diplôme ;\n- intégrer une classe préparatoire scientifique aux grandes écoles (ATS) ;\n- être admis dans certaines écoles d'ingénieurs, après un concours spécial, un entretien et/ou un examen du dossier (Ministère de l'Enseignement supérieur).\n\nAutrement dit : BTS (2 ans) → licence pro ou école d'ingénieurs, c'est un parcours classique et encouragé.\n\nPour te trouver des BTS informatique concrets près de chez toi, il me manque deux choses :\n1. Quelle est ta spécialité de bac pro (par exemple CIEL, SNEC...) ?\n2. Dans quelle ville ou région veux-tu étudier ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 8102.5,
+       "conversation_id": "demo-q9-9506d56f7081",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 2,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : l'admission",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 3,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 1,
+        "ouvrir": false
+       },
+       "cout_usd": 0.032332,
+       "profil_champs": [
+        "statut",
+        "voie_bac"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q10",
+   "conversation_id": "demo-q10-4d134fe89458",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je suis en terminale spé maths et physique, j'aime coder et je ne veux pas faire des études trop longues.",
+     "statut": 200,
+     "latence_client_s": 4.71,
+     "cout_usd": 0.025508,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "sources",
+       "sources": []
+      },
+      {
+       "type": "token",
+       "content": "Bien noté : terminale, maths-physique, tu aimes coder, et tu veux des études courtes. Avec ce profil, trois grandes voies collent bien :\n\n- **BTS** (2 ans, le plus souvent en lycée) : le plus court, très concret, avec des débouchés directs en informatique (développement, réseaux, cybersécurité). Tu peux ensuite travailler, ou poursuivre en licence pro ou école d'ingénieurs si tu changes d'avis.\n- **BUT** (3 ans, en IUT) : le meilleur compromis entre pratique et poursuite d'études. Le BUT Informatique est très demandé, mais ton profil maths-physique y est bien vu.\n- **Licence informatique** (3 ans, à l'université) : plus théorique, moins encadrée, avec un taux d'échec plus élevé en 1re année qu'en BTS/BUT.\n\nLes écoles d'ingénieurs avec prépa intégrée (5 ans) ou la CPGE + école (5 ans au total) sont probablement trop longues pour ce que tu cherches — même si elles restent une option si tu veux un diplôme d'ingénieur.\n\nDeux questions pour te proposer des formations concrètes :\n\n1. Dans quelle ville ou région veux-tu étudier ?\n2. L'alternance te tente-t-elle, ou tu préfères la voie classique ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 4911.2,
+       "conversation_id": "demo-q10-4d134fe89458",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.025508,
+       "profil_champs": [
+        "interets",
+        "niveau_actuel",
+        "specialites",
+        "statut",
+        "voie_bac"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    },
+    {
+     "message": 2,
+     "question": "Et ensuite, après ça ?",
+     "statut": 200,
+     "latence_client_s": 15.53,
+     "cout_usd": 0.069063,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 1,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 extrait trouvé dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+       "n": 2,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 3,
+       "erreur": null,
+       "texte": "3 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+       "n": 3,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+       "n": 4,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 2,
+       "erreur": null,
+       "texte": "2 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "esr-bts-45915",
+         "nom": "Ministère de l'Enseignement supérieur",
+         "titre": "Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr",
+         "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915"
+        },
+        {
+         "source": "procedure",
+         "id": "mm-info-plateforme",
+         "nom": "MonMaster",
+         "titre": "La plateforme Mon Master — La plateforme nationale des masters",
+         "provenance": "https://information.monmaster.gouv.fr/la-plateforme-mon-master/"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "Bonne question — et c'est justement le point fort de ces voies courtes : elles ne t'enferment pas. Chaque diplôme te laisse le choix entre travailler tout de suite ou continuer.\n\n**Après un BTS (bac+2)**\nLe BTS vise l'insertion professionnelle immédiate, mais tu peux poursuivre : une classe préparatoire ATS (adaptée aux grandes écoles), une licence professionnelle ou un BUT dans un domaine compatible, ou certaines écoles d'ingénieurs via concours spécial, entretien ou dossier (Ministère de l'Enseignement supérieur). Le BTS te donne 120 crédits européens, ce qui facilite les passerelles (Ministère de l'Enseignement supérieur).\n\n**Après un BUT (bac+3)**\nMême logique : tu peux travailler directement, ou continuer vers un master (2 ans, via la plateforme MonMaster) ou une école d'ingénieurs. À savoir : le dispositif qui garantit trois propositions de master aux étudiants sans réponse positive ne concerne que les titulaires d'une licence nationale — les titulaires d'un BUT n'en bénéficient pas (MonMaster). Ça n'empêche pas d'être admis en master, mais il n'y a pas ce filet de sécurité.\n\n**Après une licence info (bac+3)**\nC'est la voie la plus ouverte vers le master : tout titulaire d'une licence nationale qui le souhaite doit se voir proposer une poursuite d'études en master (MonMaster).\n\nEn résumé : BTS → tu peux t'arrêter à bac+2 et travailler, ou monter jusqu'à bac+5 si tu changes d'avis. BUT → bac+3, avec les mêmes portes ouvertes. Aucune de ces voies ne te condamne à des études longues, mais aucune ne te ferme la porte si tu veux aller plus loin.\n\nPour te proposer des formations concrètes, il me manque encore ta ville ou ta région — tu veux étudier où ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)\n- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 16306.4,
+       "conversation_id": "demo-q10-4d134fe89458",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 extrait trouvé dans les pages officielles"
+         },
+         {
+          "n": 2,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+          "trouve": 3,
+          "erreur": null,
+          "texte_fin": "3 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 3,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 4,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche encore dans les procédures officielles : les diplômes et concours",
+          "trouve": 2,
+          "erreur": null,
+          "texte_fin": "2 extraits trouvés dans les pages officielles"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 2,
+        "ouvrir": false
+       },
+       "cout_usd": 0.069063,
+       "profil_champs": [
+        "interets",
+        "niveau_actuel",
+        "specialites",
+        "statut",
+        "voie_bac"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    },
+    {
+     "message": 3,
+     "question": "Ça mène à quels métiers ?",
+     "statut": 200,
+     "latence_client_s": 6.3,
+     "cout_usd": 0.019038,
+     "evenements": [
+      {
+       "type": "sources",
+       "sources": []
+      },
+      {
+       "type": "token",
+       "content": "Sans surprise, c'est surtout l'informatique — mais le niveau du diplôme change le type de poste. Voici le panorama, de bac+2 à bac+5 :\n\n**Après un BTS (bac+2)**\nDes postes de technicien : technicien support et maintenance, technicien réseaux, développeur junior, webmaster, administrateur systèmes junior. C'est le niveau d'entrée le plus basique dans le secteur : tu travailles vite, mais souvent sous la direction d'un ingénieur ou d'un chef de projet.\n\n**Après un BUT informatique (bac+3)**\nDéveloppeur d'applications ou web/mobile, administrateur systèmes et réseaux, technicien en cybersécurité, testeur qualité, data analyst junior. Le BUT a des parcours spécialisés (développement, administration/réseaux, etc.) qui orientent directement vers ces métiers. En pratique, beaucoup de diplômés travaillent comme développeur.\n\n**Après une licence info (bac+3)**\nMême famille de métiers, mais la licence est surtout conçue pour continuer : la majorité des étudiants visent un master. Ceux qui s'arrêtent à bac+3 partent en général comme développeur junior ou intégrateur.\n\n**Si tu poursuis jusqu'à bac+5 (master ou école d'ingénieurs)**\nLes postes montent en responsabilité et en spécialisation : ingénieur logiciel, architecte technique, expert cybersécurité, data scientist, DevOps, chef de projet informatique.\n\nEn résumé : bac+2 → technicien ; bac+3 → développeur / admin ; bac+5 → ingénieur et postes spécialisés. Et dans l'informatique, l'expérience compte énormément : après 2-3 ans de travail, le diplôme pèse moins que ce que tu sais faire.\n\nSi tu me dis dans quelle ville ou région tu veux étudier, je peux te montrer des formations concrètes avec leurs chiffres (places, taux d'accès, insertion après le diplôme). Tu vises où ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 6610.3,
+       "conversation_id": "demo-q10-4d134fe89458",
+       "version": "v2f",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.019038,
+       "profil_champs": [
+        "interets",
+        "niveau_actuel",
+        "specialites",
+        "statut",
+        "voie_bac"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  }
+ ],
+ "cout_total_usd": 0.5874,
+ "arret": null,
+ "health_avant": {
+  "ok": true,
+  "version": "v2f",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "54c2ee199c5c",
+  "base_sha_fichier": "43bd6039c36d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "204770a60d9b",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2f",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "54c2ee199c5c",
+  "base_sha_fichier": "43bd6039c36d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "204770a60d9b",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 10,
+  "instances_attendues": 1
+ },
+ "fin": "2026-10-03T19:39:19Z"
+}

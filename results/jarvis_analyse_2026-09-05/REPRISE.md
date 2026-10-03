@@ -16,6 +16,15 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 03/10/2026, soir : banc démo, 10 questions posées à la prod (ordre 2026-10-03-2132), rien en prod
+
+Les 10 questions validées par Matteo (11339) jouées une fois sur la prod v2f (base 43bd6039c36d, /health identique avant
+et après sauf le nombre de conversations), par la requête du front : 12 tours, 12 réponses HTTP 200, 0,587 USD, de 4,7 à
+22,3 s. Inventaire de la base écrit et commité avant le passage (46b72498, daté 21h36). Rapport : `results/demo/2026-10-03/RAPPORT.md`
+(réponse complète, étapes d'outils, formations, sources, latence, coût, puis ce que la base contient). Constats au
+tableau des dettes : 9 tours sur 12 sans outil de la base, aucun lien « vers la suite » dans la base. Jarvis écrit les
+réponses idéales ; l'écart donne la liste des lots.
+
 ## 03/10/2026, soir : page « Visite de la base » (ordre 2026-10-03-1928), docs seules, rien en prod
 
 Page autonome pour montrer la base à un non-technicien (Ella et l'équipe) : carte des formations, plan, sources,
@@ -1232,6 +1241,9 @@ l'explorateur, validation de Matteo avant merge.
 | Base C, lieu mal placé : `psup:42672` (certificat de capacité d'orthoptiste, Université Paris Cité, commune « Paris », région Île-de-France) porte les coordonnées -12.8673, 45.20674, c'est-à-dire Mayotte. La carte de la page « Visite de la base » le montre donc dans l'encart Mayotte | base 43bd6039c36d, `SELECT id, region, commune, lat, lon FROM lieu WHERE region = 'Île-de-France' AND lat < 0` (1 ligne), relevé par Claudette le 03/10 (ordre 2026-10-03-1928) |
 | Base C, vue `fait_expose` : le filtre de compatibilité est un `EXISTS` sur `compatibilite` qui ne lit pas la colonne `autorise`. Une ligne de refus écrite (`autorise = 0`) laisserait donc passer le fait. Sans effet aujourd'hui : les 83 lignes ont `autorise = 1` | base 43bd6039c36d, `sqlite_master` (définition de la vue) et `SELECT SUM(autorise), COUNT(*) FROM compatibilite` (83, 83), relevé par Claudette le 03/10 (ordre 2026-10-03-1928) |
 | Page « Visite de la base » : décrit une base donnée (sha affiché en tête). À régénérer quand la base change (`python -m scripts.visite.generer_visite`), puis relire les captures et régénérer les baselines visuelles (`docs/visite/README.md`) | ordre 2026-10-03-1928 |
+| Cerveau v2f, banc démo du 03/10 : sur 12 tours, 9 n'appellent aucun outil qui lit la base (Q1, Q2, Q4, Q6, Q7, Q9, Q10 en entier) ; 2 seulement désignent des formations (Q5, Q8). Les questions larges d'orientation (« j'aime les maths », « BUT ou licence ») se répondent sur les procédures et le modèle, sans fiche ni chiffre vérifié | `results/demo/2026-10-03/RAPPORT.md`, section Constats ; ordre 2026-10-03-2132 |
+| Base C, « après une formation » : aucun lien d'une formation vers une formation suivante ni vers un métier (natures de lien : affiche_comme, rangee_dans, releve_de, sous_domaine_de ; aucun champ métier). Les chiffres d'après manquent pour : domaine Maths 552 fiches sur 554, CPGE MPSI/MP2I 165 sur 165, masters (insertion non collectée), IFSI 344 sur 344, titres pro 57 sur 57 | `results/demo/2026-10-03/inventaire.json` (base 43bd6039c36d) |
+| Prod : la latence de la trame done dépasse de 4,3 à 5 % la latence mesurée par le client sur les 12 tours du banc démo, ce qui est impossible si les deux horloges sont justes. Cause non cherchée (horloge du conteneur supposée) | `results/demo/2026-10-03/reponses.json` (latency_ms contre latence_client_s) |
 
 Suite de tests : 3 485 reussis, 45 ignores, 0 echec (branche B-2, commit b9554e4, 23/09/2026, meme
 code que main a0ee8a6).
