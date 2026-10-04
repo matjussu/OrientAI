@@ -60,7 +60,7 @@ AUTRES_MAX = 12
 # (F-NINF-21 et F-NSAN-10 : 0 candidat). Amendement v2 du contrat, section 3.
 RAYON_COMMUNE_KM = 20.0
 SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
-             "appel_entier_refuse", "zone_ignoree")
+             "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -639,9 +639,11 @@ class Outils:
             for lg in fiche["insertion"]:
                 chiffres = [f"{lib} {_fr(lg[col])} {u}" for col, lib, u in INSERTION_RENDUE if lg.get(col) is not None]
                 if chiffres:
-                    lignes.append(f"- Insertion ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']}, "
-                                  f"{lg['etablissement']}, {f._renvoi(sources, lg['source_id'])}) : "
-                                  + " ; ".join(chiffres))
+                    ligne = (f"- Insertion ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']}, "
+                             f"{lg['etablissement']}, {f._renvoi(sources, lg['source_id'])}) : " + " ; ".join(chiffres))
+                    if self.fil and fiche["formation"]["espace"] == "mm":
+                        ligne += _portee_insertion_master(lg)
+                    lignes.append(ligne)
                 # Libellé lisible (lot C, palier 0 : la réponse de secours affichait « insertion.taux_emploi_... »).
                 # Aucun ne dit « du cycle », « par an » ni « annuel » : le vérificateur de libellé n'en est pas changé.
                 valeurs += [{"valeur": float(lg[col]), "unite": INSERTION_UNITE[u],
@@ -930,6 +932,19 @@ def _option(f: dict) -> str:
 
 def _fr(v) -> str:
     return str(int(v)) if float(v).is_integer() else f"{v}".replace(".", ",")
+
+
+def _portee_insertion_master(lg: dict) -> str:
+    """v2g : portée d'une ligne InserSup de master (contrat débouchés 11.5 point 4, libellé retouché par Matteo, 11263).
+    La ligne est au grain mention x établissement, jamais celui du parcours. Sans taux publié, le dire : le modèle n'a
+    sinon que des effectifs et rien qui nomme l'absence (mesure du 04/10 : 35 des 172 masters du fil)."""
+    if sabotage() == "portee_insertion_absente":
+        return ""
+    portee = (f". Ce chiffre concerne l'ensemble des diplômés du master {lg['diplome']} de {lg['etablissement']}, "
+              "toutes spécialités confondues")
+    if not any(lg.get(col) is not None for col, _, u in INSERTION_RENDUE if u == "%"):
+        portee += " ; taux non diffusé par la source"
+    return portee
 
 
 def _valeurs_structurees(id_: str, valeurs: dict, libelles: dict | None = None) -> list[dict]:

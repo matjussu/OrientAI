@@ -1,0 +1,35 @@
+{
+ "date": "2026-10-04",
+ "ordre": "2026-10-04-1902 (option A validée par Jarvis : application de la règle 11263, contrat débouchés 11.5 point 4)",
+ "commande": "docs/debouches/socle/preuve_socle.py dump --racine <arbre> --base base_etape_c.sqlite (a49826ee3c9f) [--fil], ancien = git archive a1151f71 (src, data/reference) dans une copie jetable, nouveau = arbre de la branche ; puis comparer",
+ "v2g": {
+  "sorties_comparees": 27711,
+  "identiques": 27367,
+  "ecarts": 344,
+  "ecarts_par_sortie": {
+   "v2_lire_fiche": 344
+  },
+  "fiches_dans_un_ecart": 172
+ },
+ "v2f": {
+  "sorties_comparees": 27711,
+  "identiques": 27711,
+  "ecarts": 0,
+  "ecarts_par_sortie": {}
+ },
+ "verdict": {
+  "fiches_en_ecart_egales_aux_172_masters_rattaches": true,
+  "seule_cle_changee": "texte",
+  "seul_changement_ajout_de_la_portee_en_fin_de_ligne_insertion": true,
+  "lignes_taux_non_diffuse": 70,
+  "masters_sans_taux": 35,
+  "v2f_identique_a_l_octet": true
+ },
+ "temoin_positif": "la même comparaison voit les 344 écarts de la v2g dans la même session ; le 0 de la v2f est lu par le même instrument",
+ "src_v2_sha": {
+  "avant": "7bf3d52df15b",
+  "apres": "4c54fb68ae49"
+ },
+ "falsification": "ORIENTIA_SABOTAGE_V2=portee_insertion_absente : test_v2g_insertion_master_porte_le_libelle_valide et test_v2g_insertion_master_sans_taux_dit_non_diffuse rougissent, test_v2f_insertion_master_inchangee reste vert (04/10)",
+ "limite": "comparer (et comparer_debouches) ne portent pas la portée : leur rendu de l'insertion n'a pas changé (0 écart)"
+}

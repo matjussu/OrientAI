@@ -225,3 +225,46 @@ def test_pipeline_v2f_sans_rien_de_neuf():
     assert "suites" not in [t["function"]["name"] for t in modele.recus[0]["tools"]]
     with pytest.raises(ValueError, match="fil=True"):
         Pipeline(_Modele([]), outils=o.Outils(), classifieur=_Filtre(), fil=True)
+
+
+# ── Portée de l'insertion d'un master (contrat débouchés 11.5 point 4, Matteo 11263 ; ordre 2026-10-04-1902) ──────
+PORTEE = "Ce chiffre concerne l'ensemble des diplômés du master"
+
+
+def _ligne_insertion(outils, id_: str) -> str:
+    return next(lg for lg in outils.executer("lire_fiche", {"id": id_}).texte.splitlines() if "- Insertion (" in lg)
+
+
+def _master_sans_taux() -> str:
+    """Le premier master du fil dont la ligne InserSup ne publie aucun taux (lu dans la base, jamais tapé)."""
+    taux = [c for c, _, u in o.INSERTION_RENDUE if u == "%"]
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        return con.execute(f"SELECT id FROM insertion_lue WHERE id LIKE 'mm:%' AND "
+                           f"{' AND '.join(f'{c} IS NULL' for c in taux)} ORDER BY id").fetchone()[0]
+
+
+@SANS_BASE
+def test_v2g_insertion_master_porte_le_libelle_valide(fil):
+    ligne = _ligne_insertion(fil, "mm:1703353WK73P")     # master Actuariat, Le Mans Université
+    assert f"{PORTEE} ACTUARIAT de Le Mans Université, toutes spécialités confondues" in ligne
+    assert "promotion 2024" in ligne and "77,78 %" in ligne and "non diffusé" not in ligne
+
+
+@SANS_BASE
+def test_v2g_insertion_master_sans_taux_dit_non_diffuse(fil):
+    ligne = _ligne_insertion(fil, _master_sans_taux())
+    assert PORTEE in ligne and ligne.endswith("; taux non diffusé par la source") and "%" not in ligne
+
+
+@SANS_BASE
+def test_v2f_insertion_master_inchangee():
+    ligne = _ligne_insertion(o.Outils(), "mm:1703353WK73P")
+    assert PORTEE not in ligne and ligne.endswith("diplômés qui poursuivent 11 diplômés")
+
+
+@SANS_BASE
+def test_sabotage_portee_insertion_absente_fait_rougir(fil, monkeypatch):
+    assert PORTEE in _ligne_insertion(fil, "mm:1703353WK73P")
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "portee_insertion_absente")
+    assert PORTEE not in _ligne_insertion(fil, "mm:1703353WK73P")
+    assert "non diffusé" not in _ligne_insertion(fil, _master_sans_taux())

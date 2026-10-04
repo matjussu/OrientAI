@@ -75,7 +75,7 @@ def _json(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, default=repr)
 
 
-def dump(racine: Path, base: Path, sortie: Path, modifier: str | None = None) -> int:
+def dump(racine: Path, base: Path, sortie: Path, modifier: str | None = None, fil: bool = False) -> int:
     if modifier:
         copie = sortie.with_suffix(".sqlite")
         shutil.copyfile(base, copie)
@@ -91,7 +91,7 @@ def dump(racine: Path, base: Path, sortie: Path, modifier: str | None = None) ->
     from src.base_c import outils as bc
     from src.v2.outils import Outils
 
-    o = Outils(base)
+    o = Outils(base, fil=fil)    # --fil : outils de la v2g (fil des maths, ordre 2026-10-04-1902)
     con = o.base.con
     ids = [r[0] for r in con.execute("SELECT id FROM formation ORDER BY id")]
     n = 0
@@ -231,6 +231,7 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--base", type=Path, required=True)
     d.add_argument("--sortie", type=Path, required=True)
     d.add_argument("--modifier", help="SQL appliqué à une copie de la base (témoin positif)")
+    d.add_argument("--fil", action="store_true", help="outils de la v2g (Outils(fil=True)) au lieu de la v2f")
     c = sp.add_parser("comparer")
     c.add_argument("ancien", type=Path)
     c.add_argument("nouveau", type=Path)
@@ -244,7 +245,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "resumer":
         return resumer(args.dossier, args.base, args.sortie, args.ancienne_base)
     if args.cmd == "dump":
-        return dump(args.racine.resolve(), args.base.resolve(), args.sortie.resolve(), args.modifier)
+        return dump(args.racine.resolve(), args.base.resolve(), args.sortie.resolve(), args.modifier, args.fil)
     return comparer(args.ancien, args.nouveau, args.sortie)
 
 
