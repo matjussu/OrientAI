@@ -3,7 +3,9 @@
 Lecture seule de la base locale F1. Rien de ceci n'est montré à un élève : les liens à relire sont « propose ».
 PDF de l'annexe (arrêté du 29/06/2026) : `data/reference/debouches/sources/bo_esr_2026_29_annexe_compat_licence_master.pdf`.
 
-## 1. Licence vers master : 30 chemins complets
+Comment lire : chaque section est tirée au hasard par l'ordinateur (graine écrite ci-dessus, personne ne choisit les lignes). Une « mention » est le nom national d'un diplôme (licence Mathématiques, master Actuariat...). Pour chaque section, la réponse attendue est « ok » ou la liste des lignes fausses ; les sections 2, 3 et 4 décident si une règle entière passe de « à relire » à « validée ».
+
+## 1. Licence vers master : 30 fiches sur 165, un master tiré par fiche
 
 À vérifier : la mention de licence sur la fiche Parcoursup (lien), puis la paire à la page indiquée du PDF.
 
@@ -43,6 +45,8 @@ PDF de l'annexe (arrêté du 29/06/2026) : `data/reference/debouches/sources/bo_
 ## 2. Doubles licences, seconde mention : 30 sur 42 (règle à valider)
 
 À vérifier : la fiche délivre-t-elle bien aussi la licence de la seconde mention ? Si oui, cette licence ouvre aussi ses propres masters compatibles.
+
+Cas à part, tous listés (pas un tirage) : 3 fiches dont la mention est déjà une mention composée écrite dans l'annexe, qui a ses propres masters compatibles ; la règle leur ajoute en plus les mentions simples (6 liens sur 42) : psup:28849 « Economie, mathématiques »; psup:28865 « Mathématiques, sciences de la vie »; psup:28891 « Informatique, mathématiques ». Question : ces fiches délivrent-elles les deux licences simples, ou seulement la mention composée ?
 
 | fiche | intitule | etablissement | mention_de_la_fiche | seconde_mention |
 |---|---|---|---|---|

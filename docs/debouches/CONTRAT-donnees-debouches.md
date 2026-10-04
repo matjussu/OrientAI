@@ -1022,6 +1022,13 @@ des outils et de la route `/v2/fiches` identiques à l'octet sur les 3 945 fiche
   une annexe 2027 ne serait pas vue.
 - Contrôle de la population diplômée des masters (17.5).
 - Raison affichée pour un master à liens à relire (17.5).
+- Sabotage « suite nommée dans la réponse sans être dans un résultat d'outil » (plan, section d) : il garde le
+  vérificateur du cerveau, pas la base ; reporté à F2.
+- Doubles diplômes dont la mention est déjà une mention composée de l'annexe (3 fiches Paris-Saclay, 6 liens de
+  seconde mention) : question posée avec l'échantillon 2.
+- La table `meta` inscrit le chemin absolu du corpus : le sha du fichier dépend du dossier de construction (mesure du
+  04/10 : main reconstruite ailleurs donne `9214514530f8`, même empreinte canonique `204770a60d9b` ; avec le même chemin,
+  `43bd6039c36d`, le fichier de la prod). Comparer les empreintes canoniques, ou construire depuis le même chemin.
 
 ## Annexe A. Format de relevé « selon l'établissement »
 

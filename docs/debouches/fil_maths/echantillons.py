@@ -123,16 +123,32 @@ def main(argv: list[str] | None = None) -> int:
                                                   "AND preuve LIKE ?", (f"%:{x['graphie_annexe']}",)).fetchone()[0]})
     ecrire("4_alias.csv", e4)
 
+    # Doubles licences dont la mention de la fiche est déjà une mention composée de l'annexe (« Economie,
+    # mathématiques ») : la règle leur ajoute en plus les mentions simples, cas à trancher à part.
+    composees = [tuple(r) for r in con.execute("""
+        SELECT d.de, n.libelle, count(*) FROM lien d
+        JOIN lien p ON p.de = d.de AND p.regle_id = 'mention_licence_annexe_2026' JOIN noeud n ON n.noeud_id = p.vers
+        WHERE d.regle_id = 'seconde_mention_double_licence' AND n.libelle LIKE '%,%' GROUP BY 1, 2 ORDER BY 1""")]
+
     md = [f"# Fil des maths, F1 : échantillons pour Matteo (graine {GRAINE})", "",
           "Lecture seule de la base locale F1. Rien de ceci n'est montré à un élève : les liens à relire sont « propose ».",
           f"PDF de l'annexe (arrêté du 29/06/2026) : `{PDF}`.", "",
-          "## 1. Licence vers master : 30 chemins complets", "",
+          "Comment lire : chaque section est tirée au hasard par l'ordinateur (graine écrite ci-dessus, personne ne "
+          "choisit les lignes). Une « mention » est le nom national d'un diplôme (licence Mathématiques, master "
+          "Actuariat...). Pour chaque section, la réponse attendue est « ok » ou la liste des lignes fausses ; les "
+          "sections 2, 3 et 4 décident si une règle entière passe de « à relire » à « validée ».", "",
+          f"## 1. Licence vers master : {len(e1)} fiches sur {len(par_fiche)}, un master tiré par fiche", "",
           "À vérifier : la mention de licence sur la fiche Parcoursup (lien), puis la paire à la page indiquée du PDF.", "",
           tableau(e1, ["fiche", "intitule", "etablissement", "mention_licence", "un_master_tire", "page_annexe",
                        "masters_compatibles_rendus"]), "",
           f"## 2. Doubles licences, seconde mention : {len(e2)} sur {len(doubles)} (règle à valider)", "",
           "À vérifier : la fiche délivre-t-elle bien aussi la licence de la seconde mention ? Si oui, cette licence "
           "ouvre aussi ses propres masters compatibles.", "",
+          f"Cas à part, tous listés (pas un tirage) : {len(composees)} fiches dont la mention est déjà une mention "
+          "composée écrite dans l'annexe, qui a ses propres masters compatibles ; la règle leur ajoute en plus les "
+          f"mentions simples ({sum(n for _, _, n in composees)} liens sur {len(doubles)}) : "
+          + "; ".join(f"{f} « {lib} »" for f, lib, _ in composees)
+          + ". Question : ces fiches délivrent-elles les deux licences simples, ou seulement la mention composée ?", "",
           tableau(e2, ["fiche", "intitule", "etablissement", "mention_de_la_fiche", "seconde_mention"]), "",
           f"## 3. Insertion des masters : {len(e3)} sur {len(masters)}, au moins un par mention (règle à valider)", "",
           "À vérifier : la ligne InserSup (même établissement, même mention) est bien celle du master ; le chiffre "

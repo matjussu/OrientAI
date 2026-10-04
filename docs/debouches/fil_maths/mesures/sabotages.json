@@ -1,0 +1,68 @@
+{
+ "date": "2026-10-04",
+ "code": "feat/fil-maths-f1 35b55a1e",
+ "commande": "ORIENTIA_SABOTAGE_SOCLE=<nom> python -m src.collect.base_etape_c --sortie <scratchpad> --sans-copie-resultats",
+ "temoin_propre": {
+  "sabotage": null,
+  "exit": 0,
+  "base_fichier": "f9ac61bd1cc8"
+ },
+ "sabotages": {
+  "fil_hors_texte": {
+   "description": "un lien absent du texte : licence Mathématiques vers master Droit public",
+   "exit": 1,
+   "controles_rouges": [
+    "T-FIL-TEXTE"
+   ],
+   "cible": "T-FIL-TEXTE",
+   "cible_rouge": true
+  },
+  "fil_licence": {
+   "description": "S15 étendu aux liens : la source de l'annexe « non établie » rendue par lien_lu",
+   "exit": 1,
+   "controles_rouges": [
+    "T-FIL-LICENCE"
+   ],
+   "cible": "T-FIL-LICENCE",
+   "cible_rouge": true
+  },
+  "fil_niveau": {
+   "description": "un master relié à une mention de licence",
+   "exit": 1,
+   "controles_rouges": [
+    "T-FIL-NIVEAU"
+   ],
+   "cible": "T-FIL-NIVEAU",
+   "cible_rouge": true
+  },
+  "fil_relecteur": {
+   "description": "S6 étendu aux liens : une compatibilité passée valide sans relecteur",
+   "exit": 1,
+   "controles_rouges": [
+    "T-FIL-RELUE",
+    "T-RELECTEUR"
+   ],
+   "cible": "T-RELECTEUR",
+   "cible_rouge": true
+  },
+  "fil_relu_sans_regle": {
+   "description": "un rattachement d'insertion de master passé valide sans que sa règle le soit",
+   "exit": 1,
+   "controles_rouges": [
+    "T-FIL-RELUE",
+    "T-RESUME"
+   ],
+   "cible": "T-FIL-RELUE",
+   "cible_rouge": true
+  },
+  "fil_statut": {
+   "description": "S5 étendu aux liens : la vue lien_lu rend aussi les liens propose",
+   "exit": 1,
+   "controles_rouges": [
+    "T-FIL-STATUT"
+   ],
+   "cible": "T-FIL-STATUT",
+   "cible_rouge": true
+  }
+ }
+}

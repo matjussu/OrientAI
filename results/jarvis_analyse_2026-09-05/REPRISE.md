@@ -16,6 +16,16 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 04/10/2026, après-midi : fil des maths, marche F1 (ordre 2026-10-04-1315), rien en prod
+
+Branche `feat/fil-maths-f1`. Les liens licence vers master (annexe de l'arrêté du 29/06/2026, 4 541 paires) et
+l'insertion des masters de maths sont dans la base, mais rien ne les lit : la vue `lien_lu`, les 6 sabotages et le
+contrat v1.5 (section 17) sont en place. Base F1 `f9ac61bd1cc8` / `4355ed79d43b`, et 27 711 sorties identiques à la
+prod sur 3 945 fiches, avec témoin positif. Rapport : `docs/debouches/fil_maths/RAPPORT-F1.md` ; échantillons pour
+Matteo : `docs/debouches/fil_maths/echantillons/ECHANTILLONS.md`. En attente de Matteo : les 4 échantillons et la
+question F1-1 (deux lignes de concordance pour 30 masters, reco A). Un crash de WSL à 13:57 a coupé la session :
+tout a été reconstruit et rejoué après, avec les mêmes comptes. Suite : F2 (outil `suites`, filtre `domaines`).
+
 ## 03/10/2026, soir : banc démo, 10 questions posées à la prod (ordre 2026-10-03-2132), rien en prod
 
 Les 10 questions validées par Matteo (11339) jouées une fois sur la prod v2f (base 43bd6039c36d, /health identique avant
