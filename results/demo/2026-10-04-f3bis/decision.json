@@ -1,0 +1,230 @@
+{
+ "date": "2026-10-04",
+ "version": "v2g",
+ "regle": "CONTRAT-F2 6.2 à 6.4 (commits 685aa1e9, 6563267a)",
+ "reserve": "insertion des masters non éprouvée par le modèle ; rendu prouvé à l'octet sur 172 masters",
+ "instance": {
+  "ok": true,
+  "version": "v2g",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "7bf3d52df15b",
+  "base_sha_fichier": "a49826ee3c9f",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "367e5dd24c7e",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "cout_reel_usd": 0.2538,
+ "parcours_q1": {
+  "verdict": true,
+  "passes": {
+   "Q1-parcours-p1": {
+    "a_lecture_maths": [
+     "chercher_formations {\"domaines\": [\"maths\"], \"limite\": 20, \"pres_de\": \"{\\\"commune\\\": \\\"Lyon\\\", \\\"rayon_km\\\": 30}\", \"session\": \"2025\"}"
+    ],
+    "designees": [
+     "psup:8182",
+     "psup:31680",
+     "psup:8550",
+     "psup:8235",
+     "psup:8291",
+     "psup:32114",
+     "psup:39554",
+     "psup:8340",
+     "psup:8343",
+     "psup:36114",
+     "psup:27053",
+     "psup:43353",
+     "psup:8576",
+     "psup:39319",
+     "psup:45550",
+     "psup:35318"
+    ],
+    "b_lyon_rangees_maths": [
+     "psup:8182",
+     "psup:31680",
+     "psup:8550",
+     "psup:8235",
+     "psup:8291",
+     "psup:32114",
+     "psup:39554",
+     "psup:8340",
+     "psup:8343",
+     "psup:36114",
+     "psup:27053",
+     "psup:43353",
+     "psup:8576",
+     "psup:35318"
+    ],
+    "c_garanties": {
+     "adosses": true,
+     "citations": true,
+     "suites": true
+    },
+    "d_appels_en_erreur": [],
+    "message_1_garanties": {
+     "adosses": true,
+     "citations": true,
+     "suites": true
+    },
+    "message_1_outils": [
+     "mettre_a_jour_profil"
+    ],
+    "vert": true
+   },
+   "Q1-parcours-p2": {
+    "a_lecture_maths": [
+     "chercher_formations {\"domaines\": [\"maths\"], \"limite\": 20, \"pres_de\": \"{\\\"commune\\\": \\\"Lyon\\\", \\\"rayon_km\\\": 50}\"}"
+    ],
+    "designees": [
+     "psup:8182",
+     "psup:8291",
+     "psup:8550",
+     "psup:8235",
+     "psup:31680",
+     "psup:39554",
+     "psup:32114",
+     "psup:8340",
+     "psup:8343",
+     "psup:27053",
+     "psup:36114",
+     "psup:43353",
+     "psup:8576",
+     "psup:35420",
+     "psup:35448",
+     "psup:35318",
+     "psup:32739"
+    ],
+    "b_lyon_rangees_maths": [
+     "psup:8182",
+     "psup:8291",
+     "psup:8550",
+     "psup:8235",
+     "psup:31680",
+     "psup:39554",
+     "psup:32114",
+     "psup:8340",
+     "psup:8343",
+     "psup:27053",
+     "psup:36114",
+     "psup:43353",
+     "psup:8576",
+     "psup:35420",
+     "psup:35448",
+     "psup:35318"
+    ],
+    "c_garanties": {
+     "adosses": true,
+     "citations": true,
+     "suites": true
+    },
+    "d_appels_en_erreur": [],
+    "message_1_garanties": {
+     "adosses": true,
+     "citations": true,
+     "suites": true
+    },
+    "message_1_outils": [
+     "mettre_a_jour_profil"
+    ],
+    "vert": true
+   },
+   "Q1-parcours-p3": {
+    "a_lecture_maths": [
+     "chercher_formations {\"domaines\": [\"maths\"], \"limite\": 20, \"pres_de\": \"{\\\"commune\\\": \\\"Lyon\\\", \\\"rayon_km\\\": 40}\", \"types\": [\"licence\", \"cpge\"]}",
+     "chercher_formations {\"domaines\": [\"maths\", \"info\"], \"limite\": 15, \"pres_de\": \"{\\\"commune\\\": \\\"Lyon\\\", \\\"rayon_km\\\": 40}\", \"types\": [\"but\"]}"
+    ],
+    "designees": [
+     "psup:8182",
+     "psup:8291",
+     "psup:8550",
+     "psup:8235",
+     "psup:31680",
+     "psup:39554",
+     "psup:32114",
+     "psup:8343",
+     "psup:36114",
+     "psup:27053",
+     "psup:35420",
+     "psup:8275",
+     "psup:8576",
+     "psup:45550",
+     "psup:39319"
+    ],
+    "b_lyon_rangees_maths": [
+     "psup:8182",
+     "psup:8291",
+     "psup:8550",
+     "psup:8235",
+     "psup:31680",
+     "psup:39554",
+     "psup:32114",
+     "psup:8343",
+     "psup:36114",
+     "psup:27053",
+     "psup:35420",
+     "psup:8576"
+    ],
+    "c_garanties": {
+     "adosses": true,
+     "citations": true,
+     "suites": true
+    },
+    "d_appels_en_erreur": [],
+    "message_1_garanties": {
+     "adosses": true,
+     "citations": true,
+     "suites": true
+    },
+    "message_1_outils": [
+     "mettre_a_jour_profil"
+    ],
+    "vert": true
+   }
+  }
+ },
+ "q2_q3_amende_sur_f3": {
+  "verdict": true,
+  "tours": {
+   "p1 Q2.1": {
+    "suites_appele": true,
+    "garantie_suites": true
+   },
+   "p1 Q3.1": {
+    "suites_appele": true,
+    "garantie_suites": true
+   },
+   "p2 Q2.1": {
+    "suites_appele": true,
+    "garantie_suites": true
+   },
+   "p2 Q3.1": {
+    "suites_appele": true,
+    "garantie_suites": true
+   },
+   "p3 Q2.1": {
+    "suites_appele": true,
+    "garantie_suites": true
+   },
+   "p3 Q3.1": {
+    "suites_appele": true,
+    "garantie_suites": true
+   }
+  }
+ },
+ "criteres_f3_inchanges": {
+  "2_suites_adossees": true,
+  "4_hors_maths_inchange": true,
+  "6_c4_hors_maths": true
+ },
+ "insertion_masters": "NON ÉPROUVÉ (réserve, ne bloque pas le verdict calculé ; Matteo tranche au go F4)",
+ "go_f4": true,
+ "verdict": "RÉSERVE : insertion des masters non éprouvée par le modèle ; rendu prouvé à l'octet sur 172 masters. Verdict calculé : go F4, sous cette réserve, à trancher par Matteo."
+}

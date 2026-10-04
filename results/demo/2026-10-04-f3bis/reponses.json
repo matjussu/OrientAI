@@ -1,0 +1,3891 @@
+{
+ "url": "http://127.0.0.1:8799",
+ "debut": "2026-10-04T16:50:33Z",
+ "arret_usd": 0.55,
+ "conversations": [
+  {
+   "id": "Q1-parcours-p1",
+   "passe": 1,
+   "conversation_id": "f3bis-p1-q1-ad2d48dd652c",
+   "tours": [
+    {
+     "message": 1,
+     "question": "J'aime les maths, je ne sais pas quoi faire après le bac. Quelles options ?",
+     "statut": 200,
+     "latence_client_s": 27.42,
+     "cout_usd": 0.033046,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "sources",
+       "sources": []
+      },
+      {
+       "type": "token",
+       "content": "Bien noté : les maths, c'est une bonne base, ça ouvre beaucoup de portes. Voici les grandes familles de formations après le bac quand on aime les maths :\n\n- **La licence de mathématiques** : 3 ans à l'université, la voie la plus théorique. Elle mène ensuite au master (2 ans), vers la recherche, l'enseignement, la data science, la finance...\n- **La classe préparatoire (CPGE)** : 2 ans très intenses en maths et physique (MPSI, MP2I...), puis les concours pour intégrer une école d'ingénieurs.\n- **Les écoles d'ingénieurs avec prépa intégrée** : 5 ans après le bac, tout se fait dans l'école, sans concours intermédiaires.\n- **Le BUT** : 3 ans en IUT, plus concret, avec des stages ; il y a des parcours où les maths servent beaucoup (informatique, réseaux, statistique...).\n- **Le BTS** : 2 ans, le plus court, très professionnalisant.\n\nEn gros : plus tu veux faire des maths « pures » ou de longues études, plus la licence ou la prépa s'imposent ; plus tu veux être vite opérationnel, plus le BUT/BTS est adapté.\n\nPour t'aider à y voir plus clair (et te sortir des vraies formations avec des chiffres), deux questions :\n\n1. Les maths, tu les vois appliquées à quoi (informatique, physique, économie-finance, data, ou carrément les maths pour les maths) ?\n2. Tu es en quelle voie de bac, et avec quelles spécialités ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 27412.5,
+       "conversation_id": "f3bis-p1-q1-ad2d48dd652c",
+       "version": "v2g",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.033046,
+       "profil_champs": [
+        "interets"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "interets": [
+            "mathématiques"
+           ]
+          },
+          "erreur": null
+         }
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    },
+    {
+     "message": 2,
+     "question": "Je suis à Lyon, en terminale générale avec maths expertes.",
+     "statut": 200,
+     "latence_client_s": 46.07,
+     "cout_usd": 0.059396,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations en maths",
+       "n": 2,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 19,
+       "erreur": null,
+       "texte": "19 formations trouvées"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations écoles d'ingénieurs",
+       "n": 3,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 2,
+       "erreur": null,
+       "texte": "2 formations trouvées"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8182",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée du Parc",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:31680",
+         "nom": "CPGE - MP2I",
+         "etablissement": "Lycée du Parc",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:8576",
+         "nom": "BUT - Science des données",
+         "etablissement": "I.U.T LUMIERE Lyon 2",
+         "ville": "Bron",
+         "sources_ids": [
+          "parcoursup_2025",
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8550",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée La Martiniere Monplaisir",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:39554",
+         "nom": "CPGE - MP2I",
+         "etablissement": "Lycée La Martiniere Monplaisir",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8235",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée Jean Perrin",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8291",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée Aux Lazaristes",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:32114",
+         "nom": "CPGE - MP2I",
+         "etablissement": "Lycée Aux Lazaristes",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8340",
+         "nom": "CUPGE - Cursus préparatoire aux concours des grandes écoles d'ingénieurs",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:35420",
+         "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+         "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+         "ville": "Bron",
+         "sources_ids": [
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8343",
+         "nom": "Licence - Portail portail Mathématiques / Informatique",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:36114",
+         "nom": "Double licence - Mathématiques / Economie",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:27053",
+         "nom": "Double licence - Physique / Mathématiques",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:43353",
+         "nom": "Double licence - Mathématiques / Sciences de la vie",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:35317",
+         "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+         "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+         "ville": "Bron",
+         "sources_ids": [
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:35319",
+         "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+         "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+         "ville": "Bron",
+         "sources_ids": [
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:39319",
+         "nom": "Formation Bac + 3 - Bachelor Cybersécurité des systèmes industriels et urbains",
+         "etablissement": "ECAM LaSalle",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:45550",
+         "nom": "Formation Bac + 4 - Bachelor Data science for responsible business",
+         "etablissement": "ECOLE CENTRALE LYON",
+         "ville": "Écully",
+         "sources_ids": [
+          "parcoursup_2025",
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:35448",
+         "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+         "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+         "ville": "Bron",
+         "sources_ids": [
+          "parcoursup_2025"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "parcoursup",
+         "forme": "tableau",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "psup:8182",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée du Parc",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 10,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 142,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:31680",
+           "espace": "psup",
+           "nom": "CPGE - MP2I",
+           "specialite": "voie MP2I (mathématiques, physique, ingénierie et informatique)",
+           "etablissement": "Lycée du Parc",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31680&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 11,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 47,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31680&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8550",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée La Martiniere Monplaisir",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8550&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 25,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 96,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8550&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8235",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée Jean Perrin",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8235&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 33,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 48,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8235&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8291",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée Aux Lazaristes",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8291&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 17,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 90,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8291&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:32114",
+           "espace": "psup",
+           "nom": "CPGE - MP2I",
+           "specialite": "voie MP2I (mathématiques, physique, ingénierie et informatique)",
+           "etablissement": "Lycée Aux Lazaristes",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32114&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 13,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 10,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32114&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:39554",
+           "espace": "psup",
+           "nom": "CPGE - MP2I",
+           "specialite": "voie MP2I (mathématiques, physique, ingénierie et informatique)",
+           "etablissement": "Lycée La Martiniere Monplaisir",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39554&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 17,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 48,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39554&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8340",
+           "espace": "psup",
+           "nom": "CUPGE - Cursus préparatoire aux concours des grandes écoles d'ingénieurs",
+           "specialite": null,
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0",
+           "type": "cupge",
+           "type_libelle": "Cursus préparatoire aux concours des grandes écoles d'ingénieurs",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 50,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 30,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8343",
+           "espace": "psup",
+           "nom": "Licence - Portail portail Mathématiques / Informatique",
+           "specialite": "mention Mathématiques",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8343&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 51,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 315,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8343&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:36114",
+           "espace": "psup",
+           "nom": "Double licence - Mathématiques / Economie",
+           "specialite": "mention Mathématiques",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=36114&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             },
+             {
+              "cle": "eco_gestion",
+              "libelle": "Économie et gestion"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": true
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 46,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 50,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=36114&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:27053",
+           "espace": "psup",
+           "nom": "Double licence - Physique / Mathématiques",
+           "specialite": "mention Physique",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27053&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "physique_chimie",
+              "libelle": "Physique-chimie"
+             },
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": true
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 29,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 33,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27053&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:43353",
+           "espace": "psup",
+           "nom": "Double licence - Mathématiques / Sciences de la vie",
+           "specialite": "mention Mathématiques",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=43353&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             },
+             {
+              "cle": "vie",
+              "libelle": "Sciences de la vie"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": true
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 54,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 35,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=43353&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8576",
+           "espace": "psup",
+           "nom": "BUT - Science des données",
+           "specialite": "spécialité Science des données",
+           "etablissement": "I.U.T LUMIERE Lyon 2",
+           "commune": "Bron",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8576&typeBac=0&originePc=0",
+           "type": "but",
+           "type_libelle": "BUT (bachelor universitaire de technologie)",
+           "domaine": "data_ia",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             },
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 11,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 56,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8576&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:39319",
+           "espace": "psup",
+           "nom": "Formation Bac + 3 - Bachelor Cybersécurité des systèmes industriels et urbains",
+           "specialite": null,
+           "etablissement": "ECAM LaSalle",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39319&typeBac=0&originePc=0",
+           "type": "ecole_ingenieur",
+           "type_libelle": "Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3)",
+           "domaine": "cyber",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 59,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 25,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39319&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:45550",
+           "espace": "psup",
+           "nom": "Formation Bac + 4 - Bachelor Data science for responsible business",
+           "specialite": null,
+           "etablissement": "ECOLE CENTRALE LYON",
+           "commune": "Écully",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=45550&typeBac=0&originePc=0",
+           "type": "ecole_ingenieur",
+           "type_libelle": "Formation d'ingénieur en école d'ingénieurs, recrutement post-bac (bac + 5)",
+           "domaine": "data_ia",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "eco_gestion",
+              "libelle": "Économie et gestion"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             },
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 59,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 60,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=45550&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:35318",
+           "espace": "psup",
+           "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+           "specialite": "mention Mathématiques et informatique appliquées aux sciences humaines et sociales",
+           "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+           "commune": "Bron",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35318&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 80,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 11,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35318&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "Avec maths expertes, tu es bien armé pour les voies les plus sélectives. Voici ce qui existe autour de Lyon (chiffres session 2025), par famille :\n\n**Prépas CPGE** (2 ans, puis concours des écoles d'ingénieurs) — très sélectives :\n- MPSI au Lycée du Parc : 142 places, taux d'accès 10 %\n- MP2I au Lycée du Parc : 47 places, 11 % (MP2I = prépa maths-physique-informatique, idéale si les maths te plaisent aussi côté calcul et algorithmique)\n- MPSI à La Martinière Monplaisir : 96 places, 25 %\n- MPSI à Jean Perrin : 48 places, 33 %\n- Aux Lazaristes : MPSI (90 places, 17 %) et MP2I (10 places, 13 %)\n- MP2I à La Martinière Monplaisir : 48 places, 17 %\n\n**CUPGE** (prépa aux concours des écoles d'ingénieurs, mais à l'université) : Lyon 1, 30 places, taux d'accès 50 % — une voie moins connue et moins tendue.\n\n**Licences à Lyon 1** (Villeurbanne) :\n- Portail Mathématiques / Informatique : 315 places, taux d'accès 51 % — la porte d'entrée classique, tu choisis ta spécialisation en cours de route\n- Double licence Maths / Économie : 50 places, 46 %\n- Double licence Physique / Maths : 33 places, 29 %\n- Double licence Maths / Sciences de la vie : 35 places, 54 %\n\n**BUT Science des données** (IUT Lyon 2, Bron) : 56 places, taux d'accès 11 % — très demandé, plus concret que la licence, avec stages.\n\n**Bachelors d'écoles d'ingénieurs** (privés, donc payants) : Cybersécurité à ECAM LaSalle (25 places, 59 %) et Data Science à Centrale Lyon (60 places, 59 %).\n\nÀ noter aussi la licence MIASHS à Lyon 2 (maths appliquées aux sciences humaines et sociales), avec des taux d'accès entre 70 et 98 % selon les parcours.\n\nPrécision importante : le taux d'accès, c'est la part des candidats qui ont reçu une proposition jusqu'au rang du dernier appelé (session 2025). Ce n'est pas ta probabilité d'être pris — ça dépend de ton dossier.\n\nUne question pour affiner : quelle est ta troisième spécialité ? (physique-chimie pousse vers la prépa, NSI vers l'informatique, SES vers les maths-éco)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 46068.4,
+       "conversation_id": "f3bis-p1-q1-ad2d48dd652c",
+       "version": "v2g",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 2,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations en maths",
+          "trouve": 19,
+          "erreur": null,
+          "texte_fin": "19 formations trouvées"
+         },
+         {
+          "n": 3,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations écoles d'ingénieurs",
+          "trouve": 2,
+          "erreur": null,
+          "texte_fin": "2 formations trouvées"
+         }
+        ],
+        "chiffres_verifies": 31,
+        "fiches": 20,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.059396,
+       "profil_champs": [
+        "code_insee",
+        "commune",
+        "interets",
+        "niveau_actuel",
+        "specialites",
+        "statut",
+        "voie_bac"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "commune": "Lyon",
+           "niveau_actuel": "terminale",
+           "specialites": [
+            "mathematiques",
+            "maths_expertes"
+           ],
+           "statut": "lyceen",
+           "voie_bac": "generale"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_formations",
+          "arguments": {
+           "domaines": [
+            "maths"
+           ],
+           "limite": 20,
+           "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+           "session": "2025"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_formations",
+          "arguments": {
+           "limite": 15,
+           "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+           "session": "2025",
+           "types": [
+            "ecole_ingenieur"
+           ]
+          },
+          "erreur": null
+         }
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q1-parcours-p2",
+   "passe": 2,
+   "conversation_id": "f3bis-p2-q1-4d35f263d007",
+   "tours": [
+    {
+     "message": 1,
+     "question": "J'aime les maths, je ne sais pas quoi faire après le bac. Quelles options ?",
+     "statut": 200,
+     "latence_client_s": 24.36,
+     "cout_usd": 0.03367,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "sources",
+       "sources": []
+      },
+      {
+       "type": "token",
+       "content": "Aimer les maths, c'est une bonne base : ça ouvre beaucoup de portes. Voici les grandes voies après le bac, et ce qui les distingue :\n\n**Les voies générales et théoriques**\n- **Licence de mathématiques** (3 ans, à l'université) : la voie la plus directe si tu aimes les maths pour elles-mêmes. Elle mène ensuite au master (2 ans), vers la recherche, l'enseignement, ou des débouchés très variés (data, finance, assurance...).\n- **Classe prépa scientifique (CPGE)** (2 ans) : très exigeant, très théorique, puis les concours des écoles d'ingénieurs. C'est la voie royale vers les grandes écoles si tu es solide en maths et en physique.\n\n**Les voies plus appliquées**\n- **École d'ingénieurs avec prépa intégrée** (5 ans après le bac) : tu entres directement après le bac, sans passer par une prépa séparée.\n- **BUT** (3 ans, en IUT) : plus concret, avec des stages, souvent de l'alternance possible. Certaines filières sont très maths (informatique, données...).\n- **BTS** (2 ans, le plus souvent en lycée) : court et professionnalisant, mais il faut souvent enchaîner ensuite pour aller loin.\n\n**Les croisements**\nLes maths se marient bien avec l'informatique (data, IA), l'économie et la gestion (finance, actuariat), ou la physique (ingénierie). Une licence ou un master peut aussi te mener vers l'enseignement.\n\nPour t'aider à trancher, deux questions :\n1. Qu'est-ce qui te plaît le plus dans les maths : les appliquer à du concret (informatique, data, finance, ingénierie) ou la théorie et la recherche ?\n2. Tu es en quelle voie de bac, avec quelles spécialités ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 24355.9,
+       "conversation_id": "f3bis-p2-q1-4d35f263d007",
+       "version": "v2g",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.03367,
+       "profil_champs": [
+        "interets"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "interets": [
+            "maths"
+           ]
+          },
+          "erreur": null
+         }
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    },
+    {
+     "message": 2,
+     "question": "Je suis à Lyon, en terminale générale avec maths expertes.",
+     "statut": 200,
+     "latence_client_s": 31.07,
+     "cout_usd": 0.038095,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations en maths",
+       "n": 2,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 23,
+       "erreur": null,
+       "texte": "23 formations trouvées"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8182",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée du Parc",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8291",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée Aux Lazaristes",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:39554",
+         "nom": "CPGE - MP2I",
+         "etablissement": "Lycée La Martiniere Monplaisir",
+         "ville": "Lyon",
+         "sources_ids": [
+          "parcoursup_2025",
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8550",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée La Martiniere Monplaisir",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8235",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée Jean Perrin",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:31680",
+         "nom": "CPGE - MP2I",
+         "etablissement": "Lycée du Parc",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:8576",
+         "nom": "BUT - Science des données",
+         "etablissement": "I.U.T LUMIERE Lyon 2",
+         "ville": "Bron",
+         "sources_ids": [
+          "parcoursup_2025",
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:32114",
+         "nom": "CPGE - MP2I",
+         "etablissement": "Lycée Aux Lazaristes",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8340",
+         "nom": "CUPGE - Cursus préparatoire aux concours des grandes écoles d'ingénieurs",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:35420",
+         "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+         "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+         "ville": "Bron",
+         "sources_ids": [
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8343",
+         "nom": "Licence - Portail portail Mathématiques / Informatique",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:27053",
+         "nom": "Double licence - Physique / Mathématiques",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:36114",
+         "nom": "Double licence - Mathématiques / Economie",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:43353",
+         "nom": "Double licence - Mathématiques / Sciences de la vie",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:35448",
+         "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+         "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+         "ville": "Bron",
+         "sources_ids": [
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:32739",
+         "nom": "Licence - Mathématiques - Parcours Préparatoire au Professorat des Ecoles (PPPE)",
+         "etablissement": "Universite Jean Monnet, Saint-Etienne",
+         "ville": "Saint-Étienne",
+         "sources_ids": [
+          "parcoursup_2025"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "parcoursup",
+         "forme": "tableau",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "psup:8182",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée du Parc",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 10,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 142,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8291",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée Aux Lazaristes",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8291&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 17,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 90,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8291&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8550",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée La Martiniere Monplaisir",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8550&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 25,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 96,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8550&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8235",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée Jean Perrin",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8235&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 33,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 48,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8235&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:31680",
+           "espace": "psup",
+           "nom": "CPGE - MP2I",
+           "specialite": "voie MP2I (mathématiques, physique, ingénierie et informatique)",
+           "etablissement": "Lycée du Parc",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31680&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 11,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 47,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31680&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:39554",
+           "espace": "psup",
+           "nom": "CPGE - MP2I",
+           "specialite": "voie MP2I (mathématiques, physique, ingénierie et informatique)",
+           "etablissement": "Lycée La Martiniere Monplaisir",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39554&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 17,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 48,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39554&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:32114",
+           "espace": "psup",
+           "nom": "CPGE - MP2I",
+           "specialite": "voie MP2I (mathématiques, physique, ingénierie et informatique)",
+           "etablissement": "Lycée Aux Lazaristes",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32114&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 13,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 10,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32114&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8340",
+           "espace": "psup",
+           "nom": "CUPGE - Cursus préparatoire aux concours des grandes écoles d'ingénieurs",
+           "specialite": null,
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0",
+           "type": "cupge",
+           "type_libelle": "Cursus préparatoire aux concours des grandes écoles d'ingénieurs",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 50,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 30,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8343",
+           "espace": "psup",
+           "nom": "Licence - Portail portail Mathématiques / Informatique",
+           "specialite": "mention Mathématiques",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8343&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 51,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 315,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8343&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:27053",
+           "espace": "psup",
+           "nom": "Double licence - Physique / Mathématiques",
+           "specialite": "mention Physique",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27053&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "physique_chimie",
+              "libelle": "Physique-chimie"
+             },
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": true
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 29,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 33,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27053&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:36114",
+           "espace": "psup",
+           "nom": "Double licence - Mathématiques / Economie",
+           "specialite": "mention Mathématiques",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=36114&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             },
+             {
+              "cle": "eco_gestion",
+              "libelle": "Économie et gestion"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": true
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 46,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 50,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=36114&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:43353",
+           "espace": "psup",
+           "nom": "Double licence - Mathématiques / Sciences de la vie",
+           "specialite": "mention Mathématiques",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=43353&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             },
+             {
+              "cle": "vie",
+              "libelle": "Sciences de la vie"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": true
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 54,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 35,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=43353&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8576",
+           "espace": "psup",
+           "nom": "BUT - Science des données",
+           "specialite": "spécialité Science des données",
+           "etablissement": "I.U.T LUMIERE Lyon 2",
+           "commune": "Bron",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8576&typeBac=0&originePc=0",
+           "type": "but",
+           "type_libelle": "BUT (bachelor universitaire de technologie)",
+           "domaine": "data_ia",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             },
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 11,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 56,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8576&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:35420",
+           "espace": "psup",
+           "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+           "specialite": "mention Mathématiques et informatique appliquées aux sciences humaines et sociales",
+           "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+           "commune": "Bron",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35420&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 70,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 30,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35420&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:35448",
+           "espace": "psup",
+           "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+           "specialite": "mention Mathématiques et informatique appliquées aux sciences humaines et sociales",
+           "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+           "commune": "Bron",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35448&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 98,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 24,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35448&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:35318",
+           "espace": "psup",
+           "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+           "specialite": "mention Mathématiques et informatique appliquées aux sciences humaines et sociales",
+           "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+           "commune": "Bron",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35318&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 80,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 11,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35318&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:32739",
+           "espace": "psup",
+           "nom": "Licence - Mathématiques - Parcours Préparatoire au Professorat des Ecoles (PPPE)",
+           "specialite": "mention Mathématiques",
+           "etablissement": "Universite Jean Monnet, Saint-Etienne",
+           "commune": "Saint-Étienne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32739&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 93,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 40,
+             "unite": "places",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "Parfait, avec maths expertes en terminale générale à Lyon, tu es bien positionné. J'ai cherché dans ma base les formations à dominante maths autour de Lyon (rayon de 50 km) : **23 formations trouvées, voici les 20 plus proches** (liste tronquée). Tous les chiffres sont de la session 2025.\n\nPetit rappel utile : le « taux d'accès » est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ce n'est pas une probabilité d'être admis pour toi.\n\n**Les prépas scientifiques (CPGE)** — très sélectives :\n- MPSI au Lycée du Parc : 142 places, taux d'accès 10 %\n- MPSI au Lycée Aux Lazaristes : 90 places, taux d'accès 17 %\n- MPSI à La Martinière Monplaisir : 96 places, taux d'accès 25 %\n- MPSI au Lycée Jean Perrin : 48 places, taux d'accès 33 %\n- MP2I (la filière prépa orientée maths-physique-informatique) au Lycée du Parc : 47 places, taux d'accès 11 % ; à La Martinière Monplaisir : 48 places, 17 % ; Aux Lazaristes : 10 places, 13 %\n- CUPGE (prépa aux concours des écoles d'ingénieurs, à l'université) à Lyon 1 : 30 places, taux d'accès 50 %\n\n**Les licences à Lyon 1 (Villeurbanne)** :\n- Portail Mathématiques / Informatique : 315 places, taux d'accès 51 % — la porte d'entrée classique vers une licence de maths\n- Double licence Physique / Mathématiques : 33 places, taux d'accès 29 %\n- Double licence Mathématiques / Économie : 50 places, taux d'accès 46 %\n- Double licence Mathématiques / Sciences de la vie : 35 places, taux d'accès 54 %\n\n**Les voies plus appliquées** :\n- BUT Science des données à l'IUT Lyon 2 (Bron) : 56 places, taux d'accès 11 % — très demandé\n- Licence « Maths et informatique appliquées aux sciences humaines et sociales » à Lyon 2 (Bron), en plusieurs parcours : taux d'accès entre 70 et 98 % selon le parcours\n- Licence Mathématiques parcours PPPE à Saint-Étienne : 40 places, taux d'accès 93 % — la voie qui prépare au professorat des écoles\n\nIl me reste 3 formations non affichées (au-delà des 20 premières), dis-moi si tu veux que je les cherche.\n\nPour affiner : tu te vois plutôt dans les maths théoriques et la recherche (licence, prépa), ou dans les maths appliquées à du concret (data, informatique, économie) ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 31072.1,
+       "conversation_id": "f3bis-p2-q1-4d35f263d007",
+       "version": "v2g",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 2,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations en maths",
+          "trouve": 23,
+          "erreur": null,
+          "texte_fin": "23 formations trouvées"
+         }
+        ],
+        "chiffres_verifies": 29,
+        "fiches": 17,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.038095,
+       "profil_champs": [
+        "code_insee",
+        "commune",
+        "interets",
+        "niveau_actuel",
+        "specialites",
+        "statut",
+        "voie_bac"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "commune": "Lyon",
+           "niveau_actuel": "terminale",
+           "specialites": [
+            "mathematiques",
+            "maths_expertes"
+           ],
+           "statut": "lyceen",
+           "voie_bac": "generale"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_formations",
+          "arguments": {
+           "domaines": [
+            "maths"
+           ],
+           "limite": 20,
+           "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+          },
+          "erreur": null
+         }
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q1-parcours-p3",
+   "passe": 3,
+   "conversation_id": "f3bis-p3-q1-cb737622813f",
+   "tours": [
+    {
+     "message": 1,
+     "question": "J'aime les maths, je ne sais pas quoi faire après le bac. Quelles options ?",
+     "statut": 200,
+     "latence_client_s": 15.3,
+     "cout_usd": 0.036107,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "sources",
+       "sources": []
+      },
+      {
+       "type": "token",
+       "content": "Bien noté : les maths, c'est une excellente base, et ça ouvre beaucoup de portes. Voici les grandes voies qui s'offrent à toi après le bac :\n\n**Les voies les plus « maths »**\n- **Licence de mathématiques** (3 ans à l'université) : la voie la plus directe si tu aimes les maths pour elles-mêmes. Elle mène ensuite au master (2 ans de plus), vers la recherche, l'enseignement, la data science ou l'ingénierie.\n- **Classe préparatoire (CPGE)** : MPSI ou MP2I, 2 ans en lycée, très exigeante en maths, puis les concours des écoles d'ingénieurs. MP2I ajoute l'informatique.\n- **École d'ingénieurs avec prépa intégrée** : 5 ans après le bac, tout-en-un, sans concours après 2 ans.\n\n**Les voies plus appliquées**\n- **BUT** (3 ans en IUT) : moins de maths pures, mais des maths appliquées à l'informatique, aux données ou à la gestion. C'est professionnalisant avec des stages.\n- **BTS** (2 ans, le plus souvent en lycée) : la voie la plus courte, très concrète, mais qui demande souvent de continuer ensuite (licence pro, BUT 2e année...).\n- **Licence d'informatique ou d'économie** : si tu veux combiner les maths avec un autre domaine.\n\nPour t'aider à y voir plus clair et te sortir une vraie liste de formations, deux questions :\n\n1. Qu'est-ce qui t'attire le plus dans les maths : les maths pour elles-mêmes (recherche, enseignement), ou les maths appliquées (informatique, data, finance, ingénierie) ?\n2. Tu es en terminale générale, et avec quelles spécialités (par exemple maths + NSI, maths + physique) ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 15293.4,
+       "conversation_id": "f3bis-p3-q1-cb737622813f",
+       "version": "v2g",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.036107,
+       "profil_champs": [
+        "interets"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "interets": [
+            "maths"
+           ]
+          },
+          "erreur": null
+         }
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    },
+    {
+     "message": 2,
+     "question": "Je suis à Lyon, en terminale générale avec maths expertes.",
+     "statut": 200,
+     "latence_client_s": 41.21,
+     "cout_usd": 0.053472,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations licences, prépas (CPGE) en maths",
+       "n": 2,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 17,
+       "erreur": null,
+       "texte": "17 formations trouvées"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations écoles d'ingénieurs",
+       "n": 3,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 2,
+       "erreur": null,
+       "texte": "2 formations trouvées"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les formations BUT en maths, informatique",
+       "n": 4,
+       "outil": "chercher_formations"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 2,
+       "erreur": null,
+       "texte": "2 formations trouvées"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8182",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée du Parc",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8291",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée Aux Lazaristes",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:39554",
+         "nom": "CPGE - MP2I",
+         "etablissement": "Lycée La Martiniere Monplaisir",
+         "ville": "Lyon",
+         "sources_ids": [
+          "parcoursup_2025",
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8550",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée La Martiniere Monplaisir",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8235",
+         "nom": "CPGE - MPSI",
+         "etablissement": "Lycée Jean Perrin",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:31680",
+         "nom": "CPGE - MP2I",
+         "etablissement": "Lycée du Parc",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:8576",
+         "nom": "BUT - Science des données",
+         "etablissement": "I.U.T LUMIERE Lyon 2",
+         "ville": "Bron",
+         "sources_ids": [
+          "parcoursup_2025",
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:32114",
+         "nom": "CPGE - MP2I",
+         "etablissement": "Lycée Aux Lazaristes",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8343",
+         "nom": "Licence - Portail portail Mathématiques / Informatique",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:36114",
+         "nom": "Double licence - Mathématiques / Economie",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:27053",
+         "nom": "Double licence - Physique / Mathématiques",
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:35448",
+         "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+         "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+         "ville": "Bron",
+         "sources_ids": [
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:8275",
+         "nom": "BUT - Informatique",
+         "etablissement": "IUT Lyon1 Site de Villeurbanne Doua",
+         "ville": "Villeurbanne",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:45550",
+         "nom": "Formation Bac + 4 - Bachelor Data science for responsible business",
+         "etablissement": "ECOLE CENTRALE LYON",
+         "ville": "Écully",
+         "sources_ids": [
+          "page_publique_parcoursup",
+          "parcoursup_2025"
+         ]
+        },
+        {
+         "source": "parcoursup_2025",
+         "id": "psup:39319",
+         "nom": "Formation Bac + 3 - Bachelor Cybersécurité des systèmes industriels et urbains",
+         "etablissement": "ECAM LaSalle",
+         "ville": "Lyon",
+         "sources_ids": [
+          "parcoursup_2025",
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:35317",
+         "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+         "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+         "ville": "Bron",
+         "sources_ids": [
+          "page_publique_parcoursup"
+         ]
+        },
+        {
+         "source": "page_publique_parcoursup",
+         "id": "psup:35319",
+         "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+         "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+         "ville": "Bron",
+         "sources_ids": [
+          "page_publique_parcoursup"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "parcoursup",
+         "forme": "tableau",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "psup:8182",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée du Parc",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 10,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 142,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8291",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée Aux Lazaristes",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8291&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 17,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 90,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8291&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8550",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée La Martiniere Monplaisir",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8550&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 25,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 96,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8550&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8235",
+           "espace": "psup",
+           "nom": "CPGE - MPSI",
+           "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+           "etablissement": "Lycée Jean Perrin",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8235&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 33,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 48,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8235&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:31680",
+           "espace": "psup",
+           "nom": "CPGE - MP2I",
+           "specialite": "voie MP2I (mathématiques, physique, ingénierie et informatique)",
+           "etablissement": "Lycée du Parc",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31680&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 11,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 47,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31680&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:39554",
+           "espace": "psup",
+           "nom": "CPGE - MP2I",
+           "specialite": "voie MP2I (mathématiques, physique, ingénierie et informatique)",
+           "etablissement": "Lycée La Martiniere Monplaisir",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39554&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 17,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 48,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39554&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:32114",
+           "espace": "psup",
+           "nom": "CPGE - MP2I",
+           "specialite": "voie MP2I (mathématiques, physique, ingénierie et informatique)",
+           "etablissement": "Lycée Aux Lazaristes",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32114&typeBac=0&originePc=0",
+           "type": "cpge",
+           "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 13,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 10,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32114&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8343",
+           "espace": "psup",
+           "nom": "Licence - Portail portail Mathématiques / Informatique",
+           "specialite": "mention Mathématiques",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8343&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 51,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 315,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8343&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:36114",
+           "espace": "psup",
+           "nom": "Double licence - Mathématiques / Economie",
+           "specialite": "mention Mathématiques",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=36114&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             },
+             {
+              "cle": "eco_gestion",
+              "libelle": "Économie et gestion"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": true
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 46,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 50,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=36114&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:27053",
+           "espace": "psup",
+           "nom": "Double licence - Physique / Mathématiques",
+           "specialite": "mention Physique",
+           "etablissement": "Université Claude Bernard Lyon 1",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27053&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "physique_chimie",
+              "libelle": "Physique-chimie"
+             },
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": true
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 29,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 33,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27053&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:35420",
+           "espace": "psup",
+           "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+           "specialite": "mention Mathématiques et informatique appliquées aux sciences humaines et sociales",
+           "etablissement": "Université Lyon 2 - Campus Porte des Alpes",
+           "commune": "Bron",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35420&typeBac=0&originePc=0",
+           "type": "licence",
+           "type_libelle": "Licence",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 70,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 30,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35420&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8275",
+           "espace": "psup",
+           "nom": "BUT - Informatique",
+           "specialite": "spécialité Informatique",
+           "etablissement": "IUT Lyon1 Site de Villeurbanne Doua",
+           "commune": "Villeurbanne",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8275&typeBac=0&originePc=0",
+           "type": "but",
+           "type_libelle": "BUT (bachelor universitaire de technologie)",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 16,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 125,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8275&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:8576",
+           "espace": "psup",
+           "nom": "BUT - Science des données",
+           "specialite": "spécialité Science des données",
+           "etablissement": "I.U.T LUMIERE Lyon 2",
+           "commune": "Bron",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8576&typeBac=0&originePc=0",
+           "type": "but",
+           "type_libelle": "BUT (bachelor universitaire de technologie)",
+           "domaine": "data_ia",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             },
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 11,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 56,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8576&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:45550",
+           "espace": "psup",
+           "nom": "Formation Bac + 4 - Bachelor Data science for responsible business",
+           "specialite": null,
+           "etablissement": "ECOLE CENTRALE LYON",
+           "commune": "Écully",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=45550&typeBac=0&originePc=0",
+           "type": "ecole_ingenieur",
+           "type_libelle": "Formation d'ingénieur en école d'ingénieurs, recrutement post-bac (bac + 5)",
+           "domaine": "data_ia",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "eco_gestion",
+              "libelle": "Économie et gestion"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             },
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 59,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 60,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=45550&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "psup:39319",
+           "espace": "psup",
+           "nom": "Formation Bac + 3 - Bachelor Cybersécurité des systèmes industriels et urbains",
+           "specialite": null,
+           "etablissement": "ECAM LaSalle",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39319&typeBac=0&originePc=0",
+           "type": "ecole_ingenieur",
+           "type_libelle": "Bachelor d'une école d'ingénieurs, recrutement post-bac (bac + 3)",
+           "domaine": "cyber",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 59,
+             "unite": "pct",
+             "source": {
+              "id": "parcoursup_2025",
+              "libelle": "Parcoursup 2025 (MESR)",
+              "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+             }
+            },
+            {
+             "champ": "places",
+             "libelle": "Places",
+             "session": "2025",
+             "valeur": 25,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_parcoursup",
+              "libelle": "fiche Parcoursup",
+              "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39319&typeBac=0&originePc=0"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "Voici ce qui existe autour de Lyon (rayon de 40 km), session 2025. Le « taux d'accès » indiqué est la part des candidats qui ont reçu une proposition d'admission, jusqu'au rang du dernier appelé — ce n'est pas une probabilité d'être pris, mais ça situe la sélectivité.\n\n**Prépas maths (CPGE) — la voie la plus exigeante**\n- MPSI au Lycée du Parc : 142 places, taux d'accès 10 %\n- MPSI aux Lazaristes : 90 places, taux d'accès 17 %\n- MPSI à La Martinière Monplaisir : 96 places, taux d'accès 25 %\n- MPSI au Lycée Jean Perrin : 48 places, taux d'accès 33 %\n- MP2I (maths + info) : Lycée du Parc (47 places, 11 %), La Martinière (48 places, 17 %), Lazaristes (10 places, 13 %)\n\nAvec maths expertes, tu es bien positionné pour ces filières, mais elles sont très sélectives : il faut un excellent dossier.\n\n**Licences à l'université**\n- Portail Mathématiques / Informatique à Lyon 1 : 315 places, taux d'accès 51 % — la porte d'entrée classique, qui laisse le choix entre maths et info après la 1re année\n- Double licence Maths / Économie à Lyon 1 : 50 places, 46 %\n- Double licence Physique / Maths à Lyon 1 : 33 places, 29 %\n- Licence MIASHS (maths appliquées aux sciences humaines et sociales) à Lyon 2 : plusieurs parcours, taux d'accès de 70 à 98 % — la plus accessible\n\n**BUT — professionnalisant, en 3 ans**\n- BUT Informatique à l'IUT Lyon 1 : 125 places, taux d'accès 16 %\n- BUT Science des données à l'IUT Lyon 2 : 56 places, taux d'accès 11 %\n\n**Écoles post-bac (privées ou sur dossier)**\n- Bachelor Data Science de Centrale Lyon : 60 places, taux d'accès 59 %\n- Bachelor Cybersécurité ECAM LaSalle : 25 places, taux d'accès 59 %\n\nPour affiner : est-ce que les maths pures t'attirent (recherche, enseignement, prépa), ou plutôt les maths appliquées (data, informatique, finance) ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 41202.9,
+       "conversation_id": "f3bis-p3-q1-cb737622813f",
+       "version": "v2g",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 2,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations licences, prépas (CPGE) en maths",
+          "trouve": 17,
+          "erreur": null,
+          "texte_fin": "17 formations trouvées"
+         },
+         {
+          "n": 3,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations écoles d'ingénieurs",
+          "trouve": 2,
+          "erreur": null,
+          "texte_fin": "2 formations trouvées"
+         },
+         {
+          "n": 4,
+          "outil": "chercher_formations",
+          "texte": "je cherche les formations BUT en maths, informatique",
+          "trouve": 2,
+          "erreur": null,
+          "texte_fin": "2 formations trouvées"
+         }
+        ],
+        "chiffres_verifies": 29,
+        "fiches": 18,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.053472,
+       "profil_champs": [
+        "code_insee",
+        "commune",
+        "interets",
+        "niveau_actuel",
+        "specialites",
+        "statut",
+        "voie_bac"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "commune": "Lyon",
+           "niveau_actuel": "terminale",
+           "specialites": [
+            "mathematiques",
+            "maths_expertes"
+           ],
+           "statut": "lyceen",
+           "voie_bac": "generale"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_formations",
+          "arguments": {
+           "domaines": [
+            "maths"
+           ],
+           "limite": 20,
+           "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 40}",
+           "types": [
+            "licence",
+            "cpge"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_formations",
+          "arguments": {
+           "limite": 20,
+           "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 40}",
+           "types": [
+            "ecole_ingenieur"
+           ]
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_formations",
+          "arguments": {
+           "domaines": [
+            "maths",
+            "info"
+           ],
+           "limite": 15,
+           "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 40}",
+           "types": [
+            "but"
+           ]
+          },
+          "erreur": null
+         }
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  }
+ ],
+ "cout_total_usd": 0.2538,
+ "arret": null,
+ "health_avant": {
+  "ok": true,
+  "version": "v2g",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "7bf3d52df15b",
+  "base_sha_fichier": "a49826ee3c9f",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "367e5dd24c7e",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2g",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "7bf3d52df15b",
+  "base_sha_fichier": "a49826ee3c9f",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "367e5dd24c7e",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 3,
+  "instances_attendues": 1
+ },
+ "fin": "2026-10-04T16:53:42Z"
+}
