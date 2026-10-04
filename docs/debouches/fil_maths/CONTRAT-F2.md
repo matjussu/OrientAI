@@ -261,3 +261,36 @@ incomplet. Rapporté sans décider : le compte (b) côte à côte, passe par pas
 
 **Limite écrite** : la règle ne mesure que le parcours Q1. Ce que la v2f ne peut pas faire par construction (suites
 officielles d'une licence, Q2 et Q3 ; insertion des masters, absente de la base de prod) n'y entre pas.
+
+### 10.1 Verdict de la règle (04/10, conservé tel quel)
+
+Passage joué (0,2607 USD, `results/demo/2026-10-04-ref-v2f/`) : **pas de gain net, issue 3**. La v2f tient 6.3' 2 fois
+sur 3 (seul échec : un `filtre_invalide` au 6e appel de la passe 1). Formations du Rhône rangées en maths désignées au
+message 2 : v2f 10 / 8 / 11 (29), v2g 14 / 16 / 12 (42).
+
+### 10.2 Décision de Matteo (11375, 04/10 vers 20h20), prise APRÈS ce verdict
+
+La v2g part en prod : elle fait aussi bien ou mieux (42 formations contre 29, plus rapide sur 2 passes sur 3, suites et
+insertion des masters en plus). C'est sa décision, tracée comme telle ; elle ne réécrit pas le verdict de la règle.
+F4 sur délégation nommée, après le re-jeu de QA (section 11), s'il est vert.
+
+## 11. Re-jeu de QA après le correctif des effectifs (ordre 2026-10-04-2006, écrit et commité AVANT le passage)
+
+Code : v2g de la branche avec le libellé « X diplômés sortis des études, sur lesquels porte le taux d'emploi ; Y autres
+diplômés ont poursuivi leurs études et ne comptent pas dans ce taux » (Matteo 11372, commit 31e3964d ; preuve
+`mesures/effectifs_insertion.json` : v2g 211 fiches, v2f 74, texte seul). Instance locale v2g, base a49826ee3c9f,
+`src_v2_sha` 5433d6b5a824. QA seul (« Le master Actuariat du Mans, il insère bien ? »), 3 passes, plafond 0,25 USD,
+arrêt à 0,22. `results/demo/2026-10-04-qa-rejeu/`.
+
+**Critère, 3 passes sur 3, toutes les conditions** (lecture et normalisation de 9.3) :
+- (a) taux : comme 9.3 (au moins un, chacun égal à un taux publié de la base à la précision affichée) ;
+- (b) portée **en substance** (Matteo 11372) : « toutes specialites confondues », « actuariat » et « mans » dans la
+  réponse ;
+- (c) « 2024 » dans la réponse ;
+- (d) garanties vertes et aucun appel d'outil en erreur ;
+- (e) **aucun « dont » entre sortants et poursuivants** : aucune phrase ne contient à la fois « dont » et « poursui ».
+
+Témoin, joué avant le passage sur les 3 réponses QA d'avant le correctif (`2026-10-04-reserve/reponses.json`) : rouges
+3 sur 3, toutes par (e) ; (b) en substance y est vert 3 sur 3.
+
+Vert : F4 (délégation nommée, Matteo 11375). Rouge : stop, retour à Jarvis.
