@@ -1,0 +1,279 @@
+{
+ "date": "2026-10-04",
+ "regle": "CONTRAT-F2, section 10",
+ "health_avant": {
+  "ok": true,
+  "version": "v2f",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "54c2ee199c5c",
+  "base_sha_fichier": "43bd6039c36d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "204770a60d9b",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2f",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "54c2ee199c5c",
+  "base_sha_fichier": "43bd6039c36d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "204770a60d9b",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 3,
+  "instances_attendues": 1
+ },
+ "v2f": {
+  "version": "v2f",
+  "arret": null,
+  "cout_total_usd": 0.2607,
+  "passes": {
+   "Q1-parcours-p1": {
+    "a_lecture_maths": [
+     "je cherche les formations licences Mathématiques"
+    ],
+    "designees": 20,
+    "b_lyon_rangees_maths": [
+     "psup:8343",
+     "psup:36114",
+     "psup:43353",
+     "psup:31680",
+     "psup:32114",
+     "psup:39554",
+     "psup:8182",
+     "psup:8291",
+     "psup:8550",
+     "psup:8235"
+    ],
+    "c_garanties": {
+     "adosses": true,
+     "citations": true
+    },
+    "d_appels_en_erreur": [
+     "chercher_formations"
+    ],
+    "etapes_message_2": [
+     "je note ce que tu m'as dit",
+     "je cherche les formations licences Mathématiques",
+     "je cherche les formations prépas (CPGE)",
+     "je cherche les formations écoles d'ingénieurs",
+     "je retrouve « INSA Lyon »",
+     "je cherche les formations BUT Statistique et science des données"
+    ],
+    "cout_usd": 0.063666,
+    "latence_s": 58.9,
+    "vert": false
+   },
+   "Q1-parcours-p2": {
+    "a_lecture_maths": [
+     "je cherche les formations licences Mathématiques"
+    ],
+    "designees": 11,
+    "b_lyon_rangees_maths": [
+     "psup:8343",
+     "psup:36114",
+     "psup:31680",
+     "psup:39554",
+     "psup:32114",
+     "psup:8182",
+     "psup:8235",
+     "psup:8550"
+    ],
+    "c_garanties": {
+     "adosses": true,
+     "citations": true
+    },
+    "d_appels_en_erreur": [],
+    "etapes_message_2": [
+     "je note ce que tu m'as dit",
+     "je cherche les formations licences Mathématiques",
+     "je cherche les formations prépas (CPGE)",
+     "je cherche les formations écoles d'ingénieurs"
+    ],
+    "cout_usd": 0.049419,
+    "latence_s": 73.8,
+    "vert": true
+   },
+   "Q1-parcours-p3": {
+    "a_lecture_maths": [
+     "je cherche les formations licences Mathématiques"
+    ],
+    "designees": 15,
+    "b_lyon_rangees_maths": [
+     "psup:31680",
+     "psup:39554",
+     "psup:32114",
+     "psup:8182",
+     "psup:8550",
+     "psup:8235",
+     "psup:8340",
+     "psup:8343",
+     "psup:36114",
+     "psup:43353",
+     "psup:8576"
+    ],
+    "c_garanties": {
+     "adosses": true,
+     "citations": true
+    },
+    "d_appels_en_erreur": [],
+    "etapes_message_2": [
+     "je note ce que tu m'as dit",
+     "je cherche les formations prépas (CPGE), prépas universitaires",
+     "je cherche les formations licences Mathématiques",
+     "je cherche les formations BUT Informatique Science des données",
+     "je cherche les formations écoles d'ingénieurs"
+    ],
+    "cout_usd": 0.050679,
+    "latence_s": 23.0,
+    "vert": true
+   }
+  },
+  "verts": 2,
+  "joues": 3
+ },
+ "v2g_f3bis": {
+  "version": "v2g",
+  "arret": null,
+  "cout_total_usd": 0.2538,
+  "passes": {
+   "Q1-parcours-p1": {
+    "a_lecture_maths": [
+     "je cherche les formations en maths"
+    ],
+    "designees": 16,
+    "b_lyon_rangees_maths": [
+     "psup:8182",
+     "psup:31680",
+     "psup:8550",
+     "psup:8235",
+     "psup:8291",
+     "psup:32114",
+     "psup:39554",
+     "psup:8340",
+     "psup:8343",
+     "psup:36114",
+     "psup:27053",
+     "psup:43353",
+     "psup:8576",
+     "psup:35318"
+    ],
+    "c_garanties": {
+     "adosses": true,
+     "citations": true
+    },
+    "d_appels_en_erreur": [],
+    "etapes_message_2": [
+     "je note ce que tu m'as dit",
+     "je cherche les formations en maths",
+     "je cherche les formations écoles d'ingénieurs"
+    ],
+    "cout_usd": 0.059396,
+    "latence_s": 46.1,
+    "vert": true
+   },
+   "Q1-parcours-p2": {
+    "a_lecture_maths": [
+     "je cherche les formations en maths"
+    ],
+    "designees": 17,
+    "b_lyon_rangees_maths": [
+     "psup:8182",
+     "psup:8291",
+     "psup:8550",
+     "psup:8235",
+     "psup:31680",
+     "psup:39554",
+     "psup:32114",
+     "psup:8340",
+     "psup:8343",
+     "psup:27053",
+     "psup:36114",
+     "psup:43353",
+     "psup:8576",
+     "psup:35420",
+     "psup:35448",
+     "psup:35318"
+    ],
+    "c_garanties": {
+     "adosses": true,
+     "citations": true
+    },
+    "d_appels_en_erreur": [],
+    "etapes_message_2": [
+     "je note ce que tu m'as dit",
+     "je cherche les formations en maths"
+    ],
+    "cout_usd": 0.038095,
+    "latence_s": 31.1,
+    "vert": true
+   },
+   "Q1-parcours-p3": {
+    "a_lecture_maths": [
+     "je cherche les formations licences, prépas (CPGE) en maths",
+     "je cherche les formations BUT en maths, informatique"
+    ],
+    "designees": 15,
+    "b_lyon_rangees_maths": [
+     "psup:8182",
+     "psup:8291",
+     "psup:8550",
+     "psup:8235",
+     "psup:31680",
+     "psup:39554",
+     "psup:32114",
+     "psup:8343",
+     "psup:36114",
+     "psup:27053",
+     "psup:35420",
+     "psup:8576"
+    ],
+    "c_garanties": {
+     "adosses": true,
+     "citations": true
+    },
+    "d_appels_en_erreur": [],
+    "etapes_message_2": [
+     "je note ce que tu m'as dit",
+     "je cherche les formations licences, prépas (CPGE) en maths",
+     "je cherche les formations écoles d'ingénieurs",
+     "je cherche les formations BUT en maths, informatique"
+    ],
+    "cout_usd": 0.053472,
+    "latence_s": 41.2,
+    "vert": true
+   }
+  },
+  "verts": 3,
+  "joues": 3
+ },
+ "cote_a_cote_b": {
+  "v2f": {
+   "Q1-parcours-p1": 10,
+   "Q1-parcours-p2": 8,
+   "Q1-parcours-p3": 11
+  },
+  "v2g": {
+   "Q1-parcours-p1": 14,
+   "Q1-parcours-p2": 16,
+   "Q1-parcours-p3": 12
+  }
+ },
+ "echecs_v2f": 1,
+ "gain_net": false,
+ "issue": "3 : pas de gain net, seul le correctif du libellé part en prod"
+}

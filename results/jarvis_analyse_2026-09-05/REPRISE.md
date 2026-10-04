@@ -36,8 +36,8 @@
 Règle amendée par Matteo (04/10 vers 18h45, après le verdict F3, tracée comme telle) : Q2 et Q3 = `suites` appelé et
 C4 vert ; Q1 = clarification acceptée, remplacée par un parcours en deux messages (« Je suis à Lyon, en terminale
 générale avec maths expertes. »). Critère écrit et commité avant le passage (CONTRAT-F2, 6.2 à 6.4). 3 passes du
-parcours, 0,2538 USD : au message 2, filtre `domaines` « maths » près de Lyon, 3 passes sur 3, et 14 à 16 formations
-de maths du Rhône désignées par passe, garanties vertes. Q2 et Q3 verts au critère amendé sur les données F3.
+parcours, 0,2538 USD : au message 2, filtre `domaines` « maths » près de Lyon, 3 passes sur 3, et 12 à 16 formations
+de maths du Rhône désignées par passe (14, 16, 12 ; « 14 à 16 » corrigé le 04/10), garanties vertes. Q2 et Q3 verts au critère amendé sur les données F3.
 **Verdict calculé : go F4, sous la réserve « insertion des masters non éprouvée par le modèle ; rendu prouvé à l'octet
 sur 172 masters »**, que Matteo tranche au go F4. Rapport : `results/demo/2026-10-04-f3bis/`.
 
