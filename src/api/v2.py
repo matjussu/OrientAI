@@ -35,7 +35,10 @@ from typing import Any, Callable
 logger = logging.getLogger("orientia.api.v2")
 
 RACINE = Path(__file__).resolve().parents[2]
-VERSION = "v2f"
+# Version servie : la v2f en prod. `ORIENTIA_V2_VERSION=v2g` sert la v2g du fil des maths (F2), pour le re-banc F3 sur
+# une instance locale (ordre 2026-10-04-1729) ; jamais posée en prod avant F4. Toute autre valeur refuse de démarrer.
+VERSIONS = ("v2f", "v2g")
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2f"
 PROMPT = "v4"
 
 # Empreintes du cerveau v2f (lot B « forme », CONTRAT-forme-lotB v1.0, section 7) : celles du code qui jouera le re-banc
@@ -53,6 +56,23 @@ ATTENDU = {
     "base_sha256": "43bd6039c36d9bda7ff7756da42f803ce7da08b6a4585d45a466bc0b8c3c2545",
     "corpus_sha": "fd3d2ac321f1",
 }
+
+# Empreintes de la v2g (F2, branche feat/fil-maths-f1, code cc150986, base F1 décidée a49826ee3c9f, mesurées le
+# 04/10) : celles du code que le re-banc F3 mesure. Si ce code change avant F3, elles changent avec lui.
+ATTENDU_V2G = {
+    "src_v2_sha": "7bf3d52df15b",
+    "prompt_fichier_sha": "380505e5c9ff",
+    "base_sha256": "a49826ee3c9f7fd65c8b0a89f81d6fe0572f530112fa04f979dad7317560835f",
+    "corpus_sha": "fd3d2ac321f1",
+}
+
+
+def attendu() -> dict:
+    """Les empreintes exigées de la version servie."""
+    if VERSION not in VERSIONS:
+        raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
+    return ATTENDU_V2G if VERSION == "v2g" else ATTENDU
+
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 HEARTBEAT_S = 15.0
@@ -114,7 +134,7 @@ def verifier_empreintes(base: Path) -> dict:
     if erreurs:
         raise V2Indisponible(f"corpus de procédures en défaut : {erreurs[:3]}")
     mesure["corpus_sha"] = hashlib.sha256((kn.CORPUS_DEFAUT / "sections.jsonl").read_bytes()).hexdigest()[:12]
-    ecarts = [f"{k} = {mesure[k][:12]} au lieu de {v[:12]}" for k, v in ATTENDU.items() if mesure.get(k) != v]
+    ecarts = [f"{k} = {mesure[k][:12]} au lieu de {v[:12]}" for k, v in attendu().items() if mesure.get(k) != v]
     if ecarts and _sabotage() != "empreinte_ignoree":
         raise V2Indisponible("ce n'est pas le cerveau mesuré : " + " ; ".join(ecarts))
     return mesure
@@ -135,7 +155,7 @@ def fabrique_mistral(outils) -> Callable[[], tuple[Any, Any]]:
     def fabriquer():
         client = ClientCompte(Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS))
         return client, Pipeline(client, outils=outils, prompt=PROMPT, echeance_s=ECHEANCE_S, connaissance=True,
-                                conversation=True)
+                                conversation=True, fil=VERSION == "v2g")
     return fabriquer
 
 
@@ -190,7 +210,7 @@ def demarrer() -> ServiceV2:
 
     base = chemin_base()
     mesure = verifier_empreintes(base)
-    outils = Outils(chemin_base=base, conversation=True)
+    outils = Outils(chemin_base=base, conversation=True, fil=VERSION == "v2g")
     outils.corpus.index_semantique()          # refuse un index d'une autre version du corpus (comme v2e6)
     empreinte = {"modele": MODELE, "modele_filtre": MODELE_FILTRE, "serveur": SERVEUR, "prompt": PROMPT,
                  "prompt_fichier_sha": mesure["prompt_fichier_sha"], "src_v2_sha": mesure["src_v2_sha"],
@@ -338,6 +358,15 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             fin_tour["cout_usd"] = cout_usd(usage)
             fin_tour["profil_champs"] = sorted(k for k, v in (trace.get("profil_apres") or {}).items() if v)
             fin_tour["garanties"] = {"adosses": trace.get("garantie_adosses"), "citations": trace.get("garantie_citations")}
+            if VERSION == "v2g":
+                # Re-banc F3 (CONTRAT-F2, section 6) : C4 compté à part, et les appels d'outils avec leurs arguments
+                # (filtre domaines, suites). Mesure seulement, jamais dans la trame d'un élève.
+                fin_tour["fil"] = {
+                    "garantie_suites": trace.get("garantie_suites"), "c4_declenche": trace.get("c4_declenche", False),
+                    "c4_seul": trace.get("c4_seul", False), "suites_nommees": trace.get("suites_nommees"),
+                    "phrases_retirees": trace.get("phrases_retirees"),
+                    "appels": [{"nom": o.get("nom"), "arguments": o.get("arguments"), "erreur": o.get("erreur")}
+                               for o in trace.get("outils") or []]}
         yield trame(fin_tour)
         _journal(request_id, cid, t0, r=r, usage=usage)
     finally:
