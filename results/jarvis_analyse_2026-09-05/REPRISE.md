@@ -16,6 +16,21 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 04/10/2026, soir : levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902), ROUGE, pas de F4, rien en prod
+
+- Vérification gratuite d'abord : le libellé validé par Matteo (11263, « Ce chiffre concerne l'ensemble des diplômés du
+  master [Mention] de [université], toutes spécialités confondues ») n'était rendu nulle part. La formule de la
+  réserve (« rendu prouvé à l'octet ») disait trop. Option A validée par Jarvis : en v2g, la ligne Insertion de
+  `lire_fiche` porte le libellé, et « taux non diffusé par la source » sans taux publié (cc5e17c7). Preuve :
+  344 écarts sur 27 711, tous dans le texte des 172 masters rattachés ; v2f 0 écart
+  (`docs/debouches/fil_maths/mesures/portee_insertion.json`). `src_v2_sha` 4c54fb68ae49.
+- Passage (critère CONTRAT-F2 9.3, commité avant ; garde relevée à 0,37 par Jarvis) : 0,3082 USD. QB (UPEC, sans taux)
+  vert 3/3. QA (Actuariat du Mans) vert 1/3 : taux exacts, promotion, garanties vertes partout, mais le libellé mot pour
+  mot n'est écrit qu'une fois (portée reformulée en p2 et p3). Hors critère : « 36 sortis, dont 11 qui poursuivent »,
+  faux 3/3 (populations disjointes). Rapport : `results/demo/2026-10-04-reserve/` (RAPPORT, LECTURE).
+- En attente de Matteo : critère (b) en substance (reco, 0 USD) ou prompt v5 ; correction des libellés
+  sortants/poursuivants avant F4 (reco).
+
 ## 04/10/2026, soir : F3 bis, parcours Q1 et règle amendée (ordre 2026-10-04-1848) : go F4 calculé SOUS RÉSERVE, rien en prod
 
 Règle amendée par Matteo (04/10 vers 18h45, après le verdict F3, tracée comme telle) : Q2 et Q3 = `suites` appelé et

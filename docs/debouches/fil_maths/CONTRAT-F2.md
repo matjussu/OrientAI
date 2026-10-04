@@ -167,6 +167,11 @@ du go F4.
   mention, s'il manque au banc.
 - `lister_valeurs` par domaine (plan des domaines, M3) : pas fait, non demandé par l'ordre.
 - Renouvellement annuel de l'annexe (F0-1) : toujours au contrat débouchés 17.7.
+- **Sortants et poursuivants confondus par le modèle** (passage de levée de réserve, 04/10, 3 réponses sur 3) : la
+  ligne Insertion juxtapose « diplômés sortis des études, suivis à 12 mois » et « diplômés qui poursuivent » sans dire
+  que ce sont deux populations disjointes ; le modèle écrit « 36 sortis, dont 11 qui poursuivent ». Reco : libellés
+  explicites avant F4 (`results/demo/2026-10-04-reserve/LECTURE.md`).
+- `comparer` ne porte pas la portée de l'insertion des masters (9.2).
 
 ## 9. Levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902, Matteo « ok recos », 11365)
 
