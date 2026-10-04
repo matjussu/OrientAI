@@ -26,3 +26,10 @@ Les trois réponses disent « 36 diplômés sortis des études ; 11 autres dipl�
 comptent pas dans ce taux », sans « dont ». Avant le correctif : « dont 11 qui poursuivent » 3 fois sur 3
 (`2026-10-04-reserve/`). La passe 3 ajoute « chaque diplômé pèse environ 3 points dans le taux » (1 sur 36 = 2,78 ;
 chiffre calculé, pas lu, juste à l'arrondi près ; la garantie des chiffres adossés est restée verte).
+
+## Lecture humaine de Jarvis (04/10 à 20h26), tracée comme telle
+
+« (promotion 2024, toutes spécialités du master Actuariat confondues) » porte la portée en substance, au sens exact de
+la décision de Matteo (toutes spécialités confondues, la mention, et l'établissement nommé dans la même réponse).
+**Le vert de la passe 3 vient de cette lecture, pas du décideur**, qui reste tel quel et rend toujours 2 sur 3.
+Verdict retenu : 3 sur 3, go F4 (délégation nommée de Matteo, 11375).

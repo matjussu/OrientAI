@@ -294,3 +294,11 @@ Témoin, joué avant le passage sur les 3 réponses QA d'avant le correctif (`20
 3 sur 3, toutes par (e) ; (b) en substance y est vert 3 sur 3.
 
 Vert : F4 (délégation nommée, Matteo 11375). Rouge : stop, retour à Jarvis.
+
+### 11.1 Verdict (04/10)
+
+Décideur : **2 sur 3** (passe 3 rouge au critère (b) : « toutes spécialités du master Actuariat confondues » n'est pas la
+chaîne contiguë exigée). Correctif des effectifs vert 3 sur 3 (aucun « dont »). 0,1352 USD,
+`results/demo/2026-10-04-qa-rejeu/`. **Lecture humaine de Jarvis (04/10 à 20h26)** : cette forme porte la portée en
+substance au sens de la décision de Matteo ; le vert de la passe 3 vient de cette lecture et non du décideur, qui n'est
+pas modifié. Verdict retenu : 3 sur 3, go F4 sur délégation nommée (Matteo 11375).
