@@ -192,7 +192,7 @@ Instance locale v2g (`ORIENTIA_V2_VERSION=v2g`, code de la branche, base a49826e
 question dans sa propre conversation. Plafond 0,3 USD ; garde avant chaque tour : arrêt à 0,27 (un tour sans coût
 rendu compte pour 0,10). Estimation, sur la Q8 de F3 (une question d'insertion de masters) : 0,043 à 0,046 USD par
 tour, soit environ 0,27 pour les 6 tours ; la garde peut donc couper le dernier tour, et un passage coupé n'est pas
-vert. Joueur et décideur : `results/demo/2026-10-04-reserve/`.
+vert. **Garde relevée avant le passage** (go de Jarvis, 04/10 vers 19h11, « go 0,4 ») : plafond 0,4, arrêt à 0,37, pour qu'une passe ne soit pas coupée par la garde ; le critère ne change pas. Joueur et décideur : `results/demo/2026-10-04-reserve/`.
 
 - **QA** : « Le master Actuariat du Mans, il insère bien ? » (texte de l'ordre). Fiche attendue mm:1703353WK73P.
 - **QB** : un master du fil sans taux publié, choisi par script (`jouer.py`, `master_sans_taux`) : parmi les masters

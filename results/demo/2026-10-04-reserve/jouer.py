@@ -3,7 +3,7 @@ docs/debouches/fil_maths/CONTRAT-F2.md, section 9.3).
 
 Même requête que F3 et F3 bis (lire_flux de scripts/prod/fumee_v2.py), vers l'instance LOCALE v2g. Deux questions,
 trois passes, chaque question dans sa propre conversation, jouées dans l'ordre p1 QA, p1 QB, p2 QA... Payant : sur go.
-Garde avant chaque tour : arrêt à 0,27 USD (plafond 0,3). Un tour sans coût rendu compte pour 0,10 USD.
+Garde avant chaque tour : arrêt à 0,37 USD (plafond 0,4, go de Jarvis du 04/10 vers 19h11). Un tour sans coût rendu compte pour 0,10 USD.
 
     .venv/bin/python results/demo/2026-10-04-reserve/jouer.py --choix     # sans appel : affiche le master de QB
 """
@@ -28,7 +28,7 @@ URL = os.environ.get("ORIENTIA_F3_URL", "http://127.0.0.1:8799")
 ICI = Path(__file__).resolve().parent
 BASE = RACINE / "data/processed/base_etape_c.sqlite"
 PASSES = 3
-ARRET_USD = 0.27
+ARRET_USD = 0.37
 COUT_INCONNU_USD = 0.10
 QA = ("QA", "mm:1703353WK73P", "Le master Actuariat du Mans, il insère bien ?")     # texte de l'ordre
 QB_ATTENDU = "mm:1501103J3WM1"

@@ -134,7 +134,7 @@ def main() -> int:
           f"**Verdict : {'VERT, go F4' if verdict else 'ROUGE, stop, pas de F4'}.** Critère écrit et commité avant le "
           "passage : `docs/debouches/fil_maths/CONTRAT-F2.md`, 9.3. Calcul : `decider.py` -> `decision.json`.", "",
           f"- Instance : {json.dumps(rep.get('health_avant'), ensure_ascii=False)}",
-          f"- Coût réel : {rep.get('cout_total_usd')} USD (garde 0,27, plafond 0,3) ; arrêt : {rep.get('arret') or 'aucun'}",
+          f"- Coût réel : {rep.get('cout_total_usd')} USD (garde 0,37, plafond 0,4) ; arrêt : {rep.get('arret') or 'aucun'}",
           f"- Taux publiés de la base pour QA (mm:1703353WK73P) : {taux} ; QB : {rep.get('qb_choisi')}", ""]
     for l in lignes:
         md += [f"## {l['id']} : {'vert' if l['vert'] else 'ROUGE'}", "",
