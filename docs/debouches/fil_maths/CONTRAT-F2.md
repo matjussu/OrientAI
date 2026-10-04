@@ -133,9 +133,11 @@ maths ne répondrait pas à la question de l'élève ; la « recherche équivale
 
 Go F4 si : Q2 et Q3 verts au critère amendé (6.2), parcours Q1 vert (6.3), et critères 2, 4 et 6 de la section 6
 verts (inchangés depuis F3). **Le critère de l'insertion des masters reste « non éprouvé »** (0 chiffre cité dans les
-36 réponses). Lecture proposée, à confirmer par Jarvis avant le passage : il ne bloque pas le go, parce que le rendu
+36 réponses). Validé par Jarvis le 04/10, avant le passage : il ne bloque pas le verdict calculé, parce que le rendu
 de l'insertion d'un master (libellé, établissement, promotion) est prouvé à part, à l'octet, sur les 172 masters
-(`mesures/decisions_11360.json`). Il reste porté comme réserve dans le verdict.
+(`mesures/decisions_11360.json`). Condition : il apparaît EN TÊTE du verdict comme une réserve explicite, avec ces mots :
+« insertion des masters non éprouvée par le modèle ; rendu prouvé à l'octet sur 172 masters ». Matteo tranche au moment
+du go F4.
 
 ## 7. Questions ouvertes (pour Matteo, pas tranchées ici)
 
