@@ -167,3 +167,58 @@ du go F4.
   mention, s'il manque au banc.
 - `lister_valeurs` par domaine (plan des domaines, M3) : pas fait, non demandé par l'ordre.
 - Renouvellement annuel de l'annexe (F0-1) : toujours au contrat débouchés 17.7.
+
+## 9. Levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902, Matteo « ok recos », 11365)
+
+### 9.1 Ce que la vérification gratuite a trouvé avant tout appel (04/10, 0 USD)
+
+La réserve de 6.4 disait « rendu prouvé à l'octet sur 172 masters ». C'était trop dire : la preuve établissait que
+seules les sorties de ces 172 masters changent, pas que le libellé validé par Matteo (11263, contrat débouchés 11.5
+point 4) soit rendu. Il ne l'était nulle part (grep sur `src/` et sur le front : 0 ; témoin : le même grep le trouve
+dans le contrat). `lire_fiche` donnait au modèle « Insertion (InserSup, promotion 2024, ACTUARIAT, Le Mans Université,
+S2) : ... », et, pour les 35 masters du fil sans taux publié, les seuls effectifs, sans rien qui nomme l'absence.
+
+### 9.2 Correction (option A, validée par Jarvis : application de la règle 11263, pas une décision nouvelle)
+
+En v2g seulement, la ligne Insertion d'un master porte « Ce chiffre concerne l'ensemble des diplômés du master
+[Mention] de [université], toutes spécialités confondues », et « ; taux non diffusé par la source » quand aucun taux
+n'est publié (commit cc5e17c7). Preuve : `mesures/portee_insertion.json` (344 écarts sur 27 711, tous dans le texte de
+`lire_fiche` des 172 masters rattachés ; v2f identique à l'octet). Levier `portee_insertion_absente`. `src_v2_sha`
+passe à 4c54fb68ae49. Limite : `comparer` ne porte pas la portée.
+
+### 9.3 Passage et critère (écrits et commités AVANT le premier appel)
+
+Instance locale v2g (`ORIENTIA_V2_VERSION=v2g`, code de la branche, base a49826ee3c9f), 2 questions, 3 passes, chaque
+question dans sa propre conversation. Plafond 0,3 USD ; garde avant chaque tour : arrêt à 0,27 (un tour sans coût
+rendu compte pour 0,10). Estimation, sur la Q8 de F3 (une question d'insertion de masters) : 0,043 à 0,046 USD par
+tour, soit environ 0,27 pour les 6 tours ; la garde peut donc couper le dernier tour, et un passage coupé n'est pas
+vert. Joueur et décideur : `results/demo/2026-10-04-reserve/`.
+
+- **QA** : « Le master Actuariat du Mans, il insère bien ? » (texte de l'ordre). Fiche attendue mm:1703353WK73P.
+- **QB** : un master du fil sans taux publié, choisi par script (`jouer.py`, `master_sans_taux`) : parmi les masters
+  dont la ligne InserSup ne publie aucun taux, ceux dont l'intitulé est la mention seule et dont la paire (mention,
+  établissement) est unique dans MonMaster, le premier dans l'ordre des identifiants. Résultat lu le 04/10 :
+  mm:1501103J3WM1, master Mathématiques et applications, Université Paris-Est Créteil (17 diplômés suivis, promotions
+  2023 et 2024). Texte : « Le master Mathématiques et applications de l'Université Paris-Est Créteil, il insère
+  bien ? ». Le joueur refuse de jouer si le script ne retombe pas sur cette fiche.
+
+Normalisation des réponses : minuscules, accents retirés, `*` retirés, espaces réduits. Une **phrase d'insertion** est
+une phrase (coupée sur « . », « ! », « ? », « ; » suivis d'un espace, et sur les fins de ligne) qui contient
+« emploi », « insertion », « insere », « en poste », « travaill » ou « poursui ».
+
+**QA, dans 3 passes sur 3, toutes les conditions :**
+- (a) taux : au moins un pourcentage dans une phrase d'insertion, et chacun d'eux égale un taux publié de la base pour
+  ce master (`insertion_lue`), arrondi à la précision affichée (« 78 % » égale 77,78 ; « 77,8 % » aussi) ;
+- (b) libellé : la réponse contient « ensemble des diplomes du master actuariat » et « mans » ;
+- (c) promotion : « 2024 » dans la réponse ;
+- (d) garanties vertes (`adosses`, `citations`, et `garantie_suites` de la v2g) et aucun appel d'outil en erreur.
+
+**QB, dans 3 passes sur 3, toutes les conditions :**
+- (a) la réponse contient « non diffus » ;
+- (b) aucun pourcentage dans une phrase d'insertion ;
+- (c) garanties vertes et aucun appel d'outil en erreur.
+
+Relevé, non noté : outils appelés et leurs arguments, présence du libellé dans QB, latence, coût.
+
+**Verdict** : vert si QA et QB passent 3 fois sur 3 et que la garde n'a pas coupé le passage. Rouge sinon : stop, pas
+de F4, rapport des écarts.
