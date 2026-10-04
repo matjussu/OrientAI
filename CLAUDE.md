@@ -6,7 +6,10 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
 
 ## 1. Statut (02/10/2026)
 
-- **Prod : le cerveau v2 seul, version v2f depuis le 01/10 au soir** (lot B « forme », `docs/forme/`).
+- **Prod : le cerveau v2 seul, version v2g depuis le 04/10 à 20h34** (fil des maths, F4 :
+  `docs/debouches/fil_maths/CONTRAT-F2.md`, décision de Matteo 11375 ; back `53636b42`, `src_v2_sha 5433d6b5a824`,
+  base `a49826ee3c9f` dans `data/embeddings/base_c_20261004_fil/`). La v2g = v2f + filtre `domaines`, outil `suites`,
+  contrôle C4. Ce qui suit décrit la v2f (lot B « forme », `docs/forme/`), servie du 01/10 au 04/10.
   `https://orientia-api-production.up.railway.app` sert `/v2/answer/stream` (v2f : GLM 5.3, prompt v4, point d'accès
   Mistral UE). Le front Vercel le relaie depuis le 28/09. Témoin : `GET /health` (public), dont le bloc `v2` porte les
   empreintes que le canary exige (`docs/prod/empreintes_attendues.json`). Relu le 02/10 à 17:55Z, après le correctif

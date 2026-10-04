@@ -302,3 +302,11 @@ chaîne contiguë exigée). Correctif des effectifs vert 3 sur 3 (aucun « dont 
 `results/demo/2026-10-04-qa-rejeu/`. **Lecture humaine de Jarvis (04/10 à 20h26)** : cette forme porte la portée en
 substance au sens de la décision de Matteo ; le vert de la passe 3 vient de cette lecture et non du décideur, qui n'est
 pas modifié. Verdict retenu : 3 sur 3, go F4 sur délégation nommée (Matteo 11375).
+
+## 12. F4 : en prod le 04/10/2026 à 20h34 (ordre 2026-10-04-2006, délégation nommée de Matteo 11375)
+
+Merge d84550f8 de #233, déploiement Railway 53636b42 SUCCESS, base a49826ee3c9f dans `base_c_20261004_fil/`.
+Témoins : `/health` v2g conforme (5433d6b5a824, a49826ee3c9f, 367e5dd24c7e), canary vert, un vrai tour du parcours Q1
+(message 2 : 14 formations du Rhône rangées en maths) et de Q3 (`suites`), garanties vertes
+(`results/demo/2026-10-04-f4-temoins/`). Retour arrière : variable vers `base_c_20261003_m2`, puis revert du merge
+(REPRISE, entrée du 04/10 à 20h34).
