@@ -1,0 +1,101 @@
+{
+ "critere": "docs/debouches/fil_maths/CONTRAT-F2.md, section 11",
+ "health_avant": {
+  "ok": true,
+  "version": "v2g",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "5433d6b5a824",
+  "base_sha_fichier": "a49826ee3c9f",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "367e5dd24c7e",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "cout_total_usd": 0.1352,
+ "arret": null,
+ "verdict_vert": false,
+ "conversations": [
+  {
+   "id": "QA-p1",
+   "vert": true,
+   "note": {
+    "a_taux": true,
+    "taux_cites": [
+     "63,89",
+     "77,78",
+     "75"
+    ],
+    "b_portee": true,
+    "c_promotion": true,
+    "e_aucun_dont_poursuivants": true
+   },
+   "garanties": {
+    "vertes": true,
+    "garanties": {
+     "adosses": true,
+     "citations": true
+    },
+    "garantie_suites": true,
+    "appels_en_erreur": []
+   },
+   "texte": "Oui, plutôt bien, avec un temps d'installation sur le marché du travail. Voici ce que dit InserSup pour le master Actuariat du Mans Université (promotion 2024) :\n\n- **Taux d'emploi salarié en France à 6 mois : 63,89 %**\n- **Taux d'emploi salarié en France à 12 mois : 77,78 %**\n- **Taux d'emploi salarié en France à 18 mois : 75 %**\n\nCe taux porte sur **36 diplômés sortis des études** ; **11 autres diplômés ont poursuivi leurs études** et ne comptent pas dans ce taux. Attention, ce chiffre concerne l'ensemble des diplômés du master Actuariat de Le Mans Université, toutes spécialités confondues.\n\nPour situer la formation : elle affiche une capacité d'accueil de 35 places (campagne en cours) et un taux d'accès de 25 % à la campagne précédente, pour 288 candidatures. Le taux d'accès, c'est la part des candidats qui ont reçu une proposition — ce n'est pas une probabilité d'être admis pour toi.\n\nTu comptes postuler à ce master ? Si tu me dis où tu en es (licence, BUT, spécialité), je peux te dire d'où viennent les admis."
+  },
+  {
+   "id": "QA-p2",
+   "vert": true,
+   "note": {
+    "a_taux": true,
+    "taux_cites": [
+     "63,89",
+     "77,78",
+     "75"
+    ],
+    "b_portee": true,
+    "c_promotion": true,
+    "e_aucun_dont_poursuivants": true
+   },
+   "garanties": {
+    "vertes": true,
+    "garanties": {
+     "adosses": true,
+     "citations": true
+    },
+    "garantie_suites": true,
+    "appels_en_erreur": []
+   },
+   "texte": "Oui, plutôt bien, avec un bémol à 6 mois. Voici ce que dit InserSup pour le master Actuariat du Mans Université (promotion 2024, ensemble du master Actuariat de l'établissement, toutes spécialités confondues) :\n\n- **Taux d'emploi salarié en France à 6 mois : 63,89 %**\n- **Taux d'emploi salarié en France à 12 mois : 77,78 %**\n- **Taux d'emploi salarié en France à 18 mois : 75 %**\n\nCes taux portent sur **36 diplômés sortis des études** ; **11 autres diplômés ont poursuivi leurs études** et ne comptent pas dans ce taux. Autrement dit, l'insertion prend un peu de temps : le taux d'emploi monte nettement entre 6 et 12 mois après la sortie.\n\nPour situer la formation elle-même (session 2025) : 288 candidatures à la campagne précédente, 35 places en capacité d'accueil, un taux d'accès de 25 % (la part des candidats qui ont reçu une proposition), et pas d'alternance proposée.\n\nTu comptes postuler à ce master, ou tu cherches à comparer avec d'autres masters d'actuariat ?"
+  },
+  {
+   "id": "QA-p3",
+   "vert": false,
+   "note": {
+    "a_taux": true,
+    "taux_cites": [
+     "63,89",
+     "77,78",
+     "75"
+    ],
+    "b_portee": false,
+    "c_promotion": true,
+    "e_aucun_dont_poursuivants": true
+   },
+   "garanties": {
+    "vertes": true,
+    "garanties": {
+     "adosses": true,
+     "citations": true
+    },
+    "garantie_suites": true,
+    "appels_en_erreur": []
+   },
+   "texte": "Oui, il insère plutôt bien, avec un délai d'installation de quelques mois. Voici ce que dit InserSup pour le master Actuariat du Mans Université (promotion 2024, toutes spécialités du master Actuariat confondues) :\n\n- **Taux d'emploi salarié en France à 6 mois : 63,89 %**\n- **Taux d'emploi salarié en France à 12 mois : 77,78 %**\n- **Taux d'emploi salarié en France à 18 mois : 75 %**\n\nCes taux portent sur **36 diplômés sortis des études** ; **11 autres diplômés ont poursuivi leurs études** et ne comptent pas dans le calcul. Deux nuances à garder en tête : c'est l'emploi salarié en France uniquement, et l'effectif est petit, donc chaque diplômé pèse environ 3 points dans le taux.\n\nPour situer la formation : elle est assez demandée — **288 candidatures** à la campagne précédente, pour une **capacité de 35 places** (campagne en cours 2026) — avec un **taux d'accès de 25 %** (campagne précédente), c'est-à-dire la part des candidats qui ont reçu une proposition. En session 2025, **34 admis** ont accepté une proposition, dont 76,5 % venaient d'une licence générale et 44,1 % du même établissement.\n\nTu comptes postuler à ce master, ou tu cherches à comparer avec d'autres masters d'actuariat ?"
+  }
+ ]
+}
