@@ -35,38 +35,35 @@ from typing import Any, Callable
 logger = logging.getLogger("orientia.api.v2")
 
 RACINE = Path(__file__).resolve().parents[2]
-# Version servie : la v2f en prod. `ORIENTIA_V2_VERSION=v2g` sert la v2g du fil des maths (F2), pour le re-banc F3 sur
-# une instance locale (ordre 2026-10-04-1729) ; jamais posée en prod avant F4. Toute autre valeur refuse de démarrer.
+# Version servie : la v2g depuis F4 du fil des maths (ordre 2026-10-04-2006, décision de Matteo 11375 :
+# CONTRAT-F2, sections 10 et 11). `ORIENTIA_V2_VERSION=v2f` exige les empreintes de la v2f mesurée (lot B), que ce code
+# ne porte plus : elle refuse de démarrer, et le retour arrière passe par le revert du merge, pas par la variable.
+# Toute autre valeur refuse de démarrer.
 VERSIONS = ("v2f", "v2g")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2f"
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2g"
 PROMPT = "v4"
 
-# Empreintes du cerveau v2f (lot B « forme », CONTRAT-forme-lotB v1.0, section 7) : celles du code qui jouera le re-banc
-# (results/multiversion/2026-10-xx_v2f/). Si le code change avant les bancs, elles changent avec lui, et la mise en prod
-# exige qu'elles égalent celles des manifestes du re-banc. Avant le lot B : src_v2_sha e7a56e1904ce et prompt
-# b891c4ecff1b (bancs de l'étape 5, results/multiversion/2026-09-27_v2e5/). Les changer, c'est servir autre chose que ce
-# qui a été mesuré. Base C : c84404ba22aa depuis le socle du graphe des débouchés (ordre 2026-10-02-2125,
-# docs/debouches/socle/) ; avant, 338a2e7c6482 (correctif des bachelors d'écoles d'ingénieurs, ordre 2026-10-02-1910),
-# et 2472b5f03105. Le socle ne change la sortie des outils que pour les 20 fiches dont le lien d'insertion attend une
-# relecture (preuve à l'octet, docs/debouches/socle/RAPPORT.md) ; le cerveau mesuré (src_v2_sha) est le même.
-# Cette empreinte changera encore avec les décisions de Matteo sur ces 20 liens (data/reference/debouches/).
+# Empreintes du cerveau servi (v2g, branche feat/fil-maths-f1, base F1 décidée a49826ee3c9f, mesurées le 04/10) : F2
+# (filtre domaines, outil suites, contrôle C4), plus la portée de l'insertion des masters dans lire_fiche (contrat
+# débouchés 11.5 point 4 ; seul le texte des 172 masters rattachés diffère de 7bf3d52df15b, mesuré en F3 et F3 bis :
+# docs/debouches/fil_maths/mesures/portee_insertion.json), plus le libellé des effectifs sortants et poursuivants
+# (Matteo 11372 ; seul le texte des 211 fiches qui portent les deux effectifs change :
+# docs/debouches/fil_maths/mesures/effectifs_insertion.json). Mesuré par le re-jeu de QA
+# (results/demo/2026-10-04-qa-rejeu/). Les changer, c'est servir autre chose que ce qui a été mesuré.
 ATTENDU = {
-    "src_v2_sha": "54c2ee199c5c",
-    "prompt_fichier_sha": "380505e5c9ff",
-    "base_sha256": "43bd6039c36d9bda7ff7756da42f803ce7da08b6a4585d45a466bc0b8c3c2545",
-    "corpus_sha": "fd3d2ac321f1",
-}
-
-# Empreintes de la v2g (F2, branche feat/fil-maths-f1, base F1 décidée a49826ee3c9f, mesurées le 04/10) : celles du
-# code que mesure le passage de levée de réserve (ordre 2026-10-04-1902), c'est-à-dire F2 plus la portée de l'insertion
-# des masters dans lire_fiche (contrat débouchés 11.5 point 4). F3 et F3 bis ont mesuré 7bf3d52df15b : seul le texte
-# de lire_fiche des 172 masters rattachés diffère (docs/debouches/fil_maths/mesures/portee_insertion.json). Puis le
-# libellé des effectifs sortants et poursuivants (Matteo 11372, ordre 2026-10-04-2006) : seul le texte de lire_fiche des
-# 211 fiches qui portent les deux effectifs change (docs/debouches/fil_maths/mesures/effectifs_insertion.json).
-ATTENDU_V2G = {
     "src_v2_sha": "5433d6b5a824",
     "prompt_fichier_sha": "380505e5c9ff",
     "base_sha256": "a49826ee3c9f7fd65c8b0a89f81d6fe0572f530112fa04f979dad7317560835f",
+    "corpus_sha": "fd3d2ac321f1",
+}
+
+# Empreintes de la v2f mesurée (lot B « forme », CONTRAT-forme-lotB v1.0, section 7), servie jusqu'à F4 : base
+# 43bd6039c36d (domaines M2). Historique des bases avant elle : c84404ba22aa (socle), 338a2e7c6482 (bachelors),
+# 2472b5f03105. Gardées pour que `ORIENTIA_V2_VERSION=v2f` refuse ce code plutôt que de le servir sous un faux nom.
+ATTENDU_V2F = {
+    "src_v2_sha": "54c2ee199c5c",
+    "prompt_fichier_sha": "380505e5c9ff",
+    "base_sha256": "43bd6039c36d9bda7ff7756da42f803ce7da08b6a4585d45a466bc0b8c3c2545",
     "corpus_sha": "fd3d2ac321f1",
 }
 
@@ -75,7 +72,7 @@ def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return ATTENDU_V2G if VERSION == "v2g" else ATTENDU
+    return ATTENDU if VERSION == "v2g" else ATTENDU_V2F
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
