@@ -229,6 +229,8 @@ def test_pipeline_v2f_sans_rien_de_neuf():
 
 # ── Portée de l'insertion d'un master (contrat débouchés 11.5 point 4, Matteo 11263 ; ordre 2026-10-04-1902) ──────
 PORTEE = "Ce chiffre concerne l'ensemble des diplômés du master"
+EFFECTIFS_LE_MANS = ("36 diplômés sortis des études, sur lesquels porte le taux d'emploi ; 11 autres diplômés ont "
+                     "poursuivi leurs études et ne comptent pas dans ce taux")
 
 
 def _ligne_insertion(outils, id_: str) -> str:
@@ -259,7 +261,7 @@ def test_v2g_insertion_master_sans_taux_dit_non_diffuse(fil):
 @SANS_BASE
 def test_v2f_insertion_master_inchangee():
     ligne = _ligne_insertion(o.Outils(), "mm:1703353WK73P")
-    assert PORTEE not in ligne and ligne.endswith("diplômés qui poursuivent 11 diplômés")
+    assert PORTEE not in ligne and ligne.endswith(EFFECTIFS_LE_MANS)
 
 
 @SANS_BASE
@@ -268,3 +270,25 @@ def test_sabotage_portee_insertion_absente_fait_rougir(fil, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "portee_insertion_absente")
     assert PORTEE not in _ligne_insertion(fil, "mm:1703353WK73P")
     assert "non diffusé" not in _ligne_insertion(fil, _master_sans_taux())
+
+
+# ── Sortants et poursuivants : deux populations disjointes (Matteo 11372 ; ordre 2026-10-04-2006) ─────────────────
+@SANS_BASE
+@pytest.mark.parametrize("fil_actif", [False, True])
+def test_effectifs_insertion_disent_qu_ils_s_additionnent(fil, fil_actif):
+    ligne = _ligne_insertion(fil if fil_actif else o.Outils(), "mm:1703353WK73P")
+    assert EFFECTIFS_LE_MANS in ligne and "diplômés qui poursuivent" not in ligne
+
+
+@SANS_BASE
+def test_effectifs_sans_poursuivants_inchanges(fil):
+    ligne = _ligne_insertion(fil, _master_sans_taux())
+    assert "diplômés sortis des études, suivis à 12 mois" in ligne and "autres diplômés" not in ligne
+
+
+@SANS_BASE
+def test_sabotage_effectifs_juxtaposes_fait_rougir(fil, monkeypatch):
+    assert EFFECTIFS_LE_MANS in _ligne_insertion(fil, "mm:1703353WK73P")
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "effectifs_juxtaposes")
+    ligne = _ligne_insertion(o.Outils(), "mm:1703353WK73P")
+    assert EFFECTIFS_LE_MANS not in ligne and ligne.endswith("diplômés qui poursuivent 11 diplômés")

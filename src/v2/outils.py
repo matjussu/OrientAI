@@ -60,7 +60,7 @@ AUTRES_MAX = 12
 # (F-NINF-21 et F-NSAN-10 : 0 candidat). Amendement v2 du contrat, section 3.
 RAYON_COMMUNE_KM = 20.0
 SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
-             "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente")
+             "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -637,7 +637,7 @@ class Outils:
         valeurs = _valeurs_structurees(fiche["formation"]["id"], gardees, self.libelles)
         if detail or "insertion" in gardees:
             for lg in fiche["insertion"]:
-                chiffres = [f"{lib} {_fr(lg[col])} {u}" for col, lib, u in INSERTION_RENDUE if lg.get(col) is not None]
+                chiffres = _chiffres_insertion(lg)
                 if chiffres:
                     ligne = (f"- Insertion ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']}, "
                              f"{lg['etablissement']}, {f._renvoi(sources, lg['source_id'])}) : " + " ; ".join(chiffres))
@@ -932,6 +932,22 @@ def _option(f: dict) -> str:
 
 def _fr(v) -> str:
     return str(int(v)) if float(v).is_integer() else f"{v}".replace(".", ",")
+
+
+def _chiffres_insertion(lg: dict) -> list[str]:
+    """Chiffres d'une ligne d'insertion. Sortants et poursuivants sont deux populations disjointes (contrat débouchés,
+    population « hors poursuivants » ; Polytechnique : 22 sortants pour 521 poursuivants) : juxtaposés, le modèle
+    écrivait « 36 sortis, dont 11 qui poursuivent » (3 réponses sur 3, results/demo/2026-10-04-reserve/LECTURE.md).
+    Libellé accepté par Matteo (11372)."""
+    paire = (lg.get("effectif_sortants") is not None and lg.get("effectif_poursuivants") is not None
+             and sabotage() != "effectifs_juxtaposes")
+    chiffres = [f"{lib} {_fr(lg[col])} {u}" for col, lib, u in INSERTION_RENDUE
+                if lg.get(col) is not None and not (paire and col in ("effectif_sortants", "effectif_poursuivants"))]
+    if paire:
+        chiffres.append(f"{_fr(lg['effectif_sortants'])} diplômés sortis des études, sur lesquels porte le taux "
+                        f"d'emploi ; {_fr(lg['effectif_poursuivants'])} autres diplômés ont poursuivi leurs études et "
+                        "ne comptent pas dans ce taux")
+    return chiffres
 
 
 def _portee_insertion_master(lg: dict) -> str:

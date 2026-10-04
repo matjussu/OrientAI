@@ -60,9 +60,11 @@ ATTENDU = {
 # Empreintes de la v2g (F2, branche feat/fil-maths-f1, base F1 décidée a49826ee3c9f, mesurées le 04/10) : celles du
 # code que mesure le passage de levée de réserve (ordre 2026-10-04-1902), c'est-à-dire F2 plus la portée de l'insertion
 # des masters dans lire_fiche (contrat débouchés 11.5 point 4). F3 et F3 bis ont mesuré 7bf3d52df15b : seul le texte
-# de lire_fiche des 172 masters rattachés diffère (docs/debouches/fil_maths/mesures/portee_insertion.json).
+# de lire_fiche des 172 masters rattachés diffère (docs/debouches/fil_maths/mesures/portee_insertion.json). Puis le
+# libellé des effectifs sortants et poursuivants (Matteo 11372, ordre 2026-10-04-2006) : seul le texte de lire_fiche des
+# 211 fiches qui portent les deux effectifs change (docs/debouches/fil_maths/mesures/effectifs_insertion.json).
 ATTENDU_V2G = {
-    "src_v2_sha": "4c54fb68ae49",
+    "src_v2_sha": "5433d6b5a824",
     "prompt_fichier_sha": "380505e5c9ff",
     "base_sha256": "a49826ee3c9f7fd65c8b0a89f81d6fe0572f530112fa04f979dad7317560835f",
     "corpus_sha": "fd3d2ac321f1",

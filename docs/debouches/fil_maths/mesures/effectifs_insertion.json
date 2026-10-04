@@ -1,0 +1,37 @@
+{
+ "date": "2026-10-04",
+ "ordre": "2026-10-04-2006 (libellé accepté par Matteo, 11372)",
+ "libelle": "X diplômés sortis des études, sur lesquels porte le taux d'emploi ; Y autres diplômés ont poursuivi leurs études et ne comptent pas dans ce taux",
+ "commande": "preuve_socle.py dump, ancien = git archive 7ddf6571 (src, data/reference) en copie jetable, nouveau = arbre de la branche ; comparer",
+ "v2g_base_decidee_a49826ee3c9f": {
+  "sorties_comparees": 27711,
+  "identiques": 27289,
+  "ecarts": 422,
+  "ecarts_par_sortie": {
+   "v2_lire_fiche": 422
+  },
+  "fiches_dans_un_ecart": 211
+ },
+ "v2f_base_f9ac61bd1cc8_equivalente_a_la_prod": {
+  "sorties_comparees": 27711,
+  "identiques": 27563,
+  "ecarts": 148,
+  "ecarts_par_sortie": {
+   "v2_lire_fiche": 148
+  },
+  "fiches_dans_un_ecart": 74
+ },
+ "equivalence_prod": "f9ac61bd1cc8 rend les 27 711 sorties de la prod 43bd6039c36d à l'octet, avec témoin (RAPPORT-F1, l.28-31)",
+ "verdict": {
+  "fiches_en_ecart_egales_aux_fiches_portant_les_deux_effectifs": {
+   "v2g": 211,
+   "v2f": 74
+  },
+  "seule_cle_changee": "texte",
+  "seule_la_ligne_insertion_change": true,
+  "lignes_sans_poursuivants_inchangees": "vrai par construction et par test (test_effectifs_sans_poursuivants_inchanges)"
+ },
+ "temoin_positif": "la même comparaison voit les écarts dans la même session ; le reste (comparer, trames, /v2/fiches, recherches) est à 0",
+ "falsification": "ORIENTIA_SABOTAGE_V2=effectifs_juxtaposes : test_effectifs_insertion_disent_qu_ils_s_additionnent (v2f et v2g) et test_v2f_insertion_master_inchangee rougissent",
+ "limite": "les libellés structurés (valeurs, trame formations) gardent « diplômés sortis des études, suivis à 12 mois » et « diplômés qui poursuivent » : seul le texte vu par le modèle change"
+}
