@@ -43,9 +43,11 @@ effectif_cohorte_national;LAS;las;psup
 effectif_cohorte_national;PASS;pass;psup
 effectif_poursuivants;Formation ingénieur;ingenieur_cycle;psup
 effectif_poursuivants;Licence générale;licence;psup
+effectif_poursuivants;Master LMD;master;mm
 effectif_poursuivants;but;but;psup
 effectif_sortants;Formation ingénieur;ingenieur_cycle;psup
 effectif_sortants;Licence générale;licence;psup
+effectif_sortants;Master LMD;master;mm
 effectif_sortants;but;but;psup
 passage_mmopk_1_an_national;LAS;las;psup
 passage_mmopk_1_an_national;PASS;pass;psup
@@ -67,6 +69,7 @@ passage_pass_las_ensemble_national;LAS;las;psup
 passage_pass_las_ensemble_national;PASS;pass;psup
 salaire_median_net;Formation ingénieur;ingenieur_cycle;psup
 salaire_median_net;Licence générale;licence;psup
+salaire_median_net;Master LMD;master;mm
 salaire_median_net;but;but;psup
 sante.capacites_universite;universite_panel;las;psup
 sante.capacites_universite;universite_panel;pass;psup
@@ -77,8 +80,10 @@ sante.reforme_2027;national;pass;psup
 taux_emploi;BTS;bts;psup
 taux_emploi_salarie_fr;Formation ingénieur;ingenieur_cycle;psup
 taux_emploi_salarie_fr;Licence générale;licence;psup
+taux_emploi_salarie_fr;Master LMD;master;mm
 taux_emploi_salarie_fr;but;but;psup
 taux_emploi_stable;Formation ingénieur;ingenieur_cycle;psup
 taux_emploi_stable;Licence générale;licence;psup
+taux_emploi_stable;Master LMD;master;mm
 taux_emploi_stable;but;but;psup
 taux_poursuite_etudes;BTS;bts;psup

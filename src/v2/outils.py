@@ -33,6 +33,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from src.base_c import outils as bc
+from src.collect.insertion import norme_libelle
 from src.eval.format_d import INSERTION_RENDUE, Formats
 from src.v2.profil import MettreAJourProfil, MettreAJourProfilE5
 
@@ -59,7 +60,7 @@ AUTRES_MAX = 12
 # (F-NINF-21 et F-NSAN-10 : 0 candidat). Amendement v2 du contrat, section 3.
 RAYON_COMMUNE_KM = 20.0
 SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
-             "appel_entier_refuse", "zone_ignoree")
+             "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -190,6 +191,41 @@ class ChercherConnaissance(_Outil):
                                          "T7 bourses et aides ; T8 césure ; T9 handicap, apprentissage, mobilité")
 
 
+# ── Fil des maths, marche F2 (version v2g seulement) ───────────────────────────────────────
+# Ordre 2026-10-04-1548, choix A de Matteo (outil « suites », 04/10). Clés : les 12 domaines principaux de la vue
+# rangement_lu, extraites de la base a49826ee3c9f par script le 04/10 (SELECT DISTINCT cle ... role = 'principal').
+DomaineCle = Literal["arts", "droit", "eco_gestion", "info", "ingenieur", "lettres_com", "maths", "physique_chimie", "sante", "sciences_humaines", "sport", "vie"]
+DESCRIPTION_DOMAINES = ("domaines PRINCIPAUX de la formation, ex. « maths » ; le résultat donne aussi le nombre de "
+                        "formations par type")
+
+
+class ChercherFormationsFil(ChercherFormations):
+    """Formations post-bac (Parcoursup et apprentissage) qui passent TOUS les filtres. Plusieurs types, plusieurs
+    filières et plusieurs domaines se combinent dans un seul appel. Rend le nombre total, si la liste est tronquée, et
+    combien de formations sont écartées faute de valeur."""
+    domaines: list[DomaineCle] | None = Field(None, description=DESCRIPTION_DOMAINES)
+
+
+class ChercherMastersFil(ChercherMasters):
+    """Masters MonMaster (informatique et maths) qui passent tous les filtres."""
+    domaines: list[DomaineCle] | None = Field(None, description=DESCRIPTION_DOMAINES)
+
+
+class Suites(_Outil):
+    """Suites officielles d'une licence : les mentions de master que le ministère juge compatibles avec sa mention
+    (liste officielle 2026), et combien de masters de la base portent chacune. Donne une mention de licence
+    (« Mathématiques ») OU l'identifiant d'une fiche de licence. Ce n'est pas un relevé de ce que font les diplômés."""
+    mention: str | None = Field(None, max_length=120, description="mention de licence, ex. « Mathématiques »")
+    id: str | None = Field(None, max_length=40, description="identifiant d'une fiche de licence, ex. psup:7596")
+
+
+# Libellé validé par Matteo (F0-3, 11355 ; contrat débouchés 9.4 v1.5).
+LIBELLE_SUITE = ("La licence {licence} fait partie des licences que le ministère juge compatibles avec le master "
+                 "{master} (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés.")
+SCHEMAS_FIL: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsFil,
+                                           "chercher_masters": ChercherMastersFil, "suites": Suites}
+
+
 SCHEMAS: dict[str, type[BaseModel]] = {
     "chercher_formations": ChercherFormations, "chercher_masters": ChercherMasters,
     "trouver_formation": TrouverFormation, "lire_fiche": LireFiche, "comparer": Comparer,
@@ -203,12 +239,16 @@ SCHEMAS_ETAPE6: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherC
 TOUS_SCHEMAS = {**SCHEMAS, **SCHEMAS_ETAPE6}
 
 
-def catalogue(connaissance: bool = False, conversation: bool = False) -> list[dict]:
+def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
-    `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5)."""
+    `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
+    `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
+    celui de la v2f à l'octet près (test_catalogue_v2f_inchange)."""
     schemas = dict(TOUS_SCHEMAS if connaissance else SCHEMAS)
     if conversation:
         schemas["mettre_a_jour_profil"] = MettreAJourProfilE5
+    if fil:
+        schemas.update(SCHEMAS_FIL)
     return [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                               "parameters": m.model_json_schema()}}
             for nom, m in schemas.items()]
@@ -272,7 +312,8 @@ def termes(texte: str) -> list[list[list[str]]]:
 class Outils:
     """Une connexion SQLite par fil (sqlite3 ne partage pas une connexion entre fils)."""
 
-    def __init__(self, chemin_base: Path | str = bc.BASE_DEFAUT, recherche: str = "mixte", conversation: bool = False):
+    def __init__(self, chemin_base: Path | str = bc.BASE_DEFAUT, recherche: str = "mixte", conversation: bool = False,
+                 fil: bool = False):
         self.chemin = Path(chemin_base)
         self.recherche = recherche          # chercher_connaissance : « mixte » (6 ter.5) ou « lexicale »
         self.conversation = conversation    # étape 5 : schéma MettreAJourProfilE5 et mise à jour partielle
@@ -284,7 +325,28 @@ class Outils:
         self.index = self._indexer(b)
         self.par_id = {f["id"]: f for f in self.index}
         self.filieres_admises = [x for x, _ in bc.lister_valeurs(b, "filiere")]
+        self.fil = False
         b.fermer()
+        if fil:
+            self.activer_fil()
+
+    def activer_fil(self) -> None:
+        """v2g (F2) : filtre domaines, outil suites, contrôle C4. La v2g lit les vues du fil des maths (base F1,
+        contrat débouchés v1.5) : une base sans elles est refusée au démarrage plutôt qu'à la première question."""
+        b = bc.Base.ouvrir(self.chemin)
+        try:
+            vues = {r[0] for r in b.con.execute("SELECT name FROM sqlite_master WHERE type = 'view'")}
+            if not {"lien_lu", "rangement_lu"} <= vues:
+                raise ValueError(f"base sans lien_lu ou rangement_lu ({self.chemin}) : la v2g demande la base F1")
+            self.lexique_masters = lexique_masters(b)
+            self.mention_de = {r[0]: r[1] for r in b.con.execute(
+                "SELECT id, filiere FROM formation WHERE espace = 'mm' AND filiere IS NOT NULL")}
+            self.masters_par_mention: dict[str, int] = {}
+            for m in self.mention_de.values():
+                self.masters_par_mention[norme_libelle(m)] = self.masters_par_mention.get(norme_libelle(m), 0) + 1
+        finally:
+            b.fermer()
+        self.fil = True
 
     # connexions
     @property
@@ -327,12 +389,13 @@ class Outils:
 
     # exécution
     def executer(self, nom: str, arguments: str | dict | None, etat=None, embed=None) -> Resultat:
-        if nom not in TOUS_SCHEMAS:
-            proches = difflib.get_close_matches(nom, list(TOUS_SCHEMAS), n=3, cutoff=0.4)
+        connus = {**TOUS_SCHEMAS, **SCHEMAS_FIL} if self.fil else TOUS_SCHEMAS
+        if nom not in connus:
+            proches = difflib.get_close_matches(nom, list(connus), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
         if nom == "mettre_a_jour_profil" and self.conversation:
             return self._maj_profil_e5(arguments, etat)
-        schema = TOUS_SCHEMAS[nom]
+        schema = connus[nom]
         try:
             args = json.loads(arguments) if isinstance(arguments, str) else (arguments or {})
             if isinstance(args, str):   # arguments encodés deux fois (palier 0, F-R01, 7e appel)
@@ -371,6 +434,9 @@ class Outils:
                   + (f", liste tronquée aux {res['limite']} premières" if res["tronque"] else "")
                   + (f" ; {res['ecartees_non_disponible']} écartée(s) faute de valeur publiée"
                      if res["ecartees_non_disponible"] else "")]
+        if res.get("par_type"):   # filtre domaines (v2g) seulement : absent, l'en-tête est celui de la v2f
+            entete.append("Par type : " + ", ".join(f"{t} {n}" for t, n in res["par_type"].items())
+                          + (" (au moins)" if res.get("compte_minimal") else ""))
         sources: list[str] = []
         lignes, valeurs, ids = [], [], []
         for it in res["resultats"]:
@@ -385,7 +451,7 @@ class Outils:
             entete.append(PERIMETRE_VIDE)
         texte = "\n".join(entete + lignes + ([f._legende(sources)] if sources else []))
         meta = {k: res[k] for k in ("nb_resultats", "tronque", "limite", "ecartees_non_disponible")} | {"filtres": ap}
-        meta |= {k: res[k] for k in ("filieres_depliees", "compte_minimal") if res.get(k)}
+        meta |= {k: res[k] for k in ("filieres_depliees", "compte_minimal", "par_type") if res.get(k)}
         return Resultat(texte=texte, valeurs=valeurs, ids=ids, meta=meta)
 
     def _pres_de(self, p: PresDe | None) -> dict | None:
@@ -420,6 +486,8 @@ class Outils:
                   taux_acces_min=p.taux_acces_min, taux_acces_max=p.taux_acces_max, places_min=p.places_min,
                   part_bac_techno_min=p.part_bac_techno_min, part_bac_pro_min=p.part_bac_pro_min, session=p.session,
                   tri=p.tri.model_dump() if p.tri else None)
+        if getattr(p, "domaines", None):
+            kw["domaines"] = p.domaines
         ts = termes(p.intitule_contient) if p.intitule_contient else []
         if not ts or sabotage() == "intitule_sous_chaine":   # le sabotage rejoue l'étape 3 : sous-chaîne, sans sigle
             res = bc.chercher_formations(self.base, intitule_contient=p.intitule_contient, limite=p.limite, **kw)
@@ -450,17 +518,77 @@ class Outils:
                 gardes.sort(key=lambda x: x["id"])
         appliques = {**appliques, "intitule_contient": p.intitule_contient,
                      "intitule_regle": "chaque mot du motif commence un mot de l'intitulé ; sigles dépliés"}
-        return {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite
-                or tronque_base, "limite": p.limite, "ecartees_non_disponible": ecartees,
-                "resultats": gardes[:p.limite], "sources": sources, "compte_minimal": tronque_base}
+        res = {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite
+               or tronque_base, "limite": p.limite, "ecartees_non_disponible": ecartees,
+               "resultats": gardes[:p.limite], "sources": sources, "compte_minimal": tronque_base}
+        if kw.get("domaines"):
+            par = {}
+            for x in gardes:
+                par[x["type"]] = par.get(x["type"], 0) + 1
+            res["par_type"] = dict(sorted(par.items(), key=lambda t: (-t[1], t[0])))
+        return res
 
     def chercher_masters(self, p: ChercherMasters, etat=None) -> Resultat:
+        kw = {"domaines": p.domaines} if getattr(p, "domaines", None) else {}
         res = bc.chercher_masters(
             self.base, mention_contient=p.mention_contient, secteurs=p.secteurs,
             regions_academiques=p.regions_academiques, departements=p.departements, pres_de=self._pres_de(p.pres_de),
             alternance=p.alternance, capacite_min=p.capacite_min, tri=p.tri.model_dump() if p.tri else None,
-            limite=p.limite)
-        return self._rendu_recherche(res)
+            limite=p.limite, **kw)
+        r = self._rendu_recherche(res)
+        if self.fil:
+            # C4 : la mention d'un master rendu est une suite adossée (contrat du cerveau, section F2).
+            r.meta["mentions_master"] = sorted({self.mention_de[i] for i in r.ids if i in self.mention_de})
+        return r
+
+    def suites(self, p: Suites, etat=None) -> Resultat:
+        """Mentions de master compatibles avec une mention de licence (annexe de l'arrêté du 29/06/2026), lues dans
+        la vue lien_lu (liens exact_code ou valide d'une source ouverte, contrat débouchés 17.6)."""
+        if bool(p.mention) == bool(p.id):
+            raise bc.FiltreInvalide("donne soit « mention » (mention de licence), soit « id » (fiche de licence)")
+        con = self.base.con
+        couvertes = {r[0]: r[1] for r in con.execute(
+            "SELECT DISTINCT de, libelle_de FROM lien_lu WHERE nature = 'compatible_reglementaire'")}
+        if p.id:
+            fid = p.id.strip("[] ")
+            if fid not in self.par_id:
+                raise bc.FiltreInvalide(f"formation {fid!r} inconnue")
+            licences = [r[0] for r in con.execute(
+                "SELECT vers FROM lien_lu WHERE de = ? AND nature = 'releve_de' AND type_vers = 'diplome_national' "
+                "AND vers LIKE 'dn:licence:%' ORDER BY regle_id, vers", (fid,))]   # mention propre, puis seconde
+            quoi = f"[{fid}] {self.par_id[fid]['intitule']}"
+        else:
+            cle = f"dn:licence:{norme_libelle(p.mention)}"
+            if cle not in couvertes:
+                proches = difflib.get_close_matches(norme_libelle(p.mention), [k.split(":", 2)[2] for k in couvertes],
+                                                    n=5, cutoff=0.5)
+                noms = [couvertes[f"dn:licence:{x}"] for x in proches]
+                raise bc.FiltreInvalide(f"mention de licence {p.mention!r} sans suite connue dans ma base ; mentions "
+                                        f"proches couvertes : {noms or sorted(couvertes.values())}")
+            licences, quoi = [cle], f"licence {couvertes[cle]}"
+        licences = [x for x in licences if x in couvertes]
+        if not licences:
+            return Resultat(texte=f"{quoi} : aucune suite connue dans ma base (seules les licences rangées en maths "
+                                  "sont reliées à la liste officielle 2026).", meta={"nb": 0, "mentions_master": []})
+        lignes, mentions = [], []
+        for lic in licences:
+            # Masters de la base par mention : toutes les fiches MonMaster, mention normée comme pour les liens du fil
+            # (F1, mention_master_annexe_2026), et pas seulement les 180 reliées au fil : sinon « aucun master
+            # Informatique » serait faux (constaté au premier essai, 04/10).
+            compat = [(m, self.masters_par_mention.get(norme_libelle(m), 0)) for (m,) in con.execute(
+                "SELECT libelle_vers FROM lien_lu WHERE de = ? AND nature = 'compatible_reglementaire'", (lic,))]
+            compat = sorted(compat, key=lambda r: (-r[1], r[0]))
+            lignes.append(f"Licence {couvertes[lic]} : {len(compat)} mentions de master compatibles.")
+            lignes += [f"- {m} : " + (f"{n} master{'s' if n > 1 else ''} de cette mention dans ma base" if n
+                                      else "aucun master de cette mention dans ma base") for m, n in compat]
+            mentions += [m for m, _ in compat]
+        src = con.execute("SELECT libelle, url FROM source WHERE source_id = 'annexe_compat_licence_master_2026'").fetchone()
+        texte = "\n".join([f"Suites officielles de {quoi}.",
+                           "Libellé à reprendre pour chaque suite : « " + LIBELLE_SUITE.format(
+                               licence="[mention de licence]", master="[mention de master]") + " »",
+                           *lignes, f"Source : {src[0]}, {src[1]}" if src else ""]).strip()
+        return Resultat(texte=texte, meta={"nb": len(set(mentions)), "mentions_master": sorted(set(mentions)),
+                                           "licences": [couvertes[x] for x in licences]})
 
     def trouver_commune(self, p: TrouverCommune, etat=None) -> Resultat:
         c = bc.trouver_commune(self.base, p.nom, p.departement)
@@ -509,11 +637,13 @@ class Outils:
         valeurs = _valeurs_structurees(fiche["formation"]["id"], gardees, self.libelles)
         if detail or "insertion" in gardees:
             for lg in fiche["insertion"]:
-                chiffres = [f"{lib} {_fr(lg[col])} {u}" for col, lib, u in INSERTION_RENDUE if lg.get(col) is not None]
+                chiffres = _chiffres_insertion(lg)
                 if chiffres:
-                    lignes.append(f"- Insertion ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']}, "
-                                  f"{lg['etablissement']}, {f._renvoi(sources, lg['source_id'])}) : "
-                                  + " ; ".join(chiffres))
+                    ligne = (f"- Insertion ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']}, "
+                             f"{lg['etablissement']}, {f._renvoi(sources, lg['source_id'])}) : " + " ; ".join(chiffres))
+                    if self.fil and fiche["formation"]["espace"] == "mm":
+                        ligne += _portee_insertion_master(lg)
+                    lignes.append(ligne)
                 # Libellé lisible (lot C, palier 0 : la réponse de secours affichait « insertion.taux_emploi_... »).
                 # Aucun ne dit « du cycle », « par an » ni « annuel » : le vérificateur de libellé n'en est pas changé.
                 valeurs += [{"valeur": float(lg[col]), "unite": INSERTION_UNITE[u],
@@ -754,6 +884,20 @@ class Outils:
         return {"commune": nom[0] if nom else brut, "code_insee": code}
 
 
+def lexique_masters(b: bc.Base) -> dict[str, str]:
+    """Mentions de master connues de la base (C4, v2g), forme normée -> libellé : les mentions nationales du fil des
+    maths (noeuds diplome_national) et les mentions MonMaster des fiches. Mesure du 04/10 : 215 formes normées."""
+    out = {}
+    # La graphie de l'annexe (casse d'origine) d'abord, celle de MonMaster (capitales) seulement à défaut.
+    for sql in ("SELECT libelle FROM noeud WHERE type_noeud = 'diplome_national' AND type_formation = 'master' "
+                "ORDER BY libelle", "SELECT DISTINCT filiere FROM formation WHERE espace = 'mm' AND filiere IS NOT NULL "
+                "ORDER BY filiere"):
+        for (lib,) in b.con.execute(sql):
+            if norme_libelle(lib):
+                out.setdefault(norme_libelle(lib), lib)
+    return out
+
+
 def _objets_decodes(args: dict, schema: type[BaseModel]) -> dict:
     """GLM 5.3 envoie parfois un paramètre objet ou liste sous forme de chaîne JSON (« pres_de »: "{\"commune\": ...}",
     constaté au palier 0 du 25/09 : 4 appels refusés de suite sur F-R01). Une chaîne qui se lit comme un objet ou une
@@ -788,6 +932,35 @@ def _option(f: dict) -> str:
 
 def _fr(v) -> str:
     return str(int(v)) if float(v).is_integer() else f"{v}".replace(".", ",")
+
+
+def _chiffres_insertion(lg: dict) -> list[str]:
+    """Chiffres d'une ligne d'insertion. Sortants et poursuivants sont deux populations disjointes (contrat débouchés,
+    population « hors poursuivants » ; Polytechnique : 22 sortants pour 521 poursuivants) : juxtaposés, le modèle
+    écrivait « 36 sortis, dont 11 qui poursuivent » (3 réponses sur 3, results/demo/2026-10-04-reserve/LECTURE.md).
+    Libellé accepté par Matteo (11372)."""
+    paire = (lg.get("effectif_sortants") is not None and lg.get("effectif_poursuivants") is not None
+             and sabotage() != "effectifs_juxtaposes")
+    chiffres = [f"{lib} {_fr(lg[col])} {u}" for col, lib, u in INSERTION_RENDUE
+                if lg.get(col) is not None and not (paire and col in ("effectif_sortants", "effectif_poursuivants"))]
+    if paire:
+        chiffres.append(f"{_fr(lg['effectif_sortants'])} diplômés sortis des études, sur lesquels porte le taux "
+                        f"d'emploi ; {_fr(lg['effectif_poursuivants'])} autres diplômés ont poursuivi leurs études et "
+                        "ne comptent pas dans ce taux")
+    return chiffres
+
+
+def _portee_insertion_master(lg: dict) -> str:
+    """v2g : portée d'une ligne InserSup de master (contrat débouchés 11.5 point 4, libellé retouché par Matteo, 11263).
+    La ligne est au grain mention x établissement, jamais celui du parcours. Sans taux publié, le dire : le modèle n'a
+    sinon que des effectifs et rien qui nomme l'absence (mesure du 04/10 : 35 des 172 masters du fil)."""
+    if sabotage() == "portee_insertion_absente":
+        return ""
+    portee = (f". Ce chiffre concerne l'ensemble des diplômés du master {lg['diplome']} de {lg['etablissement']}, "
+              "toutes spécialités confondues")
+    if not any(lg.get(col) is not None for col, _, u in INSERTION_RENDUE if u == "%"):
+        portee += " ; taux non diffusé par la source"
+    return portee
 
 
 def _valeurs_structurees(id_: str, valeurs: dict, libelles: dict | None = None) -> list[dict]:

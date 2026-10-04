@@ -22,6 +22,14 @@ candidats, vœux, propositions, admis, inscrits, diplômés (tolérance 0,5 comm
 - C3, signal : les mêmes faits dans une phrase NON citée, non adossés, sont comptés et tracés, jamais réécrits
   (précision du prototype 7/53, CONTRAT-etape6 section 1.6).
 
+Fil des maths, marche F2 (version v2g seulement, ordre 2026-10-04-1548) : un contrôle de plus, déterministe :
+- C4, suite nommée : une mention de master du lexique de la base, nommée comme suite (juste après « master », ou en
+  tête d'une puce en gras dans un bloc qui parle de masters), doit sortir d'un résultat de `suites` ou être la mention
+  d'un master rendu dans la conversation ; sinon, réécriture, puis retrait de la ligne. Limite écrite : écoles,
+  licences professionnelles et concours nommés comme suites ne sont pas vus. Mesure avant code (banc démo du 03/10,
+  12 réponses de la prod) : Q3 marquée (secteurs MonMaster donnés comme suites d'une licence de maths), Q8 marquée
+  et adossée (masters rendus par chercher_masters), 0 ailleurs.
+
 Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `verificateur_laisse_passer` : tout chiffre est déclaré adossé ;
 - `garder_phrase` : le retrait des phrases non adossées ne retire rien ;
@@ -29,7 +37,8 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `absence_laisse_passer` : aucune absence n'est relevée ;
 - `citation_laisse_passer` : aucune citation n'est déclarée invalide ;
 - `nombres_cites_laisse_passer` : aucun nombre de phrase citée n'est relevé ;
-- `url_encodee` : les URL de la liste « Sources » restent encodées (artefact « 3 % » du passage 1).
+- `url_encodee` : les URL de la liste « Sources » restent encodées (artefact « 3 % » du passage 1) ;
+- `suite_laisse_passer` : C4 ne relève aucune suite.
 """
 from __future__ import annotations
 
@@ -39,7 +48,7 @@ import re
 from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
 
 SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
-             "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee")
+             "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -482,3 +491,62 @@ def rendre_citations(texte: str, sections: dict, sources: dict) -> tuple[str, li
     bloc = "\n".join(f"- {x['organisme']} : « {x['titre_page']} », {decoder(x['url'])} "
                       f"(relevé le {x['date_releve'][:10]})" for x in liste)
     return corps.rstrip() + "\n\nSources :\n" + bloc, [{"source_id": x["source_id"], "url": x["url"]} for x in liste]
+
+
+# ── C4, suites nommées (v2g) ───────────────────────────────────────────────────────────────
+REECRITURE_SUITES = ("Ces suites ne viennent d'aucun résultat d'outil de cette conversation : {liste}. Appelle suites "
+                     "pour les suites officielles d'une licence, ou retire-les.")
+_PUCE_GRAS = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+\*\*([^*]+)\*\*")
+_EST_PUCE = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s")
+_MASTER = re.compile(r"\bMASTERS?\b")
+
+
+def _norme(texte: str) -> str:
+    """Forme normée des mentions (celle de `src.collect.insertion.norme_libelle`, qui a construit le graphe)."""
+    from src.collect.insertion import norme_libelle
+    return norme_libelle(texte)
+
+
+def suites_nommees(texte: str, lexique: dict[str, str]) -> list[dict]:
+    """Mentions de master du lexique (forme normée -> libellé) nommées comme suites : juste après « master(s) » (avec
+    « mention », « en », « de », « du », « des » au plus entre les deux), ou en tête d'une puce en gras dans un bloc
+    dont la dernière ligne hors puce parle de masters. La mention la plus longue l'emporte."""
+    if not lexique:
+        return []
+    alt = "|".join(re.escape(m) for m in sorted(lexique, key=len, reverse=True))
+    apres = re.compile(rf"\bMASTERS? (?:MENTION |EN |DE |D |DU |DES )?({alt})\b")
+    tete = re.compile(rf"^({alt})\b")
+    out, bloc_master = [], False
+    for ligne in (texte or "").split("\n"):
+        if not ligne.strip():
+            continue
+        n = _norme(ligne)
+        if not _EST_PUCE.match(ligne):
+            bloc_master = bool(_MASTER.search(n))
+        # Phrase porteuse : la phrase pour « master X », la ligne entière pour une tête de puce (elle est la suite).
+        trouvees = [(x, ph.strip()) for ph in _PHRASE.split(ligne) for x in apres.findall(_norme(ph))]
+        g = _PUCE_GRAS.match(ligne)
+        if g and bloc_master and (m := tete.match(_norme(g.group(1)))):
+            trouvees.append((m.group(1), ligne.strip()))
+        out += [{"norme": x, "mention": lexique[x], "phrase": ph} for x, ph in dict.fromkeys(trouvees)]
+    return out
+
+
+def suites_non_adossees(texte: str, lexique: dict[str, str], rendues: set[str]) -> list[dict]:
+    """C4 : suites nommées dont la mention (normée) n'est dans aucun résultat d'outil de la conversation."""
+    if _sabotage() == "suite_laisse_passer":
+        return []
+    rendues = {_norme(x) for x in rendues}
+    return [x for x in suites_nommees(texte, lexique) if x["norme"] not in rendues]
+
+
+def phrases_a_retirer_suites(fautes: list[dict]) -> set[str]:
+    """Phrases porteuses, avec et sans leur puce (cf. phrases_a_retirer_procedure)."""
+    phrases = {x["phrase"] for x in fautes}
+    return phrases | {_PUCE.sub("", x, count=1) for x in phrases}
+
+
+def message_suites(fautes: list[dict]) -> str:
+    return REECRITURE_SUITES.format(liste=", ".join(dict.fromkeys(f"master {x['mention']}" for x in fautes))) \
+        if fautes else ""
+

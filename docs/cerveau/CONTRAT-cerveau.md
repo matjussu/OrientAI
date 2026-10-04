@@ -165,6 +165,9 @@ Décidé le 24/09 :
 - **Objectif recadré** (Matteo, vocal 10734) : ChatGPT avec recherche est un repère, pas une cible à battre ; OrientAI vise une alternative aussi utile, souveraine, et **sans erreur de fait**. Résultat de référence après juge corrigé (25/09, 25 conversations) : ChatGPT 0 % d'erreur de fait [0 ; 10,2], note 4,67, 0 refus ; prod 29,4 % [16,8 ; 46,2], note 2,25, 13 refus sur 34.
 - **Chiffres de la base = page publique** (Matteo 10744-10755, PR #189) : pour chaque chiffre que la page Parcoursup ou MonMaster affiche, la base montre exactement ce chiffre et ce libellé ; l'open data reste la source du reste ; un seul chiffre par notion vu par le modèle ; pas de date à l'écran. Contrôle `src/eval/concordance.py` sur 100 % des formations, à rejouer après chaque reconstruction et avant la démo (nouveau relevé).
 
+Décidé le 04/10 (fil des maths, F2, choix A de Matteo) : version v2g, filtre `domaines`, outil `suites` et contrôle C4
+du vérificateur ; contrat `docs/debouches/fil_maths/CONTRAT-F2.md`. Pas en prod.
+
 Reste ouvert :
 - le texte du prompt de conseiller (étape 4, travaillé avec Matteo) ;
 - le corpus de procédures (étape 6) ;

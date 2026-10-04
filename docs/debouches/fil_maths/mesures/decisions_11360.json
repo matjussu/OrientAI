@@ -1,0 +1,202 @@
+{
+ "date": "2026-10-04",
+ "decision": "Matteo, « ok recos » (11360), relayée par Jarvis, ordre 2026-10-04-1548",
+ "references": [
+  "data/reference/debouches/regles_relues_fil.csv",
+  "data/reference/debouches/alias_mention_master.csv",
+  "data/reference/debouches/liens_fil_decides.csv",
+  "data/reference/debouches/compatibilite_domaine.csv"
+ ],
+ "avant": {
+  "base_fichier": "f9ac61bd1cc8",
+  "liens_du_fil": [
+   [
+    "compat_annexe_2026",
+    "exact_code",
+    762
+   ],
+   [
+    "compat_annexe_2026_alias",
+    "propose",
+    6
+   ],
+   [
+    "mention_licence_annexe_2026",
+    "exact_code",
+    165
+   ],
+   [
+    "mention_master_annexe_2026",
+    "exact_code",
+    180
+   ],
+   [
+    "paysage_mention_master",
+    "propose",
+    172
+   ],
+   [
+    "seconde_mention_double_licence",
+    "propose",
+    42
+   ]
+  ],
+  "lien_lu": [
+   [
+    "compatible_reglementaire",
+    "compat_annexe_2026",
+    762
+   ],
+   [
+    "releve_de",
+    "mention_licence_annexe_2026",
+    165
+   ],
+   [
+    "releve_de",
+    "mention_master_annexe_2026",
+    180
+   ]
+  ],
+  "masters_qui_lisent_leur_insertion": 0,
+  "lignes_fait_expose_des_masters_du_fil": 0,
+  "comptes_construction": {
+   "compatibilites": 768,
+   "doubles_seconde_mention": 42,
+   "insertion_aucune_ligne": 8,
+   "insertion_avec_taux": 137,
+   "insertion_rattaches": 172,
+   "insertion_uai_different": 14,
+   "licences_reliees": 165,
+   "masters_relies": 180,
+   "perimetre_licences": 165,
+   "perimetre_masters": 180
+  }
+ },
+ "apres": {
+  "base_fichier": "a49826ee3c9f",
+  "liens_du_fil": [
+   [
+    "compat_annexe_2026",
+    "exact_code",
+    762
+   ],
+   [
+    "compat_annexe_2026_alias",
+    "valide",
+    6
+   ],
+   [
+    "mention_licence_annexe_2026",
+    "exact_code",
+    165
+   ],
+   [
+    "mention_master_annexe_2026",
+    "exact_code",
+    180
+   ],
+   [
+    "paysage_mention_master",
+    "valide",
+    172
+   ],
+   [
+    "seconde_mention_double_licence",
+    "rejete",
+    6
+   ],
+   [
+    "seconde_mention_double_licence",
+    "valide",
+    36
+   ]
+  ],
+  "lien_lu": [
+   [
+    "compatible_reglementaire",
+    "compat_annexe_2026",
+    762
+   ],
+   [
+    "compatible_reglementaire",
+    "compat_annexe_2026_alias",
+    6
+   ],
+   [
+    "releve_de",
+    "mention_licence_annexe_2026",
+    165
+   ],
+   [
+    "releve_de",
+    "mention_master_annexe_2026",
+    180
+   ],
+   [
+    "releve_de",
+    "seconde_mention_double_licence",
+    36
+   ]
+  ],
+  "masters_qui_lisent_leur_insertion": 172,
+  "lignes_fait_expose_des_masters_du_fil": 1169,
+  "comptes_construction": {
+   "compatibilites": 768,
+   "doubles_seconde_mention": 36,
+   "doubles_seconde_mention_rejetees": 6,
+   "insertion_aucune_ligne": 8,
+   "insertion_avec_taux": 137,
+   "insertion_rattaches": 172,
+   "insertion_uai_different": 14,
+   "licences_reliees": 165,
+   "masters_relies": 180,
+   "perimetre_licences": 165,
+   "perimetre_masters": 180
+  }
+ },
+ "preuve_de_changement": {
+  "commande": "preuve_socle.py dump (base F1 puis base décidée, même code de lecture) et comparer",
+  "sorties_comparees": 27711,
+  "identiques": 26814,
+  "ecarts_par_sortie": {
+   "bc_lire_fiche": 172,
+   "comparer_debouches": 209,
+   "trame": 172,
+   "v2_lire_fiche": 344
+  },
+  "fiches_par_sortie": {
+   "bc_lire_fiche": 172,
+   "trame": 172,
+   "v2_lire_fiche": 172
+  },
+  "paires_comparees_en_ecart": 209,
+  "verdict": {
+   "sorties_par_fiche_egales_aux_172_masters_valides": true,
+   "chaque_paire_en_ecart_contient_un_de_ces_masters": true,
+   "aucun_ecart_sur_v2_fiches_ni_recherches": true,
+   "aucune_double_licence_dans_un_ecart": true
+  },
+  "temoin_positif": {
+   "modification": "UPDATE fait SET valeur_num = valeur_num + 1 WHERE rowid = 684",
+   "fiche": "psup:10135 (hors fil)",
+   "ecarts_par_sortie": {
+    "bc_lire_fiche": 173,
+    "comparer_debouches": 209,
+    "trame": 173,
+    "v2_lire_fiche": 346
+   },
+   "fiches_en_plus": {
+    "bc_lire_fiche": [
+     "psup:10135"
+    ],
+    "trame": [
+     "psup:10135"
+    ],
+    "v2_lire_fiche": [
+     "psup:10135"
+    ]
+   }
+  }
+ }
+}

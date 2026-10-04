@@ -253,6 +253,9 @@ CREATE TABLE lien (
     raison_affichee TEXT,
     -- Domaines (contrat v1.3, 2.5 et 16) : le rôle d'un rangement, et seulement d'un rangement.
     role TEXT CHECK (role IN ('principal', 'secondaire')),
+    -- Fil des maths (contrat v1.5, 2.2) : la source dont le lien est lu, quand le lien est lui-même l'information
+    -- (compatibilité d'un texte officiel, mention d'une fiche) ; nulle pour un lien qui ne fait que porter des faits.
+    source_id TEXT REFERENCES source(source_id),
     PRIMARY KEY (de, vers, nature),
     CHECK ((nature = 'rangee_dans') = (role IS NOT NULL))
 );

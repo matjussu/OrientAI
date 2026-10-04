@@ -16,6 +16,65 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 04/10/2026, soir : levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902), ROUGE, pas de F4, rien en prod
+
+- Vérification gratuite d'abord : le libellé validé par Matteo (11263, « Ce chiffre concerne l'ensemble des diplômés du
+  master [Mention] de [université], toutes spécialités confondues ») n'était rendu nulle part. La formule de la
+  réserve (« rendu prouvé à l'octet ») disait trop. Option A validée par Jarvis : en v2g, la ligne Insertion de
+  `lire_fiche` porte le libellé, et « taux non diffusé par la source » sans taux publié (cc5e17c7). Preuve :
+  344 écarts sur 27 711, tous dans le texte des 172 masters rattachés ; v2f 0 écart
+  (`docs/debouches/fil_maths/mesures/portee_insertion.json`). `src_v2_sha` 4c54fb68ae49.
+- Passage (critère CONTRAT-F2 9.3, commité avant ; garde relevée à 0,37 par Jarvis) : 0,3082 USD. QB (UPEC, sans taux)
+  vert 3/3. QA (Actuariat du Mans) vert 1/3 : taux exacts, promotion, garanties vertes partout, mais le libellé mot pour
+  mot n'est écrit qu'une fois (portée reformulée en p2 et p3). Hors critère : « 36 sortis, dont 11 qui poursuivent »,
+  faux 3/3 (populations disjointes). Rapport : `results/demo/2026-10-04-reserve/` (RAPPORT, LECTURE).
+- En attente de Matteo : critère (b) en substance (reco, 0 USD) ou prompt v5 ; correction des libellés
+  sortants/poursuivants avant F4 (reco).
+
+## 04/10/2026, soir : F3 bis, parcours Q1 et règle amendée (ordre 2026-10-04-1848) : go F4 calculé SOUS RÉSERVE, rien en prod
+
+Règle amendée par Matteo (04/10 vers 18h45, après le verdict F3, tracée comme telle) : Q2 et Q3 = `suites` appelé et
+C4 vert ; Q1 = clarification acceptée, remplacée par un parcours en deux messages (« Je suis à Lyon, en terminale
+générale avec maths expertes. »). Critère écrit et commité avant le passage (CONTRAT-F2, 6.2 à 6.4). 3 passes du
+parcours, 0,2538 USD : au message 2, filtre `domaines` « maths » près de Lyon, 3 passes sur 3, et 12 à 16 formations
+de maths du Rhône désignées par passe (14, 16, 12 ; « 14 à 16 » corrigé le 04/10), garanties vertes. Q2 et Q3 verts au critère amendé sur les données F3.
+**Verdict calculé : go F4, sous la réserve « insertion des masters non éprouvée par le modèle ; rendu prouvé à l'octet
+sur 172 masters »**, que Matteo tranche au go F4. Rapport : `results/demo/2026-10-04-f3bis/`.
+
+## 04/10/2026, soir : re-banc F3 de la v2g (ordre 2026-10-04-1729), PAS de go F4, rien en prod
+
+3 passes des 10 questions du banc démo, sur une instance locale de `src/api` en v2g (`ORIENTIA_V2_VERSION=v2g`,
+empreintes propres ATTENDU_V2G, défaut v2f inchangé), base a49826ee3c9f. Coût réel 0,6721, 0,6469 et 0,5681 USD
+(1,8871 au total, plafond 3). Règle écrite avant (CONTRAT-F2, section 6) : critère 1 ROUGE, car Q1 à Q3 ne désignent
+aucune formation (Q1 pose ses questions de clarification sans outil ; Q2 et Q3 appellent `suites`, qui rend des
+mentions et pas des fiches). Verts : suites adossées 36 sur 36, hors maths inchangé (coût × 1,114), 0 déclenchement de
+C4 hors maths. Non éprouvé : insertion des masters (0 chiffre cité). Rapport : `results/demo/2026-10-04-f3/` ;
+décision à Matteo (levier outil pour Q2 et Q3, levier prompt pour Q1).
+
+## 04/10/2026, fin d'après-midi : décisions F1 (Matteo 11360) et marche F2, version v2g (ordre 2026-10-04-1548), rien en prod
+
+Branche `feat/fil-maths-f1`, PR #233, sans merge (src/ touché, donc chemins surveillés par Railway : tout part en F4).
+- Partie 1 : les 6 décisions sont passées par les lignes de référence ; base a49826ee3c9f / 367e5dd24c7e. Les 172
+  masters du fil lisent leur insertion, et seules leurs sorties changent (897 sur 27 711, témoin hors fil). Les 6
+  sabotages rejoués (`docs/debouches/fil_maths/mesures/`).
+- Partie 2 : version **v2g** = v2f + filtre `domaines` (rangement principal) + outil `suites` (lit `lien_lu`) +
+  contrôle C4 du vérificateur (suite nommée sans résultat d'outil). La v2f est identique à l'octet (catalogue figé
+  contre main, 27 711 sorties). `src_v2_sha` 7bf3d52df15b ; `ATTENDU` intact, donc 2 rouges de garde attendus
+  (`test_sha_src_v2_egal_a_celui_du_lanceur`, `test_vraie_base_acceptee`). Contrat :
+  `docs/debouches/fil_maths/CONTRAT-F2.md` (règle de décision de F3 et backlog dedans). Témoin réel de C4 : la Q3
+  du banc démo présentait des secteurs MonMaster comme des suites.
+- Suite : F3 (re-banc 3 passes) sur go séparé de Matteo, après le choix du chemin de jeu (backlog, section 8).
+
+## 04/10/2026, après-midi : fil des maths, marche F1 (ordre 2026-10-04-1315), rien en prod
+
+Branche `feat/fil-maths-f1`. Les liens licence vers master (annexe de l'arrêté du 29/06/2026, 4 541 paires) et
+l'insertion des masters de maths sont dans la base, mais rien ne les lit : la vue `lien_lu`, les 6 sabotages et le
+contrat v1.5 (section 17) sont en place. Base F1 `f9ac61bd1cc8` / `4355ed79d43b`, et 27 711 sorties identiques à la
+prod sur 3 945 fiches, avec témoin positif. Rapport : `docs/debouches/fil_maths/RAPPORT-F1.md` ; échantillons pour
+Matteo : `docs/debouches/fil_maths/echantillons/ECHANTILLONS.md`. En attente de Matteo : les 4 échantillons et la
+question F1-1 (deux lignes de concordance pour 30 masters, reco A). Un crash de WSL à 13:57 a coupé la session :
+tout a été reconstruit et rejoué après, avec les mêmes comptes. Suite : F2 (outil `suites`, filtre `domaines`).
+
 ## 03/10/2026, soir : banc démo, 10 questions posées à la prod (ordre 2026-10-03-2132), rien en prod
 
 Les 10 questions validées par Matteo (11339) jouées une fois sur la prod v2f (base 43bd6039c36d, /health identique avant

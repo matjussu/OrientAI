@@ -87,6 +87,7 @@ class EtatConversation:
     messages_eleve: list[str] = field(default_factory=list)
     ids_rendus: list[str] = field(default_factory=list)
     sections: dict = field(default_factory=dict)            # sections de procédures rendues, tous tours (étape 6)
+    mentions_suites: list[str] = field(default_factory=list)  # v2g : mentions de master rendues par suites (C4)
 
 
 class PanneModele(RuntimeError):
@@ -116,6 +117,12 @@ THEMES_PHRASE = {"T1": "Parcoursup", "T2": "MonMaster", "T3": "l'admission", "T4
                  "T8": "la césure", "T9": "le handicap, l'apprentissage et la mobilité"}
 QUESTION_MAX = 60
 PHRASE_ERREUR = "recherche refusée, je la reformule"
+# v2g : libellés affichés des 12 domaines, ceux de la vue rangement_lu (base a49826ee3c9f, extraits par script le 04/10).
+DOMAINES_PHRASE = {"arts": "arts, design et image", "droit": "droit", "eco_gestion": "économie et gestion",
+                   "info": "informatique", "ingenieur": "sciences de l'ingénieur",
+                   "lettres_com": "lettres, langues et communication", "maths": "maths",
+                   "physique_chimie": "physique-chimie", "sante": "santé", "sciences_humaines": "sciences humaines",
+                   "sport": "sport", "vie": "sciences de la vie"}
 
 
 def _court(texte: str, n: int = QUESTION_MAX) -> str:
@@ -148,9 +155,16 @@ def _phrase(nom: str, args: dict, outils: Outils | None) -> str:
         types = [TYPES_PHRASE.get(str(x), str(x)) for x in a.get("types") or []]
         quoi = " ".join(filter(None, [", ".join(types), " ".join(map(str, a.get("filieres") or [])),
                                       a.get("intitule_contient")]))
+        if a.get("domaines"):   # v2g seulement
+            quoi = " ".join(filter(None, [quoi, "en " + ", ".join(DOMAINES_PHRASE.get(str(d), str(d))
+                                                                   for d in a["domaines"])]))
         return " ".join(f"je cherche les formations {quoi}{lieu}".split())
     if nom == "chercher_masters":
-        return " ".join(f"je cherche les masters {a.get('mention_contient') or ''}{lieu}".split())
+        dom = ("en " + ", ".join(DOMAINES_PHRASE.get(str(d), str(d)) for d in a["domaines"])) if a.get("domaines") else ""
+        return " ".join(f"je cherche les masters {a.get('mention_contient') or ''} {dom}{lieu}".split())
+    if nom == "suites":
+        return (f"je cherche les suites officielles de la licence {_court(str(a['mention']))}" if a.get("mention")
+                else "je cherche les suites officielles de cette licence")
     if nom == "trouver_formation":
         return f"je retrouve « {_court(a.get('texte', ''))} »"
     if nom == "lire_fiche":
@@ -187,7 +201,7 @@ def trouve(nom: str, res) -> int | None:
         return len(res.ids)
     if nom == "chercher_connaissance":
         return len(m.get("sections") or [])
-    if nom in ("trouver_commune", "lister_valeurs"):
+    if nom in ("trouver_commune", "lister_valeurs", "suites"):
         return m.get("nb")
     return None
 
@@ -211,6 +225,8 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
     if nom == "chercher_connaissance":
         return ("aucune page officielle ne couvre la question" if n == 0
                 else _pluriel(n, "extrait", "trouvé") + " dans les pages officielles")
+    if nom == "suites":
+        return "aucune suite connue dans ma base" if n == 0 else f"{n} mention{'s' if n > 1 else ''} de master"
     return ""
 
 
@@ -218,7 +234,8 @@ class Pipeline:
     def __init__(self, client, outils: Outils | None = None, classifieur=None, modele: str = MODELE,
                  sommeil: Callable[[float], None] = time.sleep, prompt: str = "v1",
                  reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
-                 horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False):
+                 horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
+                 fil: bool = False):
         from src.rag.scope_classifier import ScopeClassifier
         self.client = client
         self.outils = outils or Outils()
@@ -228,7 +245,10 @@ class Pipeline:
         if conversation and not getattr(self.outils, "conversation", False):
             raise ValueError("conversation=True demande des outils construits avec Outils(conversation=True)")
         self.conversation = conversation
-        self.catalogue = catalogue(connaissance, conversation)
+        if fil and not getattr(self.outils, "fil", False):
+            raise ValueError("fil=True demande des outils construits avec Outils(fil=True)")
+        self.fil = fil      # v2g (fil des maths, F2) : domaines, suites, contrôle C4
+        self.catalogue = catalogue(connaissance, conversation, fil)
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
@@ -336,6 +356,9 @@ class Pipeline:
                     res = self.outils.executer(nom, brut, etat)
                 etat.valeurs += res.valeurs
                 etat.ids_rendus += [i for i in res.ids if i not in etat.ids_rendus]
+                if self.fil and nom == "suites" and not res.erreur:
+                    etat.mentions_suites += [m for m in res.meta.get("mentions_master", [])
+                                             if m not in etat.mentions_suites]
                 if nom in IDS_CITES and not res.erreur:
                     etat.profil.citer(res.ids)
                 trace["outils"].append({"nom": nom, "arguments": args if args else brut, "execute": True,
@@ -363,8 +386,16 @@ class Pipeline:
             v["signal_c3"] = vf.faits_non_cites(
                 texte, [o.get("texte") or "" for o in trace["outils"]] + [s["texte"] for s in etat.sections.values()],
                 etat.messages_eleve)
+        if self.fil:
+            v["suites_non_adossees"] = self._suites_non_adossees(texte, etat)
         trace["verifications"].append(v)
         return v
+
+    def _suites_non_adossees(self, texte: str, etat: EtatConversation) -> list[dict]:
+        """C4 (v2g) : adossée = rendue par suites, ou mention d'un master rendu dans la conversation."""
+        rendues = set(etat.mentions_suites) | {self.outils.mention_de[i] for i in etat.ids_rendus
+                                               if i in self.outils.mention_de}
+        return vf.suites_non_adossees(texte, self.outils.lexique_masters, rendues)
 
     def repondre(self, message: str, etat: EtatConversation,
                  on_etape: Callable[[dict], None] | None = None) -> dict:
@@ -420,6 +451,13 @@ class Pipeline:
         final = brouillon
         procedure = (vf.message_citations(v["citations_invalides"], v["nombres_cites"])
                      if self.connaissance else "")
+        if self.fil:
+            suites = vf.message_suites(v["suites_non_adossees"])
+            procedure = " ".join(filter(None, [procedure, suites]))
+            # F3 (demande de Jarvis, 04/10) : la réécriture déclenchée par C4 se compte à part.
+            trace["c4_declenche"] = bool(suites)
+            trace["c4_seul"] = bool(suites) and not (v["non_adosses"] or v["mal_nommes"] or v["absences"]
+                                                    or v.get("citations_invalides") or v.get("nombres_cites"))
         if v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure:
             msgs += [{"role": "assistant", "content": brouillon},
                      {"role": "user", "content": message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"],
@@ -437,6 +475,8 @@ class Pipeline:
         if self.connaissance:
             # C1 toujours, C2 tant que C2_REECRIT (CONTRAT-etape6, 5.3) : phrases retirées après la réécriture.
             a_retirer |= vf.phrases_a_retirer_procedure(v.get("citations_invalides", []), v.get("nombres_cites", []))
+        if self.fil:
+            a_retirer |= vf.phrases_a_retirer_suites(v.get("suites_non_adossees", []))
         if absences:
             if RETIRER_ABSENCE:
                 a_retirer |= set(v["absences"])
@@ -497,6 +537,10 @@ class Pipeline:
             reponse, trace["sources_procedures"] = vf.rendre_citations(reponse, etat.sections,
                                                                         self.outils.corpus.sources)
             trace["repli_lexical"] = sum(1 for o in trace["outils"] if (o.get("meta") or {}).get("repli_lexical"))
+        if self.fil:
+            vfin["suites_non_adossees"] = self._suites_non_adossees(reponse, etat)
+            trace["garantie_suites"] = not vfin["suites_non_adossees"]
+            trace["suites_nommees"] = [x["mention"] for x in vf.suites_nommees(reponse, self.outils.lexique_masters)]
         reponse = self._designer(reponse, etat, trace)
         trace["court_circuit"] = court_circuit
         trace["profil_apres"] = etat.profil.pour_le_modele()

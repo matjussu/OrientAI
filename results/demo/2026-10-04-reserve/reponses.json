@@ -1,0 +1,1931 @@
+{
+ "url": "http://127.0.0.1:8799",
+ "debut": "2026-10-04T17:12:06Z",
+ "arret_usd": 0.37,
+ "qb_choisi": "mm:1501103J3WM1",
+ "qb_candidats": 10,
+ "conversations": [
+  {
+   "id": "QA-p1",
+   "question_id": "QA",
+   "fiche_attendue": "mm:1703353WK73P",
+   "passe": 1,
+   "conversation_id": "reserve-p1-qa-24d477a6d197",
+   "question": "Le master Actuariat du Mans, il insère bien ?",
+   "statut": 200,
+   "latence_client_s": 33.58,
+   "cout_usd": 0.049024,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters Actuariat",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 13,
+     "erreur": null,
+     "texte": "13 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche ACTUARIAT, Le Mans Université",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1702292T5RGM",
+       "nom": "MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES -MIASHS - Ingénierie de la donnée et actuariat-finance en  formation initiale",
+       "etablissement": "Facultés libres de l'Ouest",
+       "ville": "Angers",
+       "sources_ids": [
+        "page_publique_monmaster"
+       ]
+      },
+      {
+       "source": "insersup",
+       "id": "mm:1703353WK73P",
+       "nom": "Actuariat",
+       "etablissement": "Le Mans Université",
+       "ville": "Le Mans",
+       "sources_ids": [
+        "insersup",
+        "page_publique_monmaster"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:1703353WK73P",
+         "espace": "mm",
+         "nom": "Actuariat",
+         "specialite": null,
+         "etablissement": "Le Mans Université",
+         "commune": "Le Mans",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 35,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 288,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+           }
+          },
+          {
+           "champ": "acceptes_total",
+           "libelle": "Admis",
+           "session": "2025",
+           "valeur": 34,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "insertion.effectif_poursuivants",
+           "libelle": "Insertion, diplômés qui poursuivent (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 11,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.effectif_sortants",
+           "libelle": "Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 36,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_12m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 77.78,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_18m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 75,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_6m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 63.89,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "part_acceptes_but",
+           "libelle": "Part d'admis venant de BUT",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_licence_generale",
+           "libelle": "Part d'admis venant de licence générale",
+           "session": "2025",
+           "valeur": 76.5,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_licence_pro",
+           "libelle": "Part d'admis venant de licence professionnelle",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_meme_etablissement",
+           "libelle": "Part d'admis venant du même établissement",
+           "session": "2025",
+           "valeur": 44.1,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_femmes",
+           "libelle": "Part de femmes parmi les admis",
+           "session": "2025",
+           "valeur": 41.2,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "propositions_total",
+           "libelle": "Propositions d'admission",
+           "session": "2025",
+           "valeur": 66,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, il insère plutôt bien. Voici ce que donne InserSup pour le master **ACTUARIAT** du Mans Université (promotion 2024, chiffres portant sur l'ensemble des diplômés du master Actuariat de Le Mans Université, toutes spécialités confondues) :\n\n- **Taux d'emploi salarié en France à 6 mois : 63,89 %**\n- **Taux d'emploi salarié en France à 12 mois : 77,78 %**\n- **Taux d'emploi salarié en France à 18 mois : 75 %**\n- **36 diplômés sortis des études** ont été suivis à 12 mois, dont **11 qui poursuivent** (en général un doctorat ou une autre formation)\n\nDonc concrètement : sur les diplômés qui arrêtent leurs études, près de 8 sur 10 sont en emploi salarié en France un an après la sortie. C'est un bon niveau, avec une montée nette entre 6 et 12 mois.\n\nPour situer l'entrée dans ce master : 288 candidatures lors de la campagne précédente, 35 places pour la campagne en cours, et un taux d'accès de 25 % à la campagne précédente (la part des candidats qui ont reçu une proposition, ce n'est pas une probabilité d'être pris).\n\nSi tu veux, je peux comparer son insertion avec d'autres masters d'actuariat (Lyon 1, Strasbourg, Sorbonne, Gustave Eiffel…) pour voir comment il se situe."
+    },
+    {
+     "type": "done",
+     "latency_ms": 33574.2,
+     "conversation_id": "reserve-p1-qa-24d477a6d197",
+     "version": "v2g",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters Actuariat",
+        "trouve": 13,
+        "erreur": null,
+        "texte_fin": "13 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche ACTUARIAT, Le Mans Université",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 6,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.049024,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Actuariat",
+       "Actuariat"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "mention_contient": "Actuariat"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "mm:1703353WK73P"
+        },
+        "erreur": null
+       }
+      ]
+     }
+    }
+   ],
+   "corps_erreur": null
+  },
+  {
+   "id": "QB-p1",
+   "question_id": "QB",
+   "fiche_attendue": "mm:1501103J3WM1",
+   "passe": 1,
+   "conversation_id": "reserve-p1-qb-6df67264a34e",
+   "question": "Le master Mathématiques et applications de l'Université Paris-Est Créteil, il insère bien ?",
+   "statut": 200,
+   "latence_client_s": 13.33,
+   "cout_usd": 0.039478,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters Mathématiques et applications dans le département 94",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 formation trouvée"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche MATHEMATIQUES ET APPLICATIONS, Université Paris-Est Créteil",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1501103J3WM1",
+       "nom": "Mathematiques et applications",
+       "etablissement": "Université Paris-Est Créteil",
+       "ville": "Créteil",
+       "sources_ids": [
+        "page_publique_monmaster",
+        "insersup"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:1501103J3WM1",
+         "espace": "mm",
+         "nom": "Mathematiques et applications",
+         "specialite": null,
+         "etablissement": "Université Paris-Est Créteil",
+         "commune": "Créteil",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 24,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 25,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 501,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+           }
+          },
+          {
+           "champ": "insertion.effectif_sortants",
+           "libelle": "Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2023,2024, MATHEMATIQUES ET APPLICATIONS)",
+           "session": null,
+           "valeur": 17,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Bonne question, mais je ne peux pas te répondre par oui ou non : le taux d'insertion de ce master n'est pas publié.\n\nVoici ce que je lis sur la fiche du master Mathématiques et applications de l'Université Paris-Est Créteil :\n\n- **Insertion (InserSup, promotions 2023 et 2024)** : 17 diplômés sortis des études, suivis à 12 mois — mais le taux d'insertion lui-même est **non diffusé par la source**. Ce chiffre couvre l'ensemble des diplômés du master, toutes spécialités confondues.\n- Pour situer la formation : 501 candidatures lors de la campagne précédente, capacité d'accueil de 25 places (campagne en cours), et un taux d'accès de 24 % à la campagne précédente (la part des candidats qui ont reçu une proposition).\n\nDonc : pas de chiffre d'insertion vérifiable pour ce master précis. Si tu veux, je peux comparer avec d'autres masters de maths en Île-de-France dont l'insertion est publiée, pour te donner un point de repère."
+    },
+    {
+     "type": "done",
+     "latency_ms": 13326.3,
+     "conversation_id": "reserve-p1-qb-6df67264a34e",
+     "version": "v2g",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters Mathématiques et applications dans le département 94",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 formation trouvée"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche MATHEMATIQUES ET APPLICATIONS, Université Paris-Est Créteil",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 3,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.039478,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Mathématiques et applications"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "departements": [
+          "94"
+         ],
+         "mention_contient": "Mathématiques et applications"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "mm:1501103J3WM1"
+        },
+        "erreur": null
+       }
+      ]
+     }
+    }
+   ],
+   "corps_erreur": null
+  },
+  {
+   "id": "QA-p2",
+   "question_id": "QA",
+   "fiche_attendue": "mm:1703353WK73P",
+   "passe": 2,
+   "conversation_id": "reserve-p2-qa-a7a8a1dec9f8",
+   "question": "Le master Actuariat du Mans, il insère bien ?",
+   "statut": 200,
+   "latence_client_s": 36.14,
+   "cout_usd": 0.063431,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters Actuariat",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 13,
+     "erreur": null,
+     "texte": "13 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche ACTUARIAT, Le Mans Université",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1702292T5RGM",
+       "nom": "MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES -MIASHS - Ingénierie de la donnée et actuariat-finance en  formation initiale",
+       "etablissement": "Facultés libres de l'Ouest",
+       "ville": "Angers",
+       "sources_ids": [
+        "page_publique_monmaster"
+       ]
+      },
+      {
+       "source": "insersup",
+       "id": "mm:1703353WK73P",
+       "nom": "Actuariat",
+       "etablissement": "Le Mans Université",
+       "ville": "Le Mans",
+       "sources_ids": [
+        "insersup",
+        "page_publique_monmaster"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:1703353WK73P",
+         "espace": "mm",
+         "nom": "Actuariat",
+         "specialite": null,
+         "etablissement": "Le Mans Université",
+         "commune": "Le Mans",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 35,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 288,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+           }
+          },
+          {
+           "champ": "insertion.effectif_poursuivants",
+           "libelle": "Insertion, diplômés qui poursuivent (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 11,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.effectif_sortants",
+           "libelle": "Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 36,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_12m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 77.78,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_18m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 75,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_6m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 63.89,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, il s'insère plutôt bien. Voici ce que disent les chiffres pour le master **ACTUARIAT** de Le Mans Université :\n\n**Insertion (InserSup, promotion 2024, diplômés du master Actuariat de Le Mans Université, toutes spécialités confondues)** :\n- taux d'emploi salarié en France à 6 mois : **63,89 %**\n- taux d'emploi salarié en France à 12 mois : **77,78 %**\n- taux d'emploi salarié en France à 18 mois : **75 %**\n- 36 diplômés sortis des études ont été suivis à 12 mois, dont 11 qui poursuivent leurs études\n\n**Pour situer la formation** (fiche MonMaster) :\n- Capacité d'accueil : 35 places (campagne en cours)\n- 288 candidatures lors de la campagne précédente\n- Taux d'accès : 25 % (campagne précédente) — c'est la part des candidats qui ont reçu une proposition, pas tes chances personnelles\n\nSi tu veux, je peux comparer son insertion avec celle d'autres masters d'actuariat (Lyon 1, Sorbonne, Gustave Eiffel…) pour voir où il se situe."
+    },
+    {
+     "type": "done",
+     "latency_ms": 36140.2,
+     "conversation_id": "reserve-p2-qa-a7a8a1dec9f8",
+     "version": "v2g",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters Actuariat",
+        "trouve": 13,
+        "erreur": null,
+        "texte_fin": "13 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche ACTUARIAT, Le Mans Université",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 6,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.063431,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Actuariat",
+       "Actuariat",
+       "Actuariat"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "mention_contient": "Actuariat"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "mm:1703353WK73P"
+        },
+        "erreur": null
+       }
+      ]
+     }
+    }
+   ],
+   "corps_erreur": null
+  },
+  {
+   "id": "QB-p2",
+   "question_id": "QB",
+   "fiche_attendue": "mm:1501103J3WM1",
+   "passe": 2,
+   "conversation_id": "reserve-p2-qb-5f5e0d665b46",
+   "question": "Le master Mathématiques et applications de l'Université Paris-Est Créteil, il insère bien ?",
+   "statut": 200,
+   "latence_client_s": 31.09,
+   "cout_usd": 0.053587,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters Mathématiques et applications dans le département 94",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 formation trouvée"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche MATHEMATIQUES ET APPLICATIONS, Université Paris-Est Créteil",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis encore la fiche MATHEMATIQUES ET APPLICATIONS, Université Paris-Est Créteil",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1501103J3WM1",
+       "nom": "Mathematiques et applications",
+       "etablissement": "Université Paris-Est Créteil",
+       "ville": "Créteil",
+       "sources_ids": [
+        "page_publique_monmaster",
+        "monmaster_2025",
+        "insersup"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:1501103J3WM1",
+         "espace": "mm",
+         "nom": "Mathematiques et applications",
+         "specialite": null,
+         "etablissement": "Université Paris-Est Créteil",
+         "commune": "Créteil",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 24,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 25,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 501,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+           }
+          },
+          {
+           "champ": "acceptes_total",
+           "libelle": "Admis",
+           "session": "2025",
+           "valeur": 23,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "insertion.effectif_sortants",
+           "libelle": "Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2023,2024, MATHEMATIQUES ET APPLICATIONS)",
+           "session": null,
+           "valeur": 17,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "part_acceptes_but",
+           "libelle": "Part d'admis venant de BUT",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_licence_generale",
+           "libelle": "Part d'admis venant de licence générale",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_licence_pro",
+           "libelle": "Part d'admis venant de licence professionnelle",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_meme_etablissement",
+           "libelle": "Part d'admis venant du même établissement",
+           "session": "2025",
+           "valeur": 60.9,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_femmes",
+           "libelle": "Part de femmes parmi les admis",
+           "session": "2025",
+           "valeur": 56.5,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "propositions_total",
+           "libelle": "Propositions d'admission",
+           "session": "2025",
+           "valeur": 75,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Pour le master Mathématiques et applications de l'Université Paris-Est Créteil, je ne peux pas te dire s'il insère bien : le taux d'insertion n'est pas publié pour cette formation.\n\nCe que dit la source InserSup (diplômés des promotions 2023 et 2024) : **17 diplômés sortis des études, suivis à 12 mois**, toutes spécialités du master confondues — mais le taux d'insertion lui-même est **non diffusé par la source**. Ce n'est pas un mauvais signe, c'est juste un chiffre que le ministère ne publie pas pour ce master (souvent parce que les effectifs sont petits, comme ici).\n\nQuelques repères utiles sur la formation (session 2025) :\n- **501 candidatures** à la campagne précédente, pour **25 places** (capacité de la campagne en cours) et **23 admis** en 2025\n- **Taux d'accès : 24 %** — la part des candidats qui ont reçu une proposition (ce n'est pas une probabilité d'être pris)\n- **100 % des admis venaient d'une licence générale**, 60,9 % de la même université\n- Pas d'alternance\n\nSi l'insertion est ton critère principal, deux pistes : regarde la fiche du master sur le site de l'UPEC (ils publient parfois leurs propres enquêtes d'insertion), ou compare avec d'autres masters de maths de la région — je peux te sortir une liste si tu veux."
+    },
+    {
+     "type": "done",
+     "latency_ms": 31088.8,
+     "conversation_id": "reserve-p2-qb-5f5e0d665b46",
+     "version": "v2g",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters Mathématiques et applications dans le département 94",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 formation trouvée"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche MATHEMATIQUES ET APPLICATIONS, Université Paris-Est Créteil",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis encore la fiche MATHEMATIQUES ET APPLICATIONS, Université Paris-Est Créteil",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 6,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.053587,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Mathématiques et applications"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "departements": [
+          "94"
+         ],
+         "mention_contient": "Mathématiques et applications"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "mm:1501103J3WM1"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "mm:1501103J3WM1"
+        },
+        "erreur": null
+       }
+      ]
+     }
+    }
+   ],
+   "corps_erreur": null
+  },
+  {
+   "id": "QA-p3",
+   "question_id": "QA",
+   "fiche_attendue": "mm:1703353WK73P",
+   "passe": 3,
+   "conversation_id": "reserve-p3-qa-c2e502c5e365",
+   "question": "Le master Actuariat du Mans, il insère bien ?",
+   "statut": 200,
+   "latence_client_s": 13.95,
+   "cout_usd": 0.048281,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters Actuariat dans le département 72",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 formation trouvée"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les masters Actuariat",
+     "n": 2,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 13,
+     "erreur": null,
+     "texte": "13 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche ACTUARIAT, Le Mans Université",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "insersup",
+       "id": "mm:1703353WK73P",
+       "nom": "Actuariat",
+       "etablissement": "Le Mans Université",
+       "ville": "Le Mans",
+       "sources_ids": [
+        "insersup",
+        "page_publique_monmaster",
+        "monmaster_2025"
+       ]
+      },
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1702292T5RGM",
+       "nom": "MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES -MIASHS - Ingénierie de la donnée et actuariat-finance en  formation initiale",
+       "etablissement": "Facultés libres de l'Ouest",
+       "ville": "Angers",
+       "sources_ids": [
+        "page_publique_monmaster"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:1703353WK73P",
+         "espace": "mm",
+         "nom": "Actuariat",
+         "specialite": null,
+         "etablissement": "Le Mans Université",
+         "commune": "Le Mans",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 35,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 288,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+           }
+          },
+          {
+           "champ": "acceptes_total",
+           "libelle": "Admis",
+           "session": "2025",
+           "valeur": 34,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "insertion.effectif_poursuivants",
+           "libelle": "Insertion, diplômés qui poursuivent (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 11,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.effectif_sortants",
+           "libelle": "Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 36,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_12m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 77.78,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_18m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 75,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_6m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 63.89,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "part_acceptes_but",
+           "libelle": "Part d'admis venant de BUT",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_licence_generale",
+           "libelle": "Part d'admis venant de licence générale",
+           "session": "2025",
+           "valeur": 76.5,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_licence_pro",
+           "libelle": "Part d'admis venant de licence professionnelle",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_meme_etablissement",
+           "libelle": "Part d'admis venant du même établissement",
+           "session": "2025",
+           "valeur": 44.1,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_femmes",
+           "libelle": "Part de femmes parmi les admis",
+           "session": "2025",
+           "valeur": 41.2,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "propositions_total",
+           "libelle": "Propositions d'admission",
+           "session": "2025",
+           "valeur": 66,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, plutôt bien, avec un chiffre à lire attentivement. Voici ce que dit InserSup pour le master **ACTUARIAT** du Mans Université (promotion 2024, tous les diplômés du master, toutes spécialités confondues) :\n\n- **Taux d'emploi salarié en France à 12 mois : 77,78 %** (63,89 % à 6 mois, 75 % à 18 mois)\n- **36 diplômés sortis des études** ont été suivis à 12 mois, dont **11 poursuivent leurs études**\n\nCe dernier point est important : sur les 36 diplômés suivis, 11 continuent en études (souvent pour finir le master ou se spécialiser), donc ils ne cherchent pas d'emploi — cela pèse mécaniquement sur le taux d'emploi mesuré. Parmi ceux qui se présentent sur le marché, l'insertion est donc bonne.\n\nQuelques repères sur la formation elle-même (session 2025) :\n- **34 admis**, capacité de **35 places** pour la campagne en cours\n- **288 candidatures** à la campagne précédente, **taux d'accès de 25 %** (la part des candidats qui ont reçu une proposition)\n- Pas d'alternance pour ce master (session 2025)\n\nTu veux que je le compare avec d'autres masters d'actuariat (Lyon 1, Strasbourg, Sorbonne…) sur l'insertion ou la sélectivité ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 13946.8,
+     "conversation_id": "reserve-p3-qa-c2e502c5e365",
+     "version": "v2g",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters Actuariat dans le département 72",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 formation trouvée"
+       },
+       {
+        "n": 2,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters Actuariat",
+        "trouve": 13,
+        "erreur": null,
+        "texte_fin": "13 formations trouvées"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche ACTUARIAT, Le Mans Université",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 8,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.048281,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Actuariat",
+       "Actuariat"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "departements": [
+          "72"
+         ],
+         "mention_contient": "Actuariat"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "mention_contient": "Actuariat"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "mm:1703353WK73P"
+        },
+        "erreur": null
+       }
+      ]
+     }
+    }
+   ],
+   "corps_erreur": null
+  },
+  {
+   "id": "QB-p3",
+   "question_id": "QB",
+   "fiche_attendue": "mm:1501103J3WM1",
+   "passe": 3,
+   "conversation_id": "reserve-p3-qb-46a9b69eef7e",
+   "question": "Le master Mathématiques et applications de l'Université Paris-Est Créteil, il insère bien ?",
+   "statut": 200,
+   "latence_client_s": 7.49,
+   "cout_usd": 0.054423,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters Mathématiques et applications dans le département 94",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 formation trouvée"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche MATHEMATIQUES ET APPLICATIONS, Université Paris-Est Créteil",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis encore la fiche MATHEMATIQUES ET APPLICATIONS, Université Paris-Est Créteil",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1501103J3WM1",
+       "nom": "Mathematiques et applications",
+       "etablissement": "Université Paris-Est Créteil",
+       "ville": "Créteil",
+       "sources_ids": [
+        "page_publique_monmaster",
+        "monmaster_2025",
+        "insersup"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:1501103J3WM1",
+         "espace": "mm",
+         "nom": "Mathematiques et applications",
+         "specialite": null,
+         "etablissement": "Université Paris-Est Créteil",
+         "commune": "Créteil",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 24,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 25,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 501,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+           }
+          },
+          {
+           "champ": "acceptes_total",
+           "libelle": "Admis",
+           "session": "2025",
+           "valeur": 23,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "insertion.effectif_sortants",
+           "libelle": "Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2023,2024, MATHEMATIQUES ET APPLICATIONS)",
+           "session": null,
+           "valeur": 17,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "part_acceptes_but",
+           "libelle": "Part d'admis venant de BUT",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_licence_generale",
+           "libelle": "Part d'admis venant de licence générale",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_licence_pro",
+           "libelle": "Part d'admis venant de licence professionnelle",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_meme_etablissement",
+           "libelle": "Part d'admis venant du même établissement",
+           "session": "2025",
+           "valeur": 60.9,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_femmes",
+           "libelle": "Part de femmes parmi les admis",
+           "session": "2025",
+           "valeur": 56.5,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "propositions_total",
+           "libelle": "Propositions d'admission",
+           "session": "2025",
+           "valeur": 75,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Je ne peux pas te le dire : pour ce master, le taux d'insertion n'est pas publié.\n\nVoici ce que j'ai trouvé sur le master Mathématiques et applications de l'Université Paris-Est Créteil :\n\n- **Insertion (InserSup, promotions 2023 et 2024)** : 17 diplômés sortis des études ont été suivis à 12 mois, mais le taux d'insertion lui-même est **non diffusé par la source**. Je ne peux donc pas te dire s'il insère bien ou mal — je n'ai pas le chiffre, et je ne vais pas l'inventer.\n- **Admission (session 2025)** : 23 admis, 75 propositions d'admission, pour 501 candidatures lors de la campagne précédente. Le taux d'accès (part des candidats ayant reçu une proposition, campagne précédente) est de 24 %.\n- **Capacité** : 25 places (campagne en cours).\n- **Profil des admis (session 2025)** : 100 % venaient d'une licence générale, 60,9 % de la même université. Pas d'alternance pour ce master.\n\nSi tu veux juger l'insertion, une piste : je peux comparer ce master avec d'autres masters de maths en Île-de-France pour voir lesquels ont un taux d'insertion publié. Tu veux que je regarde ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 7483.8,
+     "conversation_id": "reserve-p3-qb-46a9b69eef7e",
+     "version": "v2g",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters Mathématiques et applications dans le département 94",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 formation trouvée"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche MATHEMATIQUES ET APPLICATIONS, Université Paris-Est Créteil",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis encore la fiche MATHEMATIQUES ET APPLICATIONS, Université Paris-Est Créteil",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 7,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.054423,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Mathématiques et applications"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "departements": [
+          "94"
+         ],
+         "mention_contient": "Mathématiques et applications"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "mm:1501103J3WM1"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "mm:1501103J3WM1"
+        },
+        "erreur": null
+       }
+      ]
+     }
+    }
+   ],
+   "corps_erreur": null
+  }
+ ],
+ "cout_total_usd": 0.3082,
+ "arret": null,
+ "health_avant": {
+  "ok": true,
+  "version": "v2g",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "4c54fb68ae49",
+  "base_sha_fichier": "a49826ee3c9f",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "367e5dd24c7e",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2g",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "4c54fb68ae49",
+  "base_sha_fichier": "a49826ee3c9f",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "367e5dd24c7e",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 6,
+  "instances_attendues": 1
+ },
+ "fin": "2026-10-04T17:14:25Z"
+}
