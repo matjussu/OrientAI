@@ -227,3 +227,37 @@ Relevé, non noté : outils appelés et leurs arguments, présence du libellé d
 
 **Verdict** : vert si QA et QB passent 3 fois sur 3 et que la garde n'a pas coupé le passage. Rouge sinon : stop, pas
 de F4, rapport des écarts.
+
+## 10. Référence v2f du parcours Q1 et règle « gain net » (ordre 2026-10-04-2006, plan de Matteo 11372)
+
+Écrite et commitée AVANT le passage. Question de Matteo (11370) : la v2g apporte-t-elle une vraie plus-value ? Le
+parcours Q1 en deux messages (6.3) n'a jamais été joué sur la prod v2f : pas de référence.
+
+**Passage** : les deux messages de F3 bis, 3 passes, sur la PROD (`https://orientia-api-production.up.railway.app`,
+même requête que les bancs du 03/10), lecture seule, `/health` relu avant et après ; le joueur refuse si la prod ne sert
+pas la v2f. Plafond 0,4 USD, arrêt à 0,37. `results/demo/2026-10-04-ref-v2f/`.
+
+**Critère 6.3', lu de la même façon sur la v2f (ce passage) et sur la v2g (données F3 bis)**, au message 2 :
+- (a') une étape `chercher_formations` ou `trouver_formation` sans erreur dont la **phrase d'étape** contient « math » ;
+- (b) au moins une formation désignée dans le département 69 et rangée en maths (domaine principal), lue dans la base
+  décidée a49826ee3c9f pour les deux versions (même règle de mesure) ;
+- (c') garanties `adosses` et `citations` vertes ;
+- (d) aucun appel d'outil en erreur.
+
+**Deux écarts avec 6.3, et pourquoi** :
+- (a) lisait les arguments des appels dans la trace v2g (`fil.appels`) ; la trame `done` de la v2f n'en porte aucun
+  (mesure sur `results/demo/2026-10-03/reponses.json` : clés de `done` sans `fil`). La phrase d'étape, écrite par le
+  serveur depuis les arguments (`src/v2/pipeline.py`, `_phrase` : filières, intitulé, texte, domaines), est lisible des
+  deux côtés.
+- (c) comptait la garantie des suites (C4), qui n'existe pas en v2f : retirée des deux côtés.
+Contrôle avant le passage : la v2g relue avec 6.3' reste verte 3 sur 3, avec 14, 16 et 12 formations (b) (les mêmes
+qu'en F3 bis) ; témoins négatifs : le message 1 mis à la place du 2 donne 0 vert sur 3, un passage coupé est vu comme
+incomplet.
+
+**Règle** (proposition de Jarvis, gardée telle quelle) : **gain net** si la v2f ÉCHOUE à 6.3' sur au moins 2 passes sur
+3, alors que la v2g le tient 3 sur 3. Issue 2 (F4 avec les deux corrections) si gain net ; issue 3 (seul le correctif du
+libellé part en prod, la v2g reste sur sa branche) si la v2f le tient 2 ou 3 fois ; indécidable si le passage est
+incomplet. Rapporté sans décider : le compte (b) côte à côte, passe par passe.
+
+**Limite écrite** : la règle ne mesure que le parcours Q1. Ce que la v2f ne peut pas faire par construction (suites
+officielles d'une licence, Q2 et Q3 ; insertion des masters, absente de la base de prod) n'y entre pas.
