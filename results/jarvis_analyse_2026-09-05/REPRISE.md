@@ -16,6 +16,20 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 04/10/2026, fin d'après-midi : décisions F1 (Matteo 11360) et marche F2, version v2g (ordre 2026-10-04-1548), rien en prod
+
+Branche `feat/fil-maths-f1`, PR #233, sans merge (src/ touché, donc chemins surveillés par Railway : tout part en F4).
+- Partie 1 : les 6 décisions sont passées par les lignes de référence ; base a49826ee3c9f / 367e5dd24c7e. Les 172
+  masters du fil lisent leur insertion, et seules leurs sorties changent (897 sur 27 711, témoin hors fil). Les 6
+  sabotages rejoués (`docs/debouches/fil_maths/mesures/`).
+- Partie 2 : version **v2g** = v2f + filtre `domaines` (rangement principal) + outil `suites` (lit `lien_lu`) +
+  contrôle C4 du vérificateur (suite nommée sans résultat d'outil). La v2f est identique à l'octet (catalogue figé
+  contre main, 27 711 sorties). `src_v2_sha` 7bf3d52df15b ; `ATTENDU` intact, donc 2 rouges de garde attendus
+  (`test_sha_src_v2_egal_a_celui_du_lanceur`, `test_vraie_base_acceptee`). Contrat :
+  `docs/debouches/fil_maths/CONTRAT-F2.md` (règle de décision de F3 et backlog dedans). Témoin réel de C4 : la Q3
+  du banc démo présentait des secteurs MonMaster comme des suites.
+- Suite : F3 (re-banc 3 passes) sur go séparé de Matteo, après le choix du chemin de jeu (backlog, section 8).
+
 ## 04/10/2026, après-midi : fil des maths, marche F1 (ordre 2026-10-04-1315), rien en prod
 
 Branche `feat/fil-maths-f1`. Les liens licence vers master (annexe de l'arrêté du 29/06/2026, 4 541 paires) et

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import difflib
 import sqlite3
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -167,7 +168,7 @@ def _cle(champ: str, session: str | None) -> str:
 
 def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitule_contient, apprentissage, statut,
                 communes, departements, regions, regions_academiques, pres_de, seuils, session, champs, tri, limite,
-                champs_defaut, tris_admis, secteurs=None) -> dict:
+                champs_defaut, tris_admis, secteurs=None, domaines=None) -> dict:
     if limite < 1 or limite > LIMITE_MAX:
         raise FiltreInvalide(f"limite {limite} hors de [1, {LIMITE_MAX}]")
     appliques: dict = {"session": session}
@@ -202,6 +203,19 @@ def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitu
         sql.append(f"AND f.region_academique IN ({','.join('?' * len(regions_academiques))})")
         args += regions_academiques
         appliques["regions_academiques"] = list(regions_academiques)
+    if domaines:
+        # Domaines (marche M3, ordre 2026-10-04-1548) : le rangement PRINCIPAL lu par la vue rangement_lu (P5), jamais
+        # un secondaire. Mesure du 04/10 sur la base a49826ee3c9f : « maths » en principal = 554 fiches, 740 avec les
+        # secondaires, dont 58 LAS et 23 PASS.
+        admis = [r[0] for r in base.con.execute(
+            "SELECT DISTINCT cle FROM rangement_lu WHERE role = 'principal' ORDER BY cle")]
+        inconnus = [d for d in domaines if d not in admis]
+        if inconnus:
+            raise FiltreInvalide(f"domaines inconnus {inconnus} ; admis : {', '.join(admis)}")
+        sql.append("AND EXISTS (SELECT 1 FROM rangement_lu r WHERE r.id = f.id AND r.role = 'principal' "
+                   f"AND r.cle IN ({','.join('?' * len(domaines))}))")
+        args += list(domaines)
+        appliques["domaines"] = list(domaines)
     for nom_filtre, col, liste in (("communes", "code_insee", communes), ("departements", "code_departement", departements),
                                    ("regions", "region", regions)):
         if liste:
@@ -279,6 +293,7 @@ def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitu
         lignes.sort(key=lambda r: (distances.get(r["id"]) is None, distances.get(r["id"]) or 0, r["id"]))
 
     total = len(lignes)
+    par_type = dict(sorted(Counter(r["type"] for r in lignes).items(), key=lambda x: (-x[1], x[0])))
     lignes = lignes[:limite]
     ids = [r["id"] for r in lignes]
     lieux = {i: [dict(l) for l in base.con.execute("SELECT commune, code_insee, code_departement, region, precision_geo "
@@ -296,8 +311,11 @@ def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitu
     sources_ids = sorted({v["source_id"] for x in resultats for v in x["valeurs"].values() if v["source_id"]})
     sources = {r["source_id"]: {"libelle": r["libelle"], "url": r["url"]}
                for r in base.con.execute(f"SELECT * FROM source WHERE source_id IN ({','.join('?' * len(sources_ids))})", sources_ids)}
-    return {"filtres_appliques": appliques, "nb_resultats": total, "tronque": total > limite, "limite": limite,
-            "ecartees_non_disponible": ecartees, "resultats": resultats, "sources": sources}
+    res = {"filtres_appliques": appliques, "nb_resultats": total, "tronque": total > limite, "limite": limite,
+           "ecartees_non_disponible": ecartees, "resultats": resultats, "sources": sources}
+    if domaines:
+        res["par_type"] = par_type   # décompte avant la troncature : rendu seulement avec le filtre domaines
+    return res
 
 
 def chercher_formations(base: Base, *, types: list[str] | None = None, filieres: list[str] | None = None,
@@ -311,7 +329,7 @@ def chercher_formations(base: Base, *, types: list[str] | None = None, filieres:
                         part_bac_techno_min: float | None = None,  # >=, part parmi les admis néo-bacheliers
                         part_bac_pro_min: float | None = None,     # >=, idem
                         session: str = "2025", champs: list[str] | None = None, tri: dict | None = None,
-                        limite: int = 20) -> dict:
+                        limite: int = 20, domaines: list[str] | None = None) -> dict:
     """Formations post-bac (Parcoursup et apprentissage) qui passent tous les filtres."""
     if session not in ("2023", "2024", "2025"):
         raise FiltreInvalide("session : 2023, 2024 ou 2025")
@@ -322,21 +340,23 @@ def chercher_formations(base: Base, *, types: list[str] | None = None, filieres:
                        intitule_contient=intitule_contient, apprentissage=apprentissage, statut=statut,
                        communes=communes, departements=departements, regions=regions, regions_academiques=None,
                        pres_de=pres_de, seuils=seuils, session=session, champs=champs, tri=tri, limite=limite,
-                       champs_defaut=CHAMPS_DEFAUT_POSTBAC, tris_admis=TRIS_POSTBAC)
+                       champs_defaut=CHAMPS_DEFAUT_POSTBAC, tris_admis=TRIS_POSTBAC, domaines=domaines)
 
 
 def chercher_masters(base: Base, *, mention_contient: str | None = None, secteurs: list[str] | None = None,
                      regions_academiques: list[str] | None = None, departements: list[str] | None = None,
                      pres_de: dict | None = None, alternance: bool | None = None,
                      capacite_min: float | None = None,  # >=
-                     champs: list[str] | None = None, tri: dict | None = None, limite: int = 20) -> dict:
+                     champs: list[str] | None = None, tri: dict | None = None, limite: int = 20,
+                     domaines: list[str] | None = None) -> dict:
     """Masters MonMaster 2025 (informatique et maths) qui passent tous les filtres."""
     res = _rechercher(base, espaces=("mm",), types=None, filieres=None, intitule_contient=mention_contient,
                       apprentissage=alternance, statut=None, communes=None, departements=departements, regions=None,
                       regions_academiques=regions_academiques, pres_de=pres_de,
                       seuils=[("capacite_campagne_2025", "min", capacite_min)] if capacite_min is not None else [],
                       session="2025", champs=champs, tri=tri, limite=limite,
-                      champs_defaut=CHAMPS_DEFAUT_MASTERS, tris_admis=TRIS_MASTERS, secteurs=secteurs)
+                      champs_defaut=CHAMPS_DEFAUT_MASTERS, tris_admis=TRIS_MASTERS, secteurs=secteurs,
+                      domaines=domaines)
     if "apprentissage" in res["filtres_appliques"]:
         res["filtres_appliques"]["alternance"] = res["filtres_appliques"].pop("apprentissage")
     if "intitule_contient" in res["filtres_appliques"]:

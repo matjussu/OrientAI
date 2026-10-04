@@ -1,5 +1,9 @@
 # Contrat de données débouchés
 
+**Version 1.6 (04/10/2026) : FIL DES MATHS, décisions de Matteo (11360) et marche F2 (ordre 2026-10-04-1548).**
+Décisions appliquées par les lignes de référence (17.6 bis) ; marche M3 des domaines, rangement lu par le cerveau
+(16.6), sans amendement de l'axe 6.2 ; lecture de `lien_lu` par l'outil `suites` de la version v2g (17.6). Rien en prod.
+
 **Version 1.5 (04/10/2026) : FIL DES MATHS, marche F1, ordre 2026-10-04-1315 ; décisions de Matteo F0-1 à F0-5
 (« ok recos », 11355).** Ajouts, tous lus par rien avant F2 :
 - source de `compatible_reglementaire` : l'annexe de l'arrêté du 29/06/2026 (BO ESR n° 29), et non plus l'open data de
@@ -937,6 +941,17 @@ Garantie structurelle, non sabotable sans réécrire le schéma : `role` est rem
 - Rattachements non relus au 03/10 (base 2a80b99a9137) : 28, dont aucun ne porte de principal ; un porte
   des secondaires (discipline 33 « Pluridisciplinaire sciences »), qui ne s'affichent donc pas.
 
+### 16.6 Marche M3 : le cerveau lit le rangement (v1.6, 04/10/2026, version v2g)
+
+Ordre 2026-10-04-1548 ; détail côté cerveau : `docs/debouches/fil_maths/CONTRAT-F2.md`.
+- `chercher_formations` et `chercher_masters` (version v2g seulement) filtrent par domaine sur `rangement_lu`, rangement
+  **principal** seulement, liste fermée des 12 clés de la vue ; un secondaire ne suffit jamais. Le résultat dit le
+  nombre de fiches par type, avant la troncature.
+- Lecture seulement : la v2f n'en voit rien (catalogue et sorties identiques à l'octet).
+- **L'axe 6.2 n'est PAS amendé** : T-DOMAINE lit toujours `compatibilite_domaine` (décision F1-1, option A, Matteo
+  11360). La proposition du plan des domaines (2.4 : étage large lu sur les rangements principaux) reste une question
+  ouverte pour Matteo, parce qu'elle relâche une garde.
+
 ## 17. Fil des maths (v1.5, marche F1, ordre 2026-10-04-1315)
 
 Plan validé : `~/projets/_orientai-ref/fil-maths/PLAN-fil-des-maths.md` (hors dépôt) ; relevé de la source (F0) :
@@ -1009,7 +1024,8 @@ la licence MIASHS ne rend pas le master MIASHS.
 
 `lien_lu` : liens de nature `compatible_reglementaire`, `mene_a_observe`, `mene_a_reglementaire`, `alimente`, et
 `releve_de` vers un `diplome_national` ; statut `exact_code` ou `valide` ; source ouverte. Contrôles : T-FIL-STATUT et
-T-FIL-LICENCE (la vue filtre, et un contrôle vérifie qu'elle filtre). Rien ne la lit avant F2 (mesure : aucune
+T-FIL-LICENCE (la vue filtre, et un contrôle vérifie qu'elle filtre). v1.6 : l'outil `suites` de la version v2g la lit
+(`docs/debouches/fil_maths/CONTRAT-F2.md`, section 3) ; avant F2, rien ne la lisait (mesure : aucune
 occurrence de `lien_lu` ni de `diplome_national` hors de `src/collect/` et du schéma, 04/10). Preuve : 27 711 sorties
 des outils et de la route `/v2/fiches` identiques à l'octet sur les 3 945 fiches, avec témoin positif
 (`docs/debouches/fil_maths/RAPPORT-F1.md`).
@@ -1043,8 +1059,8 @@ l'insertion (G-P5, 11140).
   une annexe 2027 ne serait pas vue.
 - Contrôle de la population diplômée des masters (17.5).
 - Raison affichée pour un master à liens à relire (17.5).
-- Sabotage « suite nommée dans la réponse sans être dans un résultat d'outil » (plan, section d) : il garde le
-  vérificateur du cerveau, pas la base ; reporté à F2.
+- Sabotage « suite nommée dans la réponse sans être dans un résultat d'outil » (plan, section d) : fait en F2, contrôle
+  C4 du vérificateur et levier `suite_laisse_passer` (`docs/debouches/fil_maths/CONTRAT-F2.md`, section 4).
 - Doubles diplômes dont la mention est déjà une mention composée de l'annexe (3 fiches Paris-Saclay, 6 liens de
   seconde mention) : question posée avec l'échantillon 2.
 - La table `meta` inscrit le chemin absolu du corpus : le sha du fichier dépend du dossier de construction (mesure du
