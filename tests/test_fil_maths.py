@@ -70,14 +70,19 @@ def test_sabotage_rougit_sa_cible(nom, tmp_path):
 
 
 @SANS_BASE
-def test_vue_cache_les_liens_propose_et_la_source_non_etablie(tmp_path):
+def test_vue_cache_les_liens_rejetes_et_la_source_non_etablie(tmp_path):
     # P5 et licence : la vue filtre ; le contrôle (T-FIL-STATUT, T-FIL-LICENCE) n'est pas le seul rempart.
+    # Depuis les décisions de Matteo (11360), plus aucun lien du fil n'est propose : les 6 secondes mentions retirées
+    # (rejete, liens_fil_decides.csv) sont le témoin du filtre de statut sur la vraie base.
     con = lecture(VRAIE_BASE)
     assert con.execute("SELECT count(*) FROM lien_lu lu JOIN lien l ON l.de = lu.de AND l.vers = lu.vers "
-                       "AND l.nature = lu.nature WHERE l.statut = 'propose'").fetchone()[0] == 0
-    caches = con.execute("SELECT count(*) FROM lien WHERE regle_id = 'compat_annexe_2026_alias' "
-                         "AND statut = 'propose'").fetchone()[0]
-    assert caches > 0, "aucun lien propose dans le fil : le filtre ne serait pas éprouvé"
+                       "AND l.nature = lu.nature WHERE l.statut NOT IN ('exact_code', 'valide')").fetchone()[0] == 0
+    caches = con.execute("SELECT count(*) FROM lien WHERE regle_id = 'seconde_mention_double_licence' "
+                         "AND statut = 'rejete'").fetchone()[0]
+    assert caches == 6, "les 6 liens retirés doivent exister en rejete : sinon le filtre ne serait pas éprouvé"
+    assert con.execute("SELECT count(*) FROM lien_lu WHERE regle_id = 'seconde_mention_double_licence'").fetchone()[0] \
+        == con.execute("SELECT count(*) FROM lien WHERE regle_id = 'seconde_mention_double_licence' "
+                       "AND statut = 'valide'").fetchone()[0] == 36
     copie = tmp_path / "base.sqlite"
     shutil.copyfile(VRAIE_BASE, copie)
     c = sqlite3.connect(copie)
@@ -90,26 +95,31 @@ def test_vue_cache_les_liens_propose_et_la_source_non_etablie(tmp_path):
 @SANS_BASE
 def test_licence_mathematiques_vers_ses_masters():
     # Témoin positif de la donnée (F0) : la paire Mathématiques -> Mathématiques et applications est lue ; MIASHS,
-    # écrite autrement dans le bloc Mathématiques, n'atteint la vue qu'après relecture de l'alias.
+    # écrite autrement dans le bloc Mathématiques, atteint la vue par son alias, validé par Matteo (11360).
     con = lecture(VRAIE_BASE)
     vers = {r[0] for r in con.execute("SELECT libelle_vers FROM lien_lu WHERE de = 'dn:licence:MATHEMATIQUES'")}
     assert "Mathématiques et applications" in vers and "Science des données" in vers
     assert "Droit public" not in vers
-    assert len(vers) == 24
-    statut = con.execute("SELECT statut FROM lien WHERE de = 'dn:licence:MATHEMATIQUES' AND vers = ?",
+    assert len(vers) == 25
+    statut = con.execute("SELECT statut, relu_par FROM lien WHERE de = 'dn:licence:MATHEMATIQUES' AND vers = ?",
                          (fil.id_mention("master", "Mathématiques et informatique appliquées aux sciences humaines "
                                                    "et sociales - MIASHS"),)).fetchone()
-    assert statut == ("propose",)
+    assert statut == ("valide", "Matteo (11360)")
 
 
 @SANS_BASE
-def test_insertion_des_masters_reste_invisible():
+def test_insertion_des_masters_rendue_par_ses_seuls_liens_valides():
+    # Règle 11.5 validée (11360) : les 172 masters rattachés lisent leur insertion, et eux seuls parmi les masters.
     con = lecture(VRAIE_BASE)
-    assert con.execute("SELECT count(*) FROM lien WHERE regle_id = 'paysage_mention_master'").fetchone()[0] == 172
-    assert con.execute("SELECT count(*) FROM insertion_lue i JOIN formation f ON f.id = i.id "
-                       "WHERE f.type = 'master'").fetchone()[0] == 0
+    rattaches = {r[0] for r in con.execute("SELECT de FROM lien WHERE regle_id = 'paysage_mention_master' "
+                                           "AND statut = 'valide' AND relu_par = 'Matteo (11360)'")}
+    assert len(rattaches) == 172
+    lus = {r[0] for r in con.execute("SELECT DISTINCT i.id FROM insertion_lue i JOIN formation f ON f.id = i.id "
+                                     "WHERE f.type = 'master'")}
+    assert lus == rattaches
     raisons = {r[0] for r in con.execute("SELECT v.raison FROM valeur v JOIN formation f ON f.id = v.id "
-                                         "WHERE f.type = 'master' AND v.champ = 'insertion'")}
+                                         "WHERE f.type = 'master' AND v.champ = 'insertion' AND v.id NOT IN "
+                                         "(SELECT de FROM lien WHERE regle_id = 'paysage_mention_master')")}
     assert raisons == {"insertion des masters non collectée (l'étape B-1 couvre le post-bac)"}
 
 
@@ -181,19 +191,21 @@ def test_pdf_archive_est_celui_du_releve():
     assert pdf.stat().st_size == 1864759
 
 
-def _valider_masters(con: sqlite3.Connection) -> int:
-    return con.execute("UPDATE lien SET statut = 'valide', relu_par = 'test', relu_le = '2026-10-04' "
-                       "WHERE regle_id = 'paysage_mention_master'").rowcount
+CONCORDANCES_F1_1 = [("Mathématiques appliquées et sciences sociales", "sciences_fondamentales"),
+                     ("Mathématique et informatique", "informatique")]
 
 
 @SANS_BASE
 def test_masters_valides_gardent_t_domaine(tmp_path):
-    # Question F1-1 : les masters restent sous T-DOMAINE. Valider la règle sans les deux lignes de concordance bloque la
-    # construction (fail closed) ; avec elles, T-DOMAINE passe.
+    # F1-1 option A (Matteo 11360) : les masters restent sous T-DOMAINE, deux lignes de concordance relues les laissent
+    # passer. Témoin : sans ces deux lignes, les mêmes 30 masters rougissent T-DOMAINE (refus fermé).
+    assert not gd.controler(lecture(VRAIE_BASE), gd.References.charger())[0]
     copie = tmp_path / "base.sqlite"
     shutil.copyfile(VRAIE_BASE, copie)
     con = sqlite3.connect(copie)
-    assert _valider_masters(con) == 172
+    retirees = sum(con.execute("DELETE FROM compatibilite_domaine WHERE systeme = 'insersup_sectdis' AND discipline = ? "
+                               "AND domaine = ?", d).rowcount for d in CONCORDANCES_F1_1)
+    assert retirees == 2
     fautes, _ = gd.controler(con, gd.References.charger())
     assert "T-DOMAINE" in fautes
     bloques = con.execute("""SELECT count(DISTINCT l.de) FROM lien l JOIN formation fm ON fm.id = l.de
@@ -220,3 +232,14 @@ def test_master_valide_vers_une_autre_mention_rougit_t_coherence(tmp_path):
                 "WHERE de = ? AND vers = ?", (autre, de, vers))
     fautes, _ = gd.controler(con, gd.References.charger())
     assert "T-COHERENCE" in fautes
+
+
+@SANS_BASE
+def test_decision_sur_un_lien_absent_rougit_t_fil_decide():
+    # liens_fil_decides.csv (Matteo 11360) : une décision qui ne désigne aucun lien construit ne décide rien.
+    con = lecture(VRAIE_BASE)
+    refs = fil.ReferencesFil.charger()
+    assert len(refs.decides) == 6 and "T-FIL-DECIDE" not in fil.controler(con, refs)
+    refs.decides[("psup:28849", fil.id_mention("licence", "Droit"), "seconde_mention_double_licence")] = {
+        "statut": "rejete", "relu_par": "test", "relu_le": "2026-10-04"}
+    assert "T-FIL-DECIDE" in fil.controler(con, refs)

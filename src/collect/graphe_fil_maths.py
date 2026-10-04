@@ -44,6 +44,7 @@ DOMAINES = RACINE / "data/reference/domaines"
 SOURCE_ANNEXE = "annexe_compat_licence_master_2026"
 PAIRES = REFERENCES / "sources/compat_licence_master_2026.csv"
 PDF = REFERENCES / "sources/bo_esr_2026_29_annexe_compat_licence_master.pdf"
+LIENS_DECIDES = REFERENCES / "liens_fil_decides.csv"
 URL_PDF = "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf"
 CLE_AFFICHAGE = "dom:aff:maths"
 EXPOSES = ("exact_code", "valide")
@@ -74,6 +75,9 @@ class ReferencesFil:
     alias: dict[str, dict] = field(default_factory=dict)
     relues: dict[str, dict] = field(default_factory=dict)
     doubles: dict[str, dict] = field(default_factory=dict)
+    # Décisions de Matteo sur un lien nommé (de, vers, règle) : priment sur la ligne de sa règle (11360 : 6 liens de
+    # seconde mention retirés).
+    decides: dict[tuple, dict] = field(default_factory=dict)
 
     @classmethod
     def charger(cls) -> "ReferencesFil":
@@ -94,11 +98,16 @@ class ReferencesFil:
         if manquantes:
             raise ValueError(f"regles_relues_fil.csv : règles sans ligne {sorted(manquantes)}")
         r.doubles = {x["id"]: x for x in lire_csv(DOMAINES / "doubles_licences.csv")}
+        for d in lire_csv(LIENS_DECIDES):
+            if not d["relu_par"] or not d["relu_le"]:
+                raise ValueError(f"liens_fil_decides.csv : décision sans relecteur {d['de']} -> {d['vers']}")
+            r.decides[(d["de"], d["vers"], d["regle_id"])] = d
         return r
 
     @staticmethod
     def fichiers() -> list[Path]:
-        return [PAIRES, PDF, REFERENCES / "alias_mention_master.csv", REFERENCES / "regles_relues_fil.csv"]
+        return [PAIRES, PDF, REFERENCES / "alias_mention_master.csv", REFERENCES / "regles_relues_fil.csv",
+                LIENS_DECIDES]
 
     def mention_master(self, graphie: str) -> tuple[str, dict | None]:
         """(mention de master, ligne d'alias ou None) d'une graphie de l'annexe."""
@@ -202,9 +211,16 @@ class FilMaths:
                 if second not in licences_annexe:
                     self.alarmes.append(f"double licence : seconde mention hors de l'annexe 2026 : {fid} « {m} »")
                     continue
+                d = self.refs.decides.get((fid, second, "seconde_mention_double_licence"))
+                statut = ({"statut": d["statut"], "relu_par": d["relu_par"], "relu_le": d["relu_le"]} if d
+                          else self._relue("seconde_mention_double_licence"))
                 self._lien(fid, second, "releve_de", "seconde_mention_double_licence", source_id="parcoursup_2025",
-                           preuve=f"doubles_licences.csv:{fid}", motif="seconde mention d'une double licence",
-                           **self._relue("seconde_mention_double_licence"))
+                           preuve=f"doubles_licences.csv:{fid}",
+                           motif=d["note"] if d else "seconde mention d'une double licence", **statut)
+                if statut["statut"] == "rejete":
+                    # Retiré par décision : la mention n'est pas atteinte par cette fiche (trace gardée, P5).
+                    self.comptes["doubles_seconde_mention_rejetees"] += 1
+                    continue
                 atteintes.add(second)
                 self.comptes["doubles_seconde_mention"] += 1
         return atteintes
@@ -382,8 +398,11 @@ WHERE (l.nature IN ({natures}) OR (l.nature = 'releve_de' AND v.type_noeud = 'di
 
 
 # ── Contrôles bloquants (contrat 17) ───────────────────────────────────────────────────────
-def regle_relue(refs: ReferencesFil, regle: str, preuve: str | None) -> tuple:
-    """(statut, relu_par, relu_le) qu'impose la référence à un lien du fil."""
+def regle_relue(refs: ReferencesFil, regle: str, preuve: str | None, de: str = "", vers: str = "") -> tuple:
+    """(statut, relu_par, relu_le) qu'impose la référence à un lien du fil : la décision sur ce lien s'il en a une,
+    sinon la ligne de sa règle."""
+    if (d := refs.decides.get((de, vers, regle))) is not None:
+        return (d["statut"], d["relu_par"], d["relu_le"])
     if regle in REGLES_EXACTES:
         return ("exact_code", None, None)
     if regle in REGLES_RELUES:
@@ -410,7 +429,7 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
             if (de, vers) not in texte][:5],
         "T-FIL-RELUE": [(de, vers, (st, rp, rl), att) for de, vers, regle, preuve, st, rp, rl in q(
             f"SELECT de, vers, regle_id, preuve, statut, relu_par, relu_le FROM lien WHERE regle_id IN ({marques}) "
-            "ORDER BY de, vers") if (att := regle_relue(refs, regle, preuve)) != (st, rp, rl)][:5],
+            "ORDER BY de, vers") if (att := regle_relue(refs, regle, preuve, de, vers)) != (st, rp, rl)][:5],
         "T-FIL-STATUT": q(f"""SELECT lu.de, lu.vers, l.statut FROM lien_lu lu JOIN lien l ON l.de = lu.de
             AND l.vers = lu.vers AND l.nature = lu.nature WHERE l.statut NOT IN ({', '.join(repr(s) for s in EXPOSES)})
             LIMIT 5"""),
@@ -427,6 +446,9 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
         + q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
             JOIN noeud b ON b.noeud_id = l.vers WHERE l.nature = 'compatible_reglementaire'
             AND (a.type_noeud <> 'diplome_national' OR b.type_noeud <> 'diplome_national') LIMIT 5"""),
+        # Une décision sur un lien nommé qui ne désigne aucun lien construit ne décide rien : refusée.
+        "T-FIL-DECIDE": [k for k in sorted(refs.decides) if not q(
+            "SELECT 1 FROM lien WHERE de = ? AND vers = ? AND regle_id = ?", *k)][:5],
         # Le périmètre recalculé en mémoire (écrit dans meta par la construction) doit être celui de la vue.
         "T-FIL-PERIMETRE": perimetre_ecarts(con),
     }
@@ -476,7 +498,8 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
                     "(?, ?, 'compatible_reglementaire', 'exact_code', 'compat_annexe_2026', 'sabotage', ?)",
                     (id_mention("licence", "Mathématiques"), vers, SOURCE_ANNEXE))
     elif nom == "fil_relu_sans_regle":
-        # Un rattachement d'insertion de master passé valide, avec un relecteur, sans que sa règle le soit.
+        # Un rattachement d'insertion de master dont statut ou relecteur ne vient pas de la ligne de sa règle (depuis
+        # 11360 la règle est valide : le sabotage remplace le relecteur ; avant, il passait un lien propose en valide).
         con.execute("UPDATE lien SET statut = 'valide', relu_par = 'sabotage', relu_le = '2026-10-04' WHERE rowid = "
                     "(SELECT min(rowid) FROM lien WHERE regle_id = 'paysage_mention_master')")
     elif nom == "fil_niveau":

@@ -1,3 +1,3 @@
 regle_id;statut;relu_par;relu_le;note
-seconde_mention_double_licence;propose;;;double licence : lien vers la seconde mention de doubles_licences.csv ; la validation 11302 portait sur le domaine, pas sur la compatibilité ; à relire par Matteo sur échantillon
-paysage_mention_master;propose;;;rattachement InserSup d'un master (contrat 11.5) ; contrôle de population diplômée non réalisable avec le brut du dépôt (diplômés seulement) ; à relire par Matteo sur échantillon
+seconde_mention_double_licence;valide;Matteo (11360);2026-10-04;"double licence : lien vers la seconde mention de doubles_licences.csv ; la validation 11302 portait sur le domaine, pas sur la compatibilité ; validée par Matteo (11360) sur son échantillon (graine 20261004), sauf les 6 liens retirés de liens_fil_decides.csv"
+paysage_mention_master;valide;Matteo (11360);2026-10-04;"rattachement InserSup d'un master (contrat 11.5) ; contrôle de population diplômée non réalisable avec le brut du dépôt (diplômés seulement) ; validée par Matteo (11360) sur son échantillon (graine 20261004)"

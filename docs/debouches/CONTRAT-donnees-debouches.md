@@ -455,7 +455,7 @@ Rapportée par lot et par type : liens relus, erreurs, précision, intervalle de
 | S5 et S6 étendus (v1.5, `fil_statut`, `fil_relecteur`) | la vue `lien_lu` rend un lien `propose` ; une compatibilité passée `valide` sans relecteur | statut (P5), relecteur (P6) |
 | S15 étendu (v1.5, `fil_licence`) | la source de l'annexe passée « non établie » et rendue par `lien_lu` | licence des sources |
 | S18 (v1.5, `fil_hors_texte`) | une compatibilité absente du texte (licence Mathématiques vers master Droit public), posée `exact_code` | le texte seul crée une compatibilité (17.2) |
-| S19 (v1.5, `fil_relu_sans_regle`) | un rattachement d'insertion de master passé `valide`, avec relecteur, sans que sa règle le soit | validation par règle (17.4) |
+| S19 (v1.5, `fil_relu_sans_regle`) | un rattachement d'insertion de master dont le statut ou le relecteur ne vient pas de la ligne de sa règle (v1.5 : écrit quand la règle était `propose` ; elle est `valide` depuis 11360, le sabotage remplace alors le relecteur) | validation par règle (17.4) |
 | S20 (v1.5, `fil_niveau`) | un master relié à une mention de licence | niveaux du fil (17.3) |
 
 ### 7.4 Contrôles bloquants à la construction
@@ -1013,6 +1013,27 @@ T-FIL-LICENCE (la vue filtre, et un contrôle vérifie qu'elle filtre). Rien ne 
 occurrence de `lien_lu` ni de `diplome_national` hors de `src/collect/` et du schéma, 04/10). Preuve : 27 711 sorties
 des outils et de la route `/v2/fiches` identiques à l'octet sur les 3 945 fiches, avec témoin positif
 (`docs/debouches/fil_maths/RAPPORT-F1.md`).
+
+### 17.6 bis Décisions de Matteo (11360, 04/10/2026, « ok recos »)
+
+Appliquées par les lignes de référence, jamais à la main sur la base (validation par règle, 17.4) :
+- échantillon 1 : la règle « recopier l'annexe » (`mention_licence_annexe_2026`, `mention_master_annexe_2026`,
+  `compat_annexe_2026`) est validée ; ses liens restent `exact_code`, statut d'un texte officiel recopié (P6) ;
+- `seconde_mention_double_licence` et `paysage_mention_master` : `valide`, relu par Matteo (11360)
+  (`regles_relues_fil.csv`) ; les 2 graphies MIASHS : `valide` (`alias_mention_master.csv`) ;
+- les 6 secondes mentions des 3 doubles diplômes de Paris-Saclay dont la mention est déjà une mention composée de
+  l'annexe (psup:28849, 28865, 28891) : `rejete`, par une décision par lien (`liens_fil_decides.csv`), qui prime sur
+  la ligne de la règle. La trace reste dans `lien`, la vue ne les rend pas, la mention n'est pas atteinte par ces
+  fiches. T-FIL-DECIDE refuse une décision qui ne désigne aucun lien construit ;
+- F1-1 option A : deux lignes de `compatibilite_domaine.csv` (« Mathématiques appliquées et sciences sociales » vers
+  `sciences_fondamentales`, « Mathématique et informatique » vers `informatique`) ; T-DOMAINE reste entier.
+
+Effet mesuré (`docs/debouches/fil_maths/mesures/decisions_11360.json`) : la base passe de `f9ac61bd1cc8` à
+`a49826ee3c9f` (empreinte canonique `367e5dd24c7e`). `lien_lu` rend 768 compatibilités et 381 liens fiche vers mention
+(165 + 180 + 36). Les 172 masters rattachés lisent leur insertion, et eux seuls parmi les masters. Seules les sorties
+de ces 172 masters changent : 897 sorties sur 27 711 (lire_fiche, couche base, trame, et 209 comparaisons qui en
+contiennent un), avec un témoin positif sur une fiche hors fil. `/v2/fiches` ne change pas : la route ne lit jamais
+l'insertion (G-P5, 11140).
 
 ### 17.7 Dette
 

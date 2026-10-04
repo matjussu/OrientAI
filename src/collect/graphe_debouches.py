@@ -103,7 +103,7 @@ SABOTAGES = {
     "fil_licence": "S15 étendu aux liens : la source de l'annexe « non établie » rendue par lien_lu",
     "fil_relecteur": "S6 étendu aux liens : une compatibilité passée valide sans relecteur",
     "fil_hors_texte": "un lien absent du texte : licence Mathématiques vers master Droit public",
-    "fil_relu_sans_regle": "un rattachement d'insertion de master passé valide sans que sa règle le soit",
+    "fil_relu_sans_regle": "un rattachement d'insertion de master dont statut ou relecteur ne vient pas de la ligne de sa règle",
     "fil_niveau": "un master relié à une mention de licence",
 }
 
