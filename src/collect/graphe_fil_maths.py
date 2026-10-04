@@ -1,0 +1,488 @@
+"""Fil des maths, marche F1 : liens licence vers master et insertion des masters, dans le graphe, lus par rien.
+
+Ordre 2026-10-04-1315 (Jarvis) ; plan `~/projets/_orientai-ref/fil-maths/PLAN-fil-des-maths.md`, décisions de Matteo
+F0-1 à F0-5 (« ok recos », 11355). Contrat : `docs/debouches/CONTRAT-donnees-debouches.md` v1.5 (sections 2.2, 2.5,
+6.2, 9.4, 10.4, 17).
+
+Périmètre : les licences et les masters dont un rangement principal s'affiche « Maths » (la même règle que la vue
+`rangement_lu`, recalculée ici sur le graphe en mémoire ; T-FIL-PERIMETRE vérifie l'égalité sur la base écrite).
+
+Ce module ajoute :
+- les noeuds `diplome_national` des mentions (`dn:licence:<mention normée>`, `dn:master:<mention normée>`) ;
+- `compatible_reglementaire` : mention de licence vers mention de master, une ligne par paire écrite dans l'annexe de
+  l'arrêté du 29/06/2026 (`data/reference/debouches/sources/compat_licence_master_2026.csv`, extrait par
+  `docs/debouches/fil_maths/extraire_annexe_compat.py`) ; `exact_code` quand la graphie de l'annexe donne la mention,
+  statut de la ligne d'alias (`alias_mention_master.csv`) sinon. Aucun rapprochement par ressemblance (F0-2) ;
+- `releve_de` d'une fiche vers sa mention nationale (licence : filière Parcoursup ; master : mention MonMaster), et,
+  pour une double licence, vers sa seconde mention (`doubles_licences.csv`) au statut de `regles_relues_fil.csv` ;
+- l'insertion des masters (contrat 11.5) : noeud InserSup « Master LMD », ses faits, et un lien `releve_de` au statut
+  de `regles_relues_fil.csv` (propose tant que Matteo n'a pas validé la règle) ;
+- la vue `lien_lu` (P5 appliqué aux liens qui portent eux-mêmes l'information) : liens `exact_code` ou `valide`, d'une
+  source ouverte.
+
+Rien ne lit `lien_lu` ni les noeuds `diplome_national` avant F2 ; les liens d'insertion sont `propose`, donc invisibles
+de `fait_expose`. Les sorties des outils restent identiques à l'octet (preuve : docs/debouches/fil_maths/).
+
+Levier de falsification : les sabotages `fil_*` de `ORIENTIA_SABOTAGE_SOCLE` (src.collect.graphe_debouches).
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import re
+import sqlite3
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from src.collect.insertion import ORDRE_PROMOS, CalculInsertion, norme_libelle
+
+RACINE = Path(__file__).resolve().parents[2]
+REFERENCES = RACINE / "data/reference/debouches"
+DOMAINES = RACINE / "data/reference/domaines"
+SOURCE_ANNEXE = "annexe_compat_licence_master_2026"
+PAIRES = REFERENCES / "sources/compat_licence_master_2026.csv"
+PDF = REFERENCES / "sources/bo_esr_2026_29_annexe_compat_licence_master.pdf"
+URL_PDF = "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf"
+CLE_AFFICHAGE = "dom:aff:maths"
+EXPOSES = ("exact_code", "valide")
+# Règles dont le statut vient d'une ligne de référence relue (validation par règle, contrat 16.5 et 17).
+REGLES_RELUES = ("seconde_mention_double_licence", "paysage_mention_master")
+REGLES_EXACTES = ("mention_licence_annexe_2026", "mention_master_annexe_2026", "compat_annexe_2026")
+NATURES_LUES = ("compatible_reglementaire", "mene_a_observe", "mene_a_reglementaire", "alimente")
+POPULATION = "diplômés sortants, ensemble (genre, nationalité, régime d'inscription)"
+
+
+def lire_csv(p: Path) -> list[dict]:
+    with p.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter=";"))
+
+
+def id_mention(niveau: str, libelle: str) -> str:
+    return f"dn:{niveau}:{norme_libelle(libelle)}"
+
+
+def sans_tiret_final(texte: str) -> str:
+    """« Physique - » (doubles_licences.csv, intitulé coupé) -> « Physique »."""
+    return re.sub(r"\s*-\s*$", "", texte or "").strip()
+
+
+@dataclass
+class ReferencesFil:
+    paires: list[dict] = field(default_factory=list)
+    alias: dict[str, dict] = field(default_factory=dict)
+    relues: dict[str, dict] = field(default_factory=dict)
+    doubles: dict[str, dict] = field(default_factory=dict)
+
+    @classmethod
+    def charger(cls) -> "ReferencesFil":
+        releves = json.loads((REFERENCES / "sources/releves.json").read_text(encoding="utf-8"))
+        for p in (PAIRES, PDF):
+            attendu = releves[p.name]["sha256"]
+            if hashlib.sha256(p.read_bytes()).hexdigest() != attendu:
+                raise ValueError(f"{p.name} : sha différent de releves.json ({attendu[:12]})")
+        r = cls()
+        r.paires = lire_csv(PAIRES)
+        r.alias = {}
+        for a in lire_csv(REFERENCES / "alias_mention_master.csv"):
+            if a["graphie_annexe"] in r.alias:
+                raise ValueError(f"alias_mention_master.csv : graphie en double {a['graphie_annexe']!r}")
+            r.alias[a["graphie_annexe"]] = a
+        r.relues = {x["regle_id"]: x for x in lire_csv(REFERENCES / "regles_relues_fil.csv")}
+        manquantes = set(REGLES_RELUES) - set(r.relues)
+        if manquantes:
+            raise ValueError(f"regles_relues_fil.csv : règles sans ligne {sorted(manquantes)}")
+        r.doubles = {x["id"]: x for x in lire_csv(DOMAINES / "doubles_licences.csv")}
+        return r
+
+    @staticmethod
+    def fichiers() -> list[Path]:
+        return [PAIRES, PDF, REFERENCES / "alias_mention_master.csv", REFERENCES / "regles_relues_fil.csv"]
+
+    def mention_master(self, graphie: str) -> tuple[str, dict | None]:
+        """(mention de master, ligne d'alias ou None) d'une graphie de l'annexe."""
+        a = self.alias.get(graphie)
+        return (a["mention"], a) if a else (graphie, None)
+
+    def paires_texte(self) -> set[tuple[str, str]]:
+        """(noeud licence, noeud master) de toutes les paires du texte, alias appliqués quel que soit leur statut :
+        la référence de T-FIL-TEXTE."""
+        return {(id_mention("licence", p["licence"]), id_mention("master", self.mention_master(p["master"])[0]))
+                for p in self.paires}
+
+
+def source_annexe() -> dict:
+    """Ligne de la table `source` de l'annexe (le statut de licence vient de sources_statut.csv)."""
+    return {"source_id": SOURCE_ANNEXE,
+            "libelle": "MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions "
+                       "de licence avec les mentions de master",
+            "url": URL_PDF, "licence": "etalab-2.0 (mention du site)", "collecte": "2026-10-03",
+            "sha256": hashlib.sha256(PDF.read_bytes()).hexdigest(), "lignes": len(lire_csv(PAIRES))}
+
+
+def perimetre(g, cle_affichage: str = CLE_AFFICHAGE) -> set[str]:
+    """Fiches dont un rangement principal s'affiche `cle_affichage`, avec la règle de la vue `rangement_lu`
+    (src.collect.graphe_domaines.VUE_RANGEMENT) : rangement et rattachement d'affichage exact_code ou valide, libellé
+    au statut « valide », libellé du plus proche poste qui en porte un."""
+    if json.loads(g.noeud[cle_affichage]["attributs_json"] or "{}").get("statut") != "valide":
+        return set()
+    parent = {de: vers for (de, vers, nat) in g.lien if nat == "sous_domaine_de"}
+    aff: dict[str, set] = defaultdict(set)
+    for (de, vers, nat), li in g.lien.items():
+        if nat == "affiche_comme" and li["statut"] in EXPOSES:
+            aff[de].add(vers)
+
+    def affiche(poste: str | None) -> set:
+        for _ in range(7):
+            if poste is None:
+                return set()
+            if poste in aff:
+                return aff[poste]
+            poste = parent.get(poste)
+        return set()
+
+    return {de for (de, vers, nat), li in g.lien.items()
+            if nat == "rangee_dans" and li["role"] == "principal" and li["statut"] in EXPOSES
+            and cle_affichage in affiche(vers)}
+
+
+class FilMaths:
+    """Ajoute au graphe (`graphe_debouches.Graphe`, partagé) les liens du fil des maths."""
+
+    def __init__(self, constructeur, formations: list[dict], monmaster: list[dict], insersup: list[dict],
+                 refs: ReferencesFil) -> None:
+        self.c = constructeur                     # graphe_debouches.ConstructeurGraphe (graphe, version, faits)
+        self.g = constructeur.g
+        self.formations = {f["id"]: f for f in formations}
+        self.monmaster = {str(r["ifc"]): r for r in monmaster}
+        self.refs = refs
+        self.alarmes: list[str] = []
+        self.comptes: dict[str, int] = defaultdict(int)
+        self.perimetre: list[str] = []
+        self.insersup: dict[tuple, list[dict]] = defaultdict(list)
+        for r in insersup:
+            if r["type_diplome_long"] == "Master LMD" and not r["libelle_diplome"].startswith("Tout") \
+                    and r["promo"] in ORDRE_PROMOS:
+                self.insersup[(r["id_paysage_actuel"], norme_libelle(r["libelle_diplome"]))].append(r)
+
+    def _lien(self, de: str, vers: str, nature: str, regle: str, *, statut: str = "exact_code", relu_par=None,
+              relu_le=None, preuve=None, motif=None, source_id=None, ordre=None) -> None:
+        self.g._une_fois(self.g.lien, (de, vers, nature), {
+            "de": de, "vers": vers, "nature": nature, "statut": statut, "regle_id": regle,
+            "regle_version": self.c.version(regle), "relu_par": relu_par or None, "relu_le": relu_le or None,
+            "preuve": preuve, "motif": motif or None, "ordre": ordre, "raison_affichee": None, "role": None,
+            "source_id": source_id}, "lien")
+
+    def _relue(self, regle: str) -> dict:
+        r = self.refs.relues[regle]
+        return {"statut": r["statut"], "relu_par": r["relu_par"], "relu_le": r["relu_le"]}
+
+    # ── Mentions de licence des fiches ─────────────────────────────────────────────────────
+    def licences(self, fiches: list[str], licences_annexe: dict[str, str]) -> set[str]:
+        atteintes = set()
+        for fid in fiches:
+            f = self.formations[fid]
+            noeud = id_mention("licence", f["filiere"])
+            if noeud not in licences_annexe:
+                self.alarmes.append(f"licence sans mention dans l'annexe 2026 : {fid} « {f['filiere']} »")
+                self.comptes["licences_sans_mention_annexe"] += 1
+                continue
+            self._lien(fid, noeud, "releve_de", "mention_licence_annexe_2026", source_id="parcoursup_2025",
+                       preuve=f"filière Parcoursup « {f['filiere']} »")
+            atteintes.add(noeud)
+            self.comptes["licences_reliees"] += 1
+            d = self.refs.doubles.get(fid)
+            if not d or d["classe"] != "double_licence":
+                continue
+            autres = {sans_tiret_final(m) for m in (d["mention_1"], d["mention_2"])} - {""}
+            autres = {m for m in autres if id_mention("licence", m) != noeud}
+            for m in sorted(autres):
+                second = id_mention("licence", m)
+                if second not in licences_annexe:
+                    self.alarmes.append(f"double licence : seconde mention hors de l'annexe 2026 : {fid} « {m} »")
+                    continue
+                self._lien(fid, second, "releve_de", "seconde_mention_double_licence", source_id="parcoursup_2025",
+                           preuve=f"doubles_licences.csv:{fid}", motif="seconde mention d'une double licence",
+                           **self._relue("seconde_mention_double_licence"))
+                atteintes.add(second)
+                self.comptes["doubles_seconde_mention"] += 1
+        return atteintes
+
+    # ── Compatibilités de l'annexe ─────────────────────────────────────────────────────────
+    def compatibilites(self, licences: set[str]) -> set[str]:
+        """Liens de chaque mention de licence atteinte vers ses mentions de master ; rend les noeuds de master."""
+        par_cle: dict[tuple, dict] = {}
+        for p in self.refs.paires:
+            de = id_mention("licence", p["licence"])
+            if de not in licences:
+                continue
+            mention, alias = self.refs.mention_master(p["master"])
+            vers = id_mention("master", mention)
+            if vers not in self.g.noeud:
+                self.g.ajouter_noeud(vers, "diplome_national", mention, "compat_annexe_2026", type_formation="master",
+                                     attributs={"niveau": "master", "source": SOURCE_ANNEXE})
+                self.g.ajouter_identifiant(vers, "mention_officielle_norme", norme_libelle(mention), SOURCE_ANNEXE)
+            e = par_cle.setdefault((de, vers), {"pages": set(), "directe": False, "alias": None})
+            e["pages"].add(int(p["page"]))
+            if alias is None:
+                e["directe"] = True
+            elif e["alias"] is None:
+                e["alias"] = alias
+        for (de, vers), e in sorted(par_cle.items()):
+            pages = ", ".join(str(x) for x in sorted(e["pages"]))
+            preuve = f"{SOURCE_ANNEXE} p. {pages}"
+            if e["directe"]:
+                # Une graphie de l'annexe donne déjà la mention : le texte suffit, l'alias n'ajoute rien.
+                self._lien(de, vers, "compatible_reglementaire", "compat_annexe_2026", source_id=SOURCE_ANNEXE,
+                           preuve=preuve)
+            else:
+                a = e["alias"]
+                self._lien(de, vers, "compatible_reglementaire", "compat_annexe_2026_alias", source_id=SOURCE_ANNEXE,
+                           preuve=f"{preuve} ; alias_mention_master.csv:{a['graphie_annexe']}", statut=a["statut"],
+                           relu_par=a["relu_par"], relu_le=a["relu_le"], motif=a["note"])
+            self.comptes["compatibilites"] += 1
+        return {vers for (_, vers) in par_cle}
+
+    # ── Mentions de master des fiches ──────────────────────────────────────────────────────
+    def masters(self, fiches: list[str], masters_annexe: set[str]) -> None:
+        for fid in fiches:
+            f = self.formations[fid]
+            noeud = id_mention("master", f["filiere"])
+            if noeud not in masters_annexe:
+                self.alarmes.append(f"master hors des cibles de l'annexe 2026 : {fid} « {f['filiere']} »")
+                self.comptes["masters_sans_mention_annexe"] += 1
+                continue
+            self._lien(fid, noeud, "releve_de", "mention_master_annexe_2026", source_id="monmaster_2025",
+                       preuve=f"mention MonMaster « {f['filiere']} »")
+            self.comptes["masters_relies"] += 1
+
+    # ── Insertion des masters (contrat 11.5) ───────────────────────────────────────────────
+    def insertion_masters(self, fiches: list[str]) -> None:
+        relue = self._relue("paysage_mention_master")
+        for fid in fiches:
+            m = self.monmaster.get(str(self.formations[fid]["identifiant_source"]))
+            if not m or not m.get("id_paysage_actuel"):
+                self.comptes["insertion_sans_paysage"] += 1
+                continue
+            mention = norme_libelle(m.get("mention"))
+            # Clés de T-COHERENCE (masters au grain de la mention, contrat 6.2 v1.5) : mention normée et Paysage actuel.
+            self.g.ajouter_identifiant(fid, "cle_fine", mention)
+            self.g.ajouter_identifiant(fid, "paysage", m["id_paysage_actuel"])
+            lignes = self.insersup.get((m["id_paysage_actuel"], mention), [])
+            if not lignes:
+                self.comptes["insertion_aucune_ligne"] += 1
+                continue
+            promo = next(p for p in ORDRE_PROMOS if any(r["promo"] == p for r in lignes))
+            candidates = [r for r in lignes if r["promo"] == promo]
+            if len(candidates) != 1:
+                # Refuser plutôt que choisir (11.5, point 2) : aucun lien, la fiche est nommée.
+                self.alarmes.append(f"master refusé, {len(candidates)} lignes InserSup promo {promo} : {fid} "
+                                    f"({', '.join(r['id'] for r in candidates)})")
+                self.comptes["insertion_refus_plusieurs_lignes"] += 1
+                continue
+            r = candidates[0]
+            publiee = CalculInsertion.ligne_insersup(r)
+            per = publiee["perimetre"]
+            noeud = f"de:insersup:{r['id_paysage_actuel']}:{r['diplome']}"
+            attributs = {"dispositif": "InserSup", "regime": "ensemble", "granularite": per["granularite"],
+                         "etablissement": per["etablissement"], "diplome": per["diplome"],
+                         "perimetre_json": json.dumps(per, ensure_ascii=False, sort_keys=True)}
+            self.g.ajouter_noeud(noeud, "diplome_etablissement", f"{r['libelle_diplome']} ({r['uo_lib']})",
+                                 "paysage_mention_master", type_formation=r["type_diplome"], attributs=attributs)
+            for sys_, val in (("paysage", r["id_paysage"]), ("paysage", r["id_paysage_actuel"]),
+                              ("uai", r["etablissement"]), ("sise_diplome", r["diplome"]),
+                              ("libelle_officiel_norme", norme_libelle(r["libelle_diplome"]))):
+                self.g.ajouter_identifiant(noeud, sys_, val, "insersup")
+            ligne = {p["colonne"]: None for p in self.c.proj_insertion}
+            ligne.update({"id": fid, **publiee["indicateurs"], "effectif_sortants": publiee["effectif_sortants"],
+                          "effectif_poursuivants": publiee["effectif_poursuivants"],
+                          "non_diffuse": json.dumps(publiee["non_diffuse"], ensure_ascii=False)})
+            communs = {"millesime": r["promo"], "source_id": "insersup", "population": POPULATION,
+                       "methode_code": "insersup_appariement", "origine": f"insersup:id={r['id']}",
+                       "domaine_portee": f"insersup_sectdis:{r['sectdis_lib']}"}
+            effectifs = {h: ("sortants", _nombre(r.get(f"nb_sortants_{h}"))) for h in (6, 12, 18)}
+            self.c._faits_ligne(noeud, ligne, communs, effectifs)
+            motif = "rattachement de master (11.5) à relire"
+            if r["etablissement"] != m.get("eta_uai"):
+                motif += f" ; UAI différent (MonMaster {m.get('eta_uai')}, InserSup {r['etablissement']}), même Paysage actuel"
+                self.comptes["insertion_uai_different"] += 1
+            self._lien(fid, noeud, "releve_de", "paysage_mention_master", ordre=1, preuve=communs["origine"],
+                       motif=motif, **relue)
+            self.comptes["insertion_rattaches"] += 1
+            if any(v is not None for v in publiee["indicateurs"].values()):
+                self.comptes["insertion_avec_taux"] += 1
+
+    def construire(self) -> None:
+        fiches = perimetre(self.g)
+        licences = sorted(f for f in fiches if self.formations.get(f, {}).get("type") == "licence")
+        masters = sorted(f for f in fiches if self.formations.get(f, {}).get("type") == "master")
+        self.perimetre = licences + masters
+        self.comptes.update({"perimetre_licences": len(licences), "perimetre_masters": len(masters)})
+        libelles: dict[str, str] = {}
+        for p in self.refs.paires:
+            libelles.setdefault(id_mention("licence", p["licence"]), p["licence"])
+        atteintes = self.licences(licences, libelles)
+        for noeud in sorted(atteintes):
+            self.g.ajouter_noeud(noeud, "diplome_national", libelles[noeud], "compat_annexe_2026",
+                                 type_formation="licence", attributs={"niveau": "licence", "source": SOURCE_ANNEXE})
+            self.g.ajouter_identifiant(noeud, "mention_officielle_norme", noeud.split(":", 2)[2], SOURCE_ANNEXE)
+        cibles = self.compatibilites(atteintes)
+        self.masters(masters, cibles)
+        self.insertion_masters(masters)
+
+    def meta(self) -> dict:
+        return {"perimetre": self.perimetre, "comptes": dict(sorted(self.comptes.items()))}
+
+    def resumes(self, valeurs: list[dict]) -> list[dict]:
+        """Le champ `insertion` d'un master suit ses liens rendus (exact_code ou valide). Tant que la règle
+        paysage_mention_master est `propose`, aucun n'est rendu et la valeur reste celle d'avant, à l'octet."""
+        rendus: dict[str, list[dict]] = defaultdict(list)
+        for (de, vers, nat), li in self.g.lien.items():
+            if li["regle_id"] == "paysage_mention_master" and li["statut"] in EXPOSES:
+                rendus[de].append(li)
+        if not rendus:
+            return valeurs
+        promos = {}
+        for fa in self.g.fait.values():
+            promos[fa["portee"]] = fa["millesime"]
+        out = []
+        for v in valeurs:
+            if v["champ"] == "insertion" and v["id"] in rendus:
+                li = rendus[v["id"]]
+                v = {**v, "statut": "disponible", "raison": None, "valeur_num": len(li), "unite": "lignes",
+                     "valeur_texte": "InserSup", "source_id": "insersup",
+                     "millesime": f"promotion {promos[li[0]['vers']]}", "rattachement": "paysage_mention_master"}
+            out.append(v)
+        return out
+
+
+def _nombre(texte) -> int | None:
+    try:
+        return int(float(str(texte).replace(",", ".")))
+    except (TypeError, ValueError):
+        return None
+
+
+# ── Vue de lecture des liens ───────────────────────────────────────────────────────────────
+def vue_lien(*, filtre_statut: bool = True, filtre_licence: bool = True) -> str:
+    from src.collect.graphe_debouches import LICENCES_EXPOSEES
+    natures = ", ".join(f"'{n}'" for n in NATURES_LUES)
+    statut = f"AND l.statut IN ({', '.join(repr(s) for s in EXPOSES)})" if filtre_statut else ""
+    licence = f"AND s.licence_statut IN ({', '.join(repr(s) for s in LICENCES_EXPOSEES)})" if filtre_licence else ""
+    return f"""
+CREATE VIEW lien_lu AS
+SELECT l.de AS de, l.vers AS vers, l.nature AS nature, l.regle_id AS regle_id, l.source_id AS source_id,
+       l.preuve AS preuve, d.libelle AS libelle_de, v.libelle AS libelle_vers, v.type_noeud AS type_vers
+FROM lien l JOIN noeud d ON d.noeud_id = l.de JOIN noeud v ON v.noeud_id = l.vers
+JOIN source s ON s.source_id = l.source_id
+WHERE (l.nature IN ({natures}) OR (l.nature = 'releve_de' AND v.type_noeud = 'diplome_national'))
+  {statut} {licence};
+"""
+
+
+# ── Contrôles bloquants (contrat 17) ───────────────────────────────────────────────────────
+def regle_relue(refs: ReferencesFil, regle: str, preuve: str | None) -> tuple:
+    """(statut, relu_par, relu_le) qu'impose la référence à un lien du fil."""
+    if regle in REGLES_EXACTES:
+        return ("exact_code", None, None)
+    if regle in REGLES_RELUES:
+        r = refs.relues[regle]
+        return (r["statut"], r["relu_par"] or None, r["relu_le"] or None)
+    if regle == "compat_annexe_2026_alias":
+        graphie = (preuve or "").rsplit("alias_mention_master.csv:", 1)[-1]
+        a = refs.alias.get(graphie)
+        return (a["statut"], a["relu_par"] or None, a["relu_le"] or None) if a else ("alias absent", None, None)
+    return ("?", None, None)
+
+
+def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dict[str, list]:
+    from src.collect.graphe_debouches import LICENCES_EXPOSEES
+    refs = refs or ReferencesFil.charger()
+    q = lambda sql, *a: [tuple(r) for r in con.execute(sql, a).fetchall()]  # noqa: E731
+    regles = REGLES_EXACTES + REGLES_RELUES + ("compat_annexe_2026_alias",)
+    marques = ", ".join(f"'{r}'" for r in regles)
+    texte = refs.paires_texte()
+    fautes = {
+        # Une paire absente du texte n'entre jamais, quel que soit son statut (F0-2 : aucun rapprochement).
+        "T-FIL-TEXTE": [(de, vers) for de, vers in q(
+            "SELECT de, vers FROM lien WHERE nature = 'compatible_reglementaire' ORDER BY de, vers")
+            if (de, vers) not in texte][:5],
+        "T-FIL-RELUE": [(de, vers, (st, rp, rl), att) for de, vers, regle, preuve, st, rp, rl in q(
+            f"SELECT de, vers, regle_id, preuve, statut, relu_par, relu_le FROM lien WHERE regle_id IN ({marques}) "
+            "ORDER BY de, vers") if (att := regle_relue(refs, regle, preuve)) != (st, rp, rl)][:5],
+        "T-FIL-STATUT": q(f"""SELECT lu.de, lu.vers, l.statut FROM lien_lu lu JOIN lien l ON l.de = lu.de
+            AND l.vers = lu.vers AND l.nature = lu.nature WHERE l.statut NOT IN ({', '.join(repr(s) for s in EXPOSES)})
+            LIMIT 5"""),
+        "T-FIL-LICENCE": q(f"""SELECT lu.de, lu.vers, s.licence_statut FROM lien_lu lu JOIN source s
+            ON s.source_id = lu.source_id WHERE s.licence_statut NOT IN ({', '.join(repr(s) for s in LICENCES_EXPOSEES)})
+            LIMIT 5"""),
+        # Natures et niveaux : licence -> mention de licence, master -> mention de master, licence -> master.
+        "T-FIL-NIVEAU": q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
+            JOIN noeud b ON b.noeud_id = l.vers WHERE b.type_noeud = 'diplome_national' AND NOT (
+                (l.nature = 'releve_de' AND a.type_noeud = 'formation' AND a.type_formation = b.type_formation
+                 AND b.type_formation IN ('licence', 'master'))
+             OR (l.nature = 'compatible_reglementaire' AND a.type_noeud = 'diplome_national'
+                 AND a.type_formation = 'licence' AND b.type_formation = 'master')) LIMIT 5""")
+        + q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
+            JOIN noeud b ON b.noeud_id = l.vers WHERE l.nature = 'compatible_reglementaire'
+            AND (a.type_noeud <> 'diplome_national' OR b.type_noeud <> 'diplome_national') LIMIT 5"""),
+        # Le périmètre recalculé en mémoire (écrit dans meta par la construction) doit être celui de la vue.
+        "T-FIL-PERIMETRE": perimetre_ecarts(con),
+    }
+    return {k: v for k, v in fautes.items() if v}
+
+
+def perimetre_ecarts(con: sqlite3.Connection) -> list:
+    ecrit = con.execute("SELECT valeur FROM meta WHERE cle = 'fil_maths'").fetchone()
+    if ecrit is None:
+        return [("meta fil_maths absente : périmètre de la construction inconnu",)]
+    memoire = set(json.loads(ecrit[0])["perimetre"])
+    vue = {r[0] for r in con.execute("""SELECT DISTINCT r.id FROM rangement_lu r JOIN formation f ON f.id = r.id
+        WHERE r.role = 'principal' AND r.cle = 'maths' AND f.type IN ('licence', 'master')""")}
+    relies = {r[0] for r in con.execute("""SELECT DISTINCT l.de FROM lien l JOIN noeud b ON b.noeud_id = l.vers
+        WHERE b.type_noeud = 'diplome_national' AND l.nature = 'releve_de'""")}
+    return ([(x, "dans la vue, pas dans la construction") for x in sorted(vue - memoire)]
+            + [(x, "dans la construction, pas dans la vue") for x in sorted(memoire - vue)]
+            + [(x, "relié au fil hors périmètre") for x in sorted(relies - memoire)])[:5]
+
+
+def alarmes(con: sqlite3.Connection) -> list[str]:
+    return [f"liens du fil des maths à relire (propose) : {n} par la règle {regle}" for regle, n in con.execute(
+        "SELECT regle_id, count(*) FROM lien WHERE regle_id IN ('seconde_mention_double_licence', "
+        "'paysage_mention_master', 'compat_annexe_2026_alias') AND statut = 'propose' GROUP BY 1 ORDER BY 1")]
+
+
+# ── Sabotages (ORIENTIA_SABOTAGE_SOCLE=fil_*) ──────────────────────────────────────────────
+def saboter(con: sqlite3.Connection, nom: str) -> None:
+    if nom == "fil_statut":
+        # S5 étendu aux liens : la vue rend aussi les liens propose (alias MIASHS, secondes mentions).
+        con.executescript("DROP VIEW lien_lu;" + vue_lien(filtre_statut=False))
+    elif nom == "fil_licence":
+        # S15 étendu : la source de l'annexe passe « non établie » et la vue ne filtre plus la licence.
+        con.execute("UPDATE source SET licence_statut = 'non_etablie', licence_etablie = 0 WHERE source_id = ?",
+                    (SOURCE_ANNEXE,))
+        con.executescript("DROP VIEW lien_lu;" + vue_lien(filtre_licence=False))
+    elif nom == "fil_relecteur":
+        # S6 étendu : un lien de compatibilité passé valide sans relecteur.
+        con.execute("UPDATE lien SET statut = 'valide', relu_par = NULL, relu_le = NULL WHERE rowid = (SELECT "
+                    "min(rowid) FROM lien WHERE regle_id = 'compat_annexe_2026_alias')")
+    elif nom == "fil_hors_texte":
+        # Un lien absent du texte : licence Mathématiques vers master Droit public, posé exact_code.
+        vers = id_mention("master", "Droit public")
+        con.execute("INSERT OR IGNORE INTO noeud (noeud_id, type_noeud, libelle, type_formation, cree_par_regle) "
+                    "VALUES (?, 'diplome_national', 'Droit public', 'master', 'compat_annexe_2026')", (vers,))
+        con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version, source_id) VALUES "
+                    "(?, ?, 'compatible_reglementaire', 'exact_code', 'compat_annexe_2026', 'sabotage', ?)",
+                    (id_mention("licence", "Mathématiques"), vers, SOURCE_ANNEXE))
+    elif nom == "fil_relu_sans_regle":
+        # Un rattachement d'insertion de master passé valide, avec un relecteur, sans que sa règle le soit.
+        con.execute("UPDATE lien SET statut = 'valide', relu_par = 'sabotage', relu_le = '2026-10-04' WHERE rowid = "
+                    "(SELECT min(rowid) FROM lien WHERE regle_id = 'paysage_mention_master')")
+    elif nom == "fil_niveau":
+        # Un master relié à une mention de LICENCE.
+        de = con.execute("SELECT de FROM lien WHERE regle_id = 'mention_master_annexe_2026' ORDER BY de").fetchone()[0]
+        con.execute("UPDATE lien SET vers = ? WHERE de = ? AND regle_id = 'mention_master_annexe_2026'",
+                    (id_mention("licence", "Mathématiques"), de))
+    else:
+        raise ValueError(f"sabotage {nom!r} inconnu")

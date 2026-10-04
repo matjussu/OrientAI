@@ -37,8 +37,9 @@ CIBLES = {
     "relecteur": {"T-RELECTEUR"}, "derive": {"T-DERIVE"}, "b1": {"T-MATRICE"}, "qualificatifs": {"T-QUALIFICATIFS"},
     "licence": {"T-LICENCE"}, "sous_type": {"T-MATRICE"}, "resume": {"T-RESUME"},
 }
-# Les sabotages des domaines (rangement_*) ont leurs cibles dans tests/test_domaines.py.
-SABOTAGES_SOCLE = {n for n in gd.SABOTAGES if not n.startswith("rangement_")}
+# Les sabotages des domaines (rangement_*) ont leurs cibles dans tests/test_domaines.py, ceux du fil des maths (fil_*)
+# dans tests/test_fil_maths.py.
+SABOTAGES_SOCLE = {n for n in gd.SABOTAGES if not n.startswith(("rangement_", "fil_"))}
 
 
 def test_chaque_sabotage_a_sa_cible():
@@ -131,13 +132,19 @@ def test_au_grain_de_la_mention_c_est_l_egalite_de_mention_qui_garde(refs, tmp_p
 def test_vue_ne_rend_aucun_lien_a_relire():
     con = sqlite3.connect(f"file:{VRAIE_BASE}?mode=ro", uri=True)
     # Liens vers des faits seulement : les rangements de domaine (v1.3) ont aussi des statuts, sans aucun fait.
+    # Les liens du fil des maths (v1.5) sont comptés à part : leurs règles sont dans graphe_fil_maths.
+    fil = "('mention_licence_annexe_2026', 'seconde_mention_double_licence', 'mention_master_annexe_2026', " \
+          "'paysage_mention_master')"
     caches = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut IN ('propose', 'rejete') "
-                                        "AND nature = 'releve_de'")}
+                                        f"AND nature = 'releve_de' AND regle_id NOT IN {fil}")}
     valides = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'valide' AND nature = 'releve_de'")}
-    # Témoins : 34 rejets (19 bachelors, 15 doubles diplômes) et 5 liens relus valides (décisions de Matteo 11277).
-    assert len(caches) == 34 and len(valides) == 5
+    caches_fil = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut IN ('propose', 'rejete') "
+                                            f"AND nature = 'releve_de' AND regle_id IN {fil}")}
+    # Témoins : 34 rejets (19 bachelors, 15 doubles diplômes) et 5 liens relus valides (décisions de Matteo 11277) ;
+    # fil des maths : 172 masters rattachés à relire et 42 secondes mentions de doubles licences (39 fiches).
+    assert len(caches) == 34 and len(valides) == 5 and len(caches_fil) == 211
     rendus = {r[0] for r in con.execute("SELECT DISTINCT id FROM insertion_lue")}
-    assert not caches & rendus and valides <= rendus
+    assert not caches & rendus and not caches_fil & rendus and valides <= rendus
 
 
 @SANS_BASE

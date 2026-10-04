@@ -151,7 +151,10 @@ class CalculInsertion:
             self.inserjeunes[(ligne.get("uai"), specialite)].append(ligne)
 
     # ── InserSup ──────────────────────────────────────────────────────────────────────────
-    def _ligne_insersup(self, ligne: dict) -> dict:
+    @staticmethod
+    def ligne_insersup(ligne: dict) -> dict:
+        """Une ligne InserSup brute à la forme d'une ligne d'insertion (aussi lue pour les masters du fil des maths,
+        src/collect/graphe_fil_maths.py)."""
         non_diffuse = []
         indicateurs = {}
         for cle, col in (
@@ -219,7 +222,7 @@ class CalculInsertion:
                     "ou diplôme absent du dispositif)",
                     INSERSUP, rattachement="paysage_etablissement",
                 )
-        publiee = self._ligne_insersup(ligne)
+        publiee = self.ligne_insersup(ligne)
         if not _a_un_taux(publiee):
             effectif = publiee["effectif_sortants"]
             return self.ref.non_disponible(

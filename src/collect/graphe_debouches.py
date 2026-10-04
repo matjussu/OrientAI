@@ -56,6 +56,11 @@ SYSTEMES_SUPPOSES = ("nsf_mefstat11_supposee",)
 # gardé par l'égalité de mention au même établissement (T-COHERENCE, liens exact_code ET valide), jamais comparé au
 # domaine de la fiche, qui décrit son parcours. La contrainte de niveau (T-MATRICE) reste entière.
 TYPES_MENTION = ("Licence générale", "but")
+# v1.5 (fil des maths) : un fait de master InserSup est au grain de la mention (contrat 10.4, 11.5). Il reçoit l'égalité
+# de mention au même établissement (T-COHERENCE, liens valide compris) SANS quitter T-DOMAINE : aucun relâchement. Mesure
+# du 04/10 : 30 des 172 rattachements (16 MIASHS, 14 masters rangés informatique) attendent deux lignes de
+# compatibilite_domaine, soumises à Matteo (question F1-1).
+TYPES_COHERENCE = TYPES_MENTION + ("Master LMD",)
 NOMENCLATURE_LICENCE = REFERENCES / "sources/legifrance_JORFTEXT000028543633_annexe.txt"
 
 COLONNES_INSERTION = ("id", "rang", "dispositif", "promotion", "regime", "granularite", "etablissement", "diplome",
@@ -93,6 +98,13 @@ SABOTAGES = {
     "rangement_secondaire_egal": "un secondaire qui s'affiche comme le principal de la même formation",
     "rangement_nature": "un rangement principal qui pointe vers un libellé d'affichage au lieu d'un poste officiel",
     "rangement_relu_sans_regle": "un rattachement d'affichage passé valide sans sa ligne de référence (plan M2, 1.1)",
+    # Fil des maths (contrat v1.5, section 17 ; src.collect.graphe_fil_maths).
+    "fil_statut": "S5 étendu aux liens : la vue lien_lu rend aussi les liens propose",
+    "fil_licence": "S15 étendu aux liens : la source de l'annexe « non établie » rendue par lien_lu",
+    "fil_relecteur": "S6 étendu aux liens : une compatibilité passée valide sans relecteur",
+    "fil_hors_texte": "un lien absent du texte : licence Mathématiques vers master Droit public",
+    "fil_relu_sans_regle": "un rattachement d'insertion de master passé valide sans que sa règle le soit",
+    "fil_niveau": "un master relié à une mention de licence",
 }
 
 
@@ -232,7 +244,7 @@ class Graphe:
         self._une_fois(self.lien, (de, vers, nature), {
             "de": de, "vers": vers, "nature": nature, "statut": "exact_code", "regle_id": regle,
             "regle_version": version, "relu_par": None, "relu_le": None, "preuve": preuve, "motif": None,
-            "ordre": ordre, "raison_affichee": None, "role": None}, "lien")
+            "ordre": ordre, "raison_affichee": None, "role": None, "source_id": None}, "lien")
 
 
 class ConstructeurGraphe:
@@ -439,7 +451,7 @@ class ConstructeurGraphe:
             if d["vers"] not in self.g.noeud:
                 self._noeud_releve(d["vers"])
             li = self.g.lien.get(cle) or {"de": d["de"], "vers": d["vers"], "nature": d["nature"], "ordre": None,
-                                          "preuve": None, "raison_affichee": None, "role": None}
+                                          "preuve": None, "raison_affichee": None, "role": None, "source_id": None}
             li.update({"statut": d["statut"], "regle_id": d["regle_id"], "regle_version": self.version(d["regle_id"]), "relu_par": d["relu_par"] or None, "relu_le": d["relu_le"] or None,
                        "preuve": d["preuve"] or li.get("preuve"), "motif": d["motif"] or None,
                        "raison_affichee": d.get("raison_affichee") or None})
@@ -570,9 +582,10 @@ GROUP BY fe.id, fe.vers;
 
 
 def ecrire_vues(con: sqlite3.Connection, **kw) -> None:
-    from src.collect import graphe_domaines
+    from src.collect import graphe_domaines, graphe_fil_maths
     con.executescript(vues(con, **kw))
     con.executescript(graphe_domaines.VUE_RANGEMENT)
+    con.executescript(graphe_fil_maths.vue_lien(**kw))
 
 
 def base_vide(con: sqlite3.Connection, refs: References | None = None) -> None:
@@ -592,6 +605,11 @@ def base_vide(con: sqlite3.Connection, refs: References | None = None) -> None:
 # ── Sabotages : chacun casse une garantie dans la base construite ──────────────────────────
 def saboter(con: sqlite3.Connection, nom: str) -> None:
     un = lambda sql, *a: con.execute(sql, a).fetchone()  # noqa: E731
+    if nom.startswith("fil_"):
+        from src.collect import graphe_fil_maths
+        graphe_fil_maths.saboter(con, nom)
+        con.commit()
+        return
     if nom.startswith("rangement_"):
         from src.collect import graphe_domaines
         graphe_domaines.saboter(con, nom)
@@ -639,7 +657,7 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         con.execute("UPDATE fait SET derive_de = ?, formule = 'a / b' WHERE fait_id = ?", (json.dumps([etat, etab]), etat))
     elif nom == "statut":
         con.executescript("DROP VIEW insertion_lue; DROP VIEW valeur_lue; DROP VIEW fait_expose; "
-                          "DROP VIEW rangement_lu;")
+                          "DROP VIEW rangement_lu; DROP VIEW lien_lu;")
         ecrire_vues(con, filtre_statut=False)
     elif nom == "relecteur":
         con.execute("UPDATE lien SET statut = 'valide', relu_par = NULL WHERE (de, vers) = "
@@ -659,7 +677,7 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
     elif nom == "licence":
         con.execute("UPDATE source SET licence_statut = 'interdite' WHERE source_id = 'insersup'")
         con.executescript("DROP VIEW insertion_lue; DROP VIEW valeur_lue; DROP VIEW fait_expose; "
-                          "DROP VIEW rangement_lu;")
+                          "DROP VIEW rangement_lu; DROP VIEW lien_lu;")
         ecrire_vues(con, filtre_licence=False)
     elif nom == "sous_type":
         de, vers = un("SELECT l.de, l.vers FROM lien l JOIN noeud v ON v.noeud_id = l.vers WHERE l.statut = 'rejete' "
@@ -691,6 +709,7 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
                  WHERE l.nature = 'releve_de' AND l.statut IN ({statuts}) AND f.courant = 1"""
     supposes = ", ".join(f"'{s}'" for s in SYSTEMES_SUPPOSES)
     mentions = ", ".join(f"'{s}'" for s in TYPES_MENTION)
+    coherence = ", ".join(f"'{s}'" for s in TYPES_COHERENCE)
     fautes = {
         "T-MATRICE": q(f"""SELECT l.de, f.fait_id, v.type_formation, fo.type_formation {paires} AND NOT EXISTS (
             SELECT 1 FROM compatibilite c WHERE c.indicateur = f.indicateur AND c.type_source = v.type_formation
@@ -704,7 +723,7 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             JOIN noeud v ON v.noeud_id = l.vers AND v.type_noeud = 'diplome_etablissement'
             LEFT JOIN identifiant a ON a.noeud_id = l.de AND a.systeme = 'cle_fine'
             LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme'
-            WHERE (l.statut = 'exact_code' OR (l.statut = 'valide' AND v.type_formation IN ({mentions})))
+            WHERE (l.statut = 'exact_code' OR (l.statut = 'valide' AND v.type_formation IN ({coherence})))
             AND (a.valeur IS NULL OR b.valeur IS NULL OR a.valeur <> b.valeur OR NOT EXISTS (
                 SELECT 1 FROM identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = x.systeme
                 AND y.valeur = x.valeur WHERE x.noeud_id = l.de
@@ -737,14 +756,16 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             HAVING count(*) > 1 LIMIT 5"""),
         "T-DERIVE": controle_derive(con, refs),
     }
-    from src.collect import graphe_domaines
+    from src.collect import graphe_domaines, graphe_fil_maths
     fautes.update(graphe_domaines.controler(con))
+    fautes.update(graphe_fil_maths.controler(con))
     fautes = {k: v for k, v in fautes.items() if v}
     alarmes = [f"source au statut de licence SUPPOSÉ : {sid} ({st}) : {motif}" for sid, st, motif in q(
         "SELECT source_id, licence_statut, licence_motif FROM source WHERE licence_etablie = 0 ORDER BY source_id")]
     alarmes += [f"lien à relire (propose) : {de} -> {vers} : {motif}" for de, vers, motif in q(
         "SELECT de, vers, motif FROM lien WHERE statut = 'propose' AND nature = 'releve_de' ORDER BY de, vers")]
     alarmes += graphe_domaines.alarmes(con)
+    alarmes += graphe_fil_maths.alarmes(con)
     nationales = mentions_nationales()
     alarmes += [f"mention spécifique (hors liste nationale des mentions de licence) rendue : {de} « {spe} »"
                 for de, spe in q("""SELECT DISTINCT l.de, fm.specialite FROM lien l JOIN formation fm ON fm.id = l.de

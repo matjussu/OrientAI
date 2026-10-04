@@ -1,5 +1,15 @@
 # Contrat de données débouchés
 
+**Version 1.5 (04/10/2026) : FIL DES MATHS, marche F1, ordre 2026-10-04-1315 ; décisions de Matteo F0-1 à F0-5
+(« ok recos », 11355).** Ajouts, tous lus par rien avant F2 :
+- source de `compatible_reglementaire` : l'annexe de l'arrêté du 29/06/2026 (BO ESR n° 29), et non plus l'open data de
+  2017 (2.5, 6.1, 10.3) ;
+- colonne `source_id` de `lien` (2.2) et vue `lien_lu` (P5 et licence des sources appliqués aux liens qui portent
+  eux-mêmes l'information) ;
+- libellé d'élève de la compatibilité remplacé par celui de F0-3 (9.4) ;
+- insertion des masters de maths au grain de la mention (11.5), à relire, sans relâchement de T-DOMAINE (6.2) ;
+- section 17 (règles, statuts, alias, contrôles, sabotages, limites) et dette « renouvellement annuel » (17.7).
+
 **Version 1.4 (03/10/2026) : DOMAINES, marche M2, décisions de Matteo 11302 et 11307 (relayées par Jarvis).** Section
 16 complétée :
 - validation par règle (16.5) : le statut, le relecteur et la date d'un rangement viennent de sa ligne de référence,
@@ -99,7 +109,7 @@ migration (section 13).
 | `identifiant` | identifiants croisés d'un noeud | `noeud_id`, `systeme` (uai, paysage, cod_aff_form, ifc, inm, sise_diplome, mefstat11, rncp, onisep_for...), `valeur`, `source_id` |
 | `indicateur` | référentiel fermé des indicateurs | `indicateur`, `famille`, `unite`, `definition`, `ne_dit_pas`, `types_autorises` (renvoi à la matrice) |
 | `fait` | une valeur qualifiée | voir 2.4 |
-| `lien` | relation entre deux noeuds | `de`, `vers`, `nature` (2.5), `statut`, `regle_id`, `regle_version`, `relu_par`, `relu_le`, `preuve`, `motif` |
+| `lien` | relation entre deux noeuds | `de`, `vers`, `nature` (2.5), `statut`, `regle_id`, `regle_version`, `relu_par`, `relu_le`, `preuve`, `motif` ; v1.5 : `source_id`, la source dont le lien est lu quand le lien est lui-même l'information (compatibilité d'un texte, mention d'une fiche), nulle pour un lien qui ne fait que porter des faits |
 | `compatibilite` | la matrice de la section 6 | `indicateur`, `type_formation`, `espace`, `autorise` (1 seulement : ce qui n'y est pas est interdit) |
 | `source` (existante, étendue) | deux colonnes de plus | `niveau` (`etat`, `organisme`, `etablissement`) ; `licence_statut` (`ouverte`, `accord_ecrit`, `non_etablie`, `interdite`) : seules `ouverte` et `accord_ecrit` peuvent atteindre l'élève (S15) |
 
@@ -146,7 +156,7 @@ Le niveau n'est pas recopié dans le fait : il vient de `source.niveau` (un seul
 | `releve_de` | formation vers `diplome_etablissement`, `etablissement`, `filiere`, `groupe` | « ce chiffre décrit le diplôme dont relève ta formation » |
 | `mene_a_observe` | formation, groupe ou filière vers `cible` | une destination mesurée ; le chiffre est un fait de portée `de` et de cible `vers` (2.4), le lien dit seulement que la destination existe et par quelle règle elle a été reconnue |
 | `mene_a_reglementaire` | filière ou diplôme national vers `cible` | une suite possible d'après un texte (arrêté, article), sans chiffre ; le fait est un `valeur_texte` citant la référence |
-| `compatible_reglementaire` | mention de licence vers mention de master | compatibilité réglementaire de 2017 (`fr_esr_mentions_de_licence_vers_master`), pas un flux observé |
+| `compatible_reglementaire` | mention de licence vers mention de master | compatibilité réglementaire, pas un flux observé. v1.5 : source = annexe de l'arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), qui remplace celle de 2017 ; l'open data `fr_esr_mentions_de_licence_vers_master` (04/08/2017) est périmé et n'est plus lu (F0-1, section 17) |
 | `alimente` | formation de 1re année de prépa (MPSI, PCSI, MP2I, PTSI, BCPST, TSI) vers `classe_seconde_annee` du même lycée | plusieurs-à-plusieurs : la MPSI alimente MP, MP* et PSI ; la PCSI alimente PC, PC* et PSI. `exact_code` seulement si la voie est dans la table officielle des voies ET si la classe de 2e année existe dans ce lycée (relevé) ; sinon `propose` |
 
 | `sous_domaine_de` (v1.3) | poste officiel vers son parent dans la même nomenclature (secteur vers discipline vers domaine SISE ; groupe vers sous-domaine vers domaine NSF) | hiérarchie officielle, un parent au plus, sans cycle |
@@ -324,7 +334,7 @@ le fait appartient.
 | insertion publiée par l'institut (établissement) | formation | | | | | | | | | x | x | | |
 | enquête régionale d'insertion par diplôme (organisme, ex. GREF Bretagne) | groupe (diplôme x région) | | | | | | | | | x | x | | |
 | réussite et places publiées par l'université pour PASS ou LAS (établissement) | diplome_etablissement (voie x université) | | | | x | x | | | | | | | |
-| compatibilité licence vers master 2017 (État) | diplome_national mention, `compatible_reglementaire` | | | x | | | | | | | | | |
+| compatibilité licence vers master, annexe 2026 (État) | diplome_national mention, `compatible_reglementaire` | | | x | | | | | | | | | |
 | origine des admis MonMaster (État, déjà dans la base) | formation | | | | | | | | | | | x | |
 | texte « Poursuite d'études » de la page Parcoursup (établissement) | formation | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | selon Q1 | | selon Q1 |
 
@@ -384,6 +394,16 @@ D'où deux étages, tous deux obligatoires :
   une ligne d'une mention sur une fiche d'une autre mention, même relue « valide » (sabotages S1 bis et
   `mention_relue_a_tort`, rougis par T-COHERENCE), et une ligne DEG sur une mention ALL (`mention_autre_domaine`).
 
+**v1.5 (04/10/2026) : les masters ne sont PAS passés au grain de la mention pour l'étage large.** Un fait InserSup
+« Master LMD » reçoit l'égalité de mention au même établissement (T-COHERENCE, liens `valide` compris, type ajouté à
+`TYPES_COHERENCE` dans `src/collect/graphe_debouches.py`) ET reste sous T-DOMAINE : aucun relâchement. Mesure du 04/10
+sur la base F1 : 30 des 172 rattachements de masters de maths seraient refusés par T-DOMAINE une fois la règle
+validée, faute de concordance écrite pour deux disciplines de source : « Mathématiques appliquées et sciences sociales »
+(16 masters MIASHS, domaine de la base `sciences_fondamentales`) et « Mathématique et informatique » (14 masters,
+Calcul haute performance et Traitement du signal, domaine `informatique`). Les deux lignes de `compatibilite_domaine`
+sont la question F1-1 posée à Matteo ; tant qu'elles manquent, valider la règle arrête la construction (refus fermé,
+test `test_masters_valides_gardent_t_domaine`).
+
 Trois conséquences :
 - un fait n'atteint une fiche que si niveau, domaine large et clé fine concordent ;
 - les 170 domaines hérités sont relus avant que leurs fiches ne reçoivent un fait (ils deviennent une règle de la
@@ -432,6 +452,11 @@ Rapportée par lot et par type : liens relus, erreurs, précision, intervalle de
 | S15 | un fait d'une source dont `licence_statut` est `non_etablie` ou `interdite` exposé par la vue de lecture | licence des sources |
 | S16 | un fait InserSup « Diplôme d'ingénieurs » relié à un bachelor (bac+3) de la même école | sous-types (section 0) |
 | S17 | une valeur d'une open data d'État entrée par un relevé au lieu de son fichier | origine (P3) |
+| S5 et S6 étendus (v1.5, `fil_statut`, `fil_relecteur`) | la vue `lien_lu` rend un lien `propose` ; une compatibilité passée `valide` sans relecteur | statut (P5), relecteur (P6) |
+| S15 étendu (v1.5, `fil_licence`) | la source de l'annexe passée « non établie » et rendue par `lien_lu` | licence des sources |
+| S18 (v1.5, `fil_hors_texte`) | une compatibilité absente du texte (licence Mathématiques vers master Droit public), posée `exact_code` | le texte seul crée une compatibilité (17.2) |
+| S19 (v1.5, `fil_relu_sans_regle`) | un rattachement d'insertion de master passé `valide`, avec relecteur, sans que sa règle le soit | validation par règle (17.4) |
+| S20 (v1.5, `fil_niveau`) | un master relié à une mention de licence | niveaux du fil (17.3) |
 
 ### 7.4 Contrôles bloquants à la construction
 
@@ -521,7 +546,7 @@ sont remplis par le code, jamais rédigés par le modèle.
 | donnée ancienne (8) | « Chiffre de [année] : il est ancien. » |
 | aucun chiffre | « Pas de chiffre officiel publié pour cette formation. » (avec la raison en clair si elle aide) |
 | suite prévue par les textes | « Après ce diplôme, il est possible de devenir [métier ou spécialisation], sous conditions : [conditions]. » avec le texte en lien |
-| compatibilité licence vers master de 2017 | « D'après une liste officielle de 2017, cette licence permet de candidater au master [Mention]. Ce n'est pas un relevé de ce que font vraiment les diplômés. » |
+| compatibilité licence vers master (v1.5, F0-3, Matteo 11355) | « La licence [Mention] fait partie des licences que le ministère juge compatibles avec le master [Mention] (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. » L'ancien libellé (« permet de candidater ») allait au-delà du texte : la liste sert au rectorat pour proposer un master à un diplômé sans admission (art. 1), et des propositions hors liste sont possibles (art. 2). |
 
 ## 10. Par type de formation
 
@@ -549,7 +574,7 @@ Pour chaque type : noeuds, faits attendus, sources candidates (niveau), pièges.
 
 ### 10.3 Licence générale (284)
 - Noeuds : formation, `diplome_etablissement` (mention x université), `filiere` par discipline (réussite),
-  `diplome_national` mention (compatibilités 2017 vers les mentions de master).
+  `diplome_national` mention (compatibilités vers les mentions de master, annexe 2026, section 17).
 - Faits : poursuivants (la vraie information), emploi de la minorité qui sort, réussite 3 ou 4 ans.
 - Pièges : 138 fiches partagent une mention avec une autre fiche du même établissement [C2] (portails, parcours) :
   un seul noeud, plusieurs fiches ; **doubles licences** : 58 fiches dont l'intitulé dit « double licence » ou
@@ -911,6 +936,92 @@ Garantie structurelle, non sabotable sans réécrire le schéma : `role` est rem
   d'avant.
 - Rattachements non relus au 03/10 (base 2a80b99a9137) : 28, dont aucun ne porte de principal ; un porte
   des secondaires (discipline 33 « Pluridisciplinaire sciences »), qui ne s'affichent donc pas.
+
+## 17. Fil des maths (v1.5, marche F1, ordre 2026-10-04-1315)
+
+Plan validé : `~/projets/_orientai-ref/fil-maths/PLAN-fil-des-maths.md` (hors dépôt) ; relevé de la source (F0) :
+`~/projets/_orientai-ref/fil-maths/f0/RAPPORT-F0.md` ; décisions de Matteo F0-1 à F0-5 (11355). Code :
+`src/collect/graphe_fil_maths.py` ; preuves et échantillons : `docs/debouches/fil_maths/`. Mesures sur la base F1
+(fichier `f9ac61bd1cc8`, empreinte canonique `4355ed79d43b`, construite le 04/10).
+
+### 17.1 Périmètre
+
+Les licences et les masters dont un rangement principal s'affiche « Maths », avec la règle de la vue `rangement_lu`
+(section 16.5), recalculée sur le graphe en mémoire et contrôlée contre la vue écrite (T-FIL-PERIMETRE) : 165 licences
+(13 mentions) et 180 masters.
+
+### 17.2 Source et compatibilités
+
+- Source : annexe de l'arrêté du 29/06/2026 (NOR ESRS2616441A, JO du 11/07/2026, BO ESR n° 29 du 16/07/2026), PDF
+  archivé dans `data/reference/debouches/sources/` (sha dans `releves.json`) ; source `annexe_compat_licence_master_2026`,
+  niveau État, licence etalab-2.0 établie (pied de page du site, relevé du 03/10).
+- Paires : extraites par `docs/debouches/fil_maths/extraire_annexe_compat.py` (outil de relevé, pdfplumber dans un venv
+  jetable, pas une dépendance du projet) vers `sources/compat_licence_master_2026.csv` : 4 609 lignes, 4 541 paires,
+  111 mentions de licence. La construction lit le CSV et vérifie son sha et celui du PDF.
+- Noeuds `diplome_national` `dn:licence:<mention normée>` et `dn:master:<mention normée>` : 15 mentions de licence
+  atteintes par les fiches (13 mentions propres, 2 de secondes mentions), 215 mentions de master cibles.
+- `compatible_reglementaire` : une ligne par paire écrite dans le texte, depuis chaque mention de licence atteinte.
+  768 liens : 762 `exact_code` (la graphie de l'annexe donne la mention), 6 au statut de la ligne d'alias (MIASHS).
+  **Le texte seul crée une compatibilité** : T-FIL-TEXTE refuse toute paire absente du CSV, quel que soit son statut.
+
+### 17.3 Liens des fiches
+
+| Règle | De vers | Statut | Nombre |
+|---|---|---|---|
+| `mention_licence_annexe_2026` | licence vers sa mention (filière Parcoursup, normée) | `exact_code` | 165 |
+| `seconde_mention_double_licence` | double licence vers sa seconde mention (`data/reference/domaines/doubles_licences.csv`) | ligne de `regles_relues_fil.csv` (`propose`) | 42, sur 39 fiches |
+| `mention_master_annexe_2026` | master vers sa mention (MonMaster, normée) | `exact_code` | 180 |
+| `paysage_mention_master` | master vers sa ligne InserSup « Master LMD » (17.5) | ligne de `regles_relues_fil.csv` (`propose`) | 172 |
+
+La validation 11302 de `doubles_licences.csv` portait sur le domaine : elle n'est pas étendue à la compatibilité sans
+relecture (une double licence délivre-t-elle les deux licences ?). T-FIL-NIVEAU : une fiche n'atteint que la mention de
+son niveau, une compatibilité va d'une mention de licence à une mention de master.
+
+### 17.4 Statuts et validation par règle
+
+Comme en 16.5 : l'unité de validation est la ligne de référence. `regles_relues_fil.csv` porte le statut des règles
+`seconde_mention_double_licence` et `paysage_mention_master` ; `alias_mention_master.csv` celui de chaque alias. La
+construction recopie statut, relecteur et date sur chaque lien ; T-FIL-RELUE refuse un lien dont le statut ne vient
+pas de sa ligne. P6 : le relecteur est Matteo, nommé avec son message ; un agent n'écrit jamais `valide`.
+
+**Table d'alias (F0-2)** : une graphie de l'annexe vers une mention, écrite et relue, jamais un rapprochement par
+ressemblance (l'annexe a des coquilles, « internatioanl », « marketting », et deux mentions proches peuvent être
+distinctes, ethnologie et éthologie). Pour le fil des maths, seule MIASHS en demande une (trois graphies dans
+l'annexe) : 2 lignes, `propose`. Tant qu'elles le sont, la licence Mathématiques rend 24 mentions de master sur 25, et
+la licence MIASHS ne rend pas le master MIASHS.
+
+### 17.5 Insertion des masters (règle 11.5)
+
+- Clé : `id_paysage_actuel` MonMaster égal à celui de la ligne InserSup « Master LMD », libellé normé égal à la mention,
+  agrégats « Tout... » exclus, promotion la plus récente dans l'ordre de `src/collect/insertion.py`.
+- Refus plutôt que choix : plusieurs lignes pour la promotion retenue, aucun lien, la fiche est nommée en alarme.
+- UAI en contrôle seulement : un UAI différent à Paysage égal est écrit dans le motif du lien.
+- Mesure (04/10) : 172 masters rattachés sur 180, dont 137 avec au moins un taux publié ; 8 sans ligne ; 0 refus ;
+  14 UAI différents ; 80 noeuds InserSup, 533 faits (entrés dans la référence de dérive, P9).
+- Gardes à la validation : T-COHERENCE (mention et Paysage égaux, `valide` compris) et T-DOMAINE (6.2, v1.5).
+- Limite écrite : le contrôle de la population diplômée (11.5, point 3) n'est pas réalisable avec le brut du dépôt, qui
+  ne porte que les diplômés ; il reste ouvert.
+- Quand la règle sera `valide`, le champ `insertion` d'un master suit ses liens rendus (`FilMaths.resumes`) ; tant
+  qu'elle est `propose`, sa valeur reste celle d'avant à l'octet (« insertion des masters non collectée »), raison
+  qui n'est plus exacte et que le lot d'affichage remplacera.
+
+### 17.6 Lecture
+
+`lien_lu` : liens de nature `compatible_reglementaire`, `mene_a_observe`, `mene_a_reglementaire`, `alimente`, et
+`releve_de` vers un `diplome_national` ; statut `exact_code` ou `valide` ; source ouverte. Contrôles : T-FIL-STATUT et
+T-FIL-LICENCE (la vue filtre, et un contrôle vérifie qu'elle filtre). Rien ne la lit avant F2 (mesure : aucune
+occurrence de `lien_lu` ni de `diplome_national` hors de `src/collect/` et du schéma, 04/10). Preuve : 27 711 sorties
+des outils et de la route `/v2/fiches` identiques à l'octet sur les 3 945 fiches, avec témoin positif
+(`docs/debouches/fil_maths/RAPPORT-F1.md`).
+
+### 17.7 Dette
+
+- **Renouvellement annuel de la source** (F0-1, Matteo 11355 : chantier futur, pas construit maintenant) : l'annexe est
+  révisée chaque fin juin depuis 2023 (2023, 2024, 2025, 2026). Il faudra vérifier chaque juillet la page consolidée
+  de Légifrance, relever la nouvelle annexe, rejouer l'extraction et relire les écarts. Rien ne le fait aujourd'hui :
+  une annexe 2027 ne serait pas vue.
+- Contrôle de la population diplômée des masters (17.5).
+- Raison affichée pour un master à liens à relire (17.5).
 
 ## Annexe A. Format de relevé « selon l'établissement »
 

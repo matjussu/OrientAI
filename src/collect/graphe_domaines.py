@@ -128,7 +128,8 @@ class Rangement:
         self.g._une_fois(self.g.lien, (de, vers, nature), {
             "de": de, "vers": vers, "nature": nature, "statut": statut, "regle_id": regle,
             "regle_version": self.version(regle), "relu_par": relu_par or None, "relu_le": relu_le or None,
-            "preuve": preuve, "motif": motif, "ordre": ordre, "raison_affichee": None, "role": role}, "lien")
+            "preuve": preuve, "motif": motif, "ordre": ordre, "raison_affichee": None, "role": role,
+            "source_id": None}, "lien")
 
     def nomenclature_sise(self) -> None:
         parents: dict[str, set] = defaultdict(set)

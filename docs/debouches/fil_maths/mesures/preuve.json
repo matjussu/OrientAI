@@ -1,0 +1,37 @@
+{
+ "date": "2026-10-04",
+ "ancien": {
+  "code": "origin/main 2fc5f275 (git archive dans une copie jetable)",
+  "base_fichier": "43bd6039c36d",
+  "note": "base reconstruite depuis main, identique au fichier de la prod"
+ },
+ "nouveau": {
+  "code": "feat/fil-maths-f1",
+  "base_fichier": "f9ac61bd1cc8",
+  "empreinte_canonique": "4355ed79d43b"
+ },
+ "commande": "python docs/debouches/socle/preuve_socle.py dump|comparer (3 945 fiches : lire_fiche essentiel et détail, couche base, comparer, trames, /v2/fiches, 12 + 8 recherches)",
+ "resultat": {
+  "sorties_comparees": 27711,
+  "identiques": 27711,
+  "ecarts": 0,
+  "ecarts_par_sortie": {},
+  "cles_seulement_ancien": [],
+  "cles_seulement_nouveau": []
+ },
+ "temoin_positif": {
+  "base": "5505e73c96b9 (même empreinte canonique 4355ed79d43b)",
+  "modification": "UPDATE lien SET statut = 'valide', relu_par = 'temoin', relu_le = '2026-10-04' WHERE rowid = (SELECT min(l.rowid) FROM lien l WHERE l.regle_id = 'paysage_mention_master' AND EXISTS (SELECT 1 FROM fait f WHERE f.portee = l.vers AND f.non_diffuse = 0))",
+  "sorties_comparees": 27711,
+  "identiques": 27707,
+  "ecarts": 4,
+  "ecarts_par_sortie": {
+   "bc_lire_fiche": 1,
+   "trame": 1,
+   "v2_lire_fiche": 2
+  },
+  "fiches_dans_un_ecart": [
+   "mm:1501103J3WM1"
+  ]
+ }
+}
