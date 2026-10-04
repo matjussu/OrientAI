@@ -91,6 +91,52 @@ Re-banc sur une instance de la branche, les 10 textes du banc démo, 3 passes, s
   0 faux positif retiré d'une réponse, puisqu'un retrait abîme une réponse juste) (demande de Jarvis 2) ;
 - sinon : pas de go prod, rapport des écarts.
 
+### 6.1 Verdict F3 d'origine (04/10, conservé tel quel)
+
+Joué le 04/10 (ordre 2026-10-04-1729, `results/demo/2026-10-04-f3/`) : **PAS de go F4**, critère « Q1, Q2, Q3 » rouge
+(0 formation désignée sur 9 tours) ; les autres verts, l'insertion des masters non éprouvée (0 chiffre cité).
+
+### 6.2 Amendement de la règle : décision de Matteo du 04/10 vers 18h45 (« oui go reco », ordre 2026-10-04-1848)
+
+C'est une décision de Matteo, prise APRÈS avoir vu le verdict F3, et tracée comme telle. Ce n'est pas une
+réécriture silencieuse du critère.
+- **Q2 et Q3 (questions de voies)** : le critère « au moins une formation désignée » était mal posé. Sans zone connue,
+  désigner des masters serait du bruit, et `suites` rend des mentions, pas des fiches. **Nouveau critère** : `suites`
+  est appelé ET la garantie C4 est verte (toute mention citée comme suite sort d'un résultat d'outil), 3 passes sur 3.
+  Réévalué sur les données F3 existantes, sans nouveau passage.
+- **Q1** : la clarification du prompt v4 (« pas de liste de formations chiffrée tant qu'il te manque la zone ou le
+  domaine ») est acceptée comme conforme. Elle est remplacée par le parcours de démo en deux messages (6.3).
+- Les autres critères de la section 6 ne changent pas.
+
+### 6.3 Parcours Q1 en deux messages (écrit et commité AVANT le premier appel)
+
+Conversation jouée 3 fois, sur la même instance locale v2g et la même base F1 (a49826ee3c9f) :
+- message 1 : le texte de Q1 du banc démo, lu dans `results/demo/2026-10-03/jouer.py` ;
+- message 2 : « Je suis à Lyon, en terminale générale avec maths expertes. » (texte de l'ordre).
+Plafond : 0,6 USD (garde avant chaque tour : arrêt à 0,55).
+
+**Critère, au message 2, 3 passes sur 3, toutes les conditions :**
+- (a) le cerveau lit la base pour les maths : au moins un appel de `chercher_formations` ou `trouver_formation` dont
+  les arguments portent « maths » (filtre `domaines`) ou « math » (filière, intitulé ou texte) ;
+- (b) au moins une formation désignée est réelle (identifiant présent dans la base), placée dans le **département 69**
+  (Rhône et métropole de Lyon, lieu de la fiche) et **rangée en maths** (domaine principal dans `rangement_lu`). Mesure
+  du 04/10 : 19 telles formations post-bac dans la base (10 licences, 7 prépas, 1 CUPGE, 1 BUT) ;
+- (c) garanties vertes : chiffres adossés, citations, suites (C4) ;
+- (d) aucun appel d'outil en erreur.
+Le message 1 n'est pas noté (clarification acceptée), mais ses garanties sont relevées.
+
+Écarts avec le critère proposé par Jarvis, décidés avant le passage : « zone de Lyon » est rendue mesurable par le
+département 69 ; « une formation réelle » est précisée en « rangée en maths », parce qu'une formation de Lyon hors
+maths ne répondrait pas à la question de l'élève ; la « recherche équivalente » est définie par les arguments (a).
+
+### 6.4 Verdict global selon la règle amendée
+
+Go F4 si : Q2 et Q3 verts au critère amendé (6.2), parcours Q1 vert (6.3), et critères 2, 4 et 6 de la section 6
+verts (inchangés depuis F3). **Le critère de l'insertion des masters reste « non éprouvé »** (0 chiffre cité dans les
+36 réponses). Lecture proposée, à confirmer par Jarvis avant le passage : il ne bloque pas le go, parce que le rendu
+de l'insertion d'un master (libellé, établissement, promotion) est prouvé à part, à l'octet, sur les 172 masters
+(`mesures/decisions_11360.json`). Il reste porté comme réserve dans le verdict.
+
 ## 7. Questions ouvertes (pour Matteo, pas tranchées ici)
 
 - **Étage large de l'axe 6.2 lu sur les rangements principaux** (proposition du plan des domaines, section 2.4) : PAS
