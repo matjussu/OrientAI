@@ -100,7 +100,14 @@ Re-banc sur une instance de la branche, les 10 textes du banc démo, 3 passes, s
 
 ## 8. Backlog (relevé pendant F2, rien de fait)
 
-- **Préparer F3** : `est_v2` (`src/eval/multiversion/mesures.py`) ne reconnaît ni « v2f » ni « v2g ». Joué par le
+- **F3 joué le 04/10** (ordre 2026-10-04-1729) sur une instance locale (`ORIENTIA_V2_VERSION=v2g`) : PAS de go F4,
+  critère 1 rouge (Q1 à Q3 ne désignent aucune formation). Rapport : `results/demo/2026-10-04-f3/` (RAPPORT,
+  LECTURE, decision.json). Leviers proposés à Matteo : `suites` rend des masters désignables (outil) ; Q1 et la règle
+  de clarification du prompt v4 (décision de prompt).
+- `suites` sur Q3 (passe 1) : le modèle dit ne pas avoir le détail de l'actuariat alors que l'outil vient de rendre 9
+  masters d'Actuariat (lecture du résultat, pas de l'outil).
+- C4 : la trame ne porte que la réponse finale ; ce que C4 a relevé dans le brouillon n'est pas mesurable de dehors.
+- `est_v2` (`src/eval/multiversion/mesures.py`) ne reconnaît ni « v2f » ni « v2g ». Joué par le
   lanceur, le palier perdrait la latence et la vitesse du run (mesuré à la lecture du code, le 04/10 ; effet sur le
   re-banc du lot B non vérifié). Et `src/api/v2.py` sert la v2f, en dur, avec ses empreintes : rejouer le banc démo
   « sur une instance de la branche », comme le plan le prévoit, demande de choisir l'un des deux chemins avant F3.

@@ -16,6 +16,16 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 04/10/2026, soir : re-banc F3 de la v2g (ordre 2026-10-04-1729), PAS de go F4, rien en prod
+
+3 passes des 10 questions du banc démo, sur une instance locale de `src/api` en v2g (`ORIENTIA_V2_VERSION=v2g`,
+empreintes propres ATTENDU_V2G, défaut v2f inchangé), base a49826ee3c9f. Coût réel 0,6721, 0,6469 et 0,5681 USD
+(1,8871 au total, plafond 3). Règle écrite avant (CONTRAT-F2, section 6) : critère 1 ROUGE, car Q1 à Q3 ne désignent
+aucune formation (Q1 pose ses questions de clarification sans outil ; Q2 et Q3 appellent `suites`, qui rend des
+mentions et pas des fiches). Verts : suites adossées 36 sur 36, hors maths inchangé (coût × 1,114), 0 déclenchement de
+C4 hors maths. Non éprouvé : insertion des masters (0 chiffre cité). Rapport : `results/demo/2026-10-04-f3/` ;
+décision à Matteo (levier outil pour Q2 et Q3, levier prompt pour Q1).
+
 ## 04/10/2026, fin d'après-midi : décisions F1 (Matteo 11360) et marche F2, version v2g (ordre 2026-10-04-1548), rien en prod
 
 Branche `feat/fil-maths-f1`, PR #233, sans merge (src/ touché, donc chemins surveillés par Railway : tout part en F4).
