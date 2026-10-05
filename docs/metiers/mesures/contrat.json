@@ -1,0 +1,710 @@
+{
+ "M0": {
+  "base": "data/processed/base_etape_c.sqlite",
+  "sha256": "a49826ee3c9f7fd65c8b0a89f81d6fe0572f530112fa04f979dad7317560835f",
+  "base_servie": "a49826ee3c9f"
+ },
+ "C1": {
+  "mentions": 23,
+  "par_niveau": {
+   "licence": 15,
+   "master": 8
+  },
+  "mentions_propres": 21,
+  "propres_par_niveau": {
+   "licence": 13,
+   "master": 8
+  },
+  "seulement_seconde_mention": [
+   "Sciences de la vie",
+   "Physique, chimie"
+  ],
+  "propres_avec_une_FOR_et_rncp": {
+   "licence": 10,
+   "master": 6
+  },
+  "propres_avec_metiers": {
+   "licence": 7,
+   "master": 6
+  },
+  "fiches_couvertes": 381,
+  "mentions_sans_FOR": [
+   "Mathématiques, physique et sciences pour l'ingénieur",
+   "Economie, mathématiques",
+   "Mathématiques, sciences de la vie",
+   "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
+   "Science des données"
+  ],
+  "mentions_FOR_sans_metier": [
+   "Mathématiques, physique, chimie, informatique",
+   "Gestion",
+   "Sciences biomédicales"
+  ],
+  "metiers_distincts": 40,
+  "detail": [
+   {
+    "noeud": "dn:licence:MATHEMATIQUES",
+    "niveau": "licence",
+    "libelle": "Mathématiques",
+    "fiches": 123,
+    "regles": {
+     "mention_licence_annexe_2026": 116,
+     "seconde_mention_double_licence": 7
+    },
+    "FOR": [
+     "FOR.11137"
+    ],
+    "metiers": [
+     "médiateur/trice scientifique",
+     "statisticien/ne"
+    ],
+    "metiers_MET": [
+     "MET.108",
+     "MET.461"
+    ],
+    "rncp": [
+     "40113"
+    ]
+   },
+   {
+    "noeud": "dn:licence:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES",
+    "niveau": "licence",
+    "libelle": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+    "fiches": 36,
+    "regles": {
+     "mention_licence_annexe_2026": 32,
+     "seconde_mention_double_licence": 4
+    },
+    "FOR": [
+     "FOR.11623"
+    ],
+    "metiers": [
+     "data manager (gestionnaire des données)",
+     "statisticien/ne"
+    ],
+    "metiers_MET": [
+     "MET.461",
+     "MET.613"
+    ],
+    "rncp": [
+     "40806"
+    ]
+   },
+   {
+    "noeud": "dn:licence:INFORMATIQUE",
+    "niveau": "licence",
+    "libelle": "Informatique",
+    "fiches": 13,
+    "regles": {
+     "seconde_mention_double_licence": 10,
+     "mention_licence_annexe_2026": 3
+    },
+    "FOR": [
+     "FOR.11109"
+    ],
+    "metiers": [
+     "développeur/euse informatique",
+     "médiateur/trice scientifique",
+     "technicien/ne de maintenance en informatique"
+    ],
+    "metiers_MET": [
+     "MET.108",
+     "MET.12",
+     "MET.554"
+    ],
+    "rncp": [
+     "40116"
+    ]
+   },
+   {
+    "noeud": "dn:licence:PHYSIQUE",
+    "niveau": "licence",
+    "libelle": "Physique",
+    "fiches": 7,
+    "regles": {
+     "seconde_mention_double_licence": 6,
+     "mention_licence_annexe_2026": 1
+    },
+    "FOR": [
+     "FOR.10290"
+    ],
+    "metiers": [
+     "médiateur/trice scientifique",
+     "technicien/ne de mesure de la pollution",
+     "technicien/ne en optique de précision",
+     "technicien/ne télécoms et réseaux",
+     "électromécanicien/ne"
+    ],
+    "metiers_MET": [
+     "MET.108",
+     "MET.165",
+     "MET.436",
+     "MET.470",
+     "MET.747"
+    ],
+    "rncp": [
+     "38978"
+    ]
+   },
+   {
+    "noeud": "dn:licence:ECONOMIE",
+    "niveau": "licence",
+    "libelle": "Economie",
+    "fiches": 6,
+    "regles": {
+     "seconde_mention_double_licence": 3,
+     "mention_licence_annexe_2026": 3
+    },
+    "FOR": [
+     "FOR.10172"
+    ],
+    "metiers": [
+     "chargé/e de clientèle banque",
+     "conseiller/ère en assurances",
+     "conseiller/ère microcrédit"
+    ],
+    "metiers_MET": [
+     "MET.671",
+     "MET.909",
+     "MET.96"
+    ],
+    "rncp": [
+     "39017"
+    ]
+   },
+   {
+    "noeud": "dn:licence:ECONOMIE ET GESTION",
+    "niveau": "licence",
+    "libelle": "Economie et gestion",
+    "fiches": 5,
+    "regles": {
+     "seconde_mention_double_licence": 3,
+     "mention_licence_annexe_2026": 2
+    },
+    "FOR": [
+     "FOR.10207"
+    ],
+    "metiers": [
+     "assistant/e commercial/e",
+     "assistant/e de gestion en PME",
+     "assistant/e en ressources humaines",
+     "chargé/e de clientèle banque",
+     "contrôleur/euse des douanes et droits indirects"
+    ],
+    "metiers_MET": [
+     "MET.28",
+     "MET.47",
+     "MET.671",
+     "MET.797",
+     "MET.798"
+    ],
+    "rncp": [
+     "39018"
+    ]
+   },
+   {
+    "noeud": "dn:licence:SCIENCES DE LA VIE",
+    "niveau": "licence",
+    "libelle": "Sciences de la vie",
+    "fiches": 2,
+    "regles": {
+     "seconde_mention_double_licence": 2
+    },
+    "FOR": [
+     "FOR.10544"
+    ],
+    "metiers": [
+     "médiateur/trice scientifique",
+     "technicien/ne d'exploitation de l'eau",
+     "technicien/ne de mesure de la pollution",
+     "technicien/ne de production en biologie",
+     "technicien/ne de recherche en biologie",
+     "visiteur/euse médical/e"
+    ],
+    "metiers_MET": [
+     "MET.108",
+     "MET.418",
+     "MET.747",
+     "MET.8063",
+     "MET.8064",
+     "MET.8120"
+    ],
+    "rncp": [
+     "39517"
+    ]
+   },
+   {
+    "noeud": "dn:licence:MATHEMATIQUES PHYSIQUE ET SCIENCES POUR L INGENIEUR",
+    "niveau": "licence",
+    "libelle": "Mathématiques, physique et sciences pour l'ingénieur",
+    "fiches": 2,
+    "regles": {
+     "mention_licence_annexe_2026": 2
+    },
+    "FOR": [],
+    "metiers": [],
+    "metiers_MET": [],
+    "rncp": []
+   },
+   {
+    "noeud": "dn:licence:MATHEMATIQUES PHYSIQUE CHIMIE INFORMATIQUE",
+    "niveau": "licence",
+    "libelle": "Mathématiques, physique, chimie, informatique",
+    "fiches": 1,
+    "regles": {
+     "mention_licence_annexe_2026": 1
+    },
+    "FOR": [
+     "FOR.10314"
+    ],
+    "metiers": [],
+    "metiers_MET": [],
+    "rncp": [
+     "38974"
+    ]
+   },
+   {
+    "noeud": "dn:licence:PHYSIQUE CHIMIE",
+    "niveau": "licence",
+    "libelle": "Physique, chimie",
+    "fiches": 1,
+    "regles": {
+     "seconde_mention_double_licence": 1
+    },
+    "FOR": [
+     "FOR.10293"
+    ],
+    "metiers": [
+     "médiateur/trice scientifique",
+     "technicien/ne d'exploitation de l'eau",
+     "technicien/ne de mesure de la pollution"
+    ],
+    "metiers_MET": [
+     "MET.108",
+     "MET.747",
+     "MET.8120"
+    ],
+    "rncp": [
+     "38979"
+    ]
+   },
+   {
+    "noeud": "dn:licence:ECONOMIE MATHEMATIQUES",
+    "niveau": "licence",
+    "libelle": "Economie, mathématiques",
+    "fiches": 1,
+    "regles": {
+     "mention_licence_annexe_2026": 1
+    },
+    "FOR": [],
+    "metiers": [],
+    "metiers_MET": [],
+    "rncp": []
+   },
+   {
+    "noeud": "dn:licence:MATHEMATIQUES SCIENCES DE LA VIE",
+    "niveau": "licence",
+    "libelle": "Mathématiques, sciences de la vie",
+    "fiches": 1,
+    "regles": {
+     "mention_licence_annexe_2026": 1
+    },
+    "FOR": [],
+    "metiers": [],
+    "metiers_MET": [],
+    "rncp": []
+   },
+   {
+    "noeud": "dn:licence:INFORMATIQUE MATHEMATIQUES",
+    "niveau": "licence",
+    "libelle": "Informatique, mathématiques",
+    "fiches": 1,
+    "regles": {
+     "mention_licence_annexe_2026": 1
+    },
+    "FOR": [
+     "FOR.4895"
+    ],
+    "metiers": [
+     "horairiste"
+    ],
+    "metiers_MET": [
+     "MET.8096"
+    ],
+    "rncp": [
+     "35379"
+    ]
+   },
+   {
+    "noeud": "dn:licence:GESTION",
+    "niveau": "licence",
+    "libelle": "Gestion",
+    "fiches": 1,
+    "regles": {
+     "mention_licence_annexe_2026": 1
+    },
+    "FOR": [
+     "FOR.12681"
+    ],
+    "metiers": [],
+    "metiers_MET": [],
+    "rncp": [
+     "42362"
+    ]
+   },
+   {
+    "noeud": "dn:licence:SCIENCES BIOMEDICALES",
+    "niveau": "licence",
+    "libelle": "Sciences biomédicales",
+    "fiches": 1,
+    "regles": {
+     "mention_licence_annexe_2026": 1
+    },
+    "FOR": [
+     "FOR.6650"
+    ],
+    "metiers": [],
+    "metiers_MET": [],
+    "rncp": [
+     "41859"
+    ]
+   },
+   {
+    "noeud": "dn:master:MATHEMATIQUES ET APPLICATIONS",
+    "niveau": "master",
+    "libelle": "Mathématiques et applications",
+    "fiches": 95,
+    "regles": {
+     "mention_master_annexe_2026": 95
+    },
+    "FOR": [
+     "FOR.10458"
+    ],
+    "metiers": [
+     "cryptologue",
+     "data scientist (experte en mégadonnées)",
+     "gestionnaire actif/passif",
+     "ingénieur/e financier/ère",
+     "ingénieur/e traitement de l'image",
+     "médiateur/trice scientifique",
+     "responsable biométrie",
+     "responsable des produits structurés actions",
+     "statisticien/ne",
+     "statisticien/ne en analyse sensorielle",
+     "statisticien/ne en géomarketing",
+     "statisticien/ne industriel/le",
+     "économètre statisticien/ne"
+    ],
+    "metiers_MET": [
+     "MET.108",
+     "MET.230",
+     "MET.461",
+     "MET.468",
+     "MET.487",
+     "MET.512",
+     "MET.612",
+     "MET.627",
+     "MET.720",
+     "MET.815",
+     "MET.8220",
+     "MET.830",
+     "MET.932"
+    ],
+    "rncp": [
+     "39416"
+    ]
+   },
+   {
+    "noeud": "dn:master:MATHEMATIQUES APPLIQUEES STATISTIQUE",
+    "niveau": "master",
+    "libelle": "Mathématiques appliquées, statistique",
+    "fiches": 25,
+    "regles": {
+     "mention_master_annexe_2026": 25
+    },
+    "FOR": [
+     "FOR.10451"
+    ],
+    "metiers": [
+     "actuaire",
+     "architecte big data (mégadonnées)",
+     "biostatisticien/ne",
+     "chargé/e d'études média",
+     "consultant/e web analytique",
+     "data manager (gestionnaire des données)",
+     "data scientist (experte en mégadonnées)",
+     "ingénieur/e financier/ère",
+     "responsable des produits structurés actions",
+     "statisticien/ne",
+     "statisticien/ne en analyse sensorielle",
+     "statisticien/ne industriel/le",
+     "économètre statisticien/ne"
+    ],
+    "metiers_MET": [
+     "MET.126",
+     "MET.230",
+     "MET.338",
+     "MET.461",
+     "MET.468",
+     "MET.512",
+     "MET.613",
+     "MET.627",
+     "MET.657",
+     "MET.8220",
+     "MET.830",
+     "MET.848",
+     "MET.861"
+    ],
+    "rncp": [
+     "39493"
+    ]
+   },
+   {
+    "noeud": "dn:master:MATHEMATIQUES",
+    "niveau": "master",
+    "libelle": "Mathématiques",
+    "fiches": 16,
+    "regles": {
+     "mention_master_annexe_2026": 16
+    },
+    "FOR": [
+     "FOR.5119"
+    ],
+    "metiers": [
+     "architecte produit industriel",
+     "biostatisticien/ne",
+     "data scientist (experte en mégadonnées)",
+     "ingénieur/e traitement de l'image",
+     "médiateur/trice scientifique",
+     "responsable biométrie",
+     "statisticien/ne en analyse sensorielle"
+    ],
+    "metiers_MET": [
+     "MET.108",
+     "MET.126",
+     "MET.230",
+     "MET.487",
+     "MET.512",
+     "MET.611",
+     "MET.612"
+    ],
+    "rncp": [
+     "34224"
+    ]
+   },
+   {
+    "noeud": "dn:master:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES MIASHS",
+    "niveau": "master",
+    "libelle": "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
+    "fiches": 16,
+    "regles": {
+     "mention_master_annexe_2026": 16
+    },
+    "FOR": [],
+    "metiers": [],
+    "metiers_MET": [],
+    "rncp": []
+   },
+   {
+    "noeud": "dn:master:ACTUARIAT",
+    "niveau": "master",
+    "libelle": "Actuariat",
+    "fiches": 9,
+    "regles": {
+     "mention_master_annexe_2026": 9
+    },
+    "FOR": [
+     "FOR.10201"
+    ],
+    "metiers": [
+     "actuaire",
+     "gestionnaire actif/passif",
+     "souscripteur/trice"
+    ],
+    "metiers_MET": [
+     "MET.483",
+     "MET.815",
+     "MET.861"
+    ],
+    "rncp": [
+     "39010"
+    ]
+   },
+   {
+    "noeud": "dn:master:TRAITEMENT DU SIGNAL ET DES IMAGES",
+    "niveau": "master",
+    "libelle": "Traitement du signal et des images",
+    "fiches": 8,
+    "regles": {
+     "mention_master_annexe_2026": 8
+    },
+    "FOR": [
+     "FOR.10197"
+    ],
+    "metiers": [
+     "ingénieur/e traitement de l'image"
+    ],
+    "metiers_MET": [
+     "MET.612"
+    ],
+    "rncp": [
+     "39003"
+    ]
+   },
+   {
+    "noeud": "dn:master:SCIENCE DES DONNEES",
+    "niveau": "master",
+    "libelle": "Science des données",
+    "fiches": 7,
+    "regles": {
+     "mention_master_annexe_2026": 7
+    },
+    "FOR": [],
+    "metiers": [],
+    "metiers_MET": [],
+    "rncp": []
+   },
+   {
+    "noeud": "dn:master:CALCUL HAUTE PERFORMANCE SIMULATION",
+    "niveau": "master",
+    "libelle": "Calcul haute performance, simulation",
+    "fiches": 4,
+    "regles": {
+     "mention_master_annexe_2026": 4
+    },
+    "FOR": [
+     "FOR.10362"
+    ],
+    "metiers": [
+     "ingénieur/e calcul"
+    ],
+    "metiers_MET": [
+     "MET.206"
+    ],
+    "rncp": [
+     "39279"
+    ]
+   }
+  ]
+ },
+ "C2": {
+  "meef_lignes": 856,
+  "mentions_meef": {
+   "METIERS DE L'ENSEIGNEMENT, DE L'EDUCATION ET DE LA FORMATION (MEEF), 2E DEGRE": 856
+  },
+  "secteurs_meef": {
+   "Sciences de l'éducation": 856
+  },
+  "maths_lignes": 71,
+  "maths_etablissements": 41,
+  "maths_ifc_distincts": 71,
+  "parcours_distincts": 27,
+  "parcours": {
+   "Mathématiques": 34,
+   "M 1 : MATHEMATIQUES": 5,
+   "MATHEMATIQUES": 4,
+   "Mathématiques (CAPES)": 4,
+   "Maths-Physique-Chimie": 2,
+   "M1 Professeur des lycées et des collèges (CAPES) : Mathématiques Évry-Paris Saclay": 1,
+   "Mathématiques - INSPE Guadeloupe": 1,
+   "Mathématiques - 1ère année": 1,
+   "Mathématiques- Physique - Chimie en Lycée Professionnel": 1,
+   "Professeur des lycées professionnels (CAPLP) : mathématiques – physique chimie": 1,
+   "M1 Professeur des lycées et des collèges (CAPES) : Mathématiques Université Paris-Saclay, campus Orsay-Saclay (PR821)": 1,
+   "Enseigner les mathématiques (CAPES)": 1,
+   "PLP - Mathématiques - Sciences - 1ère année": 1,
+   "Enseigner les Mathématiques au CLG et LGT": 1,
+   "M1 Mathématiques - Sciences physiques et chimiques": 1,
+   "Mathématiques - (CAPES)": 1,
+   "M1 - Métiers de l'enseignement, de l'éducation et de la formation 2nd degré - Mathématiques": 1,
+   "Mathématiques - INSPE Martinique": 1,
+   "Sciences Option Mathématiques": 1,
+   "Enseigner les Mathématiques dans le 2nd degré": 1,
+   "mathématiques": 1,
+   "Enseigner les Math-Sciences physiques en LP": 1,
+   "Mathématiques Physique Chimie en lycée professionnel (CAPLP)": 1,
+   "Professeur des lycées et des collèges (CAPES) : mathématiques": 1,
+   "M1 Mathématiques": 1,
+   "Mathématiques - Physique Chimie (MPC)": 1,
+   "Professeur de Lycées et Collèges - Mathématiques": 1
+  },
+  "parcours_mixtes": {
+   "Maths-Physique-Chimie": 2,
+   "Mathématiques- Physique - Chimie en Lycée Professionnel": 1,
+   "Professeur des lycées professionnels (CAPLP) : mathématiques – physique chimie": 1,
+   "PLP - Mathématiques - Sciences - 1ère année": 1,
+   "M1 Mathématiques - Sciences physiques et chimiques": 1,
+   "Sciences Option Mathématiques": 1,
+   "Enseigner les Math-Sciences physiques en LP": 1,
+   "Mathématiques Physique Chimie en lycée professionnel (CAPLP)": 1,
+   "Mathématiques - Physique Chimie (MPC)": 1
+  },
+  "parcours_maths_seules_lignes": 61,
+  "sessions": {
+   "2025": 71
+  }
+ },
+ "C3": {
+  "brut_fiches_metiers_xml": false,
+  "dossier_data_gouv": false,
+  "brut_ideo_actions": true,
+  "ideo_actions_sha256": "8be533eb71b00ee31e273af61145b83b7be38c84297bfb39269c2730fab0425f",
+  "lecteur_du_cache": "src/collect/ideo_fiches.py (RAW_PATH data/raw/data-gouv/datagouv_onisep_ideo_fiches_metiers.xml)"
+ },
+ "C4": {
+  "metiers": 40,
+  "metiers_par_nombre_de_codes_rome_v3": {
+   "0": 11,
+   "1": 29
+  },
+  "codes_distincts": 21,
+  "niveau_acces": {
+   "bac + 2": 13,
+   "bac + 3": 5,
+   "bac + 5": 18,
+   "bac ou équivalent": 4
+  },
+  "cles_d_une_fiche": [
+   "acces_metier_description",
+   "accroche",
+   "centres_interet",
+   "codes_rome_v3",
+   "competences",
+   "condition_travail",
+   "format_court",
+   "formations_min_requise",
+   "identifiant",
+   "libelle_feminin",
+   "libelle_masculin",
+   "metiers_associes",
+   "nature_travail",
+   "niveau_acces_min",
+   "nom_metier",
+   "secteurs_activite",
+   "sources_numeriques",
+   "statuts",
+   "synonymes",
+   "vie_professionnelle"
+  ]
+ },
+ "C5": {
+  "noeuds": {
+   "diplome_etablissement": 438,
+   "diplome_national": 230,
+   "domaine": 197,
+   "etablissement": 9,
+   "filiere": 2,
+   "formation": 3945,
+   "national": 1
+  },
+  "liens": {
+   "affiche_comme": 66,
+   "compatible_reglementaire": 768,
+   "rangee_dans": 5402,
+   "releve_de": 2782,
+   "sous_domaine_de": 177
+  },
+  "sources": 26,
+  "formations": 3945
+ }
+}

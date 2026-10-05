@@ -16,6 +16,90 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 05/10/2026, soir : Métiers, mise en prod de la v2h (ordre 2026-10-05-1805, délégation de Matteo 11567) : EN COURS
+
+**Avant** : back Railway `53636b42` (merge `d84550f8`), v2g `5433d6b5a824`, base `a49826ee3c9f` / `367e5dd24c7e` dans
+`data/embeddings/base_c_20261004_fil/` (`ORIENTIA_BASE_C_PATH`), aucune `ORIENTIA_V2_VERSION` posée (la version vient
+du code). Relevé le 05/10 vers 20h50 Paris.
+**Après (visé)** : v2h `1bcaad534375` par défaut, base `c44cb994d85e` / `4d0624541bda` dans
+`data/embeddings/base_c_20261005_metiers/`. Correctifs v0.4 ter validés par Jarvis sur la requête Q4 (f194592b) et le
+choix B (C5 sans la coupure « parcours », 1a4c1e3d).
+- Séquence (celle de F4) : commit de bascule (v2h par défaut, `ATTENDU` = v2h, v2g gardée en `ATTENDU_V2G`,
+  empreintes_attendues.json, vecteurs SSE, gardes vertes) ; témoin d'image ; merge #235 (docs, CI verte) ; base dans un
+  dossier NEUF du volume, sha relu par re-téléchargement ; variable `--skip-deploys` ; merge #236 `--match-head-commit`
+  (CI verte) ; déploiement suivi jusqu'à SUCCESS ; `/health`, canary, 3 témoins réels (L1 maths vers métiers, data
+  scientist après MIASHS, prof de maths).
+- **Retour arrière** (jamais `railway volume delete`) : `railway variables --set
+  ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261004_fil/base_etape_c.sqlite --skip-deploys` (l'ancienne base reste
+  sur le volume), PUIS revert du merge de #236 (`git revert -m 1 <merge>`, PR, merge) : la v2g revient avec
+  `ATTENDU` = ses empreintes. Jamais la variable seule : ce code refuse la base a49826ee3c9f, et jamais le revert seul :
+  la v2g refuse la base c44cb994d85e.
+
+## 05/10/2026, soir : Métiers v0.4 bis (Matteo 11562), rejeu Q3 + Q4 VERT, rien en prod
+
+- Correctifs (49b67d8c) : formulations de sens cherchées sur toute la réponse (pourcentage lié à la phrase du métier),
+  phrase de sens par mécanisme, noms relus « prof de maths », « professeur de maths », « professeur de
+  mathématiques » (MET.85, `noms_metiers_relus.csv`). Base `c44cb994d85e` (empreinte `4d0624541bda`), v2h
+  `9fd9f8772e14`. Preuves : 27 711 sorties identiques, 11 sabotages sur 11, suite 4 094 verts.
+- **Rejeu Q3 + Q4 : VERT selon la règle** (`results/demo/2026-10-05-metiers-cible2/RAPPORT.md`), 6 tours,
+  0,5544 USD (plafond 0,80). Lu dans les réponses, hors règle : Q4 p2 attribue à l'Onisep une « formation minimale »
+  M2E qui vient du ministère (cause supposée : la consigne d'attribution porte la phrase de sens) ; Q4 p1 attribue les
+  étapes à l'Onisep. Propositions : consigne d'attribution sans phrase de sens ; source des étapes dite dans l'outil.
+- Backlog (CONTRAT-F2, 8) : « année de l'élève ignorée », banc ciblé Q4 p2, non corrigé.
+
+## 05/10/2026, soir : Métiers v0.4, correctif recherche et attribution, banc ciblé ROUGE (go Matteo 11555), rien en prod
+
+Ordre 2026-10-05-1805. Contrat v0.4 (`docs/metiers/CONTRAT-metiers.md`, en-tête et 10 bis).
+- Correctif par mécanismes (92d59c8a) : table des noms des métiers dérivée du brut Onisep (T-METIER-NOMS, sabotage
+  `metier_nom_invente`), nom ambigu listé jamais tranché, C5 sur la même table avec fausse absence et attribution,
+  « formation suffisante » interdite, sortie de l'outil 76 195 -> 60 191 caractères (46 appels du banc), chaîne du
+  doctorat corrigée (masters, pas licences). Base `708c8d2b703c` (empreinte `764793657448`), v2h `ae524d635f76`.
+- Preuves : 27 711 sorties v2g identiques (témoin à 4 écarts), 11 sabotages sur 11, suite 4 082 verts (rouges : les 2
+  gardes d'empreinte v2g). Témoin réel : le nouveau décideur voit rouges exactement Q5 p2 et p3 du 05/10.
+- **Banc ciblé : ROUGE selon la règle** (`results/demo/2026-10-05-metiers-cible/RAPPORT.md`), 24 tours, 1,6826 USD
+  (plafond 2,00). Passe 1 verte ; passe 2 : Q4 (« M2E » non écrit) et Q10.1 (absence de « mathématicien » non dite) ;
+  passe 3 : c2 rouge sur Q3 (« formation suffisante » dans une phrase sans métier, invisible pour C5). c1 et fausses
+  absences : 0 sur 24 ; Q5 data scientist 3 sur 3. Coût par tour +8 % malgré la sortie raccourcie.
+- Propositions (rien de fait) : C5 sur toute la réponse ; phrase de sens par mécanisme ; alias relus pour « professeur
+  de maths » (c1 et c4 presque aveugles sur Q4) ; critère Q4 à relire ; rejeu Q3 et Q4 sur go.
+
+## 05/10/2026, nuit : Métiers, relectures 11546 et 11551, banc de A à Z ROUGE (go Matteo 11548), rien en prod
+
+- Relecture 11546 recopiée (contrat v0.3) : 23 mentions et 2 alias valides, 4 retraits R1, compétences ROME non
+  montrées (R2), étapes en type `etape` (T-PORTEE non relâchée). Banc joué sur la base `b7cb3f4b4053`.
+- **Banc de A à Z : ROUGE selon la règle écrite avant** (`results/demo/2026-10-05-metiers/RAPPORT.md`), 48 tours,
+  3,2125 USD (plafond 3,50). c1 à c3 verts au décideur ; c4 rouge sur Q3 (Onisep non cité) ; critères propres 8, 7, 7.
+  Constat : « data scientist » cité sans adossement en Q5 (passes 2 et 3), invisible pour C5 ET pour le décideur
+  (même lexique, sans formes courtes). Contre la v2g de référence : sans l'outil, métiers cités sans source dans 4
+  réponses sur 10. Propositions (formes courtes, attribution par mécanisme, critères Q9-Q10) : rien de fait.
+- Après le banc, L5 validée (11551) : base finale `f1e793290478` (empreinte `62d8d60ddd1f`), tout relu.
+
+## 05/10/2026, soir : Métiers, phase B construite hors prod (ordre 2026-10-05-1505, go Matteo 11541), rien en prod
+
+Contrat v0.2 (amendement 11541 : pas de MEEF MonMaster ; voie licence, CAPES externe bac+3, M2E, professeur de maths ;
+doctorat générique). Rapport : `docs/metiers/RAPPORT-phaseB.md`. Branche `docs/metiers-contrat`, PR non mergée.
+- Bruts : Idéo-Fiches métiers du 15/09/2026 (ODbL), ROME 4.0 v61, export RNCP du 05/10 ; 3 pages devenirenseignant et
+  l'article 11 de l'arrêté doctorat archivés avec leur sha. Base construite `7adae9743b62` (empreinte `1f60485ddb2e`).
+- 23 mentions, 48 métiers, 84 liens mention vers métier, 25 liens d'étape : TOUS `propose`, rien de lisible avant la
+  relecture de Matteo (page de revue générée, à publier par Jarvis).
+- Outil `metiers` et contrôle C5 en v2h ; v2g inchangée (catalogue à l'octet, 27 711 sorties identiques avec témoin).
+- Suite : relecture de Matteo sur la page de revue ; banc de A à Z sur go séparé (contrat 10).
+
+## 05/10/2026, fin d'après-midi : Métiers, contrat de données v0.1 écrit (ordre 2026-10-05-1505, phase A), rien en prod
+
+Conception de Jarvis validée « sur tout » par Matteo (11538). Phase A livrée, docs seules : `docs/metiers/CONTRAT-metiers.md`
+(v0.1, à valider), mesures `docs/metiers/mesures/contrat.py` -> `contrat.json` (base prod vérifiée). Branche
+`docs/metiers-contrat`, empilée sur la mesure (#235).
+- Schéma : type de noeud `metier` (fiche Onisep MET.n), natures `accessible_avec` (lue) et `rncp_vise` (revue seulement),
+  3 indicateurs fermés, aucun salaire ; liens `propose` jusqu'à la relecture de Matteo, mention par mention.
+- Sources : open data Onisep du 15/09 retenue, le cache du 14/06 n'ayant pas de brut sur le disque ; ROME 4.0 v61 et
+  export RNCP à télécharger en phase B.
+- MEEF 2d degré à parcours maths : 71 masters, 41 établissements, 10 parcours mixtes ; le métier MET.85 n'est atteint
+  par aucune jointure (lien relu et sourcé). Réforme du recrutement 2026 à établir (Q5).
+- Outil `metiers` en v2h (deux sens, refus explicites) et contrôle C5 du vérificateur ; 10 questions de A à Z et
+  règle de décision écrites, coût estimé 2,35 USD (plafond 3,50), joué seulement sur go.
+- Suite : 6 questions à Matteo (section 11), puis phase B sur go.
+
 ## 05/10/2026, après-midi : chantier MÉTIERS ouvert, phase mesure (ordre 2026-10-05-1230), docs seules, rien en prod
 
 **Chantier Métiers** (décision de Matteo 11529, 11531, go 11533 ; le stop du 04/10 est levé) : relier les formations

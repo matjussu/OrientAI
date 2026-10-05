@@ -33,7 +33,7 @@ from zoneinfo import ZoneInfo
 from src.base_c import (
     ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
 )
-from src.collect import graphe_debouches, graphe_domaines, graphe_fil_maths
+from src.collect import graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_metiers
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.valeur_sourcee import SOURCES_LUES
@@ -1078,7 +1078,8 @@ def main(argv: list[str] | None = None) -> int:
     c = Constructeur(corpus, sabotage=sabotage)
     lignes = c.construire()
     refs = graphe_debouches.References.charger()
-    sources = graphe_debouches.colonnes_source(c.table_sources() + [graphe_fil_maths.source_annexe()], refs)
+    sources = graphe_debouches.colonnes_source(c.table_sources() + [graphe_fil_maths.source_annexe()]
+                                               + graphe_metiers.sources_table(), refs)
     constructeur_graphe = graphe_debouches.ConstructeurGraphe(
         lignes.formation, lignes.valeur, lignes.insertion_ligne, corpus,
         lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), refs,
@@ -1101,6 +1102,10 @@ def main(argv: list[str] | None = None) -> int:
                                     lire_csv(chemin_verifie("insersup")), refs_fil)
     fil.construire()
     lignes.valeur = fil.resumes(lignes.valeur)
+    # Métiers (ordre 2026-10-05-1505, phase B) : noeuds métier, liens propose, étapes génériques, lus par rien.
+    refs_metiers = graphe_metiers.ReferencesMetiers.charger()
+    metiers = graphe_metiers.Metiers(constructeur_graphe, fil, graphe_metiers.Sources.charger(), refs_metiers)
+    metiers.construire()
     graphe["noeud"] = list(constructeur_graphe.g.noeud.values())
     graphe["identifiant"] = list(constructeur_graphe.g.identifiant.values())
     graphe["fait"] = list(constructeur_graphe.g.fait.values())
@@ -1117,13 +1122,17 @@ def main(argv: list[str] | None = None) -> int:
         "references_debouches": {p.name: sha256_fichier(p) for p in refs.fichiers()},
         "references_domaines": {p.name: sha256_fichier(p) for p in refs_domaines.fichiers()},
         "references_fil_maths": {p.name: sha256_fichier(p) for p in refs_fil.fichiers()},
+        "references_metiers": {p.name: sha256_fichier(p) for p in refs_metiers.fichiers()},
+        "bruts_metiers": {k: c.verrou[k]["sha256"] for k in (graphe_metiers.SOURCE_FICHES, graphe_metiers.SOURCE_ROME,
+                                                             graphe_metiers.SOURCE_RNCP)},
         "pages_publiques": {"manifeste": str(MANIFESTE_PAGES.relative_to(RACINE)),
                             "sha256": sha256_fichier(MANIFESTE_PAGES),
                             "empreinte_cache": c.releve_pages.get("empreinte_cache")},
     }
     meta = {"commande": "python -m src.collect.base_etape_c", "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
-            "exclusions": list(EXCLUSIONS), "fil_maths": fil.meta()}
+            "exclusions": list(EXCLUSIONS), "fil_maths": fil.meta(),
+            "metiers": metiers.meta()}
     # Construction dans un fichier provisoire : une base refusée par un contrôle bloquant ne prend jamais la place
     # de la base attendue (contrat 1 : « rejeté par construction », la construction s'arrête).
     provisoire = base.with_name(base.name + ".en_construction")
@@ -1136,7 +1145,7 @@ def main(argv: list[str] | None = None) -> int:
         if sabotage_socle:
             graphe_debouches.saboter(con, sabotage_socle)
         fautes, alarmes = graphe_debouches.controler(con, refs)
-        alarmes = constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + alarmes
+        alarmes = constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + metiers.alarmes + alarmes
         if not refs.derive:
             fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]
         meta["controles_socle"] = {"fautes": {k: [list(map(str, x)) for x in v] for k, v in fautes.items()},

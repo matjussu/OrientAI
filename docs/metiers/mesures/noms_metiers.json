@@ -1,0 +1,219 @@
+{
+ "fiches_du_brut": 1124,
+ "marques_feminin": {
+  "/e": 878,
+  "/trice": 507,
+  "/euse": 395,
+  "/ne": 336,
+  "/ère": 279,
+  "/fe": 93,
+  "/le": 30,
+  "/ve": 18,
+  "/se": 17,
+  "/ive": 12,
+  "/ière": 10,
+  "/esse": 8,
+  "/ou": 6,
+  "/sse": 3,
+  "/rice": 3,
+  "/passif": 3,
+  "/woman": 2,
+  "/oresse": 2,
+  "/drice": 2,
+  "/aid": 1,
+  "/girl": 1,
+  "/fille": 1,
+  "/engins": 1,
+  "/DAO": 1,
+  "/eure": 1,
+  "/re": 1,
+  "/ète": 1,
+  "/ée": 1,
+  "/cheffe": 1,
+  "/gestion": 1,
+  "/S": 1,
+  "/é": 1
+ },
+ "marques_hors_liste": {
+  "/aid": 1,
+  "/woman": 2,
+  "/girl": 1,
+  "/fille": 1,
+  "/engins": 1,
+  "/DAO": 1,
+  "/ou": 6,
+  "/cheffe": 1,
+  "/passif": 3,
+  "/gestion": 1,
+  "/S": 1,
+  "/é": 1
+ },
+ "metiers_relus": 45,
+ "formes_des_relus": 262,
+ "formes_partagees_des_relus": 13,
+ "partagees": {
+  "MET.206": {
+   "INGENIEUR CALCUL": [
+    [
+     "MET.931",
+     "ingénieur/e mathématicien/ne",
+     false
+    ],
+    [
+     "MET.947",
+     "ingénieur/e structures",
+     false
+    ]
+   ],
+   "INGENIEUR E CALCUL": [
+    [
+     "MET.931",
+     "ingénieur/e mathématicien/ne",
+     false
+    ],
+    [
+     "MET.947",
+     "ingénieur/e structures",
+     false
+    ]
+   ],
+   "INGENIEUR E STRUCTURES": [
+    [
+     "MET.947",
+     "ingénieur/e structures",
+     true
+    ]
+   ],
+   "INGENIEUR STRUCTURES": [
+    [
+     "MET.947",
+     "ingénieur/e structures",
+     true
+    ]
+   ]
+  },
+  "MET.470": {
+   "TECHNICIEN NE RADIO": [
+    [
+     "MET.506",
+     "technicien/ne réalisateur/trice radio",
+     false
+    ]
+   ],
+   "TECHNICIEN RADIO": [
+    [
+     "MET.506",
+     "technicien/ne réalisateur/trice radio",
+     false
+    ]
+   ]
+  },
+  "MET.8120": {
+   "TECHNICIEN D EXPLOITATION DE L EAU": [
+    [
+     "MET.321",
+     "technicien/ne d'exploitation de l'eau (industrie papiers cartons)",
+     true
+    ]
+   ],
+   "TECHNICIEN NE D EXPLOITATION DE L EAU": [
+    [
+     "MET.321",
+     "technicien/ne d'exploitation de l'eau (industrie papiers cartons)",
+     true
+    ]
+   ],
+   "TECHNICIENNE D EXPLOITATION DE L EAU": [
+    [
+     "MET.321",
+     "technicien/ne d'exploitation de l'eau (industrie papiers cartons)",
+     true
+    ]
+   ]
+  },
+  "MET.880": {
+   "CHERCHEUR": [
+    [
+     "MET.638",
+     "ingénieur/e de recherche (papiers-cartons)",
+     false
+    ],
+    [
+     "MET.7858",
+     "pharmacien/ne chercheur/euse",
+     false
+    ]
+   ],
+   "CHERCHEUR EUSE": [
+    [
+     "MET.7858",
+     "pharmacien/ne chercheur/euse",
+     false
+    ]
+   ],
+   "ENSEIGNANT CHERCHEUR": [
+    [
+     "MET.699",
+     "chercheur/euse en biologie",
+     false
+    ]
+   ],
+   "ENSEIGNANT E CHERCHEUR EUSE": [
+    [
+     "MET.699",
+     "chercheur/euse en biologie",
+     false
+    ]
+   ]
+  }
+ },
+ "lexique_c5": 253,
+ "banc_0510": {
+  "data scientist": [
+   "un",
+   [
+    "met:MET.512"
+   ]
+  ],
+  "professeur de mathématiques": [
+   "un",
+   [
+    "met:MET.85"
+   ]
+  ],
+  "chercheur": [
+   "plusieurs",
+   [
+    "met:MET.880",
+    "MET.638",
+    "MET.7858"
+   ]
+  ],
+  "enseignant-chercheur": [
+   "un",
+   [
+    "met:MET.880"
+   ]
+  ],
+  "statisticien": [
+   "un",
+   [
+    "met:MET.461"
+   ]
+  ],
+  "ingénieur/e calcul": [
+   "un",
+   [
+    "met:MET.206"
+   ]
+  ],
+  "mathématicien": [
+   "aucun",
+   []
+  ],
+  "ingénieur": [
+   "aucun",
+   []
+  ]
+ }
+}

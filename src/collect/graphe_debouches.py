@@ -105,6 +105,18 @@ SABOTAGES = {
     "fil_hors_texte": "un lien absent du texte : licence Mathématiques vers master Droit public",
     "fil_relu_sans_regle": "un rattachement d'insertion de master dont statut ou relecteur ne vient pas de la ligne de sa règle",
     "fil_niveau": "un master relié à une mention de licence",
+    # Métiers (contrat docs/metiers/CONTRAT-metiers.md v0.2, 7.3 ; src.collect.graphe_metiers).
+    "metier_brut_altere": "T-SOURCE : une page archivée altérée d'un octet au chargement",
+    "metier_par_ressemblance": "T-METIER-EXACT : une mention reliée à un métier par une FOR qui n'est pas la sienne",
+    "metier_sans_relecture": "T-METIER-RELU : un lien mention vers métier passé valide sans ligne relue",
+    "metier_sens_observe": "T-METIER-NATURE : un master relié à un métier par mene_a_observe",
+    "metier_salaire": "T-METIER-SANS-SALAIRE : un salaire porté par un noeud métier",
+    "metier_source_fermee": "T-METIER-LICENCE : la source des fiches « non établie » rendue par metier_lu",
+    "metier_statut_expose": "T-METIER-STATUT : metier_lu et etape_lue rendent aussi les liens propose",
+    "metier_decision_orpheline": "T-METIER-DECIDE : une décision de Matteo qui ne désigne plus aucun lien construit",
+    "metier_nom_invente": "T-METIER-NOMS : un nom de métier écrit à la main, absent du brut Onisep (contrat Métiers v0.4)",
+    "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT : l'extrait d'un lien d'étape paraphrasé",
+    "etape_transition_echue": "T-ETAPE-PERIODE : une disposition transitoire échue rendue par fait_metier_lu",
 }
 
 
@@ -582,10 +594,11 @@ GROUP BY fe.id, fe.vers;
 
 
 def ecrire_vues(con: sqlite3.Connection, **kw) -> None:
-    from src.collect import graphe_domaines, graphe_fil_maths
+    from src.collect import graphe_domaines, graphe_fil_maths, graphe_metiers
     con.executescript(vues(con, **kw))
     con.executescript(graphe_domaines.VUE_RANGEMENT)
     con.executescript(graphe_fil_maths.vue_lien(**kw))
+    con.executescript(graphe_metiers.vues(**kw))
 
 
 def base_vide(con: sqlite3.Connection, refs: References | None = None) -> None:
@@ -608,6 +621,11 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
     if nom.startswith("fil_"):
         from src.collect import graphe_fil_maths
         graphe_fil_maths.saboter(con, nom)
+        con.commit()
+        return
+    if nom.startswith(("metier_", "etape_")):
+        from src.collect import graphe_metiers
+        graphe_metiers.saboter(con, nom)
         con.commit()
         return
     if nom.startswith("rangement_"):
@@ -657,7 +675,8 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         con.execute("UPDATE fait SET derive_de = ?, formule = 'a / b' WHERE fait_id = ?", (json.dumps([etat, etab]), etat))
     elif nom == "statut":
         con.executescript("DROP VIEW insertion_lue; DROP VIEW valeur_lue; DROP VIEW fait_expose; "
-                          "DROP VIEW rangement_lu; DROP VIEW lien_lu;")
+                          "DROP VIEW rangement_lu; DROP VIEW lien_lu; DROP VIEW metier_lu; DROP VIEW etape_lue; "
+                          "DROP VIEW fait_metier_lu;")
         ecrire_vues(con, filtre_statut=False)
     elif nom == "relecteur":
         con.execute("UPDATE lien SET statut = 'valide', relu_par = NULL WHERE (de, vers) = "
@@ -677,7 +696,8 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
     elif nom == "licence":
         con.execute("UPDATE source SET licence_statut = 'interdite' WHERE source_id = 'insersup'")
         con.executescript("DROP VIEW insertion_lue; DROP VIEW valeur_lue; DROP VIEW fait_expose; "
-                          "DROP VIEW rangement_lu; DROP VIEW lien_lu;")
+                          "DROP VIEW rangement_lu; DROP VIEW lien_lu; DROP VIEW metier_lu; DROP VIEW etape_lue; "
+                          "DROP VIEW fait_metier_lu;")
         ecrire_vues(con, filtre_licence=False)
     elif nom == "sous_type":
         de, vers = un("SELECT l.de, l.vers FROM lien l JOIN noeud v ON v.noeud_id = l.vers WHERE l.statut = 'rejete' "
@@ -759,6 +779,8 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
     from src.collect import graphe_domaines, graphe_fil_maths
     fautes.update(graphe_domaines.controler(con))
     fautes.update(graphe_fil_maths.controler(con))
+    from src.collect import graphe_metiers
+    fautes.update(graphe_metiers.controler(con))
     fautes = {k: v for k, v in fautes.items() if v}
     alarmes = [f"source au statut de licence SUPPOSÉ : {sid} ({st}) : {motif}" for sid, st, motif in q(
         "SELECT source_id, licence_statut, licence_motif FROM source WHERE licence_etablie = 0 ORDER BY source_id")]
@@ -766,6 +788,7 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
         "SELECT de, vers, motif FROM lien WHERE statut = 'propose' AND nature = 'releve_de' ORDER BY de, vers")]
     alarmes += graphe_domaines.alarmes(con)
     alarmes += graphe_fil_maths.alarmes(con)
+    alarmes += graphe_metiers.alarmes(con)
     nationales = mentions_nationales()
     alarmes += [f"mention spécifique (hors liste nationale des mentions de licence) rendue : {de} « {spe} »"
                 for de, spe in q("""SELECT DISTINCT l.de, fm.specialite FROM lien l JOIN formation fm ON fm.id = l.de

@@ -1,0 +1,52 @@
+{
+ "ordre": "2026-10-05-1805, suite Matteo 11562 (contrat Métiers v0.4 bis)",
+ "outil": "docs/debouches/socle/preuve_socle.py (dump --fil, puis comparer), outils de la v2g",
+ "ancien": {
+  "code": "origin/main 785a1bf8 (git archive, copie jetable)",
+  "base": "a49826ee3c9f (prod)"
+ },
+ "nouveau": {
+  "code": "branche docs/metiers-contrat (worktree), v0.4 bis",
+  "base_fichier": "c44cb994d85e",
+  "base_empreinte": "4d0624541bda"
+ },
+ "comparaison": {
+  "sorties_comparees": 27711,
+  "identiques": 27711,
+  "ecarts_par_sortie": {},
+  "cles_seulement_ancien": [],
+  "cles_seulement_nouveau": [],
+  "fiches_dans_un_ecart": [],
+  "ecarts": 0
+ },
+ "temoin_positif": {
+  "modification": "UPDATE fait SET valeur_num = valeur_num + 1 WHERE fait_id = (SELECT min(fe.fait_id) FROM fait_expose fe WHERE fe.non_diffuse = 0 AND fe.valeur_num IS NOT NULL AND fe.id = 'mm:1501103JZDP5')",
+  "base": "copie de la nouvelle base (dump --modifier), la base construite reste c44cb994d85e",
+  "sorties_comparees": 27711,
+  "identiques": 27707,
+  "ecarts_par_sortie": {
+   "bc_lire_fiche": 1,
+   "trame": 1,
+   "v2_lire_fiche": 2
+  },
+  "cles_seulement_ancien": [],
+  "cles_seulement_nouveau": [],
+  "fiches_dans_un_ecart": [
+   "mm:1501103JZDP5"
+  ],
+  "ecarts": 4
+ },
+ "precedente": {
+  "ordre": "2026-10-05-1805 (correctif recherche et attribution, contrat Métiers v0.4)",
+  "base_fichier": "708c8d2b703c",
+  "comparaison": {
+   "sorties_comparees": 27711,
+   "identiques": 27711,
+   "ecarts_par_sortie": {},
+   "cles_seulement_ancien": [],
+   "cles_seulement_nouveau": [],
+   "fiches_dans_un_ecart": [],
+   "ecarts": 0
+  }
+ }
+}

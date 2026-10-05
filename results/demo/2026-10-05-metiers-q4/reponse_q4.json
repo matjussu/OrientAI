@@ -1,0 +1,234 @@
+{
+ "question": "Je veux être prof de maths au lycée, je fais quoi ?",
+ "health_avant": {
+  "ok": true,
+  "version": "v2h",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "56facd0e9041",
+  "base_sha_fichier": "c44cb994d85e",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "4d0624541bda",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "statut": 200,
+ "latence_s": 24.94,
+ "cout_usd": 0.076695,
+ "evenements": [
+  {
+   "type": "etape",
+   "texte": "je cherche le chemin vers le métier professeur de mathématiques",
+   "n": 1,
+   "outil": "metiers"
+  },
+  {
+   "type": "etape_fin",
+   "n": 1,
+   "trouve": 1,
+   "erreur": null,
+   "texte": "1 métier trouvé"
+  },
+  {
+   "type": "etape",
+   "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+   "n": 2,
+   "outil": "chercher_connaissance"
+  },
+  {
+   "type": "etape_fin",
+   "n": 2,
+   "trouve": 1,
+   "erreur": null,
+   "texte": "1 extrait trouvé dans les pages officielles"
+  },
+  {
+   "type": "etape",
+   "texte": "je note ce que tu m'as dit",
+   "n": 3,
+   "outil": "mettre_a_jour_profil"
+  },
+  {
+   "type": "etape_fin",
+   "n": 3,
+   "trouve": null,
+   "erreur": null,
+   "texte": ""
+  },
+  {
+   "type": "etape",
+   "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+   "n": 4,
+   "outil": "chercher_connaissance"
+  },
+  {
+   "type": "etape_fin",
+   "n": 4,
+   "trouve": 1,
+   "erreur": null,
+   "texte": "1 extrait trouvé dans les pages officielles"
+  },
+  {
+   "type": "sources",
+   "sources": [
+    {
+     "source": "procedure",
+     "id": "edu-reforme-formation-profs-462747",
+     "nom": "Ministère de l'Éducation nationale",
+     "titre": "La réforme de la formation initiale des professeurs | Ministère de l'Education nationale",
+     "provenance": "https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747"
+    }
+   ]
+  },
+  {
+   "type": "token",
+   "content": "Bonne nouvelle : c'est un parcours balisé. Voici le chemin, étape par étape.\n\n## Le parcours pour devenir prof de maths au lycée\n\n**1. Une licence (3 ans à l'université)**\nLa licence de mathématiques est la voie naturelle. Toutes les licences permettent de s'inscrire aux concours, mais il est recommandé de choisir une licence proposant un parcours « enseignant » ou un module de préparation aux concours (source : devenirenseignant.gouv.fr).\n\n**2. Le concours du CAPES, section mathématiques**\nC'est le concours qui ouvre le métier de prof au collège et au lycée. Depuis la session 2026, le concours externe du CAPES est accessible dès bac+3 ; le concours à bac+5 continue d'être organisé sur une période transitoire pour les sessions 2026 et 2027, pour les étudiants déjà en master (Ministère de l'Éducation nationale).\n\n**3. Le master M2E, mention Professeur du second degré (2 ans)**\nC'est la formation diplômante après le concours, assurée par les Inspé (instituts nationaux supérieurs du professorat et de l'éducation), intégrés aux universités. Elle couvre à la fois la discipline et les compétences du métier, sur 120 crédits ECTS. Deux points importants :\n- tu es **rémunéré pendant ces deux années**, comme élève fonctionnaire en M1 puis fonctionnaire stagiaire en M2 ;\n- à la titularisation, tu t'engages à servir **4 ans dans la fonction publique**, et ton affectation dépend de tes vœux sur la plateforme SIAL et de ton classement au concours (source : devenirenseignant.gouv.fr).\n\nAu final, le niveau d'accès au métier est bac+5 selon l'Onisep.\n\n## Pour t'aider à choisir ta licence\n\nJe peux te chercher des licences de maths adaptées à ton profil. Deux questions :\n- Tu es en terminale générale avec quelles spécialités (maths, physique-chimie, NSI...) ?\n- Tu habites où, et jusqu'où es-tu prêt à aller pour tes études ?\n\nSources :\n- Ministère de l'Éducation nationale : « La réforme de la formation initiale des professeurs | Ministère de l'Education nationale », https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747 (relevé le 2026-09-27)"
+  },
+  {
+   "type": "done",
+   "latency_ms": 24937.6,
+   "conversation_id": "metiers-q4-fa717a42cf03",
+   "version": "v2h",
+   "secours": "aucun",
+   "court_circuit": false,
+   "verification": {
+    "etapes": [
+     {
+      "n": 1,
+      "outil": "metiers",
+      "texte": "je cherche le chemin vers le métier professeur de mathématiques",
+      "trouve": 1,
+      "erreur": null,
+      "texte_fin": "1 métier trouvé"
+     },
+     {
+      "n": 2,
+      "outil": "chercher_connaissance",
+      "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+      "trouve": 1,
+      "erreur": null,
+      "texte_fin": "1 extrait trouvé dans les pages officielles"
+     },
+     {
+      "n": 3,
+      "outil": "mettre_a_jour_profil",
+      "texte": "je note ce que tu m'as dit",
+      "trouve": null,
+      "erreur": null,
+      "texte_fin": ""
+     },
+     {
+      "n": 4,
+      "outil": "chercher_connaissance",
+      "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+      "trouve": 1,
+      "erreur": null,
+      "texte_fin": "1 extrait trouvé dans les pages officielles"
+     }
+    ],
+    "chiffres_verifies": 0,
+    "fiches": 0,
+    "pages_procedure": 1,
+    "ouvrir": false
+   },
+   "cout_usd": 0.076695,
+   "profil_champs": [
+    "interets"
+   ],
+   "garanties": {
+    "adosses": true,
+    "citations": true
+   },
+   "fil": {
+    "garantie_suites": true,
+    "c4_declenche": false,
+    "c4_seul": false,
+    "suites_nommees": [],
+    "phrases_retirees": [],
+    "appels": [
+     {
+      "nom": "metiers",
+      "arguments": {
+       "metier": "professeur de mathématiques"
+      },
+      "erreur": null
+     },
+     {
+      "nom": "chercher_connaissance",
+      "arguments": {
+       "question": "comment devenir professeur de mathématiques au lycée : master MEEF, concours CAPES et agrégation",
+       "theme": "T5"
+      },
+      "erreur": null
+     },
+     {
+      "nom": "mettre_a_jour_profil",
+      "arguments": {
+       "interets": [
+        "mathématiques",
+        "enseignement"
+       ]
+      },
+      "erreur": null
+     },
+     {
+      "nom": "chercher_connaissance",
+      "arguments": {
+       "question": "rémunération des élèves fonctionnaires et fonctionnaires stagiaires pendant le master M2E professorat du second degré",
+       "theme": "T5"
+      },
+      "erreur": null
+     }
+    ]
+   },
+   "metiers": {
+    "garantie_metiers": true,
+    "c5_declenche": false,
+    "metiers_nommes": [],
+    "metiers_rendus": [
+     "professeur/e de maths ou de physique-chimie"
+    ],
+    "appels": [
+     {
+      "arguments": {
+       "metier": "professeur de mathématiques"
+      },
+      "nb": 1,
+      "candidats": null,
+      "caracteres": 3399,
+      "erreur": null
+     }
+    ],
+    "fausses_absences": [],
+    "attribution_ajoutee": false,
+    "sens_ajoute": false,
+    "attribution_fautive": []
+   }
+  }
+ ],
+ "health_apres": {
+  "ok": true,
+  "version": "v2h",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "56facd0e9041",
+  "base_sha_fichier": "c44cb994d85e",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "4d0624541bda",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 1,
+  "instances_attendues": 1
+ },
+ "fin": "2026-10-05T18:42:02Z"
+}

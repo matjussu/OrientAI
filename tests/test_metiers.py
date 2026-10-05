@@ -1,0 +1,642 @@
+"""Métiers (contrat docs/metiers/CONTRAT-metiers.md v0.2) : contrôles, sabotages, vues, outil `metiers` (v2h), C5.
+
+La base est celle de la construction métiers : `METIERS_BASE=<chemin>` (par défaut data/processed/base_etape_c.sqlite),
+reconnue à ses noeuds `metier`. Sans elle, les tests qui la lisent sont ignorés ; le rapport de phase B les joue avec
+la base construite et compte les ignorés (0 attendu).
+
+Depuis la relecture de Matteo (11546, puis 11551 pour L5), la base porte ses décisions : 23 mentions et 2 alias
+valides, 4 liens retirés, étapes L1 à L5 et F1 à F10 valides. Les témoins qui demandent un autre état
+(alias non relu, L5 validée) le simulent sur une COPIE, jamais dans les fichiers de référence.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import os
+import shutil
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from src.collect import graphe_debouches as gd
+from src.collect import graphe_metiers as gm
+from src.v2 import metiers as mt
+from src.v2 import verificateur as vf
+
+RACINE = Path(__file__).resolve().parents[1]
+BASE = Path(os.environ.get("METIERS_BASE", RACINE / "data/processed/base_etape_c.sqlite"))
+
+
+def _base_metiers() -> bool:
+    if not BASE.exists():
+        return False
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        return con.execute("SELECT 1 FROM noeud WHERE type_noeud = 'metier' LIMIT 1").fetchone() is not None
+
+
+SANS_BASE = pytest.mark.skipif(not _base_metiers(), reason="base métiers non construite (METIERS_BASE)")
+CIBLES = {
+    "metier_par_ressemblance": "T-METIER-EXACT",
+    "metier_sans_relecture": "T-METIER-RELU",
+    "metier_sens_observe": "T-METIER-NATURE",
+    "metier_salaire": "T-METIER-SANS-SALAIRE",
+    "metier_source_fermee": "T-METIER-LICENCE",
+    "metier_statut_expose": "T-METIER-STATUT",
+    "metier_decision_orpheline": "T-METIER-DECIDE",
+    "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT",
+    "etape_transition_echue": "T-ETAPE-PERIODE",
+    "metier_nom_invente": "T-METIER-NOMS",
+}
+SIMULATION = "simulation-test"
+
+
+def lecture(p: Path) -> sqlite3.Connection:
+    return sqlite3.connect(f"file:{p}?mode=ro", uri=True)
+
+
+def copie(tmp_path: Path) -> Path:
+    c = tmp_path / "base.sqlite"
+    shutil.copyfile(BASE, c)
+    return c
+
+
+def simuler(chemin: Path, sql: str) -> None:
+    """Un autre état de relecture, sur une copie seulement (témoins)."""
+    with sqlite3.connect(chemin) as con:
+        con.execute(sql)
+
+
+# ── Construction ───────────────────────────────────────────────────────────────────────────
+def test_chaque_sabotage_a_sa_cible():
+    noms = {n for n in gd.SABOTAGES if n.startswith(("metier_", "etape_"))}
+    assert noms == set(CIBLES) | {"metier_brut_altere"}
+
+
+@SANS_BASE
+def test_base_propre_verte():
+    assert gm.controler(lecture(BASE)) == {}
+
+
+@SANS_BASE
+@pytest.mark.parametrize("nom", sorted(CIBLES))
+def test_sabotage_rougit_sa_cible(nom, tmp_path):
+    c = copie(tmp_path)
+    with sqlite3.connect(c) as con:
+        assert CIBLES[nom] not in gm.controler(con)
+        gd.saboter(con, nom)
+        assert CIBLES[nom] in gm.controler(con), f"{nom} n'a pas fait rougir {CIBLES[nom]}"
+
+
+def test_page_alteree_refusee(monkeypatch):
+    gm.Sources.charger_pages()
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_SOCLE", "metier_brut_altere")
+    with pytest.raises(ValueError, match="T-SOURCE"):
+        gm.Sources.charger_pages()
+
+
+def _brut_onisep() -> bool:
+    from src.collect.sources_officielles import SOURCES
+    return (RACINE / SOURCES[gm.SOURCE_FICHES].chemin).exists()
+
+
+# L'extrait L5 se relit dans le brut Onisep (hors git, comme la base) : absent de la CI, présent là où la base se
+# construit. Sans lui, le test est ignoré et compté comme tel, jamais vert à vide.
+@pytest.mark.skipif(not _brut_onisep(), reason="brut Onisep absent (hors git) : python -m src.collect.sources_officielles --telecharger")
+def test_extraits_releves_se_relisent_dans_leur_page():
+    etapes = gm.ReferencesMetiers.charger().etapes
+    assert len(etapes) == 15
+    for e in etapes:
+        assert e["extrait"] in gm.texte_source(e["page"], gm.Sources.charger_pages()), e["ligne_id"]
+        attendu = ("valide", "Matteo")
+        assert (e["statut"], e["relu_par"]) == attendu, e["ligne_id"]
+
+
+def test_relecture_11546_recopiee():
+    refs = gm.ReferencesMetiers.charger()
+    assert len(refs.relecture) == 23
+    assert {(x["statut"], x["relu_par"], x["message"]) for x in refs.relecture.values()} == {("valide", "Matteo", "11546")}
+    assert {(x["FOR"], x["statut"], x["relu_par"]) for x in refs.alias.values()} == {
+        ("FOR.10455", "valide", "Matteo"), ("FOR.11886", "valide", "Matteo")}
+    assert {(m, x["statut"]) for (_, m), x in refs.decides.items()} == {
+        ("met:MET.554", "rejete"), ("met:MET.436", "rejete"), ("met:MET.28", "rejete"), ("met:MET.762", "rejete")}
+
+
+@SANS_BASE
+def test_seul_ce_qui_est_relu_est_lisible():
+    con = lecture(BASE)
+    lus = {(r[0], r[1]) for r in con.execute("SELECT de, metier FROM metier_lu")}
+    valides = {(r[0], r[1]) for r in con.execute("SELECT de, vers FROM lien WHERE nature = 'accessible_avec' AND "
+                                                  "statut = 'valide'")}
+    assert lus == valides and len(lus) == 82
+    assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
+    assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)
+
+
+@SANS_BASE
+def test_competences_gardees_en_base_mais_non_montrees():
+    con = lecture(BASE)
+    assert con.execute("SELECT count(*) FROM fait WHERE indicateur = 'competences_metier'").fetchone()[0] > 0
+    assert con.execute("SELECT count(*) FROM fait_metier_lu WHERE indicateur = 'competences_metier'").fetchone()[0] == 0
+
+
+@SANS_BASE
+def test_aucun_salaire_sur_un_metier():
+    con = lecture(BASE)
+    assert {r[0] for r in con.execute("SELECT DISTINCT f.indicateur FROM fait f JOIN noeud n ON n.noeud_id = "
+                                      "f.portee WHERE n.type_noeud = 'metier'")} <= set(gm.INDICATEURS_METIER)
+
+
+@SANS_BASE
+def test_jointure_exacte_master_actuariat():
+    con = lecture(BASE)
+    preuves = [r[0] for r in con.execute("SELECT preuve FROM lien WHERE de = 'dn:master:ACTUARIAT' AND nature = "
+                                         "'accessible_avec'")]
+    assert preuves and all("FOR.10201" in p and p.endswith("jointure exacte") for p in preuves)
+
+
+# ── Outil metiers (v2h), sur copie relue par simulation ──────────────────────────────────────
+@pytest.fixture(scope="module")
+def outils_relus(tmp_path_factory):
+    if not _base_metiers():
+        pytest.skip("base métiers non construite (METIERS_BASE)")
+    from src.v2.outils import Outils
+    c = copie(tmp_path_factory.mktemp("relue"))
+    o = Outils(chemin_base=c, conversation=True, fil=True)
+    o.activer_metiers()
+    return o
+
+
+def _appel(o, **kw):
+    r = o.executer("metiers", kw)
+    assert not r.erreur, r.texte
+    return r
+
+
+def test_master_actuariat_donne_actuaire(outils_relus):
+    r = _appel(outils_relus, mention="master Actuariat")
+    assert "actuaire" in r.meta["metiers"] and mt.LIBELLE_METIERS in r.texte and mt.PRECISION_SENS in r.texte
+    assert "compétence" not in r.texte.lower()                            # R2
+
+
+MIASHS = "master Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS"
+
+
+def test_alias_relu_rend_data_scientist(outils_relus):
+    assert any("data scientist" in m for m in _appel(outils_relus, mention=MIASHS).meta["metiers"])
+
+
+def test_alias_non_relu_cache_les_metiers_miashs(tmp_path):
+    if not _base_metiers():
+        pytest.skip("base métiers non construite")
+    from src.v2.outils import Outils
+    c = copie(tmp_path)
+    simuler(c, "UPDATE lien SET statut = 'propose', relu_par = NULL, relu_le = NULL WHERE preuve LIKE "
+               "'%alias_mention_metier.csv%'")
+    o = Outils(chemin_base=c, conversation=True, fil=True)
+    o.activer_metiers()
+    # Seuls restent les métiers des étapes relues (doctorat vers enseignant-chercheur, L5) : aucun métier Onisep venu
+    # de l'alias non relu.
+    r = _appel(o, mention=MIASHS)
+    assert set(r.meta["metiers_ids"]) <= {"met:MET.880"} and not any("data scientist" in m for m in r.meta["metiers"])
+
+
+def test_metier_retire_n_est_pas_rendu(outils_relus):
+    r = _appel(outils_relus, mention="licence Informatique")
+    assert "technicien/ne de maintenance en informatique" not in r.texte and r.meta["nb"] > 0
+
+
+def test_enseignant_chercheur_seulement_si_l5_est_relue(tmp_path):
+    if not _base_metiers():
+        pytest.skip("base métiers non construite")
+    from src.v2.outils import Outils
+    c = copie(tmp_path)
+    o = Outils(chemin_base=c, conversation=True, fil=True)
+    o.activer_metiers()
+    r = _appel(o, mention="master Actuariat")
+    assert "Doctorat en mathématiques" in r.texte and "enseignant/e-chercheur" in r.texte
+    # Témoin : L5 remise à relire sur une copie, enseignant-chercheur disparaît.
+    simuler(c, "UPDATE lien SET statut = 'propose', relu_par = NULL, relu_le = NULL WHERE vers = 'met:MET.880'")
+    o = Outils(chemin_base=c, conversation=True, fil=True)
+    o.activer_metiers()
+    assert "enseignant/e-chercheur" not in _appel(o, mention="master Actuariat").texte
+
+
+def test_licence_maths_passe_par_les_masters_et_le_concours(outils_relus):
+    # v0.4 : la chaîne licence -> masters -> métiers et licence -> concours -> M2E -> métier reste ; les extraits
+    # officiels des étapes passent au sens métier vers parcours (la sortie faisait 6 094 caractères).
+    r = _appel(outils_relus, mention="licence Mathématiques")
+    assert mt.LIBELLE_APRES_MASTER.format(mention="Actuariat") in r.texte
+    assert ("Étape possible : Concours externe du CAPES, section mathématiques ; puis Master M2E, mention Professeur "
+            "du second degré ; puis métier : professeur/e de maths ou de physique-chimie.") in r.texte
+    assert "met:MET.85" in r.meta["metiers_ids"] and len(r.texte) < 3500
+    assert "accessible à bac+3" in _appel(outils_relus, metier="professeur/e de maths ou de physique-chimie").texte
+
+
+def test_prof_de_maths_par_les_etapes(outils_relus):
+    r = _appel(outils_relus, metier="professeur de maths ou de physique-chimie")
+    assert r.meta["metiers_ids"] == ["met:MET.85"]
+    for attendu in ("Concours externe du CAPES", "Master M2E", "sessions 2026 et 2027", "jusqu'en 2027"):
+        assert attendu in r.texte, attendu
+
+
+def test_actuaire_vers_master_et_licences_compatibles(outils_relus):
+    r = _appel(outils_relus, metier="actuaire")
+    assert "master Actuariat" in r.texte and "licences compatibles" in r.texte
+
+
+def test_mention_avec_for_sans_metier_le_dit(outils_relus):
+    # Brut du 15/09/2026 : MPCI et Sciences biomédicales ont une FOR et aucun métier (Gestion en avait aucun au cache
+    # du 14/06, et en a 6 au 15/09 : la prémisse de la phase A ne tenait plus, vu au premier passage de ce test).
+    con = outils_relus.base.con
+    assert con.execute("SELECT valeur FROM identifiant WHERE noeud_id = 'dn:licence:MATHEMATIQUES PHYSIQUE CHIMIE "
+                       "INFORMATIQUE' AND systeme = 'onisep_for'").fetchone()[0] == "FOR.10314"
+    r = _appel(outils_relus, mention="licence Mathématiques, physique, chimie, informatique")
+    assert mt.SANS_METIER_DIRECT in r.texte and mt.LIBELLE_APRES_MASTER.split(" {")[0] in r.texte
+
+
+def test_fiche_hors_fil_refus_explicite(outils_relus):
+    hors = next(f["id"] for f in outils_relus.index if f["type"] == "bts")
+    r = _appel(outils_relus, id=hors)
+    assert mt.PAS_RELIE in r.texte and r.meta["nb"] == 0
+
+
+def test_metier_hors_fil_refus_explicite(outils_relus):
+    r = _appel(outils_relus, metier="infirmier")
+    assert "pas encore relié ce métier" in r.texte and r.meta["nb"] == 0
+
+
+def test_aucun_montant_pour_un_metier(outils_relus):
+    r = _appel(outils_relus, metier="statisticien")
+    assert mt.SANS_SALAIRE in r.texte and "€" not in r.texte
+
+
+def test_deux_entrees_refusees(outils_relus):
+    r = outils_relus.executer("metiers", {"metier": "actuaire", "mention": "master Actuariat"})
+    assert r.erreur == "filtre_invalide"
+
+
+@SANS_BASE
+def test_v2h_refuse_une_base_sans_vues_metiers(tmp_path):
+    from src.v2.outils import Outils
+    c = copie(tmp_path)
+    with sqlite3.connect(c) as con:
+        con.execute("DROP VIEW metier_lu")
+    o = Outils(chemin_base=c, conversation=True, fil=True)
+    with pytest.raises(ValueError, match="vues métiers"):
+        o.activer_metiers()
+
+
+# ── C5 et catalogue ──────────────────────────────────────────────────────────────────────────
+LEX = {"ACTUAIRE": ("met:MET.1", "actuaire"), "STATISTICIEN": ("met:MET.2", "statisticien/ne")}
+
+
+def test_c5_releve_un_metier_non_adosse_et_pas_un_adosse():
+    texte = "Tu pourrais devenir actuaire. Le métier de statisticien est aussi possible."
+    fautes = vf.metiers_non_adosses(texte, LEX, {"met:MET.2"})
+    assert [x["metier"] for x in fautes] == ["actuaire"]
+
+
+def test_c5_formulation_interdite():
+    assert vf.formulations_interdites("Les diplômés deviennent actuaire dans 80 % des cas.", LEX)
+    assert not vf.formulations_interdites("Le métier d'actuaire est accessible avec ce diplôme, selon l'Onisep.", LEX)
+
+
+def test_sabotage_metier_laisse_passer_fait_rougir(monkeypatch):
+    texte = "Les diplômés deviennent actuaire."
+    assert vf.metiers_non_adosses(texte, LEX, set()) and vf.formulations_interdites(texte, LEX)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "metier_laisse_passer")
+    assert not vf.metiers_non_adosses(texte, LEX, set()) and not vf.formulations_interdites(texte, LEX)
+
+
+def test_catalogue_v2g_inchange_et_v2h_ajoute_metiers_a_la_fin():
+    from src.v2.outils import catalogue
+    empreinte = lambda c: hashlib.sha256(json.dumps(c, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]  # noqa: E731
+    # Empreintes mesurées sur origin/main (785a1bf8) le 05/10/2026, avant le code de la v2h.
+    assert empreinte(catalogue(False, True, True)) == "301c1153384e"
+    assert empreinte(catalogue(False, False, True)) == "9730b8e21ba0"
+    assert empreinte(catalogue(True, True, True)) == "e8aff404c622"
+    v2h = catalogue(False, True, True, True)
+    assert v2h[:-1] == catalogue(False, True, True) and v2h[-1]["function"]["name"] == "metiers"
+
+
+def test_api_v2h_fabrique_metiers_et_garde_ses_empreintes(monkeypatch):
+    from src.api import v2 as sv2
+
+    class OutilsMetiers:
+        conversation, fil, metiers_actif = True, True, True
+
+    monkeypatch.setenv("MISTRAL_API_KEY", "test")
+    monkeypatch.setattr(sv2, "VERSION", "v2h")
+    _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
+    assert pipeline.metiers and pipeline.fil and pipeline.catalogue[-1]["function"]["name"] == "metiers"
+    assert sv2.attendu() is sv2.ATTENDU_V2H and sv2.ATTENDU_V2H["src_v2_sha"] == sv2.sha_src_v2()
+    monkeypatch.setattr(sv2, "VERSION", "v2g")
+    _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
+    assert not pipeline.metiers and not any(t["function"]["name"] == "metiers" for t in pipeline.catalogue)
+    assert sv2.attendu() is sv2.ATTENDU_V2G
+
+
+# ── v0.4 (ordre 2026-10-05-1805) : table des noms, résolution, fausse absence, attribution ─────────────────────────
+BANC_0510 = RACINE / "results/demo/2026-10-05-metiers"
+
+
+def test_formes_nom_derivees_de_la_source_seulement():
+    assert mt.formes_nom("data scientist (experte en mégadonnées)") == {
+        "DATA SCIENTIST EXPERTE EN MEGADONNEES", "DATA SCIENTIST"}
+    assert mt.formes_nom("statisticien/ne") == {"STATISTICIEN NE", "STATISTICIEN"}
+    assert "GESTIONNAIRE ACTIF" not in mt.formes_nom("gestionnaire actif/passif")       # « /passif » n'est pas un féminin
+    assert "PROFESSEUR DE MATHEMATIQUES" not in set().union(*mt.noms_fiche(
+        {"nom_metier": "professeur/e de maths ou de physique-chimie",
+         "libelle_masculin": "professeur de maths ou de physique-chimie",
+         "libelle_feminin": "professeure de mathématiques ou de physique-chimie",
+         "synonymes": ["enseignant/e en mathématiques"]}))
+
+
+def test_table_resout_un_nom_porte_par_une_seule_fiche_et_liste_les_autres():
+    t = mt.TableNoms(libelle={"met:MET.880": "enseignant/e-chercheur/euse", "met:MET.512": "data scientist"},
+                     porteurs={"CHERCHEUR": {"met:MET.880"}, "ENSEIGNANT CHERCHEUR": {"met:MET.880"},
+                               "DATA SCIENTIST": {"met:MET.512"}},
+                     propres={"ENSEIGNANT CHERCHEUR": {"met:MET.880"}},
+                     autres={"CHERCHEUR": {"MET.7858": ("pharmacien/ne chercheur/euse", False)},
+                             "ENSEIGNANT CHERCHEUR": {"MET.699": ("chercheur/euse en biologie", False)}})
+    assert t.resoudre("data scientist") == ("un", ["met:MET.512"])
+    assert t.resoudre("chercheur") == ("plusieurs", ["met:MET.880", "MET.7858"])        # jamais tranché en silence
+    assert t.resoudre("enseignant-chercheur") == ("un", ["met:MET.880"])                # nom propre d'une seule fiche
+    assert t.resoudre("mathématicien") == ("aucun", [])
+    assert set(mt.lexique(None, t)) == {"ENSEIGNANT CHERCHEUR", "DATA SCIENTIST"}         # C5 : formes résolues seulement
+
+
+@SANS_BASE
+def test_noms_de_la_base_egaux_a_ceux_du_brut():
+    attendus = gm.noms_metiers(gm.fiches_brutes(), gm.ReferencesMetiers.charger().noms)
+    con = lecture(BASE)
+    lus = {n.removeprefix("met:"): json.loads(a) for n, a in con.execute(
+        "SELECT noeud_id, attributs_json FROM noeud WHERE type_noeud = 'metier'")}
+    assert lus and all({k: a.get(k) for k in attendus[m]} == attendus[m] for m, a in lus.items())
+    assert {"PROF DE MATHS", "PROFESSEUR DE MATHS", "PROFESSEUR DE MATHEMATIQUES"} <= set(lus["MET.85"]["noms"])
+
+
+def test_data_scientist_trouve_et_chercheur_liste_ses_fiches(outils_relus):
+    r = _appel(outils_relus, metier="data scientist")
+    assert r.meta["metiers_ids"] == ["met:MET.512"] and "master Science des données" in r.texte
+    r = _appel(outils_relus, metier="chercheur")
+    assert r.meta["nb"] == 0 and mt.PLUSIEURS_FICHES.format(metier="chercheur").split(";")[0] in r.texte
+    assert "enseignant/e-chercheur/euse : relié à ma base" in r.texte and "pas encore relié" in r.texte
+
+
+def test_nom_non_exact_propose_la_fiche_sans_la_choisir(outils_relus):
+    # « professeur de mathématiques » est relu depuis 11562 (résolu) ; « professeure de maths » reste non exact.
+    assert _appel(outils_relus, metier="professeur de mathématiques").meta["metiers_ids"] == ["met:MET.85"]
+    r = _appel(outils_relus, metier="professeure de maths")
+    assert r.meta["nb"] == 0 and r.meta["candidats"] == ["professeur/e de maths ou de physique-chimie"]
+    assert mt.RAPPELER in r.texte
+
+
+def test_doctorat_part_de_masters_pas_de_licences(outils_relus):
+    r = _appel(outils_relus, metier="enseignant-chercheur")
+    assert "un master (8 mentions de master" in r.texte and "une licence" not in r.texte
+    assert "qualifiés aux fonctions de maître de conférences" in r.texte                # extrait L5 relu
+
+
+def test_meta_porte_attribution_et_sens(outils_relus):
+    r = _appel(outils_relus, mention="master Actuariat")
+    assert r.meta["attributions"]["onisep_ideo_fiches_metiers"].startswith("Source des métiers cités : Onisep")
+    assert r.meta["sens"] == [mt.PRECISION_SENS] and "met:MET.861" in r.meta["minimale"]
+    assert _appel(outils_relus, metier="enseignant-chercheur").meta["sens"] == []     # étape, pas un lien de l'Onisep
+
+
+def _tour_0510(passe: int, qid: str) -> tuple[str, set[str]]:
+    r = json.loads((BANC_0510 / f"reponses_v2h_passe{passe}.json").read_text(encoding="utf-8"))
+    conv = next(c for c in r["conversations"] if c["id"] == qid)
+    ev = conv["tours"][0]["evenements"]
+    return next(x["content"] for x in ev if x["type"] == "token"), set(ev[-1]["metiers"]["metiers_rendus"])
+
+
+@SANS_BASE
+def test_temoin_reel_q5_passe2_fait_rougir_c5_et_le_sabotage_l_aveugle(monkeypatch):
+    """Témoin du banc du 05/10 (lu par Claudette et Jarvis) : « data scientist » cité sans adossement, et dit absent."""
+    texte, _ = _tour_0510(2, "Q5")
+    rendus = {"met:MET.461"}                                       # statisticien/ne, seul métier rendu dans ce tour
+    lex = mt.lexique(lecture(BASE))
+    assert "met:MET.512" in {x["noeud"] for x in vf.metiers_non_adosses(texte, lex, rendus)}
+    assert any("data scientist" in x["phrase"] for x in vf.fausses_absences(texte, lex))
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "noms_libelles_seuls")
+    lex = mt.lexique(lecture(BASE))
+    assert "met:MET.512" not in {x["noeud"] for x in vf.metiers_non_adosses(texte, lex, rendus)}
+
+
+def test_attribution_et_formation_suffisante():
+    assert vf.sans_attribution("Tu peux viser actuaire.", LEX)
+    assert not vf.sans_attribution("Selon l'Onisep, tu peux viser actuaire.", LEX)
+    assert vf.formulations_interdites("Ce master est une formation suffisante pour devenir actuaire.", LEX)
+    assert vf.fausses_absences("Le métier d'actuaire n'est pas relié dans ma base.", LEX)
+    assert not vf.fausses_absences("Le métier d'actuaire est accessible avec ce diplôme, selon l'Onisep.", LEX)
+
+
+# ── Pipeline v2h (v0.4) : réécriture puis mécanisme, sur un modèle simulé ───────────────────────────────────────
+def _pipeline_v2h(outils, reponses):
+    from types import SimpleNamespace
+
+    from src.v2.pipeline import Pipeline
+
+    def msg(texte="", appels=()):
+        calls = [SimpleNamespace(id=f"c{i}", function=SimpleNamespace(name=n, arguments=json.dumps(a)))
+                 for i, (n, a) in enumerate(appels)]
+        return SimpleNamespace(model="zai-glm-5-3", choices=[SimpleNamespace(
+            message=SimpleNamespace(content=texte, tool_calls=calls or None), finish_reason="stop")])
+
+    class Modele:
+        def __init__(self):
+            self.reponses, self.recus, self.chat = [msg(*r) if isinstance(r, tuple) else msg(r) for r in reponses], [], self
+
+        def complete(self, **kw):
+            self.recus.append(kw)
+            return self.reponses.pop(0)
+
+    class Filtre:
+        def classify(self, message, history=None):
+            return SimpleNamespace(label="in_scope", via="faux", reason="test", pre_written_response=None)
+
+    m = Modele()
+    return Pipeline(m, outils=outils, classifieur=Filtre(), echeance_s=None, prompt="v2", fil=True, metiers=True), m
+
+
+def test_pipeline_fausse_absence_reecrite_puis_retiree(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    faux = ("Selon l'Onisep, le statisticien/ne est accessible après un master. "
+            "« Data scientist » exactement n'est pas relié dans ma base.")
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"metier": "statisticien"})]), faux, faux])
+    r = p.repondre("Data scientist après une licence MIASHS ?", EtatConversation())
+    consigne = m.recus[2]["messages"][-1]["content"]
+    assert "alors qu'il y est" in consigne and "ne viennent d'aucun résultat" in consigne
+    assert "Data scientist" not in r["reponse"] and "statisticien" in r["reponse"]
+    assert r["trace"]["c5_declenche"] and r["trace"]["garantie_metiers"]
+
+
+def test_pipeline_attribution_reecrite_puis_ajoutee_par_l_outil(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    sans = "Tu peux viser le métier d'actuaire."   # sans « master Actuariat » : C4 ne s'en mêle pas
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Actuariat"})]), sans, sans])
+    r = p.repondre("Quels métiers après un master Actuariat ?", EtatConversation())
+    consigne = m.recus[2]["messages"][-1]["content"]
+    assert "Cite la source de ces métiers" in consigne and "formation minimale" not in consigne.split("Cite la source")[1][:200]
+    assert r["reponse"].startswith(sans) and "Source des métiers cités : Onisep" in r["reponse"]
+    assert mt.PRECISION_SENS in r["reponse"] and r["trace"]["attribution_ajoutee"] and r["trace"]["garantie_metiers"]
+
+
+def test_pipeline_attribution_presente_sans_reecriture(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    bon = "Selon l'Onisep, ce diplôme est la formation minimale pour exercer le métier d'actuaire."
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Actuariat"})]), bon])
+    r = p.repondre("Quels métiers après un master Actuariat ?", EtatConversation())
+    assert len(m.recus) == 2 and not r["trace"]["c5_declenche"] and "attribution_ajoutee" not in r["trace"]
+
+
+# ── v0.4 bis (Matteo 11562) : sens sur toute la réponse, phrase de sens par mécanisme, noms relus ──────────────────
+CIBLE = RACINE / "results/demo/2026-10-05-metiers-cible"
+
+
+def _tour_cible(passe: int, qid: str) -> str:
+    r = json.loads((CIBLE / f"reponses_v2h_passe{passe}.json").read_text(encoding="utf-8"))
+    ev = next(c for c in r["conversations"] if c["id"] == qid)["tours"][0]["evenements"]
+    return next(x["content"] for x in ev if x["type"] == "token")
+
+
+def _sans_ajout(texte: str) -> str:
+    """Le brouillon du modèle, sans l'attribution que le code v0.4 avait ajoutée en fin de réponse."""
+    return texte.split("\n\nSource des métiers cités :")[0]
+
+
+@SANS_BASE
+def test_temoin_q3_passe3_suffisante_vue_hors_de_la_phrase_qui_nomme(monkeypatch):
+    lex = mt.lexique(lecture(BASE))
+    texte = _sans_ajout(_tour_cible(3, "Q3"))
+    fautes = vf.formulations_interdites(texte, lex)
+    assert any("formation suffisante" in x["phrase"] for x in fautes)
+    assert not any(x["noeud"] == "" for x in fautes)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "metier_laisse_passer")
+    assert not vf.formulations_interdites(texte, lex)
+
+
+@SANS_BASE
+def test_temoin_q3_passe1_sans_phrase_de_sens():
+    lex = mt.lexique(lecture(BASE))
+    assert vf.sans_sens(_tour_cible(1, "Q3"), lex)
+    assert not vf.sans_sens("Selon l'Onisep, ce master est la formation minimale pour exercer le métier d'actuaire.", lex)
+
+
+def test_pourcentage_d_insertion_hors_phrase_du_metier_reste_permis():
+    texte = "Le métier d'actuaire est accessible avec ce diplôme, selon l'Onisep. 85 % des diplômés sont en emploi."
+    assert not vf.formulations_interdites(texte, LEX)
+    assert vf.formulations_interdites("85 % des diplômés deviennent actuaire.", LEX)
+
+
+@SANS_BASE
+def test_noms_relus_du_professeur_de_maths_vus_par_c5():
+    lex = mt.lexique(lecture(BASE))
+    for nom in ("prof de maths", "professeur de maths", "professeur de mathématiques"):
+        assert {x["noeud"] for x in vf.metiers_nommes(f"Tu veux devenir {nom} au lycée.", lex)} == {"met:MET.85"}, nom
+
+
+def test_nom_non_relu_n_entre_pas():
+    fiches = {"MET.85": {"nom_metier": "professeur/e de maths ou de physique-chimie", "libelle_masculin": None,
+                         "libelle_feminin": None, "synonymes": []}}
+    ligne = {"metier": "met:MET.85", "nom": "prof de maths", "statut": "propose"}
+    assert "PROF DE MATHS" not in gm.noms_metiers(fiches, [ligne])["MET.85"]["noms"]
+    assert "PROF DE MATHS" in gm.noms_metiers(fiches, [{**ligne, "statut": "valide"}])["MET.85"]["noms"]
+    with pytest.raises(ValueError, match="pas une fiche"):
+        gm.noms_metiers(fiches, [{**ligne, "metier": "met:MET.999"}])
+
+
+def test_pipeline_suffisante_retiree_et_sens_ajoute_jamais_les_deux(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    brouillon = _sans_ajout(_tour_cible(3, "Q3"))
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Mathématiques appliquées, statistique"})]),
+                                         brouillon, brouillon])
+    r = p.repondre("Quels métiers après un master Mathématiques appliquées, statistique ?", EtatConversation())
+    consigne = m.recus[2]["messages"][-1]["content"]
+    assert "devenir observé" in consigne and "formation suffisante" in consigne
+    assert "suffisante" not in r["reponse"] and r["reponse"].count("formation minimale") == 1
+    assert r["trace"]["garantie_metiers"]
+
+
+def test_pipeline_sens_ajoute_quand_seule_la_phrase_de_sens_manque(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    texte = _tour_cible(1, "Q3")          # Onisep cité, phrase de sens absente
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Mathématiques appliquées, statistique"})]),
+                                         texte, texte])
+    r = p.repondre("Quels métiers après un master Mathématiques appliquées, statistique ?", EtatConversation())
+    assert "formation minimale pour exercer" in m.recus[2]["messages"][-1]["content"]
+    assert r["trace"]["sens_ajoute"] and mt.PRECISION_SENS in r["reponse"] and "attribution_ajoutee" not in r["trace"]
+
+
+# ── v0.4 ter (Matteo 11567) : l'attribution suit la source réelle du lien rendu ─────────────────────────────────────
+CIBLE2 = RACINE / "results/demo/2026-10-05-metiers-cible2"
+
+
+def _tour_cible2(passe: int, qid: str) -> str:
+    r = json.loads((CIBLE2 / f"reponses_v2h_passe{passe}.json").read_text(encoding="utf-8"))
+    ev = next(c for c in r["conversations"] if c["id"] == qid)["tours"][0]["evenements"]
+    return next(x["content"] for x in ev if x["type"] == "token")
+
+
+def test_sources_des_liens_rendus(outils_relus):
+    r = _appel(outils_relus, metier="professeur de mathématiques")
+    assert r.meta["sources_metiers"] == {"met:MET.85": ["devenirenseignant_2026"]} and r.meta["minimale"] == []
+    assert r.meta["sens"] == [] and "onisep_ideo_fiches_metiers" not in r.meta["attributions"]
+    assert mt.SOURCE_ETAPES.split(" : ")[0] in r.texte and "ne viennent pas de lui" in r.texte
+    r = _appel(outils_relus, metier="enseignant-chercheur")       # étape de l'arrêté, extrait d'accès de la fiche Onisep
+    assert r.meta["sources_metiers"] == {"met:MET.880": ["arrete_doctorat_2016", "onisep_ideo_fiches_metiers"]}
+    assert r.meta["minimale"] == []
+    r = _appel(outils_relus, mention="licence Mathématiques")
+    assert r.meta["sources_metiers"]["met:MET.85"] == ["devenirenseignant_2026"] and "met:MET.85" not in r.meta["minimale"]
+    assert r.meta["sources_metiers"]["met:MET.861"] == ["onisep_ideo_fiches_metiers"] and "met:MET.861" in r.meta["minimale"]
+
+
+@SANS_BASE
+def test_temoins_rejeu_q4_attribution_fautive(monkeypatch):
+    lex = mt.lexique(lecture(BASE))
+    p2 = vf.attribution_fautive(_tour_cible2(2, "Q4"), lex, {"met:MET.85"}, set())
+    assert any("formation minimale" in x["phrase"] for x in p2)
+    p1 = vf.attribution_fautive(_tour_cible2(1, "Q4"), lex, {"met:MET.85"}, set())
+    assert any("Selon l'Onisep, les étapes d'accès" in x["phrase"] for x in p1)
+    # Aucun métier rendu par une étape hors Onisep (Q3) : rien à relever.
+    assert not vf.attribution_fautive(_tour_cible2(1, "Q3"), lex, set(), {"met:MET.861"})
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "metier_laisse_passer")
+    assert not vf.attribution_fautive(_tour_cible2(2, "Q4"), lex, {"met:MET.85"}, set())
+
+
+def test_attribution_par_source():
+    lex = {"PROFESSEUR DE MATHS": ("met:MET.85", "professeur/e de maths ou de physique-chimie"),
+           "ACTUAIRE": ("met:MET.861", "actuaire")}
+    marques = {"met:MET.85": [mt.MARQUES_SOURCE["devenirenseignant_2026"]],
+               "met:MET.861": [mt.MARQUES_SOURCE["onisep_ideo_fiches_metiers"]]}
+    assert vf.sans_attribution("Selon l'Onisep, professeur de maths, c'est bac+5.", lex, marques)
+    assert not vf.sans_attribution("Professeur de maths : CAPES puis M2E (devenirenseignant.gouv.fr).", lex, marques)
+    assert vf.sans_attribution("Actuaire, selon le ministère.", lex, marques)
+    assert not vf.sans_attribution("Actuaire, selon l'Onisep.", lex, marques)
+
+
+def test_pipeline_q4_attribution_fautive_reecrite_puis_retiree(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    brouillon = _tour_cible2(2, "Q4")
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"metier": "professeur de mathématiques"})]),
+                                         brouillon, brouillon])
+    r = p.repondre("Je veux être prof de maths au lycée, je fais quoi ?", EtatConversation())
+    assert "autre source" in m.recus[2]["messages"][-1]["content"]
+    assert "cité comme la formation minimale" not in r["reponse"] and r["trace"]["garantie_metiers"]
+    assert "Selon l'Onisep" not in r["reponse"] or "formation minimale" not in r["reponse"]
+
+
+# ── v0.4 ter (choix B de Jarvis) : C5 voit un métier placé après « parcours » ──────────────────────────────────────
+@SANS_BASE
+def test_c5_voit_le_metier_apres_le_mot_parcours():
+    lex = mt.lexique(lecture(BASE))
+    assert not any("PARCOURS" in k for k in lex)
+    reelle = "## Le parcours pour devenir prof de maths au lycée"        # requête Q4 du 05/10, reponse_q4.json
+    assert {x["noeud"] for x in vf.metiers_nommes(reelle, lex)} == {"met:MET.85"}
+    assert vf._norme(reelle) == "LE"                                     # la coupure qui rendait C5 aveugle
+    # Témoin négatif : « parcours » seul, ou un parcours de licence, ne nomme aucun métier.
+    assert not vf.metiers_nommes("Le parcours « enseignant » d'une licence prépare aux concours.", lex)

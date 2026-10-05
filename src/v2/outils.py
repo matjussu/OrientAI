@@ -226,6 +226,20 @@ SCHEMAS_FIL: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormat
                                            "chercher_masters": ChercherMastersFil, "suites": Suites}
 
 
+class Metiers(_Outil):
+    """Métiers accessibles avec un diplôme, selon l'Onisep (il cite le diplôme comme formation minimale pour exercer le
+    métier), et le chemin inverse, d'un métier vers les diplômes et les étapes (concours) qui y mènent. Donne UNE
+    entrée : l'identifiant d'une fiche, OU une mention avec son niveau (« master Actuariat »), OU un métier
+    (« actuaire »). Ce n'est pas un relevé de ce que font les diplômés, et il n'y a aucun salaire."""
+    id: str | None = Field(None, max_length=40, description="identifiant d'une fiche, ex. psup:10204")
+    mention: str | None = Field(None, max_length=140, description="niveau et mention, ex. « master Actuariat »")
+    metier: str | None = Field(None, max_length=120, description="nom de métier, ex. « actuaire »")
+
+
+# Version v2h (contrat Métiers v0.2, section 6) : l'outil n'est dans le catalogue que des versions qui le déclarent.
+SCHEMAS_METIERS: dict[str, type[BaseModel]] = {"metiers": Metiers}
+
+
 SCHEMAS: dict[str, type[BaseModel]] = {
     "chercher_formations": ChercherFormations, "chercher_masters": ChercherMasters,
     "trouver_formation": TrouverFormation, "lire_fiche": LireFiche, "comparer": Comparer,
@@ -239,7 +253,8 @@ SCHEMAS_ETAPE6: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherC
 TOUS_SCHEMAS = {**SCHEMAS, **SCHEMAS_ETAPE6}
 
 
-def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False) -> list[dict]:
+def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False,
+              metiers: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
     `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
     `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
@@ -249,6 +264,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
         schemas["mettre_a_jour_profil"] = MettreAJourProfilE5
     if fil:
         schemas.update(SCHEMAS_FIL)
+    if metiers:     # v2h : ajouté à la fin, le reste du catalogue v2g à l'octet
+        schemas.update(SCHEMAS_METIERS)
     return [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                               "parameters": m.model_json_schema()}}
             for nom, m in schemas.items()]
@@ -326,6 +343,7 @@ class Outils:
         self.par_id = {f["id"]: f for f in self.index}
         self.filieres_admises = [x for x, _ in bc.lister_valeurs(b, "filiere")]
         self.fil = False
+        self.metiers_actif = False
         b.fermer()
         if fil:
             self.activer_fil()
@@ -347,6 +365,21 @@ class Outils:
         finally:
             b.fermer()
         self.fil = True
+
+    def activer_metiers(self) -> None:
+        """v2h : outil metiers et contrôle C5, sur la v2g. La base doit porter les vues métiers ; une base sans elles est
+        refusée au démarrage."""
+        from src.v2 import metiers as mt
+        if not self.fil:
+            raise ValueError("la v2h s'ajoute à la v2g : activer_fil d'abord")
+        b = bc.Base.ouvrir(self.chemin)
+        try:
+            mt.verifier_base(b.con)
+            self.table_metiers = mt.table_noms(b.con)
+            self.lexique_metiers = mt.lexique(b.con, self.table_metiers)
+        finally:
+            b.fermer()
+        self.metiers_actif = True
 
     # connexions
     @property
@@ -390,6 +423,8 @@ class Outils:
     # exécution
     def executer(self, nom: str, arguments: str | dict | None, etat=None, embed=None) -> Resultat:
         connus = {**TOUS_SCHEMAS, **SCHEMAS_FIL} if self.fil else TOUS_SCHEMAS
+        if self.metiers_actif:
+            connus = {**connus, **SCHEMAS_METIERS}
         if nom not in connus:
             proches = difflib.get_close_matches(nom, list(connus), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
@@ -589,6 +624,18 @@ class Outils:
                            *lignes, f"Source : {src[0]}, {src[1]}" if src else ""]).strip()
         return Resultat(texte=texte, meta={"nb": len(set(mentions)), "mentions_master": sorted(set(mentions)),
                                            "licences": [couvertes[x] for x in licences]})
+
+    def metiers(self, p: Metiers, etat=None) -> Resultat:
+        """Contrat Métiers 6 : une seule entrée ; lecture des vues métiers (liens relus, sources ouvertes)."""
+        from src.v2 import metiers as mt
+        if sum(bool(x) for x in (p.id, p.mention, p.metier)) != 1:
+            raise bc.FiltreInvalide("donne soit « id » (fiche), soit « mention » (niveau et mention), soit « metier »")
+        con = self.base.con
+        if p.metier:
+            texte, meta = mt.vers_parcours(con, self.table_metiers, p.metier)
+        else:
+            texte, meta = mt.depuis_formation(con, self.par_id, p.id, p.mention)
+        return Resultat(texte=texte, meta=meta)
 
     def trouver_commune(self, p: TrouverCommune, etat=None) -> Resultat:
         c = bc.trouver_commune(self.base, p.nom, p.departement)

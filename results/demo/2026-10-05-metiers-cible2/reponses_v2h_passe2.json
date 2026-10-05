@@ -1,0 +1,361 @@
+{
+ "version": "v2h",
+ "url": "http://127.0.0.1:8799",
+ "passe": 2,
+ "health_avant": {
+  "ok": true,
+  "version": "v2h",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "9fd9f8772e14",
+  "base_sha_fichier": "c44cb994d85e",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "4d0624541bda",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 2,
+  "instances_attendues": 1
+ },
+ "debut": "2026-10-05T18:04:50Z",
+ "conversations": [
+  {
+   "id": "Q3",
+   "conversation_id": "metiers-cible2-p2-q3-0e4d7631c7c6",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Quels métiers après un master Mathématiques appliquées, statistique ?",
+     "statut": 200,
+     "latence_client_s": 17.86,
+     "cout_usd": 0.05908,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche les métiers du master Mathématiques appliquées, statistique",
+       "n": 1,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 14,
+       "erreur": null,
+       "texte": "14 métiers trouvés"
+      },
+      {
+       "type": "sources",
+       "sources": []
+      },
+      {
+       "type": "token",
+       "content": "**Data et informatique**\n- Data scientist (bac + 5)\n- Architecte big data (bac + 5)\n- Data manager (bac + 3)\n- Consultant web analytique (bac + 3)\n\n**Statistique**\n- Statisticien (bac + 3)\n- Statisticien industriel (bac + 5)\n- Statisticien en analyse sensorielle (bac + 5)\n- Biostatisticien (bac + 5)\n- Économètre statisticien (bac + 5)\n\n**Finance et assurance**\n- Actuaire (bac + 5)\n- Ingénieur financier (bac + 5)\n- Responsable des produits structurés actions (bac + 5)\n\n**Autres**\n- Chargé d'études média (bac + 5)\n\nÀ garder en tête :\n- Ce n'est pas un relevé de ce que font réellement les diplômés : c'est la liste des métiers pour lesquels l'Onisep cite ce diplôme comme formation minimale, et certains sont d'ailleurs accessibles dès le bac + 3.\n- Une étape possible après ce master, toujours selon l'Onisep : un doctorat en mathématiques, qui mène notamment au métier d'enseignant-chercheur.\n\nSi l'un de ces métiers t'intéresse, dis-le-moi : je peux te détailler les diplômes et les étapes (concours éventuels) qui y mènent."
+      },
+      {
+       "type": "done",
+       "latency_ms": 17857.3,
+       "conversation_id": "metiers-cible2-p2-q3-0e4d7631c7c6",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "metiers",
+          "texte": "je cherche les métiers du master Mathématiques appliquées, statistique",
+          "trouve": 14,
+          "erreur": null,
+          "texte_fin": "14 métiers trouvés"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.05908,
+       "profil_champs": [],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": true,
+        "c4_seul": true,
+        "suites_nommees": [],
+        "phrases_retirees": [
+         "Avec un master Mathématiques appliquées, statistique, voici les métiers accessibles selon l'Onisep, qui cite ce diplôme comme formation minimale pour les exercer :"
+        ],
+        "appels": [
+         {
+          "nom": "metiers",
+          "arguments": {
+           "mention": "master Mathématiques appliquées, statistique"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [
+         "data scientist (experte en mégadonnées)",
+         "architecte big data (mégadonnées)",
+         "data manager (gestionnaire des données)",
+         "consultant/e web analytique",
+         "statisticien/ne",
+         "statisticien/ne industriel/le",
+         "statisticien/ne en analyse sensorielle",
+         "biostatisticien/ne",
+         "économètre statisticien/ne",
+         "actuaire",
+         "ingénieur/e financier/ère",
+         "responsable des produits structurés actions",
+         "chargé/e d'études média",
+         "enseignant/e-chercheur/euse"
+        ],
+        "metiers_rendus": [
+         "actuaire",
+         "architecte big data (mégadonnées)",
+         "biostatisticien/ne",
+         "chargé/e d'études média",
+         "consultant/e web analytique",
+         "data manager (gestionnaire des données)",
+         "data scientist (experte en mégadonnées)",
+         "ingénieur/e financier/ère",
+         "responsable des produits structurés actions",
+         "statisticien/ne",
+         "statisticien/ne en analyse sensorielle",
+         "statisticien/ne industriel/le",
+         "économètre statisticien/ne",
+         "enseignant/e-chercheur/euse"
+        ],
+        "appels": [
+         {
+          "arguments": {
+           "mention": "master Mathématiques appliquées, statistique"
+          },
+          "nb": 14,
+          "candidats": null,
+          "caracteres": 1523,
+          "erreur": null
+         }
+        ],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "conversation_id": "metiers-cible2-p2-q4-6a0be4abc8fb",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je veux être prof de maths au lycée, je fais quoi ?",
+     "statut": 200,
+     "latence_client_s": 42.58,
+     "cout_usd": 0.105296,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier professeur de mathématiques",
+       "n": 1,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 2,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 3,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "edu-reforme-formation-profs-462747",
+         "nom": "Ministère de l'Éducation nationale",
+         "titre": "La réforme de la formation initiale des professeurs | Ministère de l'Education nationale",
+         "provenance": "https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "Pour devenir prof de maths au lycée, le chemin est clair : **licence → CAPES → master d'enseignement**. Le voici étape par étape.\n\nSelon l'Onisep, le métier « professeur/e de maths ou de physique-chimie » a un niveau d'accès bac+5, et le master M2E mention Professeur du second degré y est cité comme la formation minimale pour l'exercer.\n\n**1. Une licence de mathématiques (3 ans)**\nToutes les licences permettent de s'inscrire aux concours, mais il est recommandé de choisir une licence proposant un parcours « enseignant » ou un module de préparation aux concours (source : devenirenseignant.gouv.fr).\n\n**2. Le CAPES externe, section mathématiques**\nDepuis la session 2026, le concours externe du CAPES est accessible à bac+3 (Ministère de l'Éducation nationale) ; le concours à bac+5 reste organisé à titre transitoire pour les sessions 2026 et 2027, pour les étudiants déjà en master (source : devenirenseignant.gouv.fr). Le concours externe comporte deux épreuves écrites d'admissibilité, exclusivement disciplinaires, puis deux épreuves orales d'admission : un exposé disciplinaire suivi d'un échange avec le jury, et un entretien de motivation (Ministère de l'Éducation nationale).\n\n**3. Le master M2E, mention Professeur du second degré (2 ans)**\nIl est assuré par les Inspé, intégrés aux universités, et couvre à la fois la discipline et les compétences du métier (120 crédits ECTS sur les deux années). À la titularisation, tu t'engages à servir 4 ans dans la fonction publique, et ton affectation dépend de tes vœux formulés en mai sur la plateforme SIAL et de ton classement au concours (source : devenirenseignant.gouv.fr).\n\nIl existe aussi l'agrégation, une autre voie de recrutement, mais je n'ai pas d'information vérifiée à son sujet dans ma base : regarde sur devenirenseignant.gouv.fr.\n\nPour t'aider à choisir ta licence de maths, deux questions :\n- Tu es en quelle classe, et avec quelles spécialités (par exemple maths + physique-chimie) ?\n- Tu veux étudier où (une ville, une région, près de chez toi) ?\n\nSources :\n- Ministère de l'Éducation nationale : « La réforme de la formation initiale des professeurs | Ministère de l'Education nationale », https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 42582.6,
+       "conversation_id": "metiers-cible2-p2-q4-6a0be4abc8fb",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier professeur de mathématiques",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 2,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 3,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 1,
+        "ouvrir": false
+       },
+       "cout_usd": 0.105296,
+       "profil_champs": [
+        "interets"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [
+         "Garde bien le sens de cette info : c'est un minimum, pas une formation suffisante à elle seule (il faut aussi réussir le concours), et ce n'est pas un relevé de ce que font les diplômés."
+        ],
+        "appels": [
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "professeur de mathématiques"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, concours CAPES, agrégation ?",
+           "theme": "T5"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "interets": [
+            "devenir professeur de mathématiques au lycée"
+           ]
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": true,
+        "metiers_nommes": [
+         "professeur/e de maths ou de physique-chimie",
+         "professeur/e de maths ou de physique-chimie"
+        ],
+        "metiers_rendus": [
+         "professeur/e de maths ou de physique-chimie"
+        ],
+        "appels": [
+         {
+          "arguments": {
+           "metier": "professeur de mathématiques"
+          },
+          "nb": 1,
+          "candidats": null,
+          "caracteres": 3103,
+          "erreur": null
+         }
+        ],
+        "fausses_absences": [],
+        "attribution_ajoutee": false,
+        "sens_ajoute": false
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  }
+ ],
+ "cout_total_usd": 0.1644,
+ "arret": null,
+ "health_apres": {
+  "ok": true,
+  "version": "v2h",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "9fd9f8772e14",
+  "base_sha_fichier": "c44cb994d85e",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "4d0624541bda",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 4,
+  "instances_attendues": 1
+ },
+ "fin": "2026-10-05T18:05:53Z"
+}

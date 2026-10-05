@@ -173,7 +173,22 @@ du go F4.
   explicites avant F4 (`results/demo/2026-10-04-reserve/LECTURE.md`).
 - `comparer` ne porte pas la portée de l'insertion des masters (9.2).
 - **Métiers** : chantier ouvert le 05/10 (Matteo 11529, 11531, go 11533), phase mesure, ordre 2026-10-05-1230 :
-  `docs/metiers/MESURE-fil-maths.md`.
+  `docs/metiers/MESURE-fil-maths.md`. Conception validée (Matteo 11538) ; contrat de données v0.1 à valider, ordre
+  2026-10-05-1505 : `docs/metiers/CONTRAT-metiers.md` (v0.2, amendement 11541 : voie CAPES bac+3 et M2E au lieu des
+  MEEF ; doctorat validé). Phase B construite hors prod (`docs/metiers/RAPPORT-phaseB.md`), relue par Matteo (11546,
+  11551). Banc de A à Z ROUGE (`results/demo/2026-10-05-metiers/RAPPORT.md`). Correctif v0.4 (ordre 2026-10-05-1805,
+  go 11555) : table des noms dérivée de la source, fausse absence et attribution par mécanisme, sortie raccourcie ;
+  banc ciblé `results/demo/2026-10-05-metiers-cible/`. Rien en prod ; PR #236 touche `src/` (merge = go de prod).
+- **Année de l'élève ignorée** (relevé par Jarvis le 05/10, hors du lot Métiers, non corrigé) : banc ciblé du 05/10,
+  Q4 passe 2 (`results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json`), à un lycéen : « Concrètement : tu
+  pourras présenter le CAPES dès la fin de ta licence, ou passer d'abord par le master — les deux portes existeront
+  encore ces prochaines années. » Faux pour lui : la voie bac+5 n'est organisée que pour les sessions 2026 et 2027
+  (fait d'étape `etape_transition`, devenirenseignant.gouv.fr). Famille : une disposition datée lue sans l'année où
+  l'élève y arrivera.
+- **C4 aveugle après le mot « parcours »** (relevé le 05/10 par la requête Q4 des métiers, non corrigé, v2g en prod) :
+  `vf._norme` est `norme_libelle`, qui coupe tout ce qui suit « parcours » (règle des BUT d'InserSup) ; une mention de
+  master nommée comme suite après ce mot, dans la même phrase, échappe à C4. Mesuré sur C5 (même normalisation) : 1 tour
+  sur 67 des bancs métiers ; non mesuré sur C4. C5 corrigé en v0.4 ter (`_norme_metier`).
 
 ## 9. Levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902, Matteo « ok recos », 11365)
 

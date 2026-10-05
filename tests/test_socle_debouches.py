@@ -39,7 +39,8 @@ CIBLES = {
 }
 # Les sabotages des domaines (rangement_*) ont leurs cibles dans tests/test_domaines.py, ceux du fil des maths (fil_*)
 # dans tests/test_fil_maths.py.
-SABOTAGES_SOCLE = {n for n in gd.SABOTAGES if not n.startswith(("rangement_", "fil_"))}
+# Domaines, fil des maths et métiers ont leurs propres tests de sabotage (test_domaines, test_fil_maths, test_metiers).
+SABOTAGES_SOCLE = {n for n in gd.SABOTAGES if not n.startswith(("rangement_", "fil_", "metier_", "etape_"))}
 
 
 def test_chaque_sabotage_a_sa_cible():

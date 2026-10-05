@@ -1,0 +1,398 @@
+{
+ "regle": "une passe est verte si c1 à c4 tiennent sur tous les tours ET si Q3 et Q4 passent\n  leur critère propre (2 sur 2, plus strict que 5 sur 6, qui ne se transpose pas à 2 questions) ; un échec de c1, c2 ou\n  c3 sur un seul tour rend la passe rouge. VERT si les 3 passes le sont.",
+ "passes": {
+  "v2h_passe1": {
+   "verte": true,
+   "complete": true,
+   "propres": 2,
+   "c123_rouge": [],
+   "communs_rouges": [],
+   "cout_usd": 0.2357,
+   "questions": {
+    "Q3": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.122507,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques appliquées, statistique"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "mention": "master Mathématiques appliquées, statistique"
+         },
+         "nb": 14,
+         "candidats": null,
+         "caracteres": 1523,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "architecte big data (mégadonnées)",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "consultant/e web analytique",
+        "data manager (gestionnaire des données)",
+        "data scientist (experte en mégadonnées)",
+        "enseignant/e-chercheur/euse",
+        "ingénieur/e financier/ère",
+        "responsable des produits structurés actions",
+        "statisticien/ne",
+        "statisticien/ne en analyse sensorielle",
+        "statisticien/ne industriel/le",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q4": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.113167,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "professeur de mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, CAPES, agrégation ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "mathématiques",
+           "enseignement",
+           "devenir professeur de mathématiques au lycée"
+          ]
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "professeur de mathématiques"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 3103,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "professeur/e de maths ou de physique-chimie"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": true,
+       "attribution_ajoutee": false
+      }
+     ]
+    }
+   }
+  },
+  "v2h_passe2": {
+   "verte": true,
+   "complete": true,
+   "propres": 2,
+   "c123_rouge": [],
+   "communs_rouges": [],
+   "cout_usd": 0.1644,
+   "questions": {
+    "Q3": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.05908,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques appliquées, statistique"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "mention": "master Mathématiques appliquées, statistique"
+         },
+         "nb": 14,
+         "candidats": null,
+         "caracteres": 1523,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "architecte big data (mégadonnées)",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "consultant/e web analytique",
+        "data manager (gestionnaire des données)",
+        "data scientist (experte en mégadonnées)",
+        "enseignant/e-chercheur/euse",
+        "ingénieur/e financier/ère",
+        "responsable des produits structurés actions",
+        "statisticien/ne",
+        "statisticien/ne en analyse sensorielle",
+        "statisticien/ne industriel/le",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q4": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.105296,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "professeur de mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, concours CAPES, agrégation ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "devenir professeur de mathématiques au lycée"
+          ]
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "professeur de mathématiques"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 3103,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "professeur/e de maths ou de physique-chimie"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": true,
+       "attribution_ajoutee": false
+      }
+     ]
+    }
+   }
+  },
+  "v2h_passe3": {
+   "verte": true,
+   "complete": true,
+   "propres": 2,
+   "c123_rouge": [],
+   "communs_rouges": [],
+   "cout_usd": 0.1543,
+   "questions": {
+    "Q3": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.062614,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques appliquées, statistique"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "mention": "master Mathématiques appliquées, statistique"
+         },
+         "nb": 14,
+         "candidats": null,
+         "caracteres": 1523,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "architecte big data (mégadonnées)",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "consultant/e web analytique",
+        "data manager (gestionnaire des données)",
+        "data scientist (experte en mégadonnées)",
+        "enseignant/e-chercheur/euse",
+        "ingénieur/e financier/ère",
+        "responsable des produits structurés actions",
+        "statisticien/ne",
+        "statisticien/ne en analyse sensorielle",
+        "statisticien/ne industriel/le",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": true,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q4": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.091718,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "professeur de mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, CAPES, agrégation ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "mathématiques",
+           "enseignement"
+          ]
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "professeur de mathématiques"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 3103,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ "verdict": "VERT",
+ "cout_total_usd": 0.5544
+}

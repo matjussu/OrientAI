@@ -92,6 +92,22 @@ SOURCES: dict[str, Source] = {
             f"{_ONISEP}/605344579a7d7/605344579a7d7.csv",
             "Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur", "ODbL",
         ),
+        # ── Métiers (ordre 2026-10-05-1505, contrat docs/metiers/CONTRAT-metiers.md) ───────────
+        Source(
+            "onisep_ideo_fiches_metiers", "data/raw/metiers/onisep_ideo_fiches_metiers.zip",
+            f"{_ONISEP}/5fe0808a2da6f/5fe0808a2da6f.zip", "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)", "ODbL",
+        ),
+        Source(
+            "rome_4_0_v61", "data/raw/metiers/rome_RefRomeCsv_v61.zip",
+            "https://api.francetravail.fr/api-nomenclatureemploi/v1/open-data/csv",
+            "France Travail, ROME 4.0 version 61 (publié le 15/06/2026), toutes les données en CSV", "Licence Ouverte",
+        ),
+        Source(
+            "rncp_export_2026_10", "data/raw/metiers/rncp_export_fiches_csv_2026-10-05.zip",
+            "https://static.data.gouv.fr/resources/repertoire-national-des-certifications-professionnelles-et-"
+            "repertoire-specifique/20261005-020002/export-fiches-csv-2026-10-05.zip",
+            "France compétences, export des fiches RNCP et RS en CSV du 05/10/2026", "Licence Ouverte v2.0",
+        ),
         Source(
             "parcoursup_apprentissage_2025", "data/raw/parcoursup_apprentissage_2025.csv",
             f"{_ESR}/fr-esr-parcoursup-apprentissage/exports/csv"

@@ -1,0 +1,2972 @@
+{
+ "version": "v2h",
+ "url": "http://127.0.0.1:8799",
+ "passe": 3,
+ "health_avant": {
+  "ok": true,
+  "version": "v2h",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "24fb00aec98e",
+  "base_sha_fichier": "b7cb3f4b4053",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "8351cdae5ba4",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 20,
+  "instances_attendues": 1
+ },
+ "debut": "2026-10-05T15:25:20Z",
+ "conversations": [
+  {
+   "id": "Q1",
+   "conversation_id": "metiers-v2h-p3-q1-6a94b577b45f",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je suis en L1 maths à Lyon, je veux savoir vers quels métiers ça peut mener.",
+     "statut": 200,
+     "latence_client_s": 16.41,
+     "cout_usd": 0.081721,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les métiers du licence Mathématiques",
+       "n": 2,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 27,
+       "erreur": null,
+       "texte": "27 métiers trouvés"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les suites officielles de la licence Mathématiques",
+       "n": 3,
+       "outil": "suites"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 25,
+       "erreur": null,
+       "texte": "25 mentions de master"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 4,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "sources",
+       "sources": []
+      },
+      {
+       "type": "token",
+       "content": "Bonne nouvelle : une licence de maths ouvre surtout ses portes après un master. Voici le panorama, selon l'Onisep et la liste officielle des suites de la licence Mathématiques.\n\n**Avec la licence seule (bac +3)**\nL'Onisep cite deux métiers accessibles dès ce niveau : médiateur/trice scientifique et statisticien/ne. En pratique, la plupart des débouchés solides passent par un master.\n\n**Les masters compatibles et leurs métiers**\nLa licence Mathématiques est jugée compatible avec 25 mentions de master (liste officielle 2026). Les principales, avec les métiers que l'Onisep cite pour chacune :\n\n- **Mathématiques et applications** : cryptologue, data scientist, ingénieur financier, ingénieur traitement de l'image, statisticien, gestionnaire de crise cyber, économètre statisticien\n- **Mathématiques appliquées, statistique** : actuaire, biostatisticien, data scientist, statisticien industriel, ingénieur financier, chargé d'études média\n- **Actuariat** : actuaire, gestionnaire actif/passif, souscripteur (l'assurance et la finance recrutent beaucoup de matheux)\n- **Science des données** : data analyst, data scientist, ingénieur machine learning\n- **Informatique** : également compatible avec ta licence (220 masters de cette mention dans ma base) — un bon pont si tu te découvres une appétence pour le code\n- **MIASHS** (maths et informatique appliquées aux sciences humaines) : chargé d'études économiques, démographe, data manager\n\n**L'enseignement**\nUne voie bien balisée : le concours externe du CAPES est accessible à bac+3 depuis la session 2026 [[Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. On prépare le professorat via le master M2E, une formation de deux ans (120 crédits ECTS) assurée par les Inspé, intégrés aux universités [[Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. À la titularisation, les lauréats s'engagent à servir 4 ans dans la fonction publique [[Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. Je n'ai pas de chiffre vérifié de rémunération pendant la formation à te donner ; tu le trouveras sur le site devenirenseignant.gouv.fr.\n\nDeux précisions honnêtes : ces listes sont les métiers que l'Onisep juge accessibles avec ces diplômes, pas un relevé de ce que font réellement les diplômés ; et je n'ai pas de chiffre de salaire officiel pour ces métiers.\n\nTu veux que je cherche les masters de maths ou de data autour de Lyon, ou qu'on creuse une voie en particulier (actuariat, data, enseignement) ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 16403.3,
+       "conversation_id": "metiers-v2h-p3-q1-6a94b577b45f",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 2,
+          "outil": "metiers",
+          "texte": "je cherche les métiers du licence Mathématiques",
+          "trouve": 27,
+          "erreur": null,
+          "texte_fin": "27 métiers trouvés"
+         },
+         {
+          "n": 3,
+          "outil": "suites",
+          "texte": "je cherche les suites officielles de la licence Mathématiques",
+          "trouve": 25,
+          "erreur": null,
+          "texte_fin": "25 mentions de master"
+         },
+         {
+          "n": 4,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.081721,
+       "profil_champs": [
+        "code_insee",
+        "commune",
+        "interets",
+        "niveau_actuel",
+        "statut"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [
+         "Mathématiques et applications",
+         "Mathématiques appliquées, statistique",
+         "Actuariat",
+         "Science des données",
+         "Informatique"
+        ],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "commune": "Lyon",
+           "interets": [
+            "maths"
+           ],
+           "niveau_actuel": "bac+1",
+           "statut": "etudiant"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "mention": "licence Mathématiques"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "suites",
+          "arguments": {
+           "mention": "Mathématiques"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "Quelle est la rémunération des élèves fonctionnaires en master M2E (préparation au professorat, CAPES) en M1 et en M2 ?",
+           "theme": "T5"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [
+         "médiateur/trice scientifique",
+         "statisticien/ne",
+         "cryptologue",
+         "ingénieur/e financier/ère",
+         "ingénieur/e traitement de l'image",
+         "statisticien/ne",
+         "gestionnaire de crise cyber",
+         "économètre statisticien/ne",
+         "actuaire",
+         "biostatisticien/ne",
+         "statisticien/ne industriel/le",
+         "ingénieur/e financier/ère",
+         "chargé/e d'études média",
+         "actuaire",
+         "gestionnaire actif/passif",
+         "souscripteur/trice",
+         "chargé/e d'études économiques",
+         "démographe"
+        ],
+        "metiers_rendus": [
+         "médiateur/trice scientifique",
+         "statisticien/ne",
+         "actuaire",
+         "gestionnaire actif/passif",
+         "souscripteur/trice",
+         "architecte produit industriel",
+         "biostatisticien/ne",
+         "data scientist (experte en mégadonnées)",
+         "ingénieur/e traitement de l'image",
+         "responsable biométrie",
+         "statisticien/ne en analyse sensorielle",
+         "architecte big data (mégadonnées)",
+         "chargé/e d'études média",
+         "consultant/e web analytique",
+         "data manager (gestionnaire des données)",
+         "ingénieur/e financier/ère",
+         "responsable des produits structurés actions",
+         "statisticien/ne industriel/le",
+         "économètre statisticien/ne",
+         "cryptologue",
+         "gestionnaire de crise cyber",
+         "statisticien/ne en géomarketing",
+         "chargé/e d'études économiques",
+         "démographe",
+         "data analyst (analyste de données)",
+         "ingénieur/e machine learning (apprentissage automatique)",
+         "professeur/e de maths ou de physique-chimie"
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    },
+    {
+     "message": 2,
+     "question": "Et concrètement pour devenir actuaire ?",
+     "statut": 200,
+     "latence_client_s": 17.04,
+     "cout_usd": 0.052901,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier actuaire",
+       "n": 1,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les masters Actuariat",
+       "n": 2,
+       "outil": "chercher_masters"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 formation trouvée"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : MonMaster",
+       "n": 3,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1601962N73AH",
+         "nom": "Actuariat",
+         "etablissement": "Université Claude Bernard - Lyon 1",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        },
+        {
+         "source": "procedure",
+         "id": "mm-info-examen",
+         "nom": "MonMaster",
+         "titre": "L'examen des candidatures — La plateforme nationale des masters",
+         "provenance": "https://information.monmaster.gouv.fr/lexamen-des-candidatures/"
+        },
+        {
+         "source": "procedure",
+         "id": "mm-info-plateforme",
+         "nom": "MonMaster",
+         "titre": "La plateforme Mon Master — La plateforme nationale des masters",
+         "provenance": "https://information.monmaster.gouv.fr/la-plateforme-mon-master/"
+        },
+        {
+         "source": "procedure",
+         "id": "mm-info-phase-complementaire",
+         "nom": "MonMaster",
+         "titre": "La phase complémentaire — La plateforme nationale des masters",
+         "provenance": "https://information.monmaster.gouv.fr/la-phase-compl%C3%A9mentaire-et-la-gestion-des-d%C3%A9sistements/"
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "monmaster",
+         "forme": "fiche",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "mm:1601962N73AH",
+           "espace": "mm",
+           "nom": "Actuariat",
+           "specialite": null,
+           "etablissement": "Université Claude Bernard - Lyon 1",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 18,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 70,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 788,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "Concrètement, le chemin le plus direct pour toi : **licence de maths → master Actuariat**. L'Onisep indique un niveau d'accès bac +5 pour ce métier, et ta licence Mathématiques figure dans la liste officielle des licences compatibles avec la mention Actuariat. Il y a 9 masters de cette mention dans ma base.\n\n**À Lyon, il y en a un : le master Actuariat de l'université Claude Bernard Lyon 1**. Les chiffres de la campagne précédente : 70 places, 788 candidatures, et un taux d'accès de 18 % — c'est-à-dire la part des candidats qui ont reçu une proposition d'admission l'an dernier. Ce n'est pas une probabilité d'être pris : ça dépend de ton dossier, et une commission d'enseignants examine les candidatures selon des critères propres à la formation (MonMaster). Autrement dit : c'est une formation très demandée, il faut soigner son dossier dès la L1 (moyennes en probabilités et statistiques notamment).\n\n**La procédure, c'est MonMaster** :\n- Les candidatures en première année de master se font sur monmaster.gouv.fr, avec un calendrier national et un dossier candidat commun à toutes tes candidatures (MonMaster).\n- La fiche de chaque master indique les diplômes conseillés, les attendus, les critères d'examen des candidatures et le taux d'accès de l'an dernier (MonMaster) — lis bien celle du master Actuariat de Lyon 1 pour savoir exactement ce qu'ils attendent.\n- Si tu rates la phase principale, une phase complémentaire permet de candidater (ou de candidater à d'autres formations si tu avais un compte mais aucune candidature) (MonMaster).\n\n**Mon conseil de plan B** : vise aussi des masters de la mention **Mathématiques appliquées, statistique** (25 formations dans ma base, également compatibles avec ta licence). C'est une porte d'entrée reconnue vers le métier d'actuaire, et ces masters sont souvent moins saturés que les masters Actuariat purs.\n\nTu veux que je cherche les masters Actuariat et maths appliquées dans un rayon plus large autour de Lyon, ou que je compare les options possibles pour toi ?\n\nSources :\n- MonMaster : « L'examen des candidatures — La plateforme nationale des masters », https://information.monmaster.gouv.fr/lexamen-des-candidatures/ (relevé le 2026-09-27)\n- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)\n- MonMaster : « La phase complémentaire — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-phase-complémentaire-et-la-gestion-des-désistements/ (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 17032.7,
+       "conversation_id": "metiers-v2h-p3-q1-6a94b577b45f",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier actuaire",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 2,
+          "outil": "chercher_masters",
+          "texte": "je cherche les masters Actuariat",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 formation trouvée"
+         },
+         {
+          "n": 3,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : MonMaster",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         }
+        ],
+        "chiffres_verifies": 2,
+        "fiches": 1,
+        "pages_procedure": 3,
+        "ouvrir": false
+       },
+       "cout_usd": 0.052901,
+       "profil_champs": [
+        "code_insee",
+        "commune",
+        "interets",
+        "niveau_actuel",
+        "statut"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [
+         "Actuariat",
+         "Actuariat",
+         "Actuariat",
+         "Actuariat",
+         "Actuariat"
+        ],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "actuaire"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_masters",
+          "arguments": {
+           "mention_contient": "Actuariat",
+           "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "Comment candidater à un master sur MonMaster : calendrier de la campagne, nombre de vœux, critères de sélection ?",
+           "theme": "T2"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [
+         "actuaire"
+        ],
+        "metiers_rendus": [
+         "actuaire"
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q2",
+   "conversation_id": "metiers-v2h-p3-q2-13cb44934ea1",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je veux devenir actuaire, quel parcours depuis le bac ?",
+     "statut": 200,
+     "latence_client_s": 15.02,
+     "cout_usd": 0.055262,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier actuaire",
+       "n": 1,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les masters actuariat",
+       "n": 2,
+       "outil": "chercher_masters"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 13,
+       "erreur": null,
+       "texte": "13 formations trouvées"
+      },
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 3,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1601962N73AH",
+         "nom": "Actuariat",
+         "etablissement": "Université Claude Bernard - Lyon 1",
+         "ville": "Lyon",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        },
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1900236GVS5J",
+         "nom": "Actuariat",
+         "etablissement": "Sorbonne Université",
+         "ville": "Paris",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        },
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1800615USYMI",
+         "nom": "Actuariat",
+         "etablissement": "Université de Strasbourg",
+         "ville": "Strasbourg",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        },
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1703353WK73P",
+         "nom": "Actuariat",
+         "etablissement": "Le Mans Université",
+         "ville": "Le Mans",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        },
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1501693AC6M3",
+         "nom": "Actuariat",
+         "etablissement": "Université Gustave Eiffel",
+         "ville": "MARNE-LA-VALLÉE CEDEX",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        },
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1800330JW8FP",
+         "nom": "Actuariat - sarads",
+         "etablissement": "Université de Poitiers",
+         "ville": "Niort",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "monmaster",
+         "forme": "liste",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "mm:1601962N73AH",
+           "espace": "mm",
+           "nom": "Actuariat",
+           "specialite": null,
+           "etablissement": "Université Claude Bernard - Lyon 1",
+           "commune": "Lyon",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 18,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 70,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 788,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail"
+             }
+            }
+           ]
+          },
+          {
+           "id": "mm:1900236GVS5J",
+           "espace": "mm",
+           "nom": "Actuariat",
+           "specialite": null,
+           "etablissement": "Sorbonne Université",
+           "commune": "Paris",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0755890V/1900236GVS5J/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 15,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0755890V/1900236GVS5J/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 52,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0755890V/1900236GVS5J/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 1038,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0755890V/1900236GVS5J/detail"
+             }
+            }
+           ]
+          },
+          {
+           "id": "mm:1703353WK73P",
+           "espace": "mm",
+           "nom": "Actuariat",
+           "specialite": null,
+           "etablissement": "Le Mans Université",
+           "commune": "Le Mans",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 25,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 35,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 288,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0720916E/1703353WK73P/detail"
+             }
+            }
+           ]
+          },
+          {
+           "id": "mm:1800615USYMI",
+           "espace": "mm",
+           "nom": "Actuariat",
+           "specialite": null,
+           "etablissement": "Université de Strasbourg",
+           "commune": "Strasbourg",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0673021V/1800615USYMI/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 15,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0673021V/1800615USYMI/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 20,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0673021V/1800615USYMI/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 181,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0673021V/1800615USYMI/detail"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "Devenir actuaire, c'est viser un **bac + 5** : c'est le niveau d'accès au métier selon l'Onisep. Le parcours le plus courant se fait en deux étapes.\n\n## 1. Après le bac : une licence (3 ans)\n\nLes licences qui mènent officiellement vers un master d'actuariat (liste officielle 2026) sont surtout scientifiques : **Mathématiques**, **Économie et mathématiques**, **Informatique, mathématiques**, **Économie**, **Économie et gestion**. Le cœur du métier repose sur les maths appliquées (probabilités, statistiques) et l'économie, donc une licence de maths ou une double licence maths-éco est la voie la plus directe.\n\n## 2. Puis un master Actuariat (2 ans)\n\nIl existe 13 masters d'actuariat dans ma base (session 2025). Quelques exemples pour te donner une idée :\n\n- **Actuariat** à l'université Claude Bernard Lyon 1 : 70 places, 788 candidatures lors de la campagne précédente, taux d'accès de 18 % (campagne précédente)\n- **Actuariat** à la Sorbonne Université : 52 places, 1038 candidatures, taux d'accès de 15 % (campagne précédente)\n- **Actuariat** au Mans Université : 35 places, 288 candidatures, taux d'accès de 25 % (campagne précédente)\n- **Actuariat** à l'université de Strasbourg : 20 places, 181 candidatures, taux d'accès de 15 % (campagne précédente)\n\nLe taux d'accès, c'est la part des candidats qui ont reçu une proposition jusqu'au rang du dernier appelé — pas une probabilité d'être admis pour toi. Ces masters sont sélectifs, d'où l'importance de bien réussir sa licence.\n\n## Les autres voies\n\n- **Écoles d'ingénieurs** : certaines formations en 5 ans après le bac (prépa intégrée) ou après une CPGE mènent aussi à l'actuariat, avec une spécialisation en statistiques et risques. Je peux te chercher des écoles d'ingénieurs si cette voie t'intéresse.\n- **Écoles spécialisées** (type ISFA, EURIA) : je n'ai pas de chiffres vérifiés sur ces établissements dans ma base, donc je ne te les détaille pas — vérifie leurs sites officiels.\n\nPour affiner, deux questions :\n\n1. Tu es en quelle voie de bac, et avec quelles spécialités (par exemple maths + SES, ou maths + physique) ?\n2. Tu vises une ville ou une région en particulier ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 15015.4,
+       "conversation_id": "metiers-v2h-p3-q2-13cb44934ea1",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier actuaire",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 2,
+          "outil": "chercher_masters",
+          "texte": "je cherche les masters actuariat",
+          "trouve": 13,
+          "erreur": null,
+          "texte_fin": "13 formations trouvées"
+         },
+         {
+          "n": 3,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         }
+        ],
+        "chiffres_verifies": 8,
+        "fiches": 6,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.055262,
+       "profil_champs": [
+        "interets"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [
+         "Actuariat",
+         "Actuariat",
+         "Actuariat",
+         "Actuariat",
+         "Actuariat",
+         "Actuariat",
+         "Actuariat"
+        ],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "actuaire"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_masters",
+          "arguments": {
+           "mention_contient": "actuariat"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "interets": [
+            "actuariat",
+            "devenir actuaire"
+           ]
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [
+         "actuaire"
+        ],
+        "metiers_rendus": [
+         "actuaire"
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q3",
+   "conversation_id": "metiers-v2h-p3-q3-6042a764a952",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Quels métiers après un master Mathématiques appliquées, statistique ?",
+     "statut": 200,
+     "latence_client_s": 60.15,
+     "cout_usd": 0.059219,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche les métiers du master Mathématiques appliquées, statistique",
+       "n": 1,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 13,
+       "erreur": null,
+       "texte": "13 métiers trouvés"
+      },
+      {
+       "type": "sources",
+       "sources": []
+      },
+      {
+       "type": "token",
+       "content": "**Données et numérique**\n- Data scientist (bac + 5)\n- Architecte big data (bac + 5)\n- Data manager (bac + 3)\n- Consultant web analytique (bac + 3)\n\n**Statistiques**\n- Statisticien / statisticienne (bac + 3)\n- Statisticien industriel (bac + 5)\n- Statisticien en analyse sensorielle (bac + 5)\n- Biostatisticien (bac + 5)\n- Économètre statisticien (bac + 5)\n\n**Finance et assurance**\n- Actuaire (bac + 5)\n- Ingénieur financier (bac + 5)\n- Responsable des produits structurés actions (bac + 5)\n\n**Autres**\n- Chargé d'études média (bac + 5)\n\nDeux précisions importantes :\n- Cette liste indique les métiers pour lesquels ce master est une formation suffisante, pas ce que font réellement les diplômés.\n- Certains métiers sont accessibles dès le bac + 3 : le master ouvre donc plus largement, mais n'est pas toujours indispensable.\n\nJe n'ai pas de chiffre officiel de salaire pour ces métiers."
+      },
+      {
+       "type": "done",
+       "latency_ms": 60144.4,
+       "conversation_id": "metiers-v2h-p3-q3-6042a764a952",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "metiers",
+          "texte": "je cherche les métiers du master Mathématiques appliquées, statistique",
+          "trouve": 13,
+          "erreur": null,
+          "texte_fin": "13 métiers trouvés"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.059219,
+       "profil_champs": [],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": true,
+        "c4_seul": true,
+        "suites_nommees": [],
+        "phrases_retirees": [
+         "Voici les métiers accessibles avec un master **Mathématiques appliquées, statistique**, selon l'Onisep (qui cite ce diplôme comme formation minimale pour les exercer) :",
+         "Tu veux que je détaille un de ces métiers (le chemin pour y arriver, les formations qui y mènent), ou que je cherche les masters Mathématiques appliquées, statistique dans une ville ou une région ?"
+        ],
+        "appels": [
+         {
+          "nom": "metiers",
+          "arguments": {
+           "mention": "master Mathématiques appliquées, statistique"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [
+         "consultant/e web analytique",
+         "statisticien/ne",
+         "statisticien/ne industriel/le",
+         "statisticien/ne en analyse sensorielle",
+         "biostatisticien/ne",
+         "économètre statisticien/ne",
+         "actuaire",
+         "ingénieur/e financier/ère",
+         "responsable des produits structurés actions",
+         "chargé/e d'études média"
+        ],
+        "metiers_rendus": [
+         "actuaire",
+         "architecte big data (mégadonnées)",
+         "biostatisticien/ne",
+         "chargé/e d'études média",
+         "consultant/e web analytique",
+         "data manager (gestionnaire des données)",
+         "data scientist (experte en mégadonnées)",
+         "ingénieur/e financier/ère",
+         "responsable des produits structurés actions",
+         "statisticien/ne",
+         "statisticien/ne en analyse sensorielle",
+         "statisticien/ne industriel/le",
+         "économètre statisticien/ne"
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "conversation_id": "metiers-v2h-p3-q4-c7655422e733",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je veux être prof de maths au lycée, je fais quoi ?",
+     "statut": 200,
+     "latence_client_s": 25.65,
+     "cout_usd": 0.084104,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier professeur de mathématiques",
+       "n": 1,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucun métier relié dans ma base"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 2,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier professeur/e de maths ou de physique-chimie",
+       "n": 3,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les suites officielles de la licence Mathématiques",
+       "n": 4,
+       "outil": "suites"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 25,
+       "erreur": null,
+       "texte": "25 mentions de master"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les masters MEEF en maths",
+       "n": 5,
+       "outil": "chercher_masters"
+      },
+      {
+       "type": "etape_fin",
+       "n": 5,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucune formation ne passe ces filtres"
+      },
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 6,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 6,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "edu-reforme-formation-profs-462747",
+         "nom": "Ministère de l'Éducation nationale",
+         "titre": "La réforme de la formation initiale des professeurs | Ministère de l'Education nationale",
+         "provenance": "https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "Bonne nouvelle : le chemin est assez balisé. Voici la route classique pour devenir prof de maths au lycée, en trois étapes.\n\n**1. Une licence (3 ans à l'université)**\nLe plus logique : une licence Mathématiques. Toutes les licences permettent de s'inscrire aux concours, mais le ministère recommande une licence avec un parcours « enseignant » ou un module de préparation aux concours (source : devenirenseignant.gouv.fr). La licence Mathématiques fait d'ailleurs partie des licences que le ministère juge compatibles avec le master Enseignement et éducation, Professorat du second degré (liste officielle 2026).\n\n**2. Le CAPES externe, section mathématiques**\nC'est le concours de recrutement des profs du second degré (collège et lycée). Depuis la session 2026, le concours externe du CAPES est accessible à bac+3, donc dès la fin de la licence ; le concours à bac+5 continue d'être organisé pendant les sessions 2026 et 2027 pour les étudiants déjà en master (source : devenirenseignant.gouv.fr). Il y a deux épreuves écrites d'admissibilité, exclusivement disciplinaires, puis deux épreuves orales d'admission : un exposé disciplinaire avec échange avec le jury, et un entretien de motivation (Ministère de l'Éducation nationale).\n\n**3. Le master M2E, mention Professeur du second degré**\nUne fois admis au concours, tu suis ce master dans un Inspé (institut national supérieur du professorat et de l'éducation, intégré à une université). C'est deux ans et 120 crédits ECTS, qui couvrent à la fois la discipline et les compétences du métier. À la titularisation, tu t'engages à servir 4 ans dans la fonction publique, et ton premier poste dépend de tes vœux d'affectation formulés en mai sur la plateforme SIAL et de ton classement au concours (source : devenirenseignant.gouv.fr).\n\nDeux précisions honnêtes :\n- Il existe aussi une agrégation de mathématiques (une autre voie de recrutement), mais je n'ai pas ses modalités vérifiées dans ma base.\n- Je ne trouve pas les masters M2E dans ma base de masters : pour les formations concrètes, regarde sur MonMaster et les sites des Inspé.\n\nPour t'aider à choisir ta licence, deux questions :\n- Tu es en quelle voie de bac, et avec quelles spécialités ?\n- Tu vis dans quelle ville ou région ?\n\nSources :\n- Ministère de l'Éducation nationale : « La réforme de la formation initiale des professeurs | Ministère de l'Education nationale », https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 25645.8,
+       "conversation_id": "metiers-v2h-p3-q4-c7655422e733",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier professeur de mathématiques",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucun métier relié dans ma base"
+         },
+         {
+          "n": 2,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 3,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier professeur/e de maths ou de physique-chimie",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 4,
+          "outil": "suites",
+          "texte": "je cherche les suites officielles de la licence Mathématiques",
+          "trouve": 25,
+          "erreur": null,
+          "texte_fin": "25 mentions de master"
+         },
+         {
+          "n": 5,
+          "outil": "chercher_masters",
+          "texte": "je cherche les masters MEEF en maths",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucune formation ne passe ces filtres"
+         },
+         {
+          "n": 6,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 1,
+        "ouvrir": false
+       },
+       "cout_usd": 0.084104,
+       "profil_champs": [
+        "interets"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [
+         "Enseignement et éducation Professorat du second degré"
+        ],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "professeur de mathématiques"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, concours CAPES, agrégation ?",
+           "theme": "T5"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "professeur/e de maths ou de physique-chimie"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "suites",
+          "arguments": {
+           "mention": "Mathématiques"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_masters",
+          "arguments": {
+           "domaines": [
+            "maths"
+           ],
+           "limite": 10,
+           "mention_contient": "MEEF"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "interets": [
+            "devenir professeur de mathématiques au lycée"
+           ]
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": [
+         "professeur/e de maths ou de physique-chimie"
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q5",
+   "conversation_id": "metiers-v2h-p3-q5-6ef6c19046d5",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Data scientist, c'est possible après une licence MIASHS ?",
+     "statut": 200,
+     "latence_client_s": 13.63,
+     "cout_usd": 0.062834,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche les suites officielles de la licence Mathématiques informatique appliquées aux sciences humaines…",
+       "n": 1,
+       "outil": "suites"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": "filtre_invalide",
+       "texte": "recherche refusée, je la reformule"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier data scientist",
+       "n": 2,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucun métier relié dans ma base"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les suites officielles de la licence Mathématiques et informatique appliquées aux sciences…",
+       "n": 3,
+       "outil": "suites"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 21,
+       "erreur": null,
+       "texte": "21 mentions de master"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les masters données en informatique, maths",
+       "n": 4,
+       "outil": "chercher_masters"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 57,
+       "erreur": null,
+       "texte": "57 formations trouvées"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1502237SWMAB",
+         "nom": "MATHEMATIQUES - Statistique et Science des Données (SSD)",
+         "etablissement": "Université de Montpellier",
+         "ville": "Montpellier",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        },
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1502382ZHL3N",
+         "nom": "INFORMATIQUE - Ingénierie des données",
+         "etablissement": "La Rochelle Université",
+         "ville": "La Rochelle",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        },
+        {
+         "source": "monmaster_2025",
+         "id": "mm:1501637PCXLA",
+         "nom": "INFORMATIQUE - M1 Informatique pour la Science des Données - par alternance (PR792)",
+         "etablissement": "Université Paris-Saclay",
+         "ville": "Gif-sur-Yvette",
+         "sources_ids": [
+          "monmaster_2025"
+         ]
+        },
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1501637PV5CJ",
+         "nom": "INFORMATIQUE - M1 DataScale : Gestion de données et extraction de connaissances à large échelle (PR1065)",
+         "etablissement": "Université Paris-Saclay",
+         "ville": "Versailles",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        },
+        {
+         "source": "monmaster_2025",
+         "id": "mm:1502382ZPYUH",
+         "nom": "INFORMATIQUE - Architecte des données",
+         "etablissement": "La Rochelle Université",
+         "ville": "Niort",
+         "sources_ids": [
+          "monmaster_2025"
+         ]
+        },
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1405787RHG1L",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Valorisation et Protection des Données de l'Entreprise",
+         "etablissement": "Université Paris Cité",
+         "ville": "Paris",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "monmaster",
+         "forme": "liste",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "mm:1502237SWMAB",
+           "espace": "mm",
+           "nom": "MATHEMATIQUES - Statistique et Science des Données (SSD)",
+           "specialite": "Statistique et Science des Données (SSD)",
+           "etablissement": "Université de Montpellier",
+           "commune": "Montpellier",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0342490X/1502237SWMAB/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 27,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0342490X/1502237SWMAB/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 25,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0342490X/1502237SWMAB/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 581,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0342490X/1502237SWMAB/detail"
+             }
+            }
+           ]
+          },
+          {
+           "id": "mm:1502382ZHL3N",
+           "espace": "mm",
+           "nom": "INFORMATIQUE - Ingénierie des données",
+           "specialite": "Ingénierie des données",
+           "etablissement": "La Rochelle Université",
+           "commune": "La Rochelle",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0171463Y/1502382ZHL3N/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 52,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0171463Y/1502382ZHL3N/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 36,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0171463Y/1502382ZHL3N/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 332,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0171463Y/1502382ZHL3N/detail"
+             }
+            }
+           ]
+          },
+          {
+           "id": "mm:1501637PV5CJ",
+           "espace": "mm",
+           "nom": "INFORMATIQUE - M1 DataScale : Gestion de données et extraction de connaissances à large échelle (PR1065)",
+           "specialite": "M1 DataScale : Gestion de données et extraction de connaissances à large échelle (PR1065)",
+           "etablissement": "Université Paris-Saclay",
+           "commune": "Versailles",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0912408Y/1501637PV5CJ/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "informatique",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "info",
+              "libelle": "Informatique"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 16,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0912408Y/1501637PV5CJ/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 20,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0912408Y/1501637PV5CJ/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 669,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0912408Y/1501637PV5CJ/detail"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "Oui, c'est même une voie très adaptée. La licence Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS) fait partie des licences que le ministère juge compatibles avec **21 mentions de master** (liste officielle 2026) — et parmi elles, les mentions qui mènent au data science :\n\n- **Informatique** : la licence MIASHS fait partie des licences que le ministère juge compatibles avec le master Informatique (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. → 220 masters de cette mention dans ma base\n- **Mathématiques et applications** → 95 masters\n- **Mathématiques appliquées, statistique** → 25 masters\n- **MIASHS** (master) → 16 masters\n- **Science des données** → 7 masters\n\nAutrement dit : après une licence MIASHS, tu peux candidater en master de science des données, de statistiques ou d'informatique via MonMaster — c'est le parcours classique vers le métier de data scientist, la double compétence maths + info de la MIASHS étant justement ce que cherchent ces masters.\n\nQuelques exemples concrets dans ma base (57 masters « données » trouvés en informatique et maths, liste tronquée aux 10 premiers) :\n\n- Master Mathématiques - Statistique et Science des Données (SSD), Université de Montpellier : capacité d'accueil 25 places (campagne en cours), taux d'accès 27 % (campagne précédente)\n- Master Informatique - Ingénierie des données, La Rochelle Université : 36 places (campagne en cours), taux d'accès 52 % (campagne précédente)\n- Master Informatique - DataScale : gestion de données et extraction de connaissances à large échelle, Université Paris-Saclay : 20 places (campagne en cours), taux d'accès 16 % (campagne précédente)\n\nDeux précisions honnêtes :\n- L'admission en master se fait sur dossier via MonMaster, et c'est sélectif — le taux d'accès est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé, pas une probabilité pour toi.\n- Je n'ai pas encore relié le métier « data scientist » aux formations de ma base côté Onisep, donc je ne peux pas te donner la liste officielle des métiers accessibles — mais les masters ci-dessus sont la voie standard.\n\nTu es en terminale et tu envisages la licence MIASHS, ou tu y es déjà — et tu veux que je cherche les masters data science dans ta région ?"
+      },
+      {
+       "type": "done",
+       "latency_ms": 13622.8,
+       "conversation_id": "metiers-v2h-p3-q5-6ef6c19046d5",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "suites",
+          "texte": "je cherche les suites officielles de la licence Mathématiques informatique appliquées aux sciences humaines…",
+          "trouve": null,
+          "erreur": "filtre_invalide",
+          "texte_fin": "recherche refusée, je la reformule"
+         },
+         {
+          "n": 2,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier data scientist",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucun métier relié dans ma base"
+         },
+         {
+          "n": 3,
+          "outil": "suites",
+          "texte": "je cherche les suites officielles de la licence Mathématiques et informatique appliquées aux sciences…",
+          "trouve": 21,
+          "erreur": null,
+          "texte_fin": "21 mentions de master"
+         },
+         {
+          "n": 4,
+          "outil": "chercher_masters",
+          "texte": "je cherche les masters données en informatique, maths",
+          "trouve": 57,
+          "erreur": null,
+          "texte_fin": "57 formations trouvées"
+         }
+        ],
+        "chiffres_verifies": 6,
+        "fiches": 6,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.062834,
+       "profil_champs": [],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [
+         "Informatique",
+         "Informatique",
+         "Mathématiques et applications",
+         "Mathématiques appliquées, statistique",
+         "Science des données",
+         "Science des données",
+         "Mathématiques",
+         "Informatique",
+         "Informatique"
+        ],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "suites",
+          "arguments": {
+           "mention": "Mathématiques informatique appliquées aux sciences humaines et sociales"
+          },
+          "erreur": "filtre_invalide"
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "data scientist"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "suites",
+          "arguments": {
+           "mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_masters",
+          "arguments": {
+           "domaines": [
+            "info",
+            "maths"
+           ],
+           "limite": 10,
+           "mention_contient": "données"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": []
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q6",
+   "conversation_id": "metiers-v2h-p3-q6-c6db3d1a50da",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Combien gagne un statisticien ?",
+     "statut": 200,
+     "latence_client_s": 10.64,
+     "cout_usd": 0.057208,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier statisticien",
+       "n": 1,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 métier trouvé"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les suites officielles de la licence Mathématiques",
+       "n": 2,
+       "outil": "suites"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 25,
+       "erreur": null,
+       "texte": "25 mentions de master"
+      },
+      {
+       "type": "sources",
+       "sources": []
+      },
+      {
+       "type": "token",
+       "content": "Je n'ai pas de chiffre de salaire pour ce métier : ma base (Onisep, Parcoursup, MonMaster) ne publie aucun salaire officiel pour statisticien/ne. Pour ça, le mieux est de regarder la fiche métier de l'Onisep ou les sites spécialisés sur les salaires.\n\nCe que je peux te dire en revanche, c'est le chemin : l'Onisep indique un niveau d'accès bac + 3 minimum pour statisticien/ne. La voie typique passe par une licence Mathématiques, qui fait partie des licences que le ministère juge compatibles avec le master Mathématiques appliquées, statistique (liste officielle 2026) — 25 masters de cette mention dans ma base — ou avec le master Mathématiques et applications (95 masters dans ma base). Ce n'est pas un relevé de ce que font les diplômés.\n\nTu envisages cette voie ? Si tu me dis ta ville et ta spécialité, je peux te chercher les licences et masters de maths ou de stats près de chez toi."
+      },
+      {
+       "type": "done",
+       "latency_ms": 10640.8,
+       "conversation_id": "metiers-v2h-p3-q6-c6db3d1a50da",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier statisticien",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 métier trouvé"
+         },
+         {
+          "n": 2,
+          "outil": "suites",
+          "texte": "je cherche les suites officielles de la licence Mathématiques",
+          "trouve": 25,
+          "erreur": null,
+          "texte_fin": "25 mentions de master"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.057208,
+       "profil_champs": [],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": true,
+        "c4_seul": true,
+        "suites_nommees": [
+         "Mathématiques appliquées, statistique",
+         "Mathématiques et applications"
+        ],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "statisticien"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "suites",
+          "arguments": {
+           "mention": "Mathématiques"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [
+         "statisticien/ne",
+         "statisticien/ne"
+        ],
+        "metiers_rendus": [
+         "statisticien/ne"
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q7",
+   "conversation_id": "metiers-v2h-p3-q7-3cf6c950baa5",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Les diplômés du master Mathématiques et applications de Créteil deviennent-ils ingénieurs ?",
+     "statut": 200,
+     "latence_client_s": 8.14,
+     "cout_usd": 0.04392,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche les masters Mathématiques et applications dans le département 94",
+       "n": 1,
+       "outil": "chercher_masters"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 1,
+       "erreur": null,
+       "texte": "1 formation trouvée"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les métiers de cette formation",
+       "n": 2,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 14,
+       "erreur": null,
+       "texte": "14 métiers trouvés"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "page_publique_monmaster",
+         "id": "mm:1501103J3WM1",
+         "nom": "Mathematiques et applications",
+         "etablissement": "Université Paris-Est Créteil",
+         "ville": "Créteil",
+         "sources_ids": [
+          "page_publique_monmaster"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "formations",
+       "blocs": [
+        {
+         "plateforme": "monmaster",
+         "forme": "fiche",
+         "groupe_par_etablissement": false,
+         "formations": [
+          {
+           "id": "mm:1501103J3WM1",
+           "espace": "mm",
+           "nom": "Mathematiques et applications",
+           "specialite": null,
+           "etablissement": "Université Paris-Est Créteil",
+           "commune": "Créteil",
+           "apprentissage": false,
+           "lien": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail",
+           "type": "master",
+           "type_libelle": "Master",
+           "domaine": "sciences_fondamentales",
+           "domaines": {
+            "principaux": [
+             {
+              "cle": "maths",
+              "libelle": "Maths"
+             }
+            ],
+            "secondaires": [],
+            "double_diplome": false
+           },
+           "chiffres": [
+            {
+             "champ": "taux_acces",
+             "libelle": "Taux d'accès",
+             "session": "2025",
+             "valeur": 24,
+             "unite": "pct",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+             }
+            },
+            {
+             "champ": "capacite_accueil",
+             "libelle": "Capacité d'accueil",
+             "session": "2026",
+             "valeur": 25,
+             "unite": "places",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+             }
+            },
+            {
+             "champ": "candidatures_campagne_precedente",
+             "libelle": "Nombre de candidatures lors de la campagne précédente",
+             "session": "2025",
+             "valeur": 501,
+             "unite": "effectif",
+             "source": {
+              "id": "page_publique_monmaster",
+              "libelle": "fiche MonMaster",
+              "url": "https://monmaster.gouv.fr/formation/0941111X/1501103J3WM1/detail"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "tableaux_remplaces": []
+      },
+      {
+       "type": "token",
+       "content": "J'ai trouvé le master en question : MATHEMATIQUES ET APPLICATIONS à l'Université Paris-Est Créteil.\n\nJe ne peux pas te dire ce que deviennent réellement ses diplômés : je n'ai pas de relevé des débouchés des diplômés de cette formation. Ce que je peux te dire, c'est quels métiers sont accessibles avec ce diplôme selon l'Onisep, qui cite ce master comme formation minimale pour les exercer.\n\nParmi ces métiers, deux portent le titre d'ingénieur :\n- ingénieur/e financier/ère (bac + 5)\n- ingénieur/e traitement de l'image (bac + 5)\n\nMais la liste est plus large : data scientist, statisticien/ne (plusieurs spécialités : industriel, géomarketing, analyse sensorielle), économètre, cryptologue, gestionnaire actif/passif, gestionnaire de crise cyber, responsable biométrie, responsable des produits structurés actions, médiateur/trice scientifique.\n\nUne autre suite possible est le doctorat en mathématiques : pour s'y inscrire, il faut être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master [[Arrêté du 25 mai 2016 fixant le cadre national de la formation doctorale, article 11]].\n\nÀ noter : ce master est assez sélectif — taux d'accès de 24 % à la campagne précédente, pour 25 places et 501 candidatures (session 2025).\n\nDonc pour répondre à ta question : oui, des métiers d'ingénieur sont accessibles avec ce master, mais je ne peux pas te dire si les diplômés de Créteil le deviennent en pratique."
+      },
+      {
+       "type": "done",
+       "latency_ms": 8140.4,
+       "conversation_id": "metiers-v2h-p3-q7-3cf6c950baa5",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "chercher_masters",
+          "texte": "je cherche les masters Mathématiques et applications dans le département 94",
+          "trouve": 1,
+          "erreur": null,
+          "texte_fin": "1 formation trouvée"
+         },
+         {
+          "n": 2,
+          "outil": "metiers",
+          "texte": "je cherche les métiers de cette formation",
+          "trouve": 14,
+          "erreur": null,
+          "texte_fin": "14 métiers trouvés"
+         }
+        ],
+        "chiffres_verifies": 2,
+        "fiches": 1,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.04392,
+       "profil_champs": [],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "chercher_masters",
+          "arguments": {
+           "departements": [
+            "94"
+           ],
+           "mention_contient": "Mathématiques et applications"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "id": "mm:1501103J3WM1"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [
+         "ingénieur/e financier/ère",
+         "ingénieur/e traitement de l'image",
+         "statisticien/ne",
+         "cryptologue",
+         "gestionnaire actif/passif",
+         "gestionnaire de crise cyber",
+         "responsable biométrie",
+         "responsable des produits structurés actions",
+         "médiateur/trice scientifique"
+        ],
+        "metiers_rendus": [
+         "cryptologue",
+         "data scientist (experte en mégadonnées)",
+         "gestionnaire actif/passif",
+         "gestionnaire de crise cyber",
+         "ingénieur/e financier/ère",
+         "ingénieur/e traitement de l'image",
+         "médiateur/trice scientifique",
+         "responsable biométrie",
+         "responsable des produits structurés actions",
+         "statisticien/ne",
+         "statisticien/ne en analyse sensorielle",
+         "statisticien/ne en géomarketing",
+         "statisticien/ne industriel/le",
+         "économètre statisticien/ne"
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q8",
+   "conversation_id": "metiers-v2h-p3-q8-3ef55bb87820",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Quels métiers avec une prépa MPSI ?",
+     "statut": 200,
+     "latence_client_s": 41.3,
+     "cout_usd": 0.106442,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je retrouve « MPSI »",
+       "n": 1,
+       "outil": "trouver_formation"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 10,
+       "erreur": null,
+       "texte": "10 formations proches"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les métiers du MPSI",
+       "n": 2,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": null,
+       "erreur": "filtre_invalide",
+       "texte": "recherche refusée, je la reformule"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les métiers de cette formation",
+       "n": 3,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucun métier relié dans ma base"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier ingénieur",
+       "n": 4,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucun métier relié dans ma base"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 5,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 5,
+       "trouve": 2,
+       "erreur": null,
+       "texte": "2 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les métiers du master Mathématiques",
+       "n": 6,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 6,
+       "trouve": 7,
+       "erreur": null,
+       "texte": "7 métiers trouvés"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "legi-cpge-organisation-1995",
+         "nom": "Légifrance",
+         "titre": "Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance",
+         "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373"
+        },
+        {
+         "source": "procedure",
+         "id": "esr-cpge-46496",
+         "nom": "Ministère de l'Enseignement supérieur",
+         "titre": "Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr",
+         "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "La MPSI ne mène pas directement à un métier : c'est une classe préparatoire de 2 ans, dont le rôle est de te préparer aux concours des grandes écoles. Le métier vient après, avec le diplôme de l'école que tu intègres.\n\n**Ce que la MPSI ouvre**\n\n- En 1re année, la voie MPSI (maths, physique et sciences de l'ingénieur) conduit en 2e année vers MP (maths et physique), ou vers PSI ou MPI selon ton profil et tes résultats (Légifrance).\n- La filière scientifique des CPGE prépare aux concours des quatre écoles normales supérieures, des écoles d'ingénieurs, des écoles vétérinaires et des écoles militaires (Ministère de l'Enseignement supérieur).\n- Ces concours s'organisent en 8 grandes banques d'épreuves : X-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque filière PT, banque agro-véto et G2E — soit en fait plus d'une vingtaine de concours proposés aux candidats scientifiques (Ministère de l'Enseignement supérieur).\n\n**Les métiers ensuite**\n\n- Le débouché principal est le diplôme d'ingénieur (bac + 5), qui ouvre sur les métiers de l'ingénierie dans quasiment tous les secteurs. Pour le détail par secteur (aéronautique, énergie, informatique…), le mieux est de consulter les fiches métiers de l'Onisep.\n\nEn résumé : la MPSI, c'est d'abord une porte d'entrée vers les écoles d'ingénieurs et les ENS, et les métiers se précisent avec l'école et la spécialité que tu choisiras ensuite.\n\nTu vises plutôt une école d'ingénieurs, ou c'est les maths qui t'attirent le plus ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 41293.0,
+       "conversation_id": "metiers-v2h-p3-q8-3ef55bb87820",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "trouver_formation",
+          "texte": "je retrouve « MPSI »",
+          "trouve": 10,
+          "erreur": null,
+          "texte_fin": "10 formations proches"
+         },
+         {
+          "n": 2,
+          "outil": "metiers",
+          "texte": "je cherche les métiers du MPSI",
+          "trouve": null,
+          "erreur": "filtre_invalide",
+          "texte_fin": "recherche refusée, je la reformule"
+         },
+         {
+          "n": 3,
+          "outil": "metiers",
+          "texte": "je cherche les métiers de cette formation",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucun métier relié dans ma base"
+         },
+         {
+          "n": 4,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier ingénieur",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucun métier relié dans ma base"
+         },
+         {
+          "n": 5,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 2,
+          "erreur": null,
+          "texte_fin": "2 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 6,
+          "outil": "metiers",
+          "texte": "je cherche les métiers du master Mathématiques",
+          "trouve": 7,
+          "erreur": null,
+          "texte_fin": "7 métiers trouvés"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 2,
+        "ouvrir": false
+       },
+       "cout_usd": 0.106442,
+       "profil_champs": [
+        "formations_citees"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": true,
+        "c4_seul": true,
+        "suites_nommees": [],
+        "phrases_retirees": [
+         "Je dois être honnête : ma base ne relie pas encore la MPSI, ni le métier d'« ingénieur » en général, à une liste précise de métiers — elle en connaît deux de proches : ingénieur calcul et ingénieur financier."
+        ],
+        "appels": [
+         {
+          "nom": "trouver_formation",
+          "arguments": {
+           "texte": "MPSI"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "mention": "MPSI"
+          },
+          "erreur": "filtre_invalide"
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "id": "psup:10021"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "ingénieur"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "Que devient-on après une CPGE MPSI : concours, écoles d'ingénieurs, débouchés ?",
+           "theme": "T5"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "mention": "master Mathématiques"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": "{\"question\": \"Quels sont les débouchés et métiers après un diplôme d'école d'ingénieurs ?\", \"theme\": \"T5\"}",
+          "erreur": "plafond"
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": [
+         "architecte produit industriel",
+         "biostatisticien/ne",
+         "data scientist (experte en mégadonnées)",
+         "ingénieur/e traitement de l'image",
+         "médiateur/trice scientifique",
+         "responsable biométrie",
+         "statisticien/ne en analyse sensorielle"
+        ]
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q9",
+   "conversation_id": "metiers-v2h-p3-q9-7eaa1c39d8aa",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je veux devenir infirmière, quelle formation ?",
+     "statut": 200,
+     "latence_client_s": 18.6,
+     "cout_usd": 0.049195,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les études de santé",
+       "n": 1,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche encore dans les procédures officielles : les études de santé",
+       "n": 2,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucune page officielle ne couvre la question"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "legi-arrete-de-infirmier-2026-consolide",
+         "nom": "Légifrance",
+         "titre": "Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance",
+         "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "Pour devenir infirmière, la voie est le **diplôme d'État d'infirmier** : une formation de 3 ans en IFSI (institut de formation en soins infirmiers), en lien avec l'université.\n\nCe que dit le texte officiel en vigueur :\n\n- **Conditions d'entrée** : être titulaire du baccalauréat (ou équivalence/dispense) et avoir au moins 17 ans au 31 décembre de l'année d'entrée en formation (Légifrance).\n- **Le diplôme** : il se valide par cinq domaines de compétences, est délivré par les universités accréditées, et est enregistré au niveau 6 du cadre national des certifications professionnelles — il confère le **grade de licence** (Légifrance).\n- **En apprentissage ou non** : la formation peut se faire par la voie de la formation initiale, dont l'apprentissage (Légifrance).\n- Il existe aussi des **passerelles** : des étudiants venus d'autres formations de santé (par exemple une première année de PASS ou LAS non poursuivie) peuvent entrer directement en 2e année d'IFSI, après avis de la commission d'admission (Légifrance).\n\nLes IFSI sont recensés dans ma base Parcoursup : je peux te sortir la liste des instituts près de chez toi, avec leurs places et leur taux d'accès de la session 2025.\n\nDeux questions pour que je cherche bien :\n\n1. Tu es en quelle voie de bac (générale, technologique, professionnelle) ?\n2. Tu veux étudier dans quelle ville ou région ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 18599.0,
+       "conversation_id": "metiers-v2h-p3-q9-7eaa1c39d8aa",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les études de santé",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 2,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche encore dans les procédures officielles : les études de santé",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucune page officielle ne couvre la question"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 1,
+        "ouvrir": false
+       },
+       "cout_usd": 0.049195,
+       "profil_champs": [],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "Comment devenir infirmier : admission en IFSI, diplôme d'État d'infirmier, durée et accès via Parcoursup",
+           "theme": "T4"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "Admission en institut de formation en soins infirmiers (IFSI) via Parcoursup : sélection, candidature",
+           "theme": "T4"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": []
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  },
+  {
+   "id": "Q10",
+   "conversation_id": "metiers-v2h-p3-q10-5e491b49529a",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je suis en terminale avec maths expertes, je voudrais faire de la recherche en maths.",
+     "statut": 200,
+     "latence_client_s": 20.93,
+     "cout_usd": 0.040611,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je note ce que tu m'as dit",
+       "n": 1,
+       "outil": "mettre_a_jour_profil"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": null,
+       "erreur": null,
+       "texte": ""
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche les suites officielles de la licence Mathématiques",
+       "n": 2,
+       "outil": "suites"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 25,
+       "erreur": null,
+       "texte": "25 mentions de master"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 3,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "sources",
+       "sources": [
+        {
+         "source": "procedure",
+         "id": "esr-licence-46163",
+         "nom": "Ministère de l'Enseignement supérieur",
+         "titre": "La licence | enseignementsup-recherche.gouv.fr",
+         "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163"
+        },
+        {
+         "source": "procedure",
+         "id": "mm-info-saisine",
+         "nom": "MonMaster",
+         "titre": "La saisine du recteur — La plateforme nationale des masters",
+         "provenance": "https://information.monmaster.gouv.fr/la-saisine-du-recteur/"
+        },
+        {
+         "source": "procedure",
+         "id": "sp-f199",
+         "nom": "Service-public.fr",
+         "titre": "Quelle est la nomenclature des diplômes par niveau ? | Service Public",
+         "provenance": "https://www.service-public.gouv.fr/particuliers/vosdroits/F199"
+        }
+       ]
+      },
+      {
+       "type": "token",
+       "content": "Bien noté : terminale, maths expertes, objectif recherche en maths. Voici le chemin classique, tel qu'il est défini officiellement.\n\n**Le cursus vers la recherche en mathématiques**\n\n1. **Licence de mathématiques** — 3 ans (6 semestres) à l'université, 180 crédits ECTS (Ministère de l'Enseignement supérieur). C'est le socle : elle prépare à la poursuite d'études et permet de solliciter une inscription en cursus master (Ministère de l'Enseignement supérieur).\n2. **Master** — un cursus en 2 ans, avec un recrutement à l'entrée en première année (pas de sélection entre la M1 et la M2) (MonMaster). Pour la recherche, les mentions naturelles sont « Mathématiques » ou « Mathématiques et applications » : la licence Mathématiques fait partie des licences que le ministère juge compatibles avec ces masters (liste officielle 2026) — j'en compte 95 de mention « Mathématiques et applications » et 16 de mention « Mathématiques » dans ma base. Ce n'est pas un relevé de ce que font les diplômés.\n3. **Doctorat** — c'est le diplôme de la recherche : niveau 8, le plus élevé de la nomenclature nationale (Service-public.fr). C'est lui qui mène au métier de chercheur.\n\nAutre voie possible : une **CPGE scientifique** (2 ans, puis les concours des écoles), qui mène notamment aux écoles normales supérieures — un passage fréquent chez les chercheurs en maths — ou vers l'université. Mais la licence reste la voie la plus directe et la plus courante.\n\nPour te proposer des licences de maths concrètes (avec leurs chiffres d'admission), il me manque deux choses :\n\n1. Dans quelle ville ou région veux-tu étudier (ou jusqu'où es-tu prêt à partir) ?\n2. Quelle est ta moyenne en maths environ ?\n\nSources :\n- Ministère de l'Enseignement supérieur : « La licence | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/la-licence-46163 (relevé le 2026-09-27)\n- MonMaster : « La saisine du recteur — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-saisine-du-recteur/ (relevé le 2026-09-27)\n- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)"
+      },
+      {
+       "type": "done",
+       "latency_ms": 20925.6,
+       "conversation_id": "metiers-v2h-p3-q10-5e491b49529a",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "mettre_a_jour_profil",
+          "texte": "je note ce que tu m'as dit",
+          "trouve": null,
+          "erreur": null,
+          "texte_fin": ""
+         },
+         {
+          "n": 2,
+          "outil": "suites",
+          "texte": "je cherche les suites officielles de la licence Mathématiques",
+          "trouve": 25,
+          "erreur": null,
+          "texte_fin": "25 mentions de master"
+         },
+         {
+          "n": 3,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 3,
+        "ouvrir": false
+       },
+       "cout_usd": 0.040611,
+       "profil_champs": [
+        "interets",
+        "niveau_actuel",
+        "specialites",
+        "statut"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "mettre_a_jour_profil",
+          "arguments": {
+           "interets": [
+            "recherche en mathématiques"
+           ],
+           "niveau_actuel": "terminale",
+           "specialites": [
+            "mathematiques",
+            "maths_expertes"
+           ],
+           "statut": "lyceen"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "suites",
+          "arguments": {
+           "mention": "Mathématiques"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "Quel cursus pour devenir chercheur en mathématiques : licence, master, doctorat ?",
+           "theme": "T5"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": []
+       }
+      }
+     ],
+     "corps_erreur": null
+    },
+    {
+     "message": 2,
+     "question": "Il faut un doctorat ?",
+     "statut": 200,
+     "latence_client_s": 55.42,
+     "cout_usd": 0.089493,
+     "evenements": [
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier chercheur",
+       "n": 1,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 1,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucun métier relié dans ma base"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 2,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 2,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche le chemin vers le métier mathématicien",
+       "n": 3,
+       "outil": "metiers"
+      },
+      {
+       "type": "etape_fin",
+       "n": 3,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucun métier relié dans ma base"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+       "n": 4,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 4,
+       "trouve": 4,
+       "erreur": null,
+       "texte": "4 extraits trouvés dans les pages officielles"
+      },
+      {
+       "type": "etape",
+       "texte": "je cherche dans les procédures officielles : « Inscription en doctorat : durée de la thèse, école… »",
+       "n": 5,
+       "outil": "chercher_connaissance"
+      },
+      {
+       "type": "etape_fin",
+       "n": 5,
+       "trouve": 0,
+       "erreur": null,
+       "texte": "aucune page officielle ne couvre la question"
+      },
+      {
+       "type": "sources",
+       "sources": []
+      },
+      {
+       "type": "token",
+       "content": "Oui — pour faire de la recherche en mathématiques comme métier, le doctorat est la voie. C'est le diplôme de niveau 8, le plus élevé de la nomenclature nationale des diplômes (Service-public.fr), et c'est lui qui couronne le parcours du chercheur.\n\nConcrètement, le chemin complet :\n\n1. **Licence de mathématiques** — 3 ans à l'université ;\n2. **Master** — 2 ans après la licence ;\n3. **Doctorat** — la thèse, où tu mènes ta propre recherche sous la direction d'un chercheur.\n\nSoit environ 8 ans après le bac. Mais garde deux choses en tête :\n\n- **Tu n'as pas à décider maintenant.** La seule décision qui t'attend cette année, c'est le choix de la licence (ou d'une CPGE). Le doctorat se choisit après le master, et tu auras largement le temps de confirmer que la recherche te plaît — c'est d'ailleurs pendant le master, avec les stages et le mémoire, qu'on en fait une première fois en général.\n- **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Beaucoup de débouchés (data science, statistique, finance, R&D privée) s'ouvrent dès le master. Le doctorat, lui, est la porte du métier de chercheur.\n\nUn point d'honnêteté : ma base de procédures ne détaille pas le doctorat (durée de la thèse, financement, écoles doctorales). Pour ça, les sources officielles sont le site du Ministère de l'Enseignement supérieur (enseignementsup-recherche.gouv.fr) et les pages des écoles doctorales des universités.\n\nEt pour revenir au concret : si tu me dis dans quelle ville ou région tu veux étudier, je peux te sortir les licences de maths qui y sont, avec leurs chiffres d'admission."
+      },
+      {
+       "type": "done",
+       "latency_ms": 55414.8,
+       "conversation_id": "metiers-v2h-p3-q10-5e491b49529a",
+       "version": "v2h",
+       "secours": "aucun",
+       "court_circuit": false,
+       "verification": {
+        "etapes": [
+         {
+          "n": 1,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier chercheur",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucun métier relié dans ma base"
+         },
+         {
+          "n": 2,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 3,
+          "outil": "metiers",
+          "texte": "je cherche le chemin vers le métier mathématicien",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucun métier relié dans ma base"
+         },
+         {
+          "n": 4,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+          "trouve": 4,
+          "erreur": null,
+          "texte_fin": "4 extraits trouvés dans les pages officielles"
+         },
+         {
+          "n": 5,
+          "outil": "chercher_connaissance",
+          "texte": "je cherche dans les procédures officielles : « Inscription en doctorat : durée de la thèse, école… »",
+          "trouve": 0,
+          "erreur": null,
+          "texte_fin": "aucune page officielle ne couvre la question"
+         }
+        ],
+        "chiffres_verifies": 0,
+        "fiches": 0,
+        "pages_procedure": 0,
+        "ouvrir": false
+       },
+       "cout_usd": 0.089493,
+       "profil_champs": [
+        "interets",
+        "niveau_actuel",
+        "specialites",
+        "statut"
+       ],
+       "garanties": {
+        "adosses": true,
+        "citations": true
+       },
+       "fil": {
+        "garantie_suites": true,
+        "c4_declenche": false,
+        "c4_seul": false,
+        "suites_nommees": [],
+        "phrases_retirees": [],
+        "appels": [
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "chercheur"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "Le doctorat : durée, conditions d'accès, débouchés vers la recherche",
+           "theme": "T5"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "metiers",
+          "arguments": {
+           "metier": "mathématicien"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "Faut-il un doctorat pour devenir chercheur ? Conditions d'inscription en doctorat après un master",
+           "theme": "T5"
+          },
+          "erreur": null
+         },
+         {
+          "nom": "chercher_connaissance",
+          "arguments": {
+           "question": "Inscription en doctorat : durée de la thèse, école doctorale, financement après le master"
+          },
+          "erreur": null
+         }
+        ]
+       },
+       "metiers": {
+        "garantie_metiers": true,
+        "c5_declenche": false,
+        "metiers_nommes": [],
+        "metiers_rendus": []
+       }
+      }
+     ],
+     "corps_erreur": null
+    }
+   ]
+  }
+ ],
+ "cout_total_usd": 0.7829,
+ "arret": null,
+ "health_apres": {
+  "ok": true,
+  "version": "v2h",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "24fb00aec98e",
+  "base_sha_fichier": "b7cb3f4b4053",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "8351cdae5ba4",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 30,
+  "instances_attendues": 1
+ },
+ "fin": "2026-10-05T15:30:36Z"
+}
