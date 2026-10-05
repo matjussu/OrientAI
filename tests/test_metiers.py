@@ -362,11 +362,12 @@ def test_table_resout_un_nom_porte_par_une_seule_fiche_et_liste_les_autres():
 
 @SANS_BASE
 def test_noms_de_la_base_egaux_a_ceux_du_brut():
-    attendus = gm.noms_metiers(gm.fiches_brutes())
+    attendus = gm.noms_metiers(gm.fiches_brutes(), gm.ReferencesMetiers.charger().noms)
     con = lecture(BASE)
     lus = {n.removeprefix("met:"): json.loads(a) for n, a in con.execute(
         "SELECT noeud_id, attributs_json FROM noeud WHERE type_noeud = 'metier'")}
-    assert lus and all({k: a[k] for k in ("noms", "noms_propres", "homonymes")} == attendus[m] for m, a in lus.items())
+    assert lus and all({k: a.get(k) for k in attendus[m]} == attendus[m] for m, a in lus.items())
+    assert {"PROF DE MATHS", "PROFESSEUR DE MATHS", "PROFESSEUR DE MATHEMATIQUES"} <= set(lus["MET.85"]["noms"])
 
 
 def test_data_scientist_trouve_et_chercheur_liste_ses_fiches(outils_relus):
@@ -377,8 +378,10 @@ def test_data_scientist_trouve_et_chercheur_liste_ses_fiches(outils_relus):
     assert "enseignant/e-chercheur/euse : relié à ma base" in r.texte and "pas encore relié" in r.texte
 
 
-def test_professeur_de_mathematiques_propose_la_fiche_sans_la_choisir(outils_relus):
-    r = _appel(outils_relus, metier="professeur de mathématiques")
+def test_nom_non_exact_propose_la_fiche_sans_la_choisir(outils_relus):
+    # « professeur de mathématiques » est relu depuis 11562 (résolu) ; « professeure de maths » reste non exact.
+    assert _appel(outils_relus, metier="professeur de mathématiques").meta["metiers_ids"] == ["met:MET.85"]
+    r = _appel(outils_relus, metier="professeure de maths")
     assert r.meta["nb"] == 0 and r.meta["candidats"] == ["professeur/e de maths ou de physique-chimie"]
     assert mt.RAPPELER in r.texte
 
@@ -391,7 +394,8 @@ def test_doctorat_part_de_masters_pas_de_licences(outils_relus):
 
 def test_meta_porte_attribution_et_sens(outils_relus):
     r = _appel(outils_relus, mention="master Actuariat")
-    assert r.meta["attribution"][0].startswith("Source des métiers cités : Onisep") and mt.PRECISION_SENS in r.meta["attribution"]
+    assert r.meta["attribution"][0].startswith("Source des métiers cités : Onisep") and r.meta["sens"] == [mt.PRECISION_SENS]
+    assert _appel(outils_relus, metier="enseignant-chercheur").meta["sens"] == []     # étape, pas un lien de l'Onisep
 
 
 def _tour_0510(passe: int, qid: str) -> tuple[str, set[str]]:
@@ -478,3 +482,81 @@ def test_pipeline_attribution_presente_sans_reecriture(outils_relus):
     p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Actuariat"})]), bon])
     r = p.repondre("Quels métiers après un master Actuariat ?", EtatConversation())
     assert len(m.recus) == 2 and not r["trace"]["c5_declenche"] and "attribution_ajoutee" not in r["trace"]
+
+
+# ── v0.4 bis (Matteo 11562) : sens sur toute la réponse, phrase de sens par mécanisme, noms relus ──────────────────
+CIBLE = RACINE / "results/demo/2026-10-05-metiers-cible"
+
+
+def _tour_cible(passe: int, qid: str) -> str:
+    r = json.loads((CIBLE / f"reponses_v2h_passe{passe}.json").read_text(encoding="utf-8"))
+    ev = next(c for c in r["conversations"] if c["id"] == qid)["tours"][0]["evenements"]
+    return next(x["content"] for x in ev if x["type"] == "token")
+
+
+def _sans_ajout(texte: str) -> str:
+    """Le brouillon du modèle, sans l'attribution que le code v0.4 avait ajoutée en fin de réponse."""
+    return texte.split("\n\nSource des métiers cités :")[0]
+
+
+@SANS_BASE
+def test_temoin_q3_passe3_suffisante_vue_hors_de_la_phrase_qui_nomme(monkeypatch):
+    lex = mt.lexique(lecture(BASE))
+    texte = _sans_ajout(_tour_cible(3, "Q3"))
+    fautes = vf.formulations_interdites(texte, lex)
+    assert any("formation suffisante" in x["phrase"] for x in fautes)
+    assert not any(x["noeud"] == "" for x in fautes)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "metier_laisse_passer")
+    assert not vf.formulations_interdites(texte, lex)
+
+
+@SANS_BASE
+def test_temoin_q3_passe1_sans_phrase_de_sens():
+    lex = mt.lexique(lecture(BASE))
+    assert vf.sans_sens(_tour_cible(1, "Q3"), lex)
+    assert not vf.sans_sens("Selon l'Onisep, ce master est la formation minimale pour exercer le métier d'actuaire.", lex)
+
+
+def test_pourcentage_d_insertion_hors_phrase_du_metier_reste_permis():
+    texte = "Le métier d'actuaire est accessible avec ce diplôme, selon l'Onisep. 85 % des diplômés sont en emploi."
+    assert not vf.formulations_interdites(texte, LEX)
+    assert vf.formulations_interdites("85 % des diplômés deviennent actuaire.", LEX)
+
+
+@SANS_BASE
+def test_noms_relus_du_professeur_de_maths_vus_par_c5():
+    lex = mt.lexique(lecture(BASE))
+    for nom in ("prof de maths", "professeur de maths", "professeur de mathématiques"):
+        assert {x["noeud"] for x in vf.metiers_nommes(f"Tu veux devenir {nom} au lycée.", lex)} == {"met:MET.85"}, nom
+
+
+def test_nom_non_relu_n_entre_pas():
+    fiches = {"MET.85": {"nom_metier": "professeur/e de maths ou de physique-chimie", "libelle_masculin": None,
+                         "libelle_feminin": None, "synonymes": []}}
+    ligne = {"metier": "met:MET.85", "nom": "prof de maths", "statut": "propose"}
+    assert "PROF DE MATHS" not in gm.noms_metiers(fiches, [ligne])["MET.85"]["noms"]
+    assert "PROF DE MATHS" in gm.noms_metiers(fiches, [{**ligne, "statut": "valide"}])["MET.85"]["noms"]
+    with pytest.raises(ValueError, match="pas une fiche"):
+        gm.noms_metiers(fiches, [{**ligne, "metier": "met:MET.999"}])
+
+
+def test_pipeline_suffisante_retiree_et_sens_ajoute_jamais_les_deux(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    brouillon = _sans_ajout(_tour_cible(3, "Q3"))
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Mathématiques appliquées, statistique"})]),
+                                         brouillon, brouillon])
+    r = p.repondre("Quels métiers après un master Mathématiques appliquées, statistique ?", EtatConversation())
+    consigne = m.recus[2]["messages"][-1]["content"]
+    assert "devenir observé" in consigne and "formation suffisante" in consigne
+    assert "suffisante" not in r["reponse"] and r["reponse"].count("formation minimale") == 1
+    assert r["trace"]["garantie_metiers"]
+
+
+def test_pipeline_sens_ajoute_quand_seule_la_phrase_de_sens_manque(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    texte = _tour_cible(1, "Q3")          # Onisep cité, phrase de sens absente
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Mathématiques appliquées, statistique"})]),
+                                         texte, texte])
+    r = p.repondre("Quels métiers après un master Mathématiques appliquées, statistique ?", EtatConversation())
+    assert "formation minimale pour exercer" in m.recus[2]["messages"][-1]["content"]
+    assert r["trace"]["sens_ajoute"] and mt.PRECISION_SENS in r["reponse"] and "attribution_ajoutee" not in r["trace"]

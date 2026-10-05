@@ -197,6 +197,7 @@ class ReferencesMetiers:
     decides: dict[tuple, dict] = field(default_factory=dict)
     alias: dict[str, dict] = field(default_factory=dict)       # noeud de mention -> ligne d'alias
     etapes: list[dict] = field(default_factory=list)
+    noms: list[dict] = field(default_factory=list)             # v0.4 bis : noms de métier relus (absents de la source)
 
     @classmethod
     def charger(cls) -> "ReferencesMetiers":
@@ -210,11 +211,12 @@ class ReferencesMetiers:
                 raise ValueError(f"alias_mention_metier.csv : mention en double {x['mention_noeud']}")
             r.alias[x["mention_noeud"]] = x
         r.etapes = lire_csv(REFERENCES / "etapes_relevees.csv")
+        r.noms = lire_csv(REFERENCES / "noms_metiers_relus.csv")
         for x in lire_csv(REFERENCES / "liens_metiers_decides.csv"):
             if (x["mention_noeud"], x["metier"]) in r.decides:
                 raise ValueError(f"liens_metiers_decides.csv : décision en double {x['mention_noeud']} -> {x['metier']}")
             r.decides[(x["mention_noeud"], x["metier"])] = x
-        for x in [*r.relecture.values(), *r.alias.values(), *r.etapes, *r.decides.values()]:
+        for x in [*r.relecture.values(), *r.alias.values(), *r.etapes, *r.decides.values(), *r.noms]:
             if x["statut"] == "valide" and (not x["relu_par"] or not x["relu_le"]):
                 raise ValueError(f"ligne valide sans relecteur ni date : {x}")
         return r
@@ -222,7 +224,7 @@ class ReferencesMetiers:
     @staticmethod
     def fichiers() -> list[Path]:
         return [REFERENCES / n for n in ("relecture_mentions.csv", "alias_mention_metier.csv", "etapes_relevees.csv",
-                                         "liens_metiers_decides.csv")] \
+                                         "liens_metiers_decides.csv", "noms_metiers_relus.csv")] \
             + sorted(PAGES.glob("*"))
 
 
@@ -241,17 +243,27 @@ def statut_lien_mention(refs: ReferencesMetiers, mention: str, alias: bool, meti
     return {"statut": r["statut"], "relu_par": r["relu_par"] or None, "relu_le": r["relu_le"] or None}
 
 
-def noms_metiers(fiches: dict[str, dict]) -> dict[str, dict]:
-    """Table des noms de chaque fiche (contrat Métiers v0.4, 6.2), dérivée du brut seulement : `noms` (tous), `noms_propres`
+def noms_metiers(fiches: dict[str, dict], relus: list[dict] | None = None) -> dict[str, dict]:
+    """Table des noms de chaque fiche (contrat Métiers v0.4, 6.2), dérivée du brut : `noms` (tous), `noms_propres`
     (nom et libellés), `homonymes` (forme -> autres fiches qui la portent, avec leur nom et si c'est un de leurs noms
-    propres). Aucun nom n'est ajouté à la main."""
-    from src.v2.metiers import noms_fiche
+    propres). v0.4 bis (Matteo 11562) : s'y ajoutent les noms des lignes `valide` de `noms_metiers_relus.csv`
+    (`noms_relus`), et eux seulement ; aucun autre nom n'est ajouté à la main."""
+    from src.v2.metiers import formes_nom, noms_fiche
     noms = {met: noms_fiche(x) for met, x in fiches.items()}
+    ajoutes: dict[str, set] = defaultdict(set)
+    for x in relus or []:
+        met = x["metier"].removeprefix("met:")
+        if met not in noms:
+            raise ValueError(f"noms_metiers_relus.csv : {x['metier']} n'est pas une fiche du brut")
+        if x["statut"] == "valide":
+            ajoutes[met] |= formes_nom(x["nom"])
+    noms = {met: (propres, tous | ajoutes[met]) for met, (propres, tous) in noms.items()}
     index: dict[str, set] = defaultdict(set)
     for met, (_, tous) in noms.items():
         for f in tous:
             index[f].add(met)
     return {met: {"noms": sorted(tous), "noms_propres": sorted(propres),
+                  **({"noms_relus": sorted(ajoutes[met])} if ajoutes[met] else {}),
                   "homonymes": {f: [[o, fiches[o]["nom_metier"], f in noms[o][0]] for o in sorted(index[f] - {met})]
                                 for f in sorted(tous) if len(index[f]) > 1}}
             for met, (propres, tous) in noms.items()}
@@ -273,7 +285,7 @@ class Metiers:
             for fo in x["formations_min_requise"]:
                 self.par_for[fo["id"]].append(x)
         self.par_met = {x["identifiant"]: x for x in sources.fiches}
-        self.noms = noms_metiers(self.par_met)
+        self.noms = noms_metiers(self.par_met, refs.noms)
         self.index: dict[str, set] = defaultdict(set)    # libellé « niveau mention x » normé -> FOR
         for fo, lib in sources.for_libelle.items():
             m = re.fullmatch(r"(licence|master) mention (.+)", lib)
@@ -528,7 +540,7 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
         if texte(page) is None or (val or "") not in texte(page):
             extraits.append((fid, page, (val or "")[:80]))
     # v0.4 : la table des noms de chaque métier est celle que le brut donne, ni plus ni moins (aucun synonyme à la main).
-    attendus = noms_metiers(fiches_brutes())
+    attendus = noms_metiers(fiches_brutes(), refs.noms)
     noms = []
     for noeud, attributs in q("SELECT noeud_id, attributs_json FROM noeud WHERE type_noeud = 'metier'"):
         a, att = json.loads(attributs or "{}"), attendus.get(noeud.removeprefix("met:"))
@@ -619,10 +631,11 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         de, vers = sorted(ReferencesMetiers.charger().decides)[0]
         con.execute("DELETE FROM lien WHERE de = ? AND vers = ? AND nature IN ('accessible_avec', 'rncp_vise')", (de, vers))
     elif nom == "metier_nom_invente":
-        # Un synonyme écrit à la main, sans la source ni la relecture de Matteo : celui qui manquait au banc du 05/10.
+        # Un nom écrit à la main, sans la source ni une ligne de noms_metiers_relus.csv (depuis 11562, « professeur de
+        # mathématiques » est relu : le sabotage prend un nom que personne n'a relu).
         noeud = "met:MET.85"
         a = json.loads(un("SELECT attributs_json FROM noeud WHERE noeud_id = ?", noeud)[0])
-        a["noms"] = sorted({*a["noms"], "PROFESSEUR DE MATHEMATIQUES"})
+        a["noms"] = sorted({*a["noms"], "PROFESSEUR DE PHYSIQUE CHIMIE"})
         con.execute("UPDATE noeud SET attributs_json = ? WHERE noeud_id = ?", (json.dumps(a, ensure_ascii=False), noeud))
     elif nom == "etape_extrait_paraphrase":
         con.execute("UPDATE lien SET preuve = replace(preuve, 'accessible à bac+3', 'accessible dès le bac') "

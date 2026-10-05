@@ -179,6 +179,12 @@ du go F4.
   11551). Banc de A à Z ROUGE (`results/demo/2026-10-05-metiers/RAPPORT.md`). Correctif v0.4 (ordre 2026-10-05-1805,
   go 11555) : table des noms dérivée de la source, fausse absence et attribution par mécanisme, sortie raccourcie ;
   banc ciblé `results/demo/2026-10-05-metiers-cible/`. Rien en prod ; PR #236 touche `src/` (merge = go de prod).
+- **Année de l'élève ignorée** (relevé par Jarvis le 05/10, hors du lot Métiers, non corrigé) : banc ciblé du 05/10,
+  Q4 passe 2 (`results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json`), à un lycéen : « Concrètement : tu
+  pourras présenter le CAPES dès la fin de ta licence, ou passer d'abord par le master — les deux portes existeront
+  encore ces prochaines années. » Faux pour lui : la voie bac+5 n'est organisée que pour les sessions 2026 et 2027
+  (fait d'étape `etape_transition`, devenirenseignant.gouv.fr). Famille : une disposition datée lue sans l'année où
+  l'élève y arrivera.
 
 ## 9. Levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902, Matteo « ok recos », 11365)
 

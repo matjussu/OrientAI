@@ -30,7 +30,7 @@ def main() -> int:
                                                        *(f.get("synonymes") or [])) if x]
     marques = Counter(m.group(0) for x in noms_bruts for m in re.finditer(r"/[^\s/()\-,]+", x))
     hors_liste = {m: k for m, k in marques.items() if not mt._FEMININ.fullmatch(m)}
-    table = gm.noms_metiers(fiches)
+    table = gm.noms_metiers(fiches, gm.ReferencesMetiers.charger().noms)
     con = sqlite3.connect(f"file:{os.environ['METIERS_BASE']}?mode=ro", uri=True)
     relus = sorted({r[0].removeprefix("met:") for r in con.execute("SELECT DISTINCT metier FROM metier_lu")})
     partagees = {m: table[m]["homonymes"] for m in relus if table[m]["homonymes"]}

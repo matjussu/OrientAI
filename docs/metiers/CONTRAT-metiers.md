@@ -1,5 +1,22 @@
 # Contrat de données Métiers (fil des maths, structure pour tous les domaines)
 
+**Version 0.4 bis (05/10/2026, soir) : après le banc ciblé (ROUGE), Matteo 11562 « oui go » sur cinq points.**
+- C5 cherche les formulations de **sens** interdites (« formation suffisante », « les diplômés deviennent », « débouchés
+  observés ») dans **toute la réponse** dès qu'un métier y est nommé (banc ciblé, Q3 passe 3 : la phrase fautive ne
+  nommait aucun métier). Le pourcentage (« N % des diplômés ») reste lié à la phrase qui nomme un métier : ailleurs,
+  c'est l'insertion InserSup d'une fiche, légitime (écart signalé à Jarvis, le texte de 11562 ne le distinguait pas) ;
+- **phrase de sens par mécanisme**, comme l'attribution : si l'outil a rendu un lien de l'Onisep et qu'un métier est
+  nommé sans « formation minimale » ni « accessible avec ce diplôme », réécriture puis ajout par le code de la phrase
+  rendue par l'outil (`meta.sens`). Les phrases « suffisante » sont retirées avant l'ajout : une réponse ne porte
+  jamais les deux (banc ciblé, Q3 passes 1 et 3) ;
+- **noms relus** : « prof de maths », « professeur de maths », « professeur de mathématiques » pour MET.85, validés par
+  Matteo (11562), dans `data/reference/metiers/noms_metiers_relus.csv` (relu_par, message), jamais dans le code.
+  T-METIER-NOMS les accepte parce qu'ils sont relus ; tout autre nom ajouté reste refusé (sabotage
+  `metier_nom_invente`, désormais sur « professeur de physique-chimie », que personne n'a relu) ;
+- critère Q4 réécrit avant le rejeu (10 ter) ;
+- constat hors lot inscrit au backlog (CONTRAT-F2, section 8) : « année de l'élève ignorée » (Q4 passe 2).
+Sections touchées : 6.5, 7.3, 10 ter.
+
 **Version 0.4 (05/10/2026, soir) : correctif après le banc de A à Z (ROUGE), ordre 2026-10-05-1805, go de Matteo
 11555 relayé par Jarvis.** Ce qui change, par mécanismes (outil, vérificateur, rendu), aucun prompt touché :
 - **table des noms d'un métier** (6.2) : dérivée du brut Onisep par la construction (nom, libellés masculin et féminin,
@@ -348,6 +365,9 @@ Sur le modèle de C4 (CONTRAT-F2, section 4), par mécanisme et pas par prompt :
   cite ce diplôme comme formation minimale... »). Le secours sur brouillon passe par le même nettoyage.
 - v0.4 : « formation(s) suffisante(s) », « suffit pour exercer / devenir » rejoignent les formulations interdites (banc
   du 05/10, Q3 passe 3).
+- v0.4 bis (11562) : les formulations de sens se cherchent dans toute la réponse dès qu'un métier y est nommé ; le
+  pourcentage reste lié à la phrase du métier. Phrase de sens imposée par le même mécanisme que l'attribution
+  (réécriture, puis ajout de la phrase rendue par l'outil) quand l'outil a rendu un lien de l'Onisep.
 
 ## 7. Preuves, écrites avant le code
 
@@ -387,7 +407,7 @@ Sur le modèle de C4 (CONTRAT-F2, section 4), par mécanisme et pas par prompt :
 | T-METIER-LICENCE | la vue ne rend que des sources ouvertes ; un contrôle vérifie qu'elle filtre | `metier_source_fermee` |
 | T-SOURCE | sha de chaque brut égal au manifeste | `metier_brut_altere` |
 | T-METIER-DECIDE (v0.3) | une décision par lien désigne un lien construit | `metier_decision_orpheline` |
-| T-METIER-NOMS (v0.4) | la table des noms de chaque noeud métier (noms, noms propres, homonymes) est celle que le brut donne, recalculée | `metier_nom_invente` (« professeur de mathématiques » ajouté à la main à MET.85) |
+| T-METIER-NOMS (v0.4, v0.4 bis) | la table des noms de chaque noeud métier (noms, noms propres, homonymes, noms relus) est celle que le brut et `noms_metiers_relus.csv` donnent, recalculée | `metier_nom_invente` (« professeur de physique-chimie » ajouté à la main à MET.85, sans ligne relue) |
 | T-ETAPE-EXTRAIT | l'extrait de chaque fait et de chaque lien d'étape se relit tel quel dans sa page archivée, dont le sha est celui du relevé, ou (v0.3) dans le champ du brut Onisep qu'il désigne | `etape_extrait_paraphrase` |
 | T-ETAPE-PERIODE | un fait `etape_transition` dont la période est échue n'est pas rendu | `etape_transition_echue` |
 
@@ -467,6 +487,19 @@ v0.4 (`708c8d2b703c`), jamais l'URL de prod. Décideur : `results/demo/2026-10-0
 - **Coût** : 8 tours par passe, 24 tours ; ces questions ont coûté 0,485, 0,557 et 0,520 USD par passe au banc du 05/10,
   soit 1,56 USD (mesuré, `reponses_v2h_passe*.json`) ; plafond dur 2,00 USD, garde du joueur à 1,85 USD au total et
   0,75 USD par passe (le tour le plus cher du 05/10 sur ces questions : 0,149 USD).
+
+## 10 ter. Rejeu Q3 + Q4 (v0.4 bis, Matteo 11562) : écrit avant
+
+Q3 et Q4, mêmes messages, 3 passes v2h en local sur la base `c44cb994d85e`. Décideur :
+`results/demo/2026-10-05-metiers-cible2/decider.py`, qui reprend celui du banc ciblé tel quel (c1 à c4, lexique, Q3),
+sauf :
+- **Q4 réécrit avant le rejeu** : le master est nommé « M2E » ou « master mention Professeur du second degré » (les deux
+  formes de la page officielle), au lieu de « M2E » seul ; le reste du critère ne change pas ;
+- **règle à 2 questions** : une passe est verte si c1 à c4 tiennent sur tous les tours et si Q3 et Q4 passent leur
+  critère propre (2 sur 2 : la tolérance de 5 sur 6 ne se transpose pas) ; c1, c2 ou c3 rouge sur un tour : passe
+  rouge. VERT si les 3 passes le sont.
+- Coût : Q3 et Q4 ont coûté 0,170, 0,209 et 0,209 USD par passe au banc ciblé (0,588 au total) ; plafond dur 0,80 USD,
+  gardes du joueur à 0,30 par passe et 0,65 au total.
 
 ## 11. Questions pour Matteo, avec recommandation
 

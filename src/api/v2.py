@@ -68,14 +68,14 @@ ATTENDU_V2F = {
 }
 
 
-# Empreintes de la v2h (contrat Métiers v0.4, ordre 2026-10-05-1805) : branche docs/metiers-contrat, base métiers relue
-# (11546, puis L5 : 11551) avec la table des noms des métiers (708c8d2b703c ; le banc de A à Z du 05/10 a tourné sur
-# b7cb3f4b4053 avec le code 24fb00aec98e). Servie seulement par une instance LOCALE
+# Empreintes de la v2h (contrat Métiers v0.4 bis, Matteo 11562) : branche docs/metiers-contrat, base métiers relue
+# (11546, puis L5 : 11551) avec la table des noms et les noms relus 11562 (c44cb994d85e). Le banc ciblé a tourné sur
+# 708c8d2b703c avec le code ae524d635f76 ; le banc de A à Z du 05/10 sur b7cb3f4b4053 avec le code 24fb00aec98e. Servie seulement par une instance LOCALE
 # (`ORIENTIA_V2_VERSION=v2h`) ; la version par défaut reste la v2g, dont ATTENDU ne change pas.
 ATTENDU_V2H = {
-    "src_v2_sha": "ae524d635f76",
+    "src_v2_sha": "9fd9f8772e14",
     "prompt_fichier_sha": "380505e5c9ff",
-    "base_sha256": "708c8d2b703c5120b26fd04fb3ca9f6bf27625090984f7ac43cb930806137e7f",
+    "base_sha256": "c44cb994d85e186ca3588b44991c145e878f5e5508924963ecd1c7e3b9240c0c",
     "corpus_sha": "fd3d2ac321f1",
 }
 def avec_fil() -> bool:
@@ -404,7 +404,8 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
                                for o in trace.get("outils") or [] if o.get("nom") == "metiers"],
                     "fausses_absences": [x["phrase"] for x in
                                          (trace.get("verification_finale") or {}).get("fausses_absences") or []],
-                    "attribution_ajoutee": trace.get("attribution_ajoutee", False)}
+                    "attribution_ajoutee": trace.get("attribution_ajoutee", False),
+                    "sens_ajoute": trace.get("sens_ajoute", False)}
         yield trame(fin_tour)
         _journal(request_id, cid, t0, r=r, usage=usage)
     finally:

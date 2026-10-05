@@ -239,9 +239,12 @@ def attribution(con) -> str:
 
 
 def _meta(con, metiers: list[tuple[str, str]], sens: bool, **autres) -> dict:
+    """`attribution` : la ligne de source ; `sens` : la phrase de sens, seulement si un lien de l'Onisep (formation
+    minimale requise) a été rendu. Le pipeline les reprend telles quelles si la réponse les omet (v0.4 bis)."""
     ids = list(dict.fromkeys(m for m, _ in metiers))
     return {"nb": len(ids), "metiers": list(dict.fromkeys(l for _, l in metiers)), "metiers_ids": ids,
-            "attribution": [attribution(con), *([PRECISION_SENS] if sens else [])] if ids else [], **autres}
+            "attribution": [attribution(con)] if ids else [], "sens": [PRECISION_SENS] if ids and sens else [],
+            **autres}
 
 
 def depuis_formation(con, par_id: dict, fid: str | None, mention: str | None) -> tuple[str, dict]:

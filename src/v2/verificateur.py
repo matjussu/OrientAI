@@ -564,6 +564,9 @@ REECRITURE_FORMULATIONS = ("Ces phrases présentent un métier comme un devenir 
                            "diplômés. Écris « accessible avec ce diplôme, selon l'Onisep ».")
 REECRITURE_ABSENCES = ("Ces phrases disent qu'un métier n'est pas dans ma base, alors qu'il y est : {liste}. Appelle "
                        "metiers avec ce nom de métier, et reprends ce qu'il rend.")
+REECRITURE_SENS = ("Ces métiers sont cités par l'Onisep : {liste}. Dis-le avec le sens de la source : ils sont « accessibles "
+                   "avec ce diplôme, selon l'Onisep », qui le cite comme formation minimale pour exercer le métier ; "
+                   "jamais « suffisante », et ce n'est pas ce que font les diplômés.")
 REECRITURE_ATTRIBUTION = ("Ces métiers viennent de l'Onisep : {liste}. Cite la source (« selon l'Onisep ») et garde son "
                           "sens : le diplôme est la formation minimale pour exercer le métier, pas une formation "
                           "suffisante, et ce n'est pas ce que font les diplômés.")
@@ -571,8 +574,15 @@ REECRITURE_ATTRIBUTION = ("Ces métiers viennent de l'Onisep : {liste}. Cite la 
 # v0.4 (banc du 05/10, Q3 passe 3) : « formation suffisante » renverse le sens de la source (formation minimale).
 _INTERDITES = re.compile(r"debouches? observ|les diplomes? (?:deviennent|devient|sont devenus)|\d+ ?% des diplomes"
                          r"|formations? suffisantes?|suffi(?:t|sent|ra) pour (?:exercer|devenir)")
+# v0.4 bis (11562) : les formulations de SENS se cherchent sur toute la réponse dès qu'un métier y est nommé ; le
+# pourcentage reste lié à la phrase qui nomme un métier (« 85 % des diplômés en emploi » est l'insertion InserSup d'une
+# fiche, légitime à côté d'un métier ; il ne devient interdit que rapproché du métier, contrat Métiers R2).
+_INTERDITES_REPONSE = re.compile(r"debouches? observ|les diplomes? (?:deviennent|devient|sont devenus)"
+                                 r"|formations? suffisantes?|suffi(?:t|sent|ra) pour (?:exercer|devenir)")
 # Une phrase qui dit un métier absent de la base (contrat Métiers v0.4, 6.5) : relevée seulement si le métier qu'elle
 # nomme est dans le lexique, c'est-à-dire si l'outil le rend.
+# Phrase de sens de la source (contrat Métiers v0.4 bis, 11562), texte minuscule sans accents.
+_SENS = re.compile(r"formations? minimales?|accessibles? avec (?:ce|le|un|cette|ces) diplomes?")
 _ABSENCE_BASE = re.compile(r"pas (?:encore )?reli|n'est pas dans ma base|ne figure pas dans ma base|pas dans ma base"
                            r"|je n'ai pas (?:ce|de|le) metier|n'existe pas dans ma base|ma base ne (?:porte|contient)")
 
@@ -603,11 +613,32 @@ def metiers_non_adosses(texte: str, lexique: dict[str, tuple[str, str]], rendus:
     return [x for x in metiers_nommes(texte, lexique) if x["noeud"] not in rendus]
 
 
+def _phrases(texte: str) -> list[str]:
+    return [ph.strip() for ligne in (texte or "").split("\n") for ph in _PHRASE.split(ligne) if ph.strip()]
+
+
 def formulations_interdites(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict]:
-    """C5 : phrases qui nomment un métier ET le présentent comme un devenir observé des diplômés."""
+    """C5 : dès qu'un métier est nommé dans la réponse, TOUTE phrase de la réponse qui présente un métier comme un devenir
+    observé des diplômés ou le diplôme comme une formation suffisante (v0.4 bis, Matteo 11562 : banc ciblé, Q3 passe 3,
+    « ce diplôme est une formation suffisante » dans une phrase qui ne nommait aucun métier)."""
     if _sabotage() == "metier_laisse_passer":
         return []
-    return [x for x in metiers_nommes(texte, lexique) if _INTERDITES.search(_sans_accents(x["phrase"]))]
+    nommes = metiers_nommes(texte, lexique)
+    if not nommes:
+        return []
+    porteuses = {x["phrase"] for x in nommes}
+    return [{**nommes[0], "phrase": ph} for ph in _phrases(texte)
+            if _INTERDITES_REPONSE.search(_sans_accents(ph))
+            or (ph in porteuses and _INTERDITES.search(_sans_accents(ph)))]
+
+
+def sans_sens(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict]:
+    """C5 (v0.4 bis, 11562) : un métier est nommé et la réponse ne porte pas la phrase de sens de l'Onisep (« formation
+    minimale », « accessible avec ce diplôme »). Lu seulement si l'outil a rendu un lien de l'Onisep (le pipeline en
+    décide : la phrase de sens ne vaut pas pour un métier atteint par une étape)."""
+    if _sabotage() == "metier_laisse_passer" or _SENS.search(_sans_accents(texte)):
+        return []
+    return metiers_nommes(texte, lexique)
 
 
 def fausses_absences(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict]:
@@ -631,7 +662,7 @@ def phrases_a_retirer_metiers(fautes: list[dict]) -> set[str]:
 
 
 def message_metiers(non_adosses: list[dict], interdites: list[dict], absences: list[dict] | None = None,
-                    sans_source: list[dict] | None = None) -> str:
+                    sans_source: list[dict] | None = None, sens: list[dict] | None = None) -> str:
     parts = []
     if non_adosses:
         parts.append(REECRITURE_METIERS.format(liste=", ".join(dict.fromkeys(x["metier"] for x in non_adosses))))
@@ -642,4 +673,6 @@ def message_metiers(non_adosses: list[dict], interdites: list[dict], absences: l
         parts.append(REECRITURE_ABSENCES.format(liste=" ; ".join(dict.fromkeys(f"« {x['phrase']} »" for x in absences))))
     if sans_source:
         parts.append(REECRITURE_ATTRIBUTION.format(liste=", ".join(dict.fromkeys(x["metier"] for x in sans_source))))
+    if sens:
+        parts.append(REECRITURE_SENS.format(liste=", ".join(dict.fromkeys(x["metier"] for x in sens))))
     return " ".join(parts)
