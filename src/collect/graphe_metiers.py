@@ -48,17 +48,22 @@ SOURCE_FICHES = "onisep_ideo_fiches_metiers"
 SOURCE_ACTIONS = "onisep_ideo_actions_es"
 SOURCE_ROME = "rome_4_0_v61"
 SOURCE_RNCP = "rncp_export_2026_10"
-ETAPES = {"concours": "concours:capes_externe:mathematiques",
-          "m2e": id_mention("master", "Professeur du second degré"),
-          "doctorat": id_mention("doctorat", "Mathématiques")}
+# v0.3 : les trois étapes génériques ont un type de noeud à elles, `etape` (un fait n'a qu'un type de portée, T-PORTEE ;
+# et une étape générique n'est pas une mention qui porte des fiches). `nature` dit ce qu'est l'étape.
+ETAPES = {"concours": "etape:capes_externe:mathematiques",
+          "m2e": "etape:m2e:professeur_second_degre",
+          "doctorat": "etape:doctorat:mathematiques"}
 NOEUDS_ETAPES = {
     ETAPES["concours"]: ("concours", "Concours externe du CAPES, section mathématiques", None),
-    ETAPES["m2e"]: ("diplome_national", "Master M2E, mention Professeur du second degré", "master"),
-    ETAPES["doctorat"]: ("diplome_national", "Doctorat en mathématiques", "doctorat"),
+    ETAPES["m2e"]: ("master", "Master M2E, mention Professeur du second degré", "master"),
+    ETAPES["doctorat"]: ("doctorat", "Doctorat en mathématiques", "doctorat"),
 }
 # R3 : un noeud métier ne porte que ces indicateurs, et aucun salaire.
 INDICATEURS_METIER = ("niveau_acces_metier", "voie_acces_metier", "competences_metier")
 INDICATEURS_ETAPE = ("etape_condition_acces", "etape_modalite", "etape_duree", "etape_remuneration", "etape_transition")
+# R2 (Matteo 11546) : les compétences ROME restent en base mais ne sont pas montrées (codes v3 parents trop larges) ;
+# la vue fait_metier_lu ne les rend pas.
+INDICATEURS_NON_MONTRES = ("competences_metier",)
 REGLES_ETAPES = ("capes_externe_bac3_2026", "m2e_laureats_2026", "doctorat_apres_master", "regle_relue_metier")
 URL_FICHE = "https://www.onisep.fr/http/redirection/metier/slug/{}"
 MILLESIME_FICHES = "Idéo-Fiches métiers du 15/09/2026"
@@ -83,6 +88,33 @@ def texte_page(p: Path) -> str:
         s = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", s, flags=re.S)
         s = html.unescape(re.sub(r"<[^>]+>", " ", s))
     return re.sub(r"\s+", " ", s).strip()
+
+
+_FICHES: dict[str, dict] | None = None
+
+
+def fiches_brutes() -> dict[str, dict]:
+    """Fiches métiers du brut Onisep (sha contrôlé par le verrou), par identifiant MET.n ; lues une fois."""
+    global _FICHES
+    if _FICHES is None:
+        from src.collect.ideo_fiches import normalize_all_metiers
+        from src.collect.sources_officielles import chemin_verifie
+        with zipfile.ZipFile(chemin_verifie(SOURCE_FICHES)) as z:
+            (nom,) = [n for n in z.namelist() if n.endswith(".xml")]
+            with z.open(nom) as fh:
+                _FICHES = {x["identifiant"]: x for x in normalize_all_metiers(ET.parse(fh).getroot().findall("metier"))}
+    return _FICHES
+
+
+def texte_source(nom: str, pages: dict[str, Path]) -> str:
+    """Texte où un extrait se relit : une page archivée, ou un champ d'une fiche du brut Onisep, désigné
+    `onisep_ideo_fiches_metiers:MET.n:champ` (R3, 11546 : l'extrait de MET.880 vient du brut, pas d'une page)."""
+    if nom in pages:
+        return texte_page(pages[nom])
+    m = re.fullmatch(rf"{SOURCE_FICHES}:(MET\.\d+):(\w+)", nom)
+    if m and m.group(1) in fiches_brutes():
+        return sans_html(fiches_brutes()[m.group(1)].get(m.group(2)))
+    raise KeyError(f"texte source inconnu : {nom}")
 
 
 def sans_html(s: str | None) -> str:
@@ -159,6 +191,8 @@ class Sources:
 @dataclass
 class ReferencesMetiers:
     relecture: dict[str, dict] = field(default_factory=dict)   # noeud de mention -> ligne relue
+    # Décision de Matteo sur un lien nommé (mention, métier) : prime sur la ligne de la mention (11546 : 4 retraits).
+    decides: dict[tuple, dict] = field(default_factory=dict)
     alias: dict[str, dict] = field(default_factory=dict)       # noeud de mention -> ligne d'alias
     etapes: list[dict] = field(default_factory=list)
 
@@ -174,20 +208,29 @@ class ReferencesMetiers:
                 raise ValueError(f"alias_mention_metier.csv : mention en double {x['mention_noeud']}")
             r.alias[x["mention_noeud"]] = x
         r.etapes = lire_csv(REFERENCES / "etapes_relevees.csv")
-        for x in [*r.relecture.values(), *r.alias.values(), *r.etapes]:
+        for x in lire_csv(REFERENCES / "liens_metiers_decides.csv"):
+            if (x["mention_noeud"], x["metier"]) in r.decides:
+                raise ValueError(f"liens_metiers_decides.csv : décision en double {x['mention_noeud']} -> {x['metier']}")
+            r.decides[(x["mention_noeud"], x["metier"])] = x
+        for x in [*r.relecture.values(), *r.alias.values(), *r.etapes, *r.decides.values()]:
             if x["statut"] == "valide" and (not x["relu_par"] or not x["relu_le"]):
                 raise ValueError(f"ligne valide sans relecteur ni date : {x}")
         return r
 
     @staticmethod
     def fichiers() -> list[Path]:
-        return [REFERENCES / n for n in ("relecture_mentions.csv", "alias_mention_metier.csv", "etapes_relevees.csv")] \
+        return [REFERENCES / n for n in ("relecture_mentions.csv", "alias_mention_metier.csv", "etapes_relevees.csv",
+                                         "liens_metiers_decides.csv")] \
             + sorted(PAGES.glob("*"))
 
 
-def statut_lien_mention(refs: ReferencesMetiers, mention: str, alias: bool) -> dict:
-    """Statut d'un lien mention vers métier : celui de la ligne de la mention, rabattu à `propose` si la jointure passe
-    par un alias qui n'est pas `valide` (R4 : les deux relectures sont nécessaires)."""
+def statut_lien_mention(refs: ReferencesMetiers, mention: str, alias: bool, metier: str | None = None) -> dict:
+    """Statut d'un lien mention vers métier : la décision sur ce lien s'il y en a une (elle prime), sinon celui de la ligne
+    de la mention, rabattu à `propose` si la jointure passe par un alias qui n'est pas `valide` (R4 : les deux
+    relectures sont nécessaires)."""
+    d = refs.decides.get((mention, metier))
+    if d is not None:
+        return {"statut": d["statut"], "relu_par": d["relu_par"] or None, "relu_le": d["relu_le"] or None}
     r = refs.relecture.get(mention)
     if r is None:
         return {"statut": "propose", "relu_par": None, "relu_le": None}
@@ -295,10 +338,10 @@ class Metiers:
                 self.comptes["mentions_FOR_sans_metier"] += 1
                 continue
             self.comptes["mentions_avec_metiers"] += 1
-            st = statut_lien_mention(self.refs, noeud, bool(alias))
             romes_rncp = set().union(*(self.s.rncp_rome.get(f"RNCP{n}", set()) for n in self.s.rncp(fo)))
             for x in sorted(fiches, key=lambda y: y["identifiant"]):
                 met = self.noeud_metier(x["identifiant"])
+                st = statut_lien_mention(self.refs, noeud, bool(alias), met)
                 self._lien(noeud, met, "accessible_avec", "onisep_formation_min_requise", source_id=SOURCE_FICHES,
                            preuve=f"{fo} « {self.s.for_libelle[fo]} » dans les formations minimales requises de "
                                   f"{x['identifiant']} ; {preuve_jointure}", **st)
@@ -309,10 +352,10 @@ class Metiers:
                     self.comptes["liens_rncp_vise"] += 1
 
     def etapes(self, mentions: dict[str, tuple[str, str]]) -> None:
-        for noeud, (type_noeud, libelle, type_formation) in NOEUDS_ETAPES.items():
+        for noeud, (nature, libelle, type_formation) in NOEUDS_ETAPES.items():
             if noeud not in self.g.noeud:
-                self.g.ajouter_noeud(noeud, type_noeud, libelle, "etape_generique", type_formation=type_formation,
-                                     attributs={"etape": True})
+                self.g.ajouter_noeud(noeud, "etape", libelle, "etape_generique", type_formation=type_formation,
+                                     attributs={"nature": nature})
         licences = sorted(k for k, (niv, _) in mentions.items() if niv == "licence")
         masters = sorted(k for k, (niv, _) in mentions.items() if niv == "master")
         for e in self.refs.etapes:
@@ -386,7 +429,7 @@ def vues(*, filtre_statut: bool = True, filtre_licence: bool = True, filtre_peri
     licence = f"AND s.licence_statut IN ({', '.join(repr(s) for s in LICENCES_EXPOSEES)})" if filtre_licence else ""
     periode = ("AND (f.periode_fin IS NULL OR CAST(f.periode_fin AS INTEGER) >= CAST(strftime('%Y', 'now') AS INTEGER))"
                if filtre_periode else "")
-    indicateurs = ", ".join(repr(i) for i in INDICATEURS_METIER + INDICATEURS_ETAPE)
+    indicateurs = ", ".join(repr(i) for i in INDICATEURS_METIER + INDICATEURS_ETAPE if i not in INDICATEURS_NON_MONTRES)
     return f"""
 CREATE VIEW metier_lu AS
 SELECT l.de AS de, d.libelle AS libelle_de, d.type_noeud AS type_de, d.type_formation AS niveau, l.vers AS metier,
@@ -417,7 +460,16 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
     from src.collect.graphe_debouches import LICENCES_EXPOSEES
     refs = refs or ReferencesMetiers.charger()
     q = lambda sql, *a: [tuple(r) for r in con.execute(sql, a).fetchall()]  # noqa: E731
-    pages = {n: texte_page(p) for n, p in Sources.charger_pages().items()}
+    archives = Sources.charger_pages()
+    textes: dict[str, str | None] = {}
+
+    def texte(nom: str) -> str | None:
+        if nom not in textes:
+            try:
+                textes[nom] = texte_source(nom, archives)
+            except KeyError:
+                textes[nom] = None
+        return textes[nom]
     mention = dict(q("SELECT noeud_id, valeur FROM identifiant WHERE systeme = 'mention_officielle_norme'"))
     exact = []
     for de, vers, preuve in q("SELECT de, vers, preuve FROM lien WHERE regle_id = 'onisep_formation_min_requise'"):
@@ -437,7 +489,7 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
             "SELECT de, vers, regle_id, statut, relu_par, relu_le, preuve, motif FROM lien WHERE nature IN "
             "('accessible_avec', 'poursuite_possible')"):
         if regle == "onisep_formation_min_requise":
-            att = statut_lien_mention(refs, de, "alias_mention_metier.csv:" in (preuve or ""))
+            att = statut_lien_mention(refs, de, "alias_mention_metier.csv:" in (preuve or ""), vers)
         else:
             ligne = next((e for e in refs.etapes if f"etapes_relevees.csv:{e['ligne_id']}" == motif), None)
             att = ({"statut": ligne["statut"], "relu_par": ligne["relu_par"] or None, "relu_le": ligne["relu_le"] or None}
@@ -448,22 +500,23 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
     for de, vers, preuve in q("SELECT de, vers, preuve FROM lien WHERE regle_id IN "
                               f"({', '.join(repr(r) for r in REGLES_ETAPES)})"):
         m = re.match(r"(\S+) : « (.*) »$", preuve or "", re.S)
-        if not m or m.group(1) not in pages or m.group(2) not in pages[m.group(1)]:
+        if not m or texte(m.group(1)) is None or m.group(2) not in texte(m.group(1)):
             extraits.append((de, vers, (preuve or "")[:80]))
     for fid, origine, val in q("SELECT fait_id, origine, valeur_texte FROM fait WHERE indicateur IN "
                                f"({', '.join(repr(i) for i in INDICATEURS_ETAPE)})"):
         page = (origine or "").split(" ; ")[0]
-        if page not in pages or (val or "") not in pages[page]:
+        if texte(page) is None or (val or "") not in texte(page):
             extraits.append((fid, page, (val or "")[:80]))
     fautes = {
         "T-METIER-EXACT": exact[:5],
         "T-METIER-RELU": relu[:5],
         "T-METIER-NATURE": q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
             JOIN noeud b ON b.noeud_id = l.vers WHERE
-              (l.nature IN ('accessible_avec', 'rncp_vise') AND (a.type_noeud <> 'diplome_national' OR b.type_noeud <> 'metier'))
+              (l.nature = 'accessible_avec' AND (a.type_noeud NOT IN ('diplome_national', 'etape') OR b.type_noeud <> 'metier'))
+           OR (l.nature = 'rncp_vise' AND (a.type_noeud <> 'diplome_national' OR b.type_noeud <> 'metier'))
            OR (b.type_noeud = 'metier' AND l.nature NOT IN ('accessible_avec', 'rncp_vise'))
-           OR (l.nature = 'poursuite_possible' AND (a.type_noeud NOT IN ('diplome_national', 'concours')
-                                                    OR b.type_noeud NOT IN ('diplome_national', 'concours')))
+           OR (l.nature = 'poursuite_possible' AND (a.type_noeud NOT IN ('diplome_national', 'etape')
+                                                    OR b.type_noeud <> 'etape'))
             LIMIT 5"""),
         "T-METIER-SANS-SALAIRE": q(f"""SELECT f.fait_id FROM fait f JOIN noeud n ON n.noeud_id = f.portee
             WHERE n.type_noeud = 'metier' AND f.indicateur NOT IN ({', '.join(repr(i) for i in INDICATEURS_METIER)})
@@ -480,6 +533,9 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
             ON s.source_id = fl.source_id WHERE s.licence_statut NOT IN ({', '.join(repr(s) for s in LICENCES_EXPOSEES)})
             LIMIT 5"""),
         "T-ETAPE-EXTRAIT": extraits[:5],
+        # Une décision sur un lien nommé qui ne désigne aucun lien construit ne décide rien : refusée.
+        "T-METIER-DECIDE": [k for k in sorted(refs.decides) if not q(
+            "SELECT 1 FROM lien WHERE de = ? AND vers = ? AND nature = 'accessible_avec'", *k)][:5],
         "T-ETAPE-PERIODE": q("""SELECT portee, indicateur, periode_fin FROM fait_metier_lu WHERE periode_fin IS NOT NULL
             AND CAST(periode_fin AS INTEGER) < CAST(strftime('%Y', 'now') AS INTEGER) LIMIT 5"""),
     }
@@ -506,8 +562,10 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
                     (de, met, SOURCE_FICHES, "FOR.11137 « licence mention mathématiques » dans les formations minimales "
                      "requises de X ; jointure exacte"))
     elif nom == "metier_sans_relecture":
+        # Depuis 11546 les mentions sont relues : le sabotage rend lisible un lien que Matteo a retiré, ou, à défaut, un
+        # lien encore à relire.
         con.execute("UPDATE lien SET statut = 'valide', relu_par = 'Matteo', relu_le = '2026-10-05' WHERE rowid = "
-                    "(SELECT min(rowid) FROM lien WHERE regle_id = 'onisep_formation_min_requise')")
+                    "(SELECT min(rowid) FROM lien WHERE regle_id = 'onisep_formation_min_requise' AND statut <> 'valide')")
     elif nom == "metier_sens_observe":
         met = un("SELECT noeud_id FROM noeud WHERE type_noeud = 'metier' ORDER BY noeud_id")[0]
         de = un("SELECT id FROM formation WHERE type = 'master' ORDER BY id")[0]
@@ -528,6 +586,10 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
     elif nom == "metier_statut_expose":
         con.executescript("DROP VIEW metier_lu; DROP VIEW etape_lue; DROP VIEW fait_metier_lu;"
                           + vues(filtre_statut=False))
+    elif nom == "metier_decision_orpheline":
+        # Le lien qu'une décision de Matteo désigne disparaît : la décision ne décide plus rien.
+        de, vers = sorted(ReferencesMetiers.charger().decides)[0]
+        con.execute("DELETE FROM lien WHERE de = ? AND vers = ? AND nature IN ('accessible_avec', 'rncp_vise')", (de, vers))
     elif nom == "etape_extrait_paraphrase":
         con.execute("UPDATE lien SET preuve = replace(preuve, 'accessible à bac+3', 'accessible dès le bac') "
                     "WHERE regle_id = 'capes_externe_bac3_2026'")
@@ -543,7 +605,9 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
 
 
 def _un_lien_lisible(con: sqlite3.Connection) -> None:
-    """Pour un sabotage de licence : un lien rendu lisible par sa ligne de relecture (simulée dans la base seulement),
-    sinon la vue est vide et le contrôle ne peut rien voir (il passerait vert sans rien prouver)."""
+    """Pour un sabotage de licence : si aucun lien n'est lisible, en rendre un lisible (dans la base seulement), sinon la
+    vue est vide et le contrôle ne peut rien voir (il passerait vert sans rien prouver)."""
+    if con.execute("SELECT 1 FROM metier_lu LIMIT 1").fetchone():
+        return
     con.execute("UPDATE lien SET statut = 'exact_code' WHERE rowid = (SELECT min(rowid) FROM lien "
                 "WHERE regle_id = 'onisep_formation_min_requise')")

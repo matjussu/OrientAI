@@ -170,7 +170,7 @@ CREATE TABLE noeud (
     noeud_id TEXT PRIMARY KEY,
     type_noeud TEXT NOT NULL CHECK (type_noeud IN ('formation', 'etablissement', 'diplome_etablissement',
         'diplome_national', 'filiere', 'groupe', 'classe_seconde_annee', 'cible', 'national', 'domaine',
-        'metier', 'concours')),
+        'metier', 'etape')),
     libelle TEXT NOT NULL,
     type_formation TEXT,
     formation_id TEXT REFERENCES formation(id),

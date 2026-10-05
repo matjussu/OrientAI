@@ -4,9 +4,9 @@ La base est celle de la construction métiers : `METIERS_BASE=<chemin>` (par dé
 reconnue à ses noeuds `metier`. Sans elle, les tests qui la lisent sont ignorés ; le rapport de phase B les joue avec
 la base construite et compte les ignorés (0 attendu).
 
-Témoins de l'outil (contrat 7.2) : sur une COPIE de la base où la relecture de Matteo est simulée (liens passés
-`valide` par « simulation-test », faits d'étape écrits comme le ferait une ligne valide). Rien n'est écrit dans les
-fichiers de référence : la relecture réelle reste à faire, et la base construite reste toute `propose`.
+Depuis la relecture de Matteo (11546), la base porte ses décisions : 23 mentions et 2 alias valides, 4 liens retirés,
+étapes L1 à L4 et F1 à F10 valides, L5 (doctorat vers MET.880) à relire. Les témoins qui demandent un autre état
+(alias non relu, L5 validée) le simulent sur une COPIE, jamais dans les fichiers de référence.
 """
 from __future__ import annotations
 
@@ -44,6 +44,7 @@ CIBLES = {
     "metier_salaire": "T-METIER-SANS-SALAIRE",
     "metier_source_fermee": "T-METIER-LICENCE",
     "metier_statut_expose": "T-METIER-STATUT",
+    "metier_decision_orpheline": "T-METIER-DECIDE",
     "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT",
     "etape_transition_echue": "T-ETAPE-PERIODE",
 }
@@ -60,21 +61,10 @@ def copie(tmp_path: Path) -> Path:
     return c
 
 
-def relecture_simulee(chemin: Path, *, alias: bool) -> None:
-    """Simule la relecture de Matteo sur une copie : liens métiers et étapes `valide`, faits d'étape écrits.
-    `alias=False` laisse `propose` les liens qui passent par une ligne d'alias (témoin MIASHS)."""
+def simuler(chemin: Path, sql: str) -> None:
+    """Un autre état de relecture, sur une copie seulement (témoins)."""
     with sqlite3.connect(chemin) as con:
-        cond = "" if alias else "AND preuve NOT LIKE '%alias_mention_metier.csv%'"
-        con.execute(f"UPDATE lien SET statut = 'valide', relu_par = ?, relu_le = '2026-10-05' WHERE nature IN "
-                    f"('accessible_avec', 'poursuite_possible') {cond}", (SIMULATION,))
-        g = gd.Graphe()
-        for e in gm.ReferencesMetiers.charger().etapes:
-            if e["objet"] == "fait":
-                g.ajouter_fait(gm.fait_etape(e))
-        cols = [r[1] for r in con.execute("PRAGMA table_info(fait)")]
-        for f in g.fait.values():
-            con.execute(f"INSERT INTO fait ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
-                        [f.get(c) for c in cols])
+        con.execute(sql)
 
 
 # ── Construction ───────────────────────────────────────────────────────────────────────────
@@ -106,27 +96,40 @@ def test_page_alteree_refusee(monkeypatch):
 
 
 def test_extraits_releves_se_relisent_dans_leur_page():
-    pages = {n: gm.texte_page(p) for n, p in gm.Sources.charger_pages().items()}
     etapes = gm.ReferencesMetiers.charger().etapes
-    assert len(etapes) == 14
+    assert len(etapes) == 15
     for e in etapes:
-        assert e["extrait"] in pages[e["page"]], e["ligne_id"]
-        assert e["statut"] == "propose" and not e["relu_par"], "un relevé n'est pas une validation (P6)"
+        assert e["extrait"] in gm.texte_source(e["page"], gm.Sources.charger_pages()), e["ligne_id"]
+        attendu = ("propose", "") if e["ligne_id"] == "L5" else ("valide", "Matteo")
+        assert (e["statut"], e["relu_par"]) == attendu, e["ligne_id"]
 
 
-def test_relecture_et_alias_naissent_a_relire():
+def test_relecture_11546_recopiee():
     refs = gm.ReferencesMetiers.charger()
-    assert len(refs.relecture) == 23 and {x["statut"] for x in refs.relecture.values()} == {"propose"}
-    assert {x["FOR"] for x in refs.alias.values()} == {"FOR.10455", "FOR.11886"}
+    assert len(refs.relecture) == 23
+    assert {(x["statut"], x["relu_par"], x["message"]) for x in refs.relecture.values()} == {("valide", "Matteo", "11546")}
+    assert {(x["FOR"], x["statut"], x["relu_par"]) for x in refs.alias.values()} == {
+        ("FOR.10455", "valide", "Matteo"), ("FOR.11886", "valide", "Matteo")}
+    assert {(m, x["statut"]) for (_, m), x in refs.decides.items()} == {
+        ("met:MET.554", "rejete"), ("met:MET.436", "rejete"), ("met:MET.28", "rejete"), ("met:MET.762", "rejete")}
 
 
 @SANS_BASE
-def test_rien_n_est_lisible_avant_relecture():
+def test_seul_ce_qui_est_relu_est_lisible():
     con = lecture(BASE)
-    assert con.execute("SELECT count(*) FROM metier_lu").fetchone()[0] == 0
-    assert con.execute("SELECT count(*) FROM etape_lue").fetchone()[0] == 0
-    assert con.execute("SELECT count(*) FROM lien WHERE nature IN ('accessible_avec', 'poursuite_possible') "
-                       "AND statut <> 'propose'").fetchone()[0] == 0
+    lus = {(r[0], r[1]) for r in con.execute("SELECT de, metier FROM metier_lu")}
+    valides = {(r[0], r[1]) for r in con.execute("SELECT de, vers FROM lien WHERE nature = 'accessible_avec' AND "
+                                                  "statut = 'valide'")}
+    assert lus == valides and len(lus) == 81
+    assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
+    assert (gm.ETAPES["doctorat"], "met:MET.880") not in lus              # L5 à relire (R3)
+
+
+@SANS_BASE
+def test_competences_gardees_en_base_mais_non_montrees():
+    con = lecture(BASE)
+    assert con.execute("SELECT count(*) FROM fait WHERE indicateur = 'competences_metier'").fetchone()[0] > 0
+    assert con.execute("SELECT count(*) FROM fait_metier_lu WHERE indicateur = 'competences_metier'").fetchone()[0] == 0
 
 
 @SANS_BASE
@@ -151,7 +154,6 @@ def outils_relus(tmp_path_factory):
         pytest.skip("base métiers non construite (METIERS_BASE)")
     from src.v2.outils import Outils
     c = copie(tmp_path_factory.mktemp("relue"))
-    relecture_simulee(c, alias=False)
     o = Outils(chemin_base=c, conversation=True, fil=True)
     o.activer_metiers()
     return o
@@ -166,24 +168,47 @@ def _appel(o, **kw):
 def test_master_actuariat_donne_actuaire(outils_relus):
     r = _appel(outils_relus, mention="master Actuariat")
     assert "actuaire" in r.meta["metiers"] and mt.LIBELLE_METIERS in r.texte and mt.PRECISION_SENS in r.texte
+    assert "compétence" not in r.texte.lower()                            # R2
 
 
-def test_alias_non_relu_cache_les_metiers_miashs(outils_relus):
-    r = _appel(outils_relus, mention="master Mathématiques et informatique appliquées aux sciences humaines et "
-                                     "sociales - MIASHS")
-    assert r.meta["nb"] == 0
+MIASHS = "master Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS"
 
 
-def test_alias_relu_rend_data_scientist(tmp_path):
+def test_alias_relu_rend_data_scientist(outils_relus):
+    assert any("data scientist" in m for m in _appel(outils_relus, mention=MIASHS).meta["metiers"])
+
+
+def test_alias_non_relu_cache_les_metiers_miashs(tmp_path):
     if not _base_metiers():
         pytest.skip("base métiers non construite")
     from src.v2.outils import Outils
     c = copie(tmp_path)
-    relecture_simulee(c, alias=True)
+    simuler(c, "UPDATE lien SET statut = 'propose', relu_par = NULL, relu_le = NULL WHERE preuve LIKE "
+               "'%alias_mention_metier.csv%'")
     o = Outils(chemin_base=c, conversation=True, fil=True)
     o.activer_metiers()
-    r = _appel(o, mention="master Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS")
-    assert any("data scientist" in m for m in r.meta["metiers"])
+    assert _appel(o, mention=MIASHS).meta["nb"] == 0
+
+
+def test_metier_retire_n_est_pas_rendu(outils_relus):
+    r = _appel(outils_relus, mention="licence Informatique")
+    assert "technicien/ne de maintenance en informatique" not in r.texte and r.meta["nb"] > 0
+
+
+def test_enseignant_chercheur_seulement_apres_relecture_de_l5(tmp_path):
+    if not _base_metiers():
+        pytest.skip("base métiers non construite")
+    from src.v2.outils import Outils
+    c = copie(tmp_path)
+    o = Outils(chemin_base=c, conversation=True, fil=True)
+    o.activer_metiers()
+    r = _appel(o, mention="master Actuariat")
+    assert "Doctorat en mathématiques" in r.texte and "enseignant/e-chercheur" not in r.texte
+    simuler(c, f"UPDATE lien SET statut = 'valide', relu_par = '{SIMULATION}', relu_le = '2026-10-05' "
+               f"WHERE vers = 'met:MET.880'")
+    o = Outils(chemin_base=c, conversation=True, fil=True)
+    o.activer_metiers()
+    assert "enseignant/e-chercheur" in _appel(o, mention="master Actuariat").texte
 
 
 def test_licence_maths_passe_par_les_masters_et_le_concours(outils_relus):
@@ -278,3 +303,20 @@ def test_catalogue_v2g_inchange_et_v2h_ajoute_metiers_a_la_fin():
     assert empreinte(catalogue(True, True, True)) == "e8aff404c622"
     v2h = catalogue(False, True, True, True)
     assert v2h[:-1] == catalogue(False, True, True) and v2h[-1]["function"]["name"] == "metiers"
+
+
+def test_api_v2h_fabrique_metiers_et_garde_ses_empreintes(monkeypatch):
+    from src.api import v2 as sv2
+
+    class OutilsMetiers:
+        conversation, fil, metiers_actif = True, True, True
+
+    monkeypatch.setenv("MISTRAL_API_KEY", "test")
+    monkeypatch.setattr(sv2, "VERSION", "v2h")
+    _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
+    assert pipeline.metiers and pipeline.fil and pipeline.catalogue[-1]["function"]["name"] == "metiers"
+    assert sv2.attendu() is sv2.ATTENDU_V2H and sv2.ATTENDU_V2H["src_v2_sha"] == sv2.sha_src_v2()
+    monkeypatch.setattr(sv2, "VERSION", "v2g")
+    _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
+    assert not pipeline.metiers and not any(t["function"]["name"] == "metiers" for t in pipeline.catalogue)
+    assert sv2.attendu() is sv2.ATTENDU

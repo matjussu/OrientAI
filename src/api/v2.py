@@ -39,7 +39,7 @@ RACINE = Path(__file__).resolve().parents[2]
 # CONTRAT-F2, sections 10 et 11). `ORIENTIA_V2_VERSION=v2f` exige les empreintes de la v2f mesurée (lot B), que ce code
 # ne porte plus : elle refuse de démarrer, et le retour arrière passe par le revert du merge, pas par la variable.
 # Toute autre valeur refuse de démarrer.
-VERSIONS = ("v2f", "v2g")
+VERSIONS = ("v2f", "v2g", "v2h")
 VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2g"
 PROMPT = "v4"
 
@@ -68,11 +68,30 @@ ATTENDU_V2F = {
 }
 
 
+# Empreintes de la v2h (contrat Métiers v0.3, ordre 2026-10-05-1505) : branche docs/metiers-contrat, base métiers relue
+# (11546), mesurées le 05/10 avant le banc de A à Z (go de Matteo 11548). Servie seulement par une instance LOCALE
+# (`ORIENTIA_V2_VERSION=v2h`) ; la version par défaut reste la v2g, dont ATTENDU ne change pas.
+ATTENDU_V2H = {
+    "src_v2_sha": "24fb00aec98e",
+    "prompt_fichier_sha": "380505e5c9ff",
+    "base_sha256": "b7cb3f4b4053401cc5d67706f7dcf8620ca6ff173353aad1785b0654e7399ed2",
+    "corpus_sha": "fd3d2ac321f1",
+}
+def avec_fil() -> bool:
+    """Filtre domaines, suites, C4 : v2g et v2h. Lu à l'appel (une version changée en test doit être vue)."""
+    return VERSION in ("v2g", "v2h")
+
+
+def avec_metiers() -> bool:
+    """Outil metiers et C5 : v2h seulement."""
+    return VERSION == "v2h"
+
+
 def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return ATTENDU if VERSION == "v2g" else ATTENDU_V2F
+    return {"v2g": ATTENDU, "v2f": ATTENDU_V2F, "v2h": ATTENDU_V2H}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -156,7 +175,7 @@ def fabrique_mistral(outils) -> Callable[[], tuple[Any, Any]]:
     def fabriquer():
         client = ClientCompte(Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS))
         return client, Pipeline(client, outils=outils, prompt=PROMPT, echeance_s=ECHEANCE_S, connaissance=True,
-                                conversation=True, fil=VERSION == "v2g")
+                                conversation=True, fil=avec_fil(), metiers=avec_metiers())
     return fabriquer
 
 
@@ -211,7 +230,9 @@ def demarrer() -> ServiceV2:
 
     base = chemin_base()
     mesure = verifier_empreintes(base)
-    outils = Outils(chemin_base=base, conversation=True, fil=VERSION == "v2g")
+    outils = Outils(chemin_base=base, conversation=True, fil=avec_fil())
+    if avec_metiers():
+        outils.activer_metiers()
     outils.corpus.index_semantique()          # refuse un index d'une autre version du corpus (comme v2e6)
     empreinte = {"modele": MODELE, "modele_filtre": MODELE_FILTRE, "serveur": SERVEUR, "prompt": PROMPT,
                  "prompt_fichier_sha": mesure["prompt_fichier_sha"], "src_v2_sha": mesure["src_v2_sha"],
@@ -359,7 +380,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             fin_tour["cout_usd"] = cout_usd(usage)
             fin_tour["profil_champs"] = sorted(k for k, v in (trace.get("profil_apres") or {}).items() if v)
             fin_tour["garanties"] = {"adosses": trace.get("garantie_adosses"), "citations": trace.get("garantie_citations")}
-            if VERSION == "v2g":
+            if avec_fil():
                 # Re-banc F3 (CONTRAT-F2, section 6) : C4 compté à part, et les appels d'outils avec leurs arguments
                 # (filtre domaines, suites). Mesure seulement, jamais dans la trame d'un élève.
                 fin_tour["fil"] = {
@@ -368,6 +389,13 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
                     "phrases_retirees": trace.get("phrases_retirees"),
                     "appels": [{"nom": o.get("nom"), "arguments": o.get("arguments"), "erreur": o.get("erreur")}
                                for o in trace.get("outils") or []]}
+            if avec_metiers():
+                # Banc de A à Z (contrat Métiers, section 10) : C5 et les métiers rendus par l'outil. Mesure seulement.
+                fin_tour["metiers"] = {
+                    "garantie_metiers": trace.get("garantie_metiers"), "c5_declenche": trace.get("c5_declenche", False),
+                    "metiers_nommes": trace.get("metiers_nommes"),
+                    "metiers_rendus": [m for o in trace.get("outils") or [] if o.get("nom") == "metiers"
+                                       for m in ((o.get("meta") or {}).get("metiers") or [])]}
         yield trame(fin_tour)
         _journal(request_id, cid, t0, r=r, usage=usage)
     finally:

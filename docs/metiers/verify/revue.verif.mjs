@@ -29,7 +29,7 @@ for (const device of ['mobile', 'desktop']) {
       liensVides: [...document.querySelectorAll('a')].filter((a) => !a.getAttribute('href')).length,
     }));
     const tag = `${device}/${scheme}`;
-    check(m.cartes === 23 + 14, `${tag} : 37 cartes (23 mentions, 14 étapes), vu ${m.cartes}`);
+    check(m.cartes === 23 + 15, `${tag} : 38 cartes (23 mentions, 15 étapes), vu ${m.cartes}`);
     check(m.debordement <= 0 && m.larges === 0, `${tag} : aucun défilement horizontal (écart ${m.debordement}, ${m.larges} éléments hors cadre)`);
     check(m.titre === 'Revue des métiers', `${tag} : titre`);
     check(m.liensVides === 0, `${tag} : aucun lien sans cible`);

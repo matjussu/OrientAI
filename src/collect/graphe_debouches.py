@@ -113,6 +113,7 @@ SABOTAGES = {
     "metier_salaire": "T-METIER-SANS-SALAIRE : un salaire porté par un noeud métier",
     "metier_source_fermee": "T-METIER-LICENCE : la source des fiches « non établie » rendue par metier_lu",
     "metier_statut_expose": "T-METIER-STATUT : metier_lu et etape_lue rendent aussi les liens propose",
+    "metier_decision_orpheline": "T-METIER-DECIDE : une décision de Matteo qui ne désigne plus aucun lien construit",
     "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT : l'extrait d'un lien d'étape paraphrasé",
     "etape_transition_echue": "T-ETAPE-PERIODE : une disposition transitoire échue rendue par fait_metier_lu",
 }

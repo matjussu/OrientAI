@@ -2,7 +2,44 @@
 
 Ordre 2026-10-05-1505, go de Matteo 11541 (contrat `docs/metiers/CONTRAT-metiers.md` v0.2). Écrit par Claudette le
 05/10/2026. **Rien en prod** : aucune variable Railway, aucun déploiement, aucun merge, aucun appel payant, aucun banc.
-Tous les liens métiers sont `propose` : rien n'est lisible par un élève tant que Matteo n'a pas relu la page de revue.
+**Mise à jour du soir : relecture de Matteo appliquée (11546), contrat v0.3** (section 0 ci-dessous). Base finale
+`b7cb3f4b4053` (empreinte canonique `8351cdae5ba4`). Les sections 3 à 5 décrivent la première construction, toute
+`propose` (`7adae9743b62`) ; leurs preuves ont été rejouées sur la base finale (section 0).
+
+## 0. Relecture de Matteo (11546) et reconstruction
+
+Recopie par `docs/metiers/relecture_11546.py` (rejouable ; relu_par Matteo, message 11546) :
+- 23 mentions et 2 alias `valide` ;
+- R1 : 4 liens retirés, chacun par une décision par lien (`data/reference/metiers/liens_metiers_decides.csv`,
+  identifiants lus dans la base par leur libellé exact) : licence Informatique, technicien/ne de maintenance en
+  informatique (MET.554) ; licence Physique, électromécanicien/ne (MET.436) ; licence Économie et gestion, assistant/e
+  commercial/e (MET.28) ; licence Gestion, conseiller/ère relation client à distance (MET.762) ;
+- R2 : compétences ROME gardées en base (35 faits), hors de la vue `fait_metier_lu` et de l'outil ;
+- R3 : ligne L5, doctorat en mathématiques vers MET.880 « enseignant/e-chercheur/euse », **`propose`**, extrait découpé
+  par script dans le champ `acces_metier_description` du brut Onisep du 15/09/2026, texte exact :
+
+  > Pour accéder aux postes de maîtres de conférences, les étudiants doivent être titulaires d'un doctorat et être
+  > qualifiés aux fonctions de maître de conférences par une section du CNU (Conseil national des universités).
+
+- R4 : mentions non maths du fil avec les métiers de leur discipline, rien à changer ;
+- étapes L1 à L4 et F1 à F10 `valide`.
+
+**Un écart de conception trouvé en reconstruisant** : la première reconstruction a été refusée par T-PORTEE (garde
+existante) : une fois validés, les faits d'étape étaient portés à la fois par un noeud `concours` et par des noeuds
+`diplome_national`, alors qu'un indicateur n'a qu'un type de portée. Plutôt que relâcher T-PORTEE, les trois étapes
+génériques ont pris un type à elles, `etape` (contrat v0.3). Conséquence heureuse : le resserrement de T-FIL-NIVEAU de
+la première construction n'a plus de raison d'être et il est annulé (fichier revenu à l'identique de `main`).
+
+Base finale `b7cb3f4b4053` : 81 liens mention ou étape vers métier `valide` (80 Onisep + M2E vers MET.85), 4 `rejete`,
+1 `propose` (L5) ; 24 liens d'étape `valide` ; 10 faits d'étape écrits ; 49 métiers (MET.880 en plus).
+
+Preuves rejouées sur la base finale :
+- identité : 27 711 sorties identiques à l'octet (v2g), témoin positif à 4 écarts sur la seule fiche modifiée
+  (`docs/metiers/mesures/preuve_identite.json`) ;
+- `tests/test_metiers.py` : 36 verts, 0 ignoré (dont : retrait R1 non rendu, compétences absentes de la vue et de
+  l'outil, MIASHS sans alias relu ne rend rien, enseignant-chercheur absent tant que L5 n'est pas relue et présent sur
+  une copie où elle l'est) ; suite complète : 4 060 verts, rouges seulement les deux gardes d'empreinte (attendues) ;
+- sabotages : section 4.2 (10 sabotages depuis la v0.3, dont `metier_decision_orpheline`).
 
 ## 1. Ce qui est livré
 
@@ -65,25 +102,27 @@ mm:1501103JZDP5 augmenté de 1 sur une copie fait apparaître 4 écarts, tous su
 
 ### 4.2 Contrôles et sabotages (contrat 7.3)
 
-Base propre : 0 faute bloquante. `docs/metiers/mesures/sabotages.json` : 9 constructions complètes, une par sabotage,
-l'une après l'autre, sur le code final ; chacune s'arrête (code 1) et fait rougir SON contrôle.
+Base propre : 0 faute bloquante. `docs/metiers/mesures/sabotages.json` (rejoué sur la base relue, contrat v0.3) :
+10 constructions complètes, une par sabotage, l'une après l'autre, sur le code final ; chacune s'arrête (code 1) et fait
+rougir SON contrôle.
 
 | Sabotage | Contrôle visé | Contrôles rouges |
 |---|---|---|
 | `metier_brut_altere` | T-SOURCE | T-SOURCE |
-| `metier_par_ressemblance` | T-METIER-EXACT | T-METIER-EXACT |
+| `metier_par_ressemblance` | T-METIER-EXACT | T-METIER-EXACT, T-METIER-RELU |
 | `metier_sans_relecture` | T-METIER-RELU | T-METIER-RELU |
 | `metier_sens_observe` | T-METIER-NATURE | T-METIER-NATURE, T-METIER-EXACT |
 | `metier_salaire` | T-METIER-SANS-SALAIRE | T-METIER-SANS-SALAIRE, T-PORTEE |
-| `metier_source_fermee` | T-METIER-LICENCE | T-METIER-LICENCE, T-METIER-RELU |
+| `metier_source_fermee` | T-METIER-LICENCE | T-METIER-LICENCE |
 | `metier_statut_expose` | T-METIER-STATUT | T-METIER-STATUT |
+| `metier_decision_orpheline` | T-METIER-DECIDE | T-METIER-DECIDE |
 | `etape_extrait_paraphrase` | T-ETAPE-EXTRAIT | T-ETAPE-EXTRAIT |
-| `etape_transition_echue` | T-ETAPE-PERIODE | T-ETAPE-PERIODE, T-ETAPE-EXTRAIT, T-PORTEE |
+| `etape_transition_echue` | T-ETAPE-PERIODE | T-ETAPE-PERIODE, T-ETAPE-EXTRAIT |
 
 Les rouges en plus viennent de la forme du sabotage, pas d'une garde qui se trompe : le lien `mene_a_observe` saboté
-porte la règle Onisep sans preuve lisible (T-METIER-EXACT) ; un fait inséré à la main n'a pas la portée de son
-indicateur (T-PORTEE) ni d'extrait relevé (T-ETAPE-EXTRAIT) ; pour que la vue ait quelque chose à montrer, le sabotage
-de licence rend un lien lisible sans relecture (T-METIER-RELU). Chaque contrôle visé est aussi testé seul sur une copie
+porte la règle Onisep sans preuve lisible (T-METIER-EXACT) ; un salaire inséré à la main n'a pas la portée de son
+indicateur (T-PORTEE) ; une transition insérée à la main n'a pas d'extrait relevé (T-ETAPE-EXTRAIT) ; le lien inséré
+par ressemblance n'a pas de ligne de relecture (T-METIER-RELU). Chaque contrôle visé est aussi testé seul sur une copie
 de la base (`tests/test_metiers.py` : cible absente avant le sabotage, présente après).
 
 Un premier passage des sabotages a été arrêté à 3 sur 9 (tous rouges sur leur cible) : le code de la couche devait

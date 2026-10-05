@@ -24,10 +24,8 @@ PRECISION_SENS = ("L'Onisep cite ce diplôme comme formation minimale pour exerc
                   "ce que font les diplômés.")
 LIBELLE_APRES_MASTER = "Après un master {mention}, l'Onisep cite"
 SANS_SALAIRE = "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
-SANS_COMPETENCES = "compétences non disponibles pour ce métier"
 PAS_RELIE = "je n'ai pas encore relié cette formation à des métiers (seul le fil des maths l'est, après relecture)."
 SANS_METIER_DIRECT = "l'Onisep ne décrit pas de métier pour cette mention seule"
-NB_COMPETENCES = 4
 VUES = {"metier_lu", "etape_lue", "fait_metier_lu", "lien_lu"}
 
 
@@ -61,12 +59,9 @@ def _faits(con, portee: str) -> dict[str, list[tuple[str, str, str | None]]]:
 
 
 def _ligne_metier(con, noeud: str, libelle: str, url: str | None) -> str:
-    f = _faits(con, noeud)
-    niveau = f.get("niveau_acces_metier", [(None,)])[0][0]
-    comp = f.get("competences_metier", [(None,)])[0][0]
-    comp = " ; ".join(comp.split(" ; ")[:NB_COMPETENCES]) if comp else SANS_COMPETENCES
-    morceaux = [f"niveau d'accès : {niveau}" if niveau else None, f"compétences principales : {comp}",
-                f"fiche Onisep : {url}" if url else None]
+    # R2 (Matteo 11546) : pas de compétences ROME montrées (codes v3 parents trop larges) ; la vue ne les rend pas.
+    niveau = _faits(con, noeud).get("niveau_acces_metier", [(None,)])[0][0]
+    morceaux = [f"niveau d'accès : {niveau}" if niveau else None, f"fiche Onisep : {url}" if url else None]
     return f"- {libelle} (" + " ; ".join(x for x in morceaux if x) + ")"
 
 

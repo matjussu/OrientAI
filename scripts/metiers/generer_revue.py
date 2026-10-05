@@ -75,7 +75,7 @@ def donnees(con: sqlite3.Connection) -> dict:
                          "alias": alias.get(noeud), "statut": x["statut"], "relu_par": x["relu_par"]})
     mentions.sort(key=lambda m: (m["niveau"] != "licence", -m["fiches"], m["libelle"]))
     releves = json.loads((REFERENCES / "sources/releves.json").read_text(encoding="utf-8"))
-    etapes = [{**x, "url": releves[x["page"]]["url"]} for x in lire_csv(REFERENCES / "etapes_relevees.csv")]
+    etapes = [{**x, "url": (releves.get(x["page"]) or {}).get("url")} for x in lire_csv(REFERENCES / "etapes_relevees.csv")]
     libelles = dict(q("SELECT noeud_id, libelle FROM noeud WHERE noeud_id IN (SELECT de FROM lien WHERE nature = "
                       "'poursuite_possible' UNION SELECT vers FROM lien WHERE nature IN ('poursuite_possible', "
                       "'accessible_avec'))"))
@@ -113,7 +113,8 @@ def page(d: dict, empreinte: str, base_sha: str) -> str:
 <style>{CSS}</style></head><body><main>
 <h1>Revue des métiers du fil des maths</h1>
 <p>Ce que l'Onisep cite comme métiers accessibles avec chaque diplôme du fil, et les étapes vers le professorat et le
-doctorat. Rien de cette page n'est montré aux élèves tant que tu ne l'as pas validé.</p>
+doctorat. Relecture de Matteo recopiée (message 11546) ; reste à relire : le lien doctorat vers enseignant-chercheur (L5).
+Seul ce qui est validé est montré aux élèves.</p>
 <p class="doux">{len(m)} mentions, {nb_metiers} métiers distincts, {len(d['etapes'])} extraits d'étapes. Base
 <code>{e(base_sha)}</code>, références <code>{e(empreinte)}</code>. Source des métiers : Onisep, Idéo-Fiches métiers
 (15/09/2026), licence ODbL. Le sens est « l'Onisep cite ce diplôme comme formation minimale pour exercer le métier »,
@@ -126,7 +127,7 @@ ne valide jamais une ligne.</p></div>
     for niveau, titre in (("licence", "Licences"), ("master", "Masters")):
         parts.append(f'<h2 id="{niveau}s">{titre}</h2>')
         for x in (y for y in m if y["niveau"] == niveau):
-            statut = ('<span class="pastille ok">validée</span>' if x["statut"] == "valide"
+            statut = (f'<span class="pastille ok">validée ({e(x["relu_par"])})</span>' if x["statut"] == "valide"
                       else '<span class="pastille alerte">à relire</span>')
             ids = []
             if x["for"]:
@@ -136,7 +137,8 @@ ne valide jamais une ligne.</p></div>
             jointure = ""
             if x["alias"]:
                 a = x["alias"]
-                jointure = (f'<p class="doux">Rapproché par un alias à relire : « {e(a["libelle_onisep"])} » '
+                etat = "validé par " + a["relu_par"] if a["statut"] == "valide" else "à relire"
+                jointure = (f'<p class="doux">Rapproché par un alias ({e(etat)}) : « {e(a["libelle_onisep"])} » '
                             f'({e(a["FOR"])}). {e(a["note"])}</p>')
             corps = ""
             if x["metiers"]:
@@ -144,8 +146,10 @@ ne valide jamais une ligne.</p></div>
                     f'<li><span class="nom">{e(t["libelle"])}</span>'
                     + (f' <span class="pastille">{e(t["niveau"])}</span>' if t["niveau"] else "")
                     + (f' <span class="pastille ok">le RNCP cite aussi ce code ROME</span>' if t["rncp_aussi"] else "")
+                    + (' <span class="pastille alerte">retiré par Matteo</span>' if t["statut"] == "rejete" else "")
                     + f'<br><span class="doux">ROME {e(", ".join(t["rome"]) or "aucun")}'
-                    + (f' ; {e(" ; ".join(t["competences"]))}' if t["competences"] and t["competences"][0] else "")
+                    + (f' ; compétences ROME, non montrées à l\'élève (R2) : {e(" ; ".join(t["competences"]))}'
+                       if t["competences"] and t["competences"][0] else "")
                     + "</span>" + (f'<br><a href="{e(t["url"])}">fiche Onisep</a>' if t["url"] else "") + "</li>"
                     for t in x["metiers"]) + "</ul>"
                 question = "Ces métiers peuvent-ils être montrés pour cette mention ?"
@@ -166,10 +170,12 @@ ne valide jamais une ligne.</p></div>
         vers = d["libelles"].get(x["vers"], x["vers"]) if x["objet"] == "lien" else x["vers"]
         quoi = f"{e(de)} vers {e(vers)}" if x["objet"] == "lien" else f"{e(de)} : {e(vers)}"
         periode = f" (période {e(x['periode_debut'])} à {e(x['periode_fin'])})" if x["periode_fin"] else ""
-        statut = ('<span class="pastille ok">validée</span>' if x["statut"] == "valide"
+        statut = (f'<span class="pastille ok">validée ({e(x["relu_par"])})</span>' if x["statut"] == "valide"
                   else '<span class="pastille alerte">à relire</span>')
+        lien = (f'<a href="{e(x["url"])}">page source</a>' if x["url"]
+                else f'brut Onisep : <code>{e(x["page"])}</code>')
         parts.append(f"""<section class="carte"><div class="tete"><h3>{e(x['ligne_id'])}. {quoi}{periode}</h3>{statut}</div>
-<blockquote>{e(x['extrait'])}</blockquote><p class="doux"><a href="{e(x['url'])}">page source</a></p></section>""")
+<blockquote>{e(x['extrait'])}</blockquote><p class="doux">{lien}</p></section>""")
     parts.append("</main></body></html>")
     return "\n".join(parts)
 

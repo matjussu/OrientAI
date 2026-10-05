@@ -1,5 +1,19 @@
 # Contrat de données Métiers (fil des maths, structure pour tous les domaines)
 
+**Version 0.3 (05/10/2026) : relecture de Matteo (11546, « ok reco » sur les 4 recommandations de Jarvis).** Ce qui
+change :
+- R1 : 4 métiers dont le niveau d'accès Onisep est inférieur à bac+2 sont retirés des listes de licences, par une
+  décision par lien (`liens_metiers_decides.csv`, `rejete`), qui prime sur la ligne de la mention ; garde T-METIER-DECIDE ;
+- R2 : les compétences ROME restent en base mais ne sont montrées ni par la vue `fait_metier_lu` ni par l'outil (codes v3
+  parents trop larges) ;
+- R3 : lien relu doctorat en mathématiques vers MET.880 « enseignant/e-chercheur/euse », extrait découpé dans le brut
+  Onisep (L5, `propose` jusqu'à la relecture de son extrait) ;
+- les trois étapes génériques prennent le type de noeud `etape` (au lieu de `concours` et `diplome_national`) : un
+  indicateur n'a qu'un type de portée (T-PORTEE, garde existante, non relâchée), et une étape générique n'est pas une
+  mention qui porte des fiches. Identifiants : `etape:capes_externe:mathematiques`, `etape:m2e:professeur_second_degre`,
+  `etape:doctorat:mathematiques`. Le contenu relu (extraits, lignes) est inchangé.
+Sections touchées : 1 (R4), 2.3, 2.4, 2.4 bis, 5.2, 5.4, 6.3, 7.3, 9.
+
 **Version 0.2 (05/10/2026), VALIDÉE par Matteo (11541) avec un amendement : la décision D7 change.** Les 71 masters
 MEEF de MonMaster 2025 ne sont PAS ajoutés (ancienne voie, qui s'éteint) ; la voie actuelle vers le professorat de
 maths entre en étapes génériques sourcées (section 5, réécrite). Vérification à la source par Jarvis sur
@@ -38,7 +52,7 @@ mesure du 05/10 sont cités [M1] à [M6] (`fil_maths.json`). Une affirmation san
 | R1 | **Un métier n'atteint une formation que par une clé fermée** : la mention nationale de la formation (ou son identifiant Onisep FOR), jointe à la formation Idéo par libellé exact normé ou par une ligne d'alias relue. Jamais par ressemblance, jamais depuis un texte libre d'établissement. | T-METIER-EXACT ; sabotage `metier_par_ressemblance` |
 | R2 | **Le sens est celui de la source** : « métier accessible avec ce diplôme, selon l'Onisep » (l'Onisep cite la formation comme **formation minimale requise** pour exercer le métier). Jamais « débouché », « les diplômés deviennent », « mène à », ni aucun chiffre de devenir. | T-METIER-NATURE (nature fermée), contrôle C5 du vérificateur (6.5), libellés relus (P12) |
 | R3 | **Aucun salaire**, ni sur le métier ni rapproché du métier, tant qu'aucune source d'État au grain métier n'est vérifiée. L'outil répond « pas de chiffre officiel » (6.4). | T-METIER-SANS-SALAIRE (liste fermée des indicateurs d'un noeud métier) ; sabotage `metier_salaire` |
-| R4 | **Seuls les liens relus atteignent l'élève** (P5, P6) : un lien mention vers métier naît `propose` et devient `valide` par la ligne de sa mention, relue par Matteo sur la page de revue (8). Aucune exception pour `exact_code` : la jointure est exacte, le contenu de la source n'est pas relu par elle. | T-METIER-RELU ; sabotage `metier_sans_relecture` |
+| R4 | **Seuls les liens relus atteignent l'élève** (P5, P6) : un lien mention vers métier naît `propose` et devient `valide` par la ligne de sa mention, relue par Matteo sur la page de revue (8). Aucune exception pour `exact_code` : la jointure est exacte, le contenu de la source n'est pas relu par elle. v0.3 : une décision sur un lien nommé (`liens_metiers_decides.csv`) prime sur la ligne de la mention ; une décision qui ne désigne aucun lien construit est refusée. | T-METIER-RELU, T-METIER-DECIDE ; sabotages `metier_sans_relecture`, `metier_decision_orpheline` |
 | R5 | **La structure ne connaît pas le domaine** : formation, clé nationale, métier. Le domaine ne sert qu'à choisir le périmètre de construction (le fil des maths aujourd'hui). Info et santé entreront en élargissant le périmètre, sans nouvelle nature ni nouveau type. | revue de code ; T-NATURES |
 | R6 | **Le brut se garde** (P8) : chaque source Onisep, ROME ou RNCP entre par un fichier brut téléchargé, sha au manifeste, licence lue sur la page du jeu au téléchargement. Un fichier traité sans brut n'entre pas. | T-SOURCE (sha) ; sabotage `metier_brut_altere` |
 
@@ -79,7 +93,7 @@ distincts en tout, secondes mentions comprises.
 | `accessible_avec` | `diplome_national` vers `metier` | `onisep_formation_min_requise` : la FOR de la mention figure dans les formations minimales requises de la fiche métier | ligne de la mention dans `relecture_mentions.csv` (`propose` tant que Matteo n'a pas relu) | vues `metier_lu` (6.1) |
 | `accessible_avec` | `diplome_national` vers `metier` | `regle_relue_metier` : lien écrit dans `liens_metiers_releves.csv` avec un extrait verbatim de la source (M2E vers MET.85, 5.2) | ligne du fichier | idem |
 | `rncp_vise` | `diplome_national` vers `metier` | `rncp_code_rome` : un code ROME de la fiche RNCP de la mention est un code ROME du métier | `propose`, **jamais lu par une vue ni un outil** | page de revue seulement (colonne « le RNCP cite aussi ce code ROME ») |
-| `poursuite_possible` (v0.2) | mention de licence du fil vers le concours (`concours:capes_externe:mathematiques`) ; concours vers `dn:master:professeur du second degre` (M2E) ; mention de master du fil vers `dn:doctorat:mathematiques` | `capes_externe_bac3_2026`, `m2e_laureats_2026`, `doctorat_apres_master` : une ligne de `etapes_relevees.csv` chacune, avec l'extrait verbatim de la page archivée | ligne relue (`propose` puis `valide` par Matteo) | outil `metiers`, vue `etape_lue` |
+| `poursuite_possible` (v0.2, types v0.3) | mention de licence du fil vers l'étape `etape:capes_externe:mathematiques` ; concours vers `etape:m2e:professeur_second_degre` ; mention de master du fil vers `etape:doctorat:mathematiques` | `capes_externe_bac3_2026`, `m2e_laureats_2026`, `doctorat_apres_master` : une ligne de `etapes_relevees.csv` chacune, avec l'extrait verbatim de la page archivée | ligne relue (`propose` puis `valide` par Matteo) | outil `metiers`, vue `etape_lue` |
 
 Une formation atteint ses métiers par ses liens `releve_de` vers ses mentions (statut `exact_code` ou `valide`,
 secondes mentions de double licence comprises, décision 11360), puis par `accessible_avec`. Le métier n'est jamais
@@ -92,7 +106,7 @@ Liste fermée de trois indicateurs (famille `contexte`), et aucun autre (R3) :
 | Indicateur | Valeur | Source |
 |---|---|---|
 | `niveau_acces_metier` | texte du référentiel Onisep (« bac + 5 ») | fiche métier Onisep |
-| `competences_metier` | liste de compétences (texte) | ROME 4.0, par la correspondance `rome_4` ; absente si le métier n'en a pas |
+| `competences_metier` | liste de compétences (texte) | ROME 4.0, par la correspondance `rome_4` ; absente si le métier n'en a pas. **v0.3 (R2) : gardée en base, jamais montrée** (hors de `fait_metier_lu` et de l'outil) |
 | `voie_acces_metier` | texte court (ex. « concours de l'Éducation nationale ») avec extrait verbatim | fiche métier Onisep, relevé au format de l'annexe A du contrat débouchés |
 
 Mesure [C4] : 40 métiers distincts sont atteints aujourd'hui par les 23 mentions du fil (cache du 14/06) ; 29 ont un code ROME v3, 11 n'en
@@ -101,8 +115,8 @@ La fiche Onisep porte aussi un champ `competences` (texte rédigé) : non utilis
 
 ### 2.4 bis Noeuds et faits d'étape (v0.2)
 
-- Type de noeud ajouté à la liste fermée : `concours` (un concours national, ici le CAPES externe, section
-  mathématiques). Le M2E et le doctorat sont des diplômes nationaux (`diplome_national`), sans fiche de formation.
+- Type de noeud ajouté à la liste fermée : `etape` (v0.3, remplace `concours`) ; `attributs_json.nature` dit
+  `concours`, `master` ou `doctorat`. Aucune étape n'a de fiche de formation.
 - Faits d'étape, famille `contexte`, liste fermée : `etape_condition_acces`, `etape_modalite`, `etape_duree`,
   `etape_remuneration`, `etape_transition`. Valeur = **l'extrait verbatim** de la page source, millésime 2026, origine
   = page archivée et sa ligne. `etape_remuneration` décrit l'étape de formation (élève fonctionnaire puis
@@ -201,8 +215,8 @@ licence (mentions du fil)
   -> accessible_avec    -> MET.85 « professeur/e de maths ou de physique-chimie »
 ```
 
-- Noeuds : `concours:capes_externe:mathematiques` (type `concours`) ; `dn:master:professeur du second degre` (diplôme
-  national, sans fiche) ; MET.85 (fiche métier Onisep).
+- Noeuds (v0.3) : `etape:capes_externe:mathematiques`, `etape:m2e:professeur_second_degre` (type `etape`) ; MET.85
+  (fiche métier Onisep).
 - Chaque lien et chaque fait cite une page archivée, relevée au format de l'annexe A du contrat débouchés (texte brut,
   sha, extrait verbatim, date) dans `data/reference/metiers/sources/` :
   - `/enseigner-au-college-ou-au-lycee-general-le-capes-1394` : accès à bac+3, transition bac+5 (sessions 2026 et
@@ -227,11 +241,15 @@ transition bac+5 dite avec ses dates. Aucune date ni condition qui ne sorte pas 
 
 ### 5.4 Doctorat (D8 validée, 11541)
 
-Une étape générique, sans fiche par école doctorale : `dn:doctorat:mathematiques` (« doctorat en mathématiques »),
+Une étape générique, sans fiche par école doctorale : `etape:doctorat:mathematiques` (« doctorat en mathématiques »),
 relié depuis les 8 mentions de master du fil par `poursuite_possible` (`doctorat_apres_master`). Source : le texte
 réglementaire de l'inscription en doctorat (arrêté du 25 mai 2016, article de l'inscription), relevé en verbatim. Les
 métiers que l'Onisep rattache à une FOR « doctorat » de mathématiques, s'il en existe une dans le brut, entrent par la
-règle de la section 3 ; sinon le doctorat n'a pas de métier propre, et l'outil le dit.
+règle de la section 3 ; sinon le doctorat n'a pas de métier propre, et l'outil le dit. v0.3 (R3, 11546) : aucune FOR
+« doctorat » ne porte de métier, et MET.880 « enseignant/e-chercheur/euse » n'a aucune formation minimale requise
+(comme MET.85) ; un lien relu doctorat vers MET.880 (`regle_relue_metier`, ligne L5) porte l'extrait de la voie
+d'accès, découpé dans le champ `acces_metier_description` du brut Onisep. Il reste `propose` tant que Matteo n'a pas
+relu cet extrait.
 
 ## 6. Outil « métiers » (version v2h)
 
@@ -252,8 +270,8 @@ contrôle C5. Sans le drapeau, rien ne change : catalogue v2g identique à l'oct
 
 ### 6.3 Sorties
 
-- **Formation ou mention vers métiers** : pour chaque métier, le nom (libellé d'élève, Q4), le niveau d'accès, les
-  compétences s'il y en a, le lien vers la fiche Onisep ; la phrase à reprendre (libellé relu, 9) ; la source et sa
+- **Formation ou mention vers métiers** : pour chaque métier, le nom (libellé d'élève, Q4), le niveau d'accès et le
+  lien vers la fiche Onisep (v0.3 : plus de compétences, R2) ; la phrase à reprendre (libellé relu, 9) ; la source et sa
   licence. Une **licence** rend aussi, par l'outil `suites` existant, les mentions de master compatibles et, pour
   chacune, les métiers de cette mention (D6), séparés et étiquetés « après un master [mention] ».
 - **Métier vers parcours** : les mentions qui y donnent accès (master, licence), le nombre de fiches de la base pour
@@ -320,7 +338,8 @@ Sur le modèle de C4 (CONTRAT-F2, section 4), par mécanisme et pas par prompt :
 | T-METIER-SANS-SALAIRE | un noeud métier ne porte que les 3 indicateurs de 2.4 | `metier_salaire` |
 | T-METIER-LICENCE | la vue ne rend que des sources ouvertes ; un contrôle vérifie qu'elle filtre | `metier_source_fermee` |
 | T-SOURCE | sha de chaque brut égal au manifeste | `metier_brut_altere` |
-| T-ETAPE-EXTRAIT | l'extrait de chaque fait et de chaque lien d'étape se relit tel quel dans sa page archivée, dont le sha est celui du relevé | `etape_extrait_paraphrase` |
+| T-METIER-DECIDE (v0.3) | une décision par lien désigne un lien construit | `metier_decision_orpheline` |
+| T-ETAPE-EXTRAIT | l'extrait de chaque fait et de chaque lien d'étape se relit tel quel dans sa page archivée, dont le sha est celui du relevé, ou (v0.3) dans le champ du brut Onisep qu'il désigne | `etape_extrait_paraphrase` |
 | T-ETAPE-PERIODE | un fait `etape_transition` dont la période est échue n'est pas rendu | `etape_transition_echue` |
 
 Garantie structurelle : `type_noeud` et `nature` sont des listes fermées (CHECK) ; un test d'insertion refusée la
@@ -347,7 +366,6 @@ vérifie. Chaque sabotage doit faire échouer la construction ; un sabotage qui 
 | précision de sens | « L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers. Ce n'est pas un relevé de ce que font les diplômés. » |
 | licence, par les masters | « Après un master [mention], l'Onisep cite : ... » |
 | salaire | « Je n'ai pas de chiffre officiel de salaire pour ce métier. » |
-| compétences absentes | « Compétences non disponibles pour ce métier. » |
 | attribution | « Source : Onisep, Idéo-Fiches métiers (15/09/2026), licence ODbL. » |
 
 Interdits : « débouché observé », « les diplômés deviennent », « mène à » (sauf pour une suite d'études officielle),

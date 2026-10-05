@@ -6,9 +6,9 @@
   "base": "a49826ee3c9f (prod)"
  },
  "nouveau": {
-  "code": "branche docs/metiers-contrat (worktree)",
-  "base_fichier": "7adae9743b62",
-  "base_empreinte": "1f60485ddb2e"
+  "code": "branche docs/metiers-contrat (worktree), relecture 11546 appliquée",
+  "base_fichier": "b7cb3f4b4053",
+  "base_empreinte": "8351cdae5ba4"
  },
  "comparaison": {
   "sorties_comparees": 27711,
@@ -21,7 +21,7 @@
  },
  "temoin_positif": {
   "modification": "UPDATE fait SET valeur_num = valeur_num + 1 WHERE fait_id = (SELECT min(fe.fait_id) FROM fait_expose fe WHERE fe.non_diffuse = 0 AND fe.valeur_num IS NOT NULL AND fe.id = 'mm:1501103JZDP5')",
-  "base": "copie de la nouvelle base (dump --modifier), la base construite reste 7adae9743b62",
+  "base": "copie de la nouvelle base (dump --modifier), la base construite reste b7cb3f4b4053",
   "sorties_comparees": 27711,
   "identiques": 27707,
   "ecarts": 4,

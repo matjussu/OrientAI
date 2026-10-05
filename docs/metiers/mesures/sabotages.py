@@ -28,6 +28,7 @@ VISES = {
     "metier_salaire": "T-METIER-SANS-SALAIRE",
     "metier_source_fermee": "T-METIER-LICENCE",
     "metier_statut_expose": "T-METIER-STATUT",
+    "metier_decision_orpheline": "T-METIER-DECIDE",
     "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT",
     "etape_transition_echue": "T-ETAPE-PERIODE",
 }

@@ -15,7 +15,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE))
-from src.collect.graphe_metiers import ETAPES, REFERENCES, Sources, texte_page  # noqa: E402
+from src.collect.graphe_metiers import ETAPES, REFERENCES, SOURCE_FICHES, Sources, texte_source  # noqa: E402
 
 CAPES = "devenirenseignant_enseigner-au-college-ou-au-lycee-general-le-capes-1394.html"
 M2E = "devenirenseignant_le-master-m2e-une-formation-professionnalisante-pour-les-futurs-enseignants-et-conseillers-d-1527.html"
@@ -33,6 +33,10 @@ LIGNES = [
      "Une mention \"Professeur du second degré\"", "compétences en interdisciplinarité.", "", ""),
     ("L4", "lien", "*masters_fil", D, "doctorat_apres_master", LEGI, DOCT,
      "Pour être inscrit en doctorat, le candidat doit être titulaire", "son aptitude à la recherche.", "", ""),
+    # R3 (Matteo 11546) : MET.880 n'a aucune formation minimale requise, comme MET.85 ; l'extrait vient du brut Onisep.
+    ("L5", "lien", D, "met:MET.880", "regle_relue_metier", SOURCE_FICHES,
+     f"{SOURCE_FICHES}:MET.880:acces_metier_description",
+     "Pour accéder aux postes de maîtres de conférences", "(Conseil national des universités).", "", ""),
     ("F1", "fait", C, "etape_condition_acces", "capes_externe_bac3_2026", ENS, CAPES,
      "Depuis la session 2026, le concours externe du Capes est accessible à bac+3.", None, "", ""),
     ("F2", "fait", C, "etape_condition_acces", "capes_externe_bac3_2026", ENS, CAPES,
@@ -72,15 +76,20 @@ def extrait(t: str, debut: str, fin: str | None) -> str:
 
 def main() -> None:
     sortie = REFERENCES / "etapes_relevees.csv"
-    if sortie.exists() and any(r["relu_par"] for r in csv.DictReader(sortie.open(encoding="utf-8"), delimiter=";")):
-        raise SystemExit("etapes_relevees.csv porte déjà une relecture : on ne l'écrase pas")
+    # Une relecture existante est gardée pour la même ligne au même extrait ; un extrait qui change repart à relire.
+    anciennes = ({r["ligne_id"]: r for r in csv.DictReader(sortie.open(encoding="utf-8"), delimiter=";")}
+                 if sortie.exists() else {})
     pages = Sources.charger_pages()
     with sortie.open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter=";", lineterminator="\n")
         w.writerow(COLONNES)
         for lid, objet, de, vers, regle, source, page, debut, fin, p0, p1 in LIGNES:
-            w.writerow([lid, objet, de, vers, regle, source, page, extrait(texte_page(pages[page]), debut, fin), p0,
-                        p1, "propose", "", "", ""])
+            x = extrait(texte_source(page, pages), debut, fin)
+            a = anciennes.get(lid)
+            garde = a if a and a["extrait"] == x and a["page"] == page else None
+            w.writerow([lid, objet, de, vers, regle, source, page, x, p0, p1,
+                        *(([garde[k] for k in ("statut", "relu_par", "relu_le", "note")]) if garde
+                          else ["propose", "", "", ""])])
     print(f"écrit {sortie.relative_to(RACINE)} : {len(LIGNES)} lignes")
 
 
