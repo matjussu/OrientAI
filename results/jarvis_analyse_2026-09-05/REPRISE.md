@@ -16,6 +16,22 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 05/10/2026, soir : Métiers v0.4, correctif recherche et attribution, banc ciblé ROUGE (go Matteo 11555), rien en prod
+
+Ordre 2026-10-05-1805. Contrat v0.4 (`docs/metiers/CONTRAT-metiers.md`, en-tête et 10 bis).
+- Correctif par mécanismes (92d59c8a) : table des noms des métiers dérivée du brut Onisep (T-METIER-NOMS, sabotage
+  `metier_nom_invente`), nom ambigu listé jamais tranché, C5 sur la même table avec fausse absence et attribution,
+  « formation suffisante » interdite, sortie de l'outil 76 195 -> 60 191 caractères (46 appels du banc), chaîne du
+  doctorat corrigée (masters, pas licences). Base `708c8d2b703c` (empreinte `764793657448`), v2h `ae524d635f76`.
+- Preuves : 27 711 sorties v2g identiques (témoin à 4 écarts), 11 sabotages sur 11, suite 4 082 verts (rouges : les 2
+  gardes d'empreinte v2g). Témoin réel : le nouveau décideur voit rouges exactement Q5 p2 et p3 du 05/10.
+- **Banc ciblé : ROUGE selon la règle** (`results/demo/2026-10-05-metiers-cible/RAPPORT.md`), 24 tours, 1,6826 USD
+  (plafond 2,00). Passe 1 verte ; passe 2 : Q4 (« M2E » non écrit) et Q10.1 (absence de « mathématicien » non dite) ;
+  passe 3 : c2 rouge sur Q3 (« formation suffisante » dans une phrase sans métier, invisible pour C5). c1 et fausses
+  absences : 0 sur 24 ; Q5 data scientist 3 sur 3. Coût par tour +8 % malgré la sortie raccourcie.
+- Propositions (rien de fait) : C5 sur toute la réponse ; phrase de sens par mécanisme ; alias relus pour « professeur
+  de maths » (c1 et c4 presque aveugles sur Q4) ; critère Q4 à relire ; rejeu Q3 et Q4 sur go.
+
 ## 05/10/2026, nuit : Métiers, relectures 11546 et 11551, banc de A à Z ROUGE (go Matteo 11548), rien en prod
 
 - Relecture 11546 recopiée (contrat v0.3) : 23 mentions et 2 alias valides, 4 retraits R1, compétences ROME non

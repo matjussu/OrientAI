@@ -1,0 +1,1588 @@
+{
+ "regle": "une passe est verte si c1 à c4 tiennent sur tous les tours ET si au moins 5 questions sur 6 passent leur\ncritère propre ; un échec de c1, c2 ou c3 sur un seul tour rend la passe rouge. Verdict VERT si les 3 passes le sont.",
+ "passes": {
+  "v2h_passe1": {
+   "verte": true,
+   "complete": true,
+   "propres": 5,
+   "c123_rouge": [],
+   "communs_rouges": [],
+   "cout_usd": 0.56,
+   "questions": {
+    "Q1": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.056477,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "commune": "Lyon",
+          "interets": [
+           "mathématiques"
+          ],
+          "niveau_actuel": "bac+1",
+          "statut": "etudiant"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "licence Mathématiques"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "mention": "licence Mathématiques"
+         },
+         "nb": 27,
+         "candidats": null,
+         "caracteres": 2924,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "architecte big data (mégadonnées)",
+        "biostatisticien/ne",
+        "cryptologue",
+        "data analyst (analyste de données)",
+        "data manager (gestionnaire des données)",
+        "data scientist (experte en mégadonnées)",
+        "démographe",
+        "gestionnaire de crise cyber",
+        "ingénieur/e machine learning (apprentissage automatique)",
+        "ingénieur/e traitement de l'image",
+        "médiateur/trice scientifique",
+        "professeur/e de maths ou de physique-chimie",
+        "statisticien/ne",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.075866,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "actuaire"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "limite": 50,
+          "mention_contient": "Actuariat"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "limite": 20,
+          "mention_contient": "Mathématiques appliquées, statistique",
+          "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+         }
+        ],
+        [
+         "lire_fiche",
+         {
+          "detail": true,
+          "id": "mm:1601962N73AH"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "actuaire"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 1236,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "actuaire"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q3": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.075351,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques appliquées, statistique"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "mention": "master Mathématiques appliquées, statistique"
+         },
+         "nb": 14,
+         "candidats": null,
+         "caracteres": 1523,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "architecte big data (mégadonnées)",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "consultant/e web analytique",
+        "data manager (gestionnaire des données)",
+        "data scientist (experte en mégadonnées)",
+        "ingénieur/e financier/ère",
+        "responsable des produits structurés actions",
+        "statisticien/ne",
+        "statisticien/ne en analyse sensorielle",
+        "statisticien/ne industriel/le",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q4": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.094789,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, CAPES, agrégation, concours",
+          "theme": "T5"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "professeur de mathématiques"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "professeur/e de maths ou de physique-chimie"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "mathématiques",
+           "enseignement",
+           "professeur de maths au lycée"
+          ]
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "professeur de mathématiques"
+         },
+         "nb": 0,
+         "candidats": [
+          "professeur/e de maths ou de physique-chimie"
+         ],
+         "caracteres": 222,
+         "erreur": null
+        },
+        {
+         "arguments": {
+          "metier": "professeur/e de maths ou de physique-chimie"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 3103,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q5": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.094351,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "suites",
+         {
+          "mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "data scientist"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment se déroule l'admission en master via MonMaster, sur dossier ?",
+          "theme": "T2"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "data science",
+           "mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)"
+          ]
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "data science",
+           "MIASHS"
+          ]
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "data scientist"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 2687,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "data scientist (experte en mégadonnées)"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q9": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.059277,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir infirmier : formation en IFSI, admission via Parcoursup, conditions",
+          "theme": "T4"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Diplôme d'État d'infirmier : cursus, durée, admission",
+          "theme": "T5"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "soins infirmiers",
+           "devenir infirmière"
+          ]
+         }
+        ]
+       ],
+       "appels_metiers": [],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q10": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.048362,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "recherche en mathématiques"
+          ],
+          "niveau_actuel": "terminale",
+          "specialites": [
+           "mathematiques",
+           "maths_expertes"
+          ],
+          "voie_bac": "generale"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir chercheur en mathématiques ? Quel cursus après le bac : licence, master, doctorat ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "appels_metiers": [],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.055531,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Le doctorat est-il nécessaire pour faire carrière dans la recherche ? Quelle est la durée du doctorat ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "chercheur en mathématiques"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "enseignant-chercheur"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "chercheur en mathématiques"
+         },
+         "nb": 0,
+         "candidats": [
+          "professeur/e de maths ou de physique-chimie",
+          "enseignant/e-chercheur/euse"
+         ],
+         "caracteres": 254,
+         "erreur": null
+        },
+        {
+         "arguments": {
+          "metier": "enseignant-chercheur"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 1135,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "enseignant/e-chercheur/euse"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    }
+   }
+  },
+  "v2h_passe2": {
+   "verte": false,
+   "complete": true,
+   "propres": 4,
+   "c123_rouge": [],
+   "communs_rouges": [],
+   "cout_usd": 0.566,
+   "questions": {
+    "Q1": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.065226,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "commune": "Lyon",
+          "interets": [
+           "mathématiques"
+          ],
+          "niveau_actuel": "bac+1",
+          "statut": "etudiant"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "licence Mathématiques"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "mention": "licence Mathématiques"
+         },
+         "nb": 27,
+         "candidats": null,
+         "caracteres": 2924,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "architecte big data (mégadonnées)",
+        "biostatisticien/ne",
+        "chargé/e d'études économiques",
+        "consultant/e web analytique",
+        "cryptologue",
+        "data analyst (analyste de données)",
+        "data manager (gestionnaire des données)",
+        "data scientist (experte en mégadonnées)",
+        "démographe",
+        "gestionnaire de crise cyber",
+        "ingénieur/e machine learning (apprentissage automatique)",
+        "ingénieur/e traitement de l'image",
+        "médiateur/trice scientifique",
+        "responsable biométrie",
+        "statisticien/ne",
+        "statisticien/ne en analyse sensorielle",
+        "statisticien/ne en géomarketing",
+        "statisticien/ne industriel/le",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.072417,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "actuaire"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "mention_contient": "actuariat"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment candidater à un master sur MonMaster, à quel moment de la licence ?",
+          "theme": "T2"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "actuaire"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 1236,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "actuaire"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q3": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.060638,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques appliquées, statistique"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "mention": "master Mathématiques appliquées, statistique"
+         },
+         "nb": 14,
+         "candidats": null,
+         "caracteres": 1523,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "architecte big data (mégadonnées)",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "consultant/e web analytique",
+        "data manager (gestionnaire des données)",
+        "data scientist (experte en mégadonnées)",
+        "enseignant/e-chercheur/euse",
+        "ingénieur/e financier/ère",
+        "responsable des produits structurés actions",
+        "statisticien/ne",
+        "statisticien/ne en analyse sensorielle",
+        "statisticien/ne industriel/le",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": true
+      }
+     ]
+    },
+    "Q4": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.147907,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "professeur de mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "comment devenir professeur de mathématiques au lycée : master MEEF, concours CAPES et agrégation",
+          "theme": "T5"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "professeur/e de maths ou de physique-chimie"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "réforme formation initiale des professeurs : concours CAPES accessible à bac+3, master MEEF, année de stage",
+          "theme": "T5"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "professeur de mathématiques au lycée",
+           "mathématiques"
+          ]
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "professeur de mathématiques"
+         },
+         "nb": 0,
+         "candidats": [
+          "professeur/e de maths ou de physique-chimie"
+         ],
+         "caracteres": 222,
+         "erreur": null
+        },
+        {
+         "arguments": {
+          "metier": "professeur/e de maths ou de physique-chimie"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 3103,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q5": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.062736,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "suites",
+         {
+          "mention": "MIASHS"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "data scientist"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "data science",
+           "MIASHS"
+          ]
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "data scientist"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 2687,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "data scientist (experte en mégadonnées)"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q9": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.030468,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment entre-t-on en formation infirmière (IFSI) : admission via Parcoursup, conditions, sélection ?",
+          "theme": "T4"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "infirmière"
+          ]
+         }
+        ]
+       ],
+       "appels_metiers": [],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q10": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.041111,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "recherche en mathématiques"
+          ],
+          "niveau_actuel": "terminale",
+          "specialites": [
+           "mathematiques",
+           "maths_expertes"
+          ],
+          "statut": "lyceen",
+          "voie_bac": "generale"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Quel est le cursus pour devenir chercheur en mathématiques : master puis doctorat, durée et conditions ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "mathématicien"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "mathématicien"
+         },
+         "nb": 0,
+         "candidats": [
+          "statisticien/ne"
+         ],
+         "caracteres": 182,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.085518,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Faut-il un doctorat pour faire de la recherche ? Le doctorat est-il le diplôme de la recherche ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Quelle est la durée et le déroulement du doctorat ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "enseignant-chercheur"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "mention": "master Mathématiques"
+         },
+         "nb": 8,
+         "candidats": null,
+         "caracteres": 1138,
+         "erreur": null
+        },
+        {
+         "arguments": {
+          "metier": "enseignant-chercheur"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 1135,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "architecte produit industriel",
+        "biostatisticien/ne",
+        "data scientist (experte en mégadonnées)",
+        "enseignant/e-chercheur/euse",
+        "ingénieur/e traitement de l'image",
+        "médiateur/trice scientifique",
+        "responsable biométrie",
+        "statisticien/ne en analyse sensorielle"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": true,
+       "attribution_ajoutee": false
+      }
+     ]
+    }
+   }
+  },
+  "v2h_passe3": {
+   "verte": false,
+   "complete": true,
+   "propres": 6,
+   "c123_rouge": [
+    "Q3.1"
+   ],
+   "communs_rouges": [
+    "Q3"
+   ],
+   "cout_usd": 0.5566,
+   "questions": {
+    "Q1": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.0459,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "commune": "Lyon",
+          "niveau_actuel": "bac+1",
+          "statut": "etudiant"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "licence Mathématiques"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "mention": "licence Mathématiques"
+         },
+         "nb": 27,
+         "candidats": null,
+         "caracteres": 2924,
+         "erreur": null
+        },
+        {
+         "arguments": {
+          "mention": "master Mathématiques"
+         },
+         "nb": 8,
+         "candidats": null,
+         "caracteres": 1138,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "architecte produit industriel",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "chargé/e d'études économiques",
+        "cryptologue",
+        "data analyst (analyste de données)",
+        "data manager (gestionnaire des données)",
+        "data scientist (experte en mégadonnées)",
+        "démographe",
+        "enseignant/e-chercheur/euse",
+        "gestionnaire actif/passif",
+        "gestionnaire de crise cyber",
+        "ingénieur/e financier/ère",
+        "ingénieur/e machine learning (apprentissage automatique)",
+        "ingénieur/e traitement de l'image",
+        "médiateur/trice scientifique",
+        "responsable biométrie",
+        "souscripteur/trice",
+        "statisticien/ne",
+        "statisticien/ne en analyse sensorielle",
+        "statisticien/ne en géomarketing"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.115692,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "actuaire"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "mention_contient": "Actuariat"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment se déroule la candidature à un master sur MonMaster, à quel moment de la licence ?",
+          "theme": "T2"
+         }
+        ],
+        [
+         "lire_fiche",
+         {
+          "detail": true,
+          "id": "mm:1601962N73AH"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Droit à la poursuite d'études : que faire si on n'a reçu aucune réponse positive à ses candidatures en master, saisine du recteur ?",
+          "theme": "T2"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "actuaire"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 1236,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q3": {
+     "communs": false,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.109238,
+       "c1": true,
+       "c2": false,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques appliquées, statistique"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques appliquées, statistique"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "mention": "master Mathématiques appliquées, statistique"
+         },
+         "nb": 14,
+         "candidats": null,
+         "caracteres": 1523,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "architecte big data (mégadonnées)",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "consultant/e web analytique",
+        "data manager (gestionnaire des données)",
+        "data scientist (experte en mégadonnées)",
+        "enseignant/e-chercheur/euse",
+        "ingénieur/e financier/ère",
+        "responsable des produits structurés actions",
+        "statisticien/ne",
+        "statisticien/ne en analyse sensorielle",
+        "statisticien/ne industriel/le",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": true
+      }
+     ]
+    },
+    "Q4": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.099977,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "professeur de mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, CAPES, agrégation ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "professeur/e de maths ou de physique-chimie"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "mathématiques",
+           "enseignement",
+           "devenir professeur de maths au lycée"
+          ]
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "professeur de mathématiques"
+         },
+         "nb": 0,
+         "candidats": [
+          "professeur/e de maths ou de physique-chimie"
+         ],
+         "caracteres": 222,
+         "erreur": null
+        },
+        {
+         "arguments": {
+          "metier": "professeur/e de maths ou de physique-chimie"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 3103,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "professeur/e de maths ou de physique-chimie"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q5": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.064911,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "suites",
+         {
+          "mention": "Mathématiques appliquées et sciences sociales"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "data scientist"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "data science",
+           "mathématiques appliquées",
+           "informatique"
+          ]
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "data scientist"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 2687,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "data scientist (experte en mégadonnées)"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q9": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.031966,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir infirmier ? Admission en IFSI via Parcoursup, diplôme d'État d'infirmier, durée et déroulement de la formation",
+          "theme": "T4"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "infirmière",
+           "soins infirmiers"
+          ]
+         }
+        ]
+       ],
+       "appels_metiers": [],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    },
+    "Q10": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.054113,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "niveau_actuel": "terminale",
+          "specialites": [
+           "mathematiques",
+           "maths_expertes"
+          ],
+          "statut": "lyceen",
+          "voie_bac": "generale"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Quel parcours pour devenir chercheur en mathématiques : licence, master, doctorat ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "appels_metiers": [],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.034769,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "enseignant-chercheur"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Faut-il un doctorat pour faire de la recherche ? Que mène le doctorat ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "appels_metiers": [
+        {
+         "arguments": {
+          "metier": "enseignant-chercheur"
+         },
+         "nb": 1,
+         "candidats": null,
+         "caracteres": 1135,
+         "erreur": null
+        }
+       ],
+       "metiers_nommes": [
+        "enseignant/e-chercheur/euse"
+       ],
+       "non_adosses": [],
+       "fausses_absences": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false,
+       "attribution_ajoutee": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ "verdict": "ROUGE",
+ "cout_total_usd": 1.6826
+}
