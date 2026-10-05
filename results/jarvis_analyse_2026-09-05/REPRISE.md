@@ -16,7 +16,7 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
-## 05/10/2026, soir : Métiers, mise en prod de la v2h (ordre 2026-10-05-1805, délégation de Matteo 11567) : EN COURS
+## 05/10/2026, 20h52 Paris : Métiers EN PROD, la v2h est servie (ordre 2026-10-05-1805, délégation de Matteo 11567)
 
 **Avant** : back Railway `53636b42` (merge `d84550f8`), v2g `5433d6b5a824`, base `a49826ee3c9f` / `367e5dd24c7e` dans
 `data/embeddings/base_c_20261004_fil/` (`ORIENTIA_BASE_C_PATH`), aucune `ORIENTIA_V2_VERSION` posée (la version vient
@@ -29,6 +29,19 @@ choix B (C5 sans la coupure « parcours », 1a4c1e3d).
   dossier NEUF du volume, sha relu par re-téléchargement ; variable `--skip-deploys` ; merge #236 `--match-head-commit`
   (CI verte) ; déploiement suivi jusqu'à SUCCESS ; `/health`, canary, 3 témoins réels (L1 maths vers métiers, data
   scientist après MIASHS, prof de maths).
+- **Fait** : commit de bascule 8b5b714a (gardes vertes) ; témoin d'image (clone propre, réseau coupé : v2h conforme
+  sur c44cb994d85e, base a49826ee3c9f refusée « base_sha256 = a49826ee3c9f au lieu de c44cb994d85e ») ; #235 mergé
+  (a1c7e944, déploiement f00c70af SKIPPED) ; base et manifeste dans `base_c_20261005_metiers/`, sha relu par
+  re-téléchargement (identiques) ; variable `--skip-deploys` (aucun déploiement parti) ; CI de #236 d'abord rouge sur
+  un test qui lit le brut Onisep hors git (ignoré s'il est absent, 7acb287a), puis verte ; #236 mergé
+  `--match-head-commit` (97413b24) ; **déploiement Railway 8e7d565c SUCCESS**.
+- **Témoins** : `/health` v2h 1bcaad534375 / c44cb994d85e / 4d0624541bda, 0 écart avec empreintes_attendues.json, clé
+  Mistral active ; canary (run 37359858488) vert sur 97413b24 ; 3 tours réels (`results/demo/2026-10-05-metiers-prod-temoins/`,
+  0,1974 USD), 200, sans secours, garanties adossés, citations et métiers vertes. Lu dans les réponses : L1 maths et prof
+  de maths justes (étapes attribuées au ministère) ; **data scientist après MIASHS attribue à l'Onisep le master
+  Informatique**, qui ne vient que de la liste de compatibilité de la licence (les masters reliés à MET.512 sont
+  Mathématiques, Mathématiques appliquées statistique, Mathématiques et applications, MIASHS, Science des données) ;
+  C4 le tient pour adossé (rendu par `suites`). Défaut de contenu, garanties vertes : signalé à Jarvis.
 - **Retour arrière** (jamais `railway volume delete`) : `railway variables --set
   ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261004_fil/base_etape_c.sqlite --skip-deploys` (l'ancienne base reste
   sur le volume), PUIS revert du merge de #236 (`git revert -m 1 <merge>`, PR, merge) : la v2g revient avec

@@ -6,7 +6,11 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
 
 ## 1. Statut (02/10/2026)
 
-- **Prod : le cerveau v2 seul, version v2g depuis le 04/10 à 20h34** (fil des maths, F4 :
+- **Prod : version v2h depuis le 05/10 à 20h52** (métiers du fil des maths, `docs/metiers/CONTRAT-metiers.md` v0.4 ter,
+  délégation de Matteo 11567 ; back `8e7d565c`, merge `97413b24`, `src_v2_sha 1bcaad534375`, base `c44cb994d85e` dans
+  `data/embeddings/base_c_20261005_metiers/`). La v2h = v2g + outil `metiers`, contrôle C5. Retour arrière : REPRISE,
+  entrée du 05/10 à 20h52. Ce qui suit décrit la v2g puis la v2f.
+- **v2g du 04/10 à 20h34 au 05/10** (fil des maths, F4 :
   `docs/debouches/fil_maths/CONTRAT-F2.md`, décision de Matteo 11375 ; back `53636b42`, `src_v2_sha 5433d6b5a824`,
   base `a49826ee3c9f` dans `data/embeddings/base_c_20261004_fil/`). La v2g = v2f + filtre `domaines`, outil `suites`,
   contrôle C4. Ce qui suit décrit la v2f (lot B « forme », `docs/forme/`), servie du 01/10 au 04/10.
