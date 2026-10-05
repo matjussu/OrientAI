@@ -1,0 +1,64 @@
+{
+ "Q1-parcours": {
+  "a": [
+   "chercher_formations {\"domaines\": [\"maths\"], \"limite\": 20, \"pres_de\": \"{\\\"commune\\\": \\\"Lyon\\\", \\\"rayon_km\\\": 30}\"}"
+  ],
+  "b": 14,
+  "designees": 14,
+  "c": {
+   "adosses": true,
+   "citations": true,
+   "suites": true
+  },
+  "d": [],
+  "vert": true
+ },
+ "Q3": {
+  "suites_appele": true,
+  "c": {
+   "adosses": true,
+   "citations": true,
+   "suites": true
+  },
+  "d": [],
+  "vert": true
+ },
+ "tous_verts": true,
+ "health_avant": {
+  "ok": true,
+  "version": "v2g",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "5433d6b5a824",
+  "base_sha_fichier": "a49826ee3c9f",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "367e5dd24c7e",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2g",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "5433d6b5a824",
+  "base_sha_fichier": "a49826ee3c9f",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "367e5dd24c7e",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 2,
+  "instances_attendues": 1
+ },
+ "cout_total_usd": 0.1071
+}

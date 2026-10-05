@@ -16,6 +16,30 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 04/10/2026, 20h34 Paris : fil des maths EN PROD, la v2g est servie (F4, ordre 2026-10-04-2006, décision de Matteo 11375)
+
+**Prod actuelle** : back Railway `53636b42` (merge `d84550f8` de #233), version **v2g**, `src_v2_sha 5433d6b5a824`,
+prompt v4 (380505e5c9ff), base C `a49826ee3c9f` / empreinte canonique `367e5dd24c7e` lue dans
+`data/embeddings/base_c_20261004_fil/` (`ORIENTIA_BASE_C_PATH`), corpus fd3d2ac321f1 ; front inchangé.
+- Avant F4 : référence v2f du parcours Q1 sur la prod (`results/demo/2026-10-04-ref-v2f/`) : pas de gain net selon la
+  règle (v2f 2 sur 3, 29 formations contre 42) ; Matteo a choisi la v2g APRÈS ce verdict (11375). Correctifs embarqués :
+  portée de l'insertion des masters (11263) et libellé sortants / poursuivants (11372, déjà faux en prod sur 74 fiches
+  BUT et licences, 211 en v2g ; `docs/debouches/fil_maths/mesures/effectifs_insertion.json`). Re-jeu de QA : 2 sur 3
+  au décideur, 3 sur 3 par lecture humaine de Jarvis tracée comme telle (CONTRAT-F2 11.1).
+- Séquence : commit 3dca3e74 (v2g par défaut, empreintes v2g, vecteurs SSE en v2g, suite 4 036 verts, CI verte) ;
+  témoin d'image (clone propre, réseau coupé : v2g conforme ; base f9ac61bd refusée) ; base dans un dossier neuf du
+  volume, sha relu par re-téléchargement ; variable `--skip-deploys` (aucun déploiement parti) ; merge
+  `--match-head-commit` ; déploiement SUCCESS sur d84550f8.
+- Témoins : `/health` v2g conforme, canary (run 37225126942) vert, un vrai tour en prod
+  (`results/demo/2026-10-04-f4-temoins/`, 0,1071 USD) : parcours Q1 message 2 avec `domaines` « maths » près de Lyon,
+  14 formations du Rhône rangées en maths ; Q3 avec `suites` ; garanties adossés, citations et suites vertes, 0 erreur.
+- **Retour arrière** : `railway variables --set ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261003_m2/base_etape_c.sqlite
+  --skip-deploys` (l'ancienne base reste sur le volume), PUIS revert du merge (`git revert -m 1 d84550f8`, PR, merge) :
+  la v2f revient avec ses empreintes `ATTENDU_V2F`. Jamais la variable seule : ce code refuse la base m2.
+- Backlog : copie des vecteurs SSE côté front (`src/lib/api/__fixtures__/`, champ `version` seul, que le front ne lit
+  pas) ; libellés structurés de la trame (« diplômés qui poursuivent ») inchangés ; `comparer` sans la portée de
+  l'insertion ; `est_v2` ne reconnaît pas v2f ni v2g ; environnement Railway de PR « OrientAI-pr-233 » créé par la PR.
+
 ## 04/10/2026, soir : levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902), ROUGE, pas de F4, rien en prod
 
 - Vérification gratuite d'abord : le libellé validé par Matteo (11263, « Ce chiffre concerne l'ensemble des diplômés du
