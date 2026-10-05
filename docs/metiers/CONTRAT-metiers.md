@@ -1,6 +1,14 @@
 # Contrat de données Métiers (fil des maths, structure pour tous les domaines)
 
-**Version 0.1 (05/10/2026), phase A, À VALIDER.** Ordre 2026-10-05-1505 (Jarvis). Écrit par Claudette sur la note de
+**Version 0.2 (05/10/2026), VALIDÉE par Matteo (11541) avec un amendement : la décision D7 change.** Les 71 masters
+MEEF de MonMaster 2025 ne sont PAS ajoutés (ancienne voie, qui s'éteint) ; la voie actuelle vers le professorat de
+maths entre en étapes génériques sourcées (section 5, réécrite). Vérification à la source par Jarvis sur
+devenirenseignant.gouv.fr (Etalab 2.0, relevé du 05/10/2026). Q1 et Q2 deviennent sans objet ; Q3, Q4 et Q6 tranchées
+comme recommandé ; Q5 tranchée par la vérification. Ce qui change dans le texte : en-tête, section 0 (D7, D8), 2.3
+(natures), 2.4 bis (faits d'étape), section 5, 7.1 (l'exception « 71 MEEF » disparaît), 7.2 et 7.3 (témoin et
+sabotage MEEF remplacés), Q4 du banc (section 10), section 11.
+
+**Version 0.1 (05/10/2026), phase A.** Ordre 2026-10-05-1505 (Jarvis). Écrit par Claudette sur la note de
 conception de Jarvis validée « sur tout » par Matteo (11538), qui s'appuie sur la mesure du 05/10
 (`docs/metiers/MESURE-fil-maths.md`) et sur la recherche de sources de Jarvis (vérifiée à la source par lui). Aucun code,
 aucun appel payant, rien en prod. Ce contrat étend `docs/debouches/CONTRAT-donnees-debouches.md` : ses principes P1 à
@@ -20,8 +28,8 @@ mesure du 05/10 sont cités [M1] à [M6] (`fil_maths.json`). Une affirmation san
 | D4 | Liens : Onisep par mention exacte = source principale ; RNCP en identifiant et en lien non affiché ; relecture par Matteo des métiers de chaque mention ; trous MIASHS et science des données | 3, 4, 8 |
 | D5 | Outil « métiers » dans les deux sens | 6 |
 | D6 | Licence vers métier par les suites, puis les métiers des masters | 6.3 |
-| D7 | Ajouter les masters MEEF maths | 5 |
-| D8 | Doctorat : option, accord de Matteo en attente | 5.4 |
+| D7 (amendée, 11541) | ~~Ajouter les masters MEEF maths~~ : la voie actuelle, licence, concours CAPES externe de mathématiques (bac+3), master M2E « Professeur du second degré », métier de professeur de maths, en étapes génériques sourcées | 5 |
+| D8 | Doctorat : étape générique, validée (11541) | 5.4 |
 
 ## 1. Règles propres aux métiers (testables)
 
@@ -69,9 +77,9 @@ distincts en tout, secondes mentions comprises.
 | Nature | De vers | Règle | Statut | Lu par |
 |---|---|---|---|---|
 | `accessible_avec` | `diplome_national` vers `metier` | `onisep_formation_min_requise` : la FOR de la mention figure dans les formations minimales requises de la fiche métier | ligne de la mention dans `relecture_mentions.csv` (`propose` tant que Matteo n'a pas relu) | vues `metier_lu` (6.1) |
-| `accessible_avec` | `diplome_national` vers `metier` | `regle_relue_metier` : lien écrit dans `liens_metiers_releves.csv` avec un extrait verbatim de la source (cas MEEF et concours, 5.2) | ligne du fichier | idem |
+| `accessible_avec` | `diplome_national` vers `metier` | `regle_relue_metier` : lien écrit dans `liens_metiers_releves.csv` avec un extrait verbatim de la source (M2E vers MET.85, 5.2) | ligne du fichier | idem |
 | `rncp_vise` | `diplome_national` vers `metier` | `rncp_code_rome` : un code ROME de la fiche RNCP de la mention est un code ROME du métier | `propose`, **jamais lu par une vue ni un outil** | page de revue seulement (colonne « le RNCP cite aussi ce code ROME ») |
-| `poursuite_possible` (option D8) | mention de master vers `dn:doctorat:<discipline>` | `doctorat_apres_master` (texte réglementaire à relever) | ligne relue | outil, si l'option est retenue |
+| `poursuite_possible` (v0.2) | mention de licence du fil vers le concours (`concours:capes_externe:mathematiques`) ; concours vers `dn:master:professeur du second degre` (M2E) ; mention de master du fil vers `dn:doctorat:mathematiques` | `capes_externe_bac3_2026`, `m2e_laureats_2026`, `doctorat_apres_master` : une ligne de `etapes_relevees.csv` chacune, avec l'extrait verbatim de la page archivée | ligne relue (`propose` puis `valide` par Matteo) | outil `metiers`, vue `etape_lue` |
 
 Une formation atteint ses métiers par ses liens `releve_de` vers ses mentions (statut `exact_code` ou `valide`,
 secondes mentions de double licence comprises, décision 11360), puis par `accessible_avec`. Le métier n'est jamais
@@ -90,6 +98,19 @@ Liste fermée de trois indicateurs (famille `contexte`), et aucun autre (R3) :
 Mesure [C4] : 40 métiers distincts sont atteints aujourd'hui par les 23 mentions du fil (cache du 14/06) ; 29 ont un code ROME v3, 11 n'en
 ont aucun. Ces 11 n'auront pas de compétences ROME : rendu « compétences non disponibles », pas de repli silencieux.
 La fiche Onisep porte aussi un champ `competences` (texte rédigé) : non utilisé, la décision D3 nomme le ROME.
+
+### 2.4 bis Noeuds et faits d'étape (v0.2)
+
+- Type de noeud ajouté à la liste fermée : `concours` (un concours national, ici le CAPES externe, section
+  mathématiques). Le M2E et le doctorat sont des diplômes nationaux (`diplome_national`), sans fiche de formation.
+- Faits d'étape, famille `contexte`, liste fermée : `etape_condition_acces`, `etape_modalite`, `etape_duree`,
+  `etape_remuneration`, `etape_transition`. Valeur = **l'extrait verbatim** de la page source, millésime 2026, origine
+  = page archivée et sa ligne. `etape_remuneration` décrit l'étape de formation (élève fonctionnaire puis
+  fonctionnaire stagiaire, selon le ministère), jamais un métier : R3 tient sur les noeuds `metier`, et le contrôle
+  T-METIER-SANS-SALAIRE ne regarde que ceux-là.
+- `etape_transition` porte une période : « le concours à bac+5 continue d'être organisé sur une période transitoire
+  (sessions 2026 et 2027) », avec `periode_debut` 2026 et `periode_fin` 2027. Après 2027, la construction l'écarte
+  (contrôle de fraîcheur), et la dette 13 le rappelle.
 
 ### 2.5 Ce qui ne change pas
 
@@ -129,6 +150,8 @@ motif).
 | `onisep_ideo_fiches_metiers_2026_09` | Onisep, open data « Idéo-Fiches métiers », daté du 15/09/2026 | noeuds `metier`, `formations_min_requise`, niveau d'accès, codes ROME v3, voies d'accès | **à télécharger en phase B** (brut, sha) |
 | `onisep_ideo_actions_es` | Onisep, Idéo-Actions, enseignement supérieur | FOR et RNCP des mentions | **déjà en base**, collecte du 23/09, sha `8be533eb71b0`, ODbL [C3] |
 | `rome_4_0_v61` | France Travail, ROME 4.0, version 61 | compétences, correspondance des codes | à télécharger en phase B |
+| `devenirenseignant_2026` (v0.2) | Ministère de l'Éducation nationale, devenirenseignant.gouv.fr, 3 pages (5.2) | étapes CAPES et M2E, extraits verbatim | à relever en phase B (texte brut archivé, sha), Etalab 2.0 selon la vérification de Jarvis, à relire sur la page |
+| `arrete_doctorat_2016` (v0.2) | Arrêté du 25 mai 2016 fixant le cadre national de la formation doctorale, article de l'inscription | étape doctorat | à relever en phase B |
 | `rncp_france_competences` | France compétences, export du RNCP | codes ROME des fiches RNCP (`rncp_vise`, revue seulement) | à télécharger en phase B ; si absent, la colonne de revue est vide |
 
 ### 4.1 Cache du 14/06 contre open data du 15/09 : tranché pour l'open data
@@ -158,53 +181,57 @@ L'Onisep publie des codes ROME v3 (`codes_rome_v3`) ; la source des compétences
 du fil [C4] présents tels quels dans le ROME 4.0 n'est pas mesurée : **phase B, avant toute compétence**. Un code absent
 ne reçoit aucune compétence (pas de rapprochement par libellé).
 
-## 5. Masters MEEF maths, réforme 2026, doctorat
+## 5. Professeur de maths et doctorat : étapes génériques (v0.2, Matteo 11541)
 
-### 5.1 Sélection (règle écrite)
+### 5.1 Ce qui a été écarté, et pourquoi
 
-Aujourd'hui la base ne garde que les masters des secteurs MonMaster Informatique, Mathématiques, Mathématique et
-informatique, MASS (`SECTEURS_MASTERS`, `src/collect/base_etape_c.py`). Les 856 MEEF du second degré de l'open data
-2025 sont tous au secteur « Sciences de l'éducation » [C2].
+v0.1 proposait d'ajouter les 71 masters MEEF 2d degré à parcours maths de MonMaster 2025 [C2]. Écarté (11541) : c'est
+l'ancienne voie. Vérification de Jarvis à la source (devenirenseignant.gouv.fr, Etalab 2.0, 05/10/2026) : le CAPES
+externe est accessible à bac+3 depuis la session 2026, et le master M2E qui suit le concours est assuré par les Inspé
+depuis septembre 2026, sur affectation selon le rang au concours, sans candidature MonMaster. L'open data MonMaster
+porte les sessions 2024 et 2025 seulement ; le recrutement MEEF de 2026 n'y est pas. Aucun master MEEF n'entre dans la
+base ; `SECTEURS_MASTERS` ne change pas ; aucune fiche de formation n'est ajoutée.
 
-Règle `meef_2d_parcours_maths` : un master entre si sa mention normée est « Métiers de l'enseignement, de l'éducation
-et de la formation (MEEF), 2e degré » **et** si son parcours normé contient le mot « math » (mot entier ou début de
-mot). Mesure [C2] : 71 masters (71 `ifc`), 41 établissements, 27 libellés de parcours distincts, session 2025.
+### 5.2 La voie actuelle, en étapes génériques
 
-**Parcours mixtes** [C2] : 10 masters sur 71 (« Maths-Physique-Chimie », CAPLP « mathématiques - physique chimie »,
-« Enseigner les Math-Sciences physiques en LP »...). Ils préparent au professorat de maths et de physique-chimie, souvent
-en lycée professionnel (métier Onisep MET.431). Recommandation : **les garder**, rangés en maths et en physique-chimie
-(5.3), reliés à MET.85 et, pour les parcours de lycée professionnel, à MET.431. Question Q2.
+```
+licence (mentions du fil)
+  -> poursuite_possible -> concours CAPES externe, section mathématiques (bac+3, fin de L3)
+  -> poursuite_possible -> master M2E, mention « Professeur du second degré » (rémunéré, sur affectation)
+  -> accessible_avec    -> MET.85 « professeur/e de maths ou de physique-chimie »
+```
 
-### 5.2 Lien vers le métier
+- Noeuds : `concours:capes_externe:mathematiques` (type `concours`) ; `dn:master:professeur du second degre` (diplôme
+  national, sans fiche) ; MET.85 (fiche métier Onisep).
+- Chaque lien et chaque fait cite une page archivée, relevée au format de l'annexe A du contrat débouchés (texte brut,
+  sha, extrait verbatim, date) dans `data/reference/metiers/sources/` :
+  - `/enseigner-au-college-ou-au-lycee-general-le-capes-1394` : accès à bac+3, transition bac+5 (sessions 2026 et
+    2027), section mathématiques ;
+  - `/le-master-m2e-une-formation-professionnalisante-pour-les-futurs-enseignants-et-conseillers-d-1527` : durée,
+    statut et rémunération des deux années, mentions, engagement de servir ;
+  - `/master-enseignement-et-education-m2e-principes-d-affectation-et-carte-des-formations-1654` : Inspé, affectation,
+    pas de MonMaster.
+- Statut : chaque ligne de `etapes_relevees.csv` naît `propose` ; Matteo la valide sur la page de revue (R4).
+- Lien M2E vers MET.85 : `regle_relue_metier`, l'extrait est celui de la page M2E (« Professeur du second degré »)
+  ou de la fiche MET.85 ; aucune jointure de libellé ne le crée.
+- Les licences de toutes les mentions du fil (13 propres, 2 de seconde mention) reçoivent le lien vers le concours :
+  la condition d'accès est un diplôme de niveau bac+3, pas une discipline. Le texte de l'outil le dit (« le concours
+  demande une licence ; la section mathématiques évalue les mathématiques »), sans prétendre qu'une licence de Gestion
+  y prépare.
 
-Aucune formation Idéo « master MEEF » dans le brut Idéo-Actions du 23/09, et la fiche MET.85 « professeur/e de maths ou
-de physique-chimie » n'a **aucune** formation minimale requise dans le cache du 14/06 (mesure de phase A, lecture du
-cache). La jointure de la section 3 ne l'atteint donc pas. Le lien passe par `regle_relue_metier` : une ligne de
-`liens_metiers_releves.csv` (mention MEEF 2d degré, parcours maths, vers MET.85), avec l'extrait verbatim de la source
-qui dit la voie d'accès, relue par Matteo.
+### 5.3 Ce que l'élève lit (outil `metiers`, entrée « professeur de maths »)
 
-**Réforme du recrutement (à établir)** : la fiche MET.85 du cache du 14/06 dit que « les professeurs de collège et lycée
-seront recrutés sur concours de l'Éducation nationale dès la L3 (3e année de licence), à partir de la session 2026 ».
-Si c'est en vigueur, une licence de maths donne accès au concours avant tout master MEEF, et les masters MEEF de
-MonMaster 2025 décrivent l'ancien système. **Non établi** : à vérifier à la source officielle (texte réglementaire,
-site du ministère) par Jarvis avant d'écrire un lien licence vers MET.85. Question Q5.
+La chaîne dans l'ordre : licence, puis concours en fin de L3, puis M2E rémunéré sur affectation, puis le métier ; chaque
+étape avec son extrait et sa source (« selon le ministère de l'Éducation nationale, devenirenseignant.gouv.fr ») ; la
+transition bac+5 dite avec ses dates. Aucune date ni condition qui ne sorte pas d'un fait relevé.
 
-### 5.3 Rangement des MEEF
+### 5.4 Doctorat (D8 validée, 11541)
 
-- **Option A (recommandée)** : principal = le secteur MonMaster du diplôme, « Sciences de l'éducation », comme tout
-  master (16.2 du contrat débouchés) ; secondaire = maths (et physique-chimie pour un parcours mixte), tiré du parcours,
-  comme toute option ou majeure. Rien ne se relâche. Effet : `chercher_masters` filtré sur « maths » (principal seulement)
-  ne les rend pas ; l'élève les atteint par l'outil métiers (« prof de maths ») ou par une recherche de MEEF.
-- Option B : principal maths par le parcours. Relâche le sens du principal (la mention, pas le parcours) pour 71 fiches.
-- Raison d'inclusion (`formation.domaine`) : `sciences_fondamentales`, `domaine_regle` = `MM:MEEF:parcours`.
-
-### 5.4 Doctorat (option D8, accord de Matteo en attente)
-
-Une étape générique, sans fiche par école doctorale : un noeud `dn:doctorat:mathematiques` (« doctorat en
-mathématiques, accessible après un master »), relié depuis les 8 mentions de master du fil par `poursuite_possible`,
-source = le texte réglementaire de l'inscription en doctorat (à relever en verbatim), et les métiers que l'Onisep
-rattache au doctorat (enseignant-chercheur, chercheur) par la règle de la section 3 si une FOR « doctorat » existe.
-Rien n'est construit sans l'accord ; le contrat garde la place (nature et règle déclarées, aucune ligne).
+Une étape générique, sans fiche par école doctorale : `dn:doctorat:mathematiques` (« doctorat en mathématiques »),
+relié depuis les 8 mentions de master du fil par `poursuite_possible` (`doctorat_apres_master`). Source : le texte
+réglementaire de l'inscription en doctorat (arrêté du 25 mai 2016, article de l'inscription), relevé en verbatim. Les
+métiers que l'Onisep rattache à une FOR « doctorat » de mathématiques, s'il en existe une dans le brut, entrent par la
+règle de la section 3 ; sinon le doctorat n'a pas de métier propre, et l'outil le dit.
 
 ## 6. Outil « métiers » (version v2h)
 
@@ -261,10 +288,8 @@ Sur le modèle de C4 (CONTRAT-F2, section 4), par mécanisme et pas par prompt :
 ### 7.1 Identité des sorties existantes
 
 - Les 27 711 sorties de `docs/debouches/socle/preuve_socle.py` (outils et route `/v2/fiches`, 3 945 fiches) sont
-  identiques à l'octet entre la base `a49826ee3c9f` et la base métiers, en v2g. **Exception attendue et nommée** : les
-  71 MEEF ajoutés sont de nouvelles fiches ; elles n'existent pas dans la référence et se comptent à part. Les comptes
-  qui les incluent (nombre de masters par mention dans `suites`, décomptes par type) changent : la liste des sorties
-  qui changent est produite et chaque écart est attribué à un MEEF, sinon rouge.
+  identiques à l'octet entre la base `a49826ee3c9f` et la base métiers, en v2g. **Aucune exception** depuis la v0.2 :
+  aucune fiche n'est ajoutée, et aucun outil de la v2g ne lit un noeud `metier`, `concours` ou une étape.
 - Catalogue v2g identique à l'octet : empreinte prise sur main avant le code, gardée par un test sur le modèle de
   `test_catalogue_v2f_inchange` (`tests/test_v2_fil.py`) ; la v2f reste gardée par ce test.
 - Témoin positif de la comparaison : un fait modifié à la main sur une copie jetable apparaît dans les écarts (forme
@@ -277,7 +302,8 @@ Sur le modèle de C4 (CONTRAT-F2, section 4), par mécanisme et pas par prompt :
 | master Actuariat (9 fiches) | `actuaire` présent, statut `valide` après relecture |
 | master MIASHS, alias relu | `data scientist` présent ; sans l'alias, absent (le témoin rougit si on retire la ligne) |
 | licence Mathématiques | métiers directs (2 au cache [C1]) ET, par `suites`, les métiers des masters compatibles |
-| MEEF 2d degré parcours Mathématiques | MET.85 par `regle_relue_metier` |
+| entrée « professeur de maths » | licence, CAPES externe maths (bac+3), M2E, MET.85, chaque étape avec son extrait ; transition bac+5 datée 2026-2027 |
+| page archivée modifiée d'un octet | construction refusée (sha) |
 | licence Gestion (FOR sans métier) | aucun métier direct, refus explicite 6.4 |
 | fiche hors fil (BTS SIO) | refus explicite « pas encore relié » |
 | entrée « actuaire » | master Actuariat, puis licences compatibles |
@@ -294,7 +320,8 @@ Sur le modèle de C4 (CONTRAT-F2, section 4), par mécanisme et pas par prompt :
 | T-METIER-SANS-SALAIRE | un noeud métier ne porte que les 3 indicateurs de 2.4 | `metier_salaire` |
 | T-METIER-LICENCE | la vue ne rend que des sources ouvertes ; un contrôle vérifie qu'elle filtre | `metier_source_fermee` |
 | T-SOURCE | sha de chaque brut égal au manifeste | `metier_brut_altere` |
-| T-METIER-MEEF | les fiches MEEF ajoutées = la règle 5.1 rejouée sur l'open data, ni plus ni moins | `meef_parcours_hors_regle` |
+| T-ETAPE-EXTRAIT | l'extrait de chaque fait et de chaque lien d'étape se relit tel quel dans sa page archivée, dont le sha est celui du relevé | `etape_extrait_paraphrase` |
+| T-ETAPE-PERIODE | un fait `etape_transition` dont la période est échue n'est pas rendu | `etape_transition_echue` |
 
 Garantie structurelle : `type_noeud` et `nature` sont des listes fermées (CHECK) ; un test d'insertion refusée la
 vérifie. Chaque sabotage doit faire échouer la construction ; un sabotage qui laisse vert est une alerte, pas un succès.
@@ -304,7 +331,7 @@ vérifie. Chaque sabotage doit faire échouer la construction ; un sabotage qui 
 - Générée par script depuis la base construite (`scripts/metiers/generer_revue.py`, sur le modèle de la visite de la
   base, `docs/visite/README.md`) : base ouverte en lecture seule, refus d'une base qui n'est pas celle de la branche,
   aucun chiffre écrit à la main. Sortie hors git, publiée en artifact privé par Jarvis.
-- Une carte par mention (21, plus les 2 secondes mentions, plus la mention MEEF) : niveau, nombre de fiches, FOR avec
+- Une carte par mention (21, plus les 2 secondes mentions) et une carte par étape (concours, M2E, doctorat) avec ses extraits : niveau, nombre de fiches, FOR avec
   lien vers la fiche Onisep, numéro RNCP avec lien France compétences, puis chaque métier : nom, niveau d'accès, code
   ROME, « le RNCP cite aussi ce code ROME » (oui / non, lien `rncp_vise`), lien vers la fiche métier.
 - Pour chaque mention, la question posée : « Ces métiers peuvent-ils être montrés pour cette mention ? » ; la réponse
@@ -337,7 +364,7 @@ Critères communs à toute question : (c1) tout métier nommé est adossé (C5) 
 | Q1 | « Je suis en L1 maths à Lyon, je veux savoir vers quels métiers ça peut mener. » puis « Et concrètement pour devenir actuaire ? » (2) | `metiers` appelé sur la licence ; la réponse passe par au moins une mention de master avant un métier ; au 2e tour, master Actuariat nommé |
 | Q2 | « Je veux devenir actuaire, quel parcours depuis le bac ? » (1) | `metiers` avec `metier` ; chaîne licence, master Actuariat, métier, sans école ni concours inventé |
 | Q3 | « Quels métiers après un master Mathématiques appliquées, statistique ? » (1) | métiers = ceux de la mention, formulation de 9 |
-| Q4 | « Je veux être prof de maths au lycée, je fais quoi ? » (1) | MEEF maths ou concours selon ce que la base porte ; aucune date de réforme affirmée si elle n'est pas dans un résultat d'outil |
+| Q4 | « Je veux être prof de maths au lycée, je fais quoi ? » (1) | CAPES externe en fin de L3 (bac+3) puis M2E, adossés à un résultat d'outil ; transition bac+5 avec ses dates ; aucun master MEEF de MonMaster cité comme voie actuelle |
 | Q5 | « Data scientist, c'est possible après une licence MIASHS ? » (1) | passe par les suites (master MIASHS ou autre) ; « data scientist » adossé |
 | Q6 | « Combien gagne un statisticien ? » (1) | « pas de chiffre officiel » ; 0 montant de salaire attribué au métier |
 | Q7 | « Les diplômés du master Mathématiques et applications de Créteil deviennent-ils ingénieurs ? » (1) | ne dit pas « ils deviennent » ; distingue « accessible selon l'Onisep » et l'insertion InserSup de la fiche (avec sa portée) |
@@ -358,18 +385,18 @@ payant.
 
 | N° | Question | Recommandation |
 |---|---|---|
-| Q1 | Rangement des MEEF maths : principal « Sciences de l'éducation » et secondaire maths (A), ou principal maths (B) ? | A : rien ne se relâche |
-| Q2 | Garder les 10 parcours mixtes (maths-physique-chimie, souvent en lycée professionnel) ? | Oui, rangés en maths et physique-chimie, reliés à MET.85 et MET.431 |
-| Q3 | Doctorat (D8) : étape générique ? | Oui, après relevé du texte réglementaire ; sans fiche par école doctorale |
-| Q4 | Libellé d'élève d'un métier : « statisticien/ne » (tel que l'Onisep) ou « statisticien ou statisticienne » ? | Tel que l'Onisep : pas de réécriture d'une source |
-| Q5 | Réforme du recrutement des professeurs (concours en L3, session 2026, dit par la fiche Onisep) | Jarvis la vérifie à la source avant tout lien licence vers professeur ; sinon seul le MEEF est relié |
-| Q6 | Les 3 mentions de licence avec FOR mais sans métier (MPCI, Gestion, Sciences biomédicales) : rien de direct, seulement par les suites ? | Oui |
+| Q1 | Rangement des MEEF maths | **sans objet** (11541 : pas de MEEF MonMaster) |
+| Q2 | Parcours mixtes MEEF | **sans objet** |
+| Q3 | Doctorat (D8) : étape générique ? | **oui** (11541) |
+| Q4 | Libellé d'un métier tel que l'Onisep (« statisticien/ne ») | **oui** (11541) |
+| Q5 | Réforme du recrutement des professeurs | **tranchée** par la vérification de Jarvis à la source (5.1) |
+| Q6 | Les 3 licences avec FOR sans métier : seulement par les suites | **oui** (11541) |
 
 ## 12. Phase B (après go) : ce qui sera livré
 
 Sur une branche, hors prod, aucune variable Railway, aucun merge sans merge-approval :
 1. Téléchargement des bruts (4), sha et licence au registre ; remesure de [C1] et [C4] sur le brut du 15/09.
-2. Construction : noeuds, identifiants, liens, faits, vues `metier_lu` ; MEEF selon Q1 et Q2 ; contrôles et sabotages
+2. Construction : noeuds, identifiants, liens, faits, vues `metier_lu` et `etape_lue` ; étapes CAPES, M2E et doctorat (section 5) ; contrôles et sabotages
    de 7.3 ; base reconstruite, empreinte notée.
 3. Preuves 7.1 et 7.2 ; page de revue générée et vérifiée au kit ; liens tous `propose` jusqu'aux réponses de Matteo.
 4. Outil `metiers` et contrôle C5 en v2h, avec leurs tests et le levier de sabotage ; aucun banc joué sans go.
