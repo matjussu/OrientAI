@@ -16,6 +16,17 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 05/10/2026, nuit : Métiers, relectures 11546 et 11551, banc de A à Z ROUGE (go Matteo 11548), rien en prod
+
+- Relecture 11546 recopiée (contrat v0.3) : 23 mentions et 2 alias valides, 4 retraits R1, compétences ROME non
+  montrées (R2), étapes en type `etape` (T-PORTEE non relâchée). Banc joué sur la base `b7cb3f4b4053`.
+- **Banc de A à Z : ROUGE selon la règle écrite avant** (`results/demo/2026-10-05-metiers/RAPPORT.md`), 48 tours,
+  3,2125 USD (plafond 3,50). c1 à c3 verts au décideur ; c4 rouge sur Q3 (Onisep non cité) ; critères propres 8, 7, 7.
+  Constat : « data scientist » cité sans adossement en Q5 (passes 2 et 3), invisible pour C5 ET pour le décideur
+  (même lexique, sans formes courtes). Contre la v2g de référence : sans l'outil, métiers cités sans source dans 4
+  réponses sur 10. Propositions (formes courtes, attribution par mécanisme, critères Q9-Q10) : rien de fait.
+- Après le banc, L5 validée (11551) : base finale `f1e793290478` (empreinte `62d8d60ddd1f`), tout relu.
+
 ## 05/10/2026, soir : Métiers, phase B construite hors prod (ordre 2026-10-05-1505, go Matteo 11541), rien en prod
 
 Contrat v0.2 (amendement 11541 : pas de MEEF MonMaster ; voie licence, CAPES externe bac+3, M2E, professeur de maths ;

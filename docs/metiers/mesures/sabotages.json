@@ -6,7 +6,7 @@
    "T-SOURCE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 66,
+  "duree_s": 62,
   "fin_stderr": "ValueError: T-SOURCE : page archivée devenirenseignant_enseigner-au-college-ou-au-lycee-general-le-capes-1394.html : sha différent de releves.json (f4d37162bc88)"
  },
  "metier_par_ressemblance": {
@@ -17,7 +17,7 @@
    "T-METIER-RELU"
   ],
   "vise_a_rougi": true,
-  "duree_s": 60,
+  "duree_s": 62,
   "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_par_ressemblance.sqlite.refusee"
  },
  "metier_sans_relecture": {
@@ -27,7 +27,7 @@
    "T-METIER-RELU"
   ],
   "vise_a_rougi": true,
-  "duree_s": 53,
+  "duree_s": 58,
   "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_sans_relecture.sqlite.refusee"
  },
  "metier_sens_observe": {
@@ -38,7 +38,7 @@
    "T-METIER-NATURE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 58,
+  "duree_s": 56,
   "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_sens_observe.sqlite.refusee"
  },
  "metier_salaire": {
@@ -49,7 +49,7 @@
    "T-PORTEE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 63,
+  "duree_s": 56,
   "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_salaire.sqlite.refusee"
  },
  "metier_source_fermee": {
@@ -59,7 +59,7 @@
    "T-METIER-LICENCE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 83,
+  "duree_s": 53,
   "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_source_fermee.sqlite.refusee"
  },
  "metier_statut_expose": {
@@ -69,7 +69,7 @@
    "T-METIER-STATUT"
   ],
   "vise_a_rougi": true,
-  "duree_s": 61,
+  "duree_s": 51,
   "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_statut_expose.sqlite.refusee"
  },
  "metier_decision_orpheline": {
@@ -79,7 +79,7 @@
    "T-METIER-DECIDE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 64,
+  "duree_s": 53,
   "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_decision_orpheline.sqlite.refusee"
  },
  "etape_extrait_paraphrase": {
@@ -89,7 +89,7 @@
    "T-ETAPE-EXTRAIT"
   ],
   "vise_a_rougi": true,
-  "duree_s": 53,
+  "duree_s": 65,
   "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-etape_extrait_paraphrase.sqlite.refusee"
  },
  "etape_transition_echue": {
@@ -100,7 +100,7 @@
    "T-ETAPE-PERIODE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 54,
+  "duree_s": 85,
   "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-etape_transition_echue.sqlite.refusee"
  }
 }

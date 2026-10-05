@@ -69,12 +69,12 @@ ATTENDU_V2F = {
 
 
 # Empreintes de la v2h (contrat Métiers v0.3, ordre 2026-10-05-1505) : branche docs/metiers-contrat, base métiers relue
-# (11546), mesurées le 05/10 avant le banc de A à Z (go de Matteo 11548). Servie seulement par une instance LOCALE
+# (11546, puis L5 : 11551, base f1e793290478 après le banc ; le banc de A à Z a tourné sur b7cb3f4b4053). Servie seulement par une instance LOCALE
 # (`ORIENTIA_V2_VERSION=v2h`) ; la version par défaut reste la v2g, dont ATTENDU ne change pas.
 ATTENDU_V2H = {
     "src_v2_sha": "24fb00aec98e",
     "prompt_fichier_sha": "380505e5c9ff",
-    "base_sha256": "b7cb3f4b4053401cc5d67706f7dcf8620ca6ff173353aad1785b0654e7399ed2",
+    "base_sha256": "f1e7932904788ed59d7b45ad5af58a12283ef385020d1c5a1c86e840f52eda63",
     "corpus_sha": "fd3d2ac321f1",
 }
 def avec_fil() -> bool:

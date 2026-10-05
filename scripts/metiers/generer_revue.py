@@ -108,13 +108,16 @@ code{font-size:.85em;overflow-wrap:anywhere}nav a{display:inline-block;margin:4p
 
 def page(d: dict, empreinte: str, base_sha: str) -> str:
     m, nb_metiers = d["mentions"], len({x["noeud"] for y in d["mentions"] for x in y["metiers"]})
+    a_relire = [y["libelle"] for y in m if y["statut"] != "valide"] + [x["ligne_id"] for x in d["etapes"]
+                                                                       if x["statut"] != "valide"]
+    etat_relecture = ("Tout est relu par Matteo." if not a_relire
+                      else "Reste à relire : " + ", ".join(e(x) for x in a_relire) + ".")
     parts = [f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Revue des métiers</title>
 <style>{CSS}</style></head><body><main>
 <h1>Revue des métiers du fil des maths</h1>
 <p>Ce que l'Onisep cite comme métiers accessibles avec chaque diplôme du fil, et les étapes vers le professorat et le
-doctorat. Relecture de Matteo recopiée (message 11546) ; reste à relire : le lien doctorat vers enseignant-chercheur (L5).
-Seul ce qui est validé est montré aux élèves.</p>
+doctorat. {etat_relecture} Seul ce qui est validé est montré aux élèves.</p>
 <p class="doux">{len(m)} mentions, {nb_metiers} métiers distincts, {len(d['etapes'])} extraits d'étapes. Base
 <code>{e(base_sha)}</code>, références <code>{e(empreinte)}</code>. Source des métiers : Onisep, Idéo-Fiches métiers
 (15/09/2026), licence ODbL. Le sens est « l'Onisep cite ce diplôme comme formation minimale pour exercer le métier »,

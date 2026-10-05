@@ -2,8 +2,9 @@
 
 Ordre 2026-10-05-1505, go de Matteo 11541 (contrat `docs/metiers/CONTRAT-metiers.md` v0.2). Écrit par Claudette le
 05/10/2026. **Rien en prod** : aucune variable Railway, aucun déploiement, aucun merge, aucun appel payant, aucun banc.
-**Mise à jour du soir : relecture de Matteo appliquée (11546), contrat v0.3** (section 0 ci-dessous). Base finale
-`b7cb3f4b4053` (empreinte canonique `8351cdae5ba4`). Les sections 3 à 5 décrivent la première construction, toute
+**Mise à jour du soir : relectures de Matteo appliquées (11546, puis L5 : 11551), contrat v0.3** (section 0
+ci-dessous). Base du banc de A à Z : `b7cb3f4b4053` (empreinte `8351cdae5ba4`, L5 à relire) ; base finale, L5 validée
+après le banc : `f1e793290478` (empreinte `62d8d60ddd1f`). Banc : `results/demo/2026-10-05-metiers/RAPPORT.md`. Les sections 3 à 5 décrivent la première construction, toute
 `propose` (`7adae9743b62`) ; leurs preuves ont été rejouées sur la base finale (section 0).
 
 ## 0. Relecture de Matteo (11546) et reconstruction
@@ -15,7 +16,8 @@ Recopie par `docs/metiers/relecture_11546.py` (rejouable ; relu_par Matteo, mess
   informatique (MET.554) ; licence Physique, électromécanicien/ne (MET.436) ; licence Économie et gestion, assistant/e
   commercial/e (MET.28) ; licence Gestion, conseiller/ère relation client à distance (MET.762) ;
 - R2 : compétences ROME gardées en base (35 faits), hors de la vue `fait_metier_lu` et de l'outil ;
-- R3 : ligne L5, doctorat en mathématiques vers MET.880 « enseignant/e-chercheur/euse », **`propose`**, extrait découpé
+- R3 : ligne L5, doctorat en mathématiques vers MET.880 « enseignant/e-chercheur/euse », `propose` puis **`valide`**
+  après le banc (Matteo 11551, `docs/metiers/relecture_11551.py`), extrait découpé
   par script dans le champ `acces_metier_description` du brut Onisep du 15/09/2026, texte exact :
 
   > Pour accéder aux postes de maîtres de conférences, les étudiants doivent être titulaires d'un doctorat et être
@@ -33,13 +35,16 @@ la première construction n'a plus de raison d'être et il est annulé (fichier 
 Base finale `b7cb3f4b4053` : 81 liens mention ou étape vers métier `valide` (80 Onisep + M2E vers MET.85), 4 `rejete`,
 1 `propose` (L5) ; 24 liens d'étape `valide` ; 10 faits d'étape écrits ; 49 métiers (MET.880 en plus).
 
-Preuves rejouées sur la base finale :
+Base finale après L5 (`f1e793290478`) : 82 liens vers métier `valide`, 4 `rejete`, 0 `propose`. Preuves rejouées sur
+cette base finale :
 - identité : 27 711 sorties identiques à l'octet (v2g), témoin positif à 4 écarts sur la seule fiche modifiée
   (`docs/metiers/mesures/preuve_identite.json`) ;
-- `tests/test_metiers.py` : 36 verts, 0 ignoré (dont : retrait R1 non rendu, compétences absentes de la vue et de
-  l'outil, MIASHS sans alias relu ne rend rien, enseignant-chercheur absent tant que L5 n'est pas relue et présent sur
-  une copie où elle l'est) ; suite complète : 4 060 verts, rouges seulement les deux gardes d'empreinte (attendues) ;
-- sabotages : section 4.2 (10 sabotages depuis la v0.3, dont `metier_decision_orpheline`).
+- `tests/test_metiers.py` et `tests/test_banc_metiers_decideur.py` : 41 verts, 0 ignoré (dont : retrait R1 non
+  rendu, compétences absentes de la vue et de l'outil, aucun métier Onisep venu d'un alias non relu, enseignant-chercheur
+  présent avec L5 relue et absent sur une copie où elle ne l'est pas, fabrique v2h et ses empreintes) ; suite complète :
+  4 065 verts, rouges seulement les deux gardes d'empreinte (attendues) ;
+- sabotages : section 4.2 (10 sabotages depuis la v0.3, dont `metier_decision_orpheline`), rejoués sur la base finale :
+  10 sur 10 rouges sur leur cible.
 
 ## 1. Ce qui est livré
 

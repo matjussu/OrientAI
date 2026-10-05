@@ -4,8 +4,8 @@ La base est celle de la construction métiers : `METIERS_BASE=<chemin>` (par dé
 reconnue à ses noeuds `metier`. Sans elle, les tests qui la lisent sont ignorés ; le rapport de phase B les joue avec
 la base construite et compte les ignorés (0 attendu).
 
-Depuis la relecture de Matteo (11546), la base porte ses décisions : 23 mentions et 2 alias valides, 4 liens retirés,
-étapes L1 à L4 et F1 à F10 valides, L5 (doctorat vers MET.880) à relire. Les témoins qui demandent un autre état
+Depuis la relecture de Matteo (11546, puis 11551 pour L5), la base porte ses décisions : 23 mentions et 2 alias
+valides, 4 liens retirés, étapes L1 à L5 et F1 à F10 valides. Les témoins qui demandent un autre état
 (alias non relu, L5 validée) le simulent sur une COPIE, jamais dans les fichiers de référence.
 """
 from __future__ import annotations
@@ -100,7 +100,7 @@ def test_extraits_releves_se_relisent_dans_leur_page():
     assert len(etapes) == 15
     for e in etapes:
         assert e["extrait"] in gm.texte_source(e["page"], gm.Sources.charger_pages()), e["ligne_id"]
-        attendu = ("propose", "") if e["ligne_id"] == "L5" else ("valide", "Matteo")
+        attendu = ("valide", "Matteo")
         assert (e["statut"], e["relu_par"]) == attendu, e["ligne_id"]
 
 
@@ -120,9 +120,9 @@ def test_seul_ce_qui_est_relu_est_lisible():
     lus = {(r[0], r[1]) for r in con.execute("SELECT de, metier FROM metier_lu")}
     valides = {(r[0], r[1]) for r in con.execute("SELECT de, vers FROM lien WHERE nature = 'accessible_avec' AND "
                                                   "statut = 'valide'")}
-    assert lus == valides and len(lus) == 81
+    assert lus == valides and len(lus) == 82
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
-    assert (gm.ETAPES["doctorat"], "met:MET.880") not in lus              # L5 à relire (R3)
+    assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)
 
 
 @SANS_BASE
@@ -187,7 +187,10 @@ def test_alias_non_relu_cache_les_metiers_miashs(tmp_path):
                "'%alias_mention_metier.csv%'")
     o = Outils(chemin_base=c, conversation=True, fil=True)
     o.activer_metiers()
-    assert _appel(o, mention=MIASHS).meta["nb"] == 0
+    # Seuls restent les métiers des étapes relues (doctorat vers enseignant-chercheur, L5) : aucun métier Onisep venu
+    # de l'alias non relu.
+    r = _appel(o, mention=MIASHS)
+    assert set(r.meta["metiers_ids"]) <= {"met:MET.880"} and not any("data scientist" in m for m in r.meta["metiers"])
 
 
 def test_metier_retire_n_est_pas_rendu(outils_relus):
@@ -195,7 +198,7 @@ def test_metier_retire_n_est_pas_rendu(outils_relus):
     assert "technicien/ne de maintenance en informatique" not in r.texte and r.meta["nb"] > 0
 
 
-def test_enseignant_chercheur_seulement_apres_relecture_de_l5(tmp_path):
+def test_enseignant_chercheur_seulement_si_l5_est_relue(tmp_path):
     if not _base_metiers():
         pytest.skip("base métiers non construite")
     from src.v2.outils import Outils
@@ -203,12 +206,12 @@ def test_enseignant_chercheur_seulement_apres_relecture_de_l5(tmp_path):
     o = Outils(chemin_base=c, conversation=True, fil=True)
     o.activer_metiers()
     r = _appel(o, mention="master Actuariat")
-    assert "Doctorat en mathématiques" in r.texte and "enseignant/e-chercheur" not in r.texte
-    simuler(c, f"UPDATE lien SET statut = 'valide', relu_par = '{SIMULATION}', relu_le = '2026-10-05' "
-               f"WHERE vers = 'met:MET.880'")
+    assert "Doctorat en mathématiques" in r.texte and "enseignant/e-chercheur" in r.texte
+    # Témoin : L5 remise à relire sur une copie, enseignant-chercheur disparaît.
+    simuler(c, "UPDATE lien SET statut = 'propose', relu_par = NULL, relu_le = NULL WHERE vers = 'met:MET.880'")
     o = Outils(chemin_base=c, conversation=True, fil=True)
     o.activer_metiers()
-    assert "enseignant/e-chercheur" in _appel(o, mention="master Actuariat").texte
+    assert "enseignant/e-chercheur" not in _appel(o, mention="master Actuariat").texte
 
 
 def test_licence_maths_passe_par_les_masters_et_le_concours(outils_relus):

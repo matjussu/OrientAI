@@ -248,8 +248,8 @@ métiers que l'Onisep rattache à une FOR « doctorat » de mathématiques, s'il
 règle de la section 3 ; sinon le doctorat n'a pas de métier propre, et l'outil le dit. v0.3 (R3, 11546) : aucune FOR
 « doctorat » ne porte de métier, et MET.880 « enseignant/e-chercheur/euse » n'a aucune formation minimale requise
 (comme MET.85) ; un lien relu doctorat vers MET.880 (`regle_relue_metier`, ligne L5) porte l'extrait de la voie
-d'accès, découpé dans le champ `acces_metier_description` du brut Onisep. Il reste `propose` tant que Matteo n'a pas
-relu cet extrait.
+d'accès, découpé dans le champ `acces_metier_description` du brut Onisep. Extrait validé par Matteo (11551) après le
+banc de A à Z : la ligne L5 est `valide`.
 
 ## 6. Outil « métiers » (version v2h)
 
