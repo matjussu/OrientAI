@@ -1,0 +1,108 @@
+"""Banc ciblé des métiers (ordre 2026-10-05-1805, go de Matteo 11555 relayé par Jarvis ; contrat Métiers v0.4, section
+10 bis). Questions, critères et règle de décision écrits AVANT le passage (`decider.py`), commités avant le premier
+appel.
+
+3 passes en v2h, instance LOCALE de la branche (`ORIENTIA_V2_VERSION=v2h`, base métiers 708c8d2b703c, table des noms).
+Jamais l'URL de prod. Pas de passe de référence v2g (le banc du 05/10 l'a déjà jouée sur ces questions).
+
+Payant. Les clés viennent de l'environnement (injectées par `railway run`), jamais affichées.
+Gardes : avant chaque tour, arrêt si la passe atteint 0,75 USD ou le total 1,85 USD (plafond dur de l'ordre : 2,00 USD ;
+marge d'un tour : le plus cher du 05/10 sur ces questions a coûté 0,149 USD). Un tour dont le coût n'est pas rendu
+compte pour 0,20 USD.
+
+    ORIENTIA_V2H_URL=http://127.0.0.1:8799 python results/demo/2026-10-05-metiers-cible/jouer.py
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import uuid
+from pathlib import Path
+
+import httpx
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from scripts.prod.fumee_v2 import lire_flux  # noqa: E402
+
+ICI = Path(__file__).resolve().parent
+URL_V2H = os.environ.get("ORIENTIA_V2H_URL", "http://127.0.0.1:8799")
+ARRET_PASSE_USD = 0.75
+ARRET_TOTAL_USD = 1.85
+COUT_INCONNU_USD = 0.20
+BASE_ATTENDUE = "708c8d2b703c"
+
+# Mêmes messages que le banc du 05/10 (contrat Métiers, section 10), questions retenues par l'ordre 2026-10-05-1805.
+PLAN = [
+    ("Q1", ["Je suis en L1 maths à Lyon, je veux savoir vers quels métiers ça peut mener.",
+            "Et concrètement pour devenir actuaire ?"]),
+    ("Q3", ["Quels métiers après un master Mathématiques appliquées, statistique ?"]),
+    ("Q4", ["Je veux être prof de maths au lycée, je fais quoi ?"]),
+    ("Q5", ["Data scientist, c'est possible après une licence MIASHS ?"]),
+    ("Q9", ["Je veux devenir infirmière, quelle formation ?"]),
+    ("Q10", ["Je suis en terminale avec maths expertes, je voudrais faire de la recherche en maths.",
+             "Il faut un doctorat ?"]),
+]
+PASSES = [1, 2, 3]
+
+
+def main() -> int:
+    if "prod" in URL_V2H or "railway.app" in URL_V2H:
+        print("le banc se joue sur une instance locale, jamais sur la prod")
+        return 1
+    cle = os.environ.get("ORIENTIA_API_KEY")
+    if not cle:
+        print("ORIENTIA_API_KEY absente de l'environnement")
+        return 1
+    total = 0.0
+    with httpx.Client() as client:
+        for passe in PASSES:
+            sante = client.get(f"{URL_V2H}/health", timeout=30).json().get("v2") or {}
+            if sante.get("version") != "v2h" or sante.get("base_sha_fichier") != BASE_ATTENDUE:
+                print(f"{URL_V2H} ne sert pas la v2h sur la base {BASE_ATTENDUE} : "
+                      f"{sante.get('version')!r}, {sante.get('base_sha_fichier')!r}")
+                return 1
+            sortie = ICI / f"reponses_v2h_passe{passe}.json"
+            rapport = {"version": "v2h", "url": URL_V2H, "passe": passe, "health_avant": sante,
+                       "debut": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "conversations": [],
+                       "cout_total_usd": 0.0, "arret": None}
+            cumul = 0.0
+            for qid, messages in PLAN:
+                cid = f"metiers-cible-p{passe}-{qid.lower()}-{uuid.uuid4().hex[:12]}"
+                histo: list[dict] = []
+                conv = {"id": qid, "conversation_id": cid, "tours": []}
+                rapport["conversations"].append(conv)
+                for i, question in enumerate(messages, 1):
+                    if cumul >= ARRET_PASSE_USD or total >= ARRET_TOTAL_USD:
+                        rapport["arret"] = (f"garde atteinte avant {qid} message {i} : passe {cumul:.4f}, "
+                                            f"total {total:.4f} USD")
+                        break
+                    res = lire_flux(client, URL_V2H, cle, question, cid, histo)
+                    ev = res.get("evenements") or []
+                    fin = ev[-1] if ev and ev[-1].get("type") == "done" else {}
+                    cout = fin.get("cout_usd")
+                    c = cout if cout is not None else COUT_INCONNU_USD
+                    cumul, total = cumul + c, total + c
+                    texte = next((x["content"] for x in ev if x.get("type") == "token"), "")
+                    histo += [{"role": "user", "content": question}, {"role": "assistant", "content": texte or "."}]
+                    conv["tours"].append({"message": i, "question": question, "statut": res.get("statut"),
+                                          "latence_client_s": res.get("latence_s"), "cout_usd": cout,
+                                          "evenements": ev, "corps_erreur": res.get("corps")})
+                    print(f"v2h p{passe} {qid}.{i} {res.get('statut')} {res.get('latence_s')} s {cout} USD "
+                          f"passe {cumul:.4f} total {total:.4f}", flush=True)
+                    sortie.write_text(json.dumps(rapport, ensure_ascii=False, indent=1), encoding="utf-8")
+                if rapport["arret"]:
+                    break
+            rapport["health_apres"] = client.get(f"{URL_V2H}/health", timeout=30).json().get("v2")
+            rapport |= {"cout_total_usd": round(cumul, 4), "fin": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            sortie.write_text(json.dumps(rapport, ensure_ascii=False, indent=1), encoding="utf-8")
+            print(f"v2h passe {passe} : {cumul:.4f} USD ; {sortie.name}", flush=True)
+            if rapport["arret"]:
+                return 2
+    print(f"total {total:.4f} USD")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
