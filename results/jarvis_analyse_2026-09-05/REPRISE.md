@@ -16,6 +16,19 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 05/10/2026, après-midi : chantier MÉTIERS ouvert, phase mesure (ordre 2026-10-05-1230), docs seules, rien en prod
+
+**Chantier Métiers** (décision de Matteo 11529, 11531, go 11533 ; le stop du 04/10 est levé) : relier les formations
+aux métiers, d'abord pour le fil des maths, puis test de A à Z (L1 maths jusqu'au métier), puis info et santé au même
+format. Phase en cours : **mesure** (gratuite, avant toute conception). Jarvis instruit les sources externes (ROME,
+Onisep métiers, RNCP) ; ce lot mesure la base et nos caches.
+- Rapport : `docs/metiers/MESURE-fil-maths.md`, chiffres par `docs/metiers/mesures/fil_maths.py` (base prod
+  `a49826ee3c9f` vérifiée par le script). Branche `docs/metiers-mesure-fil-maths`, PR docs seule, non mergée.
+- Constat principal : 0 métier dans la base ; la mention nationale, jointe à la formation Idéo du brut Idéo-Actions,
+  donne déjà des métiers Onisep et une fiche RNCP pour 157 masters sur 180 et 159 licences sur 165, au grain de la
+  mention. InserSup n'a ni salaire chiffré (« nd ») ni type d'emploi, cadre ou secteur pour ces masters.
+- Suite : conception après les mesures externes de Jarvis, sur go de Matteo.
+
 ## 04/10/2026, 20h34 Paris : fil des maths EN PROD, la v2g est servie (F4, ordre 2026-10-04-2006, décision de Matteo 11375)
 
 **Prod actuelle** : back Railway `53636b42` (merge `d84550f8` de #233), version **v2g**, `src_v2_sha 5433d6b5a824`,
