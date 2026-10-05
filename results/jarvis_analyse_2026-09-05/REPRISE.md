@@ -16,6 +16,18 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 05/10/2026, soir : Métiers v0.4 bis (Matteo 11562), rejeu Q3 + Q4 VERT, rien en prod
+
+- Correctifs (49b67d8c) : formulations de sens cherchées sur toute la réponse (pourcentage lié à la phrase du métier),
+  phrase de sens par mécanisme, noms relus « prof de maths », « professeur de maths », « professeur de
+  mathématiques » (MET.85, `noms_metiers_relus.csv`). Base `c44cb994d85e` (empreinte `4d0624541bda`), v2h
+  `9fd9f8772e14`. Preuves : 27 711 sorties identiques, 11 sabotages sur 11, suite 4 094 verts.
+- **Rejeu Q3 + Q4 : VERT selon la règle** (`results/demo/2026-10-05-metiers-cible2/RAPPORT.md`), 6 tours,
+  0,5544 USD (plafond 0,80). Lu dans les réponses, hors règle : Q4 p2 attribue à l'Onisep une « formation minimale »
+  M2E qui vient du ministère (cause supposée : la consigne d'attribution porte la phrase de sens) ; Q4 p1 attribue les
+  étapes à l'Onisep. Propositions : consigne d'attribution sans phrase de sens ; source des étapes dite dans l'outil.
+- Backlog (CONTRAT-F2, 8) : « année de l'élève ignorée », banc ciblé Q4 p2, non corrigé.
+
 ## 05/10/2026, soir : Métiers v0.4, correctif recherche et attribution, banc ciblé ROUGE (go Matteo 11555), rien en prod
 
 Ordre 2026-10-05-1805. Contrat v0.4 (`docs/metiers/CONTRAT-metiers.md`, en-tête et 10 bis).

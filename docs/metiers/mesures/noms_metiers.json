@@ -49,7 +49,7 @@
   "/é": 1
  },
  "metiers_relus": 45,
- "formes_des_relus": 259,
+ "formes_des_relus": 262,
  "formes_partagees_des_relus": 13,
  "partagees": {
   "MET.206": {
@@ -167,7 +167,7 @@
    ]
   }
  },
- "lexique_c5": 250,
+ "lexique_c5": 253,
  "banc_0510": {
   "data scientist": [
    "un",
@@ -176,8 +176,10 @@
    ]
   ],
   "professeur de mathématiques": [
-   "aucun",
-   []
+   "un",
+   [
+    "met:MET.85"
+   ]
   ],
   "chercheur": [
    "plusieurs",
