@@ -327,7 +327,7 @@ def test_api_v2h_fabrique_metiers_et_garde_ses_empreintes(monkeypatch):
     monkeypatch.setattr(sv2, "VERSION", "v2g")
     _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
     assert not pipeline.metiers and not any(t["function"]["name"] == "metiers" for t in pipeline.catalogue)
-    assert sv2.attendu() is sv2.ATTENDU
+    assert sv2.attendu() is sv2.ATTENDU_V2G
 
 
 # ── v0.4 (ordre 2026-10-05-1805) : table des noms, résolution, fausse absence, attribution ─────────────────────────

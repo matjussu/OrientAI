@@ -16,6 +16,25 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 05/10/2026, soir : Métiers, mise en prod de la v2h (ordre 2026-10-05-1805, délégation de Matteo 11567) : EN COURS
+
+**Avant** : back Railway `53636b42` (merge `d84550f8`), v2g `5433d6b5a824`, base `a49826ee3c9f` / `367e5dd24c7e` dans
+`data/embeddings/base_c_20261004_fil/` (`ORIENTIA_BASE_C_PATH`), aucune `ORIENTIA_V2_VERSION` posée (la version vient
+du code). Relevé le 05/10 vers 20h50 Paris.
+**Après (visé)** : v2h `1bcaad534375` par défaut, base `c44cb994d85e` / `4d0624541bda` dans
+`data/embeddings/base_c_20261005_metiers/`. Correctifs v0.4 ter validés par Jarvis sur la requête Q4 (f194592b) et le
+choix B (C5 sans la coupure « parcours », 1a4c1e3d).
+- Séquence (celle de F4) : commit de bascule (v2h par défaut, `ATTENDU` = v2h, v2g gardée en `ATTENDU_V2G`,
+  empreintes_attendues.json, vecteurs SSE, gardes vertes) ; témoin d'image ; merge #235 (docs, CI verte) ; base dans un
+  dossier NEUF du volume, sha relu par re-téléchargement ; variable `--skip-deploys` ; merge #236 `--match-head-commit`
+  (CI verte) ; déploiement suivi jusqu'à SUCCESS ; `/health`, canary, 3 témoins réels (L1 maths vers métiers, data
+  scientist après MIASHS, prof de maths).
+- **Retour arrière** (jamais `railway volume delete`) : `railway variables --set
+  ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261004_fil/base_etape_c.sqlite --skip-deploys` (l'ancienne base reste
+  sur le volume), PUIS revert du merge de #236 (`git revert -m 1 <merge>`, PR, merge) : la v2g revient avec
+  `ATTENDU` = ses empreintes. Jamais la variable seule : ce code refuse la base a49826ee3c9f, et jamais le revert seul :
+  la v2g refuse la base c44cb994d85e.
+
 ## 05/10/2026, soir : Métiers v0.4 bis (Matteo 11562), rejeu Q3 + Q4 VERT, rien en prod
 
 - Correctifs (49b67d8c) : formulations de sens cherchées sur toute la réponse (pourcentage lié à la phrase du métier),

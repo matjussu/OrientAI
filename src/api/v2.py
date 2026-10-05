@@ -35,22 +35,23 @@ from typing import Any, Callable
 logger = logging.getLogger("orientia.api.v2")
 
 RACINE = Path(__file__).resolve().parents[2]
-# Version servie : la v2g depuis F4 du fil des maths (ordre 2026-10-04-2006, décision de Matteo 11375 :
-# CONTRAT-F2, sections 10 et 11). `ORIENTIA_V2_VERSION=v2f` exige les empreintes de la v2f mesurée (lot B), que ce code
-# ne porte plus : elle refuse de démarrer, et le retour arrière passe par le revert du merge, pas par la variable.
-# Toute autre valeur refuse de démarrer.
+# Version servie : la v2h depuis la mise en prod des métiers (ordre 2026-10-05-1805, délégation de Matteo 11567 ;
+# contrat Métiers v0.4 ter). `ORIENTIA_V2_VERSION=v2g` ou `v2f` exigent les empreintes mesurées de ces versions, que ce
+# code ne porte plus : elles refusent de démarrer, et le retour arrière passe par le revert du merge ET la variable de
+# base (base_c_20261004_fil), pas par la seule variable. Toute autre valeur refuse de démarrer.
 VERSIONS = ("v2f", "v2g", "v2h")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2g"
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2h"
 PROMPT = "v4"
 
-# Empreintes du cerveau servi (v2g, branche feat/fil-maths-f1, base F1 décidée a49826ee3c9f, mesurées le 04/10) : F2
+# Empreintes de la v2g (servie du 04/10 20h34 à la mise en prod des métiers ; branche feat/fil-maths-f1, base F1
+# décidée a49826ee3c9f, mesurées le 04/10) : F2
 # (filtre domaines, outil suites, contrôle C4), plus la portée de l'insertion des masters dans lire_fiche (contrat
 # débouchés 11.5 point 4 ; seul le texte des 172 masters rattachés diffère de 7bf3d52df15b, mesuré en F3 et F3 bis :
 # docs/debouches/fil_maths/mesures/portee_insertion.json), plus le libellé des effectifs sortants et poursuivants
 # (Matteo 11372 ; seul le texte des 211 fiches qui portent les deux effectifs change :
 # docs/debouches/fil_maths/mesures/effectifs_insertion.json). Mesuré par le re-jeu de QA
 # (results/demo/2026-10-04-qa-rejeu/). Les changer, c'est servir autre chose que ce qui a été mesuré.
-ATTENDU = {
+ATTENDU_V2G = {
     "src_v2_sha": "5433d6b5a824",
     "prompt_fichier_sha": "380505e5c9ff",
     "base_sha256": "a49826ee3c9f7fd65c8b0a89f81d6fe0572f530112fa04f979dad7317560835f",
@@ -72,12 +73,13 @@ ATTENDU_V2F = {
 # (11546, puis L5 : 11551) avec la table des noms et les noms relus 11562 (c44cb994d85e). Le banc ciblé a tourné sur
 # 708c8d2b703c avec le code ae524d635f76 ; le banc de A à Z du 05/10 sur b7cb3f4b4053 avec le code 24fb00aec98e. Servie seulement par une instance LOCALE
 # (`ORIENTIA_V2_VERSION=v2h`) ; la version par défaut reste la v2g, dont ATTENDU ne change pas.
-ATTENDU_V2H = {
+ATTENDU = {
     "src_v2_sha": "1bcaad534375",
     "prompt_fichier_sha": "380505e5c9ff",
     "base_sha256": "c44cb994d85e186ca3588b44991c145e878f5e5508924963ecd1c7e3b9240c0c",
     "corpus_sha": "fd3d2ac321f1",
 }
+ATTENDU_V2H = ATTENDU   # nom des bancs et des tests de la v2h, même objet
 def avec_fil() -> bool:
     """Filtre domaines, suites, C4 : v2g et v2h. Lu à l'appel (une version changée en test doit être vue)."""
     return VERSION in ("v2g", "v2h")
@@ -92,7 +94,7 @@ def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2g": ATTENDU, "v2f": ATTENDU_V2F, "v2h": ATTENDU_V2H}[VERSION]
+    return {"v2h": ATTENDU, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
