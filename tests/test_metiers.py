@@ -96,6 +96,14 @@ def test_page_alteree_refusee(monkeypatch):
         gm.Sources.charger_pages()
 
 
+def _brut_onisep() -> bool:
+    from src.collect.sources_officielles import SOURCES
+    return (RACINE / SOURCES[gm.SOURCE_FICHES].chemin).exists()
+
+
+# L'extrait L5 se relit dans le brut Onisep (hors git, comme la base) : absent de la CI, présent là où la base se
+# construit. Sans lui, le test est ignoré et compté comme tel, jamais vert à vide.
+@pytest.mark.skipif(not _brut_onisep(), reason="brut Onisep absent (hors git) : python -m src.collect.sources_officielles --telecharger")
 def test_extraits_releves_se_relisent_dans_leur_page():
     etapes = gm.ReferencesMetiers.charger().etapes
     assert len(etapes) == 15
