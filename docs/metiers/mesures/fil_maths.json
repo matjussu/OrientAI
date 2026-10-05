@@ -1,0 +1,1482 @@
+{
+ "M0": {
+  "base": "data/processed/base_etape_c.sqlite",
+  "sha256": "a49826ee3c9f7fd65c8b0a89f81d6fe0572f530112fa04f979dad7317560835f",
+  "base_servie": "a49826ee3c9f"
+ },
+ "M1": {
+  "formations": 714,
+  "par_role": {
+   "principal": 554,
+   "secondaire": 160
+  },
+  "les_deux_roles": 26,
+  "par_type_role": {
+   "master | principal": {
+    "formations": 180,
+    "couverture": {
+     "cle_fine": {
+      "n": 180,
+      "pct": 100.0
+     },
+     "ifc": {
+      "n": 180,
+      "pct": 100.0
+     },
+     "libelle_officiel_norme (via diplome_etablissement)": {
+      "n": 172,
+      "pct": 95.6
+     },
+     "mention_officielle_norme (via diplome_national)": {
+      "n": 180,
+      "pct": 100.0
+     },
+     "paysage": {
+      "n": 180,
+      "pct": 100.0
+     },
+     "paysage (via diplome_etablissement)": {
+      "n": 172,
+      "pct": 95.6
+     },
+     "sise_diplome (via diplome_etablissement)": {
+      "n": 172,
+      "pct": 95.6
+     },
+     "uai": {
+      "n": 180,
+      "pct": 100.0
+     },
+     "uai (via diplome_etablissement)": {
+      "n": 172,
+      "pct": 95.6
+     }
+    }
+   },
+   "cpge | principal": {
+    "formations": 165,
+    "couverture": {
+     "cle_fine": {
+      "n": 165,
+      "pct": 100.0
+     },
+     "cod_aff_form": {
+      "n": 165,
+      "pct": 100.0
+     },
+     "onisep_action (via valeur de coût)": {
+      "n": 20,
+      "pct": 12.1
+     },
+     "paysage": {
+      "n": 41,
+      "pct": 24.8
+     },
+     "uai": {
+      "n": 165,
+      "pct": 100.0
+     }
+    }
+   },
+   "licence | principal": {
+    "formations": 165,
+    "couverture": {
+     "cle_fine": {
+      "n": 165,
+      "pct": 100.0
+     },
+     "cod_aff_form": {
+      "n": 165,
+      "pct": 100.0
+     },
+     "libelle_officiel_norme (via diplome_etablissement)": {
+      "n": 2,
+      "pct": 1.2
+     },
+     "mention_officielle_norme (via diplome_national)": {
+      "n": 165,
+      "pct": 100.0
+     },
+     "onisep_action (via valeur de coût)": {
+      "n": 3,
+      "pct": 1.8
+     },
+     "paysage": {
+      "n": 150,
+      "pct": 90.9
+     },
+     "paysage (via diplome_etablissement)": {
+      "n": 2,
+      "pct": 1.2
+     },
+     "sise_diplome (via diplome_etablissement)": {
+      "n": 2,
+      "pct": 1.2
+     },
+     "uai": {
+      "n": 165,
+      "pct": 100.0
+     },
+     "uai (via diplome_etablissement)": {
+      "n": 2,
+      "pct": 1.2
+     }
+    }
+   },
+   "las | secondaire": {
+    "formations": 58,
+    "couverture": {
+     "cle_fine": {
+      "n": 58,
+      "pct": 100.0
+     },
+     "cod_aff_form": {
+      "n": 58,
+      "pct": 100.0
+     },
+     "paysage": {
+      "n": 50,
+      "pct": 86.2
+     },
+     "uai": {
+      "n": 58,
+      "pct": 100.0
+     }
+    }
+   },
+   "master | secondaire": {
+    "formations": 42,
+    "couverture": {
+     "ifc": {
+      "n": 42,
+      "pct": 100.0
+     },
+     "uai": {
+      "n": 42,
+      "pct": 100.0
+     }
+    }
+   },
+   "pass | secondaire": {
+    "formations": 23,
+    "couverture": {
+     "cle_fine": {
+      "n": 23,
+      "pct": 100.0
+     },
+     "cod_aff_form": {
+      "n": 23,
+      "pct": 100.0
+     },
+     "paysage": {
+      "n": 20,
+      "pct": 87.0
+     },
+     "uai": {
+      "n": 23,
+      "pct": 100.0
+     }
+    }
+   },
+   "licence | secondaire": {
+    "formations": 21,
+    "couverture": {
+     "cle_fine": {
+      "n": 21,
+      "pct": 100.0
+     },
+     "cod_aff_form": {
+      "n": 21,
+      "pct": 100.0
+     },
+     "libelle_officiel_norme (via diplome_etablissement)": {
+      "n": 5,
+      "pct": 23.8
+     },
+     "onisep_action (via valeur de coût)": {
+      "n": 1,
+      "pct": 4.8
+     },
+     "paysage": {
+      "n": 20,
+      "pct": 95.2
+     },
+     "paysage (via diplome_etablissement)": {
+      "n": 5,
+      "pct": 23.8
+     },
+     "sise_diplome (via diplome_etablissement)": {
+      "n": 5,
+      "pct": 23.8
+     },
+     "uai": {
+      "n": 21,
+      "pct": 100.0
+     },
+     "uai (via diplome_etablissement)": {
+      "n": 5,
+      "pct": 23.8
+     }
+    }
+   },
+   "but | principal": {
+    "formations": 15,
+    "couverture": {
+     "cle_fine": {
+      "n": 15,
+      "pct": 100.0
+     },
+     "cod_aff_form": {
+      "n": 15,
+      "pct": 100.0
+     },
+     "paysage": {
+      "n": 15,
+      "pct": 100.0
+     },
+     "uai": {
+      "n": 15,
+      "pct": 100.0
+     }
+    }
+   },
+   "autre | principal": {
+    "formations": 13,
+    "couverture": {
+     "cle_fine": {
+      "n": 13,
+      "pct": 100.0
+     },
+     "cod_aff_form": {
+      "n": 13,
+      "pct": 100.0
+     },
+     "paysage": {
+      "n": 12,
+      "pct": 92.3
+     },
+     "uai": {
+      "n": 13,
+      "pct": 100.0
+     }
+    }
+   },
+   "cupge | principal": {
+    "formations": 11,
+    "couverture": {
+     "cle_fine": {
+      "n": 11,
+      "pct": 100.0
+     },
+     "cod_aff_form": {
+      "n": 11,
+      "pct": 100.0
+     },
+     "paysage": {
+      "n": 8,
+      "pct": 72.7
+     },
+     "uai": {
+      "n": 11,
+      "pct": 100.0
+     }
+    }
+   },
+   "autre | secondaire": {
+    "formations": 8,
+    "couverture": {
+     "cle_fine": {
+      "n": 8,
+      "pct": 100.0
+     },
+     "cod_aff_form": {
+      "n": 8,
+      "pct": 100.0
+     },
+     "paysage": {
+      "n": 5,
+      "pct": 62.5
+     },
+     "uai": {
+      "n": 8,
+      "pct": 100.0
+     }
+    }
+   },
+   "ecole_ingenieur | secondaire": {
+    "formations": 6,
+    "couverture": {
+     "cle_fine": {
+      "n": 6,
+      "pct": 100.0
+     },
+     "cod_aff_form": {
+      "n": 6,
+      "pct": 100.0
+     },
+     "paysage": {
+      "n": 5,
+      "pct": 83.3
+     },
+     "uai": {
+      "n": 6,
+      "pct": 100.0
+     }
+    }
+   },
+   "ecole_ingenieur | principal": {
+    "formations": 5,
+    "couverture": {
+     "cle_fine": {
+      "n": 5,
+      "pct": 100.0
+     },
+     "cod_aff_form": {
+      "n": 5,
+      "pct": 100.0
+     },
+     "onisep_action (via valeur de coût)": {
+      "n": 2,
+      "pct": 40.0
+     },
+     "paysage": {
+      "n": 5,
+      "pct": 100.0
+     },
+     "uai": {
+      "n": 5,
+      "pct": 100.0
+     }
+    }
+   },
+   "titre_pro | secondaire": {
+    "formations": 2,
+    "couverture": {
+     "cod_aff_form": {
+      "n": 2,
+      "pct": 100.0
+     },
+     "uai": {
+      "n": 2,
+      "pct": 100.0
+     }
+    }
+   }
+  },
+  "systemes_vus": [
+   "cle_fine",
+   "cod_aff_form",
+   "ifc",
+   "libelle_officiel_norme (via diplome_etablissement)",
+   "mention_officielle_norme (via diplome_national)",
+   "onisep_action (via valeur de coût)",
+   "paysage",
+   "paysage (via diplome_etablissement)",
+   "sise_diplome (via diplome_etablissement)",
+   "uai",
+   "uai (via diplome_etablissement)"
+  ],
+  "perimetre_f1": {
+   "total": 345,
+   "dans_le_rangement": 345,
+   "par_type": {
+    "licence": 165,
+    "master": 180
+   }
+  },
+  "rome_ou_rncp_dans_la_base": 0
+ },
+ "M2": {
+  "lignes": 28588,
+  "colonnes": [
+   "Action de Formation (AF) identifiant Onisep",
+   "Formation (FOR) libellé",
+   "FOR URL et ID Onisep",
+   "FOR indexation domaine web Onisep",
+   "FOR type",
+   "FOR nature du certificat",
+   "FOR URL référentiel",
+   "FOR niveau de sortie",
+   "Lieu d'enseignement (ENS) libellé",
+   "ENS URL et ID Onisep",
+   "ENS code UAI",
+   "ENS statut",
+   "ENS adresse",
+   "ENS code postal",
+   "ENS commune",
+   "ENS département",
+   "ENS académie",
+   "ENS région",
+   "ENS latitude",
+   "ENS longitude",
+   "ENS n° téléphone",
+   "ENS site web",
+   "ENS hébergement",
+   "ENS accessibilité",
+   "AF durée cycle standard",
+   "AF modalités scolarité",
+   "AF éléments d'enseignement",
+   "AF coût scolarité",
+   "AF modalités accueil",
+   "AF page web",
+   "AF date de création",
+   "AF date de modification"
+  ],
+  "colonnes_qui_parlent_de_metier_rncp_ou_referentiel": [
+   "FOR nature du certificat",
+   "FOR URL référentiel"
+  ],
+  "pointe_vers_formation_ideo": "FOR URL et ID Onisep (FOR.n)",
+  "FOR_URL_referentiel": {
+   "francecompetences_rncp": 12642,
+   "autre:enqdip.sup.adc.education.fr": 6169,
+   "vide": 3572,
+   "autre:www.enseignementsup-recherche.gouv.fr": 2944,
+   "autre:cache.media.education.gouv.fr": 1416,
+   "autre:chlorofil.fr": 588,
+   "autre:eduscol.education.fr": 563,
+   "autre:referentiels-professionnels.eduscol.education.fr": 171
+  },
+  "actions_FOR_distinctes": 3972,
+  "fil_par_type": {
+   "master | principal": {
+    "formations": 180
+   },
+   "cpge | principal": {
+    "formations": 165,
+    "action_onisep": 20,
+    "rattachement:onisep_uai_intitule": 20,
+    "formation_ideo_FOR": 20
+   },
+   "licence | principal": {
+    "formations": 165,
+    "action_onisep": 3,
+    "rattachement:onisep_uai_intitule": 3,
+    "formation_ideo_FOR": 3,
+    "code_rncp_par_FOR_URL_referentiel": 3
+   },
+   "las | secondaire": {
+    "formations": 58
+   },
+   "master | secondaire": {
+    "formations": 42
+   },
+   "pass | secondaire": {
+    "formations": 23
+   },
+   "licence | secondaire": {
+    "formations": 21,
+    "action_onisep": 1,
+    "rattachement:onisep_uai_intitule": 1,
+    "formation_ideo_FOR": 1,
+    "code_rncp_par_FOR_URL_referentiel": 1
+   },
+   "but | principal": {
+    "formations": 15
+   },
+   "autre | principal": {
+    "formations": 13
+   },
+   "cupge | principal": {
+    "formations": 11
+   },
+   "autre | secondaire": {
+    "formations": 8
+   },
+   "ecole_ingenieur | secondaire": {
+    "formations": 6
+   },
+   "ecole_ingenieur | principal": {
+    "formations": 5,
+    "action_onisep": 2,
+    "rattachement:onisep_uai_intitule": 2,
+    "formation_ideo_FOR": 2
+   },
+   "titre_pro | secondaire": {
+    "formations": 2
+   }
+  }
+ },
+ "M3": {
+  "monmaster": {
+   "cache_api_liste": {
+    "fichiers": 178,
+    "cles": 71,
+    "cles_debouches_metier_rncp": [],
+    "masters_du_fil_retrouves": 186,
+    "masters_du_fil": 222,
+    "perimetre_f1_retrouves": 154,
+    "textes_libres_du_fil": 109,
+    "textes_libres_qui_parlent_metier_ou_emploi": 5,
+    "exemples_textes_libres": [
+     {
+      "id": "mm:1800531CWU34",
+      "cle": "commentaire",
+      "texte": "Le parcours de Master Mathématiques Fondamentales et Appliquées (MFA) propose une formation de haut niveau en mathématiques, dispensant des compétences allant des mathématiques pures (algèbre, analyse ou géométrie) jusqu‘aux mathématiques appliquées (calcul scientifique, probabilités ou statistique)"
+     },
+     {
+      "id": "mm:1703416PD4KR",
+      "cle": "commentaire",
+      "texte": "L'objectif de cette formation est d'acquérir une double compétence en mathématique et en informatique dans le domaine de la sécurité de l'information. Les débouchés sont en R&D (ingénieur, doctorat industriel ou universitaire)"
+     },
+     {
+      "id": "mm:1703416PGABS",
+      "cle": "commentaire",
+      "texte": "L'objectif de ce M2 est de préparer l'agrégation externe de Mathématiques ; les débouchés sont l'enseignement des Mathématiques dans le secondaire ou dans le supérieur"
+     }
+    ]
+   },
+   "open_data": {
+    "lignes": 8167,
+    "cles": 144,
+    "cles_debouches_metier_rncp": []
+   }
+  },
+  "parcoursup": {
+   "par_type": {
+    "cpge | principal": {
+     "formations": 165,
+     "page": 165,
+     "rubrique_debouches": 165,
+     "lien_onisep:article": 165
+    },
+    "licence | principal": {
+     "formations": 165,
+     "page": 165,
+     "rubrique_debouches": 151,
+     "lien_onisep:formation_ideo_FOR": 151,
+     "lien_onisep:absent": 14
+    },
+    "las | secondaire": {
+     "formations": 58,
+     "page": 58,
+     "rubrique_debouches": 45,
+     "lien_onisep:formation_ideo_FOR": 45,
+     "lien_onisep:absent": 13
+    },
+    "pass | secondaire": {
+     "formations": 23,
+     "page": 23,
+     "rubrique_debouches": 22,
+     "lien_onisep:formation_ideo_FOR": 22,
+     "lien_onisep:absent": 1
+    },
+    "licence | secondaire": {
+     "formations": 21,
+     "page": 21,
+     "rubrique_debouches": 20,
+     "lien_onisep:formation_ideo_FOR": 20,
+     "lien_onisep:absent": 1
+    },
+    "but | principal": {
+     "formations": 15,
+     "page": 15,
+     "rubrique_debouches": 15,
+     "lien_onisep:recherche": 15
+    },
+    "autre | principal": {
+     "formations": 13,
+     "page": 13,
+     "rubrique_debouches": 12,
+     "lien_onisep:article": 9,
+     "lien_onisep:absent": 4
+    },
+    "cupge | principal": {
+     "formations": 11,
+     "page": 11,
+     "rubrique_debouches": 10,
+     "lien_onisep:article": 10,
+     "lien_onisep:absent": 1
+    },
+    "autre | secondaire": {
+     "formations": 8,
+     "page": 8,
+     "rubrique_debouches": 7,
+     "lien_onisep:article": 2,
+     "lien_onisep:absent": 5,
+     "page_cite_rncp_ou_francecompetences": 2,
+     "lien_onisep:formation_ideo_FOR": 1
+    },
+    "ecole_ingenieur | secondaire": {
+     "formations": 6,
+     "page": 6,
+     "rubrique_debouches": 5,
+     "lien_onisep:article": 5,
+     "lien_onisep:absent": 1
+    },
+    "ecole_ingenieur | principal": {
+     "formations": 5,
+     "page": 5,
+     "rubrique_debouches": 5,
+     "page_cite_rncp_ou_francecompetences": 4,
+     "lien_onisep:article": 5
+    },
+    "titre_pro | secondaire": {
+     "formations": 2,
+     "page": 2,
+     "rubrique_debouches": 2,
+     "lien_onisep:formation_ideo_FOR": 2,
+     "page_cite_rncp_ou_francecompetences": 1
+    }
+   },
+   "exemples_bruts": [
+    {
+     "id": "psup:10021",
+     "type": "cpge",
+     "brut": "<div class=\"word-break-break-word\"><p>De nombreux débouchés offerts : carrières d'ingénieur, recherche, enseignement secondaire et supérieur…</p>"
+    },
+    {
+     "id": "psup:10137",
+     "type": "but",
+     "brut": "<div class=\"word-break-break-word\"><p>Après 3 années d'études, les diplômés du BUT Science des Données <strong>ont toutes les compétences nécessaires pour s'insérer dans le monde du travail</strong>. L'alternance, les stages et les nombreux projets contribuent pleinement à la dimension professionnalisante de la formation.</p><p>Nos diplômés occupent des postes tels que :</p><ul><li>Chargé d'études statistiques, développeur statistique, statisticien (Data Analyst, Data scientist),</li><li>Chargé d'études marketing</li><li>Développeur décisionnel, développeur Big Data, développeur IA</li><li>Gestionnaire de base de données (Data Manager).</li></ul><p><strong>Les experts en Science des Données sont recherchés dans tous les domaines et dans tous les secteurs d’activité.</strong></p><p>Plus d'informations sur notre <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://iutp.univ-poitiers.f"
+    },
+    {
+     "id": "psup:10204",
+     "type": "licence",
+     "brut": "<div class=\"word-break-break-word\"><p>Tous les métiers de niveau BAC + 3 en relation avec les mathématiques et les divers concours de la fonction publique.</p><h2>Secteurs d'activités (visés par la formation)</h2><p>Tous les secteurs utilisant les mathématiques: finance, santé, assurance, nouvelles technologie, fonction publique, Éducation nationale, recherche.</p><p><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.u-picardie.fr/formation/tunnel-catalogue-formation\" title='Lien vers u-picardie.fr (Nouvelle fenêtre)' > Fiche formation </a>&nbsp;</p>"
+    },
+    {
+     "id": "psup:10025",
+     "type": "cpge",
+     "brut": "<div class=\"word-break-break-word\"><p>La Prépa scientifique a comme vocation de préparer aux concours d'entrée dans les Grandes Ecoles d'Ingénieur. A la suite du parcours en Grande Ecole, de nombreuses voies professionnelles s'ouvrent à nos anciens étudiants avec des carrières extrêmement valorisées socialement et très bien rémunérées.&nbsp;</p><p>Quelques exemples de domaines:</p><ul><li>informatique</li><li>robotique</li><li>électricité et électronique</li><li>statistique</li><li>génie civil</li><li>actuariat</li><li>biotechnologies</li></ul><p>Quelques exemples de fonctions:</p><ul><li>Ingénieur conseil</li><li>Ingénieur recherche</li><li>Ingénieur production</li><li>Responsable de maîtrise d'ouvrage, de projet</li></ul><p>La Prépa scientifique ouvre aussi à des carrières dans l'enseignement et la recherche: il est ainsi possible de viser un CAPES, une Agrégation, d'opter pour un Doct"
+    },
+    {
+     "id": "psup:10043",
+     "type": "cpge",
+     "brut": "<div class=\"word-break-break-word\"><p>&nbsp;Cette formation débouche essentiellement, par le biais des concours, à des études préparant aux métiers de l'ingénierie, de la recherche et de l'enseignement.</p>"
+    }
+   ]
+  }
+ },
+ "M4": {
+  "calibrage_relecture": {
+   "textes": 30,
+   "lecture_oui": 12,
+   "instrument_oui": 4,
+   "vrais_positifs": 4,
+   "faux_positifs": 0,
+   "faux_negatifs": 8,
+   "limites": 3
+  },
+  "repertoire": {
+   "libelles": 1950,
+   "sources": [
+    "data/processed/onisep_metiers.json",
+    "data/processed/ideo_fiches_metiers.json"
+   ]
+  },
+  "temoins": {
+   "positif": [
+    "actuaire",
+    "professeur des écoles / professeure des écoles",
+    "statisticien / statisticienne"
+   ],
+   "negatif": []
+  },
+  "par_type": {
+   "cpge | principal": {
+    "formations": 165,
+    "texte:Poursuite d'études": 165,
+    "texte:Débouchés professionnels": 165,
+    "cite_au_moins_un_metier": 24,
+    "cite_un_metier_dans_debouches": 21
+   },
+   "licence | principal": {
+    "formations": 165,
+    "texte:Poursuite d'études": 151,
+    "texte:Débouchés professionnels": 151,
+    "cite_au_moins_un_metier": 54,
+    "cite_un_metier_dans_debouches": 43
+   },
+   "las | secondaire": {
+    "formations": 58,
+    "texte:Poursuite d'études": 45,
+    "texte:Débouchés professionnels": 45,
+    "cite_au_moins_un_metier": 14,
+    "cite_un_metier_dans_debouches": 10
+   },
+   "pass | secondaire": {
+    "formations": 23,
+    "texte:Poursuite d'études": 22,
+    "texte:Débouchés professionnels": 22,
+    "cite_au_moins_un_metier": 3,
+    "cite_un_metier_dans_debouches": 2
+   },
+   "licence | secondaire": {
+    "formations": 21,
+    "texte:Poursuite d'études": 20,
+    "texte:Débouchés professionnels": 20,
+    "cite_au_moins_un_metier": 8,
+    "cite_un_metier_dans_debouches": 7
+   },
+   "but | principal": {
+    "formations": 15,
+    "texte:Poursuite d'études": 15,
+    "texte:Débouchés professionnels": 15,
+    "cite_au_moins_un_metier": 9,
+    "cite_un_metier_dans_debouches": 9
+   },
+   "autre | principal": {
+    "formations": 13,
+    "texte:Poursuite d'études": 12,
+    "texte:Débouchés professionnels": 12,
+    "cite_au_moins_un_metier": 3,
+    "cite_un_metier_dans_debouches": 3
+   },
+   "cupge | principal": {
+    "formations": 11,
+    "texte:Poursuite d'études": 10,
+    "texte:Débouchés professionnels": 10,
+    "cite_au_moins_un_metier": 1,
+    "cite_un_metier_dans_debouches": 1
+   },
+   "autre | secondaire": {
+    "formations": 8,
+    "texte:Poursuite d'études": 7,
+    "texte:Débouchés professionnels": 7,
+    "cite_au_moins_un_metier": 5,
+    "cite_un_metier_dans_debouches": 5
+   },
+   "ecole_ingenieur | secondaire": {
+    "formations": 6,
+    "texte:Poursuite d'études": 5,
+    "texte:Débouchés professionnels": 5,
+    "cite_au_moins_un_metier": 2,
+    "cite_un_metier_dans_debouches": 2
+   },
+   "ecole_ingenieur | principal": {
+    "formations": 5,
+    "texte:Poursuite d'études": 5,
+    "texte:Débouchés professionnels": 5,
+    "cite_au_moins_un_metier": 2,
+    "cite_un_metier_dans_debouches": 2
+   },
+   "titre_pro | secondaire": {
+    "formations": 2,
+    "texte:Poursuite d'études": 2,
+    "texte:Débouchés professionnels": 2,
+    "cite_au_moins_un_metier": 1,
+    "cite_un_metier_dans_debouches": 1
+   }
+  },
+  "forme_debouches": {
+   "paragraphes": 342,
+   "liste à puces": 114,
+   "paragraphes avec intertitres": 3
+  },
+  "intertitres_debouches": {
+   "Secteurs d'activités (visés par la formation)": 1,
+   "Débouchés professionnels :": 1,
+   "Pour le parcours ESET :": 1
+  },
+  "metiers_les_plus_cites": {
+   "statisticien / statisticienne": 39,
+   "enseignant-chercheur / enseignante-chercheuse": 32,
+   "professeur des écoles / professeure des écoles": 26,
+   "consultant / consultante": 24,
+   "actuaire": 23,
+   "architecte": 13,
+   "sage-femme": 8,
+   "sportif / sportive de haut niveau": 6,
+   "biostatisticien / biostatisticienne": 6,
+   "pilote de ligne": 5,
+   "journaliste": 5,
+   "chef / cheffe de projet informatique": 4,
+   "trader": 4,
+   "ingénieur / ingénieure calcul": 3,
+   "conseiller principal d'éducation / conseillère principale d'éducation": 2,
+   "ingénieur mathématicien / ingénieure mathématicienne": 2,
+   "cartographe": 2,
+   "géomaticien / géomaticienne": 2,
+   "contrôleur / contrôleuse de gestion": 2,
+   "contrôleur aérien / contrôleuse aérienne": 2,
+   "infirmier / infirmière": 2,
+   "développeur / développeuse informatique": 2,
+   "expert / experte en sécurité informatique": 2,
+   "officier / officière de l'armée de terre": 2,
+   "économètre statisticien / statisticienne": 1
+  },
+  "exemples_bruts": [
+   {
+    "id": "psup:10137",
+    "type": "but",
+    "metiers_reperes": [
+     "statisticien / statisticienne"
+    ],
+    "debouches": "Après 3 années d'études, les diplômés du BUT Science des Données ont toutes les compétences nécessaires pour s'insérer dans le monde du travail . L'alternance, les stages et les nombreux projets contribuent pleinement à la dimension professionnalisante de la formation. Nos diplômés occupent des postes tels que : Chargé d'études statistiques, développeur statistique, statisticien (Data Analyst, Data scientist), Chargé d'études marketing Développeur décisionnel, développeur Big Data, développeur IA Gestionnaire de base de données (Data Manager). Les experts en Science des Données sont recherchés",
+    "poursuite": "Le BUT SD allie enseignements théoriques et mises en situation professionnelle . Les connaissances théoriques acquises lors du cursus permettent donc aux étudiants de poursuivre leurs études après sélection via la plateforme monmaster.com pour les masters et sur dossier en école d'ingénieurs. Trois "
+   },
+   {
+    "id": "psup:10491",
+    "type": "cpge",
+    "metiers_reperes": [
+     "enseignant-chercheur / enseignante-chercheuse"
+    ],
+    "debouches": "Les étudiants passant par une classe préparatoire aux grandes écoles peuvent après au moins 3 années en école d'ingénieur, école militaire ou université, devenir ingénieur, officier, enseignant, chercheur, …",
+    "poursuite": "Les classes préparatoires aux grandes écoles (C.P.G.E.) scientifiques et technologiques ont pour fonction d'accroître le niveau des connaissances des bacheliers dans différents champs disciplinaires de manière à les rendre aptes à suivre une formation en grande école. Les écoles visées : Après 2 ann"
+   },
+   {
+    "id": "psup:10706",
+    "type": "licence",
+    "metiers_reperes": [
+     "conseiller principal d'éducation / conseillère principale d'éducation",
+     "enseignant-chercheur / enseignante-chercheuse",
+     "professeur des écoles / professeure des écoles"
+    ],
+    "debouches": "Les métiers visés sont : - Métiers d'ingénieurs de recherche ou de chercheurs dans de nombreux secteurs : Haute technologie, Recherche-développement, Services, Nouveaux secteurs : biomédical et génie génétique, sécurité de l'information, etc. - Métiers de l'enseignement, de l'éducation et de la formation : Professeur des Écoles, Professeur de Mathématiques, Enseignant-Chercheur, Conseiller Principal d'Éducation. Inscrits en L1 : 86,7 % Présents aux examens en L1 : 86,7% Inscrits en Tremplin : 18,2 % Présents aux examens en Tremplin : 33,3 %",
+    "poursuite": "Une poursuite d'étude est possible en s'inscrivant dans un master de l'une des mentions : « Mathématiques et applications», « Mathématiques, Mathématiques appliquées, statistiques», « Métiers de l'Enseignement de l’Éducation et de la Formation». À l'université de Limoges, l'étudiant pourra s'inscrir"
+   },
+   {
+    "id": "psup:10861",
+    "type": "cpge",
+    "metiers_reperes": [
+     "actuaire",
+     "consultant / consultante",
+     "pilote de ligne"
+    ],
+    "debouches": "Débouchés professionnels : Ingénieur, analyste, consultant, chef de projet, développeur, DévOps, actuaire, pilote (de ligne, de chasse), chercheur, enseignant, etc. Domaines : Aéronautique et Spatial, BTP, Finance, Informatique, Data mining, Automobile, Mécanique, Electronique, Energie, Environnement, Intelligence artificielle, Réalité virtuelle, Cybersécurité, Big data, Systèmes embarqués, etc.",
+    "poursuite": "Poursuites d'étude : Les deux années de CPGE MPSI-MP ou MPSI-PSI préparent les étudiantes et étudiants aux concours d'entrée dans les écoles d'ingénieurs de tout niveau, de toutes spécialités et réparties sur tout le territoire. Par exemple, Centrale Supélec, Mines-Ponts, CCINP, e3a Polytech, EPITA/"
+   },
+   {
+    "id": "psup:11248",
+    "type": "licence",
+    "metiers_reperes": [
+     "actuaire",
+     "enseignant-chercheur / enseignante-chercheuse"
+    ],
+    "debouches": "Exemples de métiers après un Bac+5 - Enseignant de mathématiques dans le secondaire;- Enseignant-chercheur dans le supérieur;- Actuaire, analyste financier.- Ingénieur dans les domaines des télécommunications, de la modélisation et de la statistique, de l'analyse du risque, de la cryptographie, de l'imagerie, de l'aérospatiale, etc.",
+    "poursuite": "Les étudiants ayant validé la licence mention mathématiques ont les prérequis pour candidater sur les masters de mathématiques fondamentales ou mathématiques appliquées en France, ou certaines écoles d'ingénieurs. L'université Sorbonne Paris Nord offre de nombreuses possibilités de poursuites d'étud"
+   },
+   {
+    "id": "psup:11638",
+    "type": "licence",
+    "metiers_reperes": [
+     "enseignant-chercheur / enseignante-chercheuse"
+    ],
+    "debouches": "A l’issue d’une des licences du portail MIPI, l’étudiant peut entre autres devenir : chercheur, enseignant-chercheur, enseignant du supérieur ou du second degré, ingénieur en informatique, génie civil, génie électrique, ingénieur en mathématiques appliquées à la finance, à l’actuariat.",
+    "poursuite": "Le portail MIPI débouche sur cinq mentions de licences générales : Mathématiques, Informatique, Physique, Génie Civil et Électronique, Énergie électrique et Automatique (EEA). Il permet l'accession à de très nombreuses poursuites d'études tant à CY CERGY PARIS UNIVERSITÉ que dans d'autres université"
+   },
+   {
+    "id": "psup:11733",
+    "type": "cpge",
+    "metiers_reperes": [
+     "enseignant-chercheur / enseignante-chercheuse",
+     "statisticien / statisticienne"
+    ],
+    "debouches": "Après un cursus de 2 années à partir de la prépa MPSI, les étudiants sont prêt pour le passage des concours, comme les concours de l'Ecole Polytechnique, des Ecoles Normales Supérieures, le concours Centrale-Supélec, Mines-Ponts, le Concours Commun Polytechnique (CCP), le concours E3A, l'ENAC... pour espérer intégrer une école d'ingénieur ou une école normale supérieure. Ces concours sont identiques en tous points à ceux accessibles par la filière PCSI, filière jumelle de la MPSI. La CPGE MPSI prépare aux métiers d'ingénieur, d'enseignant/chercheur, voire de statisticien. Sachez que vous avez ",
+    "poursuite": "Après un cursus de deux années à partir de la MPSI, les étudiants accèdent aux grandes écoles scientifiques via le passage d'un concours. Ils peuvent également rentrer à l'université au niveau L3."
+   },
+   {
+    "id": "psup:11783",
+    "type": "cpge",
+    "metiers_reperes": [],
+    "debouches": "Le diplôme d'ingénieur permet d'accéder à toute une palette d'emplois, que ce soit dans le secteur primaire, secondaire ou tertiaire, dans le public ou le privé, toutes les portes leurs sont ouvertes : aéronautique, aérospatiale agronomie, agroalimentaire automobile transports banques, assurances biotechnologies chimie électronique, électrotechnique énergie environnement finances bâtiment, génie civil, architecture génie électrique géologie grande distribution informatique pharmacie, santé télécoms… chercheurs, professeurs, chargé de TD en université…",
+    "poursuite": "Poursuite d'étude en écoles d'ingénieurs sur concours , sur dossier, ou en Licence 2 ou 3 selon validation des ECTS (équivalents universitaires 60 par année)."
+   },
+   {
+    "id": "psup:11870",
+    "type": "licence",
+    "metiers_reperes": [
+     "ingénieur mathématicien / ingénieure mathématicienne",
+     "professeur des écoles / professeure des écoles",
+     "statisticien / statisticienne"
+    ],
+    "debouches": "Débouchées professionnelles dans les secteurs de recherche, de l'éducation et formation, et dans les secteurs industriels et privés Professeur contractuel des écoles ou du secondaire (collège, lycée) Cadre spécialisé en mathématiques et informatique et/ou statistiques dans les secteurs publics et privés et dans les collectivités locales… Agent cadre dans les Banques et organismes financiers, et dans les Assurances. Chargé d'étude (ingénieur, mathématicien, statisticien).",
+    "poursuite": "Poursuite d'études en MASTER de l'Enseignement l'Education et de la Formation (MEEF) à l'INSPE de la Guyane, en vue de préparer de nombreux concours de l'éducation nationale : Professeur des Ecoles (CRPE), CAPES (PLC) de Mathématiques, ou poursuite en MASTER Recherche en Guyane ou ailleurs."
+   },
+   {
+    "id": "psup:11879",
+    "type": "cpge",
+    "metiers_reperes": [],
+    "debouches": "- 2 ème année : MP ou PSI ou PSI* - Equivalence L1 et L2 si double inscription - Concours Ecoles Supérieures",
+    "poursuite": "- 2 ème année : MP ou PSI ou PSI* - Equivalence L1 et L2 si double inscription - Concours Ecoles Supérieures"
+   }
+  ]
+ },
+ "M5": {
+  "masters_perimetre": 180,
+  "base": {
+   "masters_avec_ligne": 172,
+   "effectif_sortants": 172,
+   "effectif_poursuivants": 137,
+   "taux_emploi_salarie_fr_6m": 137,
+   "taux_emploi_salarie_fr_12m": 137,
+   "taux_emploi_salarie_fr_18m": 137,
+   "taux_emploi_stable_12m": 137
+  },
+  "brut": {
+   "colonnes": 101,
+   "colonnes_type_emploi_cadre_secteur_metier": [],
+   "filtres_vus": {
+    "diplômé | ensemble | ensemble | ensemble": 20166
+   },
+   "masters_rattaches_au_brut": 172,
+   "masters_avec_valeur_numerique": {
+    "nb_poursuivants_12": 144,
+    "nb_poursuivants_18": 144,
+    "nb_poursuivants_24": 141,
+    "nb_poursuivants_30": 141,
+    "nb_poursuivants_6": 144,
+    "nb_sortants_12": 172,
+    "nb_sortants_18": 172,
+    "nb_sortants_24": 170,
+    "nb_sortants_30": 170,
+    "nb_sortants_6": 172,
+    "nb_sortants_en_emploi_non_sal_12": 144,
+    "nb_sortants_en_emploi_non_sal_18": 144,
+    "nb_sortants_en_emploi_non_sal_24": 141,
+    "nb_sortants_en_emploi_non_sal_30": 141,
+    "nb_sortants_en_emploi_non_sal_6": 144,
+    "nb_sortants_en_emploi_sal_fr_12": 144,
+    "nb_sortants_en_emploi_sal_fr_18": 144,
+    "nb_sortants_en_emploi_sal_fr_24": 141,
+    "nb_sortants_en_emploi_sal_fr_30": 141,
+    "nb_sortants_en_emploi_stable_12": 144,
+    "nb_sortants_en_emploi_stable_18": 144,
+    "nb_sortants_en_emploi_stable_24": 141,
+    "nb_sortants_en_emploi_stable_30": 141,
+    "nb_sortants_en_emploi_stable_6": 144,
+    "tx_sortants_en_emploi_non_sal_12": 144,
+    "tx_sortants_en_emploi_non_sal_18": 144,
+    "tx_sortants_en_emploi_non_sal_24": 141,
+    "tx_sortants_en_emploi_non_sal_30": 141,
+    "tx_sortants_en_emploi_non_sal_6": 144,
+    "tx_sortants_en_emploi_sal_fr_12": 144,
+    "tx_sortants_en_emploi_sal_fr_18": 144,
+    "tx_sortants_en_emploi_sal_fr_24": 141,
+    "tx_sortants_en_emploi_sal_fr_30": 141,
+    "tx_sortants_en_emploi_sal_fr_6": 144,
+    "tx_sortants_en_emploi_stable_12": 144,
+    "tx_sortants_en_emploi_stable_18": 144,
+    "tx_sortants_en_emploi_stable_24": 141,
+    "tx_sortants_en_emploi_stable_30": 141,
+    "tx_sortants_en_emploi_stable_6": 144
+   },
+   "masters_seulement_nd": {
+    "nb_poursuivants_12": 28,
+    "nb_poursuivants_18": 28,
+    "nb_poursuivants_24": 29,
+    "nb_poursuivants_30": 29,
+    "nb_poursuivants_6": 28,
+    "nb_sortants_en_emploi_non_sal_12": 28,
+    "nb_sortants_en_emploi_non_sal_18": 28,
+    "nb_sortants_en_emploi_non_sal_24": 29,
+    "nb_sortants_en_emploi_non_sal_30": 29,
+    "nb_sortants_en_emploi_non_sal_6": 28,
+    "nb_sortants_en_emploi_sal_fr_12": 28,
+    "nb_sortants_en_emploi_sal_fr_18": 28,
+    "nb_sortants_en_emploi_sal_fr_24": 29,
+    "nb_sortants_en_emploi_sal_fr_30": 29,
+    "nb_sortants_en_emploi_stable_12": 28,
+    "nb_sortants_en_emploi_stable_18": 28,
+    "nb_sortants_en_emploi_stable_24": 29,
+    "nb_sortants_en_emploi_stable_30": 29,
+    "nb_sortants_en_emploi_stable_6": 28,
+    "salaire_q1_12": 172,
+    "salaire_q1_18": 172,
+    "salaire_q1_24": 170,
+    "salaire_q1_30": 170,
+    "salaire_q1_6": 172,
+    "salaire_q2_12": 172,
+    "salaire_q2_18": 172,
+    "salaire_q2_24": 170,
+    "salaire_q2_30": 170,
+    "salaire_q2_6": 172,
+    "salaire_q3_12": 172,
+    "salaire_q3_18": 172,
+    "salaire_q3_24": 170,
+    "salaire_q3_30": 170,
+    "salaire_q3_6": 172,
+    "tx_sortants_en_emploi_non_sal_12": 28,
+    "tx_sortants_en_emploi_non_sal_18": 28,
+    "tx_sortants_en_emploi_non_sal_24": 29,
+    "tx_sortants_en_emploi_non_sal_30": 29,
+    "tx_sortants_en_emploi_non_sal_6": 28,
+    "tx_sortants_en_emploi_sal_fr_12": 28,
+    "tx_sortants_en_emploi_sal_fr_18": 28,
+    "tx_sortants_en_emploi_sal_fr_24": 29,
+    "tx_sortants_en_emploi_sal_fr_30": 29,
+    "tx_sortants_en_emploi_sal_fr_6": 28,
+    "tx_sortants_en_emploi_stable_12": 28,
+    "tx_sortants_en_emploi_stable_18": 28,
+    "tx_sortants_en_emploi_stable_24": 29,
+    "tx_sortants_en_emploi_stable_30": 29,
+    "tx_sortants_en_emploi_stable_6": 28
+   }
+  }
+ },
+ "M6": {
+  "caches": {
+   "onisep_metiers": {
+    "modifie_le": "2026-06-14",
+    "sha256_12": "f3964960714b",
+    "lignes": 1518
+   },
+   "ideo_fiches_metiers": {
+    "modifie_le": "2026-06-14",
+    "sha256_12": "0a0f2aa6096f",
+    "lignes": 1075
+   },
+   "metiers_corpus": {
+    "modifie_le": "2026-06-14",
+    "sha256_12": "1f97d77dbd6e",
+    "lignes": 1075
+   },
+   "rncp_certifications": {
+    "modifie_le": "2026-06-14",
+    "sha256_12": "0d70f3a38a9b",
+    "lignes": 6590
+   },
+   "dares_metiers_2030": {
+    "modifie_le": "2026-06-14",
+    "sha256_12": "c5848d4cef24",
+    "lignes": 1049
+   },
+   "formations_etape_b2": {
+    "modifie_le": "2026-10-02",
+    "sha256_12": "116ea87089c5",
+    "lignes": 53808
+   }
+  },
+  "fiches_ideo_metiers": 1075,
+  "par_la_mention": {
+   "master | principal": {
+    "avec_mention_nationale": 180,
+    "une_FOR_par_la_mention": 157,
+    "metiers_ideo": 157,
+    "code_rncp": 157,
+    "FOR_aucune": 23
+   },
+   "licence | principal": {
+    "avec_mention_nationale": 165,
+    "une_FOR_par_la_mention": 161,
+    "metiers_ideo": 159,
+    "code_rncp": 161,
+    "FOR_aucune": 4
+   }
+  },
+  "FOR_de_page_absentes_d_ideo_actions": {
+   "FOR.5012": 135,
+   "FOR.4981": 2,
+   "FOR.6731": 1,
+   "FOR.4976": 1
+  },
+  "mentions_sans_FOR": {
+   "master mathematiques et informatique appliquees aux sciences humaines et sociales miashs": 16,
+   "master science des donnees": 7,
+   "licence mathematiques physique et sciences pour l ingenieur": 2,
+   "licence economie mathematiques": 1,
+   "licence mathematiques sciences de la vie": 1
+  },
+  "exemples_mention": [
+   {
+    "mention": "master actuariat",
+    "FOR": "FOR.10201",
+    "formations_du_fil": 9,
+    "metiers": [
+     "actuaire",
+     "gestionnaire actif/passif",
+     "souscripteur/trice"
+    ],
+    "rncp": [
+     "39010"
+    ]
+   },
+   {
+    "mention": "master calcul haute performance simulation",
+    "FOR": "FOR.10362",
+    "formations_du_fil": 4,
+    "metiers": [
+     "ingénieur/e calcul"
+    ],
+    "rncp": [
+     "39279"
+    ]
+   },
+   {
+    "mention": "master mathematiques",
+    "FOR": "FOR.5119",
+    "formations_du_fil": 16,
+    "metiers": [
+     "architecte produit industriel",
+     "biostatisticien/ne",
+     "data scientist (experte en mégadonnées)",
+     "ingénieur/e traitement de l'image",
+     "médiateur/trice scientifique",
+     "responsable biométrie",
+     "statisticien/ne en analyse sensorielle"
+    ],
+    "rncp": [
+     "34224"
+    ]
+   },
+   {
+    "mention": "master mathematiques appliquees statistique",
+    "FOR": "FOR.10451",
+    "formations_du_fil": 25,
+    "metiers": [
+     "actuaire",
+     "architecte big data (mégadonnées)",
+     "biostatisticien/ne",
+     "chargé/e d'études média",
+     "consultant/e web analytique",
+     "data manager (gestionnaire des données)",
+     "data scientist (experte en mégadonnées)",
+     "ingénieur/e financier/ère",
+     "responsable des produits structurés actions",
+     "statisticien/ne",
+     "statisticien/ne en analyse sensorielle",
+     "statisticien/ne industriel/le",
+     "économètre statisticien/ne"
+    ],
+    "rncp": [
+     "39493"
+    ]
+   },
+   {
+    "mention": "master mathematiques et applications",
+    "FOR": "FOR.10458",
+    "formations_du_fil": 95,
+    "metiers": [
+     "cryptologue",
+     "data scientist (experte en mégadonnées)",
+     "gestionnaire actif/passif",
+     "ingénieur/e financier/ère",
+     "ingénieur/e traitement de l'image",
+     "médiateur/trice scientifique",
+     "responsable biométrie",
+     "responsable des produits structurés actions",
+     "statisticien/ne",
+     "statisticien/ne en analyse sensorielle",
+     "statisticien/ne en géomarketing",
+     "statisticien/ne industriel/le",
+     "économètre statisticien/ne"
+    ],
+    "rncp": [
+     "39416"
+    ]
+   },
+   {
+    "mention": "master traitement du signal et des images",
+    "FOR": "FOR.10197",
+    "formations_du_fil": 8,
+    "metiers": [
+     "ingénieur/e traitement de l'image"
+    ],
+    "rncp": [
+     "39003"
+    ]
+   }
+  ],
+  "FOR_distinctes_citees_par_les_fiches_metiers": 2476,
+  "fiches_rncp_en_cache": 6590,
+  "rncp_actives_en_cache": 6590,
+  "chaine_formation_AF_FOR": {
+   "master | principal": {
+    "formations": 180
+   },
+   "cpge | principal": {
+    "formations": 165,
+    "FOR_par_l_action_seule": 20
+   },
+   "licence | principal": {
+    "formations": 165,
+    "FOR_par_la_page": 151,
+    "FOR_absente_d_ideo_actions": 107,
+    "metiers_ideo_par_formations_min_requise": 40,
+    "code_rncp_par_ideo_actions": 41,
+    "fiche_rncp_dans_le_cache": 40,
+    "codes_rome_par_la_fiche_rncp": 40,
+    "FOR_page_et_action_divergent": 3
+   },
+   "las | secondaire": {
+    "formations": 58,
+    "FOR_par_la_page": 45,
+    "metiers_ideo_par_formations_min_requise": 14,
+    "code_rncp_par_ideo_actions": 14,
+    "fiche_rncp_dans_le_cache": 14,
+    "codes_rome_par_la_fiche_rncp": 14,
+    "FOR_absente_d_ideo_actions": 31
+   },
+   "master | secondaire": {
+    "formations": 42
+   },
+   "pass | secondaire": {
+    "formations": 23,
+    "FOR_par_la_page": 22
+   },
+   "licence | secondaire": {
+    "formations": 21,
+    "FOR_par_la_page": 20,
+    "metiers_ideo_par_formations_min_requise": 18,
+    "code_rncp_par_ideo_actions": 19,
+    "fiche_rncp_dans_le_cache": 19,
+    "codes_rome_par_la_fiche_rncp": 19,
+    "FOR_page_et_action_divergent": 1,
+    "FOR_absente_d_ideo_actions": 1
+   },
+   "but | principal": {
+    "formations": 15
+   },
+   "autre | principal": {
+    "formations": 13
+   },
+   "cupge | principal": {
+    "formations": 11
+   },
+   "autre | secondaire": {
+    "formations": 8,
+    "FOR_par_la_page": 1,
+    "metiers_ideo_par_formations_min_requise": 1,
+    "code_rncp_par_ideo_actions": 1,
+    "fiche_rncp_dans_le_cache": 1,
+    "codes_rome_par_la_fiche_rncp": 1
+   },
+   "ecole_ingenieur | secondaire": {
+    "formations": 6
+   },
+   "ecole_ingenieur | principal": {
+    "formations": 5,
+    "FOR_par_l_action_seule": 2
+   },
+   "titre_pro | secondaire": {
+    "formations": 2,
+    "FOR_par_la_page": 2,
+    "metiers_ideo_par_formations_min_requise": 2,
+    "code_rncp_par_ideo_actions": 2,
+    "fiche_rncp_dans_le_cache": 2,
+    "codes_rome_par_la_fiche_rncp": 2
+   }
+  },
+  "exemples_ideo": [
+   {
+    "id": "psup:11108",
+    "intitule": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+    "FOR": "FOR.11623",
+    "formation_ideo": "licence mention mathématiques et informatique appliquées aux sciences humaines et sociales",
+    "metiers": [
+     "data manager (gestionnaire des données)",
+     "statisticien/ne"
+    ],
+    "nb_metiers": 2
+   },
+   {
+    "id": "psup:12610",
+    "intitule": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques Appliquées et Sciences Sociales (Site de Saint Charles)",
+    "FOR": "FOR.11623",
+    "formation_ideo": "licence mention mathématiques et informatique appliquées aux sciences humaines et sociales",
+    "metiers": [
+     "data manager (gestionnaire des données)",
+     "statisticien/ne"
+    ],
+    "nb_metiers": 2
+   },
+   {
+    "id": "psup:12758",
+    "intitule": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales",
+    "FOR": "FOR.11623",
+    "formation_ideo": "licence mention mathématiques et informatique appliquées aux sciences humaines et sociales",
+    "metiers": [
+     "data manager (gestionnaire des données)",
+     "statisticien/ne"
+    ],
+    "nb_metiers": 2
+   },
+   {
+    "id": "psup:13003",
+    "intitule": "Licence - Portail Chimie / Informatique / Mathématiques / Physique / Sciences pour l'Ingénieur (Electronique ou Mécanique)",
+    "FOR": "FOR.10073",
+    "formation_ideo": "licence mention chimie",
+    "metiers": [
+     "formulateur/trice",
+     "médiateur/trice scientifique",
+     "technicien/ne chimiste"
+    ],
+    "nb_metiers": 3
+   },
+   {
+    "id": "psup:14836",
+    "intitule": "Licence - Portail Informatique - Portail Informatique / Mathématiques",
+    "FOR": "FOR.11109",
+    "formation_ideo": "licence mention informatique",
+    "metiers": [
+     "développeur/euse informatique",
+     "médiateur/trice scientifique",
+     "technicien/ne de maintenance en informatique"
+    ],
+    "nb_metiers": 3
+   }
+  ],
+  "exemples_rncp": [
+   {
+    "id": "psup:11108",
+    "intitule": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales",
+    "rncp": "RNCP40806",
+    "fiche": "Mathématiques et informatique appliquées aux sciences humaines et sociales (fiche nationale)",
+    "actif": true,
+    "fin": "31/12/2029",
+    "codes_rome": [
+     {
+      "code": "M1403",
+      "libelle": "Études et prospectives socio-économiques"
+     },
+     {
+      "code": "M1805",
+      "libelle": "Études et développement informatique"
+     }
+    ]
+   },
+   {
+    "id": "psup:12610",
+    "intitule": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques Appliquées et Sciences Sociales (Site de Saint Charles)",
+    "rncp": "RNCP40806",
+    "fiche": "Mathématiques et informatique appliquées aux sciences humaines et sociales (fiche nationale)",
+    "actif": true,
+    "fin": "31/12/2029",
+    "codes_rome": [
+     {
+      "code": "M1403",
+      "libelle": "Études et prospectives socio-économiques"
+     },
+     {
+      "code": "M1805",
+      "libelle": "Études et développement informatique"
+     }
+    ]
+   },
+   {
+    "id": "psup:12611",
+    "intitule": "Licence - Mathématiques, physique, chimie, informatique - Parcours Licence MPCI (site de Saint Jérôme)",
+    "rncp": "RNCP38974",
+    "fiche": "Mathématiques, physique, chimie, informatique (fiche nationale)",
+    "actif": true,
+    "fin": "30/06/2029",
+    "codes_rome": [
+     {
+      "code": "H1210",
+      "libelle": "Intervention technique en études, recherche et développement"
+     },
+     {
+      "code": "H1503",
+      "libelle": "Intervention technique en laboratoire d''analyse industrielle"
+     },
+     {
+      "code": "M1805",
+      "libelle": "Études et développement informatique"
+     },
+     {
+      "code": "M1801",
+      "libelle": "Administration de systèmes d''information"
+     }
+    ]
+   },
+   {
+    "id": "psup:12758",
+    "intitule": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales",
+    "rncp": "RNCP40806",
+    "fiche": "Mathématiques et informatique appliquées aux sciences humaines et sociales (fiche nationale)",
+    "actif": true,
+    "fin": "31/12/2029",
+    "codes_rome": [
+     {
+      "code": "M1403",
+      "libelle": "Études et prospectives socio-économiques"
+     },
+     {
+      "code": "M1805",
+      "libelle": "Études et développement informatique"
+     }
+    ]
+   },
+   {
+    "id": "psup:13003",
+    "intitule": "Licence - Portail Chimie / Informatique / Mathématiques / Physique / Sciences pour l'Ingénieur (Electronique ou Mécanique)",
+    "rncp": "RNCP38701",
+    "fiche": "Chimie (fiche nationale)",
+    "actif": true,
+    "fin": "30/04/2029",
+    "codes_rome": [
+     {
+      "code": "H1210",
+      "libelle": "Intervention technique en études, recherche et développement"
+     },
+     {
+      "code": "H1503",
+      "libelle": "Intervention technique en laboratoire d''analyse industrielle"
+     },
+     {
+      "code": "H1303",
+      "libelle": "Intervention technique en Hygiène Sécurité Environnement -HSE- industriel"
+     },
+     {
+      "code": "K2306",
+      "libelle": "Supervision d''exploitation éco-industrielle"
+     }
+    ]
+   }
+  ],
+  "corpus_b2": {
+   "cpge | principal": {
+    "formations": 165,
+    "fiche_b2": 165
+   },
+   "licence | principal": {
+    "formations": 165,
+    "fiche_b2": 165,
+    "debouches_rome": 2,
+    "provenance:rome_4_0": 2
+   },
+   "las | secondaire": {
+    "formations": 58,
+    "fiche_b2": 58
+   },
+   "pass | secondaire": {
+    "formations": 23,
+    "fiche_b2": 23,
+    "debouches_rome": 23,
+    "provenance:None": 19,
+    "provenance:rome_4_0": 4
+   },
+   "licence | secondaire": {
+    "formations": 21,
+    "fiche_b2": 21,
+    "debouches_rome": 4,
+    "provenance:rome_4_0": 4
+   },
+   "but | principal": {
+    "formations": 15,
+    "fiche_b2": 15,
+    "debouches_rome": 15,
+    "provenance:rome_4_0": 15
+   },
+   "autre | principal": {
+    "formations": 13,
+    "fiche_b2": 13,
+    "debouches_rome": 6,
+    "provenance:rome_4_0": 6
+   },
+   "cupge | principal": {
+    "formations": 11,
+    "fiche_b2": 11
+   },
+   "autre | secondaire": {
+    "formations": 8,
+    "fiche_b2": 8,
+    "debouches_rome": 7,
+    "provenance:rome_4_0": 7
+   },
+   "ecole_ingenieur | secondaire": {
+    "formations": 6,
+    "fiche_b2": 6,
+    "debouches_rome": 1,
+    "provenance:rome_4_0": 1
+   },
+   "ecole_ingenieur | principal": {
+    "formations": 5,
+    "fiche_b2": 5,
+    "debouches_rome": 3,
+    "provenance:rome_4_0": 3
+   }
+  }
+ }
+}
