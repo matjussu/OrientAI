@@ -173,7 +173,9 @@ du go F4.
   explicites avant F4 (`results/demo/2026-10-04-reserve/LECTURE.md`).
 - `comparer` ne porte pas la portée de l'insertion des masters (9.2).
 - **Métiers** : chantier ouvert le 05/10 (Matteo 11529, 11531, go 11533), phase mesure, ordre 2026-10-05-1230 :
-  `docs/metiers/MESURE-fil-maths.md`.
+  `docs/metiers/MESURE-fil-maths.md`. Conception validée (Matteo 11538) ; contrat de données v0.1 à valider, ordre
+  2026-10-05-1505 : `docs/metiers/CONTRAT-metiers.md` (outil `metiers` en version v2h, masters MEEF maths, doctorat en
+  option).
 
 ## 9. Levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902, Matteo « ok recos », 11365)
 

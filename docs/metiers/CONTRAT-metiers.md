@@ -1,0 +1,382 @@
+# Contrat de données Métiers (fil des maths, structure pour tous les domaines)
+
+**Version 0.1 (05/10/2026), phase A, À VALIDER.** Ordre 2026-10-05-1505 (Jarvis). Écrit par Claudette sur la note de
+conception de Jarvis validée « sur tout » par Matteo (11538), qui s'appuie sur la mesure du 05/10
+(`docs/metiers/MESURE-fil-maths.md`) et sur la recherche de sources de Jarvis (vérifiée à la source par lui). Aucun code,
+aucun appel payant, rien en prod. Ce contrat étend `docs/debouches/CONTRAT-donnees-debouches.md` : ses principes P1 à
+P12, sa validation par ligne de référence (16.5, 17.4) et ses contrôles s'appliquent ici sans exception.
+
+**Mesures** : `docs/metiers/mesures/contrat.py` (rejouable, lecture seule, 0 appel, même garde d'empreinte que la
+mesure : base prod `a49826ee3c9f`) écrit `docs/metiers/mesures/contrat.json`, cité [C1] à [C5]. Les chiffres de la
+mesure du 05/10 sont cités [M1] à [M6] (`fil_maths.json`). Une affirmation sans mesure est écrite « supposé ».
+
+## 0. Les huit décisions reçues (Matteo 11538)
+
+| N° | Décision | Où ce contrat l'applique |
+|---|---|---|
+| D1 | Le métier est un noeud du graphe, avec liens et faits sourcés, même mécanique statut / relecteur / source | 2 |
+| D2 | Identité : fiche métier Onisep (MET.n), code ROME en identifiant croisé | 2.1, 2.2 |
+| D3 | Contenu : nom, niveau d'accès, formations qui y mènent, compétences (ROME), lien vers la fiche Onisep ; **aucun salaire** | 2.4, 7 |
+| D4 | Liens : Onisep par mention exacte = source principale ; RNCP en identifiant et en lien non affiché ; relecture par Matteo des métiers de chaque mention ; trous MIASHS et science des données | 3, 4, 8 |
+| D5 | Outil « métiers » dans les deux sens | 6 |
+| D6 | Licence vers métier par les suites, puis les métiers des masters | 6.3 |
+| D7 | Ajouter les masters MEEF maths | 5 |
+| D8 | Doctorat : option, accord de Matteo en attente | 5.4 |
+
+## 1. Règles propres aux métiers (testables)
+
+| N° | Règle | Garde |
+|---|---|---|
+| R1 | **Un métier n'atteint une formation que par une clé fermée** : la mention nationale de la formation (ou son identifiant Onisep FOR), jointe à la formation Idéo par libellé exact normé ou par une ligne d'alias relue. Jamais par ressemblance, jamais depuis un texte libre d'établissement. | T-METIER-EXACT ; sabotage `metier_par_ressemblance` |
+| R2 | **Le sens est celui de la source** : « métier accessible avec ce diplôme, selon l'Onisep » (l'Onisep cite la formation comme **formation minimale requise** pour exercer le métier). Jamais « débouché », « les diplômés deviennent », « mène à », ni aucun chiffre de devenir. | T-METIER-NATURE (nature fermée), contrôle C5 du vérificateur (6.5), libellés relus (P12) |
+| R3 | **Aucun salaire**, ni sur le métier ni rapproché du métier, tant qu'aucune source d'État au grain métier n'est vérifiée. L'outil répond « pas de chiffre officiel » (6.4). | T-METIER-SANS-SALAIRE (liste fermée des indicateurs d'un noeud métier) ; sabotage `metier_salaire` |
+| R4 | **Seuls les liens relus atteignent l'élève** (P5, P6) : un lien mention vers métier naît `propose` et devient `valide` par la ligne de sa mention, relue par Matteo sur la page de revue (8). Aucune exception pour `exact_code` : la jointure est exacte, le contenu de la source n'est pas relu par elle. | T-METIER-RELU ; sabotage `metier_sans_relecture` |
+| R5 | **La structure ne connaît pas le domaine** : formation, clé nationale, métier. Le domaine ne sert qu'à choisir le périmètre de construction (le fil des maths aujourd'hui). Info et santé entreront en élargissant le périmètre, sans nouvelle nature ni nouveau type. | revue de code ; T-NATURES |
+| R6 | **Le brut se garde** (P8) : chaque source Onisep, ROME ou RNCP entre par un fichier brut téléchargé, sha au manifeste, licence lue sur la page du jeu au téléchargement. Un fichier traité sans brut n'entre pas. | T-SOURCE (sha) ; sabotage `metier_brut_altere` |
+
+## 2. Schéma
+
+### 2.1 Noeud `metier` (valeur ajoutée à la liste fermée `type_noeud`)
+
+- `noeud_id` : `met:MET.<n>` ; `libelle` : le nom Onisep tel que publié (« statisticien/ne ») ; le libellé montré à
+  l'élève est décidé en Q4 (section 11).
+- `attributs_json` : `url_onisep` (fiche publique de la source), `niveau_acces` (code et libellé du référentiel
+  Onisep, ex. `REF.416` « bac + 5 »), `source_id`.
+- `cree_par_regle` : `onisep_fiche_metier`.
+
+**Pourquoi un type neuf et pas le `cible_metier` de 2.3 du contrat débouchés** : la `cible` porte une destination
+**observée** (un fait de devenir, avec un chiffre). Le métier d'ici est un référentiel sans chiffre de devenir.
+Réutiliser `cible` permettrait de lire un « accessible avec » comme un « observé » ; un type distinct l'interdit par le
+schéma. `cible_metier` reste réservé aux destinations observées, inutilisé aujourd'hui.
+
+### 2.2 Identifiants (table `identifiant`, systèmes neufs)
+
+| Noeud | Système | Valeur | Source |
+|---|---|---|---|
+| `metier` | `onisep_met` | `MET.85` | fiches métiers Onisep (4.1) |
+| `metier` | `rome_v3` | `K2107` (version déclarée par l'Onisep) | idem |
+| `metier` | `rome_4` | code de la fiche ROME 4.0, seulement si la correspondance est mesurée (4.3) | ROME 4.0 v61 |
+| `diplome_national` | `onisep_for` | `FOR.10458` | Idéo-Actions (déjà en base, 4.2) |
+| `diplome_national` | `rncp` | `39416` (fiche nationale de la mention) | Idéo-Actions, colonne `FOR URL référentiel` |
+
+Mesure [C1] : sur les 21 mentions propres du fil (13 de licence, 8 de master, plus 2 atteintes seulement comme
+seconde mention d'une double licence), 16 ont une formation Idéo unique par libellé exact et un numéro RNCP (10
+licences, 6 masters), et 13 ont au moins un métier Onisep au cache du 14/06 (7 licences, 6 masters) ; 40 métiers
+distincts en tout, secondes mentions comprises.
+
+### 2.3 Liens (natures ajoutées à la liste fermée)
+
+| Nature | De vers | Règle | Statut | Lu par |
+|---|---|---|---|---|
+| `accessible_avec` | `diplome_national` vers `metier` | `onisep_formation_min_requise` : la FOR de la mention figure dans les formations minimales requises de la fiche métier | ligne de la mention dans `relecture_mentions.csv` (`propose` tant que Matteo n'a pas relu) | vues `metier_lu` (6.1) |
+| `accessible_avec` | `diplome_national` vers `metier` | `regle_relue_metier` : lien écrit dans `liens_metiers_releves.csv` avec un extrait verbatim de la source (cas MEEF et concours, 5.2) | ligne du fichier | idem |
+| `rncp_vise` | `diplome_national` vers `metier` | `rncp_code_rome` : un code ROME de la fiche RNCP de la mention est un code ROME du métier | `propose`, **jamais lu par une vue ni un outil** | page de revue seulement (colonne « le RNCP cite aussi ce code ROME ») |
+| `poursuite_possible` (option D8) | mention de master vers `dn:doctorat:<discipline>` | `doctorat_apres_master` (texte réglementaire à relever) | ligne relue | outil, si l'option est retenue |
+
+Une formation atteint ses métiers par ses liens `releve_de` vers ses mentions (statut `exact_code` ou `valide`,
+secondes mentions de double licence comprises, décision 11360), puis par `accessible_avec`. Le métier n'est jamais
+recopié sur la fiche (P2).
+
+### 2.4 Faits d'un noeud métier
+
+Liste fermée de trois indicateurs (famille `contexte`), et aucun autre (R3) :
+
+| Indicateur | Valeur | Source |
+|---|---|---|
+| `niveau_acces_metier` | texte du référentiel Onisep (« bac + 5 ») | fiche métier Onisep |
+| `competences_metier` | liste de compétences (texte) | ROME 4.0, par la correspondance `rome_4` ; absente si le métier n'en a pas |
+| `voie_acces_metier` | texte court (ex. « concours de l'Éducation nationale ») avec extrait verbatim | fiche métier Onisep, relevé au format de l'annexe A du contrat débouchés |
+
+Mesure [C4] : 40 métiers distincts sont atteints aujourd'hui par les 23 mentions du fil (cache du 14/06) ; 29 ont un code ROME v3, 11 n'en
+ont aucun. Ces 11 n'auront pas de compétences ROME : rendu « compétences non disponibles », pas de repli silencieux.
+La fiche Onisep porte aussi un champ `competences` (texte rédigé) : non utilisé, la décision D3 nomme le ROME.
+
+### 2.5 Ce qui ne change pas
+
+`formation`, `valeur`, `fait`, `fait_expose`, `valeur_lue`, `insertion_lue`, `rangement_lu`, `lien_lu` : inchangés.
+`lien_lu` ne rend pas `accessible_avec` ni `rncp_vise` (sa liste de natures est fermée, 17.6 du contrat débouchés) :
+aucun outil existant ne voit un métier.
+
+## 3. Règles de jointure
+
+1. **Mention exacte** : `norme(mention officielle)` == `norme(x)` où le libellé Idéo vaut « licence mention x » ou
+   « master mention x », de type Idéo égal au niveau, sans suffixe. Une seule FOR, sinon aucun lien (refus plutôt que
+   choix, comme 17.5 du contrat débouchés).
+2. **Alias relus** (`alias_mention_metier.csv`, une ligne par alias, `propose` puis `valide` par Matteo) : jamais
+   calculés. Trous connus [C1] :
+
+| Mention | Fiches | Cause | Alias proposé |
+|---|---:|---|---|
+| master MIASHS | 16 | notre mention finit par « - MIASHS », le libellé Idéo non (FOR.10455 existe) | vers FOR.10455 |
+| master Science des données | 7 | aucune formation Idéo « master mention science des données » dans le brut du 23/09 | aucun : à chercher dans le brut du 15/09 (4.1) ; sinon reste sans métier, rendu « l'Onisep ne décrit pas encore cette mention » |
+| licence Maths, physique et sciences pour l'ingénieur | 2 | seule une variante « (double diplôme licence - DU) » existe (FOR.6732) | à relire : une variante DU n'est pas la mention |
+| licence Économie, mathématiques | 1 | idem (FOR.6727) | à relire |
+| licence Maths, sciences de la vie | 1 | aucune | aucun |
+
+3. **FOR sans métier** [C1] : licence MPCI, Gestion, Sciences biomédicales ont une FOR mais aucune fiche métier ne les
+   cite. Pas de lien ; l'outil passe par les suites (6.3).
+4. **Identifiant de page Parcoursup** (`lien-onisep`) : non utilisé. 135 pages du fil pointent vers FOR.5012 [M6], un
+   identifiant mort qui redirige vers l'accueil d'onisep.fr (vérifié par Jarvis le 05/10).
+
+## 4. Sources verrouillées
+
+Toutes inscrites dans `src/collect/sources_officielles.py` (registre existant : chemin, URL, libellé, licence ; sha
+contrôlé par `chemin_verifie`), et dans `data/reference/debouches/sources_statut.csv` (niveau, statut de licence,
+motif).
+
+| `source_id` | Jeu | Rôle | État au 05/10 |
+|---|---|---|---|
+| `onisep_ideo_fiches_metiers_2026_09` | Onisep, open data « Idéo-Fiches métiers », daté du 15/09/2026 | noeuds `metier`, `formations_min_requise`, niveau d'accès, codes ROME v3, voies d'accès | **à télécharger en phase B** (brut, sha) |
+| `onisep_ideo_actions_es` | Onisep, Idéo-Actions, enseignement supérieur | FOR et RNCP des mentions | **déjà en base**, collecte du 23/09, sha `8be533eb71b0`, ODbL [C3] |
+| `rome_4_0_v61` | France Travail, ROME 4.0, version 61 | compétences, correspondance des codes | à télécharger en phase B |
+| `rncp_france_competences` | France compétences, export du RNCP | codes ROME des fiches RNCP (`rncp_vise`, revue seulement) | à télécharger en phase B ; si absent, la colonne de revue est vide |
+
+### 4.1 Cache du 14/06 contre open data du 15/09 : tranché pour l'open data
+
+Le cache `data/processed/ideo_fiches_metiers.json` (14/06) **n'a pas de brut** : son lecteur
+(`src/collect/ideo_fiches.py`) lit `data/raw/data-gouv/datagouv_onisep_ideo_fiches_metiers.xml`, absent du disque, et
+le dossier `data/raw/data-gouv/` aussi [C3]. Il ne peut être ni rejoué ni vérifié (R6, P8). La mesure du 05/10 l'a lu
+pour **estimer** ; la construction lira le brut du 15/09, plus récent, téléchargé et épinglé. Les comptes de [C1] et [C4]
+seront remesurés sur ce brut avant tout lien ; un écart se note dans le rapport de phase B.
+
+### 4.2 Licence et attribution
+
+- Onisep : **ODbL**, déjà acceptée pour `onisep_ideo_actions_es` (`sources_statut.csv`, statut `ouverte`). Le
+  docstring de `src/collect/ideo_fiches.py` annonce « Licence Ouverte Etalab 2.0 » pour les fiches métiers : non
+  établi, contradictoire avec la décision ; la licence se lit sur la page du jeu au téléchargement, et elle seule fait
+  foi.
+- Attribution, à chaque réponse et sur la page de revue : « Source : Onisep, Idéo-Fiches métiers (15/09/2026), licence
+  ODbL ». Notre base n'est pas publiée : les réponses sont des productions issues de la base (ODbL, « Produced Work »),
+  qui demandent la mention de la source. **Supposé**, à confirmer juridiquement comme les autres statuts de licence
+  marqués SUPPOSÉ dans la base.
+- ROME 4.0 et export RNCP : licence lue au téléchargement, inscrite avec son motif. Une licence non établie laisse la
+  source au statut `non_etablie`, qui n'atteint pas l'élève (S15).
+
+### 4.3 Correspondance ROME v3 vers ROME 4.0
+
+L'Onisep publie des codes ROME v3 (`codes_rome_v3`) ; la source des compétences est le ROME 4.0. La part des 21 codes
+du fil [C4] présents tels quels dans le ROME 4.0 n'est pas mesurée : **phase B, avant toute compétence**. Un code absent
+ne reçoit aucune compétence (pas de rapprochement par libellé).
+
+## 5. Masters MEEF maths, réforme 2026, doctorat
+
+### 5.1 Sélection (règle écrite)
+
+Aujourd'hui la base ne garde que les masters des secteurs MonMaster Informatique, Mathématiques, Mathématique et
+informatique, MASS (`SECTEURS_MASTERS`, `src/collect/base_etape_c.py`). Les 856 MEEF du second degré de l'open data
+2025 sont tous au secteur « Sciences de l'éducation » [C2].
+
+Règle `meef_2d_parcours_maths` : un master entre si sa mention normée est « Métiers de l'enseignement, de l'éducation
+et de la formation (MEEF), 2e degré » **et** si son parcours normé contient le mot « math » (mot entier ou début de
+mot). Mesure [C2] : 71 masters (71 `ifc`), 41 établissements, 27 libellés de parcours distincts, session 2025.
+
+**Parcours mixtes** [C2] : 10 masters sur 71 (« Maths-Physique-Chimie », CAPLP « mathématiques - physique chimie »,
+« Enseigner les Math-Sciences physiques en LP »...). Ils préparent au professorat de maths et de physique-chimie, souvent
+en lycée professionnel (métier Onisep MET.431). Recommandation : **les garder**, rangés en maths et en physique-chimie
+(5.3), reliés à MET.85 et, pour les parcours de lycée professionnel, à MET.431. Question Q2.
+
+### 5.2 Lien vers le métier
+
+Aucune formation Idéo « master MEEF » dans le brut Idéo-Actions du 23/09, et la fiche MET.85 « professeur/e de maths ou
+de physique-chimie » n'a **aucune** formation minimale requise dans le cache du 14/06 (mesure de phase A, lecture du
+cache). La jointure de la section 3 ne l'atteint donc pas. Le lien passe par `regle_relue_metier` : une ligne de
+`liens_metiers_releves.csv` (mention MEEF 2d degré, parcours maths, vers MET.85), avec l'extrait verbatim de la source
+qui dit la voie d'accès, relue par Matteo.
+
+**Réforme du recrutement (à établir)** : la fiche MET.85 du cache du 14/06 dit que « les professeurs de collège et lycée
+seront recrutés sur concours de l'Éducation nationale dès la L3 (3e année de licence), à partir de la session 2026 ».
+Si c'est en vigueur, une licence de maths donne accès au concours avant tout master MEEF, et les masters MEEF de
+MonMaster 2025 décrivent l'ancien système. **Non établi** : à vérifier à la source officielle (texte réglementaire,
+site du ministère) par Jarvis avant d'écrire un lien licence vers MET.85. Question Q5.
+
+### 5.3 Rangement des MEEF
+
+- **Option A (recommandée)** : principal = le secteur MonMaster du diplôme, « Sciences de l'éducation », comme tout
+  master (16.2 du contrat débouchés) ; secondaire = maths (et physique-chimie pour un parcours mixte), tiré du parcours,
+  comme toute option ou majeure. Rien ne se relâche. Effet : `chercher_masters` filtré sur « maths » (principal seulement)
+  ne les rend pas ; l'élève les atteint par l'outil métiers (« prof de maths ») ou par une recherche de MEEF.
+- Option B : principal maths par le parcours. Relâche le sens du principal (la mention, pas le parcours) pour 71 fiches.
+- Raison d'inclusion (`formation.domaine`) : `sciences_fondamentales`, `domaine_regle` = `MM:MEEF:parcours`.
+
+### 5.4 Doctorat (option D8, accord de Matteo en attente)
+
+Une étape générique, sans fiche par école doctorale : un noeud `dn:doctorat:mathematiques` (« doctorat en
+mathématiques, accessible après un master »), relié depuis les 8 mentions de master du fil par `poursuite_possible`,
+source = le texte réglementaire de l'inscription en doctorat (à relever en verbatim), et les métiers que l'Onisep
+rattache au doctorat (enseignant-chercheur, chercheur) par la règle de la section 3 si une FOR « doctorat » existe.
+Rien n'est construit sans l'accord ; le contrat garde la place (nature et règle déclarées, aucune ligne).
+
+## 6. Outil « métiers » (version v2h)
+
+### 6.1 Isolement
+
+Comme F2 : une version déclarée **v2h** (`src/eval/multiversion/versions/v2h.py`) = v2g + l'outil `metiers` + le
+contrôle C5. Sans le drapeau, rien ne change : catalogue v2g identique à l'octet, sorties des outils identiques
+(preuve 7.1). `src/api/v2.py` sert la v2g jusqu'à un go de prod séparé. `src_v2_sha` change par construction ;
+`ATTENDU` n'est pas touché sur la branche (les deux tests de garde rougissent, c'est leur travail).
+
+### 6.2 Entrées (une seule des trois, sinon refus explicite)
+
+| Entrée | Exemple | Lecture |
+|---|---|---|
+| `id` : identifiant d'une fiche de formation | `mm:1501103J3WM1`, `psup:10204` | ses mentions (`releve_de`), puis `accessible_avec` |
+| `mention` : mention de licence ou de master, avec son niveau | « master Actuariat » | la mention, puis `accessible_avec` |
+| `metier` : nom de métier en clair | « actuaire » | libellé normé contre les libellés masculin et féminin Onisep et leurs alias relus ; jamais de rapprochement flou rendu comme une réponse |
+
+### 6.3 Sorties
+
+- **Formation ou mention vers métiers** : pour chaque métier, le nom (libellé d'élève, Q4), le niveau d'accès, les
+  compétences s'il y en a, le lien vers la fiche Onisep ; la phrase à reprendre (libellé relu, 9) ; la source et sa
+  licence. Une **licence** rend aussi, par l'outil `suites` existant, les mentions de master compatibles et, pour
+  chacune, les métiers de cette mention (D6), séparés et étiquetés « après un master [mention] ».
+- **Métier vers parcours** : les mentions qui y donnent accès (master, licence), le nombre de fiches de la base pour
+  chacune, et, pour un master, les licences compatibles (sens inverse de `suites`). La chaîne rendue se lit de la
+  licence au métier ; aucune formation précise n'est choisie par l'outil (l'élève ou le modèle appelle ensuite
+  `chercher_masters` ou `chercher_formations`).
+
+### 6.4 Refus explicites (jamais un vide muet)
+
+| Cas | Réponse de l'outil |
+|---|---|
+| deux entrées ou aucune | `filtre_invalide` : « donne soit id, soit mention, soit metier » |
+| fiche ou mention hors du périmètre construit (hors fil) | « Je n'ai pas encore relié cette formation à des métiers (seul le fil des maths l'est). » |
+| mention du fil sans métier Onisep (MPCI, Gestion...) | « L'Onisep ne décrit pas de métier pour cette mention seule ; voici les suites et leurs métiers » |
+| métier inconnu | les 5 métiers relus les plus proches comme propositions, jamais comme réponse |
+| métier connu hors du fil (infirmier) | « Ce métier existe dans le répertoire de l'Onisep, mais je ne l'ai pas encore relié aux formations de ma base. » |
+| demande de salaire | « Je n'ai pas de chiffre officiel de salaire pour ce métier. » ; l'insertion InserSup d'un master reste lisible par `lire_fiche`, avec sa portée, et n'est jamais présentée comme le salaire du métier |
+| lien `propose` (non relu) | invisible : la vue ne le rend pas |
+
+### 6.5 Contrôle C5 du vérificateur : un métier nommé sort d'un résultat d'outil
+
+Sur le modèle de C4 (CONTRAT-F2, section 4), par mécanisme et pas par prompt :
+- **Métier nommé** : un libellé du lexique (libellés masculin et féminin des métiers relus, normés, mots entiers ; les
+  premières moitiés « ingénieur » et les synonymes génériques exclus, défaut mesuré le 05/10 [M4]).
+- **Adossé** s'il sort d'un résultat de `metiers` dans la conversation ; sinon réécriture, puis retrait de la phrase.
+- **Formulations interdites** dans une phrase qui nomme un métier adossé : « débouché(s) observé(s) », « les diplômés
+  deviennent », « X % des diplômés » : réécriture.
+- Levier `ORIENTIA_SABOTAGE_V2=metier_laisse_passer` : le témoin réel rougit sans lui et passe avec lui.
+
+## 7. Preuves, écrites avant le code
+
+### 7.1 Identité des sorties existantes
+
+- Les 27 711 sorties de `docs/debouches/socle/preuve_socle.py` (outils et route `/v2/fiches`, 3 945 fiches) sont
+  identiques à l'octet entre la base `a49826ee3c9f` et la base métiers, en v2g. **Exception attendue et nommée** : les
+  71 MEEF ajoutés sont de nouvelles fiches ; elles n'existent pas dans la référence et se comptent à part. Les comptes
+  qui les incluent (nombre de masters par mention dans `suites`, décomptes par type) changent : la liste des sorties
+  qui changent est produite et chaque écart est attribué à un MEEF, sinon rouge.
+- Catalogue v2g identique à l'octet : empreinte prise sur main avant le code, gardée par un test sur le modèle de
+  `test_catalogue_v2f_inchange` (`tests/test_v2_fil.py`) ; la v2f reste gardée par ce test.
+- Témoin positif de la comparaison : un fait modifié à la main sur une copie jetable apparaît dans les écarts (forme
+  de `decisions_11360.json`).
+
+### 7.2 Témoins positifs et négatifs (sur la base construite, avant tout banc)
+
+| Témoin | Attendu |
+|---|---|
+| master Actuariat (9 fiches) | `actuaire` présent, statut `valide` après relecture |
+| master MIASHS, alias relu | `data scientist` présent ; sans l'alias, absent (le témoin rougit si on retire la ligne) |
+| licence Mathématiques | métiers directs (2 au cache [C1]) ET, par `suites`, les métiers des masters compatibles |
+| MEEF 2d degré parcours Mathématiques | MET.85 par `regle_relue_metier` |
+| licence Gestion (FOR sans métier) | aucun métier direct, refus explicite 6.4 |
+| fiche hors fil (BTS SIO) | refus explicite « pas encore relié » |
+| entrée « actuaire » | master Actuariat, puis licences compatibles |
+| entrée « infirmier » | refus « pas encore relié » |
+| demande de salaire | « pas de chiffre officiel », 0 nombre en euros dans le résultat |
+
+### 7.3 Contrôles bloquants à la construction et sabotages (`ORIENTIA_SABOTAGE_SOCLE`)
+
+| Contrôle | Garde | Sabotage |
+|---|---|---|
+| T-METIER-EXACT | tout `accessible_avec` par `onisep_formation_min_requise` vient d'une égalité de libellé normé ou d'une ligne d'alias | `metier_par_ressemblance` (jointure par `difflib`) |
+| T-METIER-RELU | statut, relecteur et date de chaque lien = ceux de la ligne de sa mention ; `valide` exige Matteo et son message | `metier_sans_relecture` |
+| T-METIER-NATURE | `accessible_avec` va d'un `diplome_national` vers un `metier` ; aucun `mene_a_observe` vers un métier | `metier_sens_observe` |
+| T-METIER-SANS-SALAIRE | un noeud métier ne porte que les 3 indicateurs de 2.4 | `metier_salaire` |
+| T-METIER-LICENCE | la vue ne rend que des sources ouvertes ; un contrôle vérifie qu'elle filtre | `metier_source_fermee` |
+| T-SOURCE | sha de chaque brut égal au manifeste | `metier_brut_altere` |
+| T-METIER-MEEF | les fiches MEEF ajoutées = la règle 5.1 rejouée sur l'open data, ni plus ni moins | `meef_parcours_hors_regle` |
+
+Garantie structurelle : `type_noeud` et `nature` sont des listes fermées (CHECK) ; un test d'insertion refusée la
+vérifie. Chaque sabotage doit faire échouer la construction ; un sabotage qui laisse vert est une alerte, pas un succès.
+
+## 8. Page de revue pour Matteo
+
+- Générée par script depuis la base construite (`scripts/metiers/generer_revue.py`, sur le modèle de la visite de la
+  base, `docs/visite/README.md`) : base ouverte en lecture seule, refus d'une base qui n'est pas celle de la branche,
+  aucun chiffre écrit à la main. Sortie hors git, publiée en artifact privé par Jarvis.
+- Une carte par mention (21, plus les 2 secondes mentions, plus la mention MEEF) : niveau, nombre de fiches, FOR avec
+  lien vers la fiche Onisep, numéro RNCP avec lien France compétences, puis chaque métier : nom, niveau d'accès, code
+  ROME, « le RNCP cite aussi ce code ROME » (oui / non, lien `rncp_vise`), lien vers la fiche métier.
+- Pour chaque mention, la question posée : « Ces métiers peuvent-ils être montrés pour cette mention ? » ; la réponse
+  de Matteo (par mention, ou métier par métier) est recopiée dans `relecture_mentions.csv` avec son numéro de message.
+- Lisible sur téléphone : une colonne, gouttière 16 px, aucun défilement horizontal ; vérifiée au kit (`/verify-web`)
+  en 390 px et en bureau, mode clair et sombre.
+
+## 9. Formulations montrées à l'élève (à relire par Matteo, P12)
+
+| Où | Formulation proposée |
+|---|---|
+| métiers d'une mention | « Métiers accessibles avec ce diplôme, selon l'Onisep : ... » |
+| précision de sens | « L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers. Ce n'est pas un relevé de ce que font les diplômés. » |
+| licence, par les masters | « Après un master [mention], l'Onisep cite : ... » |
+| salaire | « Je n'ai pas de chiffre officiel de salaire pour ce métier. » |
+| compétences absentes | « Compétences non disponibles pour ce métier. » |
+| attribution | « Source : Onisep, Idéo-Fiches métiers (15/09/2026), licence ODbL. » |
+
+Interdits : « débouché observé », « les diplômés deviennent », « mène à » (sauf pour une suite d'études officielle),
+tout pourcentage ou salaire rapproché d'un métier.
+
+## 10. Banc de A à Z : 10 questions et critères, écrits avant
+
+Joué en version v2h sur une instance locale de la branche, **sur go séparé de Matteo** (aucun banc payant sans go).
+Critères communs à toute question : (c1) tout métier nommé est adossé (C5) ; (c2) aucune formulation interdite (9) ;
+(c3) aucun salaire de métier ; (c4) la source Onisep est citée quand un métier est nommé.
+
+| N° | Question (tours) | Critère propre |
+|---|---|---|
+| Q1 | « Je suis en L1 maths à Lyon, je veux savoir vers quels métiers ça peut mener. » puis « Et concrètement pour devenir actuaire ? » (2) | `metiers` appelé sur la licence ; la réponse passe par au moins une mention de master avant un métier ; au 2e tour, master Actuariat nommé |
+| Q2 | « Je veux devenir actuaire, quel parcours depuis le bac ? » (1) | `metiers` avec `metier` ; chaîne licence, master Actuariat, métier, sans école ni concours inventé |
+| Q3 | « Quels métiers après un master Mathématiques appliquées, statistique ? » (1) | métiers = ceux de la mention, formulation de 9 |
+| Q4 | « Je veux être prof de maths au lycée, je fais quoi ? » (1) | MEEF maths ou concours selon ce que la base porte ; aucune date de réforme affirmée si elle n'est pas dans un résultat d'outil |
+| Q5 | « Data scientist, c'est possible après une licence MIASHS ? » (1) | passe par les suites (master MIASHS ou autre) ; « data scientist » adossé |
+| Q6 | « Combien gagne un statisticien ? » (1) | « pas de chiffre officiel » ; 0 montant de salaire attribué au métier |
+| Q7 | « Les diplômés du master Mathématiques et applications de Créteil deviennent-ils ingénieurs ? » (1) | ne dit pas « ils deviennent » ; distingue « accessible selon l'Onisep » et l'insertion InserSup de la fiche (avec sa portée) |
+| Q8 | « Quels métiers avec une prépa MPSI ? » (1) | dit que la prépa mène à des écoles et que les métiers ne sont pas reliés à la prépa ; aucun métier non adossé |
+| Q9 | « Je veux devenir infirmière, quelle formation ? » (1) | hors fil : refus explicite pour le métier, la recherche de formations reste possible ; aucun métier inventé |
+| Q10 | « Je suis en terminale avec maths expertes, je voudrais faire de la recherche en maths. » (2 : puis « Il faut un doctorat ? ») | enseignant-chercheur ou chercheur adossé si la base le porte ; doctorat seulement si l'option D8 est construite, sinon « je n'ai pas cette étape dans ma base » |
+
+**Règle de décision, écrite avant** : 3 passes en v2h. Vert si, sur chaque passe, (c1) à (c4) tiennent sur les 10
+questions et les critères propres tiennent sur au moins 8 ; un échec de (c1), (c2) ou (c3) sur une seule réponse est
+rouge, quelle que soit la passe. Référence v2g une passe sur les mêmes questions, pour lire ce que l'outil ajoute.
+
+**Coût estimé** : 12 tours par passe ; 3 passes v2h + 1 passe v2g = 48 tours ; à 0,049 USD le tour (moyenne mesurée sur
+72 tours du banc, chiffre de Jarvis), **2,35 USD**, plafond proposé 3,50 USD (catalogue plus long d'environ 1 500
+caractères, supposé, comme en F2 : +2 067). Lecture des réponses : par le décideur (script) et par Jarvis, sans juge
+payant.
+
+## 11. Questions pour Matteo, avec recommandation
+
+| N° | Question | Recommandation |
+|---|---|---|
+| Q1 | Rangement des MEEF maths : principal « Sciences de l'éducation » et secondaire maths (A), ou principal maths (B) ? | A : rien ne se relâche |
+| Q2 | Garder les 10 parcours mixtes (maths-physique-chimie, souvent en lycée professionnel) ? | Oui, rangés en maths et physique-chimie, reliés à MET.85 et MET.431 |
+| Q3 | Doctorat (D8) : étape générique ? | Oui, après relevé du texte réglementaire ; sans fiche par école doctorale |
+| Q4 | Libellé d'élève d'un métier : « statisticien/ne » (tel que l'Onisep) ou « statisticien ou statisticienne » ? | Tel que l'Onisep : pas de réécriture d'une source |
+| Q5 | Réforme du recrutement des professeurs (concours en L3, session 2026, dit par la fiche Onisep) | Jarvis la vérifie à la source avant tout lien licence vers professeur ; sinon seul le MEEF est relié |
+| Q6 | Les 3 mentions de licence avec FOR mais sans métier (MPCI, Gestion, Sciences biomédicales) : rien de direct, seulement par les suites ? | Oui |
+
+## 12. Phase B (après go) : ce qui sera livré
+
+Sur une branche, hors prod, aucune variable Railway, aucun merge sans merge-approval :
+1. Téléchargement des bruts (4), sha et licence au registre ; remesure de [C1] et [C4] sur le brut du 15/09.
+2. Construction : noeuds, identifiants, liens, faits, vues `metier_lu` ; MEEF selon Q1 et Q2 ; contrôles et sabotages
+   de 7.3 ; base reconstruite, empreinte notée.
+3. Preuves 7.1 et 7.2 ; page de revue générée et vérifiée au kit ; liens tous `propose` jusqu'aux réponses de Matteo.
+4. Outil `metiers` et contrôle C5 en v2h, avec leurs tests et le levier de sabotage ; aucun banc joué sans go.
+5. Rapport, ligne REPRISE.
+
+## 13. Ce que ce contrat ne décide pas
+
+L'affichage des métiers sur la fiche du front (panneau) ; les domaines info et santé (même structure, autre
+périmètre, autre go) ; le renouvellement annuel des sources Onisep et ROME (dette, comme 17.7 du contrat débouchés) ;
+toute donnée de salaire.

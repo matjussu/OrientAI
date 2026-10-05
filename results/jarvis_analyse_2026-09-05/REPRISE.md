@@ -16,6 +16,21 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 05/10/2026, fin d'après-midi : Métiers, contrat de données v0.1 écrit (ordre 2026-10-05-1505, phase A), rien en prod
+
+Conception de Jarvis validée « sur tout » par Matteo (11538). Phase A livrée, docs seules : `docs/metiers/CONTRAT-metiers.md`
+(v0.1, à valider), mesures `docs/metiers/mesures/contrat.py` -> `contrat.json` (base prod vérifiée). Branche
+`docs/metiers-contrat`, empilée sur la mesure (#235).
+- Schéma : type de noeud `metier` (fiche Onisep MET.n), natures `accessible_avec` (lue) et `rncp_vise` (revue seulement),
+  3 indicateurs fermés, aucun salaire ; liens `propose` jusqu'à la relecture de Matteo, mention par mention.
+- Sources : open data Onisep du 15/09 retenue, le cache du 14/06 n'ayant pas de brut sur le disque ; ROME 4.0 v61 et
+  export RNCP à télécharger en phase B.
+- MEEF 2d degré à parcours maths : 71 masters, 41 établissements, 10 parcours mixtes ; le métier MET.85 n'est atteint
+  par aucune jointure (lien relu et sourcé). Réforme du recrutement 2026 à établir (Q5).
+- Outil `metiers` en v2h (deux sens, refus explicites) et contrôle C5 du vérificateur ; 10 questions de A à Z et
+  règle de décision écrites, coût estimé 2,35 USD (plafond 3,50), joué seulement sur go.
+- Suite : 6 questions à Matteo (section 11), puis phase B sur go.
+
 ## 05/10/2026, après-midi : chantier MÉTIERS ouvert, phase mesure (ordre 2026-10-05-1230), docs seules, rien en prod
 
 **Chantier Métiers** (décision de Matteo 11529, 11531, go 11533 ; le stop du 04/10 est levé) : relier les formations
