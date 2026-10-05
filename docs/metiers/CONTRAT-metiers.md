@@ -10,6 +10,8 @@ minimale », « selon l'Onisep, les étapes d'accès »). Désormais :
   ne porte plus la phrase de sens ;
 - MET.880 (enseignant-chercheur) : l'étape doctorat vient de l'arrêté, mais l'extrait d'accès relu L5 vient de la fiche
   Onisep elle-même ; il est donc attribué à l'Onisep, sans phrase de sens. MET.85 ne relève que du ministère.
+C5 normalise les phrases sans la coupure après « parcours » (`_norme_metier`) : « Le parcours pour devenir prof de
+maths » ne cachait plus le métier qu'à cause d'elle (choix B de Jarvis ; C4 v2g au backlog).
 Code seul, base inchangée (`c44cb994d85e`). Tests ciblés seulement (consigne de Matteo 11567 : ni sabotages ni preuve
 d'identité rejoués).
 

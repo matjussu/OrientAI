@@ -73,7 +73,7 @@ ATTENDU_V2F = {
 # 708c8d2b703c avec le code ae524d635f76 ; le banc de A à Z du 05/10 sur b7cb3f4b4053 avec le code 24fb00aec98e. Servie seulement par une instance LOCALE
 # (`ORIENTIA_V2_VERSION=v2h`) ; la version par défaut reste la v2g, dont ATTENDU ne change pas.
 ATTENDU_V2H = {
-    "src_v2_sha": "56facd0e9041",
+    "src_v2_sha": "1bcaad534375",
     "prompt_fichier_sha": "380505e5c9ff",
     "base_sha256": "c44cb994d85e186ca3588b44991c145e878f5e5508924963ecd1c7e3b9240c0c",
     "corpus_sha": "fd3d2ac321f1",

@@ -185,6 +185,10 @@ du go F4.
   encore ces prochaines années. » Faux pour lui : la voie bac+5 n'est organisée que pour les sessions 2026 et 2027
   (fait d'étape `etape_transition`, devenirenseignant.gouv.fr). Famille : une disposition datée lue sans l'année où
   l'élève y arrivera.
+- **C4 aveugle après le mot « parcours »** (relevé le 05/10 par la requête Q4 des métiers, non corrigé, v2g en prod) :
+  `vf._norme` est `norme_libelle`, qui coupe tout ce qui suit « parcours » (règle des BUT d'InserSup) ; une mention de
+  master nommée comme suite après ce mot, dans la même phrase, échappe à C4. Mesuré sur C5 (même normalisation) : 1 tour
+  sur 67 des bancs métiers ; non mesuré sur C4. C5 corrigé en v0.4 ter (`_norme_metier`).
 
 ## 9. Levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902, Matteo « ok recos », 11365)
 

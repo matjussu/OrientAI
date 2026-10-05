@@ -620,3 +620,15 @@ def test_pipeline_q4_attribution_fautive_reecrite_puis_retiree(outils_relus):
     assert "autre source" in m.recus[2]["messages"][-1]["content"]
     assert "cité comme la formation minimale" not in r["reponse"] and r["trace"]["garantie_metiers"]
     assert "Selon l'Onisep" not in r["reponse"] or "formation minimale" not in r["reponse"]
+
+
+# ── v0.4 ter (choix B de Jarvis) : C5 voit un métier placé après « parcours » ──────────────────────────────────────
+@SANS_BASE
+def test_c5_voit_le_metier_apres_le_mot_parcours():
+    lex = mt.lexique(lecture(BASE))
+    assert not any("PARCOURS" in k for k in lex)
+    reelle = "## Le parcours pour devenir prof de maths au lycée"        # requête Q4 du 05/10, reponse_q4.json
+    assert {x["noeud"] for x in vf.metiers_nommes(reelle, lex)} == {"met:MET.85"}
+    assert vf._norme(reelle) == "LE"                                     # la coupure qui rendait C5 aveugle
+    # Témoin négatif : « parcours » seul, ou un parcours de licence, ne nomme aucun métier.
+    assert not vf.metiers_nommes("Le parcours « enseignant » d'une licence prépare aux concours.", lex)

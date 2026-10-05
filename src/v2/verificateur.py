@@ -598,6 +598,17 @@ def _sans_accents(texte: str) -> str:
     return unicodedata.normalize("NFKD", texte or "").encode("ascii", "ignore").decode().lower()
 
 
+def _norme_metier(texte: str) -> str:
+    """Forme normée d'une phrase pour C5 : celle de `norme_libelle` SANS la coupure après « parcours » (règle des BUT
+    d'InserSup). Avec elle, « ## Le parcours pour devenir prof de maths au lycée » devenait « LE » et le métier
+    échappait à C5 (requête Q4 du 05/10, v0.4 ter ; mesuré : 1 tour sur 67 des bancs métiers). Aucun nom du lexique ne
+    contient PARCOURS (vérifié par tests/test_metiers.py)."""
+    import unicodedata
+    s = unicodedata.normalize("NFKD", texte or "")
+    s = "".join(c for c in s if not unicodedata.combining(c)).upper()
+    return " ".join(re.findall(r"[A-Z0-9]+", s))
+
+
 def metiers_nommes(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict]:
     """Métiers du lexique (forme normée -> (noeud, libellé)) nommés dans le texte, phrase par phrase, en mots entiers ;
     la forme la plus longue l'emporte."""
@@ -607,7 +618,7 @@ def metiers_nommes(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict
     out = []
     for ligne in (texte or "").split("\n"):
         for ph in _PHRASE.split(ligne):
-            for x in alt.findall(_norme(ph)):
+            for x in alt.findall(_norme_metier(ph)):
                 out.append({"norme": x, "noeud": lexique[x][0], "metier": lexique[x][1], "phrase": ph.strip()})
     return list({(x["noeud"], x["phrase"]): x for x in out}.values())
 
