@@ -47,6 +47,7 @@ CIBLES = {
     "metier_decision_orpheline": "T-METIER-DECIDE",
     "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT",
     "etape_transition_echue": "T-ETAPE-PERIODE",
+    "metier_nom_invente": "T-METIER-NOMS",
 }
 SIMULATION = "simulation-test"
 
@@ -215,10 +216,14 @@ def test_enseignant_chercheur_seulement_si_l5_est_relue(tmp_path):
 
 
 def test_licence_maths_passe_par_les_masters_et_le_concours(outils_relus):
+    # v0.4 : la chaîne licence -> masters -> métiers et licence -> concours -> M2E -> métier reste ; les extraits
+    # officiels des étapes passent au sens métier vers parcours (la sortie faisait 6 094 caractères).
     r = _appel(outils_relus, mention="licence Mathématiques")
     assert mt.LIBELLE_APRES_MASTER.format(mention="Actuariat") in r.texte
-    assert "Concours externe du CAPES, section mathématiques" in r.texte
-    assert "accessible à bac+3" in r.texte
+    assert ("Étape possible : Concours externe du CAPES, section mathématiques ; puis Master M2E, mention Professeur "
+            "du second degré ; puis métier : professeur/e de maths ou de physique-chimie.") in r.texte
+    assert "met:MET.85" in r.meta["metiers_ids"] and len(r.texte) < 3500
+    assert "accessible à bac+3" in _appel(outils_relus, metier="professeur/e de maths ou de physique-chimie").texte
 
 
 def test_prof_de_maths_par_les_etapes(outils_relus):
@@ -323,3 +328,153 @@ def test_api_v2h_fabrique_metiers_et_garde_ses_empreintes(monkeypatch):
     _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
     assert not pipeline.metiers and not any(t["function"]["name"] == "metiers" for t in pipeline.catalogue)
     assert sv2.attendu() is sv2.ATTENDU
+
+
+# ── v0.4 (ordre 2026-10-05-1805) : table des noms, résolution, fausse absence, attribution ─────────────────────────
+BANC_0510 = RACINE / "results/demo/2026-10-05-metiers"
+
+
+def test_formes_nom_derivees_de_la_source_seulement():
+    assert mt.formes_nom("data scientist (experte en mégadonnées)") == {
+        "DATA SCIENTIST EXPERTE EN MEGADONNEES", "DATA SCIENTIST"}
+    assert mt.formes_nom("statisticien/ne") == {"STATISTICIEN NE", "STATISTICIEN"}
+    assert "GESTIONNAIRE ACTIF" not in mt.formes_nom("gestionnaire actif/passif")       # « /passif » n'est pas un féminin
+    assert "PROFESSEUR DE MATHEMATIQUES" not in set().union(*mt.noms_fiche(
+        {"nom_metier": "professeur/e de maths ou de physique-chimie",
+         "libelle_masculin": "professeur de maths ou de physique-chimie",
+         "libelle_feminin": "professeure de mathématiques ou de physique-chimie",
+         "synonymes": ["enseignant/e en mathématiques"]}))
+
+
+def test_table_resout_un_nom_porte_par_une_seule_fiche_et_liste_les_autres():
+    t = mt.TableNoms(libelle={"met:MET.880": "enseignant/e-chercheur/euse", "met:MET.512": "data scientist"},
+                     porteurs={"CHERCHEUR": {"met:MET.880"}, "ENSEIGNANT CHERCHEUR": {"met:MET.880"},
+                               "DATA SCIENTIST": {"met:MET.512"}},
+                     propres={"ENSEIGNANT CHERCHEUR": {"met:MET.880"}},
+                     autres={"CHERCHEUR": {"MET.7858": ("pharmacien/ne chercheur/euse", False)},
+                             "ENSEIGNANT CHERCHEUR": {"MET.699": ("chercheur/euse en biologie", False)}})
+    assert t.resoudre("data scientist") == ("un", ["met:MET.512"])
+    assert t.resoudre("chercheur") == ("plusieurs", ["met:MET.880", "MET.7858"])        # jamais tranché en silence
+    assert t.resoudre("enseignant-chercheur") == ("un", ["met:MET.880"])                # nom propre d'une seule fiche
+    assert t.resoudre("mathématicien") == ("aucun", [])
+    assert set(mt.lexique(None, t)) == {"ENSEIGNANT CHERCHEUR", "DATA SCIENTIST"}         # C5 : formes résolues seulement
+
+
+@SANS_BASE
+def test_noms_de_la_base_egaux_a_ceux_du_brut():
+    attendus = gm.noms_metiers(gm.fiches_brutes())
+    con = lecture(BASE)
+    lus = {n.removeprefix("met:"): json.loads(a) for n, a in con.execute(
+        "SELECT noeud_id, attributs_json FROM noeud WHERE type_noeud = 'metier'")}
+    assert lus and all({k: a[k] for k in ("noms", "noms_propres", "homonymes")} == attendus[m] for m, a in lus.items())
+
+
+def test_data_scientist_trouve_et_chercheur_liste_ses_fiches(outils_relus):
+    r = _appel(outils_relus, metier="data scientist")
+    assert r.meta["metiers_ids"] == ["met:MET.512"] and "master Science des données" in r.texte
+    r = _appel(outils_relus, metier="chercheur")
+    assert r.meta["nb"] == 0 and mt.PLUSIEURS_FICHES.format(metier="chercheur").split(";")[0] in r.texte
+    assert "enseignant/e-chercheur/euse : relié à ma base" in r.texte and "pas encore relié" in r.texte
+
+
+def test_professeur_de_mathematiques_propose_la_fiche_sans_la_choisir(outils_relus):
+    r = _appel(outils_relus, metier="professeur de mathématiques")
+    assert r.meta["nb"] == 0 and r.meta["candidats"] == ["professeur/e de maths ou de physique-chimie"]
+    assert mt.RAPPELER in r.texte
+
+
+def test_doctorat_part_de_masters_pas_de_licences(outils_relus):
+    r = _appel(outils_relus, metier="enseignant-chercheur")
+    assert "un master (8 mentions de master" in r.texte and "une licence" not in r.texte
+    assert "qualifiés aux fonctions de maître de conférences" in r.texte                # extrait L5 relu
+
+
+def test_meta_porte_attribution_et_sens(outils_relus):
+    r = _appel(outils_relus, mention="master Actuariat")
+    assert r.meta["attribution"][0].startswith("Source des métiers cités : Onisep") and mt.PRECISION_SENS in r.meta["attribution"]
+
+
+def _tour_0510(passe: int, qid: str) -> tuple[str, set[str]]:
+    r = json.loads((BANC_0510 / f"reponses_v2h_passe{passe}.json").read_text(encoding="utf-8"))
+    conv = next(c for c in r["conversations"] if c["id"] == qid)
+    ev = conv["tours"][0]["evenements"]
+    return next(x["content"] for x in ev if x["type"] == "token"), set(ev[-1]["metiers"]["metiers_rendus"])
+
+
+@SANS_BASE
+def test_temoin_reel_q5_passe2_fait_rougir_c5_et_le_sabotage_l_aveugle(monkeypatch):
+    """Témoin du banc du 05/10 (lu par Claudette et Jarvis) : « data scientist » cité sans adossement, et dit absent."""
+    texte, _ = _tour_0510(2, "Q5")
+    rendus = {"met:MET.461"}                                       # statisticien/ne, seul métier rendu dans ce tour
+    lex = mt.lexique(lecture(BASE))
+    assert "met:MET.512" in {x["noeud"] for x in vf.metiers_non_adosses(texte, lex, rendus)}
+    assert any("data scientist" in x["phrase"] for x in vf.fausses_absences(texte, lex))
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "noms_libelles_seuls")
+    lex = mt.lexique(lecture(BASE))
+    assert "met:MET.512" not in {x["noeud"] for x in vf.metiers_non_adosses(texte, lex, rendus)}
+
+
+def test_attribution_et_formation_suffisante():
+    assert vf.sans_attribution("Tu peux viser actuaire.", LEX)
+    assert not vf.sans_attribution("Selon l'Onisep, tu peux viser actuaire.", LEX)
+    assert vf.formulations_interdites("Ce master est une formation suffisante pour devenir actuaire.", LEX)
+    assert vf.fausses_absences("Le métier d'actuaire n'est pas relié dans ma base.", LEX)
+    assert not vf.fausses_absences("Le métier d'actuaire est accessible avec ce diplôme, selon l'Onisep.", LEX)
+
+
+# ── Pipeline v2h (v0.4) : réécriture puis mécanisme, sur un modèle simulé ───────────────────────────────────────
+def _pipeline_v2h(outils, reponses):
+    from types import SimpleNamespace
+
+    from src.v2.pipeline import Pipeline
+
+    def msg(texte="", appels=()):
+        calls = [SimpleNamespace(id=f"c{i}", function=SimpleNamespace(name=n, arguments=json.dumps(a)))
+                 for i, (n, a) in enumerate(appels)]
+        return SimpleNamespace(model="zai-glm-5-3", choices=[SimpleNamespace(
+            message=SimpleNamespace(content=texte, tool_calls=calls or None), finish_reason="stop")])
+
+    class Modele:
+        def __init__(self):
+            self.reponses, self.recus, self.chat = [msg(*r) if isinstance(r, tuple) else msg(r) for r in reponses], [], self
+
+        def complete(self, **kw):
+            self.recus.append(kw)
+            return self.reponses.pop(0)
+
+    class Filtre:
+        def classify(self, message, history=None):
+            return SimpleNamespace(label="in_scope", via="faux", reason="test", pre_written_response=None)
+
+    m = Modele()
+    return Pipeline(m, outils=outils, classifieur=Filtre(), echeance_s=None, prompt="v2", fil=True, metiers=True), m
+
+
+def test_pipeline_fausse_absence_reecrite_puis_retiree(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    faux = ("Selon l'Onisep, le statisticien/ne est accessible après un master. "
+            "« Data scientist » exactement n'est pas relié dans ma base.")
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"metier": "statisticien"})]), faux, faux])
+    r = p.repondre("Data scientist après une licence MIASHS ?", EtatConversation())
+    consigne = m.recus[2]["messages"][-1]["content"]
+    assert "alors qu'il y est" in consigne and "ne viennent d'aucun résultat" in consigne
+    assert "Data scientist" not in r["reponse"] and "statisticien" in r["reponse"]
+    assert r["trace"]["c5_declenche"] and r["trace"]["garantie_metiers"]
+
+
+def test_pipeline_attribution_reecrite_puis_ajoutee_par_l_outil(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    sans = "Tu peux viser le métier d'actuaire."   # sans « master Actuariat » : C4 ne s'en mêle pas
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Actuariat"})]), sans, sans])
+    r = p.repondre("Quels métiers après un master Actuariat ?", EtatConversation())
+    assert "viennent de l'Onisep" in m.recus[2]["messages"][-1]["content"]
+    assert r["reponse"].startswith(sans) and "Source des métiers cités : Onisep" in r["reponse"]
+    assert mt.PRECISION_SENS in r["reponse"] and r["trace"]["attribution_ajoutee"] and r["trace"]["garantie_metiers"]
+
+
+def test_pipeline_attribution_presente_sans_reecriture(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    bon = "Selon l'Onisep, ce diplôme est la formation minimale pour exercer le métier d'actuaire."
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Actuariat"})]), bon])
+    r = p.repondre("Quels métiers après un master Actuariat ?", EtatConversation())
+    assert len(m.recus) == 2 and not r["trace"]["c5_declenche"] and "attribution_ajoutee" not in r["trace"]

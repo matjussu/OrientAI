@@ -175,8 +175,10 @@ du go F4.
 - **Métiers** : chantier ouvert le 05/10 (Matteo 11529, 11531, go 11533), phase mesure, ordre 2026-10-05-1230 :
   `docs/metiers/MESURE-fil-maths.md`. Conception validée (Matteo 11538) ; contrat de données v0.1 à valider, ordre
   2026-10-05-1505 : `docs/metiers/CONTRAT-metiers.md` (v0.2, amendement 11541 : voie CAPES bac+3 et M2E au lieu des
-  MEEF ; doctorat validé). Phase B construite hors prod (`docs/metiers/RAPPORT-phaseB.md`) : relecture de Matteo en
-  attente, banc de A à Z sur go séparé.
+  MEEF ; doctorat validé). Phase B construite hors prod (`docs/metiers/RAPPORT-phaseB.md`), relue par Matteo (11546,
+  11551). Banc de A à Z ROUGE (`results/demo/2026-10-05-metiers/RAPPORT.md`). Correctif v0.4 (ordre 2026-10-05-1805,
+  go 11555) : table des noms dérivée de la source, fausse absence et attribution par mécanisme, sortie raccourcie ;
+  banc ciblé `results/demo/2026-10-05-metiers-cible/`. Rien en prod ; PR #236 touche `src/` (merge = go de prod).
 
 ## 9. Levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902, Matteo « ok recos », 11365)
 

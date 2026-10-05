@@ -114,6 +114,7 @@ SABOTAGES = {
     "metier_source_fermee": "T-METIER-LICENCE : la source des fiches « non établie » rendue par metier_lu",
     "metier_statut_expose": "T-METIER-STATUT : metier_lu et etape_lue rendent aussi les liens propose",
     "metier_decision_orpheline": "T-METIER-DECIDE : une décision de Matteo qui ne désigne plus aucun lien construit",
+    "metier_nom_invente": "T-METIER-NOMS : un nom de métier écrit à la main, absent du brut Onisep (contrat Métiers v0.4)",
     "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT : l'extrait d'un lien d'étape paraphrasé",
     "etape_transition_echue": "T-ETAPE-PERIODE : une disposition transitoire échue rendue par fait_metier_lu",
 }

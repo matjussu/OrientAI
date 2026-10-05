@@ -375,7 +375,8 @@ class Outils:
         b = bc.Base.ouvrir(self.chemin)
         try:
             mt.verifier_base(b.con)
-            self.lexique_metiers = mt.lexique(b.con)
+            self.table_metiers = mt.table_noms(b.con)
+            self.lexique_metiers = mt.lexique(b.con, self.table_metiers)
         finally:
             b.fermer()
         self.metiers_actif = True
@@ -631,7 +632,7 @@ class Outils:
             raise bc.FiltreInvalide("donne soit « id » (fiche), soit « mention » (niveau et mention), soit « metier »")
         con = self.base.con
         if p.metier:
-            texte, meta = mt.vers_parcours(con, self.lexique_metiers, p.metier)
+            texte, meta = mt.vers_parcours(con, self.table_metiers, p.metier)
         else:
             texte, meta = mt.depuis_formation(con, self.par_id, p.id, p.mention)
         return Resultat(texte=texte, meta=meta)

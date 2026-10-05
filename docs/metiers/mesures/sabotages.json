@@ -6,7 +6,7 @@
    "T-SOURCE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 62,
+  "duree_s": 138,
   "fin_stderr": "ValueError: T-SOURCE : page archivée devenirenseignant_enseigner-au-college-ou-au-lycee-general-le-capes-1394.html : sha différent de releves.json (f4d37162bc88)"
  },
  "metier_par_ressemblance": {
@@ -17,8 +17,8 @@
    "T-METIER-RELU"
   ],
   "vise_a_rougi": true,
-  "duree_s": 62,
-  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_par_ressemblance.sqlite.refusee"
+  "duree_s": 131,
+  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/f226fe04-de50-4e90-83f2-90ca58972ac0/scratchpad/sab/base_etape_c.sabote-socle-metier_par_ressemblance.sqlite.refusee"
  },
  "metier_sans_relecture": {
   "vise": "T-METIER-RELU",
@@ -27,8 +27,8 @@
    "T-METIER-RELU"
   ],
   "vise_a_rougi": true,
-  "duree_s": 58,
-  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_sans_relecture.sqlite.refusee"
+  "duree_s": 112,
+  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/f226fe04-de50-4e90-83f2-90ca58972ac0/scratchpad/sab/base_etape_c.sabote-socle-metier_sans_relecture.sqlite.refusee"
  },
  "metier_sens_observe": {
   "vise": "T-METIER-NATURE",
@@ -38,8 +38,8 @@
    "T-METIER-NATURE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 56,
-  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_sens_observe.sqlite.refusee"
+  "duree_s": 98,
+  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/f226fe04-de50-4e90-83f2-90ca58972ac0/scratchpad/sab/base_etape_c.sabote-socle-metier_sens_observe.sqlite.refusee"
  },
  "metier_salaire": {
   "vise": "T-METIER-SANS-SALAIRE",
@@ -49,8 +49,8 @@
    "T-PORTEE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 56,
-  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_salaire.sqlite.refusee"
+  "duree_s": 103,
+  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/f226fe04-de50-4e90-83f2-90ca58972ac0/scratchpad/sab/base_etape_c.sabote-socle-metier_salaire.sqlite.refusee"
  },
  "metier_source_fermee": {
   "vise": "T-METIER-LICENCE",
@@ -59,8 +59,8 @@
    "T-METIER-LICENCE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 53,
-  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_source_fermee.sqlite.refusee"
+  "duree_s": 153,
+  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/f226fe04-de50-4e90-83f2-90ca58972ac0/scratchpad/sab/base_etape_c.sabote-socle-metier_source_fermee.sqlite.refusee"
  },
  "metier_statut_expose": {
   "vise": "T-METIER-STATUT",
@@ -69,8 +69,8 @@
    "T-METIER-STATUT"
   ],
   "vise_a_rougi": true,
-  "duree_s": 51,
-  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_statut_expose.sqlite.refusee"
+  "duree_s": 135,
+  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/f226fe04-de50-4e90-83f2-90ca58972ac0/scratchpad/sab/base_etape_c.sabote-socle-metier_statut_expose.sqlite.refusee"
  },
  "metier_decision_orpheline": {
   "vise": "T-METIER-DECIDE",
@@ -79,8 +79,18 @@
    "T-METIER-DECIDE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 53,
-  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-metier_decision_orpheline.sqlite.refusee"
+  "duree_s": 114,
+  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/f226fe04-de50-4e90-83f2-90ca58972ac0/scratchpad/sab/base_etape_c.sabote-socle-metier_decision_orpheline.sqlite.refusee"
+ },
+ "metier_nom_invente": {
+  "vise": "T-METIER-NOMS",
+  "code_sortie": 1,
+  "rouges": [
+   "T-METIER-NOMS"
+  ],
+  "vise_a_rougi": true,
+  "duree_s": 90,
+  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/f226fe04-de50-4e90-83f2-90ca58972ac0/scratchpad/sab/base_etape_c.sabote-socle-metier_nom_invente.sqlite.refusee"
  },
  "etape_extrait_paraphrase": {
   "vise": "T-ETAPE-EXTRAIT",
@@ -89,8 +99,8 @@
    "T-ETAPE-EXTRAIT"
   ],
   "vise_a_rougi": true,
-  "duree_s": 65,
-  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-etape_extrait_paraphrase.sqlite.refusee"
+  "duree_s": 101,
+  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/f226fe04-de50-4e90-83f2-90ca58972ac0/scratchpad/sab/base_etape_c.sabote-socle-etape_extrait_paraphrase.sqlite.refusee"
  },
  "etape_transition_echue": {
   "vise": "T-ETAPE-PERIODE",
@@ -100,7 +110,7 @@
    "T-ETAPE-PERIODE"
   ],
   "vise_a_rougi": true,
-  "duree_s": 85,
-  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/948c914b-8c5f-43f1-952f-3e41039a201f/scratchpad/sabotages/base_etape_c.sabote-socle-etape_transition_echue.sqlite.refusee"
+  "duree_s": 96,
+  "fin_stderr": "construction refusée : /tmp/claude-1000/-home-matteo-linux-projets/f226fe04-de50-4e90-83f2-90ca58972ac0/scratchpad/sab/base_etape_c.sabote-socle-etape_transition_echue.sqlite.refusee"
  }
 }

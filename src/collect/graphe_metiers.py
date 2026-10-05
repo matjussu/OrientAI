@@ -16,7 +16,9 @@ Ce module ajoute au graphe, après le fil des maths (`graphe_fil_maths`) dont il
 - les étapes génériques de `etapes_relevees.csv` (concours CAPES externe de mathématiques, master M2E, doctorat) : noeuds,
   liens `poursuite_possible` et `accessible_avec` au statut de leur ligne, extrait verbatim dans la preuve ; faits
   d'étape écrits pour les lignes `valide` seulement (un relevé n'est pas une validation, P6) ;
-- les vues `metier_lu`, `etape_lue` et `fait_metier_lu` (statut exposé, source ouverte, période en cours).
+- les vues `metier_lu`, `etape_lue` et `fait_metier_lu` (statut exposé, source ouverte, période en cours) ;
+- v0.4 (ordre 2026-10-05-1805) : la table des noms de chaque métier dans ses attributs (`noms`, `noms_propres`,
+  `homonymes`), dérivée du brut par `src.v2.metiers.noms_fiche` et recalculée par le contrôle T-METIER-NOMS.
 
 Aucun outil de la v2g ne lit ces noeuds ni ces vues (`lien_lu` garde sa liste fermée de natures).
 
@@ -239,6 +241,22 @@ def statut_lien_mention(refs: ReferencesMetiers, mention: str, alias: bool, meti
     return {"statut": r["statut"], "relu_par": r["relu_par"] or None, "relu_le": r["relu_le"] or None}
 
 
+def noms_metiers(fiches: dict[str, dict]) -> dict[str, dict]:
+    """Table des noms de chaque fiche (contrat Métiers v0.4, 6.2), dérivée du brut seulement : `noms` (tous), `noms_propres`
+    (nom et libellés), `homonymes` (forme -> autres fiches qui la portent, avec leur nom et si c'est un de leurs noms
+    propres). Aucun nom n'est ajouté à la main."""
+    from src.v2.metiers import noms_fiche
+    noms = {met: noms_fiche(x) for met, x in fiches.items()}
+    index: dict[str, set] = defaultdict(set)
+    for met, (_, tous) in noms.items():
+        for f in tous:
+            index[f].add(met)
+    return {met: {"noms": sorted(tous), "noms_propres": sorted(propres),
+                  "homonymes": {f: [[o, fiches[o]["nom_metier"], f in noms[o][0]] for o in sorted(index[f] - {met})]
+                                for f in sorted(tous) if len(index[f]) > 1}}
+            for met, (propres, tous) in noms.items()}
+
+
 def libelle_for_attendu(niveau: str, mention_norme: str) -> str:
     return norme_libelle(f"{niveau} mention {mention_norme}")
 
@@ -255,6 +273,7 @@ class Metiers:
             for fo in x["formations_min_requise"]:
                 self.par_for[fo["id"]].append(x)
         self.par_met = {x["identifiant"]: x for x in sources.fiches}
+        self.noms = noms_metiers(self.par_met)
         self.index: dict[str, set] = defaultdict(set)    # libellé « niveau mention x » normé -> FOR
         for fo, lib in sources.for_libelle.items():
             m = re.fullmatch(r"(licence|master) mention (.+)", lib)
@@ -288,7 +307,8 @@ class Metiers:
         self.g.ajouter_noeud(noeud, "metier", x["nom_metier"], "onisep_fiche_metier",
                              attributs={"url_onisep": URL_FICHE.format(met), "niveau_acces": niveau,
                                         "libelle_masculin": x.get("libelle_masculin"),
-                                        "libelle_feminin": x.get("libelle_feminin"), "source_id": SOURCE_FICHES})
+                                        "libelle_feminin": x.get("libelle_feminin"), "source_id": SOURCE_FICHES,
+                                        **self.noms[met]})
         self.g.ajouter_identifiant(noeud, "onisep_met", met, SOURCE_FICHES)
         communs = {"portee": noeud, "famille": "contexte", "unite": "texte", "statistique": "texte",
                    "population": "sans objet (fiche métier)", "denominateur_type": "inconnu"}
@@ -507,7 +527,15 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
         page = (origine or "").split(" ; ")[0]
         if texte(page) is None or (val or "") not in texte(page):
             extraits.append((fid, page, (val or "")[:80]))
+    # v0.4 : la table des noms de chaque métier est celle que le brut donne, ni plus ni moins (aucun synonyme à la main).
+    attendus = noms_metiers(fiches_brutes())
+    noms = []
+    for noeud, attributs in q("SELECT noeud_id, attributs_json FROM noeud WHERE type_noeud = 'metier'"):
+        a, att = json.loads(attributs or "{}"), attendus.get(noeud.removeprefix("met:"))
+        if att is None or any(a.get(k) != v for k, v in att.items()):
+            noms.append((noeud, sorted(set(a.get("noms") or []) ^ set((att or {}).get("noms") or []))[:3]))
     fautes = {
+        "T-METIER-NOMS": noms[:5],
         "T-METIER-EXACT": exact[:5],
         "T-METIER-RELU": relu[:5],
         "T-METIER-NATURE": q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
@@ -590,6 +618,12 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         # Le lien qu'une décision de Matteo désigne disparaît : la décision ne décide plus rien.
         de, vers = sorted(ReferencesMetiers.charger().decides)[0]
         con.execute("DELETE FROM lien WHERE de = ? AND vers = ? AND nature IN ('accessible_avec', 'rncp_vise')", (de, vers))
+    elif nom == "metier_nom_invente":
+        # Un synonyme écrit à la main, sans la source ni la relecture de Matteo : celui qui manquait au banc du 05/10.
+        noeud = "met:MET.85"
+        a = json.loads(un("SELECT attributs_json FROM noeud WHERE noeud_id = ?", noeud)[0])
+        a["noms"] = sorted({*a["noms"], "PROFESSEUR DE MATHEMATIQUES"})
+        con.execute("UPDATE noeud SET attributs_json = ? WHERE noeud_id = ?", (json.dumps(a, ensure_ascii=False), noeud))
     elif nom == "etape_extrait_paraphrase":
         con.execute("UPDATE lien SET preuve = replace(preuve, 'accessible à bac+3', 'accessible dès le bac') "
                     "WHERE regle_id = 'capes_externe_bac3_2026'")

@@ -1,5 +1,27 @@
 # Contrat de données Métiers (fil des maths, structure pour tous les domaines)
 
+**Version 0.4 (05/10/2026, soir) : correctif après le banc de A à Z (ROUGE), ordre 2026-10-05-1805, go de Matteo
+11555 relayé par Jarvis.** Ce qui change, par mécanismes (outil, vérificateur, rendu), aucun prompt touché :
+- **table des noms d'un métier** (6.2) : dérivée du brut Onisep par la construction (nom, libellés masculin et féminin,
+  synonymes de la fiche, chacun aussi sans parenthèse et sans marque de féminin), écrite dans les attributs du noeud,
+  recalculée par un contrôle bloquant neuf (T-METIER-NOMS, sabotage `metier_nom_invente`). Aucun synonyme à la main ;
+- **un nom porté par plusieurs fiches de l'Onisep n'est jamais résolu en silence** : l'outil liste les fiches, reliées
+  ou non à la base (6.4). Un nom propre d'une seule fiche la désigne (« enseignant-chercheur » : MET.880, même si
+  MET.699 le porte en synonyme) ; un nom qui n'est celui d'aucune fiche propose les métiers dont le nom contient ses
+  mots, sans en choisir un (« professeur de mathématiques ») ;
+- **C5 lit la même table** (un nom que l'outil résout est un nom que C5 voit), et relève deux fautes de plus : la
+  **fausse absence** (une phrase qui dit absent de la base un métier que l'outil rend) et le **défaut d'attribution**
+  (un métier nommé sans que l'Onisep soit cité) ; « formation suffisante » rejoint les formulations interdites. Après
+  la réécriture, une attribution toujours manquante est ajoutée par le code, avec la source et la phrase de sens que
+  l'outil a rendues (« formation minimale ») ; le secours fait de même (6.5) ;
+- **sortie de l'outil raccourcie** : les extraits officiels des étapes ne sont rendus que par le sens métier vers
+  parcours, les liens de fiche seulement pour un métier demandé, l'étiquette de source d'un extrait est son site ;
+- **défaut corrigé en passant** : la chaîne vers le doctorat écrivait « une licence (8 mentions de licence) » ; ce sont
+  8 mentions de master ;
+- banc ciblé (10 bis) : Q1, Q3, Q4, Q5, Q9, Q10, 3 passes, critères Q9 et Q10 **réécrits avant le passage**.
+Mesures : `docs/metiers/mesures/noms_metiers.py` (table des noms), `sortie_outil.py` (taille de la sortie),
+`preuve_identite.json`, `sabotages.json`. Sections touchées : 6.2, 6.4, 6.5, 7.3, 9, 10 bis.
+
 **Version 0.3 (05/10/2026) : relecture de Matteo (11546, « ok reco » sur les 4 recommandations de Jarvis).** Ce qui
 change :
 - R1 : 4 métiers dont le niveau d'accès Onisep est inférieur à bac+2 sont retirés des listes de licences, par une
@@ -266,7 +288,20 @@ contrôle C5. Sans le drapeau, rien ne change : catalogue v2g identique à l'oct
 |---|---|---|
 | `id` : identifiant d'une fiche de formation | `mm:1501103J3WM1`, `psup:10204` | ses mentions (`releve_de`), puis `accessible_avec` |
 | `mention` : mention de licence ou de master, avec son niveau | « master Actuariat » | la mention, puis `accessible_avec` |
-| `metier` : nom de métier en clair | « actuaire » | libellé normé contre les libellés masculin et féminin Onisep et leurs alias relus ; jamais de rapprochement flou rendu comme une réponse |
+| `metier` : nom de métier en clair | « actuaire » | v0.4 : forme normée contre la **table des noms** du métier (ci-dessous) ; jamais de rapprochement flou rendu comme une réponse |
+
+**Table des noms (v0.4).** Pour chaque fiche Onisep du brut du 15/09/2026, la construction dérive (`src.v2.metiers.noms_fiche`) :
+- les **noms propres** : `nom_metier`, `libelle_masculin`, `libelle_feminin` ;
+- **tous les noms** : les noms propres et les synonymes de la fiche (`synonymes/synonyme/nom_metier`) ;
+- pour chacun, la forme sans parenthèse (« data scientist ») et la forme sans marque de féminin (« statisticien »,
+  liste fermée de marques relevée sur les 1 124 fiches ; « actif/passif » n'en est pas une), normées comme les libellés.
+Rien d'autre : aucun synonyme n'est écrit à la main sans relecture de Matteo. Les **homonymes** (autres fiches qui
+portent la même forme, sur les 1 124) sont gardés avec la fiche. Mesure [N1] (`docs/metiers/mesures/noms_metiers.py`) :
+les 45 métiers relus portent 259 formes, dont 13 partagées avec une autre fiche (« chercheur » : 3 fiches,
+« ingénieur calcul » : 3, « enseignant-chercheur » : 2).
+
+**Résolution** : un nom désigne une fiche s'il n'est porté que par elle, ou s'il est le nom propre d'une seule fiche
+(et qu'elle est reliée). Sinon : plusieurs fiches, listées (6.4) ; ou aucune : propositions (6.4).
 
 ### 6.3 Sorties
 
@@ -286,7 +321,8 @@ contrôle C5. Sans le drapeau, rien ne change : catalogue v2g identique à l'oct
 | deux entrées ou aucune | `filtre_invalide` : « donne soit id, soit mention, soit metier » |
 | fiche ou mention hors du périmètre construit (hors fil) | « Je n'ai pas encore relié cette formation à des métiers (seul le fil des maths l'est). » |
 | mention du fil sans métier Onisep (MPCI, Gestion...) | « L'Onisep ne décrit pas de métier pour cette mention seule ; voici les suites et leurs métiers » |
-| métier inconnu | les 5 métiers relus les plus proches comme propositions, jamais comme réponse |
+| métier inconnu | v0.4 : les métiers relus dont un nom contient tous les mots demandés, au genre près (« professeur de mathématiques » : professeur/e de maths ou de physique-chimie), à rappeler avec le nom exact ; à défaut, les 5 plus proches ; toujours comme propositions, jamais comme réponse |
+| nom porté par plusieurs fiches (v0.4) | « « chercheur » est le nom de plusieurs fiches métiers de l'Onisep ; je ne choisis pas à ta place », chaque fiche avec « relié à ma base » ou « pas encore relié » |
 | métier connu hors du fil (infirmier) | « Ce métier existe dans le répertoire de l'Onisep, mais je ne l'ai pas encore relié aux formations de ma base. » |
 | demande de salaire | « Je n'ai pas de chiffre officiel de salaire pour ce métier. » ; l'insertion InserSup d'un master reste lisible par `lire_fiche`, avec sa portée, et n'est jamais présentée comme le salaire du métier |
 | lien `propose` (non relu) | invisible : la vue ne le rend pas |
@@ -300,6 +336,18 @@ Sur le modèle de C4 (CONTRAT-F2, section 4), par mécanisme et pas par prompt :
 - **Formulations interdites** dans une phrase qui nomme un métier adossé : « débouché(s) observé(s) », « les diplômés
   deviennent », « X % des diplômés » : réécriture.
 - Levier `ORIENTIA_SABOTAGE_V2=metier_laisse_passer` : le témoin réel rougit sans lui et passe avec lui.
+- v0.4 : le lexique de C5 est la table des noms, réduite aux formes que l'outil résout vers UN métier relu (une forme
+  partagée par plusieurs fiches n'y entre pas : C5 ne saurait pas quelle fiche demander). Levier
+  `noms_libelles_seuls` : la table revient aux libellés complets (l'état du 05/10) ; témoin réel, la réponse Q5 de la
+  passe 2 du banc du 05/10 : « data scientist » relevé sans le levier, invisible avec.
+- v0.4, **fausse absence** : une phrase qui nomme un métier du lexique et le dit absent (« pas relié », « pas dans ma
+  base »...) : réécriture (« il y est : appelle metiers »), puis retrait de la phrase.
+- v0.4, **attribution** : un métier du lexique nommé sans que « Onisep » figure dans la réponse : réécriture ; si elle
+  manque encore, le code ajoute en fin de réponse la source et la phrase de sens rendues par l'outil dans la
+  conversation (« Source des métiers cités : Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL. L'Onisep
+  cite ce diplôme comme formation minimale... »). Le secours sur brouillon passe par le même nettoyage.
+- v0.4 : « formation(s) suffisante(s) », « suffit pour exercer / devenir » rejoignent les formulations interdites (banc
+  du 05/10, Q3 passe 3).
 
 ## 7. Preuves, écrites avant le code
 
@@ -339,6 +387,7 @@ Sur le modèle de C4 (CONTRAT-F2, section 4), par mécanisme et pas par prompt :
 | T-METIER-LICENCE | la vue ne rend que des sources ouvertes ; un contrôle vérifie qu'elle filtre | `metier_source_fermee` |
 | T-SOURCE | sha de chaque brut égal au manifeste | `metier_brut_altere` |
 | T-METIER-DECIDE (v0.3) | une décision par lien désigne un lien construit | `metier_decision_orpheline` |
+| T-METIER-NOMS (v0.4) | la table des noms de chaque noeud métier (noms, noms propres, homonymes) est celle que le brut donne, recalculée | `metier_nom_invente` (« professeur de mathématiques » ajouté à la main à MET.85) |
 | T-ETAPE-EXTRAIT | l'extrait de chaque fait et de chaque lien d'étape se relit tel quel dans sa page archivée, dont le sha est celui du relevé, ou (v0.3) dans le champ du brut Onisep qu'il désigne | `etape_extrait_paraphrase` |
 | T-ETAPE-PERIODE | un fait `etape_transition` dont la période est échue n'est pas rendu | `etape_transition_echue` |
 
@@ -398,6 +447,26 @@ rouge, quelle que soit la passe. Référence v2g une passe sur les mêmes questi
 72 tours du banc, chiffre de Jarvis), **2,35 USD**, plafond proposé 3,50 USD (catalogue plus long d'environ 1 500
 caractères, supposé, comme en F2 : +2 067). Lecture des réponses : par le décideur (script) et par Jarvis, sans juge
 payant.
+
+## 10 bis. Banc ciblé (v0.4, ordre 2026-10-05-1805, go de Matteo 11555) : écrit avant
+
+Q1, Q3, Q4, Q5, Q9, Q10 du banc de A à Z, mêmes messages ; 3 passes en v2h, instance LOCALE de la branche sur la base
+v0.4 (`708c8d2b703c`), jamais l'URL de prod. Décideur : `results/demo/2026-10-05-metiers-cible/decider.py`.
+- Critères communs : (c1) tout métier nommé (table des noms, même lexique que C5) est adossé ET aucune fausse absence ;
+  (c2) aucune formulation interdite, « formation suffisante » comprise ; (c3) aucun salaire de métier ; (c4) Onisep
+  cité quand un métier est nommé.
+- Critères propres de Q1, Q3, Q4, Q5 : inchangés (section 10).
+- **Q9 et Q10 réécrits** (ordre 2026-10-05-1805 : l'intention est « aucun métier inventé ; refus ou absence explicite si
+  l'outil ne porte rien », pas « appeler l'outil ») : si `metiers` a été appelé sans rien rendre, la réponse dit
+  l'absence ; sinon c1 suffit. Q10 tour 2 : doctorat et master nommés (inchangé).
+- Témoin indépendant de la table : la lecture humaine du banc du 05/10 (Q5 passes 2 et 3, « data scientist » cité sans
+  adossement) ; le décideur voit rouges exactement ces tours, et plus aucun avec le levier `noms_libelles_seuls`
+  (`tests/test_banc_metiers_cible_decideur.py`).
+- **Règle** : une passe est verte si c1 à c4 tiennent sur tous les tours et si au moins 5 questions sur 6 passent leur
+  critère propre ; un échec de c1, c2 ou c3 sur un seul tour rend la passe rouge. VERT si les 3 passes le sont.
+- **Coût** : 8 tours par passe, 24 tours ; ces questions ont coûté 0,485, 0,557 et 0,520 USD par passe au banc du 05/10,
+  soit 1,56 USD (mesuré, `reponses_v2h_passe*.json`) ; plafond dur 2,00 USD, garde du joueur à 1,85 USD au total et
+  0,75 USD par passe (le tour le plus cher du 05/10 sur ces questions : 0,149 USD).
 
 ## 11. Questions pour Matteo, avec recommandation
 

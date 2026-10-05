@@ -39,7 +39,9 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `nombres_cites_laisse_passer` : aucun nombre de phrase citée n'est relevé ;
 - `url_encodee` : les URL de la liste « Sources » restent encodées (artefact « 3 % » du passage 1) ;
 - `suite_laisse_passer` : C4 ne relève aucune suite ;
-- `metier_laisse_passer` : C5 ne relève aucun métier ni aucune formulation interdite (v2h).
+- `metier_laisse_passer` : C5 ne relève aucun métier ni aucune formulation interdite (v2h) ;
+- `noms_libelles_seuls` : la table des noms des métiers revient aux libellés complets de la fiche (v2h, contrat Métiers
+  v0.4) ; C5 ne voit plus « data scientist » (lu par `src.v2.metiers.table_noms`).
 """
 from __future__ import annotations
 
@@ -50,7 +52,7 @@ from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract
 
 SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
              "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer",
-             "metier_laisse_passer")
+             "metier_laisse_passer", "noms_libelles_seuls")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -560,8 +562,19 @@ REECRITURE_METIERS = ("Ces métiers ne viennent d'aucun résultat d'outil de cet
 REECRITURE_FORMULATIONS = ("Ces phrases présentent un métier comme un devenir observé des diplômés : {liste}. L'Onisep cite "
                            "un diplôme comme formation minimale pour exercer un métier, ce n'est pas ce que font les "
                            "diplômés. Écris « accessible avec ce diplôme, selon l'Onisep ».")
+REECRITURE_ABSENCES = ("Ces phrases disent qu'un métier n'est pas dans ma base, alors qu'il y est : {liste}. Appelle "
+                       "metiers avec ce nom de métier, et reprends ce qu'il rend.")
+REECRITURE_ATTRIBUTION = ("Ces métiers viennent de l'Onisep : {liste}. Cite la source (« selon l'Onisep ») et garde son "
+                          "sens : le diplôme est la formation minimale pour exercer le métier, pas une formation "
+                          "suffisante, et ce n'est pas ce que font les diplômés.")
 # Formulations interdites dans une phrase qui nomme un métier (contrat Métiers, R2 et 9), texte minuscule sans accents.
-_INTERDITES = re.compile(r"debouches? observ|les diplomes? (?:deviennent|devient|sont devenus)|\d+ ?% des diplomes")
+# v0.4 (banc du 05/10, Q3 passe 3) : « formation suffisante » renverse le sens de la source (formation minimale).
+_INTERDITES = re.compile(r"debouches? observ|les diplomes? (?:deviennent|devient|sont devenus)|\d+ ?% des diplomes"
+                         r"|formations? suffisantes?|suffi(?:t|sent|ra) pour (?:exercer|devenir)")
+# Une phrase qui dit un métier absent de la base (contrat Métiers v0.4, 6.5) : relevée seulement si le métier qu'elle
+# nomme est dans le lexique, c'est-à-dire si l'outil le rend.
+_ABSENCE_BASE = re.compile(r"pas (?:encore )?reli|n'est pas dans ma base|ne figure pas dans ma base|pas dans ma base"
+                           r"|je n'ai pas (?:ce|de|le) metier|n'existe pas dans ma base|ma base ne (?:porte|contient)")
 
 
 def _sans_accents(texte: str) -> str:
@@ -597,16 +610,36 @@ def formulations_interdites(texte: str, lexique: dict[str, tuple[str, str]]) -> 
     return [x for x in metiers_nommes(texte, lexique) if _INTERDITES.search(_sans_accents(x["phrase"]))]
 
 
+def fausses_absences(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict]:
+    """C5 (v0.4) : phrases qui disent absent de la base un métier que l'outil rend (banc du 05/10, Q5 passe 2 :
+    « "data scientist" exactement n'est pas relié dans ma base »)."""
+    if _sabotage() == "metier_laisse_passer":
+        return []
+    return [x for x in metiers_nommes(texte, lexique) if _ABSENCE_BASE.search(_sans_accents(x["phrase"]))]
+
+
+def sans_attribution(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict]:
+    """C5 (v0.4, c4 du banc) : un métier de l'Onisep est nommé et l'Onisep n'est cité nulle part dans la réponse."""
+    if _sabotage() == "metier_laisse_passer" or "onisep" in _sans_accents(texte):
+        return []
+    return metiers_nommes(texte, lexique)
+
+
 def phrases_a_retirer_metiers(fautes: list[dict]) -> set[str]:
     phrases = {x["phrase"] for x in fautes}
     return phrases | {_PUCE.sub("", x, count=1) for x in phrases}
 
 
-def message_metiers(non_adosses: list[dict], interdites: list[dict]) -> str:
+def message_metiers(non_adosses: list[dict], interdites: list[dict], absences: list[dict] | None = None,
+                    sans_source: list[dict] | None = None) -> str:
     parts = []
     if non_adosses:
         parts.append(REECRITURE_METIERS.format(liste=", ".join(dict.fromkeys(x["metier"] for x in non_adosses))))
     if interdites:
         parts.append(REECRITURE_FORMULATIONS.format(liste=" ; ".join(dict.fromkeys(f"« {x['phrase']} »"
                                                                                   for x in interdites))))
+    if absences:
+        parts.append(REECRITURE_ABSENCES.format(liste=" ; ".join(dict.fromkeys(f"« {x['phrase']} »" for x in absences))))
+    if sans_source:
+        parts.append(REECRITURE_ATTRIBUTION.format(liste=", ".join(dict.fromkeys(x["metier"] for x in sans_source))))
     return " ".join(parts)

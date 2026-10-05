@@ -1,4 +1,4 @@
-"""Sabotages de la couche métiers (contrat Métiers v0.2, 7.3) : chacun doit arrêter la construction, sur SON contrôle.
+"""Sabotages de la couche métiers (contrat Métiers v0.4, 7.3) : chacun doit arrêter la construction, sur SON contrôle.
 
     .venv/bin/python docs/metiers/mesures/sabotages.py --corpus <formations_etape_b2.json> --sortie <dossier jetable>
 
@@ -29,6 +29,7 @@ VISES = {
     "metier_source_fermee": "T-METIER-LICENCE",
     "metier_statut_expose": "T-METIER-STATUT",
     "metier_decision_orpheline": "T-METIER-DECIDE",
+    "metier_nom_invente": "T-METIER-NOMS",
     "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT",
     "etape_transition_echue": "T-ETAPE-PERIODE",
 }

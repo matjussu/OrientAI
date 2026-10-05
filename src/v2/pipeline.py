@@ -89,6 +89,7 @@ class EtatConversation:
     sections: dict = field(default_factory=dict)            # sections de procédures rendues, tous tours (étape 6)
     mentions_suites: list[str] = field(default_factory=list)  # v2g : mentions de master rendues par suites (C4)
     metiers_rendus: list[str] = field(default_factory=list)   # v2h : noeuds métier rendus par metiers (C5)
+    metiers_attribution: list[str] = field(default_factory=list)  # v2h (v0.4) : source et phrase de sens rendues par metiers
 
 
 class PanneModele(RuntimeError):
@@ -369,6 +370,8 @@ class Pipeline:
                 etat.ids_rendus += [i for i in res.ids if i not in etat.ids_rendus]
                 if self.metiers and nom == "metiers" and not res.erreur:
                     etat.metiers_rendus += [m for m in res.meta.get("metiers_ids", []) if m not in etat.metiers_rendus]
+                    etat.metiers_attribution += [x for x in res.meta.get("attribution", [])
+                                                 if x not in etat.metiers_attribution]
                 if self.fil and nom == "suites" and not res.erreur:
                     etat.mentions_suites += [m for m in res.meta.get("mentions_master", [])
                                              if m not in etat.mentions_suites]
@@ -405,6 +408,8 @@ class Pipeline:
             v["metiers_non_adosses"] = vf.metiers_non_adosses(texte, self.outils.lexique_metiers,
                                                                set(etat.metiers_rendus))
             v["formulations_interdites"] = vf.formulations_interdites(texte, self.outils.lexique_metiers)
+            v["fausses_absences"] = vf.fausses_absences(texte, self.outils.lexique_metiers)
+            v["sans_attribution"] = vf.sans_attribution(texte, self.outils.lexique_metiers)
         trace["verifications"].append(v)
         return v
 
@@ -476,7 +481,8 @@ class Pipeline:
             trace["c4_seul"] = bool(suites) and not (v["non_adosses"] or v["mal_nommes"] or v["absences"]
                                                     or v.get("citations_invalides") or v.get("nombres_cites"))
         if self.metiers:
-            c5 = vf.message_metiers(v["metiers_non_adosses"], v["formulations_interdites"])
+            c5 = vf.message_metiers(v["metiers_non_adosses"], v["formulations_interdites"], v["fausses_absences"],
+                                    v["sans_attribution"])
             procedure = " ".join(filter(None, [procedure, c5]))
             trace["c5_declenche"] = bool(c5)
         if v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure:
@@ -499,7 +505,8 @@ class Pipeline:
         if self.fil:
             a_retirer |= vf.phrases_a_retirer_suites(v.get("suites_non_adossees", []))
         if self.metiers:
-            a_retirer |= vf.phrases_a_retirer_metiers(v.get("metiers_non_adosses", []) + v.get("formulations_interdites", []))
+            a_retirer |= vf.phrases_a_retirer_metiers(v.get("metiers_non_adosses", []) + v.get("formulations_interdites", [])
+                                                      + v.get("fausses_absences", []))
         if absences:
             if RETIRER_ABSENCE:
                 a_retirer |= set(v["absences"])
@@ -509,6 +516,11 @@ class Pipeline:
             trace["phrases_retirees"] = retirees
             if not texte.strip():
                 texte = REPONSE_VIDE
+        if self.metiers and etat.metiers_attribution and vf.sans_attribution(texte, self.outils.lexique_metiers):
+            # Contrat Métiers v0.4, 6.5 : la source et la phrase de sens sont celles que l'outil a rendues, reprises
+            # telles quelles (« formation minimale »), jamais rédigées ici.
+            texte = texte.rstrip() + "\n\n" + " ".join(etat.metiers_attribution)
+            trace["attribution_ajoutee"] = True
         return texte
 
     def _secours(self, etat: EtatConversation, trace: dict, eleve) -> str:
@@ -568,7 +580,10 @@ class Pipeline:
             vfin["metiers_non_adosses"] = vf.metiers_non_adosses(reponse, self.outils.lexique_metiers,
                                                                   set(etat.metiers_rendus))
             vfin["formulations_interdites"] = vf.formulations_interdites(reponse, self.outils.lexique_metiers)
-            trace["garantie_metiers"] = not (vfin["metiers_non_adosses"] or vfin["formulations_interdites"])
+            vfin["fausses_absences"] = vf.fausses_absences(reponse, self.outils.lexique_metiers)
+            vfin["sans_attribution"] = vf.sans_attribution(reponse, self.outils.lexique_metiers)
+            trace["garantie_metiers"] = not (vfin["metiers_non_adosses"] or vfin["formulations_interdites"]
+                                             or vfin["fausses_absences"] or vfin["sans_attribution"])
             trace["metiers_nommes"] = [x["metier"] for x in vf.metiers_nommes(reponse, self.outils.lexique_metiers)]
         reponse = self._designer(reponse, etat, trace)
         trace["court_circuit"] = court_circuit

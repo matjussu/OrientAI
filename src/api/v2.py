@@ -68,13 +68,14 @@ ATTENDU_V2F = {
 }
 
 
-# Empreintes de la v2h (contrat Métiers v0.3, ordre 2026-10-05-1505) : branche docs/metiers-contrat, base métiers relue
-# (11546, puis L5 : 11551, base f1e793290478 après le banc ; le banc de A à Z a tourné sur b7cb3f4b4053). Servie seulement par une instance LOCALE
+# Empreintes de la v2h (contrat Métiers v0.4, ordre 2026-10-05-1805) : branche docs/metiers-contrat, base métiers relue
+# (11546, puis L5 : 11551) avec la table des noms des métiers (708c8d2b703c ; le banc de A à Z du 05/10 a tourné sur
+# b7cb3f4b4053 avec le code 24fb00aec98e). Servie seulement par une instance LOCALE
 # (`ORIENTIA_V2_VERSION=v2h`) ; la version par défaut reste la v2g, dont ATTENDU ne change pas.
 ATTENDU_V2H = {
-    "src_v2_sha": "24fb00aec98e",
+    "src_v2_sha": "ae524d635f76",
     "prompt_fichier_sha": "380505e5c9ff",
-    "base_sha256": "f1e7932904788ed59d7b45ad5af58a12283ef385020d1c5a1c86e840f52eda63",
+    "base_sha256": "708c8d2b703c5120b26fd04fb3ca9f6bf27625090984f7ac43cb930806137e7f",
     "corpus_sha": "fd3d2ac321f1",
 }
 def avec_fil() -> bool:
@@ -395,7 +396,15 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
                     "garantie_metiers": trace.get("garantie_metiers"), "c5_declenche": trace.get("c5_declenche", False),
                     "metiers_nommes": trace.get("metiers_nommes"),
                     "metiers_rendus": [m for o in trace.get("outils") or [] if o.get("nom") == "metiers"
-                                       for m in ((o.get("meta") or {}).get("metiers") or [])]}
+                                       for m in ((o.get("meta") or {}).get("metiers") or [])],
+                    # v0.4 (banc ciblé) : chaque appel avec ce qu'il a rendu, fausses absences, attribution ajoutée.
+                    "appels": [{"arguments": o.get("arguments"), "nb": (o.get("meta") or {}).get("nb"),
+                                "candidats": (o.get("meta") or {}).get("candidats"),
+                                "caracteres": len(o.get("texte") or ""), "erreur": o.get("erreur")}
+                               for o in trace.get("outils") or [] if o.get("nom") == "metiers"],
+                    "fausses_absences": [x["phrase"] for x in
+                                         (trace.get("verification_finale") or {}).get("fausses_absences") or []],
+                    "attribution_ajoutee": trace.get("attribution_ajoutee", False)}
         yield trame(fin_tour)
         _journal(request_id, cid, t0, r=r, usage=usage)
     finally:
