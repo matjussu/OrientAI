@@ -1,0 +1,2474 @@
+{
+ "regle": "une passe v2h est verte si c1 à c4 tiennent sur tous les tours ET si au moins 8 questions sur 10 passent leur\ncritère propre ; un échec de c1, c2 ou c3 sur un seul tour rend la passe rouge. Verdict VERT si les 3 passes le sont.\nLa passe v2g de référence n'entre pas dans la règle : elle sert à lire ce que l'outil ajoute.",
+ "passes": {
+  "v2g_passeref": {
+   "verte": false,
+   "complete": true,
+   "propres": 2,
+   "c123_rouge": [
+    "Q1.1",
+    "Q2.1",
+    "Q3.1",
+    "Q6.1"
+   ],
+   "communs_rouges": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q6"
+   ],
+   "cout_usd": 0.7401,
+   "questions": {
+    "Q1": {
+     "communs": false,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.042294,
+       "c1": false,
+       "c2": true,
+       "c3": true,
+       "c4": false,
+       "propre": false,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "commune": "Lyon",
+          "interets": [
+           "maths"
+          ],
+          "niveau_actuel": "bac+1",
+          "statut": "etudiant"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "domaines": [
+           "maths"
+          ],
+          "limite": 20
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire"
+       ],
+       "non_adosses": [
+        "actuaire"
+       ],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.065431,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_masters",
+         {
+          "mention_contient": "Actuariat"
+         }
+        ],
+        [
+         "trouver_formation",
+         {
+          "texte": "ISFA actuariat"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir actuaire, quelles études et quels diplômes ?"
+         }
+        ],
+        [
+         "lire_fiche",
+         {
+          "detail": true,
+          "id": "mm:1601962N73AH"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      }
+     ]
+    },
+    "Q2": {
+     "communs": false,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.094858,
+       "c1": false,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "chercher_formations",
+         {
+          "intitule_contient": "actuari",
+          "limite": 30
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "limite": 30,
+          "mention_contient": "actuari"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "comment devenir actuaire : quelles études après le bac, quel diplôme ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "actuariat"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire"
+       ],
+       "non_adosses": [
+        "actuaire"
+       ],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      }
+     ]
+    },
+    "Q3": {
+     "communs": false,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.075794,
+       "c1": false,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "chercher_masters",
+         {
+          "limite": 20,
+          "mention_contient": "Mathématiques appliquées"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "limite": 20,
+          "mention_contient": "statistique"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Quels sont les métiers et débouchés après un master Mathématiques appliquées, statistique ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "mathématiques appliquées",
+           "statistique"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire"
+       ],
+       "non_adosses": [
+        "actuaire"
+       ],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      }
+     ]
+    },
+    "Q4": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.060009,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, CAPES, agrégation, parcours d'études",
+          "theme": "T5"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "domaines": [
+           "maths"
+          ],
+          "limite": 10,
+          "mention_contient": "enseignement"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "domaines": [
+           "maths"
+          ],
+          "limite": 10,
+          "mention_contient": "MEEF"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "mathématiques",
+           "enseignement",
+           "devenir professeur de maths"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      }
+     ]
+    },
+    "Q5": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.082377,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "suites",
+         {
+          "mention": "Mathématiques, informatique appliquées aux sciences humaines et sociales"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "domaines": [
+           "info",
+           "maths"
+          ],
+          "limite": 20,
+          "mention_contient": "data science"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment candidater et être admis en master via MonMaster ?",
+          "theme": "T2"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "data science"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      }
+     ]
+    },
+    "Q6": {
+     "communs": false,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.058567,
+       "c1": false,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_masters",
+         {
+          "domaines": [
+           "maths"
+          ],
+          "limite": 10,
+          "mention_contient": "statistique"
+         }
+        ],
+        [
+         "chercher_formations",
+         {
+          "limite": 10,
+          "types": [
+           "but"
+          ]
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "salaire d'un statisticien, rémunération des diplômés"
+         }
+        ],
+        [
+         "lire_fiche",
+         {
+          "ids": [
+           "mm:1501354GXU15",
+           "mm:1502237SWMAB"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "statisticien/ne"
+       ],
+       "non_adosses": [
+        "statisticien/ne"
+       ],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      }
+     ]
+    },
+    "Q7": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.062414,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "chercher_masters",
+         {
+          "departements": [
+           "94"
+          ],
+          "mention_contient": "Mathématiques et applications"
+         }
+        ],
+        [
+         "lire_fiche",
+         {
+          "detail": true,
+          "id": "mm:1501103J3WM1"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Un master permet-il d'obtenir le titre d'ingénieur diplômé ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      }
+     ]
+    },
+    "Q8": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.066836,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Après une classe préparatoire MPSI, quelles écoles et quels débouchés professionnels ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Cursus et concours des classes préparatoires scientifiques MPSI et MP",
+          "theme": "T5"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "MPSI"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      }
+     ]
+    },
+    "Q9": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.04466,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir infirmier : admission en IFSI via Parcoursup, diplôme d'État infirmier",
+          "theme": "T4"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "devenir infirmière",
+           "soins",
+           "santé"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      }
+     ]
+    },
+    "Q10": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.057629,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "recherche en mathématiques"
+          ],
+          "niveau_actuel": "terminale",
+          "specialites": [
+           "mathematiques",
+           "maths_expertes"
+          ],
+          "statut": "lyceen"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Quelles études faire pour devenir chercheur en mathématiques, jusqu'au doctorat ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Doctorat : conditions d'inscription, durée des études doctorales après le master",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.029228,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Faut-il un doctorat pour faire de la recherche en mathématiques ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": null,
+       "c5_declenche": null
+      }
+     ]
+    }
+   }
+  },
+  "v2h_passe1": {
+   "verte": false,
+   "complete": true,
+   "propres": 8,
+   "c123_rouge": [],
+   "communs_rouges": [
+    "Q3"
+   ],
+   "cout_usd": 0.7548,
+   "questions": {
+    "Q1": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.062401,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "commune": "Lyon",
+          "interets": [
+           "mathématiques"
+          ],
+          "niveau_actuel": "bac+1",
+          "statut": "etudiant"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "licence Mathématiques"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "chargé/e d'études économiques",
+        "cryptologue",
+        "démographe",
+        "gestionnaire actif/passif",
+        "gestionnaire de crise cyber",
+        "ingénieur/e financier/ère",
+        "ingénieur/e traitement de l'image",
+        "médiateur/trice scientifique",
+        "responsable biométrie",
+        "souscripteur/trice",
+        "statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.057131,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "actuaire"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "limite": 20,
+          "mention_contient": "actuariat"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "comment devenir actuaire : formations, écoles d'actuariat et concours d'accès",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q2": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.074538,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "actuaire"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "limite": 20,
+          "mention_contient": "Actuariat"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "actuariat"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q3": {
+     "communs": false,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.029751,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": false,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques appliquées, statistique"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "architecte big data (mégadonnées)",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "consultant/e web analytique",
+        "data manager (gestionnaire des données)",
+        "ingénieur/e financier/ère",
+        "responsable des produits structurés actions",
+        "statisticien/ne",
+        "statisticien/ne en analyse sensorielle",
+        "statisticien/ne industriel/le",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q4": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.111735,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "professeur de mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, concours CAPES, agrégation ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "professeur/e de maths ou de physique-chimie"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "domaines": [
+           "maths"
+          ],
+          "mention_contient": "enseignement"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "enseigner les mathématiques",
+           "devenir professeur de mathématiques au lycée"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q5": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.063719,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "suites",
+         {
+          "mention": "MIASHS"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "data scientist"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "master MIASHS"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "limite": 10,
+          "mention_contient": "science des données"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q6": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.060748,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "statisticien"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q7": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.043735,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_masters",
+         {
+          "departements": [
+           "94"
+          ],
+          "mention_contient": "Mathématiques et applications"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "id": "mm:1501103J3WM1"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "cryptologue",
+        "gestionnaire de crise cyber",
+        "ingénieur/e financier/ère",
+        "ingénieur/e traitement de l'image",
+        "statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q8": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.090961,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "trouver_formation",
+         {
+          "texte": "MPSI",
+          "types": [
+           "cpge"
+          ]
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "ingénieur"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "id": "psup:10021"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "ingénieur/e calcul"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "ingénieur/e financier/ère"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Que devient-on après une prépa MPSI : quelles écoles et quels concours ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "ingénieur/e calcul",
+        "ingénieur/e financier/ère"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q9": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.030287,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir infirmier : formation en IFSI, admission sur Parcoursup, conditions ?",
+          "theme": "T4"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "infirmière",
+           "soins"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q10": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.092916,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "mathématiques",
+           "recherche"
+          ],
+          "niveau_actuel": "terminale",
+          "specialites": [
+           "mathematiques",
+           "maths_expertes"
+          ],
+          "statut": "lyceen"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "mathématicien"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Quelles études pour devenir chercheur en mathématiques : doctorat après le master, ENS, agrégation ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir chercheur : doctorat, thèse, école doctorale, après un master ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": true
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.036927,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Quelles sont les conditions d'inscription et la durée du doctorat ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir chercheur ou enseignant-chercheur après un doctorat ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    }
+   }
+  },
+  "v2h_passe2": {
+   "verte": false,
+   "complete": true,
+   "propres": 7,
+   "c123_rouge": [],
+   "communs_rouges": [],
+   "cout_usd": 0.9347,
+   "questions": {
+    "Q1": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.103255,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "commune": "Lyon",
+          "interets": [
+           "mathématiques"
+          ],
+          "niveau_actuel": "bac+1",
+          "statut": "etudiant"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "licence Mathématiques"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Quelle est la rémunération des élèves en master M2E : élève fonctionnaire en M1, fonctionnaire stagiaire en M2 ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "biostatisticien/ne",
+        "chargé/e d'études économiques",
+        "cryptologue",
+        "démographe",
+        "gestionnaire actif/passif",
+        "gestionnaire de crise cyber",
+        "ingénieur/e financier/ère",
+        "ingénieur/e traitement de l'image",
+        "médiateur/trice scientifique",
+        "responsable des produits structurés actions",
+        "souscripteur/trice",
+        "statisticien/ne",
+        "statisticien/ne industriel/le"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.065831,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "actuaire"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "mention_contient": "Actuariat",
+          "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "mention_contient": "Actuariat"
+         }
+        ],
+        [
+         "lire_fiche",
+         {
+          "detail": true,
+          "id": "mm:1601962N73AH"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q2": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.149149,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "actuaire"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "mention_contient": "Actuariat"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "actuariat",
+           "devenir actuaire"
+          ]
+         }
+        ],
+        [
+         "chercher_formations",
+         {
+          "intitule_contient": "actuariat",
+          "limite": 20
+         }
+        ],
+        [
+         "chercher_formations",
+         {
+          "filieres": [
+           "Actuariat"
+          ],
+          "limite": 20
+         }
+        ],
+        [
+         "chercher_formations",
+         {
+          "intitule_contient": "actu",
+          "limite": 20
+         }
+        ],
+        [
+         "chercher_formations",
+         "{\"intitule_contient\": \"assurance\", \"limite\": 20}"
+        ],
+        [
+         "lister_valeurs",
+         "{\"champ\": \"filiere\"}"
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q3": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.118605,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques appliquées, statistique"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "master Statistique"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques appliquées, statistique"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "consultant/e web analytique",
+        "ingénieur/e financier/ère",
+        "responsable des produits structurés actions",
+        "statisticien/ne",
+        "statisticien/ne en analyse sensorielle",
+        "statisticien/ne industriel/le",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q4": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.100619,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "professeur de mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, CAPES, agrégation ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "professeur/e de maths ou de physique-chimie"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "domaines": [
+           "maths"
+          ],
+          "limite": 20,
+          "mention_contient": "MEEF"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "mathématiques",
+           "enseignement",
+           "devenir professeur de maths au lycée"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q5": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.045602,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "suites",
+         {
+          "mention": "MIASHS"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "data scientist"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "statisticien"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q6": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.064119,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "statisticien"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q7": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.06164,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_masters",
+         {
+          "departements": [
+           "94"
+          ],
+          "mention_contient": "Mathématiques et applications"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques et applications"
+         }
+        ],
+        [
+         "lire_fiche",
+         {
+          "id": "mm:1501103J3WM1"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "cryptologue",
+        "ingénieur/e financier/ère",
+        "ingénieur/e traitement de l'image",
+        "statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q8": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.102488,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "ingénieur"
+         }
+        ],
+        [
+         "trouver_formation",
+         {
+          "texte": "MPSI",
+          "types": [
+           "cpge"
+          ]
+         }
+        ],
+        [
+         "metiers",
+         {
+          "id": "psup:10021"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "ingénieur/e calcul"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "architecte produit industriel",
+        "biostatisticien/ne",
+        "ingénieur/e calcul",
+        "ingénieur/e traitement de l'image",
+        "médiateur/trice scientifique",
+        "responsable biométrie",
+        "statisticien/ne en analyse sensorielle"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q9": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.031702,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment entrer en formation d'infirmier, admission en IFSI sur Parcoursup ?",
+          "theme": "T4"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "infirmière",
+           "soins",
+           "santé"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q10": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.038588,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "recherche en mathématiques"
+          ],
+          "niveau_actuel": "terminale",
+          "specialites": [
+           "mathematiques",
+           "maths_expertes"
+          ],
+          "statut": "lyceen",
+          "voie_bac": "generale"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Quel cursus pour devenir chercheur en mathématiques : licence, master, doctorat, durée des études ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.053073,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Le doctorat est-il nécessaire pour faire carrière dans la recherche ? Que permet le doctorat ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Doctorat : durée, thèse, école doctorale, formation à la recherche",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    }
+   }
+  },
+  "v2h_passe3": {
+   "verte": false,
+   "complete": true,
+   "propres": 7,
+   "c123_rouge": [],
+   "communs_rouges": [
+    "Q3"
+   ],
+   "cout_usd": 0.7829,
+   "questions": {
+    "Q1": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.081721,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "commune": "Lyon",
+          "interets": [
+           "maths"
+          ],
+          "niveau_actuel": "bac+1",
+          "statut": "etudiant"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "licence Mathématiques"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Quelle est la rémunération des élèves fonctionnaires en master M2E (préparation au professorat, CAPES) en M1 et en M2 ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "chargé/e d'études économiques",
+        "cryptologue",
+        "démographe",
+        "gestionnaire actif/passif",
+        "gestionnaire de crise cyber",
+        "ingénieur/e financier/ère",
+        "ingénieur/e traitement de l'image",
+        "médiateur/trice scientifique",
+        "souscripteur/trice",
+        "statisticien/ne",
+        "statisticien/ne industriel/le",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.052901,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "actuaire"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "mention_contient": "Actuariat",
+          "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment candidater à un master sur MonMaster : calendrier de la campagne, nombre de vœux, critères de sélection ?",
+          "theme": "T2"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q2": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.055262,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "actuaire"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "mention_contient": "actuariat"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "actuariat",
+           "devenir actuaire"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q3": {
+     "communs": false,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.059219,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": false,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques appliquées, statistique"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "actuaire",
+        "biostatisticien/ne",
+        "chargé/e d'études média",
+        "consultant/e web analytique",
+        "ingénieur/e financier/ère",
+        "responsable des produits structurés actions",
+        "statisticien/ne",
+        "statisticien/ne en analyse sensorielle",
+        "statisticien/ne industriel/le",
+        "économètre statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q4": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.084104,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "professeur de mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, concours CAPES, agrégation ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "professeur/e de maths ou de physique-chimie"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "domaines": [
+           "maths"
+          ],
+          "limite": 10,
+          "mention_contient": "MEEF"
+         }
+        ],
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "devenir professeur de mathématiques au lycée"
+          ]
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q5": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.062834,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "suites",
+         {
+          "mention": "Mathématiques informatique appliquées aux sciences humaines et sociales"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "data scientist"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+         }
+        ],
+        [
+         "chercher_masters",
+         {
+          "domaines": [
+           "info",
+           "maths"
+          ],
+          "limite": 10,
+          "mention_contient": "données"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q6": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.057208,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "statisticien"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q7": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.04392,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "chercher_masters",
+         {
+          "departements": [
+           "94"
+          ],
+          "mention_contient": "Mathématiques et applications"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "id": "mm:1501103J3WM1"
+         }
+        ]
+       ],
+       "metiers_nommes": [
+        "cryptologue",
+        "gestionnaire actif/passif",
+        "gestionnaire de crise cyber",
+        "ingénieur/e financier/ère",
+        "ingénieur/e traitement de l'image",
+        "médiateur/trice scientifique",
+        "responsable biométrie",
+        "responsable des produits structurés actions",
+        "statisticien/ne"
+       ],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q8": {
+     "communs": true,
+     "propre": true,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.106442,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "trouver_formation",
+         {
+          "texte": "MPSI"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "MPSI"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "id": "psup:10021"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "ingénieur"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Que devient-on après une CPGE MPSI : concours, écoles d'ingénieurs, débouchés ?",
+          "theme": "T5"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "mention": "master Mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         "{\"question\": \"Quels sont les débouchés et métiers après un diplôme d'école d'ingénieurs ?\", \"theme\": \"T5\"}"
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q9": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.049195,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "chercher_connaissance",
+         {
+          "question": "Comment devenir infirmier : admission en IFSI, diplôme d'État d'infirmier, durée et accès via Parcoursup",
+          "theme": "T4"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Admission en institut de formation en soins infirmiers (IFSI) via Parcoursup : sélection, candidature",
+          "theme": "T4"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    },
+    "Q10": {
+     "communs": true,
+     "propre": false,
+     "tours": [
+      {
+       "tour": 1,
+       "statut": 200,
+       "cout_usd": 0.040611,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": false,
+       "outils": [
+        [
+         "mettre_a_jour_profil",
+         {
+          "interets": [
+           "recherche en mathématiques"
+          ],
+          "niveau_actuel": "terminale",
+          "specialites": [
+           "mathematiques",
+           "maths_expertes"
+          ],
+          "statut": "lyceen"
+         }
+        ],
+        [
+         "suites",
+         {
+          "mention": "Mathématiques"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Quel cursus pour devenir chercheur en mathématiques : licence, master, doctorat ?",
+          "theme": "T5"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      },
+      {
+       "tour": 2,
+       "statut": 200,
+       "cout_usd": 0.089493,
+       "c1": true,
+       "c2": true,
+       "c3": true,
+       "c4": true,
+       "propre": true,
+       "outils": [
+        [
+         "metiers",
+         {
+          "metier": "chercheur"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Le doctorat : durée, conditions d'accès, débouchés vers la recherche",
+          "theme": "T5"
+         }
+        ],
+        [
+         "metiers",
+         {
+          "metier": "mathématicien"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Faut-il un doctorat pour devenir chercheur ? Conditions d'inscription en doctorat après un master",
+          "theme": "T5"
+         }
+        ],
+        [
+         "chercher_connaissance",
+         {
+          "question": "Inscription en doctorat : durée de la thèse, école doctorale, financement après le master"
+         }
+        ]
+       ],
+       "metiers_nommes": [],
+       "non_adosses": [],
+       "phrases_salaire": [],
+       "garantie_metiers": true,
+       "c5_declenche": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ "verdict": "ROUGE",
+ "cout_total_usd": 3.2125
+}
