@@ -1,0 +1,549 @@
+"""Métiers du fil des maths, phase B : noeuds `metier`, liens `accessible_avec`, étapes génériques, lus par rien.
+
+Ordre 2026-10-05-1505 (Jarvis), go de Matteo 11541. Contrat : `docs/metiers/CONTRAT-metiers.md` v0.2.
+
+Ce module ajoute au graphe, après le fil des maths (`graphe_fil_maths`) dont il lit les mentions :
+- sur chaque mention nationale atteinte par le fil : la formation Idéo (`onisep_for`) jointe par libellé exact normé
+  (« licence mention x », « master mention x ») ou par une ligne de `alias_mention_metier.csv`, et son numéro RNCP
+  (colonne `FOR URL référentiel` d'Idéo-Actions) ;
+- les noeuds `metier` (fiche Onisep MET.n, brut Idéo-Fiches métiers du 15/09/2026) dont les formations minimales
+  requises citent cette FOR, leurs identifiants (`onisep_met`, `rome_v3`, `rome_4` quand le code est dans le ROME 4.0),
+  leurs faits (niveau d'accès, voie d'accès, compétences « Principale » du ROME 4.0) ; jamais de salaire (R3) ;
+- `accessible_avec` mention vers métier, au statut de la ligne de la mention dans `relecture_mentions.csv` (et de la
+  ligne d'alias s'il y en a une) : `propose` tant que Matteo n'a pas relu (R4) ;
+- `rncp_vise` mention vers métier quand un code ROME de la fiche RNCP de la mention est un code du métier : `propose`,
+  lu par la page de revue seulement ;
+- les étapes génériques de `etapes_relevees.csv` (concours CAPES externe de mathématiques, master M2E, doctorat) : noeuds,
+  liens `poursuite_possible` et `accessible_avec` au statut de leur ligne, extrait verbatim dans la preuve ; faits
+  d'étape écrits pour les lignes `valide` seulement (un relevé n'est pas une validation, P6) ;
+- les vues `metier_lu`, `etape_lue` et `fait_metier_lu` (statut exposé, source ouverte, période en cours).
+
+Aucun outil de la v2g ne lit ces noeuds ni ces vues (`lien_lu` garde sa liste fermée de natures).
+
+Levier de falsification : les sabotages `metier_*` et `etape_*` de `ORIENTIA_SABOTAGE_SOCLE`.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import html
+import io
+import json
+import os
+import re
+import sqlite3
+import xml.etree.ElementTree as ET
+import zipfile
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from src.collect.graphe_fil_maths import EXPOSES, id_mention
+from src.collect.insertion import norme_libelle
+
+RACINE = Path(__file__).resolve().parents[2]
+REFERENCES = RACINE / "data/reference/metiers"
+PAGES = REFERENCES / "sources"
+SOURCE_FICHES = "onisep_ideo_fiches_metiers"
+SOURCE_ACTIONS = "onisep_ideo_actions_es"
+SOURCE_ROME = "rome_4_0_v61"
+SOURCE_RNCP = "rncp_export_2026_10"
+ETAPES = {"concours": "concours:capes_externe:mathematiques",
+          "m2e": id_mention("master", "Professeur du second degré"),
+          "doctorat": id_mention("doctorat", "Mathématiques")}
+NOEUDS_ETAPES = {
+    ETAPES["concours"]: ("concours", "Concours externe du CAPES, section mathématiques", None),
+    ETAPES["m2e"]: ("diplome_national", "Master M2E, mention Professeur du second degré", "master"),
+    ETAPES["doctorat"]: ("diplome_national", "Doctorat en mathématiques", "doctorat"),
+}
+# R3 : un noeud métier ne porte que ces indicateurs, et aucun salaire.
+INDICATEURS_METIER = ("niveau_acces_metier", "voie_acces_metier", "competences_metier")
+INDICATEURS_ETAPE = ("etape_condition_acces", "etape_modalite", "etape_duree", "etape_remuneration", "etape_transition")
+REGLES_ETAPES = ("capes_externe_bac3_2026", "m2e_laureats_2026", "doctorat_apres_master", "regle_relue_metier")
+URL_FICHE = "https://www.onisep.fr/http/redirection/metier/slug/{}"
+MILLESIME_FICHES = "Idéo-Fiches métiers du 15/09/2026"
+MILLESIME_ROME = "ROME 4.0 v61 (15/06/2026)"
+
+
+def lire_csv(p: Path) -> list[dict]:
+    with p.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter=";"))
+
+
+def sabotage() -> str | None:
+    s = os.environ.get("ORIENTIA_SABOTAGE_SOCLE") or ""
+    return s if s.startswith(("metier_", "etape_")) else None
+
+
+def texte_page(p: Path) -> str:
+    """Texte d'une page archivée : HTML sans scripts ni balises, entités décodées, espaces réduits ; un .txt (texte
+    copié du DOM) aux espaces réduits. Les extraits se relisent dans ce texte-là (T-ETAPE-EXTRAIT)."""
+    s = p.read_text(encoding="utf-8")
+    if p.suffix == ".html":
+        s = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", s, flags=re.S)
+        s = html.unescape(re.sub(r"<[^>]+>", " ", s))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def sans_html(s: str | None) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+
+# ── Bruts ──────────────────────────────────────────────────────────────────────────────────
+@dataclass
+class Sources:
+    fiches: list[dict] = field(default_factory=list)          # fiches métiers normalisées (src.collect.ideo_fiches)
+    for_libelle: dict[str, str] = field(default_factory=dict)  # FOR.n -> libellé Onisep
+    for_ref: dict[str, set] = field(default_factory=lambda: defaultdict(set))  # FOR.n -> URL de référentiel
+    rome_codes: set = field(default_factory=set)
+    rome_competences: dict[str, list[str]] = field(default_factory=dict)
+    rncp_rome: dict[str, set] = field(default_factory=lambda: defaultdict(set))
+    pages: dict[str, Path] = field(default_factory=dict)
+
+    @staticmethod
+    def charger_pages() -> dict[str, Path]:
+        """Pages archivées, sha contrôlé contre `releves.json` (R6)."""
+        releves = json.loads((PAGES / "releves.json").read_text(encoding="utf-8"))
+        out = {}
+        for nom, r in sorted(releves.items()):
+            if nom == "note":
+                continue
+            octets = (PAGES / nom).read_bytes()
+            if sabotage() == "metier_brut_altere" and nom.endswith("1394.html"):
+                octets += b" "
+            if hashlib.sha256(octets).hexdigest() != r["sha256"]:
+                raise ValueError(f"T-SOURCE : page archivée {nom} : sha différent de releves.json ({r['sha256'][:12]})")
+            out[nom] = PAGES / nom
+        return out
+
+    @classmethod
+    def charger(cls) -> "Sources":
+        from src.collect.ideo_fiches import normalize_all_metiers
+        from src.collect.sources_officielles import chemin_verifie
+        s = cls()
+        with zipfile.ZipFile(chemin_verifie(SOURCE_FICHES)) as z:
+            (nom,) = [n for n in z.namelist() if n.endswith(".xml")]
+            with z.open(nom) as fh:
+                s.fiches = normalize_all_metiers(ET.parse(fh).getroot().findall("metier"))
+        with chemin_verifie(SOURCE_ACTIONS).open(encoding="utf-8-sig", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter=";"):
+                fo = re.search(r"FOR\.\d+", r["FOR URL et ID Onisep"]).group(0)
+                s.for_libelle.setdefault(fo, r["Formation (FOR) libellé"].strip())
+                if r["FOR URL référentiel"]:
+                    s.for_ref[fo].add(r["FOR URL référentiel"])
+        for x in s.fiches:
+            for fo in x["formations_min_requise"]:
+                s.for_libelle.setdefault(fo["id"], fo["libelle"].strip())
+        with zipfile.ZipFile(chemin_verifie(SOURCE_ROME)) as z:
+            def table(suffixe: str) -> list[dict]:
+                (n,) = [n for n in z.namelist() if n.startswith(f"unix_{suffixe}_v") and n.endswith(".csv")]
+                return list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding="utf-8")))
+            s.rome_codes = {r["code_rome"] for r in table("referentiel_code_rome")}
+            comp = {r["code_ogr"]: r["libelle_competence"] for r in table("referentiel_competence")}
+            par_code: dict[str, list[str]] = defaultdict(list)
+            for r in table("coherence_item"):
+                if r["coeur_metier"] == "Principale" and r["code_ogr"] in comp:
+                    par_code[r["code_rome"]].append(comp[r["code_ogr"]])
+            s.rome_competences = dict(par_code)
+        with zipfile.ZipFile(chemin_verifie(SOURCE_RNCP)) as z:
+            (n,) = [n for n in z.namelist() if "_Rome_" in n]
+            for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding="utf-8-sig"), delimiter=";"):
+                s.rncp_rome[r["Numero_Fiche"]].add(r["Codes_Rome_Code"])
+        s.pages = cls.charger_pages()
+        return s
+
+    def rncp(self, fo: str) -> list[str]:
+        return sorted({n for u in self.for_ref.get(fo, ()) for n in re.findall(r"rncp/(\d+)", u.lower())})
+
+
+@dataclass
+class ReferencesMetiers:
+    relecture: dict[str, dict] = field(default_factory=dict)   # noeud de mention -> ligne relue
+    alias: dict[str, dict] = field(default_factory=dict)       # noeud de mention -> ligne d'alias
+    etapes: list[dict] = field(default_factory=list)
+
+    @classmethod
+    def charger(cls) -> "ReferencesMetiers":
+        r = cls()
+        for x in lire_csv(REFERENCES / "relecture_mentions.csv"):
+            if x["mention_noeud"] in r.relecture:
+                raise ValueError(f"relecture_mentions.csv : mention en double {x['mention_noeud']}")
+            r.relecture[x["mention_noeud"]] = x
+        for x in lire_csv(REFERENCES / "alias_mention_metier.csv"):
+            if x["mention_noeud"] in r.alias:
+                raise ValueError(f"alias_mention_metier.csv : mention en double {x['mention_noeud']}")
+            r.alias[x["mention_noeud"]] = x
+        r.etapes = lire_csv(REFERENCES / "etapes_relevees.csv")
+        for x in [*r.relecture.values(), *r.alias.values(), *r.etapes]:
+            if x["statut"] == "valide" and (not x["relu_par"] or not x["relu_le"]):
+                raise ValueError(f"ligne valide sans relecteur ni date : {x}")
+        return r
+
+    @staticmethod
+    def fichiers() -> list[Path]:
+        return [REFERENCES / n for n in ("relecture_mentions.csv", "alias_mention_metier.csv", "etapes_relevees.csv")] \
+            + sorted(PAGES.glob("*"))
+
+
+def statut_lien_mention(refs: ReferencesMetiers, mention: str, alias: bool) -> dict:
+    """Statut d'un lien mention vers métier : celui de la ligne de la mention, rabattu à `propose` si la jointure passe
+    par un alias qui n'est pas `valide` (R4 : les deux relectures sont nécessaires)."""
+    r = refs.relecture.get(mention)
+    if r is None:
+        return {"statut": "propose", "relu_par": None, "relu_le": None}
+    if alias and refs.alias[mention]["statut"] != "valide":
+        return {"statut": "propose", "relu_par": None, "relu_le": None}
+    return {"statut": r["statut"], "relu_par": r["relu_par"] or None, "relu_le": r["relu_le"] or None}
+
+
+def libelle_for_attendu(niveau: str, mention_norme: str) -> str:
+    return norme_libelle(f"{niveau} mention {mention_norme}")
+
+
+class Metiers:
+    """Ajoute au graphe (partagé) la couche métiers du fil des maths."""
+
+    def __init__(self, constructeur, fil, sources: Sources, refs: ReferencesMetiers) -> None:
+        self.c, self.g, self.fil, self.s, self.refs = constructeur, constructeur.g, fil, sources, refs
+        self.alarmes: list[str] = []
+        self.comptes: dict[str, int] = defaultdict(int)
+        self.par_for: dict[str, list[dict]] = defaultdict(list)
+        for x in sources.fiches:
+            for fo in x["formations_min_requise"]:
+                self.par_for[fo["id"]].append(x)
+        self.par_met = {x["identifiant"]: x for x in sources.fiches}
+        self.index: dict[str, set] = defaultdict(set)    # libellé « niveau mention x » normé -> FOR
+        for fo, lib in sources.for_libelle.items():
+            m = re.fullmatch(r"(licence|master) mention (.+)", lib)
+            if m:
+                self.index[norme_libelle(lib)].add(fo)
+
+    def _lien(self, de, vers, nature, regle, *, statut="propose", relu_par=None, relu_le=None, preuve=None, motif=None,
+              source_id=None) -> None:
+        self.g._une_fois(self.g.lien, (de, vers, nature), {
+            "de": de, "vers": vers, "nature": nature, "statut": statut, "regle_id": regle,
+            "regle_version": self.c.version(regle), "relu_par": relu_par, "relu_le": relu_le, "preuve": preuve,
+            "motif": motif, "ordre": None, "raison_affichee": None, "role": None, "source_id": source_id}, "lien")
+
+    def mentions(self) -> dict[str, tuple[str, str]]:
+        """Mentions nationales atteintes par le fil (liens `releve_de` des fiches du périmètre) : noeud -> (niveau,
+        mention normée), lues sur le graphe en mémoire."""
+        perimetre = set(self.fil.perimetre)
+        out = {}
+        for (de, vers, nat), li in self.g.lien.items():
+            if nat == "releve_de" and de in perimetre and vers.startswith("dn:") and li["statut"] in EXPOSES:
+                _, niveau, men = vers.split(":", 2)
+                out[vers] = (niveau, men)
+        return out
+
+    def noeud_metier(self, met: str) -> str:
+        x = self.par_met[met]
+        noeud = f"met:{met}"
+        if noeud in self.g.noeud:
+            return noeud
+        niveau = x.get("niveau_acces_min") or {}
+        self.g.ajouter_noeud(noeud, "metier", x["nom_metier"], "onisep_fiche_metier",
+                             attributs={"url_onisep": URL_FICHE.format(met), "niveau_acces": niveau,
+                                        "libelle_masculin": x.get("libelle_masculin"),
+                                        "libelle_feminin": x.get("libelle_feminin"), "source_id": SOURCE_FICHES})
+        self.g.ajouter_identifiant(noeud, "onisep_met", met, SOURCE_FICHES)
+        communs = {"portee": noeud, "famille": "contexte", "unite": "texte", "statistique": "texte",
+                   "population": "sans objet (fiche métier)", "denominateur_type": "inconnu"}
+        if niveau.get("libelle"):
+            self.g.ajouter_fait({**communs, "indicateur": "niveau_acces_metier", "valeur_texte": niveau["libelle"],
+                                 "source_id": SOURCE_FICHES, "millesime": MILLESIME_FICHES,
+                                 "origine": f"{SOURCE_FICHES}:{met}:niveau_acces_min"})
+        voie = sans_html(x.get("acces_metier_description"))
+        if voie:
+            self.g.ajouter_fait({**communs, "indicateur": "voie_acces_metier", "valeur_texte": voie,
+                                 "source_id": SOURCE_FICHES, "millesime": MILLESIME_FICHES,
+                                 "origine": f"{SOURCE_FICHES}:{met}:acces_metier_description"})
+        competences = []
+        for code in x.get("codes_rome_v3") or []:
+            self.g.ajouter_identifiant(noeud, "rome_v3", code, SOURCE_FICHES)
+            if code in self.s.rome_codes:
+                self.g.ajouter_identifiant(noeud, "rome_4", code, SOURCE_ROME)
+                competences += [c for c in self.s.rome_competences.get(code, []) if c not in competences]
+                self.comptes["codes_rome_presents_rome4"] += 1
+            else:
+                self.comptes["codes_rome_absents_rome4"] += 1
+        if competences:
+            self.g.ajouter_fait({**communs, "indicateur": "competences_metier", "valeur_texte": " ; ".join(competences),
+                                 "source_id": SOURCE_ROME, "millesime": MILLESIME_ROME,
+                                 "origine": f"{SOURCE_ROME}:{','.join(x.get('codes_rome_v3') or [])}:Principale"})
+        self.comptes["metiers"] += 1
+        return noeud
+
+    def mention_vers_metiers(self, mentions: dict[str, tuple[str, str]]) -> None:
+        for noeud, (niveau, men) in sorted(mentions.items()):
+            alias = self.refs.alias.get(noeud)
+            if alias:
+                fos, preuve_jointure = {alias["FOR"]}, f"alias_mention_metier.csv:{noeud}"
+            else:
+                fos, preuve_jointure = self.index.get(libelle_for_attendu(niveau, men), set()), "jointure exacte"
+            if len(fos) != 1:
+                self.comptes["mentions_sans_FOR" if not fos else "mentions_plusieurs_FOR"] += 1
+                self.alarmes.append(f"métiers : mention sans formation Idéo unique : {noeud} ({sorted(fos)})")
+                continue
+            (fo,) = fos
+            self.g.ajouter_identifiant(noeud, "onisep_for", fo, SOURCE_ACTIONS if fo in self.s.for_ref else SOURCE_FICHES)
+            for n in self.s.rncp(fo):
+                self.g.ajouter_identifiant(noeud, "rncp", n, SOURCE_ACTIONS)
+            self.comptes["mentions_avec_FOR"] += 1
+            fiches = self.par_for.get(fo, [])
+            if not fiches:
+                self.comptes["mentions_FOR_sans_metier"] += 1
+                continue
+            self.comptes["mentions_avec_metiers"] += 1
+            st = statut_lien_mention(self.refs, noeud, bool(alias))
+            romes_rncp = set().union(*(self.s.rncp_rome.get(f"RNCP{n}", set()) for n in self.s.rncp(fo)))
+            for x in sorted(fiches, key=lambda y: y["identifiant"]):
+                met = self.noeud_metier(x["identifiant"])
+                self._lien(noeud, met, "accessible_avec", "onisep_formation_min_requise", source_id=SOURCE_FICHES,
+                           preuve=f"{fo} « {self.s.for_libelle[fo]} » dans les formations minimales requises de "
+                                  f"{x['identifiant']} ; {preuve_jointure}", **st)
+                self.comptes["liens_accessible_avec"] += 1
+                if romes_rncp & set(x.get("codes_rome_v3") or []):
+                    self._lien(noeud, met, "rncp_vise", "rncp_code_rome", source_id=SOURCE_RNCP,
+                               preuve=f"RNCP{','.join(self.s.rncp(fo))} : {sorted(romes_rncp & set(x['codes_rome_v3']))}")
+                    self.comptes["liens_rncp_vise"] += 1
+
+    def etapes(self, mentions: dict[str, tuple[str, str]]) -> None:
+        for noeud, (type_noeud, libelle, type_formation) in NOEUDS_ETAPES.items():
+            if noeud not in self.g.noeud:
+                self.g.ajouter_noeud(noeud, type_noeud, libelle, "etape_generique", type_formation=type_formation,
+                                     attributs={"etape": True})
+        licences = sorted(k for k, (niv, _) in mentions.items() if niv == "licence")
+        masters = sorted(k for k, (niv, _) in mentions.items() if niv == "master")
+        for e in self.refs.etapes:
+            st = {"statut": e["statut"], "relu_par": e["relu_par"] or None, "relu_le": e["relu_le"] or None}
+            preuve = f"{e['page']} : « {e['extrait']} »"
+            if e["objet"] == "lien":
+                des = licences if e["de"] == "*licences_fil" else masters if e["de"] == "*masters_fil" else [e["de"]]
+                vers = e["vers"]
+                nature = "accessible_avec" if vers.startswith("met:") else "poursuite_possible"
+                if nature == "accessible_avec":
+                    vers = self.noeud_metier(vers.split(":", 1)[1])
+                for de in des:
+                    self._lien(de, vers, nature, e["regle_id"], source_id=e["source_id"], preuve=preuve,
+                               motif=f"etapes_relevees.csv:{e['ligne_id']}", **st)
+                    self.comptes[f"etape_liens_{e['statut']}"] += 1
+            elif e["statut"] == "valide":
+                # Un relevé n'est pas une validation (P6) : seul un fait relu entre dans la base.
+                self.g.ajouter_fait(fait_etape(e))
+                self.comptes["etape_faits"] += 1
+            else:
+                self.comptes["etape_faits_a_relire"] += 1
+
+    def construire(self) -> None:
+        mentions = self.mentions()
+        self.comptes["mentions"] = len(mentions)
+        self.mention_vers_metiers(mentions)
+        self.etapes(mentions)
+
+    def meta(self) -> dict:
+        return {"comptes": dict(sorted(self.comptes.items()))}
+
+
+def fait_etape(e: dict) -> dict:
+    """Fait d'une ligne relevée de `etapes_relevees.csv` (valeur = extrait verbatim, origine = page et ligne)."""
+    # Plusieurs faits d'une étape partagent indicateur et page : le numéro de ligne entre dans le millésime (et donc
+    # dans fait_id), sinon le second écraserait le premier.
+    return {"portee": e["de"], "indicateur": e["vers"], "famille": "contexte", "unite": "texte", "statistique": "texte",
+            "valeur_texte": e["extrait"], "source_id": e["source_id"], "millesime": f"2026, {e['ligne_id']}",
+            "population": "sans objet (étape)", "denominateur_type": "inconnu", "date_releve": "2026-10-05",
+            "origine": f"{e['page']} ; etapes_relevees.csv:{e['ligne_id']}",
+            "periode_debut": e["periode_debut"] or None, "periode_fin": e["periode_fin"] or None}
+
+
+def sources_table() -> list[dict]:
+    """Lignes de la table `source` des bruts métiers (statut de licence : sources_statut.csv)."""
+    from src.collect.sources_officielles import SOURCES, charger_verrou
+    verrou = charger_verrou()
+    out = []
+    for nom in (SOURCE_FICHES, SOURCE_ROME, SOURCE_RNCP):
+        src, v = SOURCES[nom], verrou[nom]
+        out.append({"source_id": nom, "libelle": src.producteur, "url": src.url, "licence": src.licence,
+                    "collecte": v["telecharge_le"], "sha256": v["sha256"], "lignes": v.get("lignes")})
+    releves = json.loads((PAGES / "releves.json").read_text(encoding="utf-8"))
+    for sid, libelle, url, licence in (
+            ("devenirenseignant_2026", "Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master "
+             "M2E (3 pages, relevé du 05/10/2026)", "https://www.devenirenseignant.gouv.fr", "etalab-2.0 (pied de page)"),
+            ("arrete_doctorat_2016", "Arrêté du 25 mai 2016 fixant le cadre national de la formation doctorale, article "
+             "11 (Légifrance, version en vigueur depuis le 01/09/2022)",
+             "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000032587086", "texte officiel")):
+        pages = sorted((n, r) for n, r in releves.items() if n != "note" and r["source_id"] == sid)
+        empreinte = hashlib.sha256("".join(r["sha256"] for _, r in pages).encode()).hexdigest()
+        out.append({"source_id": sid, "libelle": libelle, "url": url, "licence": licence, "collecte": "2026-10-05",
+                    "sha256": empreinte, "lignes": len(pages)})
+    return out
+
+
+# ── Vues de lecture ────────────────────────────────────────────────────────────────────────
+def vues(*, filtre_statut: bool = True, filtre_licence: bool = True, filtre_periode: bool = True) -> str:
+    from src.collect.graphe_debouches import LICENCES_EXPOSEES
+    statut = f"AND l.statut IN ({', '.join(repr(s) for s in EXPOSES)})" if filtre_statut else ""
+    licence = f"AND s.licence_statut IN ({', '.join(repr(s) for s in LICENCES_EXPOSEES)})" if filtre_licence else ""
+    periode = ("AND (f.periode_fin IS NULL OR CAST(f.periode_fin AS INTEGER) >= CAST(strftime('%Y', 'now') AS INTEGER))"
+               if filtre_periode else "")
+    indicateurs = ", ".join(repr(i) for i in INDICATEURS_METIER + INDICATEURS_ETAPE)
+    return f"""
+CREATE VIEW metier_lu AS
+SELECT l.de AS de, d.libelle AS libelle_de, d.type_noeud AS type_de, d.type_formation AS niveau, l.vers AS metier,
+       m.libelle AS libelle_metier, json_extract(m.attributs_json, '$.url_onisep') AS url_onisep,
+       l.regle_id AS regle_id, l.source_id AS source_id, l.preuve AS preuve
+FROM lien l JOIN noeud d ON d.noeud_id = l.de JOIN noeud m ON m.noeud_id = l.vers
+JOIN source s ON s.source_id = l.source_id
+WHERE l.nature = 'accessible_avec' AND m.type_noeud = 'metier' {statut} {licence};
+
+CREATE VIEW etape_lue AS
+SELECT l.de AS de, d.libelle AS libelle_de, d.type_noeud AS type_de, l.vers AS vers, v.libelle AS libelle_vers,
+       v.type_noeud AS type_vers, l.regle_id AS regle_id, l.source_id AS source_id, l.preuve AS preuve
+FROM lien l JOIN noeud d ON d.noeud_id = l.de JOIN noeud v ON v.noeud_id = l.vers
+JOIN source s ON s.source_id = l.source_id
+WHERE l.nature = 'poursuite_possible' {statut} {licence};
+
+CREATE VIEW fait_metier_lu AS
+SELECT f.portee AS portee, n.type_noeud AS type_noeud, f.indicateur AS indicateur, f.valeur_texte AS valeur_texte,
+       f.source_id AS source_id, s.libelle AS source_libelle, s.licence AS licence, f.millesime AS millesime,
+       f.periode_debut AS periode_debut, f.periode_fin AS periode_fin, f.origine AS origine
+FROM fait f JOIN noeud n ON n.noeud_id = f.portee JOIN source s ON s.source_id = f.source_id
+WHERE f.indicateur IN ({indicateurs}) {licence.replace('l.', 'f.')} {periode};
+"""
+
+
+# ── Contrôles bloquants (contrat Métiers, 7.3) ─────────────────────────────────────────────
+def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) -> dict[str, list]:
+    from src.collect.graphe_debouches import LICENCES_EXPOSEES
+    refs = refs or ReferencesMetiers.charger()
+    q = lambda sql, *a: [tuple(r) for r in con.execute(sql, a).fetchall()]  # noqa: E731
+    pages = {n: texte_page(p) for n, p in Sources.charger_pages().items()}
+    mention = dict(q("SELECT noeud_id, valeur FROM identifiant WHERE systeme = 'mention_officielle_norme'"))
+    exact = []
+    for de, vers, preuve in q("SELECT de, vers, preuve FROM lien WHERE regle_id = 'onisep_formation_min_requise'"):
+        m = re.match(r"(FOR\.\d+) « (.*?) » dans .* ; (.*)$", preuve or "")
+        if not m:
+            exact.append((de, vers, "preuve illisible"))
+            continue
+        fo, lib, jointure = m.groups()
+        if jointure.startswith("alias_mention_metier.csv:"):
+            a = refs.alias.get(de)
+            if a is None or a["FOR"] != fo:
+                exact.append((de, vers, f"alias absent ou autre FOR ({fo})"))
+        elif de not in mention or norme_libelle(lib) != libelle_for_attendu(de.split(":")[1], mention[de]):
+            exact.append((de, vers, f"« {lib} » n'est pas la mention de {de}"))
+    relu = []
+    for de, vers, regle, st, rp, rl, preuve, motif in q(
+            "SELECT de, vers, regle_id, statut, relu_par, relu_le, preuve, motif FROM lien WHERE nature IN "
+            "('accessible_avec', 'poursuite_possible')"):
+        if regle == "onisep_formation_min_requise":
+            att = statut_lien_mention(refs, de, "alias_mention_metier.csv:" in (preuve or ""))
+        else:
+            ligne = next((e for e in refs.etapes if f"etapes_relevees.csv:{e['ligne_id']}" == motif), None)
+            att = ({"statut": ligne["statut"], "relu_par": ligne["relu_par"] or None, "relu_le": ligne["relu_le"] or None}
+                   if ligne else {"statut": "ligne absente", "relu_par": None, "relu_le": None})
+        if (st, rp, rl) != (att["statut"], att["relu_par"], att["relu_le"]):
+            relu.append((de, vers, (st, rp, rl), tuple(att.values())))
+    extraits = []
+    for de, vers, preuve in q("SELECT de, vers, preuve FROM lien WHERE regle_id IN "
+                              f"({', '.join(repr(r) for r in REGLES_ETAPES)})"):
+        m = re.match(r"(\S+) : « (.*) »$", preuve or "", re.S)
+        if not m or m.group(1) not in pages or m.group(2) not in pages[m.group(1)]:
+            extraits.append((de, vers, (preuve or "")[:80]))
+    for fid, origine, val in q("SELECT fait_id, origine, valeur_texte FROM fait WHERE indicateur IN "
+                               f"({', '.join(repr(i) for i in INDICATEURS_ETAPE)})"):
+        page = (origine or "").split(" ; ")[0]
+        if page not in pages or (val or "") not in pages[page]:
+            extraits.append((fid, page, (val or "")[:80]))
+    fautes = {
+        "T-METIER-EXACT": exact[:5],
+        "T-METIER-RELU": relu[:5],
+        "T-METIER-NATURE": q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
+            JOIN noeud b ON b.noeud_id = l.vers WHERE
+              (l.nature IN ('accessible_avec', 'rncp_vise') AND (a.type_noeud <> 'diplome_national' OR b.type_noeud <> 'metier'))
+           OR (b.type_noeud = 'metier' AND l.nature NOT IN ('accessible_avec', 'rncp_vise'))
+           OR (l.nature = 'poursuite_possible' AND (a.type_noeud NOT IN ('diplome_national', 'concours')
+                                                    OR b.type_noeud NOT IN ('diplome_national', 'concours')))
+            LIMIT 5"""),
+        "T-METIER-SANS-SALAIRE": q(f"""SELECT f.fait_id FROM fait f JOIN noeud n ON n.noeud_id = f.portee
+            WHERE n.type_noeud = 'metier' AND f.indicateur NOT IN ({', '.join(repr(i) for i in INDICATEURS_METIER)})
+            LIMIT 5"""),
+        "T-METIER-STATUT": q(f"""SELECT lu.de, lu.metier, l.statut FROM metier_lu lu JOIN lien l ON l.de = lu.de
+            AND l.vers = lu.metier AND l.nature = 'accessible_avec'
+            WHERE l.statut NOT IN ({', '.join(repr(s) for s in EXPOSES)}) LIMIT 5""")
+        + q(f"""SELECT lu.de, lu.vers, l.statut FROM etape_lue lu JOIN lien l ON l.de = lu.de AND l.vers = lu.vers
+            AND l.nature = 'poursuite_possible' WHERE l.statut NOT IN ({', '.join(repr(s) for s in EXPOSES)}) LIMIT 5"""),
+        "T-METIER-LICENCE": q(f"""SELECT lu.de, lu.metier, s.licence_statut FROM metier_lu lu JOIN source s
+            ON s.source_id = lu.source_id WHERE s.licence_statut NOT IN ({', '.join(repr(s) for s in LICENCES_EXPOSEES)})
+            LIMIT 5""")
+        + q(f"""SELECT fl.portee, fl.indicateur, s.licence_statut FROM fait_metier_lu fl JOIN source s
+            ON s.source_id = fl.source_id WHERE s.licence_statut NOT IN ({', '.join(repr(s) for s in LICENCES_EXPOSEES)})
+            LIMIT 5"""),
+        "T-ETAPE-EXTRAIT": extraits[:5],
+        "T-ETAPE-PERIODE": q("""SELECT portee, indicateur, periode_fin FROM fait_metier_lu WHERE periode_fin IS NOT NULL
+            AND CAST(periode_fin AS INTEGER) < CAST(strftime('%Y', 'now') AS INTEGER) LIMIT 5"""),
+    }
+    return {k: v for k, v in fautes.items() if v}
+
+
+def alarmes(con: sqlite3.Connection) -> list[str]:
+    return [f"liens métiers à relire (propose) : {n} par la règle {regle}" for regle, n in con.execute(
+        "SELECT regle_id, count(*) FROM lien WHERE nature IN ('accessible_avec', 'poursuite_possible') "
+        "AND statut = 'propose' GROUP BY 1 ORDER BY 1")]
+
+
+# ── Sabotages (ORIENTIA_SABOTAGE_SOCLE=metier_*, etape_*) ──────────────────────────────────
+def saboter(con: sqlite3.Connection, nom: str) -> None:
+    un = lambda sql, *a: con.execute(sql, a).fetchone()  # noqa: E731
+    if nom == "metier_brut_altere":
+        return   # agit au chargement des pages (Sources.charger_pages) : la construction s'arrête avant d'arriver ici
+    if nom == "metier_par_ressemblance":
+        # Une mention reliée à un métier par une FOR dont le libellé n'est pas le sien, preuve « jointure exacte ».
+        de = id_mention("licence", "Gestion")
+        met = un("SELECT noeud_id FROM noeud WHERE type_noeud = 'metier' ORDER BY noeud_id")[0]
+        con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version, source_id, preuve) VALUES "
+                    "(?, ?, 'accessible_avec', 'propose', 'onisep_formation_min_requise', 'sabotage', ?, ?)",
+                    (de, met, SOURCE_FICHES, "FOR.11137 « licence mention mathématiques » dans les formations minimales "
+                     "requises de X ; jointure exacte"))
+    elif nom == "metier_sans_relecture":
+        con.execute("UPDATE lien SET statut = 'valide', relu_par = 'Matteo', relu_le = '2026-10-05' WHERE rowid = "
+                    "(SELECT min(rowid) FROM lien WHERE regle_id = 'onisep_formation_min_requise')")
+    elif nom == "metier_sens_observe":
+        met = un("SELECT noeud_id FROM noeud WHERE type_noeud = 'metier' ORDER BY noeud_id")[0]
+        de = un("SELECT id FROM formation WHERE type = 'master' ORDER BY id")[0]
+        con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version) VALUES "
+                    "(?, ?, 'mene_a_observe', 'exact_code', 'onisep_formation_min_requise', 'sabotage')", (de, met))
+    elif nom == "metier_salaire":
+        met = un("SELECT noeud_id FROM noeud WHERE type_noeud = 'metier' ORDER BY noeud_id")[0]
+        con.execute("INSERT INTO fait (fait_id, portee, indicateur, famille, valeur_num, unite, millesime, source_id, "
+                    "origine, statistique, courant) VALUES (?, ?, 'salaire_median_net', 'insertion', 2100, "
+                    "'eur_net_mensuel', '2024', 'insersup', 'sabotage', 'mediane', 1)", (f"{met}|salaire|sabotage", met))
+    elif nom == "metier_source_fermee":
+        # La source des fiches passe « non établie », un lien relu reste lisible, et la vue ne filtre plus la licence.
+        con.execute("UPDATE source SET licence_statut = 'non_etablie', licence_etablie = 0 WHERE source_id = ?",
+                    (SOURCE_FICHES,))
+        con.executescript("DROP VIEW metier_lu; DROP VIEW etape_lue; DROP VIEW fait_metier_lu;"
+                          + vues(filtre_licence=False))
+        _un_lien_lisible(con)
+    elif nom == "metier_statut_expose":
+        con.executescript("DROP VIEW metier_lu; DROP VIEW etape_lue; DROP VIEW fait_metier_lu;"
+                          + vues(filtre_statut=False))
+    elif nom == "etape_extrait_paraphrase":
+        con.execute("UPDATE lien SET preuve = replace(preuve, 'accessible à bac+3', 'accessible dès le bac') "
+                    "WHERE regle_id = 'capes_externe_bac3_2026'")
+    elif nom == "etape_transition_echue":
+        con.execute("INSERT INTO fait (fait_id, portee, indicateur, famille, valeur_texte, unite, millesime, source_id, "
+                    "origine, statistique, periode_debut, periode_fin, courant) VALUES (?, ?, 'etape_transition', "
+                    "'contexte', 'transition échue', 'texte', '2020', 'devenirenseignant_2026', 'sabotage', 'texte', "
+                    "'2019', '2020', 1)", (f"{ETAPES['concours']}|etape_transition|sabotage", ETAPES["concours"]))
+        con.executescript("DROP VIEW metier_lu; DROP VIEW etape_lue; DROP VIEW fait_metier_lu;"
+                          + vues(filtre_periode=False))
+    else:
+        raise ValueError(f"sabotage {nom!r} inconnu")
+
+
+def _un_lien_lisible(con: sqlite3.Connection) -> None:
+    """Pour un sabotage de licence : un lien rendu lisible par sa ligne de relecture (simulée dans la base seulement),
+    sinon la vue est vide et le contrôle ne peut rien voir (il passerait vert sans rien prouver)."""
+    con.execute("UPDATE lien SET statut = 'exact_code' WHERE rowid = (SELECT min(rowid) FROM lien "
+                "WHERE regle_id = 'onisep_formation_min_requise')")

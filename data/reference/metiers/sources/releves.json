@@ -1,0 +1,31 @@
+{
+ "note": "Pages relevées le 05/10/2026 par Claudette. devenirenseignant.gouv.fr : HTML brut tel que servi (curl, statut 200), pied de page « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 ». Légifrance : curl renvoie 403 ; texte de l'article 11 copié du DOM de la page (navigateur, innerText, mode texte_brut_html), paragraphes 1 et 2, vérifiés présents mot pour mot dans la page avec un témoin négatif.",
+ "devenirenseignant_enseigner-au-college-ou-au-lycee-general-le-capes-1394.html": {
+  "source_id": "devenirenseignant_2026",
+  "url": "https://www.devenirenseignant.gouv.fr/enseigner-au-college-ou-au-lycee-general-le-capes-1394",
+  "date_releve": "2026-10-05",
+  "mode": "html_brut (curl)",
+  "sha256": "f4d37162bc8858792bcd71c3b220026919d433dcaa254b4069da50b072805fbd"
+ },
+ "devenirenseignant_le-master-m2e-une-formation-professionnalisante-pour-les-futurs-enseignants-et-conseillers-d-1527.html": {
+  "source_id": "devenirenseignant_2026",
+  "url": "https://www.devenirenseignant.gouv.fr/le-master-m2e-une-formation-professionnalisante-pour-les-futurs-enseignants-et-conseillers-d-1527",
+  "date_releve": "2026-10-05",
+  "mode": "html_brut (curl)",
+  "sha256": "5ff9a292329fc3402d92b076dbf8c04c38c14df7cae70ff452c29fb37ab16202"
+ },
+ "devenirenseignant_master-enseignement-et-education-m2e-principes-d-affectation-et-carte-des-formations-1654.html": {
+  "source_id": "devenirenseignant_2026",
+  "url": "https://www.devenirenseignant.gouv.fr/master-enseignement-et-education-m2e-principes-d-affectation-et-carte-des-formations-1654",
+  "date_releve": "2026-10-05",
+  "mode": "html_brut (curl)",
+  "sha256": "bf0161d5b88f4a2f7b12ad31ee090e673c30d19378e6bcec4290d900eef2f115"
+ },
+ "legifrance_JORFTEXT000032587086_art11.txt": {
+  "source_id": "arrete_doctorat_2016",
+  "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000032587086",
+  "date_releve": "2026-10-05",
+  "mode": "texte_brut_html (DOM, navigateur)",
+  "sha256": "eb275609c83ab43c030ab0ece83cd181873ca87d04323b468c9c3f361926b6b4"
+ }
+}

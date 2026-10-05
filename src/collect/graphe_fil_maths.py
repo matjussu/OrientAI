@@ -437,8 +437,10 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
             ON s.source_id = lu.source_id WHERE s.licence_statut NOT IN ({', '.join(repr(s) for s in LICENCES_EXPOSEES)})
             LIMIT 5"""),
         # Natures et niveaux : licence -> mention de licence, master -> mention de master, licence -> master.
+        # Natures du fil seulement : `poursuite_possible` (étapes des métiers) a sa garde, T-METIER-NATURE.
         "T-FIL-NIVEAU": q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
-            JOIN noeud b ON b.noeud_id = l.vers WHERE b.type_noeud = 'diplome_national' AND NOT (
+            JOIN noeud b ON b.noeud_id = l.vers WHERE b.type_noeud = 'diplome_national'
+            AND l.nature IN ('releve_de', 'compatible_reglementaire') AND NOT (
                 (l.nature = 'releve_de' AND a.type_noeud = 'formation' AND a.type_formation = b.type_formation
                  AND b.type_formation IN ('licence', 'master'))
              OR (l.nature = 'compatible_reglementaire' AND a.type_noeud = 'diplome_national'

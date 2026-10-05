@@ -16,6 +16,17 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 05/10/2026, soir : Métiers, phase B construite hors prod (ordre 2026-10-05-1505, go Matteo 11541), rien en prod
+
+Contrat v0.2 (amendement 11541 : pas de MEEF MonMaster ; voie licence, CAPES externe bac+3, M2E, professeur de maths ;
+doctorat générique). Rapport : `docs/metiers/RAPPORT-phaseB.md`. Branche `docs/metiers-contrat`, PR non mergée.
+- Bruts : Idéo-Fiches métiers du 15/09/2026 (ODbL), ROME 4.0 v61, export RNCP du 05/10 ; 3 pages devenirenseignant et
+  l'article 11 de l'arrêté doctorat archivés avec leur sha. Base construite `7adae9743b62` (empreinte `1f60485ddb2e`).
+- 23 mentions, 48 métiers, 84 liens mention vers métier, 25 liens d'étape : TOUS `propose`, rien de lisible avant la
+  relecture de Matteo (page de revue générée, à publier par Jarvis).
+- Outil `metiers` et contrôle C5 en v2h ; v2g inchangée (catalogue à l'octet, 27 711 sorties identiques avec témoin).
+- Suite : relecture de Matteo sur la page de revue ; banc de A à Z sur go séparé (contrat 10).
+
 ## 05/10/2026, fin d'après-midi : Métiers, contrat de données v0.1 écrit (ordre 2026-10-05-1505, phase A), rien en prod
 
 Conception de Jarvis validée « sur tout » par Matteo (11538). Phase A livrée, docs seules : `docs/metiers/CONTRAT-metiers.md`

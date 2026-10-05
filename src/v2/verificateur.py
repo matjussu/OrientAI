@@ -38,7 +38,8 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `citation_laisse_passer` : aucune citation n'est déclarée invalide ;
 - `nombres_cites_laisse_passer` : aucun nombre de phrase citée n'est relevé ;
 - `url_encodee` : les URL de la liste « Sources » restent encodées (artefact « 3 % » du passage 1) ;
-- `suite_laisse_passer` : C4 ne relève aucune suite.
+- `suite_laisse_passer` : C4 ne relève aucune suite ;
+- `metier_laisse_passer` : C5 ne relève aucun métier ni aucune formulation interdite (v2h).
 """
 from __future__ import annotations
 
@@ -48,7 +49,8 @@ import re
 from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
 
 SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
-             "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer")
+             "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer",
+             "metier_laisse_passer")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -550,3 +552,61 @@ def message_suites(fautes: list[dict]) -> str:
     return REECRITURE_SUITES.format(liste=", ".join(dict.fromkeys(f"master {x['mention']}" for x in fautes))) \
         if fautes else ""
 
+
+
+# ── C5 (v2h, contrat Métiers 6.5) : un métier nommé sort d'un résultat de l'outil metiers ─────────────────────
+REECRITURE_METIERS = ("Ces métiers ne viennent d'aucun résultat d'outil de cette conversation : {liste}. Appelle metiers "
+                      "pour les métiers d'un diplôme ou le chemin vers un métier, ou retire-les.")
+REECRITURE_FORMULATIONS = ("Ces phrases présentent un métier comme un devenir observé des diplômés : {liste}. L'Onisep cite "
+                           "un diplôme comme formation minimale pour exercer un métier, ce n'est pas ce que font les "
+                           "diplômés. Écris « accessible avec ce diplôme, selon l'Onisep ».")
+# Formulations interdites dans une phrase qui nomme un métier (contrat Métiers, R2 et 9), texte minuscule sans accents.
+_INTERDITES = re.compile(r"debouches? observ|les diplomes? (?:deviennent|devient|sont devenus)|\d+ ?% des diplomes")
+
+
+def _sans_accents(texte: str) -> str:
+    import unicodedata
+    return unicodedata.normalize("NFKD", texte or "").encode("ascii", "ignore").decode().lower()
+
+
+def metiers_nommes(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict]:
+    """Métiers du lexique (forme normée -> (noeud, libellé)) nommés dans le texte, phrase par phrase, en mots entiers ;
+    la forme la plus longue l'emporte."""
+    if not lexique:
+        return []
+    alt = re.compile(r"\b(" + "|".join(re.escape(m) for m in sorted(lexique, key=len, reverse=True)) + r")\b")
+    out = []
+    for ligne in (texte or "").split("\n"):
+        for ph in _PHRASE.split(ligne):
+            for x in alt.findall(_norme(ph)):
+                out.append({"norme": x, "noeud": lexique[x][0], "metier": lexique[x][1], "phrase": ph.strip()})
+    return list({(x["noeud"], x["phrase"]): x for x in out}.values())
+
+
+def metiers_non_adosses(texte: str, lexique: dict[str, tuple[str, str]], rendus: set[str]) -> list[dict]:
+    """C5 : métiers nommés dont le noeud n'est dans aucun résultat de metiers de la conversation."""
+    if _sabotage() == "metier_laisse_passer":
+        return []
+    return [x for x in metiers_nommes(texte, lexique) if x["noeud"] not in rendus]
+
+
+def formulations_interdites(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict]:
+    """C5 : phrases qui nomment un métier ET le présentent comme un devenir observé des diplômés."""
+    if _sabotage() == "metier_laisse_passer":
+        return []
+    return [x for x in metiers_nommes(texte, lexique) if _INTERDITES.search(_sans_accents(x["phrase"]))]
+
+
+def phrases_a_retirer_metiers(fautes: list[dict]) -> set[str]:
+    phrases = {x["phrase"] for x in fautes}
+    return phrases | {_PUCE.sub("", x, count=1) for x in phrases}
+
+
+def message_metiers(non_adosses: list[dict], interdites: list[dict]) -> str:
+    parts = []
+    if non_adosses:
+        parts.append(REECRITURE_METIERS.format(liste=", ".join(dict.fromkeys(x["metier"] for x in non_adosses))))
+    if interdites:
+        parts.append(REECRITURE_FORMULATIONS.format(liste=" ; ".join(dict.fromkeys(f"« {x['phrase']} »"
+                                                                                  for x in interdites))))
+    return " ".join(parts)

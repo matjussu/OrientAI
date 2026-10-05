@@ -49,6 +49,7 @@ class V2:
     CONNAISSANCE = False     # étape 6 : outil chercher_connaissance et contrôles C1 à C3 (v2e6)
     CONVERSATION = False     # étape 5 : schéma de profil E5, mise à jour partielle, zone visée (v2e5)
     FIL = False              # fil des maths F2 : filtre domaines, outil suites, contrôle C4 (v2g)
+    METIERS = False          # contrat Métiers : outil metiers, contrôle C5 (v2h)
 
     def __init__(self):
         self.outils = Outils()
@@ -67,7 +68,7 @@ class V2:
             self._local.client, self._local.pipeline = client, Pipeline(
                 client, outils=self.outils, prompt=self.PROMPT, reasoning_effort=self.RAISONNEMENT,
                 echeance_s=self.ECHEANCE, connaissance=self.CONNAISSANCE, conversation=self.CONVERSATION,
-                fil=self.FIL)
+                fil=self.FIL, metiers=self.METIERS)
         return self._local.client, self._local.pipeline
 
     def empreinte(self) -> dict:

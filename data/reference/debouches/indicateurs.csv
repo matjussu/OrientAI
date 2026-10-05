@@ -39,3 +39,11 @@ taux_emploi;insertion;%;diplome_etablissement;InserJeunes : part des sortants de
 taux_emploi_salarie_fr;insertion;%;diplome_etablissement;InserSup : part des sortants diplômés en emploi salarié en France, n mois après le diplôme.;Ne compte ni les poursuivants ni l'emploi non salarié ou à l'étranger.
 taux_emploi_stable;insertion;%;diplome_etablissement;InserSup : part des sortants diplômés en emploi stable (CDI, fonctionnaire, non salarié), n mois après le diplôme.;Ne compte pas les poursuivants.
 taux_poursuite_etudes;poursuite;%;diplome_etablissement;InserJeunes : part des inscrits en dernière année qui poursuivent des études l'année suivante.;Ne dit pas dans quelle formation.
+niveau_acces_metier;contexte;texte;metier;Niveau d'accès minimal au métier, selon le référentiel de l'Onisep.;Ne dit pas le niveau des personnes qui exercent le métier.
+voie_acces_metier;contexte;texte;metier;Texte de l'Onisep sur l'accès au métier (formations, concours).;Ne dit pas ce que deviennent les diplômés d'une formation.
+competences_metier;contexte;texte;metier;Compétences principales du code ROME du métier (ROME 4.0, France Travail).;Ne dit pas les compétences enseignées par une formation.
+etape_condition_acces;contexte;texte;etape;Condition d'accès à une étape (concours, master, doctorat), extrait verbatim de la source officielle.;Ne dit pas les chances d'admission.
+etape_modalite;contexte;texte;etape;Modalité d'une étape (organisation, affectation, engagement), extrait verbatim.;Ne dit pas ce que vit chaque élève.
+etape_duree;contexte;texte;etape;Durée et crédits d'une étape, extrait verbatim.;Ne dit pas la durée réelle d'un parcours individuel.
+etape_remuneration;contexte;texte;etape;Rémunération pendant une étape de formation (statut d'élève fonctionnaire ou de stagiaire), extrait verbatim.;Ne dit pas le salaire d'un métier.
+etape_transition;contexte;texte;etape;Disposition transitoire datée d'une étape, extrait verbatim, avec sa période.;Ne vaut plus après la fin de sa période.

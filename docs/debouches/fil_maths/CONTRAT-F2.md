@@ -174,8 +174,9 @@ du go F4.
 - `comparer` ne porte pas la portée de l'insertion des masters (9.2).
 - **Métiers** : chantier ouvert le 05/10 (Matteo 11529, 11531, go 11533), phase mesure, ordre 2026-10-05-1230 :
   `docs/metiers/MESURE-fil-maths.md`. Conception validée (Matteo 11538) ; contrat de données v0.1 à valider, ordre
-  2026-10-05-1505 : `docs/metiers/CONTRAT-metiers.md` (outil `metiers` en version v2h, masters MEEF maths, doctorat en
-  option).
+  2026-10-05-1505 : `docs/metiers/CONTRAT-metiers.md` (v0.2, amendement 11541 : voie CAPES bac+3 et M2E au lieu des
+  MEEF ; doctorat validé). Phase B construite hors prod (`docs/metiers/RAPPORT-phaseB.md`) : relecture de Matteo en
+  attente, banc de A à Z sur go séparé.
 
 ## 9. Levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902, Matteo « ok recos », 11365)
 

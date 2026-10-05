@@ -238,5 +238,35 @@
     "sha256": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c",
     "octets": 4755082,
     "lignes": 34969
+  },
+  "onisep_ideo_fiches_metiers": {
+    "chemin": "data/raw/metiers/onisep_ideo_fiches_metiers.zip",
+    "url": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip",
+    "producteur": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026)",
+    "licence": "ODbL",
+    "telecharge_le": "2026-10-05",
+    "sha256": "b4cf7f20c11a83df3c6b24f8672c82d38978fdb7fd792e0b707e9beef688b6f9",
+    "octets": 2712020,
+    "lignes": 0
+  },
+  "rome_4_0_v61": {
+    "chemin": "data/raw/metiers/rome_RefRomeCsv_v61.zip",
+    "url": "https://api.francetravail.fr/api-nomenclatureemploi/v1/open-data/csv",
+    "producteur": "France Travail, ROME 4.0 version 61 (publié le 15/06/2026), toutes les données en CSV",
+    "licence": "Licence Ouverte",
+    "telecharge_le": "2026-10-05",
+    "sha256": "49f3f06f5859b00ee7defb1f898678b4c72f265278cac58d86afffd826952f68",
+    "octets": 4528555,
+    "lignes": 0
+  },
+  "rncp_export_2026_10": {
+    "chemin": "data/raw/metiers/rncp_export_fiches_csv_2026-10-05.zip",
+    "url": "https://static.data.gouv.fr/resources/repertoire-national-des-certifications-professionnelles-et-repertoire-specifique/20261005-020002/export-fiches-csv-2026-10-05.zip",
+    "producteur": "France compétences, export des fiches RNCP et RS en CSV du 05/10/2026",
+    "licence": "Licence Ouverte v2.0",
+    "telecharge_le": "2026-10-05",
+    "sha256": "1cb8def696584e4cf2ace1c83cc3fc85d8935fd0f5564a40794d39f2310f2f21",
+    "octets": 9641656,
+    "lignes": 0
   }
 }

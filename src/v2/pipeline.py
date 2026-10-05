@@ -88,6 +88,7 @@ class EtatConversation:
     ids_rendus: list[str] = field(default_factory=list)
     sections: dict = field(default_factory=dict)            # sections de procédures rendues, tous tours (étape 6)
     mentions_suites: list[str] = field(default_factory=list)  # v2g : mentions de master rendues par suites (C4)
+    metiers_rendus: list[str] = field(default_factory=list)   # v2h : noeuds métier rendus par metiers (C5)
 
 
 class PanneModele(RuntimeError):
@@ -165,6 +166,11 @@ def _phrase(nom: str, args: dict, outils: Outils | None) -> str:
     if nom == "suites":
         return (f"je cherche les suites officielles de la licence {_court(str(a['mention']))}" if a.get("mention")
                 else "je cherche les suites officielles de cette licence")
+    if nom == "metiers":   # v2h
+        if a.get("metier"):
+            return f"je cherche le chemin vers le métier {_court(str(a['metier']))}"
+        return (f"je cherche les métiers du {_court(str(a['mention']))}" if a.get("mention")
+                else "je cherche les métiers de cette formation")
     if nom == "trouver_formation":
         return f"je retrouve « {_court(a.get('texte', ''))} »"
     if nom == "lire_fiche":
@@ -201,7 +207,7 @@ def trouve(nom: str, res) -> int | None:
         return len(res.ids)
     if nom == "chercher_connaissance":
         return len(m.get("sections") or [])
-    if nom in ("trouver_commune", "lister_valeurs", "suites"):
+    if nom in ("trouver_commune", "lister_valeurs", "suites", "metiers"):
         return m.get("nb")
     return None
 
@@ -227,6 +233,8 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
                 else _pluriel(n, "extrait", "trouvé") + " dans les pages officielles")
     if nom == "suites":
         return "aucune suite connue dans ma base" if n == 0 else f"{n} mention{'s' if n > 1 else ''} de master"
+    if nom == "metiers":
+        return "aucun métier relié dans ma base" if n == 0 else _pluriel(n, "métier", "trouvé")
     return ""
 
 
@@ -235,7 +243,7 @@ class Pipeline:
                  sommeil: Callable[[float], None] = time.sleep, prompt: str = "v1",
                  reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
-                 fil: bool = False):
+                 fil: bool = False, metiers: bool = False):
         from src.rag.scope_classifier import ScopeClassifier
         self.client = client
         self.outils = outils or Outils()
@@ -248,7 +256,10 @@ class Pipeline:
         if fil and not getattr(self.outils, "fil", False):
             raise ValueError("fil=True demande des outils construits avec Outils(fil=True)")
         self.fil = fil      # v2g (fil des maths, F2) : domaines, suites, contrôle C4
-        self.catalogue = catalogue(connaissance, conversation, fil)
+        if metiers and not getattr(self.outils, "metiers_actif", False):
+            raise ValueError("metiers=True demande des outils dont activer_metiers a été appelé")
+        self.metiers = metiers   # v2h (contrat Métiers) : outil metiers, contrôle C5
+        self.catalogue = catalogue(connaissance, conversation, fil, metiers)
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
@@ -356,6 +367,8 @@ class Pipeline:
                     res = self.outils.executer(nom, brut, etat)
                 etat.valeurs += res.valeurs
                 etat.ids_rendus += [i for i in res.ids if i not in etat.ids_rendus]
+                if self.metiers and nom == "metiers" and not res.erreur:
+                    etat.metiers_rendus += [m for m in res.meta.get("metiers_ids", []) if m not in etat.metiers_rendus]
                 if self.fil and nom == "suites" and not res.erreur:
                     etat.mentions_suites += [m for m in res.meta.get("mentions_master", [])
                                              if m not in etat.mentions_suites]
@@ -388,6 +401,10 @@ class Pipeline:
                 etat.messages_eleve)
         if self.fil:
             v["suites_non_adossees"] = self._suites_non_adossees(texte, etat)
+        if self.metiers:
+            v["metiers_non_adosses"] = vf.metiers_non_adosses(texte, self.outils.lexique_metiers,
+                                                               set(etat.metiers_rendus))
+            v["formulations_interdites"] = vf.formulations_interdites(texte, self.outils.lexique_metiers)
         trace["verifications"].append(v)
         return v
 
@@ -458,6 +475,10 @@ class Pipeline:
             trace["c4_declenche"] = bool(suites)
             trace["c4_seul"] = bool(suites) and not (v["non_adosses"] or v["mal_nommes"] or v["absences"]
                                                     or v.get("citations_invalides") or v.get("nombres_cites"))
+        if self.metiers:
+            c5 = vf.message_metiers(v["metiers_non_adosses"], v["formulations_interdites"])
+            procedure = " ".join(filter(None, [procedure, c5]))
+            trace["c5_declenche"] = bool(c5)
         if v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure:
             msgs += [{"role": "assistant", "content": brouillon},
                      {"role": "user", "content": message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"],
@@ -477,6 +498,8 @@ class Pipeline:
             a_retirer |= vf.phrases_a_retirer_procedure(v.get("citations_invalides", []), v.get("nombres_cites", []))
         if self.fil:
             a_retirer |= vf.phrases_a_retirer_suites(v.get("suites_non_adossees", []))
+        if self.metiers:
+            a_retirer |= vf.phrases_a_retirer_metiers(v.get("metiers_non_adosses", []) + v.get("formulations_interdites", []))
         if absences:
             if RETIRER_ABSENCE:
                 a_retirer |= set(v["absences"])
@@ -541,6 +564,12 @@ class Pipeline:
             vfin["suites_non_adossees"] = self._suites_non_adossees(reponse, etat)
             trace["garantie_suites"] = not vfin["suites_non_adossees"]
             trace["suites_nommees"] = [x["mention"] for x in vf.suites_nommees(reponse, self.outils.lexique_masters)]
+        if self.metiers:
+            vfin["metiers_non_adosses"] = vf.metiers_non_adosses(reponse, self.outils.lexique_metiers,
+                                                                  set(etat.metiers_rendus))
+            vfin["formulations_interdites"] = vf.formulations_interdites(reponse, self.outils.lexique_metiers)
+            trace["garantie_metiers"] = not (vfin["metiers_non_adosses"] or vfin["formulations_interdites"])
+            trace["metiers_nommes"] = [x["metier"] for x in vf.metiers_nommes(reponse, self.outils.lexique_metiers)]
         reponse = self._designer(reponse, etat, trace)
         trace["court_circuit"] = court_circuit
         trace["profil_apres"] = etat.profil.pour_le_modele()
