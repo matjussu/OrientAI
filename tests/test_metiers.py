@@ -394,7 +394,8 @@ def test_doctorat_part_de_masters_pas_de_licences(outils_relus):
 
 def test_meta_porte_attribution_et_sens(outils_relus):
     r = _appel(outils_relus, mention="master Actuariat")
-    assert r.meta["attribution"][0].startswith("Source des métiers cités : Onisep") and r.meta["sens"] == [mt.PRECISION_SENS]
+    assert r.meta["attributions"]["onisep_ideo_fiches_metiers"].startswith("Source des métiers cités : Onisep")
+    assert r.meta["sens"] == [mt.PRECISION_SENS] and "met:MET.861" in r.meta["minimale"]
     assert _appel(outils_relus, metier="enseignant-chercheur").meta["sens"] == []     # étape, pas un lien de l'Onisep
 
 
@@ -471,7 +472,8 @@ def test_pipeline_attribution_reecrite_puis_ajoutee_par_l_outil(outils_relus):
     sans = "Tu peux viser le métier d'actuaire."   # sans « master Actuariat » : C4 ne s'en mêle pas
     p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Actuariat"})]), sans, sans])
     r = p.repondre("Quels métiers après un master Actuariat ?", EtatConversation())
-    assert "viennent de l'Onisep" in m.recus[2]["messages"][-1]["content"]
+    consigne = m.recus[2]["messages"][-1]["content"]
+    assert "Cite la source de ces métiers" in consigne and "formation minimale" not in consigne.split("Cite la source")[1][:200]
     assert r["reponse"].startswith(sans) and "Source des métiers cités : Onisep" in r["reponse"]
     assert mt.PRECISION_SENS in r["reponse"] and r["trace"]["attribution_ajoutee"] and r["trace"]["garantie_metiers"]
 
@@ -560,3 +562,61 @@ def test_pipeline_sens_ajoute_quand_seule_la_phrase_de_sens_manque(outils_relus)
     r = p.repondre("Quels métiers après un master Mathématiques appliquées, statistique ?", EtatConversation())
     assert "formation minimale pour exercer" in m.recus[2]["messages"][-1]["content"]
     assert r["trace"]["sens_ajoute"] and mt.PRECISION_SENS in r["reponse"] and "attribution_ajoutee" not in r["trace"]
+
+
+# ── v0.4 ter (Matteo 11567) : l'attribution suit la source réelle du lien rendu ─────────────────────────────────────
+CIBLE2 = RACINE / "results/demo/2026-10-05-metiers-cible2"
+
+
+def _tour_cible2(passe: int, qid: str) -> str:
+    r = json.loads((CIBLE2 / f"reponses_v2h_passe{passe}.json").read_text(encoding="utf-8"))
+    ev = next(c for c in r["conversations"] if c["id"] == qid)["tours"][0]["evenements"]
+    return next(x["content"] for x in ev if x["type"] == "token")
+
+
+def test_sources_des_liens_rendus(outils_relus):
+    r = _appel(outils_relus, metier="professeur de mathématiques")
+    assert r.meta["sources_metiers"] == {"met:MET.85": ["devenirenseignant_2026"]} and r.meta["minimale"] == []
+    assert r.meta["sens"] == [] and "onisep_ideo_fiches_metiers" not in r.meta["attributions"]
+    assert mt.SOURCE_ETAPES.split(" : ")[0] in r.texte and "ne viennent pas de lui" in r.texte
+    r = _appel(outils_relus, metier="enseignant-chercheur")       # étape de l'arrêté, extrait d'accès de la fiche Onisep
+    assert r.meta["sources_metiers"] == {"met:MET.880": ["arrete_doctorat_2016", "onisep_ideo_fiches_metiers"]}
+    assert r.meta["minimale"] == []
+    r = _appel(outils_relus, mention="licence Mathématiques")
+    assert r.meta["sources_metiers"]["met:MET.85"] == ["devenirenseignant_2026"] and "met:MET.85" not in r.meta["minimale"]
+    assert r.meta["sources_metiers"]["met:MET.861"] == ["onisep_ideo_fiches_metiers"] and "met:MET.861" in r.meta["minimale"]
+
+
+@SANS_BASE
+def test_temoins_rejeu_q4_attribution_fautive(monkeypatch):
+    lex = mt.lexique(lecture(BASE))
+    p2 = vf.attribution_fautive(_tour_cible2(2, "Q4"), lex, {"met:MET.85"}, set())
+    assert any("formation minimale" in x["phrase"] for x in p2)
+    p1 = vf.attribution_fautive(_tour_cible2(1, "Q4"), lex, {"met:MET.85"}, set())
+    assert any("Selon l'Onisep, les étapes d'accès" in x["phrase"] for x in p1)
+    # Aucun métier rendu par une étape hors Onisep (Q3) : rien à relever.
+    assert not vf.attribution_fautive(_tour_cible2(1, "Q3"), lex, set(), {"met:MET.861"})
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "metier_laisse_passer")
+    assert not vf.attribution_fautive(_tour_cible2(2, "Q4"), lex, {"met:MET.85"}, set())
+
+
+def test_attribution_par_source():
+    lex = {"PROFESSEUR DE MATHS": ("met:MET.85", "professeur/e de maths ou de physique-chimie"),
+           "ACTUAIRE": ("met:MET.861", "actuaire")}
+    marques = {"met:MET.85": [mt.MARQUES_SOURCE["devenirenseignant_2026"]],
+               "met:MET.861": [mt.MARQUES_SOURCE["onisep_ideo_fiches_metiers"]]}
+    assert vf.sans_attribution("Selon l'Onisep, professeur de maths, c'est bac+5.", lex, marques)
+    assert not vf.sans_attribution("Professeur de maths : CAPES puis M2E (devenirenseignant.gouv.fr).", lex, marques)
+    assert vf.sans_attribution("Actuaire, selon le ministère.", lex, marques)
+    assert not vf.sans_attribution("Actuaire, selon l'Onisep.", lex, marques)
+
+
+def test_pipeline_q4_attribution_fautive_reecrite_puis_retiree(outils_relus):
+    from src.v2.pipeline import EtatConversation
+    brouillon = _tour_cible2(2, "Q4")
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"metier": "professeur de mathématiques"})]),
+                                         brouillon, brouillon])
+    r = p.repondre("Je veux être prof de maths au lycée, je fais quoi ?", EtatConversation())
+    assert "autre source" in m.recus[2]["messages"][-1]["content"]
+    assert "cité comme la formation minimale" not in r["reponse"] and r["trace"]["garantie_metiers"]
+    assert "Selon l'Onisep" not in r["reponse"] or "formation minimale" not in r["reponse"]

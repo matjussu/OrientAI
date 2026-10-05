@@ -89,8 +89,10 @@ class EtatConversation:
     sections: dict = field(default_factory=dict)            # sections de procédures rendues, tous tours (étape 6)
     mentions_suites: list[str] = field(default_factory=list)  # v2g : mentions de master rendues par suites (C4)
     metiers_rendus: list[str] = field(default_factory=list)   # v2h : noeuds métier rendus par metiers (C5)
-    metiers_attribution: list[str] = field(default_factory=list)  # v2h (v0.4) : ligne de source rendue par metiers
-    metiers_sens: list[str] = field(default_factory=list)         # v2h (v0.4 bis) : phrase de sens d'un lien Onisep rendu
+    metiers_attribution: dict = field(default_factory=dict)  # v2h (v0.4 ter) : lignes de source rendues par metiers
+    metiers_sens: list[str] = field(default_factory=list)    # v2h (v0.4 bis) : phrase de sens d'un lien Onisep rendu
+    metiers_sources: dict = field(default_factory=dict)      # v2h (v0.4 ter) : métier -> sources du lien qui l'a rendu
+    metiers_minimale: list[str] = field(default_factory=list)  # v2h (v0.4 ter) : métiers rendus par un lien Onisep
 
 
 class PanneModele(RuntimeError):
@@ -371,9 +373,11 @@ class Pipeline:
                 etat.ids_rendus += [i for i in res.ids if i not in etat.ids_rendus]
                 if self.metiers and nom == "metiers" and not res.erreur:
                     etat.metiers_rendus += [m for m in res.meta.get("metiers_ids", []) if m not in etat.metiers_rendus]
-                    etat.metiers_attribution += [x for x in res.meta.get("attribution", [])
-                                                 if x not in etat.metiers_attribution]
+                    etat.metiers_attribution.update(res.meta.get("attributions", {}))
                     etat.metiers_sens += [x for x in res.meta.get("sens", []) if x not in etat.metiers_sens]
+                    for m, srcs in res.meta.get("sources_metiers", {}).items():
+                        etat.metiers_sources[m] = sorted(set(etat.metiers_sources.get(m, [])) | set(srcs))
+                    etat.metiers_minimale += [m for m in res.meta.get("minimale", []) if m not in etat.metiers_minimale]
                 if self.fil and nom == "suites" and not res.erreur:
                     etat.mentions_suites += [m for m in res.meta.get("mentions_master", [])
                                              if m not in etat.mentions_suites]
@@ -411,10 +415,20 @@ class Pipeline:
                                                                set(etat.metiers_rendus))
             v["formulations_interdites"] = vf.formulations_interdites(texte, self.outils.lexique_metiers)
             v["fausses_absences"] = vf.fausses_absences(texte, self.outils.lexique_metiers)
-            v["sans_attribution"] = vf.sans_attribution(texte, self.outils.lexique_metiers)
-            v["sans_sens"] = vf.sans_sens(texte, self.outils.lexique_metiers) if etat.metiers_sens else []
+            v.update(self._c5_source(texte, etat))
         trace["verifications"].append(v)
         return v
+
+    def _c5_source(self, texte: str, etat: EtatConversation) -> dict:
+        """C5, source et sens (contrat Métiers v0.4 ter, 11567) : l'attribution suit la source réelle du lien rendu ;
+        la phrase de sens ne vaut que pour un métier rendu par un lien de l'Onisep."""
+        from src.v2.metiers import MARQUES_SOURCE, SOURCE_FICHES
+        lex, minimale = self.outils.lexique_metiers, set(etat.metiers_minimale)
+        marques = {m: [MARQUES_SOURCE.get(s, (s,)) for s in srcs] for m, srcs in etat.metiers_sources.items()}
+        hors_onisep = {m for m, srcs in etat.metiers_sources.items() if any(s != SOURCE_FICHES for s in srcs)}
+        return {"sans_attribution": vf.sans_attribution(texte, lex, marques),
+                "sans_sens": [x for x in vf.sans_sens(texte, lex) if x["noeud"] in minimale] if etat.metiers_sens else [],
+                "attribution_fautive": vf.attribution_fautive(texte, lex, hors_onisep, minimale)}
 
     def _suites_non_adossees(self, texte: str, etat: EtatConversation) -> list[dict]:
         """C4 (v2g) : adossée = rendue par suites, ou mention d'un master rendu dans la conversation."""
@@ -485,7 +499,7 @@ class Pipeline:
                                                     or v.get("citations_invalides") or v.get("nombres_cites"))
         if self.metiers:
             c5 = vf.message_metiers(v["metiers_non_adosses"], v["formulations_interdites"], v["fausses_absences"],
-                                    v["sans_attribution"], v["sans_sens"])
+                                    v["sans_attribution"], v["sans_sens"], v["attribution_fautive"])
             procedure = " ".join(filter(None, [procedure, c5]))
             trace["c5_declenche"] = bool(c5)
         if v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure:
@@ -509,7 +523,7 @@ class Pipeline:
             a_retirer |= vf.phrases_a_retirer_suites(v.get("suites_non_adossees", []))
         if self.metiers:
             a_retirer |= vf.phrases_a_retirer_metiers(v.get("metiers_non_adosses", []) + v.get("formulations_interdites", [])
-                                                      + v.get("fausses_absences", []))
+                                                      + v.get("fausses_absences", []) + v.get("attribution_fautive", []))
         if absences:
             if RETIRER_ABSENCE:
                 a_retirer |= set(v["absences"])
@@ -523,11 +537,16 @@ class Pipeline:
             # Contrat Métiers v0.4, 6.5 (et v0.4 bis, 11562) : la source et la phrase de sens sont celles que l'outil a
             # rendues, reprises telles quelles (« formation minimale »), jamais rédigées ici. Les phrases « suffisante »
             # sont retirées juste avant : une réponse ne porte jamais les deux.
-            ajout = []
-            if etat.metiers_attribution and vf.sans_attribution(texte, self.outils.lexique_metiers):
-                ajout += etat.metiers_attribution
+            from src.v2.metiers import SOURCE_FICHES
+            ajout, c5 = [], self._c5_source(texte, etat)
+            for x in c5["sans_attribution"]:
+                for sid in etat.metiers_sources.get(x["noeud"], []):
+                    ligne = etat.metiers_attribution.get(sid if sid == SOURCE_FICHES else f"{sid}|{x['noeud']}")
+                    if ligne and ligne not in ajout:
+                        ajout.append(ligne)
+            if ajout:
                 trace["attribution_ajoutee"] = True
-            if etat.metiers_sens and vf.sans_sens(texte, self.outils.lexique_metiers):
+            if c5["sans_sens"]:
                 ajout += etat.metiers_sens
                 trace["sens_ajoute"] = True
             if ajout:
@@ -592,11 +611,10 @@ class Pipeline:
                                                                   set(etat.metiers_rendus))
             vfin["formulations_interdites"] = vf.formulations_interdites(reponse, self.outils.lexique_metiers)
             vfin["fausses_absences"] = vf.fausses_absences(reponse, self.outils.lexique_metiers)
-            vfin["sans_attribution"] = vf.sans_attribution(reponse, self.outils.lexique_metiers)
-            vfin["sans_sens"] = vf.sans_sens(reponse, self.outils.lexique_metiers) if etat.metiers_sens else []
+            vfin.update(self._c5_source(reponse, etat))
             trace["garantie_metiers"] = not (vfin["metiers_non_adosses"] or vfin["formulations_interdites"]
                                              or vfin["fausses_absences"] or vfin["sans_attribution"]
-                                             or vfin["sans_sens"])
+                                             or vfin["sans_sens"] or vfin["attribution_fautive"])
             trace["metiers_nommes"] = [x["metier"] for x in vf.metiers_nommes(reponse, self.outils.lexique_metiers)]
         reponse = self._designer(reponse, etat, trace)
         trace["court_circuit"] = court_circuit

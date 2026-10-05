@@ -567,9 +567,15 @@ REECRITURE_ABSENCES = ("Ces phrases disent qu'un métier n'est pas dans ma base,
 REECRITURE_SENS = ("Ces métiers sont cités par l'Onisep : {liste}. Dis-le avec le sens de la source : ils sont « accessibles "
                    "avec ce diplôme, selon l'Onisep », qui le cite comme formation minimale pour exercer le métier ; "
                    "jamais « suffisante », et ce n'est pas ce que font les diplômés.")
-REECRITURE_ATTRIBUTION = ("Ces métiers viennent de l'Onisep : {liste}. Cite la source (« selon l'Onisep ») et garde son "
-                          "sens : le diplôme est la formation minimale pour exercer le métier, pas une formation "
-                          "suffisante, et ce n'est pas ce que font les diplômés.")
+# v0.4 ter (Matteo 11567) : la consigne d'attribution ne porte plus la phrase de sens (« formation minimale ») : au
+# rejeu Q3 + Q4, elle a fait écrire « selon l'Onisep, le master M2E [...] formation minimale » pour un lien du ministère.
+REECRITURE_ATTRIBUTION = ("Cite la source de ces métiers telle que l'outil metiers la donne pour chacun : {liste}. L'Onisep "
+                          "pour un diplôme qu'il cite ; le ministère ou l'arrêté pour un chemin par étapes (concours, "
+                          "master M2E, doctorat).")
+REECRITURE_ATTRIBUTION_FAUTIVE = ("Ces phrases attribuent à l'Onisep, ou présentent comme « formation minimale », ce qui "
+                                  "vient d'une autre source : {liste}. Les étapes (concours, master M2E) viennent de la "
+                                  "source que l'outil indique ; « formation minimale » ne vaut que pour un diplôme que "
+                                  "l'Onisep cite.")
 # Formulations interdites dans une phrase qui nomme un métier (contrat Métiers, R2 et 9), texte minuscule sans accents.
 # v0.4 (banc du 05/10, Q3 passe 3) : « formation suffisante » renverse le sens de la source (formation minimale).
 _INTERDITES = re.compile(r"debouches? observ|les diplomes? (?:deviennent|devient|sont devenus)|\d+ ?% des diplomes"
@@ -649,11 +655,40 @@ def fausses_absences(texte: str, lexique: dict[str, tuple[str, str]]) -> list[di
     return [x for x in metiers_nommes(texte, lexique) if _ABSENCE_BASE.search(_sans_accents(x["phrase"]))]
 
 
-def sans_attribution(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict]:
-    """C5 (v0.4, c4 du banc) : un métier de l'Onisep est nommé et l'Onisep n'est cité nulle part dans la réponse."""
-    if _sabotage() == "metier_laisse_passer" or "onisep" in _sans_accents(texte):
+def sans_attribution(texte: str, lexique: dict[str, tuple[str, str]],
+                     marques: dict[str, list[tuple[str, ...]]] | None = None) -> list[dict]:
+    """C5 (v0.4, c4 du banc) : un métier est nommé et sa source n'est citée nulle part dans la réponse.
+    v0.4 ter (11567) : `marques` donne, par métier rendu, les marques de chaque source de son lien ; il faut l'une des
+    marques de chacune. Sans `marques` : l'Onisep (comportement v0.4)."""
+    if _sabotage() == "metier_laisse_passer":
         return []
-    return metiers_nommes(texte, lexique)
+    t = _sans_accents(texte)
+    if marques is None:
+        return [] if "onisep" in t else metiers_nommes(texte, lexique)
+    return [x for x in metiers_nommes(texte, lexique)
+            if any(not any(m in t for m in source) for source in marques.get(x["noeud"], []))]
+
+
+_ETAPE = re.compile(r"\bcapes\b|\bconcours\b|\bm2e\b|\binspe\b|etapes? d.acces")
+
+
+def attribution_fautive(texte: str, lexique: dict[str, tuple[str, str]], hors_onisep: set[str],
+                        minimale: set[str]) -> list[dict]:
+    """C5 (v0.4 ter, 11567) : quand l'outil a rendu un métier par une étape d'une autre source que l'Onisep
+    (`hors_onisep`), une phrase qui attribue à l'Onisep une étape (concours, M2E, Inspé), ou qui dit « formation
+    minimale » en nommant un métier qui n'a pas été rendu par un lien de l'Onisep (`minimale`). Rejeu Q3 + Q4 : « Selon
+    l'Onisep, les étapes d'accès sont les suivantes », « le master M2E [...] cité comme la formation minimale »."""
+    if _sabotage() == "metier_laisse_passer" or not hors_onisep:
+        return []
+    noms = {}
+    for x in metiers_nommes(texte, lexique):
+        noms.setdefault(x["phrase"], set()).add(x["noeud"])
+    out = []
+    for ph in _phrases(texte):
+        t = _sans_accents(ph)
+        if ("onisep" in t and _ETAPE.search(t)) or (_SENS.search(t) and noms.get(ph, set()) - minimale):
+            out.append({"phrase": ph, "metier": "", "noeud": ""})
+    return out
 
 
 def phrases_a_retirer_metiers(fautes: list[dict]) -> set[str]:
@@ -662,7 +697,8 @@ def phrases_a_retirer_metiers(fautes: list[dict]) -> set[str]:
 
 
 def message_metiers(non_adosses: list[dict], interdites: list[dict], absences: list[dict] | None = None,
-                    sans_source: list[dict] | None = None, sens: list[dict] | None = None) -> str:
+                    sans_source: list[dict] | None = None, sens: list[dict] | None = None,
+                    fautives: list[dict] | None = None) -> str:
     parts = []
     if non_adosses:
         parts.append(REECRITURE_METIERS.format(liste=", ".join(dict.fromkeys(x["metier"] for x in non_adosses))))
@@ -675,4 +711,7 @@ def message_metiers(non_adosses: list[dict], interdites: list[dict], absences: l
         parts.append(REECRITURE_ATTRIBUTION.format(liste=", ".join(dict.fromkeys(x["metier"] for x in sans_source))))
     if sens:
         parts.append(REECRITURE_SENS.format(liste=", ".join(dict.fromkeys(x["metier"] for x in sens))))
+    if fautives:
+        parts.append(REECRITURE_ATTRIBUTION_FAUTIVE.format(liste=" ; ".join(dict.fromkeys(f"« {x['phrase']} »"
+                                                                                         for x in fautives))))
     return " ".join(parts)

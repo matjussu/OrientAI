@@ -1,5 +1,18 @@
 # Contrat de données Métiers (fil des maths, structure pour tous les domaines)
 
+**Version 0.4 ter (05/10/2026, soir) : l'attribution suit la source réelle du lien rendu (Matteo 11567).** Au rejeu Q3
++ Q4, deux réponses attribuaient à l'Onisep ce qui vient du ministère (« le master M2E [...] cité comme la formation
+minimale », « selon l'Onisep, les étapes d'accès »). Désormais :
+- l'outil rend, par métier, les sources du lien qui l'a rendu (`sources_metiers`) et les métiers rendus par une
+  formation minimale de l'Onisep (`minimale`) ; la sortie métier vers parcours dit la source des étapes ;
+- C5 exige la citation de chaque source du lien (Onisep, ministère, arrêté), relève l'attribution fautive (Onisep avec
+  une étape ; « formation minimale » pour un métier hors lien Onisep), réécrit puis retire ; la consigne d'attribution
+  ne porte plus la phrase de sens ;
+- MET.880 (enseignant-chercheur) : l'étape doctorat vient de l'arrêté, mais l'extrait d'accès relu L5 vient de la fiche
+  Onisep elle-même ; il est donc attribué à l'Onisep, sans phrase de sens. MET.85 ne relève que du ministère.
+Code seul, base inchangée (`c44cb994d85e`). Tests ciblés seulement (consigne de Matteo 11567 : ni sabotages ni preuve
+d'identité rejoués).
+
 **Version 0.4 bis (05/10/2026, soir) : après le banc ciblé (ROUGE), Matteo 11562 « oui go » sur cinq points.**
 - C5 cherche les formulations de **sens** interdites (« formation suffisante », « les diplômés deviennent », « débouchés
   observés ») dans **toute la réponse** dès qu'un métier y est nommé (banc ciblé, Q3 passe 3 : la phrase fautive ne
