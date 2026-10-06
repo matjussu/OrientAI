@@ -25,7 +25,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 JOURNAL = Path(os.environ.get("AB_JOURNAL") or ICI / "ab_appels.jsonl")      # autre fichier pour un essai à blanc
 PASSE1 = ICI / "reponses_passe1.json"
-PLAFOND_USD = 1.00
+PLAFOND_USD = 1.40         # relevé de 1,00 à 1,40 par Jarvis le 06/10 après l'incident (2 tours perdus comptés 0,20)
 MARGE_TOUR_USD = 0.20          # le tour le plus cher de la passe 1 : 0,186 USD
 QUESTIONS = {"Q1.2": ("Q1", 2), "Q2.1": ("Q2", 1), "Q8.1": ("Q8", 1), "Q10.1": ("Q10", 1)}
 
