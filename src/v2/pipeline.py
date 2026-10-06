@@ -97,6 +97,9 @@ class EtatConversation:
     metiers_couples: dict = field(default_factory=dict)      # métier -> diplômes rendus (niveau, mention, source, via)
     metiers_niveaux: dict = field(default_factory=dict)      # métier -> niveau d'accès rendu
     metiers_textes: dict = field(default_factory=dict)       # métier -> source -> texte rendu sous cette source
+    # v2i (contrat Métiers v0.6) : enregistrements citables rendus par metiers, et textes de tous les outils (F2).
+    metiers_enregistrements: dict = field(default_factory=dict)
+    textes_outils: list = field(default_factory=list)
 
 
 def noter_resultat(nom: str, res, etat: EtatConversation, fil: bool, metiers: bool) -> None:
@@ -107,6 +110,8 @@ def noter_resultat(nom: str, res, etat: EtatConversation, fil: bool, metiers: bo
     etat.ids_rendus += [i for i in res.ids if i not in etat.ids_rendus]
     if res.erreur:
         return
+    etat.textes_outils.append(res.texte)
+    etat.metiers_enregistrements.update(res.meta.get("enregistrements") or {})
     if metiers and nom == "metiers":
         etat.metiers_rendus += [m for m in res.meta.get("metiers_ids", []) if m not in etat.metiers_rendus]
         etat.metiers_attribution.update(res.meta.get("attributions", {}))
@@ -291,7 +296,7 @@ class Pipeline:
                  sommeil: Callable[[float], None] = time.sleep, prompt: str = "v1",
                  reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
-                 fil: bool = False, metiers: bool = False):
+                 fil: bool = False, metiers: bool = False, sources_par_lien: bool = False):
         from src.rag.scope_classifier import ScopeClassifier
         self.client = client
         self.outils = outils or Outils()
@@ -307,7 +312,11 @@ class Pipeline:
         if metiers and not getattr(self.outils, "metiers_actif", False):
             raise ValueError("metiers=True demande des outils dont activer_metiers a été appelé")
         self.metiers = metiers   # v2h (contrat Métiers) : outil metiers, contrôle C5
-        self.catalogue = catalogue(connaissance, conversation, fil, metiers)
+        if sources_par_lien and not (metiers and connaissance and getattr(self.outils, "metiers_v06", False)):
+            raise ValueError("sources_par_lien=True demande metiers, connaissance et activer_metiers(v06=True)")
+        # v2i (contrat Métiers v0.6) : enregistrements cités [[id]], rendus par le code, contrôles de fait F1 à F8.
+        self.sources_par_lien = sources_par_lien
+        self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien)
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
@@ -436,17 +445,34 @@ class Pipeline:
         v["absences"] = vf.absences(texte) if motif else []
         v["motif_absence"] = motif
         if self.connaissance:
-            v["citations_invalides"] = vf.citations_invalides(texte, etat.sections)
+            rendues = {**etat.sections, **etat.metiers_enregistrements} if self.sources_par_lien else etat.sections
+            v["citations_invalides"] = vf.citations_invalides(texte, rendues)
             v["nombres_cites"] = vf.nombres_hors_section(texte, etat.sections, etat.messages_eleve)
             v["signal_c3"] = vf.faits_non_cites(
                 texte, [o.get("texte") or "" for o in trace["outils"]] + [s["texte"] for s in etat.sections.values()],
                 etat.messages_eleve)
         if self.fil:
             v["suites_non_adossees"] = self._suites_non_adossees(texte, etat)
-        if self.metiers:
+        if self.sources_par_lien:
+            v.update(self._f06(texte, etat))
+        elif self.metiers:
             v.update(self._c5(texte, etat))
         trace["verifications"].append(v)
         return v
+
+    def _f06(self, texte: str, etat: EtatConversation) -> dict:
+        """Contrôles de fait de la v0.6 (contrat Métiers v0.6, 4.2), lus contre ce que les outils ont rendu."""
+        lex = self.outils.lexique_metiers
+        a = vf.AnalyseC5(texte, lex, getattr(self.outils, "lexique_diplomes", None))
+        couples, _ = vf.couples_et_niveaux(a, etat.metiers_couples, etat.metiers_niveaux, etat.metiers_textes)
+        return {"F2_metier": vf.metiers_non_adosses_v06(texte, lex, set(etat.metiers_rendus), etat.textes_outils),
+                "F3_couple": couples + vf.couples_cites_v06(a, etat.metiers_enregistrements),
+                "F4_niveau": vf.niveaux_v06(a, etat.metiers_niveaux),
+                "F6_sens": vf.sens_v06(texte, lex),
+                "F7_voie": vf.voie_v06(a, vf.voies_reliees(etat.metiers_couples, lex)),
+                "F8_temps": vf.temps_eleve(a), "absence_metier": vf.fausses_absences(texte, lex),
+                "mention_inconnue": vf.mentions_inconnues(texte, self.outils.lexique_masters,
+                                                          getattr(self.outils, "lexique_diplomes", None), lex)}
 
     def _c5(self, texte: str, etat: EtatConversation) -> dict:
         """C5 entier (contrat Métiers v0.4 à v0.5) : une analyse de la réponse, lue contre ce que l'outil metiers a rendu
@@ -529,7 +555,8 @@ class Pipeline:
         trace["brouillons"].append(brouillon)
         v = self._controler(brouillon, etat, eleve, trace)
         final = brouillon
-        procedure = (vf.message_citations(v["citations_invalides"], v["nombres_cites"])
+        procedure = ((vf.message_citations_v06(v["citations_invalides"]) if self.sources_par_lien
+                      else vf.message_citations(v["citations_invalides"], v["nombres_cites"]))
                      if self.connaissance else "")
         if self.fil:
             suites = vf.message_suites(v["suites_non_adossees"])
@@ -538,7 +565,11 @@ class Pipeline:
             trace["c4_declenche"] = bool(suites)
             trace["c4_seul"] = bool(suites) and not (v["non_adosses"] or v["mal_nommes"] or v["absences"]
                                                     or v.get("citations_invalides") or v.get("nombres_cites"))
-        if self.metiers:
+        if self.sources_par_lien:
+            f06 = vf.message_v06(v)
+            procedure = " ".join(filter(None, [procedure, f06]))
+            trace["f06_declenche"] = sorted(k for k in vf.F06_REECRIT if v.get(k))
+        elif self.metiers:
             # v0.5 (décision de Jarvis du 06/10) : source ou sens absents sont des OMISSIONS, complétées par le code
             # (ligne de source, phrase de sens rendues par l'outil, v0.4) sans réécriture ; la réécriture reste réservée
             # aux affirmations fausses ou interdites. Mesure : passe 1, 1 réécriture évitée sur 12 (Q6.1).
@@ -557,7 +588,7 @@ class Pipeline:
             trace["brouillons"].append(final)
             v2 = self._controler(final, etat, eleve, trace)
             final = self._nettoyer(final, v2, etat, eleve, trace, absences=True)
-        elif self.metiers:
+        elif self.metiers and not self.sources_par_lien:
             # Sans réécriture, le brouillon passe quand même par le nettoyage, qui n'y retire rien (tout relevé à
             # retirer aurait déclenché la réécriture) et y ajoute la source et le sens omis.
             final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
@@ -566,7 +597,7 @@ class Pipeline:
     def _substituer_r2(self, texte: str, etat: EtatConversation, trace: dict) -> str:
         """Table fermée de substitutions R2 (contrat Métiers 17, validée par Jarvis le 06/10), AVANT les contrôles : les
         contrôles et le secours voient le texte substitué ; chaque substitution est inscrite dans la trace."""
-        if not self.metiers:
+        if not self.metiers or self.sources_par_lien:
             return texte
         from src.v2.metiers import SOURCE_FICHES
         texte, subs = vf.substituer_r2(texte, SOURCE_FICHES in etat.metiers_attribution, set(etat.metiers_minimale),
@@ -584,7 +615,9 @@ class Pipeline:
             a_retirer |= vf.phrases_a_retirer_procedure(v.get("citations_invalides", []), v.get("nombres_cites", []))
         if self.fil:
             a_retirer |= vf.phrases_a_retirer_suites(v.get("suites_non_adossees", []))
-        if self.metiers:
+        if self.sources_par_lien:
+            a_retirer |= vf.phrases_a_retirer_metiers([x for k in vf.F06_RETIRE for x in v.get(k, [])])
+        elif self.metiers:
             a_retirer |= vf.phrases_a_retirer_metiers([x for k in RETIRES_C5 for x in v.get(k, [])])
         if absences:
             if RETIRER_ABSENCE:
@@ -595,12 +628,12 @@ class Pipeline:
             a_retirer |= vf.phrases_dependantes(texte, a_retirer)
         if v["non_adosses"] or a_retirer:
             texte, retirees = retirer_phrases(texte, etat.valeurs, eleve, a_retirer)
-            if self.metiers:
+            if self.metiers and not self.sources_par_lien:
                 texte = vf.titres_orphelins(texte)       # un sous-titre resté seul avec sa source part aussi
             trace["phrases_retirees"] = retirees
             if not texte.strip():
                 texte = REPONSE_VIDE
-        if self.metiers:
+        if self.metiers and not self.sources_par_lien:
             # Contrat Métiers v0.4, 6.5 (et v0.4 bis, 11562) : la source et la phrase de sens sont celles que l'outil a
             # rendues, reprises telles quelles (« formation minimale »), jamais rédigées ici. Les phrases « suffisante »
             # sont retirées juste avant : une réponse ne porte jamais les deux.
@@ -668,19 +701,31 @@ class Pipeline:
         trace["garantie_adosses"] = not vfin["non_adosses"]
         if self.connaissance:
             # Garanties recomptées sur le texte cité, puis rendu des citations en sources lisibles (E6-4 = a).
-            vfin["citations_invalides"] = vf.citations_invalides(reponse, etat.sections)
+            rendues = {**etat.sections, **etat.metiers_enregistrements} if self.sources_par_lien else etat.sections
+            vfin["citations_invalides"] = vf.citations_invalides(reponse, rendues)
             vfin["nombres_cites"] = vf.nombres_hors_section(reponse, etat.sections, etat.messages_eleve)
             trace["garantie_citations"] = not vfin["citations_invalides"]
             trace["reponse_citee"] = reponse
             trace["citations"] = [i for i, _ in vf.citations(reponse)]
-            reponse, trace["sources_procedures"] = vf.rendre_citations(reponse, etat.sections,
-                                                                        self.outils.corpus.sources)
+            if self.sources_par_lien:
+                reponse, trace["sources_procedures"], trace["sources_metiers"] = vf.rendre_citations_v06(
+                    reponse, etat.sections, self.outils.corpus.sources, etat.metiers_enregistrements)
+            else:
+                reponse, trace["sources_procedures"] = vf.rendre_citations(reponse, etat.sections,
+                                                                            self.outils.corpus.sources)
             trace["repli_lexical"] = sum(1 for o in trace["outils"] if (o.get("meta") or {}).get("repli_lexical"))
         if self.fil:
             vfin["suites_non_adossees"] = self._suites_non_adossees(reponse, etat)
             trace["garantie_suites"] = not vfin["suites_non_adossees"]
             trace["suites_nommees"] = [x["mention"] for x in vf.suites_nommees(reponse, self.outils.lexique_masters)]
-        if self.metiers:
+        if self.sources_par_lien:
+            vfin.update(self._f06(trace.get("reponse_citee", reponse), etat))
+            # v0.6 (contrat 4.2) : aucun relevé actif ne reste ; la garantie ne prétend rien sur ce qu'aucun contrôle
+            # ne voit (contrat 4.3).
+            trace["garantie_metiers"] = not any(vfin[k] for k in vf.F06_REECRIT)
+            trace["metiers_nommes"] = [x["metier"] for x in vf.metiers_nommes(reponse, self.outils.lexique_metiers)]
+            reponse = self._source_onisep(reponse, trace)
+        elif self.metiers:
             vfin.update(self._c5(reponse, etat))
             # v0.5 (contrat 14.2) : la garantie couvre tous les relevés de C5, couples, niveaux et temps compris.
             trace["garantie_metiers"] = not any(vfin[k] for k in (*RETIRES_C5, "sans_attribution", "sans_sens"))
@@ -697,6 +742,22 @@ class Pipeline:
                 sources.setdefault((p["id"], p["source_id"]), {"id": p["id"], "source_id": p["source_id"]})
         return {"reponse": reponse, "sources": list(sources.values()), "trace": trace}
 
+
+    def _source_onisep(self, reponse: str, trace: dict) -> str:
+        """Contrat v0.6, 3.3 : un métier nommé sans aucune citation de l'Onisep fait ajouter la ligne de l'Onisep à la
+        liste des sources (une entrée de liste, jamais une phrase de la prose). Levier `source_onisep_absente`."""
+        from src.v2 import metiers as mt
+        if not trace.get("metiers_nommes") or vf._sabotage() == "source_onisep_absente":
+            return reponse
+        met = trace.setdefault("sources_metiers", [])
+        if any(x["source_id"] == mt.SOURCE_FICHES for x in met):
+            return reponse
+        lib, url, lic = self.outils.base.con.execute("SELECT libelle, url, licence FROM source WHERE source_id = ?",
+                                                     (mt.SOURCE_FICHES,)).fetchone()
+        met.append({"source_id": mt.SOURCE_FICHES, "url": url, "nom": "Onisep", "titre": f"{lib}, licence {lic}"})
+        trace["source_onisep_ajoutee"] = True
+        ligne = f"- Onisep : {lib}, {url} (licence {lic})"
+        return reponse.rstrip() + ("\n" if "\n\nSources :\n" in reponse else "\n\nSources :\n") + ligne
 
     def _designer(self, reponse: str, etat: EtatConversation, trace: dict) -> str:
         """Lot B (contrat 1.3) : formations désignées par le texte final, puis marqueurs retirés. Rend le texte affiché.

@@ -687,3 +687,379 @@ def formes_exclues() -> dict[str, dict]:
     from pathlib import Path
     chemin = Path(__file__).with_name("metiers_formes_exclues.json")
     return {x["forme"]: x for x in json.loads(chemin.read_text(encoding="utf-8"))["formes"]}
+
+
+# ── v0.6 (contrat Métiers v0.6, sections 2 et 3) : un enregistrement par lien ou par fait, cité [[id]] ─────────────
+# Le texte rendu au modèle porte l'identifiant de chaque fait en tête de ligne et la relation en mots fixes ; la source,
+# la relation et le lien vers la page officielle sont rendus par le code (`verificateur.rendre_citations_v06`).
+# Aucune phrase de sens imposée, aucune ligne « Source » : la v0.5 reste servie à l'identique en v2h.
+import hashlib
+from pathlib import Path
+
+PAGES = json.loads(Path(__file__).with_name("metiers_pages.json").read_text(encoding="utf-8"))["pages"]
+# Organisme affiché pour chaque source des vues métiers (libellés relus par Matteo, contrat v0.6 3.2, 11645). Le test
+# exige que ces clés soient exactement les sources lues par les vues métiers de la base.
+ORGANISMES = {"onisep_ideo_fiches_metiers": "Onisep", "devenirenseignant_2026": "Ministère de l'Éducation nationale",
+              "arrete_doctorat_2016": "Légifrance", "annexe_compat_licence_master_2026": "MESR"}
+V06_TETE_FORMATION = "Métiers de {quoi} : conditions d'accès selon des sources officielles, pas le devenir des diplômés."
+V06_DIRECTS = "Formation minimale (Onisep) pour ces métiers :"
+V06_SANS_DIRECT = "L'Onisep ne cite cette mention comme formation minimale d'aucun métier relié."
+V06_SUITES = ("Masters compatibles avec cette licence (MESR, arrêté du 29/06/2026), et les métiers dont chacun est la "
+              "formation minimale (Onisep) :")
+V06_ETAPES = "Accès par étapes (dans l'ordre) :"
+V06_VOIE_RELIEE = " (voie reliée : {reliee} seulement ; {autre} n'est pas reliée)"
+V06_CONDITIONS = "Conditions et extraits officiels de ces étapes : appelle metiers avec le métier."
+V06_TETE_METIER = "Métier : {libelle}."
+V06_NIVEAU = "{id} niveau d'accès (fiche Onisep) : {niveau}."
+V06_MINIMALES = "Formation minimale (Onisep), parmi les mentions de ma base ; liste limitée, la fiche en cite d'autres :"
+V06_MINIMALES_SANS_VOIE = ("Formation minimale (Onisep), parmi les mentions de ma base ; liste limitée, la fiche peut en "
+                           "citer d'autres :")
+V06_COMPAT = "Licences compatibles avec ces masters (MESR, arrêté du 29/06/2026) :"
+V06_VOIE_FICHE = "{id} voie d'accès (texte de la fiche Onisep) : « {texte} »"
+V06_SANS_SALAIRE = "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier."
+DISCIPLINES_NOM = {"mathematiques": "celle des mathématiques", "physique-chimie": "celle de la physique-chimie"}
+
+
+def ident(prefixe: str, cle: str) -> str:
+    """Identifiant stable d'un enregistrement : préfixe de relation et 8 caractères du sha256 de la clé de la donnée
+    (contrat v0.6, 2.1). Levier `metiers_ids_collision` : 1 caractère, pour voir le contrôle de collision échouer."""
+    n = 1 if _sabotage() == "metiers_ids_collision" else 8
+    return f"{prefixe}-{hashlib.sha256(cle.encode('utf-8')).hexdigest()[:n]}"
+
+
+def cles_enregistrements(con) -> dict[str, str]:
+    """Toutes les clés des enregistrements que l'outil peut rendre, par identifiant. Contrôle bloquant : deux clés pour
+    un identifiant, et la v2i refuse de démarrer (mesure du 06/10 sur c44cb994d85e : 972 clés, 972 identifiants)."""
+    cles: list[tuple[str, str]] = []
+    cles += [("m", f"{d}|{v}|accessible_avec") for d, v in con.execute("SELECT de, metier FROM metier_lu")]
+    cles += [("e", f"{d}|{v}|poursuite_possible") for d, v in con.execute("SELECT de, vers FROM etape_lue")]
+    cles += [("e", f"etape_groupe|{v}") for (v,) in con.execute(
+        "SELECT DISTINCT vers FROM etape_lue WHERE type_de = 'diplome_national'")]
+    cles += [("c", f"{d}|{v}|compatible_reglementaire") for d, v in con.execute(
+        "SELECT de, vers FROM lien_lu WHERE nature = 'compatible_reglementaire'")]
+    cles += [("f", f"{p}|{i}|{o}") for p, i, o in con.execute("SELECT portee, indicateur, origine FROM fait_metier_lu")]
+    out: dict[str, str] = {}
+    for prefixe, cle in cles:
+        i = ident(prefixe, cle)
+        if i in out and out[i] != cle:
+            raise ValueError(f"identifiant {i} porté par deux clés ({out[i]!r}, {cle!r}) : la v2i refuse de démarrer")
+        out[i] = cle
+    return out
+
+
+def _page(texte: str | None) -> dict | None:
+    """Page relevée nommée en tête d'une preuve ou d'une origine (« devenirenseignant_...-1394.html : « ... » »)."""
+    for page, info in PAGES.items():
+        if texte and page in texte:
+            return info
+    return None
+
+
+def _source(con, sid: str) -> dict:
+    lib, url, lic = con.execute("SELECT libelle, url, licence FROM source WHERE source_id = ?", (sid,)).fetchone()
+    return {"id": sid, "libelle": lib, "url": url, "licence": lic, "organisme": ORGANISMES.get(sid, lib)}
+
+
+def _enr(con, ident_: str, relation: str, sid: str, *, url: str | None, titre: str | None, date: str | None = None,
+         diplome: dict | None = None, diplomes: list[dict] | None = None, metier: dict | None = None,
+         niveau: str | None = None, texte: str | None = None, **autres) -> dict:
+    return {"id": ident_, "relation": relation, "source": _source(con, sid), "url": url, "titre": titre,
+            "date_releve": date, "diplome": diplome, "diplomes": diplomes or [], "metier": metier, "niveau": niveau,
+            "texte": texte, "liste_limitee": False, "voie_reliee": [], "valeurs": [], **autres}
+
+
+def _diplome(con, noeud: str) -> dict:
+    lib, typ, tf = con.execute("SELECT libelle, type_noeud, type_formation FROM noeud WHERE noeud_id = ?",
+                               (noeud,)).fetchone()
+    return {"noeud": noeud, "niveau": tf if typ == "diplome_national" else typ, "libelle": lib}
+
+
+def _fiche_onisep(con, metier: str) -> tuple[str | None, str]:
+    url, lib = con.execute("SELECT url_onisep, libelle_metier FROM metier_lu WHERE metier = ? LIMIT 1",
+                           (metier,)).fetchone()
+    return url, lib
+
+
+def _lien_metier(con, de: str, metier: str, liste_limitee: bool = False, voie: set[str] | None = None) -> dict:
+    """Enregistrement `m-` d'un lien vers un métier : formation minimale de l'Onisep, ou accès par une étape (lien relu,
+    extrait de sa source)."""
+    regle, sid, preuve, lib_m = con.execute(
+        "SELECT regle_id, source_id, preuve, libelle_metier FROM metier_lu WHERE de = ? AND metier = ?",
+        (de, metier)).fetchone()
+    url_fiche, _ = _fiche_onisep(con, metier)
+    minimale = regle == "onisep_formation_min_requise"
+    page = _page(preuve)
+    extrait = re.match(r"\S+ : « (.*) »$", preuve or "", re.S)
+    e = _enr(con, ident("m", f"{de}|{metier}|accessible_avec"),
+             "formation_minimale" if minimale else "acces_par_etape", sid,
+             url=(page or {}).get("url") or (url_fiche if sid == SOURCE_FICHES else _source(con, sid)["url"]),
+             titre=(page or {}).get("titre") or (f"fiche métier « {lib_m} »" if sid == SOURCE_FICHES else None),
+             date=(page or {}).get("date_releve"), diplome=_diplome(con, de), metier={"noeud": metier, "libelle": lib_m},
+             niveau=_niveau(con, metier), texte=None if minimale or not extrait else extrait.group(1))
+    e["liste_limitee"] = bool(minimale and liste_limitee)
+    e["voie_reliee"] = sorted(voie or [])
+    return e
+
+
+def _lien_etape(con, de: str, vers: str) -> dict:
+    sid, preuve = con.execute("SELECT source_id, preuve FROM etape_lue WHERE de = ? AND vers = ?", (de, vers)).fetchone()
+    page = _page(preuve)
+    return _enr(con, ident("e", f"{de}|{vers}|poursuite_possible"), "etape", sid,
+                url=(page or {}).get("url") or _source(con, sid)["url"], titre=(page or {}).get("titre"),
+                date=(page or {}).get("date_releve"), diplome=_diplome(con, de), metier=None,
+                texte=None, vers=_diplome(con, vers))
+
+
+def _groupe_etape(con, vers: str) -> dict:
+    """Les diplômes nationaux qui donnent accès à une étape (licences vers le CAPES), en un enregistrement."""
+    rangs = con.execute("SELECT de, source_id, preuve FROM etape_lue WHERE vers = ? AND type_de = 'diplome_national' "
+                        "ORDER BY de", (vers,)).fetchall()
+    page = _page(rangs[0][2])
+    return _enr(con, ident("e", f"etape_groupe|{vers}"), "etape", rangs[0][1], url=(page or {}).get("url"),
+                titre=(page or {}).get("titre"), date=(page or {}).get("date_releve"),
+                diplomes=[_diplome(con, d) for d, _, _ in rangs], vers=_diplome(con, vers))
+
+
+def _compat(con, licence: str, master: str) -> dict:
+    s = _source(con, "annexe_compat_licence_master_2026")
+    return _enr(con, ident("c", f"{licence}|{master}|compatible_reglementaire"), "compatible", s["id"], url=s["url"],
+                titre="arrêté du 29/06/2026, annexe des compatibilités", diplome=_diplome(con, licence),
+                vers=_diplome(con, master))
+
+
+def _faits_enr(con, portee: str, metier_url: str | None = None) -> list[dict]:
+    """Enregistrements `f-` des faits relus d'une étape ou d'un métier ; la rémunération porte ses montants en valeurs
+    structurées (lus par l'extracteur du contrôle des chiffres), pour qu'ils soient adossés par construction."""
+    from src.eval.battery.numbers import extract_claims
+    out = []
+    for ind, val, sid, fin, origine in con.execute(
+            "SELECT indicateur, valeur_texte, source_id, periode_fin, origine FROM fait_metier_lu WHERE portee = ? "
+            "ORDER BY indicateur, origine", (portee,)):
+        page = _page(origine)
+        relation = {"niveau_acces_metier": "niveau_acces", "voie_acces_metier": "voie_acces",
+                    "etape_condition_acces": "condition", "etape_modalite": "modalite", "etape_duree": "duree",
+                    "etape_remuneration": "remuneration", "etape_transition": "transition"}[ind]
+        i = ident("f", f"{portee}|{ind}|{origine}")
+        e = _enr(con, i, relation, sid, url=(page or {}).get("url") or metier_url or _source(con, sid)["url"],
+                 titre=(page or {}).get("titre"), date=(page or {}).get("date_releve"), texte=val, periode_fin=fin,
+                 portee=portee)
+        if relation == "remuneration" and _sabotage() != "metiers_sans_valeurs":
+            e["valeurs"] = [{"valeur": c.value, "unite": c.unit, "id": i, "cle": "etape_remuneration",
+                             "source_id": sid} for c in extract_claims(val)]
+        out.append(e)
+    return out
+
+
+def _ligne(e: dict) -> str:
+    return f"[[{e['id']}]]"
+
+
+def _niveau_txt(con, metier: str) -> str:
+    n = _niveau(con, metier)
+    return f" (niveau d'accès : {n})" if n else ""
+
+
+def _voie(lib_metier: str, noeuds_chaine: list[str]) -> set[str]:
+    """Disciplines de la voie reliée quand le libellé du métier en porte d'autres (M1, décision de Matteo 11579)."""
+    discs = {_discipline_etape(n) for n in noeuds_chaine} - {None}
+    return discs if discs and disciplines(lib_metier) - discs and _sabotage() != "voie_toutes_disciplines" else set()
+
+
+def _suffixe_voie(voie: set[str], lib_metier: str) -> str:
+    if not voie:
+        return ""
+    autre = disciplines(lib_metier) - voie
+    return V06_VOIE_RELIEE.format(reliee=" et ".join(DISCIPLINES_NOM[d] for d in sorted(voie)),
+                                  autre=" et ".join(DISCIPLINES_NOM[d] for d in sorted(autre)))
+
+
+def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None) -> tuple[str, dict, list[dict]]:
+    """Diplôme vers métiers, en enregistrements. Le meta de la v0.5 est gardé (contrôles F2 à F7 : couples, niveaux,
+    textes) ; `meta.enregistrements` porte les faits citables."""
+    texte5, meta = depuis_formation(con, par_id, fid, mention)
+    if not meta["nb"]:
+        return texte5, {**meta, "enregistrements": {}}, []
+    if fid:
+        fid = fid.strip("[] ")
+        mentions = [r[0] for r in con.execute(
+            "SELECT vers FROM lien_lu WHERE de = ? AND nature = 'releve_de' AND type_vers = 'diplome_national' "
+            "ORDER BY regle_id, vers", (fid,))]
+        quoi = f"[{fid}] {par_id[fid]['intitule']}"
+    else:
+        cle, quoi = _mention_demandee(con, mention)
+        mentions = [cle]
+    enrs: dict[str, dict] = {}
+    lignes, deja = [], set()
+    for men in mentions:
+        lib, typ = con.execute("SELECT libelle, type_formation FROM noeud WHERE noeud_id = ?", (men,)).fetchone()
+        directs = _metiers_de(con, men)
+        suites = ([r[0] for r in con.execute("SELECT vers FROM lien_lu WHERE de = ? AND nature = "
+                                              "'compatible_reglementaire' ORDER BY libelle_vers", (men,))]
+                  if men.startswith("dn:licence:") else [])
+        avec_metiers = [(s, ms) for s in suites if (ms := _metiers_de(con, s))]
+        etapes = con.execute("SELECT vers FROM etape_lue WHERE de = ? ORDER BY vers", (men,)).fetchall()
+        if not directs and not avec_metiers and not etapes:
+            continue
+        lignes.append(f"{typ.capitalize()} {lib} :")
+        if directs:
+            lignes.append(V06_DIRECTS)
+            for m, lm in directs:
+                e = _lien_metier(con, men, m)
+                enrs[e["id"]] = e
+                lignes.append(f"- {_ligne(e)} {lm}{_niveau_txt(con, m)}")
+        else:
+            lignes.append(V06_SANS_DIRECT)
+        if avec_metiers:
+            lignes.append(V06_SUITES)
+            for s, ms in avec_metiers:
+                c = _compat(con, men, s)
+                enrs[c["id"]] = c
+                morceaux = []
+                for m, lm in ms:
+                    e = _lien_metier(con, s, m)
+                    enrs[e["id"]] = e
+                    morceaux.append(f"{_ligne(e)} {lm}")
+                ls = con.execute("SELECT libelle FROM noeud WHERE noeud_id = ?", (s,)).fetchone()[0]
+                lignes.append(f"- {_ligne(c)} master « {ls} » : " + " ; ".join(morceaux))
+        for (vers,) in etapes:
+            if vers in deja:
+                continue
+            chaine, noeuds, cur, prec = [], [vers], vers, men
+            while True:
+                e = _lien_etape(con, prec, cur)
+                enrs[e["id"]] = e
+                chaine.append(f"{_ligne(e)} {e['vers']['libelle']}")
+                deja.add(cur)
+                for m, lm in _metiers_de(con, cur):
+                    v = _voie(lm, noeuds)
+                    em = _lien_metier(con, cur, m, voie=v)
+                    enrs[em["id"]] = em
+                    chaine.append(f"{_ligne(em)} métier : {lm}{_suffixe_voie(v, lm)}")
+                suite = con.execute("SELECT vers FROM etape_lue WHERE de = ? ORDER BY vers LIMIT 1", (cur,)).fetchone()
+                if not suite or suite[0] in deja:
+                    break
+                prec, cur = cur, suite[0]
+                noeuds.append(cur)
+            lignes += [V06_ETAPES, " ; puis ".join(chaine) + "."]
+            if vers.startswith("etape:capes_externe:"):
+                garde = _mise_en_garde(f"{typ} {lib}".split(" ", 1)[1])
+                if garde:
+                    lignes.append(garde)
+        if etapes:
+            lignes.append(V06_CONDITIONS)
+    texte = "\n".join([V06_TETE_FORMATION.format(quoi=quoi), *lignes, SANS_SALAIRE])
+    return texte, {**meta, "enregistrements": enrs}, []
+
+
+def vers_parcours_v06(con, table: TableNoms, metier: str, niveau_eleve: str | None = None) -> tuple[str, dict,
+                                                                                                    list[dict]]:
+    """Métier vers diplômes et étapes, en enregistrements (troisième élément : valeurs structurées rendues)."""
+    texte5, meta = vers_parcours(con, table, metier, niveau_eleve)
+    quoi, noeuds = table.resoudre(metier)
+    if quoi != "un":
+        return texte5, {**meta, "enregistrements": {}}, []
+    noeud = noeuds[0]
+    libelle = table.libelle[noeud]
+    url_fiche, _ = _fiche_onisep(con, noeud)
+    faits = {e["relation"]: e for e in _faits_enr(con, noeud, url_fiche)}
+    enrs: dict[str, dict] = {}
+    valeurs: list[dict] = []
+    lignes = [V06_TETE_METIER.format(libelle=libelle)]
+    if "niveau_acces" in faits:
+        f = faits["niveau_acces"]
+        f["titre"] = f"fiche métier « {libelle} »"
+        enrs[f["id"]] = f
+        lignes.append(V06_NIVEAU.format(id=_ligne(f), niveau=f["texte"]))
+    voie_fiche = faits.get("voie_acces")
+    directs, compat, etapes = [], [], []
+    demande = disciplines(metier)
+    for de, lib_de, niveau_de in con.execute(
+            "SELECT DISTINCT de, libelle_de, niveau FROM metier_lu WHERE metier = ? ORDER BY niveau DESC, libelle_de",
+            (noeud,)).fetchall():
+        if con.execute("SELECT 1 FROM etape_lue WHERE vers = ?", (de,)).fetchone():
+            etapes.append(de)
+            continue
+        e = _lien_metier(con, de, noeud, liste_limitee=_sabotage() != "liste_complete")
+        enrs[e["id"]] = e
+        nb = con.execute("SELECT count(*) FROM lien_lu WHERE vers = ? AND nature = 'releve_de'", (de,)).fetchone()[0]
+        directs.append(f"- {_ligne(e)} {niveau_de} « {lib_de} » ({nb} formation{'s' if nb > 1 else ''} de cette "
+                       f"mention dans ma base)")
+        if niveau_de == "master":
+            licences = con.execute("SELECT de, libelle_de FROM lien_lu WHERE vers = ? AND nature = "
+                                   "'compatible_reglementaire' ORDER BY libelle_de", (de,)).fetchall()
+            if licences:
+                morceaux = []
+                for lic, lib_lic in licences:
+                    c = _compat(con, lic, de)
+                    enrs[c["id"]] = c
+                    morceaux.append(f"{_ligne(c)} « {lib_lic} »")
+                compat.append(f"- master « {lib_de} » : " + " ; ".join(morceaux))
+    if directs:
+        lignes += [V06_MINIMALES if voie_fiche else V06_MINIMALES_SANS_VOIE, *directs]
+    if compat:
+        lignes += [V06_COMPAT, *compat]
+    for de in etapes:
+        lignes += _etapes_v06(con, noeud, libelle, de, demande, niveau_eleve, enrs, valeurs)
+    if voie_fiche and _sabotage() != "source_generale":
+        voie_fiche["titre"] = f"fiche métier « {libelle} »"
+        enrs[voie_fiche["id"]] = voie_fiche
+        lignes.append(V06_VOIE_FICHE.format(id=_ligne(voie_fiche), texte=voie_fiche["texte"]))
+    texte = "\n".join([*lignes, V06_SANS_SALAIRE])
+    return texte, {**meta, "enregistrements": enrs}, valeurs
+
+
+def _etapes_v06(con, noeud, libelle, de, demande, niveau_eleve, enrs, valeurs) -> list[str]:
+    """Chaîne d'étapes vers un métier (licence, concours, M2E ; master, doctorat), lue à rebours puis écrite dans
+    l'ordre, chaque étape et chaque fait avec son identifiant. M1 (11579) : une voie dont une étape porte une discipline
+    que le nom demandé ne porte pas n'est pas rendue."""
+    chaine, cur = [de], de
+    while True:
+        prec = con.execute("SELECT de, type_de FROM etape_lue WHERE vers = ? ORDER BY de", (cur,)).fetchall()
+        if not prec:
+            break
+        if prec[0][1] == "diplome_national":
+            chaine.insert(0, ("groupe", cur) if len(prec) > 1 else prec[0][0])
+            break
+        chaine.insert(0, prec[0][0])
+        cur = prec[0][0]
+    etapes_noeuds = [x for x in chaine if isinstance(x, str) and x.startswith("etape:")]
+    discs = {_discipline_etape(n) for n in etapes_noeuds} - {None}
+    if demande and discs and not (demande & discs) and _sabotage() != "voie_toutes_disciplines":
+        return [VOIE_NON_RELIEE.format(metier=libelle, reliee=_libelles(discs), autre=_libelles(demande - discs))]
+    morceaux, faits_lignes = [], []
+    for k, x in enumerate(chaine):
+        if isinstance(x, tuple):
+            g = _groupe_etape(con, x[1])
+            enrs[g["id"]] = g
+            niv = {d["niveau"] for d in g["diplomes"]}
+            niv = niv.pop() if len(niv) == 1 else "diplôme"
+            morceaux.append(f"{_ligne(g)} {'une' if niv == 'licence' else 'un'} {niv} ({len(g['diplomes'])} mentions "
+                            f"de {niv} de ma base y sont reliées) ; puis {g['vers']['libelle']}")
+            continue
+        if k == 0 or isinstance(chaine[k - 1], tuple):
+            continue          # diplôme de départ, ou étape déjà nommée par le groupe de diplômes qui y mène
+        e = _lien_etape(con, chaine[k - 1], x)
+        enrs[e["id"]] = e
+        morceaux.append(f"{_ligne(e)} {e['vers']['libelle']}")
+    v = _voie(libelle, etapes_noeuds)
+    em = _lien_metier(con, de, noeud, voie=v)
+    enrs[em["id"]] = em
+    morceaux.append(f"{_ligne(em)} le métier{_suffixe_voie(v, libelle)}")
+    if isinstance(chaine[0], str) and chaine[0].startswith("dn:"):
+        morceaux[0] = f"{_diplome(con, chaine[0])['niveau']} « {_diplome(con, chaine[0])['libelle']} » ; puis " + morceaux[0]
+    lignes = [V06_ETAPES, " ; puis ".join(morceaux) + "."]
+    for et in etapes_noeuds:
+        fs = _faits_enr(con, et)
+        if not fs:
+            continue
+        lignes.append(f"{_diplome(con, et)['libelle']} :")
+        for f in fs:
+            enrs[f["id"]] = f
+            valeurs += f["valeurs"]
+            fin = f" (disposition transitoire, jusqu'en {f['periode_fin']})" if f.get("periode_fin") else ""
+            lignes.append(f"  {_ligne(f)} « {f['texte']} »{fin}")
+            if f["relation"] == "transition":
+                lignes += _public_transition(niveau_eleve)
+    if em["texte"]:
+        lignes.append(f"{_ligne(em)} accès au métier : « {em['texte']} »")
+    return lignes

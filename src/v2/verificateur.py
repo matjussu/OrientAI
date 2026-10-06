@@ -59,6 +59,10 @@ Leviers du lot correctif v0.5 (contrat Métiers, section 14), un par mécanisme,
 Leviers du contrat Métiers v0.6 (section 4.2) :
 - `metiers_rendu_etroit` (F2) : un métier n'est adossé que s'il est rendu par metiers (définition v0.5) ;
 - `r2_laisse_passer` (F6) : aucune des trois formes de sens n'est relevée.
+- `metiers_ids_collision` : identifiants à 1 caractère, le contrôle de collision doit refuser le démarrage ;
+- `rendu_sans_limite` : le rendu d'une citation n'écrit ni la limite de liste ni la voie reliée ;
+- `source_onisep_absente` : la liste « Sources » n'ajoute pas l'Onisep quand un métier est nommé sans citation ;
+- `metiers_sans_valeurs` : l'outil ne rend plus les montants de la rémunération en valeurs structurées.
 """
 from __future__ import annotations
 
@@ -73,7 +77,8 @@ SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_pass
              "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
              "voie_toutes_disciplines", "sans_mise_en_garde", "liste_complete", "source_generale", "pluriels_et_formes",
              "r2_partielle", "temps_eleve_ignore", "residus_gardes", "r2_sans_substitution",
-             "metiers_rendu_etroit", "r2_laisse_passer")
+             "metiers_rendu_etroit", "r2_laisse_passer", "metiers_ids_collision", "rendu_sans_limite",
+             "source_onisep_absente", "metiers_sans_valeurs")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -1488,4 +1493,151 @@ def voie_v06(a: "AnalyseC5", voies: dict[str, set[str]]) -> list[dict]:
             portee = [u] + [a.unites[j] for j in (i + 1,) if j < len(a.unites) and a.unites[j]["para"] == u["para"]]
             if not any(_RESTRICTION_VOIE.search(x["sans_accents"]) for x in portee):
                 out.append({**m, "phrase": u["phrase"]})
+    return out
+
+
+# ── v0.6 : modes des contrôles (rejeu 8.1, `docs/metiers/mesures/rejeu_v06.md`) et consignes ─────────────────────────
+# Réécriture si la précision lue est d'au moins 90 %, retrait si elle est d'au moins 95 % (contrat v0.6, 4.1).
+F06_REECRIT = ("F2_metier", "F3_couple", "F4_niveau", "F6_sens", "F7_voie")
+F06_RETIRE = ("F6_sens", "F7_voie")
+F06_TRACE = ("F8_temps", "absence_metier", "mention_inconnue")
+REECRITURE_CITATION_V06 = ("Ces références ne viennent d'aucun résultat d'outil de cette conversation : {liste}. Retire "
+                           "les phrases qui les portent, ou appelle l'outil qui les donne.")
+REECRITURE_V06 = {
+    "F2_metier": ("Ces métiers ne viennent d'aucun résultat d'outil de cette conversation : {liste}. Appelle metiers "
+                  "pour eux, ou ne les nomme pas."),
+    "F3_couple": ("Ces diplômes ne sont pas ceux que l'outil a rendus pour le métier de la phrase : {liste}. Reprends "
+                  "les diplômes que l'outil donne, avec leur identifiant."),
+    "F4_niveau": ("Ces phrases donnent à un métier un niveau d'accès qui n'est pas celui de sa fiche : {liste}. Reprends "
+                  "le niveau que l'outil donne."),
+    "F6_sens": ("Ces phrases disent ce que la base ne porte pas (un diplôme suffisant, le devenir ou la part des "
+                "diplômés) : {liste}. Dis ce que l'outil rend : la formation minimale, ou les étapes."),
+    "F7_voie": ("Ces phrases étendent à une autre discipline une voie que l'outil dit reliée pour une seule : {liste}. "
+                "Dis quelle voie est reliée."),
+}
+
+
+def message_v06(v: dict) -> str:
+    parts = []
+    for k in F06_REECRIT:
+        fautes = v.get(k) or []
+        if fautes:
+            cle = "metier" if k == "F2_metier" else None
+            liste = ", ".join(dict.fromkeys(x["metier"] for x in fautes)) if cle else " ; ".join(
+                dict.fromkeys(f"« {x['phrase']} »" for x in fautes))
+            parts.append(REECRITURE_V06[k].format(liste=liste))
+    return " ".join(parts)
+
+
+def message_citations_v06(invalides: list[dict]) -> str:
+    return REECRITURE_CITATION_V06.format(liste=", ".join(dict.fromkeys(f"[[{x['id']}]]" for x in invalides))) \
+        if invalides else ""
+
+
+# ── v0.6 : rendu des citations (contrat v0.6, section 3 ; libellés validés par Matteo, 11645) ─────────────────────────
+def libelle_citation(e: dict) -> str:
+    """Ce que l'élève lit entre parenthèses à la place de `[[id]]`. La limite de liste et la voie reliée sont écrites
+    ici, par le code (contrat 3.2) ; levier `rendu_sans_limite` : ni l'une ni l'autre."""
+    from src.v2.metiers import DISCIPLINES_LIBELLE, disciplines
+    rel, org = e["relation"], e["source"]["organisme"]
+    limites = _sabotage() != "rendu_sans_limite"
+    if rel == "formation_minimale":
+        return "Onisep, formation minimale requise" + (
+            " ; la fiche cite aussi d'autres formations" if e.get("liste_limitee") and limites else "")
+    if rel in ("niveau_acces", "voie_acces"):
+        return "Onisep, fiche du métier"
+    if rel == "compatible":
+        return "MESR, licences compatibles avec ce master"
+    voie = set(e.get("voie_reliee") or [])
+    if voie and limites:
+        autre = disciplines((e.get("metier") or {}).get("libelle")) - voie
+        return (f"{org} ; seule la voie {' et '.join(DISCIPLINES_LIBELLE[d] for d in sorted(voie))} est reliée, pas "
+                f"celle {' et '.join(DISCIPLINES_LIBELLE[d] for d in sorted(autre))}")
+    return org
+
+
+def ligne_source_v06(e: dict) -> str:
+    """Ligne de la liste « Sources » pour un enregistrement cité (contrat 3.2)."""
+    s, url = e["source"], e.get("url") or e["source"]["url"]
+    if s["id"] == "onisep_ideo_fiches_metiers":
+        date = (re.search(r"du (\d\d/\d\d/\d{4})", s["libelle"]) or [None, "?"])[1]
+        return f"- Onisep : {e.get('titre') or s['libelle']}, {url} (export Idéo du {date}, licence {s['licence']})"
+    if e["relation"] == "compatible":
+        return f"- MESR : {e.get('titre')}, {url}"
+    date = f" (relevé le {e['date_releve'][:10]})" if e.get("date_releve") else ""
+    return f"- {s['organisme']} : « {e.get('titre') or s['libelle']} », {url}{date}"
+
+
+def rendre_citations_v06(texte: str, sections: dict, sources: dict, enregistrements: dict) -> tuple[str, list[dict],
+                                                                                                  list[dict]]:
+    """`rendre_citations` étendu aux enregistrements métiers : chaque groupe de marqueurs devient, une fois par phrase,
+    la source (et la relation pour un métier) entre parenthèses ; la liste « Sources » porte les pages de procédure et
+    les fiches ou pages des métiers citées, avec leur lien. Rend (texte, sources de procédure, sources de métiers)."""
+    citees: list[str] = []
+    metiers: dict[str, dict] = {}
+    groupe = re.compile(r"[ \t]*(?:\[\[[A-Za-z0-9][A-Za-z0-9_.-]*\]\][ \t]*)*\[\[[A-Za-z0-9][A-Za-z0-9_.-]*\]\]")
+
+    def une_phrase(ph: str) -> str:
+        vus: list[str] = []
+
+        def remplacer(m):
+            libs = []
+            for sid in CITATION.findall(m.group(0)):
+                if sid in sections:
+                    src = sources[sections[sid]["source_id"]]
+                    if sections[sid]["source_id"] not in citees:
+                        citees.append(sections[sid]["source_id"])
+                    lib = src["organisme"]
+                elif sid in enregistrements:
+                    e = enregistrements[sid]
+                    metiers.setdefault(e.get("url") or e["source"]["url"], e)
+                    lib = libelle_citation(e)
+                else:
+                    continue
+                if lib not in vus and lib not in libs:
+                    libs.append(lib)
+            vus.extend(libs)
+            return f" ({' ; '.join(libs)})" if libs else ""
+        return groupe.sub(remplacer, ph)
+
+    def une_ligne(ligne: str) -> str:
+        morceaux = re.split(r"((?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«*(\[-]))", ligne)
+        return "".join(m if k % 2 else une_phrase(m) for k, m in enumerate(morceaux))
+
+    corps = "\n".join(une_ligne(lg) if CITATION.search(lg) else lg for lg in (texte or "").split("\n"))
+    from urllib.parse import unquote
+    lignes = [f"- {sources[s]['organisme']} : « {sources[s]['titre_page']} », {unquote(sources[s]['url'])} "
+              f"(relevé le {sources[s]['date_releve'][:10]})" for s in citees]
+    lignes += list(dict.fromkeys(ligne_source_v06(e) for e in metiers.values()))
+    if lignes:
+        corps = corps.rstrip() + "\n\nSources :\n" + "\n".join(lignes)
+    proc = [{"source_id": sources[s]["source_id"], "url": sources[s]["url"]} for s in citees]
+    met = [{"source_id": e["source"]["id"], "url": u, "nom": e["source"]["organisme"],
+            "titre": e.get("titre") or e["source"]["libelle"]} for u, e in metiers.items()]
+    return corps, proc, met
+
+
+def couples_cites_v06(a: "AnalyseC5", enregistrements: dict) -> list[dict]:
+    """F3 (a) (contrat v0.6, 4.2) : une phrase qui cite des enregistrements ne nomme que leurs diplômes et leurs métiers.
+    Un diplôme du lexique nommé dans la phrase doit être le diplôme de départ, l'étape d'arrivée ou l'un des diplômes
+    d'un enregistrement cité ; un métier du lexique, le métier d'un enregistrement cité qui en porte un. Témoin du
+    06/10 (prototype) : « master Science des données [[id du master Mathématiques]] » n'était vu par aucun contrôle."""
+    if _sabotage() in ("metier_laisse_passer", "couple_laisse_passer"):
+        return []
+    from src.collect.insertion import norme_libelle
+    out = []
+    for u in a.unites:
+        cites = [enregistrements[i] for i in CITATION.findall(u["phrase"]) if i in enregistrements]
+        if not cites:
+            continue
+        diplomes = {norme_libelle(d["libelle"]) for e in cites
+                    for d in [e.get("diplome"), e.get("vers"), *e.get("diplomes", [])] if d}
+        metiers = {e["metier"]["noeud"] for e in cites if e.get("metier")}
+        for d in u["diplomes"]:
+            if not (set(d["mentions"]) & diplomes):
+                out.append({"phrase": u["phrase"], "metier": "", "diplome": f"{d['niveau']} {d['forme'].lower()}"})
+        if metiers:
+            for m in u["metiers"]:
+                if m["noeud"] not in metiers:
+                    out.append({"phrase": u["phrase"], "metier": m["metier"], "diplome": ""})
     return out

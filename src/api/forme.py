@@ -213,4 +213,10 @@ def sources(r: dict, con: sqlite3.Connection | None, corpus_sources: dict | None
                                                    "sources_ids": [sid]}.items() if v}
     for p in trace.get("sources_procedures") or []:
         procedure(p["source_id"], p.get("url"))
+    # v2i (contrat Métiers v0.6, 3.1) : fiches et pages des métiers citées, sous le type que le front rend déjà avec son
+    # lien (`TextesOfficiels`) ; une entrée par page.
+    for m in trace.get("sources_metiers") or []:
+        cle = f"metier:{m['url']}"
+        procedures.setdefault(cle, {"source": "procedure", "id": m["source_id"], "nom": m["nom"], "titre": m["titre"],
+                                    "provenance": m["url"]})
     return list(formations_.values()) + list(procedures.values())

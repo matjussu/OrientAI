@@ -240,6 +240,20 @@ class Metiers(_Outil):
 SCHEMAS_METIERS: dict[str, type[BaseModel]] = {"metiers": Metiers}
 
 
+class MetiersV06(Metiers):
+    """Conditions d'accès aux métiers, lues dans des données officielles (Onisep, ministères) : d'un diplôme vers les
+    métiers dont il est la formation minimale requise selon l'Onisep (pour une licence, aussi par les masters
+    compatibles), ou d'un métier vers ses formations minimales, ses étapes (concours, master M2E, doctorat) et son niveau
+    d'accès. Chaque fait porte un identifiant à citer entre doubles crochets. Ce n'est pas un relevé du devenir des
+    diplômés. Donne UNE entrée : l'identifiant d'une fiche, OU une mention avec son niveau (« master Actuariat »), OU un
+    métier (« actuaire »)."""
+    model_config = {**Metiers.model_config, "title": "Metiers"}     # même nom d'outil vu par le modèle que la v2h
+
+
+# Version v2i (contrat Métiers v0.6, 1.2, texte validé par Matteo 11645) : même paramètres, description neuve.
+SCHEMAS_METIERS_V06: dict[str, type[BaseModel]] = {"metiers": MetiersV06}
+
+
 SCHEMAS: dict[str, type[BaseModel]] = {
     "chercher_formations": ChercherFormations, "chercher_masters": ChercherMasters,
     "trouver_formation": TrouverFormation, "lire_fiche": LireFiche, "comparer": Comparer,
@@ -254,7 +268,7 @@ TOUS_SCHEMAS = {**SCHEMAS, **SCHEMAS_ETAPE6}
 
 
 def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False,
-              metiers: bool = False) -> list[dict]:
+              metiers: bool = False, metiers_v06: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
     `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
     `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
@@ -265,7 +279,7 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
     if fil:
         schemas.update(SCHEMAS_FIL)
     if metiers:     # v2h : ajouté à la fin, le reste du catalogue v2g à l'octet
-        schemas.update(SCHEMAS_METIERS)
+        schemas.update(SCHEMAS_METIERS_V06 if metiers_v06 else SCHEMAS_METIERS)
     return [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                               "parameters": m.model_json_schema()}}
             for nom, m in schemas.items()]
@@ -366,21 +380,25 @@ class Outils:
             b.fermer()
         self.fil = True
 
-    def activer_metiers(self) -> None:
+    def activer_metiers(self, v06: bool = False) -> None:
         """v2h : outil metiers et contrôle C5, sur la v2g. La base doit porter les vues métiers ; une base sans elles est
-        refusée au démarrage."""
+        refusée au démarrage. `v06` (v2i, contrat Métiers v0.6) : sortie en enregistrements cités [[id]], et refus de
+        démarrer si deux données partagent un identifiant."""
         from src.v2 import metiers as mt
         if not self.fil:
             raise ValueError("la v2h s'ajoute à la v2g : activer_fil d'abord")
         b = bc.Base.ouvrir(self.chemin)
         try:
             mt.verifier_base(b.con)
+            if v06:
+                mt.cles_enregistrements(b.con)
             self.table_metiers = mt.table_noms(b.con)
             self.lexique_metiers = mt.lexique(b.con, self.table_metiers)
             self.lexique_diplomes = mt.lexique_diplomes(b.con)          # v0.5 (G3) : diplômes nommés avec un métier
         finally:
             b.fermer()
         self.metiers_actif = True
+        self.metiers_v06 = v06
 
     # connexions
     @property
@@ -632,6 +650,13 @@ class Outils:
         if sum(bool(x) for x in (p.id, p.mention, p.metier)) != 1:
             raise bc.FiltreInvalide("donne soit « id » (fiche), soit « mention » (niveau et mention), soit « metier »")
         con = self.base.con
+        if getattr(self, "metiers_v06", False):           # v2i (contrat Métiers v0.6, section 2)
+            if p.metier:
+                niveau = getattr(getattr(etat, "profil", None), "niveau_actuel", None)
+                texte, meta, valeurs = mt.vers_parcours_v06(con, self.table_metiers, p.metier, niveau)
+            else:
+                texte, meta, valeurs = mt.depuis_formation_v06(con, self.par_id, p.id, p.mention)
+            return Resultat(texte=texte, valeurs=valeurs, meta=meta)
         if p.metier:
             niveau = getattr(getattr(etat, "profil", None), "niveau_actuel", None)    # M7 : public de la transition
             texte, meta = mt.vers_parcours(con, self.table_metiers, p.metier, niveau)
