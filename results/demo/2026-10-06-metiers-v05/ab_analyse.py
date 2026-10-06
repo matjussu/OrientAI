@@ -28,8 +28,13 @@ def raisonnement(u) -> int | None:
 
 
 def main() -> None:
-    lignes = [json.loads(l) for l in (ICI / "ab_appels.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    toutes = [json.loads(l) for l in (ICI / "ab_appels.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    perdus = [x for x in toutes if x.get("perdu") or "appels" not in x]
+    lignes = [x for x in toutes if x not in perdus]
     print("# Mesure A/B appel par appel : candidat `6d7baa92f6eb` contre prod `1bcaad534375`\n")
+    for x in perdus:
+        print(f"- Tour perdu : {x['code']} {x['tour']} : {x.get('erreur')} (compté {x.get('compte_par_la_garde_usd', 0.2)} "
+              "USD par la garde)")
     print(f"Tours joués : {len(lignes)} ; coût total : {sum(x['cout_usd'] or 0 for x in lignes):.4f} USD.\n")
     print("| Tour | Code | Coût | Durée (s) | Brouillons | Appels GLM | Outil (n, sortie tok) | Réponse (n, sortie tok) | "
           "Réécriture (n, sortie tok) | Entrée tok totale | Car. raisonnement | Car. outils | Relevés du 1er brouillon |")
