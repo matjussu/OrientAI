@@ -99,6 +99,8 @@ def main() -> int:
     ap.add_argument("--passes", type=int, nargs="+", default=[1, 2, 3])
     ap.add_argument("--prefixe", default="final", help="les fichiers de la passe de diagnostic restent intacts")
     ap.add_argument("--pause-apres-premier", action="store_true")
+    ap.add_argument("--deja-facture", type=float, default=0.0,
+                    help="USD facturés déjà dépensés sous le même go, comptés par la garde du total")
     a = ap.parse_args()
     if not os.environ.get("MISTRAL_API_KEY"):
         print("MISTRAL_API_KEY absente de l'environnement")
@@ -110,13 +112,14 @@ def main() -> int:
     if service.empreinte["base_sha_fichier"] != BASE_ATTENDUE:
         print(f"base {service.empreinte['base_sha_fichier']} au lieu de {BASE_ATTENDUE}")
         return 1
-    total, joues = 0.0, 0
+    total, joues = a.deja_facture, 0
     for passe in a.passes:
         sortie = dossier / f"reponses_{a.prefixe}_passe{passe}.json"
         rapport = {"version": sv2.VERSION, "passe": passe, "empreinte": service.empreinte,
                    "debut": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "conversations": [],
                    "cout_total_usd": 0.0, "cout_total_facture_usd": 0.0, "arret": None,
-                   "gardes": {"passe_facture_usd": ARRET_PASSE_USD, "total_facture_usd": ARRET_TOTAL_USD}}
+                   "gardes": {"passe_facture_usd": ARRET_PASSE_USD, "total_facture_usd": ARRET_TOTAL_USD,
+                              "deja_facture_usd": a.deja_facture}}
         cumul = cumul_plein = 0.0
 
         def ecrire():

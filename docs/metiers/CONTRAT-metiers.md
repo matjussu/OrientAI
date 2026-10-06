@@ -829,6 +829,22 @@ faire tout réécrire. Règle : forme dans la table = substitution par le code, 
   les 12 premiers brouillons de la passe 1 : 10 -> 8 ; effet 14.3 : 0 `REPONSE_VIDE`, +26 / -25 phrases retirées, au
   plus +13 justes ou neutres.
 
+Après le 1er tour du banc final (06/10, `99ebc61e1ee6`, banc arrêté par Jarvis, option a ; 0,066 USD facturés) :
+- **Portée d'une ligne de liste** : une ligne de liste n'emprunte les métiers que de son intro ou d'une phrase
+  précédente de la MÊME ligne, jamais d'une autre ligne de liste (`AnalyseC5.metiers_de`). Faute réelle : « - **Master
+  Informatique** : ta licence maths y donne aussi accès (220 masters de cette mention dans ma base) » héritait des
+  métiers de la ligne précédente, faux couple et fausse attribution, réécriture de 70,5 s payée pour rien. Témoins :
+  cette phrase n'est plus relevée ; la tête de puce Informatique de la passe 1 (Q1.1) et la réponse « data scientist »
+  de la prod restent rouges ; la 2e phrase d'une ligne garde le métier de la 1re (rougit sur une première version qui
+  coupait aussi cet emprunt). Unités dont les métiers changent : 7 sur les 82 réponses des bancs, 15 sur les 1 005
+  historiques, 2 sur les 12 premiers brouillons, 1 sur le brouillon du banc arrêté. Mesure du 06/10 à 18h30, code
+  `c1c315a4` contre candidat, chacun exporté hors de l'arbre et nommé par le processus qui mesure : effet 14.3
+  identique (seul le champ `code` diffère ; 0 phrase retirée neuve ou disparue, 0 `REPONSE_VIDE`), familles relevées
+  sur les 12 brouillons identiques à l'octet ; témoin positif dans le même run, brouillon du banc arrêté : Q1.1 perd
+  `couples_non_rendus` et `attribution_fautive`, garde `sans_attribution` et `sans_sens`
+  (`results/demo/2026-10-06-metiers-v05/portee_ligne_liste.txt`). Les décomptes à l'intérieur d'une famille ne sont
+  pas comparés.
+
 Décisions prises par Jarvis le 06/10 (relecture du contrat v0.5), tracées pour Matteo :
 - M5 : COMPTABLE exclu de C5 seulement (l'outil le résout toujours) : validé, métier hors maths ;
 - L5 : doctorat vers MET.880 attribué à l'Onisep : validé, cohérent avec M4 (l'attribution suit le texte de la

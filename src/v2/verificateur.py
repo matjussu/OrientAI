@@ -850,7 +850,7 @@ class AnalyseC5:
             for ph in _PHRASE.split(ligne):
                 if ph.strip():
                     self.unites.append({"phrase": ph.strip(), "para": para, "puce": puce, "intro": intro if puce else None,
-                                        "ligne": ligne})
+                                        "ligne": ligne, "debut_ligne": debut})
             # Intro d'une liste : la dernière ligne ordinaire au-dessus d'elle, en remontant les lignes vides et les
             # sous-titres (« selon l'Onisep [...] : », ligne vide, « **Cœur du domaine** », liste). Mesure du 06/10 sur
             # les 12 premiers brouillons de la passe 1 : sans cela, 47 relevés sans_attribution sur 47 étaient faux.
@@ -969,10 +969,15 @@ class AnalyseC5:
         return out + list(u["intro"] or [])
 
     def metiers_de(self, i: int) -> list[dict]:
-        """Métiers d'une unité : les siens, sinon ceux de la phrase précédente du paragraphe ou de l'intro de sa liste."""
+        """Métiers d'une unité : les siens, sinon ceux de la phrase précédente du paragraphe ou de l'intro de sa liste. Une
+        ligne de liste n'emprunte jamais ceux d'une AUTRE ligne de liste, seulement ceux de son intro ou d'une phrase
+        précédente de la MÊME ligne : chaque ligne est une affirmation à part (banc final du 06/10, 1er tour : « - **Master Informatique** : ta licence maths y donne aussi
+        accès » héritait des métiers de la ligne précédente et devenait un faux couple, réécriture payée pour rien)."""
         if self.unites[i]["metiers"]:
             return self.unites[i]["metiers"]
-        for j in [i - 1, *(self.unites[i]["intro"] or [])]:
+        u = self.unites[i]
+        precedente = [i - 1] if not u["puce"] or i - 1 >= u["debut_ligne"] else []     # même ligne : permis
+        for j in [*precedente, *(self.unites[i]["intro"] or [])]:
             if 0 <= j < len(self.unites) and self.unites[j]["para"] == self.unites[i]["para"] and self.unites[j]["metiers"]:
                 return self.unites[j]["metiers"]
         return []

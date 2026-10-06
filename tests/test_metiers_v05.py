@@ -641,3 +641,31 @@ def test_r2_metiers_accessibles_jamais_sans_source(outils):
     assert "La plupart des métiers accessibles passent par un master." in r["reponse"]
     assert "Source des métiers cités : Onisep" in r["reponse"] and len(m.recus) == 2
     assert [s["regle"] for s in r["trace"]["substitutions_r2"]] == ["T1"]
+
+
+# ── Banc final, 1er tour (06/10) : une ligne de liste n'emprunte pas les métiers d'une autre ligne de liste ─────────
+FINAL_ARRETE = RACINE / "results/demo/2026-10-06-metiers-v05/reponses_final_arrete_99ebc61e1ee6_passe1.json"
+
+
+def test_ligne_de_liste_sans_metier_n_emprunte_pas_la_precedente(outils, pipeline):
+    t = json.loads(FINAL_ARRETE.read_text(encoding="utf-8"))["conversations"][0]["tours"][0]
+    etat, _ = jouer(outils, [(o["nom"], o["arguments"]) for o in t["outils"] if o["nom"] in OUTILS_REJOUES])
+    ligne = "- **Master Informatique** : ta licence maths y donne aussi accès (220 masters de cette mention dans ma base)"
+    assert ligne in t["brouillons"][0]
+    v = pipeline._c5(t["brouillons"][0], etat)
+    assert not any(ligne in x["phrase"] for x in v["couples_non_rendus"] + v["attribution_fautive"])
+    # Témoins négatifs : les vraies fautes restent rouges.
+    q11, etat1 = _tour_passe1(outils, "Q1", 1)
+    assert any(x["diplome"] == "master informatique" for x in pipeline._c5(q11["reponse"], etat1)["couples_non_rendus"])
+    v = c5(pipeline, outils, APPELS_DS, DS_PROD["reponse"])
+    assert any(x["terme"] == "informatique" for x in v["attribution_fautive"])
+
+
+def test_phrase_suivante_de_la_meme_ligne_emprunte_toujours(outils):
+    """Le correctif ne coupe que l'emprunt entre deux lignes : la 2e phrase d'une ligne garde le métier de la 1re."""
+    from src.v2 import verificateur as vf
+    a = vf.AnalyseC5("Selon l'Onisep :\n- **Actuaire** : métier du risque. Il se prépare après un master.\n"
+                     "- **Master Informatique** : accessible aussi.", outils.lexique_metiers, outils.lexique_diplomes)
+    i = next(k for k, u in enumerate(a.unites) if u["phrase"].startswith("Il se prépare"))
+    j = next(k for k, u in enumerate(a.unites) if "Master Informatique" in u["phrase"])
+    assert [m["metier"] for m in a.metiers_de(i)] == ["actuaire"] and not a.metiers_de(j)

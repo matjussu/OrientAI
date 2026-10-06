@@ -1,0 +1,31 @@
+bancs 82 textes, 7 unités changent
+    - **Enseignement** — concours externe du CAPES section mathématiques, puis master M2E mention Professeur du second degré, puis professeur·e de maths (la liste o
+    - **La recherche et développement** : ingénieur de recherche, modélisation numérique et simulation, recherche opérationnelle (optimisation, logistique), ou la r
+    - **Officier** dans les armées (écoles militaires de la Air, de Saint-Cyr, navale...).
+    - **Cybersécurité** (4)
+historique 1005 textes, 15 unités changent
+    - Conseiller principal d'éducation
+    - Didactique des sciences
+    - **Double licence Maths/Info à Angers** : plus sélective (30 % d’accès [source S5]), mais très adaptée à ton projet.
+    - Développeur, ingénieur en intelligence artificielle
+brouillons passe 1 12 textes, 2 unités changent
+    - **Cybersécurité**, **Sciences cognitives**, et d'autres mentions plus rares
+    - **Formations qui y mènent** : licence Mathématiques ou MIASHS, licence pro métiers du décisionnel et de la statistique, BUT science des données, master (mathé
+brouillon final arrêté 1 textes, 1 unités changent
+    - **Master Informatique** : ta licence maths y donne aussi accès (220 masters de cette mention dans ma base)
+
+Remesure du 06/10, 18h30 (après le redémarrage), aucun appel. Code fautif : git archive c1c315a4 hors de l'arbre de
+travail ; candidat : src_v2_sha 820a81917ff5 ; base c44cb994d85e (sha256 relu). Chaque run imprime le vérificateur
+qu'il a chargé (lancer_avec_code.py), relu : fautif sans debut_ligne, candidat avec.
+- effet 14.3 (docs/metiers/mesures/effet_c5_v05.py) : sorties identiques sauf le champ "code" ; --comparer :
+  retirees_neuves [], plus_retirees [], vides_neuves [] ; bancs 82 réponses, 55 réécritures, 34 phrases retirées,
+  0 REPONSE_VIDE ; historique 1 005, 128, 249, 0, des deux côtés.
+- 12 premiers brouillons de la passe 1 (brouillon1_releves.py sur reponses_passe1.json) : familles identiques à l'octet.
+- témoin positif, même méthode, brouillon du banc arrêté (reponses_final_arrete_99ebc61e1ee6_passe1.json) :
+    fautif   {"Q1.1": ["attribution_fautive", "couples_non_rendus", "sans_attribution", "sans_sens"]}
+    candidat {"Q1.1": ["sans_attribution", "sans_sens"]}
+- témoin de portée trop large (copie jetable du candidat, emprunt coupé aussi dans la même ligne) :
+  test_phrase_suivante_de_la_meme_ligne_emprunte_toujours rouge, test de la ligne réelle vert.
+- tests sur c1c315a4 avec les tests du candidat : test_ligne_de_liste_sans_metier_n_emprunte_pas_la_precedente rouge
+  sur l'assertion « ligne non relevée », test_garde_compte_le_deja_facture rouge (option absente) ; sur le candidat :
+  suite complète hors ligne 4 189 réussis, 53 ignorés, 0 échec (tests métiers : 217 réussis, 0 ignoré).

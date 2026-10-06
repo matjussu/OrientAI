@@ -90,3 +90,12 @@ def test_garde_sur_le_facture_refuse_sans_appel(jouer, monkeypatch):
     m, dossier, faux = jouer
     monkeypatch.setattr(m, "ARRET_TOTAL_USD", 0.0)
     assert _lancer(m, monkeypatch) == 2 and not faux.recus
+
+
+def test_garde_compte_le_deja_facture(jouer, monkeypatch):
+    """Relance sous le même go (06/10, 0,066 USD déjà facturés au banc arrêté) : la garde du total part de ce montant."""
+    m, dossier, faux = jouer
+    monkeypatch.setattr(m, "ARRET_TOTAL_USD", 0.5)
+    assert _lancer(m, monkeypatch, "--deja-facture", "0.5") == 2 and not faux.recus
+    d = json.loads((dossier / "reponses_final_passe1.json").read_text())
+    assert d["gardes"]["deja_facture_usd"] == 0.5
