@@ -255,3 +255,230 @@ def test_mineur_source_onisep_seulement_si_un_lien_onisep_est_rendu(outils):
     r = _appel(outils, mention="licence Sciences biomédicales")
     assert "Source : Onisep" not in r.texte and "Source : Ministère de l'Éducation nationale" in r.texte
     assert "Source : Onisep" in _appel(outils, mention="licence Mathématiques").texte
+
+
+# ── C5 v0.5 : relevés lus contre l'état de la conversation ──────────────────────────────────────────────────────
+def c5(pipeline, outils, appels, texte, profil=None):
+    etat, _ = jouer(outils, appels, profil)
+    return pipeline._c5(texte, etat)
+
+
+def _rouges(v: dict) -> set[str]:
+    return {k for k, x in v.items() if x}
+
+
+DS_PROD = TEMOINS["temoins"]["data-scientist-miashs"]
+APPELS_DS = [("metiers", {"metier": "data scientist"}),
+             ("suites", {"mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"})]
+
+
+# G3 : couple (diplôme, métier), niveau, attribution du couple
+def test_g3_cas1_reponse_de_prod_data_scientist_rougit(pipeline, outils):
+    v = c5(pipeline, outils, APPELS_DS, DS_PROD["reponse"])
+    assert any(x["diplome"] == "master informatique" for x in v["couples_non_rendus"])
+    assert any(x["terme"] == "informatique" for x in v["attribution_fautive"])
+
+
+def test_g3_cas2_diplome_jamais_rendu(pipeline, outils):
+    v = c5(pipeline, outils, [("metiers", {"metier": "data scientist"})],
+           "Selon l'Onisep, le métier de data scientist est accessible avec une licence Informatique ou un BUT Science "
+           "des données, qui en sont la formation minimale.")
+    assert {x["diplome"] for x in v["couples_non_rendus"]} >= {"but science des donnees"}
+    assert v["attribution_fautive"]
+
+
+def test_g3_cas3_metier_rattache_a_une_autre_licence(pipeline, outils):
+    v = c5(pipeline, outils, [("metiers", {"mention": "licence Mathématiques"})],
+           "Selon l'Onisep, la licence Physique est la formation minimale pour devenir statisticien.")
+    assert [x["diplome"] for x in v["couples_non_rendus"]] == ["licence physique"]
+
+
+def test_g3_cas4_niveau_faux(pipeline, outils):
+    v = c5(pipeline, outils, [("metiers", {"mention": "licence Mathématiques"})],
+           "Selon l'Onisep, avec la licence Mathématiques, data scientist dès bac+3.")
+    assert [x["metier"] for x in v["niveaux_faux"]] == ["data scientist (experte en mégadonnées)"]
+
+
+FIDELE_DS = ("Selon l'Onisep, data scientist est accessible avec un master Mathématiques, Mathématiques appliquées, "
+             "statistique, Mathématiques et applications, MIASHS ou Science des données : c'est la formation minimale "
+             "pour exercer ce métier, de niveau bac+5.")
+
+
+def test_g3_temoins_negatifs_reponses_justes(pipeline, outils):
+    v = c5(pipeline, outils, [("metiers", {"metier": "data scientist"})], FIDELE_DS)
+    assert not (v["couples_non_rendus"] or v["niveaux_faux"] or v["attribution_fautive"]), v
+    l1 = TEMOINS["temoins"]["L1-maths-metiers"]
+    v = c5(pipeline, outils, [("metiers", {"mention": "licence Mathématiques"}), ("suites", {"mention": "Mathématiques"})],
+           l1["reponse"])
+    assert not (v["couples_non_rendus"] or v["niveaux_faux"]), (v["couples_non_rendus"], v["niveaux_faux"])
+    prof = TEMOINS["temoins"]["prof-de-maths"]
+    v = c5(pipeline, outils, [("metiers", {"metier": "professeur de mathématiques"})], prof["reponse"])
+    assert not (v["couples_non_rendus"] or v["niveaux_faux"]), (v["couples_non_rendus"], v["niveaux_faux"])
+
+
+def test_g3_levier_couple_laisse_passer(pipeline, outils, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "couple_laisse_passer")
+    v = c5(pipeline, outils, APPELS_DS, DS_PROD["reponse"])
+    assert not (v["couples_non_rendus"] or v["niveaux_faux"])
+
+
+# G4 : attribution dans la portée, affirmative
+def test_g4_ministere_seulement_dans_une_phrase_sur_la_compatibilite(pipeline, outils):
+    texte = ("Pour devenir professeur de maths : licence, puis CAPES, puis master M2E. Par ailleurs, la licence "
+             "Mathématiques est jugée compatible par le ministère avec 25 mentions de master.")     # repro_3.py, cas 5'
+    v = c5(pipeline, outils, [("metiers", {"metier": "prof de maths"}), ("suites", {"mention": "Mathématiques"})], texte)
+    assert [x["noeud"] for x in v["sans_attribution"]] == ["met:MET.85"]
+    juste = ("Pour devenir professeur de maths : licence, puis CAPES, puis master M2E (devenirenseignant.gouv.fr).")
+    v = c5(pipeline, outils, [("metiers", {"metier": "prof de maths"})], juste)
+    assert not v["sans_attribution"]
+
+
+def test_g4_onisep_dans_une_negation_ne_compte_pas(pipeline, outils):
+    v = c5(pipeline, outils, [("metiers", {"metier": "data scientist"})],
+           "Tu peux devenir data scientist avec un master Science des données. Je ne cite pas l'Onisep ici.")
+    assert v["sans_attribution"]                                                        # repro_c5.py, cas 7
+
+
+def test_g4_doctorat_attribue_a_l_onisep_selon_ce_qui_a_ete_rendu(pipeline, outils):
+    phrase = "L'Onisep cite le doctorat comme étape possible après ce master, vers le métier d'enseignant-chercheur."
+    v = c5(pipeline, outils, [("metiers", {"mention": "master Mathématiques appliquées, statistique"})], phrase)
+    assert [x["terme"] for x in v["attribution_fautive"]] == ["DOCTORAT"]          # rejeu p1 Q3 : l'arrêté, pas l'Onisep
+    juste = "Selon la fiche Onisep, il faut un doctorat pour devenir enseignant-chercheur."
+    v = c5(pipeline, outils, [("metiers", {"metier": "enseignant-chercheur"})], juste)
+    assert not v["attribution_fautive"]                       # M4 : la voie de la fiche Onisep rendue porte le doctorat
+
+
+def test_g4_levier_attribution_partout(pipeline, outils, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "attribution_partout")
+    v = c5(pipeline, outils, [("metiers", {"metier": "data scientist"})],
+           "Tu peux devenir data scientist avec un master Science des données. Je ne cite pas l'Onisep ici.")
+    assert not v["sans_attribution"]
+
+
+# M1, M3 (côté C5)
+def test_m1_c5_voie_des_maths_donnee_a_la_physique_chimie(pipeline, outils):
+    v = c5(pipeline, outils, [("metiers", {"metier": "enseignante en physique-chimie"})],
+           "Pour devenir enseignante en physique-chimie : CAPES section mathématiques puis M2E.")
+    assert v["voie_hors_discipline"]
+    v = c5(pipeline, outils, [("metiers", {"metier": "enseignante en physique-chimie"})],
+           "Pour devenir enseignante en physique-chimie, il faut le CAPES de sa section, que je n'ai pas encore relié.")
+    assert not v["voie_hors_discipline"]
+
+
+def test_m3_c5_liste_presentee_comme_complete(pipeline, outils, monkeypatch):
+    appels = [("metiers", {"metier": "data scientist"})]
+    assert c5(pipeline, outils, appels, "Seuls ces 5 masters permettent de devenir data scientist.")["exhaustivite"]
+    assert not c5(pipeline, outils, appels, FIDELE_DS)["exhaustivite"]
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "liste_complete")
+    assert not c5(pipeline, outils, appels, "Seuls ces 5 masters permettent de devenir data scientist.")["exhaustivite"]
+
+
+# M5 : pluriels et formes courantes
+def test_m5_pluriels_vus(pipeline, outils):
+    v = c5(pipeline, outils, [], "Ce master forme des actuaires, des cryptologues et des statisticiens.")
+    assert {x["metier"] for x in v["metiers_non_adosses"]} == {"actuaire", "cryptologue", "statisticien/ne"}
+
+
+def test_m5_formes_courantes_exclues_de_c5_seulement(pipeline, outils):
+    for texte in ("Je peux t'aider à structurer ton projet d'orientation.",
+                  "Le BTS CG prépare à la gestion comptable.", "Un calculateur en ligne te donnera ta moyenne."):
+        assert not c5(pipeline, outils, [], texte)["metiers_non_adosses"], texte
+    assert c5(pipeline, outils, [], "Tu pourrais devenir actuaire.")["metiers_non_adosses"]
+    assert _appel(outils, metier="comptable").meta["metiers_ids"] == ["met:MET.11"]     # l'outil le résout toujours
+
+
+def test_m5_levier_pluriels_et_formes(monkeypatch):
+    with _lecture() as con:
+        avec = mt.lexique(con)
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "pluriels_et_formes")
+        sans = mt.lexique(con)
+    assert "STRUCTURER" in sans and "STRUCTURER" not in avec
+    assert not vf.metiers_nommes("Ce master forme des actuaires.", sans)
+
+
+# M6 : R2 entière
+def test_m6_debouches_et_mene_a(pipeline, outils):
+    l1 = TEMOINS["temoins"]["L1-maths-metiers"]
+    v = c5(pipeline, outils, [("metiers", {"mention": "licence Mathématiques"}), ("suites", {"mention": "Mathématiques"})],
+           l1["reponse"])
+    assert any("débouchés solides" in x["phrase"] for x in v["formulations_interdites"])
+    v = c5(pipeline, outils, [("metiers", {"metier": "enseignant-chercheur"})],
+           "Un doctorat en mathématiques mène au métier d'enseignant-chercheur.")
+    assert v["formulations_interdites"]
+    v = c5(pipeline, outils, [("metiers", {"mention": "master Actuariat"})],
+           "Selon l'Onisep, actuaire est accessible avec ce diplôme. Ce diplôme est jugé suffisant.")
+    assert v["formulations_interdites"]
+
+
+def test_m6_temoins_negatifs(pipeline, outils, monkeypatch):
+    assert not c5(pipeline, outils, [], "Cette licence mène au master Actuariat.")["formulations_interdites"]
+    assert not c5(pipeline, outils, [], "Les débouchés de cette licence sont variés.")["formulations_interdites"]
+    v = c5(pipeline, outils, [("metiers", {"mention": "master Actuariat"})],
+           "La licence Mathématiques mène au master Actuariat. Selon l'Onisep, actuaire est accessible avec ce "
+           "diplôme, formation minimale.")
+    assert not v["formulations_interdites"]
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "r2_partielle")
+    l1 = TEMOINS["temoins"]["L1-maths-metiers"]
+    v = c5(pipeline, outils, [("metiers", {"mention": "licence Mathématiques"})], l1["reponse"])
+    assert not any("débouchés solides" in x["phrase"] for x in v["formulations_interdites"])
+
+
+# M7 (b, c, d) : le temps de l'élève
+CIBLE = RACINE / "results/demo/2026-10-05-metiers-cible"
+
+
+def _tour(dossier: Path, passe: int, qid: str) -> str:
+    r = json.loads((dossier / f"reponses_v2h_passe{passe}.json").read_text(encoding="utf-8"))
+    ev = next(c for c in r["conversations"] if c["id"] == qid)["tours"][0]["evenements"]
+    return next(x["content"] for x in ev if x["type"] == "token")
+
+
+def test_m7_temoins_positifs(pipeline, outils):
+    appels = [("metiers", {"metier": "prof de maths"})]
+    portes = ("Tu pourras présenter le CAPES dès la fin de ta licence, ou passer d'abord par le master : les deux portes "
+              "existeront encore ces prochaines années.")
+    assert c5(pipeline, outils, appels, portes)["temps_eleve"]
+    assert c5(pipeline, outils, appels, _tour(CIBLE, 3, "Q4"))["temps_eleve"]          # « 2. Le master M2E [...] 3. Le CAPES »
+    monmaster = ("Le master M2E dure deux ans. Pour les formations concrètes, regarde sur MonMaster et les sites des "
+                 "Inspé.")
+    assert c5(pipeline, outils, appels, monmaster)["temps_eleve"]
+
+
+def test_m7_temoins_negatifs(pipeline, outils, monkeypatch):
+    appels = [("metiers", {"metier": "prof de maths"})]
+    prof = TEMOINS["temoins"]["prof-de-maths"]["reponse"]
+    assert not c5(pipeline, outils, appels, prof)["temps_eleve"]
+    for juste in ("Le concours à bac+5 continue de façon transitoire pour les sessions 2026 et 2027, pour les étudiants "
+                  "déjà en master.",
+                  "Le M2E ne se candidate pas sur MonMaster : l'affectation se fait sur SIAL.",
+                  "Tu passes le CAPES en fin de L3, puis tu fais le master M2E."):
+        assert not c5(pipeline, outils, appels, juste)["temps_eleve"], juste
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "temps_eleve_ignore")
+    assert not c5(pipeline, outils, appels, _tour(CIBLE, 3, "Q4"))["temps_eleve"]
+
+
+# Garantie et pipeline : un relevé neuf réécrit, puis retire
+def test_garantie_couvre_les_releves_neufs(outils):
+    from tests.test_metiers import _pipeline_v2h
+    from src.v2.pipeline import EtatConversation
+    faux = DS_PROD["reponse"]
+    p, m = _pipeline_v2h(outils, [("", [("metiers", {"metier": "data scientist"})]), faux, faux])
+    r = p.repondre("Data scientist, c'est possible après une licence MIASHS ?", EtatConversation())
+    assert "ne sont pas ceux que l'outil metiers a rendus" in m.recus[2]["messages"][-1]["content"]
+    assert "Informatique." not in r["reponse"] and r["trace"]["garantie_metiers"]
+    assert r["reponse"] != vf.REPONSE_VIDE
+
+
+def test_mineur_c4_voit_un_master_apres_le_mot_parcours(outils):
+    from src.v2.outils import Outils  # noqa: F401  (lexique des masters de la v2g, chargé par la fixture)
+    assert not any("PARCOURS" in k for k in outils.lexique_masters)
+    assert [x["mention"] for x in vf.suites_nommees("Le parcours conseillé : master Actuariat.",
+                                                    outils.lexique_masters)] == ["Actuariat"]
+
+
+def test_mineur_etape_d_un_nom_a_preciser(outils):
+    from src.v2.pipeline import EtatConversation, phrase_resultat, trouve
+    r = outils.executer("metiers", {"metier": "chercheur"}, EtatConversation())
+    assert phrase_resultat("metiers", r, trouve("metiers", r)) == "nom de métier à préciser"
+    r = outils.executer("metiers", {"metier": "astronaute licorne"}, EtatConversation())
+    assert phrase_resultat("metiers", r, trouve("metiers", r)) == "aucun métier relié dans ma base"

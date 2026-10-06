@@ -377,6 +377,7 @@ class Outils:
             mt.verifier_base(b.con)
             self.table_metiers = mt.table_noms(b.con)
             self.lexique_metiers = mt.lexique(b.con, self.table_metiers)
+            self.lexique_diplomes = mt.lexique_diplomes(b.con)          # v0.5 (G3) : diplômes nommés avec un métier
         finally:
             b.fermer()
         self.metiers_actif = True

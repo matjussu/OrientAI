@@ -1,9 +1,8 @@
 """Service du cerveau v2 derrière `POST /v2/answer/stream` (ordre 2026-09-28-1525, lot 2).
 
 Contrat : `docs/prod/CONTRAT-interface-v2.md` (trames, erreurs, délais) et `docs/prod/CONTRAT-prod.md` (sections 3 et 7).
-Le cerveau n'est pas modifié : ce module construit le `Pipeline` de `src/v2/` comme la version `v2e5` du lanceur
-(`src/eval/multiversion/versions/v2e5.py`) et l'entoure de plomberie. `src/v2/` n'est pas touché, pour que
-`src_v2_sha` servi reste celui des bancs de l'étape 5.
+Ce module construit le `Pipeline` de `src/v2/` comme la version servie du lanceur (`src/eval/multiversion/versions/`)
+et l'entoure de plomberie ; il ne modifie pas le cerveau. `src_v2_sha` servi est celui que `ATTENDU` exige.
 
 Démarrage vérifié par empreinte (CONTRAT-prod, 3.2) : si le code v2, le prompt, la base C ou le corpus de procédures
 diffère de ce qui a été mesuré, le v2 ne démarre pas (`V2_INDISPONIBLE`) et le v1 continue de servir.
@@ -71,8 +70,9 @@ ATTENDU_V2F = {
 
 # Empreintes de la v2h (contrat Métiers v0.4 ter, Matteo 11567 ; v0.4 bis : 11562) : branche docs/metiers-contrat, base métiers relue
 # (11546, puis L5 : 11551) avec la table des noms et les noms relus 11562 (c44cb994d85e). Le banc ciblé a tourné sur
-# 708c8d2b703c avec le code ae524d635f76 ; le banc de A à Z du 05/10 sur b7cb3f4b4053 avec le code 24fb00aec98e. Servie seulement par une instance LOCALE
-# (`ORIENTIA_V2_VERSION=v2h`) ; la version par défaut reste la v2g, dont ATTENDU ne change pas.
+# 708c8d2b703c avec le code ae524d635f76 ; le banc de A à Z du 05/10 sur b7cb3f4b4053 avec le code 24fb00aec98e. Version
+# servie par défaut depuis la mise en prod des métiers (05/10, 20h52) ; v0.5 (audit du 06/10) : correctif de la même
+# couche, ATTENDU change au commit de bascule de la procédure F4, après le go de Matteo.
 ATTENDU = {
     "src_v2_sha": "1bcaad534375",
     "prompt_fichier_sha": "380505e5c9ff",

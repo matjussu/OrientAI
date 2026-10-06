@@ -76,11 +76,8 @@ TRANSITION_PUBLIC = ("Cette disposition transitoire ne concerne que les candidat
 TRANSITION_CONCERNE = "D'après ton niveau ({niveau}), elle peut te concerner."
 TRANSITION_PAS_CONCERNE = "D'après ton niveau ({niveau}), elle ne te concernera pas."
 NIVEAUX_EN_MASTER = ("bac+4", "bac+5")
-# v0.4 ter (Matteo 11567) : ce qu'une réponse doit écrire pour citer une source (texte minuscule sans accents). La
-# vérification d'attribution (C5) cherche l'une de ces marques pour chaque source du lien qui a rendu le métier.
-MARQUES_SOURCE = {"onisep_ideo_fiches_metiers": ("onisep",),
-                  "devenirenseignant_2026": ("devenirenseignant", "education nationale", "ministere"),
-                  "arrete_doctorat_2016": ("arrete", "legifrance", "formation doctorale")}
+# v0.5 (contrat 14, G4) : les marques de source sont celles de `verificateur._MARQUES_V05`, cherchées dans la portée de
+# la phrase qui nomme le métier, affirmatives seulement.
 VUES = {"metier_lu", "etape_lue", "fait_metier_lu", "lien_lu"}
 SOURCE_FICHES = "onisep_ideo_fiches_metiers"
 MAX_CANDIDATS = 12
@@ -189,7 +186,10 @@ def lexique(con: sqlite3.Connection, table: TableNoms | None = None) -> dict[str
     que la source partage entre plusieurs fiches n'y entre pas : C5 ne saurait pas quelle fiche demander à l'outil."""
     t = table or table_noms(con)
     out = {}
+    exclues = set() if _sabotage() == "pluriels_et_formes" else set(formes_exclues())    # v0.5, M5
     for f in t.porteurs:
+        if f in exclues:
+            continue
         quoi, noeuds = _resoudre_forme(t, f)
         if quoi == "un":
             out[f] = (noeuds[0], t.libelle[noeuds[0]])
@@ -316,7 +316,9 @@ def _etapes(con, depart: str, deja: set[str], niveau_depart: str, libelle_depart
             if garde:
                 lignes.append(garde)
         for m in atteints:
-            for src in sources[m]:
+            # Les étapes sont ce que disent les sources des étapes ; la source du dernier lien (la fiche Onisep pour
+            # le doctorat vers MET.880) ne dit ici rien d'autre que le nom du métier (contrat 14.1, M4).
+            for src in vues:
                 textes.setdefault(m, {}).setdefault(src, []).append(" ; ".join(chaine))
             couples.setdefault(m, []).append(_couple(niveau_depart, libelle_depart, sorted(vues)[0], via=chaine[0]))
     if lignes:
@@ -652,9 +654,34 @@ def _bloc_etapes(con, noeud, libelle, de, lib_de, niveau_de, preuve, precedentes
     if depart:
         couples += [_couple(depart[0], x, sorted(srcs)[0], via=chaine[1][1]) for x in depart[1]]
     couples.append(_couple(niveau_de, lib_de, src_lien))
-    textes.setdefault(src_lien, []).append(lib_de)
     return lignes
 
 
 def sources_lien(con, de: str, vers: str) -> str:
     return con.execute("SELECT source_id FROM metier_lu WHERE de = ? AND metier = ?", (de, vers)).fetchone()[0]
+
+
+# ── v0.5 (contrat 14, G3) : lexique des diplômes nommés dans une réponse ─────────────────────────────────────────
+def lexique_diplomes(con) -> dict[str, dict[str, set[str]]]:
+    """Forme normée -> niveau -> mentions normées, pour les noeuds `diplome_national` de la base (libellé, libellé sans
+    son sigle final « - MIASHS », sigle calculé d'au moins 4 lettres). Lu par C5 pour voir un diplôme nommé avec un
+    métier ; jamais pour résoudre une entrée de l'outil."""
+    out: dict[str, dict[str, set[str]]] = {}
+    for noeud, libelle in con.execute("SELECT noeud_id, libelle FROM noeud WHERE type_noeud = 'diplome_national'"):
+        niveau = noeud.split(":")[1]
+        cle = norme_libelle(libelle)
+        formes = {cle, norme_libelle(re.sub(r"\s+-\s+\S+$", "", libelle))}
+        if len(s := sigle(libelle)) >= 4:
+            formes.add(s)
+        for f in formes:
+            if len(f) >= 3:
+                out.setdefault(f, {}).setdefault(niveau, set()).add(cle)
+    return out
+
+
+def formes_exclues() -> dict[str, dict]:
+    """M5 (contrat 14.1) : formes du lexique de C5 qui sont des mots courants (audit C, M1 : 11 réponses historiques
+    sur 1 006 relevées à tort). Liste fermée, relue : `src/v2/metiers_formes_exclues.json`."""
+    from pathlib import Path
+    chemin = Path(__file__).with_name("metiers_formes_exclues.json")
+    return {x["forme"]: x for x in json.loads(chemin.read_text(encoding="utf-8"))["formes"]}

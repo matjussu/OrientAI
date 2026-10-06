@@ -15,7 +15,8 @@ Recopie par `docs/metiers/relecture_11546.py` (rejouable ; relu_par Matteo, mess
   identifiants lus dans la base par leur libellé exact) : licence Informatique, technicien/ne de maintenance en
   informatique (MET.554) ; licence Physique, électromécanicien/ne (MET.436) ; licence Économie et gestion, assistant/e
   commercial/e (MET.28) ; licence Gestion, conseiller/ère relation client à distance (MET.762) ;
-- R2 : compétences ROME gardées en base (35 faits), hors de la vue `fait_metier_lu` et de l'outil ;
+- R2 : compétences ROME gardées en base (36 faits ; 35 à la première construction, MET.880 ajouté par L5 porte le
+  36e, compte corrigé le 06/10 sur l'audit A, m5), hors de la vue `fait_metier_lu` et de l'outil ;
 - R3 : ligne L5, doctorat en mathématiques vers MET.880 « enseignant/e-chercheur/euse », `propose` puis **`valide`**
   après le banc (Matteo 11551, `docs/metiers/relecture_11551.py`), extrait découpé
   par script dans le champ `acces_metier_description` du brut Onisep du 15/09/2026, texte exact :
