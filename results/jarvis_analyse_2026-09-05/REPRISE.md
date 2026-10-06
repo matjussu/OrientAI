@@ -16,6 +16,27 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 06/10/2026, soir : Métiers v0.6, sources citées par lien (ordre 2026-10-06-2027) : EN COURS, hors prod
+
+**Prod inchangée** : v2h `1bcaad534375`, base `c44cb994d85e`. Branche `feat/metiers-v06-sources-par-lien` (worktree
+`~/projets/OrientIA-wt-metiers`), version **v2i** (`ORIENTIA_V2_VERSION=v2i`), jamais servie par défaut.
+- Contrat : `docs/metiers/CONTRAT-metiers-v06.md` (validé par Jarvis ; prompt v5, libellés, juge et référence validés
+  par Matteo 11645 ; rendu léger 11659). Diagnostic : audits H, G, F (`~/projets/_orientai-ref/metiers/audit-2026-10-06/`).
+- Fait : outil `metiers` en enregistrements à identifiant stable (974, sans collision) ; prompt v5 (sha 7c410e00efb7,
+  Dockerfile et .dockerignore) ; C1 étendu ; contrôles de fait F2 à F8, modes fixés par la précision lue au rejeu
+  hors ligne (`docs/metiers/mesures/rejeu_v06.md` : banc final 14 réécritures en v0.5, 5 en v0.6) ; rendu léger (aucune
+  parenthèse de source métier dans la prose, bloc Sources d'une ligne par source, liens dans la trame du front).
+- Tours réels : `results/demo/2026-10-06-metiers-v06/` (prototype 0,0776 USD, rendu léger 0,0992 USD, exemples
+  `EXEMPLE-*.md`). Passe « référence v2h » à 0,3699 USD jouée par erreur sur le code de la branche (comportement v0.5),
+  pas la prod : `REFERENCE-v2h-NOTE.md`. Vraie référence : export `git archive origin/main` (97413b24, empreinte
+  vérifiée à sec : 1bcaad534375), à jouer avec le banc.
+- Notation 8.4 : `docs/metiers/notation_v06.py`, témoins `docs/metiers/mesures/temoins_notation_v06.json`. 1er passage
+  rouge (11/18), rubrique précisée sur 3 règles générales, 2e passage en cours.
+- Reste : témoin de la notation au vert, validation du rendu par Matteo, puis banc Q1 à Q10 x 3 et référence prod sur go
+  de Jarvis (plafond 2,00 USD), rapport, PR hors prod ; merge = déploiement sur go de Matteo (F4).
+- Leçon : un joueur qui prend la version en option joue le code de l'arbre, pas celui de la prod ; une référence de prod
+  se joue sur un export du commit servi, et l'empreinte archivée se relit AVANT de nommer la passe.
+
 ## 05/10/2026, soir : Métiers, mise en prod de la v2h (ordre 2026-10-05-1805, délégation de Matteo 11567) : EN COURS
 
 **Avant** : back Railway `53636b42` (merge `d84550f8`), v2g `5433d6b5a824`, base `a49826ee3c9f` / `367e5dd24c7e` dans
