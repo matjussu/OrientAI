@@ -1,0 +1,4 @@
+{
+  "regle": "Contrat Métiers v0.5, section 15 : une baisse de couverture (valeur, ou master qui passe de complet à en attente) n'est permise que si elle est écrite ici avant la construction, avec son motif et le message de décision. Forme d'une ligne : {\"valeur\": \"<section>|<clé>|<champ>\" ou \"registre|<licence>|<master>\", \"ancienne\": ..., \"nouvelle\": ..., \"motif\": \"...\", \"decision\": \"message de Matteo\"}.",
+  "baisses": []
+}

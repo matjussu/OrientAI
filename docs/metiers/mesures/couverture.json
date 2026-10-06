@@ -1,0 +1,5618 @@
+{
+ "base_sha256": "c44cb994d85e",
+ "par_licence": {
+  "Economie": {
+   "masters_ouverts": 69,
+   "masters_branches": 4,
+   "masters_en_attente": 65,
+   "en_attente_par_domaine": {
+    "hors base": 65
+   },
+   "metiers_atteints": 27,
+   "cible": "à décider par Matteo"
+  },
+  "Economie et gestion": {
+   "masters_ouverts": 80,
+   "masters_branches": 4,
+   "masters_en_attente": 76,
+   "en_attente_par_domaine": {
+    "hors base": 76
+   },
+   "metiers_atteints": 27,
+   "cible": "à décider par Matteo"
+  },
+  "Economie, mathématiques": {
+   "masters_ouverts": 62,
+   "masters_branches": 6,
+   "masters_en_attente": 56,
+   "en_attente_par_domaine": {
+    "hors base": 55,
+    "info": 1
+   },
+   "metiers_atteints": 27,
+   "cible": "à décider par Matteo"
+  },
+  "Gestion": {
+   "masters_ouverts": 50,
+   "masters_branches": 0,
+   "masters_en_attente": 50,
+   "en_attente_par_domaine": {
+    "hors base": 50
+   },
+   "metiers_atteints": 6,
+   "cible": "à décider par Matteo"
+  },
+  "Informatique": {
+   "masters_ouverts": 41,
+   "masters_branches": 5,
+   "masters_en_attente": 36,
+   "en_attente_par_domaine": {
+    "hors base": 31,
+    "info": 5
+   },
+   "metiers_atteints": 22,
+   "cible": "à décider par Matteo"
+  },
+  "Informatique, mathématiques": {
+   "masters_ouverts": 42,
+   "masters_branches": 7,
+   "masters_en_attente": 35,
+   "en_attente_par_domaine": {
+    "hors base": 30,
+    "info": 5
+   },
+   "metiers_atteints": 29,
+   "cible": "à décider par Matteo"
+  },
+  "Mathématiques": {
+   "masters_ouverts": 25,
+   "masters_branches": 6,
+   "masters_en_attente": 19,
+   "en_attente_par_domaine": {
+    "hors base": 17,
+    "info": 2
+   },
+   "metiers_atteints": 27,
+   "cible": "à décider par Matteo"
+  },
+  "Mathématiques et informatique appliquées aux sciences humaines et sociales": {
+   "masters_ouverts": 21,
+   "masters_branches": 4,
+   "masters_en_attente": 17,
+   "en_attente_par_domaine": {
+    "hors base": 16,
+    "info": 1
+   },
+   "metiers_atteints": 25,
+   "cible": "à décider par Matteo"
+  },
+  "Mathématiques, physique, chimie, informatique": {
+   "masters_ouverts": 63,
+   "masters_branches": 6,
+   "masters_en_attente": 57,
+   "en_attente_par_domaine": {
+    "hors base": 52,
+    "info": 5
+   },
+   "metiers_atteints": 27,
+   "cible": "à décider par Matteo"
+  },
+  "Mathématiques, physique et sciences pour l'ingénieur": {
+   "masters_ouverts": 42,
+   "masters_branches": 4,
+   "masters_en_attente": 38,
+   "en_attente_par_domaine": {
+    "hors base": 36,
+    "info": 2
+   },
+   "metiers_atteints": 24,
+   "cible": "à décider par Matteo"
+  },
+  "Mathématiques, sciences de la vie": {
+   "masters_ouverts": 61,
+   "masters_branches": 4,
+   "masters_en_attente": 57,
+   "en_attente_par_domaine": {
+    "hors base": 56,
+    "info": 1
+   },
+   "metiers_atteints": 24,
+   "cible": "à décider par Matteo"
+  },
+  "Physique": {
+   "masters_ouverts": 65,
+   "masters_branches": 3,
+   "masters_en_attente": 62,
+   "en_attente_par_domaine": {
+    "hors base": 59,
+    "info": 3
+   },
+   "metiers_atteints": 19,
+   "cible": "à décider par Matteo"
+  },
+  "Physique, chimie": {
+   "masters_ouverts": 47,
+   "masters_branches": 0,
+   "masters_en_attente": 47,
+   "en_attente_par_domaine": {
+    "hors base": 47
+   },
+   "metiers_atteints": 4,
+   "cible": "à décider par Matteo"
+  },
+  "Sciences biomédicales": {
+   "masters_ouverts": 47,
+   "masters_branches": 0,
+   "masters_en_attente": 47,
+   "en_attente_par_domaine": {
+    "hors base": 47
+   },
+   "metiers_atteints": 1,
+   "cible": "à décider par Matteo"
+  },
+  "Sciences de la vie": {
+   "masters_ouverts": 53,
+   "masters_branches": 0,
+   "masters_en_attente": 53,
+   "en_attente_par_domaine": {
+    "hors base": 53
+   },
+   "metiers_atteints": 7,
+   "cible": "à décider par Matteo"
+  }
+ },
+ "par_master_branche": {
+  "Actuariat": {
+   "metiers_directs": 3,
+   "metiers_par_etape": 1,
+   "cible": "à décider par Matteo"
+  },
+  "Calcul haute performance, simulation": {
+   "metiers_directs": 1,
+   "metiers_par_etape": 1,
+   "cible": "à décider par Matteo"
+  },
+  "Mathématiques": {
+   "metiers_directs": 7,
+   "metiers_par_etape": 1,
+   "cible": "à décider par Matteo"
+  },
+  "Mathématiques appliquées, statistique": {
+   "metiers_directs": 13,
+   "metiers_par_etape": 1,
+   "cible": "à décider par Matteo"
+  },
+  "Mathématiques et applications": {
+   "metiers_directs": 14,
+   "metiers_par_etape": 1,
+   "cible": "à décider par Matteo"
+  },
+  "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS": {
+   "metiers_directs": 6,
+   "metiers_par_etape": 1,
+   "cible": "à décider par Matteo"
+  },
+  "Science des données": {
+   "metiers_directs": 4,
+   "metiers_par_etape": 1,
+   "cible": "à décider par Matteo"
+  },
+  "Traitement du signal et des images": {
+   "metiers_directs": 1,
+   "metiers_par_etape": 1,
+   "cible": "à décider par Matteo"
+  }
+ },
+ "par_type_entree": {
+  "autre": {
+   "fiches": 13,
+   "atteignent_un_metier": 0,
+   "part": 0.0,
+   "cible": "à décider par Matteo"
+  },
+  "bachelor_ecole": {
+   "fiches": 5,
+   "atteignent_un_metier": 0,
+   "part": 0.0,
+   "cible": "à décider par Matteo"
+  },
+  "but": {
+   "fiches": 15,
+   "atteignent_un_metier": 0,
+   "part": 0.0,
+   "cible": "à décider par Matteo"
+  },
+  "cpge": {
+   "fiches": 165,
+   "atteignent_un_metier": 0,
+   "part": 0.0,
+   "cible": "à décider par Matteo"
+  },
+  "cupge": {
+   "fiches": 11,
+   "atteignent_un_metier": 0,
+   "part": 0.0,
+   "cible": "à décider par Matteo"
+  },
+  "double_licence": {
+   "fiches": 44,
+   "atteignent_un_metier": 44,
+   "part": 1.0,
+   "cible": "à décider par Matteo"
+  },
+  "licence": {
+   "fiches": 91,
+   "atteignent_un_metier": 91,
+   "part": 1.0,
+   "cible": "à décider par Matteo"
+  },
+  "licence_MIASHS": {
+   "fiches": 30,
+   "atteignent_un_metier": 30,
+   "part": 1.0,
+   "cible": "à décider par Matteo"
+  },
+  "master": {
+   "fiches": 180,
+   "atteignent_un_metier": 180,
+   "part": 1.0,
+   "cible": "à décider par Matteo"
+  }
+ },
+ "registre_passerelles": [
+  {
+   "licence": "Economie",
+   "master": "Actuariat",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie",
+   "master": "Administration et échanges internationaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Administration publique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Administration économique et sociale",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Analyse et politique économique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Analyse et politique économiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Comptabilité - contrôle - audit",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Contrôle de gestion et audit organisationnel",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Droit des affaires",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Economie et Sciences psychologiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Finance",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Gestion de patrimoine",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Gestion de production, logistique, achats",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Gestion des ressources humaines",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Gestion des territoires et développement local",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Géographie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Géographie, aménagement, environnement et développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Innovation, entreprise et société",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Intelligence économique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Langues étrangères appliquées",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Management",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Management de l'innovation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Management des organisations de santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Management des systèmes d'information",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Management et administration des entreprises",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Management et commerce international",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Management public",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Management sectoriel",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Mathématiques appliquées, statistique",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie",
+   "master": "Mathématiques et applications",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie",
+   "master": "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie",
+   "master": "Monnaie, banque, finance, assurance",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Métiers des études, du conseil et de l'intervention-MECI",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Politiques publiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Relations internationales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Risques et environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Santé publique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Science de la durabilité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Science politique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Sciences sociales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Sciences économiques et sociales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Statistique et économie du risque",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Territoires et développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Tourisme",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Urbanisme et aménagement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie appliquée",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie de l'entreprise et des marchés",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie de l'environnement, de l'énergie et des transports",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie des organisations",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie du droit",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie du développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie du travail et des ressources humaines",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie et gestion de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie et management publics",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie et pilotage des entreprises",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie industrielle et des réseaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie internationale",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie politique et institutions",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économie sociale et solidaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Économétrie, statistiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Études du développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Études du développement et de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie",
+   "master": "Études européennes et internationales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Actuariat",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Administration de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Administration et liquidation d'entreprises en difficulté",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Administration et échanges internationaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Administration publique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Administration économique et sociale",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Analyse et politique économique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Analyse et politique économiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Commerce et distribution",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Communication des organisations",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Communication publique et politique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Comptabilité - contrôle - audit",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Contrôle de gestion et audit organisationnel",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Direction de projets ou établissements culturels",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Economie et Sciences psychologiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Entrepreneuriat et management de projets",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Finance",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Gestion de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Gestion de patrimoine",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Gestion de production, logistique, achats",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Gestion des ressources humaines",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Gestion des territoires et développement local",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Humanités numériques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Industries culturelles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Information, communication",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Ingénierie de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Innovation, entreprise et société",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Intelligence économique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Intervention et développement social",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Langues et commerce international",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Langues étrangères appliquées",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Management",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Management de l'innovation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Management des PME-PMI",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Management des organisations de santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Management des systèmes d'information",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Management et administration des entreprises",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Management et commerce international",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Management sectoriel",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Management stratégique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Marketing, vente",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Master intégré franco-allemand en management",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Mathématiques appliquées, statistique",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Mathématiques et applications",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Monnaie, banque, finance, assurance",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Métiers des études, du conseil et de l'intervention-MECI",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Qualité, hygiène, sécurité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Relations internationales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Risques et environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Santé publique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Science de la durabilité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Sciences sociales, coopération et développement en Amérique Latine/ Latin American Studies",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Sciences économiques et sociales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Statistique et économie du risque",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Territoires et développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Tourisme",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie appliquée",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie de l'entreprise et des marchés",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie de l'environnement, de l'énergie et des transports",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie des organisations",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie du droit",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie du développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie du travail et des ressources humaines",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie et gestion de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie et management publics",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie et pilotage des entreprises",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie industrielle et des réseaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie internationale",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie politique et institutions",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Économie sociale et solidaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Études du développement et de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie et gestion",
+   "master": "Études européennes et internationales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Actuariat",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Analyse et politique économique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Analyse et politique économiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Contrôle de gestion et audit organisationnel",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Criminologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Didactique des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Finance",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Gestion de patrimoine",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Géographie, aménagement, environnement et développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Informatique",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 220
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Informatique fondamentale et appliquée",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Innovation, entreprise et société",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Intelligence économique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Management",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Management de l'innovation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Management des organisations de santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Management et administration des entreprises",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Management et commerce international",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Management sectoriel",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Mathématiques",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Mathématiques appliquées, statistique",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Mathématiques et applications",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Mathématiques, données et apprentissage",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Monnaie, banque, finance, assurance",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Métiers des études, du conseil et de l'intervention-MECI",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Santé publique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Science des données",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Sciences cognitives",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Sciences sociales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Sciences économiques et sociales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Statistique et économie du risque",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Sécurité défense",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Territoires et développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Tourisme",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Urbanisme et aménagement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie appliquée",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie de l'entreprise et des marchés",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie de l'environnement, de l'énergie et des transports",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie des organisations",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie du droit",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie du développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie du travail et des ressources humaines",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie et gestion de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie et management publics",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie et pilotage des entreprises",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie industrielle et des réseaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie internationale",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie politique et institutions",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économie sociale et solidaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Économétrie, statistiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Études du développement et de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Economie, mathématiques",
+   "master": "Études européennes et internationales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Administration et échanges internationaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Administration publique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Administration économique et sociale",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Commerce et distribution",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Communication des organisations",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Comptabilité - contrôle - audit",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Contrôle de gestion et audit organisationnel",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Direction de projets ou établissements culturels",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Entrepreneuriat et management de projets",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Finance",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Gestion de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Gestion de patrimoine",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Gestion de production, logistique, achats",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Gestion des ressources humaines",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Humanités et management",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Innovation, entreprise et société",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Intelligence économique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Langues étrangères appliquées",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Management",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Management de l'innovation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Management des PME-PMI",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Management des organisations de santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Management des systèmes d'information",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Management et administration des entreprises",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Management et commerce international",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Management public",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Management sectoriel",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Management stratégique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Marketing, vente",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Master intégré franco-allemand en management",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Mode",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Monnaie, banque, finance, assurance",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Métiers des études, du conseil et de l'intervention-MECI",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Qualité, hygiène, sécurité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "STAPS-Management du sport",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Science de la durabilité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Territoires et développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Tourisme",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Économie appliquée",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Économie de l'entreprise et des marchés",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Économie de l'environnement, de l'énergie et des transports",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Économie des organisations",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Économie du travail et des ressources humaines",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Économie et pilotage des entreprises",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Gestion",
+   "master": "Économie sociale et solidaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Acoustique et musicologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Arts, technologies, création",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Audiovisuel, médias interactifs numériques, jeux",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 20
+  },
+  {
+   "licence": "Informatique",
+   "master": "Automatique et systèmes électriques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Automatique, robotique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Aéronautique et espace",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Bio-informatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Calcul haute performance, simulation",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique",
+   "master": "Cybersécurité",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 4
+  },
+  {
+   "licence": "Informatique",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Géomatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Humanités numériques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Informatique",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 220
+  },
+  {
+   "licence": "Informatique",
+   "master": "Informatique et ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Informatique fondamentale et appliquée",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Intelligence artificielle",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Management des systèmes d'information",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Mathématiques et applications",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique",
+   "master": "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique",
+   "master": "Méthodes informatiques appliquées à la gestion des entreprises-MIAGE",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 39
+  },
+  {
+   "licence": "Informatique",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Réseaux et télécommunication",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 16
+  },
+  {
+   "licence": "Informatique",
+   "master": "Santé publique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Science de la durabilité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Science des données",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique",
+   "master": "Sciences cognitives",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Sciences du numérique et sport",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Sciences et numérique pour la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Systèmes de calculs embarqués",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Sécurité défense",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Technologies de l'information",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Traitement automatique des langues",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Traitement du signal et des images",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique",
+   "master": "Économétrie, statistiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique",
+   "master": "Électronique, énergie électrique, automatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Actuariat",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Arts, technologies, création",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Audiovisuel, médias interactifs numériques, jeux",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 20
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Automatique et systèmes électriques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Bio-informatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Calcul haute performance, simulation",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Cybersécurité",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 4
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Didactique des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Démographie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Géomatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Humanités numériques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Informatique",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 220
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Informatique et ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Informatique fondamentale et appliquée",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Intelligence artificielle",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Management des systèmes d'information",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Mathématiques",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Mathématiques appliquées, statistique",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Mathématiques et applications",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Mathématiques, données et apprentissage",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Méthodes informatiques appliquées à la gestion des entreprises-MIAGE",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 39
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Réseaux et télécommunication",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 16
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Santé publique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Science des données",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Sciences cognitives",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Sciences et numérique pour la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Statistique et économie du risque",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Systèmes de calculs embarqués",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Sécurité défense",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Traitement automatique des langues",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Économie appliquée",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Économétrie, statistiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Informatique, mathématiques",
+   "master": "Électronique, énergie électrique, automatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Actuariat",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Cybersécurité",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 4
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Didactique des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Enseignement et éducation Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Enseignement et éducation Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Informatique",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 220
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Informatique et ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Informatique fondamentale et appliquée",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Mathématique physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Mathématiques",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Mathématiques appliquées, statistique",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Mathématiques et applications",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Mathématiques, données et apprentissage",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Science de la durabilité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Science des données",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Sciences cognitives",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Sciences du numérique et sport",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Statistique et économie du risque",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Systèmes de calculs embarqués",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques",
+   "master": "Sécurité défense",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Didactique des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Démographie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Informatique",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 220
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Management des systèmes d'information",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Mathématiques appliquées, statistique",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Mathématiques et applications",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Mathématiques, données et apprentissage",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Science des données",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Sciences cognitives",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Sciences du numérique et sport",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Sécurité défense",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Technologies de l'information",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Économie appliquée",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques et informatique appliquées aux sciences humaines et sociales",
+   "master": "Économétrie, statistiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Acoustique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Acoustique et musicologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Astrophysique, astronomie, planètologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Audiovisuel, médias interactifs numériques, jeux",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 20
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Automatique et systèmes électriques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Bio-informatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Calcul haute performance, simulation",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Chimie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Chimie et sciences des matériaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Chimie et sciences du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Chimie moléculaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Chimie physique et analytique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Didactique des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Informatique",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 220
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Informatique et ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Ingénierie de l'image, ingénierie du son",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Ingénierie et innovation en images et réseaux",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 1
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Ingénierie nucléaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Instrumentation, mesure, métrologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Management des systèmes d'information",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Mathématique physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Mathématiques",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Mathématiques appliquées, statistique",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Mathématiques et applications",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Mathématiques, données et apprentissage",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Mécanique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Méthodes informatiques appliquées à la gestion des entreprises-MIAGE",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 39
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Nanosciences et nanotechnologies",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Optique, image, vision, multimédia",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Physique appliquée et ingénierie physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Physique du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Physique fondamentale et applications",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Qualité, hygiène, sécurité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Risques et environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Réseaux et télécommunication",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 16
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "SPACE (Observation de la Terre-Astrophysique-Ingénierie des satellites)/ SPACE (Earth observation-Astrophysics- Satellite technologies)",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Science des données",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Science des matériaux avancés et nanotechnologie/ Advanced Materials Science and Nanotechnology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Sciences cognitives",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Sciences de l'océan, de l'atmosphère et du climat",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Sciences de la Terre et des planètes, environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Sciences de la matière",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Sciences du bois",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Sciences du médicament et des produits de santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Sciences et génie des matériaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Sciences et numérique pour la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Systèmes de calculs embarqués",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Sécurité défense",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Électronique, énergie électrique, automatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Énergie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Énergie et valorisation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Énergie solaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Énergétique, thermique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique, chimie, informatique",
+   "master": "Épistémologie, histoire des sciences et des techniques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Acoustique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Acoustique et musicologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Astrophysique, astronomie, planètologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Automatique et systèmes électriques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Automatique, robotique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Didactique des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Enseignement et éducation Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Enseignement et éducation Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Génie civil",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Informatique",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 220
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Ingénierie de l'image, ingénierie du son",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Ingénierie et innovation en images et réseaux",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 1
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Ingénierie nucléaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Instrumentation, mesure, métrologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Management des systèmes d'information",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Mathématique physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Mathématiques",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Mathématiques appliquées, statistique",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Mathématiques et applications",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Mathématiques, données et apprentissage",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Mécanique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Nanosciences et nanotechnologies",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Optique, image, vision, multimédia",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Physique appliquée et ingénierie physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Physique fondamentale et applications",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "SPACE (Observation de la Terre-Astrophysique-Ingénierie des satellites)/ SPACE (Earth observation-Astrophysics- Satellite technologies)",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Science des données",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Sciences cognitives",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Sciences de la matière",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Systèmes de calculs embarqués",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Sécurité défense",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Électronique, énergie électrique, automatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Énergie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Énergie et valorisation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Énergie solaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Énergétique, thermique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, physique et sciences pour l'ingénieur",
+   "master": "Épistémologie, histoire des sciences et des techniques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Agrosciences, environnement, territoires, paysage, forêt",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Bio-informatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biochimie, biologie moléculaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biodiversité, écologie et évolution",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biologie du développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biologie intégrative et physiologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biologie moléculaire et cellulaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biologie structurale, génomique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biologie végétale",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biologie, agrosciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biologie-santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biomécanique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biotechnologie médicale-Biotechnologie végétale-Pharmacologie/ Medical biotechnology-Plant biotechnology- Pharmacology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Biotechnologies",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Cancer",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Chimie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Chimie et sciences du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Chimie moléculaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Didactique des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Ecologie et biologie fonctionnelle-Functional Biology and Ecology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Gestion de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Génie des procédés et des bio-procédés",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Génétique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Informatique",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 220
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Informatique et ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Informatique fondamentale et appliquée",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Ingénierie de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Mathématiques",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Mathématiques appliquées, statistique",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Mathématiques et applications",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Mathématiques, données et apprentissage",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Microbiologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Neurosciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Nutrition et sciences des aliments",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Pharmacologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Physique du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Qualité, hygiène, sécurité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Risques et environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Santé publique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Science des données",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Sciences cognitives",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Sciences de la vision",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Sciences du médicament et des produits de santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Sciences du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Sciences et technologie de l'agriculture, de l'alimentation et de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Sciences marines",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Sciences pour l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Sécurité défense",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Toxicologie et éco-toxicologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Éco-épidémiologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Écologie et biologie fonctionnelle",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Épistémologie, histoire des sciences et des techniques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Mathématiques, sciences de la vie",
+   "master": "Études du développement et de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Acoustique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Acoustique et musicologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Astrophysique, astronomie, planètologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Automatique et systèmes électriques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Automatique, robotique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Aéronautique et espace",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Calcul haute performance, simulation",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Physique",
+   "master": "Chimie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Chimie et sciences des matériaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Didactique des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Gestion de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Génie civil",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Génie des procédés et des bio-procédés",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Génie industriel",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Génie mécanique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Génie pétrolier",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Géoénergies",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Information et médiation scientifique et technique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Informatique",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 220
+  },
+  {
+   "licence": "Physique",
+   "master": "Ingénierie de conception",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Ingénierie de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Ingénierie et innovation en images et réseaux",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 1
+  },
+  {
+   "licence": "Physique",
+   "master": "Ingénierie nucléaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Instrumentation, mesure, métrologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Maintenance aéronautique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Mathématique physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Mathématiques et applications",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Physique",
+   "master": "Musicologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Mécanique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Nanosciences et nanotechnologies",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Optique, image, vision, multimédia",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Physique appliquée et ingénierie physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Physique du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Physique fondamentale et applications",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Risques et environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Réseaux et télécommunication",
+   "statut": "en attente",
+   "domaine": "info",
+   "formations_en_base": 16
+  },
+  {
+   "licence": "Physique",
+   "master": "SPACE (Observation de la Terre-Astrophysique-Ingénierie des satellites)/ SPACE (Earth observation-Astrophysics- Satellite technologies)",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Science de la durabilité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Science des matériaux avancés et nanotechnologie/ Advanced Materials Science and Nanotechnology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Sciences de l'eau",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Sciences de l'océan, de l'atmosphère et du climat",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Sciences de l'univers et technologies spatiales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Sciences de la Terre et des planètes, environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Sciences de la matière",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Sciences de la mer",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Sciences du bois",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Sciences du numérique et sport",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Sciences et génie des matériaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Sciences et numérique pour la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Sciences pour l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Technologie marine/ marine technology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Traitement du signal et des images",
+   "statut": "complet",
+   "domaine": null
+  },
+  {
+   "licence": "Physique",
+   "master": "Transport, mobilités, réseaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Électronique, énergie électrique, automatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Énergie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Énergie solaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Énergétique, thermique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique",
+   "master": "Épistémologie, histoire des sciences et des techniques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Chimie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Chimie des arômes, parfums, cosmétiques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Chimie et sciences des matériaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Chimie et sciences du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Chimie moléculaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Chimie physique et analytique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Didactique des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Gestion de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Génie civil",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Génie des procédés et des bio-procédés",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Génie industriel",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Génie pétrolier",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Géoénergies",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Ingénierie de conception",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Ingénierie de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Ingénierie des systèmes complexes",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Ingénierie nucléaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Instrumentation, mesure, métrologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Mathématique physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Mécanique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Nanosciences et nanotechnologies",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Physique appliquée et ingénierie physique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Physique fondamentale et applications",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Qualité, hygiène, sécurité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Risques et environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Science de la durabilité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Science des matériaux avancés et nanotechnologie/ Advanced Materials Science and Nanotechnology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Sciences de l'eau",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Sciences de l'océan, de l'atmosphère et du climat",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Sciences de l'univers et technologies spatiales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Sciences de la Terre et des planètes, environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Sciences de la matière",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Sciences de la mer",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Sciences de la vigne et du vin",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Sciences du bois",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Sciences et génie des matériaux",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Sciences pour l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Électronique, énergie électrique, automatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Énergie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Énergie solaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Physique, chimie",
+   "master": "Énergétique, thermique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Bio-informatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Biochimie, biologie moléculaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Biologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Biologie du développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Biologie intégrative et physiologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Biologie moléculaire et cellulaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Biologie structurale, génomique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Biologie-santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Biomécanique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Biotechnologie médicale-Biotechnologie végétale-Pharmacologie/ Medical biotechnology-Plant biotechnology- Pharmacology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Biotechnologies",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Cancer",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Chimie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Chimie et sciences du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Chimie moléculaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Chimie physique et analytique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Didactique des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Ergonomie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Génétique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Humanités médicales",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Immunologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Ingénierie de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Management des organisations de santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Microbiologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Neurosciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Nutrition et sciences des aliments",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Pharmacologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Physique du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Pratiques inclusives, handicap, accessibilité et accompagnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Qualité, hygiène, sécurité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Santé publique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Savoirs en société",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Sciences cognitives",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Sciences de la vision",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Sciences du médicament et des produits de santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Sciences du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Toxicologie et éco-toxicologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Éco-épistémologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Épistémologie, histoire des sciences et des techniques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences biomédicales",
+   "master": "Éthologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Agrosciences, environnement, territoires, paysage, forêt",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Bio-informatique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biochimie, biologie moléculaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biodiversité, écologie et évolution",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biologie du développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biologie intégrative et physiologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biologie moléculaire et cellulaire",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biologie structurale, génomique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biologie végétale",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biologie, agrosciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biologie-santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biomécanique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biotechnologie médicale-Biotechnologie végétale-Pharmacologie/ Medical biotechnology-Plant biotechnology- Pharmacology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Biotechnologies",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Cancer",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Didactique des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Ecologie et biologie fonctionnelle-Functional Biology and Ecology",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Enseignement et éducation (M2E), Professorat des écoles",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Enseignement et éducation (M2E), Professorat du second degré",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Gestion de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Génétique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Géographie, aménagement, environnement et développement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Histoire et philosophie des sciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Immunologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Ingénierie de la santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Microbiologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Neurosciences",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Nutrition et sciences des aliments",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Pharmacologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Physique du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Risques et environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Santé publique",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Science de la durabilité",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Sciences cognitives",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Sciences de l'eau",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Sciences de la vigne et du vin",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Sciences de la vision",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Sciences du bois",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Sciences du médicament et des produits de santé",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Sciences du vivant",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Sciences et technologie de l'agriculture, de l'alimentation et de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Sciences marines",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Sciences pour l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Toxicologie et éco-toxicologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Éco-épidémiologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Écologie et biologie fonctionnelle",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Épistémologie, histoire des sciences et des techniques",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Éthologie",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  },
+  {
+   "licence": "Sciences de la vie",
+   "master": "Études du développement et de l'environnement",
+   "statut": "en attente",
+   "domaine": "hors base",
+   "formations_en_base": 0
+  }
+ ],
+ "cas_jarvis": {
+  "Statistique et économie du risque": {
+   "formations_brut": 4,
+   "attendu_jarvis": 4,
+   "retrouve": true,
+   "secteurs": [
+    "Sciences économiques"
+   ],
+   "etablissements": [
+    "Université Paris Nanterre"
+   ],
+   "formations_en_base": 0
+  },
+  "Mathématiques, données et apprentissage": {
+   "formations_brut": 0,
+   "attendu_jarvis": 0,
+   "retrouve": true,
+   "secteurs": [],
+   "etablissements": [],
+   "formations_en_base": 0
+  },
+  "Mathématique physique": {
+   "formations_brut": 0,
+   "attendu_jarvis": 0,
+   "retrouve": true,
+   "secteurs": [],
+   "etablissements": [],
+   "formations_en_base": 0
+  },
+  "_temoin_actuariat": 9
+ }
+}
