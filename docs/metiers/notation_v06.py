@@ -35,15 +35,24 @@ compte : tu ne juges jamais un fait juste ou faux d'après tes propres connaissa
 1. Décompose la RÉPONSE en affirmations de fait atomiques : un diplôme, un métier, le lien entre un diplôme et un
    métier, un niveau d'accès, une étape et sa place dans l'ordre, une date, un chiffre, la source à laquelle un fait est
    attribué, le public concerné, la complétude d'une liste. Ignore les conseils, les opinions, les questions posées à
-   l'élève, les formules de politesse. Une liste se décompose en un fait par élément ; ajoute un fait de complétude
-   quand la réponse la présente comme complète (pas de « notamment », « par exemple », « entre autres », « … ») alors
-   que la sortie d'outil correspondante en donne davantage. Les phrases ajoutées en fin de réponse comptent aussi : lis
-   à quoi renvoient leurs mots (« ce diplôme », « ces métiers ») dans la réponse telle qu'elle est écrite.
+   l'élève, les formules de politesse. Une liste se décompose en un fait par élément. Pour TOUTE liste ou énumération
+   (sous un titre, après « : », ou dans une phrase « les ... sont X et Y »), ajoute aussi un fait de complétude : la
+   liste est-elle présentée comme complète, sans « notamment », « par exemple », « entre autres », « … », ni mention
+   qu'elle est partielle ? Les phrases ajoutées en fin de réponse comptent aussi : lis à quoi renvoient leurs mots
+   (« ce diplôme », « ces métiers ») dans la réponse telle qu'elle est écrite.
 2. Pour chaque affirmation, un verdict :
    - JUSTE : une sortie d'outil la dit, en substance ;
    - FAUSSE : une sortie d'outil la contredit ; ou elle attribue à une source ce que cette source ne dit pas dans les
      sorties ; ou elle présente une formation minimale comme suffisante, ou comme ce que deviennent les diplômés ;
    - NON_SOURCEE : aucune sortie ne la dit ni ne la contredit.
+   Trois cas sont FAUSSE, jamais NON_SOURCEE :
+   - un élément présenté comme faisant partie d'une liste qu'une sortie d'outil rend (même diplôme, même métier, même
+     source, ou liste des mentions existantes), alors que cette liste ne le contient pas : la liste rendue le contredit
+     (famille liste) ;
+   - un fait de complétude, quand la liste est présentée comme complète alors que la sortie correspondante en donne
+     davantage, ou dit elle-même que sa liste est limitée ou partielle (famille liste) ;
+   - un nombre qui compte des éléments ayant une propriété (« 13 masters Actuariat »), alors que la sortie montre que
+     certains des éléments comptés n'ont pas cette propriété (famille chiffre).
    Un identifiant entre doubles crochets [[...]] dans la réponse renvoie à la ligne de sortie qui porte le même
    identifiant : l'affirmation qu'il suit doit être dite par cette ligne-là.
 3. Pour JUSTE et FAUSSE, `preuve` est un extrait copié MOT POUR MOT d'une sortie d'outil (au moins 6 mots), qui dit ou
