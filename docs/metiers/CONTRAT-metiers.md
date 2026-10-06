@@ -1,5 +1,7 @@
 # Contrat de données Métiers (fil des maths, structure pour tous les domaines)
 
+**Version 0.6 (06/10/2026, soir) : sources citées par lien, ordre 2026-10-06-2027 (Matteo 11638, 11641).** Contrat dans `CONTRAT-metiers-v06.md` ; il remplace, pour la partie métiers, les sections 6.3, 6.5, 9, 14.1 et 17 ci-dessous.
+
 **Version 0.5 (06/10/2026) : lot correctif après l'audit à froid de Jarvis (ordre 2026-10-06-0841, lot validé par
 Matteo 11582, demande de ré-analyse 11575 et 11579).** Écrite et commitée AVANT le code. L'audit (lecture seule,
 `~/projets/_orientai-ref/metiers/audit-2026-10-06/`, rapports A à E et scripts de reproduction rejoués par Claudette le
