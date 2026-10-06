@@ -74,12 +74,16 @@ ATTENDU_V2F = {
 # servie par défaut depuis la mise en prod des métiers (05/10, 20h52) ; v0.5 (audit du 06/10) : correctif de la même
 # couche, ATTENDU change au commit de bascule de la procédure F4, après le go de Matteo.
 ATTENDU = {
-    "src_v2_sha": "1bcaad534375",
+    "src_v2_sha": "6d7baa92f6eb",
     "prompt_fichier_sha": "380505e5c9ff",
     "base_sha256": "c44cb994d85e186ca3588b44991c145e878f5e5508924963ecd1c7e3b9240c0c",
     "corpus_sha": "fd3d2ac321f1",
 }
 ATTENDU_V2H = ATTENDU   # nom des bancs et des tests de la v2h, même objet
+# Empreintes de la v2h servie du 05/10 20h52 jusqu'au lot correctif v0.5 (audit du 06/10, contrat Métiers 14.0) : code
+# 1bcaad534375, même base. Gardées pour la trace et le retour arrière (revert du merge du lot), jamais servies sous un
+# nom : ORIENTIA_V2_VERSION=v2h exige ATTENDU.
+ATTENDU_V2H_0510 = {**ATTENDU, "src_v2_sha": "1bcaad534375"}
 def avec_fil() -> bool:
     """Filtre domaines, suites, C4 : v2g et v2h. Lu à l'appel (une version changée en test doit être vue)."""
     return VERSION in ("v2g", "v2h")
