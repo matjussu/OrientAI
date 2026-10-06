@@ -6,8 +6,10 @@ processus par la fonction du serveur (`src.api.v2.demarrer`, empreintes vérifi�
 et chaque tour archive sa trace complète, sorties d'outil comprises (le flux HTTP du 05/10 ne les archivait pas).
 
 Les clés viennent de l'environnement (`railway run`), jamais affichées ; `ORIENTIA_BASE_C_PATH` est forcé sur la base
-locale. Gardes : avant chaque tour, arrêt si la passe atteint 1,15 USD ou le total 3,30 USD (plafond 3,50 USD) ; un tour
-sans coût rendu compte pour 0,20 USD.
+locale. Gardes (banc final, go de Matteo 11614) : avant chaque tour, arrêt si la passe atteint 0,85 USD FACTURÉS ou le
+total 2,40 USD facturés (plafond 2,50 USD facturés ; cache compté, `comptage.cout_facture`) ; un tour sans coût rendu
+compte pour 0,20 USD. Le tarif plein est archivé à côté. Journal écrit après chaque tour ; `--pause-apres-premier`
+attend la relecture du 1er tour (fichier `continuer` ou `arreter`).
 
     railway run env ORIENTIA_BASE_C_PATH=data/processed/base_etape_c.sqlite \\
         python results/demo/2026-10-06-metiers-v05/jouer.py [--passes 1 2 3]
@@ -27,8 +29,10 @@ RACINE = ICI.parents[2]
 sys.path.insert(0, str(RACINE))
 
 BASE_ATTENDUE = "c44cb994d85e"
-ARRET_PASSE_USD = 1.15
-ARRET_TOTAL_USD = 3.30
+# Go de Matteo 11614 (relayé par Jarvis le 06/10) : plafond 2,50 USD FACTURÉS (cache compté, comptage.cout_facture),
+# gardes au prorata sur le facturé.
+ARRET_PASSE_USD = 0.85
+ARRET_TOTAL_USD = 2.40
 COUT_INCONNU_USD = 0.20
 
 # Les 10 questions du banc de A à Z (contrat Métiers, section 10), mêmes messages.
@@ -46,7 +50,7 @@ PLAN = [
     ("Q10", ["Je suis en terminale avec maths expertes, je voudrais faire de la recherche en maths.",
              "Il faut un doctorat ?"]),
 ]
-CHAMPS_TRACE = ("brouillons", "phrases_retirees", "garantie_adosses", "garantie_citations", "garantie_suites",
+CHAMPS_TRACE = ("substitutions_r2", "brouillons", "phrases_retirees", "garantie_adosses", "garantie_citations", "garantie_suites",
                 "garantie_metiers", "c4_declenche", "c4_seul", "c5_declenche", "attribution_ajoutee", "sens_ajoute",
                 "metiers_nommes", "suites_nommees", "plafond_atteint", "echeance", "latence_s_pipeline", "appels_modele",
                 "etapes")
@@ -61,33 +65,73 @@ def _verifications(trace: dict) -> list[dict]:
     return out
 
 
+def _tour(i, question, r, erreur, releve, t0, cout, facture) -> dict:
+    """Ligne d'archive d'un tour. Les coûts sont donnés à part : une erreur ici ne les perd pas (incident du 06/10)."""
+    tr = r.get("trace") or {}
+    # La latence du pipeline (filtre, cerveau, total) sous son nom : la passe 1 du 06/10 l'a archivée sous
+    # « latence_s », qui écrasait le chrono du joueur.
+    tr = {**tr, "latence_s_pipeline": tr.get("latence_s")}
+    return {"message": i, "question": question, "reponse": r.get("reponse", ""), "erreur": erreur,
+            "cout_usd": cout, "cout_facture_usd": facture, "usage": releve.par_modele(),
+            "cache_par_modele": releve.cache_par_modele(), "latence_s": round(time.time() - t0, 2),
+            # Relevé appel par appel, tokens en cache compris (ajouté le 06/10 ; demandes de Jarvis).
+            "releve_appels": [{k: getattr(x, k, None) for k in ("modele", "type", "entree", "sortie", "cache", "drain_s")}
+                              for x in releve.appels],
+            "outils": [{k: o.get(k) for k in ("nom", "arguments", "execute", "erreur", "texte", "ids_rendus")}
+                       for o in tr.get("outils", [])],
+            "verifications": _verifications(tr), **{k: tr.get(k) for k in CHAMPS_TRACE if k in tr}}
+
+
+def _attendre(dossier: Path) -> bool:
+    """Pause après le 1er tour (condition de Jarvis) : attend `continuer` (True) ou `arreter` (False), au plus 1 h."""
+    print(f"PAUSE : relire le journal, puis créer {dossier / 'continuer'} (ou {dossier / 'arreter'})", flush=True)
+    for _ in range(1800):
+        if (dossier / "arreter").exists():
+            return False
+        if (dossier / "continuer").exists():
+            return True
+        time.sleep(2)
+    return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--passes", type=int, nargs="+", default=[1, 2, 3])
+    ap.add_argument("--prefixe", default="final", help="les fichiers de la passe de diagnostic restent intacts")
+    ap.add_argument("--pause-apres-premier", action="store_true")
     a = ap.parse_args()
     if not os.environ.get("MISTRAL_API_KEY"):
         print("MISTRAL_API_KEY absente de l'environnement")
         return 1
     from src.api import v2 as sv2
+    from src.eval.multiversion.comptage import cout_facture
+    dossier = Path(os.environ.get("JOUER_SORTIE") or ICI)
     service = sv2.demarrer()                                 # empreintes vérifiées (code, prompt, base, corpus)
     if service.empreinte["base_sha_fichier"] != BASE_ATTENDUE:
         print(f"base {service.empreinte['base_sha_fichier']} au lieu de {BASE_ATTENDUE}")
         return 1
-    total = 0.0
+    total, joues = 0.0, 0
     for passe in a.passes:
-        sortie = ICI / f"reponses_passe{passe}.json"
+        sortie = dossier / f"reponses_{a.prefixe}_passe{passe}.json"
         rapport = {"version": sv2.VERSION, "passe": passe, "empreinte": service.empreinte,
                    "debut": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "conversations": [],
-                   "cout_total_usd": 0.0, "arret": None}
-        cumul = 0.0
+                   "cout_total_usd": 0.0, "cout_total_facture_usd": 0.0, "arret": None,
+                   "gardes": {"passe_facture_usd": ARRET_PASSE_USD, "total_facture_usd": ARRET_TOTAL_USD}}
+        cumul = cumul_plein = 0.0
+
+        def ecrire():
+            rapport["cout_total_usd"], rapport["cout_total_facture_usd"] = round(cumul_plein, 6), round(cumul, 6)
+            rapport["fin"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            sortie.write_text(json.dumps(rapport, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+
         for qid, messages in PLAN:
-            cid = f"metiers-v05-p{passe}-{qid.lower()}-{uuid.uuid4().hex[:12]}"
+            cid = f"metiers-v05-{a.prefixe}-p{passe}-{qid.lower()}-{uuid.uuid4().hex[:12]}"
             conv = {"id": qid, "conversation_id": cid, "tours": []}
             rapport["conversations"].append(conv)
             etat = service.memoire.etat(cid)
             for i, question in enumerate(messages, 1):
                 if cumul >= ARRET_PASSE_USD or total >= ARRET_TOTAL_USD:
-                    rapport["arret"] = f"garde avant {qid}.{i} : passe {cumul:.4f}, total {total:.4f} USD"
+                    rapport["arret"] = f"garde avant {qid}.{i} : passe {cumul:.4f}, total {total:.4f} USD facturés"
                     break
                 client, pipeline = service.fil()
                 releve = client.nouveau_releve()
@@ -97,37 +141,33 @@ def main() -> int:
                     erreur = None
                 except Exception as e:                       # une panne se garde, avec ce qu'elle a consommé
                     r, erreur = {"reponse": "", "trace": getattr(e, "trace", {})}, f"{type(e).__name__}: {e}"[:400]
-                usage = releve.par_modele()
-                cout = sv2.cout_usd(usage)
-                compte = cout if cout is not None else COUT_INCONNU_USD
-                cumul += compte
-                total += compte
-                tr = r.get("trace") or {}
-                # La latence du pipeline (filtre, cerveau, total) sous son nom : la passe 1 du 06/10 l'a archivée sous
-                # « latence_s », qui écrasait le chrono du joueur.
-                tr = {**tr, "latence_s_pipeline": tr.get("latence_s")}
-                conv["tours"].append({
-                    "message": i, "question": question, "reponse": r.get("reponse", ""), "erreur": erreur,
-                    "cout_usd": cout, "usage": usage, "latence_s": round(time.time() - t0, 2),
-                    # Relevé appel par appel (ajouté le 06/10 après la passe 1 : l'agrégat par modèle ne dit pas quel
-                    # appel coûte, et `appels_modele` n'était pas archivé ; demande de Jarvis).
-                    "releve_appels": [{k: getattr(x, k, None) for k in ("modele", "type", "entree", "sortie", "drain_s")}
-                                      for x in releve.appels],
-                    "outils": [{k: o.get(k) for k in ("nom", "arguments", "execute", "erreur", "texte", "ids_rendus")}
-                               for o in tr.get("outils", [])],
-                    "verifications": _verifications(tr), **{k: tr.get(k) for k in CHAMPS_TRACE if k in tr}})
-                print(f"passe {passe} {qid}.{i} : {cout} USD, {round(time.time() - t0, 1)} s"
-                      + (f", ERREUR {erreur}" if erreur else ""), flush=True)
+                cout, facture = sv2.cout_usd(releve.par_modele()), cout_facture(releve)
+                compte = facture if facture is not None else COUT_INCONNU_USD
+                cumul, total = cumul + compte, total + compte
+                cumul_plein += cout or 0.0
+                try:
+                    ligne = _tour(i, question, r, erreur, releve, t0, cout, facture)
+                except Exception as e:                       # le coût reste écrit (incident du 06/10)
+                    ligne = {"message": i, "question": question, "cout_usd": cout, "cout_facture_usd": facture,
+                             "erreur": f"mise en forme : {type(e).__name__}: {e}"[:300]}
+                conv["tours"].append(ligne)
+                ecrire()                                     # après CHAQUE tour
+                joues += 1
+                print(f"passe {passe} {qid}.{i} : {facture} USD facturés ({cout} au tarif plein), "
+                      f"{round(time.time() - t0, 1)} s" + (f", ERREUR {erreur}" if erreur else ""), flush=True)
+                if a.pause_apres_premier and joues == 1 and not _attendre(dossier):
+                    rapport["arret"] = "arrêt demandé après la relecture du 1er tour"
+                    ecrire()
+                    print(rapport["arret"])
+                    return 2
             if rapport["arret"]:
                 break
-        rapport["cout_total_usd"] = round(cumul, 6)
-        rapport["fin"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        sortie.write_text(json.dumps(rapport, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-        print(f"passe {passe} : {cumul:.4f} USD -> {sortie.name}", flush=True)
+        ecrire()
+        print(f"passe {passe} : {cumul:.4f} USD facturés ({cumul_plein:.4f} au tarif plein) -> {sortie.name}", flush=True)
         if rapport["arret"]:
             print(rapport["arret"])
             return 2
-    print(f"total : {total:.4f} USD")
+    print(f"total : {total:.4f} USD facturés")
     return 0
 
 

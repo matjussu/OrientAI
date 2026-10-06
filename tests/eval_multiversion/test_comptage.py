@@ -97,3 +97,54 @@ def test_appel_non_enveloppe_leve_au_lieu_de_passer_sans_compte():
         c.chat.complete_async
     with pytest.raises(AttributeError):
         c.fim
+
+
+# ── Coût facturé : l'entrée servie en cache au tarif cache (décision de Jarvis du 06/10) ──────────────────────────
+def test_cache_lu_dans_usage():
+    from types import SimpleNamespace
+
+    from src.eval.multiversion.comptage import _cache
+    assert _cache(SimpleNamespace(usage=SimpleNamespace(prompt_tokens_details=SimpleNamespace(cached_tokens=9152)))) == 9152
+    assert _cache(SimpleNamespace(usage=SimpleNamespace(prompt_tokens_details={"cached_tokens": 7}))) == 7
+    assert _cache(SimpleNamespace(usage=SimpleNamespace(prompt_tokens_details=None))) is None
+    assert _cache(SimpleNamespace(usage=None)) is None
+
+
+def test_cout_facture_sans_cache_egal_au_tarif_plein():
+    from src.eval.battery.config import PRICES
+    from src.eval.multiversion.comptage import Appel, Releve, cout_facture
+    r = Releve([Appel("zai-glm-5-3", "complete", 10_000, 2_000), Appel("mistral-small-2603", "complete", 3_000, 30)])
+    plein = sum((u["entree"] * PRICES[m][0] + u["sortie"] * PRICES[m][1]) / 1e6 for m, u in r.par_modele().items())
+    assert cout_facture(r) == round(plein, 6)
+
+
+def test_cout_facture_retombe_sur_le_calcul_a_la_main_de_l_ab():
+    """Témoin demandé par Jarvis : sur la mesure A/B archivée (usage brut de chaque appel), le coût recalculé retombe sur
+    le calcul à la main ; 83 % de l'entrée GLM y est servie en cache (mesuré le 06/10)."""
+    import json
+    from pathlib import Path
+
+    from src.eval.multiversion.comptage import Appel, Releve, cout_facture
+    journal = Path(__file__).resolve().parents[2] / "results/demo/2026-10-06-metiers-v05/ab_appels.jsonl"
+    tours = [json.loads(l) for l in journal.read_text(encoding="utf-8").splitlines() if l.strip()]
+    tours = [x for x in tours if "usage_brut" in x]
+    assert len(tours) == 7
+    total_glm = cache_glm = 0
+    for x in tours:
+        completes = [a for a in x["releve"] if a["type"] == "complete"]
+        assert len(completes) == len(x["usage_brut"])
+        appels, main = [], 0.0
+        for a, u in zip(completes, x["usage_brut"]):
+            c = (u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+            appels.append(Appel(a["modele"], "complete", u["prompt_tokens"], u["completion_tokens"], cache=c))
+            pin, pout, pc = {"zai-glm-5-3": (1.4, 4.4, 0.14), "mistral-small-2603": (0.15, 0.6, 0.15)}[a["modele"]]
+            main += ((u["prompt_tokens"] - c) * pin + c * pc + u["completion_tokens"] * pout) / 1e6
+            if a["modele"] == "zai-glm-5-3":
+                total_glm, cache_glm = total_glm + u["prompt_tokens"], cache_glm + c
+        for a in x["releve"]:
+            if a["type"] == "embed":
+                appels.append(Appel(a["modele"], "embed", a["entree"], 0))
+                main += a["entree"] * 0.1 / 1e6
+        f = cout_facture(Releve(appels))
+        assert abs(f - main) < 1e-6 and f < x["cout_usd"], x["tour"]
+    assert (total_glm, cache_glm) == (314910, 262592) and round(cache_glm / total_glm, 2) == 0.83
