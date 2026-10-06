@@ -3,9 +3,15 @@ latence médiane et maximale, réécritures (un tour réécrit = plus d'un broui
 joueur ; aucun appel.
 
     python results/demo/2026-10-06-metiers-v05/tableaux.py > tableaux.md
+    python results/demo/2026-10-06-metiers-v05/tableaux.py --prefixe final > tableaux_final.md
+
+Avec `--prefixe` (banc final, go de Matteo 11614) : les deux coûts, facturé (cache compté) et au tarif plein, et les
+phrases retirées par le nettoyage et les substitutions R2 par tour. Sans lui, la sortie de la passe de diagnostic est
+inchangée.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import statistics
 from pathlib import Path
@@ -31,7 +37,53 @@ def ligne(nom: str, ts: list[dict]) -> str:
             f"{sum(1 for t in ts if t.get('erreur'))} |")
 
 
+def ligne_final(nom: str, ts: list[dict]) -> str:
+    facture = [t["cout_facture_usd"] for t in ts if t.get("cout_facture_usd") is not None]
+    plein = [t["cout_usd"] for t in ts if t.get("cout_usd") is not None]
+    lat = [t["latence_s"] for t in ts if t.get("latence_s") is not None]
+    return (f"| {nom} | {len(ts)} | {sum(facture):.4f} | {sum(plein):.4f} | "
+            f"{statistics.mean(facture) if facture else 0:.4f} | {statistics.median(lat) if lat else 0:.1f} | "
+            f"{max(lat) if lat else 0:.1f} | {sum(len(t.get('brouillons') or []) > 1 for t in ts)} | "
+            f"{sum(bool(t.get('c4_declenche')) for t in ts)} | {sum(bool(t.get('c5_declenche')) for t in ts)} | "
+            f"{sum(len(t.get('phrases_retirees') or []) for t in ts)} | "
+            f"{sum(len(t.get('substitutions_r2') or []) for t in ts)} | {sum(1 for t in ts if t.get('erreur'))} |")
+
+
+def main_final(prefixe: str) -> None:
+    print("## Coût, latence, réécritures et retraits\n")
+    print("| Passe / question | Tours | Facturé (USD) | Tarif plein (USD) | Facturé par tour | Latence médiane (s) | "
+          "Latence max (s) | Tours réécrits | dont C4 | dont C5 | Phrases retirées | Substitutions R2 | Erreurs |\n"
+          "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    tous, gardes = [], None
+    for f in sorted(ICI.glob(f"reponses_{prefixe}_passe*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        gardes = d.get("gardes")
+        ts = [t for _, t in tours(d)]
+        tous += ts
+        print(ligne_final(f"passe {d['passe']}", ts))
+        par_q: dict[str, list] = {}
+        for q, t in tours(d):
+            par_q.setdefault(q, []).append(t)
+        for q, x in par_q.items():
+            print(ligne_final(f"  {q}", x))
+    print(ligne_final("**total**", tous))
+    if gardes:
+        print(f"\nGardes du joueur : {gardes}. Le total du go ajoute à ce tableau les {gardes.get('deja_facture_usd', 0)} "
+              "USD facturés au 1er tour du banc arrêté.")
+    print("\n## Substitutions R2\n")
+    for f in sorted(ICI.glob(f"reponses_{prefixe}_passe*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for q, t in tours(d):
+            for x in t.get("substitutions_r2") or []:
+                print(f"- passe {d['passe']} {q}.{t['message']} ({x['regle']}) : « {x['avant']} » -> « {x['apres']} »")
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--prefixe")
+    a = ap.parse_args()
+    if a.prefixe:
+        return main_final(a.prefixe)
     entete = ("| Passe / question | Tours | Coût (USD) | Coût par tour | Latence médiane (s) | Latence max (s) | "
               "Tours réécrits | dont C4 | dont C5 | Erreurs |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     tous = []
