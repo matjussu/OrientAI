@@ -482,10 +482,10 @@ def test_pipeline_fausse_absence_reecrite_puis_retiree(outils_relus):
 def test_pipeline_attribution_reecrite_puis_ajoutee_par_l_outil(outils_relus):
     from src.v2.pipeline import EtatConversation
     sans = "Tu peux viser le métier d'actuaire."   # sans « master Actuariat » : C4 ne s'en mêle pas
-    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Actuariat"})]), sans, sans])
+    # v0.5 (décision de Jarvis du 06/10) : une source omise ne déclenche plus de réécriture ; le code l'ajoute.
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Actuariat"})]), sans])
     r = p.repondre("Quels métiers après un master Actuariat ?", EtatConversation())
-    consigne = m.recus[2]["messages"][-1]["content"]
-    assert "Cite la source de ces métiers" in consigne and "formation minimale" not in consigne.split("Cite la source")[1][:200]
+    assert len(m.recus) == 2 and len(r["trace"]["brouillons"]) == 1
     assert r["reponse"].startswith(sans) and "Source des métiers cités : Onisep" in r["reponse"]
     assert mt.PRECISION_SENS in r["reponse"] and r["trace"]["attribution_ajoutee"] and r["trace"]["garantie_metiers"]
 
@@ -571,10 +571,11 @@ def test_pipeline_suffisante_retiree_et_sens_ajoute_jamais_les_deux(outils_relus
 def test_pipeline_sens_ajoute_quand_seule_la_phrase_de_sens_manque(outils_relus):
     from src.v2.pipeline import EtatConversation
     texte = _tour_cible(1, "Q3")          # Onisep cité, phrase de sens absente
+    # v0.5 (décision de Jarvis du 06/10) : un sens omis ne déclenche plus de réécriture ; le code l'ajoute.
     p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Mathématiques appliquées, statistique"})]),
-                                         texte, texte])
+                                         texte])
     r = p.repondre("Quels métiers après un master Mathématiques appliquées, statistique ?", EtatConversation())
-    assert "formation minimale pour exercer" in m.recus[2]["messages"][-1]["content"]
+    assert len(m.recus) == 2
     assert r["trace"]["sens_ajoute"] and mt.PRECISION_SENS in r["reponse"] and "attribution_ajoutee" not in r["trace"]
 
 

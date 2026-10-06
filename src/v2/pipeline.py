@@ -461,10 +461,10 @@ class Pipeline:
         couples, niveaux = vf.couples_et_niveaux(a, etat.metiers_couples, etat.metiers_niveaux, etat.metiers_textes)
         return {"metiers_non_adosses": vf.metiers_non_adosses(texte, lex, set(etat.metiers_rendus)),
                 "formulations_interdites": vf.formulations_interdites(texte, lex) + vf.r2_v05(a),
-                "fausses_absences": vf.fausses_absences(texte, lex),
                 "sans_attribution": vf.attribution_portee(a, etat.metiers_sources, globales),
                 "sans_sens": (vf.sens_portee(a, minimale, any(s in texte for s in etat.metiers_sens))
                               if etat.metiers_sens else []),
+                "fausses_absences": vf.fausses_absences(texte, lex) + vf.absence_remuneration(a, etat.metiers_textes),
                 "attribution_fautive": vf.sens_hors_onisep(a, minimale, set(etat.metiers_rendus))
                 + vf.attributions_v05(a, etat.metiers_couples, etat.metiers_textes, minimale),
                 "couples_non_rendus": couples, "niveaux_faux": niveaux,
@@ -539,9 +539,12 @@ class Pipeline:
             trace["c4_seul"] = bool(suites) and not (v["non_adosses"] or v["mal_nommes"] or v["absences"]
                                                     or v.get("citations_invalides") or v.get("nombres_cites"))
         if self.metiers:
+            # v0.5 (décision de Jarvis du 06/10) : source ou sens absents sont des OMISSIONS, complétées par le code
+            # (ligne de source, phrase de sens rendues par l'outil, v0.4) sans réécriture ; la réécriture reste réservée
+            # aux affirmations fausses ou interdites. Mesure : passe 1, 1 réécriture évitée sur 12 (Q6.1).
             c5 = " ".join(filter(None, [
                 vf.message_metiers(v["metiers_non_adosses"], v["formulations_interdites"], v["fausses_absences"],
-                                   v["sans_attribution"], v["sans_sens"], v["attribution_fautive"]),
+                                   [], [], v["attribution_fautive"]),
                 vf.message_metiers_v05(v["couples_non_rendus"], v["niveaux_faux"], v["voie_hors_discipline"],
                                        v["exhaustivite"], v["temps_eleve"])]))
             procedure = " ".join(filter(None, [procedure, c5]))
@@ -554,6 +557,10 @@ class Pipeline:
             trace["brouillons"].append(final)
             v2 = self._controler(final, etat, eleve, trace)
             final = self._nettoyer(final, v2, etat, eleve, trace, absences=True)
+        elif self.metiers:
+            # Sans réécriture, le brouillon passe quand même par le nettoyage, qui n'y retire rien (tout relevé à
+            # retirer aurait déclenché la réécriture) et y ajoute la source et le sens omis.
+            final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
         return final
 
     def _nettoyer(self, texte: str, v: dict, etat: EtatConversation, eleve, trace: dict, absences: bool) -> str:
@@ -571,8 +578,13 @@ class Pipeline:
             if RETIRER_ABSENCE:
                 a_retirer |= set(v["absences"])
             trace["absences_gardees"] = [] if RETIRER_ABSENCE else v["absences"]
+        if self.metiers and a_retirer:
+            # v0.5 (passe 1 du 06/10) : la phrase qui commente une phrase retirée part avec elle.
+            a_retirer |= vf.phrases_dependantes(texte, a_retirer)
         if v["non_adosses"] or a_retirer:
             texte, retirees = retirer_phrases(texte, etat.valeurs, eleve, a_retirer)
+            if self.metiers:
+                texte = vf.titres_orphelins(texte)       # un sous-titre resté seul avec sa source part aussi
             trace["phrases_retirees"] = retirees
             if not texte.strip():
                 texte = REPONSE_VIDE

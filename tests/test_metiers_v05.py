@@ -491,3 +491,98 @@ def test_mineur_etape_d_un_nom_a_preciser(outils):
     assert phrase_resultat("metiers", r, trouve("metiers", r)) == "nom de métier à préciser"
     r = outils.executer("metiers", {"metier": "astronaute licorne"}, EtatConversation())
     assert phrase_resultat("metiers", r, trouve("metiers", r)) == "aucun métier relié dans ma base"
+
+
+# ── Après la passe 1 du banc v0.5 (06/10) : défauts lus dans les réponses réelles, corrigés par mécanisme ───────────
+PASSE1 = json.loads((RACINE / "results/demo/2026-10-06-metiers-v05/reponses_passe1.json").read_text(encoding="utf-8"))
+OUTILS_REJOUES = ("metiers", "suites", "chercher_masters", "lire_fiche", "trouver_formation", "mettre_a_jour_profil")
+
+
+def _tour_passe1(outils, qid, message):
+    """Tour de la passe 1 et état de conversation reconstruit par rejeu de ses appels archivés."""
+    conv = next(c for c in PASSE1["conversations"] if c["id"] == qid)
+    appels = [(o["nom"], o.get("arguments") or {}) for t in conv["tours"][:message] for o in t["outils"]
+              if o["nom"] in OUTILS_REJOUES and not o.get("erreur")]
+    etat, _ = jouer(outils, appels)
+    return conv["tours"][message - 1], etat
+
+
+def test_passe1_q11_tete_de_puce_vue_par_c5(outils, pipeline, monkeypatch):
+    t, etat = _tour_passe1(outils, "Q1", 1)
+    v = pipeline._c5(t["reponse"], etat)
+    assert {x["metier"] for x in v["couples_non_rendus"] if x["diplome"] == "master informatique"} == {
+        "data analyst (analyste de données)", "data manager (gestionnaire des données)",
+        "data scientist (experte en mégadonnées)", "ingénieur/e machine learning (apprentissage automatique)"}
+    # Témoin négatif : la ligne fidèle de la même réponse n'est pas relevée.
+    assert not any("Actuariat" in x["phrase"] for x in v["couples_non_rendus"])
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "couple_laisse_passer")
+    assert not pipeline._c5(t["reponse"], etat)["couples_non_rendus"]
+
+
+def test_passe1_niveau_d_un_diplome_n_est_pas_celui_du_metier(outils, pipeline):
+    t, etat = _tour_passe1(outils, "Q1", 1)
+    juste = t["phrases_retirees"][0]                 # « [...] le concours [...], qui demande une licence (bac +3) [...] »
+    assert "licence (bac +3)" in juste and not pipeline._c5(juste, etat)["niveaux_faux"]
+    v = c5(pipeline, outils, [("metiers", {"mention": "licence Mathématiques"})],
+           "Selon l'Onisep, avec la licence Mathématiques, data scientist dès bac+3.")
+    assert v["niveaux_faux"]                          # cas 4b : toujours rouge
+
+
+def test_passe1_intro_de_liste_au_dessus_d_une_ligne_vide_et_de_sous_titres(outils, pipeline):
+    for qid, avant in (("Q3", 17), ("Q7", 2)):
+        t, etat = _tour_passe1(outils, qid, 1)
+        assert len(pipeline._c5(t["brouillons"][0], etat)["sans_attribution"]) < avant / 4, qid
+    sans = "Voici les métiers du master.\n\n**Données**\n- actuaire\n- statisticien"
+    etat, _ = jouer(outils, [("metiers", {"mention": "master Actuariat"})])
+    assert pipeline._c5(sans, etat)["sans_attribution"]            # aucune source nulle part : relevé
+
+
+def test_passe1_residus_apres_retrait(outils, pipeline, monkeypatch):
+    t, _ = _tour_passe1(outils, "Q10", 2)
+    b = t["brouillons"][-1]
+    assert vf.phrases_dependantes(b, set(t["phrases_retirees"])) == {
+        "C'est le versant appliqué des maths, et ce n'est pas un relevé de ce que font les diplômés."}
+    orphelin = "Intro.\n\n**L'enseignement**\nSource : Ministère de l'Éducation nationale.\n\n**En résumé**\nTexte."
+    assert vf.titres_orphelins(orphelin) == "Intro.\n\n**En résumé**\nTexte."
+    assert vf.titres_orphelins("**Titre**\nUne phrase.") == "**Titre**\nUne phrase."
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "residus_gardes")
+    assert not vf.phrases_dependantes(b, set(t["phrases_retirees"])) and vf.titres_orphelins(orphelin) == orphelin
+
+
+def test_passe1_mene_a_ce_metier(outils, pipeline):
+    t, etat = _tour_passe1(outils, "Q6", 1)
+    assert any("mènent à ce métier" in x["phrase"] for x in pipeline._c5(t["brouillons"][0], etat)["formulations_interdites"])
+    assert not pipeline._c5("Cette licence mène au master Actuariat.", etat)["formulations_interdites"]
+
+
+def test_passe1_fausse_absence_de_remuneration(outils, pipeline):
+    t, etat = _tour_passe1(outils, "Q4", 1)
+    assert [x["phrase"] for x in pipeline._c5(t["reponse"], etat)["fausses_absences"]] == [
+        "Je n'ai pas de montant officiel de cette rémunération dans ma base."]
+    juste = "Je n'ai pas de chiffre officiel de salaire pour ce métier."
+    assert not pipeline._c5(juste, etat)["fausses_absences"]
+
+
+def test_omissions_completees_par_le_code_sans_reecriture(outils):
+    """Décision de Jarvis du 06/10 : source ou sens absents ne déclenchent plus de réécriture ; le code les ajoute.
+    Témoin : le brouillon réel de Q6.1 (seul relevé : sans_sens) ; le texte complété est vert au décideur."""
+    import importlib.util
+
+    from src.v2.pipeline import EtatConversation
+    from tests.test_metiers import _pipeline_v2h
+    t, _ = _tour_passe1(outils, "Q6", 1)
+    # Le brouillon réel moins sa dernière offre (« les formations qui mènent à ce métier » : R2, réécrite à bon droit).
+    brouillon = "\n".join(l for l in t["brouillons"][0].split("\n") if "mènent à ce métier" not in l)
+    assert brouillon != t["brouillons"][0]
+    p, m = _pipeline_v2h(outils, [("", [("metiers", {"metier": "statisticien"})]), brouillon])
+    r = p.repondre("Combien gagne un statisticien ?", EtatConversation())
+    assert len(r["trace"]["brouillons"]) == 1 and len(m.recus) == 2          # aucun appel de réécriture
+    assert mt.PRECISION_SENS in r["reponse"] and r["trace"]["garantie_metiers"]
+    spec = importlib.util.spec_from_file_location("decider_v05", RACINE / "results/demo/2026-10-06-metiers-v05/decider.py")
+    dec = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(dec)
+    if not dec.BRUT_ONISEP.exists():
+        pytest.skip("brut Onisep absent : décideur non joué")
+    lecteur = dec.Lecteur(dec.noms_du_brut())
+    rendu = dec.rendu_de([{"nom": o["nom"], "texte": o["texte"]} for o in r["trace"]["outils"]])
+    assert not any(dec.juger_reponse(r["reponse"], rendu, lecteur).values())

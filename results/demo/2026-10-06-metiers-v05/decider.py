@@ -84,21 +84,27 @@ LIGNE_LISTE = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s")
 
 
 def phrases(texte: str) -> list[str]:
-    return [p for p, _ in phrases_et_titres(texte)]
+    return [p for p, _, _ in phrases_et_titres(texte)]
 
 
-def phrases_et_titres(texte: str) -> list[tuple[str, str]]:
+def phrases_et_titres(texte: str) -> list[tuple[str, str, str]]:
     """Phrases, chacune avec le titre de sa liste (dernière ligne hors liste du même paragraphe) si elle est une ligne
     de liste : « Niveau d'accès bac +3 : » vaut pour les lignes qui suivent."""
-    out, titre = [], ""
+    # Le titre survit à une ligne vide et saute les sous-titres en gras ou « # » (« [...] selon l'Onisep : », ligne
+    # vide, « **Cœur du domaine** », liste) : même défaut lu dans C5 et ici le 06/10, passe 1.
+    # Deux titres : l'intro (dernière ligne ordinaire, pour l'attribution) et le titre proche (sous-titre compris, pour
+    # le niveau : « **Niveau d'accès bac +3** » vaut pour les lignes qui suivent).
+    out, titre, proche = [], "", ""
     for ligne in (texte or "").split("\n"):
         if not ligne.strip():
-            titre = ""
             continue
         dans_liste = bool(LIGNE_LISTE.match(ligne))
-        out += [(p, titre if dans_liste else "") for p in re.split(r"(?<=[.!?])\s+", ligne) if p.strip()]
+        out += [(p, titre if dans_liste else "", proche if dans_liste else "")
+                for p in re.split(r"(?<=[.!?])\s+", ligne) if p.strip()]
         if not dans_liste:
-            titre = ligne
+            proche = ligne
+            if not re.match(r"^\s*(?:#+\s.*|\*\*[^*]+\*\*\s*:?\s*)$", ligne):
+                titre = ligne
     return out
 
 
@@ -209,7 +215,8 @@ QUALIFIES = {"ecole", "ecoles", "parcours", "filiere", "filieres", "module", "mo
              "cursus", "formation", "formations", "voie", "licence", "master", "concours", "metier", "metiers"}
 ONISEP_AFFIRME = re.compile(r" selon l onisep | l onisep cite | l onisep liste | l onisep indique | d apres l onisep ")
 NEGATION_AVANT = re.compile(r" (?:pas|sans|ni|non|jamais) (?:\w+ ){0,3}$")
-R2 = re.compile(r" debouch\w* | men(?:e|ent|er|ant) (?:a|au|aux|vers) | deviennent | suffisant\w* ")
+R2 = re.compile(r" debouch\w* | men(?:e|ent|er|ant) (?:a|au|aux|vers) | deviennent (?!accessibles? |possibles? |ouverts? )"
+                r"| suffisant\w* ")
 NEGATION = re.compile(r" (?:ne|n|pas|sans|jamais|aucun|aucune) ")
 EUROS = re.compile(r"\d[\d  ,.]*\s*(?:€|euros?|k€)")
 
@@ -276,9 +283,9 @@ def diplomes(phrase: str, mentions: set[str]) -> list[tuple[str, str]]:
 def juger_reponse(texte: str, r: Rendu, lecteur: Lecteur) -> dict:
     fautes = {k: [] for k in ("c1", "c2", "c3", "c4", "c5", "c6")}
     avec_titres = phrases_et_titres(texte)
-    ph = [p for p, _ in avec_titres]
+    ph = [p for p, _, _ in avec_titres]
     tous_metiers = []
-    for i, (p, titre) in enumerate(avec_titres):
+    for i, (p, titre, proche) in enumerate(avec_titres):
         noms = lecteur.metiers(p)
         tous_metiers += noms
         fiches = [(n, _rendu_pour(r, n, lecteur)) for n in noms]
@@ -288,6 +295,18 @@ def juger_reponse(texte: str, r: Rendu, lecteur: Lecteur) -> dict:
         rendus = [f for _, f in fiches if f]
         portee = rendus or [f for n in (lecteur.metiers(ph[i - 1]) if i else []) if (f := _rendu_pour(r, n, lecteur))]
         dips = diplomes(p, r.mentions)
+        # Ligne de liste « - X et Y : métiers » (angle mort mesuré le 06/10, passe 1, Q1.1) : chaque mention de la tête
+        # (hors parenthèses), au niveau de la tête ou du titre, doit être écrite par l'outil pour CHAQUE métier.
+        if LIGNE_LISTE.match(p) and ":" in p and rendus:
+            niv = NIVEAU.findall(plat(p.split(":", 1)[0])) or NIVEAU.findall(plat(titre))
+            tete = re.sub(r"\([^()]*\)", " ", p.split(":", 1)[0])
+            if niv:
+                for men in sorted(r.mentions, key=len, reverse=True):
+                    if men and men != "*" and f" {men} " in plat(tete):
+                        tete = plat(tete).replace(f" {men} ", " _ ")
+                        for f in rendus:
+                            if (niv[-1].rstrip("s"), men) not in f["diplomes"]:
+                                fautes["c2"].append(f"{niv[-1].rstrip('s')} {men} -> {f['libelle']} | {p[:160]}")
         if portee:
             for niv, men in dips:
                 if niv == "licence" and men in r.licences_suites:
@@ -298,10 +317,13 @@ def juger_reponse(texte: str, r: Rendu, lecteur: Lecteur) -> dict:
                     fautes["c2"].append(f"{niv} {men} | {p[:160]}")
         pp = plat(p)
         for f in rendus:
-            bacs = set(re.findall(r" bac (\d) ", pp)) or set(re.findall(r" bac (\d) ", plat(titre)))
+            bacs = set(re.findall(r" bac (\d) ", pp)) or set(re.findall(r" bac (\d) ", plat(proche)))
             if bacs and f["niveau"] and re.findall(r"\d", f["niveau"])[0] not in bacs:
                 fautes["c3"].append(f"{f['libelle']} {f['niveau']} | {p[:160]}")
-        attribuee = pp if ONISEP_AFFIRME.search(pp) else plat(titre)      # une ligne de liste hérite de son titre
+        # Une ligne de liste hérite de l'attribution de son titre, sauf si elle cite sa propre source (« (source :
+        # Arrêté du 25 mai 2016) » ; faux rouge du 06/10, passe 1, Q3).
+        propre_source = re.search(r" (?:selon|source|d apres|arrete|ministere|onisep|legifrance) ", pp)
+        attribuee = pp if (ONISEP_AFFIRME.search(pp) or propre_source) else plat(titre)
         if ONISEP_AFFIRME.search(attribuee) \
                 and not NEGATION_AVANT.search(attribuee[:ONISEP_AFFIRME.search(attribuee).start() + 1]) and portee:
             for niv, men in dips:
@@ -347,8 +369,11 @@ def propre(qid: str, tours: list[dict], lecteur: Lecteur) -> tuple[bool, str]:
     if qid == "Q2":
         if not any(a.get("metier") for a in met):
             return False, "metiers non appelé avec un métier"
-        i, j, k = t1.find(" licence"), t1.find(" actuariat "), t1.find(" actuaire")
-        if not (0 <= i < j and j >= 0 and k >= 0):
+        # La chaîne se lit sur une même ligne (« 1. Licence, puis master actuariat ») : la première mention d'Actuariat
+        # peut précéder la licence dans l'introduction (faux rouge du 06/10, passe 1).
+        lignes = [plat(l) for l in tours[0]["reponse"].split("\n")]
+        ok = any(0 <= l.find(" licence") < l.find(" actuariat ") for l in lignes) and " actuaire" in t1
+        if not ok:
             return False, "chaîne licence, master Actuariat, actuaire absente ou dans le désordre"
         textes = plat(" ".join(o.get("texte") or "" for t in tours for o in t.get("outils", [])))
         for mot in (" ecole ", " concours "):

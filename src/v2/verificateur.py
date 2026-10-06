@@ -53,7 +53,8 @@ Leviers du lot correctif v0.5 (contrat Métiers, section 14), un par mécanisme,
 - `source_generale` (M4) : la phrase générale de la v0.4 ter, sans la voie d'accès de la fiche Onisep ;
 - `pluriels_et_formes` (M5) : ni pluriels ramenés au singulier, ni formes exclues ;
 - `r2_partielle` (M6) : « débouché » et « mène à » ne sont plus relevés ;
-- `temps_eleve_ignore` (M7) : ni public de la transition, ni relevés de temps (transition, ordre, MonMaster).
+- `temps_eleve_ignore` (M7) : ni public de la transition, ni relevés de temps (transition, ordre, MonMaster) ;
+- `residus_gardes` (après la passe 1 du 06/10) : ni phrase dépendante d'une phrase retirée, ni sous-titre orphelin.
 """
 from __future__ import annotations
 
@@ -67,7 +68,7 @@ SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_pass
              "metier_laisse_passer", "noms_libelles_seuls",
              "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
              "voie_toutes_disciplines", "sans_mise_en_garde", "liste_complete", "source_generale", "pluriels_et_formes",
-             "r2_partielle", "temps_eleve_ignore")
+             "r2_partielle", "temps_eleve_ignore", "residus_gardes")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -731,6 +732,9 @@ _LIAISON = {"MENTION", "EN", "DE", "D", "DU", "DES"}
 _BAC = re.compile(r"bac ?\+ ?(\d)")
 _MENE = re.compile(r"\bm[eè]n(?:e|ent|er|era|eront|ant)\s+(?:a|au|aux|vers)\b(?!\s+(?:un |une |le |la |les |l')?"
                    r"(?:master|licence|doctorat|concours|capes|m2e|bac)\b)")
+# « les formations qui mènent à ce métier » : « mène à » vers un métier désigné sans son nom (passe 1, Q6.1, 06/10).
+_MENE_METIER = re.compile(r"\bm[eè]n(?:e|ent|er|era|eront|ant)\s+(?:a|au|aux|vers)\s+(?:ce|ces|cet|cette|un|une|le|les|l')?\s*"
+                          r"metiers?\b")
 _R2_REPONSE = re.compile(r"\bdebouch\w*|juge(?:e|s|es)? suffisante?s?|diplomes? suffisants?"
                          r"|suffisante?s? pour (?:exercer|devenir|acceder)")
 _EXHAUSTIF = re.compile(r"\b(?:seul(?:e|s|es)?|uniquement|que ces)\b.{0,40}\b(?:masters?|licences?|diplomes?"
@@ -740,6 +744,7 @@ _TRANSITION = re.compile(r"(?:concours|capes)\W+(?:\w+\W+){0,3}(?:a|au niveau|de
                          r"|(?:passer|presenter|tenter) (?:le |un )?(?:concours|capes) apres (?:le|ton|un) master")
 _TRANSITION_DITE = re.compile(r"2026|2027|transitoire|deja en master|en cours de master|ne te concern")
 _PUIS = re.compile(r"\bm2e\b.*\b(?:puis|ensuite|avant de|apres quoi)\b.*\b(?:capes|concours)\b")
+_TITRE = re.compile(r"^\s*(?:#+\s.*|\*\*[^*]+\*\*\s*:?\s*)$")
 _ETAPE_LIGNE = re.compile(r"^\s*(?:[-*•]\s|\d+[.)]\s|#+\s*\d+[.)]?\s|\*\*\s*\d+[.)])")
 
 
@@ -821,7 +826,7 @@ class AnalyseC5:
         para, intro = 0, None
         for ligne in self.texte.split("\n"):
             if not ligne.strip():
-                para, intro = para + 1, None
+                para += 1                  # l'intro d'une liste survit à une ligne vide (v0.5, mesure du 06/10)
                 continue
             puce = bool(_EST_PUCE.match(ligne))
             debut = len(self.unites)
@@ -829,7 +834,10 @@ class AnalyseC5:
                 if ph.strip():
                     self.unites.append({"phrase": ph.strip(), "para": para, "puce": puce, "intro": intro if puce else None,
                                         "ligne": ligne})
-            if not puce:
+            # Intro d'une liste : la dernière ligne ordinaire au-dessus d'elle, en remontant les lignes vides et les
+            # sous-titres (« selon l'Onisep [...] : », ligne vide, « **Cœur du domaine** », liste). Mesure du 06/10 sur
+            # les 12 premiers brouillons de la passe 1 : sans cela, 47 relevés sans_attribution sur 47 étaient faux.
+            if not puce and not _TITRE.match(ligne):
                 intro = list(range(debut, len(self.unites)))
         alt = (re.compile(r"\b(" + "|".join(re.escape(m) for m in sorted(lexique, key=len, reverse=True)) + r")\b")
                if lexique else None)
@@ -848,8 +856,41 @@ class AnalyseC5:
             nue = _norme_c5(nue, lexique)
             nue = alt.sub(lambda m: " " * len(m.group(0)), nue) if alt else nue
             u["diplomes"] = self._diplomes(masque, alt_d, nue, _norme_metier(tete) if nue else "")
+            u["tete"] = []
             u["sources"] = sources_citees(u["phrase"])
             u["sans_accents"] = _sans_accents(u["phrase"])
+        self.tetes_de_puce(alt, alt_d)
+
+    def tetes_de_puce(self, alt, alt_d) -> None:
+        """Ligne de liste « - **Informatique** (220 masters) et **Science des données** : data analyst, [...] » : les
+        mentions de la tête (avant « : », hors parenthèses) portent chacun des métiers de la queue. Niveau : un mot de
+        niveau de la tête, sinon de l'intro de la liste. Angle mort mesuré le 06/10 (passe 1, Q1.1 : le master
+        Informatique crédité des métiers de Science des données, vu ni par C5 ni par le décideur)."""
+        if not alt_d:
+            return
+        for u in self.unites:
+            if not u["puce"] or ":" not in u["phrase"] or not u["metiers"]:
+                continue
+            tete_brute = u["phrase"].split(":", 1)[0]
+            niv = _NIVEAU_MOT.findall(_norme_metier(tete_brute))
+            if not niv:
+                intro = " ".join(self.unites[j]["phrase"] for j in (u["intro"] or []))
+                niv = _NIVEAU_MOT.findall(_norme_metier(intro))
+            if not niv:
+                continue
+            tete = _norme_c5(re.sub(r"\([^()]*\)", " ", tete_brute), self.lexique)
+            tete = alt.sub(lambda m: " " * len(m.group(0)), tete) if alt else tete
+            # Une tête de catégorie (« Informatique et sécurité », « Data et IA — Science des données ») n'est pas une
+            # liste de diplômes : la tête ne doit contenir que des mentions, reliées par « et », « ou », virgules, et
+            # au plus un mot de niveau (mesure du 06/10 sur les bancs : 4 lignes relevées à tort sans cette condition).
+            reste = alt_d.sub(" ", tete).split()
+            if any(w not in ("ET", "OU", "MASTER", "MASTERS", "LICENCE", "LICENCES") for w in reste):
+                continue
+            niveau = niv[-1].rstrip("S").lower()
+            for m in alt_d.finditer(tete):
+                par_niveau = self.diplomes[m.group(1)]
+                u["tete"].append({"forme": m.group(1), "niveau": niveau,
+                                  "mentions": par_niveau.get(niveau) or set().union(*par_niveau.values())})
 
     def _diplomes(self, n: str, alt_d, nue: str, tete: str) -> list[dict]:
         """Diplômes nommés : « master X » (niveau explicite, n'importe où), ou mention nue d'une énumération après
@@ -941,6 +982,21 @@ def _dans_texte(a: AnalyseC5, d: dict, tx: str) -> bool:
     return (d["niveau"], d["forme"]) in a.diplomes_du_texte(tx)
 
 
+_DIPLOME_PROCHE = re.compile(r"\b(?:licences?|masters?|l3|m1|m2|m2e|capes|concours|doctorats?|but|bts|dut|diplomes?)\b")
+
+
+def bacs_du_metier(t: str) -> set[str]:
+    """« bac+N » d'une phrase, sauf ceux qui disent le niveau d'un diplôme ou d'une étape (un mot de diplôme dans les 3
+    mots qui précèdent : « le concours, qui demande une licence (bac +3) »). Mesure du 06/10 (passe 1, Q1.1) : sans cela,
+    une phrase juste sur la voie du CAPES était retirée comme niveau faux du professeur (bac + 5)."""
+    out = set()
+    for m in _BAC.finditer(t):
+        avant = " ".join(t[:m.start()].split()[-3:])
+        if not _DIPLOME_PROCHE.search(avant):
+            out.add(m.group(1))
+    return out
+
+
 def couples_et_niveaux(a: AnalyseC5, couples: dict, niveaux: dict, textes: dict | None = None) -> tuple[list[dict],
                                                                                                     list[dict]]:
     """G3 : un diplôme nommé avec son niveau dans la portée d'un métier rendu doit être un couple rendu pour l'un des
@@ -949,6 +1005,16 @@ def couples_et_niveaux(a: AnalyseC5, couples: dict, niveaux: dict, textes: dict 
         return [], []
     fautes, niv = [], []
     for i, u in enumerate(a.unites):
+        # Tête de puce : chaque couple (mention de la tête, métier de la queue) doit être rendu, un par un.
+        for d in u.get("tete", []):
+            for m in u["metiers"]:
+                if m["noeud"] not in couples:
+                    continue
+                tx = " ".join(_texte_source(textes or {}, [m["noeud"]], s) for s in (textes or {}).get(m["noeud"], {}))
+                if not any((d["niveau"], x) in _couples(couples, m["noeud"]) for x in d["mentions"]) \
+                        and not _dans_texte(a, d, tx):
+                    fautes.append({"phrase": u["phrase"], "metier": m["metier"], "noeud": m["noeud"],
+                                   "diplome": f"{d['niveau']} {d['forme'].lower()}"})
         ms = [m for m in a.metiers_de(i) if m["noeud"] in couples]
         if ms:
             rendus = set().union(*(_couples(couples, m["noeud"]) for m in ms))
@@ -960,12 +1026,15 @@ def couples_et_niveaux(a: AnalyseC5, couples: dict, niveaux: dict, textes: dict 
                 if not any((d["niveau"], x) in rendus for x in d["mentions"]) and not _dans_texte(a, d, tx):
                     fautes.append({"phrase": u["phrase"], "metier": ms[0]["metier"], "noeud": ms[0]["noeud"],
                                    "diplome": f"{d['niveau']} {d['forme'].lower()}"})
-        bacs = set(_BAC.findall(u["sans_accents"]))
+        bacs = bacs_du_metier(u["sans_accents"])
         for m in u["metiers"]:
             rendu = re.findall(r"\d", niveaux.get(m["noeud"], ""))
             if bacs and rendu and rendu[0] not in bacs:
                 niv.append({"phrase": u["phrase"], "metier": m["metier"], "noeud": m["noeud"]})
     return fautes, niv
+
+
+_INTRO_ETAPES = re.compile(r"etapes?|parcours|chemin|voie|concours")
 
 
 def attributions_v05(a: AnalyseC5, couples: dict, textes: dict, minimale: set[str]) -> list[dict]:
@@ -979,7 +1048,14 @@ def attributions_v05(a: AnalyseC5, couples: dict, textes: dict, minimale: set[st
     for i, u in enumerate(a.unites):
         # Une ligne de liste sans source hérite de celle de sa ligne d'introduction (« Selon l'Onisep, les étapes :
         # 1. CAPES 2. M2E »).
-        cites = u["sources"] or set().union(*(a.unites[j]["sources"] for j in (u["intro"] or [])))
+        # Héritage de la source de l'intro : seulement si la ligne ne nomme aucune source elle-même, pas même par un
+        # renvoi (« renseigne-toi sur devenirenseignant.gouv.fr ») ; et les termes d'étape ne s'héritent que d'une
+        # intro qui parle d'étapes (« les étapes d'accès », « le parcours ») : « les métiers que l'Onisep cite pour
+        # chacune » ne couvre pas « CAPES puis M2E » (mesure du 06/10 sur les bancs).
+        nomme = any(m.search(u["sans_accents"]) for m in _MARQUES_V05.values())
+        herite = not u["sources"] and not nomme and u["intro"]
+        cites = u["sources"] or (set().union(*(a.unites[j]["sources"] for j in u["intro"])) if herite else set())
+        intro_etapes = herite and any(_INTRO_ETAPES.search(a.unites[j]["sans_accents"]) for j in u["intro"])
         # Une phrase citée du corpus des procédures (« [[...]] ») relève de C1 et C2 ; la liste de compatibilité du MESR
         # ne parle d'aucune étape (mesure du 06/10 : phrases justes du banc A à Z retirées sans ces deux règles).
         if not cites or "[[" in u["phrase"]:
@@ -989,6 +1065,8 @@ def attributions_v05(a: AnalyseC5, couples: dict, textes: dict, minimale: set[st
         textes_cites = {s: _texte_source(textes, ms, s) for s in cites}
         faute = None
         etapes_citees = {s: tx for s, tx in textes_cites.items() if s != "annexe_compat_licence_master_2026"}
+        if herite and not intro_etapes:
+            etapes_citees = {}
         for t in set(_TERMES_ETAPE.findall(n)) if etapes_citees else ():
             if not any(re.search(rf"\b{t}\b", tx) for tx in etapes_citees.values()):
                 faute = t
@@ -1091,7 +1169,7 @@ def r2_v05(a: AnalyseC5) -> list[dict]:
     # Jarvis avant la mesure (06/10, docs/metiers/mesures/r2_option_portee.json).
     return [{**premier, "phrase": u["phrase"]} for u in a.unites
             if _marque_affirmative(u["sans_accents"], _R2_REPONSE)
-            or (u["metiers"] and _MENE.search(u["sans_accents"]))]
+            or (u["metiers"] and _MENE.search(u["sans_accents"])) or _MENE_METIER.search(u["sans_accents"])]
 
 
 def temps_eleve(a: AnalyseC5) -> list[dict]:
@@ -1120,6 +1198,59 @@ def temps_eleve(a: AnalyseC5) -> list[dict]:
     if m2e is not None and capes is not None and m2e < capes:
         out.append({"phrase": lignes[m2e].strip(), "metier": "", "noeud": ""})
     return out
+
+
+_ANAPHORE = re.compile(r"^(?:c'est|c’est|ce n'est|ce n’est|cela|ça|ceci|celui-ci|celle-ci|ceux-ci|celles-ci)\b", re.I)
+
+
+def phrases_dependantes(texte: str, a_retirer: set[str]) -> set[str]:
+    """Phrases qui commentent une phrase retirée : la suivante du même paragraphe, si elle s'ouvre sur une anaphore
+    (« C'est le versant appliqué des maths [...] » après la phrase retirée ; passe 1, Q10.2, 06/10)."""
+    if _sabotage() == "residus_gardes":
+        return set()
+    out, retirees = set(), {x.strip() for x in a_retirer}
+    for para in re.split(r"\n\s*\n", texte or ""):
+        phrases = [ph.strip() for ligne in para.split("\n") for ph in _PHRASE.split(ligne) if ph.strip()]
+        for k in range(1, len(phrases)):
+            if (phrases[k - 1] in retirees or phrases[k - 1] in out) and _ANAPHORE.match(phrases[k]):
+                out.add(phrases[k])
+    return out
+
+
+def titres_orphelins(texte: str) -> str:
+    """Retire un sous-titre resté sans contenu après un retrait (rien, ou seulement une ligne « Source : », jusqu'au
+    sous-titre suivant) : passe 1, Q1.1, « **L'enseignement** » suivi de sa seule source."""
+    if _sabotage() == "residus_gardes":
+        return texte
+    lignes = (texte or "").split("\n")
+    garder = [True] * len(lignes)
+    for i, l in enumerate(lignes):
+        if not _TITRE.match(l):
+            continue
+        j, contenu = i + 1, []
+        while j < len(lignes) and not _TITRE.match(lignes[j]):
+            if lignes[j].strip():
+                contenu.append(j)
+            j += 1
+        if all(_LIGNE_SOURCE.match(lignes[k]) for k in contenu):
+            garder[i] = False
+            for k in contenu:
+                garder[k] = False
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(l for l, g in zip(lignes, garder) if g)).strip()
+
+
+_ABSENCE_REMUNERATION = re.compile(r"(?:je n.ai pas|pas de|aucun)\b.{0,40}\b(?:montant|chiffre)\b.{0,40}\bremunera")
+
+
+def absence_remuneration(a: AnalyseC5, textes: dict) -> list[dict]:
+    """Fausse absence (passe 1, Q4.1) : « je n'ai pas de montant officiel de cette rémunération » alors que l'outil a
+    rendu le montant (fait d'étape du M2E, « environ 1 400 € nets/mois »). Le salaire d'un métier n'est pas visé (R3 :
+    « pas de chiffre officiel de salaire » est juste)."""
+    if _sabotage() == "metier_laisse_passer":
+        return []
+    rendu = any("€" in t for v in textes.values() for t in v.values())
+    return [{"phrase": u["phrase"], "metier": "", "noeud": ""} for u in a.unites
+            if rendu and _ABSENCE_REMUNERATION.search(u["sans_accents"])] if rendu else []
 
 
 def message_metiers_v05(couples: list[dict], niveaux: list[dict], voie: list[dict], exh: list[dict],

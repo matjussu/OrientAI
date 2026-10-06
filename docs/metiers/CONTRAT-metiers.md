@@ -775,6 +775,36 @@ Précisions écrites pendant la construction (06/10), chacune avec la mesure qui
   comme le devenir observé d'un diplôme ; « débouché » au sens de poursuite d'études n'est pas visé, mais l'outil ne
   sait pas les distinguer sans relâcher les 4 phrases ci-dessus.
 
+Après la passe 1 du banc (06/10 ; `results/demo/2026-10-06-metiers-v05/DIAGNOSTIC-passe1.md`, mesure A/B
+`AB-conclusion.md`), correctifs par mécanisme, chacun avec un témoin pris dans les réponses réelles de la passe 1
+(`tests/test_metiers_v05.py`, section « Après la passe 1 ») :
+- **Omissions complétées par le code, sans réécriture** (décision de Jarvis du 06/10, réponse au souci de Matteo :
+  « à force de restreindre on ajoute trop de directives ») : `sans_attribution` et `sans_sens` ne déclenchent plus de
+  réécriture ; le code ajoute la ligne de source et la phrase de sens rendues par l'outil (mécanisme v0.4), y compris
+  quand aucune réécriture n'a lieu. La réécriture reste réservée aux affirmations fausses ou interdites (G3, attribution
+  fautive, M1, M3, M7, R2, C4). Garde-fou inchangé : le retrait passe avant l'ajout (14.2). Mesure : 1 réécriture évitée
+  sur les 12 premiers brouillons (Q6.1) ; témoin : le texte complété par le code est vert au décideur.
+- **Intro de liste** : la dernière ligne ordinaire au-dessus de la liste, en remontant les lignes vides et les
+  sous-titres. Mesure sur les 12 premiers brouillons : `sans_attribution` 47 relevés -> 8, `sans_sens` 59 -> 41 ; dans
+  47 cas sur 47, la source était dite dans l'intro, séparée de la liste par une ligne vide ou un sous-titre.
+- **Tête de puce** (« - **Informatique** (220 masters) et **Science des données** : data analyst, [...] ») : chaque
+  couple (mention de la tête, métier de la queue) doit être rendu, un par un ; seulement pour une tête faite de mentions
+  (« Informatique et sécurité » est une catégorie). Angle mort de C5 et du décideur, vu à la lecture (passe 1, Q1.1).
+- **Niveau d'un diplôme** : un « bac+N » précédé (3 mots) d'un mot de diplôme ou d'étape n'est pas le niveau du métier
+  (« le concours, qui demande une licence (bac +3) » retiré à tort comme niveau faux du professeur, passe 1, Q1.1).
+- **Résidus après retrait** : la phrase suivante qui commente la phrase retirée (anaphore « C'est », « Cela »...) part
+  avec elle ; un sous-titre resté seul avec sa source part aussi. Levier `residus_gardes`.
+- **Fausse absence de rémunération** : « je n'ai pas de montant officiel de cette rémunération » alors que l'outil a
+  rendu le montant du M2E (passe 1, Q4.1) ; le salaire d'un métier n'est pas visé (R3).
+- **« mène(nt) à ce métier »** : R2, même sans nom de métier dans la phrase (passe 1, Q6.1).
+- Héritage de la source de l'intro : jamais si la ligne nomme elle-même une source (même en renvoi) ; les termes
+  d'étape ne s'héritent que d'une intro qui parle d'étapes ou de parcours.
+- Décideur : même défaut d'intro et même angle mort de tête de puce corrigés par son propre code ; faux rouges
+  « deviennent accessibles » et ordre de Q2 lu sur la première mention corrigés.
+Mesure de l'effet, refaite (`effet_c5_v05_lecture.md`, mise à jour) : 0 `REPONSE_VIDE`, +33 / -23 phrases retirées,
+au plus +14 justes ou neutres. Sur les 12 premiers brouillons de la passe 1, le candidat corrigé réécrit encore 10 tours
+(main : 9) ; la première cause est désormais R2 entière (7 tours sur 12 portent « débouché » ou « mène à »).
+
 Décisions prises par Jarvis le 06/10 (relecture du contrat v0.5), tracées pour Matteo :
 - M5 : COMPTABLE exclu de C5 seulement (l'outil le résout toujours) : validé, métier hors maths ;
 - L5 : doctorat vers MET.880 attribué à l'Onisep : validé, cohérent avec M4 (l'attribution suit le texte de la

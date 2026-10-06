@@ -23,12 +23,12 @@ pytestmark = pytest.mark.skipif(not BASE.exists(), reason="base métiers absente
 
 
 class FauxMistral:
-    """Client Mistral simulé : un appel d'outil `metiers`, puis un brouillon sans source (réécriture C5), puis une
-    réponse. Chaque réponse porte un `usage` comme l'API."""
+    """Client Mistral simulé : un appel d'outil `metiers`, puis un brouillon avec une formulation interdite par R2
+    (réécriture C5 ; une source omise n'en déclenche plus depuis le 06/10), puis une réponse. Chaque réponse porte un `usage` comme l'API."""
 
     def __init__(self):
         self.recus = []
-        sorties = [("", [("metiers", {"metier": "actuaire"})], "tool_calls"), ("Actuaire, c'est possible.", [], "stop"),
+        sorties = [("", [("metiers", {"metier": "actuaire"})], "tool_calls"), ("Actuaire, c'est un débouché possible.", [], "stop"),
                    ("Selon l'Onisep, actuaire est accessible avec ce diplôme, formation minimale.", [], "stop")]
         self.sorties = [self._msg(*s, i) for i, s in enumerate(sorties)]
         self.chat = SimpleNamespace(complete=self._complete)
@@ -94,8 +94,8 @@ def test_tour_complet_journalise(ab, monkeypatch):
     x = lignes[0]
     assert [a["motif"] for a in x["appels"]] == ["outil", "réponse", "réécriture"]
     assert [a["entree"] for a in x["appels"]] == [1000, 1100, 1200] and x["brouillons"] == [
-        len("Actuaire, c'est possible."), len("Selon l'Onisep, actuaire est accessible avec ce diplôme, formation minimale.")]
-    assert "sans_attribution" in x["releves_brouillon1"] and x["outils"][0]["nom"] == "metiers"
+        len("Actuaire, c'est un débouché possible."), len("Selon l'Onisep, actuaire est accessible avec ce diplôme, formation minimale.")]
+    assert "formulations_interdites" in x["releves_brouillon1"] and x["outils"][0]["nom"] == "metiers"
     assert len(x["usage_brut"]) == 3 and not faux.sorties
     assert all(a["car_raisonnement"] > 0 for a in x["appels"])
 

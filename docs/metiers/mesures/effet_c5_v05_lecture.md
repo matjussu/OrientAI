@@ -84,3 +84,14 @@ Bilan : A 9, B 10, C 8, D 4 (n° 4 reclassée de A en D le 06/10 après relectur
 Lecture : toutes justes ou neutres (« structurer » et « expertise comptable », formes exclues par M5 ; « Selon l'Onisep, les étapes d'accès » est juste depuis M4, la voie d'accès de la fiche Onisep est rendue ; un renvoi à la fiche Onisep n'est plus une attribution).
 
 Solde des phrases justes retirées : au plus +12 neuves (C, D) contre 23 qui ne le sont plus : il baisse. Les 8 phrases C sont le coût de R2 appliquée entière (décision du contrat v0.5, M6) : la consigne de réécriture passe avant tout retrait.
+
+## Mise à jour après la passe 1 du banc (06/10, candidat `94713237ae12`)
+
+Même script, même corpus, code de main contre le candidat corrigé après la passe 1 : bancs 21 -> 43 phrases retirées,
+historique 261 -> 249 ; **0 `REPONSE_VIDE`** ; retirées en plus : **33** (les 31 lues ci-dessus, toutes encore là, et 2
+neuves), retirées en moins : 23 (les mêmes). Les 2 neuves viennent de la règle « mène(nt) à ce métier » ajoutée après la
+passe 1 (Q6.1), classe C (R2 entière, contenu juste ou neutre) :
+- banc de A à Z, passe de référence v2g, Q2.1 : « Il existe des écoles d'actuariat et des écoles d'ingénieurs qui
+  mènent à ce métier, mais ma base ne les couvre pas en détail [...] » ;
+- banc ciblé, passe 2, Q6.1 : « Si tu veux, je peux te chercher les formations qui mènent à ce métier [...] ».
+Solde : au plus **+14** justes ou neutres retirées (C 10, D 4) contre 23 qui ne le sont plus.
