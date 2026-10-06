@@ -381,6 +381,11 @@ test d'image (CLAUDE.md du dépôt, section 4). Mesure 8.1 rejouée sur le code 
 
 ### 8.4 Notation (écrite et commitée avant le banc)
 
+**Témoins joués le 06/10** (`results/demo/2026-10-06-metiers-v06/notation_temoins/LECTURE.md`) : un juge seul retrouve
+11, 16 puis 14 des 18 affirmations fausses selon la rubrique et le passage ; l'**union de deux juges indépendants**
+(même rubrique) en retrouve **17 sur 18**, et aucune phrase juste retirée n'est notée fausse : témoin vert au seuil écrit.
+Protocole du banc : deux juges par tâche (`notation_v06.py fusionner`), union des FAUSSE, relecture de chacune.
+
 Un décideur qui **décompose chaque réponse en affirmations** et vérifie chacune contre les sorties d'outil archivées et la
 base, sans lexique : JUSTE (preuve : identifiant d'enregistrement ou requête sur la base), FAUSSE (preuve contraire),
 NON SOURCÉE. La décomposition est une tâche de langage : proposée en juge `claude -p` sans clé API (comme

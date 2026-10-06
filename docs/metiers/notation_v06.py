@@ -9,6 +9,7 @@ sortie d'outil du tour (sinon `preuve_introuvable`, relu à la main).
     python docs/metiers/notation_v06.py preparer --sortie <dossier> <archive.json> [...] [--avec-brouillon-2]
     # puis un sous-agent juge-aveugle par lot : <dossier>/lots/lot_NN.md -> <dossier>/verdicts/<oid>.json
     python docs/metiers/notation_v06.py collecter --sortie <dossier>
+    python docs/metiers/notation_v06.py fusionner --sortie <union> <passage 1> <passage 2>   # deux juges, union
     python docs/metiers/notation_v06.py temoins --sortie <dossier> --temoins docs/metiers/mesures/temoins_notation_v06.json
 
 Aveugle : chaque tâche reçoit un identifiant opaque (sha256 de la graine, de l'archive et du tour) ; la correspondance
@@ -159,6 +160,23 @@ def collecter(sortie: Path) -> dict:
     return bilan
 
 
+def fusionner(sortie: Path, passages: list[Path]) -> dict:
+    """Deux juges indépendants (ou plus) sur les mêmes tâches : leurs affirmations, chacune marquée de son passage. Les
+    témoins et le rapport lisent l'union : une affirmation FAUSSE vue par un seul juge compte, et je la relis (mesure
+    du 06/10 : deux passages de la même rubrique ratent des témoins différents, leur rappel varie)."""
+    taches: dict[str, dict] = {}
+    for k, d in enumerate(passages, 1):
+        for x in json.loads((d / "notation.json").read_text(encoding="utf-8"))["taches"]:
+            e = taches.setdefault(x["oid"], {**x, "affirmations": []})
+            e["affirmations"] += [{**a, "passage": k} for a in x["affirmations"]]
+    sortie.mkdir(parents=True, exist_ok=True)
+    (sortie / "notation.json").write_text(json.dumps({"passages": [str(d) for d in passages],
+                                                      "taches": list(taches.values())}, ensure_ascii=False, indent=1),
+                                          encoding="utf-8")
+    return {"taches": len(taches), "fausses": sum(a.get("verdict") == "FAUSSE" for x in taches.values()
+                                                   for a in x["affirmations"])}
+
+
 def temoins(sortie: Path, fichier: Path) -> dict:
     """Témoins avant le banc (contrat 8.4) : chaque affirmation fausse connue doit être notée FAUSSE dans son tour (une
     de ses clés dans le texte de l'affirmation ou de sa preuve) ; chaque phrase juste retirée doit être portée par des
@@ -193,7 +211,7 @@ def temoins(sortie: Path, fichier: Path) -> dict:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=("preparer", "collecter", "temoins"))
+    ap.add_argument("action", choices=("preparer", "collecter", "fusionner", "temoins"))
     ap.add_argument("archives", nargs="*", type=Path)
     ap.add_argument("--sortie", type=Path, required=True)
     ap.add_argument("--avec-brouillon-2", action="store_true")
@@ -201,6 +219,8 @@ if __name__ == "__main__":
     a = ap.parse_intermixed_args()
     if a.action == "preparer":
         preparer(a.sortie, a.archives, a.avec_brouillon_2)
+    elif a.action == "fusionner":
+        print(json.dumps(fusionner(a.sortie, a.archives), ensure_ascii=False))
     elif a.action == "collecter":
         print(json.dumps({k: v for k, v in collecter(a.sortie).items() if k != "fausses"}, ensure_ascii=False))
     else:

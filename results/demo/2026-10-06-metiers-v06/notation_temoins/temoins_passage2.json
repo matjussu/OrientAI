@@ -1,0 +1,27 @@
+{
+ "fausses_vues": 16,
+ "fausses_attendues": 18,
+ "seuil": 17,
+ "rates": [
+  {
+   "n": 2,
+   "archive": "reponses_final_passe1.json",
+   "tour": "Q1.1",
+   "cles": [
+    "Cybersécurité",
+    "sécurité informatique"
+   ]
+  },
+  {
+   "n": 5,
+   "archive": "reponses_final_passe2.json",
+   "tour": "Q1.1",
+   "cles": [
+    "physique-chimie",
+    "physique chimie"
+   ]
+  }
+ ],
+ "justes_retirees_notees_fausses": [],
+ "vert": false
+}
