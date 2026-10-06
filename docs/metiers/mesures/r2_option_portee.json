@@ -1,0 +1,181 @@
+{
+ "decision": "R2 stricte gardée (critère de Jarvis du 06/10 non tenu)",
+ "critere_ecrit_avant": "les 10 « débouchés » R2 non sourcés et le témoin de prod P1 restent relevés ; les « débouché » neutres ne sont plus retirés",
+ "option_mesuree": "« débouché » relevé seulement si un métier est nommé dans la phrase, ses voisines, l'intro de sa liste ou les lignes qu'elle introduit",
+ "doivent_rester": [
+  {
+   "n": 0,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe1.json:Q1.1",
+   "phrase": "En pratique, la plupart des débouchés « maths » se jouent après un master.",
+   "retiree_avec_option": true
+  },
+  {
+   "n": 1,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q1.1",
+   "phrase": "En pratique, la plupart des débouchés des maths s'ouvrent après un master.",
+   "retiree_avec_option": true
+  },
+  {
+   "n": 12,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers/reponses_v2g_passeref.json:Q8.1",
+   "phrase": "C'est la grande majorité des débouchés.",
+   "retiree_avec_option": true
+  },
+  {
+   "n": 13,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q1.1",
+   "phrase": "En résumé : les maths mènent surtout vers la **data**, les **statistiques**, la **finance/actuariat**, la **cryptographie/cybersécurité** et l'**enseignement** — et la quasi-totalité de ces débouchés passent par un master.",
+   "retiree_avec_option": false
+  },
+  {
+   "n": 16,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers/reponses_v2h_passe2.json:Q1.1",
+   "phrase": "En pratique, la plupart des débouchés solides se jouent après un master.",
+   "retiree_avec_option": true
+  },
+  {
+   "n": 18,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q1.1",
+   "phrase": "En pratique, la plupart des débouchés solides passent par un master.",
+   "retiree_avec_option": true
+  },
+  {
+   "n": 20,
+   "corpus": "bancs",
+   "reponse": "prod:L1-maths-metiers.1",
+   "phrase": "**Après un master** (la plupart des débouchés solides se situent après le master, 2 ans après la licence).",
+   "retiree_avec_option": true
+  },
+  {
+   "n": 22,
+   "corpus": "historique",
+   "reponse": 38,
+   "phrase": "- **Entrée dans la vie active** directement après la licence, mais la plupart des débouchés « maths » (data science, actuariat, recherche, enseignement) demandent au moins un master.",
+   "retiree_avec_option": false
+  },
+  {
+   "n": 24,
+   "corpus": "historique",
+   "reponse": 105,
+   "phrase": "Les vrais débouchés arrivent souvent à **bac+5** : enseignement, recherche, data science, actuariat, finance, cybersécurité, ingénierie mathématique.",
+   "retiree_avec_option": false
+  },
+  {
+   "n": 29,
+   "corpus": "historique",
+   "reponse": 707,
+   "phrase": "Avec des maths, tu as beaucoup plus de débouchés qu'on ne le croit souvent.",
+   "retiree_avec_option": false
+  }
+ ],
+ "ne_doivent_plus": [
+  {
+   "n": 10,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers/reponses_v2g_passeref.json:Q1.1",
+   "phrase": "Voici les grandes familles de débouchés, appuyées sur la liste officielle des mentions de master que le ministère juge compatibles avec une licence Mathématiques (liste officielle 2026) :",
+   "retiree_avec_option": false
+  },
+  {
+   "n": 11,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers/reponses_v2g_passeref.json:Q3.1",
+   "phrase": "**Ce que montrent les parcours dans ma base** : les masters « Mathématiques appliquées, statistique » sont très diversifiés, et chaque parcours annonce déjà son débouché.",
+   "retiree_avec_option": false
+  },
+  {
+   "n": 15,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q8.1",
+   "phrase": "Concrètement, les débouchés types :",
+   "retiree_avec_option": false
+  },
+  {
+   "n": 17,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers/reponses_v2h_passe2.json:Q8.1",
+   "phrase": "La MPSI n'est pas un diplôme qui mène directement à un métier : c'est une classe préparatoire de 2 ans, dont le débouché est **les concours des écoles d'ingénieurs** (la deuxième année se poursuit en MP ou PSI, puis on passe les concours).",
+   "retiree_avec_option": false
+  },
+  {
+   "n": 27,
+   "corpus": "historique",
+   "reponse": 424,
+   "phrase": "**Autres débouchés**",
+   "retiree_avec_option": true
+  },
+  {
+   "n": 30,
+   "corpus": "historique",
+   "reponse": 914,
+   "phrase": "Pour une L3 maths c'est un débouché cohérent, mais lis bien le programme sur la fiche MonMaster avant de te décider.",
+   "retiree_avec_option": true
+  }
+ ],
+ "hors_option_mene_a": [
+  {
+   "n": 5,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q1.1",
+   "phrase": "- **La recherche** : après un master, un doctorat en mathématiques mène au métier d'enseignant-chercheur",
+   "retiree_avec_option": true
+  },
+  {
+   "n": 6,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q3.1",
+   "phrase": "- Une étape possible après ce master est un doctorat en mathématiques, qui mène vers le métier d'enseignant/e-chercheur/euse",
+   "retiree_avec_option": true
+  }
+ ],
+ "coincent": [
+  {
+   "n": 13,
+   "corpus": "bancs",
+   "reponse": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q1.1",
+   "phrase": "En résumé : les maths mènent surtout vers la **data**, les **statistiques**, la **finance/actuariat**, la **cryptographie/cybersécurité** et l'**enseignement** — et la quasi-totalité de ces débouchés passent par un master.",
+   "retiree_avec_option": false
+  },
+  {
+   "n": 22,
+   "corpus": "historique",
+   "reponse": 38,
+   "phrase": "- **Entrée dans la vie active** directement après la licence, mais la plupart des débouchés « maths » (data science, actuariat, recherche, enseignement) demandent au moins un master.",
+   "retiree_avec_option": false
+  },
+  {
+   "n": 24,
+   "corpus": "historique",
+   "reponse": 105,
+   "phrase": "Les vrais débouchés arrivent souvent à **bac+5** : enseignement, recherche, data science, actuariat, finance, cybersécurité, ingénierie mathématique.",
+   "retiree_avec_option": false
+  },
+  {
+   "n": 29,
+   "corpus": "historique",
+   "reponse": 707,
+   "phrase": "Avec des maths, tu as beaucoup plus de débouchés qu'on ne le croit souvent.",
+   "retiree_avec_option": false
+  },
+  {
+   "n": 27,
+   "corpus": "historique",
+   "reponse": 424,
+   "phrase": "**Autres débouchés**",
+   "retiree_avec_option": true
+  },
+  {
+   "n": 30,
+   "corpus": "historique",
+   "reponse": 914,
+   "phrase": "Pour une L3 maths c'est un débouché cohérent, mais lis bien le programme sur la fiche MonMaster avant de te décider.",
+   "retiree_avec_option": true
+  }
+ ]
+}

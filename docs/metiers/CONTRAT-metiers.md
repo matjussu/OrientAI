@@ -750,6 +750,31 @@ Traités dans ce lot (triviaux) :
   ne contient PARCOURS, vérifié par test) ;
 - étape affichée « aucun métier relié » pour un nom porté par plusieurs fiches (pipeline.py:240-241, audit C, m3) : la
   phrase dit « plusieurs fiches ».
+Précisions écrites pendant la construction (06/10), chacune avec la mesure qui l'a fixée :
+- G4, **ligne de source** : une ligne dédiée « Source : ... » (et la ligne de l'outil reprise par le code) vaut pour
+  toute la réponse. Mesure : le témoin du banc ciblé (p1 Q3) cite l'Onisep sur sa dernière ligne ; sans cette règle le
+  code ajoutait une seconde ligne de source. Ce n'est pas le cas de l'audit (un mot pris dans une phrase sans rapport).
+- G3, **diplôme rendu** : un diplôme est rendu pour un métier s'il est un couple rendu, ou s'il est écrit par l'outil
+  pour ce métier sous une source, au même niveau (la voie d'accès de la fiche Onisep MET.512 écrit « Master : [...]
+  informatique »). « Formation minimale » reste réservé au couple Onisep direct : la réponse de prod « data scientist »
+  reste rouge par l'attribution. Une mention nue ne se lit que dans une énumération après « : » (« la mention
+  Actuariat », « doctorat en mathématiques », « section mathématiques » n'en sont pas) ; les textes rendus se lisent
+  avec le même lexique, mention la plus longue d'abord.
+- Faux positifs corrigés après lecture des phrases retirées (14.3, point 4 ; `effet_c5_v05_lecture.md`) : renvoi vers
+  une source (« renseigne-toi sur ») qui n'est pas une attribution ; ministère de l'Enseignement supérieur (MESR) ;
+  phrases citées du corpus des procédures (C1, C2) ; « Institut des actuaires », possessifs ; « débouchés » nié ;
+  transition bac+5 limitée au professorat. Faux positif résiduel, non corrigé (il demanderait une liste de verbes) :
+  « Contacte des enseignants-chercheurs [...] », 1 réponse historique sur 1 005.
+- **M6, R2 entière gardée** (décision de Jarvis du 06/10, critère écrit avant la mesure) : l'option « débouché relevé
+  seulement dans la portée d'un métier » devait garder relevés les 10 « débouchés » non sourcés et le témoin de prod
+  P1, et ne plus retirer les « débouché » neutres. Mesure (`docs/metiers/mesures/r2_option_portee.json`) : 4 des 10 ne
+  seraient plus relevés (« la quasi-totalité de ces débouchés passent par un master », « les vrais débouchés arrivent
+  à bac+5 »... : ils nomment des domaines, pas des métiers du lexique) et 2 neutres resteraient retirés (« Autres
+  débouchés » au-dessus d'une liste de métiers). Critère non tenu : « débouché » reste interdit partout dans une
+  réponse qui nomme un métier ; la réécriture passe avant tout retrait. Le sens de R2 : ne pas présenter un métier
+  comme le devenir observé d'un diplôme ; « débouché » au sens de poursuite d'études n'est pas visé, mais l'outil ne
+  sait pas les distinguer sans relâcher les 4 phrases ci-dessus.
+
 Décisions prises par Jarvis le 06/10 (relecture du contrat v0.5), tracées pour Matteo :
 - M5 : COMPTABLE exclu de C5 seulement (l'outil le résout toujours) : validé, métier hors maths ;
 - L5 : doctorat vers MET.880 attribué à l'Onisep : validé, cohérent avec M4 (l'attribution suit le texte de la

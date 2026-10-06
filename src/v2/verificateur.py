@@ -1087,6 +1087,8 @@ def r2_v05(a: AnalyseC5) -> list[dict]:
         return []
     premier = next(u["metiers"][0] for u in a.unites if u["metiers"])
     # « je n'ai pas de relevé des débouchés » dit une absence, pas un devenir (Q7, banc A à Z, mesure du 06/10).
+    # R2 reste entière (« débouché » partout) : l'option « dans la portée d'un métier » a échoué au critère écrit par
+    # Jarvis avant la mesure (06/10, docs/metiers/mesures/r2_option_portee.json).
     return [{**premier, "phrase": u["phrase"]} for u in a.unites
             if _marque_affirmative(u["sans_accents"], _R2_REPONSE)
             or (u["metiers"] and _MENE.search(u["sans_accents"]))]
