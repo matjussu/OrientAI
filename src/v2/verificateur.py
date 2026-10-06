@@ -42,6 +42,18 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `metier_laisse_passer` : C5 ne relève aucun métier ni aucune formulation interdite (v2h) ;
 - `noms_libelles_seuls` : la table des noms des métiers revient aux libellés complets de la fiche (v2h, contrat Métiers
   v0.4) ; C5 ne voit plus « data scientist » (lu par `src.v2.metiers.table_noms`).
+Leviers du lot correctif v0.5 (contrat Métiers, section 14), un par mécanisme, chacun rend le comportement d'avant :
+- `sortie_melangee` (G1) : masters Onisep et licences compatibles du MESR sur une même ligne, jointes par « , » ;
+- `c4_ignore_metiers` (G2) : C4 n'adosse plus les masters rendus par l'outil metiers ;
+- `couple_laisse_passer` (G3) : C5 ne contrôle ni le couple (diplôme, métier), ni le niveau, ni l'attribution du couple ;
+- `attribution_partout` (G4) : une marque de source compte n'importe où dans la réponse, négations comprises ;
+- `voie_toutes_disciplines` (M1) : la voie du CAPES de maths est rendue pour tout nom de MET.85 ;
+- `sans_mise_en_garde` (M2) : l'étape CAPES sans la mise en garde du contrat 5.2 ;
+- `liste_complete` (M3) : la liste des diplômes d'un métier sans sa limite, et sans le relevé d'exhaustivité ;
+- `source_generale` (M4) : la phrase générale de la v0.4 ter, sans la voie d'accès de la fiche Onisep ;
+- `pluriels_et_formes` (M5) : ni pluriels ramenés au singulier, ni formes exclues ;
+- `r2_partielle` (M6) : « débouché » et « mène à » ne sont plus relevés ;
+- `temps_eleve_ignore` (M7) : ni public de la transition, ni relevés de temps (transition, ordre, MonMaster).
 """
 from __future__ import annotations
 
@@ -52,7 +64,10 @@ from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract
 
 SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
              "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer",
-             "metier_laisse_passer", "noms_libelles_seuls")
+             "metier_laisse_passer", "noms_libelles_seuls",
+             "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
+             "voie_toutes_disciplines", "sans_mise_en_garde", "liste_complete", "source_generale", "pluriels_et_formes",
+             "r2_partielle", "temps_eleve_ignore")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."

@@ -228,8 +228,10 @@ def test_licence_maths_passe_par_les_masters_et_le_concours(outils_relus):
     # officiels des étapes passent au sens métier vers parcours (la sortie faisait 6 094 caractères).
     r = _appel(outils_relus, mention="licence Mathématiques")
     assert mt.LIBELLE_APRES_MASTER.format(mention="Actuariat") in r.texte
-    assert ("Étape possible : Concours externe du CAPES, section mathématiques ; puis Master M2E, mention Professeur "
-            "du second degré ; puis métier : professeur/e de maths ou de physique-chimie.") in r.texte
+    # v0.5 : l'étape dit sa source (M4) et la voie reliée (M1), suivie de la mise en garde du contrat 5.2 (M2).
+    assert ("Étape possible (selon devenirenseignant.gouv.fr) : Concours externe du CAPES, section mathématiques ; puis "
+            "Master M2E, mention Professeur du second degré ; puis métier : professeur/e de maths ou de physique-chimie "
+            "(voie reliée : celle des mathématiques seulement).") in r.texte
     assert "met:MET.85" in r.meta["metiers_ids"] and len(r.texte) < 3500
     assert "accessible à bac+3" in _appel(outils_relus, metier="professeur/e de maths ou de physique-chimie").texte
 
@@ -243,7 +245,8 @@ def test_prof_de_maths_par_les_etapes(outils_relus):
 
 def test_actuaire_vers_master_et_licences_compatibles(outils_relus):
     r = _appel(outils_relus, metier="actuaire")
-    assert "master Actuariat" in r.texte and "licences compatibles" in r.texte
+    # v0.5 (G1) : bloc Onisep, puis bloc MESR des licences compatibles, chaque libellé entre guillemets.
+    assert "- master « Actuariat » :" in r.texte and mt.BLOC_COMPAT in r.texte
 
 
 def test_mention_avec_for_sans_metier_le_dit(outils_relus):
@@ -380,7 +383,7 @@ def test_noms_de_la_base_egaux_a_ceux_du_brut():
 
 def test_data_scientist_trouve_et_chercheur_liste_ses_fiches(outils_relus):
     r = _appel(outils_relus, metier="data scientist")
-    assert r.meta["metiers_ids"] == ["met:MET.512"] and "master Science des données" in r.texte
+    assert r.meta["metiers_ids"] == ["met:MET.512"] and "master « Science des données »" in r.texte
     r = _appel(outils_relus, metier="chercheur")
     assert r.meta["nb"] == 0 and mt.PLUSIEURS_FICHES.format(metier="chercheur").split(";")[0] in r.texte
     assert "enseignant/e-chercheur/euse : relié à ma base" in r.texte and "pas encore relié" in r.texte
@@ -586,7 +589,10 @@ def test_sources_des_liens_rendus(outils_relus):
     r = _appel(outils_relus, metier="professeur de mathématiques")
     assert r.meta["sources_metiers"] == {"met:MET.85": ["devenirenseignant_2026"]} and r.meta["minimale"] == []
     assert r.meta["sens"] == [] and "onisep_ideo_fiches_metiers" not in r.meta["attributions"]
-    assert mt.SOURCE_ETAPES.split(" : ")[0] in r.texte and "ne viennent pas de lui" in r.texte
+    # v0.5 (M4) : la phrase générale « ces étapes ne viennent pas de lui » était fausse ; chaque étape dit sa source et
+    # la voie d'accès de la fiche Onisep est rendue sous la sienne.
+    assert "ne viennent pas de lui" not in r.texte and "Accès par étapes, selon devenirenseignant.gouv.fr" in r.texte
+    assert mt.BLOC_VOIE in r.texte
     r = _appel(outils_relus, metier="enseignant-chercheur")       # étape de l'arrêté, extrait d'accès de la fiche Onisep
     assert r.meta["sources_metiers"] == {"met:MET.880": ["arrete_doctorat_2016", "onisep_ideo_fiches_metiers"]}
     assert r.meta["minimale"] == []

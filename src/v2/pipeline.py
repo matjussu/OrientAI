@@ -93,6 +93,41 @@ class EtatConversation:
     metiers_sens: list[str] = field(default_factory=list)    # v2h (v0.4 bis) : phrase de sens d'un lien Onisep rendu
     metiers_sources: dict = field(default_factory=dict)      # v2h (v0.4 ter) : métier -> sources du lien qui l'a rendu
     metiers_minimale: list[str] = field(default_factory=list)  # v2h (v0.4 ter) : métiers rendus par un lien Onisep
+    # v2h (v0.5, contrat Métiers 14) : ce que l'outil a rendu pour chaque métier, lu par C5 (G3, G4, M4).
+    metiers_couples: dict = field(default_factory=dict)      # métier -> diplômes rendus (niveau, mention, source, via)
+    metiers_niveaux: dict = field(default_factory=dict)      # métier -> niveau d'accès rendu
+    metiers_textes: dict = field(default_factory=dict)       # métier -> source -> texte rendu sous cette source
+
+
+def noter_resultat(nom: str, res, etat: EtatConversation, fil: bool, metiers: bool) -> None:
+    """Mise à jour de l'état de conversation après un résultat d'outil : le seul chemin, appelé par la boucle du
+    cerveau, par les tests et par les reproductions (contrat Métiers v0.5, 14.0 : les scripts de l'audit recopiaient ces
+    lignes, et une recopie qui diverge teste autre chose que le code servi)."""
+    etat.valeurs += res.valeurs
+    etat.ids_rendus += [i for i in res.ids if i not in etat.ids_rendus]
+    if res.erreur:
+        return
+    if metiers and nom == "metiers":
+        etat.metiers_rendus += [m for m in res.meta.get("metiers_ids", []) if m not in etat.metiers_rendus]
+        etat.metiers_attribution.update(res.meta.get("attributions", {}))
+        etat.metiers_sens += [x for x in res.meta.get("sens", []) if x not in etat.metiers_sens]
+        for m, srcs in res.meta.get("sources_metiers", {}).items():
+            etat.metiers_sources[m] = sorted(set(etat.metiers_sources.get(m, [])) | set(srcs))
+        etat.metiers_minimale += [m for m in res.meta.get("minimale", []) if m not in etat.metiers_minimale]
+        for m, cs in res.meta.get("couples", {}).items():
+            deja = etat.metiers_couples.setdefault(m, [])
+            deja += [c for c in cs if c not in deja]
+        etat.metiers_niveaux.update(res.meta.get("niveaux", {}))
+        for m, par_source in res.meta.get("textes_source", {}).items():
+            for s, texte in par_source.items():
+                d = etat.metiers_textes.setdefault(m, {})
+                if texte not in d.get(s, ""):
+                    d[s] = f"{d[s]} {texte}" if s in d else texte
+        # G2 (contrat Métiers v0.5) : un master rendu par metiers est une suite adossée pour C4.
+        if fil and vf._sabotage() != "c4_ignore_metiers":     # registre des leviers du vérificateur
+            etat.mentions_suites += [x for x in res.meta.get("mentions_master", []) if x not in etat.mentions_suites]
+    if fil and nom == "suites":
+        etat.mentions_suites += [m for m in res.meta.get("mentions_master", []) if m not in etat.mentions_suites]
 
 
 class PanneModele(RuntimeError):
@@ -369,18 +404,7 @@ class Pipeline:
                         etat.sections.update({i: self.outils.corpus.par_id[i] for i in res.meta.get("sections", [])})
                 else:
                     res = self.outils.executer(nom, brut, etat)
-                etat.valeurs += res.valeurs
-                etat.ids_rendus += [i for i in res.ids if i not in etat.ids_rendus]
-                if self.metiers and nom == "metiers" and not res.erreur:
-                    etat.metiers_rendus += [m for m in res.meta.get("metiers_ids", []) if m not in etat.metiers_rendus]
-                    etat.metiers_attribution.update(res.meta.get("attributions", {}))
-                    etat.metiers_sens += [x for x in res.meta.get("sens", []) if x not in etat.metiers_sens]
-                    for m, srcs in res.meta.get("sources_metiers", {}).items():
-                        etat.metiers_sources[m] = sorted(set(etat.metiers_sources.get(m, [])) | set(srcs))
-                    etat.metiers_minimale += [m for m in res.meta.get("minimale", []) if m not in etat.metiers_minimale]
-                if self.fil and nom == "suites" and not res.erreur:
-                    etat.mentions_suites += [m for m in res.meta.get("mentions_master", [])
-                                             if m not in etat.mentions_suites]
+                noter_resultat(nom, res, etat, self.fil, self.metiers)
                 if nom in IDS_CITES and not res.erreur:
                     etat.profil.citer(res.ids)
                 trace["outils"].append({"nom": nom, "arguments": args if args else brut, "execute": True,

@@ -1,0 +1,100 @@
+{
+ "provenance": {
+  "fichier": "results/demo/2026-10-05-metiers-prod-temoins/reponses.json",
+  "branche": "docs/metiers-prod-temoins (PR #237)",
+  "blob_git": "731a5a53f6c5961cb3e8ce727b177a06da992872",
+  "note": "textes des 3 témoins réels de prod du 05/10 (v2h 1bcaad534375), recopiés tels quels pour les tests du lot v0.5"
+ },
+ "temoins": {
+  "L1-maths-metiers": {
+   "question": "Je suis en L1 maths à Lyon, je veux savoir vers quels métiers ça peut mener.",
+   "reponse": "Voici ce que l'Onisep recense comme métiers accessibles avec une licence de Mathématiques, selon le diplôme cité comme formation minimale. Attention : ce n'est pas un relevé de ce que font réellement les diplômés, et je n'ai pas de chiffre officiel de salaire pour ces métiers.\n\n**Avec la licence seule (bac +3)**\n- statisticien/ne\n- médiateur/trice scientifique\n\n**Après un master** (la plupart des débouchés solides se situent après le master, 2 ans après la licence). Selon la mention du master, l'Onisep cite :\n- **master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice\n- **master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle\n- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne\n- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne\n- **master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne\n- **master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning\n\n**Pour enseigner les maths**\nUne voie possible : le concours externe du CAPES section mathématiques, puis le master M2E mention Professeur du second degré, et le métier de professeur/e de maths ou de physique-chimie.\n\n**Les suites officielles de ta licence**\nLa licence Mathématiques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. Les principales, avec le nombre de masters dans ma base :\n- Informatique : 220 masters\n- Mathématiques et applications : 95 masters\n- Mathématiques appliquées, statistique : 25 masters\n- Mathématiques : 16 masters\n- MIASHS : 16 masters\n- Actuariat : 9 masters\n- Science des données : 7 masters\n- Cybersécurité : 4 masters\n\nLes 17 autres mentions compatibles (dont Enseignement et éducation Professorat du second degré, MEEF, Sciences cognitives, Statistique et économologie du risque...) n'ont aucun master dans ma base — elles restent officiellement compatibles, ma base ne couvrant en détail que l'informatique et les maths.\n\nSources : Onisep, Idéo-Fiches métiers (relevé du 15/09/2026) ; MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026) ; devenirenseignant.gouv.fr (relevé du 05/10/2026).\n\nSi tu veux, je peux chercher les masters maths ou info autour de Lyon — dis-moi ce qui t'attire le plus (données, finance, cryptographie, enseignement...).",
+   "appels": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "commune": "Lyon",
+      "interets": [
+       "mathématiques"
+      ],
+      "niveau_actuel": "bac+1",
+      "statut": "etudiant"
+     },
+     "erreur": null
+    },
+    {
+     "nom": "metiers",
+     "arguments": {
+      "mention": "licence Mathématiques"
+     },
+     "erreur": null
+    },
+    {
+     "nom": "suites",
+     "arguments": {
+      "mention": "Mathématiques"
+     },
+     "erreur": null
+    }
+   ]
+  },
+  "data-scientist-miashs": {
+   "question": "Data scientist, c'est possible après une licence MIASHS ?",
+   "reponse": "Oui, c'est possible, et même une voie naturelle. Voici ce que disent les données officielles :\n\n**Le métier** : selon l'Onisep, data scientist (experte en mégadonnées) est un métier de niveau d'accès **bac + 5**. L'Onisep cite plusieurs masters avec lesquels le métier est accessible, comme formation minimale pour l'exercer : Science des données, Mathématiques appliquées/statistique, Mathématiques et applications, MIASHS, Informatique. Deux précisions importantes : « formation minimale » ne veut pas dire que le diplôme suffit à lui seul, et cette liste n'est pas un relevé de ce que font réellement les diplômés.\n\n**La licence MIASHS ouvre ces masters** : la licence « Mathématiques et informatique appliquées aux sciences humaines et sociales » fait partie des licences que le ministère juge compatibles, selon la liste officielle 2026, avec notamment :\n- **Science des données** — 7 masters de cette mention dans ma base\n- **Mathématiques appliquées, statistique** — 25 masters\n- **Mathématiques et applications** — 95 masters\n- **MIASHS** (le master qui prolonge la licence) — 16 masters\n- **Informatique** — 220 masters\n- et aussi Économétrie/statistiques, Mathématiques-données-apprentissage, Technologies de l'information, Management des systèmes d'information (compatibles aussi, mais je n'ai pas de masters de ces mentions dans ma base)\n\nDeux mises au point honnêtes :\n- cette liste de compatibilité dit quelles licences peuvent postuler à quels masters, pas ce que font réellement les diplômés ;\n- l'admission en master reste sélective : la compatibilité donne le droit de candidater, pas une place garantie.\n\nEn pratique, la licence MIASHS est bien placée pour viser la data : elle combine maths, informatique et une discipline appliquée (éco, socio, géo…), ce qui colle au profil attendu en data science.\n\nTu veux que je te cherche les masters Science des données ou MIASHS dans une région en particulier ? Dis-moi juste où tu voudrais étudier.",
+   "appels": [
+    {
+     "nom": "suites",
+     "arguments": {
+      "mention": "MIASHS"
+     },
+     "erreur": "filtre_invalide"
+    },
+    {
+     "nom": "metiers",
+     "arguments": {
+      "metier": "data scientist"
+     },
+     "erreur": null
+    },
+    {
+     "nom": "suites",
+     "arguments": {
+      "mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+     },
+     "erreur": null
+    }
+   ]
+  },
+  "prof-de-maths": {
+   "question": "Je veux être prof de maths au lycée, je fais quoi ?",
+   "reponse": "Bonne nouvelle : le chemin est clair et bien balisé. Voici la route classique pour devenir prof de maths au lycée, étape par étape.\n\n## Le parcours en 3 étapes\n\n**1. Une licence de mathématiques (3 ans à l'université)**\nC'est la voie d'entrée naturelle. Toutes les licences permettent de s'inscrire aux concours, mais il est recommandé de choisir une licence proposant un parcours « enseignant » ou un module de préparation aux concours (source : devenirenseignant.gouv.fr).\n\n**2. Le CAPES externe, section mathématiques**\nC'est le concours de recrutement des professeurs du second degré. Depuis la session 2026, il est accessible dès bac+3, donc dès la fin de la licence (Ministère de l'Éducation nationale). Le concours à bac+5 continue d'être organisé de façon transitoire pour les sessions 2026 et 2027 (Ministère de l'Éducation nationale).\nLe concours externe se compose de deux épreuves écrites d'admissibilité (exclusivement disciplinaires : tes connaissances en maths et ta capacité d'analyse de documents) puis de deux épreuves orales d'admission (un exposé disciplinaire avec échange avec le jury, et un entretien de motivation) (Ministère de l'Éducation nationale).\n\n**3. Le master M2E, mention Professeur du second degré (2 ans)**\nIl se prépare dans les Inspé (instituts nationaux supérieurs du professorat et de l'éducation), intégrés aux universités. Les deux années (120 crédits ECTS) couvrent à la fois la discipline et les compétences du métier de professeur (source : devenirenseignant.gouv.fr). Pendant ces deux années, tu es rémunéré en tant qu'élève fonctionnaire puis fonctionnaire stagiaire. À la titularisation, tu t'engages à servir 4 ans dans la fonction publique, et ton affectation dépend de tes vœux sur la plateforme SIAL et de ton classement au concours.\n\nAu total, le niveau d'accès au métier est bac+5 selon l'Onisep.\n\n## Ce que ça implique\n\n- Tu dois être solide en maths : la licence de maths est exigeante, et le CAPES évalue d'abord la discipline.\n- Le métier de prof de lycée recrute via concours : il faut viser la licence avec l'idée de préparer ce concours dès le début.\n\nPour te proposer des licences de maths concrètes (et éventuellement avec parcours enseignant), j'ai besoin de deux choses :\n\n1. Tu es en quelle voie de bac, et avec quelles spécialités (par exemple maths + physique-chimie, ou maths + NSI) ?\n2. Tu veux étudier dans quelle ville ou quelle région ?\n\nSources :\n- Ministère de l'Éducation nationale : « La réforme de la formation initiale des professeurs | Ministère de l'Education nationale », https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747 (relevé le 2026-09-27)",
+   "appels": [
+    {
+     "nom": "metiers",
+     "arguments": {
+      "metier": "professeur de mathématiques"
+     },
+     "erreur": null
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": {
+      "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, concours CAPES et agrégation ?",
+      "theme": "T5"
+     },
+     "erreur": null
+    },
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": {
+      "interets": [
+       "professeur de mathématiques",
+       "enseignement"
+      ]
+     },
+     "erreur": null
+    }
+   ]
+  }
+ }
+}

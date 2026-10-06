@@ -632,7 +632,8 @@ class Outils:
             raise bc.FiltreInvalide("donne soit « id » (fiche), soit « mention » (niveau et mention), soit « metier »")
         con = self.base.con
         if p.metier:
-            texte, meta = mt.vers_parcours(con, self.table_metiers, p.metier)
+            niveau = getattr(getattr(etat, "profil", None), "niveau_actuel", None)    # M7 : public de la transition
+            texte, meta = mt.vers_parcours(con, self.table_metiers, p.metier, niveau)
         else:
             texte, meta = mt.depuis_formation(con, self.par_id, p.id, p.mention)
         return Resultat(texte=texte, meta=meta)
