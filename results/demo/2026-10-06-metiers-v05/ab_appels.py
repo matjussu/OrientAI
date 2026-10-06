@@ -82,33 +82,44 @@ def main() -> int:
     except Exception as e:                       # une panne se garde avec ce qu'elle a consommé
         r, erreur = {"reponse": "", "trace": getattr(e, "trace", {})}, f"{type(e).__name__}: {e}"[:300]
     duree = round(time.time() - t0, 2)
+    cout = sv2.cout_usd(releve.par_modele())
+    try:
+        ligne = assembler(a.code, service.empreinte["src_v2_sha"], a.tour, r, erreur, releve.appels, usages, duree, cout,
+                          pipeline.modele)
+    except Exception as e:                       # le coût est journalisé même si la mise en forme échoue (incident du 06/10)
+        ligne = {"code": a.code, "tour": a.tour, "cout_usd": cout, "duree_s": duree,
+                 "erreur": f"assemblage : {type(e).__name__}: {e}"[:300]}
+    with JOURNAL.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(ligne, ensure_ascii=False, default=str) + "\n")
+    print(f"{a.code} {a.tour} : {cout} USD, {duree} s, {len(ligne.get('appels', []))} appels GLM, "
+          f"brouillons {ligne.get('brouillons')}" + (f", ERREUR {ligne['erreur']}" if ligne.get("erreur") else ""), flush=True)
+    return 0
+
+
+def assembler(code, sha, tour, r, erreur, appels_releve, usages, duree, cout, modele) -> dict:
+    """Ligne du journal : appels au modèle par motif, relevé, outils, brouillons. `raisonnement` est la longueur du
+    raisonnement en caractères (`src.eval.grille_d.texte_reponse`), un entier."""
     tr = r.get("trace") or {}
-    glm = [x for x in releve.appels if x.type == "complete" and x.modele == pipeline.modele]
+    glm = [x for x in appels_releve if x.type == "complete" and x.modele == modele]
     appels, phase = [], "brouillon 1"
     for i, am in enumerate(tr.get("appels_modele", [])):
         motif = "outil" if am.get("finish_reason") == "tool_calls" else ("réponse" if phase == "brouillon 1" else "réécriture")
         rel = glm[i] if i < len(glm) else None
         appels.append({"n": i + 1, "phase": phase, "motif": motif, "secondes": am.get("secondes"),
                        "outils_permis": am.get("outils_permis"), "finish_reason": am.get("finish_reason"),
-                       "car_texte": am.get("caracteres_texte"), "car_raisonnement": len(am.get("raisonnement") or ""),
+                       "car_texte": am.get("caracteres_texte"), "car_raisonnement": am.get("raisonnement") or 0,
                        "entree": rel.entree if rel else None, "sortie": rel.sortie if rel else None})
         if motif == "réponse":
             phase = "réécriture"
-    cout = sv2.cout_usd(releve.par_modele())
-    ligne = {"code": a.code, "src_v2_sha": service.empreinte["src_v2_sha"], "tour": a.tour, "cout_usd": cout,
+    return {"code": code, "src_v2_sha": sha, "tour": tour, "cout_usd": cout,
              "duree_s": duree, "erreur": erreur, "appels": appels, "usage_brut": usages,
-             "releve": [{"modele": x.modele, "type": x.type, "entree": x.entree, "sortie": x.sortie} for x in releve.appels],
+             "releve": [{"modele": x.modele, "type": x.type, "entree": x.entree, "sortie": x.sortie} for x in appels_releve],
              "outils": [{"nom": o.get("nom"), "arguments": o.get("arguments"), "car": len(o.get("texte") or "")}
                         for o in tr.get("outils", [])],
              "brouillons": [len(b) for b in tr.get("brouillons", [])],
              "releves_brouillon1": sorted(k for k, v in (tr.get("verifications") or [{}])[0].items()
                                           if isinstance(v, list) and v and isinstance(v[0], dict)),
              "reponse": r.get("reponse", ""), "latence_pipeline": tr.get("latence_s")}
-    with JOURNAL.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(ligne, ensure_ascii=False, default=str) + "\n")
-    print(f"{a.code} {a.tour} : {cout} USD, {duree} s, {len(appels)} appels GLM, brouillons {ligne['brouillons']}"
-          + (f", ERREUR {erreur}" if erreur else ""), flush=True)
-    return 0
 
 
 if __name__ == "__main__":

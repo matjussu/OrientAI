@@ -1,0 +1,2 @@
+{"code": "candidat", "tour": "Q1.2", "cout_usd": null, "perdu": true, "erreur": "plantage du script après la réponse du modèle (TypeError : raisonnement est un entier) ; appel payé, coût non relevé", "compte_par_la_garde_usd": 0.2}
+{"code": "prod", "tour": "Q1.2", "cout_usd": null, "perdu": true, "erreur": "tour arrêté à 14 s (kill du PID) après le plantage du précédent ; appel peut-être parti, coût non relevé", "compte_par_la_garde_usd": 0.2}
