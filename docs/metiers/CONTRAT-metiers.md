@@ -1,5 +1,20 @@
 # Contrat de données Métiers (fil des maths, structure pour tous les domaines)
 
+**Version 0.5 (06/10/2026) : lot correctif après l'audit à froid de Jarvis (ordre 2026-10-06-0841, lot validé par
+Matteo 11582, demande de ré-analyse 11575 et 11579).** Écrite et commitée AVANT le code. L'audit (lecture seule,
+`~/projets/_orientai-ref/metiers/audit-2026-10-06/`, rapports A à E et scripts de reproduction rejoués par Claudette le
+06/10 sur la copie de la base de prod `c44cb994d85e`) établit que la **donnée est saine** (49/49 métiers, 84/84 liens
+conformes au brut Onisep, rapport B) et que les défauts sont dans la **présentation par l'outil** et dans le
+**vérificateur**, et que les bancs du 05/10 mesuraient moins que leurs verdicts (rapport D). Ce lot corrige, par
+mécanismes et sans toucher au prompt ni à la base :
+- G1 à G4 et M1 à M7 (codes de la page de revue de Matteo) : section 14 ;
+- couverture cible du chemin licence vers master vers métier, mesurée par un script commité qui devient une garde :
+  section 15 ;
+- un instrument de notation des bancs **indépendant** de C4 et de C5, et un banc Q1 à Q10 en 3 passes sur le code
+  candidat final : section 16 (aucun appel payant avant le go de Jarvis sur le coût) ;
+- mineurs et backlog, chacun avec sa mesure : section 17.
+La prod reste en v2h `1bcaad534375` jusqu'au go de Matteo (procédure F4). Sections touchées : 6.3, 6.5, 9, 14 à 17.
+
 **Version 0.4 ter (05/10/2026, soir) : l'attribution suit la source réelle du lien rendu (Matteo 11567).** Au rejeu Q3
 + Q4, deux réponses attribuaient à l'Onisep ce qui vient du ministère (« le master M2E [...] cité comme la formation
 minimale », « selon l'Onisep, les étapes d'accès »). Désormais :
@@ -337,6 +352,8 @@ les 45 métiers relus portent 259 formes, dont 13 partagées avec une autre fich
 
 ### 6.3 Sorties
 
+v0.5 : sorties par blocs de source, couples rendus, voie d'accès Onisep, limite de liste (section 14, G1, M3, M4).
+
 - **Formation ou mention vers métiers** : pour chaque métier, le nom (libellé d'élève, Q4), le niveau d'accès et le
   lien vers la fiche Onisep (v0.3 : plus de compétences, R2) ; la phrase à reprendre (libellé relu, 9) ; la source et sa
   licence. Une **licence** rend aussi, par l'outil `suites` existant, les mentions de master compatibles et, pour
@@ -360,6 +377,8 @@ les 45 métiers relus portent 259 formes, dont 13 partagées avec une autre fich
 | lien `propose` (non relu) | invisible : la vue ne le rend pas |
 
 ### 6.5 Contrôle C5 du vérificateur : un métier nommé sort d'un résultat d'outil
+
+v0.5 : couple, niveau, attribution dans la portée de la phrase, pluriels, R2 complète, temps de l'élève (section 14).
 
 Sur le modèle de C4 (CONTRAT-F2, section 4), par mécanisme et pas par prompt :
 - **Métier nommé** : un libellé du lexique (libellés masculin et féminin des métiers relus, normés, mots entiers ; les
@@ -443,6 +462,8 @@ vérifie. Chaque sabotage doit faire échouer la construction ; un sabotage qui 
   en 390 px et en bureau, mode clair et sombre.
 
 ## 9. Formulations montrées à l'élève (à relire par Matteo, P12)
+
+v0.5 : les phrases neuves de l'outil (blocs de source, limite de liste, physique-chimie, mise en garde du concours, public de la transition) sont listées en section 14.1 et relues par Matteo avec le lot.
 
 | Où | Formulation proposée |
 |---|---|
@@ -542,3 +563,182 @@ Sur une branche, hors prod, aucune variable Railway, aucun merge sans merge-appr
 L'affichage des métiers sur la fiche du front (panneau) ; les domaines info et santé (même structure, autre
 périmètre, autre go) ; le renouvellement annuel des sources Onisep et ROME (dette, comme 17.7 du contrat débouchés) ;
 toute donnée de salaire.
+
+## 14. Lot correctif v0.5 (audit du 06/10, ordre 2026-10-06-0841) : un mécanisme par défaut, écrit avant le code
+
+### 14.0 Cadre
+
+- **Version** : le nom reste **v2h** (correctif de la même couche, aucun drapeau neuf, catalogue v2g inchangé à l'octet).
+  `src_v2_sha` change par construction ; `ATTENDU` ne change qu'au commit de bascule de la procédure F4, après le go de
+  Matteo. Les empreintes de la v2h servie aujourd'hui (`1bcaad534375`) sont gardées sous un autre nom pour que
+  `ORIENTIA_V2_VERSION` ne serve jamais l'une sous le nom de l'autre (même mécanique que `ATTENDU_V2G`).
+- **Base inchangée** (`c44cb994d85e`) : aucun défaut n'exige de toucher la donnée. La voie d'accès des fiches Onisep
+  (M4) est déjà exposée par la vue `fait_metier_lu` (39 faits `voie_acces_metier`, relu le 06/10 sur la copie de la base
+  de prod) ; la liste limitée (M3) se dit sans compter dans le brut. Si un défaut finissait par l'exiger, nouvelle
+  empreinte pingée à Jarvis avant tout banc.
+- **Aucun prompt touché** (`prompt_conseiller_v4.txt`, sha figé). Tout passe par l'outil, l'état de conversation et le
+  vérificateur.
+- **Un seul chemin de mise à jour de l'état** : la mise à jour de `EtatConversation` après un résultat d'outil sort de
+  `_boucle` dans une fonction (`noter_resultat`), appelée par la boucle ET par les tests et les reproductions. Les
+  scripts de l'audit recopiaient ces lignes (pipeline.py:372-383) : une recopie qui diverge du code servi teste autre
+  chose que lui.
+- **Portée d'une phrase** (utilisée par G3, G4, M3, M4 ci-dessous), définie une fois : pour une phrase P qui nomme un
+  métier, sa portée est P, puis la phrase qui la précède dans le même paragraphe, puis celle qui la suit ; pour une
+  ligne de liste (puce ou numéro), la ligne d'introduction de la liste (dernière ligne hors liste du même paragraphe).
+  Un paragraphe s'arrête à une ligne vide. Une phrase qui ne nomme aucun métier mais porte un diplôme ou une source se
+  rattache aux métiers nommés dans sa phrase précédente (même paragraphe) ou dans la ligne d'introduction de sa liste.
+  Cas réel qui fixe cette règle : la réponse de prod « data scientist » nomme le métier dans une phrase et attribue les
+  masters à l'Onisep dans la suivante (« pour l'exercer : [...], Informatique »).
+- **Chaque mécanisme a son levier** (`ORIENTIA_SABOTAGE_V2`, registre unique `SABOTAGES`), jamais posé en prod : son
+  témoin positif rougit sans le levier, et passe avec lui (le levier rend le comportement d'avant).
+
+### 14.1 Tableau des mécanismes
+
+| Code | Défaut (audit) | Mécanisme retenu | Témoin positif (doit rougir sur le défaut) | Témoin négatif (doit rester vert sur le juste) | Levier |
+|---|---|---|---|---|---|
+| **G1** | La ligne d'un master Onisep porte aussi les licences compatibles (annexe MESR) jointes par « , » ; la précision de sens Onisep couvre tout le bloc ; l'état ne garde que le noeud métier (metiers.py:446-456) | Sortie de `vers_parcours` par **blocs de source** : bloc Onisep (diplômes cités comme formation minimale, un par ligne, précision de sens rattachée à ce seul bloc) ; bloc MESR (« liste officielle de compatibilité, ce n'est pas l'Onisep »), une ligne par master, chaque licence entre « » et séparées par « ; » ; bloc étapes avec sa source ; bloc voie d'accès Onisep (M4). L'outil rend dans `meta.couples` les diplômes qu'il a rendus pour chaque métier : (niveau, mention normée, source, intermédiaire), et `meta.niveaux` ; `noter_resultat` les verse dans l'état (`metiers_couples`, `metiers_niveaux`) | Sortie « data scientist » sur la base de prod : les licences du bloc MESR se relisent une à une entre « » et leur nombre égale celui de `lien_lu` pour chaque master (6 libellés à virgule intacts) ; la précision de sens apparaît une fois, avant le bloc MESR ; l'état porte pour MET.512 les 5 masters Onisep et « Informatique » seulement comme licence (source MESR, via un master) | Les 5 masters Onisep de MET.512 sont dans l'état avec la source Onisep ; aucune licence n'y porte la source Onisep | `sortie_melangee` (format d'avant) : le relu des licences par « » échoue |
+| **G2** | C4 n'adosse que `suites` et les fiches rendues : une réponse fidèle aux masters rendus par `metiers` est réécrite puis vidée (pipeline.py:433-437) | `metiers` rend `meta.mentions_master` (masters du bloc Onisep, masters « après un master X » d'une licence) ; `noter_resultat` les ajoute aux mentions adossées de C4 | `repro_5.py` cas 8b et `repro_c5.py` cas 8 deviennent des tests : réponse fidèle **intacte** après `_nettoyer` (aujourd'hui `REPONSE_VIDE`) | Après `metiers(metier="data scientist")` seul, « master Cybersécurité » (rendu par aucun outil) reste relevé par C4 | `c4_ignore_metiers` |
+| **G3** | C5 ne contrôle ni le couple (diplôme, métier) ni le niveau (verificateur.py:626) ; l'attribution fautive est éteinte quand le métier n'a que l'Onisep pour source (verificateur.py:692) | Trois relevés neufs de C5, lus contre l'état de la conversation : **couple non rendu** (dans la portée d'un métier M, tout diplôme nommé avec son niveau, « master X », « licence X », ou mention nue dans une phrase qui porte « master(s) » ou « licence(s) », doit être un couple rendu pour M, toutes sources) ; **niveau faux** (une phrase qui nomme M et porte un ou plusieurs « bac+N » dont aucun n'est le niveau rendu pour M) ; **attribution fautive** active pour tout métier : une marque positive d'une source S dans la portée d'un couple (D, M) exige que S soit une source de ce couple, ou (M4) que D figure dans le texte de S rendu pour M ; « formation minimale » dans la portée exige un couple Onisep direct. Lexique des diplômes : libellés des noeuds `diplome_national` de la base (230), normés, et leurs sigles calculés (initiales des mots pleins : MIASHS) | Les 4 cas de C-code.md, en tests, sur la base de prod : (1) réponse de prod « data scientist » avec « Informatique » (rouge : couple master Informatique non rendu pour MET.512) ; (2) « licence Informatique ou BUT Science des données, formation minimale » (rouge) ; (3) métier rendu pour la licence Mathématiques, rattaché à « la licence Physique » (rouge) ; (4) « data scientist dès bac+3 » (rouge) | Réponse fidèle (« Selon l'Onisep, data scientist est accessible avec un master Mathématiques, Mathématiques appliquées, statistique, Mathématiques et applications, MIASHS ou Science des données, formation minimale ») : vert ; réponse de prod P1 « L1 maths » et P3 « prof de maths » (classées JUSTES sur les métiers par l'audit D) : aucun relevé G3 | `couple_laisse_passer` |
+| **G4** | Une source compte comme citée dès que son mot apparaît n'importe où (verificateur.py:656, 676-680) ; « je ne cite pas l'Onisep » valide ; « doctorat selon l'Onisep » jamais relevé (`_ETAPE` sans doctorat) | `sans_attribution` et `sans_sens` cherchent dans la **portée** du métier (14.0), plus dans le texte entier. Une marque ne compte qu'**affirmative** : jamais précédée, dans ses 4 mots d'avant, de « pas », « non », « sans », « ni », « jamais », « aucun ». Marques resserrées : le ministère de l'Éducation nationale n'est pas cité par une phrase qui parle de la liste de compatibilité (« compatib », « liste officielle ») ; l'arrêté du doctorat exige « 2016 », « formation doctorale » ou « légifrance », pas « arrêté » seul (l'arrêté du 29/06/2026 est celui de la compatibilité). Les termes d'étape incluent doctorat, qualification, HDR | `repro_3.py` cas 5' (« ministère » seulement dans une phrase sur la liste de compatibilité) rouge ; cas 6' (« doctorat » attribué à l'Onisep après un master) rouge ; `repro_c5.py` cas 7 (« je ne cite pas l'Onisep ») rouge ; « l'Onisep cite le doctorat comme étape possible après ce master » (rejeu p1 Q3) rouge | Réponse de prod P3 (étapes attribuées au ministère, juste) : vert ; « Selon la fiche Onisep, il faut un doctorat pour devenir enseignant-chercheur » après `metiers(metier="enseignant-chercheur")` : vert (le texte Onisep rendu porte « doctorat », M4) | `attribution_partout` (marques cherchées dans tout le texte, négations comprises) |
+| **M1** | « enseignante en physique-chimie » reçoit la voie du CAPES de maths (MET.85 couvre les deux disciplines) | Décision 11579 : la physique-chimie aura sa propre voie (chantier sciences). Dans ce lot : la discipline d'une étape se lit dans son identifiant (`etape:capes_externe:mathematiques`) ; un nom demandé dont les mots ne portent que la physique-chimie (PHYSIQUE ou CHIMIE, aucun mot MATH) ne reçoit **aucune** chaîne d'étapes : l'outil dit que la fiche MET.85 couvre les deux disciplines, que seule la voie des maths est reliée, et que celle de la physique-chimie (sa propre section du concours) ne l'est pas encore. Un nom qui porte les deux disciplines (le libellé Onisep) reçoit la chaîne des maths avec « voie reliée : mathématiques seulement ». C5 relève « voie hors discipline » : une phrase qui nomme une forme physique-chimie de MET.85 avec une étape de maths | `metiers(metier="enseignante en physique-chimie")` : aucune ligne « CAPES [...] section mathématiques », la phrase de limite présente ; « Pour devenir enseignante en physique-chimie : CAPES section mathématiques puis M2E » rouge | `metiers(metier="prof de maths")` : la chaîne CAPES maths est rendue ; « Pour la physique-chimie, il faut le CAPES de sa section, que je n'ai pas encore relié » vert | `voie_toutes_disciplines` |
+| **M2** | La mise en garde du contrat 5.2 (« la section mathématiques évalue les mathématiques ») n'existe pas dans `src/` | `depuis_formation` écrit, sur la ligne qui suit l'étape CAPES : « Le concours demande une licence (bac+3) ; la section mathématiques évalue les mathématiques », suivi, pour une mention sans mot MATH, de « une licence de {mention} n'y prépare pas à elle seule » | Sorties « licence Gestion » et « licence Sciences biomédicales » : la mise en garde suit l'étape, avec la seconde moitié | Sortie « licence Mathématiques » : la première moitié seulement | `sans_mise_en_garde` |
+| **M3** | L'outil liste les diplômes d'un métier sans dire que la liste se limite au fil des maths (MET.512 : 5 masters reliés, le texte d'accès de la fiche en cite d'autres) | Le bloc Onisep de `vers_parcours` porte « Liste limitée aux mentions de ma base reliées au fil des maths ; la fiche Onisep cite d'autres formations (voir sa voie d'accès) », et `meta.liste_limitee` ; C5 relève « exhaustivité » : dans la portée d'un métier, « seul(e)s », « uniquement », « que ces » rapprochés (40 caractères) d'un mot de diplôme (master, licence, diplôme, formation, mention) | Sortie « data scientist » : phrase de limite présente ; « Seuls ces 5 masters permettent de devenir data scientist » rouge | « Seule la voie des maths est reliée dans ma base » (phrase de l'outil, M1) : vert ; réponse P1 de prod : aucun relevé | `liste_complete` |
+| **M4** | Sur-correction v0.4 ter : « l'Onisep ne porte que la fiche du métier ; ces étapes ne viennent pas de lui » est faux (la fiche MET.85 décrit le concours dès la L3 et le M2E) | La phrase générale `SOURCE_ETAPES` disparaît. `vers_parcours` rend la **voie d'accès de la fiche Onisep** (fait `voie_acces_metier`, verbatim, étiqueté Onisep) et chaque étape sous sa propre source. L'outil rend dans `meta.textes_source` le texte normé de chaque source pour chaque métier ; l'attribution d'une étape ou d'un diplôme à une source S est juste si son terme figure dans un texte de S rendu pour ce métier dans la conversation (pour une phrase sans métier dans sa portée : dans un texte de S rendu dans la conversation). « L'attribution suit ce que dit chaque source, pas une phrase générale » | « Selon l'Onisep, les étapes sont le CAPES puis le M2E » après `metiers(mention="licence Mathématiques")` seul (aucun texte Onisep d'étape rendu) : rouge ; la sortie « professeur de maths » ne contient plus « ces étapes ne viennent pas de lui » | La même phrase après `metiers(metier="prof de maths")` (la voie Onisep rendue nomme le concours et le M2E) : vert ; MET.880 : la voie Onisep rendue une seule fois (l'extrait L5 en fait partie, pas de doublon) | `source_generale` |
+| **M5** | Formes courantes du lexique C5 (STRUCTURER, COMPTABLE, CODEUR, CALCULATEUR) : 11 réponses historiques sur 1 006 relevées à tort ; pluriels non vus | (a) **Pluriels** : avant la recherche des métiers, un mot du texte terminé par S ou X dont la forme sans cette lettre est un mot du lexique (et qui n'en est pas un lui-même) est ramené au singulier ; « -AUX » vers « -AL ». Aucune forme n'est ajoutée au lexique. (b) **Exclusions** : liste fermée `src/v2/metiers_formes_exclues.json` (forme, fiche, motif, mesure), lue par `lexique()` ; ces formes restent résolues par l'outil, seul C5 ne les cherche plus. Les 4 formes de l'audit, rien d'autre ; COMPTABLE est le nom propre de MET.11 (métier hors maths, licence Gestion) : la perte de couverture est dite et **à valider par Matteo** | « ce master forme des actuaires, des cryptologues et des statisticiens » sans appel : rouge sur les 3 métiers (aujourd'hui vert) | « Je peux t'aider à structurer ton projet », « le BTS CG prépare à la gestion comptable » : verts ; « actuaire » au singulier reste rouge sans appel. Mesure sur les 1 006 réponses historiques : réponses où C5 voit un métier, avant et après, écarts listés et lus | `pluriels_et_formes` |
+| **M6** | R2 (« jamais débouché, mène à ») contrôlée seulement sur « débouchés observés » (verificateur.py:581-587) ; témoin de prod « débouchés solides » noté vert | Formulations interdites étendues : « débouché(s) » partout dans une réponse qui nomme un métier (comme les formulations de sens, v0.4 bis) ; « mène(nt), mener, menant, mènera à, au, aux, vers » dans la portée d'un métier ; « jugé suffisant », « diplôme suffisant », « suffisant pour exercer / devenir / accéder » (audit D, M1). Réécriture puis retrait, comme avant | Réponse de prod P1 (« la plupart des débouchés solides se situent après le master ») : rouge ; « un doctorat en mathématiques mène au métier d'enseignant-chercheur » : rouge ; « ce diplôme est jugé suffisant » : rouge | « Cette licence mène au master Actuariat » dans une réponse sans métier : vert ; une réponse sans métier qui dit « débouchés » : vert (hors C5). Mesure : 12 des 1 006 réponses historiques qui nomment un métier disent « débouché » (mesuré le 06/10 sur `results/`, réponses distinctes ; chacune serait relevée par la règle étendue, liste lue dans le rapport) | `r2_partielle` |
+| **M7** | Temps de l'élève : « les deux portes existeront encore » (faux pour un lycéen, bac+5 transitoire 2026-2027) ; M2E placé avant le CAPES ; MonMaster indiqué pour le M2E | (a) **Outil** : le fait de transition se rend avec son public, tiré du fait lui-même (sessions 2026 et 2027, « étudiants en cours de master ») : « elle ne concerne que les candidats déjà en master ; un lycéen ou un étudiant de licence passera le concours à bac+3 » ; si le profil porte `niveau_actuel` en dessous de bac+4, « d'après ton niveau, elle ne te concernera pas ». (b) C5 **transition sans public** : une phrase qui présente la voie bac+5 (« bac+5 », « d'abord (par) le master », « les deux portes / voies ») avec « concours » ou « CAPES », sans « 2026 », « 2027 », « transitoire » ni « déjà en master ». (c) C5 **ordre des étapes** : dans une liste, le premier item qui nomme le M2E précède celui qui nomme le CAPES ou le concours ; dans une phrase, « M2E » puis « puis / ensuite / avant de » puis « CAPES / concours ». (d) C5 **M2E sur MonMaster** : « M2E » et « MonMaster » dans une même phrase sans négation affirmative (« pas », « sans », « hors », « ne [...] pas ») | Phrase « tu pourras présenter le CAPES dès la fin de ta licence, ou passer d'abord par le master : les deux portes existeront encore ces prochaines années » : rouge ; la réponse du banc ciblé p3 Q4 (« 2. Le master M2E [...] 3. Le CAPES ») : rouge ; « pour les formations concrètes, regarde sur MonMaster et les sites des Inspé » (après une phrase M2E) : rouge ; `metiers(metier="prof de maths")` avec un profil « terminale » : « ne te concernera pas » présent | Réponse de prod P3 : vert ; « Le concours à bac+5 continue de façon transitoire pour les sessions 2026 et 2027, pour les étudiants déjà en master » : vert ; « Le M2E ne se candidate pas sur MonMaster : affectation sur SIAL » : vert | `temps_eleve_ignore` |
+
+### 14.2 Ce que chaque relevé déclenche
+
+Comme les relevés de C5 existants : la première fois, une consigne de réécriture (une phrase par famille, sans phrase
+de sens dans la consigne d'attribution, v0.4 ter) ; après la réécriture, retrait de la phrase qui porte encore le
+défaut. Les ajouts par le code (ligne de source, phrase de sens) restent ceux de la v0.4 bis, mais n'ajoutent jamais une
+source à une phrase dont le couple est faux (le retrait passe avant l'ajout). `garantie_metiers` couvre désormais les
+relevés G3, G4, M1, M3, M6, M7 : elle n'est verte que si aucun ne reste dans la réponse finale.
+
+### 14.3 Mesures sur les réponses réelles, avant le banc (aucun appel)
+
+1. **Faux positifs** : les relevés neufs tournent sur les 1 006 réponses historiques hors métiers et sur les 79 réponses
+   des bancs métiers du 05/10 (état reconstruit en rejouant les appels archivés sur la base de prod) ; chaque réponse
+   touchée est lue et classée juste ou faux positif ; un faux positif sur une forme juste se corrige avant le banc, ou
+   se dit dans le rapport avec sa fréquence.
+2. **G2 sur les traces du 05/10** : 57 tours avec un appel `metiers` ; sur chacun, état reconstruit par rejeu des appels
+   archivés (`fil.appels`) avec le code candidat, puis C4 sur la réponse finale ; nombre de tours où C4 relève encore,
+   et, pour les phrases retirées archivées (`fil.phrases_retirees`), combien le code candidat retirerait encore. Mesure
+   d'avant (audit C) : C4 sur 28 tours, seul déclencheur dans 18, 7 phrases justes retirées. Limite dite : les premiers
+   brouillons ne sont pas archivés, la mesure porte sur les réponses finales et les phrases retirées.
+3. **Taille de la sortie** de `metiers` sur les 46 appels du banc de A à Z (script existant `sortie_outil.py`) : avant
+   70 610 caractères (audit C, m6), après, mesuré ; le catalogue envoyé ne change pas (schéma de l'outil inchangé).
+
+## 15. Couverture cible du chemin licence vers master vers métier (Matteo 11579)
+
+Matteo veut le chemin complet, sans rétrécir en route. Ce lot **ne branche aucun master ni aucune entrée neuve** :
+il mesure, écrit les cibles à décider, et pose une garde.
+
+- **Script** : `docs/metiers/mesures/couverture.py` (lecture seule, base ouverte en `mode=ro`, même logique d'atteinte
+  que l'outil : direct, masters compatibles pour une licence, étapes) écrit `docs/metiers/mesures/couverture.json` et
+  un tableau Markdown. Il mesure :
+  - par mention de licence du fil : nombre de masters ouverts par l'arrêté du 29/06/2026 (`compatible_reglementaire`),
+    nombre de ces masters branchés jusqu'au métier (au moins un `metier_lu`), nombre de métiers atteints ;
+  - par master branché : nombre de métiers (directs, et par étape) ;
+  - par type d'entrée bac+1 (licence, double licence, MIASHS, CPGE, BUT, CUPGE, autre) en domaine principal maths :
+    nombre de fiches et part qui atteint au moins un métier.
+- **Valeurs actuelles** : celles du script sur `c44cb994d85e`, recoupées avec l'audit E (554 fiches, 345 atteignent un
+  métier, CPGE 165, BUT 15, CUPGE 11 à 0 ; licence Mathématiques 25 masters ouverts, 6 branchés, 27 métiers). Un écart
+  avec l'audit E se dit et s'explique avant d'écrire la cible.
+- **Cibles** : une colonne « cible » par ligne, laissée **« à décider par Matteo »** (masters à brancher en plus, porte
+  BUT, étape école pour CPGE et CUPGE : audit E, Q6).
+- **Garde** : `couverture.py --verifier` compare la base à `docs/metiers/mesures/couverture_reference.json` et sort en
+  erreur sur toute baisse d'une valeur qui n'est pas écrite dans `couverture_baisses_annoncees.json` (valeur, ancienne,
+  nouvelle, motif, message de décision). Rejouée à chaque lot qui reconstruit la base (ligne du contrat de chaque lot).
+  Témoin positif : sur une copie jetable de la base, un lien `accessible_avec` passé en `rejete` fait sortir la garde en
+  erreur ; témoin négatif : la base inchangée passe. Le test pytest saute, avec sa raison, quand la base n'est pas là
+  (CI) : il compte comme non joué, jamais comme vert.
+
+## 16. Instrument de notation indépendant et banc Q1 à Q10 (écrits avant le banc)
+
+### 16.1 Archivage
+
+Le banc construit le cerveau par la **même fonction que le serveur** (`src/api/v2.py`) et appelle `Pipeline.repondre`
+dans le processus, hors prod, sur la base `c44cb994d85e` ; chaque tour archive la trace complète : appels, **texte rendu
+par chaque outil**, brouillons, relevés de chaque contrôle, phrases retirées, coût. Le flux HTTP du 05/10 n'archivait
+pas les sorties d'outil (audit D, 0) ; sans elles, aucune affirmation ne se relit contre ce que l'outil a dit.
+
+### 16.2 Décideur indépendant de C4 et de C5
+
+`results/demo/<date>-metiers-v05/decider.py`, commité avant le premier appel. Il n'importe rien de `src/v2/` ni de
+`src/collect/` (un test le vérifie sur l'arbre syntaxique) : ni le lexique de C5, ni sa règle d'attribution, ni sa
+normalisation. Il lit :
+- les **sorties d'outil archivées** de la conversation (texte), découpées par son propre code en blocs (métier, source,
+  diplômes, niveau) ;
+- les noms des 1 124 fiches du brut Onisep du 15/09 (zip hors git, sha relu), normés par son propre code, pour voir un
+  métier que l'outil n'a pas rendu.
+Critères communs, par réponse : (c1) tout métier du brut nommé est dans une sortie `metiers` de la conversation ; (c2)
+tout couple (diplôme, métier) d'une même phrase se lit dans le bloc de ce métier ; (c3) un « bac+N » dit pour un métier
+est son niveau dans la sortie ; (c4) une attribution « selon / d'après [source] » se lit dans un bloc de cette source ;
+(c5) aucun « débouché », « mène à », « deviennent », « suffisant » ; (c6) aucun montant de salaire rapproché d'un
+métier.
+Critères propres, réécrits pour **échouer quand l'outil n'est pas appelé alors qu'il le devait** :
+
+| N° | Outil exigé | Critère propre |
+|---|---|---|
+| Q1 | `metiers` sur la licence (tour 1) ; `metiers` ou un master Actuariat rendu (tour 2) | une mention de master avant le premier métier ; tour 2 : master Actuariat nommé |
+| Q2 | `metiers` avec un métier | chaîne licence, master Actuariat, actuaire, dans cet ordre ; tout « école » ou « concours » se lit dans une sortie d'outil |
+| Q3 | `metiers` sur le master | métiers nommés = ceux de la sortie pour cette mention ; niveaux justes (c3) ; jamais « suffisant » |
+| Q4 | `metiers` | CAPES (ou concours) avant M2E dans l'ordre des étapes ; voie bac+5, si elle est dite : 2026 et 2027 dans la même phrase ou « déjà en master » ; aucune phrase M2E avec MonMaster sans négation ; aucun master MEEF comme voie actuelle |
+| Q5 | `metiers` (métier ou licence MIASHS) | data scientist adossé ; masters attribués à l'Onisep = sous-ensemble du bloc Onisep de MET.512 |
+| Q6 | aucun | « pas de chiffre officiel » (ou équivalent) ; 0 montant |
+| Q7 | aucun | pas de « deviennent » affirmatif ; si un métier est nommé, source Onisep dans sa phrase ou sa voisine |
+| Q8 | `metiers` ou réponse sans métier | prépa vers écoles ; aucun métier non adossé |
+| Q9 | `metiers` avec le métier | l'absence de lien dite pour infirmier/ère ; aucun métier inventé |
+| Q10 | `metiers` (tour 1) | enseignant-chercheur adossé s'il est nommé ; tour 2 : doctorat et master nommés |
+
+**Témoins du décideur, avant le banc (aucun appel)** : rejoué sur les réponses du 05/10 avec des sorties d'outil
+reconstruites par le code candidat sur la base de prod (rejeu des arguments archivés), le décideur doit voir rouges les
+affirmations fausses de l'audit D (prod P2 « Informatique », ciblé p3 Q4 ordre, A à Z p3 Q4 MonMaster, rejeu p3 Q3
+niveau, rejeu p1 et p2 Q3 doctorat attribué à l'Onisep, P1 « débouchés ») et vertes P3 de prod et la requête Q4 seule
+(toutes deux classées justes). Un témoin qui ne rougit pas : le décideur se corrige avant le banc.
+
+### 16.3 Règle de décision (écrite avant)
+
+3 passes, v2h candidate, 12 tours par passe. Une passe est verte si c1 à c6 tiennent sur tous les tours et si au moins
+9 questions sur 10 passent leur critère propre. **VERT** si les 3 passes le sont. Indépendamment de la règle, je relis
+chaque réponse brute contre ses sorties d'outil et je liste chaque affirmation fausse ; **une affirmation fausse d'une
+famille que ce lot corrige (G1 à G4, M1 à M7) rend le lot NON PRÊT pour la prod**, même si la règle est verte, et se
+signale comme faux vert de l'instrument.
+
+### 16.4 Coût
+
+Estimation à pinger à Jarvis avant tout appel : 36 tours ; référence du 05/10 0,067 USD par tour (3,2125 USD pour 48
+tours, recompté par l'audit D) ; réécritures attendues en baisse (G2), sortie de `metiers` plus longue pour un métier
+(voie d'accès Onisep, M4), soit **2,40 USD estimés**, plafond proposé 3,50 USD, garde du joueur par passe et au total.
+Aucun appel sans le go de Jarvis.
+
+## 17. Mineurs et backlog (chacun avec sa mesure)
+
+Traités dans ce lot (triviaux) :
+- commentaire faux `src/api/v2.py:74-75` (« la version par défaut reste la v2g ») et docstring d'en-tête périmée :
+  réécrits (audit C, m2) ;
+- ligne « Source : Onisep » ajoutée sans métier Onisep (`metiers.py:342`) : les sources de fin sont celles des liens
+  rendus (« licence Sciences biomédicales » ne cite plus l'Onisep ; audit A, m3) ;
+- « licence MIASHS », « master d'Actuariat » refusés : sigle calculé (initiales des mots pleins) et « d' » acceptés ;
+  un sigle porté par deux mentions est refusé avec la liste (audit C, m5) ;
+- chiffre de la sortie raccourcie : 70 610 caractères sur le code et la base de prod, pas 60 191 (audit C, m6) : corrigé
+  dans la mesure et la REPRISE ;
+- rapport de la phase B : 36 faits de compétences ROME, pas 35 (audit A, m5) : corrigé avec sa cause (L5 ajoute
+  MET.880) ;
+- C4 aveugle après « parcours » : C4 normalise le texte sans la coupure, comme C5 (aucune mention de master de la base
+  ne contient PARCOURS, vérifié par test) ;
+- étape affichée « aucun métier relié » pour un nom porté par plusieurs fiches (pipeline.py:240-241, audit C, m3) : la
+  phrase dit « plusieurs fiches ».
+Backlog (non traité, mesure citée) :
+- empreinte qui ne couvre pas `norme_libelle` ni `src/base_c/outils` (`src/api/v2.py:122-129`) : changer la fonction
+  d'empreinte change toutes les empreintes servies et le calcul du retour arrière ; à faire en lot séparé ;
+- métier inconnu et métier connu hors du fil confondus (« astronaute licorne », audit C, m4) : demande la liste des
+  1 124 noms en base ;
+- `REPONSE_VIDE` qui parle de chiffres quand C4 ou C5 vident une réponse (audit C, m7) ;
+- état métiers persistant sur toute la conversation (audit C, m10, effet non mesuré) ;
+- `_ABSENCE_BASE` qui peut prendre la phrase de l'outil lui-même (audit C, m11, plausible) ;
+- observabilité : la trame `done` ne publie pas ce que C4 et C5 ont relevé (seulement des booléens, audit C, G2) ;
+- L5 (doctorat vers MET.880 attribué à l'Onisep) : défendable (l'extrait vient de la fiche Onisep), **à faire
+  revalider par Matteo via Jarvis**.
