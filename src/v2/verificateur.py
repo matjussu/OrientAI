@@ -56,6 +56,9 @@ Leviers du lot correctif v0.5 (contrat Métiers, section 14), un par mécanisme,
 - `temps_eleve_ignore` (M7) : ni public de la transition, ni relevés de temps (transition, ordre, MonMaster) ;
 - `residus_gardes` (après la passe 1 du 06/10) : ni phrase dépendante d'une phrase retirée, ni sous-titre orphelin ;
 - `r2_sans_substitution` : la table de substitutions R2 ne s'applique pas (tout part en réécriture, comme avant).
+Leviers du contrat Métiers v0.6 (section 4.2) :
+- `metiers_rendu_etroit` (F2) : un métier n'est adossé que s'il est rendu par metiers (définition v0.5) ;
+- `r2_laisse_passer` (F6) : aucune des trois formes de sens n'est relevée.
 """
 from __future__ import annotations
 
@@ -69,7 +72,8 @@ SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_pass
              "metier_laisse_passer", "noms_libelles_seuls",
              "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
              "voie_toutes_disciplines", "sans_mise_en_garde", "liste_complete", "source_generale", "pluriels_et_formes",
-             "r2_partielle", "temps_eleve_ignore", "residus_gardes", "r2_sans_substitution")
+             "r2_partielle", "temps_eleve_ignore", "residus_gardes", "r2_sans_substitution",
+             "metiers_rendu_etroit", "r2_laisse_passer")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -1333,3 +1337,155 @@ def message_metiers_v05(couples: list[dict], niveaux: list[dict], voie: list[dic
         if fautes:
             parts.append(modele.format(liste=" ; ".join(dict.fromkeys(f"« {x['phrase']} »" for x in fautes))))
     return " ".join(parts)
+
+
+# ── v0.6 (contrat Métiers v0.6, section 4) : contrôles de fait gardés ─────────────────────────────────────────────
+# Mesure qui fonde chaque définition : `docs/metiers/mesures/rejeu_v06.py` (rejeu hors ligne, contrat 8.1).
+def _metiers_ecrits(textes_outils: list[str], lexique: dict[str, tuple[str, str]]) -> set[str]:
+    """Noeuds des métiers du lexique que l'outil a lui-même écrits dans un résultat de la conversation (propositions,
+    candidats, texte d'une voie d'accès rendue). H 4.1 : 27 relevés sur 27 de `metiers_non_adosses` à tort au banc
+    final, tous sur de tels noms."""
+    return {x["noeud"] for t in textes_outils for x in metiers_nommes(t or "", lexique)}
+
+
+def metiers_non_adosses_v06(texte: str, lexique: dict[str, tuple[str, str]], rendus: set[str],
+                            textes_outils: list[str]) -> list[dict]:
+    """F2 : un métier nommé est adossé s'il est rendu par metiers, ou écrit par un outil dans la conversation.
+    Levier `metiers_rendu_etroit` : la définition de la v0.5 (rendu par metiers seulement)."""
+    if _sabotage() == "metier_laisse_passer":
+        return []
+    ecrits = set() if _sabotage() == "metiers_rendu_etroit" else _metiers_ecrits(textes_outils, lexique)
+    return [x for x in metiers_nommes(texte, lexique) if x["noeud"] not in rendus | ecrits]
+
+
+# F6 : les trois formes qui changent le sens (contrat v0.6, 1.1 et 4.2 ; H 5.2). « suffit / suffisant » dit d'un
+# diplôme ou d'une formation (« ce diplôme suffit », que `_INTERDITES` ne voyait pas) ; « les diplômés deviennent » ;
+# « N % des diplômés » dans la phrase d'un métier. Texte minuscule sans accents, lu par proposition (`_affirmee`).
+_SUFFIT_V06 = re.compile(r"\b(?:diplomes?|formations?|licences?|masters?|doctorats?|cursus|bac \+ ?\d|bac\+\d)\b"
+                         r"(?:\W+\w+){0,6}?\W+suffi(?:t|sent|ra|ront|santes?|sants?)\b"
+                         r"|\bsuffi(?:t|sent|ra|santes?|sants?)\b(?:\W+\w+){0,2}?\W+(?:diplomes?|formations?)\b")
+_DEVIENNENT_V06 = re.compile(r"\bles diplomes?\b(?:\W+\w+){0,6}?\W+(?:deviennent|devient|sont devenus|finissent)\b")
+_PCT_DIPLOMES_V06 = re.compile(r"\d+ ?% des diplomes")
+
+
+def sens_v06(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict]:
+    """F6 : dans une réponse qui nomme un métier, phrases qui disent un diplôme suffisant, le devenir des diplômés, ou
+    une part de diplômés près d'un métier. Levier `r2_laisse_passer`."""
+    if _sabotage() in ("metier_laisse_passer", "r2_laisse_passer"):
+        return []
+    nommes = metiers_nommes(texte, lexique)
+    if not nommes:
+        return []
+    porteuses = {x["phrase"] for x in nommes}
+    out = []
+    for ph in _phrases(texte):
+        if (_affirmee(ph, _SUFFIT_V06) or _affirmee(ph, _DEVIENNENT_V06)
+                or (ph in porteuses and _affirmee(ph, _PCT_DIPLOMES_V06))):
+            out.append({**nommes[0], "phrase": ph})
+    return out
+
+
+def mentions_inconnues(texte: str, lexique_masters: dict[str, str], diplomes: dict | None = None,
+                       metiers: dict | None = None) -> list[dict]:
+    """Candidat de trace (contrat v0.6, 4.2 et 6.2) : tête de puce en gras, dans un bloc qui parle de masters, qui n'est
+    ni une mention de master de la base, ni un diplôme du lexique (sigle compris), ni un métier, ni un mot de niveau
+    seul (« MEEF Professorat du second degré », P1 Q1.1 du banc final). Le bloc survit aux sous-titres, comme l'intro
+    d'une liste pour C5 (P1 Q1.1 : « **Enseignement et recherche** » entre l'intro et la puce)."""
+    if not lexique_masters:
+        return []
+    alt = "|".join(re.escape(m) for m in sorted(lexique_masters, key=len, reverse=True))
+    connus = set(diplomes or {}) | set(metiers or {})
+    alt_c = re.compile(r"\b(" + "|".join(re.escape(m) for m in sorted(connus, key=len, reverse=True)) + r")\b") \
+        if connus else None
+    niveau = re.compile(r"^(?:MASTERS?|LICENCES?|DOCTORATS?|BUT|BTS|DUT|CPGE|PREPA)\b")
+    tete = re.compile(rf"^(?:MASTERS? (?:MENTION |EN |DE |D |DU |DES )?)?({alt})\b")
+    out, bloc_master = [], False
+    for ligne in (texte or "").split("\n"):
+        if not ligne.strip():
+            continue
+        if not _EST_PUCE.match(ligne) and not _TITRE.match(ligne):
+            bloc_master = bool(_MASTER.search(_norme_metier(ligne)))
+        g = _PUCE_GRAS.match(ligne)
+        if not (g and bloc_master):
+            continue
+        n = _norme_metier(re.sub(r"\([^()]*\)", " ", g.group(1)))
+        reste = n
+        if alt_c:
+            reste = alt_c.sub(" ", _norme_c5(n, metiers) if metiers else n)
+        reste = re.sub(r"\b(?:MASTERS?|LICENCES?|MENTION|EN|DE|D|DU|DES|ET|OU)\b", " ", reste).strip()
+        if tete.match(n) or niveau.match(n) and not reste or not reste:
+            continue
+        out.append({"mention": g.group(1).strip(), "phrase": ligne.strip()})
+    return out
+
+
+def niveaux_v06(a: "AnalyseC5", niveaux: dict) -> list[dict]:
+    """F4 : un « bac+N » se rattache au dernier métier nommé avant lui dans la phrase (à défaut, au premier après), et
+    doit être son niveau rendu. v0.5 le comparait à tous les métiers de la phrase : « data scientist [...] bac + 5 [...] data analyst » était
+    relevé à tort (H 4.1, B3 sondé). Un « bac+N » précédé d'un mot de diplôme reste celui du diplôme (v0.5)."""
+    if _sabotage() in ("metier_laisse_passer", "couple_laisse_passer"):
+        return []
+    out = []
+    alt = re.compile(r"\b(" + "|".join(re.escape(m) for m in sorted(a.lexique, key=len, reverse=True)) + r")\b") \
+        if a.lexique else None
+    if not alt:
+        return []
+    for u in a.unites:
+        n = _norme_c5(u["phrase"], a.lexique)
+        mots = n.split()
+        places = [(len(n[:m.start()].split()), a.lexique[m.group(1)]) for m in alt.finditer(n)]
+        if not places:
+            continue
+        for k, w in enumerate(mots):
+            if w != "BAC" or k + 1 >= len(mots) or not mots[k + 1].isdigit():
+                continue
+            avant = " ".join(mots[max(0, k - 3):k]).lower()
+            if _DIPLOME_PROCHE.search(_sans_accents(avant)):
+                continue
+            avant_bac = [p for p in places if p[0] < k]
+            k_m, (noeud, libelle) = avant_bac[-1] if avant_bac else min(places, key=lambda p: p[0])
+            rendu = re.findall(r"\d", niveaux.get(noeud, ""))
+            if rendu and rendu[0] != mots[k + 1]:
+                out.append({"phrase": u["phrase"], "metier": libelle, "noeud": noeud})
+    return list({(x["noeud"], x["phrase"]): x for x in out}.values())
+
+
+_RESTRICTION_VOIE = re.compile(r"\bseul(?:e|es|s|ement)?\b|\buniquement\b|pas (?:encore )?reli|non reli")
+# L'étape qui porte la discipline de la voie (le concours, sa section) : sans elle, la phrase dit un fait de la fiche
+# Onisep (niveau d'accès), qui couvre les deux disciplines (rejeu v0.6 du 06/10 : 2 relevés à tort sur 8 sans cette
+# condition, cible2 p1 et p2 Q4.1 du 05/10).
+_ETAPE_DISCIPLINE = re.compile(r"\bcapes\b|\bconcours\b|\bsection\b")
+
+
+def voies_reliees(couples: dict, lexique: dict[str, tuple[str, str]]) -> dict[str, set[str]]:
+    """Métier -> disciplines de sa voie reliée, quand son libellé Onisep en porte d'autres (MET.85, « professeur/e de
+    maths ou de physique-chimie », relié par le CAPES section mathématiques : {mathematiques}). Lu dans les couples
+    rendus par l'outil (`via` = la première étape) ; l'enregistrement v0.6 portera le même champ (`voie_reliee`)."""
+    from src.v2.metiers import disciplines
+    libelles = {n: lib for n, lib in lexique.values()}
+    out: dict[str, set[str]] = {}
+    for noeud, cs in couples.items():
+        par_etape = set().union(*(disciplines(c.get("via")) for c in cs if c.get("via"))) if cs else set()
+        if par_etape and disciplines(libelles.get(noeud, "")) - par_etape:
+            out[noeud] = par_etape
+    return out
+
+
+def voie_v06(a: "AnalyseC5", voies: dict[str, set[str]]) -> list[dict]:
+    """F7 (contrat v0.6, 4.2 et 6.1) : une phrase qui nomme un métier dont une seule voie est reliée, et une autre
+    discipline (son libellé compris : « professeur/e de maths ou de physique-chimie »), avec l'étape qui porte la
+    discipline de la voie (concours, section), sans dire la limite dans la phrase ou la suivante. Le contrôle v0.5 (`voie_hors_discipline`) ne voyait que les noms physique-chimie seuls : 0 sur
+    les 2 phrases fautives du banc final (P2, P3 Q1.1). Levier `voie_toutes_disciplines`."""
+    if _sabotage() in ("metier_laisse_passer", "voie_toutes_disciplines"):
+        return []
+    from src.v2.metiers import disciplines
+    out = []
+    for i, u in enumerate(a.unites):
+        for m in u["metiers"]:
+            reliee = voies.get(m["noeud"])
+            if not reliee or not disciplines(u["phrase"]) - reliee or not _ETAPE_DISCIPLINE.search(u["sans_accents"]):
+                continue
+            portee = [u] + [a.unites[j] for j in (i + 1,) if j < len(a.unites) and a.unites[j]["para"] == u["para"]]
+            if not any(_RESTRICTION_VOIE.search(x["sans_accents"]) for x in portee):
+                out.append({**m, "phrase": u["phrase"]})
+    return out

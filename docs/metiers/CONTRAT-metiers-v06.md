@@ -243,12 +243,12 @@ contrôle imprécis coûte plus qu'il ne protège (H 7.3 : 14 phrases justes ret
 | F1 | identifiant cité valide | chaque `[[id]]` est une section de procédure OU un enregistrement métier rendu dans la conversation (C1 étendu) | `[[m-00000000]]` jamais rendu | un identifiant rendu au tour précédent | `citation_laisse_passer` (existant) |
 | F2 | métier nommé adossé | un métier du lexique (table des noms, inchangée) nommé dans la réponse est un métier d'un enregistrement rendu, **ou** un nom que l'outil a lui-même écrit dans un résultat de la conversation (propositions, candidats, texte d'une voie d'accès rendue) | « géomètre » jamais rendu | « data analyst » cité dans le texte Onisep de data scientist (P3 Q5) ; noms listés par `metiers(metier="ingénieur")` (P1 et P2 Q8) | `metier_laisse_passer` (existant) ; `metiers_rendu_etroit` (neuf : la définition v0.5 ; les 27 relevés à tort de H 4.1 doivent revenir) |
 | F3 | couple diplôme-métier | (a) une phrase qui cite des enregistrements et nomme un métier du lexique : ce métier est celui d'un enregistrement cité, et un diplôme du lexique nommé dans la phrase est le diplôme de l'un d'eux (ou une licence compatible d'un master cité) ; (b) une phrase sans citation qui nomme un diplôme et un métier : le couple est dans un enregistrement rendu (direct, par compatibilité, ou par étape). Le niveau d'un diplôme n'est plus hérité d'une intro de liste avant « : » (cause supposée des 4 relevés de P3 Q5, H 4.1, V10, à vérifier au rejeu) | P3 Q5.1 phrase 2 (« Mathématiques » après MIASHS) ; « master Mathématiques : data scientist [[m- du master MAS]] » | P2 Q5.1 (les 5 masters Onisep de MET.512, juste) | `couple_laisse_passer` (existant) |
-| F4 | niveau | un « bac+N » dit pour un métier est le niveau de son enregistrement ; le niveau se rattache au métier le plus proche dans la phrase, pas à tous | « data scientist, accessible à bac + 3 » | P3 Q5.1 phrase 1 (bac + 5 de data scientist, data analyst plus loin) | `couple_laisse_passer` (existant) |
+| F4 | niveau | un « bac+N » dit pour un métier est le niveau de son enregistrement ; il se rattache au dernier métier nommé avant lui dans la phrase (à défaut au premier après), pas à tous (rejeu 8.1 : « le plus proche en mots » laissait P3 Q5.1 relevé à tort) | « data scientist, accessible à bac + 3 » | P3 Q5.1 phrase 1 (bac + 5 de data scientist, data analyst plus loin) | `couple_laisse_passer` (existant) |
 | F5 | chiffres | contrôle des chiffres inchangé (étape 3) ; les montants des faits `remuneration` sont des valeurs rendues (2.2) | « environ 1 600 € » | « environ 1 400 € nets par mois en M1 » (P1 à P3 Q4) | `verificateur_laisse_passer` (existant) ; `metiers_sans_valeurs` (neuf : l'outil ne rend plus de valeurs, les 3 Q4 doivent revenir non adossées) |
 | F6 | sens, 3 formes | dans une réponse qui nomme un métier : « suffit / suffisant(e) » dit d'un diplôme ou d'une formation (dont « ce diplôme suffit », que la v0.5 ne voyait pas, H 5.2) ; « les diplômés (de X) deviennent » ; « N % des diplômés » dans la phrase d'un métier. Négation lue par proposition (mécanisme v0.5 gardé) | P1 Q1.1 finale (« ce diplôme suffit ») | « formation minimale ne veut pas dire formation suffisante » (passe 1 du matin) ; « le doctorat mène au métier d'enseignant-chercheur » (permis) | `r2_laisse_passer` (neuf) |
-| F7 | voie et discipline | une phrase qui cite un enregistrement à `voie_reliee` et nomme une autre discipline pour ce métier (généralise V12, lu sur le champ et non sur un nom) | P2 et P3 Q1.1 (« maths ou de physique-chimie » avec le CAPES section maths) | la même phrase avec « seule la voie des mathématiques est reliée » | `voie_toutes_disciplines` (existant) |
+| F7 | voie et discipline | une phrase qui nomme un métier à `voie_reliee` et une autre discipline (son libellé compris), avec l'étape qui porte la discipline de la voie (concours, section), sans dire la limite dans la phrase ou la suivante (généralise V12, lu sur le champ et non sur un nom ; rejeu 8.1 : 5 vrais sur 5, la v0.5 n'en voyait aucun) | P2 et P3 Q1.1 (« maths ou de physique-chimie » avec le CAPES section maths) | la même phrase avec « seule la voie des mathématiques est reliée » | `voie_toutes_disciplines` (existant) |
 | C4 | suite nommée | inchangé depuis la v0.5 (G2 : un master rendu par `metiers` est adossé) | contrat 14 | contrat 14 | `suite_laisse_passer`, `c4_ignore_metiers` (existants) |
-| F8 | temps de l'élève | V14 inchangé (transition bac+5 sans dates ni public ; M2E avant le CAPES ; M2E et MonMaster) | contrat 14, M7 | 3 Q4 justes du banc final | `temps_eleve_ignore` (existant) |
+| F8 | temps de l'élève | V14 inchangé (transition bac+5 sans dates ni public ; M2E avant le CAPES ; M2E et MonMaster) ; **trace seule** après le rejeu 8.1 (3 vrais sur 4, sous 90 %) | contrat 14, M7 | 3 Q4 justes du banc final | `temps_eleve_ignore` (existant) |
 
 Mis en **trace seule** dès maintenant, par leur précision mesurée :
 - V5 `fausses_absences` : 1 relevé au banc final, à tort (P2 Q10.2, l'outil disait exactement « pas encore relié »,
@@ -338,6 +338,12 @@ notation la verra.
 
 ### 8.1 Mesure hors ligne avant tout appel (aucun coût)
 
+**Fait le 06/10** : `docs/metiers/mesures/rejeu_v06.md` (lecture) et `rejeu_v06.json`. Banc final : 14 réécritures en
+v0.5, 5 en v0.6 (dont 3 vraies fautes de voie) ; 41 phrases retirables en v0.5, 3 en v0.6, toutes fautives. Modes
+fixés par la précision lue : F2 à F7 et C4 en réécriture, retrait pour F6 et F7, F3 sans retrait tant que n < 5, F8 et
+les deux candidats en trace seule.
+
+
 Le vérificateur v0.6 rejoué sur les **36 réponses du banc final**, les **82 réponses du 05/10** et les **1 005 réponses
 historiques**, avec leurs sorties d'outil archivées quand elles existent : relevés par contrôle, réécritures qu'ils
 auraient déclenchées, phrases qu'ils auraient retirées, `REPONSE_VIDE`, avant (v0.5) et après (v0.6). Précision de
@@ -405,6 +411,14 @@ validation de Jarvis et le go de Matteo (procédure F4).
 - Le statut juridique de l'attribution ODbL (contrat 4.2, « supposé ») : inchangé.
 
 ## 10. À valider
+
+**Validé par Matteo le 06/10 (message 11645, relayé par Jarvis)** : (1) le texte de la section Métiers du prompt
+(1.1), mot pour mot, qui devient le prompt v5 figé par son sha ; (2) les libellés rendus (3.2) ; (3) le juge de notation
+en `claude -p` (8.4) ; (4) la passe de référence v2h (8.5, 12 tours, environ 0,40 USD). Jarvis a validé le contrat le
+06/10 (commit 40ea090e). Go de coût de Jarvis : prototype et 3 tours, plafond 0,20 USD facturés ; passe de référence
+v2h, plafond 0,60 USD ; le banc complet attend son go après l'exemple.
+
+Liste d'origine :
 
 1. Le texte de la section métiers du prompt (1.1), mot pour mot, par Matteo : il devient le prompt v5, figé par son sha.
 2. Les libellés rendus (3.2), par Matteo.
