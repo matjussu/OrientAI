@@ -586,3 +586,58 @@ def test_omissions_completees_par_le_code_sans_reecriture(outils):
     lecteur = dec.Lecteur(dec.noms_du_brut())
     rendu = dec.rendu_de([{"nom": o["nom"], "texte": o["texte"]} for o in r["trace"]["outils"]])
     assert not any(dec.juger_reponse(r["reponse"], rendu, lecteur).values())
+
+
+# ── Table fermée de substitutions R2 (validée ligne par ligne par Jarvis le 06/10) ─────────────────────────────────
+R2 = json.loads((RACINE / "tests/fixtures/metiers_v05/phrases_r2.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("x", R2["positifs"], ids=lambda x: f"{x['regle']}-{x['id'][-20:]}")
+def test_r2_table_substitue_les_phrases_reelles(outils, x):
+    texte, subs = vf.substituer_r2(x["phrase"], True, {"met:MET.861"}, outils.lexique_metiers)
+    assert texte == x["attendu"] and [s["regle"] for s in subs] == [x["regle"]]
+    assert subs[0]["avant"] == x["phrase"].strip() and subs[0]["apres"] == x["attendu"].strip()
+
+
+@pytest.mark.parametrize("x", R2["negatifs"] + R2["hors_table"], ids=lambda x: x["phrase"][:30])
+def test_r2_negations_et_hors_table_intacts(outils, x):
+    assert vf.substituer_r2(x["phrase"], True, {"met:MET.861"}, outils.lexique_metiers) == (x["phrase"], [])
+
+
+def test_r2_conditions_de_la_table(outils, monkeypatch):
+    lex = outils.lexique_metiers
+    t1 = next(x for x in R2["positifs"] if x["regle"] == "T1")["phrase"]
+    assert vf.substituer_r2(t1, False, set(), lex) == (t1, [])          # aucun lien Onisep rendu : pas de T1
+    hors = "Ce master est une formation suffisante pour devenir actuaire."
+    assert vf.substituer_r2(hors, True, set(), lex) == (hors, [])       # T2 hors contexte Onisep : réécriture
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "r2_sans_substitution")
+    assert vf.substituer_r2(t1, True, {"met:MET.861"}, lex) == (t1, [])
+
+
+def test_r2_pipeline_sans_reecriture_et_trace(outils):
+    """Brouillons réels de la passe 1 : Q3.1 (seul motif : « formation suffisante », T2) et Q7.1 (seul motif : le faux
+    relevé « pas de relevé des débouchés observés », négation) : plus de réécriture ; la substitution est tracée."""
+    from src.v2.pipeline import EtatConversation
+    from tests.test_metiers import _pipeline_v2h
+    for qid, appel, question in (("Q3", ("metiers", {"mention": "master Mathématiques appliquées, statistique"}),
+                                  "Quels métiers après un master Mathématiques appliquées, statistique ?"),
+                                 ("Q7", ("metiers", {"id": "mm:1501103J3WM1"}),
+                                  "Les diplômés du master Mathématiques et applications de Créteil deviennent-ils ingénieurs ?")):
+        t, _ = _tour_passe1(outils, qid, 1)
+        p, m = _pipeline_v2h(outils, [("", [appel]), t["brouillons"][0]])
+        r = p.repondre(question, EtatConversation())
+        assert len(m.recus) == 2 and len(r["trace"]["brouillons"]) == 1, qid
+        assert "suffisante" not in r["reponse"] and r["trace"]["garantie_metiers"], qid
+    assert [s["regle"] for s in r["trace"].get("substitutions_r2", [])] == []          # Q7 : rien à substituer
+
+
+def test_r2_metiers_accessibles_jamais_sans_source(outils):
+    """Condition 1 de Jarvis : un « métiers accessibles » posé par T1 n'est jamais laissé sans source."""
+    from src.v2.pipeline import EtatConversation
+    from tests.test_metiers import _pipeline_v2h
+    brouillon = "Actuaire est accessible avec ce diplôme, formation minimale. La plupart des débouchés passent par un master."
+    p, m = _pipeline_v2h(outils, [("", [("metiers", {"mention": "master Actuariat"})]), brouillon])
+    r = p.repondre("Quels métiers après un master Actuariat ?", EtatConversation())
+    assert "La plupart des métiers accessibles passent par un master." in r["reponse"]
+    assert "Source des métiers cités : Onisep" in r["reponse"] and len(m.recus) == 2
+    assert [s["regle"] for s in r["trace"]["substitutions_r2"]] == ["T1"]

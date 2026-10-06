@@ -805,6 +805,30 @@ Mesure de l'effet, refaite (`effet_c5_v05_lecture.md`, mise à jour) : 0 `REPONS
 au plus +14 justes ou neutres. Sur les 12 premiers brouillons de la passe 1, le candidat corrigé réécrit encore 10 tours
 (main : 9) ; la première cause est désormais R2 entière (7 tours sur 12 portent « débouché » ou « mène à »).
 
+**Table fermée de substitutions R2** (proposée sur mesure, relue ligne par ligne et validée par Jarvis le 06/10 ;
+`docs/metiers/mesures/effet_c5_v05_lecture.md`, `tests/fixtures/metiers_v05/phrases_r2.json`). Motif : R2 entière était
+la première cause de réécriture (7 tours sur 12 premiers brouillons) ; une forme sûre se corrige par le code au lieu de
+faire tout réécrire. Règle : forme dans la table = substitution par le code, sans réécriture ; hors table = réécriture.
+- T1 : « débouchés » au pluriel après un déterminant -> « métiers accessibles » (« ces débouchés » -> « ces métiers »),
+  qualificatifs retirés (solides, « maths », des maths, types, typiques), seulement si le mot suivant garde la phrase
+  lisible (« des débouchés directs en IA » reste hors table), et seulement si un lien de l'Onisep a été rendu dans la
+  conversation (sinon, aucune source à reprendre : réécriture).
+- T2 : « formation(s) suffisante(s) » -> « formation(s) minimale(s) », seulement si la phrase nomme l'Onisep, est dans
+  la portée d'un métier rendu par un lien Onisep, ou commence par « cette liste » alors qu'un tel lien a été rendu.
+- Occurrences affirmatives seulement : une négation dans la proposition (« pas », « sans », « jamais », « aucun »,
+  « ni ») la laisse intacte (« ma base ne publie pas de relevé des débouchés observés »).
+- Hors table, réécriture : « débouché » au singulier (sens variable : suite d'études ou métier), « débouche sur », « les
+  vrais débouchés », « mène à » + métier, « jugé suffisant », « deviennent » affirmatif.
+- Conditions de Jarvis : la substitution passe AVANT les contrôles, qui tournent sur le texte substitué (le secours
+  aussi) ; un « métiers accessibles » posé par T1 n'est jamais laissé sans source (ligne de source Onisep ajoutée par le
+  code si aucune ligne de source de la réponse ne cite l'Onisep) ; chaque substitution est inscrite dans la trace
+  (`substitutions_r2` : règle, avant, après) ; levier `r2_sans_substitution`.
+- Correction liée : l'ancienne règle v0.4 (« débouchés observés », « les diplômés deviennent ») lit maintenant la
+  négation dans la proposition (passe 1, Q7.1 : phrase juste relevée).
+- Mesure : 12 phrases réelles en témoin positif, 3 négations et 4 formes hors table en témoin négatif ; tours réécrits sur
+  les 12 premiers brouillons de la passe 1 : 10 -> 8 ; effet 14.3 : 0 `REPONSE_VIDE`, +26 / -25 phrases retirées, au
+  plus +13 justes ou neutres.
+
 Décisions prises par Jarvis le 06/10 (relecture du contrat v0.5), tracées pour Matteo :
 - M5 : COMPTABLE exclu de C5 seulement (l'outil le résout toujours) : validé, métier hors maths ;
 - L5 : doctorat vers MET.880 attribué à l'Onisep : validé, cohérent avec M4 (l'attribution suit le texte de la

@@ -562,9 +562,13 @@ def test_pipeline_suffisante_retiree_et_sens_ajoute_jamais_les_deux(outils_relus
     p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Mathématiques appliquées, statistique"})]),
                                          brouillon, brouillon])
     r = p.repondre("Quels métiers après un master Mathématiques appliquées, statistique ?", EtatConversation())
-    consigne = m.recus[2]["messages"][-1]["content"]
-    assert "devenir observé" in consigne and "formation suffisante" in consigne
-    assert "suffisante" not in r["reponse"] and r["reponse"].count("formation minimale") == 1
+    # v0.5 (table R2, Jarvis 06/10) : « formation suffisante » est remplacée par le code (T2) avant les contrôles ; la
+    # consigne ne porte plus que ce qui reste faux (« mène vers » le métier), et la réponse ne porte jamais les deux.
+    assert any(s["regle"] == "T2" for s in r["trace"]["substitutions_r2"])
+    assert "formation suffisante" not in m.recus[2]["messages"][-1]["content"]
+    # Jamais « suffisante » ; « formation minimale » peut paraître deux fois (la phrase substituée, après les listes, et la
+    # phrase de sens que le code ajoute pour les lignes de liste qui ne l'ont pas dans leur portée).
+    assert "suffisante" not in r["reponse"] and r["reponse"].count("formation minimale") >= 1
     assert r["trace"]["garantie_metiers"]
 
 

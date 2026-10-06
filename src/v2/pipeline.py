@@ -525,7 +525,7 @@ class Pipeline:
         msgs = [{"role": "system", "content": prompts.systeme(etat.profil.pour_le_modele(), self.prompt)}, *historique,
                 {"role": "user", "content": message}]
         compteur = {"outils": 0}
-        brouillon = self._boucle(msgs, etat, trace, compteur, on_etape)
+        brouillon = self._substituer_r2(self._boucle(msgs, etat, trace, compteur, on_etape), etat, trace)
         trace["brouillons"].append(brouillon)
         v = self._controler(brouillon, etat, eleve, trace)
         final = brouillon
@@ -553,7 +553,7 @@ class Pipeline:
             msgs += [{"role": "assistant", "content": brouillon},
                      {"role": "user", "content": message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"],
                                                                     v["motif_absence"], procedure)}]
-            final = self._boucle(msgs, etat, trace, compteur, on_etape)
+            final = self._substituer_r2(self._boucle(msgs, etat, trace, compteur, on_etape), etat, trace)
             trace["brouillons"].append(final)
             v2 = self._controler(final, etat, eleve, trace)
             final = self._nettoyer(final, v2, etat, eleve, trace, absences=True)
@@ -562,6 +562,18 @@ class Pipeline:
             # retirer aurait déclenché la réécriture) et y ajoute la source et le sens omis.
             final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
         return final
+
+    def _substituer_r2(self, texte: str, etat: EtatConversation, trace: dict) -> str:
+        """Table fermée de substitutions R2 (contrat Métiers 17, validée par Jarvis le 06/10), AVANT les contrôles : les
+        contrôles et le secours voient le texte substitué ; chaque substitution est inscrite dans la trace."""
+        if not self.metiers:
+            return texte
+        from src.v2.metiers import SOURCE_FICHES
+        texte, subs = vf.substituer_r2(texte, SOURCE_FICHES in etat.metiers_attribution, set(etat.metiers_minimale),
+                                       self.outils.lexique_metiers)
+        if subs:
+            trace.setdefault("substitutions_r2", []).extend(subs)
+        return texte
 
     def _nettoyer(self, texte: str, v: dict, etat: EtatConversation, eleve, trace: dict, absences: bool) -> str:
         """Retrait des phrases que le vérificateur rejette après la réécriture (chiffres non adossés, mal nommés, et
@@ -604,6 +616,13 @@ class Pipeline:
             if c5["sans_sens"]:
                 ajout += etat.metiers_sens
                 trace["sens_ajoute"] = True
+            # Un « métiers accessibles » posé par la table R2 n'est jamais laissé sans source : si aucune ligne de source
+            # de la réponse ne cite l'Onisep, le code ajoute celle de l'outil (condition de Jarvis du 06/10).
+            ligne = etat.metiers_attribution.get(SOURCE_FICHES)
+            if (any(s["regle"] == "T1" for s in trace.get("substitutions_r2", [])) and ligne and ligne not in ajout
+                    and ligne not in texte and not any("onisep" in vf._sans_accents(x) for x in vf.lignes_source(texte))):
+                ajout.append(ligne)
+                trace["attribution_ajoutee"] = True
             if ajout:
                 texte = texte.rstrip() + "\n\n" + " ".join(ajout)
         return texte

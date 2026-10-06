@@ -54,7 +54,8 @@ Leviers du lot correctif v0.5 (contrat Métiers, section 14), un par mécanisme,
 - `pluriels_et_formes` (M5) : ni pluriels ramenés au singulier, ni formes exclues ;
 - `r2_partielle` (M6) : « débouché » et « mène à » ne sont plus relevés ;
 - `temps_eleve_ignore` (M7) : ni public de la transition, ni relevés de temps (transition, ordre, MonMaster) ;
-- `residus_gardes` (après la passe 1 du 06/10) : ni phrase dépendante d'une phrase retirée, ni sous-titre orphelin.
+- `residus_gardes` (après la passe 1 du 06/10) : ni phrase dépendante d'une phrase retirée, ni sous-titre orphelin ;
+- `r2_sans_substitution` : la table de substitutions R2 ne s'applique pas (tout part en réécriture, comme avant).
 """
 from __future__ import annotations
 
@@ -68,7 +69,7 @@ SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_pass
              "metier_laisse_passer", "noms_libelles_seuls",
              "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
              "voie_toutes_disciplines", "sans_mise_en_garde", "liste_complete", "source_generale", "pluriels_et_formes",
-             "r2_partielle", "temps_eleve_ignore", "residus_gardes")
+             "r2_partielle", "temps_eleve_ignore", "residus_gardes", "r2_sans_substitution")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -663,9 +664,25 @@ def formulations_interdites(texte: str, lexique: dict[str, tuple[str, str]]) -> 
     if not nommes:
         return []
     porteuses = {x["phrase"] for x in nommes}
+    # v0.5 (passe 1 du 06/10, Q7.1) : une formulation niée dans sa proposition n'en est pas une (« ma base ne publie pas
+    # de relevé des débouchés observés »).
     return [{**nommes[0], "phrase": ph} for ph in _phrases(texte)
-            if _INTERDITES_REPONSE.search(_sans_accents(ph))
-            or (ph in porteuses and _INTERDITES.search(_sans_accents(ph)))]
+            if _affirmee(ph, _INTERDITES_REPONSE) or (ph in porteuses and _affirmee(ph, _INTERDITES))]
+
+
+# « ne » seul n'est pas une négation (« plus de débouchés qu'on ne le croit », ne explétif) ; « ne ... pas » l'est par
+# « pas ». Phrases réelles du 06/10 (table R2).
+_NEGATION_PROPOSITION = re.compile(r"\b(?:pas|sans|jamais|aucun|aucune|ni)\b")
+
+
+def _affirmee(phrase: str, motif: re.Pattern) -> bool:
+    """La formulation se trouve dans une proposition (découpée sur « , : ; — » et « mais », AVANT la mise sans accents,
+    qui efface les tirets longs) qui ne porte pas de négation."""
+    for prop in re.split(r"[,:;—–]|\bmais\b", phrase or ""):
+        prop = _sans_accents(prop)
+        if motif.search(prop) and not _NEGATION_PROPOSITION.search(prop):
+            return True
+    return False
 
 
 def fausses_absences(texte: str, lexique: dict[str, tuple[str, str]]) -> list[dict]:
@@ -1251,6 +1268,53 @@ def absence_remuneration(a: AnalyseC5, textes: dict) -> list[dict]:
     rendu = any("€" in t for v in textes.values() for t in v.values())
     return [{"phrase": u["phrase"], "metier": "", "noeud": ""} for u in a.unites
             if rendu and _ABSENCE_REMUNERATION.search(u["sans_accents"])] if rendu else []
+
+
+# ── Table fermée de substitutions R2 (validée ligne par ligne par Jarvis le 06/10, contrat 17) ─────────────────────
+# T1 : « débouchés » au pluriel après un déterminant -> « métiers accessibles » (« ces débouchés » -> « ces métiers »),
+# qualificatifs retirés, seulement si le mot suivant garde la phrase lisible ; T2 : « formation(s) suffisante(s) » ->
+# « formation(s) minimale(s) », seulement dans un contexte Onisep. Occurrences affirmatives seulement. Hors table
+# (réécriture) : « débouché » au singulier, « débouche sur », « les vrais débouchés », « mène à » + métier.
+_QUALIF_R2 = r"(?:\s+(?:solides|«\s*maths\s*»|des\s+maths|types|typiques))?"
+_SUITE_R2 = r"(?=\s*(?:[.,;:!?)»*]|$|se\b|s['’]|passent\b|demandent\b|qu['’]|qui\b|sont\b|de\b|des\b|appuyées\b))"
+_T1_CES = re.compile(r"\b([Cc]es)\s+débouchés" + _QUALIF_R2 + _SUITE_R2)
+_T1 = re.compile(r"\b(des|les|de|aux|autres|Autres|nos|vos|tes)\s+débouchés" + _QUALIF_R2 + _SUITE_R2)
+_T2 = re.compile(r"\bformation(s?) suffisante(s?)\b")
+_CETTE_LISTE = re.compile(r"^\W*cette liste\b", re.I)
+
+
+def substituer_r2(texte: str, onisep_rendu: bool, minimale: set[str], lexique: dict) -> tuple[str, list[dict]]:
+    """Applique la table aux phrases où la forme est affirmée. `onisep_rendu` : un lien de l'Onisep a été rendu dans la
+    conversation (sinon T1 ne s'applique pas : « métiers accessibles » n'aurait pas de source à reprendre, et la phrase
+    part en réécriture). T2 seulement si la phrase nomme l'Onisep, est dans la portée d'un métier rendu par un lien
+    Onisep, ou commence par « cette liste » alors qu'un tel lien a été rendu. Rend (texte, substitutions)."""
+    if _sabotage() == "r2_sans_substitution":
+        return texte, []
+    a = AnalyseC5(texte, lexique)
+    subs: list[dict] = []
+    remplace: dict[str, str] = {}
+    for i, u in enumerate(a.unites):
+        ph = u["phrase"]
+        nouveau = ph
+        if onisep_rendu and _affirmee(ph, re.compile(r"debouches")):
+            for rx, f in ((_T1_CES, lambda m: f"{m.group(1)} métiers"), (_T1, lambda m: f"{m.group(1)} métiers accessibles")):
+                avant = nouveau
+                nouveau = rx.sub(f, nouveau)
+                if nouveau != avant:
+                    subs.append({"regle": "T1", "avant": avant, "apres": nouveau})
+        if _T2.search(nouveau) and _affirmee(nouveau, re.compile(r"formations? suffisantes?")):
+            portee = [m["noeud"] for j in [i, *a.voisines(i)] for m in a.unites[j]["metiers"]]
+            contexte = ("onisep" in u["sans_accents"] or any(n in minimale for n in portee)
+                        or (bool(_CETTE_LISTE.match(ph)) and bool(minimale)))
+            if contexte:
+                avant = nouveau
+                nouveau = _T2.sub(lambda m: f"formation{m.group(1)} minimale{m.group(2)}", nouveau)
+                subs.append({"regle": "T2", "avant": avant, "apres": nouveau})
+        if nouveau != ph:
+            remplace[ph] = nouveau
+    for ancien, nouveau in remplace.items():
+        texte = texte.replace(ancien, nouveau, 1)
+    return texte, subs
 
 
 def message_metiers_v05(couples: list[dict], niveaux: list[dict], voie: list[dict], exh: list[dict],

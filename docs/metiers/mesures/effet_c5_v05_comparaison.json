@@ -19,9 +19,9 @@
   "bancs": {
    "reponses": 82,
    "reecriture": 55,
-   "perdent_une_phrase": 32,
+   "perdent_une_phrase": 25,
    "reponse_vide": 0,
-   "phrases_retirees": 43
+   "phrases_retirees": 34
   },
   "historique": {
    "reponses": 1005,
@@ -32,67 +32,6 @@
   }
  },
  "retirees_neuves": [
-  {
-   "corpus": "bancs",
-   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe1.json:Q1.1",
-   "phrases": [
-    "En pratique, la plupart des débouchés « maths » se jouent après un master."
-   ],
-   "releves": {
-    "formulations_interdites": [
-     "En pratique, la plupart des débouchés « maths » se jouent après un master."
-    ],
-    "sans_attribution": [
-     "- **Enseignement** : professeur/e de maths ou de physique-chimie, en passant par le concours externe du CAPES section mathématiques puis le master M2E mention Professeur du second degré."
-    ],
-    "sans_sens": [
-     "- **Données et statistiques** : data scientist, data analyst, data manager, biostatisticien/ne, statisticien/ne (industrie, géomarketing, analyse sensorielle), économètre statisticien/ne, démographe — via les masters Mathématiques appliquées, statistique, Science des données, MIASHS ou Mathématiques.",
-     "- **Données et statistiques** : data scientist, data analyst, data manager, biostatisticien/ne, statisticien/ne (industrie, géomarketing, analyse sensorielle), économètre statisticien/ne, démographe — via les masters Mathématiques appliquées, statistique, Science des données, MIASHS ou Mathématiques.",
-     "- **Données et statistiques** : data scientist, data analyst, data manager, biostatisticien/ne, statisticien/ne (industrie, géomarketing, analyse sensorielle), économètre statisticien/ne, démographe — via les masters Mathématiques appliquées, statistique, Science des données, MIASHS ou Mathématiques.",
-     "- **Données et statistiques** : data scientist, data analyst, data manager, biostatisticien/ne, statisticien/ne (industrie, géomarketing, analyse sensorielle), économètre statisticien/ne, démographe — via les masters Mathématiques appliquées, statistique, Science des données, MIASHS ou Mathématiques.",
-     "- **Données et statistiques** : data scientist, data analyst, data manager, biostatisticien/ne, statisticien/ne (industrie, géomarketing, analyse sensorielle), économètre statisticien/ne, démographe — via les masters Mathématiques appliquées, statistique, Science des données, MIASHS ou Mathématiques.",
-     "- **Données et statistiques** : data scientist, data analyst, data manager, biostatisticien/ne, statisticien/ne (industrie, géomarketing, analyse sensorielle), économètre statisticien/ne, démographe — via les masters Mathématiques appliquées, statistique, Science des données, MIASHS ou Mathématiques.",
-     "- **Données et statistiques** : data scientist, data analyst, data manager, biostatisticien/ne, statisticien/ne (industrie, géomarketing, analyse sensorielle), économètre statisticien/ne, démographe — via les masters Mathématiques appliquées, statistique, Science des données, MIASHS ou Mathématiques.",
-     "- **Informatique et sécurité** : cryptologue, gestionnaire de crise cyber, ingénieur/e traitement de l'image, ingénieur/e machine learning, architecte big data — via les masters Mathématiques et applications, Science des données ou Mathématiques appliquées, statistique.",
-     "- **Informatique et sécurité** : cryptologue, gestionnaire de crise cyber, ingénieur/e traitement de l'image, ingénieur/e machine learning, architecte big data — via les masters Mathématiques et applications, Science des données ou Mathématiques appliquées, statistique.",
-     "- **Informatique et sécurité** : cryptologue, gestionnaire de crise cyber, ingénieur/e traitement de l'image, ingénieur/e machine learning, architecte big data — via les masters Mathématiques et applications, Science des données ou Mathématiques appliquées, statistique.",
-     "- **Informatique et sécurité** : cryptologue, gestionnaire de crise cyber, ingénieur/e traitement de l'image, ingénieur/e machine learning, architecte big data — via les masters Mathématiques et applications, Science des données ou Mathématiques appliquées, statistique.",
-     "- **Informatique et sécurité** : cryptologue, gestionnaire de crise cyber, ingénieur/e traitement de l'image, ingénieur/e machine learning, architecte big data — via les masters Mathématiques et applications, Science des données ou Mathématiques appliquées, statistique."
-    ]
-   }
-  },
-  {
-   "corpus": "bancs",
-   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q1.1",
-   "phrases": [
-    "En pratique, la plupart des débouchés des maths s'ouvrent après un master."
-   ],
-   "releves": {
-    "formulations_interdites": [
-     "En pratique, la plupart des débouchés des maths s'ouvrent après un master."
-    ],
-    "sans_sens": [
-     "- **Data et IA** — Science des données : data analyst, data manager, data scientist, ingénieur·e machine learning ; Mathématiques appliquées, statistique : architecte big data, data scientist, consultant·e web analytique",
-     "- **Data et IA** — Science des données : data analyst, data manager, data scientist, ingénieur·e machine learning ; Mathématiques appliquées, statistique : architecte big data, data scientist, consultant·e web analytique",
-     "- **Data et IA** — Science des données : data analyst, data manager, data scientist, ingénieur·e machine learning ; Mathématiques appliquées, statistique : architecte big data, data scientist, consultant·e web analytique",
-     "- **Data et IA** — Science des données : data analyst, data manager, data scientist, ingénieur·e machine learning ; Mathématiques appliquées, statistique : architecte big data, data scientist, consultant·e web analytique",
-     "- **Data et IA** — Science des données : data analyst, data manager, data scientist, ingénieur·e machine learning ; Mathématiques appliquées, statistique : architecte big data, data scientist, consultant·e web analytique",
-     "- **Data et IA** — Science des données : data analyst, data manager, data scientist, ingénieur·e machine learning ; Mathématiques appliquées, statistique : architecte big data, data scientist, consultant·e web analytique",
-     "- **Data et IA** — Science des données : data analyst, data manager, data scientist, ingénieur·e machine learning ; Mathématiques appliquées, statistique : architecte big data, data scientist, consultant·e web analytique",
-     "- **Statistique et recherche appliquée** — Mathématiques : biostatisticien·ne, ingénieur·e traitement de l'image, responsable biométrie, statisticien·ne en analyse sensorielle ; Mathématiques et applications : statisticien·ne industriel·le, statisticien·ne en géomarketing",
-     "- **Statistique et recherche appliquée** — Mathématiques : biostatisticien·ne, ingénieur·e traitement de l'image, responsable biométrie, statisticien·ne en analyse sensorielle ; Mathématiques et applications : statisticien·ne industriel·le, statisticien·ne en géomarketing",
-     "- **Statistique et recherche appliquée** — Mathématiques : biostatisticien·ne, ingénieur·e traitement de l'image, responsable biométrie, statisticien·ne en analyse sensorielle ; Mathématiques et applications : statisticien·ne industriel·le, statisticien·ne en géomarketing",
-     "- **Statistique et recherche appliquée** — Mathématiques : biostatisticien·ne, ingénieur·e traitement de l'image, responsable biométrie, statisticien·ne en analyse sensorielle ; Mathématiques et applications : statisticien·ne industriel·le, statisticien·ne en géomarketing",
-     "- **Statistique et recherche appliquée** — Mathématiques : biostatisticien·ne, ingénieur·e traitement de l'image, responsable biométrie, statisticien·ne en analyse sensorielle ; Mathématiques et applications : statisticien·ne industriel·le, statisticien·ne en géomarketing",
-     "- **Statistique et recherche appliquée** — Mathématiques : biostatisticien·ne, ingénieur·e traitement de l'image, responsable biométrie, statisticien·ne en analyse sensorielle ; Mathématiques et applications : statisticien·ne industriel·le, statisticien·ne en géomarketing",
-     "- **Cryptographie et cybersécurité** — Mathématiques et applications : cryptologue, gestionnaire de crise cyber",
-     "- **Cryptographie et cybersécurité** — Mathématiques et applications : cryptologue, gestionnaire de crise cyber",
-     "- **Sciences humaines et sociales** — MIASHS : démographe, chargé·e d'études économiques, économètre statisticien·ne",
-     "- **Sciences humaines et sociales** — MIASHS : démographe, chargé·e d'études économiques, économètre statisticien·ne",
-     "- **Sciences humaines et sociales** — MIASHS : démographe, chargé·e d'études économiques, économètre statisticien·ne"
-    ]
-   }
-  },
   {
    "corpus": "bancs",
    "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q3.1",
@@ -222,7 +161,6 @@
    ],
    "releves": {
     "formulations_interdites": [
-     "- Cette liste indique les métiers pour lesquels ce diplôme est une formation suffisante, pas ce que font concrètement les diplômés de ce master.",
      "- Une étape possible après ce master est un doctorat en mathématiques, qui mène vers le métier d'enseignant/e-chercheur/euse"
     ],
     "sans_attribution": [
@@ -381,58 +319,6 @@
   },
   {
    "corpus": "bancs",
-   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q1.1",
-   "phrases": [
-    "En résumé : les maths mènent surtout vers la **data**, les **statistiques**, la **finance/actuariat**, la **cryptographie/cybersécurité** et l'**enseignement** — et la quasi-totalité de ces débouchés passent par un master."
-   ],
-   "releves": {
-    "formulations_interdites": [
-     "En résumé : les maths mènent surtout vers la **data**, les **statistiques**, la **finance/actuariat**, la **cryptographie/cybersécurité** et l'**enseignement** — et la quasi-totalité de ces débouchés passent par un master."
-    ],
-    "sans_attribution": [
-     "- **Informatique** (220 masters) → data scientist, ingénieur machine learning, data analyst",
-     "- **Informatique** (220 masters) → data scientist, ingénieur machine learning, data analyst",
-     "- **Informatique** (220 masters) → data scientist, ingénieur machine learning, data analyst",
-     "- **Mathématiques et applications** (95) → cryptologue, ingénieur financier, ingénieur traitement de l'image, gestionnaire de crise cyber",
-     "- **Mathématiques et applications** (95) → cryptologue, ingénieur financier, ingénieur traitement de l'image, gestionnaire de crise cyber",
-     "- **Mathématiques et applications** (95) → cryptologue, ingénieur financier, ingénieur traitement de l'image, gestionnaire de crise cyber",
-     "- **Mathématiques et applications** (95) → cryptologue, ingénieur financier, ingénieur traitement de l'image, gestionnaire de crise cyber",
-     "- **Mathématiques appliquées, statistique** (25) → statisticien, économètre, chargé d'études média",
-     "- **Mathématiques appliquées, statistique** (25) → statisticien, économètre, chargé d'études média",
-     "- **Mathématiques** (16) → biostatisticien, responsable biométrie",
-     "- **Mathématiques** (16) → biostatisticien, responsable biométrie",
-     "- **MIASHS** (16) → démographe, chargé d'études économiques",
-     "- **MIASHS** (16) → démographe, chargé d'études économiques",
-     "- **Actuariat** (9) → actuaire, souscripteur, gestionnaire actif/passif",
-     "- **Actuariat** (9) → actuaire, souscripteur, gestionnaire actif/passif",
-     "- **Actuariat** (9) → actuaire, souscripteur, gestionnaire actif/passif",
-     "- **Science des données** (7) → data scientist, data manager",
-     "- **Science des données** (7) → data scientist, data manager"
-    ],
-    "sans_sens": [
-     "- **Informatique** (220 masters) → data scientist, ingénieur machine learning, data analyst",
-     "- **Informatique** (220 masters) → data scientist, ingénieur machine learning, data analyst",
-     "- **Informatique** (220 masters) → data scientist, ingénieur machine learning, data analyst",
-     "- **Mathématiques et applications** (95) → cryptologue, ingénieur financier, ingénieur traitement de l'image, gestionnaire de crise cyber",
-     "- **Mathématiques et applications** (95) → cryptologue, ingénieur financier, ingénieur traitement de l'image, gestionnaire de crise cyber",
-     "- **Mathématiques et applications** (95) → cryptologue, ingénieur financier, ingénieur traitement de l'image, gestionnaire de crise cyber",
-     "- **Mathématiques et applications** (95) → cryptologue, ingénieur financier, ingénieur traitement de l'image, gestionnaire de crise cyber",
-     "- **Mathématiques appliquées, statistique** (25) → statisticien, économètre, chargé d'études média",
-     "- **Mathématiques appliquées, statistique** (25) → statisticien, économètre, chargé d'études média",
-     "- **Mathématiques** (16) → biostatisticien, responsable biométrie",
-     "- **Mathématiques** (16) → biostatisticien, responsable biométrie",
-     "- **MIASHS** (16) → démographe, chargé d'études économiques",
-     "- **MIASHS** (16) → démographe, chargé d'études économiques",
-     "- **Actuariat** (9) → actuaire, souscripteur, gestionnaire actif/passif",
-     "- **Actuariat** (9) → actuaire, souscripteur, gestionnaire actif/passif",
-     "- **Actuariat** (9) → actuaire, souscripteur, gestionnaire actif/passif",
-     "- **Science des données** (7) → data scientist, data manager",
-     "- **Science des données** (7) → data scientist, data manager"
-    ]
-   }
-  },
-  {
-   "corpus": "bancs",
    "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q4.1",
    "phrases": [
     "Un point à savoir : je ne trouve pas les masters M2E dans ma base MonMaster, donc pour les choisir, renseigne-toi directement auprès des Inspé des universités qui t'intéressent."
@@ -440,52 +326,6 @@
    "releves": {
     "temps_eleve": [
      "Un point à savoir : je ne trouve pas les masters M2E dans ma base MonMaster, donc pour les choisir, renseigne-toi directement auprès des Inspé des universités qui t'intéressent."
-    ]
-   }
-  },
-  {
-   "corpus": "bancs",
-   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q8.1",
-   "phrases": [
-    "Concrètement, les débouchés types :"
-   ],
-   "releves": {
-    "formulations_interdites": [
-     "Concrètement, les débouchés types :"
-    ],
-    "metiers_non_adosses": [
-     "- **chercheur ou enseignant-chercheur** — via les ENS ;"
-    ]
-   }
-  },
-  {
-   "corpus": "bancs",
-   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe2.json:Q1.1",
-   "phrases": [
-    "En pratique, la plupart des débouchés solides se jouent après un master."
-   ],
-   "releves": {
-    "formulations_interdites": [
-     "En pratique, la plupart des débouchés solides se jouent après un master."
-    ],
-    "sans_sens": [
-     "- **Informatique** (220 masters de cette mention dans ma base) et **Science des données** → data scientist, data analyst, data manager, ingénieur machine learning",
-     "- **Informatique** (220 masters de cette mention dans ma base) et **Science des données** → data scientist, data analyst, data manager, ingénieur machine learning",
-     "- **Informatique** (220 masters de cette mention dans ma base) et **Science des données** → data scientist, data analyst, data manager, ingénieur machine learning",
-     "- **Informatique** (220 masters de cette mention dans ma base) et **Science des données** → data scientist, data analyst, data manager, ingénieur machine learning",
-     "- **Mathématiques et applications** / **Mathématiques appliquées, statistique** → statisticien, biostatisticien, économètre, ingénieur traitement de l'image, statisticien industriel ou en géomarketing, cryptologue, gestionnaire de crise cyber, ingénieur financier, responsable des produits structurés actions",
-     "- **Mathématiques et applications** / **Mathématiques appliquées, statistique** → statisticien, biostatisticien, économètre, ingénieur traitement de l'image, statisticien industriel ou en géomarketing, cryptologue, gestionnaire de crise cyber, ingénieur financier, responsable des produits structurés actions",
-     "- **Mathématiques et applications** / **Mathématiques appliquées, statistique** → statisticien, biostatisticien, économètre, ingénieur traitement de l'image, statisticien industriel ou en géomarketing, cryptologue, gestionnaire de crise cyber, ingénieur financier, responsable des produits structurés actions",
-     "- **Mathématiques et applications** / **Mathématiques appliquées, statistique** → statisticien, biostatisticien, économètre, ingénieur traitement de l'image, statisticien industriel ou en géomarketing, cryptologue, gestionnaire de crise cyber, ingénieur financier, responsable des produits structurés actions",
-     "- **Mathématiques et applications** / **Mathématiques appliquées, statistique** → statisticien, biostatisticien, économètre, ingénieur traitement de l'image, statisticien industriel ou en géomarketing, cryptologue, gestionnaire de crise cyber, ingénieur financier, responsable des produits structurés actions",
-     "- **Mathématiques et applications** / **Mathématiques appliquées, statistique** → statisticien, biostatisticien, économètre, ingénieur traitement de l'image, statisticien industriel ou en géomarketing, cryptologue, gestionnaire de crise cyber, ingénieur financier, responsable des produits structurés actions",
-     "- **Mathématiques et applications** / **Mathématiques appliquées, statistique** → statisticien, biostatisticien, économètre, ingénieur traitement de l'image, statisticien industriel ou en géomarketing, cryptologue, gestionnaire de crise cyber, ingénieur financier, responsable des produits structurés actions",
-     "- **Mathématiques et applications** / **Mathématiques appliquées, statistique** → statisticien, biostatisticien, économètre, ingénieur traitement de l'image, statisticien industriel ou en géomarketing, cryptologue, gestionnaire de crise cyber, ingénieur financier, responsable des produits structurés actions",
-     "- **Actuariat** → actuaire, gestionnaire actif/passif, souscripteur",
-     "- **Actuariat** → actuaire, gestionnaire actif/passif, souscripteur",
-     "- **Actuariat** → actuaire, gestionnaire actif/passif, souscripteur",
-     "- **MIASHS** (maths-info appliquées aux sciences humaines et sociales) → chargé d'études économiques, démographe, économètre",
-     "- **MIASHS** (maths-info appliquées aux sciences humaines et sociales) → chargé d'études économiques, démographe, économètre"
     ]
    }
   },
@@ -539,44 +379,6 @@
   },
   {
    "corpus": "bancs",
-   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q1.1",
-   "phrases": [
-    "En pratique, la plupart des débouchés solides passent par un master."
-   ],
-   "releves": {
-    "formulations_interdites": [
-     "En pratique, la plupart des débouchés solides passent par un master."
-    ],
-    "sans_sens": [
-     "L'Onisep cite deux métiers accessibles dès ce niveau : médiateur/trice scientifique et statisticien/ne.",
-     "L'Onisep cite deux métiers accessibles dès ce niveau : médiateur/trice scientifique et statisticien/ne.",
-     "- **Mathématiques et applications** : cryptologue, data scientist, ingénieur financier, ingénieur traitement de l'image, statisticien, gestionnaire de crise cyber, économètre statisticien",
-     "- **Mathématiques et applications** : cryptologue, data scientist, ingénieur financier, ingénieur traitement de l'image, statisticien, gestionnaire de crise cyber, économètre statisticien",
-     "- **Mathématiques et applications** : cryptologue, data scientist, ingénieur financier, ingénieur traitement de l'image, statisticien, gestionnaire de crise cyber, économètre statisticien",
-     "- **Mathématiques et applications** : cryptologue, data scientist, ingénieur financier, ingénieur traitement de l'image, statisticien, gestionnaire de crise cyber, économètre statisticien",
-     "- **Mathématiques et applications** : cryptologue, data scientist, ingénieur financier, ingénieur traitement de l'image, statisticien, gestionnaire de crise cyber, économètre statisticien",
-     "- **Mathématiques et applications** : cryptologue, data scientist, ingénieur financier, ingénieur traitement de l'image, statisticien, gestionnaire de crise cyber, économètre statisticien",
-     "- **Mathématiques et applications** : cryptologue, data scientist, ingénieur financier, ingénieur traitement de l'image, statisticien, gestionnaire de crise cyber, économètre statisticien",
-     "- **Mathématiques appliquées, statistique** : actuaire, biostatisticien, data scientist, statisticien industriel, ingénieur financier, chargé d'études média",
-     "- **Mathématiques appliquées, statistique** : actuaire, biostatisticien, data scientist, statisticien industriel, ingénieur financier, chargé d'études média",
-     "- **Mathématiques appliquées, statistique** : actuaire, biostatisticien, data scientist, statisticien industriel, ingénieur financier, chargé d'études média",
-     "- **Mathématiques appliquées, statistique** : actuaire, biostatisticien, data scientist, statisticien industriel, ingénieur financier, chargé d'études média",
-     "- **Mathématiques appliquées, statistique** : actuaire, biostatisticien, data scientist, statisticien industriel, ingénieur financier, chargé d'études média",
-     "- **Mathématiques appliquées, statistique** : actuaire, biostatisticien, data scientist, statisticien industriel, ingénieur financier, chargé d'études média",
-     "- **Actuariat** : actuaire, gestionnaire actif/passif, souscripteur (l'assurance et la finance recrutent beaucoup de matheux)",
-     "- **Actuariat** : actuaire, gestionnaire actif/passif, souscripteur (l'assurance et la finance recrutent beaucoup de matheux)",
-     "- **Actuariat** : actuaire, gestionnaire actif/passif, souscripteur (l'assurance et la finance recrutent beaucoup de matheux)",
-     "- **Science des données** : data analyst, data scientist, ingénieur machine learning",
-     "- **Science des données** : data analyst, data scientist, ingénieur machine learning",
-     "- **Science des données** : data analyst, data scientist, ingénieur machine learning",
-     "- **MIASHS** (maths et informatique appliquées aux sciences humaines) : chargé d'études économiques, démographe, data manager",
-     "- **MIASHS** (maths et informatique appliquées aux sciences humaines) : chargé d'études économiques, démographe, data manager",
-     "- **MIASHS** (maths et informatique appliquées aux sciences humaines) : chargé d'études économiques, démographe, data manager"
-    ]
-   }
-  },
-  {
-   "corpus": "bancs",
    "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q4.1",
    "phrases": [
     "- Je ne trouve pas les masters M2E dans ma base de masters : pour les formations concrètes, regarde sur MonMaster et les sites des Inspé."
@@ -587,67 +389,6 @@
     ],
     "temps_eleve": [
      "- Je ne trouve pas les masters M2E dans ma base de masters : pour les formations concrètes, regarde sur MonMaster et les sites des Inspé."
-    ]
-   }
-  },
-  {
-   "corpus": "bancs",
-   "id": "prod:L1-maths-metiers.1",
-   "phrases": [
-    "**Après un master** (la plupart des débouchés solides se situent après le master, 2 ans après la licence)."
-   ],
-   "releves": {
-    "formulations_interdites": [
-     "**Après un master** (la plupart des débouchés solides se situent après le master, 2 ans après la licence)."
-    ],
-    "sans_sens": [
-     "- **master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice",
-     "- **master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice",
-     "- **master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice",
-     "- **master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle",
-     "- **master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle",
-     "- **master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle",
-     "- **master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle",
-     "- **master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle",
-     "- **master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle",
-     "- **master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
-     "- **master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne",
-     "- **master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne",
-     "- **master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne",
-     "- **master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne",
-     "- **master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne",
-     "- **master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne",
-     "- **master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning",
-     "- **master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning",
-     "- **master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning",
-     "- **master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning"
     ]
    }
   },
@@ -812,6 +553,21 @@
  "plus_retirees": [
   {
    "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q3.1",
+   "phrases": [
+    "- Cette liste indique les métiers pour lesquels ce diplôme est une formation suffisante, pas ce que font concrètement les diplômés de ce master."
+   ],
+   "releves_avant": {
+    "formulations_interdites": [
+     "- Cette liste indique les métiers pour lesquels ce diplôme est une formation suffisante, pas ce que font concrètement les diplômés de ce master."
+    ],
+    "sans_attribution": [
+     "- Une étape possible après ce master est un doctorat en mathématiques, qui mène vers le métier d'enseignant/e-chercheur/euse"
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
    "id": "results/demo/2026-10-05-metiers-cible2/reponses_v2h_passe1.json:Q4.1",
    "phrases": [
     "Selon l'Onisep, les étapes d'accès sont les suivantes :"
@@ -831,6 +587,48 @@
    "releves_avant": {
     "attribution_fautive": [
      "Je n'ai pas d'information vérifiée sur les spécificités du métier ni sur les écoles d'actuariat et leurs concours d'entrée : pour ça, consulte la fiche Onisep du métier actuaire (le lien est dans la fiche ci-dessus)."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q3.1",
+   "phrases": [
+    "- Cette liste indique les métiers pour lesquels ce master est une formation suffisante, pas ce que font réellement les diplômés."
+   ],
+   "releves_avant": {
+    "formulations_interdites": [
+     "- Cette liste indique les métiers pour lesquels ce master est une formation suffisante, pas ce que font réellement les diplômés."
+    ],
+    "sans_attribution": [
+     "- Data scientist (bac + 5)",
+     "- Architecte big data (bac + 5)",
+     "- Data manager (bac + 3)",
+     "- Consultant web analytique (bac + 3)",
+     "- Statisticien / statisticienne (bac + 3)",
+     "- Statisticien industriel (bac + 5)",
+     "- Statisticien en analyse sensorielle (bac + 5)",
+     "- Biostatisticien (bac + 5)",
+     "- Économètre statisticien (bac + 5)",
+     "- Actuaire (bac + 5)",
+     "- Ingénieur financier (bac + 5)",
+     "- Responsable des produits structurés actions (bac + 5)",
+     "- Chargé d'études média (bac + 5)"
+    ],
+    "sans_sens": [
+     "- Data scientist (bac + 5)",
+     "- Architecte big data (bac + 5)",
+     "- Data manager (bac + 3)",
+     "- Consultant web analytique (bac + 3)",
+     "- Statisticien / statisticienne (bac + 3)",
+     "- Statisticien industriel (bac + 5)",
+     "- Statisticien en analyse sensorielle (bac + 5)",
+     "- Biostatisticien (bac + 5)",
+     "- Économètre statisticien (bac + 5)",
+     "- Actuaire (bac + 5)",
+     "- Ingénieur financier (bac + 5)",
+     "- Responsable des produits structurés actions (bac + 5)",
+     "- Chargé d'études média (bac + 5)"
     ]
    }
   },

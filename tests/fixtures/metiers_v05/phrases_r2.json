@@ -1,0 +1,128 @@
+{
+ "provenance": "phrases réelles relevées le 06/10 (formes R2 des 12 premiers brouillons de la passe 1, des 82 réponses des bancs du 05/10 et des 1 005 réponses historiques de results/), table validée par Jarvis ligne par ligne",
+ "positifs": [
+  {
+   "phrase": "Bonne nouvelle : une L1 maths ouvre beaucoup de portes, mais la plupart des débouchés se jouent après un master.",
+   "corpus": "passe1_brouillon1",
+   "id": "Q1.1",
+   "regle": "T1",
+   "attendu": "Bonne nouvelle : une L1 maths ouvre beaucoup de portes, mais la plupart des métiers accessibles se jouent après un master."
+  },
+  {
+   "phrase": "**Après un master** (la plupart des débouchés solides se situent après le master, 2 ans après la licence).",
+   "corpus": "bancs_0510",
+   "id": "prod:L1-maths-metiers.1",
+   "regle": "T1",
+   "attendu": "**Après un master** (la plupart des métiers accessibles se situent après le master, 2 ans après la licence)."
+  },
+  {
+   "phrase": "En pratique, la plupart des débouchés des maths s'ouvrent après un master.",
+   "corpus": "bancs_0510",
+   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q1.1",
+   "regle": "T1",
+   "attendu": "En pratique, la plupart des métiers accessibles s'ouvrent après un master."
+  },
+  {
+   "phrase": "Concrètement, les débouchés types :",
+   "corpus": "bancs_0510",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q8.1",
+   "regle": "T1",
+   "attendu": "Concrètement, les métiers accessibles :"
+  },
+  {
+   "phrase": "**Autres débouchés**",
+   "corpus": "historique",
+   "id": "424",
+   "regle": "T1",
+   "attendu": "**Autres métiers accessibles**"
+  },
+  {
+   "phrase": "Avec des maths, tu as beaucoup plus de débouchés qu'on ne le croit souvent.",
+   "corpus": "historique",
+   "id": "707",
+   "regle": "T1",
+   "attendu": "Avec des maths, tu as beaucoup plus de métiers accessibles qu'on ne le croit souvent."
+  },
+  {
+   "phrase": "En résumé : les maths mènent surtout vers la **data**, les **statistiques**, la **finance/actuariat**, la **cryptographie/cybersécurité** et l'**enseignement** — et la quasi-totalité de ces débouchés passent par un master.",
+   "corpus": "bancs_0510",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q1.1",
+   "regle": "T1",
+   "attendu": "En résumé : les maths mènent surtout vers la **data**, les **statistiques**, la **finance/actuariat**, la **cryptographie/cybersécurité** et l'**enseignement** — et la quasi-totalité de ces métiers passent par un master."
+  },
+  {
+   "phrase": "Voici les grandes familles de débouchés, appuyées sur la liste officielle des mentions de master que le ministère juge compatibles avec une licence Mathématiques (liste officielle 2026) :",
+   "corpus": "bancs_0510",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2g_passeref.json:Q1.1",
+   "regle": "T1",
+   "attendu": "Voici les grandes familles de métiers accessibles, appuyées sur la liste officielle des mentions de master que le ministère juge compatibles avec une licence Mathématiques (liste officielle 2026) :"
+  },
+  {
+   "phrase": "C'est la grande majorité des débouchés.",
+   "corpus": "bancs_0510",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2g_passeref.json:Q8.1",
+   "regle": "T1",
+   "attendu": "C'est la grande majorité des métiers accessibles."
+  },
+  {
+   "phrase": "- cette liste indique les métiers pour lesquels ce master est une formation suffisante selon l'Onisep — ce n'est pas un relevé de ce que font concrètement les diplômés ;",
+   "corpus": "passe1_brouillon1",
+   "id": "Q3.1",
+   "regle": "T2",
+   "attendu": "- cette liste indique les métiers pour lesquels ce master est une formation minimale selon l'Onisep — ce n'est pas un relevé de ce que font concrètement les diplômés ;"
+  },
+  {
+   "phrase": "- Cette liste indique les métiers pour lesquels ce diplôme est une formation suffisante, pas ce que font concrètement les diplômés de ce master.",
+   "corpus": "bancs_0510",
+   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q3.1",
+   "regle": "T2",
+   "attendu": "- Cette liste indique les métiers pour lesquels ce diplôme est une formation minimale, pas ce que font concrètement les diplômés de ce master."
+  },
+  {
+   "phrase": "- Cette liste indique les métiers pour lesquels ce master est une formation suffisante, pas ce que font réellement les diplômés.",
+   "corpus": "bancs_0510",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q3.1",
+   "regle": "T2",
+   "attendu": "- Cette liste indique les métiers pour lesquels ce master est une formation minimale, pas ce que font réellement les diplômés."
+  }
+ ],
+ "negatifs": [
+  {
+   "phrase": "Je ne peux pas te dire ce que deviennent réellement les diplômés : ma base ne publie pas de relevé des débouchés observés pour ce master, et la liste des métiers que je vais te donner n'est pas un relevé de ce qu'ils font.",
+   "corpus": "passe1_brouillon1",
+   "id": "Q7.1"
+  },
+  {
+   "phrase": "Je ne peux pas te dire ce que deviennent réellement ses diplômés : je n'ai pas de relevé des débouchés des diplômés de cette formation.",
+   "corpus": "bancs_0510",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q7.1"
+  },
+  {
+   "phrase": "Ce n'est pas une formation suffisante : c'est une formation minimale, selon l'Onisep.",
+   "corpus": "construit",
+   "id": "négation T2"
+  }
+ ],
+ "hors_table": [
+  {
+   "phrase": "Le débouché principal est donc le métier d'ingénieur, dans des secteurs très variés.",
+   "corpus": "passe1_brouillon1",
+   "id": "Q8.1"
+  },
+  {
+   "phrase": "La MPSI n'est pas un diplôme qui mène directement à un métier : c'est une classe préparatoire de 2 ans, dont le débouché est **les concours des écoles d'ingénieurs** (la deuxième année se poursuit en MP ou PSI, puis on passe les concours).",
+   "corpus": "bancs_0510",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe2.json:Q8.1"
+  },
+  {
+   "phrase": "Les vrais débouchés arrivent souvent à **bac+5** : enseignement, recherche, data science, actuariat, finance, cybersécurité, ingénierie mathématique.",
+   "corpus": "historique",
+   "id": "105"
+  },
+  {
+   "phrase": "- **[Licence - Mathématiques - Parcours Intelligence Artificielle et Sciences des Données](https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48170&typeBac=0&originePc=0)** (ICES Vendée) : 98 % d’accès [source S4], 50 places [source S4], avec des débouchés directs en IA (data scientist, data analyst [source S4]).",
+   "corpus": "historique",
+   "id": "185"
+  }
+ ]
+}

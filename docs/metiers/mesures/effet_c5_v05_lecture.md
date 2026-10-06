@@ -95,3 +95,14 @@ passe 1 (Q6.1), classe C (R2 entière, contenu juste ou neutre) :
   mènent à ce métier, mais ma base ne les couvre pas en détail [...] » ;
 - banc ciblé, passe 2, Q6.1 : « Si tu veux, je peux te chercher les formations qui mènent à ce métier [...] ».
 Solde : au plus **+14** justes ou neutres retirées (C 10, D 4) contre 23 qui ne le sont plus.
+
+## Mise à jour avec la table de substitutions R2 (06/10, validée par Jarvis)
+
+La table s'applique avant les contrôles (le script la joue aussi, pour le candidat). Bancs : 21 -> 34 phrases retirées
+(43 sans la table) ; historique : 261 -> 249 (aucun état rendu, donc aucun lien Onisep, donc pas de T1 : sans source à
+reprendre, la phrase part en réécriture) ; **0 `REPONSE_VIDE`** ; retirées en plus : **26** ; en moins : **25**. Sortent
+de la liste les 7 phrases « débouchés » que la table remplace (« la plupart des débouchés solides se situent après le
+master » -> « la plupart des métiers accessibles se situent [...] », « Concrètement, les débouchés types : » ->
+« Concrètement, les métiers accessibles : »...). Solde : au plus **+13** justes ou neutres retirées (C 9, D 4) contre 25
+qui ne le sont plus. Tours réécrits sur les 12 premiers brouillons de la passe 1 : **8** (10 avant la table ; évités :
+Q3.1, « formation suffisante » -> « formation minimale », et Q7.1, négation « pas de relevé des débouchés observés »).

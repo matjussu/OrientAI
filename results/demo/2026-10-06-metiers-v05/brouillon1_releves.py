@@ -18,6 +18,9 @@ for c in d["conversations"]:
                 try: _noter(x["nom"], o.executer(x["nom"], json.dumps(x.get("arguments") or {}), etat), etat)
                 except Exception as e: pass
         b0 = (t.get("brouillons") or [""])[0]
-        v = p._controler(b0, etat, [], {"outils": [], "verifications": []})
+        tr = {"outils": [], "verifications": []}
+        if hasattr(p, "_substituer_r2"):           # candidat : table R2 avant les contrôles, comme le pipeline
+            b0 = p._substituer_r2(b0, etat, tr)
+        v = p._controler(b0, etat, [], tr)
         out[f"{c['id']}.{t['message']}"] = sorted(k for k in CLES if v.get(k))
 print(json.dumps(out, ensure_ascii=False))

@@ -141,6 +141,8 @@ def mesurer() -> dict:
 
     def lire(texte: str, etat) -> dict:
         trace = {"outils": [], "verifications": [], "phrases_retirees": []}
+        if hasattr(p, "_substituer_r2"):           # candidat : table R2 appliquée avant les contrôles, comme le pipeline
+            texte = p._substituer_r2(texte, etat, trace)
         v = p._controler(texte, etat, [], trace)
         declenche = sorted(k for k in CLES if v.get(k))
         # Phrases que le nettoyage retirerait pour C4 et C5, et elles seules : `retirer_phrases` retire aussi les
