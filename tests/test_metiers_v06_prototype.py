@@ -240,3 +240,14 @@ def test_front_sans_entree_orpheline_pour_un_montant_metier(outils6):
     r = p.repondre("Prof de maths ?", EtatConversation())
     front = forme.sources(r, None, outils6.corpus.sources)
     assert front and all(s.get("provenance") for s in front)
+
+
+def test_f3_cite_en_trace_seule(outils6):
+    # Règle 4.1 : F3 (a) mesuré 0/5 sur les sorties v2i du 06/10 ; il est tracé, il ne réécrit pas.
+    from src.v2.pipeline import EtatConversation
+    maths = _enr(outils6, "formation_minimale", "Mathématiques", metier="data scientist")
+    texte = f"Le master Science des données y prépare [[{maths['id']}]]."
+    p, modele = _pipeline(outils6, [_msg(appels=[("metiers", {"metier": "data scientist"})]), _msg(texte)])
+    r = p.repondre("Data scientist ?", EtatConversation())
+    assert len(modele.recus) == 2 and r["trace"]["verifications"][0]["F3_cite"]
+    assert "F3_cite" in vf.F06_TRACE and "F3_cite" not in vf.F06_REECRIT

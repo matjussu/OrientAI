@@ -1500,7 +1500,10 @@ def voie_v06(a: "AnalyseC5", voies: dict[str, set[str]]) -> list[dict]:
 # Réécriture si la précision lue est d'au moins 90 %, retrait si elle est d'au moins 95 % (contrat v0.6, 4.1).
 F06_REECRIT = ("F2_metier", "F3_couple", "F4_niveau", "F6_sens", "F7_voie")
 F06_RETIRE = ("F6_sens", "F7_voie")
-F06_TRACE = ("F8_temps", "absence_metier", "mention_inconnue")
+# F3 (a), couple lu par l'identifiant cité (`F3_cite`) : trace seule. Mesure sur les sorties v2i réelles du 06/10
+# (prototype, `results/demo/2026-10-06-metiers-v06/`) : 0 relevé juste sur 5 (un diplôme nommé en contexte, une négation
+# juste), sous les 90 % de la règle 4.1.
+F06_TRACE = ("F3_cite", "F8_temps", "absence_metier", "mention_inconnue")
 REECRITURE_CITATION_V06 = ("Ces références ne viennent d'aucun résultat d'outil de cette conversation : {liste}. Retire "
                            "les phrases qui les portent, ou appelle l'outil qui les donne.")
 REECRITURE_V06 = {

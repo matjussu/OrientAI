@@ -84,7 +84,7 @@ ATTENDU_V2F = {
 # servie par défaut depuis la mise en prod des métiers (05/10, 20h52) ; v0.5 (audit du 06/10) : correctif de la même
 # couche, ATTENDU change au commit de bascule de la procédure F4, après le go de Matteo.
 ATTENDU = {
-    "src_v2_sha": "e948f8514f0b",
+    "src_v2_sha": "52a9e8a0262e",
     "prompt_fichier_sha": "380505e5c9ff",
     "base_sha256": "c44cb994d85e186ca3588b44991c145e878f5e5508924963ecd1c7e3b9240c0c",
     "corpus_sha": "fd3d2ac321f1",

@@ -262,6 +262,8 @@ contrôle imprécis coûte plus qu'il ne protège (H 7.3 : 14 phrases justes ret
 | F8 | temps de l'élève | V14 inchangé (transition bac+5 sans dates ni public ; M2E avant le CAPES ; M2E et MonMaster) ; **trace seule** après le rejeu 8.1 (3 vrais sur 4, sous 90 %) | contrat 14, M7 | 3 Q4 justes du banc final | `temps_eleve_ignore` (existant) |
 
 Mis en **trace seule** dès maintenant, par leur précision mesurée :
+- F3 (a), le couple lu par l'identifiant cité (`F3_cite`) : 0 relevé juste sur 5 sur les sorties v2i réelles du 06/10
+  (prototype Q5 x2 : un diplôme nommé en contexte, une négation juste) ; F3 (b) reste en réécriture ;
 - V5 `fausses_absences` : 1 relevé au banc final, à tort (P2 Q10.2, l'outil disait exactement « pas encore relié »,
   H 4.1) ;
 - mention inconnue (candidat neuf, pour « MEEF Professorat du second degré ») : une tête de puce en gras, dans un bloc

@@ -466,7 +466,7 @@ class Pipeline:
         a = vf.AnalyseC5(texte, lex, getattr(self.outils, "lexique_diplomes", None))
         couples, _ = vf.couples_et_niveaux(a, etat.metiers_couples, etat.metiers_niveaux, etat.metiers_textes)
         return {"F2_metier": vf.metiers_non_adosses_v06(texte, lex, set(etat.metiers_rendus), etat.textes_outils),
-                "F3_couple": couples + vf.couples_cites_v06(a, etat.metiers_enregistrements),
+                "F3_couple": couples, "F3_cite": vf.couples_cites_v06(a, etat.metiers_enregistrements),
                 "F4_niveau": vf.niveaux_v06(a, etat.metiers_niveaux),
                 "F6_sens": vf.sens_v06(texte, lex),
                 "F7_voie": vf.voie_v06(a, vf.voies_reliees(etat.metiers_couples, lex)),
