@@ -206,3 +206,27 @@ def test_f3_diplome_cite_sous_le_mauvais_identifiant(outils6):
     assert releves(f"Le master Science des données y prépare [[{maths['id']}]].")
     assert not releves(f"Le master Science des données y prépare [[{sdd['id']}]].")
     assert not releves(f"Les masters Science des données et Mathématiques y préparent [[{sdd['id']}]] [[{maths['id']}]].")
+
+
+def test_f3_diplome_ecrit_dans_le_texte_cite(outils6):
+    # Prototype du 06/10, Q5 1er brouillon : relevé à tort ; la voie d'accès de la fiche Onisep nomme ces masters.
+    from tests.test_metiers_v05 import jouer
+    etat, _ = jouer(outils6, [("metiers", {"metier": "data scientist"})])
+    voie = next(e for e in etat.metiers_enregistrements.values() if e["relation"] == "voie_acces")
+    a = vf.AnalyseC5(f"La fiche cite le master Mathématiques et applications comme voie d'accès [[{voie['id']}]].",
+                     outils6.lexique_metiers, outils6.lexique_diplomes)
+    assert not vf.couples_cites_v06(a, etat.metiers_enregistrements)
+    a = vf.AnalyseC5(f"La fiche cite le master Actuariat comme voie d'accès [[{voie['id']}]].",
+                     outils6.lexique_metiers, outils6.lexique_diplomes)
+    assert vf.couples_cites_v06(a, etat.metiers_enregistrements)       # Actuariat n'est pas dans ce texte
+
+
+def test_front_sans_entree_orpheline_pour_un_montant_metier(outils6):
+    from src.api import forme
+    from src.v2.pipeline import EtatConversation
+    e = _enr(outils6, "remuneration", metier="prof de maths")
+    texte = f"En M1, la rémunération est d'environ 1 400 € nets par mois [[{e['id']}]]."
+    p, _ = _pipeline(outils6, [_msg(appels=[("metiers", {"metier": "prof de maths"})]), _msg(texte)])
+    r = p.repondre("Prof de maths ?", EtatConversation())
+    front = forme.sources(r, None, outils6.corpus.sources)
+    assert front and all(s.get("provenance") for s in front)

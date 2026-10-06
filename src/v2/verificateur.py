@@ -1632,9 +1632,12 @@ def couples_cites_v06(a: "AnalyseC5", enregistrements: dict) -> list[dict]:
             continue
         diplomes = {norme_libelle(d["libelle"]) for e in cites
                     for d in [e.get("diplome"), e.get("vers"), *e.get("diplomes", [])] if d}
+        # Un diplôme écrit dans le texte d'un enregistrement cité (voie d'accès de la fiche Onisep) est le sien
+        # (prototype du 06/10, Q5 : « les masters [...] comme voies d'accès [[f-voie]] » relevé à tort).
+        textes = " " + " ".join(_norme_metier(e.get("texte") or "") for e in cites) + " "
         metiers = {e["metier"]["noeud"] for e in cites if e.get("metier")}
         for d in u["diplomes"]:
-            if not (set(d["mentions"]) & diplomes):
+            if not (set(d["mentions"]) & diplomes) and f" {d['forme']} " not in textes:
                 out.append({"phrase": u["phrase"], "metier": "", "diplome": f"{d['niveau']} {d['forme'].lower()}"})
         if metiers:
             for m in u["metiers"]:
