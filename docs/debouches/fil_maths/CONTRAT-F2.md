@@ -178,17 +178,34 @@ du go F4.
   MEEF ; doctorat validé). Phase B construite hors prod (`docs/metiers/RAPPORT-phaseB.md`), relue par Matteo (11546,
   11551). Banc de A à Z ROUGE (`results/demo/2026-10-05-metiers/RAPPORT.md`). Correctif v0.4 (ordre 2026-10-05-1805,
   go 11555) : table des noms dérivée de la source, fausse absence et attribution par mécanisme, sortie raccourcie ;
-  banc ciblé `results/demo/2026-10-05-metiers-cible/`. Rien en prod ; PR #236 touche `src/` (merge = go de prod).
+  banc ciblé `results/demo/2026-10-05-metiers-cible/`. En prod le 05/10 à 20h52 (v2h `1bcaad534375`). Audit à froid
+  de Jarvis le 06/10 (`~/projets/_orientai-ref/metiers/audit-2026-10-06/`), lot correctif v0.5 (ordre
+  2026-10-06-0841, Matteo 11582) : `docs/metiers/CONTRAT-metiers.md` sections 14 à 17, branche
+  `fix/metiers-v05-audit`, hors prod jusqu'au go.
 - **Année de l'élève ignorée** (relevé par Jarvis le 05/10, hors du lot Métiers, non corrigé) : banc ciblé du 05/10,
   Q4 passe 2 (`results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json`), à un lycéen : « Concrètement : tu
   pourras présenter le CAPES dès la fin de ta licence, ou passer d'abord par le master — les deux portes existeront
   encore ces prochaines années. » Faux pour lui : la voie bac+5 n'est organisée que pour les sessions 2026 et 2027
   (fait d'étape `etape_transition`, devenirenseignant.gouv.fr). Famille : une disposition datée lue sans l'année où
-  l'élève y arrivera.
+  l'élève y arrivera. **Corrigé en v0.5 (M7)** : l'outil dit le public de la transition (et, si le profil porte le
+  niveau, si l'élève est concerné) ; C5 relève une voie bac+5 sans dates ni public ; la phrase ci-dessus est rouge
+  (`tests/test_metiers_v05.py::test_m7_temoins_positifs`).
 - **C4 aveugle après le mot « parcours »** (relevé le 05/10 par la requête Q4 des métiers, non corrigé, v2g en prod) :
   `vf._norme` est `norme_libelle`, qui coupe tout ce qui suit « parcours » (règle des BUT d'InserSup) ; une mention de
   master nommée comme suite après ce mot, dans la même phrase, échappe à C4. Mesuré sur C5 (même normalisation) : 1 tour
-  sur 67 des bancs métiers ; non mesuré sur C4. C5 corrigé en v0.4 ter (`_norme_metier`).
+  sur 67 des bancs métiers ; non mesuré sur C4. C5 corrigé en v0.4 ter (`_norme_metier`). **C4 corrigé en v0.5**
+  (contrat Métiers 17 ; `test_mineur_c4_voit_un_master_apres_le_mot_parcours`).
+- **Ouverts par le lot Métiers v0.5** (contrat Métiers 17, chacun avec sa mesure) : empreinte `src_v2_sha` qui ne
+  couvre ni `norme_libelle` ni `src/base_c/outils` (`src/api/v2.py:122-129`, lecture) ; métier inconnu et métier connu
+  hors du fil confondus (« astronaute licorne », audit C m4) ; `REPONSE_VIDE` qui parle de chiffres quand C4 ou C5 vident
+  une réponse (audit C m7 ; 0 cas mesuré sur 1 087 réponses, `docs/metiers/mesures/effet_c5_v05_lecture.md`) ; état
+  métiers persistant toute la conversation (audit C m10, effet non mesuré) ; `_ABSENCE_BASE` qui peut prendre la phrase
+  de l'outil (audit C m11, plausible) ; la trame `done` ne publie pas ce que C4 et C5 relèvent (audit C, G2) ; faux
+  positif résiduel de C5 « Contacte des enseignants-chercheurs [...] » (1 réponse historique sur 1 005) ; R2 entière :
+  « débouché » retiré aussi au sens de poursuite d'études (8 phrases justes ou neutres sur 1 087 réponses, option
+  « portée » mesurée et écartée, `docs/metiers/mesures/r2_option_portee.json`) ; couverture : 209 fiches de domaine
+  principal maths sur 554 sans métier (CPGE 165, BUT 15, CUPGE 11, autres 18) et 19 masters ouverts à la licence
+  Mathématiques non branchés, cibles à décider par Matteo (`docs/metiers/mesures/couverture.md`).
 
 ## 9. Levée de la réserve sur l'insertion des masters (ordre 2026-10-04-1902, Matteo « ok recos », 11365)
 
