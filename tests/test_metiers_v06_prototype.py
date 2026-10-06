@@ -84,27 +84,37 @@ def _enr(outils6, relation, diplome=None, **kw):
         relation != "acces_par_etape" or e["voie_reliee"]) and (diplome is None or e["diplome"]["libelle"] == diplome))
 
 
-def test_rendu_ecrit_la_limite_de_liste(outils6, monkeypatch):
-    e = _enr(outils6, "formation_minimale", metier="data scientist")
-    texte = f"Le master Science des données est une formation minimale pour ce métier [[{e['id']}]]."
-    rendu, _, met = vf.rendre_citations_v06(texte, {}, {}, {e["id"]: e})
-    assert "(Onisep, formation minimale requise ; la fiche cite aussi d'autres formations)" in rendu
-    assert "[[" not in rendu and "\n\nSources :\n- Onisep : fiche métier « data scientist" in rendu
-    assert met[0]["url"].endswith("MET.512") and met[0]["url"] in rendu
+def test_rendu_leger_sans_parenthese_et_limite_une_fois(outils6, monkeypatch):
+    # Décision de Matteo 11659 : aucune parenthèse de source dans la prose ; la limite, une phrase après la liste.
+    r = _metiers(outils6, metier="data scientist")
+    mins = [e for e in r.meta["enregistrements"].values() if e["relation"] == "formation_minimale"]
+    texte = ("Les formations minimales de ce métier :\n" + "\n".join(
+        f"- master « {e['diplome']['libelle']} » [[{e['id']}]]" for e in mins) + "\n\nBonne chance.")
+    rendu, _, met = vf.rendre_citations_v06(texte, {}, {}, {e["id"]: e for e in mins})
+    corps = rendu.split("\n\nSources :")[0]
+    assert "[[" not in rendu and "(Onisep" not in corps and "(MESR" not in corps
+    assert corps.count(vf.PHRASE_LISTE_LIMITEE) == 1
+    assert corps.index(vf.PHRASE_LISTE_LIMITEE) < corps.index("Bonne chance.")
+    assert rendu.split("\n\nSources :\n")[1] == "- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    assert {m["url"] for m in met} == {e["url"] for e in mins}            # les liens fiche par fiche : la trame
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "rendu_sans_limite")
-    rendu, _, _ = vf.rendre_citations_v06(texte, {}, {}, {e["id"]: e})
-    assert "d'autres formations" not in rendu
+    assert vf.PHRASE_LISTE_LIMITEE not in vf.rendre_citations_v06(texte, {}, {}, {e["id"]: e for e in mins})[0]
 
 
-def test_rendu_ecrit_la_voie_reliee(outils6, monkeypatch):
+def test_rendu_leger_limite_deja_dite_pas_repetee(outils6):
+    e = _enr(outils6, "formation_minimale", "Science des données", metier="data scientist")
+    texte = f"Parmi les mentions de ma base (liste limitée), le master Science des données [[{e['id']}]]."
+    assert vf.PHRASE_LISTE_LIMITEE not in vf.rendre_citations_v06(texte, {}, {}, {e["id"]: e})[0]
+
+
+def test_rendu_leger_voie_reliee_seulement_si_physique_chimie_en_jeu(outils6):
     e = _enr(outils6, "acces_par_etape", metier="prof de maths")
-    texte = f"Après le CAPES et le master M2E, tu deviens professeur [[{e['id']}]]."
-    rendu, _, _ = vf.rendre_citations_v06(texte, {}, {}, {e["id"]: e})
-    assert ("(Ministère de l'Éducation nationale ; seule la voie des mathématiques est reliée, pas celle de la "
-            "physique-chimie)") in rendu
-    assert "devenirenseignant.gouv.fr/le-master-m2e" in rendu
-    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "rendu_sans_limite")
-    assert "seule la voie" not in vf.rendre_citations_v06(texte, {}, {}, {e["id"]: e})[0]
+    maths = f"Après le CAPES puis le master M2E, tu deviens professeur de maths [[{e['id']}]]."
+    pc = f"Après le CAPES puis le master M2E, tu deviens professeur de maths ou de physique-chimie [[{e['id']}]]."
+    voie = "Seule la voie des mathématiques est reliée dans ma base ; celle de la physique-chimie ne l'est pas encore."
+    assert voie not in vf.rendre_citations_v06(maths, {}, {}, {e["id"]: e}, "Je veux être prof de maths au lycée")[0]
+    assert voie in vf.rendre_citations_v06(pc, {}, {}, {e["id"]: e}, "Je veux être prof de maths au lycée")[0]
+    assert voie in vf.rendre_citations_v06(maths, {}, {}, {e["id"]: e}, "Et pour la physique-chimie ?")[0]
 
 
 def test_rendu_ote_un_identifiant_inconnu():
@@ -164,7 +174,7 @@ def test_pipeline_v2i_cite_rend_et_retire_l_invente(outils6):
     consigne = modele.recus[2]["messages"][-1]["content"]
     assert "Ces références ne viennent d'aucun résultat d'outil" in consigne and "[[m-00000000]]" in consigne
     assert "Cybersécurité" not in r["reponse"] and "[[" not in r["reponse"]
-    assert "(Onisep, formation minimale requise ; la fiche cite aussi d'autres formations)" in r["reponse"]
+    assert "(Onisep" not in r["reponse"] and "- Onisep : fiches métiers citées" in r["reponse"]
     assert r["trace"]["garantie_citations"] and r["trace"]["garantie_metiers"]
     assert "Métiers" in modele.recus[0]["messages"][0]["content"]             # prompt v5 envoyé
     desc = next(t["function"]["description"] for t in modele.recus[0]["tools"] if t["function"]["name"] == "metiers")

@@ -182,6 +182,25 @@ du go F4.
   de Jarvis le 06/10 (`~/projets/_orientai-ref/metiers/audit-2026-10-06/`), lot correctif v0.5 (ordre
   2026-10-06-0841, Matteo 11582) : `docs/metiers/CONTRAT-metiers.md` sections 14 à 17, branche
   `fix/metiers-v05-audit`, hors prod jusqu'au go.
+  Banc final v0.5 NON PRÊT (06/10). **Métiers v0.6** (ordre 2026-10-06-2027, Matteo 11638, 11641, 11645) : sources
+  citées par lien, `docs/metiers/CONTRAT-metiers-v06.md`, branche `feat/metiers-v06-sources-par-lien`, version v2i
+  hors prod. Relevés pendant la v0.6, non traités dans le lot (chacun avec sa mesure) :
+  - « 13 masters Actuariat » dont 4 d'une autre mention (`chercher_masters`, audit F 3.2) ;
+  - période d'un chiffre : « 25 places [...] campagne précédente (session 2025) » pour une capacité de la campagne en
+    cours (audit F, P2 Q7.1) ;
+  - contrôle des chiffres : un effectif d'une section de procédure citée (« 3 propositions », `mm-info-plateforme-05`)
+    relevé non adossé (rejeu v0.6, banc final P3 Q10.1, `docs/metiers/mesures/rejeu_v06.md`) ;
+  - absences générales (étape 4) : « je ne trouve aucune licence intitulée « actuariat » dans ma base », forme que le
+    prompt demande, relevée (audit H 4.1, V16) ;
+  - contrôle « mention inconnue » : précision environ 1 % au rejeu (attrape MEEF, rate tout le reste), trace seule ;
+    son utilité est à rediscuter ;
+  - liste de métiers raccourcie sans « notamment » (prototype v2i du 06/10, Q1 : 5 métiers sur 7 pour le master
+    Mathématiques), vue par aucun contrôle ;
+  - salaire : la fiche Onisep data scientist affiche « Salaire débutant : 3100 € » (lu dans un navigateur le 06/10),
+    la ligne de l'outil dit « je n'ai pas de chiffre officiel de salaire pour ce métier » (règle R3, décision de
+    Matteo) : soumis à Matteo par Jarvis ;
+  - lanceur `src/eval/multiversion/versions/` : pas de version v2i (les tours v0.6 passent par le joueur et
+    `src.api.v2.demarrer`).
 - **Année de l'élève ignorée** (relevé par Jarvis le 05/10, hors du lot Métiers, non corrigé) : banc ciblé du 05/10,
   Q4 passe 2 (`results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json`), à un lycéen : « Concrètement : tu
   pourras présenter le CAPES dès la fin de ta licence, ou passer d'abord par le master — les deux portes existeront

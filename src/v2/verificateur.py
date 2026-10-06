@@ -1534,81 +1534,88 @@ def message_citations_v06(invalides: list[dict]) -> str:
         if invalides else ""
 
 
-# ── v0.6 : rendu des citations (contrat v0.6, section 3 ; libellés validés par Matteo, 11645) ─────────────────────────
-def libelle_citation(e: dict) -> str:
-    """Ce que l'élève lit entre parenthèses à la place de `[[id]]`. La limite de liste et la voie reliée sont écrites
-    ici, par le code (contrat 3.2) ; levier `rendu_sans_limite` : ni l'une ni l'autre."""
-    from src.v2.metiers import DISCIPLINES_LIBELLE, disciplines
-    rel, org = e["relation"], e["source"]["organisme"]
-    limites = _sabotage() != "rendu_sans_limite"
-    if rel == "formation_minimale":
-        return "Onisep, formation minimale requise" + (
-            " ; la fiche cite aussi d'autres formations" if e.get("liste_limitee") and limites else "")
-    if rel in ("niveau_acces", "voie_acces"):
-        return "Onisep, fiche du métier"
-    if rel == "compatible":
-        return "MESR, licences compatibles avec ce master"
-    voie = set(e.get("voie_reliee") or [])
-    if voie and limites:
-        autre = disciplines((e.get("metier") or {}).get("libelle")) - voie
-        return (f"{org} ; seule la voie {' et '.join(DISCIPLINES_LIBELLE[d] for d in sorted(voie))} est reliée, pas "
-                f"celle {' et '.join(DISCIPLINES_LIBELLE[d] for d in sorted(autre))}")
-    return org
+# ── v0.6 : rendu léger des citations (contrat v0.6, section 3 ; décision de Matteo 11659) ───────────────────────────
+# Les [[id]] des enregistrements métiers sont vérifiés (F1) puis effacés : aucune parenthèse de source dans la prose. La
+# source se lit dans un seul bloc « Sources » (une ligne par source) ; les liens fiche par fiche vont à la trame du front.
+# La limite de liste : une phrase après la liste ; la voie reliée : seulement si une autre discipline est en jeu dans la
+# question ou la réponse. Les sections de procédure gardent leur parenthèse (E6-4, Matteo 10878 ; confirmé par Jarvis).
+PHRASE_LISTE_LIMITEE = "Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres."
+PHRASE_VOIE = "Seule la voie {reliee} est reliée dans ma base ; celle {autre} ne l'est pas encore."
+_LIMITE_DITE = re.compile(r"limit|d.autres formations|exhausti")
 
 
-def ligne_source_v06(e: dict) -> str:
-    """Ligne de la liste « Sources » pour un enregistrement cité (contrat 3.2)."""
-    s, url = e["source"], e.get("url") or e["source"]["url"]
+def ligne_source_leger(s: dict, citee: bool = True) -> str:
+    """Ligne du bloc « Sources » pour une source des métiers (libellés validés par Jarvis le 06/10)."""
     if s["id"] == "onisep_ideo_fiches_metiers":
         date = (re.search(r"du (\d\d/\d\d/\d{4})", s["libelle"]) or [None, "?"])[1]
-        return f"- Onisep : {e.get('titre') or s['libelle']}, {url} (export Idéo du {date}, licence {s['licence']})"
-    if e["relation"] == "compatible":
-        return f"- MESR : {e.get('titre')}, {url}"
-    date = f" (relevé le {e['date_releve'][:10]})" if e.get("date_releve") else ""
-    return f"- {s['organisme']} : « {e.get('titre') or s['libelle']} », {url}{date}"
+        return f"- Onisep : fiches métiers{' citées' if citee else ''} (export Idéo du {date}, licence {s['licence']})"
+    return f"- {s['libelle']}"
 
 
-def rendre_citations_v06(texte: str, sections: dict, sources: dict, enregistrements: dict) -> tuple[str, list[dict],
-                                                                                                  list[dict]]:
-    """`rendre_citations` étendu aux enregistrements métiers : chaque groupe de marqueurs devient, une fois par phrase,
-    la source (et la relation pour un métier) entre parenthèses ; la liste « Sources » porte les pages de procédure et
-    les fiches ou pages des métiers citées, avec leur lien. Rend (texte, sources de procédure, sources de métiers)."""
+def phrase_voie(e: dict, en_jeu: set[str]) -> str | None:
+    """Phrase de la voie reliée d'un enregistrement, si une autre discipline de son métier est en jeu."""
+    from src.v2.metiers import DISCIPLINES_LIBELLE, disciplines
+    voie = set(e.get("voie_reliee") or [])
+    autre = (disciplines((e.get("metier") or {}).get("libelle")) - voie) & en_jeu
+    if not voie or not autre:
+        return None
+    return PHRASE_VOIE.format(reliee=" et ".join(DISCIPLINES_LIBELLE[d] for d in sorted(voie)),
+                              autre=" et ".join(DISCIPLINES_LIBELLE[d] for d in sorted(autre)))
+
+
+def rendre_citations_v06(texte: str, sections: dict, sources: dict, enregistrements: dict,
+                         question: str = "") -> tuple[str, list[dict], list[dict]]:
+    """Rend (texte, sources de procédure, sources de métiers pour la trame du front)."""
+    from src.v2.metiers import disciplines
     citees: list[str] = []
     metiers: dict[str, dict] = {}
+    sources_metiers: dict[str, dict] = {}
+    en_jeu = disciplines(question) | disciplines(CITATION.sub(" ", texte or ""))
     groupe = re.compile(r"[ \t]*(?:\[\[[A-Za-z0-9][A-Za-z0-9_.-]*\]\][ \t]*)*\[\[[A-Za-z0-9][A-Za-z0-9_.-]*\]\]")
+    limites = _sabotage() != "rendu_sans_limite"
 
-    def une_phrase(ph: str) -> str:
+    def une_phrase(ph: str, vus_par: dict) -> str:
         vus: list[str] = []
 
         def remplacer(m):
-            libs = []
+            orgs = []
             for sid in CITATION.findall(m.group(0)):
                 if sid in sections:
                     src = sources[sections[sid]["source_id"]]
                     if sections[sid]["source_id"] not in citees:
                         citees.append(sections[sid]["source_id"])
-                    lib = src["organisme"]
+                    if src["organisme"] not in vus and src["organisme"] not in orgs:
+                        orgs.append(src["organisme"])
                 elif sid in enregistrements:
                     e = enregistrements[sid]
                     metiers.setdefault(e.get("url") or e["source"]["url"], e)
-                    lib = libelle_citation(e)
-                else:
-                    continue
-                if lib not in vus and lib not in libs:
-                    libs.append(lib)
-            vus.extend(libs)
-            return f" ({' ; '.join(libs)})" if libs else ""
+                    sources_metiers.setdefault(e["source"]["id"], e["source"])
+                    vus_par.setdefault("enr", []).append(e)
+            vus.extend(orgs)
+            return f" ({', '.join(orgs)})" if orgs else ""
         return groupe.sub(remplacer, ph)
 
-    def une_ligne(ligne: str) -> str:
+    def une_ligne(ligne: str, vus_par: dict) -> str:
         morceaux = re.split(r"((?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«*(\[-]))", ligne)
-        return "".join(m if k % 2 else une_phrase(m) for k, m in enumerate(morceaux))
+        return "".join(m if k % 2 else une_phrase(m, vus_par) for k, m in enumerate(morceaux))
 
-    corps = "\n".join(une_ligne(lg) if CITATION.search(lg) else lg for lg in (texte or "").split("\n"))
+    sortie: list[str] = []
+    for para in re.split(r"\n[ \t]*\n", texte or ""):
+        vus_par: dict = {}
+        rendu = "\n".join(une_ligne(lg, vus_par) if CITATION.search(lg) else lg for lg in para.split("\n"))
+        sortie.append(rendu)
+        enrs = vus_par.get("enr", [])
+        brut = _sans_accents(para)
+        if limites and any(e.get("liste_limitee") for e in enrs) and not _LIMITE_DITE.search(brut):
+            sortie.append(PHRASE_LISTE_LIMITEE)
+        voies = list(dict.fromkeys(filter(None, (phrase_voie(e, en_jeu) for e in enrs))))
+        if limites and voies and not _RESTRICTION_VOIE.search(brut):
+            sortie += voies[:1]
+    corps = "\n\n".join(sortie)
     from urllib.parse import unquote
     lignes = [f"- {sources[s]['organisme']} : « {sources[s]['titre_page']} », {unquote(sources[s]['url'])} "
               f"(relevé le {sources[s]['date_releve'][:10]})" for s in citees]
-    lignes += list(dict.fromkeys(ligne_source_v06(e) for e in metiers.values()))
+    lignes += [ligne_source_leger(s) for s in sources_metiers.values()]
     if lignes:
         corps = corps.rstrip() + "\n\nSources :\n" + "\n".join(lignes)
     proc = [{"source_id": sources[s]["source_id"], "url": sources[s]["url"]} for s in citees]

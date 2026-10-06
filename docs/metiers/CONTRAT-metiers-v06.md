@@ -203,6 +203,17 @@ La même que pour les procédures (`rendre_citations`, E6-4 = a, Matteo 10878), 
 
 ### 3.2 Libellés rendus (à relire par Matteo, comme les libellés du contrat 9)
 
+**Remplacé par le rendu léger, décision de Matteo du 06/10 (vocal 11659, relayé par Jarvis), après l'exemple du
+prototype** : « on impose encore trop, c'est indigeste ». Les `[[id]]` restent dans la sortie du modèle et F1 les
+vérifie ; le code les **efface** de la prose, sans aucune parenthèse pour les métiers. La source se lit dans un seul
+bloc « Sources » : une ligne par source (« Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL) » ;
+pour les autres, le libellé de la source dans la base), sans lien ; les liens fiche par fiche passent dans la trame
+`sources` du front. La limite de liste est **une phrase après la liste** (« Cette liste se limite aux formations de ma
+base ; la fiche Onisep en cite d'autres. »), omise si la réponse la dit déjà ; la voie reliée est une phrase seulement
+si une autre discipline du métier est en jeu dans la question ou la réponse. Les parenthèses des sections de procédure
+(E6-4, Matteo 10878) restent (confirmé par Jarvis le 06/10). Rien n'est ajouté au prompt. Témoins :
+`tests/test_metiers_v06_prototype.py` (rendu léger). Le tableau ci-dessous est l'état validé en 11645, remplacé.
+
 | Relation citée | Entre parenthèses, dans la phrase | Ligne de la liste « Sources » |
 |---|---|---|
 | `formation_minimale` | (Onisep, formation minimale requise) | Onisep : fiche métier « {métier} », {url} (export Idéo du 15/09/2026, licence ODbL) |

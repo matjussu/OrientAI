@@ -709,7 +709,7 @@ class Pipeline:
             trace["citations"] = [i for i, _ in vf.citations(reponse)]
             if self.sources_par_lien:
                 reponse, trace["sources_procedures"], trace["sources_metiers"] = vf.rendre_citations_v06(
-                    reponse, etat.sections, self.outils.corpus.sources, etat.metiers_enregistrements)
+                    reponse, etat.sections, self.outils.corpus.sources, etat.metiers_enregistrements, message)
             else:
                 reponse, trace["sources_procedures"] = vf.rendre_citations(reponse, etat.sections,
                                                                             self.outils.corpus.sources)
@@ -756,7 +756,7 @@ class Pipeline:
                                                      (mt.SOURCE_FICHES,)).fetchone()
         met.append({"source_id": mt.SOURCE_FICHES, "url": url, "nom": "Onisep", "titre": f"{lib}, licence {lic}"})
         trace["source_onisep_ajoutee"] = True
-        ligne = f"- Onisep : {lib}, {url} (licence {lic})"
+        ligne = vf.ligne_source_leger({"id": mt.SOURCE_FICHES, "libelle": lib, "licence": lic}, citee=False)
         return reponse.rstrip() + ("\n" if "\n\nSources :\n" in reponse else "\n\nSources :\n") + ligne
 
     def _designer(self, reponse: str, etat: EtatConversation, trace: dict) -> str:
