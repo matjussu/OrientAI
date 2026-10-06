@@ -6,7 +6,7 @@ d'outil que l'assistant a reçues dans la conversation, sans lexique. Le code n'
 décideur v0.5) et ajoute un garde mécanique : la preuve d'un verdict JUSTE ou FAUSSE doit être un extrait réel d'une
 sortie d'outil du tour (sinon `preuve_introuvable`, relu à la main).
 
-    python docs/metiers/notation_v06.py preparer --sortie <dossier> <archive.json> [...] [--brouillon-2]
+    python docs/metiers/notation_v06.py preparer --sortie <dossier> <archive.json> [...] [--avec-brouillon-2]
     # puis un sous-agent juge-aveugle par lot : <dossier>/lots/lot_NN.md -> <dossier>/verdicts/<oid>.json
     python docs/metiers/notation_v06.py collecter --sortie <dossier>
     python docs/metiers/notation_v06.py temoins --sortie <dossier> --temoins docs/metiers/mesures/temoins_notation_v06.json
@@ -97,13 +97,15 @@ def _lot(ts: list[dict]) -> str:
     for t in ts:
         morceaux += [f"## Tâche {t['oid']}", "", "### Messages précédents", "", *(t["historique"] or ["(aucun)"]), "",
                      "### Message de l'élève", "", t["question"], "", "### RÉPONSE à vérifier", "", t["reponse"], "",
-                     "### SORTIES D'OUTIL", "", *[f"--- sortie {k + 1} ---\n{s}" for k, s in enumerate(t["sorties"])]
-                     or ["(aucune)"], ""]
+                     "### SORTIES D'OUTIL", "",
+                     *([f"--- sortie {k + 1} ---\n{s}" for k, s in enumerate(t["sorties"])] or ["(aucune)"]), ""]
     return "\n".join(morceaux)
 
 
-def preparer(sortie: Path, archives: list[Path], brouillon_2: bool) -> None:
-    ts = [t for a in archives for t in taches(a, brouillon_2)]
+def preparer(sortie: Path, archives: list[Path], avec_brouillon_2: bool) -> None:
+    """Tâches des réponses finales ; avec `avec_brouillon_2`, aussi celles des 2es brouillons qui ont perdu des phrases
+    (témoins des phrases justes retirées), étiquetées « <tour>:b2 »."""
+    ts = [t for a in archives for t in taches(a)] + [t for a in archives for t in taches(a, True) if avec_brouillon_2]
     (sortie / "lots").mkdir(parents=True, exist_ok=True)
     (sortie / "verdicts").mkdir(exist_ok=True)
     for k in range(0, len(ts), TACHES_PAR_LOT):
@@ -183,11 +185,11 @@ if __name__ == "__main__":
     ap.add_argument("action", choices=("preparer", "collecter", "temoins"))
     ap.add_argument("archives", nargs="*", type=Path)
     ap.add_argument("--sortie", type=Path, required=True)
-    ap.add_argument("--brouillon-2", action="store_true")
+    ap.add_argument("--avec-brouillon-2", action="store_true")
     ap.add_argument("--temoins", type=Path)
-    a = ap.parse_args()
+    a = ap.parse_intermixed_args()
     if a.action == "preparer":
-        preparer(a.sortie, a.archives, a.brouillon_2)
+        preparer(a.sortie, a.archives, a.avec_brouillon_2)
     elif a.action == "collecter":
         print(json.dumps({k: v for k, v in collecter(a.sortie).items() if k != "fausses"}, ensure_ascii=False))
     else:
