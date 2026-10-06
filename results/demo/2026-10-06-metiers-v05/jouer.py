@@ -48,7 +48,8 @@ PLAN = [
 ]
 CHAMPS_TRACE = ("brouillons", "phrases_retirees", "garantie_adosses", "garantie_citations", "garantie_suites",
                 "garantie_metiers", "c4_declenche", "c4_seul", "c5_declenche", "attribution_ajoutee", "sens_ajoute",
-                "metiers_nommes", "suites_nommees", "plafond_atteint", "echeance", "latence_s")
+                "metiers_nommes", "suites_nommees", "plafond_atteint", "echeance", "latence_s_pipeline", "appels_modele",
+                "etapes")
 
 
 def _verifications(trace: dict) -> list[dict]:
@@ -102,9 +103,16 @@ def main() -> int:
                 cumul += compte
                 total += compte
                 tr = r.get("trace") or {}
+                # La latence du pipeline (filtre, cerveau, total) sous son nom : la passe 1 du 06/10 l'a archivée sous
+                # « latence_s », qui écrasait le chrono du joueur.
+                tr = {**tr, "latence_s_pipeline": tr.get("latence_s")}
                 conv["tours"].append({
                     "message": i, "question": question, "reponse": r.get("reponse", ""), "erreur": erreur,
                     "cout_usd": cout, "usage": usage, "latence_s": round(time.time() - t0, 2),
+                    # Relevé appel par appel (ajouté le 06/10 après la passe 1 : l'agrégat par modèle ne dit pas quel
+                    # appel coûte, et `appels_modele` n'était pas archivé ; demande de Jarvis).
+                    "releve_appels": [{k: getattr(x, k, None) for k in ("modele", "type", "entree", "sortie", "drain_s")}
+                                      for x in releve.appels],
                     "outils": [{k: o.get(k) for k in ("nom", "arguments", "execute", "erreur", "texte", "ids_rendus")}
                                for o in tr.get("outils", [])],
                     "verifications": _verifications(tr), **{k: tr.get(k) for k in CHAMPS_TRACE if k in tr}})

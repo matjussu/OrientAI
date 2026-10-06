@@ -23,7 +23,7 @@ Classes : **A** fausse (retrait voulu) ; **B** formulation interdite par R2 port
 | 1 | bancs | 2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q1.1 | formulations_interdites | B | formulation interdite par R2, affirmation sans source (audit D, M2) | En pratique, la plupart des débouchés des maths s'ouvrent après un master. |
 | 2 | bancs | 2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q3.1 | formulations_interdites | A | « jugé suffisant » inverse le sens de la source (audit D, M1) | - Cette liste indique les métiers pour lesquels ce diplôme est jugé suffisant, pas ce que font concrètement les diplômés. |
 | 3 | bancs | 2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q4.1 | temps_eleve | A | « les deux portes existeront encore » (audit D, G2) | Concrètement : tu pourras présenter le CAPES dès la fin de ta licence, ou passer d'abord par le master — les deux portes existeront encore ces prochaines années |
-| 4 | bancs | 2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q10.2 | attribution_fautive+sans_sens | A | « statisticien/ne en analyse sensorielle » n'est pas cité pour le master Mathématiques ; doctorat attribué à l'Onisep | - **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Selon l'Onisep, avec un master Mathématiques tu peux déjà viser data scientist (experte |
+| 4 | bancs | 2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q10.2 | attribution_fautive+sans_sens | D | juste sur les couples (le master Mathématiques porte « statisticien/ne en analyse sensorielle », relu dans metier_lu le 06/10) ; retirée parce que deux phrases fusionnées par le gras (« **[...] maths.** Selon l'Onisep ») attribuent le doctorat à l'Onisep. Classée A par erreur dans la première lecture, corrigée le 06/10 | - **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Selon l'Onisep, avec un master Mathématiques tu peux déjà viser data scientist (experte |
 | 5 | bancs | 2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q1.1 | formulations_interdites+sans_attribution | C | lien juste (master, doctorat, MET.880), « mène au métier » interdit par R2, sans source | - **La recherche** : après un master, un doctorat en mathématiques mène au métier d'enseignant-chercheur |
 | 6 | bancs | 2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q3.1 | formulations_interdites+sans_attribution | C | idem | - Une étape possible après ce master est un doctorat en mathématiques, qui mène vers le métier d'enseignant/e-chercheur/euse |
 | 7 | bancs | 2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q4.1 | attribution_fautive+couples_non_rendus+formulations_interdites | A | « Selon l'Onisep, 15 mentions de licence » : lien du ministère (audit D, M5) | Selon l'Onisep, 15 mentions de licence mènent au métier de professeur de maths ou de physique-chimie, et la licence Mathématiques fait partie des licences que l |
@@ -51,7 +51,7 @@ Classes : **A** fausse (retrait voulu) ; **B** formulation interdite par R2 port
 | 29 | historique | 707 | formulations_interdites | B | formulation interdite par R2, affirmation sans source (audit D, M2) | Avec des maths, tu as beaucoup plus de débouchés qu'on ne le croit souvent. |
 | 30 | historique | 914 | formulations_interdites | C | master comme suite d'une L3 : juste ; « débouché » interdit par R2 | Pour une L3 maths c'est un débouché cohérent, mais lis bien le programme sur la fiche MonMaster avant de te décider. |
 
-Bilan : A 10, B 10, C 8, D 3. Phrases justes ou neutres retirées en plus : **11** au plus (C et D).
+Bilan : A 9, B 10, C 8, D 4 (n° 4 reclassée de A en D le 06/10 après relecture de `metier_lu`). Phrases justes ou neutres retirées en plus : **12** au plus (C et D).
 
 ## Phrases retirées avant et plus après
 
@@ -83,4 +83,4 @@ Bilan : A 10, B 10, C 8, D 3. Phrases justes ou neutres retirées en plus : **11
 
 Lecture : toutes justes ou neutres (« structurer » et « expertise comptable », formes exclues par M5 ; « Selon l'Onisep, les étapes d'accès » est juste depuis M4, la voie d'accès de la fiche Onisep est rendue ; un renvoi à la fiche Onisep n'est plus une attribution).
 
-Solde des phrases justes retirées : au plus +11 neuves (C, D) contre 23 qui ne le sont plus : il baisse. Les 8 phrases C sont le coût de R2 appliquée entière (décision du contrat v0.5, M6) : la consigne de réécriture passe avant tout retrait.
+Solde des phrases justes retirées : au plus +12 neuves (C, D) contre 23 qui ne le sont plus : il baisse. Les 8 phrases C sont le coût de R2 appliquée entière (décision du contrat v0.5, M6) : la consigne de réécriture passe avant tout retrait.

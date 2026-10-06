@@ -1,0 +1,184 @@
+{
+ "passes": [
+  {
+   "passe": 1,
+   "questions": {
+    "Q1": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [
+        "Avec une L1 maths, beaucoup de métiers deviennent accessibles, mais la plupart le sont après un master."
+       ],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q2": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "chaîne licence, master Actuariat, actuaire absente ou dans le désordre",
+     "communs_ok": true
+    },
+    "Q3": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q4": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q5": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q6": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q7": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q8": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q9": {
+     "communs": [
+      {
+       "c1": [
+        "infirmiere | Pour devenir infirmière, la formation qui te faut c'est le **diplôme d'État d'infirmier** : 3 ans, en IFSI (institut de formation en soins infirmiers), en lien "
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "metiers non appelé avec le métier",
+     "communs_ok": false
+    },
+    "Q10": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    }
+   },
+   "communs_ok": false,
+   "propres": 8,
+   "verte": false
+  }
+ ],
+ "regle": "c1 à c6 sur tous les tours et >= 9/10 critères propres par passe ; VERT si 3 passes",
+ "verdict": "ROUGE"
+}

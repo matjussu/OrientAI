@@ -21,7 +21,8 @@ def tours(d: dict):
 
 def ligne(nom: str, ts: list[dict]) -> str:
     couts = [t["cout_usd"] for t in ts if t.get("cout_usd") is not None]
-    lat = [t["latence_s"] for t in ts if t.get("latence_s") is not None]
+    # Passe 1 du 06/10 : `latence_s` porte le dict du pipeline (filtre, cerveau, total) ; ensuite le chrono du joueur.
+    lat = [x["total"] if isinstance(x := t.get("latence_s"), dict) else x for t in ts if t.get("latence_s") is not None]
     reecrits = sum(len(t.get("brouillons") or []) > 1 for t in ts)
     c4 = sum(bool(t.get("c4_declenche")) for t in ts)
     c5 = sum(bool(t.get("c5_declenche")) for t in ts)
