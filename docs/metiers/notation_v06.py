@@ -79,8 +79,10 @@ def taches(archive: Path, brouillon_2: bool = False) -> list[dict]:
             sorties += [f"[{o['nom']}] {o.get('texte') or ''}" for o in t.get("outils") or []
                         if o.get("execute") and not o.get("erreur")]
             if brouillon_2:
-                br = t.get("brouillons") or []
-                reponse = br[1] if len(br) > 1 and t.get("phrases_retirees") else None
+                # Le texte d'où les phrases ont été retirées : le 2e brouillon, ou le 1er quand la réécriture est
+                # revenue vide (banc final, P3 Q8.1 : retrait au secours sur le 1er brouillon).
+                br = [b for b in (t.get("brouillons") or []) if b and b.strip()]
+                reponse = br[-1] if br and t.get("phrases_retirees") else None
             else:
                 reponse = t.get("reponse_brute") or t.get("reponse") or ""
             cle = f"{c['id']}.{t['message']}" + (":b2" if brouillon_2 else "")
