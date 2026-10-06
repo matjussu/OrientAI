@@ -464,7 +464,8 @@ def depuis_formation(con, par_id: dict, fid: str | None, mention: str | None) ->
                     _couple("master", ls, SOURCE_FICHES, minimale=True),
                     _couple(lib[1], lib[0], "annexe_compat_licence_master_2026", via=f"master {ls}")])
                 textes.setdefault(x[0], {}).setdefault(SOURCE_FICHES, []).append(f"master {ls}")
-                textes[x[0]].setdefault("annexe_compat_licence_master_2026", []).append(f"{lib[1]} {lib[0]} ; master {ls}")
+                textes[x[0]].setdefault("annexe_compat_licence_master_2026", []).append(
+                    f"master {ls}, licence compatible : {lib[0]}")
         if etapes:
             lignes += etapes
             metiers += metiers_etapes
@@ -574,8 +575,9 @@ def vers_parcours(con, table: TableNoms, metier: str, niveau_eleve: str | None =
                 sources.add("annexe_compat_licence_master_2026")
                 couples += [_couple("licence", x, "annexe_compat_licence_master_2026", via=f"master {lib_de}")
                             for x in licences]
+                # Le mot du niveau précède chaque liste : les licences ne se lisent pas comme des masters (C5, G3).
                 textes.setdefault("annexe_compat_licence_master_2026", []).append(
-                    f"master {lib_de} : " + " ; ".join(licences))
+                    f"master {lib_de}, licences compatibles : " + " ; ".join(licences))
     voie = [v for v, _, _ in _faits(con, noeud).get("voie_acces_metier", [])]
     lignes = list(tete)
     if onisep:

@@ -274,9 +274,17 @@ APPELS_DS = [("metiers", {"metier": "data scientist"}),
 
 # G3 : couple (diplôme, métier), niveau, attribution du couple
 def test_g3_cas1_reponse_de_prod_data_scientist_rougit(pipeline, outils):
+    # La voie d'accès de la fiche Onisep rendue cite « informatique » parmi les masters : le couple est rendu ; ce qui
+    # est faux, c'est « formation minimale » pour un master qui n'est pas un couple Onisep direct.
     v = c5(pipeline, outils, APPELS_DS, DS_PROD["reponse"])
+    assert any(x["terme"] == "informatique" and "formation minimale" in x["phrase"] for x in v["attribution_fautive"])
+    # Sans la voie d'accès rendue (outil d'avant, levier source_generale), le couple lui-même n'est pas rendu.
+    from src.v2 import pipeline as pl  # noqa: F401
+    etat, _ = jouer(outils, APPELS_DS)
+    for t in etat.metiers_textes.values():
+        t.pop(mt.SOURCE_FICHES, None)
+    v = pipeline._c5(DS_PROD["reponse"], etat)
     assert any(x["diplome"] == "master informatique" for x in v["couples_non_rendus"])
-    assert any(x["terme"] == "informatique" for x in v["attribution_fautive"])
 
 
 def test_g3_cas2_diplome_jamais_rendu(pipeline, outils):
@@ -464,7 +472,8 @@ def test_garantie_couvre_les_releves_neufs(outils):
     faux = DS_PROD["reponse"]
     p, m = _pipeline_v2h(outils, [("", [("metiers", {"metier": "data scientist"})]), faux, faux])
     r = p.repondre("Data scientist, c'est possible après une licence MIASHS ?", EtatConversation())
-    assert "ne sont pas ceux que l'outil metiers a rendus" in m.recus[2]["messages"][-1]["content"]
+    consigne = m.recus[2]["messages"][-1]["content"]
+    assert "Informatique" in consigne and "« formation minimale » ne vaut que" in consigne
     assert "Informatique." not in r["reponse"] and r["trace"]["garantie_metiers"]
     assert r["reponse"] != vf.REPONSE_VIDE
 

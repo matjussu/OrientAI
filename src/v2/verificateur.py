@@ -748,7 +748,15 @@ def _singulariser(n: str, vocab: set[str]) -> str:
     if _sabotage() == "pluriels_et_formes":
         return n
     out = []
-    for w in n.split():
+    mots = n.split()
+    for k, w in enumerate(mots):
+        # « Institut des actuaires », « tes enseignants-chercheurs » : une organisation, des personnes, pas un métier
+        # visé (mesure du 06/10 sur les réponses historiques).
+        avant1 = mots[k - 1] if k >= 1 else ""
+        avant2 = mots[k - 2] if k >= 2 else ""
+        if avant1 in _POSSESSIFS or (avant1 in ("DES", "DE", "D") and avant2 in _ORGANISATIONS):
+            out.append(w)
+            continue
         if w not in vocab:
             if w.endswith("AUX") and w[:-3] + "AL" in vocab:
                 w = w[:-3] + "AL"
@@ -758,6 +766,9 @@ def _singulariser(n: str, vocab: set[str]) -> str:
     return " ".join(out)
 
 
+_ORGANISATIONS = {"INSTITUT", "ORDRE", "CONSEIL", "FEDERATION", "SYNDICAT", "SOCIETE", "CHAMBRE", "ASSOCIATION",
+                  "COMPAGNIE", "COLLEGE", "UNION", "OBSERVATOIRE"}
+_POSSESSIFS = {"TES", "VOS", "SES", "LEURS", "MES", "NOS"}
 _VOCABS: dict[int, tuple[dict, set[str]]] = {}
 
 
@@ -772,11 +783,16 @@ def _norme_c5(texte: str, lexique: dict) -> str:
     return _singulariser(_norme_metier(texte), _vocab(lexique))
 
 
+_RENVOI = re.compile(r"(?:renseigne[- ]toi|regarde|consulte|va voir|voir|cherche|rends[- ]toi)\s+(?:\w+\s+){0,3}$")
+
+
 def _marque_affirmative(t: str, motif: re.Pattern) -> bool:
-    """Une marque de source compte si elle n'est pas niée dans ses 4 mots d'avant (« je ne cite pas l'Onisep »)."""
+    """Une marque de source compte si elle n'est pas niée dans ses 4 mots d'avant (« je ne cite pas l'Onisep »), ni un
+    renvoi (« renseigne-toi sur devenirenseignant.gouv.fr » : l'élève est envoyé vers la source, rien ne lui est
+    attribué ; mesure du 06/10, bancs du 05/10, réponses honnêtes sur l'agrégation)."""
     for m in motif.finditer(t):
-        avant = t[:m.start()].split()[-4:]
-        if not any(_NEGATION.fullmatch(w) for w in avant):
+        avant = t[:m.start()]
+        if not any(_NEGATION.fullmatch(w) for w in avant.split()[-4:]) and not _RENVOI.search(avant):
             return True
     return False
 
@@ -788,7 +804,9 @@ def sources_citees(phrase: str) -> set[str]:
     if _sabotage() == "attribution_partout":
         return {s for s, m in _MARQUES_V05.items() if m.search(t)}
     out = {s for s, m in _MARQUES_V05.items() if _marque_affirmative(t, m)}
-    if "devenirenseignant_2026" in out and _COMPAT.search(t) and not re.search(r"devenirenseignant|education nationale", t):
+    # Le ministère d'une phrase sur la compatibilité, ou le ministère de l'Enseignement supérieur, est le MESR.
+    if "devenirenseignant_2026" in out and (_COMPAT.search(t) or "enseignement superieur" in t) \
+            and not re.search(r"devenirenseignant|education nationale", t):
         out.discard("devenirenseignant_2026")
     return out
 
@@ -817,6 +835,7 @@ class AnalyseC5:
                if lexique else None)
         alt_d = (re.compile(r"\b(" + "|".join(re.escape(m) for m in sorted(self.diplomes, key=len, reverse=True))
                             + r")\b") if self.diplomes else None)
+        self._alt_d, self._lus = alt_d, {}
         for u in self.unites:
             n = _norme_c5(u["phrase"], lexique)
             u["metiers"] = [{"norme": x, "noeud": lexique[x][0], "metier": lexique[x][1]}
@@ -853,9 +872,17 @@ class AnalyseC5:
                 out.append({"forme": m.group(1), "niveau": explicite,
                             "mentions": par_niveau.get(explicite) or set().union(*par_niveau.values())})
         avant_deux_points = [x.group(1) for x in _NIVEAU_MOT.finditer(tete)]
+        fin = None
         for m in alt_d.finditer(nue):
-            # Niveau hérité d'un « master(s) » ou « licence(s) » placé AVANT la mention (« CAPES section
-            # mathématiques, puis le master M2E » ne fait pas un master de mathématiques).
+            # Une mention nue est un élément d'énumération : en tête de ce qui suit « : », ou juste après une autre
+            # mention, séparée au plus par « et » ou « ou » (« la mention Actuariat », « doctorat en mathématiques »,
+            # « section mathématiques » n'en sont pas ; mesure du 06/10 sur les bancs du 05/10). Son niveau est
+            # hérité d'un « master(s) » ou « licence(s) » placé avant elle.
+            entre = nue[fin or 0:m.start()].split()
+            adjacente = not entre if fin is None else all(w in ("ET", "OU") for w in entre)
+            fin = m.end()
+            if not adjacente:
+                continue
             avant = [x.group(1) for x in _NIVEAU_MOT.finditer(nue[:m.start()])] or avant_deux_points
             herite = avant[-1].rstrip("S").lower() if avant else None
             if m.group(1) in vues or not herite:
@@ -864,6 +891,17 @@ class AnalyseC5:
             out.append({"forme": m.group(1), "niveau": herite,
                         "mentions": par_niveau.get(herite) or set().union(*par_niveau.values())})
         return out
+
+    def diplomes_du_texte(self, tx: str) -> set[tuple[str, str]]:
+        """(niveau, forme) des diplômes écrits dans un texte rendu par l'outil (déjà normé)."""
+        if tx not in self._lus:
+            out = set()
+            for m in (self._alt_d.finditer(tx) if self._alt_d else ()):
+                niveaux = _NIVEAU_MOT.findall(tx[:m.start()])
+                if niveaux:
+                    out.add((niveaux[-1].rstrip("S").lower(), m.group(1)))
+            self._lus[tx] = out
+        return self._lus[tx]
 
     def voisines(self, i: int) -> list[int]:
         u, out = self.unites[i], []
@@ -895,7 +933,16 @@ def _texte_source(textes: dict, noeuds: list[str], source: str) -> str:
     return " " + " ".join(_norme_metier(textes.get(n, {}).get(source, "")) for n in cibles) + " "
 
 
-def couples_et_niveaux(a: AnalyseC5, couples: dict, niveaux: dict) -> tuple[list[dict], list[dict]]:
+def _dans_texte(a: AnalyseC5, d: dict, tx: str) -> bool:
+    """Le diplôme est écrit dans un texte rendu, au même niveau. Le texte se lit avec le même lexique que la réponse,
+    la mention la plus longue d'abord, chacune au niveau du dernier mot de niveau qui la précède (« Master : datamining,
+    statistiques, informatique » rend un master Informatique ; « master Mathématiques et informatique appliquées [...] »
+    n'en rend pas ; « BUT Science des données » n'est pas rendu par un master de sciences des données)."""
+    return (d["niveau"], d["forme"]) in a.diplomes_du_texte(tx)
+
+
+def couples_et_niveaux(a: AnalyseC5, couples: dict, niveaux: dict, textes: dict | None = None) -> tuple[list[dict],
+                                                                                                    list[dict]]:
     """G3 : un diplôme nommé avec son niveau dans la portée d'un métier rendu doit être un couple rendu pour l'un des
     métiers de l'unité ; un « bac+N » dit avec un métier doit être son niveau rendu."""
     if _sabotage() in ("metier_laisse_passer", "couple_laisse_passer"):
@@ -905,8 +952,12 @@ def couples_et_niveaux(a: AnalyseC5, couples: dict, niveaux: dict) -> tuple[list
         ms = [m for m in a.metiers_de(i) if m["noeud"] in couples]
         if ms:
             rendus = set().union(*(_couples(couples, m["noeud"]) for m in ms))
+            # Rendu aussi : un diplôme que l'outil a écrit pour ce métier sous une source (voie d'accès de la fiche
+            # Onisep : « Master : [...] informatique »). « Formation minimale » reste réservé au couple Onisep direct.
+            tx = " ".join(_texte_source(textes or {}, [m["noeud"] for m in ms], s)
+                          for s in {s for m in ms for s in (textes or {}).get(m["noeud"], {})})
             for d in u["diplomes"]:
-                if not any((d["niveau"], x) in rendus for x in d["mentions"]):
+                if not any((d["niveau"], x) in rendus for x in d["mentions"]) and not _dans_texte(a, d, tx):
                     fautes.append({"phrase": u["phrase"], "metier": ms[0]["metier"], "noeud": ms[0]["noeud"],
                                    "diplome": f"{d['niveau']} {d['forme'].lower()}"})
         bacs = set(_BAC.findall(u["sans_accents"]))
@@ -929,20 +980,23 @@ def attributions_v05(a: AnalyseC5, couples: dict, textes: dict, minimale: set[st
         # Une ligne de liste sans source hérite de celle de sa ligne d'introduction (« Selon l'Onisep, les étapes :
         # 1. CAPES 2. M2E »).
         cites = u["sources"] or set().union(*(a.unites[j]["sources"] for j in (u["intro"] or [])))
-        if not cites:
+        # Une phrase citée du corpus des procédures (« [[...]] ») relève de C1 et C2 ; la liste de compatibilité du MESR
+        # ne parle d'aucune étape (mesure du 06/10 : phrases justes du banc A à Z retirées sans ces deux règles).
+        if not cites or "[[" in u["phrase"]:
             continue
         ms = [m["noeud"] for m in a.metiers_de(i) if m["noeud"] in textes]
         n = _norme_metier(u["phrase"])
         textes_cites = {s: _texte_source(textes, ms, s) for s in cites}
         faute = None
-        for t in set(_TERMES_ETAPE.findall(n)):
-            if not any(re.search(rf"\b{t}\b", tx) for tx in textes_cites.values()):
+        etapes_citees = {s: tx for s, tx in textes_cites.items() if s != "annexe_compat_licence_master_2026"}
+        for t in set(_TERMES_ETAPE.findall(n)) if etapes_citees else ():
+            if not any(re.search(rf"\b{t}\b", tx) for tx in etapes_citees.values()):
                 faute = t
         if ms and not faute:
             for d in u["diplomes"]:
                 par_source = any((c["niveau"], c["mention"]) in {(d["niveau"], x) for x in d["mentions"]}
                                  and c["source"] in cites for m in ms for c in couples.get(m, []))
-                dans_texte = any(f" {d['forme']}" in tx for tx in textes_cites.values())
+                dans_texte = any(_dans_texte(a, d, tx) for tx in textes_cites.values())
                 if not (par_source or dans_texte):
                     faute = d["forme"].lower()
                     break
@@ -1032,8 +1086,10 @@ def r2_v05(a: AnalyseC5) -> list[dict]:
     if _sabotage() in ("metier_laisse_passer", "r2_partielle") or not any(u["metiers"] for u in a.unites):
         return []
     premier = next(u["metiers"][0] for u in a.unites if u["metiers"])
+    # « je n'ai pas de relevé des débouchés » dit une absence, pas un devenir (Q7, banc A à Z, mesure du 06/10).
     return [{**premier, "phrase": u["phrase"]} for u in a.unites
-            if _R2_REPONSE.search(u["sans_accents"]) or (u["metiers"] and _MENE.search(u["sans_accents"]))]
+            if _marque_affirmative(u["sans_accents"], _R2_REPONSE)
+            or (u["metiers"] and _MENE.search(u["sans_accents"]))]
 
 
 def temps_eleve(a: AnalyseC5) -> list[dict]:
@@ -1043,7 +1099,11 @@ def temps_eleve(a: AnalyseC5) -> list[dict]:
     out = []
     for i, u in enumerate(a.unites):
         t = u["sans_accents"]
-        if _TRANSITION.search(t) and not _TRANSITION_DITE.search(t):
+        # La voie transitoire est celle du concours de professeur : « les deux voies » (PASS et LAS, prépa et licence)
+        # ou « un concours après un master » (magistrat) n'en sont pas (mesure du 06/10 sur les réponses historiques :
+        # 66 réponses relevées à tort sans condition, 5 avec « capes ou concours »).
+        if _TRANSITION.search(t) and re.search(r"\b(?:capes|m2e|profs?|professeurs?|professorat)\b|enseign", t) \
+                and not _TRANSITION_DITE.search(t):
             out.append({"phrase": u["phrase"], "metier": "", "noeud": ""})
         elif _PUIS.search(t):
             out.append({"phrase": u["phrase"], "metier": "", "noeud": ""})

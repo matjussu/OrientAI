@@ -458,7 +458,7 @@ class Pipeline:
         # la réponse (contrat 14.0).
         lignes = [x for x in etat.metiers_attribution.values() if x in texte] + vf.lignes_source(texte)
         globales = set().union(*(vf.sources_citees(x) for x in lignes)) if lignes else set()
-        couples, niveaux = vf.couples_et_niveaux(a, etat.metiers_couples, etat.metiers_niveaux)
+        couples, niveaux = vf.couples_et_niveaux(a, etat.metiers_couples, etat.metiers_niveaux, etat.metiers_textes)
         return {"metiers_non_adosses": vf.metiers_non_adosses(texte, lex, set(etat.metiers_rendus)),
                 "formulations_interdites": vf.formulations_interdites(texte, lex) + vf.r2_v05(a),
                 "fausses_absences": vf.fausses_absences(texte, lex),
