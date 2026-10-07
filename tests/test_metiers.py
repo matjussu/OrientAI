@@ -236,7 +236,10 @@ def test_licence_maths_passe_par_les_masters_et_le_concours(outils_relus):
     assert ("Étape possible (selon devenirenseignant.gouv.fr) : Concours externe du CAPES, section mathématiques ; puis "
             "Master M2E, mention Professeur du second degré ; puis métier : professeur/e de maths ou de physique-chimie "
             "(voie reliée : celle des mathématiques seulement).") in r.texte
-    assert "met:MET.85" in r.meta["metiers_ids"] and len(r.texte) < 3500
+    # 4 632 caractères depuis les lots 1-2 (masters Informatique et Cybersécurité compatibles, métiers relus en 11784 ;
+    # moins de 3 500 avant) ; mesurée au rebanc du 07/10 soir et rapportée (B10). Le plafond reste sous la sortie de 6 094
+    # caractères que la v0.4 avait jugée trop longue.
+    assert "met:MET.85" in r.meta["metiers_ids"] and len(r.texte) < 5000
     assert "accessible à bac+3" in _appel(outils_relus, metier="professeur/e de maths ou de physique-chimie").texte
 
 

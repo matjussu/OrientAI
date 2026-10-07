@@ -510,9 +510,11 @@ def _tour_passe1(outils, qid, message):
 def test_passe1_q11_tete_de_puce_vue_par_c5(outils, pipeline, monkeypatch):
     t, etat = _tour_passe1(outils, "Q1", 1)
     v = pipeline._c5(t["reponse"], etat)
+    # Depuis la relecture 11784 (lots 1-2), « ingénieur/e machine learning » est un métier relu du master Informatique :
+    # l'outil le rend pour ce master, C5 ne le relève plus ; les trois autres ne sont toujours pas ses métiers.
     assert {x["metier"] for x in v["couples_non_rendus"] if x["diplome"] == "master informatique"} == {
         "data analyst (analyste de données)", "data manager (gestionnaire des données)",
-        "data scientist (experte en mégadonnées)", "ingénieur/e machine learning (apprentissage automatique)"}
+        "data scientist (experte en mégadonnées)"}
     # Témoin négatif : la ligne fidèle de la même réponse n'est pas relevée.
     assert not any("Actuariat" in x["phrase"] for x in v["couples_non_rendus"])
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "couple_laisse_passer")

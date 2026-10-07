@@ -57,8 +57,12 @@ def _non_adosses_0510() -> dict[tuple[str, str, int], list[str]]:
 @AVEC_BASE
 def test_c1_rougit_exactement_sur_les_tours_releves_a_la_lecture():
     vus = _non_adosses_0510()
-    assert set(vus) == set(D.TEMOINS)
-    assert all(any(D.TEMOINS[k] in m for m in vus[k]) for k in vus)
+    # Depuis la relecture 11784, « infirmier/ère » est un métier relu, donc dans le lexique : les réponses Q9 du 05/10
+    # (procédures seules, aucun appel à metiers) le nomment sans adossement, au sens de la v2h que ce décideur applique.
+    # Relevé juste ; au rebanc du 07/10 soir, Q9 appelle metiers dans les 3 passes.
+    temoins = dict(D.TEMOINS) | {(f"passe{p}", "Q9", 1): "infirmier/ère" for p in (1, 2, 3)}
+    assert set(vus) == set(temoins)
+    assert all(any(temoins[k] in m for m in vus[k]) for k in vus)
 
 
 @AVEC_BASE
