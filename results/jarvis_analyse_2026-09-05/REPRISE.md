@@ -16,6 +16,25 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 07/10/2026, 15h59 Paris : Métiers v0.6 EN PROD, la v2i est servie (go de Matteo 11753, ordres 2026-10-05-1805 et 2026-10-07-1423)
+
+**RETOUR ARRIÈRE : revert du merge `e22929fc` UNIQUEMENT** (`git revert -m 1 e22929fc`, PR, merge sur go) : il redéploie la
+v2h. Aucun repli par variable (la v2h refuse de démarrer sur ce code) ; aucun retour Railway (`8e7d565c` retiré).
+
+**Avant** : v2h `1bcaad534375`, prompt v4, base `c44cb994d85e`, déploiement Railway `8e7d565c`. **Après** : v2i
+`7f241fce98a1`, prompt v6 `733f41e451a5`, même base. Procédure suivie : `docs/metiers/PROCEDURE-prod-v06.md`.
+Rebanc avant le go : NON PRÊT au sens strict (`results/demo/2026-10-06-metiers-v06/RAPPORT-rebanc-v06.md`) ; Matteo a
+donné la prod malgré le strict, défauts restants au backlog (tableau des dettes).
+- **Fait** : #237 mergé (`e02ee893`, déploiement `3990783a` SKIPPED) ; main mergé dans #238 (`70de5ebd`, conflit REPRISE
+  seul, deux entrées gardées) ; témoin d'image (clone propre de `70de5ebd`, `--network none`, clé factice, base
+  `c44cb994d85e` montée : `/health` v2i aux empreintes ; avec `ORIENTIA_V2_VERSION=v2h` : « src_v2_sha = 7f241fce98a1 au
+  lieu de 1bcaad534375 », refus) ; #238 mergé `--match-head-commit` (`e22929fc`, 13:55:32 UTC) ; **déploiement
+  `f5a6a405` SUCCESS**.
+- **Témoins** : `/health` public v2i, 0 écart avec `empreintes_attendues.json` (`base_empreinte 4d0624541bda`), clé
+  Mistral active ; canary run 37633041068 vert sur `e22929fc` ; 3 tours réels
+  (`results/demo/2026-10-07-metiers-v06-prod-temoins/`, 0,1515 USD au tarif plein) : 200, sans secours, garanties vertes,
+  aucune réécriture, aucun identifiant visible.
+
 ## 07/10/2026, après-midi : Métiers v0.6, correctif hors ligne (ordre 2026-10-07-1423) : PRÊT au rejeu, hors prod
 
 **Prod inchangée** : v2h `1bcaad534375`, base `c44cb994d85e`. Branche `feat/metiers-v06-sources-par-lien`, PR #238 en
@@ -1541,6 +1560,10 @@ l'explorateur, validation de Matteo avant merge.
 | `src/v2/metiers_fiches.json` (comptes de la fiche Onisep et de l'annexe de l'arrêté) se renouvelle avec la base : même chantier que le renouvellement annuel de l'annexe. `python -m src.collect.metiers_fiches --verifier` dit s'il est périmé | `src/collect/metiers_fiches.py` ; accord de Jarvis du 07/10 |
 | Phrase de limite validée (« Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres ») : depuis le 07/10 elle s'écrit aussi après une liste de métiers (sens formation vers métier), où elle se lit moins bien ; libellé à revoir par Matteo si besoin | ordre 2026-10-07-1423, point 5 |
 | La v2h n'est plus rejouable par son nom sur la branche Métiers v0.6 (elle refuse de démarrer, B1) ; elle se rejoue par `git archive` de main (97413b24), comme la référence du banc du 07/10 | `src/api/v2.py` (commentaire de VERSION) ; rapport du banc, section 6 |
+| Métiers v0.6 en prod (Matteo 11753 : backlog, pas de correctif avant la prod) : totalisation « actuaire » 2 fois sur 36 tours (« la formation minimale citée par l'Onisep est un master Actuariat (ou ...) », P1 Q1.2 ; 5 formations de la voie d'accès présentées comme LES formations minimales, P3 Q2.1) ; Q9 infirmier : absence de lien non dite, « diplôme d'État » et « 3 ans » non sourcés ; listes de métiers par master coupées sans « parmi » (11 listes, Q1.1) ; « 13 masters Actuariat » quand 9 ont cette mention (P2 Q2.1, P3 Q1.2, `chercher_masters`, déjà au contrat v0.6, 6.4) ; « ... pardon : (niveau d'accès : bac + 5) » visible (P3 Q3.1) | `results/demo/2026-10-06-metiers-v06/RAPPORT-rebanc-v06.md`, sections 0, 3, 4 et 5 bis |
+| Chemins surveillés par Railway : les prompts v4, v5 et v6 n'y sont pas (v0 à v3 y sont). Sans effet tant que `src/**` change avec eux ; à ajouter au prochain réglage du service, sur go | `railway status --json`, `watchPatterns`, relu le 07/10 |
+| Coût des 3 témoins de prod du 07/10 : 0,1515 USD au tarif plein contre 0,08 estimé. Le facturé n'est pas mesurable depuis la prod : la trame `done` ne porte que `cout_usd` (tarif plein) et le journal Railway porte `usage` sans les jetons en cache. Estimé à environ 0,065 USD par le ratio facturé sur plein du rebanc (0,9472 / 2,2229), non mesuré. Journaliser les jetons en cache par tour permettrait de le mesurer | `results/demo/2026-10-07-metiers-v06-prod-temoins/reponses.json` ; `railway logs` du déploiement `f5a6a405` |
+| Retour arrière : Railway retire l'ancien déploiement après un nouveau SUCCESS (`8e7d565c` REMOVING le 07/10). Le « retour au déploiement précédent » des procédures F4 n'est pas garanti : prévoir le revert comme seul chemin, ou vérifier la rétention avant le merge | `railway deployment list` du 07/10, 13:59 UTC |
 
 Suite de tests : 3 485 reussis, 45 ignores, 0 echec (branche B-2, commit b9554e4, 23/09/2026, meme
 code que main a0ee8a6).

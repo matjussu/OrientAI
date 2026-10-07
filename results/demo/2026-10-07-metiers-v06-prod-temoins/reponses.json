@@ -1,0 +1,671 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-07T14:00:47Z",
+ "tours": [
+  {
+   "temoin": "L1-maths-metiers",
+   "question": "Je suis en L1 maths à Lyon, je veux savoir vers quels métiers ça peut mener.",
+   "statut": 200,
+   "latence_s": 7.61,
+   "cout_usd": 0.034654,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 1,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du licence Mathématiques",
+     "n": 2,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 27,
+     "erreur": null,
+     "texte": "27 métiers trouvés"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence Mathématiques",
+     "n": 3,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 25,
+     "erreur": null,
+     "texte": "25 mentions de master"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « médiateur/trice scientifique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.108"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « statisticien/ne »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.461"
+      },
+      {
+       "source": "procedure",
+       "id": "annexe_compat_licence_master_2026",
+       "nom": "MESR",
+       "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf"
+      },
+      {
+       "source": "procedure",
+       "id": "devenirenseignant_2026",
+       "nom": "Ministère de l'Éducation nationale",
+       "titre": "Enseigner au collège ou au lycée général : le Capes",
+       "provenance": "https://www.devenirenseignant.gouv.fr/enseigner-au-college-ou-au-lycee-general-le-capes-1394"
+      },
+      {
+       "source": "procedure",
+       "id": "devenirenseignant_2026",
+       "nom": "Ministère de l'Éducation nationale",
+       "titre": "Le master M2E : une formation professionnalisante pour les futurs enseignants et conseillers d’éducation",
+       "provenance": "https://www.devenirenseignant.gouv.fr/le-master-m2e-une-formation-professionnalisante-pour-les-futurs-enseignants-et-conseillers-d-1527"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Bonne question, et ta licence maths ouvre plus de portes qu'on ne le croit souvent. Voici les chemins officiels, du plus direct au plus long.\n\n## Dès la licence (bac + 3)\n\nLa licence Mathématiques est la formation minimale indiquée par l'Onisep pour deux métiers :\n- **médiateur/trice scientifique**\n- **statisticien/ne**\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nAttention : « formation minimale » veut dire nécessaire, pas forcément suffisante — la fiche du métier peut demander en plus une expérience ou une spécialisation.\n\n## Via un master\n\nTa licence est jugée compatible avec **25 mentions de master** (liste officielle 2026). Les principales familles de métiers qui en découlent :\n\n**Données et numérique** — data scientist, data analyst, data manager, ingénieur machine learning, architecte big data, notamment via les masters « Science des données », « Mathématiques appliquées, statistique » ou « Mathématiques et applications ».\n\n**Finance et assurance** — actuaire, ingénieur financier, gestionnaire actif/passif, responsable des produits structurés, via le master « Actuariat » ou les masters de maths appliquées.\n\n**Statistique et recherche** — biostatisticien, statisticien industriel, économètre statisticien, démographe, chargé d'études économiques (le master MIASHS mène aussi vers les sciences humaines).\n\n**Sécurité et cryptographie** — cryptologue, gestionnaire de crise cyber, via « Mathématiques et applications ».\n\n**Enseignement** — professeur de maths : il faut passer le concours externe du CAPES section mathématiques (accessible avec une licence), puis le master M2E mention Professeur du second degré.\n\nÀ noter aussi : la licence maths est compatible avec le master **Informatique** (220 masters de cette mention dans ma base), ce qui élargit encore les débouchés vers le développement et l'ingénierie logicielle.\n\n## Ce que ça ne dit pas\n\nCes listes sont les **conditions d'accès** aux métiers selon l'Onisep, pas ce que font concrètement les diplômés de ta promo. Et je n'ai pas de chiffre officiel de salaires pour ces métiers.\n\nTu veux que je regarde quels masters maths ou data existent autour de Lyon, pour te faire une idée de la suite concrète après ta L3 ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master\n- Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 8073.3,
+     "conversation_id": "prod-metiers-L1-maths-metiers-c34b16f7",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 2,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du licence Mathématiques",
+        "trouve": 27,
+        "erreur": null,
+        "texte_fin": "27 métiers trouvés"
+       },
+       {
+        "n": 3,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence Mathématiques",
+        "trouve": 25,
+        "erreur": null,
+        "texte_fin": "25 mentions de master"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.034654,
+     "profil_champs": [
+      "code_insee",
+      "commune",
+      "interets",
+      "niveau_actuel",
+      "statut"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Science des données",
+       "Actuariat",
+       "Informatique"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "commune": "Lyon",
+         "interets": [
+          "maths"
+         ],
+         "niveau_actuel": "bac+1",
+         "statut": "etudiant"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "licence Mathématiques"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "Mathématiques"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "médiateur/trice scientifique",
+       "statisticien/ne",
+       "data scientist (experte en mégadonnées)",
+       "data analyst (analyste de données)",
+       "data manager (gestionnaire des données)",
+       "ingénieur/e machine learning (apprentissage automatique)",
+       "architecte big data (mégadonnées)",
+       "actuaire",
+       "ingénieur/e financier/ère",
+       "gestionnaire actif/passif",
+       "biostatisticien/ne",
+       "statisticien/ne industriel/le",
+       "économètre statisticien/ne",
+       "démographe",
+       "chargé/e d'études économiques",
+       "cryptologue",
+       "gestionnaire de crise cyber",
+       "professeur/e de maths ou de physique-chimie"
+      ],
+      "metiers_rendus": [
+       "médiateur/trice scientifique",
+       "statisticien/ne",
+       "actuaire",
+       "gestionnaire actif/passif",
+       "souscripteur/trice",
+       "architecte produit industriel",
+       "biostatisticien/ne",
+       "data scientist (experte en mégadonnées)",
+       "ingénieur/e traitement de l'image",
+       "responsable biométrie",
+       "statisticien/ne en analyse sensorielle",
+       "architecte big data (mégadonnées)",
+       "chargé/e d'études média",
+       "consultant/e web analytique",
+       "data manager (gestionnaire des données)",
+       "ingénieur/e financier/ère",
+       "responsable des produits structurés actions",
+       "statisticien/ne industriel/le",
+       "économètre statisticien/ne",
+       "cryptologue",
+       "gestionnaire de crise cyber",
+       "statisticien/ne en géomarketing",
+       "chargé/e d'études économiques",
+       "démographe",
+       "data analyst (analyste de données)",
+       "ingénieur/e machine learning (apprentissage automatique)",
+       "professeur/e de maths ou de physique-chimie"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "mention": "licence Mathématiques"
+        },
+        "nb": 27,
+        "candidats": null,
+        "caracteres": 3636,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "data-scientist-miashs",
+   "question": "Data scientist, c'est possible après une licence MIASHS ?",
+   "statut": 200,
+   "latence_s": 13.55,
+   "cout_usd": 0.060753,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier data scientist",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence MIASHS",
+     "n": 2,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": null,
+     "erreur": "filtre_invalide",
+     "texte": "recherche refusée, je la reformule"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence Mathématiques et informatique appliquées aux sciences…",
+     "n": 3,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 21,
+     "erreur": null,
+     "texte": "21 mentions de master"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « data scientist (experte en mégadonnées) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.512"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Oui, c'est même un chemin assez classique — mais la licence seule ne suffit pas : le métier de data scientist (experte en mégadonnées) est accessible à partir de bac + 5, et la fiche Onisep précise que les data scientists sont recrutés au niveau bac + 5 au minimum, avec souvent une première expérience demandée, par exemple de data analyst. Il faut donc viser un master après la licence.\n\n**Les masters qui mènent au métier.** La fiche Onisep cite 22 formations minimales, dont 5 dans ma base : le master « Mathématiques », le master « Mathématiques appliquées, statistique », le master « Mathématiques et applications », le master « Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS » et le master « Science des données ». La fiche cite aussi, parmi les masters cités par le texte : statistiques, big data et fouille de données, data science, machine learning et data mining.\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\n**Et la licence MIASHS dans tout ça ?** La licence « Mathématiques et informatique appliquées aux sciences humaines et sociales » fait partie des licences que le ministère juge compatibles avec 21 mentions de master (liste officielle 2026) — ce n'est pas un relevé de ce que font les diplômés. Parmi ces 21 mentions, il y a :\n- Science des données (7 masters de cette mention dans ma base)\n- Mathématiques appliquées, statistique (25)\n- Mathématiques et applications (95)\n- MIASHS (16)\n- Informatique (220)\n\nAutrement dit, la licence MIASHS est compatible avec 4 des 5 masters de ma base qui sont des formations minimales pour data scientist (tous sauf le master « Mathématiques »). « Compatible » veut dire que la licence permet de candidater à ces masters, pas que l'admission est garantie.\n\nEn pratique : avec une licence MIASHS, tu peux postuler à des masters « Science des données » ou « Mathématiques appliquées, statistique », qui sont exactement les formations citées pour ce métier. Garde un bon niveau en maths et en statistiques pendant la licence, c'est ce qui te donnera le plus de choix ensuite.\n\nTu vises une région en particulier ? Je peux te chercher les masters « Science des données » ou « Mathématiques appliquées, statistique » qui y sont proposés.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 14330.3,
+     "conversation_id": "prod-metiers-data-scientist-miashs-513c61d7",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier data scientist",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       },
+       {
+        "n": 2,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence MIASHS",
+        "trouve": null,
+        "erreur": "filtre_invalide",
+        "texte_fin": "recherche refusée, je la reformule"
+       },
+       {
+        "n": 3,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence Mathématiques et informatique appliquées aux sciences…",
+        "trouve": 21,
+        "erreur": null,
+        "texte_fin": "21 mentions de master"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.060753,
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Mathématiques",
+       "Mathématiques appliquées, statistique",
+       "Mathématiques et applications",
+       "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
+       "Science des données",
+       "Mathématiques",
+       "Science des données",
+       "Science des données"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "data scientist"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "MIASHS"
+        },
+        "erreur": "filtre_invalide"
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "data scientist (experte en mégadonnées)",
+       "data analyst (analyste de données)",
+       "data scientist (experte en mégadonnées)"
+      ],
+      "metiers_rendus": [
+       "data scientist (experte en mégadonnées)"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "metier": "data scientist"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 4694,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "prof-de-maths",
+   "question": "Je veux être prof de maths au lycée, je fais quoi ?",
+   "statut": 200,
+   "latence_s": 16.6,
+   "cout_usd": 0.05608,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier professeur de mathématiques",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+     "n": 2,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 3,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "edu-reforme-formation-profs-462747",
+       "nom": "Ministère de l'Éducation nationale",
+       "titre": "La réforme de la formation initiale des professeurs | Ministère de l'Education nationale",
+       "provenance": "https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747"
+      },
+      {
+       "source": "procedure",
+       "id": "devenirenseignant_2026",
+       "nom": "Ministère de l'Éducation nationale",
+       "titre": "Enseigner au collège ou au lycée général : le Capes",
+       "provenance": "https://www.devenirenseignant.gouv.fr/enseigner-au-college-ou-au-lycee-general-le-capes-1394"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « professeur/e de maths ou de physique-chimie »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.85"
+      },
+      {
+       "source": "procedure",
+       "id": "devenirenseignant_2026",
+       "nom": "Ministère de l'Éducation nationale",
+       "titre": "Master enseignement et éducation (M2E) : principes d’affectation et carte des formations",
+       "provenance": "https://www.devenirenseignant.gouv.fr/master-enseignement-et-education-m2e-principes-d-affectation-et-carte-des-formations-1654"
+      },
+      {
+       "source": "procedure",
+       "id": "devenirenseignant_2026",
+       "nom": "Ministère de l'Éducation nationale",
+       "titre": "Le master M2E : une formation professionnalisante pour les futurs enseignants et conseillers d’éducation",
+       "provenance": "https://www.devenirenseignant.gouv.fr/le-master-m2e-une-formation-professionnalisante-pour-les-futurs-enseignants-et-conseillers-d-1527"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Bonne nouvelle : le chemin vers le professorat vient d'être réformé, et il est plus court qu'avant. Voici les étapes, dans l'ordre :\n\n**1. Une licence (3 ans)**\nLe point de départ est une licence — en maths pour toi, idéalement. Toutes les licences permettent de s'inscrire aux concours, mais il est recommandé de choisir une licence avec un parcours « enseignant » ou un module de préparation aux concours.\n\n**2. Le CAPES section mathématiques, dès la 3e année de licence**\nDepuis la session 2026, le concours externe du CAPES est accessible à bac+3 — c'est la grande nouveauté de la réforme : les professeurs de collège et lycée sont recrutés sur concours dès la L3. Le concours comporte deux épreuves écrites d'admissibilité (exclusivement disciplinaires) puis deux épreuves orales d'admission (un exposé disciplinaire avec échange avec le jury, et un entretien de motivation) (Ministère de l'Éducation nationale). La section mathématiques existe bien au CAPES.\n\n**3. Le master M2E mention Professeur du second degré (2 ans)**\nUne fois le concours réussi, tu entres dans ce master professionnalisant, dispensé dans les Inspé intégrés aux universités. Il articule formation académique, pratique professionnelle et stages. Et c'est rémunéré : environ 1 400 € nets/mois en M1 comme élève fonctionnaire, environ 1 800 € nets/mois en M2 comme fonctionnaire stagiaire. À la titularisation, tu t'engages à servir 4 ans dans la fonction publique, et ton affectation dépend de tes vœux formulés sur la plateforme SIAL et de ton classement au concours.\n\nAu total : niveau d'accès bac+5, avec le concours passé plus tôt qu'avant.\n\nDeux questions pour t'aider à choisir ta licence :\n- Tu es en quel niveau, et avec quelles spécialités (maths, maths expertes, physique-chimie...) ?\n- Tu veux étudier dans quelle ville ou quelle région ?\n\nSources :\n- Ministère de l'Éducation nationale : « La réforme de la formation initiale des professeurs | Ministère de l'Education nationale », https://www.education.gouv.fr/la-reforme-de-la-formation-initiale-des-professeurs-462747 (relevé le 2026-09-27)\n- Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 17545.1,
+     "conversation_id": "prod-metiers-prof-de-maths-946855f8",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier professeur de mathématiques",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       },
+       {
+        "n": 2,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 extraits trouvés dans les pages officielles"
+       },
+       {
+        "n": 3,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       }
+      ],
+      "chiffres_verifies": 2,
+      "fiches": 0,
+      "pages_procedure": 1,
+      "ouvrir": false
+     },
+     "cout_usd": 0.05608,
+     "profil_champs": [
+      "interets"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "professeur de mathématiques"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Comment devenir professeur de mathématiques au lycée : master MEEF, CAPES, agrégation ?",
+         "theme": "T5"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "devenir professeur de mathématiques au lycée",
+          "mathématiques"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [
+       "professeur/e de maths ou de physique-chimie"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "metier": "professeur de mathématiques"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 4372,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_avant": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "7f241fce98a1",
+  "base_sha_fichier": "c44cb994d85e",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "4d0624541bda",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "7f241fce98a1",
+  "base_sha_fichier": "c44cb994d85e",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "4d0624541bda",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 3,
+  "instances_attendues": 1
+ },
+ "cout_total_usd": 0.1515,
+ "fin": "2026-10-07T14:01:27Z"
+}
