@@ -4,6 +4,11 @@ Ordre 2026-10-07-1611. Préparée le 07/10 sans aucun geste de prod : chaque ét
 par Jarvis ; aucune ne se fait parce que ce document existe. Forme reprise de `docs/metiers/PROCEDURE-prod-v06.md` et de
 la procédure de changement de base du 02/10 (`docs/correctifs/2026-10-02-bachelors-ingenieur/RAPPORT.md`, section 4).
 
+> **Principe : code et base partent en UN déploiement, et reviennent en UN déploiement.** Le code du lot exige le sha
+> de la nouvelle base et l'ancien code celui de l'ancienne : une variable seule ou un revert seul ferait refuser le v2
+> (`V2_INDISPONIBLE`) jusqu'au déploiement suivant. Aller : variable en `--skip-deploys`, puis merge (section 4).
+> Retour : PR de revert prête, variable remise en `--skip-deploys`, puis merge du revert (section 6).
+
 ## 0. Ce qui change, et ce qui n'est pas prêt
 
 - **Code** : `src/v2/metiers.py` (diplômes de santé dans l'outil `metiers`), `src/collect/*` (construction) ;

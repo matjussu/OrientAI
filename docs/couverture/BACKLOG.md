@@ -19,5 +19,17 @@ Chaque ligne porte sa mesure ou dit qu'elle n'en a pas. Ordre 2026-10-07-1611 ; 
 
 ## Lots 3 à 8 de l'état des lieux
 
-Définis dans l'état des lieux de Jarvis (vault), pas dans ce dépôt : demandés à Jarvis le 07/10, à recopier ici avec leur
-mesure de départ.
+Recopiés de `~/projets/_orientai-ref/couverture-2026-10-07/LOTS-et-definition.md` (Jarvis, 07/10, base de prod
+`c44cb994d85e`, mesures de départ dans `c5_out.txt` du même dossier), avec les précisions de Jarvis du 07/10 au soir.
+
+| Lot | Périmètre et mesure de départ | Effort (Jarvis) | État |
+|---|---|---|---|
+| 3 | Masters info, mention existante + métiers par FOR : 300 fiches, ~50 métiers (42 à créer) | moyenne | **fait dans ce lot** (inclus sur décision de Jarvis) : 319 masters info avec un métier une fois relus ; alias MIAGE à relire |
+| 4 | BUT et BTS info + BUT SD : 615 fiches (BTS SIO 416, 83 CIEL et autres, BUT 101), métiers Onisep 4 à 17 par type ; parcours absent des fiches | moyenne | à faire ; hypothèse SIO -> SNO fausse (B2) |
+| 5 | Insertion : 163 licences maths, 305 masters et 76 BUT info sans taux ; 244 BTS info en apprentissage (InserJeunes CFA absent de la base) | moyenne | à faire ; les 281 masters info rattachés ici attendent la relecture (B3) |
+| 6 | PASS/LAS : étape MMOPK -> DE -> DES -> métiers, rattachée à « licence avec bloc santé » (réforme 2027) ; 800 fiches, ~30 à 57 métiers | forte | à faire |
+| 7 | CPGE/CUPGE : étape école d'ingénieurs ; 178 fiches principales (+41 MP2I en secondaire) ; aucune liste officielle de destinations ; source candidate SCEI stat2025 (intégrés par école) | forte | à faire |
+| 8 | Écoles, bachelors, « autre », titres pro : 127 fiches ; jointure Idéo-Actions par UAI bruitée, FOR des titres pro | forte | à faire |
+
+Écart de départ (même fichier) : info 9 / 1 112 complètes (0,8 %), santé 0 / 1 440 ; après ce lot, état relu simulé :
+info 26,9 % complètes et 36,0 % avec un métier, santé 38,6 % et 44,4 % (`ETAT-lots-1-2.md`).
