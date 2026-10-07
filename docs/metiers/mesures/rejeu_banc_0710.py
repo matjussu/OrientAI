@@ -28,11 +28,10 @@ RELUS = ("chercher_connaissance",)
 # ramenée à l'archive en les retirant, doit lui être identique (critère 1 de la section 8.8 : aucun écart sans cause).
 _AJOUTS = [(re.compile(r" ; sa fiche en cite \d+\)"), ")"), (re.compile(r" \(sa fiche en cite \d+\)"), ""),
            (re.compile(r" ; seule citée par sa fiche\)"), ")"), (re.compile(r" \(seule citée par sa fiche\)"), ""),
-           (re.compile(r" \(l'arrêté en cite \d+ ; liste limitée aux licences de ma base\)"), ""),
-           (re.compile(r"Formation minimale \(Onisep\), parmi les mentions de ma base : la fiche en cite \d+, \d+ "
-                       r"reliées? ici ; liste limitée :"), "§TETE§"),
-           (re.compile(r"Formation minimale \(Onisep\) : (?:les \d+ que cite la fiche sont reliées ici|la seule que "
-                       r"cite la fiche est reliée ici) :"), "§TETE§")]
+           (re.compile(r" \(l'arrêté cite \d+ licences compatibles, dont \d+ dans ma base ; liste limitée\)"), ""),
+           (re.compile(r"Formation minimale \(Onisep\) : la fiche Onisep cite \d+ formations? minimales?, (?:dont \d+ "
+                       r"dans ma base ; liste limitée|toutes dans ma base ; liste complète|dans ma base ; liste "
+                       r"complète) :"), "§TETE§")]
 
 
 def ramene_a_l_archive(rendu: str, archive: str) -> bool:

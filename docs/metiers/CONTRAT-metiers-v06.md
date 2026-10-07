@@ -488,7 +488,8 @@ l'historique) ; P3 Q1.1 publie `garantie_metiers=True` ; suite complète verte r
 locale). Modes fixés par la règle ci-dessus : **réécriture F2 (14/15) et F7 (5/5), aucun retrait** ; trace pour F3 (a)
 et (b), F4, F6 (3/3, n < 5), F8 et les candidats ; F1 et C4 inchangés. F6 et F4 ne déclenchent donc plus de réécriture :
 c'est la conséquence de la règle, dite au rapport. B1 : la v2h refuse de démarrer sur ce code, la v2i est servie par
-défaut ; merger = mettre la v0.6 en prod.
+défaut ; merger = mettre la v0.6 en prod. Prompt de la v2i : **v6** (`docs/cerveau/metiers/prompt_conseiller_v6.txt`,
+sha `733f41e451a5`), le v5 dont les lignes 3, 17 et 51 changent, textes validés mot pour mot par Matteo (11746).
 
 ## 9. Ce qui n'est pas établi
 

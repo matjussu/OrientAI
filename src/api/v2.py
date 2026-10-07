@@ -44,7 +44,8 @@ RACINE = Path(__file__).resolve().parents[2]
 #   aucun repli par la seule variable. Toute autre valeur refuse de démarrer.
 VERSIONS = ("v2f", "v2g", "v2h", "v2i")
 VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2i"
-PROMPTS = {"v2i": "v5"}
+# Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423).
+PROMPTS = {"v2i": "v6"}
 
 
 def prompt_version() -> str:
@@ -81,11 +82,12 @@ ATTENDU_V2F = {
 
 
 # Empreintes de la v2i servie par ce code (contrat Métiers v0.6 ; correctif hors ligne de l'ordre 2026-10-07-1423) :
-# prompt v5 (validé par Matteo, 11645), base inchangée c44cb994d85e. `src_v2_sha` change à chaque modification de
-# `src/v2` : il est relevé sur le code final du lot, comme pour chaque version (tests/api/test_v2_route.py).
+# prompt v6 (le v5 validé en 11645, trois lignes corrigées et validées en 11746), base inchangée c44cb994d85e.
+# `src_v2_sha` change à chaque modification de `src/v2` : il est relevé sur le code final du lot, comme pour chaque
+# version (tests/api/test_v2_route.py).
 ATTENDU = {
-    "src_v2_sha": "d76f77b131cd",
-    "prompt_fichier_sha": "7c410e00efb7",
+    "src_v2_sha": "c971fb180db4",
+    "prompt_fichier_sha": "733f41e451a5",
     "base_sha256": "c44cb994d85e186ca3588b44991c145e878f5e5508924963ecd1c7e3b9240c0c",
     "corpus_sha": "fd3d2ac321f1",
 }

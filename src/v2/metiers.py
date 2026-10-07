@@ -720,12 +720,14 @@ V06_SANS_SALAIRE = "Salaire : je n'ai pas de chiffre officiel de salaire pour ce
 DISCIPLINES_NOM = {"mathematiques": "celle des mathématiques", "physique-chimie": "celle de la physique-chimie"}
 # Comptes des sources entières (ordre 2026-10-07-1423, points 5, 5bis et C3) : la fiche Onisep d'un métier, l'annexe
 # de l'arrêté pour un master. Un nombre n'est dit que s'il est dans le fichier ; sinon la formulation prudente.
-V06_MINIMALES_COMPTE = ("Formation minimale (Onisep), parmi les mentions de ma base : la fiche en cite {n}, {k} "
-                        "reliée{s} ici ; liste limitée :")
-V06_MINIMALES_TOUTES = "Formation minimale (Onisep) : {phrase} :"
+# Formulation alignée sur l'exemple du prompt v6 (Matteo 11746) : « la fiche Onisep cite 7 formations minimales, dont 2
+# dans ma base » ; une liste n'est dite complète que si elle l'est (« liste complète »).
+V06_MINIMALES_COMPTE = ("Formation minimale (Onisep) : la fiche Onisep cite {n} formations minimales, dont {k} dans ma "
+                        "base ; liste limitée :")
+V06_MINIMALES_TOUTES = "Formation minimale (Onisep) : {phrase} ; liste complète :"
 V06_UNE_DES = "sa fiche en cite {n}"
 V06_SEULE = "seule citée par sa fiche"
-V06_COMPAT_LIMITE = " (l'arrêté en cite {n} ; liste limitée aux licences de ma base)"
+V06_COMPAT_LIMITE = " (l'arrêté cite {n} licences compatibles, dont {k} dans ma base ; liste limitée)"
 
 
 def comptes_sources() -> dict:
@@ -915,8 +917,8 @@ def _tete_minimales(noeud: str, k: int, voie: bool, minimales: list[dict]) -> st
         e["liste_limitee"] = n > k
     if n > k:
         return V06_MINIMALES_COMPTE.format(n=n, k=k, s="s" if k > 1 else "")
-    return V06_MINIMALES_TOUTES.format(phrase="la seule que cite la fiche est reliée ici" if n == 1
-                                       else f"les {n} que cite la fiche sont reliées ici")
+    return V06_MINIMALES_TOUTES.format(phrase="la fiche Onisep cite 1 formation minimale, dans ma base" if n == 1
+                                       else f"la fiche Onisep cite {n} formations minimales, toutes dans ma base")
 
 
 def _parenthese(*morceaux: str | None) -> str:
@@ -1068,7 +1070,7 @@ def vers_parcours_v06(con, table: TableNoms, metier: str, niveau_eleve: str | No
                     enrs[c["id"]] = c
                     morceaux.append(f"{_ligne(c)} « {lib_lic} »")
                 n = nb_licences_arrete(de)
-                limite = V06_COMPAT_LIMITE.format(n=n) if n and n > len(licences) and _sabotage() != "liste_complete" \
+                limite = V06_COMPAT_LIMITE.format(n=n, k=len(licences)) if n and n > len(licences) and _sabotage() != "liste_complete" \
                     else ""
                 compat.append(f"- master « {lib_de} »{limite} : " + " ; ".join(morceaux))
     if directs:

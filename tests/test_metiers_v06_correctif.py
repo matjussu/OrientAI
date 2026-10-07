@@ -169,7 +169,8 @@ def test_metier_dont_la_base_relie_toute_la_fiche_sans_limite(outils6):
     """MET.487 (responsable biométrie) : la fiche cite 2 formations minimales, la base relie les 2 ; « la fiche Onisep
     en cite d'autres » y serait faux (mesure C3 du 07/10 : seul cas sur 43)."""
     r = _metiers(outils6, metier="responsable biométrie")
-    assert "Formation minimale (Onisep) : les 2 que cite la fiche sont reliées ici :" in r.texte
+    assert ("Formation minimale (Onisep) : la fiche Onisep cite 2 formations minimales, toutes dans ma base ; "
+            "liste complète :") in r.texte
     mins = [e for e in r.meta["enregistrements"].values() if e["relation"] == "formation_minimale"]
     assert len(mins) == 2 and not any(e["liste_limitee"] for e in mins)
     texte = "\n".join(f"- master « {e['diplome']['libelle']} » [[{e['id']}]]" for e in mins)
@@ -178,8 +179,9 @@ def test_metier_dont_la_base_relie_toute_la_fiche_sans_limite(outils6):
 
 def test_metier_avec_compte_dit_le_nombre(outils6):
     r = _metiers(outils6, metier="actuaire")
-    assert "la fiche en cite 7, 2 reliées ici ; liste limitée :" in r.texte
-    assert "- master « Actuariat » (l'arrêté en cite 10 ; liste limitée aux licences de ma base) :" in r.texte
+    assert "la fiche Onisep cite 7 formations minimales, dont 2 dans ma base ; liste limitée :" in r.texte
+    assert ("- master « Actuariat » (l'arrêté cite 10 licences compatibles, dont 5 dans ma base ; liste limitée) :"
+            in r.texte)
 
 
 def test_metier_absent_du_fichier_formulation_prudente(outils6, monkeypatch):
@@ -189,14 +191,14 @@ def test_metier_absent_du_fichier_formulation_prudente(outils6, monkeypatch):
     del comptes["formations_min_requise"]["MET.861"]
     monkeypatch.setattr(mt, "_COMPTES", comptes)
     r = _metiers(outils6, metier="actuaire")
-    assert mt.V06_MINIMALES in r.texte and "en cite 7" not in r.texte
+    assert mt.V06_MINIMALES in r.texte and "cite 7" not in r.texte
     assert _enr_metier(r, "actuaire")["liste_limitee"]
 
 
 def test_levier_liste_complete_retire_les_limites(outils6, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "liste_complete")
     r = _metiers(outils6, metier="actuaire")
-    assert "en cite 7" not in r.texte and "arrêté en cite" not in r.texte
+    assert "cite 7" not in r.texte and "l'arrêté cite" not in r.texte
     assert not _enr_metier(r, "actuaire")["liste_limitee"]
     r = _metiers(outils6, mention="licence Mathématiques")
     assert not _enr_metier(r, "statisticien/ne")["liste_limitee"] and "sa fiche en cite" not in r.texte

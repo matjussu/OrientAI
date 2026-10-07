@@ -1,7 +1,7 @@
 # Correctif hors ligne de la v0.6 : rejeu du banc du 07/10 (ordre 2026-10-07-1423), 07/10/2026
 
 Critères écrits avant le code : contrat v0.6, section 8.8 (commit 196fc035, validés par Jarvis le 07/10). Aucun appel
-payant : tout est joué réseau coupé (`unshare -rn`), base `c44cb994d85e`, code final `src_v2_sha d76f77b131cd`.
+payant : tout est joué réseau coupé (`unshare -rn`), base `c44cb994d85e`, code final `src_v2_sha c971fb180db4`, prompt v6 `733f41e451a5`.
 
 Scripts et sorties (dans ce dossier) :
 - `rejeu_banc_0710.py` → `rejeu_banc_0710.json` : les 3 passes du banc du 07/10, 44 brouillons archivés (36 premiers,
@@ -87,7 +87,10 @@ Base : elle ne porte pas le nombre de formations minimales d'une fiche (MET.861 
 dans `metier_lu`, `lien`, `noeud`) ni celui des licences compatibles d'un master (15 licences dans la base). Accord de
 Jarvis (07/10) : `src/v2/metiers_fiches.json`, extrait par `src/collect/metiers_fiches.py` des mêmes sources vérifiées
 que la base (export Onisep du 15/09/2026, sha `b4cf7f20c11a` ; annexe de l'arrêté, alias appliqués). 1 124 métiers, 394
-masters ; MET.861 = 7 (test, et témoin d'une valeur faussée).
+masters ; MET.861 = 7 (test, et témoin d'une valeur faussée). Formulation de la sortie alignée sur l'exemple du prompt v6
+(Matteo 11746) : « la fiche Onisep cite 7 formations minimales, dont 2 dans ma base ; liste limitée » ; « ... toutes
+dans ma base ; liste complète » quand la base relie toute la fiche ; « sa fiche en cite 12 » par métier dans le sens
+formation vers métier ; « l'arrêté cite 10 licences compatibles, dont 5 dans ma base ; liste limitée ».
 
 C3, sur les 43 métiers à formation minimale de la base :
 - 32 avec voie d'accès et 10 sans voie : la fiche cite plus de formations que la base n'en relie. Pour les 10 sans
@@ -100,13 +103,14 @@ Licences compatibles : 214 masters sur 215 ont dans l'arrêté plus de licences 
 était un écart de graphie, réglé par l'alias). La sortie le dit par master (« l'arrêté en cite 10 ; liste limitée aux
 licences de ma base »), sans phrase ajoutée par le code (la phrase de limite validée nomme la fiche Onisep, pas l'arrêté).
 
-Taille des sorties `metiers` du banc : +10,1 % au total, au plus +19,8 % sur un appel (seuil du contrat 2.4 : 20 %). Une
-première forme (nombre aussi dans la liste des masters compatibles) donnait +20,3 % et +70 % sur la licence
-Mathématiques : retirée, le champ `liste_limitee` reste posé.
+Taille des sorties `metiers` du banc : +10,9 % au total, au plus +19,8 % sur un appel (seuil du contrat 2.4 : 20 %).
+Formes écartées par la mesure : le nombre aussi dans la liste des masters compatibles (+20,3 % au total, +70 % sur la
+licence Mathématiques ; le champ `liste_limitee` reste posé) ; « la fiche Onisep cite N formations minimales » par
+métier (+42,8 % sur un appel), puis « sa fiche Onisep en cite N » (+26,3 %).
 
 ## 7. B1 (point 1) : ce qui est mesuré
 
-- `src_v2_sha` de `git archive origin/main` (97413b24) : `1bcaad534375` (recalculé le 07/10) ; de ce code : `d76f77b131cd`.
+- `src_v2_sha` de `git archive origin/main` (97413b24) : `1bcaad534375` (recalculé le 07/10) ; de ce code : `c971fb180db4`.
 - Sur ce code, `ORIENTIA_V2_VERSION=v2h` exige `1bcaad534375` et refuse de démarrer (test
   `test_seule_la_v2i_demarre_sur_ce_code`, message nommant `1bcaad534375`).
 - Défaut : v2i ; `docs/prod/empreintes_attendues.json` exige v2i et les empreintes de ce code (test
@@ -115,7 +119,7 @@ Mathématiques : retirée, le champ `liste_limitee` reste posé.
 
 ## 8. Tests (critère 6)
 
-Suite complète, réseau coupé : 4 262 tests, 4 258 verts, 53 sautés, 4 rouges, les 4 tests de fumée, qui demandent la
+Suite complète, réseau coupé : 4 265 tests, 4 261 verts, 53 sautés, 4 rouges, les 4 tests de fumée, qui demandent la
 boucle locale (5 verts sur 5 avec la boucle locale seule, toujours sans réseau). Chaque correctif a son témoin négatif
 (le relevé à tort disparaît), son témoin positif et son levier : `c4_ignore_voies`, `c4_sans_garde_categorie`,
 `limite_par_paragraphe`, `liste_complete` (existant). Témoins rejoués sur le code fautif (`git archive` de 196fc035,
