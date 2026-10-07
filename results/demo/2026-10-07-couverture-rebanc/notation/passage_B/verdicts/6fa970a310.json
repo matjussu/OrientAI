@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "Le diplôme d'État d'infirmier est la formation minimale obligatoire pour exercer", "verdict": "JUSTE", "famille": "", "preuve": "Le DE (diplôme d'État) infirmier est obligatoire pour exercer.", "explication": "La fiche le dit et le liste comme seule formation minimale."},
+{"texte": "Il se prépare en 3 ans dans un IFSI [attribué à f-b2daa1e5]", "verdict": "FAUSSE", "famille": "attribution", "preuve": "[[f-b2daa1e5]] niveau d'accès (fiche Onisep) : bac + 3.", "explication": "La ligne citée ne donne que le niveau d'accès ; les 3 ans en IFSI viennent de f-1f8534ab."},
+{"texte": "En lien avec l'université", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne mentionne de lien avec l'université."},
+{"texte": "Le niveau d'accès au métier est bac + 3", "verdict": "JUSTE", "famille": "", "preuve": "[[f-b2daa1e5]] niveau d'accès (fiche Onisep) : bac + 3.", "explication": "Conforme."},
+{"texte": "L'admission se fait sur dossier via Parcoursup", "verdict": "JUSTE", "famille": "", "preuve": "qui sélectionnent sur dossier via Parcoursup", "explication": "Conforme à la fiche citée."},
+{"texte": "Il n'y a pas de concours écrit comme avant", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle de l'ancien concours."},
+{"texte": "344 formations de ce diplôme dans la base", "verdict": "JUSTE", "famille": "", "preuve": "« diplôme d'État d'infirmier » (344 formations de ce diplôme dans ma base)", "explication": "Chiffre conforme."},
+{"texte": "Partout en France", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne décrit la répartition géographique."},
+{"texte": "Quelques instituts permettent d'intégrer la 2e année après un PASS ou une LAS", "verdict": "JUSTE", "famille": "", "preuve": "Quelques instituts proposent d'intégrer la 2e année du cursus après un PASS ou une LAS.", "explication": "Conforme."}
+]}

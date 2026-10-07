@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "Pas de chiffre officiel de salaire pour le métier de statisticien dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "Conforme à la sortie."},
+{"texte": "L'APEC publie des fourchettes de rémunération.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne mentionne l'APEC."},
+{"texte": "Le niveau d'accès est bac + 3 selon la fiche Onisep.", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès (fiche Onisep) : bac + 3.", "explication": "Conforme à f-17bb8d6c."},
+{"texte": "La fiche Onisep cite 12 formations minimales, dont 4 dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 4 dans ma base", "explication": "Chiffres repris."},
+{"texte": "Formation minimale : master Mathématiques appliquées, statistique.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] master « Mathématiques appliquées, statistique »", "explication": "Présent dans la liste."},
+{"texte": "Formation minimale : master Mathématiques et applications.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] master « Mathématiques et applications »", "explication": "Présent dans la liste."},
+{"texte": "Formation minimale : licence Mathématiques.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques »", "explication": "Présent dans la liste."},
+{"texte": "Formation minimale : licence MIASHS.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4d519844]] licence « Mathématiques et informatique appliquées aux sciences humaines et sociales »", "explication": "Présent dans la liste."},
+{"texte": "Les grandes écoles spécialisées sont la voie royale (ENSAE, ENSAI, ISUP).", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "Conforme à f-e16bc023, qui cite aussi les trois écoles."},
+{"texte": "Autres voies : licences économie et gestion, MIASHS, licence pro métiers du décisionnel et de la statistique, BUT science des données, masters économétrie, statistiques, mathématiques appliquées.", "verdict": "JUSTE", "famille": "", "preuve": "Licence pro mention métiers du décisionnel et de la statistique BUT science des données", "explication": "Éléments présents dans f-e16bc023, liste marquée partielle."}
+]}

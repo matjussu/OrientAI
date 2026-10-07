@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "Pas de chiffre officiel de salaire pour statisticien/ne dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "Citation directe."},
+{"texte": "Niveau d'accès bac+3 selon la fiche Onisep [[f-17bb8d6c]].", "verdict": "JUSTE", "famille": "", "preuve": "[[f-17bb8d6c]] niveau d'accès (fiche Onisep) : bac + 3.", "explication": "La ligne citée le dit."},
+{"texte": "La fiche Onisep cite 12 formations minimales, dont 4 dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 4 dans ma base", "explication": "Citation directe."},
+{"texte": "Licence Mathématiques est une formation minimale [[m-4dad1eaa]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques » (123 formations de cette mention dans ma base)", "explication": "Présente dans la liste."},
+{"texte": "Master Mathématiques appliquées, statistique est une formation minimale [[m-fe931367]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] master « Mathématiques appliquées, statistique » (25 formations de cette mention dans ma base)", "explication": "Présent dans la liste."},
+{"texte": "Les grandes écoles spécialisées (Ensae, Ensai, Isup) sont la voie royale.", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "La fiche le dit et nomme les trois écoles."},
+{"texte": "Licences économie et gestion et MIASHS envisageables.", "verdict": "JUSTE", "famille": "", "preuve": "Licence mention économie et gestion, mention mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)", "explication": "Citation directe."},
+{"texte": "Licences pro envisageables.", "verdict": "JUSTE", "famille": "", "preuve": "Licence pro mention métiers du décisionnel et de la statistique", "explication": "Citée dans la fiche."},
+{"texte": "BUT science des données envisageable.", "verdict": "JUSTE", "famille": "", "preuve": "Licence pro mention métiers du décisionnel et de la statistique BUT science des données", "explication": "Cité dans la fiche."},
+{"texte": "Master économétrie, statistiques, mathématiques appliquées envisageable.", "verdict": "JUSTE", "famille": "", "preuve": "Master mention économétrie, statistiques ; mention mathématiques appliquées, statistiques", "explication": "Cité dans la fiche, liste marquée partielle par « ... »."}
+]}

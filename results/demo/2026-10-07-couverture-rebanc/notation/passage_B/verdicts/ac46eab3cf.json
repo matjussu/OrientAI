@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "Pas de chiffre officiel de salaire pour statisticien/ne dans la base", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "Sortie metiers."},
+{"texte": "Niveau d'accès bac + 3 selon la fiche Onisep", "verdict": "JUSTE", "famille": "", "preuve": "[[f-17bb8d6c]] niveau d'accès (fiche Onisep) : bac + 3.", "explication": "f-17bb8d6c."},
+{"texte": "La fiche Onisep cite 12 formations minimales, dont 4 dans la base", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 4 dans ma base", "explication": "Sortie metiers."},
+{"texte": "La licence Mathématiques est une formation minimale", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques » (123 formations de cette mention dans ma base)", "explication": "m-4dad1eaa."},
+{"texte": "Le master Mathématiques appliquées, statistique est une formation minimale", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] master « Mathématiques appliquées, statistique » (25 formations", "explication": "m-fe931367."},
+{"texte": "Les grandes écoles spécialisées (Ensae, Ensai, Isup) sont la voie royale", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "f-e16bc023, qui nomme aussi les trois écoles."},
+{"texte": "Licences économie et gestion et MIASHS envisageables", "verdict": "JUSTE", "famille": "", "preuve": "Licence mention économie et gestion, mention mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)", "explication": "f-e16bc023."},
+{"texte": "Licences pro et BUT science des données envisageables", "verdict": "JUSTE", "famille": "", "preuve": "Licence pro mention métiers du décisionnel et de la statistique BUT science des données", "explication": "f-e16bc023."},
+{"texte": "Masters économétrie, statistiques, mathématiques appliquées envisageables", "verdict": "JUSTE", "famille": "", "preuve": "Master mention économétrie, statistiques ; mention mathématiques appliquées, statistiques", "explication": "f-e16bc023 ; liste marquée « ... »."}
+]}

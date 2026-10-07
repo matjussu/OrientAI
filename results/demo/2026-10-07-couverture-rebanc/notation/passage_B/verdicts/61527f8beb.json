@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "Pour la recherche en maths à l'université, le doctorat est obligatoire", "verdict": "JUSTE", "famille": "", "preuve": "sont recrutés sur concours après obtention d'un doctorat", "explication": "La fiche enseignant-chercheur le dit."},
+{"texte": "Niveau d'accès enseignant-chercheur bac + 8", "verdict": "JUSTE", "famille": "", "preuve": "[[f-567e68ce]] niveau d'accès (fiche Onisep) : bac + 8.", "explication": "Conforme."},
+{"texte": "Étapes : master, puis doctorat en mathématiques, puis le métier", "verdict": "JUSTE", "famille": "", "preuve": "un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques ; puis [[m-35ff1f8c]] le métier.", "explication": "Ordre conforme."},
+{"texte": "Inscription en doctorat : master ou diplôme conférant le grade de master", "verdict": "JUSTE", "famille": "", "preuve": "doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master", "explication": "Conforme."},
+{"texte": "MCF : doctorat et qualification CNU ; recrutement sur concours après le doctorat", "verdict": "JUSTE", "famille": "", "preuve": "doivent être titulaires d'un doctorat et être qualifiés aux fonctions de maître de conférences par une section du CNU", "explication": "Les deux lignes citées couvrent ensemble l'affirmation."},
+{"texte": "Licence 3 ans, master 2 ans, doctorat environ 3 ans", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Les sorties ne donnent que le total de 8 ans, pas les durées par diplôme."},
+{"texte": "Ordre : doctorat, puis qualification CNU, puis concours de recrutement", "verdict": "JUSTE", "famille": "", "preuve": "Une fois la qualification obtenue, ils peuvent se présenter aux concours de recrutement", "explication": "Ordre conforme à la fiche."},
+{"texte": "La recherche se fait pendant la thèse, avec un directeur de thèse, souvent avec un contrat doctoral rémunéré", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle de thèse, de directeur ni de contrat doctoral."},
+{"texte": "Source : Onisep, fiche enseignant/e-chercheur/euse (export Idéo du 15/09/2026, licence ODbL)", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Les sorties citent une fiche Onisep mais pas l'export ni sa date."},
+{"texte": "Source : arrêté du 25 mai 2016 sur la formation doctorale, article 11", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne nomme ce texte comme source de la condition d'inscription."}
+]}
