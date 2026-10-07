@@ -26,9 +26,7 @@ payant, témoins réels en prod après son go (questions : `PROCEDURE-prod-lots-
 - C4 inchangé (vérifié sans code, B12).
 - Empreintes (58b67bea) : `src_v2_sha 2c02078a5e79` relevé sur `git archive` de 40a1ada6 ; base `fd46fb1a0ff4` /
   canonique `77ab04b31eb8`. Suite complète réseau coupé et les trois `--verifier` : voir le message de PR.
-- **Question ouverte (prérequis 3 de la procédure)** : `fd46fb1a0ff4` embarque le chemin absolu du worktree dans
-  `meta.entrees` ; une base `743d36dac816` construite en chemin relatif (même canonique, déterministe sur deux
-  constructions) attend une décision : l'installer écrase la base du worktree, geste refusé au garde-fou de l'agent.
+- Prérequis 3 tranché (Jarvis, go de Matteo 11795) : `fd46fb1a0ff4` part en prod ; la base `743d36dac816` (chemin relatif, même canonique) a été refusée deux fois au garde-fou de l'agent, non contourné ; elle reste dans `data/embeddings/base_c_20261007_couverture/` en local et dans `_orientai-ref`, inutilisée.
 
 ---
 

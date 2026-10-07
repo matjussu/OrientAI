@@ -27,17 +27,14 @@ la procédure de changement de base du 02/10 (`docs/correctifs/2026-10-02-bachel
   1. FAIT : relecture de Matteo (11782, 11784) recopiée par `docs/couverture/relecture_11784.py`.
   2. FAIT par le code : aucune étape (CAPES de mathématiques) depuis un noeud info (étapes restreintes aux maths,
      `graphe_metiers.Metiers.construire` ; témoin dans `tests/test_couverture_lots12.py`).
-  3. **À DÉCIDER** : `fd46fb1a0ff4` embarque le chemin ABSOLU du worktree dans `meta.entrees.corpus.chemin`
-     (`/home/.../OrientIA-wt-metiers/data/...` ; la base de prod `c44cb994d85e` porte `data/processed/...` en relatif) :
-     son sha fichier n'est reproductible que dans ce worktree. Aucun code d'exécution ne lit ce champ (grep de `entrees`
-     dans `src/api`, `src/v2`, `src/base_c` : 0, mesure du 07/10 soir). Une base construite avec
-     `--corpus data/processed/formations_etape_b2.json` existe : `743d36dac816`, même canonique `77ab04b31eb8`, seule
-     différence dans `meta` = ce chemin, sha identique sur deux constructions (déterministe), copie
-     `_orientai-ref/couverture-lots12/bases/base_lots12_77ab04b31eb8_corpus_relatif_743d36dac816.sqlite`. La basculer
-     demande d'écraser la base installée du worktree (geste refusé par le garde-fou de l'agent le 07/10 : à faire par
-     Matteo ou sur son accord), puis `ATTENDU["base_sha256"]` et `empreintes_attendues.json` ; `src_v2_sha` ne change
-     pas (la base n'est pas dans `src/v2`). Sans bascule, c'est `fd46fb1a0ff4` qui part, et rien n'est faux, seulement
-     non reproductible au fichier près (la canonique, elle, l'est).
+  3. TRANCHÉ (07/10 soir, Jarvis, go de Matteo 11795) : **c'est `fd46fb1a0ff4` qui part**, la base du rebanc. Elle
+     embarque le chemin ABSOLU du worktree dans `meta.entrees.corpus.chemin` (la base de prod `c44cb994d85e` porte
+     `data/processed/...` en relatif) : son sha fichier n'est reproductible que dans ce worktree ; la canonique
+     `77ab04b31eb8` l'est. Aucun code d'exécution ne lit ce champ (grep de `entrees` dans `src/api`, `src/v2`,
+     `src/base_c` : 0). Une base construite avec `--corpus` relatif existe (`743d36dac816`, même canonique,
+     déterministe sur deux constructions, copie `_orientai-ref/couverture-lots12/bases/`) ; la basculer a été refusé
+     deux fois par le garde-fou de l'agent, non contourné. À reprendre au prochain changement de base, avec `--corpus`
+     relatif dès la construction.
   4. FAIT sur 58b67bea : suite complète réseau coupé verte, `couverture.py --verifier`, `metiers_fiches --verifier`,
      `correspondance_sante --verifier` (code 0 chacun). Reste : PR ouverte, CI verte.
 
@@ -64,14 +61,16 @@ Sur la tête finale de la PR, clone propre dans l'espace jetable, réseau coupé
 
 ## 3. Base sur le volume (aucun déploiement)
 
-1. `railway volume files --volume orientia-api-volume upload <base> /base_c_<date>_couverture/base_etape_c.sqlite`,
-   puis le manifeste à côté (nom fixe `base_etape_c.manifest.json`).
+1. `railway volume files --volume orientia-api-volume upload data/processed/base_etape_c.sqlite
+   /base_c_20261007_couverture/base_etape_c.sqlite` (fichier `fd46fb1a0ff4`, relu par `sha256sum` juste avant), puis
+   `data/processed/base_etape_c.manifest.json` à côté (nom fixe `base_etape_c.manifest.json` ; l'API ne le lit pas).
+   Ne PAS envoyer le dossier local `data/embeddings/base_c_20261007_couverture/` : il porte `743d36dac816`.
 2. Témoin : `list` du dossier ; taille égale au fichier local. L'ancienne base (`base_c_20261005_metiers/`) reste.
 
 ## 4. Variable et merge = mise en prod, en UN déploiement
 
 1. Hors des minutes :15 à :35 (canary à :23).
-2. `railway variables --set ORIENTIA_BASE_C_PATH=data/embeddings/base_c_<date>_couverture/base_etape_c.sqlite
+2. `railway variables --set ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261007_couverture/base_etape_c.sqlite
    --skip-deploys` : la variable est posée, rien ne se déploie (le conteneur actif garde l'ancienne).
 3. Aussitôt : `gh pr merge <n> --merge --match-head-commit <tête>` (CI verte sur cette tête). Le merge déploie le code
    ET applique la variable.
@@ -104,7 +103,7 @@ ferait refuser le v2 pendant le déploiement suivant.
    --skip-deploys`.
 3. Aussitôt : merge du revert ; il redéploie l'ancien code avec l'ancienne base. Témoins : `/health` égal aux empreintes
    de la v0.6 (`7f241fce98a1`, `c44cb994d85e`), canary vert.
-4. Le dossier `base_c_<date>_couverture/` reste sur le volume.
+4. Le dossier `base_c_20261007_couverture/` reste sur le volume.
 
 ## 7. Ce qui n'est pas établi
 
