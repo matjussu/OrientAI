@@ -45,6 +45,19 @@ Note de reprise écrite avant un `/clear` demandé par Matteo (via Jarvis). Bran
    Construire : `PYTHONPATH=. python -m src.collect.base_etape_c --sortie <dossier> --sans-copie-resultats` (58 s ; une
    à la fois). Témoin : le code d'avant redonne `4d0624541bda` (canonique de prod).
 
+7. **Validation d'une règle bornée à son périmètre de relecture** (reprise du 07/10, 16h50, validé par Jarvis) :
+   `regles_relues_fil.csv` porte une colonne `perimetre` (`maths` pour les deux lignes de 11360) ; hors de lui, un lien
+   reste `propose` (`graphe_fil_maths.statut_relu`, lu par la construction ET par T-FIL-RELUE ; levier
+   `fil_relu_hors_perimetre`). Mesuré sur 8403a226d37b : 281 insertions de masters info et 10 secondes mentions info
+   étaient `valide, Matteo (11360)` sans relecture, dont 6 du motif que 11360 a rejeté (Paris-Saclay 28852, 28912,
+   28930 : mention composée de l'annexe p. 16 et p. 42 + mentions simples). Témoin : T-FIL-RELUE rouge sur 8403, vert
+   sur la corrigée, rouge sous le levier. **Base installée : canonique `fd3bd2fd7032`, fichier `af297a02e230`**
+   (copie `~/projets/_orientai-ref/couverture-lots12/bases/base_lots12_fd3bd2fd7032.sqlite`).
+   Audit des statuts hérités (demande Jarvis) : `docs/couverture/mesures/audit_valides_neufs.py` et
+   `audit_vues_exposees.py`, sortie dans `_orientai-ref/couverture-lots12/mesures/audit_statuts_herites_fd3bd2fd7032.txt` :
+   1 seul valide neuf (alias MIASHS sur Droit-Informatique, table d'alias relue en entière) ; metier_lu, etape_lue,
+   insertion_lue, rangement_lu +0 ; fait_metier_lu +119 non atteignables par l'outil (table des noms sur metier_lu).
+
 ## Mesures (scripts : `docs/couverture/mesures/`, c1/c5 de Jarvis paramétrés par `COUV_BASE`, `COUV_OUT`)
 
 | | Ancienne (prod) | Construite (propose invisibles) | Relecture simulée |
@@ -58,6 +71,14 @@ Outil `metiers` sur les appels du banc du 07/10, nouveau code, ancienne base con
 82 appels identiques, 28 lignes changées, **toutes expliquées** (22 lignes de licences compatibles et 6 de « mentions
 proches » : nouvelles mentions de licence des doubles info) ; effet du code seul : le message d'erreur d'une mention
 invalide (« ... ou le diplôme de santé »), 4 appels MPSI.
+
+## Tests sur fd3bd2fd7032 (reprise 07/10, 17h)
+
+Suite complète réseau coupé : 4264 réussis, 54 ignorés, 8 échecs, dont 4 `test_fumee_v2` qui sont un artefact de
+l'instrument (`unshare -rn` laisse `lo` éteint ; verts avec `ip link set lo up`) et 4 d'empreinte (`src_v2_sha`
+2b9ee606f116, base af297a02e230 : point 6). Recomptés et expliqués : secondes mentions lues 36 (inchangé, les 10 info
+sont propose), insertions 172 valides + 281 propose non rendues, liens cachés 34 + 640 santé à part, 1362 identifiants
+(+269 c-, +119 f-, 0 collision, ids de prod stables).
 
 ## En cours au checkpoint
 

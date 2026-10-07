@@ -105,6 +105,7 @@ SABOTAGES = {
     "fil_hors_texte": "un lien absent du texte : licence Mathématiques vers master Droit public",
     "fil_relu_sans_regle": "un rattachement d'insertion de master dont statut ou relecteur ne vient pas de la ligne de sa règle",
     "fil_niveau": "un master relié à une mention de licence",
+    "fil_relu_hors_perimetre": "la validation d'une règle du fil étendue à un master hors de son périmètre de relecture",
     # Métiers (contrat docs/metiers/CONTRAT-metiers.md v0.2, 7.3 ; src.collect.graphe_metiers).
     "metier_brut_altere": "T-SOURCE : une page archivée altérée d'un octet au chargement",
     "metier_par_ressemblance": "T-METIER-EXACT : une mention reliée à un métier par une FOR qui n'est pas la sienne",

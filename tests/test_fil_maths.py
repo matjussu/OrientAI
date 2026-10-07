@@ -39,6 +39,7 @@ CIBLES = {
     "fil_hors_texte": {"T-FIL-TEXTE"},
     "fil_relu_sans_regle": {"T-FIL-RELUE"},
     "fil_niveau": {"T-FIL-NIVEAU"},
+    "fil_relu_hors_perimetre": {"T-FIL-RELUE"},     # couverture, lot 1 (07/10) : validation bornée à son périmètre
 }
 
 

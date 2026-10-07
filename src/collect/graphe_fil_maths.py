@@ -102,6 +102,9 @@ class ReferencesFil:
         manquantes = set(REGLES_RELUES) - set(r.relues)
         if manquantes:
             raise ValueError(f"regles_relues_fil.csv : règles sans ligne {sorted(manquantes)}")
+        for x in r.relues.values():
+            if not set(x["perimetre"].split(",")) <= set(CLES_VUE_PERIMETRE):
+                raise ValueError(f"regles_relues_fil.csv : périmètre inconnu {x['perimetre']!r} ({x['regle_id']})")
         r.doubles = {x["id"]: x for x in lire_csv(DOMAINES / "doubles_licences.csv")}
         for d in lire_csv(LIENS_DECIDES):
             if not d["relu_par"] or not d["relu_le"]:
@@ -188,9 +191,9 @@ class FilMaths:
             "preuve": preuve, "motif": motif or None, "ordre": ordre, "raison_affichee": None, "role": None,
             "source_id": source_id}, "lien")
 
-    def _relue(self, regle: str) -> dict:
-        r = self.refs.relues[regle]
-        return {"statut": r["statut"], "relu_par": r["relu_par"], "relu_le": r["relu_le"]}
+    def _relue(self, regle: str, fid: str) -> dict:
+        st, rp, rl = statut_relu(self.refs.relues[regle], fid, self.par_cle)
+        return {"statut": st, "relu_par": rp, "relu_le": rl}
 
     # ── Mentions de licence des fiches ─────────────────────────────────────────────────────
     def licences(self, fiches: list[str], licences_annexe: dict[str, str]) -> set[str]:
@@ -218,7 +221,7 @@ class FilMaths:
                     continue
                 d = self.refs.decides.get((fid, second, "seconde_mention_double_licence"))
                 statut = ({"statut": d["statut"], "relu_par": d["relu_par"], "relu_le": d["relu_le"]} if d
-                          else self._relue("seconde_mention_double_licence"))
+                          else self._relue("seconde_mention_double_licence", fid))
                 self._lien(fid, second, "releve_de", "seconde_mention_double_licence", source_id="parcoursup_2025",
                            preuve=f"doubles_licences.csv:{fid}",
                            motif=d["note"] if d else "seconde mention d'une double licence", **statut)
@@ -280,8 +283,8 @@ class FilMaths:
 
     # ── Insertion des masters (contrat 11.5) ───────────────────────────────────────────────
     def insertion_masters(self, fiches: list[str]) -> None:
-        relue = self._relue("paysage_mention_master")
         for fid in fiches:
+            relue = self._relue("paysage_mention_master", fid)
             m = self.monmaster.get(str(self.formations[fid]["identifiant_source"]))
             if not m or not m.get("id_paysage_actuel"):
                 self.comptes["insertion_sans_paysage"] += 1
@@ -335,7 +338,8 @@ class FilMaths:
                 self.comptes["insertion_avec_taux"] += 1
 
     def construire(self) -> None:
-        fiches = set().union(*(perimetre(self.g, cle) for cle in CLES_PERIMETRE))
+        self.par_cle = {c: perimetre(self.g, aff) for c, aff in zip(CLES_VUE_PERIMETRE, CLES_PERIMETRE)}
+        fiches = set().union(*self.par_cle.values())
         licences = sorted(f for f in fiches if self.formations.get(f, {}).get("type") == "licence")
         masters = sorted(f for f in fiches if self.formations.get(f, {}).get("type") == "master")
         self.perimetre = licences + masters
@@ -403,16 +407,26 @@ WHERE (l.nature IN ({natures}) OR (l.nature = 'releve_de' AND v.type_noeud = 'di
 
 
 # ── Contrôles bloquants (contrat 17) ───────────────────────────────────────────────────────
-def regle_relue(refs: ReferencesFil, regle: str, preuve: str | None, de: str = "", vers: str = "") -> tuple:
+def statut_relu(r: dict, fid: str, par_cle: dict[str, set]) -> tuple:
+    """(statut, relu_par, relu_le) d'un lien d'une règle relue. Une validation porte sur le périmètre où la règle a été
+    relue (colonne `perimetre`, clés de `rangement_lu`) : hors de lui, le lien reste propose. Mesuré le 07/10 (lot 1,
+    base 8403a226d37b) : sans cette borne, la validation 11360, faite sur un échantillon des maths, passait valides 281
+    insertions de masters info et 6 secondes mentions du motif que 11360 a retiré (doubles Paris-Saclay)."""
+    if r["statut"] == "valide" and not any(fid in par_cle.get(c, ()) for c in r["perimetre"].split(",")):
+        return ("propose", None, None)
+    return (r["statut"], r["relu_par"] or None, r["relu_le"] or None)
+
+
+def regle_relue(refs: ReferencesFil, regle: str, preuve: str | None, de: str = "", vers: str = "",
+                par_cle: dict[str, set] | None = None) -> tuple:
     """(statut, relu_par, relu_le) qu'impose la référence à un lien du fil : la décision sur ce lien s'il en a une,
-    sinon la ligne de sa règle."""
+    sinon la ligne de sa règle, bornée à son périmètre de relecture."""
     if (d := refs.decides.get((de, vers, regle))) is not None:
         return (d["statut"], d["relu_par"], d["relu_le"])
     if regle in REGLES_EXACTES:
         return ("exact_code", None, None)
     if regle in REGLES_RELUES:
-        r = refs.relues[regle]
-        return (r["statut"], r["relu_par"] or None, r["relu_le"] or None)
+        return statut_relu(refs.relues[regle], de, par_cle or {})
     if regle == "compat_annexe_2026_alias":
         graphie = (preuve or "").rsplit("alias_mention_master.csv:", 1)[-1]
         a = refs.alias.get(graphie)
@@ -427,6 +441,9 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
     regles = REGLES_EXACTES + REGLES_RELUES + ("compat_annexe_2026_alias",)
     marques = ", ".join(f"'{r}'" for r in regles)
     texte = refs.paires_texte()
+    par_cle: dict[str, set] = defaultdict(set)
+    for i, c in con.execute("SELECT DISTINCT id, cle FROM rangement_lu WHERE role = 'principal'"):
+        par_cle[c].add(i)
     fautes = {
         # Une paire absente du texte n'entre jamais, quel que soit son statut (F0-2 : aucun rapprochement).
         "T-FIL-TEXTE": [(de, vers) for de, vers in q(
@@ -434,7 +451,7 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
             if (de, vers) not in texte][:5],
         "T-FIL-RELUE": [(de, vers, (st, rp, rl), att) for de, vers, regle, preuve, st, rp, rl in q(
             f"SELECT de, vers, regle_id, preuve, statut, relu_par, relu_le FROM lien WHERE regle_id IN ({marques}) "
-            "ORDER BY de, vers") if (att := regle_relue(refs, regle, preuve, de, vers)) != (st, rp, rl)][:5],
+            "ORDER BY de, vers") if (att := regle_relue(refs, regle, preuve, de, vers, par_cle)) != (st, rp, rl)][:5],
         "T-FIL-STATUT": q(f"""SELECT lu.de, lu.vers, l.statut FROM lien_lu lu JOIN lien l ON l.de = lu.de
             AND l.vers = lu.vers AND l.nature = lu.nature WHERE l.statut NOT IN ({', '.join(repr(s) for s in EXPOSES)})
             LIMIT 5"""),
@@ -515,6 +532,12 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         # 11360 la règle est valide : le sabotage remplace le relecteur ; avant, il passait un lien propose en valide).
         con.execute("UPDATE lien SET statut = 'valide', relu_par = 'sabotage', relu_le = '2026-10-04' WHERE rowid = "
                     "(SELECT min(rowid) FROM lien WHERE regle_id = 'paysage_mention_master')")
+    elif nom == "fil_relu_hors_perimetre":
+        # La validation d'une règle (11360, échantillon des maths) étendue à un master hors de son périmètre de relecture.
+        r = ReferencesFil.charger().relues["paysage_mention_master"]
+        con.execute("UPDATE lien SET statut = ?, relu_par = ?, relu_le = ? WHERE rowid = (SELECT min(rowid) FROM lien "
+                    "WHERE regle_id = 'paysage_mention_master' AND statut = 'propose')",
+                    (r["statut"], r["relu_par"], r["relu_le"]))
     elif nom == "fil_niveau":
         # Un master relié à une mention de LICENCE.
         de = con.execute("SELECT de FROM lien WHERE regle_id = 'mention_master_annexe_2026' ORDER BY de").fetchone()[0]
