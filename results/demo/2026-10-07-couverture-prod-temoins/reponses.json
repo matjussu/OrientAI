@@ -1,0 +1,1239 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-07T18:04:17Z",
+ "tours": [
+  {
+   "temoin": "sante-infirmier",
+   "question": "Comment devenir infirmier ?",
+   "statut": 200,
+   "latence_s": 9.2,
+   "cout_usd": 0.031429,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier infirmier",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : les études de santé",
+     "n": 2,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « infirmier/ère »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.38"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Pour devenir infirmier ou infirmière, il te faut le **diplôme d'État d'infirmier** : c'est la formation minimale obligatoire pour exercer. Le niveau d'accès au métier est bac + 3.\n\n**Le parcours en bref :**\n- Le DE infirmier se prépare en **3 ans dans un IFSI** (institut de formation aux soins infirmiers), en lien avec l'université.\n- Les IFSI **sélectionnent sur dossier via Parcoursup**.\n- Quelques instituts proposent d'intégrer directement la 2e année du cursus après un PASS ou une LAS.\n- Il existe aussi une voie pour les titulaires du diplôme d'État d'aide-soignant ou d'auxiliaire de puériculture non titulaires du bac : après 3 années d'exercice, ils peuvent accéder au DE infirmier par une procédure spécifique (entretien et épreuves).\n\nDans ma base, il y a **344 formations** qui préparent ce diplôme, donc tu as du choix partout en France.\n\nSi tu veux, je peux te chercher les IFSI près de chez toi et te donner leurs chiffres (places, taux d'accès...). Tu habites où, et tu es en quelle classe ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 9773.9,
+     "conversation_id": "prod-couverture-sante-infirmier-34439f75",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier infirmier",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       },
+       {
+        "n": 2,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : les études de santé",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucune page officielle ne couvre la question"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.031429,
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "infirmier"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Comment devenir infirmier, admission en IFSI sur Parcoursup ?",
+         "theme": "T4"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "infirmier/ère",
+       "infirmier/ère",
+       "infirmier/ère"
+      ],
+      "metiers_rendus": [
+       "infirmier/ère"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "metier": "infirmier"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 1020,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "sante-bts-dietetique",
+   "question": "Quels métiers avec un BTS diététique et nutrition ?",
+   "statut": 200,
+   "latence_s": 11.19,
+   "cout_usd": 0.046479,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du BTS Diététique",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": null,
+     "erreur": "filtre_invalide",
+     "texte": "recherche refusée, je la reformule"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier diététicien",
+     "n": 2,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du BTS diététique et nutrition",
+     "n": 3,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « diététicien/ne »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.672"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Avec un **BTS diététique et nutrition**, le métier auquel ce diplôme donne directement accès, selon les données officielles de ma base, c'est :\n\n- **Diététicien / diététicienne** — c'est la formation minimale requise pour exercer ce métier, avec un niveau d'accès bac + 2. La fiche Onisep cite 2 formations minimales pour ce métier, dont le BTS diététique et nutrition dans ma base (l'autre étant le BUT génie biologique, parcours diététique et nutrition).\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nLe diététicien établit des bilans nutritionnels et des régimes adaptés, en cabinet, en hôpital, en maison de retraite, en restauration collective ou en milieu sportif.\n\n**Et après le BTS ?** La fiche Onisep indique qu'après ce BTS, il est possible de poursuivre en licence professionnelle ou en 3e année de BUT — utile si tu veux monter en compétence ou te spécialiser.\n\nDeux précisions honnêtes :\n- Ma base relie ce BTS à ce métier comme formation minimale ; elle ne dit pas ce que deviennent concrètement tous les diplômés, ni dans quels métiers précis ils se répartissent.\n- Je n'ai pas de chiffre officiel de salaire pour ce métier.\n\nIl y a 38 formations de ce BTS dans ma base. Tu veux que je cherche celles près de chez toi ? Dis-moi ta ville (et éventuellement jusqu'où tu es prêt·e à aller).\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 12335.0,
+     "conversation_id": "prod-couverture-sante-bts-dietetique-15003900",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du BTS Diététique",
+        "trouve": null,
+        "erreur": "filtre_invalide",
+        "texte_fin": "recherche refusée, je la reformule"
+       },
+       {
+        "n": 2,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier diététicien",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       },
+       {
+        "n": 3,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du BTS diététique et nutrition",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.046479,
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "BTS Diététique"
+        },
+        "erreur": "filtre_invalide"
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "diététicien"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "BTS diététique et nutrition"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "diététicien/ne",
+       "diététicien/ne"
+      ],
+      "metiers_rendus": [
+       "diététicien/ne",
+       "diététicien/ne"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "mention": "BTS Diététique"
+        },
+        "nb": null,
+        "candidats": null,
+        "caracteres": 156,
+        "erreur": "filtre_invalide"
+       },
+       {
+        "arguments": {
+         "metier": "diététicien"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 1009,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "mention": "BTS diététique et nutrition"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 357,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "info-licence",
+   "question": "Quels métiers après une licence informatique ?",
+   "statut": 200,
+   "latence_s": 40.15,
+   "cout_usd": 0.078281,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du licence Informatique",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 66,
+     "erreur": null,
+     "texte": "66 métiers trouvés"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence Informatique",
+     "n": 2,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 41,
+     "erreur": null,
+     "texte": "41 mentions de master"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « développeur/euse informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.12"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « médiateur/trice scientifique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.108"
+      },
+      {
+       "source": "procedure",
+       "id": "annexe_compat_licence_master_2026",
+       "nom": "MESR",
+       "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « chef/fe de projet informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.203"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « ingénieur/e logiciel »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.707"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « architecte des systèmes d'information »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.478"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « ingénieur/e machine learning (apprentissage automatique) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.8232"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « consultant/e informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.622"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « ingénieur/e système »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.13"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « product owner (responsable de produit numérique) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.7958"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « webmestre (administrateur/trice de site) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.422"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « analyste SOC »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.8262"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « architecte en cybersécurité »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.8263"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « cryptologue »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.720"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « délégué/ée à la protection des données (data protection officer) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.7932"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « expert/e en sécurité informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.459"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « data analyst (analyste de données) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.7930"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « data scientist (experte en mégadonnées) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.512"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « data manager (gestionnaire des données) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.613"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice de réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.665"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « ingénieur/e télécoms et réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.887"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « architecte réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.551"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice de base de données »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.14"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « consultant/e en informatique décisionnelle »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.916"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « statisticien/ne »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.461"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « ingénieur/e financier/ère »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.8220"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « concepteur/trice de jeux vidéo »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.885"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « animateur/trice 2D et 3D »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.778"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « chef/fe de projet multimédia »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.696"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « ingénieur/e calcul »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.206"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « ingénieur/e traitement de l'image »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.612"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « chargé/e d'études économiques »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.667"
+      },
+      {
+       "source": "procedure",
+       "id": "devenirenseignant_2026",
+       "nom": "Ministère de l'Éducation nationale",
+       "titre": "Enseigner au collège ou au lycée général : le Capes",
+       "provenance": "https://www.devenirenseignant.gouv.fr/enseigner-au-college-ou-au-lycee-general-le-capes-1394"
+      },
+      {
+       "source": "procedure",
+       "id": "devenirenseignant_2026",
+       "nom": "Ministère de l'Éducation nationale",
+       "titre": "Le master M2E : une formation professionnalisante pour les futurs enseignants et conseillers d’éducation",
+       "provenance": "https://www.devenirenseignant.gouv.fr/le-master-m2e-une-formation-professionnalisante-pour-les-futurs-enseignants-et-conseillers-d-1527"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Bonne question — voici ce que disent les données officielles (Onisep, ministère) sur les métiers accessibles après une licence Informatique.\n\n## Directement avec la licence (bac + 3)\n\nL'Onisep indique deux métiers dont la licence Informatique est la formation minimale : **développeur/euse informatique** (niveau d'accès au métier : bac + 2) et **médiateur/trice scientifique** (niveau d'accès : bac + 3). Attention, « formation minimale » veut dire nécessaire pour prétendre au métier, pas forcément suffisante.\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\n## Après un master (bac + 5)\n\nLa plupart des métiers du numérique passent par un master. La licence Informatique fait partie des licences que le ministère juge compatibles avec **41 mentions de master** (liste officielle 2026). Parmi celles qui ouvrent sur des métiers :\n\n- **Master Informatique** (220 masters de cette mention dans ma base) : chef/fe de projet informatique, ingénieur/e logiciel, architecte des systèmes d'information, ingénieur/e machine learning, consultant/e informatique, ingénieur/e système, product owner, webmestre… une trentaine de métiers au total\n- **Master Cybersécurité** : analyste SOC, architecte en cybersécurité, cryptologue, délégué/ée à la protection des données, expert/e en sécurité informatique\n- **Master Science des données** : data analyst, data scientist, data manager\n- **Master Réseaux et télécommunication** : administrateur/trice de réseaux, ingénieur/e télécoms et réseaux, architecte réseaux\n- **Master MIAGE** (informatique appliquée à la gestion) : administrateur/trice de base de données, consultant/e en informatique décisionnelle, chef/fe de projet informatique\n- **Master Mathématiques et applications** : data scientist, statisticien/ne, cryptologue, ingénieur/e financier/ère\n- **Master Audiovisuel, médias interactifs numériques, jeux** : concepteur/trice de jeux vidéo, animateur/trice 2D et 3D, chef/fe de projet multimédia\n- **Master Calcul haute performance, simulation** : ingénieur/e calcul\n- **Master Traitement du signal et des images** : ingénieur/e traitement de l'image\n- **Master MIASHS** (maths-info appliquées aux sciences humaines) : data scientist, chargé/e d'études économiques\n\n## L'enseignement aussi\n\nIl existe une voie vers l'enseignement : le concours externe du CAPES, section mathématiques, puis le master M2E, mention Professeur du second degré, mène au métier de professeur/e de maths ou de physique-chimie. Mais la voie reliée à la licence Informatique est celle des mathématiques seulement : celle de la physique-chimie n'est pas reliée. Le concours demande une licence (bac + 3) ; la section mathématiques évalue les mathématiques, et une licence Informatique n'y prépare pas à elle seule.\n\n## Deux précisions importantes\n\n- Tout ce qui précède, ce sont les **conditions d'accès** à ces métiers (le diplôme minimal pour y prétendre), pas un relevé de ce que font réellement les diplômés d'une licence info.\n- « Compatible » veut dire que la licence permet de candidater à ces masters, pas qu'elle garantit l'admission.\n\nJe n'ai pas de chiffre officiel de salaire pour ces métiers.\n\nTu veux que je te cherche des masters dans un domaine ou une ville en particulier ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master\n- Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 42876.7,
+     "conversation_id": "prod-couverture-info-licence-94def00c",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du licence Informatique",
+        "trouve": 66,
+        "erreur": null,
+        "texte_fin": "66 métiers trouvés"
+       },
+       {
+        "n": 2,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence Informatique",
+        "trouve": 41,
+        "erreur": null,
+        "texte_fin": "41 mentions de master"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.078281,
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Informatique",
+       "Cybersécurité",
+       "Science des données",
+       "Réseaux et télécommunication",
+       "Mathématiques et applications",
+       "Audiovisuel, médias interactifs numériques, jeux",
+       "Calcul haute performance, simulation",
+       "Traitement du signal et des images"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "licence Informatique"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "Informatique"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "développeur/euse informatique",
+       "médiateur/trice scientifique",
+       "chef/fe de projet informatique",
+       "ingénieur/e logiciel",
+       "architecte des systèmes d'information",
+       "ingénieur/e machine learning (apprentissage automatique)",
+       "consultant/e informatique",
+       "ingénieur/e système",
+       "product owner (responsable de produit numérique)",
+       "webmestre (administrateur/trice de site)",
+       "analyste SOC",
+       "architecte en cybersécurité",
+       "cryptologue",
+       "délégué/ée à la protection des données (data protection officer)",
+       "expert/e en sécurité informatique",
+       "data analyst (analyste de données)",
+       "data scientist (experte en mégadonnées)",
+       "data manager (gestionnaire des données)",
+       "administrateur/trice de réseaux",
+       "ingénieur/e télécoms et réseaux",
+       "architecte réseaux",
+       "administrateur/trice de base de données",
+       "consultant/e en informatique décisionnelle",
+       "chef/fe de projet informatique",
+       "data scientist (experte en mégadonnées)",
+       "statisticien/ne",
+       "cryptologue",
+       "ingénieur/e financier/ère",
+       "concepteur/trice de jeux vidéo",
+       "animateur/trice 2D et 3D",
+       "chef/fe de projet multimédia",
+       "ingénieur/e calcul",
+       "ingénieur/e traitement de l'image",
+       "data scientist (experte en mégadonnées)",
+       "chargé/e d'études économiques",
+       "professeur/e de maths ou de physique-chimie"
+      ],
+      "metiers_rendus": [
+       "développeur/euse informatique",
+       "médiateur/trice scientifique",
+       "animateur/trice 2D et 3D",
+       "chef/fe de projet multimédia",
+       "concepteur/trice de jeux vidéo",
+       "concepteur/trice de niveaux de jeu Web",
+       "concepteur/trice multimédia",
+       "designer/euse sonore",
+       "ingénieur/e calcul",
+       "analyste SOC",
+       "architecte en cybersécurité",
+       "cryptologue",
+       "délégué/ée à la protection des données (data protection officer)",
+       "expert/e en sécurité informatique",
+       "gestionnaire de crise cyber",
+       "administrateur/trice de logiciels de laboratoire",
+       "architecte big data (mégadonnées)",
+       "architecte des systèmes d'information",
+       "architecte produit industriel",
+       "architecte web",
+       "chargé/e des méthodes outils et qualité en informatique",
+       "chef/fe de produit technique en informatique",
+       "chef/fe de projet informatique",
+       "chef/fe de projet web-mobile",
+       "consultant/e SaaS (logiciel à la demande)",
+       "consultant/e informatique",
+       "formateur/trice en informatique",
+       "gestionnaire de parc informatique",
+       "informaticien/ne industriel/le",
+       "ingénieur/e financier/ère",
+       "ingénieur/e logiciel",
+       "ingénieur/e machine learning (apprentissage automatique)",
+       "ingénieur/e réalité virtuelle",
+       "ingénieur/e support",
+       "ingénieur/e système",
+       "ingénieur/e systèmes embarqués",
+       "ingénieur/e technico-commercial/e",
+       "ingénieur/e traitement de l'image",
+       "ingénieur/e télécoms et réseaux",
+       "ingénieur/e études et développement en logiciels de simulation",
+       "product owner (responsable de produit numérique)",
+       "spécialiste de l'accessibilité numérique",
+       "testeur/euse en informatique",
+       "webmestre (administrateur/trice de site)",
+       "data scientist (experte en mégadonnées)",
+       "gestionnaire actif/passif",
+       "responsable biométrie",
+       "responsable des produits structurés actions",
+       "statisticien/ne",
+       "statisticien/ne en analyse sensorielle",
+       "statisticien/ne en géomarketing",
+       "statisticien/ne industriel/le",
+       "économètre statisticien/ne",
+       "chargé/e d'études économiques",
+       "data manager (gestionnaire des données)",
+       "démographe",
+       "administrateur/trice de base de données",
+       "administrateur/trice de réseaux",
+       "consultant/e en informatique décisionnelle",
+       "gestionnaire de contrats informatiques",
+       "ingénieur/e technico-commercial/e en informatique",
+       "architecte réseaux",
+       "ingénieur/e intégration satellite",
+       "responsable du soutien logistique intégré",
+       "data analyst (analyste de données)",
+       "professeur/e de maths ou de physique-chimie"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "mention": "licence Informatique"
+        },
+        "nb": 66,
+        "candidats": null,
+        "caracteres": 6651,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [
+       "F7_voie"
+      ],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "maths-designation-actuariat-lyon",
+   "question": "Quels masters d'actuariat à Lyon ?",
+   "statut": 200,
+   "latence_s": 29.39,
+   "cout_usd": 0.066075,
+   "formations_designees": 1,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters actuariat",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 formation trouvée"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche ACTUARIAT, Université Claude Bernard - Lyon 1",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis encore la fiche ACTUARIAT, Université Claude Bernard - Lyon 1",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1601962N73AH",
+       "nom": "Actuariat",
+       "etablissement": "Université Claude Bernard - Lyon 1",
+       "ville": "Lyon",
+       "sources_ids": [
+        "page_publique_monmaster",
+        "monmaster_2025",
+        "insersup"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:1601962N73AH",
+         "espace": "mm",
+         "nom": "Actuariat",
+         "specialite": null,
+         "etablissement": "Université Claude Bernard - Lyon 1",
+         "commune": "Lyon",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 18,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 70,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 788,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0691774D/1601962N73AH/detail"
+           }
+          },
+          {
+           "champ": "acceptes_total",
+           "libelle": "Admis",
+           "session": "2025",
+           "valeur": 70,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "insertion.effectif_poursuivants",
+           "libelle": "Insertion, diplômés qui poursuivent (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 21,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.effectif_sortants",
+           "libelle": "Insertion, diplômés sortis des études, suivis à 12 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 58,
+           "unite": "effectif",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_12m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 12 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 79.31,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_18m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 18 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 82.76,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_salarie_fr_6m",
+           "libelle": "Insertion, taux d'emploi salarié en France à 6 mois (InserSup, promotion 2024, ACTUARIAT)",
+           "session": null,
+           "valeur": 75.86,
+           "unite": "pct",
+           "source": {
+            "id": "insersup",
+            "libelle": "InserSup (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20(promo%3D%222024%22%20or%20promo%3D%222023%22)"
+           }
+          },
+          {
+           "champ": "part_acceptes_but",
+           "libelle": "Part d'admis venant de BUT",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_licence_generale",
+           "libelle": "Part d'admis venant de licence générale",
+           "session": "2025",
+           "valeur": 85.7,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_licence_pro",
+           "libelle": "Part d'admis venant de licence professionnelle",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_meme_etablissement",
+           "libelle": "Part d'admis venant du même établissement",
+           "session": "2025",
+           "valeur": 77.1,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "part_acceptes_femmes",
+           "libelle": "Part de femmes parmi les admis",
+           "session": "2025",
+           "valeur": 21.4,
+           "unite": "pct",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "propositions_total",
+           "libelle": "Propositions d'admission",
+           "session": "2025",
+           "valeur": 96,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Dans ma base, il n'y a qu'un seul master d'actuariat à Lyon (j'ai cherché dans un rayon de 50 km autour de la ville) :\n\n**Master ACTUARIAT — Université Claude Bernard Lyon 1**\n\nLes chiffres de sa fiche :\n- **Capacité d'accueil** : 70 places (campagne en cours)\n- **Candidatures** : 788 lors de la campagne précédente\n- **Taux d'accès** : 18 % (campagne précédente) — c'est la part des candidats qui ont reçu une proposition, pas une probabilité d'être admis pour toi\n- **Admis** : 70 (session 2025), dont 85,7 % venaient d'une licence générale et 77,1 % du même établissement (Lyon 1)\n- **Alternance** : non (session 2025)\n- **Insertion** (InserSup, promotion 2024, pour l'ensemble du master Actuariat de Lyon 1) : 82,76 % des diplômés sortis des études en emploi salarié en France à 18 mois (79,31 % à 12 mois, 75,86 % à 6 mois)\n\nC'est une formation très demandée : 788 candidatures pour 70 admis, avec un rang du dernier appelé à 142 lors de la campagne précédente.\n\nSi tu es ouvert à d'autres villes, je peux chercher les masters d'actuariat ailleurs en France, ou te dire quelles licences mènent vers ce master."
+    },
+    {
+     "type": "done",
+     "latency_ms": 31638.4,
+     "conversation_id": "prod-couverture-maths-designation-actuariat-lyon-563beec1",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters actuariat",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 formation trouvée"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche ACTUARIAT, Université Claude Bernard - Lyon 1",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis encore la fiche ACTUARIAT, Université Claude Bernard - Lyon 1",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 8,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.066075,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Actuariat",
+       "Actuariat",
+       "Actuariat",
+       "Actuariat"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "mention_contient": "actuariat",
+         "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "mm:1601962N73AH"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "mm:1601962N73AH"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_avant": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "2c02078a5e79",
+  "base_sha_fichier": "fd46fb1a0ff4",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "77ab04b31eb8",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "2c02078a5e79",
+  "base_sha_fichier": "fd46fb1a0ff4",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "77ab04b31eb8",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 4,
+  "instances_attendues": 1
+ },
+ "cout_total_usd": 0.2223,
+ "fin": "2026-10-07T18:05:52Z"
+}

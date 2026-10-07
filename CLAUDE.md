@@ -6,7 +6,12 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
 
 ## 1. Statut (07/10/2026)
 
-- **Prod : version v2i depuis le 07/10 à 15h59 Paris** (Métiers v0.6, sources citées par lien,
+- **Prod : couverture info et santé, lots 1 et 2, depuis le 07/10 à 20h03 Paris** (`docs/couverture/`, ordre
+  2026-10-07-1611, go de Matteo 11795 ; merge `30c681f4`, déploiement Railway `0198c832`, `src_v2_sha 2c02078a5e79`,
+  base `fd46fb1a0ff4` (canonique `77ab04b31eb8`) dans `data/embeddings/base_c_20261007_couverture/`, prompt v6
+  inchangé). Toujours la v2i. Retour arrière : revert de `30c681f4` ET variable `ORIENTIA_BASE_C_PATH` remise sur
+  `base_c_20261005_metiers/`, d'un bloc (`docs/couverture/PROCEDURE-prod-lots-1-2.md`, section 6).
+- **Version v2i depuis le 07/10 à 15h59 Paris** (Métiers v0.6, sources citées par lien,
   `docs/metiers/CONTRAT-metiers-v06.md` ; go de Matteo 11753 ; merge `e22929fc`, déploiement Railway `f5a6a405`,
   `src_v2_sha 7f241fce98a1`, prompt v6 `733f41e451a5`, base inchangée `c44cb994d85e`). **Ce code ne sert que la v2i** :
   `ORIENTIA_V2_VERSION=v2h` refuse de démarrer ; retour arrière = revert du merge `e22929fc` (procédure :
