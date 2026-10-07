@@ -77,6 +77,43 @@ def test_crochets_formes_variees():
     assert vf.normaliser_crochets("a [[ m-1 ]] b", connus) == "a [[m-1]] b"
     assert vf.normaliser_crochets("a [[x → y]] b", connus) == "a  b"
     assert vf.normaliser_crochets("a [[m-1]] b", connus) == "a [[m-1]] b"
+    assert vf.normaliser_crochets("a [[mm:1601962N73AH]] b", connus) == "a [[mm:1601962N73AH]] b"
+    assert vf.normaliser_crochets("a [[psup:1, m-1]] b", connus) == "a [[psup:1]] [[m-1]] b"
+
+
+ARCHIVES_DESIGNATION = ("2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+                        "2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+                        "2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+                        "2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+                        "2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+                        "2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json")
+
+
+@SANS_BASE
+def test_normalisation_ne_change_aucune_formation_designee(rejeu):
+    """Revérification du 07/10 soir : la désignation (`pipeline._designer`) lit les marqueurs `[[psup:...]]` /
+    `[[mm:...]]` APRÈS `rendre_citations_v06` ; la première version de C1 les retirait (leur deux-points n'est pas dans
+    `CITATION`), soit 101 lignes rendues changées sur les bancs maths du 06/10 et le rebanc du 07/10. Sur chaque tour
+    archivé, les formations désignées doivent être les mêmes avant et après le rendu des citations, et au moins un tour
+    doit en désigner (sinon le test ne prouve rien)."""
+    from src.v2 import designation as des
+    from src.v2.pipeline import EtatConversation
+    tours, designees = 0, 0
+    for a in ARCHIVES_DESIGNATION:
+        d = json.loads((RACINE / "results/demo" / a).read_text(encoding="utf-8"))
+        for c in d["conversations"]:
+            etat = EtatConversation()
+            for t in c["tours"]:
+                for o in t["outils"]:
+                    if o.get("execute", True):
+                        rejeu.executer(o, etat)
+                if not t.get("reponse_brute"):
+                    continue
+                avant = des.designer(t["reponse_brute"], etat.ids_rendus)["valides"]
+                assert des.designer(rendu(rejeu, t, etat), etat.ids_rendus)["valides"] == avant, f"{a} {c['id']}"
+                tours += 1
+                designees += len(avant)
+    assert tours >= 60 and designees >= 20, (tours, designees)
 
 
 # ── 2. Total des masters compatibles, P2 Q1.1 ──────────────────────────────────────────────────────────────────────
@@ -107,3 +144,25 @@ def test_niveau_dit_celui_du_metier(rejeu):
     assert ("niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en "
             "formation).") in r.texte
     assert "niveau d'accès (fiche Onisep)" not in r.texte
+
+
+# ── 5. Candidats d'un nom non exact, P3 Q8.1 (B11) ─────────────────────────────────────────────────────────────────
+@SANS_BASE
+def test_candidats_trouves_par_un_autre_nom_le_disent(rejeu):
+    """« ingénieur » : 25 candidats (12 listés, « et 13 autres » : compte juste, mesuré le 07/10 soir), dont 11 qui ne
+    portent le mot que dans un autre nom de leur fiche Onisep (actuaire par « ingénieur en assurances »). Le libellé
+    disait « dont le nom contient ces mots », et le modèle l'a recopié (P3 Q8.1). Chaque ligne non marquée doit porter
+    les mots dans son libellé ; chaque ligne marquée, non."""
+    from src.v2 import metiers as mt
+    from src.v2.pipeline import EtatConversation
+    t, _ = tour_rejoue(rejeu, 3, "Q8")
+    (archive,) = [o for o in t["outils"] if o["arguments"] == {"metier": "ingénieur"}]
+    assert "Métiers reliés dont le nom contient ces mots :" in archive["texte"] and "(et 13 autres)" in archive["texte"]
+    r = rejeu.outils.executer("metiers", json.dumps({"metier": "ingénieur"}), EtatConversation())
+    assert mt.NOM_NON_EXACT.format(metier="ingénieur") in r.texte and "(et 13 autres)" in r.texte
+    lignes = [lg[2:] for lg in r.texte.split("\n") if lg.startswith("- ")]
+    marquees = [lg for lg in lignes if lg.endswith(mt.PAR_AUTRE_NOM)]
+    assert len(lignes) == mt.MAX_CANDIDATS and len(marquees) == 8                     # 8 des 12 premiers, mesuré
+    assert "actuaire" + mt.PAR_AUTRE_NOM in lignes
+    for lg in lignes:
+        assert ("ingénieu" in lg.lower().replace(mt.PAR_AUTRE_NOM, "")) == (lg not in marquees), lg

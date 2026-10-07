@@ -41,8 +41,12 @@ METIER_PAS_RELIE = ("« {metier} » : je n'ai pas encore relié ce métier aux f
                     f"relecture : {RELIES}).")
 PLUSIEURS_FICHES = ("« {metier} » est le nom de plusieurs fiches métiers de l'Onisep ; je ne choisis pas à ta place. "
                     "Fiches :")
-NOM_NON_EXACT = ("« {metier} » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom contient ces "
-                 "mots :")
+# Rebanc du 07/10 soir (P3 Q8.1, B11) : « dont le nom contient ces mots » était faux pour 11 des 25 candidats de
+# « ingénieur », trouvés par un autre nom de leur fiche (actuaire par « ingénieur en assurances »), et le modèle l'a
+# recopié ; la ligne d'un tel candidat le dit (PAR_AUTRE_NOM).
+NOM_NON_EXACT = ("« {metier} » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom, ou un autre nom "
+                 "de leur fiche Onisep, contient ces mots :")
+PAR_AUTRE_NOM = " (par un autre nom de sa fiche Onisep)"
 RAPPELER = "Rappelle metiers avec le nom exact du métier voulu."
 ATTRIBUTION = "Source des métiers cités : {source}, licence {licence}."
 ATTRIBUTION_ETAPES = "Source des étapes vers {metier} : {source}."
@@ -509,22 +513,34 @@ def depuis_formation(con, par_id: dict, fid: str | None, mention: str | None) ->
     return texte, _meta(con, metiers, sens, par_metier, minimale, couples, textes, masters)
 
 
+def _mots(f: str) -> list[str]:
+    return [m.rstrip("S") for m in f.split() if m not in _VIDES]
+
+
+def _contient(cles: list[list[str]], f: str) -> bool:
+    mf = _mots(f)
+    return any(c and all(any(len(min(q, m, key=len)) >= 4 and abs(len(q) - len(m)) <= 2
+                             and (q.startswith(m) or m.startswith(q)) for m in mf)
+                         for q in c)
+               for c in cles)
+
+
 def _proches(t: TableNoms, nom: str) -> list[str]:
     """Métiers relus dont un nom contient tous les mots du nom demandé, au genre près (un mot vaut l'autre s'il en est le
     début à deux lettres près : « professeur » et « professeure », « statisticien » et « statisticienne » ; pas « math »
     et « mathématicien »). Propositions, jamais une réponse."""
-    def mots(f: str) -> list[str]:
-        return [m.rstrip("S") for m in f.split() if m not in _VIDES]
-    cles = [mots(c) for c in formes_nom(nom)]
+    cles = [_mots(c) for c in formes_nom(nom)]
     out = set()
     for f, noeuds in t.porteurs.items():
-        mf = mots(f)
-        for c in cles:
-            if c and all(any(len(min(q, m, key=len)) >= 4 and abs(len(q) - len(m)) <= 2
-                             and (q.startswith(m) or m.startswith(q)) for m in mf)
-                         for q in c):
-                out |= noeuds
+        if _contient(cles, f):
+            out |= noeuds
     return sorted(out, key=lambda n: t.libelle[n])
+
+
+def _par_libelle(t: TableNoms, noeud: str, nom: str) -> bool:
+    """Le libellé Onisep du métier contient-il lui-même les mots (même règle que `_proches`) ?"""
+    cles = [_mots(c) for c in formes_nom(nom)]
+    return any(_contient(cles, f) for f in formes_nom(t.libelle[noeud]))
 
 
 def _public_transition(niveau_eleve: str | None) -> list[str]:
@@ -554,7 +570,9 @@ def vers_parcours(con, table: TableNoms, metier: str, niveau_eleve: str | None =
         proches = _proches(table, metier)
         if proches:
             reste = len(proches) - MAX_CANDIDATS
-            lignes = [NOM_NON_EXACT.format(metier=metier), *[f"- {table.libelle[x]}" for x in proches[:MAX_CANDIDATS]],
+            lignes = [NOM_NON_EXACT.format(metier=metier),
+                      *[f"- {table.libelle[x]}" + ("" if _par_libelle(table, x, metier) else PAR_AUTRE_NOM)
+                        for x in proches[:MAX_CANDIDATS]],
                       *([f"(et {reste} autres)"] if reste > 0 else []), RAPPELER]
             return "\n".join(lignes), _meta(con, [], False, candidats=[table.libelle[x] for x in proches])
         flous = difflib.get_close_matches(norme_libelle(metier), list(table.porteurs), n=5, cutoff=0.6)

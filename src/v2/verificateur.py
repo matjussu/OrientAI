@@ -1628,14 +1628,18 @@ def normaliser_crochets(texte: str, connus) -> str:
     """Un `[[...]]` qui n'est pas UN identifiant (flèche, espace, deux identifiants, virgule) est ramené à ses
     identifiants connus de la conversation, chacun entre ses crochets, ou retiré s'il n'en a aucun : jamais affiché tel
     quel. Mesure du 07/10 (rebanc des lots 1-2, P1 Q3.1) : « [[m-039a9a23 → m-65e03a10]] » restait dans la réponse
-    rendue, le rendu ne reconnaissant que `CITATION`. Levier `crochets_mal_formes_laisses`."""
+    rendue, le rendu ne reconnaissant que `CITATION`. Levier `crochets_mal_formes_laisses`.
+    Un crochet à UN jeton n'est jamais touché, et un marqueur de désignation (`[[psup:...]]`, `[[mm:...]]`) est gardé :
+    `pipeline._designer` les lit après ce rendu. Revérification du 07/10 soir : la première version les retirait (101
+    lignes rendues changées sur les bancs maths du 06/10 et le rebanc du 07/10, formations désignées perdues)."""
+    from src.v2.designation import MARQUEUR
     if _sabotage() == "crochets_mal_formes_laisses":
         return texte
 
     def un(m):
-        if CITATION.fullmatch(m.group(0)):
+        if _JETON_ID.fullmatch(m.group(1)):
             return m.group(0)
-        ids = [t for t in _JETON_ID.findall(m.group(1)) if t in connus]
+        ids = [t for t in _JETON_ID.findall(m.group(1)) if t in connus or MARQUEUR.fullmatch(f"[[{t}]]")]
         if re.search(r"→|->|=>", m.group(1)):
             ids = ids[-1:]                    # « a → b » : le modèle se corrige, l'identifiant visé est le dernier
         return " ".join(f"[[{i}]]" for i in dict.fromkeys(ids))
