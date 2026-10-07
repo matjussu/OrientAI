@@ -38,7 +38,8 @@ PRICES = {
     "mistral-medium-2604": (1.5, 7.5),
     "mistral-small-2603": (0.15, 0.6),
     # docs.mistral.ai/models/zai-glm-5-3, lu le 25/09/2026 à 17h18 UTC (CONTRAT-etape3 section 9) : 1,4 entrée
-    # (0,14 en cache, non compté : coût surestimé), 4,4 sortie.
+    # (0,14 en cache : PRICES_CACHE, compté par comptage.cout_facture depuis le 06/10 ; ce tarif plein seul, lu par
+    # src/api/v2.cout_usd et le lanceur, surestime l'entrée servie en cache), 4,4 sortie.
     "zai-glm-5-3": (1.4, 4.4),
     "mistral-large-2512": (0.5, 1.5),   # mistral.ai/pricing lu le 23/09 (src/eval/grille_d.py), version non precisee
     "mistral-embed-2312": (0.1, 0.0),   # docs.mistral.ai/models/mistral-embed-23-12, lu le 25/09/2026
@@ -46,6 +47,11 @@ PRICES = {
     # Compte en « entree » = nombre d'appels : 10 000 USD par million d'appels = 0,01 USD l'appel.
     "openai-web-search": (10_000.0, 0.0),
 }
+
+# Tarif de l'entrée servie en cache, USD par million de tokens. docs.mistral.ai/models/zai-glm-5-3, relu le 06/10/2026 par
+# Claudette et par Jarvis (« Cached input : $0.14 ») ; compté par `comptage.cout_facture` (décision de Jarvis du 06/10).
+PRICES_CACHE = {"zai-glm-5-3": 0.14}
+
 
 # Historique rejoue a chaque tour, en messages (le serving garde les 6 derniers).
 HISTORY_WINDOW = 6

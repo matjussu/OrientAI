@@ -1,0 +1,8 @@
+{"affirmations": [
+{"texte": "La base ne dit pas ce que deviennent les diplômés", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "Dit par la sortie metiers."},
+{"texte": "Le master Mathématiques et applications de l'Université Paris-Est Créteil existe dans la base", "verdict": "JUSTE", "famille": "", "preuve": "[mm:1501103J3WM1] MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil", "explication": "Dit par la sortie chercher_masters."},
+{"texte": "« ingénieur » n'existe pas sous ce nom exact dans la base", "verdict": "JUSTE", "famille": "", "preuve": "« ingénieur » n'est le nom exact d'aucun métier de ma base.", "explication": "Dit par la sortie 2."},
+{"texte": "Ingénieur/e financier/ère a pour formation minimale le master Mathématiques et applications", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès : bac + 5", "explication": "Ligne m-f96272e3 sous ce master."},
+{"texte": "Ingénieur/e traitement de l'image a pour formation minimale le master Mathématiques et applications", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès : bac + 5", "explication": "Ligne m-82b9e826 sous ce master."},
+{"texte": "Deux métiers de cette liste portent « ingénieur » dans leur nom", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès : bac + 5 ; sa fiche en cite 13)", "explication": "La liste du master ne contient que ces deux métiers « ingénieur »."}
+]}

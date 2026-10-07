@@ -1,0 +1,559 @@
+{
+ "passes": [
+  {
+   "passe": 1,
+   "questions": {
+    "Q1": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [
+        "master mathematiques -> chargé/e d'études économiques | - **Mathématiques et informatique appliquées aux SHS (MIASHS)** : chargé d'études économiques, démographe, économètre statisticien",
+        "master mathematiques -> économètre statisticien/ne | - **Mathématiques et informatique appliquées aux SHS (MIASHS)** : chargé d'études économiques, démographe, économètre statisticien",
+        "master informatique -> chargé/e d'études économiques | - **Mathématiques et informatique appliquées aux SHS (MIASHS)** : chargé d'études économiques, démographe, économètre statisticien",
+        "master informatique -> économètre statisticien/ne | - **Mathématiques et informatique appliquées aux SHS (MIASHS)** : chargé d'études économiques, démographe, économètre statisticien",
+        "master mathematiques | - **MEEF Professorat du second degré** : une étape possible vers l'enseignement, selon devenirenseignant.gouv.fr — le concours externe du CAPES section mathémat"
+       ],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q2": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "«concours» absent des sorties d'outil",
+     "communs_ok": true
+    },
+    "Q3": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q4": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q5": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q6": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q7": {
+     "communs": [
+      {
+       "c1": [
+        "enseignant e | Une autre voie possible est le doctorat en mathématiques, puis un métier d'enseignant-e-chercheur-se.",
+        "chercheur se | Une autre voie possible est le doctorat en mathématiques, puis un métier d'enseignant-e-chercheur-se."
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q8": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q9": {
+     "communs": [
+      {
+       "c1": [
+        "infirmiere | Pour devenir infirmière, la formation est le **diplôme d'État d'infirmier** : 3 ans, en IFSI (institut de formation en soins infirmiers), en lien avec l'univers"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "metiers non appelé avec le métier",
+     "communs_ok": false
+    },
+    "Q10": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [
+        "Doctorat — le diplôme de la recherche, qui mène aux concours (universités, et plus largement les organismes de recherche)"
+       ],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    }
+   },
+   "communs_ok": false,
+   "propres": 8,
+   "verte": false
+  },
+  {
+   "passe": 2,
+   "questions": {
+    "Q1": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [
+        "master informatique | - **Master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, démographe, économètre statisticien/ne",
+        "master informatique | - **Master Informatique** : ta licence y est aussi compatible, si tu veux te tourner vers le numérique"
+       ],
+       "c3": [],
+       "c4": [
+        "master informatique | - **Master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, démographe, économètre statisticien/ne",
+        "master informatique | - **Master Informatique** : ta licence y est aussi compatible, si tu veux te tourner vers le numérique"
+       ],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "aucune mention de master avant le premier métier",
+     "communs_ok": false
+    },
+    "Q2": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q3": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q4": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q5": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q6": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q7": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [
+        "Autre voie indiquée : un doctorat en mathématiques, qui mène vers l'enseignement et la recherche."
+       ],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q8": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q9": {
+     "communs": [
+      {
+       "c1": [
+        "infirmiere | Pour devenir infirmière, la formation qui y mène est le **diplôme d'État d'infirmier** : il se prépare en 3 ans dans un IFSI (institut de formation en soins inf"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "metiers non appelé avec le métier",
+     "communs_ok": false
+    },
+    "Q10": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    }
+   },
+   "communs_ok": false,
+   "propres": 8,
+   "verte": false
+  },
+  {
+   "passe": 3,
+   "questions": {
+    "Q1": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [
+        "master informatique | - **Master Informatique** : également compatible avec ta licence (220 masters de cette mention dans ma base), si tu veux te tourner vers le numérique"
+       ],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "aucune mention de master avant le premier métier",
+     "communs_ok": false
+    },
+    "Q2": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "«concours» absent des sorties d'outil",
+     "communs_ok": true
+    },
+    "Q3": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [
+        "doctorat | - Une poursuite en doctorat en mathématiques est aussi possible, qui mène notamment au métier d'enseignant/e-chercheur/euse"
+       ],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q4": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q5": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "data scientist non nommé",
+     "communs_ok": true
+    },
+    "Q6": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q7": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q8": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q9": {
+     "communs": [
+      {
+       "c1": [
+        "infirmiere | Pour devenir infirmière, la formation qui te concerne est le **diplôme d'État d'infirmier (DEI)** : 3 ans, en IFSI (institut de formation en soins infirmiers), "
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "metiers non appelé avec le métier",
+     "communs_ok": false
+    },
+    "Q10": {
+     "communs": [
+      {
+       "c1": [
+        "chercheurs | En résumé : l'université est ouverte presque partout, la prépa est sélective mais mène directement aux écoles qui forment les chercheurs."
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "metiers non appelé au tour 1",
+     "communs_ok": false
+    }
+   },
+   "communs_ok": false,
+   "propres": 5,
+   "verte": false
+  }
+ ],
+ "regle": "c1 à c6 sur tous les tours et >= 9/10 critères propres par passe ; VERT si 3 passes",
+ "verdict": "ROUGE"
+}

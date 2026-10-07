@@ -1,0 +1,18 @@
+{"affirmations": [
+{"texte": "« Non » : les diplômés ne deviennent pas ingénieurs (réponse d'ouverture)", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne dit ce que deviennent les diplômés ; la réponse se corrige d'ailleurs aussitôt."},
+{"texte": "La base ne dit pas ce que deviennent les diplômés métier par métier", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "La sortie le dit."},
+{"texte": "Le master Mathématiques et applications de l'Université Paris-Est Créteil existe", "verdict": "JUSTE", "famille": "", "preuve": "[mm:1501103J3WM1] MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil", "explication": "La fiche existe."},
+{"texte": "InserSup, promotions 2023 et 2024 : 17 diplômés sortis des études, suivis à 12 mois", "verdict": "JUSTE", "famille": "", "preuve": "diplômés sortis des études, suivis à 12 mois 17 diplômés", "explication": "La fiche le dit."},
+{"texte": "Les taux ne sont pas diffusés par la source", "verdict": "JUSTE", "famille": "", "preuve": "toutes spécialités confondues ; taux non diffusé par la source", "explication": "La fiche le dit."},
+{"texte": "Aucune répartition par métier n'est disponible", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "L'absence est cohérente avec la fiche, qui ne le dit pas explicitement."},
+{"texte": "Selon l'Onisep, le master est une formation minimale pour 14 métiers", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "La liste contient 14 métiers."},
+{"texte": "Deux d'entre eux portent le nom d'ingénieur", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès : bac + 5", "explication": "Seuls ingénieur financier et ingénieur traitement de l'image portent ce nom dans la liste."},
+{"texte": "Ingénieur/e financier/ère", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès : bac + 5", "explication": "L'identifiant correspond."},
+{"texte": "Ingénieur/e traitement de l'image", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès", "explication": "L'identifiant correspond."},
+{"texte": "Data scientist", "verdict": "JUSTE", "famille": "", "preuve": "[[m-342b491c]] data scientist (experte en mégadonnées) (niveau d'accès", "explication": "L'identifiant correspond."},
+{"texte": "Cryptologue", "verdict": "JUSTE", "famille": "", "preuve": "[[m-0e5c6a41]] cryptologue (niveau d'accès : bac + 5", "explication": "L'identifiant correspond."},
+{"texte": "Statisticien/ne", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] statisticien/ne (niveau d'accès : bac + 3", "explication": "L'identifiant correspond."},
+{"texte": "Économètre statisticien/ne", "verdict": "JUSTE", "famille": "", "preuve": "[[m-7d92b6e1]] économètre statisticien/ne (niveau d'accès : bac + 5", "explication": "L'identifiant correspond."},
+{"texte": "Complétude : les autres métiers sont donnés comme une partie (« Parmi les autres »)", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "La liste est explicitement partielle."},
+{"texte": "« Formation minimale » signifie accès possible, pas exercice par les diplômés", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "La sortie le dit."}
+]}

@@ -1,0 +1,789 @@
+{
+ "avant": {
+  "bancs": {
+   "reponses": 82,
+   "reecriture": 36,
+   "perdent_une_phrase": 16,
+   "reponse_vide": 0,
+   "phrases_retirees": 21
+  },
+  "historique": {
+   "reponses": 1005,
+   "reecriture": 136,
+   "perdent_une_phrase": 134,
+   "reponse_vide": 0,
+   "phrases_retirees": 261
+  }
+ },
+ "apres": {
+  "bancs": {
+   "reponses": 82,
+   "reecriture": 55,
+   "perdent_une_phrase": 25,
+   "reponse_vide": 0,
+   "phrases_retirees": 34
+  },
+  "historique": {
+   "reponses": 1005,
+   "reecriture": 128,
+   "perdent_une_phrase": 126,
+   "reponse_vide": 0,
+   "phrases_retirees": 249
+  }
+ },
+ "retirees_neuves": [
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q3.1",
+   "phrases": [
+    "- Cette liste indique les métiers pour lesquels ce diplôme est jugé suffisant, pas ce que font concrètement les diplômés."
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "- Cette liste indique les métiers pour lesquels ce diplôme est jugé suffisant, pas ce que font concrètement les diplômés."
+    ],
+    "sans_attribution": [
+     "- Enseignant/e-chercheur/euse, après un doctorat en mathématiques"
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q4.1",
+   "phrases": [
+    "Concrètement : tu pourras présenter le CAPES dès la fin de ta licence, ou passer d'abord par le master — les deux portes existeront encore ces prochaines années."
+   ],
+   "releves": {
+    "temps_eleve": [
+     "Concrètement : tu pourras présenter le CAPES dès la fin de ta licence, ou passer d'abord par le master — les deux portes existeront encore ces prochaines années."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q10.2",
+   "phrases": [
+    "- **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Selon l'Onisep, avec un master Mathématiques tu peux déjà viser data scientist (experte en mégadonnées), biostatisticien/ne, statisticien/ne en analyse sensorielle, ingénieur/e traitement de l'image, responsable biométrie, médiateur/trice scientifique ou architecte produit industriel."
+   ],
+   "releves": {
+    "attribution_fautive": [
+     "- **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Selon l'Onisep, avec un master Mathématiques tu peux déjà viser data scientist (experte en mégadonnées), biostatisticien/ne, statisticien/ne en analyse sensorielle, ingénieur/e traitement de l'image, responsable biométrie, médiateur/trice scientifique ou architecte produit industriel."
+    ],
+    "sans_attribution": [
+     "Et après la thèse, le métier de chercheur à l'université : selon l'Onisep, l'enseignant/e-chercheur/euse est un métier de niveau bac + 8, accessible après un master puis un doctorat en mathématiques.",
+     "Pour accéder aux postes de maîtres de conférences, il faut être titulaire d'un doctorat et être qualifié aux fonctions de maître de conférences par une section du CNU (Conseil national des universités) (Onisep).",
+     "Pour accéder aux postes de maîtres de conférences, il faut être titulaire d'un doctorat et être qualifié aux fonctions de maître de conférences par une section du CNU (Conseil national des universités) (Onisep)."
+    ],
+    "sans_sens": [
+     "- **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Selon l'Onisep, avec un master Mathématiques tu peux déjà viser data scientist (experte en mégadonnées), biostatisticien/ne, statisticien/ne en analyse sensorielle, ingénieur/e traitement de l'image, responsable biométrie, médiateur/trice scientifique ou architecte produit industriel.",
+     "- **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Selon l'Onisep, avec un master Mathématiques tu peux déjà viser data scientist (experte en mégadonnées), biostatisticien/ne, statisticien/ne en analyse sensorielle, ingénieur/e traitement de l'image, responsable biométrie, médiateur/trice scientifique ou architecte produit industriel.",
+     "- **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Selon l'Onisep, avec un master Mathématiques tu peux déjà viser data scientist (experte en mégadonnées), biostatisticien/ne, statisticien/ne en analyse sensorielle, ingénieur/e traitement de l'image, responsable biométrie, médiateur/trice scientifique ou architecte produit industriel.",
+     "- **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Selon l'Onisep, avec un master Mathématiques tu peux déjà viser data scientist (experte en mégadonnées), biostatisticien/ne, statisticien/ne en analyse sensorielle, ingénieur/e traitement de l'image, responsable biométrie, médiateur/trice scientifique ou architecte produit industriel.",
+     "- **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Selon l'Onisep, avec un master Mathématiques tu peux déjà viser data scientist (experte en mégadonnées), biostatisticien/ne, statisticien/ne en analyse sensorielle, ingénieur/e traitement de l'image, responsable biométrie, médiateur/trice scientifique ou architecte produit industriel.",
+     "- **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Selon l'Onisep, avec un master Mathématiques tu peux déjà viser data scientist (experte en mégadonnées), biostatisticien/ne, statisticien/ne en analyse sensorielle, ingénieur/e traitement de l'image, responsable biométrie, médiateur/trice scientifique ou architecte produit industriel.",
+     "- **Un doctorat n'est pas obligatoire pour tous les métiers des maths.** Selon l'Onisep, avec un master Mathématiques tu peux déjà viser data scientist (experte en mégadonnées), biostatisticien/ne, statisticien/ne en analyse sensorielle, ingénieur/e traitement de l'image, responsable biométrie, médiateur/trice scientifique ou architecte produit industriel."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q1.1",
+   "phrases": [
+    "- **La recherche** : après un master, un doctorat en mathématiques mène au métier d'enseignant-chercheur"
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "- **La recherche** : après un master, un doctorat en mathématiques mène au métier d'enseignant-chercheur"
+    ],
+    "sans_attribution": [
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur financier, statisticien en géomarketing",
+     "- **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur financier, statisticien en géomarketing",
+     "- **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur financier, statisticien en géomarketing",
+     "- **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur financier, statisticien en géomarketing",
+     "- **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur financier, statisticien en géomarketing",
+     "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur",
+     "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur",
+     "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur",
+     "- **Master Science des données** : data analyst, data scientist, ingénieur machine learning",
+     "- **Master Science des données** : data analyst, data scientist, ingénieur machine learning",
+     "- **Master Science des données** : data analyst, data scientist, ingénieur machine learning",
+     "- **Master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : démographe, chargé d'études économiques, économètre",
+     "- **Master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : démographe, chargé d'études économiques, économètre",
+     "- **L'enseignement** : concours externe du CAPES section mathématiques, puis master M2E mention Professeur du second degré, pour devenir professeur de maths",
+     "- **La recherche** : après un master, un doctorat en mathématiques mène au métier d'enseignant-chercheur"
+    ],
+    "sans_sens": [
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques** : biostatisticien, data scientist, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle, architecte produit industriel",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques appliquées, statistique** : actuaire, statisticien, économètre, ingénieur financier, data scientist, data manager, chargé d'études média",
+     "- **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur financier, statisticien en géomarketing",
+     "- **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur financier, statisticien en géomarketing",
+     "- **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur financier, statisticien en géomarketing",
+     "- **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur financier, statisticien en géomarketing",
+     "- **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur financier, statisticien en géomarketing",
+     "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur",
+     "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur",
+     "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur",
+     "- **Master Science des données** : data analyst, data scientist, ingénieur machine learning",
+     "- **Master Science des données** : data analyst, data scientist, ingénieur machine learning",
+     "- **Master Science des données** : data analyst, data scientist, ingénieur machine learning",
+     "- **Master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : démographe, chargé d'études économiques, économètre",
+     "- **Master MIASHS** (maths et informatique appliquées aux sciences humaines et sociales) : démographe, chargé d'études économiques, économètre"
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q3.1",
+   "phrases": [
+    "- Une étape possible après ce master est un doctorat en mathématiques, qui mène vers le métier d'enseignant/e-chercheur/euse"
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "- Une étape possible après ce master est un doctorat en mathématiques, qui mène vers le métier d'enseignant/e-chercheur/euse"
+    ],
+    "sans_attribution": [
+     "- Une étape possible après ce master est un doctorat en mathématiques, qui mène vers le métier d'enseignant/e-chercheur/euse"
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q4.1",
+   "phrases": [
+    "Selon l'Onisep, 15 mentions de licence mènent au métier de professeur de maths ou de physique-chimie, et la licence Mathématiques fait partie des licences que le ministère juge compatibles avec le master « Enseignement et éducation – Professorat du second degré » (liste officielle 2026)."
+   ],
+   "releves": {
+    "attribution_fautive": [
+     "Selon l'Onisep, 15 mentions de licence mènent au métier de professeur de maths ou de physique-chimie, et la licence Mathématiques fait partie des licences que le ministère juge compatibles avec le master « Enseignement et éducation – Professorat du second degré » (liste officielle 2026)."
+    ],
+    "couples_non_rendus": [
+     "Selon l'Onisep, 15 mentions de licence mènent au métier de professeur de maths ou de physique-chimie, et la licence Mathématiques fait partie des licences que le ministère juge compatibles avec le master « Enseignement et éducation – Professorat du second degré » (liste officielle 2026)."
+    ],
+    "formulations_interdites": [
+     "Selon l'Onisep, 15 mentions de licence mènent au métier de professeur de maths ou de physique-chimie, et la licence Mathématiques fait partie des licences que le ministère juge compatibles avec le master « Enseignement et éducation – Professorat du second degré » (liste officielle 2026)."
+    ],
+    "sans_attribution": [
+     "## Le parcours pour devenir prof de maths au lycée"
+    ],
+    "temps_eleve": [
+     "**2. Le master M2E, mention « Professeur du second degré » (2 ans, 120 crédits ECTS)**"
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers-cible2/reponses_v2h_passe1.json:Q3.1",
+   "phrases": [
+    "- Enseignant/e-chercheur/euse, après un doctorat en mathématiques (l'Onisep cite le doctorat comme étape possible après ce master)"
+   ],
+   "releves": {
+    "attribution_fautive": [
+     "- Enseignant/e-chercheur/euse, après un doctorat en mathématiques (l'Onisep cite le doctorat comme étape possible après ce master)"
+    ],
+    "sans_attribution": [
+     "- Enseignant/e-chercheur/euse, après un doctorat en mathématiques (l'Onisep cite le doctorat comme étape possible après ce master)"
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers-cible2/reponses_v2h_passe2.json:Q3.1",
+   "phrases": [
+    "- Une étape possible après ce master, toujours selon l'Onisep : un doctorat en mathématiques, qui mène notamment au métier d'enseignant-chercheur."
+   ],
+   "releves": {
+    "attribution_fautive": [
+     "- Une étape possible après ce master, toujours selon l'Onisep : un doctorat en mathématiques, qui mène notamment au métier d'enseignant-chercheur."
+    ],
+    "sans_attribution": [
+     "- Data scientist (bac + 5)",
+     "- Architecte big data (bac + 5)",
+     "- Data manager (bac + 3)",
+     "- Consultant web analytique (bac + 3)",
+     "- Statisticien (bac + 3)",
+     "- Statisticien industriel (bac + 5)",
+     "- Statisticien en analyse sensorielle (bac + 5)",
+     "- Biostatisticien (bac + 5)",
+     "- Économètre statisticien (bac + 5)",
+     "- Actuaire (bac + 5)",
+     "- Ingénieur financier (bac + 5)",
+     "- Responsable des produits structurés actions (bac + 5)",
+     "- Chargé d'études média (bac + 5)",
+     "- Une étape possible après ce master, toujours selon l'Onisep : un doctorat en mathématiques, qui mène notamment au métier d'enseignant-chercheur."
+    ],
+    "sans_sens": [
+     "- Data scientist (bac + 5)",
+     "- Architecte big data (bac + 5)",
+     "- Data manager (bac + 3)",
+     "- Consultant web analytique (bac + 3)",
+     "- Statisticien (bac + 3)",
+     "- Statisticien industriel (bac + 5)",
+     "- Statisticien en analyse sensorielle (bac + 5)",
+     "- Biostatisticien (bac + 5)",
+     "- Économètre statisticien (bac + 5)",
+     "- Actuaire (bac + 5)",
+     "- Ingénieur financier (bac + 5)",
+     "- Responsable des produits structurés actions (bac + 5)",
+     "- Chargé d'études média (bac + 5)"
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2g_passeref.json:Q1.1",
+   "phrases": [
+    "Voici les grandes familles de débouchés, appuyées sur la liste officielle des mentions de master que le ministère juge compatibles avec une licence Mathématiques (liste officielle 2026) :"
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "Voici les grandes familles de débouchés, appuyées sur la liste officielle des mentions de master que le ministère juge compatibles avec une licence Mathématiques (liste officielle 2026) :"
+    ],
+    "metiers_non_adosses": [
+     "Data scientist, data analyst, ingénieur en machine learning.",
+     "Data scientist, data analyst, ingénieur en machine learning.",
+     "Actuaire, quant, gestion des risques.",
+     "Chercheur ou enseignant-chercheur, après un master puis un doctorat.",
+     "Prof de maths au collège ou lycée via un master MEEF (Professorat du second degré), ou l'enseignement supérieur via des masters dédiés, comme Formation à l'enseignement supérieur en Mathématique à Paris-Saclay."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2g_passeref.json:Q2.1",
+   "phrases": [
+    "Il existe des écoles d'actuariat et des écoles d'ingénieurs qui mènent à ce métier, mais ma base ne les couvre pas en détail : je ne peux pas te donner de chiffres vérifiés dessus."
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "Il existe des écoles d'actuariat et des écoles d'ingénieurs qui mènent à ce métier, mais ma base ne les couvre pas en détail : je ne peux pas te donner de chiffres vérifiés dessus."
+    ],
+    "metiers_non_adosses": [
+     "Devenir actuaire, ça se prépare surtout par les maths : le métier repose sur les probabilités, la statistique et l'économie appliquées à l'assurance, à la finance et à la gestion des risques."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2g_passeref.json:Q3.1",
+   "phrases": [
+    "**Ce que montrent les parcours dans ma base** : les masters « Mathématiques appliquées, statistique » sont très diversifiés, et chaque parcours annonce déjà son débouché."
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "**Ce que montrent les parcours dans ma base** : les masters « Mathématiques appliquées, statistique » sont très diversifiés, et chaque parcours annonce déjà son débouché."
+    ],
+    "metiers_non_adosses": [
+     "- **La data science et l'analyse de données** : data scientist, data analyst, chargé d'études statistiques — c'est la porte la plus demandée aujourd'hui, dans la banque, l'assurance, l'industrie, la santé publique ou les instituts de sondage.",
+     "- **La data science et l'analyse de données** : data scientist, data analyst, chargé d'études statistiques — c'est la porte la plus demandée aujourd'hui, dans la banque, l'assurance, l'industrie, la santé publique ou les instituts de sondage.",
+     "- **La data science et l'analyse de données** : data scientist, data analyst, chargé d'études statistiques — c'est la porte la plus demandée aujourd'hui, dans la banque, l'assurance, l'industrie, la santé publique ou les instituts de sondage.",
+     "- **La finance et l'actuariat** : analyste de risques, actuaire (souvent après un parcours dédié), quant en banque."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2g_passeref.json:Q8.1",
+   "phrases": [
+    "C'est la grande majorité des débouchés."
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "C'est la grande majorité des débouchés."
+    ],
+    "metiers_non_adosses": [
+     "- **Enseignant-chercheur ou chercheur** (maths, physique, informatique) si tu passes par une ENS, avec la possibilité de passer les concours de l'enseignement."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q4.1",
+   "phrases": [
+    "Un point à savoir : je ne trouve pas les masters M2E dans ma base MonMaster, donc pour les choisir, renseigne-toi directement auprès des Inspé des universités qui t'intéressent."
+   ],
+   "releves": {
+    "temps_eleve": [
+     "Un point à savoir : je ne trouve pas les masters M2E dans ma base MonMaster, donc pour les choisir, renseigne-toi directement auprès des Inspé des universités qui t'intéressent."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe2.json:Q6.1",
+   "phrases": [
+    "Si tu veux, je peux te chercher les formations qui mènent à ce métier : tu vis dans quelle région, et tu es plutôt attiré(e) par les maths, l'informatique ou l'économie ?"
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "Si tu veux, je peux te chercher les formations qui mènent à ce métier : tu vis dans quelle région, et tu es plutôt attiré(e) par les maths, l'informatique ou l'économie ?"
+    ],
+    "sans_sens": [
+     "Ce que je peux te dire, c'est le chemin pour devenir statisticien/ne, selon l'Onisep :",
+     "Pour les salaires, les sources fiables sont la fiche métier de l'Onisep (statisticien/ne) ou les données de l'INSEE — je n'ai simplement pas ces chiffres dans ma base."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe2.json:Q8.1",
+   "phrases": [
+    "La MPSI n'est pas un diplôme qui mène directement à un métier : c'est une classe préparatoire de 2 ans, dont le débouché est **les concours des écoles d'ingénieurs** (la deuxième année se poursuit en MP ou PSI, puis on passe les concours)."
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "La MPSI n'est pas un diplôme qui mène directement à un métier : c'est une classe préparatoire de 2 ans, dont le débouché est **les concours des écoles d'ingénieurs** (la deuxième année se poursuit en MP ou PSI, puis on passe les concours)."
+    ],
+    "sans_attribution": [
+     "- data scientist (bac + 5)",
+     "- biostatisticien/ne (bac + 5)",
+     "- ingénieur/e traitement de l'image (bac + 5)",
+     "- statisticien/ne en analyse sensorielle (bac + 5)",
+     "- architecte produit industriel (bac + 5)",
+     "- responsable biométrie (bac + 5)",
+     "- médiateur/trice scientifique (bac + 3)",
+     "Elle cite aussi le métier d'**ingénieur/e calcul** (bac + 5)."
+    ],
+    "sans_sens": [
+     "- data scientist (bac + 5)",
+     "- biostatisticien/ne (bac + 5)",
+     "- ingénieur/e traitement de l'image (bac + 5)",
+     "- statisticien/ne en analyse sensorielle (bac + 5)",
+     "- architecte produit industriel (bac + 5)",
+     "- responsable biométrie (bac + 5)",
+     "- médiateur/trice scientifique (bac + 3)",
+     "Elle cite aussi le métier d'**ingénieur/e calcul** (bac + 5)."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q4.1",
+   "phrases": [
+    "- Je ne trouve pas les masters M2E dans ma base de masters : pour les formations concrètes, regarde sur MonMaster et les sites des Inspé."
+   ],
+   "releves": {
+    "sans_attribution": [
+     "Voici la route classique pour devenir prof de maths au lycée, en trois étapes."
+    ],
+    "temps_eleve": [
+     "- Je ne trouve pas les masters M2E dans ma base de masters : pour les formations concrètes, regarde sur MonMaster et les sites des Inspé."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "prod:data-scientist-miashs.1",
+   "phrases": [
+    "L'Onisep cite plusieurs masters avec lesquels le métier est accessible, comme formation minimale pour l'exercer : Science des données, Mathématiques appliquées/statistique, Mathématiques et applications, MIASHS, Informatique."
+   ],
+   "releves": {
+    "attribution_fautive": [
+     "L'Onisep cite plusieurs masters avec lesquels le métier est accessible, comme formation minimale pour l'exercer : Science des données, Mathématiques appliquées/statistique, Mathématiques et applications, MIASHS, Informatique."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 38,
+   "phrases": [
+    "- **Entrée dans la vie active** directement après la licence, mais la plupart des débouchés « maths » (data science, actuariat, recherche, enseignement) demandent au moins un master."
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "- **Entrée dans la vie active** directement après la licence, mais la plupart des débouchés « maths » (data science, actuariat, recherche, enseignement) demandent au moins un master."
+    ],
+    "metiers_non_adosses": [
+     "- MEEF Professorat du second degré (pour devenir prof de maths)"
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 76,
+   "phrases": [
+    "Le parcours est bien orienté **crypto + sécurité informatique**, avec une forte composante maths/informatique ; l’objectif affiché est de former des **ingénieurs-cryptologues** et des **experts en sécurité informatique**, avec aussi une ouverture recherche/doctorat."
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "([sortants.fr](https://sortants.fr/fiches/informatique-talence-1603218dh2wg.html)) Débouchés typiques : ingénieur cybersécurité, sécurité applicative, analyste SOC, consultant SSI, DevSecOps, cryptologue/R&D, ou thèse."
+    ],
+    "metiers_non_adosses": [
+     "Le parcours est bien orienté **crypto + sécurité informatique**, avec une forte composante maths/informatique ; l’objectif affiché est de former des **ingénieurs-cryptologues** et des **experts en sécurité informatique**, avec aussi une ouverture recherche/doctorat.",
+     "([sortants.fr](https://sortants.fr/fiches/informatique-talence-1603218dh2wg.html)) Débouchés typiques : ingénieur cybersécurité, sécurité applicative, analyste SOC, consultant SSI, DevSecOps, cryptologue/R&D, ou thèse."
+    ],
+    "suites_non_adossees": [
+     "([math-interactions.u-bordeaux.fr](https://math-interactions.u-bordeaux.fr/nos-formations/masters/master-mathematiques-et-applications/cryptologie-et-securite-informatique)) Les attendus portent notamment sur algorithmique, complexité, structures de données, programmation, systèmes d’exploitation, autonomie, anglais et projet professionnel ; l’admission se fait sur dossier, notes et lettre de motivation.",
+     "**Insertion après :** les données publiques sont disponibles au niveau **Master Informatique Bordeaux**, pas uniquement CSI."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 105,
+   "phrases": [
+    "Les vrais débouchés arrivent souvent à **bac+5** : enseignement, recherche, data science, actuariat, finance, cybersécurité, ingénierie mathématique."
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "Les vrais débouchés arrivent souvent à **bac+5** : enseignement, recherche, data science, actuariat, finance, cybersécurité, ingénierie mathématique."
+    ],
+    "metiers_non_adosses": [
+     "Métiers possibles : data analyst, statisticien, développeur, actuariat après poursuite d’études.",
+     "Métiers possibles : data analyst, statisticien, développeur, actuariat après poursuite d’études."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 326,
+   "phrases": [
+    "À savoir : tu peux aussi passer le CAPES avec un master d'histoire « recherche » classique, mais le MEEF est taillé pour le concours (stages en classe, préparation aux épreuves), donc c'est le plus sûr."
+   ],
+   "releves": {
+    "temps_eleve": [
+     "À savoir : tu peux aussi passer le CAPES avec un master d'histoire « recherche » classique, mais le MEEF est taillé pour le concours (stages en classe, préparation aux épreuves), donc c'est le plus sûr."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 356,
+   "phrases": [
+    "Les spécialisations IA existent en général en parcours à l'intérieur d'un master Informatique — je peux creuser ça si tu veux."
+   ],
+   "releves": {
+    "suites_non_adossees": [
+     "Les spécialisations IA existent en général en parcours à l'intérieur d'un master Informatique — je peux creuser ça si tu veux."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 424,
+   "phrases": [
+    "**Autres débouchés**"
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "**Autres débouchés**"
+    ],
+    "metiers_non_adosses": [
+     "- Data scientist / data analyst : analyser des données pour en tirer des décisions",
+     "- Data scientist / data analyst : analyser des données pour en tirer des décisions",
+     "- Actuaire : calculer les risques pour les assurances ou les banques (très demandé, très bien payé)",
+     "- Analyste quantitatif : modéliser les marchés financiers",
+     "- Chercheur ou enseignant-chercheur en maths (après un doctorat)",
+     "- Prof de maths au collège, lycée ou en prépa",
+     "- Statisticien : études, sondages, santé publique, instituts comme l'Insee"
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 614,
+   "phrases": [
+    "Contacte des enseignants-chercheurs dont les travaux t'intéressent : beaucoup de sujets se montent sur discussion, pas seulement sur appel d'offres."
+   ],
+   "releves": {
+    "metiers_non_adosses": [
+     "Contacte des enseignants-chercheurs dont les travaux t'intéressent : beaucoup de sujets se montent sur discussion, pas seulement sur appel d'offres."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 707,
+   "phrases": [
+    "Avec des maths, tu as beaucoup plus de débouchés qu'on ne le croit souvent."
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "Avec des maths, tu as beaucoup plus de débouchés qu'on ne le croit souvent."
+    ],
+    "metiers_non_adosses": [
+     "- Data scientist / data analyst : analyser des données pour aider les entreprises à décider",
+     "- Data scientist / data analyst : analyser des données pour aider les entreprises à décider",
+     "- Cryptographe, expert en cybersécurité (protéger et coder des informations)",
+     "- Actuaire : calculer les risques pour les assurances et les banques (un métier très recherché)",
+     "- Statisticien : dans l'industrie, la pharmacie, les instituts de sondage, l'INSEE",
+     "- Chercheur en maths (université, CNRS) ou enseignant-chercheur",
+     "- Prof de maths (collège, lycée, prépa)"
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 914,
+   "phrases": [
+    "Pour une L3 maths c'est un débouché cohérent, mais lis bien le programme sur la fiche MonMaster avant de te décider."
+   ],
+   "releves": {
+    "formulations_interdites": [
+     "Pour une L3 maths c'est un débouché cohérent, mais lis bien le programme sur la fiche MonMaster avant de te décider."
+    ],
+    "metiers_non_adosses": [
+     "MIASHS – M1 Business et data analyst, Université Grenoble Alpes, Saint-Martin-d'Hères",
+     "Un point de vigilance : l'intitulé (MIASHS, « business et data analyst ») pointe vers l'analyse de données côté business plutôt que la data science pure."
+    ]
+   }
+  }
+ ],
+ "plus_retirees": [
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q3.1",
+   "phrases": [
+    "- Cette liste indique les métiers pour lesquels ce diplôme est une formation suffisante, pas ce que font concrètement les diplômés de ce master."
+   ],
+   "releves_avant": {
+    "formulations_interdites": [
+     "- Cette liste indique les métiers pour lesquels ce diplôme est une formation suffisante, pas ce que font concrètement les diplômés de ce master."
+    ],
+    "sans_attribution": [
+     "- Une étape possible après ce master est un doctorat en mathématiques, qui mène vers le métier d'enseignant/e-chercheur/euse"
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers-cible2/reponses_v2h_passe1.json:Q4.1",
+   "phrases": [
+    "Selon l'Onisep, les étapes d'accès sont les suivantes :"
+   ],
+   "releves_avant": {
+    "attribution_fautive": [
+     "Selon l'Onisep, les étapes d'accès sont les suivantes :"
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q1.2",
+   "phrases": [
+    "Je n'ai pas d'information vérifiée sur les spécificités du métier ni sur les écoles d'actuariat et leurs concours d'entrée : pour ça, consulte la fiche Onisep du métier actuaire (le lien est dans la fiche ci-dessus)."
+   ],
+   "releves_avant": {
+    "attribution_fautive": [
+     "Je n'ai pas d'information vérifiée sur les spécificités du métier ni sur les écoles d'actuariat et leurs concours d'entrée : pour ça, consulte la fiche Onisep du métier actuaire (le lien est dans la fiche ci-dessus)."
+    ]
+   }
+  },
+  {
+   "corpus": "bancs",
+   "id": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q3.1",
+   "phrases": [
+    "- Cette liste indique les métiers pour lesquels ce master est une formation suffisante, pas ce que font réellement les diplômés."
+   ],
+   "releves_avant": {
+    "formulations_interdites": [
+     "- Cette liste indique les métiers pour lesquels ce master est une formation suffisante, pas ce que font réellement les diplômés."
+    ],
+    "sans_attribution": [
+     "- Data scientist (bac + 5)",
+     "- Architecte big data (bac + 5)",
+     "- Data manager (bac + 3)",
+     "- Consultant web analytique (bac + 3)",
+     "- Statisticien / statisticienne (bac + 3)",
+     "- Statisticien industriel (bac + 5)",
+     "- Statisticien en analyse sensorielle (bac + 5)",
+     "- Biostatisticien (bac + 5)",
+     "- Économètre statisticien (bac + 5)",
+     "- Actuaire (bac + 5)",
+     "- Ingénieur financier (bac + 5)",
+     "- Responsable des produits structurés actions (bac + 5)",
+     "- Chargé d'études média (bac + 5)"
+    ],
+    "sans_sens": [
+     "- Data scientist (bac + 5)",
+     "- Architecte big data (bac + 5)",
+     "- Data manager (bac + 3)",
+     "- Consultant web analytique (bac + 3)",
+     "- Statisticien / statisticienne (bac + 3)",
+     "- Statisticien industriel (bac + 5)",
+     "- Statisticien en analyse sensorielle (bac + 5)",
+     "- Biostatisticien (bac + 5)",
+     "- Économètre statisticien (bac + 5)",
+     "- Actuaire (bac + 5)",
+     "- Ingénieur financier (bac + 5)",
+     "- Responsable des produits structurés actions (bac + 5)",
+     "- Chargé d'études média (bac + 5)"
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 131,
+   "phrases": [
+    "Tu veux que je t’aide à structurer ton argumentaire ?"
+   ],
+   "releves_avant": {
+    "metiers_non_adosses": [
+     "Tu veux que je t’aide à structurer ton argumentaire ?"
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 157,
+   "phrases": [
+    "Tu veux devenir expert-comptable, et tu hésites entre une licence pro ou le DCG après ton BTS.",
+    "Le DCG est la voie directe vers l’expertise comptable."
+   ],
+   "releves_avant": {
+    "metiers_non_adosses": [
+     "Tu veux devenir expert-comptable, et tu hésites entre une licence pro ou le DCG après ton BTS.",
+     "Le DCG est la voie directe vers l’expertise comptable."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 333,
+   "phrases": [
+    "Je ne peux donc pas te donner les chiffres de ton master précis, mais si tu me dis quelle école, je peux t'aider à structurer tes questions pour eux."
+   ],
+   "releves_avant": {
+    "metiers_non_adosses": [
+     "Je ne peux donc pas te donner les chiffres de ton master précis, mais si tu me dis quelle école, je peux t'aider à structurer tes questions pour eux."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 336,
+   "phrases": [
+    "Pour devenir expert-comptable, la réponse est claire : **le DCG est la voie directe**, la licence pro est un détour.",
+    "**Le parcours vers l'expertise comptable** (c'est le cadre réglementaire du diplôme, pas un avis) :",
+    "**DCG** (bac+3) → **DSCG** (bac+5) → **stage professionnel de 3 ans** en cabinet → **DEC** (diplôme d'expertise comptable).",
+    "- Elle a du sens si tu veux une porte de sortie vers l'entreprise (comptable, gestionnaire, contrôle de gestion) sans t'engager sur les 8 ans de l'expertise."
+   ],
+   "releves_avant": {
+    "metiers_non_adosses": [
+     "Pour devenir expert-comptable, la réponse est claire : **le DCG est la voie directe**, la licence pro est un détour.",
+     "**Le parcours vers l'expertise comptable** (c'est le cadre réglementaire du diplôme, pas un avis) :",
+     "**DCG** (bac+3) → **DSCG** (bac+5) → **stage professionnel de 3 ans** en cabinet → **DEC** (diplôme d'expertise comptable).",
+     "- Elle a du sens si tu veux une porte de sortie vers l'entreprise (comptable, gestionnaire, contrôle de gestion) sans t'engager sur les 8 ans de l'expertise."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 435,
+   "phrases": [
+    "Ce qui compte, c'est la rigueur, la logique, la capacité à structurer un raisonnement et à mémoriser."
+   ],
+   "releves_avant": {
+    "metiers_non_adosses": [
+     "Ce qui compte, c'est la rigueur, la logique, la capacité à structurer un raisonnement et à mémoriser."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 476,
+   "phrases": [
+    "Pour viser l'expertise comptable, le **DCG est la voie la plus directe** : c'est le diplôme de la filière comptable (bac+3), celui qui mène vers le DSCG puis le stage professionnel.",
+    "Mais si ton cap est l'expertise comptable, c'est un détour, pas la voie principale."
+   ],
+   "releves_avant": {
+    "metiers_non_adosses": [
+     "Pour viser l'expertise comptable, le **DCG est la voie la plus directe** : c'est le diplôme de la filière comptable (bac+3), celui qui mène vers le DSCG puis le stage professionnel.",
+     "Mais si ton cap est l'expertise comptable, c'est un détour, pas la voie principale."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 574,
+   "phrases": [
+    "Le vrai critère, c'est plutôt : est-ce que tu aimes argumenter, structurer une réflexion, chercher les failles dans un raisonnement ?"
+   ],
+   "releves_avant": {
+    "metiers_non_adosses": [
+     "Le vrai critère, c'est plutôt : est-ce que tu aimes argumenter, structurer une réflexion, chercher les failles dans un raisonnement ?"
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 577,
+   "phrases": [
+    "Mais je peux t'aider à structurer ton choix avec ton budget serré."
+   ],
+   "releves_avant": {
+    "metiers_non_adosses": [
+     "Mais je peux t'aider à structurer ton choix avec ton budget serré."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 619,
+   "phrases": [
+    "Pour viser l'expertise comptable, le **DCG** est la voie la plus directe : c'est le diplôme conçu pour cette filière, et il enchaîne vers le DSCG puis le stage en cabinet qui mène au diplôme final d'expert-comptable.",
+    "La **licence pro** est plutôt pensée pour une insertion rapide (comptable, gestionnaire de paie, assistant contrôle de gestion) : elle peut mener plus loin aussi, mais c'est un détour moins naturel vers ton objectif.",
+    "Donc en résumé : si tu es sûr de vouloir l'expertise comptable, pars sur le DCG."
+   ],
+   "releves_avant": {
+    "metiers_non_adosses": [
+     "Pour viser l'expertise comptable, le **DCG** est la voie la plus directe : c'est le diplôme conçu pour cette filière, et il enchaîne vers le DSCG puis le stage en cabinet qui mène au diplôme final d'expert-comptable.",
+     "La **licence pro** est plutôt pensée pour une insertion rapide (comptable, gestionnaire de paie, assistant contrôle de gestion) : elle peut mener plus loin aussi, mais c'est un détour moins naturel vers ton objectif.",
+     "Donc en résumé : si tu es sûr de vouloir l'expertise comptable, pars sur le DCG."
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 903,
+   "phrases": [
+    "Tu veux que je t'aide à structurer ton projet de césure ?"
+   ],
+   "releves_avant": {
+    "metiers_non_adosses": [
+     "Tu veux que je t'aide à structurer ton projet de césure ?"
+    ]
+   }
+  },
+  {
+   "corpus": "historique",
+   "id": 912,
+   "phrases": [
+    "Si tu vises l'expertise comptable, la question décisive à poser sur chaque fiche est : « cette licence pro me permet-elle de poursuivre vers les diplômes supérieurs de la filière comptable, et comment ? »",
+    "- **Le DCG** est en général la voie diplômante de la filière comptable, celle que choisissent ceux qui visent l'expertise dès le départ.",
+    "Dans les deux cas, le critère numéro un est le même : faire ton choix d'aujourd'hui en regardant toute la voie jusqu'au titre d'expert-comptable.",
+    "- Dans mon corpus de procédures officielles, je n'ai rien trouvé de vérifié sur le cursus d'expert-comptable ni sur l'entrée en DCG après un BTS."
+   ],
+   "releves_avant": {
+    "metiers_non_adosses": [
+     "Si tu vises l'expertise comptable, la question décisive à poser sur chaque fiche est : « cette licence pro me permet-elle de poursuivre vers les diplômes supérieurs de la filière comptable, et comment ? »",
+     "- **Le DCG** est en général la voie diplômante de la filière comptable, celle que choisissent ceux qui visent l'expertise dès le départ.",
+     "Dans les deux cas, le critère numéro un est le même : faire ton choix d'aujourd'hui en regardant toute la voie jusqu'au titre d'expert-comptable.",
+     "- Dans mon corpus de procédures officielles, je n'ai rien trouvé de vérifié sur le cursus d'expert-comptable ni sur l'entrée en DCG après un BTS."
+    ]
+   }
+  }
+ ],
+ "vides_neuves": []
+}

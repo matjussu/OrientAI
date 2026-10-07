@@ -1,0 +1,167 @@
+{
+ "mesure": "contrat Métiers 14.3, point 2 : phrases retirées le 05/10 (fil.phrases_retirees archivées des bancs métiers), relues seules par C4 avec l'état reconstruit (rejeu des appels archivés)",
+ "code_avant": "main 97413b24 (export hors arbre)",
+ "code_apres": "candidat fix/metiers-v05-audit",
+ "avant": {
+  "phrases": 15,
+  "c4_les_releve": 10,
+  "detail": [
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe1.json:Q1.1",
+    "phrase": "**Finance, assurance et risque** : actuaire, gestionnaire actif/passif, souscripteur/trice, ingénieur/e financier/ère, responsable des produits structurés actions — via le master Actuariat, mais aussi Mathématiques appliquées, statistique, Mathématiques et applications ou MIASHS.",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe1.json:Q3.1",
+    "phrase": "Avec un master **Mathématiques appliquées, statistique**, l'Onisep liste ces métiers accessibles (il cite ce diplôme comme formation minimale pour les exercer — ce n'est pas un relevé de ce que font les diplômés) :",
+    "c4": true
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe1.json:Q5.1",
+    "phrase": "Les masters cités comme formation minimale pour l'exercer sont : master Science des données (7 formations dans ma base), master Mathématiques appliquées, statistique (25), master Mathématiques et applications (95), master MIASHS (16) et master Mathématiques (16).",
+    "c4": true
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe1.json:Q5.1",
+    "phrase": "Seule nuance : pour le master Mathématiques, cité lui aussi pour le métier, la licence MIASHS ne figure pas dans la liste des licences compatibles.",
+    "c4": true
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q1.1",
+    "phrase": "**Finance, assurance et risque** — Actuariat : actuaire, gestionnaire actif/passif, souscripteur/trice ; Mathématiques appliquées, statistique : ingénieur·e financier·ère, responsable des produits structurés actions, économètre statisticien·ne",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q3.1",
+    "phrase": "Avec un master Mathématiques appliquées, statistique, voici les métiers accessibles selon l'Onisep (qui cite ce diplôme comme formation minimale pour les exercer) :",
+    "c4": true
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q3.1",
+    "phrase": "Avec un master Mathématiques appliquées, statistique, voici les métiers que l'Onisep liste comme accessibles avec ce diplôme (il le cite comme formation minimale pour les exercer) :",
+    "c4": true
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible2/reponses_v2h_passe1.json:Q4.1",
+    "phrase": "Attention au sens de ce chiffre : c'est la formation minimale pour exercer ce métier, pas une formation suffisante à elle seule (il faut aussi réussir le concours), et ce n'est pas un relevé de ce que font les diplômés.",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible2/reponses_v2h_passe2.json:Q3.1",
+    "phrase": "Avec un master Mathématiques appliquées, statistique, voici les métiers accessibles selon l'Onisep, qui cite ce diplôme comme formation minimale pour les exercer :",
+    "c4": true
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible2/reponses_v2h_passe2.json:Q4.1",
+    "phrase": "Garde bien le sens de cette info : c'est un minimum, pas une formation suffisante à elle seule (il faut aussi réussir le concours), et ce n'est pas un relevé de ce que font les diplômés.",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q3.1",
+    "phrase": "Avec un master Mathématiques appliquées, statistique, voici les métiers accessibles selon l'Onisep (qui cite ce diplôme comme formation minimale pour les exercer — ce n'est pas un relevé de ce que font réellement les diplômés) :",
+    "c4": true
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers/reponses_v2h_passe2.json:Q8.1",
+    "phrase": "En revanche, l'Onisep liste les métiers accessibles avec un **master Mathématiques** (bac + 5) :",
+    "c4": true
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q3.1",
+    "phrase": "Voici les métiers accessibles avec un master **Mathématiques appliquées, statistique**, selon l'Onisep (qui cite ce diplôme comme formation minimale pour les exercer) :",
+    "c4": true
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q3.1",
+    "phrase": "Tu veux que je détaille un de ces métiers (le chemin pour y arriver, les formations qui y mènent), ou que je cherche les masters Mathématiques appliquées, statistique dans une ville ou une région ?",
+    "c4": true
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q8.1",
+    "phrase": "Je dois être honnête : ma base ne relie pas encore la MPSI, ni le métier d'« ingénieur » en général, à une liste précise de métiers — elle en connaît deux de proches : ingénieur calcul et ingénieur financier.",
+    "c4": false
+   }
+  ]
+ },
+ "apres": {
+  "phrases": 15,
+  "c4_les_releve": 0,
+  "detail": [
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe1.json:Q1.1",
+    "phrase": "**Finance, assurance et risque** : actuaire, gestionnaire actif/passif, souscripteur/trice, ingénieur/e financier/ère, responsable des produits structurés actions — via le master Actuariat, mais aussi Mathématiques appliquées, statistique, Mathématiques et applications ou MIASHS.",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe1.json:Q3.1",
+    "phrase": "Avec un master **Mathématiques appliquées, statistique**, l'Onisep liste ces métiers accessibles (il cite ce diplôme comme formation minimale pour les exercer — ce n'est pas un relevé de ce que font les diplômés) :",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe1.json:Q5.1",
+    "phrase": "Les masters cités comme formation minimale pour l'exercer sont : master Science des données (7 formations dans ma base), master Mathématiques appliquées, statistique (25), master Mathématiques et applications (95), master MIASHS (16) et master Mathématiques (16).",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe1.json:Q5.1",
+    "phrase": "Seule nuance : pour le master Mathématiques, cité lui aussi pour le métier, la licence MIASHS ne figure pas dans la liste des licences compatibles.",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q1.1",
+    "phrase": "**Finance, assurance et risque** — Actuariat : actuaire, gestionnaire actif/passif, souscripteur/trice ; Mathématiques appliquées, statistique : ingénieur·e financier·ère, responsable des produits structurés actions, économètre statisticien·ne",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json:Q3.1",
+    "phrase": "Avec un master Mathématiques appliquées, statistique, voici les métiers accessibles selon l'Onisep (qui cite ce diplôme comme formation minimale pour les exercer) :",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe3.json:Q3.1",
+    "phrase": "Avec un master Mathématiques appliquées, statistique, voici les métiers que l'Onisep liste comme accessibles avec ce diplôme (il le cite comme formation minimale pour les exercer) :",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible2/reponses_v2h_passe1.json:Q4.1",
+    "phrase": "Attention au sens de ce chiffre : c'est la formation minimale pour exercer ce métier, pas une formation suffisante à elle seule (il faut aussi réussir le concours), et ce n'est pas un relevé de ce que font les diplômés.",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible2/reponses_v2h_passe2.json:Q3.1",
+    "phrase": "Avec un master Mathématiques appliquées, statistique, voici les métiers accessibles selon l'Onisep, qui cite ce diplôme comme formation minimale pour les exercer :",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers-cible2/reponses_v2h_passe2.json:Q4.1",
+    "phrase": "Garde bien le sens de cette info : c'est un minimum, pas une formation suffisante à elle seule (il faut aussi réussir le concours), et ce n'est pas un relevé de ce que font les diplômés.",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json:Q3.1",
+    "phrase": "Avec un master Mathématiques appliquées, statistique, voici les métiers accessibles selon l'Onisep (qui cite ce diplôme comme formation minimale pour les exercer — ce n'est pas un relevé de ce que font réellement les diplômés) :",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers/reponses_v2h_passe2.json:Q8.1",
+    "phrase": "En revanche, l'Onisep liste les métiers accessibles avec un **master Mathématiques** (bac + 5) :",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q3.1",
+    "phrase": "Voici les métiers accessibles avec un master **Mathématiques appliquées, statistique**, selon l'Onisep (qui cite ce diplôme comme formation minimale pour les exercer) :",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q3.1",
+    "phrase": "Tu veux que je détaille un de ces métiers (le chemin pour y arriver, les formations qui y mènent), ou que je cherche les masters Mathématiques appliquées, statistique dans une ville ou une région ?",
+    "c4": false
+   },
+   {
+    "tour": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json:Q8.1",
+    "phrase": "Je dois être honnête : ma base ne relie pas encore la MPSI, ni le métier d'« ingénieur » en général, à une liste précise de métiers — elle en connaît deux de proches : ingénieur calcul et ingénieur financier.",
+    "c4": false
+   }
+  ]
+ }
+}

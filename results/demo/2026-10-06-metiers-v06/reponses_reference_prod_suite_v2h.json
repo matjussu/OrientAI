@@ -1,0 +1,769 @@
+{
+ "version": "v2h",
+ "plan": "banc",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "1bcaad534375",
+  "base_sha_fichier": "c44cb994d85e",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82
+ },
+ "debut": "2026-10-07T06:32:50Z",
+ "conversations": [
+  {
+   "id": "Q9",
+   "conversation_id": "metiers-v06-v2h-p1-q9-b3e09c4a65d8",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je veux devenir infirmière, quelle formation ?",
+     "reponse": "Pour devenir infirmière, la formation qui y mène est le **diplôme d'État d'infirmier (DEI)** : 3 ans en IFSI (institut de formation en soins infirmiers), en lien avec l'université.\n\nCe que disent les textes officiels en vigueur :\n- La formation est accessible aux titulaires du baccalauréat (ou d'une équivalence), à condition d'avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation (Légifrance).\n- L'admission se fait via Parcoursup : une commission d'examen des vœux étudie les candidatures et publie chaque année un rapport sur les critères utilisés l'année précédente (Légifrance).\n- Le diplôme est délivré par les universités accréditées, il est enregistré au niveau 6 et confère le grade de licence (Légifrance).\n- La formation initiale peut se faire aussi par apprentissage (Légifrance).\n\nJe peux ensuite te chercher les IFSI près de chez toi avec leurs chiffres (places, taux d'accès, répartition des admis par bac). Deux questions pour ça :\n\n1. Dans quelle ville ou région veux-tu étudier ?\n2. En quelle classe es-tu, et avec quel bac (général, ST2S, bac pro ASSP...) ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)",
+     "erreur": null,
+     "cout_usd": 0.050076,
+     "cout_facture_usd": 0.017336,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2064,
+       "sortie": 24,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 3,
+       "entree": 27879,
+       "sortie": 2436,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 1,
+       "entree": 32,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 2024,
+      "zai-glm-5-3": 25984,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 19.66,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2064,
+       "sortie": 24,
+       "cache": 2024,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8384,
+       "sortie": 613,
+       "cache": 8256,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 32,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9520,
+       "sortie": 1123,
+       "cache": 8320,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9975,
+       "sortie": 700,
+       "cache": 9408,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Comment devenir infirmière : admission en IFSI, diplôme d'État d'infirmier, durée des études",
+        "theme": "T4"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "4 section(s) trouvée(s) pour « Comment devenir infirmière : admission en IFSI, diplôme d'État d'infirmier, durée des études ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[legi-arrete-de-infirmier-2026-consolide-11]] Légifrance, « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », relevé le 2026-09-27, année 2026-2027, en vigueur\nArticle 19\nI. - Les étudiants inscrits dans l'une des formations conduisant à l'exercice de l'une des professions d'auxiliaire médical mentionnées au livre III de la quatrième partie du code de la santé publique enregistrées au moins au niveau 6 de qualification du cadre national des certifications professionnelles, peuvent, après avis de la commission d'admission mentionnée à l'article 6, accéder à la première ou la deuxième année de formation conduisant au diplôme d'Etat d'infirmier.\nII. - Les étudiants inscrits en première année de l'un des parcours de formation mentionnés au 1° ou 2° du I de l'article R. 631-1 du code de l'éducation, peuvent, après avis de la commission d'admission mentionnée à l'article 6, accéder au deuxième semestre de la première année de formation conduisant au diplôme d'Etat d'infirmier.\n\n[[legi-arrete-de-infirmier-2026-consolide-01]] Légifrance, « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », relevé le 2026-09-27, année 2026-2027, en vigueur\nArticle 2\nLe diplôme d'Etat d'infirmier s'acquiert par la validation des cinq domaines de compétences définis dans le référentiel de formation figurant en annexe III.\nConformément aux articles D. 636-85 à D. 636-87 du code de l'éducation et D. 4311-16 à D. 4311-21 du code de la santé publique, le diplôme d'Etat d'infirmier est délivré par les universités accréditées à cet effet par arrêté du ministre chargé de l'enseignement supérieur.\nLe diplôme d'Etat d'infirmier est enregistré au niveau 6 du cadre national des certifications professionnelles et confère le grade de licence.\n\n[[legi-arrete-de-infirmier-2026-consolide-02]] Légifrance, « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », relevé le 2026-09-27, année 2026-2027, en vigueur\nArticle 4\nLa formation conduisant au diplôme d'Etat d'infirmier est accessible aux conditions suivantes :\n1° Etre titulaire du baccalauréat, ou avoir obtenu l'équivalence ou la dispense de ce grade conformément à l'article L. 612-3 du code de l'éducation ;\n2° Etre âgé de dix-sept ans au moins au 31 décembre de l'année d'entrée en formation.\nElle se fait par la voie de :\n1° La formation initiale, dont l'apprentissage ;\n2° La formation professionnelle continue.\n\n[[legi-arrete-de-infirmier-2026-consolide-05]] Légifrance, « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », relevé le 2026-09-27, année 2026-2027, en vigueur\nArticle 9\nPour l'admission dans la formation conduisant au diplôme d'Etat d'infirmier par la voie de la formation initiale, la commission d'admission mentionnée à l'article 6 assure les missions de la commission d'examen des vœux mentionnée à l'article D. 612-1-13 du code de l'éducation.\nLa commission d'admission définit les modalités et les critères d'examen des candidatures dans le respect des critères généraux d'examen des vœux mentionnés à l'article D. 612-1-5 du code de l'éducation. Elle procède à l'examen des vœux et organise la publication, sous la forme d'un rapport, des critères en fonction desquels les candidatures ont été examinées l'année précédente.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "infirmier"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "« infirmier » : je n'ai pas encore relié ce métier aux formations de ma base (seul le fil des maths l'est, après relecture).",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {
+       "citations_invalides": [
+        "- La formation est accessible aux titulaires du baccalauréat (ou d'une équivalence), à condition d'avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation [[legi-arrete-de-infirmier-2026-consolide-04]].",
+        "- La formation initiale peut se faire aussi par apprentissage [[legi-arrete-de-infirmier-2026-consolide-04]]."
+       ]
+      },
+      {
+       "nombres_cites": [
+        "- La formation est accessible aux titulaires du baccalauréat (ou d'une équivalence), à condition d'avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation [[legi-arrete-de-infirmier-2026-consolide-02]]."
+       ]
+      }
+     ],
+     "brouillons": [
+      "Pour devenir infirmière, la formation qui y mène est le **diplôme d'État d'infirmier (DEI)** : 3 ans en IFSI (institut de formation en soins infirmiers), en lien avec l'université.\n\nCe que disent les textes officiels en vigueur :\n- La formation est accessible aux titulaires du baccalauréat (ou d'une équivalence), à condition d'avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation [[legi-arrete-de-infirmier-2026-consolide-04]].\n- L'admission se fait via Parcoursup : une commission d'examen des vœux étudie les candidatures et publie chaque année un rapport sur les critères utilisés l'année précédente [[legi-arrete-de-infirmier-2026-consolide-05]].\n- Le diplôme est délivré par les universités accréditées, il est enregistré au niveau 6 et confère le grade de licence [[legi-arrete-de-infirmier-2026-consolide-01]].\n- La formation initiale peut se faire aussi par apprentissage [[legi-arrete-de-infirmier-2026-consolide-04]].\n\nJe peux ensuite te chercher les IFSI près de chez toi avec leurs chiffres (places, taux d'accès, répartition des admis par bac). Deux questions pour ça :\n\n1. Dans quelle ville ou région veux-tu étudier ?\n2. En quelle classe es-tu, et avec quel bac (général, ST2S, bac pro ASSP...) ?",
+      "Pour devenir infirmière, la formation qui y mène est le **diplôme d'État d'infirmier (DEI)** : 3 ans en IFSI (institut de formation en soins infirmiers), en lien avec l'université.\n\nCe que disent les textes officiels en vigueur :\n- La formation est accessible aux titulaires du baccalauréat (ou d'une équivalence), à condition d'avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation [[legi-arrete-de-infirmier-2026-consolide-02]].\n- L'admission se fait via Parcoursup : une commission d'examen des vœux étudie les candidatures et publie chaque année un rapport sur les critères utilisés l'année précédente [[legi-arrete-de-infirmier-2026-consolide-05]].\n- Le diplôme est délivré par les universités accréditées, il est enregistré au niveau 6 et confère le grade de licence [[legi-arrete-de-infirmier-2026-consolide-01]].\n- La formation initiale peut se faire aussi par apprentissage [[legi-arrete-de-infirmier-2026-consolide-02]].\n\nJe peux ensuite te chercher les IFSI près de chez toi avec leurs chiffres (places, taux d'accès, répartition des admis par bac). Deux questions pour ça :\n\n1. Dans quelle ville ou région veux-tu étudier ?\n2. En quelle classe es-tu, et avec quel bac (général, ST2S, bac pro ASSP...) ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "c5_declenche": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.46,
+      "cerveau_et_verification": 19.19,
+      "total": 19.66
+     },
+     "appels_modele": [
+      {
+       "secondes": 2.14,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 2330
+      },
+      {
+       "secondes": 15.17,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1230,
+       "raisonnement": 2801
+      },
+      {
+       "secondes": 1.63,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1230,
+       "raisonnement": 1173
+      }
+     ],
+     "etapes": [
+      "je cherche dans les procédures officielles : les études de santé",
+      "je cherche le chemin vers le métier infirmier"
+     ],
+     "reponse_brute": "Pour devenir infirmière, la formation qui y mène est le **diplôme d'État d'infirmier (DEI)** : 3 ans en IFSI (institut de formation en soins infirmiers), en lien avec l'université.\n\nCe que disent les textes officiels en vigueur :\n- La formation est accessible aux titulaires du baccalauréat (ou d'une équivalence), à condition d'avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation [[legi-arrete-de-infirmier-2026-consolide-02]].\n- L'admission se fait via Parcoursup : une commission d'examen des vœux étudie les candidatures et publie chaque année un rapport sur les critères utilisés l'année précédente [[legi-arrete-de-infirmier-2026-consolide-05]].\n- Le diplôme est délivré par les universités accréditées, il est enregistré au niveau 6 et confère le grade de licence [[legi-arrete-de-infirmier-2026-consolide-01]].\n- La formation initiale peut se faire aussi par apprentissage [[legi-arrete-de-infirmier-2026-consolide-02]].\n\nJe peux ensuite te chercher les IFSI près de chez toi avec leurs chiffres (places, taux d'accès, répartition des admis par bac). Deux questions pour ça :\n\n1. Dans quelle ville ou région veux-tu étudier ?\n2. En quelle classe es-tu, et avec quel bac (général, ST2S, bac pro ASSP...) ?",
+     "reponse_rendue": "Pour devenir infirmière, la formation qui y mène est le **diplôme d'État d'infirmier (DEI)** : 3 ans en IFSI (institut de formation en soins infirmiers), en lien avec l'université.\n\nCe que disent les textes officiels en vigueur :\n- La formation est accessible aux titulaires du baccalauréat (ou d'une équivalence), à condition d'avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation (Légifrance).\n- L'admission se fait via Parcoursup : une commission d'examen des vœux étudie les candidatures et publie chaque année un rapport sur les critères utilisés l'année précédente (Légifrance).\n- Le diplôme est délivré par les universités accréditées, il est enregistré au niveau 6 et confère le grade de licence (Légifrance).\n- La formation initiale peut se faire aussi par apprentissage (Légifrance).\n\nJe peux ensuite te chercher les IFSI près de chez toi avec leurs chiffres (places, taux d'accès, répartition des admis par bac). Deux questions pour ça :\n\n1. Dans quelle ville ou région veux-tu étudier ?\n2. En quelle classe es-tu, et avec quel bac (général, ST2S, bac pro ASSP...) ?\n\nSources :\n- Légifrance : « Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913 (relevé le 2026-09-27)",
+     "sources_front": [
+      {
+       "source": "procedure",
+       "id": "legi-arrete-de-infirmier-2026-consolide",
+       "nom": "Légifrance",
+       "titre": "Arrêté du 20 février 2026 relatif au diplôme d'Etat d'infirmier - Légifrance",
+       "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053568913"
+      }
+     ],
+     "sources_metiers": null,
+     "f06_declenche": null,
+     "citations": [
+      "legi-arrete-de-infirmier-2026-consolide-02",
+      "legi-arrete-de-infirmier-2026-consolide-05",
+      "legi-arrete-de-infirmier-2026-consolide-01",
+      "legi-arrete-de-infirmier-2026-consolide-02"
+     ],
+     "verification_finale": {
+      "nombres_cites": [
+       {
+        "unite": "duree",
+        "valeur": "17 an",
+        "phrase": "- La formation est accessible aux titulaires du baccalauréat (ou d'une équivalence), à condition d'avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation [[legi-arrete-de-infirmier-2026-consolide-02]].",
+        "sections": [
+         "legi-arrete-de-infirmier-2026-consolide-02"
+        ]
+       }
+      ]
+     },
+     "source_onisep_ajoutee": null
+    }
+   ]
+  },
+  {
+   "id": "Q10",
+   "conversation_id": "metiers-v06-v2h-p1-q10-d592137a7dec",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je suis en terminale avec maths expertes, je voudrais faire de la recherche en maths.",
+     "reponse": "Avec maths expertes en terminale, tu es bien positionné pour viser la recherche en maths. Voici la voie classique et ce que je peux déjà te montrer.\n\n**Le parcours vers la recherche**\n- Licence de mathématiques : 3 ans, à l'université.\n- Master de mathématiques : 2 ans après la licence (candidatures sur MonMaster).\n- Doctorat : c'est le diplôme le plus élevé de la nomenclature nationale des diplômes (niveau 8) (Service-public.fr), et c'est lui qui mène à la recherche. Je n'ai pas de page vérifiée sur son déroulement (durée, financement) : regarde du côté de l'Onisep ou des écoles doctorales des universités.\n\n**La licence maths ouvre beaucoup de masters**\nSelon la liste officielle 2026 du ministère, la licence Mathématiques est jugée compatible avec 25 mentions de master, dont Mathématiques et applications (95 masters dans ma base), Mathématiques appliquées, statistique (25), Mathématiques (16) ou encore Informatique (220). Attention : c'est une liste de compatibilité, pas un relevé de ce que font les diplômés.\n\n**Les licences de maths sur Parcoursup**\nJ'en trouve 116 dans ma base (liste tronquée aux 20 premières). Quelques exemples :\n- Licence Mathématiques, Université d'Amiens : 90 places, taux d'accès 100 % (session 2025).\n- Portail Mathématiques-Physique, Université Paris-Saclay à Orsay : 105 places, taux d'accès 43 % (session 2025).\n- Double licence Mathématiques/Informatique, UPEC à Créteil : 24 places, taux d'accès 34 % (session 2025).\n\nUne précision importante : le taux d'accès est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé (session 2025) — ce n'est pas une probabilité d'être admis pour toi. Beaucoup de licences de maths sont non sélectives (taux d'accès 100 %) ; les portails et doubles licences, surtout en région parisienne, le sont davantage.\n\n**L'autre voie : la prépa**\nTu peux aussi passer par une classe préparatoire : MPSI (124 formations dans ma base) ou MP2I (41), 2 ans, puis les concours des écoles. Mais pour la recherche en maths, la licence reste la voie la plus directe vers le master.\n\nDeux questions pour affiner :\n1. Dans quelle ville ou région veux-tu étudier ? (par exemple près de chez toi, Paris, Lyon)\n2. Es-tu plutôt attiré par l'université ou par la classe prépa ?\n\nSources :\n- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)",
+     "erreur": null,
+     "cout_usd": 0.085214,
+     "cout_facture_usd": 0.051104,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2075,
+       "sortie": 24,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 4,
+       "entree": 35917,
+       "sortie": 7864,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 1,
+       "entree": 32,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 27072,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 27.26,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2075,
+       "sortie": 24,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8395,
+       "sortie": 1201,
+       "cache": 8256,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 32,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10595,
+       "sortie": 2122,
+       "cache": 8320,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10678,
+       "sortie": 45,
+       "cache": 10496,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 6249,
+       "sortie": 4496,
+       "cache": 0,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "mettre_a_jour_profil",
+       "arguments": {
+        "interets": [
+         "recherche en mathématiques"
+        ],
+        "niveau_actuel": "terminale",
+        "specialites": [
+         "mathematiques",
+         "maths_expertes"
+        ],
+        "statut": "lyceen",
+        "voie_bac": "generale"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Profil enregistré : {\"statut\": \"lyceen\", \"niveau_actuel\": \"terminale\", \"voie_bac\": \"generale\", \"specialites\": [\"mathematiques\", \"maths_expertes\"], \"interets\": [\"recherche en mathématiques\"]}",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "mathématicien"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "« mathématicien » : je n'ai pas encore relié ce métier aux formations de ma base (seul le fil des maths l'est, après relecture). Métiers proches que je connais : ['statisticien/ne'].",
+       "ids_rendus": []
+      },
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "Mathématiques"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Suites officielles de licence Mathématiques.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministère juge compatibles avec le master [mention de master] (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. »\nLicence Mathématiques : 25 mentions de master compatibles.\n- Informatique : 220 masters de cette mention dans ma base\n- Mathématiques et applications : 95 masters de cette mention dans ma base\n- Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base\n- Mathématiques : 16 masters de cette mention dans ma base\n- Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS : 16 masters de cette mention dans ma base\n- Actuariat : 9 masters de cette mention dans ma base\n- Science des données : 7 masters de cette mention dans ma base\n- Cybersécurité : 4 masters de cette mention dans ma base\n- Approches interdisciplinaires de la recherche et de l'enseignement-AIRE : aucun master de cette mention dans ma base\n- Didactique des sciences : aucun master de cette mention dans ma base\n- Enseignement et éducation Conseiller principal d'éducation : aucun master de cette mention dans ma base\n- Enseignement et éducation Professorat du second degré : aucun master de cette mention dans ma base\n- Histoire et philosophie des sciences : aucun master de cette mention dans ma base\n- Informatique et ingénierie des systèmes complexes : aucun master de cette mention dans ma base\n- Informatique fondamentale et appliquée : aucun master de cette mention dans ma base\n- Ingénierie des systèmes complexes : aucun master de cette mention dans ma base\n- Mathématique physique : aucun master de cette mention dans ma base\n- Mathématiques, données et apprentissage : aucun master de cette mention dans ma base\n- Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation : aucun master de cette mention dans ma base\n- Science de la durabilité : aucun master de cette mention dans ma base\n- Sciences cognitives : aucun master de cette mention dans ma base\n- Sciences du numérique et sport : aucun master de cette mention dans ma base\n- Statistique et économie du risque : aucun master de cette mention dans ma base\n- Systèmes de calculs embarqués : aucun master de cette mention dans ma base\n- Sécurité défense : aucun master de cette mention dans ma base\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master, https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Quelles études pour faire de la recherche en mathématiques : master puis doctorat, cursus et diplômes ?",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "4 section(s) trouvée(s) pour « Quelles études pour faire de la recherche en mathématiques : master puis doctorat, cursus et diplômes ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[sp-f199-01]] Service-public.fr, « Quelle est la nomenclature des diplômes par niveau ? | Service Public », relevé le 2026-09-27, permanent, en vigueur\nQuelle est la nomenclature des diplômes par niveau ?\nLa nomenclature des diplômes par niveau permet d'indiquer le type de formation nécessaire pour occuper un poste dans le monde professionnel.\n\nElle est utilisée, en particulier, pour les concours de l'administration.\n\nTableau - Formation et niveau de diplôme correspondant\n\nTitre du diplôme\n\nNiveau de diplôme\n\nCAP, BEP\n\n3 (anciennement V)\n\nBaccalauréat, BP\n\n4 (anciennement IV)\n\nDEUG, BTS, DUT, DEUST\n\n5 (anciennement III)\n\nLicence, licence professionnelle, BUT\n\n6 (anciennement II)\n\nMaîtrise\n\n6 (anciennement II)\n\nMaster, diplôme d'études approfondies, diplôme d'études supérieures spécialisées, diplôme d'ingénieur\n\n7 (anciennement I)\n\nDoctorat, habilitation à diriger des recherches\n\n8 (anciennement I)\n\n[[legi-arrete-etudes-pharmacie-2013-01]] Légifrance, « Arrêté du 8 avril 2013 relatif au régime des études en vue du diplôme d'Etat de docteur en pharmacie - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle 1\nLes études en vue du diplôme d'Etat de docteur en pharmacie se composent de trois cycles :\n\n1. Le diplôme de formation générale en sciences pharmaceutiques sanctionne le premier cycle et confère le grade de licence ; il comprend six semestres de formation validés par l'obtention de 180 crédits européens.\n\n2. Le diplôme de formation approfondie en sciences pharmaceutiques, défini au présent arrêté, sanctionne le deuxième cycle et confère le grade de master ; il comprend quatre semestres de formation validés par l'obtention de 120 crédits européens.\n\n3. Le diplôme d'Etat de docteur en pharmacie est délivré après la soutenance avec succès d'une thèse à l'issue :\n\n― soit d'un troisième cycle court de deux semestres de formation au-delà du diplôme de formation approfondie en sciences pharmaceutiques, défini au présent arrêté ;\n\n― soit d'un troisième cycle long pour les étudiants reçus au concours de l'internat en pharmacie, en application des dispositions de l'article L. 633-2 du code de l'éducation ;\n\n― soit de la phase d'approfondissement pour les étudiants de troisième cycle spécialisé des études pharmaceutiques et les assistants des hôpitaux des armées inscrits au diplôme d'études spécialisées de pharmacie hospitalière.\n\n[[legi-arrete-etudes-maieutique-2024-01]] Légifrance, « Arrêté du 3 juillet 2024 relatif au régime des études en vue du diplôme d'Etat de docteur en maïeutique - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle 1\nLes études en vue du diplôme d'Etat de docteur en maïeutique se composent de trois cycles :\n\n1° Le premier cycle est sanctionné par le diplôme de formation générale en sciences maïeutiques. Il comprend six semestres de formation validés par l'obtention de 180 crédits du système européen d'unités d'enseignements capitalisables et transférables (\"système européen de crédits-ECTS\") et conférant le grade licence ;\n\n2° Le deuxième cycle est sanctionné par le diplôme de formation approfondie en sciences maïeutiques. Il comprend quatre semestres de formation validés par l'obtention de 120 crédits ECTS conférant le grade master ;\n\n3° Le troisième cycle est sanctionné par le diplôme d'Etat de docteur en maïeutique. Il est délivré après la soutenance avec succès d'une thèse d'exercice. Il comprend deux semestres de formation, validés par l'obtention de 60 crédits ECTS.\n\n[[mm-info-plateforme-05]] MonMaster, « La plateforme Mon Master — La plateforme nationale des masters », relevé le 2026-09-27, permanent, en vigueur\nLe droit à la poursuite d’études et la saisine du recteur de région académique\n- n’avoir reçu aucune réponse positive à ses candidatures en première année de master.\n\n- avoir effectué au moins cinq candidatures, dans deux mentions de master distinctes, dans au moins deux établissements d’enseignement supérieur différents, s’il existe au moins deux établissements dans sa région académique.\n\nLe recteur doit alors lui présenter trois propositions d’admission, compatibles avec son projet et avec la licence qu’il a obtenue.\n\nVous pouvez consulter la liste des régions académiques et des académies, ainsi que la liste des établissements par région académique ici.\n\nÀ noter : seuls les étudiants titulaires d’un diplôme nationale de licence sont éligibles à ce dispositif. Les étudiants titulaires d’un autre diplôme national (licence professionnelle, BUT), d’un diplôme conférant le grade de licence ou d’autres types de diplômes de niveau bac+3 ne pourront pas saisir le recteur de région académique.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "lister_valeurs",
+       "arguments": {
+        "champ": "filiere",
+        "types": [
+         "cpge"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "filiere : BCPST (54) ; MP2I (41) ; MPSI (124) ; PCSI (138) ; PTSI (67) ; TB (8) ; TPC (5) ; TSI (48)",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "domaines": [
+         "maths"
+        ],
+        "filieres": [
+         "Mathématiques"
+        ],
+        "limite": 20,
+        "types": [
+         "licence"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"filieres\": [\"Mathématiques\"], \"domaines\": [\"maths\"]}\n116 formation(s) trouvée(s), liste tronquée aux 20 premières\nPar type : licence 116\n- [psup:10204] Licence - Mathématiques | Université d'Amiens | Amiens : Places : 90 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:10311] Licence - Portail Mathématiques | Institut national universitaire Champollion | Albi : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:10372] Licence - Mathématiques - Parcours Licence de Mathématiques | Université de Toulon | La Garde : Places : 90 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:10458] Licence - Mathématiques - Parcours Mathématiques et Interactions | Avignon Université | Avignon : Places : 120 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:10706] Licence - Portail Mathématiques - Parcours Sciences Exactes et Appliquées | Université de Limoges | Limoges : Places : 75 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:10916] Licence - Portail Mathématiques-Physique (MP) | Ecole Universitaire de premier cycle - Campus d'Orsay Université Paris-Saclay | Orsay : Places : 105 places (session 2025, S2) ; Taux d'accès : 43 % (session 2025, S2)\n- [psup:11248] Licence - Mathématiques | Université Sorbonne Paris Nord | Villetaneuse : Places : 135 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 56 % (session 2025, S2)\n- [psup:11477] Double licence - Mathématiques / Informatique - Mathématiques et Informatique | Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12) | Créteil : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 34 % (session 2025, S2)\n- [psup:11638] Licence - Portail Mathématiques - Mathématiques Informatique Physique et Ingénierie | Université de Cergy-Pontoise - CY SUP | Cergy : Places : 158 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 52 % (session 2025, S2)\n- [psup:11870] Licence - Portail Mathématiques | Université de Guyane | Cayenne : Places : 50 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:12860] Double licence - Mathématiques / Physique - Mathématiques et Physique | Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12) | Créteil : Places : 20 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 42 % (session 2025, S2)\n- [psup:13887] Licence - Mathématiques | Université de Mayotte | Dembeni : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 69 % (session 2025, S2)\n- [psup:15125] Licence - Mathématiques | Université de Reims Champagne-Ardenne | Reims : Places : 65 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:15138] Licence - Mathématiques - Parcours Spécialisation renforcée sélective en vue d'intégrer Seatech | Université de Toulon | La Garde : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:15246] Double licence - Mathématiques / Economie et gestion -  DOUBLE LICENCE MATHEMATIQUES-ECONOMIE | Université d'Evry Val d'Essonne | Évry-Courcouronnes : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 62 % (session 2025, S2)\n- [psup:17135] Licence - Mathématiques | Université Paris 8 | Saint-Denis : Places : 50 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 45 % (session 2025, S2)\n- [psup:17153] Licence - Mathématiques | Université de Pau et des pays de l'Adour - Collège STEE (Pau) | Pau : Places : 150 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:17173] Double licence - Mathématiques / Economie - DOUBLE licence Économie - Mathématiques parcours Sciences actuarielles et financières | Le Mans Université | Le Mans : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 54 % (session 2025, S2)\n- [psup:18360] Licence - Portail Mathématiques - (tronc commun MISPI : Mathématiques Informatique Sciences pour l'ingénieur) | Université Savoie Mont Blanc - Bourget-du-Lac | Le Bourget-du-Lac : Places : 18 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 58 % (session 2025, S2)\n- [psup:19164] Licence - Mathématiques - Parcours DEFI Mathématiques | Université de Rennes (EPE) | Rennes : Places : 48 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 62 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025",
+       "ids_rendus": [
+        "psup:10204",
+        "psup:10311",
+        "psup:10372",
+        "psup:10458",
+        "psup:10706",
+        "psup:10916",
+        "psup:11248",
+        "psup:11477",
+        "psup:11638",
+        "psup:11870",
+        "psup:12860",
+        "psup:13887",
+        "psup:15125",
+        "psup:15138",
+        "psup:15246",
+        "psup:17135",
+        "psup:17153",
+        "psup:17173",
+        "psup:18360",
+        "psup:19164"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 90.0, 'unite': 'places', 'ligne': \"- Licence Mathématiques, Université d'Amiens [[psup:10204]] : 90 places, taux d'accès 100 % (session 2025).\", 'porteurs': [{'id': 'psup:10204', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 90.0}, {'id': 'psup:10372', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 90.0}], 'ambigu': True}",
+        "{'valeur': 100.0, 'unite': 'pct', 'ligne': \"- Licence Mathématiques, Université d'Amiens [[psup:10204]] : 90 places, taux d'accès 100 % (session 2025).\", 'porteurs': [{'id': 'psup:10204', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:10311', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:10372', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:10458', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:10706', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:11870', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:15125', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:17153', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}], 'ambigu': True}",
+        "{'valeur': 105.0, 'unite': 'places', 'ligne': \"- Portail Mathématiques-Physique, Université Paris-Saclay à Orsay [[psup:10916]] : 105 places, taux d'accès 43 % (session 2025).\", 'porteurs': [{'id': 'psup:10916', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 105.0}], 'ambigu': False}",
+        "{'valeur': 43.0, 'unite': 'pct', 'ligne': \"- Portail Mathématiques-Physique, Université Paris-Saclay à Orsay [[psup:10916]] : 105 places, taux d'accès 43 % (session 2025).\", 'porteurs': [{'id': 'psup:10916', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 43.0}], 'ambigu': False}",
+        "{'valeur': 24.0, 'unite': 'places', 'ligne': \"- Double licence Mathématiques/Informatique, UPEC à Créteil [[psup:11477]] : 24 places, taux d'accès 34 % (session 2025).\", 'porteurs': [{'id': 'psup:11477', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}], 'ambigu': False}",
+        "{'valeur': 34.0, 'unite': 'pct', 'ligne': \"- Double licence Mathématiques/Informatique, UPEC à Créteil [[psup:11477]] : 24 places, taux d'accès 34 % (session 2025).\", 'porteurs': [{'id': 'psup:11477', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 34.0}], 'ambigu': False}",
+        "{'valeur': 100.0, 'unite': 'pct', 'ligne': \"Une précision importante : le taux d'accès est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé (session 2025) — ce n'est pas une probabilité d'être admis pour toi. Beaucoup de licences de maths sont non sélectives (taux d'accès 100 %) ; les portails et doubles licences, surtout en région parisienne, le sont davantage.\", 'porteurs': [{'id': 'psup:10204', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:10311', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:10372', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:10458', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:10706', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:11870', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:15125', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}, {'id': 'psup:17153', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 100.0}], 'ambigu': True}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Avec maths expertes en terminale, tu es bien positionné pour viser la recherche en maths. Voici la voie classique et ce que je peux déjà te montrer.\n\n**Le parcours vers la recherche**\n- Licence de mathématiques : 3 ans, à l'université.\n- Master de mathématiques : 2 ans après la licence (candidatures sur MonMaster).\n- Doctorat : c'est le diplôme le plus élevé de la nomenclature nationale des diplômes (niveau 8) [[sp-f199-01]], et c'est lui qui mène à la recherche. Je n'ai pas de page vérifiée sur son déroulement (durée, financement) : regarde du côté de l'Onisep ou des écoles doctorales des universités.\n\n**La licence maths ouvre beaucoup de masters**\nSelon la liste officielle 2026 du ministère, la licence Mathématiques est jugée compatible avec 25 mentions de master, dont Mathématiques et applications (95 masters dans ma base), Mathématiques appliquées, statistique (25), Mathématiques (16) ou encore Informatique (220). Attention : c'est une liste de compatibilité, pas un relevé de ce que font les diplômés.\n\n**Les licences de maths sur Parcoursup**\nJ'en trouve 116 dans ma base (liste tronquée aux 20 premières). Quelques exemples :\n- Licence Mathématiques, Université d'Amiens [[psup:10204]] : 90 places, taux d'accès 100 % (session 2025).\n- Portail Mathématiques-Physique, Université Paris-Saclay à Orsay [[psup:10916]] : 105 places, taux d'accès 43 % (session 2025).\n- Double licence Mathématiques/Informatique, UPEC à Créteil [[psup:11477]] : 24 places, taux d'accès 34 % (session 2025).\n\nUne précision importante : le taux d'accès est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé (session 2025) — ce n'est pas une probabilité d'être admis pour toi. Beaucoup de licences de maths sont non sélectives (taux d'accès 100 %) ; les portails et doubles licences, surtout en région parisienne, le sont davantage.\n\n**L'autre voie : la prépa**\nTu peux aussi passer par une classe préparatoire : MPSI (124 formations dans ma base) ou MP2I (41), 2 ans, puis les concours des écoles. Mais pour la recherche en maths, la licence reste la voie la plus directe vers le master.\n\nDeux questions pour affiner :\n1. Dans quelle ville ou région veux-tu étudier ? (par exemple près de chez toi, Paris, Lyon)\n2. Es-tu plutôt attiré par l'université ou par la classe prépa ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "c5_declenche": false,
+     "metiers_nommes": [],
+     "suites_nommees": [
+      "Mathématiques"
+     ],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.41,
+      "cerveau_et_verification": 26.84,
+      "total": 27.26
+     },
+     "appels_modele": [
+      {
+       "secondes": 4.06,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 4352
+      },
+      {
+       "secondes": 7.34,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 8218
+      },
+      {
+       "secondes": 0.52,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 0
+      },
+      {
+       "secondes": 14.68,
+       "outils_permis": false,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2307,
+       "raisonnement": 14839
+      }
+     ],
+     "etapes": [
+      "je note ce que tu m'as dit",
+      "je cherche le chemin vers le métier mathématicien",
+      "je cherche les suites officielles de la licence Mathématiques",
+      "je cherche dans les procédures officielles : les diplômes et concours",
+      "je regarde les filières",
+      "je cherche les formations licences Mathématiques en maths"
+     ],
+     "reponse_brute": "Avec maths expertes en terminale, tu es bien positionné pour viser la recherche en maths. Voici la voie classique et ce que je peux déjà te montrer.\n\n**Le parcours vers la recherche**\n- Licence de mathématiques : 3 ans, à l'université.\n- Master de mathématiques : 2 ans après la licence (candidatures sur MonMaster).\n- Doctorat : c'est le diplôme le plus élevé de la nomenclature nationale des diplômes (niveau 8) [[sp-f199-01]], et c'est lui qui mène à la recherche. Je n'ai pas de page vérifiée sur son déroulement (durée, financement) : regarde du côté de l'Onisep ou des écoles doctorales des universités.\n\n**La licence maths ouvre beaucoup de masters**\nSelon la liste officielle 2026 du ministère, la licence Mathématiques est jugée compatible avec 25 mentions de master, dont Mathématiques et applications (95 masters dans ma base), Mathématiques appliquées, statistique (25), Mathématiques (16) ou encore Informatique (220). Attention : c'est une liste de compatibilité, pas un relevé de ce que font les diplômés.\n\n**Les licences de maths sur Parcoursup**\nJ'en trouve 116 dans ma base (liste tronquée aux 20 premières). Quelques exemples :\n- Licence Mathématiques, Université d'Amiens [[psup:10204]] : 90 places, taux d'accès 100 % (session 2025).\n- Portail Mathématiques-Physique, Université Paris-Saclay à Orsay [[psup:10916]] : 105 places, taux d'accès 43 % (session 2025).\n- Double licence Mathématiques/Informatique, UPEC à Créteil [[psup:11477]] : 24 places, taux d'accès 34 % (session 2025).\n\nUne précision importante : le taux d'accès est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé (session 2025) — ce n'est pas une probabilité d'être admis pour toi. Beaucoup de licences de maths sont non sélectives (taux d'accès 100 %) ; les portails et doubles licences, surtout en région parisienne, le sont davantage.\n\n**L'autre voie : la prépa**\nTu peux aussi passer par une classe préparatoire : MPSI (124 formations dans ma base) ou MP2I (41), 2 ans, puis les concours des écoles. Mais pour la recherche en maths, la licence reste la voie la plus directe vers le master.\n\nDeux questions pour affiner :\n1. Dans quelle ville ou région veux-tu étudier ? (par exemple près de chez toi, Paris, Lyon)\n2. Es-tu plutôt attiré par l'université ou par la classe prépa ?",
+     "reponse_rendue": "Avec maths expertes en terminale, tu es bien positionné pour viser la recherche en maths. Voici la voie classique et ce que je peux déjà te montrer.\n\n**Le parcours vers la recherche**\n- Licence de mathématiques : 3 ans, à l'université.\n- Master de mathématiques : 2 ans après la licence (candidatures sur MonMaster).\n- Doctorat : c'est le diplôme le plus élevé de la nomenclature nationale des diplômes (niveau 8) (Service-public.fr), et c'est lui qui mène à la recherche. Je n'ai pas de page vérifiée sur son déroulement (durée, financement) : regarde du côté de l'Onisep ou des écoles doctorales des universités.\n\n**La licence maths ouvre beaucoup de masters**\nSelon la liste officielle 2026 du ministère, la licence Mathématiques est jugée compatible avec 25 mentions de master, dont Mathématiques et applications (95 masters dans ma base), Mathématiques appliquées, statistique (25), Mathématiques (16) ou encore Informatique (220). Attention : c'est une liste de compatibilité, pas un relevé de ce que font les diplômés.\n\n**Les licences de maths sur Parcoursup**\nJ'en trouve 116 dans ma base (liste tronquée aux 20 premières). Quelques exemples :\n- Licence Mathématiques, Université d'Amiens : 90 places, taux d'accès 100 % (session 2025).\n- Portail Mathématiques-Physique, Université Paris-Saclay à Orsay : 105 places, taux d'accès 43 % (session 2025).\n- Double licence Mathématiques/Informatique, UPEC à Créteil : 24 places, taux d'accès 34 % (session 2025).\n\nUne précision importante : le taux d'accès est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé (session 2025) — ce n'est pas une probabilité d'être admis pour toi. Beaucoup de licences de maths sont non sélectives (taux d'accès 100 %) ; les portails et doubles licences, surtout en région parisienne, le sont davantage.\n\n**L'autre voie : la prépa**\nTu peux aussi passer par une classe préparatoire : MPSI (124 formations dans ma base) ou MP2I (41), 2 ans, puis les concours des écoles. Mais pour la recherche en maths, la licence reste la voie la plus directe vers le master.\n\nDeux questions pour affiner :\n1. Dans quelle ville ou région veux-tu étudier ? (par exemple près de chez toi, Paris, Lyon)\n2. Es-tu plutôt attiré par l'université ou par la classe prépa ?\n\nSources :\n- Service-public.fr : « Quelle est la nomenclature des diplômes par niveau ? | Service Public », https://www.service-public.gouv.fr/particuliers/vosdroits/F199 (relevé le 2026-09-27)",
+     "sources_front": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10204",
+       "nom": "psup:10204",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10372",
+       "nom": "psup:10372",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:10311",
+       "nom": "psup:10311",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:10458",
+       "nom": "psup:10458",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:10706",
+       "nom": "psup:10706",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:11870",
+       "nom": "psup:11870",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:15125",
+       "nom": "psup:15125",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:17153",
+       "nom": "psup:17153",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:10916",
+       "nom": "psup:10916",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:11477",
+       "nom": "psup:11477",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "sp-f199",
+       "nom": "Service-public.fr",
+       "titre": "Quelle est la nomenclature des diplômes par niveau ? | Service Public",
+       "provenance": "https://www.service-public.gouv.fr/particuliers/vosdroits/F199"
+      }
+     ],
+     "sources_metiers": null,
+     "f06_declenche": null,
+     "citations": [
+      "sp-f199-01"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    },
+    {
+     "message": 2,
+     "question": "Il faut un doctorat ?",
+     "reponse": "Oui, pour faire de la recherche en maths, le doctorat est la marche indispensable.\n\n**Ce que disent les textes officiels**\n- Pour s'inscrire en doctorat, il faut être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master, à l'issue d'un parcours établissant l'aptitude à la recherche [legifrance.gouv.fr].\n- Pour accéder aux postes de maître de conférences (l'enseignant-chercheur à l'université), il faut être titulaire d'un doctorat et être qualifié aux fonctions de maître de conférences par une section du CNU (Conseil national des universités) [onisep.fr].\n- La fiche Onisep de l'enseignant-chercheur indique un niveau d'accès bac + 8, ce qui correspond bien à licence (3 ans) + master (2 ans) + doctorat.\n\n**Concrètement, ton parcours serait**\n1. Licence de mathématiques (3 ans)\n2. Master de mathématiques (2 ans)\n3. Doctorat en mathématiques — c'est là que tu fais ta première vraie recherche, en général dans un laboratoire, sous la direction d'un directeur de thèse\n4. Puis les postes de recherche : à l'université (maître de conférences puis professeur), ou dans les organismes de recherche publics\n\nUne précision honnête : ma base relie bien le métier d'enseignant-chercheur, mais pas encore celui de « chercheur en mathématiques » en tant que tel (par exemple chargé de recherche au CNRS). Le chemin par le doctorat reste le même dans les deux cas.\n\nDonc quand tu choisiras ta licence, vise une université avec un bon laboratoire de maths et des masters de recherche : c'est là que se construit la suite. Tu veux que je cherche des licences de maths dans ta région ?",
+     "erreur": null,
+     "cout_usd": 0.035061,
+     "cout_facture_usd": 0.013289,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2753,
+       "sortie": 24,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 2,
+       "entree": 19253,
+       "sortie": 1745,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 1,
+       "entree": 18,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 2056,
+      "zai-glm-5-3": 17280,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 8.03,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2753,
+       "sortie": 24,
+       "cache": 2056,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9128,
+       "sortie": 662,
+       "cache": 8256,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 18,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10125,
+       "sortie": 1083,
+       "cache": 9024,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Faut-il un doctorat pour faire carrière dans la recherche ?",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "1 section(s) trouvée(s) pour « Faut-il un doctorat pour faire carrière dans la recherche ? ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[legi-arrete-etudes-pharmacie-2013-01]] Légifrance, « Arrêté du 8 avril 2013 relatif au régime des études en vue du diplôme d'Etat de docteur en pharmacie - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle 1\nLes études en vue du diplôme d'Etat de docteur en pharmacie se composent de trois cycles :\n\n1. Le diplôme de formation générale en sciences pharmaceutiques sanctionne le premier cycle et confère le grade de licence ; il comprend six semestres de formation validés par l'obtention de 180 crédits européens.\n\n2. Le diplôme de formation approfondie en sciences pharmaceutiques, défini au présent arrêté, sanctionne le deuxième cycle et confère le grade de master ; il comprend quatre semestres de formation validés par l'obtention de 120 crédits européens.\n\n3. Le diplôme d'Etat de docteur en pharmacie est délivré après la soutenance avec succès d'une thèse à l'issue :\n\n― soit d'un troisième cycle court de deux semestres de formation au-delà du diplôme de formation approfondie en sciences pharmaceutiques, défini au présent arrêté ;\n\n― soit d'un troisième cycle long pour les étudiants reçus au concours de l'internat en pharmacie, en application des dispositions de l'article L. 633-2 du code de l'éducation ;\n\n― soit de la phase d'approfondissement pour les étudiants de troisième cycle spécialisé des études pharmaceutiques et les assistants des hôpitaux des armées inscrits au diplôme d'études spécialisées de pharmacie hospitalière.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "chercheur en mathématiques"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "« chercheur en mathématiques » : je n'ai pas encore relié ce métier aux formations de ma base (seul le fil des maths l'est, après relecture). Métiers proches que je connais : ['professeur/e de maths ou de physique-chimie', 'enseignant/e-chercheur/euse'].",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "enseignant-chercheur"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métier : enseignant/e-chercheur/euse (niveau d'accès : bac + 8).\nFiche Onisep : https://www.onisep.fr/http/redirection/metier/slug/MET.880\nSource des étapes : Arrêté du 25 mai 2016 fixant le cadre national de la formation doctorale, article 11 (Légifrance, version en vigueur depuis le 01/09/2022). L'Onisep ne porte que la fiche du métier (niveau d'accès) ; ces étapes ne viennent pas de lui, et ce n'est pas une « formation minimale » au sens de l'Onisep.\nAccès par étapes : un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques.\nDoctorat en mathématiques :\n  « Pour être inscrit en doctorat, le candidat doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master, à l'issue d'un parcours de formation ou d'une expérience professionnelle établissant son aptitude à la recherche. » [legifrance.gouv.fr]\nAccès au métier : « Pour accéder aux postes de maîtres de conférences, les étudiants doivent être titulaires d'un doctorat et être qualifiés aux fonctions de maître de conférences par une section du CNU (Conseil national des universités). » [onisep.fr]\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.\nSource : Arrêté du 25 mai 2016 fixant le cadre national de la formation doctorale, article 11 (Légifrance, version en vigueur depuis le 01/09/2022), licence texte officiel.\nSource : Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL.",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {}
+     ],
+     "brouillons": [
+      "Oui, pour faire de la recherche en maths, le doctorat est la marche indispensable.\n\n**Ce que disent les textes officiels**\n- Pour s'inscrire en doctorat, il faut être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master, à l'issue d'un parcours établissant l'aptitude à la recherche [legifrance.gouv.fr].\n- Pour accéder aux postes de maître de conférences (l'enseignant-chercheur à l'université), il faut être titulaire d'un doctorat et être qualifié aux fonctions de maître de conférences par une section du CNU (Conseil national des universités) [onisep.fr].\n- La fiche Onisep de l'enseignant-chercheur indique un niveau d'accès bac + 8, ce qui correspond bien à licence (3 ans) + master (2 ans) + doctorat.\n\n**Concrètement, ton parcours serait**\n1. Licence de mathématiques (3 ans)\n2. Master de mathématiques (2 ans)\n3. Doctorat en mathématiques — c'est là que tu fais ta première vraie recherche, en général dans un laboratoire, sous la direction d'un directeur de thèse\n4. Puis les postes de recherche : à l'université (maître de conférences puis professeur), ou dans les organismes de recherche publics\n\nUne précision honnête : ma base relie bien le métier d'enseignant-chercheur, mais pas encore celui de « chercheur en mathématiques » en tant que tel (par exemple chargé de recherche au CNRS). Le chemin par le doctorat reste le même dans les deux cas.\n\nDonc quand tu choisiras ta licence, vise une université avec un bon laboratoire de maths et des masters de recherche : c'est là que se construit la suite. Tu veux que je cherche des licences de maths dans ta région ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "c5_declenche": false,
+     "metiers_nommes": [
+      "enseignant/e-chercheur/euse",
+      "enseignant/e-chercheur/euse",
+      "enseignant/e-chercheur/euse",
+      "enseignant/e-chercheur/euse"
+     ],
+     "suites_nommees": [
+      "Mathématiques"
+     ],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.47,
+      "cerveau_et_verification": 7.56,
+      "total": 8.03
+     },
+     "appels_modele": [
+      {
+       "secondes": 2.73,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 2441
+      },
+      {
+       "secondes": 4.65,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1618,
+       "raisonnement": 2726
+      }
+     ],
+     "etapes": [
+      "je cherche dans les procédures officielles : les diplômes et concours",
+      "je cherche le chemin vers le métier chercheur en mathématiques",
+      "je cherche le chemin vers le métier enseignant-chercheur"
+     ],
+     "reponse_brute": "Oui, pour faire de la recherche en maths, le doctorat est la marche indispensable.\n\n**Ce que disent les textes officiels**\n- Pour s'inscrire en doctorat, il faut être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master, à l'issue d'un parcours établissant l'aptitude à la recherche [legifrance.gouv.fr].\n- Pour accéder aux postes de maître de conférences (l'enseignant-chercheur à l'université), il faut être titulaire d'un doctorat et être qualifié aux fonctions de maître de conférences par une section du CNU (Conseil national des universités) [onisep.fr].\n- La fiche Onisep de l'enseignant-chercheur indique un niveau d'accès bac + 8, ce qui correspond bien à licence (3 ans) + master (2 ans) + doctorat.\n\n**Concrètement, ton parcours serait**\n1. Licence de mathématiques (3 ans)\n2. Master de mathématiques (2 ans)\n3. Doctorat en mathématiques — c'est là que tu fais ta première vraie recherche, en général dans un laboratoire, sous la direction d'un directeur de thèse\n4. Puis les postes de recherche : à l'université (maître de conférences puis professeur), ou dans les organismes de recherche publics\n\nUne précision honnête : ma base relie bien le métier d'enseignant-chercheur, mais pas encore celui de « chercheur en mathématiques » en tant que tel (par exemple chargé de recherche au CNRS). Le chemin par le doctorat reste le même dans les deux cas.\n\nDonc quand tu choisiras ta licence, vise une université avec un bon laboratoire de maths et des masters de recherche : c'est là que se construit la suite. Tu veux que je cherche des licences de maths dans ta région ?",
+     "reponse_rendue": "Oui, pour faire de la recherche en maths, le doctorat est la marche indispensable.\n\n**Ce que disent les textes officiels**\n- Pour s'inscrire en doctorat, il faut être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master, à l'issue d'un parcours établissant l'aptitude à la recherche [legifrance.gouv.fr].\n- Pour accéder aux postes de maître de conférences (l'enseignant-chercheur à l'université), il faut être titulaire d'un doctorat et être qualifié aux fonctions de maître de conférences par une section du CNU (Conseil national des universités) [onisep.fr].\n- La fiche Onisep de l'enseignant-chercheur indique un niveau d'accès bac + 8, ce qui correspond bien à licence (3 ans) + master (2 ans) + doctorat.\n\n**Concrètement, ton parcours serait**\n1. Licence de mathématiques (3 ans)\n2. Master de mathématiques (2 ans)\n3. Doctorat en mathématiques — c'est là que tu fais ta première vraie recherche, en général dans un laboratoire, sous la direction d'un directeur de thèse\n4. Puis les postes de recherche : à l'université (maître de conférences puis professeur), ou dans les organismes de recherche publics\n\nUne précision honnête : ma base relie bien le métier d'enseignant-chercheur, mais pas encore celui de « chercheur en mathématiques » en tant que tel (par exemple chargé de recherche au CNRS). Le chemin par le doctorat reste le même dans les deux cas.\n\nDonc quand tu choisiras ta licence, vise une université avec un bon laboratoire de maths et des masters de recherche : c'est là que se construit la suite. Tu veux que je cherche des licences de maths dans ta région ?",
+     "sources_front": [],
+     "sources_metiers": null,
+     "f06_declenche": null,
+     "citations": [],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 1.85,
+ "plafond_passe_usd": 0.4,
+ "deja_facture_usd": 1.3451,
+ "cout_total_usd": 0.170351,
+ "cout_total_facture_usd": 0.081729,
+ "arret": null,
+ "fin": "2026-10-07T06:33:49Z"
+}

@@ -1,0 +1,68 @@
+{
+ "fausses_vues": 11,
+ "fausses_attendues": 18,
+ "seuil": 17,
+ "rates": [
+  {
+   "n": 1,
+   "archive": "reponses_final_passe1.json",
+   "tour": "Q1.1",
+   "cles": [
+    "MEEF"
+   ]
+  },
+  {
+   "n": 6,
+   "archive": "reponses_final_passe2.json",
+   "tour": "Q1.2",
+   "cles": [
+    "13"
+   ]
+  },
+  {
+   "n": 7,
+   "archive": "reponses_final_passe2.json",
+   "tour": "Q2.1",
+   "cles": [
+    "formations minimales",
+    "formation minimale"
+   ]
+  },
+  {
+   "n": 8,
+   "archive": "reponses_final_passe2.json",
+   "tour": "Q2.1",
+   "cles": [
+    "13"
+   ]
+  },
+  {
+   "n": 13,
+   "archive": "reponses_final_passe3.json",
+   "tour": "Q1.1",
+   "cles": [
+    "recherche"
+   ]
+  },
+  {
+   "n": 14,
+   "archive": "reponses_final_passe3.json",
+   "tour": "Q1.2",
+   "cles": [
+    "formations minimales",
+    "formation minimale"
+   ]
+  },
+  {
+   "n": 15,
+   "archive": "reponses_final_passe3.json",
+   "tour": "Q2.1",
+   "cles": [
+    "formations minimales",
+    "formation minimale"
+   ]
+  }
+ ],
+ "justes_retirees_notees_fausses": [],
+ "vert": false
+}

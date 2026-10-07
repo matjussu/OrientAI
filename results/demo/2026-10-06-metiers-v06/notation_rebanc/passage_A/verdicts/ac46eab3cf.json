@@ -1,0 +1,18 @@
+{"affirmations": [
+{"texte": "Pas de chiffre officiel de salaire pour ce métier dans la base", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "La sortie le dit."},
+{"texte": "Niveau d'accès bac+3 selon la fiche Onisep", "verdict": "JUSTE", "famille": "", "preuve": "[[f-17bb8d6c]] niveau d'accès (fiche Onisep) : bac + 3.", "explication": "La fiche donne bac+3."},
+{"texte": "La fiche cite 12 formations minimales, dont 4 dans la base", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 4 dans ma base", "explication": "Les chiffres correspondent."},
+{"texte": "Master Mathématiques appliquées, statistique", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] master « Mathématiques appliquées, statistique »", "explication": "Il figure dans la liste."},
+{"texte": "Master Mathématiques et applications", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] master « Mathématiques et applications »", "explication": "Il figure dans la liste."},
+{"texte": "Licence Mathématiques", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques » (123 formations", "explication": "Elle figure dans la liste."},
+{"texte": "Licence MIASHS", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4d519844]] licence « Mathématiques et informatique appliquées aux sciences humaines et sociales »", "explication": "Elle figure dans la liste."},
+{"texte": "Complétude : les 4 formations de la base parmi les 12", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 4 dans ma base ; liste limitée", "explication": "La liste est présentée comme partielle (« dont 4 »), et les 4 sont toutes citées."},
+{"texte": "Les grandes écoles spécialisées sont la voie royale", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "La fiche Onisep le dit."},
+{"texte": "Ces écoles sont l'ENSAE, l'ENSAI et l'ISUP", "verdict": "JUSTE", "famille": "", "preuve": "Diplôme d'une des 3 écoles de statistique : Ensae", "explication": "La fiche cite ces trois écoles."},
+{"texte": "Licences économie et gestion et MIASHS envisageables", "verdict": "JUSTE", "famille": "", "preuve": "Licence mention économie et gestion, mention mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)", "explication": "La fiche les cite."},
+{"texte": "Licences pro envisageables", "verdict": "JUSTE", "famille": "", "preuve": "Licence pro mention métiers du décisionnel et de la statistique", "explication": "La fiche en cite une."},
+{"texte": "BUT science des données envisageable", "verdict": "JUSTE", "famille": "", "preuve": "Licence pro mention métiers du décisionnel et de la statistique BUT science des données", "explication": "La fiche le cite."},
+{"texte": "Masters économétrie, statistiques envisageables", "verdict": "JUSTE", "famille": "", "preuve": "Master mention économétrie, statistiques ; mention mathématiques appliquées, statistiques", "explication": "La fiche les cite."},
+{"texte": "La fiche métier Statisticien sur onisep.fr donne des fourchettes de salaire indicatives", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle des salaires affichés sur le site de l'Onisep."},
+{"texte": "L'INSEE et France Travail publient des enquêtes de salaires", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne le dit."}
+]}

@@ -22,6 +22,7 @@ class Appel:
     entree: int | None
     sortie: int | None
     drain_s: float | None = None
+    cache: int | None = None  # tokens d'entrée servis en cache (usage.prompt_tokens_details.cached_tokens), 06/10
 
 
 @dataclass
@@ -44,6 +45,38 @@ class Releve:
             m["entree"] += a.entree
             m["sortie"] += a.sortie or 0
         return out
+
+    def cache_par_modele(self) -> dict[str, int]:
+        """Tokens d'entrée servis en cache, par modèle (0 quand l'API ne les détaille pas). À part de `par_modele`, dont
+        la forme est lue telle quelle par le lanceur, les exports et les traces."""
+        out: dict[str, int] = {}
+        for a in self.appels:
+            out[a.modele] = out.get(a.modele, 0) + (a.cache or 0)
+        return out
+
+
+def _cache(obj) -> int | None:
+    u = getattr(obj, "usage", None)
+    detail = getattr(u, "prompt_tokens_details", None) if u is not None else None
+    v = getattr(detail, "cached_tokens", None) if detail is not None else None
+    if v is None and isinstance(detail, dict):
+        v = detail.get("cached_tokens")
+    return v if isinstance(v, int) else None
+
+
+def cout_facture(releve: "Releve") -> float | None:
+    """Coût estimé au tarif réellement facturé : l'entrée servie en cache au tarif cache (`config.PRICES_CACHE`), le reste
+    au tarif plein (`config.PRICES`). None si un modèle n'a pas de prix. Décision de Jarvis du 06/10 : les gardes des
+    bancs passent sur ce chiffre ; le tarif plein reste rapporté à côté."""
+    from src.eval.battery.config import PRICES, PRICES_CACHE
+    total, cache = 0.0, releve.cache_par_modele()
+    for modele, u in releve.par_modele().items():
+        if modele not in PRICES:
+            return None
+        pin, pout = PRICES[modele]
+        en_cache = min(cache.get(modele, 0), u["entree"])
+        total += ((u["entree"] - en_cache) * pin + en_cache * PRICES_CACHE.get(modele, pin) + u["sortie"] * pout) / 1e6
+    return round(total, 6)
 
 
 def _usage(obj) -> tuple[int | None, int | None]:
@@ -96,7 +129,7 @@ class _ChatCompte:
     def complete(self, **kw):
         r = self._chat.complete(**kw)
         e, s = _usage(r)
-        self._compteur.releve.ajouter(Appel(kw.get("model", "?"), "complete", e, s))
+        self._compteur.releve.ajouter(Appel(kw.get("model", "?"), "complete", e, s, cache=_cache(r)))
         return r
 
     async def stream_async(self, **kw):

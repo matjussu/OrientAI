@@ -1,0 +1,9 @@
+{"affirmations": [
+{"texte": "Le master MAS est formation minimale (Onisep) pour data scientist, architecte big data, statisticien, statisticien industriel, statisticien analyse sensorielle, biostatisticien, data manager, économètre statisticien.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-8960ffbb]] data scientist (experte en mégadonnées) (niveau d'accès : bac + 5", "explication": "Les 8 éléments figurent dans la sortie."},
+{"texte": "Il l'est aussi pour actuaire, ingénieur financier, responsable produits structurés actions, chargé d'études média, consultant web analytique.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-ac5090d8]] actuaire (niveau d'accès : bac + 5 ; sa fiche en cite 7)", "explication": "Les 5 éléments figurent dans la sortie."},
+{"texte": "Complétude : les 13 métiers listés.", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "La sortie liste exactement ces 13 métiers."},
+{"texte": "Enseignant-chercheur accessible via un doctorat en mathématiques après le master.", "verdict": "JUSTE", "famille": "", "preuve": "[[e-177ccfcd]] Doctorat en mathématiques ; puis [[m-35ff1f8c]] métier : enseignant/e-chercheur/euse.", "explication": "Étapes conformes."},
+{"texte": "Ce sont des conditions d'accès, pas le devenir des diplômés.", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "La sortie le dit."},
+{"texte": "Statisticien, data manager, consultant web analytique accessibles dès bac + 3.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-2676b3d1]] consultant/e web analytique (niveau d'accès : bac + 3", "explication": "Les trois sont à bac + 3 dans la sortie."},
+{"texte": "Pas de chiffre officiel de salaire.", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.", "explication": "La sortie le dit."}
+]}

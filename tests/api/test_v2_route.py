@@ -53,7 +53,7 @@ class PipelineFaux:
         etat.historique += [{"role": "user", "content": message}, {"role": "assistant", "content": s.get("reponse", "")}]
         return {"reponse": s.get("reponse", ""), "sources": s.get("sources", []),
                 "trace": {"secours": s.get("secours"), "court_circuit": s.get("court_circuit", False),
-                          "garantie_adosses": True, "profil_apres": {"commune": "Lille"}}}
+                          "garantie_adosses": True, "profil_apres": {"commune": "Lille"}, **s.get("trace", {})}}
 
 
 class OutilsFaux:
@@ -108,7 +108,7 @@ def test_v1_nominal_ordre_et_champs(api):
                                   "sources_ids": ["parcoursup:2025"]}
     assert t[3]["content"] == "Près de Lille, voici ..."
     fin = t[4]
-    assert fin["version"] == sv2.VERSION == "v2h" and fin["secours"] == "aucun" and fin["court_circuit"] is False
+    assert fin["version"] == sv2.VERSION == "v2i" and fin["secours"] == "aucun" and fin["court_circuit"] is False
     assert fin["conversation_id"] == "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c90" and fin["latency_ms"] >= 0
 
 
@@ -118,6 +118,17 @@ def test_cout_seulement_sur_demande(api):
     fin = trames(c.post("/v2/answer/stream", headers={"x-orientia-mesure-cout": "1"},
                         json={"question": "Quelles licences ?", "conversation_id": "mesure-cout-01"}).text)[-1]
     assert fin["cout_usd"] == round((1000 * 1.4 + 200 * 4.4) / 1e6, 6) and fin["profil_champs"] == ["commune"]
+
+
+@pytest.mark.parametrize("version,attendu", [("v2i", ["F7_voie"]), ("v2h", None)])
+def test_c6_f06_declenche_mesure_en_v2i(api, monkeypatch, version, attendu):
+    """Ordre 2026-10-07-1423, C6 : en v2i, le bloc de mesure du tour porte les contrôles v0.6 qui ont déclenché la
+    réécriture (le journal du banc du 07/10 ne portait que `c5_declenche`, toujours False en v2i)."""
+    monkeypatch.setattr(sv2, "VERSION", version)
+    c, _, _ = api({"reponse": "ok", "trace": {"f06_declenche": ["F7_voie"]}})
+    fin = trames(c.post("/v2/answer/stream", headers={"x-orientia-mesure-cout": "1"},
+                        json={"question": "Prof de maths ?", "conversation_id": "mesure-f06-01"}).text)[-1]
+    assert fin["metiers"].get("f06_declenche") == attendu
 
 
 def test_v2_court_circuit(api):
@@ -234,7 +245,7 @@ def test_c4_historique_client_repris_seulement_si_etat_neuf(api):
 def test_sante_v2(api):
     c, s, _ = api({"reponse": "ok"})
     v2 = c.get("/health").json()["v2"]
-    assert v2["ok"] is True and v2["version"] == "v2h" and v2["instances_attendues"] == 1
+    assert v2["ok"] is True and v2["version"] == "v2i" and v2["instances_attendues"] == 1
     assert v2["src_v2_sha"] == "e7a56e1904ce" and "conversations_actives" in v2
 
 

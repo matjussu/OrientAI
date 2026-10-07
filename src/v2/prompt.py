@@ -9,7 +9,14 @@
   règle 3 alignée sur le contrat), validé tel quel par Matteo le 27/09 à 13h33 UTC (Telegram 10922, E5-1) ;
 - v4 : CONTRAT-forme-lotB, section 6 (`docs/cerveau/forme/prompt_conseiller_v4.txt`, le v3 dont seule la ligne 58
   change : la consigne du marqueur `[[id]]`), validé mot pour mot par Matteo le 01/10 (Telegram 11080, choix L3 = P-a,
-  texte lu dans le message 11077 de Jarvis).
+  texte lu dans le message 11077 de Jarvis) ;
+- v5 : contrat Métiers v0.6, section 1.1 (`docs/cerveau/metiers/prompt_conseiller_v5.txt`, le v4 à l'octet plus la
+  section « Métiers », insérée avant « Tes recherches » par script depuis le bloc du contrat), validé mot pour mot par
+  Matteo le 06/10 (Telegram 11645, relayé par Jarvis) ;
+- v6 : ajout à l'ordre 2026-10-07-1423 (`docs/cerveau/metiers/prompt_conseiller_v6.txt`, le v5 dont trois lignes
+  changent : l.3 sans « session 2025 », l.17 l'année propre à chaque chiffre, l.51 une liste n'est complète que si
+  l'outil le dit), écrit par `docs/cerveau/metiers/v6_depuis_v5.py` depuis les textes validés mot pour mot par Matteo
+  le 07/10 (Telegram 11746, relayés par Jarvis).
 """
 from __future__ import annotations
 
@@ -20,12 +27,15 @@ from pathlib import Path
 DOSSIER = Path(__file__).resolve().parents[2] / "docs/cerveau"
 CHEMINS = {"v0": DOSSIER / "etape3/prompt_conseiller_v0.txt", "v1": DOSSIER / "etape4/prompt_conseiller_v1.txt",
            "v2": DOSSIER / "etape6/prompt_conseiller_v2.txt", "v3": DOSSIER / "etape5/prompt_conseiller_v3.txt",
-           "v4": DOSSIER / "forme/prompt_conseiller_v4.txt"}
+           "v4": DOSSIER / "forme/prompt_conseiller_v4.txt", "v5": DOSSIER / "metiers/prompt_conseiller_v5.txt",
+           "v6": DOSSIER / "metiers/prompt_conseiller_v6.txt"}
 # sha256 du FICHIER validé (octets), celui que Jarvis a comparé à la pièce jointe reçue par Matteo (cmp identique).
 VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e02352",
            "v2": "7df9873cc206db5eac610608993a4759947f9e3edf1a414a351caf4c83a7fde6",
            "v3": "b891c4ecff1bb243c9386481572ddaa0d16d420d03853df331ac4d71a5d5f2ce",
-           "v4": "380505e5c9ffe5095c73cac53df92c71dd3aa95f6620f14b955c08eb2992916c"}
+           "v4": "380505e5c9ffe5095c73cac53df92c71dd3aa95f6620f14b955c08eb2992916c",
+           "v5": "7c410e00efb76001ba97960146ac7a9732432ef9214cb0cf4d954eee4482cfd4",
+           "v6": "733f41e451a5731cc85f48812f5a9cb190d2febdfed3f1986042190e80183443"}
 
 
 class PromptModifie(RuntimeError):

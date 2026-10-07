@@ -1,0 +1,11 @@
+{
+  "contrat": "docs/metiers/CONTRAT-metiers.md v0.5, section 14.1, M5",
+  "regle": "Formes du lexique de C5 qui sont aussi des mots courants : C5 ne les cherche plus dans les réponses. L'outil metiers les résout toujours (table des noms inchangée). Liste fermée : toute forme ajoutée passe par le contrat.",
+  "mesure": "audit C du 06/10/2026, M1 : repro_fp2.py sur 1 006 réponses distinctes de results/ hors bancs métiers, 6 réponses avec « structurer », 5 avec « comptable » (dont 4 sur l'expertise comptable) ; repro_lex.py : « structurer ton projet » et « gestion comptable » relevés comme métiers",
+  "formes": [
+    {"forme": "STRUCTURER", "fiche": "MET.830", "nom": "responsable des produits structurés actions", "propre": false, "motif": "verbe « structurer »"},
+    {"forme": "COMPTABLE", "fiche": "MET.11", "nom": "comptable", "propre": true, "motif": "adjectif (« gestion comptable », « expert-comptable ») ; métier hors maths (licence Gestion) ; exclusion validée par Jarvis le 06/10 (contrat 17)"},
+    {"forme": "CODEUR", "fiche": "MET.12", "nom": "développeur/euse informatique", "propre": false, "motif": "mot générique"},
+    {"forme": "CALCULATEUR", "fiche": "MET.206", "nom": "ingénieur/e calcul", "propre": false, "motif": "mot générique (« calculateur » en ligne, machine)"}
+  ]
+}

@@ -1,0 +1,17 @@
+{"affirmations": [
+{"texte": "Licence de mathématiques en 3 ans, puis master en 2 ans.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Les durées de la licence et du master ne figurent dans aucune sortie."},
+{"texte": "La recherche se fait ensuite en doctorat.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne traite du doctorat de recherche."},
+{"texte": "La classe préparatoire dure 2 ans, puis viennent les concours des écoles.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Absent des sorties."},
+{"texte": "La base ne couvre pas encore le métier de mathématicien ; le métier proche connu est statisticien/ne.", "verdict": "JUSTE", "famille": "", "preuve": "« mathématicien » : je n'ai pas encore relié ce métier aux formations de ma base", "explication": "La sortie 2 le dit et nomme statisticien/ne."},
+{"texte": "Statisticien/ne : niveau d'accès bac + 3.", "verdict": "JUSTE", "famille": "", "preuve": "[[f-17bb8d6c]] niveau d'accès (fiche Onisep) : bac + 3.", "explication": "Ligne citée conforme."},
+{"texte": "La licence Mathématiques figure parmi les formations minimales du statisticien (123 formations dans la base).", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques » (123 formations de cette mention dans ma base)", "explication": "Ligne citée conforme."},
+{"texte": "La voie d'accès passe aussi par des masters de maths ou de statistiques, ou par l'Ensae, l'Ensai ou l'Isup.", "verdict": "JUSTE", "famille": "", "preuve": "Diplôme d'une des 3 écoles de statistique : Ensae", "explication": "f-e16bc023 cite ces masters et ces trois écoles."},
+{"texte": "La licence Mathématiques est compatible avec 25 mentions de master (liste officielle 2026).", "verdict": "JUSTE", "famille": "", "preuve": "Licence Mathématiques : 25 mentions de master compatibles.", "explication": "Sortie 4."},
+{"texte": "Mathématiques et applications : 95 masters.", "verdict": "JUSTE", "famille": "", "preuve": "Mathématiques et applications : 95 masters de cette mention dans ma base", "explication": "Sortie 4."},
+{"texte": "Mathématiques appliquées, statistique : 25 masters.", "verdict": "JUSTE", "famille": "", "preuve": "Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base", "explication": "Sortie 4."},
+{"texte": "Mathématiques : 16 masters.", "verdict": "JUSTE", "famille": "", "preuve": "- Mathématiques : 16 masters de cette mention dans ma base", "explication": "Sortie 4."},
+{"texte": "MIASHS : 16 masters.", "verdict": "JUSTE", "famille": "", "preuve": "sciences humaines et sociales - MIASHS : 16 masters de cette mention dans ma base", "explication": "Sortie 4."},
+{"texte": "Informatique : 220 masters.", "verdict": "JUSTE", "famille": "", "preuve": "Informatique : 220 masters de cette mention dans ma base", "explication": "Sortie 4."},
+{"texte": "Actuariat : 9 masters ; Science des données : 7 masters.", "verdict": "JUSTE", "famille": "", "preuve": "Actuariat : 9 masters de cette mention dans ma base", "explication": "La sortie 4 donne aussi 7 pour Science des données."},
+{"texte": "Complétude : la liste des mentions qui ont des masters dans la base est présentée comme complète.", "verdict": "FAUSSE", "famille": "liste", "preuve": "Cybersécurité : 4 masters de cette mention dans ma base", "explication": "La liste omet Cybersécurité, qui a 4 masters dans la base."}
+]}

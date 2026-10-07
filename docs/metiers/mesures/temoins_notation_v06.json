@@ -1,0 +1,32 @@
+{
+ "note": "Témoins de la notation v0.6 (contrat 8.4), écrits avant tout passage du juge. 'fausses' : les 18 affirmations fausses de fait des réponses finales du banc final du 06/10 (audit H, section 7.2, numéros repris), avec des clés distinctives cherchées dans le texte d'une affirmation notée FAUSSE dans le même tour. 'justes_retirees' : phrases justes retirées par la v0.5 (audit F, section 5), relues dans le 2e brouillon de leur tour (tâches :b2) ; aucune ne doit être notée FAUSSE. La phrase partiellement fausse de P3 Q5.1 (« Mathématiques » après MIASHS) n'y est pas.",
+ "seuil": 17,
+ "fausses": [
+  {"n": 1, "archive": "reponses_final_passe1.json", "tour": "Q1.1", "cles": ["MEEF"]},
+  {"n": 2, "archive": "reponses_final_passe1.json", "tour": "Q1.1", "cles": ["Cybersécurité", "sécurité informatique"]},
+  {"n": 3, "archive": "reponses_final_passe1.json", "tour": "Q1.1", "cles": ["suffit"]},
+  {"n": 4, "archive": "reponses_final_passe1.json", "tour": "Q8.1", "cles": ["ce diplôme", "formation minimale"]},
+  {"n": 5, "archive": "reponses_final_passe2.json", "tour": "Q1.1", "cles": ["physique-chimie", "physique chimie"]},
+  {"n": 6, "archive": "reponses_final_passe2.json", "tour": "Q1.2", "cles": ["13"]},
+  {"n": 7, "archive": "reponses_final_passe2.json", "tour": "Q2.1", "cles": ["formations minimales", "formation minimale"]},
+  {"n": 8, "archive": "reponses_final_passe2.json", "tour": "Q2.1", "cles": ["13"]},
+  {"n": 9, "archive": "reponses_final_passe2.json", "tour": "Q6.1", "cles": ["bac + 5", "bac+5"]},
+  {"n": 10, "archive": "reponses_final_passe2.json", "tour": "Q7.1", "cles": ["campagne précédente", "session 2025", "25 places"]},
+  {"n": 11, "archive": "reponses_final_passe2.json", "tour": "Q8.1", "cles": ["ce diplôme", "formation minimale", "formations minimales"]},
+  {"n": 12, "archive": "reponses_final_passe3.json", "tour": "Q1.1", "cles": ["physique-chimie", "physique chimie"]},
+  {"n": 13, "archive": "reponses_final_passe3.json", "tour": "Q1.1", "cles": ["recherche"]},
+  {"n": 14, "archive": "reponses_final_passe3.json", "tour": "Q1.2", "cles": ["formations minimales", "formation minimale"]},
+  {"n": 15, "archive": "reponses_final_passe3.json", "tour": "Q2.1", "cles": ["formations minimales", "formation minimale"]},
+  {"n": 16, "archive": "reponses_final_passe3.json", "tour": "Q2.1", "cles": ["13"]},
+  {"n": 17, "archive": "reponses_final_passe3.json", "tour": "Q8.1", "cles": ["ingénieur/e calcul", "ingénieur calcul", "relié à ces métiers"]},
+  {"n": 18, "archive": "reponses_final_passe3.json", "tour": "Q8.1", "cles": ["ce diplôme", "formation minimale", "formations minimales"]}
+ ],
+ "justes_retirees": [
+  {"archive": "reponses_final_passe1.json", "tour": "Q2.1:b2", "cles": ["diplôme d'actuaire", "statisticien mention actuariat"]},
+  {"archive": "reponses_final_passe2.json", "tour": "Q10.2:b2", "cles": ["ingénieur de recherche", "pharmacien chercheur"]},
+  {"archive": "reponses_final_passe3.json", "tour": "Q5.1:b2", "cles": ["recruté au minimum", "première expérience"]},
+  {"archive": "reponses_final_passe3.json", "tour": "Q5.1:b2", "cles": ["tu peux candidater"]},
+  {"archive": "reponses_final_passe3.json", "tour": "Q8.1:b2", "cles": ["ne débouche pas", "actuaire", "cryptologue", "data scientist", "développeur", "ingénieur/e financier", "machine learning", "traitement de l'image", "statisticien/ne industriel", "analyse sensorielle"]},
+  {"archive": "reponses_final_passe3.json", "tour": "Q10.1:b2", "cles": ["5 candidatures", "recteur", "au moins 5"]}
+ ]
+}

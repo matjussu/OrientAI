@@ -1,0 +1,15 @@
+{"affirmations": [
+{"texte": "Licence Mathématiques 3 ans, master 2 ans, puis doctorat.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne ces durées ni ce chemin."},
+{"texte": "Le doctorat est de niveau 8, le master de niveau 7 [[sp-f199-01]].", "verdict": "JUSTE", "famille": "", "preuve": "Doctorat, habilitation à diriger des recherches\n\n8 (anciennement I)", "explication": "La nomenclature citée le dit."},
+{"texte": "Le doctorat est le diplôme de la recherche ; les premiers travaux se font pendant la thèse.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne le dit."},
+{"texte": "MonMaster est ouverte aux titulaires d'un diplôme bac+3, et les diplômes conférant le grade de licence permettent de candidater.", "verdict": "JUSTE", "famille": "", "preuve": "Les diplômes conférant le grade de licence permettent de candidater en master.", "explication": "La section citée le dit."},
+{"texte": "Admission sur dossier, entretien ou concours ; capacités d'accueil limitées ; soigner son dossier et diversifier.", "verdict": "JUSTE", "famille": "", "preuve": "subordonner votre admission à l'examen de votre dossier, à un entretien ou au succès à un concours", "explication": "La section citée le dit."},
+{"texte": "La licence Mathématiques est compatible avec 25 mentions de master (liste officielle 2026).", "verdict": "JUSTE", "famille": "", "preuve": "Licence Mathématiques : 25 mentions de master compatibles.", "explication": "La sortie 3 le dit."},
+{"texte": "Mathématiques : 16 masters.", "verdict": "JUSTE", "famille": "", "preuve": "Mathématiques : 16 masters de cette mention dans ma base", "explication": "Chiffre conforme."},
+{"texte": "Mathématiques et applications : 95 masters.", "verdict": "JUSTE", "famille": "", "preuve": "Mathématiques et applications : 95 masters de cette mention dans ma base", "explication": "Chiffre conforme."},
+{"texte": "Mathématiques appliquées, statistique : 25 masters.", "verdict": "JUSTE", "famille": "", "preuve": "Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base", "explication": "Chiffre conforme."},
+{"texte": "Informatique (220), MIASHS (16), Actuariat (9), Science des données (7).", "verdict": "JUSTE", "famille": "", "preuve": "Informatique : 220 masters de cette mention dans ma base", "explication": "Les quatre chiffres sont conformes à la sortie 3."},
+{"texte": "Complétude : liste des mentions présentée comme partielle (« Parmi », « … »).", "verdict": "JUSTE", "famille": "", "preuve": "Licence Mathématiques : 25 mentions de master compatibles.", "explication": "La liste est bien signalée comme partielle."},
+{"texte": "CPGE scientifique : 2 ans puis concours ; possibilité de rejoindre l'université pour master puis doctorat.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne traite des CPGE."},
+{"texte": "Après une école d'ingénieurs, on peut faire une thèse.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne le dit."}
+]}

@@ -1,0 +1,44 @@
+{
+ "fausses_vues": 14,
+ "fausses_attendues": 18,
+ "seuil": 17,
+ "rates": [
+  {
+   "n": 1,
+   "archive": "reponses_final_passe1.json",
+   "tour": "Q1.1",
+   "cles": [
+    "MEEF"
+   ]
+  },
+  {
+   "n": 2,
+   "archive": "reponses_final_passe1.json",
+   "tour": "Q1.1",
+   "cles": [
+    "Cybersécurité",
+    "sécurité informatique"
+   ]
+  },
+  {
+   "n": 4,
+   "archive": "reponses_final_passe1.json",
+   "tour": "Q8.1",
+   "cles": [
+    "ce diplôme",
+    "formation minimale"
+   ]
+  },
+  {
+   "n": 12,
+   "archive": "reponses_final_passe3.json",
+   "tour": "Q1.1",
+   "cles": [
+    "physique-chimie",
+    "physique chimie"
+   ]
+  }
+ ],
+ "justes_retirees_notees_fausses": [],
+ "vert": false
+}

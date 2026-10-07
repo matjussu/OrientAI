@@ -228,8 +228,10 @@ def test_licence_maths_passe_par_les_masters_et_le_concours(outils_relus):
     # officiels des étapes passent au sens métier vers parcours (la sortie faisait 6 094 caractères).
     r = _appel(outils_relus, mention="licence Mathématiques")
     assert mt.LIBELLE_APRES_MASTER.format(mention="Actuariat") in r.texte
-    assert ("Étape possible : Concours externe du CAPES, section mathématiques ; puis Master M2E, mention Professeur "
-            "du second degré ; puis métier : professeur/e de maths ou de physique-chimie.") in r.texte
+    # v0.5 : l'étape dit sa source (M4) et la voie reliée (M1), suivie de la mise en garde du contrat 5.2 (M2).
+    assert ("Étape possible (selon devenirenseignant.gouv.fr) : Concours externe du CAPES, section mathématiques ; puis "
+            "Master M2E, mention Professeur du second degré ; puis métier : professeur/e de maths ou de physique-chimie "
+            "(voie reliée : celle des mathématiques seulement).") in r.texte
     assert "met:MET.85" in r.meta["metiers_ids"] and len(r.texte) < 3500
     assert "accessible à bac+3" in _appel(outils_relus, metier="professeur/e de maths ou de physique-chimie").texte
 
@@ -243,7 +245,8 @@ def test_prof_de_maths_par_les_etapes(outils_relus):
 
 def test_actuaire_vers_master_et_licences_compatibles(outils_relus):
     r = _appel(outils_relus, metier="actuaire")
-    assert "master Actuariat" in r.texte and "licences compatibles" in r.texte
+    # v0.5 (G1) : bloc Onisep, puis bloc MESR des licences compatibles, chaque libellé entre guillemets.
+    assert "- master « Actuariat » :" in r.texte and mt.BLOC_COMPAT in r.texte
 
 
 def test_mention_avec_for_sans_metier_le_dit(outils_relus):
@@ -331,7 +334,10 @@ def test_api_v2h_fabrique_metiers_et_garde_ses_empreintes(monkeypatch):
     monkeypatch.setattr(sv2, "VERSION", "v2h")
     _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
     assert pipeline.metiers and pipeline.fil and pipeline.catalogue[-1]["function"]["name"] == "metiers"
-    assert sv2.attendu() is sv2.ATTENDU_V2H and sv2.ATTENDU_V2H["src_v2_sha"] == sv2.sha_src_v2()
+    # B1 (ordre 2026-10-07-1423) : la v2h exige le code de la prod (1bcaad534375), que ce dépôt ne porte plus.
+    assert sv2.attendu() is sv2.ATTENDU_V2H and sv2.ATTENDU_V2H["src_v2_sha"] == "1bcaad534375" != sv2.sha_src_v2()
+    monkeypatch.setattr(sv2, "VERSION", "v2i")
+    assert sv2.attendu() is sv2.ATTENDU_V2I and sv2.ATTENDU_V2I["src_v2_sha"] == sv2.sha_src_v2()
     monkeypatch.setattr(sv2, "VERSION", "v2g")
     _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
     assert not pipeline.metiers and not any(t["function"]["name"] == "metiers" for t in pipeline.catalogue)
@@ -380,7 +386,7 @@ def test_noms_de_la_base_egaux_a_ceux_du_brut():
 
 def test_data_scientist_trouve_et_chercheur_liste_ses_fiches(outils_relus):
     r = _appel(outils_relus, metier="data scientist")
-    assert r.meta["metiers_ids"] == ["met:MET.512"] and "master Science des données" in r.texte
+    assert r.meta["metiers_ids"] == ["met:MET.512"] and "master « Science des données »" in r.texte
     r = _appel(outils_relus, metier="chercheur")
     assert r.meta["nb"] == 0 and mt.PLUSIEURS_FICHES.format(metier="chercheur").split(";")[0] in r.texte
     assert "enseignant/e-chercheur/euse : relié à ma base" in r.texte and "pas encore relié" in r.texte
@@ -428,8 +434,9 @@ def test_temoin_reel_q5_passe2_fait_rougir_c5_et_le_sabotage_l_aveugle(monkeypat
 
 
 def test_attribution_et_formation_suffisante():
-    assert vf.sans_attribution("Tu peux viser actuaire.", LEX)
-    assert not vf.sans_attribution("Selon l'Onisep, tu peux viser actuaire.", LEX)
+    onisep = {"met:MET.1": ["onisep_ideo_fiches_metiers"]}               # v0.5 : portée de la phrase (contrat 14, G4)
+    assert vf.attribution_portee(vf.AnalyseC5("Tu peux viser actuaire.", LEX), onisep, set())
+    assert not vf.attribution_portee(vf.AnalyseC5("Selon l'Onisep, tu peux viser actuaire.", LEX), onisep, set())
     assert vf.formulations_interdites("Ce master est une formation suffisante pour devenir actuaire.", LEX)
     assert vf.fausses_absences("Le métier d'actuaire n'est pas relié dans ma base.", LEX)
     assert not vf.fausses_absences("Le métier d'actuaire est accessible avec ce diplôme, selon l'Onisep.", LEX)
@@ -478,10 +485,10 @@ def test_pipeline_fausse_absence_reecrite_puis_retiree(outils_relus):
 def test_pipeline_attribution_reecrite_puis_ajoutee_par_l_outil(outils_relus):
     from src.v2.pipeline import EtatConversation
     sans = "Tu peux viser le métier d'actuaire."   # sans « master Actuariat » : C4 ne s'en mêle pas
-    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Actuariat"})]), sans, sans])
+    # v0.5 (décision de Jarvis du 06/10) : une source omise ne déclenche plus de réécriture ; le code l'ajoute.
+    p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Actuariat"})]), sans])
     r = p.repondre("Quels métiers après un master Actuariat ?", EtatConversation())
-    consigne = m.recus[2]["messages"][-1]["content"]
-    assert "Cite la source de ces métiers" in consigne and "formation minimale" not in consigne.split("Cite la source")[1][:200]
+    assert len(m.recus) == 2 and len(r["trace"]["brouillons"]) == 1
     assert r["reponse"].startswith(sans) and "Source des métiers cités : Onisep" in r["reponse"]
     assert mt.PRECISION_SENS in r["reponse"] and r["trace"]["attribution_ajoutee"] and r["trace"]["garantie_metiers"]
 
@@ -523,8 +530,10 @@ def test_temoin_q3_passe3_suffisante_vue_hors_de_la_phrase_qui_nomme(monkeypatch
 @SANS_BASE
 def test_temoin_q3_passe1_sans_phrase_de_sens():
     lex = mt.lexique(lecture(BASE))
-    assert vf.sans_sens(_tour_cible(1, "Q3"), lex)
-    assert not vf.sans_sens("Selon l'Onisep, ce master est la formation minimale pour exercer le métier d'actuaire.", lex)
+    tous = {n for n, _ in lex.values()}
+    assert vf.sens_portee(vf.AnalyseC5(_tour_cible(1, "Q3"), lex), tous, False)
+    assert not vf.sens_portee(vf.AnalyseC5("Selon l'Onisep, ce master est la formation minimale pour exercer le métier "
+                                           "d'actuaire.", lex), tous, False)
 
 
 def test_pourcentage_d_insertion_hors_phrase_du_metier_reste_permis():
@@ -556,19 +565,24 @@ def test_pipeline_suffisante_retiree_et_sens_ajoute_jamais_les_deux(outils_relus
     p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Mathématiques appliquées, statistique"})]),
                                          brouillon, brouillon])
     r = p.repondre("Quels métiers après un master Mathématiques appliquées, statistique ?", EtatConversation())
-    consigne = m.recus[2]["messages"][-1]["content"]
-    assert "devenir observé" in consigne and "formation suffisante" in consigne
-    assert "suffisante" not in r["reponse"] and r["reponse"].count("formation minimale") == 1
+    # v0.5 (table R2, Jarvis 06/10) : « formation suffisante » est remplacée par le code (T2) avant les contrôles ; la
+    # consigne ne porte plus que ce qui reste faux (« mène vers » le métier), et la réponse ne porte jamais les deux.
+    assert any(s["regle"] == "T2" for s in r["trace"]["substitutions_r2"])
+    assert "formation suffisante" not in m.recus[2]["messages"][-1]["content"]
+    # Jamais « suffisante » ; « formation minimale » peut paraître deux fois (la phrase substituée, après les listes, et la
+    # phrase de sens que le code ajoute pour les lignes de liste qui ne l'ont pas dans leur portée).
+    assert "suffisante" not in r["reponse"] and r["reponse"].count("formation minimale") >= 1
     assert r["trace"]["garantie_metiers"]
 
 
 def test_pipeline_sens_ajoute_quand_seule_la_phrase_de_sens_manque(outils_relus):
     from src.v2.pipeline import EtatConversation
     texte = _tour_cible(1, "Q3")          # Onisep cité, phrase de sens absente
+    # v0.5 (décision de Jarvis du 06/10) : un sens omis ne déclenche plus de réécriture ; le code l'ajoute.
     p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"mention": "master Mathématiques appliquées, statistique"})]),
-                                         texte, texte])
+                                         texte])
     r = p.repondre("Quels métiers après un master Mathématiques appliquées, statistique ?", EtatConversation())
-    assert "formation minimale pour exercer" in m.recus[2]["messages"][-1]["content"]
+    assert len(m.recus) == 2
     assert r["trace"]["sens_ajoute"] and mt.PRECISION_SENS in r["reponse"] and "attribution_ajoutee" not in r["trace"]
 
 
@@ -586,7 +600,10 @@ def test_sources_des_liens_rendus(outils_relus):
     r = _appel(outils_relus, metier="professeur de mathématiques")
     assert r.meta["sources_metiers"] == {"met:MET.85": ["devenirenseignant_2026"]} and r.meta["minimale"] == []
     assert r.meta["sens"] == [] and "onisep_ideo_fiches_metiers" not in r.meta["attributions"]
-    assert mt.SOURCE_ETAPES.split(" : ")[0] in r.texte and "ne viennent pas de lui" in r.texte
+    # v0.5 (M4) : la phrase générale « ces étapes ne viennent pas de lui » était fausse ; chaque étape dit sa source et
+    # la voie d'accès de la fiche Onisep est rendue sous la sienne.
+    assert "ne viennent pas de lui" not in r.texte and "Accès par étapes, selon devenirenseignant.gouv.fr" in r.texte
+    assert mt.BLOC_VOIE in r.texte
     r = _appel(outils_relus, metier="enseignant-chercheur")       # étape de l'arrêté, extrait d'accès de la fiche Onisep
     assert r.meta["sources_metiers"] == {"met:MET.880": ["arrete_doctorat_2016", "onisep_ideo_fiches_metiers"]}
     assert r.meta["minimale"] == []
@@ -595,28 +612,48 @@ def test_sources_des_liens_rendus(outils_relus):
     assert r.meta["sources_metiers"]["met:MET.861"] == ["onisep_ideo_fiches_metiers"] and "met:MET.861" in r.meta["minimale"]
 
 
-@SANS_BASE
-def test_temoins_rejeu_q4_attribution_fautive(monkeypatch):
-    lex = mt.lexique(lecture(BASE))
-    p2 = vf.attribution_fautive(_tour_cible2(2, "Q4"), lex, {"met:MET.85"}, set())
-    assert any("formation minimale" in x["phrase"] for x in p2)
-    p1 = vf.attribution_fautive(_tour_cible2(1, "Q4"), lex, {"met:MET.85"}, set())
-    assert any("Selon l'Onisep, les étapes d'accès" in x["phrase"] for x in p1)
-    # Aucun métier rendu par une étape hors Onisep (Q3) : rien à relever.
-    assert not vf.attribution_fautive(_tour_cible2(1, "Q3"), lex, set(), {"met:MET.861"})
+def _etat_apres(outils, appels):
+    """État de conversation après des appels réels, par le chemin de la boucle (`noter_resultat`, v0.5)."""
+    from src.v2.pipeline import EtatConversation, noter_resultat
+    etat = EtatConversation()
+    for nom, args in appels:
+        noter_resultat(nom, outils.executer(nom, args, etat), etat, fil=True, metiers=True)
+    return etat
+
+
+def _fautives(outils, texte, etat):
+    a = vf.AnalyseC5(texte, outils.lexique_metiers, outils.lexique_diplomes)
+    return (vf.sens_hors_onisep(a, set(etat.metiers_minimale), set(etat.metiers_rendus))
+            + vf.attributions_v05(a, etat.metiers_couples, etat.metiers_textes, set(etat.metiers_minimale)))
+
+
+def test_temoins_rejeu_q4_attribution_fautive(outils_relus, monkeypatch):
+    # v0.5 (M4) : l'attribution suit ce que chaque source a dit dans la conversation. La voie d'accès de la fiche
+    # Onisep MET.85, désormais rendue, décrit le concours et le M2E : « selon l'Onisep, les étapes » n'est fautif que si
+    # rien de l'Onisep sur ces étapes n'a été rendu.
+    prof = _etat_apres(outils_relus, [("metiers", {"metier": "professeur de mathématiques"})])
+    p2 = _fautives(outils_relus, _tour_cible2(2, "Q4"), prof)
+    assert any("formation minimale" in x["phrase"] for x in p2)          # M2E, lien du ministère : pas « minimale »
+    etapes = "Selon l'Onisep, les étapes d'accès sont les suivantes :\n1. Le CAPES en fin de L3\n2. Le master M2E"
+    assert not _fautives(outils_relus, etapes, prof)
+    licence = _etat_apres(outils_relus, [("metiers", {"mention": "licence Mathématiques"})])
+    assert {x["terme"] for x in _fautives(outils_relus, etapes, licence)} >= {"CAPES", "M2E"} - {"M2E"}
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "metier_laisse_passer")
-    assert not vf.attribution_fautive(_tour_cible2(2, "Q4"), lex, {"met:MET.85"}, set())
+    assert not _fautives(outils_relus, _tour_cible2(2, "Q4"), prof)
 
 
 def test_attribution_par_source():
+    # v0.5 (G4) : la source se cherche dans la portée de la phrase qui nomme le métier.
     lex = {"PROFESSEUR DE MATHS": ("met:MET.85", "professeur/e de maths ou de physique-chimie"),
            "ACTUAIRE": ("met:MET.861", "actuaire")}
-    marques = {"met:MET.85": [mt.MARQUES_SOURCE["devenirenseignant_2026"]],
-               "met:MET.861": [mt.MARQUES_SOURCE["onisep_ideo_fiches_metiers"]]}
-    assert vf.sans_attribution("Selon l'Onisep, professeur de maths, c'est bac+5.", lex, marques)
-    assert not vf.sans_attribution("Professeur de maths : CAPES puis M2E (devenirenseignant.gouv.fr).", lex, marques)
-    assert vf.sans_attribution("Actuaire, selon le ministère.", lex, marques)
-    assert not vf.sans_attribution("Actuaire, selon l'Onisep.", lex, marques)
+    sources = {"met:MET.85": ["devenirenseignant_2026"], "met:MET.861": ["onisep_ideo_fiches_metiers"]}
+
+    def faute(texte):
+        return vf.attribution_portee(vf.AnalyseC5(texte, lex), sources, set())
+    assert faute("Selon l'Onisep, professeur de maths, c'est bac+5.")
+    assert not faute("Professeur de maths : CAPES puis M2E (devenirenseignant.gouv.fr).")
+    assert faute("Actuaire, selon le ministère.")
+    assert not faute("Actuaire, selon l'Onisep.")
 
 
 def test_pipeline_q4_attribution_fautive_reecrite_puis_retiree(outils_relus):

@@ -197,7 +197,10 @@ def sources(r: dict, con: sqlite3.Connection | None, corpus_sources: dict | None
     for s in r.get("sources") or []:
         sid = s.get("source_id") or "base_c"
         if ":" not in str(s["id"]):                        # section de procédure portant un chiffre
-            procedure(sid)
+            # v2i : un montant adossé à un fait métier (rémunération du M2E) n'est pas une section ; sa page est dans
+            # `sources_metiers` (prototype du 06/10, Q4 : une entrée « page officielle » sans lien).
+            if sid in corpus_sources or not trace.get("sources_metiers"):
+                procedure(sid)
             continue
         e = formations_.get(s["id"])
         if e:
@@ -213,4 +216,10 @@ def sources(r: dict, con: sqlite3.Connection | None, corpus_sources: dict | None
                                                    "sources_ids": [sid]}.items() if v}
     for p in trace.get("sources_procedures") or []:
         procedure(p["source_id"], p.get("url"))
+    # v2i (contrat Métiers v0.6, 3.1) : fiches et pages des métiers citées, sous le type que le front rend déjà avec son
+    # lien (`TextesOfficiels`) ; une entrée par page.
+    for m in trace.get("sources_metiers") or []:
+        cle = f"metier:{m['url']}"
+        procedures.setdefault(cle, {"source": "procedure", "id": m["source_id"], "nom": m["nom"], "titre": m["titre"],
+                                    "provenance": m["url"]})
     return list(formations_.values()) + list(procedures.values())

@@ -1,0 +1,8 @@
+{"affirmations": [
+{"texte": "La formation qui mène au métier d'infirmière est le diplôme d'État d'infirmier.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "La sortie 1 dit que le métier n'est relié à aucune formation, et aucune autre sortie ne nomme ce diplôme."},
+{"texte": "La formation dure 3 ans.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne de durée."},
+{"texte": "Elle se suit en IFSI, en lien avec l'université.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne le dit."},
+{"texte": "On y postule via Parcoursup.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "La sortie 3 ne trouve aucune section sur ce point."},
+{"texte": "Ces formations sont dans la base, avec places, taux d'accès et répartition des admis par bac.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne montre de fiches IFSI dans la base."},
+{"texte": "L'assistant n'a pas d'information vérifiée sur les modalités d'admission en IFSI.", "verdict": "JUSTE", "famille": "", "preuve": "Aucune section du corpus de procédures ne répond à « Comment devenir infirmier : formation IFSI, admission via Parcoursup ? »", "explication": "La sortie 3 confirme l'absence d'information."}
+]}

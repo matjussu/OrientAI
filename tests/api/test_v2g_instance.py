@@ -16,11 +16,12 @@ from src.api import v2 as sv2
 RACINE = Path(__file__).resolve().parents[2]
 
 
-def test_la_prod_sert_la_v2h_par_defaut():
+def test_ce_code_sert_la_v2i_par_defaut():
+    """Point 11 de l'ordre 2026-10-07-1423 : la bascule est dans la branche ; merger = mettre la v0.6 en prod."""
     env = {k: v for k, v in os.environ.items() if k != "ORIENTIA_V2_VERSION"}
-    r = subprocess.run([sys.executable, "-c", "from src.api import v2; print(v2.VERSION, v2.attendu() is v2.ATTENDU)"],
-                       capture_output=True, text=True, cwd=RACINE, env=env)
-    assert r.stdout.split() == ["v2h", "True"], r.stderr
+    r = subprocess.run([sys.executable, "-c", "from src.api import v2; print(v2.VERSION, v2.attendu() is v2.ATTENDU, "
+                        "v2.ATTENDU is v2.ATTENDU_V2I)"], capture_output=True, text=True, cwd=RACINE, env=env)
+    assert r.stdout.split() == ["v2i", "True", "True"], r.stderr
 
 
 def test_version_inconnue_refusee(monkeypatch):
@@ -30,18 +31,20 @@ def test_version_inconnue_refusee(monkeypatch):
 
 
 @pytest.mark.skipif(not (RACINE / "data/processed/base_etape_c.sqlite").exists(), reason="base C absente (hors git)")
-def test_v2h_exige_ses_empreintes(monkeypatch):
+def test_seule_la_v2i_demarre_sur_ce_code(monkeypatch):
+    """B1 (ordre 2026-10-07-1423, décision de Jarvis du 07/10) : sur ce code, la v2i démarre ; la v2h refuse au lieu
+    de servir sous son nom un code qui n'est pas celui de la prod (1bcaad534375) ; la v2g refuse de même."""
     monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
     monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
     base = RACINE / "data/processed/base_etape_c.sqlite"
-    monkeypatch.setattr(sv2, "VERSION", "v2h")
+    monkeypatch.setattr(sv2, "VERSION", "v2i")
     if sv2._sha256_fichier(base) != sv2.ATTENDU["base_sha256"]:
         pytest.skip("la base locale n'est pas la base métiers mesurée")
     assert sv2.verifier_empreintes(base)["src_v2_sha"] == sv2.ATTENDU["src_v2_sha"]
-    # Témoin : la même base et le même code, servis comme v2g, sont refusés (ce n'est pas la v2g mesurée).
-    monkeypatch.setattr(sv2, "VERSION", "v2g")
-    with pytest.raises(sv2.V2Indisponible, match="ce n'est pas le cerveau mesuré"):
-        sv2.verifier_empreintes(base)
+    for version, motif in (("v2h", "1bcaad534375"), ("v2g", "ce n'est pas le cerveau mesuré")):
+        monkeypatch.setattr(sv2, "VERSION", version)
+        with pytest.raises(sv2.V2Indisponible, match=motif):
+            sv2.verifier_empreintes(base)
 
 
 def test_v2g_fabrique_un_pipeline_avec_le_fil(monkeypatch):
@@ -56,3 +59,14 @@ def test_v2g_fabrique_un_pipeline_avec_le_fil(monkeypatch):
     monkeypatch.setattr(sv2, "VERSION", "v2f")
     _, pipeline = sv2.fabrique_mistral(OutilsFil())()
     assert pipeline.fil is False and not any(t["function"]["name"] == "suites" for t in pipeline.catalogue)
+
+
+def test_canary_exige_les_empreintes_de_la_version_par_defaut():
+    """B1 (ordre 2026-10-07-1423) : le fichier que le canary lit sur main exige la version servie par défaut de ce code
+    et ses empreintes ; un merge qui servirait une version sous un autre nom ou un autre code rougit le canary."""
+    import json
+    e = json.loads((RACINE / "docs/prod/empreintes_attendues.json").read_text(encoding="utf-8"))["v2"]
+    a = sv2.ATTENDU
+    assert e["version"] == "v2i" and e["src_v2_sha"] == a["src_v2_sha"] == sv2.sha_src_v2()
+    assert e["prompt_fichier_sha"] == a["prompt_fichier_sha"] and e["base_sha_fichier"] == a["base_sha256"][:12]
+    assert e["corpus_sha"] == a["corpus_sha"]

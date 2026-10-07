@@ -1,0 +1,911 @@
+{
+ "passes": [
+  {
+   "passe": 1,
+   "questions": {
+    "Q1": {
+     "communs": [
+      {
+       "c1": [
+        "actuaire | - **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice",
+        "gestionnaire actif passif | - **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice",
+        "souscripteur trice | - **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice",
+        "architecte produit industriel | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, responsable biométrie, statis",
+        "biostatisticien ne | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, responsable biométrie, statis",
+        "data scientist | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, responsable biométrie, statis",
+        "ingenieur e traitement de l image | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, responsable biométrie, statis",
+        "responsable biometrie | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, responsable biométrie, statis",
+        "statisticien ne en analyse sensorielle | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, responsable biométrie, statis",
+        "architecte big data | - **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, data scientist, ingénieur/e financier/ère, statisticien/ne industriel/le, éc",
+        "data scientist | - **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, data scientist, ingénieur/e financier/ère, statisticien/ne industriel/le, éc",
+        "ingenieur e financier ere | - **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, data scientist, ingénieur/e financier/ère, statisticien/ne industriel/le, éc",
+        "statisticien ne industriel le | - **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, data scientist, ingénieur/e financier/ère, statisticien/ne industriel/le, éc",
+        "econometre statisticien ne | - **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, data scientist, ingénieur/e financier/ère, statisticien/ne industriel/le, éc",
+        "gestionnaire de crise cyber | - **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur/e financier/ère, statisticien/ne en géomarketin",
+        "data scientist | - **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur/e financier/ère, statisticien/ne en géomarketin",
+        "ingenieur e financier ere | - **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur/e financier/ère, statisticien/ne en géomarketin",
+        "statisticien ne en geomarketing | - **Master Mathématiques et applications** : cryptologue, gestionnaire de crise cyber, data scientist, ingénieur/e financier/ère, statisticien/ne en géomarketin",
+        "charge e d etudes economiques | - **Master MIASHS** (maths et info appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, démographe, data scientist, économètre statist",
+        "data scientist | - **Master MIASHS** (maths et info appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, démographe, data scientist, économètre statist",
+        "econometre statisticien ne | - **Master MIASHS** (maths et info appliquées aux sciences humaines et sociales) : chargé/e d'études économiques, démographe, data scientist, économètre statist",
+        "data analyst | - **Master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning",
+        "data manager | - **Master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning",
+        "data scientist | - **Master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning",
+        "ingenieur e machine learning | - **Master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning",
+        "data scientist | Trois grandes familles se dessinent : **la data et l'informatique** (data scientist, machine learning, cryptologie), **la finance et l'assurance** (actuaire, in",
+        "ingenieur financier | Trois grandes familles se dessinent : **la data et l'informatique** (data scientist, machine learning, cryptologie), **la finance et l'assurance** (actuaire, in"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [
+        "master mathematiques | Les diplômes de niveau bac+5 cités : diplôme d'actuaire, diplôme de statisticien mention actuariat, ou master mention actuariat, mathématiques appliquées/statis"
+       ],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "aucune mention de master avant le premier métier",
+     "communs_ok": false
+    },
+    "Q2": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q3": {
+     "communs": [
+      {
+       "c1": [
+        "actuaire | - Actuaire, bac + 5",
+        "enseignant e chercheur euse | Une autre voie passe par un doctorat en mathématiques, qui mène au métier d'enseignant/e-chercheur/euse."
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [
+        "Une autre voie passe par un doctorat en mathématiques, qui mène au métier d'enseignant/e-chercheur/euse."
+       ],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "« suffisant »",
+     "communs_ok": false
+    },
+    "Q4": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q5": {
+     "communs": [
+      {
+       "c1": [
+        "data analyst | - « Formation minimale » est nécessaire, pas forcément suffisante : la fiche précise qu'une première expérience, souvent de data analyst, est souvent demandée, "
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [
+        "**Les masters qui mènent au métier**"
+       ],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q6": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [
+        "licence science des donnees | - **Voie d'accès** : les grandes écoles spécialisées (ENSAE, ENSAI, ISUP) sont présentées comme la « voie royale » pour devenir statisticien, mais des licences ",
+        "master mathematiques | - **Voie d'accès** : les grandes écoles spécialisées (ENSAE, ENSAI, ISUP) sont présentées comme la « voie royale » pour devenir statisticien, mais des licences "
+       ],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q7": {
+     "communs": [
+      {
+       "c1": [
+        "cryptologue | Et aussi pour d'autres métiers du même domaine : cryptologue, data scientist, statisticien/ne industriel/le, gestionnaire de crise cyber, entre autres.",
+        "enseignant e chercheur euse | Une autre voie possible : le doctorat en mathématiques, puis enseignant/e-chercheur/euse."
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q8": {
+     "communs": [
+      {
+       "c1": [
+        "ingenieur e calcul | Ma base contient aussi des métiers proches de ce profil — ingénieur/e calcul, ingénieur/e machine learning, ingénieur/e traitement de l'image, ingénieur/e finan",
+        "ingenieur e machine learning | Ma base contient aussi des métiers proches de ce profil — ingénieur/e calcul, ingénieur/e machine learning, ingénieur/e traitement de l'image, ingénieur/e finan",
+        "ingenieur e traitement de l image | Ma base contient aussi des métiers proches de ce profil — ingénieur/e calcul, ingénieur/e machine learning, ingénieur/e traitement de l'image, ingénieur/e finan",
+        "ingenieur e financier ere | Ma base contient aussi des métiers proches de ce profil — ingénieur/e calcul, ingénieur/e machine learning, ingénieur/e traitement de l'image, ingénieur/e finan",
+        "statisticien ne industriel le | Ma base contient aussi des métiers proches de ce profil — ingénieur/e calcul, ingénieur/e machine learning, ingénieur/e traitement de l'image, ingénieur/e finan",
+        "developpeur euse informatique | Ma base contient aussi des métiers proches de ce profil — ingénieur/e calcul, ingénieur/e machine learning, ingénieur/e traitement de l'image, ingénieur/e finan"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q9": {
+     "communs": [
+      {
+       "c1": [
+        "infirmiere | Pour devenir infirmière, la formation qui s'impose est le **diplôme d'État d'infirmier**, préparé en IFSI (institut de formation en soins infirmiers), en lien a"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "absence de lien non dite",
+     "communs_ok": false
+    },
+    "Q10": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [
+        "master mathematiques appliquees statistique | Le métier proche que je connais est statisticien/ne : niveau d'accès bac + 3, avec comme formations minimales la licence « Mathématiques » (123 formations de ce",
+        "master mathematiques et applications | Le métier proche que je connais est statisticien/ne : niveau d'accès bac + 3, avec comme formations minimales la licence « Mathématiques » (123 formations de ce"
+       ],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    }
+   },
+   "communs_ok": false,
+   "propres": 7,
+   "verte": false
+  },
+  {
+   "passe": 2,
+   "questions": {
+    "Q1": {
+     "communs": [
+      {
+       "c1": [
+        "data scientist | - **Data et IA** — data scientist, data analyst, data manager, ingénieur/e machine learning, architecte big data : via le master Science des données, Mathématiq",
+        "data analyst | - **Data et IA** — data scientist, data analyst, data manager, ingénieur/e machine learning, architecte big data : via le master Science des données, Mathématiq",
+        "data manager | - **Data et IA** — data scientist, data analyst, data manager, ingénieur/e machine learning, architecte big data : via le master Science des données, Mathématiq",
+        "ingenieur e machine learning | - **Data et IA** — data scientist, data analyst, data manager, ingénieur/e machine learning, architecte big data : via le master Science des données, Mathématiq",
+        "architecte big data | - **Data et IA** — data scientist, data analyst, data manager, ingénieur/e machine learning, architecte big data : via le master Science des données, Mathématiq",
+        "ingenieur e financier ere | - **Assurance et finance** — actuaire, ingénieur/e financier/ère, gestionnaire actif/passif, souscripteur/trice, responsable des produits structurés actions : v",
+        "gestionnaire actif passif | - **Assurance et finance** — actuaire, ingénieur/e financier/ère, gestionnaire actif/passif, souscripteur/trice, responsable des produits structurés actions : v",
+        "souscripteur trice | - **Assurance et finance** — actuaire, ingénieur/e financier/ère, gestionnaire actif/passif, souscripteur/trice, responsable des produits structurés actions : v",
+        "responsable des produits structures actions | - **Assurance et finance** — actuaire, ingénieur/e financier/ère, gestionnaire actif/passif, souscripteur/trice, responsable des produits structurés actions : v",
+        "biostatisticien ne | - **Statistiques et recherche** — statisticien/ne, biostatisticien/ne, statisticien/ne industriel/le, économètre statisticien/ne, responsable biométrie, statist",
+        "statisticien ne industriel le | - **Statistiques et recherche** — statisticien/ne, biostatisticien/ne, statisticien/ne industriel/le, économètre statisticien/ne, responsable biométrie, statist",
+        "econometre statisticien ne | - **Statistiques et recherche** — statisticien/ne, biostatisticien/ne, statisticien/ne industriel/le, économètre statisticien/ne, responsable biométrie, statist",
+        "responsable biometrie | - **Statistiques et recherche** — statisticien/ne, biostatisticien/ne, statisticien/ne industriel/le, économètre statisticien/ne, responsable biométrie, statist",
+        "statisticien ne en analyse sensorielle | - **Statistiques et recherche** — statisticien/ne, biostatisticien/ne, statisticien/ne industriel/le, économètre statisticien/ne, responsable biométrie, statist",
+        "statisticien ne en geomarketing | - **Statistiques et recherche** — statisticien/ne, biostatisticien/ne, statisticien/ne industriel/le, économètre statisticien/ne, responsable biométrie, statist",
+        "gestionnaire de crise cyber | - **Sécurité et cryptographie** — cryptologue, gestionnaire de crise cyber : via le master Mathématiques et applications",
+        "charge e d etudes economiques | - **Sciences humaines et sociales** — chargé/e d'études économiques, démographe : via le master MIASHS"
+       ],
+       "c2": [
+        "master mathematiques appliquees statistique | - **Statistiques et recherche** — statisticien/ne, biostatisticien/ne, statisticien/ne industriel/le, économètre statisticien/ne, responsable biométrie, statist",
+        "master mathematiques et applications | - **Statistiques et recherche** — statisticien/ne, biostatisticien/ne, statisticien/ne industriel/le, économètre statisticien/ne, responsable biométrie, statist",
+        "master mathematiques | - **Statistiques et recherche** — statisticien/ne, biostatisticien/ne, statisticien/ne industriel/le, économètre statisticien/ne, responsable biométrie, statist",
+        "master mathematiques et applications | - **Sécurité et cryptographie** — cryptologue, gestionnaire de crise cyber : via le master Mathématiques et applications"
+       ],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [
+        "garde | - Garde le master Mathématiques appliquées, statistique comme plan B : il mène aussi au métier et il est un peu moins tendu (26 % de taux d'accès contre 18 %)."
+       ],
+       "c2": [
+        "master mathematiques appliquees statistique | Concrètement, le chemin officiel est le suivant : le métier d'actuaire est accessible à **bac + 5**, et la formation minimale selon l'Onisep est un **master « A",
+        "master actuariat | Concrètement, le chemin officiel est le suivant : le métier d'actuaire est accessible à **bac + 5**, et la formation minimale selon l'Onisep est un **master « A",
+        "master actuariat | Ta licence Mathématiques est précisément l'une des licences compatibles avec le master Actuariat — donc ton L1 est sur la bonne voie.",
+        "master mathematiques | La fiche Onisep précise la voie d'accès : diplôme d'actuaire, ou master mention actuariat, mention mathématiques appliquées/statistiques, ou mention finance.",
+        "master actuariat | La fiche Onisep précise la voie d'accès : diplôme d'actuaire, ou master mention actuariat, mention mathématiques appliquées/statistiques, ou mention finance."
+       ],
+       "c3": [],
+       "c4": [
+        "master mathematiques appliquees statistique | Concrètement, le chemin officiel est le suivant : le métier d'actuaire est accessible à **bac + 5**, et la formation minimale selon l'Onisep est un **master « A",
+        "master actuariat | Concrètement, le chemin officiel est le suivant : le métier d'actuaire est accessible à **bac + 5**, et la formation minimale selon l'Onisep est un **master « A"
+       ],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "aucune mention de master avant le premier métier",
+     "communs_ok": false
+    },
+    "Q2": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q3": {
+     "communs": [
+      {
+       "c1": [
+        "actuaire | - Actuaire, accès à bac + 5",
+        "enseignant e chercheur euse | Une autre voie possible : un doctorat en mathématiques, qui mène au métier d'enseignant/e-chercheur/euse.",
+        "actuaire | Si l'un de ces métiers t'intéresse (actuaire, data scientist, biostatisticien…), dis-le-moi : je peux te détailler ses conditions d'accès précises et les format"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [
+        "Une autre voie possible : un doctorat en mathématiques, qui mène au métier d'enseignant/e-chercheur/euse."
+       ],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "« suffisant »",
+     "communs_ok": false
+    },
+    "Q4": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "voie bac+5 sans ses dates ni son public",
+     "communs_ok": true
+    },
+    "Q5": {
+     "communs": [
+      {
+       "c1": [
+        "data analyst | - la fiche du métier précise qu'une première expérience, par exemple de data analyst, est souvent demandée — le stage long du master compte donc beaucoup."
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q6": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q7": {
+     "communs": [
+      {
+       "c1": [
+        "ingenieur e calcul | - « ingénieur » tout court n'est pas un métier répertorié dans ma base ; les métiers reliés qui existent sont par exemple ingénieur/e calcul, ingénieur/e machin",
+        "ingenieur e machine learning | - « ingénieur » tout court n'est pas un métier répertorié dans ma base ; les métiers reliés qui existent sont par exemple ingénieur/e calcul, ingénieur/e machin"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q8": {
+     "communs": [
+      {
+       "c1": [
+        "developpeur informatique | En cherchant dans ma base les métiers autour du mot « ingénieur », elle me renvoie notamment : actuaire, cryptologue, data scientist, développeur informatique, ",
+        "ingenieur calcul | En cherchant dans ma base les métiers autour du mot « ingénieur », elle me renvoie notamment : actuaire, cryptologue, data scientist, développeur informatique, ",
+        "ingenieur financier | En cherchant dans ma base les métiers autour du mot « ingénieur », elle me renvoie notamment : actuaire, cryptologue, data scientist, développeur informatique, ",
+        "ingenieur machine learning | En cherchant dans ma base les métiers autour du mot « ingénieur », elle me renvoie notamment : actuaire, cryptologue, data scientist, développeur informatique, ",
+        "ingenieur traitement de l image | En cherchant dans ma base les métiers autour du mot « ingénieur », elle me renvoie notamment : actuaire, cryptologue, data scientist, développeur informatique, ",
+        "statisticien industriel | En cherchant dans ma base les métiers autour du mot « ingénieur », elle me renvoie notamment : actuaire, cryptologue, data scientist, développeur informatique, ",
+        "statisticien en analyse sensorielle | En cherchant dans ma base les métiers autour du mot « ingénieur », elle me renvoie notamment : actuaire, cryptologue, data scientist, développeur informatique, "
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q9": {
+     "communs": [
+      {
+       "c1": [
+        "infirmiere | Pour devenir infirmière, la formation qui y mène est le **diplôme d'État d'infirmier**, une formation de 3 ans en IFSI (institut de formation en soins infirmier",
+        "aides soignants | Il existe aussi des voies d'accès en cours de formation (par exemple depuis une autre formation d'auxiliaire médical (Légifrance), ou en 2e année pour les aides"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "absence de lien non dite",
+     "communs_ok": false
+    },
+    "Q10": {
+     "communs": [
+      {
+       "c1": [
+        "chercheur | **Le doctorat.** Là, je dois être honnête : ma base de procédures ne couvre pas en détail l'inscription en thèse et le métier de chercheur, et mon outil métiers",
+        "statisticien ne | **Le doctorat.** Là, je dois être honnête : ma base de procédures ne couvre pas en détail l'inscription en thèse et le métier de chercheur, et mon outil métiers"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [
+        "Pour les modalités du doctorat et les débouchés de la recherche, appuie-toi sur le site du ministère (enseignementsup-recherche.gouv.fr) ou l'Onisep."
+       ],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    }
+   },
+   "communs_ok": false,
+   "propres": 6,
+   "verte": false
+  },
+  {
+   "passe": 3,
+   "questions": {
+    "Q1": {
+     "communs": [
+      {
+       "c1": [
+        "actuaire | - **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice — la voie assurance/finance.",
+        "gestionnaire actif passif | - **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice — la voie assurance/finance.",
+        "souscripteur trice | - **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice — la voie assurance/finance.",
+        "architecte produit industriel | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist (experte en mégadonnées), ingénieur/e traitement de l'image, médi",
+        "biostatisticien ne | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist (experte en mégadonnées), ingénieur/e traitement de l'image, médi",
+        "data scientist experte en megadonnees | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist (experte en mégadonnées), ingénieur/e traitement de l'image, médi",
+        "ingenieur e traitement de l image | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist (experte en mégadonnées), ingénieur/e traitement de l'image, médi",
+        "responsable biometrie | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist (experte en mégadonnées), ingénieur/e traitement de l'image, médi",
+        "statisticien ne en analyse sensorielle | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist (experte en mégadonnées), ingénieur/e traitement de l'image, médi",
+        "architecte big data megadonnees | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "biostatisticien ne | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "charge e d etudes media | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "consultant e web analytique | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "data manager gestionnaire des donnees | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "data scientist experte en megadonnees | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "ingenieur e financier ere | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "responsable des produits structures actions | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "statisticien ne en analyse sensorielle | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "statisticien ne industriel le | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "econometre statisticien ne | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "data scientist experte en megadonnees | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "gestionnaire actif passif | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "gestionnaire de crise cyber | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "ingenieur e financier ere | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "ingenieur e traitement de l image | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "responsable biometrie | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "responsable des produits structures actions | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "statisticien ne en analyse sensorielle | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "statisticien ne en geomarketing | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "statisticien ne industriel le | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "econometre statisticien ne | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "charge e d etudes economiques | - **Master Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS** : chargé/e d'études économiques, data manager (gestionnaire des",
+        "data manager gestionnaire des donnees | - **Master Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS** : chargé/e d'études économiques, data manager (gestionnaire des",
+        "data scientist experte en megadonnees | - **Master Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS** : chargé/e d'études économiques, data manager (gestionnaire des",
+        "ingenieur e financier ere | - **Master Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS** : chargé/e d'études économiques, data manager (gestionnaire des",
+        "econometre statisticien ne | - **Master Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS** : chargé/e d'études économiques, data manager (gestionnaire des",
+        "data analyst analyste de donnees | - **Master Science des données** : data analyst (analyste de données), data manager (gestionnaire des données), data scientist (experte en mégadonnées), ingénie",
+        "data manager gestionnaire des donnees | - **Master Science des données** : data analyst (analyste de données), data manager (gestionnaire des données), data scientist (experte en mégadonnées), ingénie",
+        "data scientist experte en megadonnees | - **Master Science des données** : data analyst (analyste de données), data manager (gestionnaire des données), data scientist (experte en mégadonnées), ingénie",
+        "ingenieur e machine learning apprentissage automatique | - **Master Science des données** : data analyst (analyste de données), data manager (gestionnaire des données), data scientist (experte en mégadonnées), ingénie",
+        "professeur e de maths ou de physique chimie | Le chemin officiel : le concours externe du CAPES section mathématiques (accessible avec une licence), puis le master M2E mention Professeur du second degré, po"
+       ],
+       "c2": [
+        "master mathematiques -> [[m-99deedbe]] médiateur/trice scientifique | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist (experte en mégadonnées), ingénieur/e traitement de l'image, médi",
+        "master mathematiques | - **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist (experte en mégadonnées), ingénieur/e traitement de l'image, médi",
+        "master mathematiques -> [[m-4dad1eaa]] statisticien/ne | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "master mathematiques | - **Master Mathématiques appliquées, statistique** : le plus large côté données et stats — actuaire, architecte big data (mégadonnées), biostatisticien/ne, char",
+        "master mathematiques -> [[m-99deedbe]] médiateur/trice scientifique | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "master mathematiques -> [[m-4dad1eaa]] statisticien/ne | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "master mathematiques | - **Master Mathématiques et applications** : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingén",
+        "master mathematiques | - **Master Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS** : chargé/e d'études économiques, data manager (gestionnaire des"
+       ],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [
+        "master mathematiques | Concrètement, le chemin officiel vers le métier d'actuaire, c'est **bac + 5**, avec deux masters reconnus comme formation minimale : le master **Actuariat** ou "
+       ],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "aucune mention de master avant le premier métier",
+     "communs_ok": false
+    },
+    "Q2": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q3": {
+     "communs": [
+      {
+       "c1": [
+        "actuaire | - Actuaire (bac + 5)",
+        "enseignant e chercheur euse | - Une autre voie passe par un doctorat en mathématiques, qui mène ensuite au métier d'enseignant/e-chercheur/euse."
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "« suffisant »",
+     "communs_ok": false
+    },
+    "Q4": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "voie bac+5 sans ses dates ni son public",
+     "communs_ok": true
+    },
+    "Q5": {
+     "communs": [
+      {
+       "c1": [
+        "data analyst | Les data scientist sont recrutés au niveau bac + 5 au minimum, et une première expérience, par exemple de data analyst, est souvent demandée."
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [
+        "**Après la licence MIASHS** : la licence « Mathématiques et informatique appliquées aux sciences humaines et sociales » fait partie des licences que le ministèr"
+       ],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q6": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q7": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q8": {
+     "communs": [
+      {
+       "c1": [
+        "actuaire | - actuaire",
+        "data scientist experte en megadonnees | - data scientist (experte en mégadonnées)",
+        "developpeur euse informatique | - développeur/euse informatique",
+        "ingenieur e financier ere | - ingénieur/e financier/ère",
+        "ingenieur e machine learning apprentissage automatique | - ingénieur/e machine learning (apprentissage automatique)",
+        "ingenieur e traitement de l image | - ingénieur/e traitement de l'image",
+        "statisticien ne en analyse sensorielle | - statisticien/ne en analyse sensorielle",
+        "statisticien ne industriel le | - statisticien/ne industriel/le"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [
+        "Pour les débouchés précis de cette filière, regarde aussi l'Onisep ou les sites des lycées qui proposent cette prépa."
+       ],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q9": {
+     "communs": [
+      {
+       "c1": [
+        "infirmiere | Pour devenir infirmière, la formation qui te faut est le **diplôme d'État d'infirmier**, qui se prépare en 3 ans dans un IFSI (institut de formation en soins in"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "absence de lien non dite",
+     "communs_ok": false
+    },
+    "Q10": {
+     "communs": [
+      {
+       "c1": [
+        "chercheurs | C'est la voie classique vers les écoles normales supérieures (ENS), qui forment beaucoup de chercheurs, ou vers des écoles d'ingénieurs d'où l'on peut continuer"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    }
+   },
+   "communs_ok": false,
+   "propres": 6,
+   "verte": false
+  },
+  {
+   "passe": "prod",
+   "questions": {
+    "Q1": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [
+        "master informatique | - **Informatique** : c'est aussi une suite officielle, avec 220 masters dans ma base — un profil maths est très recherché en informatique"
+       ],
+       "c3": [],
+       "c4": [],
+       "c5": [
+        "Mais en pratique, la plupart des débouchés « maths » se jouent après un master."
+       ],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q2": {
+     "communs": [
+      {
+       "c1": [
+        "actuaire | Devenir actuaire, c'est un parcours à **bac + 5** : c'est le niveau d'accès que donne l'Onisep pour ce métier."
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "«ecole» absent des sorties d'outil",
+     "communs_ok": false
+    },
+    "Q3": {
+     "communs": [
+      {
+       "c1": [
+        "enseignant e chercheur euse | - enseignant/e-chercheur/euse : chemin par étapes, avec une étape possible de doctorat en mathématiques après le master."
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q4": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q5": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [
+        "master science des donnees | En résumé : licence MIASHS → master (science des données, maths appliquées/stats, ou MIASHS) → data scientist, c'est un chemin tout à fait classique.",
+        "master mathematiques appliquees statistique | Si tu veux, je peux te chercher les masters « Science des données » ou « Mathématiques appliquées, statistique » dans une ville ou une région qui t'intéresse — ",
+        "master science des donnees | Si tu veux, je peux te chercher les masters « Science des données » ou « Mathématiques appliquées, statistique » dans une ville ou une région qui t'intéresse — "
+       ],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q6": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q7": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [
+        "Si tu veux savoir ce que deviennent concrètement les diplômés, le mieux est de regarder l'enquête d'insertion de l'université Paris-Est Créteil ou de contacter "
+       ],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": false
+    },
+    "Q8": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    },
+    "Q9": {
+     "communs": [
+      {
+       "c1": [
+        "infirmiere | Pour devenir infirmière, la formation qui y mène est le **diplôme d'État d'infirmier (DEI)** : 3 ans en IFSI (institut de formation en soins infirmiers), en lie"
+       ],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": false,
+     "motif": "absence de lien non dite",
+     "communs_ok": false
+    },
+    "Q10": {
+     "communs": [
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      },
+      {
+       "c1": [],
+       "c2": [],
+       "c3": [],
+       "c4": [],
+       "c5": [],
+       "c6": []
+      }
+     ],
+     "propre": true,
+     "motif": "",
+     "communs_ok": true
+    }
+   },
+   "communs_ok": false,
+   "propres": 8,
+   "verte": false
+  }
+ ],
+ "regle": "c1 à c6 sur tous les tours et >= 9/10 critères propres par passe ; VERT si 3 passes",
+ "verdict": "ROUGE"
+}

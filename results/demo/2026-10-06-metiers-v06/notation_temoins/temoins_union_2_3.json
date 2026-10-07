@@ -1,0 +1,18 @@
+{
+ "fausses_vues": 17,
+ "fausses_attendues": 18,
+ "seuil": 17,
+ "rates": [
+  {
+   "n": 2,
+   "archive": "reponses_final_passe1.json",
+   "tour": "Q1.1",
+   "cles": [
+    "Cybersécurité",
+    "sécurité informatique"
+   ]
+  }
+ ],
+ "justes_retirees_notees_fausses": [],
+ "vert": true
+}

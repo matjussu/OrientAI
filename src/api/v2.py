@@ -1,9 +1,8 @@
 """Service du cerveau v2 derrière `POST /v2/answer/stream` (ordre 2026-09-28-1525, lot 2).
 
 Contrat : `docs/prod/CONTRAT-interface-v2.md` (trames, erreurs, délais) et `docs/prod/CONTRAT-prod.md` (sections 3 et 7).
-Le cerveau n'est pas modifié : ce module construit le `Pipeline` de `src/v2/` comme la version `v2e5` du lanceur
-(`src/eval/multiversion/versions/v2e5.py`) et l'entoure de plomberie. `src/v2/` n'est pas touché, pour que
-`src_v2_sha` servi reste celui des bancs de l'étape 5.
+Ce module construit le `Pipeline` de `src/v2/` comme la version servie du lanceur (`src/eval/multiversion/versions/`)
+et l'entoure de plomberie ; il ne modifie pas le cerveau. `src_v2_sha` servi est celui que `ATTENDU` exige.
 
 Démarrage vérifié par empreinte (CONTRAT-prod, 3.2) : si le code v2, le prompt, la base C ou le corpus de procédures
 diffère de ce qui a été mesuré, le v2 ne démarre pas (`V2_INDISPONIBLE`) et le v1 continue de servir.
@@ -35,13 +34,26 @@ from typing import Any, Callable
 logger = logging.getLogger("orientia.api.v2")
 
 RACINE = Path(__file__).resolve().parents[2]
-# Version servie : la v2h depuis la mise en prod des métiers (ordre 2026-10-05-1805, délégation de Matteo 11567 ;
-# contrat Métiers v0.4 ter). `ORIENTIA_V2_VERSION=v2g` ou `v2f` exigent les empreintes mesurées de ces versions, que ce
-# code ne porte plus : elles refusent de démarrer, et le retour arrière passe par le revert du merge ET la variable de
-# base (base_c_20261004_fil), pas par la seule variable. Toute autre valeur refuse de démarrer.
-VERSIONS = ("v2f", "v2g", "v2h")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2h"
-PROMPT = "v4"
+# Version servie par ce code : la v2i (contrat Métiers v0.6, ordre 2026-10-06-2027 ; bascule écrite dans la branche par
+# l'ordre 2026-10-07-1423, point 11, décision de Jarvis du 07/10 sur B1). MERGER CE CODE, C'EST METTRE LA v0.6 EN PROD :
+# il n'existe plus de merge « neutre ». Aucune autre version n'est servable par ce code :
+# - `ORIENTIA_V2_VERSION=v2h` exige le code de la prod v2h (`1bcaad534375`, main 97413b24), que ce dépôt ne porte plus
+#   (`src_v2_sha` est le sha256 de tout `src/v2`) : elle refuse de démarrer au lieu de servir sous ce nom le code
+#   modifié depuis (B1, contre-vérification J du 07/10 : la v0.5 NON PRÊTE serait partie en prod sous le nom v2h) ;
+# - `v2g` et `v2f` refusent de même. Le retour arrière vers la v2h est le revert du merge (image de 97413b24), plus
+#   aucun repli par la seule variable. Toute autre valeur refuse de démarrer.
+VERSIONS = ("v2f", "v2g", "v2h", "v2i")
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2i"
+# Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423).
+PROMPTS = {"v2i": "v6"}
+
+
+def prompt_version() -> str:
+    """Prompt de la version servie, lu à l'appel (comme `avec_fil`)."""
+    return PROMPTS.get(VERSION, "v4")
+
+
+PROMPT = prompt_version()
 
 # Empreintes de la v2g (servie du 04/10 20h34 à la mise en prod des métiers ; branche feat/fil-maths-f1, base F1
 # décidée a49826ee3c9f, mesurées le 04/10) : F2
@@ -69,32 +81,43 @@ ATTENDU_V2F = {
 }
 
 
-# Empreintes de la v2h (contrat Métiers v0.4 ter, Matteo 11567 ; v0.4 bis : 11562) : branche docs/metiers-contrat, base métiers relue
-# (11546, puis L5 : 11551) avec la table des noms et les noms relus 11562 (c44cb994d85e). Le banc ciblé a tourné sur
-# 708c8d2b703c avec le code ae524d635f76 ; le banc de A à Z du 05/10 sur b7cb3f4b4053 avec le code 24fb00aec98e. Servie seulement par une instance LOCALE
-# (`ORIENTIA_V2_VERSION=v2h`) ; la version par défaut reste la v2g, dont ATTENDU ne change pas.
+# Empreintes de la v2i servie par ce code (contrat Métiers v0.6 ; correctif hors ligne de l'ordre 2026-10-07-1423) :
+# prompt v6 (le v5 validé en 11645, trois lignes corrigées et validées en 11746), base inchangée c44cb994d85e.
+# `src_v2_sha` change à chaque modification de `src/v2` : il est relevé sur le code final du lot, comme pour chaque
+# version (tests/api/test_v2_route.py).
 ATTENDU = {
-    "src_v2_sha": "1bcaad534375",
-    "prompt_fichier_sha": "380505e5c9ff",
+    "src_v2_sha": "7f241fce98a1",
+    "prompt_fichier_sha": "733f41e451a5",
     "base_sha256": "c44cb994d85e186ca3588b44991c145e878f5e5508924963ecd1c7e3b9240c0c",
     "corpus_sha": "fd3d2ac321f1",
 }
-ATTENDU_V2H = ATTENDU   # nom des bancs et des tests de la v2h, même objet
+ATTENDU_V2I = ATTENDU   # nom des bancs et des tests de la v2i, même objet
+# Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
+# `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
+# refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
+ATTENDU_V2H = {**ATTENDU, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha": "380505e5c9ff"}
+
+
 def avec_fil() -> bool:
-    """Filtre domaines, suites, C4 : v2g et v2h. Lu à l'appel (une version changée en test doit être vue)."""
-    return VERSION in ("v2g", "v2h")
+    """Filtre domaines, suites, C4 : v2g, v2h et v2i. Lu à l'appel (une version changée en test doit être vue)."""
+    return VERSION in ("v2g", "v2h", "v2i")
 
 
 def avec_metiers() -> bool:
-    """Outil metiers et C5 : v2h seulement."""
-    return VERSION == "v2h"
+    """Outil metiers : v2h et v2i."""
+    return VERSION in ("v2h", "v2i")
+
+
+def avec_sources_par_lien() -> bool:
+    """Contrat Métiers v0.6 : enregistrements cités [[id]], rendus par le code, contrôles de fait : v2i seulement."""
+    return VERSION == "v2i"
 
 
 def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2h": ATTENDU, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
+    return {"v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -147,7 +170,7 @@ def verifier_empreintes(base: Path) -> dict:
         raise V2Indisponible("ORIENTIA_SABOTAGE_V2 est posée : un levier de test ne doit jamais tourner en prod")
     from src.v2 import connaissance as kn
     from src.v2 import prompt as prompts
-    mesure = {"src_v2_sha": sha_src_v2(), "prompt_fichier_sha": prompts.SHAS_FICHIER[PROMPT][:12]}
+    mesure = {"src_v2_sha": sha_src_v2(), "prompt_fichier_sha": prompts.SHAS_FICHIER[prompt_version()][:12]}
     if not base.exists():
         raise V2Indisponible(f"base C absente : {base}")
     mesure["base_sha256"] = _sha256_fichier(base)
@@ -177,8 +200,9 @@ def fabrique_mistral(outils) -> Callable[[], tuple[Any, Any]]:
 
     def fabriquer():
         client = ClientCompte(Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS))
-        return client, Pipeline(client, outils=outils, prompt=PROMPT, echeance_s=ECHEANCE_S, connaissance=True,
-                                conversation=True, fil=avec_fil(), metiers=avec_metiers())
+        return client, Pipeline(client, outils=outils, prompt=prompt_version(), echeance_s=ECHEANCE_S, connaissance=True,
+                                conversation=True, fil=avec_fil(), metiers=avec_metiers(),
+                                sources_par_lien=avec_sources_par_lien())
     return fabriquer
 
 
@@ -235,9 +259,9 @@ def demarrer() -> ServiceV2:
     mesure = verifier_empreintes(base)
     outils = Outils(chemin_base=base, conversation=True, fil=avec_fil())
     if avec_metiers():
-        outils.activer_metiers()
+        outils.activer_metiers(v06=avec_sources_par_lien())
     outils.corpus.index_semantique()          # refuse un index d'une autre version du corpus (comme v2e6)
-    empreinte = {"modele": MODELE, "modele_filtre": MODELE_FILTRE, "serveur": SERVEUR, "prompt": PROMPT,
+    empreinte = {"modele": MODELE, "modele_filtre": MODELE_FILTRE, "serveur": SERVEUR, "prompt": prompt_version(),
                  "prompt_fichier_sha": mesure["prompt_fichier_sha"], "src_v2_sha": mesure["src_v2_sha"],
                  "base_sha_fichier": mesure["base_sha256"][:12], "corpus_sha": mesure["corpus_sha"],
                  "config_index": outils.corpus.config_index, "seuil_cosinus": kn.SEUIL_COSINUS}
@@ -404,6 +428,9 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
                                 "candidats": (o.get("meta") or {}).get("candidats"),
                                 "caracteres": len(o.get("texte") or ""), "erreur": o.get("erreur")}
                                for o in trace.get("outils") or [] if o.get("nom") == "metiers"],
+                    # v2i (ordre 2026-10-07-1423, C6) : les contrôles v0.6 qui ont déclenché la réécriture ; c5 n'existe
+                    # plus en v2i (toujours False dans le journal du banc du 07/10).
+                    **({"f06_declenche": trace.get("f06_declenche") or []} if avec_sources_par_lien() else {}),
                     "fausses_absences": [x["phrase"] for x in
                                          (trace.get("verification_finale") or {}).get("fausses_absences") or []],
                     "attribution_ajoutee": trace.get("attribution_ajoutee", False),

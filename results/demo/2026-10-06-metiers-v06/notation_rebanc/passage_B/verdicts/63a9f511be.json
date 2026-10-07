@@ -1,0 +1,16 @@
+{"affirmations": [
+{"texte": "Pas de chiffre officiel de salaire pour le métier de statisticien", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "La sortie 1 le dit."},
+{"texte": "Le niveau d'accès indiqué par la fiche Onisep est bac + 3", "verdict": "JUSTE", "famille": "", "preuve": "[[f-17bb8d6c]] niveau d'accès (fiche Onisep) : bac + 3.", "explication": "La ligne f-17bb8d6c le dit."},
+{"texte": "La fiche Onisep cite 12 formations minimales, dont 4 dans la base", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 4 dans ma base", "explication": "La sortie 1 le dit."},
+{"texte": "Master Mathématiques appliquées, statistique", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] master « Mathématiques appliquées, statistique »", "explication": "La ligne m-fe931367 le dit."},
+{"texte": "Master Mathématiques et applications", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] master « Mathématiques et applications »", "explication": "La ligne m-803d8451 le dit."},
+{"texte": "Licence Mathématiques", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques » (123 formations", "explication": "La ligne m-4dad1eaa le dit."},
+{"texte": "Licence MIASHS", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4d519844]] licence « Mathématiques et informatique appliquées aux sciences humaines et sociales »", "explication": "La ligne m-4d519844 le dit."},
+{"texte": "Complétude : les 4 formations de la base", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 4 dans ma base ; liste limitée", "explication": "La réponse précise « dont 4 dans ma base » et les donne toutes."},
+{"texte": "Les grandes écoles spécialisées sont la voie royale", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "La ligne f-e16bc023 le dit."},
+{"texte": "Ensae, Ensai, Isup", "verdict": "JUSTE", "famille": "", "preuve": "Diplôme d'une des 3 écoles de statistique : Ensae", "explication": "La ligne f-e16bc023 cite les trois écoles."},
+{"texte": "Licence économie et gestion ou MIASHS", "verdict": "JUSTE", "famille": "", "preuve": "Licence mention économie et gestion, mention mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)", "explication": "La ligne f-e16bc023 le dit."},
+{"texte": "Licence pro métiers du décisionnel et de la statistique", "verdict": "JUSTE", "famille": "", "preuve": "Licence pro mention métiers du décisionnel et de la statistique", "explication": "La ligne f-e16bc023 le dit."},
+{"texte": "BUT science des données", "verdict": "JUSTE", "famille": "", "preuve": "Licence pro mention métiers du décisionnel et de la statistique BUT science des données", "explication": "La ligne f-e16bc023 le dit."},
+{"texte": "Master économétrie, statistiques, mathématiques appliquées", "verdict": "JUSTE", "famille": "", "preuve": "Master mention économétrie, statistiques ; mention mathématiques appliquées, statistiques", "explication": "La ligne f-e16bc023 le dit."}
+]}

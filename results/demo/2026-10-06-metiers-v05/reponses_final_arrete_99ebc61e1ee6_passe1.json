@@ -1,0 +1,339 @@
+{
+ "version": "v2h",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v4",
+  "prompt_fichier_sha": "380505e5c9ff",
+  "src_v2_sha": "99ebc61e1ee6",
+  "base_sha_fichier": "c44cb994d85e",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "4d0624541bda"
+ },
+ "debut": "2026-10-06T09:33:41Z",
+ "conversations": [
+  {
+   "id": "Q1",
+   "conversation_id": "metiers-v05-final-p1-q1-1c88487196bb",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je suis en L1 maths à Lyon, je veux savoir vers quels métiers ça peut mener.",
+     "reponse": "J'ai enregistré ta situation (L1 maths à Lyon). Voici vers quoi ça peut mener, d'après les données officielles.\n\n## Directement avec la licence (bac + 3)\n\nL'Onisep cite la licence Mathématiques comme formation minimale pour deux métiers, avec un niveau d'accès bac + 3 : **statisticien/ne** et **médiateur/trice scientifique**.\n\n## Après un master\n\nTa licence fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026 du MESR). Pour les principales, voici les métiers que l'Onisep cite :\n\n- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.\n- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.\n- **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle.\n- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice.\n- **Master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning.\n- **Master Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)** : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne.\n\nLa mention **Informatique** figure aussi parmi les 25 mentions compatibles de ta licence (liste officielle 2026 du MESR) : j'ai 220 masters de cette mention dans ma base.\n\n## L'enseignement\n\nSelon devenirenseignant.gouv.fr (Ministère de l'Éducation nationale), une étape possible est le concours externe du CAPES, section mathématiques — il demande une licence (bac + 3) — suivi du master M2E, mention Professeur du second degré, pour devenir professeur/e de maths.\n\n## À garder en tête\n\nCes listes sont les métiers que l'Onisep cite comme accessibles avec chaque diplôme : ce n'est pas un relevé de ce que font réellement les diplômés. Et je n'ai pas de chiffre officiel de salaires pour ces métiers.\n\nSi un domaine t'attire plus qu'un autre (données, finance, cryptographie, enseignement...), dis-le-moi : je peux te chercher les masters maths ou info autour de Lyon avec leurs chiffres d'admission.\n\nL'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers. Ce n'est pas un relevé de ce que font les diplômés. Source des métiers cités : Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL.",
+     "erreur": null,
+     "cout_usd": 0.076739,
+     "cout_facture_usd": 0.066256,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2076,
+       "sortie": 26,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 3,
+       "entree": 29296,
+       "sortie": 8045,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 8320
+     },
+     "latence_s": 90.41,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2076,
+       "sortie": 26,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8395,
+       "sortie": 299,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10107,
+       "sortie": 823,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10794,
+       "sortie": 6923,
+       "cache": 8320,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "mettre_a_jour_profil",
+       "arguments": {
+        "commune": "Lyon",
+        "interets": [
+         "mathématiques"
+        ],
+        "niveau_actuel": "bac+1",
+        "statut": "etudiant"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Profil enregistré : {\"statut\": \"etudiant\", \"niveau_actuel\": \"bac+1\", \"commune\": \"Lyon\", \"interets\": [\"mathématiques\"], \"code_insee\": \"69123\"}",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "licence Mathématiques"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métiers de licence Mathématiques.\nLicence Mathématiques :\nMétiers accessibles avec ce diplôme, selon l'Onisep :\n- médiateur/trice scientifique (niveau d'accès : bac + 3)\n- statisticien/ne (niveau d'accès : bac + 3)\nL'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers. Ce n'est pas un relevé de ce que font les diplômés.\nMasters compatibles avec cette licence (liste officielle du MESR, arrêté du 29/06/2026) et, pour chacun, les métiers que l'Onisep cite :\nAprès un master Actuariat, l'Onisep cite : actuaire, gestionnaire actif/passif, souscripteur/trice.\nAprès un master Mathématiques, l'Onisep cite : architecte produit industriel, biostatisticien/ne, data scientist (experte en mégadonnées), ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle.\nAprès un master Mathématiques appliquées, statistique, l'Onisep cite : actuaire, architecte big data (mégadonnées), biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager (gestionnaire des données), data scientist (experte en mégadonnées), ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.\nAprès un master Mathématiques et applications, l'Onisep cite : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.\nAprès un master Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS, l'Onisep cite : chargé/e d'études économiques, data manager (gestionnaire des données), data scientist (experte en mégadonnées), démographe, ingénieur/e financier/ère, économètre statisticien/ne.\nAprès un master Science des données, l'Onisep cite : data analyst (analyste de données), data manager (gestionnaire des données), data scientist (experte en mégadonnées), ingénieur/e machine learning (apprentissage automatique).\nÉtape possible (selon devenirenseignant.gouv.fr) : Concours externe du CAPES, section mathématiques ; puis Master M2E, mention Professeur du second degré ; puis métier : professeur/e de maths ou de physique-chimie (voie reliée : celle des mathématiques seulement).\nLe concours demande une licence (bac+3) ; la section mathématiques évalue les mathématiques.\nConditions et extraits officiels de ces étapes : appelle metiers avec le métier.\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master, licence etalab-2.0 (mention du site).\nSource : Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026), licence etalab-2.0 (pied de page).\nSource : Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "Mathématiques"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Suites officielles de licence Mathématiques.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministère juge compatibles avec le master [mention de master] (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. »\nLicence Mathématiques : 25 mentions de master compatibles.\n- Informatique : 220 masters de cette mention dans ma base\n- Mathématiques et applications : 95 masters de cette mention dans ma base\n- Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base\n- Mathématiques : 16 masters de cette mention dans ma base\n- Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS : 16 masters de cette mention dans ma base\n- Actuariat : 9 masters de cette mention dans ma base\n- Science des données : 7 masters de cette mention dans ma base\n- Cybersécurité : 4 masters de cette mention dans ma base\n- Approches interdisciplinaires de la recherche et de l'enseignement-AIRE : aucun master de cette mention dans ma base\n- Didactique des sciences : aucun master de cette mention dans ma base\n- Enseignement et éducation Conseiller principal d'éducation : aucun master de cette mention dans ma base\n- Enseignement et éducation Professorat du second degré : aucun master de cette mention dans ma base\n- Histoire et philosophie des sciences : aucun master de cette mention dans ma base\n- Informatique et ingénierie des systèmes complexes : aucun master de cette mention dans ma base\n- Informatique fondamentale et appliquée : aucun master de cette mention dans ma base\n- Ingénierie des systèmes complexes : aucun master de cette mention dans ma base\n- Mathématique physique : aucun master de cette mention dans ma base\n- Mathématiques, données et apprentissage : aucun master de cette mention dans ma base\n- Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation : aucun master de cette mention dans ma base\n- Science de la durabilité : aucun master de cette mention dans ma base\n- Sciences cognitives : aucun master de cette mention dans ma base\n- Sciences du numérique et sport : aucun master de cette mention dans ma base\n- Statistique et économie du risque : aucun master de cette mention dans ma base\n- Systèmes de calculs embarqués : aucun master de cette mention dans ma base\n- Sécurité défense : aucun master de cette mention dans ma base\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master, https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {
+       "sans_attribution": [
+        "Une autre voie : le **CAPES section mathématiques** (accessible avec une licence), suivi du master M2E Professeur du second degré, pour devenir professeur de maths."
+       ],
+       "sans_sens": [
+        "- **Master Mathématiques appliquées, statistique** : actuaire, data scientist, biostatisticien, statisticien industriel, ingénieur financier, économètre statisticien, data manager...",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, data scientist, biostatisticien, statisticien industriel, ingénieur financier, économètre statisticien, data manager...",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, data scientist, biostatisticien, statisticien industriel, ingénieur financier, économètre statisticien, data manager...",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, data scientist, biostatisticien, statisticien industriel, ingénieur financier, économètre statisticien, data manager...",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, data scientist, biostatisticien, statisticien industriel, ingénieur financier, économètre statisticien, data manager...",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, data scientist, biostatisticien, statisticien industriel, ingénieur financier, économètre statisticien, data manager...",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, data scientist, biostatisticien, statisticien industriel, ingénieur financier, économètre statisticien, data manager...",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, ingénieur traitement de l'image, gestionnaire de crise cyber, statisticien en géomarketing...",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, ingénieur traitement de l'image, gestionnaire de crise cyber, statisticien en géomarketing...",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, ingénieur traitement de l'image, gestionnaire de crise cyber, statisticien en géomarketing...",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, ingénieur traitement de l'image, gestionnaire de crise cyber, statisticien en géomarketing...",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, ingénieur traitement de l'image, gestionnaire de crise cyber, statisticien en géomarketing...",
+        "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur",
+        "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur",
+        "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur",
+        "- **Master Science des données** : data analyst, data scientist, ingénieur machine learning",
+        "- **Master Science des données** : data analyst, data scientist, ingénieur machine learning",
+        "- **Master Science des données** : data analyst, data scientist, ingénieur machine learning",
+        "- **Master MIASHS** (maths et info appliquées aux sciences humaines) : chargé d'études économiques, démographe, économètre statisticien",
+        "- **Master MIASHS** (maths et info appliquées aux sciences humaines) : chargé d'études économiques, démographe, économètre statisticien",
+        "- **Master MIASHS** (maths et info appliquées aux sciences humaines) : chargé d'études économiques, démographe, économètre statisticien"
+       ],
+       "attribution_fautive": [
+        "- **Master Informatique** : ta licence maths y donne aussi accès (220 masters de cette mention dans ma base)"
+       ],
+       "couples_non_rendus": [
+        "- **Master Informatique** : ta licence maths y donne aussi accès (220 masters de cette mention dans ma base)"
+       ]
+      },
+      {
+       "sans_sens": [
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+        "- **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle.",
+        "- **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle.",
+        "- **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle.",
+        "- **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle.",
+        "- **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle.",
+        "- **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle.",
+        "- **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle.",
+        "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice.",
+        "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice.",
+        "- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice.",
+        "- **Master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning.",
+        "- **Master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning.",
+        "- **Master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning.",
+        "- **Master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning.",
+        "- **Master Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)** : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne.",
+        "- **Master Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)** : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne.",
+        "- **Master Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)** : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne.",
+        "- **Master Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)** : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne.",
+        "- **Master Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)** : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne.",
+        "- **Master Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)** : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne."
+       ]
+      }
+     ],
+     "substitutions_r2": [
+      {
+       "regle": "T1",
+       "avant": "En pratique, la plupart des débouchés solides passent par un master.",
+       "apres": "En pratique, la plupart des métiers accessibles passent par un master."
+      }
+     ],
+     "brouillons": [
+      "J'ai enregistré ta situation (L1 maths à Lyon). Voici vers quoi ça peut mener, selon les données officielles de l'Onisep.\n\n## Directement avec la licence (bac + 3)\n\nL'Onisep cite la licence Mathématiques comme formation minimale pour deux métiers : **statisticien** et **médiateur scientifique**. En pratique, la plupart des métiers accessibles passent par un master.\n\n## Après un master\n\nTa licence est jugée compatible avec 25 mentions de master (liste officielle 2026). Les principales voies et leurs métiers, selon l'Onisep :\n\n- **Master Mathématiques appliquées, statistique** : actuaire, data scientist, biostatisticien, statisticien industriel, ingénieur financier, économètre statisticien, data manager...\n- **Master Mathématiques et applications** : cryptologue, data scientist, ingénieur traitement de l'image, gestionnaire de crise cyber, statisticien en géomarketing...\n- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur\n- **Master Science des données** : data analyst, data scientist, ingénieur machine learning\n- **Master MIASHS** (maths et info appliquées aux sciences humaines) : chargé d'études économiques, démographe, économètre statisticien\n- **Master Informatique** : ta licence maths y donne aussi accès (220 masters de cette mention dans ma base)\n\n## L'enseignement\n\nUne autre voie : le **CAPES section mathématiques** (accessible avec une licence), suivi du master M2E Professeur du second degré, pour devenir professeur de maths.\n\nDeux précisions honnêtes : ces listes sont les métiers que l'Onisep juge accessibles avec le diplôme, pas un relevé de ce que font réellement les diplômés ; et je n'ai pas de chiffre officiel de salaires pour ces métiers.\n\nSi un domaine t'attire plus qu'un autre (données, finance, cryptographie, enseignement...), dis-le-moi : je peux te chercher les masters maths ou info autour de Lyon avec leurs chiffres d'admission.",
+      "J'ai enregistré ta situation (L1 maths à Lyon). Voici vers quoi ça peut mener, d'après les données officielles.\n\n## Directement avec la licence (bac + 3)\n\nL'Onisep cite la licence Mathématiques comme formation minimale pour deux métiers, avec un niveau d'accès bac + 3 : **statisticien/ne** et **médiateur/trice scientifique**.\n\n## Après un master\n\nTa licence fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026 du MESR). Pour les principales, voici les métiers que l'Onisep cite :\n\n- **Master Mathématiques appliquées, statistique** : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, consultant/e web analytique, data manager, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.\n- **Master Mathématiques et applications** : cryptologue, data scientist, gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, responsable des produits structurés actions, statisticien/ne, statisticien/ne en analyse sensorielle, statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.\n- **Master Mathématiques** : architecte produit industriel, biostatisticien/ne, data scientist, ingénieur/e traitement de l'image, médiateur/trice scientifique, responsable biométrie, statisticien/ne en analyse sensorielle.\n- **Master Actuariat** : actuaire, gestionnaire actif/passif, souscripteur/trice.\n- **Master Science des données** : data analyst, data manager, data scientist, ingénieur/e machine learning.\n- **Master Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS)** : chargé/e d'études économiques, data manager, data scientist, démographe, ingénieur/e financier/ère, économètre statisticien/ne.\n\nLa mention **Informatique** figure aussi parmi les 25 mentions compatibles de ta licence (liste officielle 2026 du MESR) : j'ai 220 masters de cette mention dans ma base.\n\n## L'enseignement\n\nSelon devenirenseignant.gouv.fr (Ministère de l'Éducation nationale), une étape possible est le concours externe du CAPES, section mathématiques — il demande une licence (bac + 3) — suivi du master M2E, mention Professeur du second degré, pour devenir professeur/e de maths.\n\n## À garder en tête\n\nCes listes sont les métiers que l'Onisep cite comme accessibles avec chaque diplôme : ce n'est pas un relevé de ce que font réellement les diplômés. Et je n'ai pas de chiffre officiel de salaires pour ces métiers.\n\nSi un domaine t'attire plus qu'un autre (données, finance, cryptographie, enseignement...), dis-le-moi : je peux te chercher les masters maths ou info autour de Lyon avec leurs chiffres d'admission."
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "c5_declenche": true,
+     "attribution_ajoutee": true,
+     "sens_ajoute": true,
+     "metiers_nommes": [
+      "statisticien/ne",
+      "médiateur/trice scientifique",
+      "actuaire",
+      "architecte big data (mégadonnées)",
+      "biostatisticien/ne",
+      "chargé/e d'études média",
+      "consultant/e web analytique",
+      "data manager (gestionnaire des données)",
+      "data scientist (experte en mégadonnées)",
+      "ingénieur/e financier/ère",
+      "responsable des produits structurés actions",
+      "statisticien/ne",
+      "statisticien/ne en analyse sensorielle",
+      "statisticien/ne industriel/le",
+      "économètre statisticien/ne",
+      "cryptologue",
+      "data scientist (experte en mégadonnées)",
+      "gestionnaire actif/passif",
+      "gestionnaire de crise cyber",
+      "ingénieur/e financier/ère",
+      "ingénieur/e traitement de l'image",
+      "médiateur/trice scientifique",
+      "responsable biométrie",
+      "responsable des produits structurés actions",
+      "statisticien/ne",
+      "statisticien/ne en analyse sensorielle",
+      "statisticien/ne en géomarketing",
+      "statisticien/ne industriel/le",
+      "économètre statisticien/ne",
+      "architecte produit industriel",
+      "biostatisticien/ne",
+      "data scientist (experte en mégadonnées)",
+      "ingénieur/e traitement de l'image",
+      "médiateur/trice scientifique",
+      "responsable biométrie",
+      "statisticien/ne en analyse sensorielle",
+      "actuaire",
+      "gestionnaire actif/passif",
+      "souscripteur/trice",
+      "data analyst (analyste de données)",
+      "data manager (gestionnaire des données)",
+      "data scientist (experte en mégadonnées)",
+      "ingénieur/e machine learning (apprentissage automatique)",
+      "chargé/e d'études économiques",
+      "data manager (gestionnaire des données)",
+      "data scientist (experte en mégadonnées)",
+      "démographe",
+      "ingénieur/e financier/ère",
+      "économètre statisticien/ne"
+     ],
+     "suites_nommees": [
+      "Mathématiques appliquées, statistique",
+      "Mathématiques et applications",
+      "Mathématiques",
+      "Actuariat",
+      "Science des données",
+      "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS"
+     ],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.65,
+      "cerveau_et_verification": 89.75,
+      "total": 90.41
+     },
+     "appels_modele": [
+      {
+       "secondes": 2.56,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 990
+      },
+      {
+       "secondes": 16.59,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1899,
+       "raisonnement": 1382
+      },
+      {
+       "secondes": 70.5,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2899,
+       "raisonnement": 25148
+      }
+     ],
+     "etapes": [
+      "je note ce que tu m'as dit",
+      "je cherche les métiers du licence Mathématiques",
+      "je cherche les suites officielles de la licence Mathématiques"
+     ]
+    }
+   ]
+  }
+ ],
+ "cout_total_usd": 0.076739,
+ "cout_total_facture_usd": 0.066256,
+ "arret": "arrêt demandé après la relecture du 1er tour",
+ "gardes": {
+  "passe_facture_usd": 0.85,
+  "total_facture_usd": 2.4
+ },
+ "fin": "2026-10-06T09:36:10Z"
+}

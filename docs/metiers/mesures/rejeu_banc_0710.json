@@ -1,0 +1,690 @@
+{
+ "base": "/home/matteo_linux/projets/OrientIA-wt-metiers/data/processed/base_etape_c.sqlite",
+ "identite": {
+  "appels": 91,
+  "identiques": 64,
+  "attribues_points_5": 27,
+  "differents": [],
+  "echecs_relus_en_archive": []
+ },
+ "bilan": {
+  "par_passe": {
+   "P1": {
+    "tours": 12,
+    "reecrit_au_banc": 3,
+    "reecriture_rejeu": 1
+   },
+   "P2": {
+    "tours": 12,
+    "reecrit_au_banc": 1,
+    "reecriture_rejeu": 0
+   },
+   "P3": {
+    "tours": 12,
+    "reecrit_au_banc": 4,
+    "reecriture_rejeu": 0
+   }
+  },
+  "phrases_distinctes_par_controle": {
+   "F1_citation": 1,
+   "mention_inconnue": 15,
+   "F3_cite": 1,
+   "absence_metier": 3
+  }
+ },
+ "tours": [
+  {
+   "id": "P1 Q1.1",
+   "reecrit_au_banc": true,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": true,
+     "actifs": {
+      "F1_citation": [
+       "- **Master Mathématiques** : data scientist, biostatisticien, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle [[c-3e4e706f]] [[c-ef360f26]] [[c-d8cd9c60]] [[c-f039d8fa]] [[c-c12f7e66]] [[c-cf3b2f38]]",
+       "- **Master Mathématiques** : data scientist, biostatisticien, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle [[c-3e4e706f]] [[c-ef360f26]] [[c-d8cd9c60]] [[c-f039d8fa]] [[c-c12f7e66]] [[c-cf3b2f38]]",
+       "- **Master Mathématiques** : data scientist, biostatisticien, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle [[c-3e4e706f]] [[c-ef360f26]] [[c-d8cd9c60]] [[c-f039d8fa]] [[c-c12f7e66]] [[c-cf3b2f38]]",
+       "- **Master Mathématiques** : data scientist, biostatisticien, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle [[c-3e4e706f]] [[c-ef360f26]] [[c-d8cd9c60]] [[c-f039d8fa]] [[c-c12f7e66]] [[c-cf3b2f38]]",
+       "- **Master Mathématiques** : data scientist, biostatisticien, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle [[c-3e4e706f]] [[c-ef360f26]] [[c-d8cd9c60]] [[c-f039d8fa]] [[c-c12f7e66]] [[c-cf3b2f38]]",
+       "- **Master Mathématiques** : data scientist, biostatisticien, ingénieur traitement de l'image, responsable biométrie, statisticien en analyse sensorielle [[c-3e4e706f]] [[c-ef360f26]] [[c-d8cd9c60]] [[c-f039d8fa]] [[c-c12f7e66]] [[c-cf3b2f38]]"
+      ]
+     },
+     "trace": {},
+     "garantie_metiers": true
+    },
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P1 Q1.2",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {
+      "mention_inconnue": [
+       "- **En L1-L2-L3** : garde de bonnes bases en probabilités et statistiques, c'est le cœur du métier.",
+       "- **En L3** : tu candidateras sur MonMaster pour le master Actuariat de Lyon 1 ou d'autres masters actuariat/maths appliquées."
+      ]
+     },
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P1 Q2.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {
+      "F3_cite": [
+       "Les licences que le ministère juge compatibles avec le master Actuariat sont notamment : « Mathématiques », « Économie, mathématiques », « Informatique, mathématiques », « Économie » et « Économie et gestion » [[c-59e2efbf]].",
+       "Les licences que le ministère juge compatibles avec le master Actuariat sont notamment : « Mathématiques », « Économie, mathématiques », « Informatique, mathématiques », « Économie » et « Économie et gestion » [[c-59e2efbf]].",
+       "Les licences que le ministère juge compatibles avec le master Actuariat sont notamment : « Mathématiques », « Économie, mathématiques », « Informatique, mathématiques », « Économie » et « Économie et gestion » [[c-59e2efbf]].",
+       "Les licences que le ministère juge compatibles avec le master Actuariat sont notamment : « Mathématiques », « Économie, mathématiques », « Informatique, mathématiques », « Économie » et « Économie et gestion » [[c-59e2efbf]]."
+      ],
+      "mention_inconnue": [
+       "- **Sorbonne Université** (Paris) : 52 places, 1 038 candidatures à la campagne précédente, taux d'accès 15 % [[mm:1900236GVS5J]]",
+       "- **Université Lyon 1** : 70 places, 788 candidatures, taux d'accès 18 % [[mm:1601962N73AH]]",
+       "- **Université de Strasbourg** : 20 places, 181 candidatures, taux d'accès 15 % [[mm:1800615USYMI]]",
+       "- **Université de Bretagne Occidentale** (Brest) : 30 places, 322 candidatures, taux d'accès 12 % [[mm:1702707U6ADZ]]",
+       "- **Université de Rouen Normandie** : 24 places, 298 candidatures, taux d'accès 35 % [[mm:1701990PLUI6]]"
+      ]
+     },
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P1 Q3.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P1 Q4.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P1 Q5.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P1 Q6.1",
+   "reecrit_au_banc": true,
+   "f06_au_banc": [],
+   "c4_au_banc": true,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {
+      "absence_metier": [
+       "Je n'ai pas de chiffre officiel de salaire pour le métier de statisticien/ne — ma base ne contient pas de donnée de salaire pour ce métier, et je ne veux pas te donner un chiffre inventé."
+      ]
+     },
+     "garantie_metiers": true
+    },
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P1 Q7.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P1 Q8.1",
+   "reecrit_au_banc": true,
+   "f06_au_banc": [],
+   "c4_au_banc": true,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    },
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P1 Q9.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P1 Q10.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P1 Q10.2",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q1.1",
+   "reecrit_au_banc": true,
+   "f06_au_banc": [],
+   "c4_au_banc": true,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {
+      "mention_inconnue": [
+       "- **Data et IA** — data scientist [[m-64505320]], data analyst [[m-35d6cb60]], data manager [[m-dfe5ffba]], ingénieur/e machine learning [[m-00f362b6]], architecte big data [[m-65e03a10]] : via le master Science des données [[c-2cf20ffa]], Mathématiques appliquées, statistique [[c-e7c4fdac]] ou Mathématiques et applications [[c-d2984fdd]]",
+       "- **Statistiques et recherche** — statisticien/ne [[m-803d8451]], biostatisticien/ne [[m-ef360f26]], statisticien/ne industriel/le [[m-26862647]], économètre statisticien/ne [[m-7d92b6e1]], responsable biométrie [[m-a3d3cf49]] : via les masters Mathématiques [[c-4a3709a1]], Mathématiques et applications [[c-d2984fdd]] ou Mathématiques appliquées, statistique [[c-e7c4fdac]]",
+       "- **Sécurité et cryptographie** — cryptologue [[m-0e5c6a41]], gestionnaire de crise cyber [[m-cdabf6d8]] : via le master Mathématiques et applications [[c-d2984fdd]]",
+       "- **Sciences humaines et sociales** — chargé/e d'études économiques [[m-95556f00]], démographe [[m-9409db94]] : via le master MIASHS [[c-ef143d34]]"
+      ]
+     },
+     "garantie_metiers": true
+    },
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {
+      "mention_inconnue": [
+       "- **Data et IA** — data scientist [[m-64505320]], data analyst [[m-35d6cb60]], data manager [[m-dfe5ffba]], ingénieur/e machine learning [[m-00f362b6]], architecte big data [[m-65e03a10]] : via le master Science des données [[c-2cf20ffa]], Mathématiques appliquées, statistique [[c-e7c4fdac]] ou Mathématiques et applications [[c-d2984fdd]]",
+       "- **Assurance et finance** — actuaire [[m-00af357c]], ingénieur/e financier/ère [[m-f96272e3]], gestionnaire actif/passif [[m-138c904d]], souscripteur/trice [[m-609196cd]], responsable des produits structurés actions [[m-1dcec4f6]] : via le master Actuariat [[c-59e2efbf]], Mathématiques appliquées, statistique [[c-e7c4fdac]] ou Mathématiques et applications [[c-d2984fdd]]",
+       "- **Statistiques et recherche** — statisticien/ne [[m-803d8451]], biostatisticien/ne [[m-ef360f26]], statisticien/ne industriel/le [[m-26862647]], économètre statisticien/ne [[m-7d92b6e1]], responsable biométrie [[m-a3d3cf49]], statisticien/ne en analyse sensorielle [[m-a62ca7ab]], statisticien/ne en géomarketing [[m-fe05b35e]] : via les masters Mathématiques [[c-4a3709a1]], Mathématiques et applications [[c-d2984fdd]] ou Mathématiques appliquées, statistique [[c-e7c4fdac]]",
+       "- **Sécurité et cryptographie** — cryptologue [[m-0e5c6a41]], gestionnaire de crise cyber [[m-cdabf6d8]] : via le master Mathématiques et applications [[c-d2984fdd]]",
+       "- **Sciences humaines et sociales** — chargé/e d'études économiques [[m-95556f00]], démographe [[m-9409db94]] : via le master MIASHS [[c-ef143d34]]"
+      ]
+     },
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q1.2",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {
+      "mention_inconnue": [
+       "1. **L1 → L2 → L3 maths** (tu y es)"
+      ]
+     },
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q2.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q3.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q4.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q5.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q6.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q7.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q8.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q9.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q10.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {
+      "mention_inconnue": [
+       "3. **Le doctorat.** Là, je dois être honnête : ma base de procédures ne couvre pas en détail l'inscription en thèse et le métier de chercheur, et mon outil métiers ne relie pas encore « mathématicien » aux formations (le seul métier proche relié est statisticien/ne). Pour les modalités du doctorat et les débouchés de la recherche, appuie-toi sur le site du ministère (enseignementsup-recherche.gouv.fr) ou l'Onisep."
+      ]
+     },
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P2 Q10.2",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q1.1",
+   "reecrit_au_banc": true,
+   "f06_au_banc": [
+    "F3_couple"
+   ],
+   "c4_au_banc": false,
+   "garantie_au_banc": false,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    },
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {
+      "absence_metier": [
+       "Le chemin officiel : le concours externe du CAPES section mathématiques (accessible avec une licence) [[e-1a6a6414]], puis le master M2E mention Professeur du second degré [[e-82f7f157]], pour devenir professeur/e de maths ou de physique-chimie [[m-2f8b77a7]] (voie reliée : celle des mathématiques seulement ; celle de la physique-chimie n'est pas reliée)."
+      ]
+     },
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q1.2",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q2.1",
+   "reecrit_au_banc": true,
+   "f06_au_banc": [],
+   "c4_au_banc": true,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    },
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q3.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q4.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q5.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q6.1",
+   "reecrit_au_banc": true,
+   "f06_au_banc": [],
+   "c4_au_banc": true,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    },
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q7.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q8.1",
+   "reecrit_au_banc": true,
+   "f06_au_banc": [],
+   "c4_au_banc": true,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    },
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q9.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q10.1",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {
+      "absence_metier": [
+       "Petite transparence : dans ma base métiers, « mathématicien » n'est pas encore relié aux formations (seul « statisticien » s'en approche), donc je ne peux pas te donner la fiche officielle de ce métier pour l'instant."
+      ]
+     },
+     "garantie_metiers": true
+    }
+   ]
+  },
+  {
+   "id": "P3 Q10.2",
+   "reecrit_au_banc": false,
+   "f06_au_banc": [],
+   "c4_au_banc": false,
+   "garantie_au_banc": true,
+   "brouillons": [
+    {
+     "reecriture": false,
+     "actifs": {},
+     "trace": {},
+     "garantie_metiers": true
+    }
+   ]
+  }
+ ]
+}
