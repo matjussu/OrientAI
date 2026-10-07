@@ -23,7 +23,7 @@ BROUILLON, rien de mergé. Critères écrits avant le code : contrat v0.6, secti
 `docs/metiers/mesures/rejeu_banc_0710.md` (rejeu réseau coupé, aucun appel payant).
 
 **MERGER #238, C'EST METTRE LA v0.6 EN PROD** (B1, décision de Jarvis du 07/10) : la bascule est dans la branche (v2i par
-défaut, `src_v2_sha c971fb180db4`, prompt v6 `733f41e451a5`, `docs/prod/empreintes_attendues.json` en v2i). Sur ce code,
+défaut, `src_v2_sha 7f241fce98a1`, prompt v6 `733f41e451a5`, `docs/prod/empreintes_attendues.json` en v2i). Sur ce code,
 `ORIENTIA_V2_VERSION=v2h` exige `1bcaad534375` (le code de main, recalculé sur `git archive`) et refuse de démarrer : le
 repli par variable n'existe plus. **Retour arrière** : revert du merge sur main (`gh pr create` du revert, merge sur go),
 qui redéploie l'image de 97413b24 et la v2h ; aucune variable ni base à changer. Avant ce lot, la branche aurait servi
@@ -32,7 +32,9 @@ la v0.5 NON PRÊTE sous le nom v2h (contre-vérification J).
 Résultat au rejeu du banc du 07/10 : réécritures 1, 0, 0 par passe (seule restante : F1 en P1 Q1.1, juste), contre
 3, 1, 4 au banc ; 0 à tort. 91 appels d'outil rejoués : 64 identiques, 27 changés par les comptes (points 5, 5bis),
 0 sans cause. Rejeu 8.1 identique à l'octet (aucun vrai relevé perdu ; C4 106 sur 106 dans l'historique). Suite :
-4 265 tests réseau coupé, verts sauf les 4 de fumée (verts avec la boucle locale). CI de #238 verte.
+4 271 tests réseau coupé, verts sauf les 4 de fumée (verts avec la boucle locale).
+- F7 et le rendu lisent la limite de voie au format du prompt v6 (« reliée », « ma base », « parmi », « limitée ») ;
+  « la seule voie » n'est plus prise pour une limite (retour de Jarvis) ; rejeux identiques à l'octet ;
 - prompt v6 (ajout à l'ordre, textes validés mot pour mot par Matteo, 11746) : le v5 dont les lignes 3, 17 et 51
   changent (session propre à chaque chiffre, capacité MonMaster de la campagne en cours ; une liste n'est complète que
   si l'outil le dit), écrit par `docs/cerveau/metiers/v6_depuis_v5.py`, servi par la v2i ; Dockerfile et

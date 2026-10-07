@@ -86,7 +86,7 @@ ATTENDU_V2F = {
 # `src_v2_sha` change à chaque modification de `src/v2` : il est relevé sur le code final du lot, comme pour chaque
 # version (tests/api/test_v2_route.py).
 ATTENDU = {
-    "src_v2_sha": "c971fb180db4",
+    "src_v2_sha": "7f241fce98a1",
     "prompt_fichier_sha": "733f41e451a5",
     "base_sha256": "c44cb994d85e186ca3588b44991c145e878f5e5508924963ecd1c7e3b9240c0c",
     "corpus_sha": "fd3d2ac321f1",

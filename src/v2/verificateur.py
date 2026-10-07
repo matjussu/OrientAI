@@ -1502,7 +1502,12 @@ def niveaux_v06(a: "AnalyseC5", niveaux: dict) -> list[dict]:
     return list({(x["noeud"], x["phrase"]): x for x in out}.values())
 
 
-_RESTRICTION_VOIE = re.compile(r"\bseul(?:e|es|s|ement)?\b|\buniquement\b|pas (?:encore )?reli|non reli")
+# La limite d'une voie, dite comme la base la porte : « reliée » (« seule la voie des mathématiques est reliée », « pas
+# encore reliée »), « dans ma base », « parmi », « liste limitée » (formes que le prompt v6 demande, l.51, Matteo 11746).
+# « seul » ou « uniquement » sans ces mots ne suffit plus (ordre 2026-10-07-1423, retour de Jarvis) : « la seule voie
+# pour devenir professeur de maths ou de physique-chimie est le CAPES section mathématiques » totalise la voie au lieu
+# de la limiter, et la v0.6 la laissait passer. Lu par F7 et par le rendu (phrase de voie omise si la limite est dite).
+_RESTRICTION_VOIE = re.compile(r"\breli|\bma base\b|\bparmi\b|\blimit")
 # L'étape qui porte la discipline de la voie (le concours, sa section) : sans elle, la phrase dit un fait de la fiche
 # Onisep (niveau d'accès), qui couvre les deux disciplines (rejeu v0.6 du 06/10 : 2 relevés à tort sur 8 sans cette
 # condition, cible2 p1 et p2 Q4.1 du 05/10).

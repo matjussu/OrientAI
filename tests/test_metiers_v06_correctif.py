@@ -215,3 +215,42 @@ def test_limite_une_seule_fois_sur_deux_paragraphes(outils6, monkeypatch):
     assert corps.index(vf.PHRASE_LISTE_LIMITEE) < corps.index("Autre voie")
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "limite_par_paragraphe")
     assert vf.rendre_citations_v06(texte, {}, {}, r.meta["enregistrements"])[0].count(vf.PHRASE_LISTE_LIMITEE) == 2
+
+
+# ── F7 : la limite de voie dite au format du prompt v6 (retour de Jarvis sur l'ordre 2026-10-07-1423) ─────────────
+CAPES = ("le concours externe du CAPES section mathématiques, puis le master M2E mention Professeur du second degré, "
+         "pour devenir professeur/e de maths ou de physique-chimie")
+
+
+def _f7(outils6, texte):
+    etat = _etat(outils6, [("metiers", {"mention": "licence Mathématiques"})])
+    a = vf.AnalyseC5(texte, outils6.lexique_metiers, outils6.lexique_diplomes)
+    return vf.voie_v06(a, vf.voies_reliees(etat.metiers_couples, outils6.lexique_metiers))
+
+
+@pytest.mark.parametrize("texte", [
+    f"Parmi les voies reliées dans ma base, il y a {CAPES}.",
+    f"Une voie : {CAPES} (liste limitée à ma base).",
+    f"Une voie : {CAPES}. Seule la voie des mathématiques est reliée dans ma base.",
+])
+def test_f7_limite_au_format_v6_non_relevee(outils6, texte):
+    assert not _f7(outils6, texte)
+
+
+@pytest.mark.parametrize("texte", [
+    f"La seule voie : {CAPES}.",
+    f"Il n'y a qu'un chemin, uniquement celui-ci : {CAPES}.",
+])
+def test_f7_voie_unique_presentee_comme_la_seule_relevee(outils6, texte):
+    """Avant le 07/10, « seul » ou « uniquement » valait limite : la totalisation passait (témoin rejoué sur e87d1719)."""
+    assert _f7(outils6, texte)
+
+
+def test_rendu_ajoute_la_voie_apres_une_totalisation(outils6):
+    r = _metiers(outils6, mention="licence Mathématiques")
+    e = next(x for x in r.meta["enregistrements"].values() if x.get("voie_reliee"))
+    ajoute = vf.rendre_citations_v06(f"La seule voie : {CAPES} [[{e['id']}]].", {}, {}, r.meta["enregistrements"])[0]
+    dite = vf.rendre_citations_v06(f"Parmi les voies reliées dans ma base : {CAPES} [[{e['id']}]].", {}, {},
+                                   r.meta["enregistrements"])[0]
+    assert "Seule la voie des mathématiques est reliée" in ajoute
+    assert "Seule la voie des mathématiques est reliée" not in dite
