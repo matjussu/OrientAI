@@ -201,6 +201,11 @@ du go F4.
     Matteo) : soumis à Matteo par Jarvis ;
   - lanceur `src/eval/multiversion/versions/` : pas de version v2i (les tours v0.6 passent par le joueur et
     `src.api.v2.demarrer`).
+  - banc v0.6 du 07/10 (`results/demo/2026-10-06-metiers-v06/RAPPORT-banc-v06.md`, section 5) : C4 relève les masters
+    écrits dans la voie d'accès Onisep rendue par l'outil (6 réécritures à tort) ; F3 (b) à 1 relevé juste sur 3 (trace
+    seule par la règle 4.1) ; totalisation « actuaire » 4 fois sur 36 tours ; « seuls » faux 1 fois (P2 Q7.1) ;
+  - export de prod pour une référence : `cout_facture` n'existe pas sur `main` (outillage de la branche v0.5), copier
+    `comptage.py` et `battery/config.py` dans l'export, ni `src/v2` ni `src/api`.
 - **Année de l'élève ignorée** (relevé par Jarvis le 05/10, hors du lot Métiers, non corrigé) : banc ciblé du 05/10,
   Q4 passe 2 (`results/demo/2026-10-05-metiers-cible/reponses_v2h_passe2.json`), à un lycéen : « Concrètement : tu
   pourras présenter le CAPES dès la fin de ta licence, ou passer d'abord par le master — les deux portes existeront

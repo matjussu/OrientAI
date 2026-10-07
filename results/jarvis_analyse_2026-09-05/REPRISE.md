@@ -16,7 +16,18 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
-## 06/10/2026, soir : Métiers v0.6, sources citées par lien (ordre 2026-10-06-2027) : EN COURS, hors prod
+## 07/10/2026 : Métiers v0.6, banc contre la prod : NON PRÊT au sens strict, hors prod
+
+Rapport : `results/demo/2026-10-06-metiers-v06/RAPPORT-banc-v06.md`. 36 tours v2i et 12 tours de la prod
+`1bcaad534375` (export `git archive`), 1,4268 USD facturés sur 2,00. Bloquants de 8.6 : complétude forte 5 fois (4
+« actuaire » suivies de la limite écrite par le code, 1 « seuls »), réécritures à tort au-delà d'une par passe (C4 sur la
+voie d'accès Onisep, F3 (b)), complétude faible plus fréquente qu'en prod. Gains mesurés : 0 phrase retirée (prod 5),
+22 % de tours réécrits (prod 67 %), latence médiane 9,3 s (prod 22,5 s), 0,025 USD par tour (prod 0,044). Propositions
+non codées (section 5 du rapport) : C4 adossé aux masters écrits par un outil, F3 (b) en trace seule, décision sur la
+totalisation « actuaire ». Écart à moi : critères propres non écrits avant le banc. Branche
+`feat/metiers-v06-sources-par-lien`, PR en brouillon ; aucun merge sans décision de Jarvis et go de Matteo.
+
+## 06/10/2026, soir : Métiers v0.6, sources citées par lien (ordre 2026-10-06-2027) : construit, hors prod
 
 **Prod inchangée** : v2h `1bcaad534375`, base `c44cb994d85e`. Branche `feat/metiers-v06-sources-par-lien` (worktree
 `~/projets/OrientIA-wt-metiers`), version **v2i** (`ORIENTIA_V2_VERSION=v2i`), jamais servie par défaut.
