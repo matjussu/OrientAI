@@ -465,6 +465,8 @@ class Pipeline:
         lex = self.outils.lexique_metiers
         a = vf.AnalyseC5(texte, lex, getattr(self.outils, "lexique_diplomes", None))
         couples, _ = vf.couples_et_niveaux(a, etat.metiers_couples, etat.metiers_niveaux, etat.metiers_textes)
+        # F3 (b) lit les phrases SANS citation (contrat v0.6, 4.2) ; une phrase qui cite relève de F3 (a), `F3_cite`.
+        couples = [x for x in couples if not vf.CITATION.search(x["phrase"])]
         return {"F2_metier": vf.metiers_non_adosses_v06(texte, lex, set(etat.metiers_rendus), etat.textes_outils),
                 "F3_couple": couples, "F3_cite": vf.couples_cites_v06(a, etat.metiers_enregistrements),
                 "F4_niveau": vf.niveaux_v06(a, etat.metiers_niveaux),
@@ -498,9 +500,13 @@ class Pipeline:
                 "temps_eleve": vf.temps_eleve(a)}
 
     def _suites_non_adossees(self, texte: str, etat: EtatConversation) -> list[dict]:
-        """C4 (v2g) : adossée = rendue par suites, ou mention d'un master rendu dans la conversation."""
+        """C4 (v2g) : adossée = rendue par suites, ou mention d'un master rendu dans la conversation ; en v2i, aussi un
+        master écrit dans une voie d'accès Onisep rendue par metiers (ordre 2026-10-07-1423, point 2)."""
         rendues = set(etat.mentions_suites) | {self.outils.mention_de[i] for i in etat.ids_rendus
                                                if i in self.outils.mention_de}
+        if self.sources_par_lien:
+            voies = [e.get("texte") or "" for e in etat.metiers_enregistrements.values() if e.get("relation") == "voie_acces"]
+            rendues |= vf.masters_des_voies(voies, self.outils.lexique_masters)
         return vf.suites_non_adossees(texte, self.outils.lexique_masters, rendues)
 
     def repondre(self, message: str, etat: EtatConversation,

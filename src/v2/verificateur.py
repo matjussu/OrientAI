@@ -63,6 +63,10 @@ Leviers du contrat Métiers v0.6 (section 4.2) :
 - `rendu_sans_limite` : le rendu d'une citation n'écrit ni la limite de liste ni la voie reliée ;
 - `source_onisep_absente` : la liste « Sources » n'ajoute pas l'Onisep quand un métier est nommé sans citation ;
 - `metiers_sans_valeurs` : l'outil ne rend plus les montants de la rémunération en valeurs structurées.
+Leviers du correctif hors ligne v0.6 (ordre 2026-10-07-1423, contrat v0.6, 8.8) :
+- `c4_ignore_voies` : C4 n'adosse plus les masters écrits dans une voie d'accès Onisep rendue par metiers ;
+- `c4_sans_garde_categorie` : C4 lit comme une suite toute tête de puce en gras qui commence par une mention, catégories
+  comprises (« Finance et assurance »).
 """
 from __future__ import annotations
 
@@ -78,7 +82,7 @@ SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_pass
              "voie_toutes_disciplines", "sans_mise_en_garde", "liste_complete", "source_generale", "pluriels_et_formes",
              "r2_partielle", "temps_eleve_ignore", "residus_gardes", "r2_sans_substitution",
              "metiers_rendu_etroit", "r2_laisse_passer", "metiers_ids_collision", "rendu_sans_limite",
-             "source_onisep_absente", "metiers_sans_valeurs")
+             "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -559,9 +563,46 @@ def suites_nommees(texte: str, lexique: dict[str, str]) -> list[dict]:
         # Phrase porteuse : la phrase pour « master X », la ligne entière pour une tête de puce (elle est la suite).
         trouvees = [(x, ph.strip()) for ph in _PHRASE.split(ligne) for x in apres.findall(_norme_metier(ph))]
         g = _PUCE_GRAS.match(ligne)
-        if g and bloc_master and (m := tete.match(_norme_metier(g.group(1)))):
+        if g and bloc_master and (m := tete.match(n_tete := _norme_metier(g.group(1)))) \
+                and not _tete_de_categorie(n_tete, m, alt):
             trouvees.append((m.group(1), ligne.strip()))
         out += [{"norme": x, "mention": lexique[x], "phrase": ph} for x, ph in dict.fromkeys(trouvees)]
+    return out
+
+
+def _tete_de_categorie(tete_normee: str, debut: re.Match, alt: str) -> bool:
+    """Une tête de puce en gras qui commence par une mention puis « et » ou « ou » suivi d'un mot qui n'ouvre aucune
+    mention est une catégorie de métiers, pas une suite : « Finance et assurance » n'est pas le master Finance (relevé
+    à tort au banc du 07/10, P2 Q1.1, `docs/metiers/mesures/rejeu_banc_0710.md`). Les têtes « mention — parcours » et
+    « mention et mention » restent des suites. Une garde plus large (tête faite seulement de mentions, celle de F3)
+    effaçait 8 vrais relevés de l'historique (« INFORMATIQUE — Cryptologie et sécurité informatique »), mesure du 07/10."""
+    if _sabotage() == "c4_sans_garde_categorie":
+        return False
+    reste = tete_normee[debut.end():].split()
+    if not reste or reste[0] not in ("ET", "OU"):
+        return False
+    return not re.match(rf"(?:{alt})\b", " ".join(reste[1:]))
+
+
+# Segment d'un texte de voie d'accès Onisep qui énumère des masters : de « Master(s) » au prochain niveau ou diplôme
+# (« Master mention économétrie, statistiques ; mention mathématiques appliquées, statistiques ; ... Diplôme d'une des
+# 3 écoles », MET.461).
+_SEGMENT_MASTERS = re.compile(r"\bMASTERS?\b(.*?)(?=\bNIVEAU\b|\bDIPLOMES?\b|$)")
+
+
+def masters_des_voies(textes: list[str], lexique: dict[str, str]) -> set[str]:
+    """Mentions du lexique écrites dans l'énumération de masters d'un texte de voie d'accès Onisep rendu par l'outil
+    (formes normées). C4 les tient pour adossées, comme F2 tient pour adossé un métier écrit par un outil : au banc du
+    07/10, 6 relevés C4 sur 7, tous à tort, portaient sur ces masters (P1 Q6.1, P1 Q8.1, P3 Q2.1, P3 Q6.1, P3 Q8.1 x2 ;
+    le 7e est la catégorie de P2 Q1.1, `_tete_de_mentions`). Seule l'énumération qui suit « master(s) » compte : une mention présente n'importe où dans le texte rendrait C4
+    aveugle (contre-vérification J, 07/10)."""
+    if not lexique or _sabotage() == "c4_ignore_voies":
+        return set()
+    alt = re.compile(r"\b(" + "|".join(re.escape(m) for m in sorted(lexique, key=len, reverse=True)) + r")\b")
+    out: set[str] = set()
+    for t in textes:
+        for seg in _SEGMENT_MASTERS.findall(_norme_metier(t)):
+            out |= set(alt.findall(seg))
     return out
 
 
@@ -947,9 +988,12 @@ class AnalyseC5:
             # hérité d'un « master(s) » ou « licence(s) » placé avant elle.
             entre = nue[fin or 0:m.start()].split()
             adjacente = not entre if fin is None else all(w in ("ET", "OU") for w in entre)
-            fin = m.end()
             if not adjacente:
                 continue
+            # La chaîne ne s'allonge que d'un élément retenu : avant le 07/10, `fin` avançait aussi sur une mention
+            # non adjacente, et « la voie sciences sociales et économie » faisait d'« économie » un master (P3 Q1.1 du
+            # banc du 07/10, contre-vérification J).
+            fin = m.end()
             avant = [x.group(1) for x in _NIVEAU_MOT.finditer(nue[:m.start()])] or avant_deux_points
             herite = avant[-1].rstrip("S").lower() if avant else None
             if m.group(1) in vues or not herite:
