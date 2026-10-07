@@ -22,7 +22,8 @@
 `feat/metiers-v06-sources-par-lien` poussée, PR #238 en BROUILLON, rien de mergé. Un go prod (11681) a été donné puis
 annulé (11684) : la seule étape faite est une bascule LOCALE de la procédure F4 (v2i par défaut dans `src/api/v2.py`,
 `empreintes_attendues.json` en v2i / prompt `7c410e00efb7`, 3 tests), non commitée ni poussée, sauvegardée en correctif
-(`bascule_v2i_non_commitee.patch`, scratchpad de la session) ; elle rougit encore 5 tests (vecteurs SSE V12 à V14 et V17
+persistant hors git : `~/projets/_orientai-ref/metiers/v06/bascule_v2i_non_commitee.patch` (sha256 `6eb4c38eeb69`,
+s'applique sur 7255845f par `git apply`), puis retirée du worktree (restauration confirmée par Jarvis le 07/10) ; elle rougit encore 5 tests (vecteurs SSE V12 à V14 et V17
 de `test_forme_route.py`, `test_la_prod_sert_la_v2h_par_defaut`) : à finir au moment de la prod, pas avant.
 PR #237 (docs du 05/10) : ouverte, mergeable, CI verte ; en conflit avec #238 sur REPRISE seulement (deux entrées en
 tête, à garder toutes deux).
