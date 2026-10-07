@@ -718,6 +718,35 @@ V06_COMPAT = "Licences compatibles avec ces masters (MESR, arrêté du 29/06/202
 V06_VOIE_FICHE = "{id} voie d'accès (texte de la fiche Onisep) : « {texte} »"
 V06_SANS_SALAIRE = "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier."
 DISCIPLINES_NOM = {"mathematiques": "celle des mathématiques", "physique-chimie": "celle de la physique-chimie"}
+# Comptes des sources entières (ordre 2026-10-07-1423, points 5, 5bis et C3) : la fiche Onisep d'un métier, l'annexe
+# de l'arrêté pour un master. Un nombre n'est dit que s'il est dans le fichier ; sinon la formulation prudente.
+V06_MINIMALES_COMPTE = ("Formation minimale (Onisep), parmi les mentions de ma base : la fiche en cite {n}, {k} "
+                        "reliée{s} ici ; liste limitée :")
+V06_MINIMALES_TOUTES = "Formation minimale (Onisep) : {phrase} :"
+V06_UNE_DES = "sa fiche en cite {n}"
+V06_SEULE = "seule citée par sa fiche"
+V06_COMPAT_LIMITE = " (l'arrêté en cite {n} ; liste limitée aux licences de ma base)"
+
+
+def comptes_sources() -> dict:
+    """`src/v2/metiers_fiches.json`, extrait par `src/collect/metiers_fiches.py` des sources vérifiées de la base."""
+    global _COMPTES
+    if _COMPTES is None:
+        _COMPTES = json.loads(Path(__file__).with_name("metiers_fiches.json").read_text(encoding="utf-8"))
+    return _COMPTES
+
+
+_COMPTES: dict | None = None
+
+
+def nb_formations_fiche(metier: str) -> int | None:
+    """Nombre de formations minimales que cite la fiche Onisep du métier (`met:MET.n`), ou None s'il n'est pas connu."""
+    return comptes_sources()["formations_min_requise"].get(metier.split(":", 1)[-1])
+
+
+def nb_licences_arrete(master: str) -> int | None:
+    """Nombre de licences que l'arrêté du 29/06/2026 juge compatibles avec ce master (`dn:master:X`), ou None."""
+    return comptes_sources()["licences_compatibles"].get(master)
 
 
 def ident(prefixe: str, cle: str) -> str:
@@ -798,6 +827,7 @@ def _lien_metier(con, de: str, metier: str, liste_limitee: bool = False, voie: s
              niveau=_niveau(con, metier), texte=None if minimale or not extrait else extrait.group(1))
     e["liste_limitee"] = bool(minimale and liste_limitee)
     e["voie_reliee"] = sorted(voie or [])
+    e["formations_fiche"] = nb_formations_fiche(metier) if minimale else None
     return e
 
 
@@ -873,6 +903,44 @@ def _suffixe_voie(voie: set[str], lib_metier: str) -> str:
                                   autre=" et ".join(DISCIPLINES_NOM[d] for d in sorted(autre)))
 
 
+def _tete_minimales(noeud: str, k: int, voie: bool, minimales: list[dict]) -> str:
+    """Tête de la liste des formations minimales d'un métier (sens métier vers diplômes). Avec le nombre que cite la
+    fiche (5bis) : liste limitée seulement s'il en reste ; mesure du 07/10 sur les 43 métiers à formation minimale de
+    c44cb994d85e : 42 dont la fiche en cite plus que la base n'en relie, 1 (MET.487) dont la base relie les 2. Sans le
+    nombre : la formulation prudente de la v0.6, la liste reste dite limitée (C3)."""
+    n = nb_formations_fiche(noeud)
+    if n is None or _sabotage() == "liste_complete":
+        return V06_MINIMALES if voie else V06_MINIMALES_SANS_VOIE
+    for e in minimales:
+        e["liste_limitee"] = n > k
+    if n > k:
+        return V06_MINIMALES_COMPTE.format(n=n, k=k, s="s" if k > 1 else "")
+    return V06_MINIMALES_TOUTES.format(phrase="la seule que cite la fiche est reliée ici" if n == 1
+                                       else f"les {n} que cite la fiche sont reliées ici")
+
+
+def _parenthese(*morceaux: str | None) -> str:
+    vus = [m for m in morceaux if m]
+    return f" ({' ; '.join(vus)})" if vus else ""
+
+
+def _suffixe_fiche(con, e: dict) -> str:
+    """Sens formation vers métier (ordre 2026-10-07-1423, point 5) : un lien de formation minimale dit si la fiche du
+    métier en cite d'autres. Au banc du 07/10 (P3 Q1.1), « la licence Mathématiques est la formation minimale » pour
+    statisticien/ne, dont la base relie 4 formations minimales et la fiche plus encore. Le nombre n'est dit que s'il est
+    connu (`metiers_fiches.json`) ; sinon la limite se lit dans la base, sans nombre."""
+    if e["relation"] != "formation_minimale" or _sabotage() == "liste_complete":
+        return ""
+    n = e.get("formations_fiche")
+    if n is None:
+        k = con.execute("SELECT count(DISTINCT de) FROM metier_lu WHERE metier = ? AND regle_id = "
+                        "'onisep_formation_min_requise'", (e["metier"]["noeud"],)).fetchone()[0]
+        e["liste_limitee"] = k > 1
+        return ""
+    e["liste_limitee"] = n > 1
+    return V06_UNE_DES.format(n=n) if n > 1 else V06_SEULE
+
+
 def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None) -> tuple[str, dict, list[dict]]:
     """Diplôme vers métiers, en enregistrements. Le meta de la v0.5 est gardé (contrôles F2 à F7 : couples, niveaux,
     textes) ; `meta.enregistrements` porte les faits citables."""
@@ -906,7 +974,9 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
             for m, lm in directs:
                 e = _lien_metier(con, men, m)
                 enrs[e["id"]] = e
-                lignes.append(f"- {_ligne(e)} {lm}{_niveau_txt(con, m)}")
+                niveau = _niveau(con, m)
+                lignes.append(f"- {_ligne(e)} {lm}" + _parenthese(niveau and f"niveau d'accès : {niveau}",
+                                                                   _suffixe_fiche(con, e)))
         else:
             lignes.append(V06_SANS_DIRECT)
         if avec_metiers:
@@ -918,6 +988,9 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                 for m, lm in ms:
                     e = _lien_metier(con, s, m)
                     enrs[e["id"]] = e
+                    # Le champ `liste_limitee` est posé (le rendu écrit la limite si la phrase cite) ; le texte ne
+                    # porte pas le nombre ici : +70 % sur la sortie de la licence Mathématiques (mesure du 07/10).
+                    _suffixe_fiche(con, e)
                     morceaux.append(f"{_ligne(e)} {lm}")
                 ls = con.execute("SELECT libelle FROM noeud WHERE noeud_id = ?", (s,)).fetchone()[0]
                 lignes.append(f"- {_ligne(c)} master « {ls} » : " + " ; ".join(morceaux))
@@ -971,7 +1044,7 @@ def vers_parcours_v06(con, table: TableNoms, metier: str, niveau_eleve: str | No
         enrs[f["id"]] = f
         lignes.append(V06_NIVEAU.format(id=_ligne(f), niveau=f["texte"]))
     voie_fiche = faits.get("voie_acces")
-    directs, compat, etapes = [], [], []
+    directs, compat, etapes, minimales = [], [], [], []
     demande = disciplines(metier)
     for de, lib_de, niveau_de in con.execute(
             "SELECT DISTINCT de, libelle_de, niveau FROM metier_lu WHERE metier = ? ORDER BY niveau DESC, libelle_de",
@@ -981,6 +1054,7 @@ def vers_parcours_v06(con, table: TableNoms, metier: str, niveau_eleve: str | No
             continue
         e = _lien_metier(con, de, noeud, liste_limitee=_sabotage() != "liste_complete")
         enrs[e["id"]] = e
+        minimales.append(e)
         nb = con.execute("SELECT count(*) FROM lien_lu WHERE vers = ? AND nature = 'releve_de'", (de,)).fetchone()[0]
         directs.append(f"- {_ligne(e)} {niveau_de} « {lib_de} » ({nb} formation{'s' if nb > 1 else ''} de cette "
                        f"mention dans ma base)")
@@ -993,9 +1067,12 @@ def vers_parcours_v06(con, table: TableNoms, metier: str, niveau_eleve: str | No
                     c = _compat(con, lic, de)
                     enrs[c["id"]] = c
                     morceaux.append(f"{_ligne(c)} « {lib_lic} »")
-                compat.append(f"- master « {lib_de} » : " + " ; ".join(morceaux))
+                n = nb_licences_arrete(de)
+                limite = V06_COMPAT_LIMITE.format(n=n) if n and n > len(licences) and _sabotage() != "liste_complete" \
+                    else ""
+                compat.append(f"- master « {lib_de} »{limite} : " + " ; ".join(morceaux))
     if directs:
-        lignes += [V06_MINIMALES if voie_fiche else V06_MINIMALES_SANS_VOIE, *directs]
+        lignes += [_tete_minimales(noeud, len(directs), bool(voie_fiche), minimales), *directs]
     if compat:
         lignes += [V06_COMPAT, *compat]
     for de in etapes:

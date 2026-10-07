@@ -66,7 +66,8 @@ Leviers du contrat Métiers v0.6 (section 4.2) :
 Leviers du correctif hors ligne v0.6 (ordre 2026-10-07-1423, contrat v0.6, 8.8) :
 - `c4_ignore_voies` : C4 n'adosse plus les masters écrits dans une voie d'accès Onisep rendue par metiers ;
 - `c4_sans_garde_categorie` : C4 lit comme une suite toute tête de puce en gras qui commence par une mention, catégories
-  comprises (« Finance et assurance »).
+  comprises (« Finance et assurance ») ;
+- `limite_par_paragraphe` : la phrase de limite revient après chaque paragraphe qui cite une liste limitée (avant C2).
 """
 from __future__ import annotations
 
@@ -82,7 +83,8 @@ SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_pass
              "voie_toutes_disciplines", "sans_mise_en_garde", "liste_complete", "source_generale", "pluriels_et_formes",
              "r2_partielle", "temps_eleve_ignore", "residus_gardes", "r2_sans_substitution",
              "metiers_rendu_etroit", "r2_laisse_passer", "metiers_ids_collision", "rendu_sans_limite",
-             "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie")
+             "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie",
+             "limite_par_paragraphe")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -575,7 +577,8 @@ def _tete_de_categorie(tete_normee: str, debut: re.Match, alt: str) -> bool:
     mention est une catégorie de métiers, pas une suite : « Finance et assurance » n'est pas le master Finance (relevé
     à tort au banc du 07/10, P2 Q1.1, `docs/metiers/mesures/rejeu_banc_0710.md`). Les têtes « mention — parcours » et
     « mention et mention » restent des suites. Une garde plus large (tête faite seulement de mentions, celle de F3)
-    effaçait 8 vrais relevés de l'historique (« INFORMATIQUE — Cryptologie et sécurité informatique »), mesure du 07/10."""
+    effaçait 8 vrais relevés de l'historique (« INFORMATIQUE — Cryptologie et sécurité informatique »), mesure du
+    07/10."""
     if _sabotage() == "c4_sans_garde_categorie":
         return False
     reste = tete_normee[debut.end():].split()
@@ -594,8 +597,8 @@ def masters_des_voies(textes: list[str], lexique: dict[str, str]) -> set[str]:
     """Mentions du lexique écrites dans l'énumération de masters d'un texte de voie d'accès Onisep rendu par l'outil
     (formes normées). C4 les tient pour adossées, comme F2 tient pour adossé un métier écrit par un outil : au banc du
     07/10, 6 relevés C4 sur 7, tous à tort, portaient sur ces masters (P1 Q6.1, P1 Q8.1, P3 Q2.1, P3 Q6.1, P3 Q8.1 x2 ;
-    le 7e est la catégorie de P2 Q1.1, `_tete_de_mentions`). Seule l'énumération qui suit « master(s) » compte : une mention présente n'importe où dans le texte rendrait C4
-    aveugle (contre-vérification J, 07/10)."""
+    le 7e est la catégorie de P2 Q1.1, `_tete_de_categorie`). Seule l'énumération qui suit « master(s) » compte : une
+    mention présente n'importe où dans le texte rendrait C4 aveugle (contre-vérification J, 07/10)."""
     if not lexique or _sabotage() == "c4_ignore_voies":
         return set()
     alt = re.compile(r"\b(" + "|".join(re.escape(m) for m in sorted(lexique, key=len, reverse=True)) + r")\b")
@@ -1540,14 +1543,16 @@ def voie_v06(a: "AnalyseC5", voies: dict[str, set[str]]) -> list[dict]:
     return out
 
 
-# ── v0.6 : modes des contrôles (rejeu 8.1, `docs/metiers/mesures/rejeu_v06.md`) et consignes ─────────────────────────
-# Réécriture si la précision lue est d'au moins 90 %, retrait si elle est d'au moins 95 % (contrat v0.6, 4.1).
-F06_REECRIT = ("F2_metier", "F3_couple", "F4_niveau", "F6_sens", "F7_voie")
-F06_RETIRE = ("F6_sens", "F7_voie")
-# F3 (a), couple lu par l'identifiant cité (`F3_cite`) : trace seule. Mesure sur les sorties v2i réelles du 06/10
-# (prototype, `results/demo/2026-10-06-metiers-v06/`) : 0 relevé juste sur 5 (un diplôme nommé en contexte, une négation
-# juste), sous les 90 % de la règle 4.1.
-F06_TRACE = ("F3_cite", "F8_temps", "absence_metier", "mention_inconnue")
+# ── v0.6 : modes des contrôles et consignes ─────────────────────────────────────────────────────────────────────
+# Règle 4.1 complétée par la section 8.8 du contrat v0.6 (écrite avant la mesure, validée par Jarvis le 07/10) :
+# réécriture si la précision lue est d'au moins 90 % sur au moins 5 phrases relevées, retrait si au moins 95 % sur au
+# moins 10 ; en dessous, trace seule. Corpus : rejeu 8.1 (banc final du 06/10, bancs du 05/10) et banc du 07/10, rejoués
+# avec ce code (`docs/metiers/mesures/rejeu_banc_0710.md`, section 3) :
+# F2 14/15 (réécriture, pas de retrait) ; F7 5/5 (réécriture, pas de retrait : n < 10) ; F6 3/3, F3 (b) 1/1, F4 0
+# relevé (trace : n < 5) ; F3 (a) 0/1 au banc du 07/10, 0/5 au prototype ; F8 3/4 ; candidats sous 50 %.
+F06_REECRIT = ("F2_metier", "F7_voie")
+F06_RETIRE: tuple[str, ...] = ()
+F06_TRACE = ("F3_couple", "F3_cite", "F4_niveau", "F6_sens", "F8_temps", "absence_metier", "mention_inconnue")
 REECRITURE_CITATION_V06 = ("Ces références ne viennent d'aucun résultat d'outil de cette conversation : {liste}. Retire "
                            "les phrases qui les portent, ou appelle l'outil qui les donne.")
 REECRITURE_V06 = {
@@ -1647,6 +1652,9 @@ def rendre_citations_v06(texte: str, sections: dict, sources: dict, enregistreme
         return "".join(m if k % 2 else une_phrase(m, vus_par) for k, m in enumerate(morceaux))
 
     sortie: list[str] = []
+    # La phrase de limite, une fois par réponse (contrat 3.2) : au banc du 07/10, elle revenait après chaque paragraphe
+    # qui citait une liste limitée (4 tours, contre-vérification J, C2).
+    limite_ecrite = False
     for para in re.split(r"\n[ \t]*\n", texte or ""):
         vus_par: dict = {}
         rendu = "\n".join(une_ligne(lg, vus_par) if CITATION.search(lg) else lg for lg in para.split("\n"))
@@ -1654,7 +1662,11 @@ def rendre_citations_v06(texte: str, sections: dict, sources: dict, enregistreme
         enrs = vus_par.get("enr", [])
         brut = _sans_accents(para)
         if limites and any(e.get("liste_limitee") for e in enrs) and not _LIMITE_DITE.search(brut):
-            sortie.append(PHRASE_LISTE_LIMITEE)
+            if not limite_ecrite:
+                sortie.append(PHRASE_LISTE_LIMITEE)
+            limite_ecrite = _sabotage() != "limite_par_paragraphe"
+        elif _LIMITE_DITE.search(brut) and any(e.get("liste_limitee") for e in enrs):
+            limite_ecrite = True
         voies = list(dict.fromkeys(filter(None, (phrase_voie(e, en_jeu) for e in enrs))))
         if limites and voies and not _RESTRICTION_VOIE.search(brut):
             sortie += voies[:1]

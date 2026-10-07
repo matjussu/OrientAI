@@ -505,7 +505,8 @@ class Pipeline:
         rendues = set(etat.mentions_suites) | {self.outils.mention_de[i] for i in etat.ids_rendus
                                                if i in self.outils.mention_de}
         if self.sources_par_lien:
-            voies = [e.get("texte") or "" for e in etat.metiers_enregistrements.values() if e.get("relation") == "voie_acces"]
+            voies = [e.get("texte") or "" for e in etat.metiers_enregistrements.values()
+                     if e.get("relation") == "voie_acces"]
             rendues |= vf.masters_des_voies(voies, self.outils.lexique_masters)
         return vf.suites_non_adossees(texte, self.outils.lexique_masters, rendues)
 

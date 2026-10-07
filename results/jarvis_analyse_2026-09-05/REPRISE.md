@@ -16,6 +16,38 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 07/10/2026, après-midi : Métiers v0.6, correctif hors ligne (ordre 2026-10-07-1423) : PRÊT au rejeu, hors prod
+
+**Prod inchangée** : v2h `1bcaad534375`, base `c44cb994d85e`. Branche `feat/metiers-v06-sources-par-lien`, PR #238 en
+BROUILLON, rien de mergé. Critères écrits avant le code : contrat v0.6, section 8.8 (validés par Jarvis). Mesure :
+`docs/metiers/mesures/rejeu_banc_0710.md` (rejeu réseau coupé, aucun appel payant).
+
+**MERGER #238, C'EST METTRE LA v0.6 EN PROD** (B1, décision de Jarvis du 07/10) : la bascule est dans la branche (v2i par
+défaut, `src_v2_sha d76f77b131cd`, prompt v5 `7c410e00efb7`, `docs/prod/empreintes_attendues.json` en v2i). Sur ce code,
+`ORIENTIA_V2_VERSION=v2h` exige `1bcaad534375` (le code de main, recalculé sur `git archive`) et refuse de démarrer : le
+repli par variable n'existe plus. **Retour arrière** : revert du merge sur main (`gh pr create` du revert, merge sur go),
+qui redéploie l'image de 97413b24 et la v2h ; aucune variable ni base à changer. Avant ce lot, la branche aurait servi
+la v0.5 NON PRÊTE sous le nom v2h (contre-vérification J).
+
+Résultat au rejeu du banc du 07/10 : réécritures 1, 0, 0 par passe (seule restante : F1 en P1 Q1.1, juste), contre
+3, 1, 4 au banc ; 0 à tort. 91 appels d'outil rejoués : 64 identiques, 27 changés par les comptes (points 5, 5bis),
+0 sans cause. Rejeu 8.1 identique à l'octet (aucun vrai relevé perdu ; C4 106 sur 106 dans l'historique). Suite :
+4 262 tests réseau coupé, verts sauf les 4 de fumée (verts avec la boucle locale).
+- C4 : masters des voies d'accès Onisep adossés (6 relevés à tort), tête « mention et mot hors mention » = catégorie
+  (« Finance et assurance ») ;
+- F3 (b) : phrases sans citation seulement, chaînage d'énumération corrigé (P3 Q1.1) ;
+- modes par la règle 4.1 complétée (n minimum) : réécriture F2 (14/15) et F7 (5/5), aucun retrait ; F3, F4, F6
+  (3/3, n < 5), F8 en trace. F6 et F4 ne déclenchent donc plus de réécriture ;
+- comptes des sources entières (`src/v2/metiers_fiches.json`, extrait par `src/collect/metiers_fiches.py`) : « la
+  fiche en cite 7, 2 reliées ici » (actuaire), « sa fiche en cite 12 » (sens formation vers métier, P3 Q1.1), « l'arrêté
+  en cite 10 » (licences compatibles). C3 : la phrase « la fiche en cite d'autres » était fausse pour MET.487 seul ;
+- phrase de limite une fois par réponse (C2) ; `f06_declenche` dans le bloc de mesure du tour (C6) ;
+- F2 lit les textes de tous les outils : contrat aligné, aucun relevé ne change (point 9) ; retrait F2 non activé (C1).
+
+**Suite** : rebanc v0.6 (environ 0,9 USD, sur go de Matteo), après l'écriture et le commit des critères propres Q1 à
+Q10 sur les faits ; la totalisation « actuaire » reste comptée forte (Jarvis, 07/10). Puis prod sur go (procédure F4,
+témoin d'image avant le merge).
+
 ## 07/10/2026, matin : Métiers v0.6 CLÔTURÉE hors prod (Matteo 11684, 11687 : la prod viendra plus tard)
 
 **État figé** : prod inchangée, v2h `1bcaad534375`, prompt v4, base `c44cb994d85e`. Branche
@@ -1481,6 +1513,14 @@ l'explorateur, validation de Matteo avant merge.
 | Cerveau v2f, banc démo du 03/10 : sur 12 tours, 9 n'appellent aucun outil qui lit la base (Q1, Q2, Q4, Q6, Q7, Q9, Q10 en entier) ; 2 seulement désignent des formations (Q5, Q8). Les questions larges d'orientation (« j'aime les maths », « BUT ou licence ») se répondent sur les procédures et le modèle, sans fiche ni chiffre vérifié | `results/demo/2026-10-03/RAPPORT.md`, section Constats ; ordre 2026-10-03-2132 |
 | Base C, « après une formation » : aucun lien d'une formation vers une formation suivante ni vers un métier (natures de lien : affiche_comme, rangee_dans, releve_de, sous_domaine_de ; aucun champ métier). Les chiffres d'après manquent pour : domaine Maths 552 fiches sur 554, CPGE MPSI/MP2I 165 sur 165, masters (insertion non collectée), IFSI 344 sur 344, titres pro 57 sur 57 | `results/demo/2026-10-03/inventaire.json` (base 43bd6039c36d) |
 | Prod : la latence de la trame done dépasse de 4,3 à 5 % la latence mesurée par le client sur les 12 tours du banc démo, ce qui est impossible si les deux horloges sont justes. Cause non cherchée (horloge du conteneur supposée) | `results/demo/2026-10-03/reponses.json` (latency_ms contre latence_client_s) |
+| Métiers v0.6 : un identifiant cité existe mais porte un autre fait que la phrase (`[[c-c5a06679]]` en P1 et P3 Q5.1, `[[m-35ff1f8c]]` en P1 et P3 Q10.2) ; F1 ne vérifie que l'existence de l'identifiant dans la conversation. Non corrigé (ordre 2026-10-07-1423, point 13) | rapport du banc du 07/10, section 2 (4 cas) ; contre-vérification J du 07/10, A |
+| Métiers v0.6 : « seuls les deux cités plus haut sont reliés à ce master » (P2 Q7.1) exclut statisticien/ne industriel/le, relié (MET.627, FOR.10458) ; titre « MIASHS » mal attribué (P1 Q5.1 : 21 compatibilités, pas `dn:master:MATHEMATIQUES`). Aucun contrôle actif ne les voit ; pas de micro-correctif du prompt (règle de Matteo) | contre-vérification J, A4 et A5 ; `docs/metiers/mesures/rejeu_banc_0710.md`, section 9 |
+| Chiffres : « session 2025 » écrit sur des capacités de la campagne 2026 (5 fois au banc v0.6, la prod aussi) ; période d'un chiffre, contrôle général hors métiers | rapport du banc du 07/10, section 2, ligne « Hors lot » |
+| Contrat Métiers v0.6, F2 : le témoin positif « géomètre » n'est pas dans le lexique des métiers (249 formes) ; il ne peut pas rougir | contre-vérification J, B, C5 |
+| Métiers v0.6 : F6 (minimum présenté comme suffisant) et F4 (niveau) en trace seule, faute de relevés (n = 3 et 0, seuil 5) ; F7 sans retrait (n = 5, seuil 10) ; F2 sans retrait (14/15, sous 95 %), alors que la v2h retirait le métier non adossé. À rouvrir quand les relevés existent | `docs/metiers/mesures/rejeu_banc_0710.md`, sections 3 et 4 |
+| `src/v2/metiers_fiches.json` (comptes de la fiche Onisep et de l'annexe de l'arrêté) se renouvelle avec la base : même chantier que le renouvellement annuel de l'annexe. `python -m src.collect.metiers_fiches --verifier` dit s'il est périmé | `src/collect/metiers_fiches.py` ; accord de Jarvis du 07/10 |
+| Phrase de limite validée (« Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres ») : depuis le 07/10 elle s'écrit aussi après une liste de métiers (sens formation vers métier), où elle se lit moins bien ; libellé à revoir par Matteo si besoin | ordre 2026-10-07-1423, point 5 |
+| La v2h n'est plus rejouable par son nom sur la branche Métiers v0.6 (elle refuse de démarrer, B1) ; elle se rejoue par `git archive` de main (97413b24), comme la référence du banc du 07/10 | `src/api/v2.py` (commentaire de VERSION) ; rapport du banc, section 6 |
 
 Suite de tests : 3 485 reussis, 45 ignores, 0 echec (branche B-2, commit b9554e4, 23/09/2026, meme
 code que main a0ee8a6).

@@ -24,6 +24,22 @@ RACINE = Path(__file__).resolve().parents[3]
 BASE = os.environ.get("METIERS_BASE", str(RACINE / "data/processed/base_etape_c.sqlite"))
 BANC = RACINE / "results/demo/2026-10-06-metiers-v06"
 RELUS = ("chercher_connaissance",)
+# Ajouts des points 5 et 5bis de l'ordre (comptes de la fiche et de l'arrêté) : une sortie qui diffère de l'archive,
+# ramenée à l'archive en les retirant, doit lui être identique (critère 1 de la section 8.8 : aucun écart sans cause).
+_AJOUTS = [(re.compile(r" ; sa fiche en cite \d+\)"), ")"), (re.compile(r" \(sa fiche en cite \d+\)"), ""),
+           (re.compile(r" ; seule citée par sa fiche\)"), ")"), (re.compile(r" \(seule citée par sa fiche\)"), ""),
+           (re.compile(r" \(l'arrêté en cite \d+ ; liste limitée aux licences de ma base\)"), ""),
+           (re.compile(r"Formation minimale \(Onisep\), parmi les mentions de ma base : la fiche en cite \d+, \d+ "
+                       r"reliées? ici ; liste limitée :"), "§TETE§"),
+           (re.compile(r"Formation minimale \(Onisep\) : (?:les \d+ que cite la fiche sont reliées ici|la seule que "
+                       r"cite la fiche est reliée ici) :"), "§TETE§")]
+
+
+def ramene_a_l_archive(rendu: str, archive: str) -> bool:
+    from src.v2 import metiers as mt
+    for rx, rep in _AJOUTS:
+        rendu = rx.sub(rep, rendu)
+    return rendu == archive.replace(mt.V06_MINIMALES, "§TETE§").replace(mt.V06_MINIMALES_SANS_VOIE, "§TETE§")
 CITE = re.compile(r"\[\[([A-Za-z0-9][A-Za-z0-9_.-]*)\]\]")
 
 
@@ -90,7 +106,7 @@ class Rejeu:
 
 def rejouer(r: Rejeu) -> tuple[list[dict], dict]:
     from src.v2.pipeline import EtatConversation
-    out, ident = [], {"appels": 0, "identiques": 0, "differents": []}
+    out, ident = [], {"appels": 0, "identiques": 0, "attribues_points_5": 0, "differents": []}
     for p in (1, 2, 3):
         d = json.loads((BANC / f"reponses_banc_v2i_passe{p}.json").read_text(encoding="utf-8"))
         for c in d["conversations"]:
@@ -106,8 +122,11 @@ def rejouer(r: Rejeu) -> tuple[list[dict], dict]:
                         ident["appels"] += 1
                         if res.texte == (o.get("texte") or ""):
                             ident["identiques"] += 1
+                        elif ramene_a_l_archive(res.texte, o.get("texte") or ""):
+                            ident["attribues_points_5"] += 1
                         else:
-                            ident["differents"].append(f"{tag} {o['nom']} {json.dumps(o.get('arguments'), ensure_ascii=False)}")
+                            args = json.dumps(o.get("arguments"), ensure_ascii=False)
+                            ident["differents"].append(f"{tag} {o['nom']} {args}")
                 brouillons = [r.controler(b, etat, t["outils"]) for b in t["brouillons"]]
                 out.append({"id": tag, "reecrit_au_banc": len(t["brouillons"]) > 1,
                             "f06_au_banc": t.get("f06_declenche"), "c4_au_banc": t.get("c4_declenche"),

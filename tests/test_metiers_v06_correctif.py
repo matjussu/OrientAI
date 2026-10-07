@@ -9,6 +9,7 @@ Base : celle de la prod (`c44cb994d85e`), `METIERS_BASE=<chemin>` ; sans elle, l
 """
 from __future__ import annotations
 
+import copy
 import json
 
 import pytest
@@ -49,9 +50,9 @@ def _etat(outils6, appels):
 
 # ── C4 : masters écrits dans une voie d'accès Onisep rendue par metiers (point 2) ──────────────────────────────
 STATISTICIEN = [("metiers", {"metier": "statisticien"}), ("suites", {"mention": "Mathématiques"})]   # P1 Q6.1
-VOIE_STATISTICIEN = ("- **Voie d'accès** : les grandes écoles spécialisées (ENSAE, ENSAI, ISUP) sont présentées comme la "
-                     "« voie royale », mais des licences (maths, MIASHS), des BUT science des données ou des masters "
-                     "(économétrie, statistiques, maths appliquées) mènent aussi au métier [[f-e16bc023]].")
+VOIE_STATISTICIEN = ("- **Voie d'accès** : les grandes écoles spécialisées (ENSAE, ENSAI, ISUP) sont présentées comme "
+                     "la « voie royale », mais des licences (maths, MIASHS), des BUT science des données ou des "
+                     "masters (économétrie, statistiques, maths appliquées) mènent aussi au métier [[f-e16bc023]].")
 ACTUAIRE = [("metiers", {"metier": "actuaire"})]                                                         # P3 Q2.1
 LIMITE_ACTUAIRE = ("Attention : cette liste est limitée à ma base, la fiche Onisep en cite d'autres, comme un master "
                    "mention finance.")
@@ -138,3 +139,77 @@ def test_f3b_ne_lit_pas_une_phrase_qui_cite(outils6, p6):
         .replace("— la voie sciences sociales et économie.", "et cryptologue.")
     assert not p6._f06(MIASHS, etat)["F3_couple"]
     assert p6._f06(faux, etat)["F3_couple"]        # sans citation, un couple non rendu reste relevé
+
+
+# ── Liste limitée : sens formation vers métier, comptes de la fiche et de l'arrêté (points 5, 5bis, C3) ─────────
+def _metiers(outils6, **kw):
+    from src.v2.pipeline import EtatConversation
+    r = outils6.executer("metiers", json.dumps(kw), EtatConversation())
+    assert not r.erreur, r.texte
+    return r
+
+
+def _enr_metier(r, libelle, relation="formation_minimale"):
+    return next(e for e in r.meta["enregistrements"].values()
+                if e["relation"] == relation and (e.get("metier") or {}).get("libelle") == libelle)
+
+
+def test_formation_vers_metier_dit_que_la_fiche_en_cite_d_autres(outils6):
+    """P3 Q1.1 : « la licence Mathématiques est la formation minimale » de statisticien/ne, dont la fiche en cite 12."""
+    r = _metiers(outils6, mention="licence Mathématiques")
+    e = _enr_metier(r, "statisticien/ne")
+    assert e["liste_limitee"] and e["formations_fiche"] == 12
+    assert f"[[{e['id']}]] statisticien/ne (niveau d'accès : bac + 3 ; sa fiche en cite 12)" in r.texte
+    rendu = vf.rendre_citations_v06(f"Statisticien/ne [[{e['id']}]] : la licence Mathématiques est la formation "
+                                    "minimale.", {}, {}, r.meta["enregistrements"])[0]
+    assert vf.PHRASE_LISTE_LIMITEE in rendu
+
+
+def test_metier_dont_la_base_relie_toute_la_fiche_sans_limite(outils6):
+    """MET.487 (responsable biométrie) : la fiche cite 2 formations minimales, la base relie les 2 ; « la fiche Onisep
+    en cite d'autres » y serait faux (mesure C3 du 07/10 : seul cas sur 43)."""
+    r = _metiers(outils6, metier="responsable biométrie")
+    assert "Formation minimale (Onisep) : les 2 que cite la fiche sont reliées ici :" in r.texte
+    mins = [e for e in r.meta["enregistrements"].values() if e["relation"] == "formation_minimale"]
+    assert len(mins) == 2 and not any(e["liste_limitee"] for e in mins)
+    texte = "\n".join(f"- master « {e['diplome']['libelle']} » [[{e['id']}]]" for e in mins)
+    assert vf.PHRASE_LISTE_LIMITEE not in vf.rendre_citations_v06(texte, {}, {}, r.meta["enregistrements"])[0]
+
+
+def test_metier_avec_compte_dit_le_nombre(outils6):
+    r = _metiers(outils6, metier="actuaire")
+    assert "la fiche en cite 7, 2 reliées ici ; liste limitée :" in r.texte
+    assert "- master « Actuariat » (l'arrêté en cite 10 ; liste limitée aux licences de ma base) :" in r.texte
+
+
+def test_metier_absent_du_fichier_formulation_prudente(outils6, monkeypatch):
+    """Un métier sans compte connu : aucun nombre, la formulation de la v0.6, liste dite limitée."""
+    from src.v2 import metiers as mt
+    comptes = copy.deepcopy(mt.comptes_sources())
+    del comptes["formations_min_requise"]["MET.861"]
+    monkeypatch.setattr(mt, "_COMPTES", comptes)
+    r = _metiers(outils6, metier="actuaire")
+    assert mt.V06_MINIMALES in r.texte and "en cite 7" not in r.texte
+    assert _enr_metier(r, "actuaire")["liste_limitee"]
+
+
+def test_levier_liste_complete_retire_les_limites(outils6, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "liste_complete")
+    r = _metiers(outils6, metier="actuaire")
+    assert "en cite 7" not in r.texte and "arrêté en cite" not in r.texte
+    assert not _enr_metier(r, "actuaire")["liste_limitee"]
+    r = _metiers(outils6, mention="licence Mathématiques")
+    assert not _enr_metier(r, "statisticien/ne")["liste_limitee"] and "sa fiche en cite" not in r.texte
+
+
+# ── C2 : la phrase de limite une fois par réponse (point 6) ─────────────────────────────────────────────────────
+def test_limite_une_seule_fois_sur_deux_paragraphes(outils6, monkeypatch):
+    r = _metiers(outils6, metier="actuaire")
+    mins = [e for e in r.meta["enregistrements"].values() if e["relation"] == "formation_minimale"]
+    texte = (f"Les formations minimales : master Actuariat [[{mins[0]['id']}]].\n\n"
+             f"Autre voie : master Mathématiques appliquées, statistique [[{mins[1]['id']}]].\n\nBonne chance.")
+    corps = vf.rendre_citations_v06(texte, {}, {}, r.meta["enregistrements"])[0]
+    assert corps.count(vf.PHRASE_LISTE_LIMITEE) == 1
+    assert corps.index(vf.PHRASE_LISTE_LIMITEE) < corps.index("Autre voie")
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "limite_par_paragraphe")
+    assert vf.rendre_citations_v06(texte, {}, {}, r.meta["enregistrements"])[0].count(vf.PHRASE_LISTE_LIMITEE) == 2

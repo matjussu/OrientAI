@@ -34,14 +34,16 @@ from typing import Any, Callable
 logger = logging.getLogger("orientia.api.v2")
 
 RACINE = Path(__file__).resolve().parents[2]
-# Version servie : la v2h depuis la mise en prod des métiers (ordre 2026-10-05-1805, délégation de Matteo 11567 ;
-# contrat Métiers v0.4 ter). `ORIENTIA_V2_VERSION=v2g` ou `v2f` exigent les empreintes mesurées de ces versions, que ce
-# code ne porte plus : elles refusent de démarrer, et le retour arrière passe par le revert du merge ET la variable de
-# base (base_c_20261004_fil), pas par la seule variable. Toute autre valeur refuse de démarrer.
+# Version servie par ce code : la v2i (contrat Métiers v0.6, ordre 2026-10-06-2027 ; bascule écrite dans la branche par
+# l'ordre 2026-10-07-1423, point 11, décision de Jarvis du 07/10 sur B1). MERGER CE CODE, C'EST METTRE LA v0.6 EN PROD :
+# il n'existe plus de merge « neutre ». Aucune autre version n'est servable par ce code :
+# - `ORIENTIA_V2_VERSION=v2h` exige le code de la prod v2h (`1bcaad534375`, main 97413b24), que ce dépôt ne porte plus
+#   (`src_v2_sha` est le sha256 de tout `src/v2`) : elle refuse de démarrer au lieu de servir sous ce nom le code
+#   modifié depuis (B1, contre-vérification J du 07/10 : la v0.5 NON PRÊTE serait partie en prod sous le nom v2h) ;
+# - `v2g` et `v2f` refusent de même. Le retour arrière vers la v2h est le revert du merge (image de 97413b24), plus
+#   aucun repli par la seule variable. Toute autre valeur refuse de démarrer.
 VERSIONS = ("v2f", "v2g", "v2h", "v2i")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2h"
-# v2i (contrat Métiers v0.6, ordre 2026-10-06-2027) : candidat hors prod, jamais servi par défaut ; prompt v5 (validé
-# par Matteo, 11645), outil metiers en enregistrements cités [[id]], contrôles de fait v0.6.
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2i"
 PROMPTS = {"v2i": "v5"}
 
 
@@ -78,24 +80,22 @@ ATTENDU_V2F = {
 }
 
 
-# Empreintes de la v2h (contrat Métiers v0.4 ter, Matteo 11567 ; v0.4 bis : 11562) : branche docs/metiers-contrat, base métiers relue
-# (11546, puis L5 : 11551) avec la table des noms et les noms relus 11562 (c44cb994d85e). Le banc ciblé a tourné sur
-# 708c8d2b703c avec le code ae524d635f76 ; le banc de A à Z du 05/10 sur b7cb3f4b4053 avec le code 24fb00aec98e. Version
-# servie par défaut depuis la mise en prod des métiers (05/10, 20h52) ; v0.5 (audit du 06/10) : correctif de la même
-# couche, ATTENDU change au commit de bascule de la procédure F4, après le go de Matteo.
+# Empreintes de la v2i servie par ce code (contrat Métiers v0.6 ; correctif hors ligne de l'ordre 2026-10-07-1423) :
+# prompt v5 (validé par Matteo, 11645), base inchangée c44cb994d85e. `src_v2_sha` change à chaque modification de
+# `src/v2` : il est relevé sur le code final du lot, comme pour chaque version (tests/api/test_v2_route.py).
 ATTENDU = {
-    "src_v2_sha": "52a9e8a0262e",
-    "prompt_fichier_sha": "380505e5c9ff",
+    "src_v2_sha": "d76f77b131cd",
+    "prompt_fichier_sha": "7c410e00efb7",
     "base_sha256": "c44cb994d85e186ca3588b44991c145e878f5e5508924963ecd1c7e3b9240c0c",
     "corpus_sha": "fd3d2ac321f1",
 }
-ATTENDU_V2H = ATTENDU   # nom des bancs et des tests de la v2h, même objet
-# Empreintes de la v2h servie du 05/10 20h52 jusqu'au lot correctif v0.5 (audit du 06/10, contrat Métiers 14.0) : code
-# 1bcaad534375, même base. Gardées pour la trace et le retour arrière (revert du merge du lot), jamais servies sous un
-# nom : ORIENTIA_V2_VERSION=v2h exige ATTENDU.
-ATTENDU_V2H_0510 = {**ATTENDU, "src_v2_sha": "1bcaad534375"}
-# v2i (contrat Métiers v0.6) : même code et même base que le candidat, prompt v5 (sha du fichier validé, 11645).
-ATTENDU_V2I = {**ATTENDU, "prompt_fichier_sha": "7c410e00efb7"}
+ATTENDU_V2I = ATTENDU   # nom des bancs et des tests de la v2i, même objet
+# Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
+# `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
+# refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
+ATTENDU_V2H = {**ATTENDU, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha": "380505e5c9ff"}
+
+
 def avec_fil() -> bool:
     """Filtre domaines, suites, C4 : v2g, v2h et v2i. Lu à l'appel (une version changée en test doit être vue)."""
     return VERSION in ("v2g", "v2h", "v2i")
@@ -115,7 +115,7 @@ def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2i": ATTENDU_V2I, "v2h": ATTENDU, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
+    return {"v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -426,6 +426,9 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
                                 "candidats": (o.get("meta") or {}).get("candidats"),
                                 "caracteres": len(o.get("texte") or ""), "erreur": o.get("erreur")}
                                for o in trace.get("outils") or [] if o.get("nom") == "metiers"],
+                    # v2i (ordre 2026-10-07-1423, C6) : les contrôles v0.6 qui ont déclenché la réécriture ; c5 n'existe
+                    # plus en v2i (toujours False dans le journal du banc du 07/10).
+                    **({"f06_declenche": trace.get("f06_declenche") or []} if avec_sources_par_lien() else {}),
                     "fausses_absences": [x["phrase"] for x in
                                          (trace.get("verification_finale") or {}).get("fausses_absences") or []],
                     "attribution_ajoutee": trace.get("attribution_ajoutee", False),

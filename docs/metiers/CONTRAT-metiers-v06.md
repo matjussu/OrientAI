@@ -252,7 +252,7 @@ contrôle imprécis coûte plus qu'il ne protège (H 7.3 : 14 phrases justes ret
 | ID | Fait contrôlé | Définition | Témoin positif (doit relever) | Témoin négatif (ne doit pas relever) | Levier |
 |---|---|---|---|---|---|
 | F1 | identifiant cité valide | chaque `[[id]]` est une section de procédure OU un enregistrement métier rendu dans la conversation (C1 étendu) | `[[m-00000000]]` jamais rendu | un identifiant rendu au tour précédent | `citation_laisse_passer` (existant) |
-| F2 | métier nommé adossé | un métier du lexique (table des noms, inchangée) nommé dans la réponse est un métier d'un enregistrement rendu, **ou** un nom que l'outil a lui-même écrit dans un résultat de la conversation (propositions, candidats, texte d'une voie d'accès rendue) | « géomètre » jamais rendu | « data analyst » cité dans le texte Onisep de data scientist (P3 Q5) ; noms listés par `metiers(metier="ingénieur")` (P1 et P2 Q8) | `metier_laisse_passer` (existant) ; `metiers_rendu_etroit` (neuf : la définition v0.5 ; les 27 relevés à tort de H 4.1 doivent revenir) |
+| F2 | métier nommé adossé | un métier du lexique (table des noms, inchangée) nommé dans la réponse est un métier d'un enregistrement rendu, **ou** un nom qu'un outil, quel qu'il soit, a lui-même écrit dans un résultat de la conversation (propositions, candidats, texte d'une voie d'accès rendue ; aligné sur le code le 07/10 : restreint à `metiers`, aucun relevé ne change sur les trois corpus, `mesures/rejeu_banc_0710.md` section 5) | « géomètre » jamais rendu | « data analyst » cité dans le texte Onisep de data scientist (P3 Q5) ; noms listés par `metiers(metier="ingénieur")` (P1 et P2 Q8) | `metier_laisse_passer` (existant) ; `metiers_rendu_etroit` (neuf : la définition v0.5 ; les 27 relevés à tort de H 4.1 doivent revenir) |
 | F3 | couple diplôme-métier | (a) une phrase qui cite des enregistrements et nomme un métier du lexique : ce métier est celui d'un enregistrement cité, et un diplôme du lexique nommé dans la phrase est le diplôme de l'un d'eux (ou une licence compatible d'un master cité) ; (b) une phrase sans citation qui nomme un diplôme et un métier : le couple est dans un enregistrement rendu (direct, par compatibilité, ou par étape). Le niveau d'un diplôme n'est plus hérité d'une intro de liste avant « : » (cause supposée des 4 relevés de P3 Q5, H 4.1, V10, à vérifier au rejeu) | P3 Q5.1 phrase 2 (« Mathématiques » après MIASHS) ; « master Mathématiques : data scientist [[m- du master MAS]] » | P2 Q5.1 (les 5 masters Onisep de MET.512, juste) | `couple_laisse_passer` (existant) |
 | F4 | niveau | un « bac+N » dit pour un métier est le niveau de son enregistrement ; il se rattache au dernier métier nommé avant lui dans la phrase (à défaut au premier après), pas à tous (rejeu 8.1 : « le plus proche en mots » laissait P3 Q5.1 relevé à tort) | « data scientist, accessible à bac + 3 » | P3 Q5.1 phrase 1 (bac + 5 de data scientist, data analyst plus loin) | `couple_laisse_passer` (existant) |
 | F5 | chiffres | contrôle des chiffres inchangé (étape 3) ; les montants des faits `remuneration` sont des valeurs rendues (2.2) | « environ 1 600 € » | « environ 1 400 € nets par mois en M1 » (P1 à P3 Q4) | `verificateur_laisse_passer` (existant) ; `metiers_sans_valeurs` (neuf : l'outil ne rend plus de valeurs, les 3 Q4 doivent revenir non adossées) |
@@ -480,6 +480,15 @@ empreintes que le canary exige.
 - totalisation « actuaire » suivie de la limite écrite par le code : l'ordre ne la corrige pas (la limite est déjà dans
   l'enregistrement). Lue au sens strict de 8.6, elle reste **forte** et bloquante ; si elle revient au rebanc, le
   verdict sera NON PRÊT pour elle seule. À trancher par Jarvis avant le rebanc, pas après.
+
+**Résultat du rejeu hors ligne (07/10, `mesures/rejeu_banc_0710.md`).** Critères 1 à 6 tenus : 91 appels rejoués, 64
+identiques, 27 écarts tous rattachés aux points 5 et 5bis, 0 sans cause ; réécritures 1, 0, 0 par passe, la seule restante
+juste (F1, P1 Q1.1), contre 3, 1, 4 au banc ; rejeu 8.1 identique à l'octet (aucun vrai relevé perdu, C4 106 sur
+l'historique) ; P3 Q1.1 publie `garantie_metiers=True` ; suite complète verte réseau coupé (fumée verte avec la boucle
+locale). Modes fixés par la règle ci-dessus : **réécriture F2 (14/15) et F7 (5/5), aucun retrait** ; trace pour F3 (a)
+et (b), F4, F6 (3/3, n < 5), F8 et les candidats ; F1 et C4 inchangés. F6 et F4 ne déclenchent donc plus de réécriture :
+c'est la conséquence de la règle, dite au rapport. B1 : la v2h refuse de démarrer sur ce code, la v2i est servie par
+défaut ; merger = mettre la v0.6 en prod.
 
 ## 9. Ce qui n'est pas établi
 

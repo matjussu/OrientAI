@@ -334,7 +334,10 @@ def test_api_v2h_fabrique_metiers_et_garde_ses_empreintes(monkeypatch):
     monkeypatch.setattr(sv2, "VERSION", "v2h")
     _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
     assert pipeline.metiers and pipeline.fil and pipeline.catalogue[-1]["function"]["name"] == "metiers"
-    assert sv2.attendu() is sv2.ATTENDU_V2H and sv2.ATTENDU_V2H["src_v2_sha"] == sv2.sha_src_v2()
+    # B1 (ordre 2026-10-07-1423) : la v2h exige le code de la prod (1bcaad534375), que ce dépôt ne porte plus.
+    assert sv2.attendu() is sv2.ATTENDU_V2H and sv2.ATTENDU_V2H["src_v2_sha"] == "1bcaad534375" != sv2.sha_src_v2()
+    monkeypatch.setattr(sv2, "VERSION", "v2i")
+    assert sv2.attendu() is sv2.ATTENDU_V2I and sv2.ATTENDU_V2I["src_v2_sha"] == sv2.sha_src_v2()
     monkeypatch.setattr(sv2, "VERSION", "v2g")
     _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
     assert not pipeline.metiers and not any(t["function"]["name"] == "metiers" for t in pipeline.catalogue)
