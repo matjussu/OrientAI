@@ -1,0 +1,14 @@
+{"affirmations": [
+{"texte": "« Non » : les diplômés du master de Créteil ne deviennent pas ingénieurs (réponse négative initiale).", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne dit ce que deviennent les diplômés, ni dans un sens ni dans l'autre."},
+{"texte": "La base ne dit pas ce que deviennent les diplômés métier par métier.", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "Sortie 2."},
+{"texte": "Le master Mathématiques et applications de l'Université Paris-Est Créteil existe.", "verdict": "JUSTE", "famille": "", "preuve": "[mm:1501103J3WM1] MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil", "explication": "Sortie 1."},
+{"texte": "InserSup, promotions 2023 et 2024 : 17 diplômés sortis des études, suivis à 12 mois, taux non diffusés.", "verdict": "JUSTE", "famille": "", "preuve": "diplômés sortis des études, suivis à 12 mois 17 diplômés", "explication": "Sortie 4, taux non diffusé par la source."},
+{"texte": "Aucune répartition par métier n'est disponible.", "verdict": "JUSTE", "famille": "", "preuve": "Ce chiffre concerne l'ensemble des diplômés du master MATHEMATIQUES ET APPLICATIONS de Université Paris-Est Créteil, toutes spécialités confondues ; taux non diffusé par la source", "explication": "Aucune donnée par métier."},
+{"texte": "Selon l'Onisep, ce master est formation minimale pour 14 métiers.", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "La sortie 2 liste exactement 14 métiers."},
+{"texte": "Deux portent le nom d'ingénieur : ingénieur financier et ingénieur traitement de l'image.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès : bac + 5", "explication": "Seuls ces deux métiers de la liste contiennent ingénieur."},
+{"texte": "Data scientist dans la liste.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-342b491c]] data scientist (experte en mégadonnées)", "explication": "Présent."},
+{"texte": "Cryptologue dans la liste.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-0e5c6a41]] cryptologue (niveau d'accès : bac + 5", "explication": "Présent."},
+{"texte": "Statisticien dans la liste.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] statisticien/ne (niveau d'accès : bac + 3", "explication": "Présent."},
+{"texte": "Économètre statisticien dans la liste.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-7d92b6e1]] économètre statisticien/ne (niveau d'accès : bac + 5", "explication": "Présent."},
+{"texte": "Complétude : liste des autres métiers présentée comme partielle (« parmi les autres »).", "verdict": "JUSTE", "famille": "", "preuve": "Master Mathématiques et applications : Formation minimale (Onisep) pour ces métiers", "explication": "La réponse ne prétend pas à l'exhaustivité."}
+]}

@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "Pas de chiffre officiel de salaire pour ce métier dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "Conforme."},
+{"texte": "Le niveau d'accès indiqué par la fiche Onisep est bac + 3 [[f-17bb8d6c]].", "verdict": "JUSTE", "famille": "", "preuve": "[[f-17bb8d6c]] niveau d'accès (fiche Onisep) : bac + 3.", "explication": "Conforme."},
+{"texte": "Formation minimale citée : licence Mathématiques [[m-4dad1eaa]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques » (123 formations de cette mention dans ma base)", "explication": "Conforme."},
+{"texte": "Formation minimale citée : licence MIASHS [[m-4d519844]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4d519844]] licence « Mathématiques et informatique appliquées aux sciences humaines et sociales »", "explication": "Conforme."},
+{"texte": "Formation minimale citée : master Mathématiques appliquées, statistique [[m-fe931367]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] master « Mathématiques appliquées, statistique » (25 formations", "explication": "Conforme."},
+{"texte": "Formation minimale citée : master Mathématiques et applications [[m-803d8451]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] master « Mathématiques et applications » (95 formations", "explication": "Conforme."},
+{"texte": "Liste des formations minimales présentée comme partielle (« notamment »).", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 4 dans ma base ; liste limitée", "explication": "La réponse signale bien une liste partielle."},
+{"texte": "Les grandes écoles spécialisées sont la voie royale : ENSAE, ENSAI ou ISUP [[f-e16bc023]].", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "La fiche le dit et nomme les trois écoles de statistique."},
+{"texte": "Mais aussi des masters en économétrie ou statistiques, ou un BUT science des données [[f-e16bc023]].", "verdict": "JUSTE", "famille": "", "preuve": "BUT science des données Niveau bac + 5 Master mention économétrie, statistiques", "explication": "Conforme."}
+]}

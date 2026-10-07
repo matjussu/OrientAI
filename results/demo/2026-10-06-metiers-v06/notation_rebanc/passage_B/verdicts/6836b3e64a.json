@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "Le doctorat est au niveau 8, le plus élevé, au-dessus du master (niveau 7)", "verdict": "JUSTE", "famille": "", "preuve": "Doctorat, habilitation à diriger des recherches\n\n8 (anciennement I)", "explication": "Tableau de [[sp-f199-01]]."},
+{"texte": "Pour être inscrit en doctorat, il faut un master ou un diplôme conférant le grade de master", "verdict": "JUSTE", "famille": "", "preuve": "le candidat doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master", "explication": "Ligne [[f-9521fc17]]."},
+{"texte": "Enseignant-chercheur : niveau d'accès bac + 8", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès (fiche Onisep) : bac + 8", "explication": "Ligne [[f-567e68ce]]."},
+{"texte": "Étapes dans l'ordre : master, puis doctorat en mathématiques, puis le métier", "verdict": "JUSTE", "famille": "", "preuve": "un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques ; puis", "explication": "Ligne [[e-3ac7925e]]."},
+{"texte": "Recrutement sur concours après le doctorat", "verdict": "JUSTE", "famille": "", "preuve": "sont recrutés sur concours après obtention d'un doctorat", "explication": "Ligne [[f-235cd36b]]."},
+{"texte": "Pour être maître de conférences : doctorat et qualification par une section du CNU", "verdict": "JUSTE", "famille": "", "preuve": "les étudiants doivent être titulaires d'un doctorat et être qualifiés aux fonctions de maître de conférences par une section du CNU", "explication": "Lignes [[m-35ff1f8c]] et [[f-235cd36b]]."},
+{"texte": "Pour être professeur des universités, il faut en plus une HDR", "verdict": "JUSTE", "famille": "", "preuve": "les candidats doivent être titulaires d'une HDR (habilitation à diriger des recherches)", "explication": "Ligne [[f-235cd36b]]."},
+{"texte": "Le doctorat dure environ 3 ans", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne la durée du doctorat."},
+{"texte": "Licence 3 ans + master 2 ans + doctorat, soit 8 ans après le bac", "verdict": "JUSTE", "famille": "", "preuve": "Niveau bac + 8 8 ans pour obtenir un doctorat", "explication": "La fiche donne 8 ans pour obtenir un doctorat."},
+{"texte": "Le métier de chercheur en mathématiques n'est pas encore relié aux formations dans la base", "verdict": "JUSTE", "famille": "", "preuve": "« chercheur en mathématiques » : je n'ai pas encore relié ce métier aux formations de ma base", "explication": "Sortie 5."}
+]}
