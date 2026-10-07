@@ -431,6 +431,56 @@ médiane 9,3 s contre 22,5 s ; 0,025 USD facturés par tour contre 0,044.
 Backlog du dépôt, `REPRISE.md` et ce contrat à jour dans le lot ; PR hors prod ; merge = déploiement, seulement après la
 validation de Jarvis et le go de Matteo (procédure F4).
 
+### 8.8 Correctif hors ligne du 07/10 : critères écrits avant le code
+
+Ordre `2026-10-07-1423-claudette-orientai-metiers-v06-correctif-elargi` (Jarvis, go de Matteo 11726), après la
+contre-vérification J (`~/projets/_orientai-ref/metiers/audit-2026-10-06/J-contre-verification-2026-10-07.md`). Écrit
+le 07/10 avant toute ligne de code, envoyé à Jarvis avant de coder. Ma leçon du banc du 07/10 : un critère s'écrit avant
+la mesure qu'il juge.
+
+**Règle d'activation, n minimum (complète 4.1, qui ne l'écrivait pas).** Unité comptée : une phrase distincte relevée
+par un contrôle dans un tour (une même phrase revue dans le brouillon suivant du même tour compte une fois). Corpus : les
+relevés du rejeu 8.1 (banc final du 06/10 et bancs du 05/10) et ceux du banc du 07/10 (44 brouillons archivés : 36
+premiers, 8 réécrits), rejoués avec le code final, chacun lu contre les sorties d'outil du tour et classé juste ou à
+tort, phrase citée.
+- réécriture : précision d'au moins 90 % **et au moins 5 relevés lus** ;
+- retrait : précision d'au moins 95 % **et au moins 10 relevés lus** ;
+- en dessous : trace seule, quel que soit le taux (un contrôle sans relevé, comme F4 aujourd'hui, est en trace).
+Écart à dire : je fixe ces seuils en connaissant les comptes du rejeu 8.1 (F6 3 sur 3, F7 5 sur 5) ; je ne connais pas
+encore le compte combiné. Le mode de chaque contrôle sort du tableau, jamais d'un ajustement après lecture.
+
+**Critères du rejeu hors ligne (aucun appel payant, réseau coupé par `unshare -rn`).**
+1. Témoin d'identité : les sorties `metiers` et `suites` rejouées avec le code de départ (25e9f408) sont identiques à
+   l'archive. Avec le code final, chaque sortie qui change est listée et rattachée à un point de l'ordre (liste
+   limitée, phrase de limite, voie d'accès) ; aucun écart sans cause.
+2. 0 réécriture à tort par passe sur les 36 premiers brouillons. À tort : tous les relevés actifs qui l'auraient
+   déclenchée sont classés à tort. Les brouillons réécrits sont rejoués aussi, à titre d'information.
+3. Aucun vrai relevé perdu : chaque relevé classé juste au rejeu 8.1 ou au banc du 07/10 (dont les 5 F7, les 3 F6, les
+   9 F2 vrais, le tour aux identifiants mal recopiés vu par F1) reste relevé, au moins en trace, et déclenche encore la
+   réécriture si son contrôle est actif. Toute perte est dite avec sa phrase.
+4. Tableau avant/après par contrôle (F1 à F8, C4, candidats) : relevés, justes, à tort, précision, n, mode.
+5. P3 Q1.1 : plus de relevé F3 (b) ni de `garantie_metiers=False` publié à tort. `garantie_metiers` rejouée tour par
+   tour, et chaque `False` restant justifié par un relevé juste.
+6. Suite complète verte réseau coupé, nombre de tests dit ; chaque contrôle modifié a un témoin positif, un témoin
+   négatif et un levier vu rougir (règle 9 du dépôt).
+7. B1 : voir ci-dessous ; témoins écrits avec la décision de Jarvis.
+
+**B1, ce qui est mesurable.** `src_v2_sha` est le sha256 de tous les fichiers `.py` et `.json` de `src/v2`
+(`src/api/v2.py:143`, même calcul que le lanceur). Un arbre dont `src/v2` diffère de celui de `main` ne peut donc pas
+produire `1bcaad534375`, sous aucun nom de version. Ce qui se garantit : aucune version servable par ce code n'a le
+comportement v0.5 sous le nom v2h. Proposition, à valider par Jarvis avant de coder ce point : la bascule est dans la
+PR (point 11, défaut v2i) ; `ORIENTIA_V2_VERSION=v2h` sur ce code exige `1bcaad534375` et refuse donc de démarrer
+au lieu de servir la v0.5 ; le retour à la v2h reste le revert du merge (image de 97413b24). Témoins : le sha recalculé
+de `git archive origin/main` vaut `1bcaad534375` ; sur ce code, v2h refuse de démarrer ; v2i a pour défaut les
+empreintes que le canary exige.
+
+**Critères du futur rebanc (sur go de Matteo, environ 0,9 USD).** Règle 8.6 inchangée, plus :
+- les critères propres Q1 à Q10, réécrits sur les faits, sont écrits et commités **avant** la demande de go (absents au
+  banc du 07/10, section 4 du rapport) ;
+- totalisation « actuaire » suivie de la limite écrite par le code : l'ordre ne la corrige pas (la limite est déjà dans
+  l'enregistrement). Lue au sens strict de 8.6, elle reste **forte** et bloquante ; si elle revient au rebanc, le
+  verdict sera NON PRÊT pour elle seule. À trancher par Jarvis avant le rebanc, pas après.
+
 ## 9. Ce qui n'est pas établi
 
 - La recopie fidèle des identifiants hachés par GLM (2.1) : mesurée au prototype.
