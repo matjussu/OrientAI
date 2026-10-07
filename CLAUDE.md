@@ -4,9 +4,14 @@ Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable 
 FastAPI sur Railway, modèles Mistral (point d'accès UE). Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (02/10/2026)
+## 1. Statut (07/10/2026)
 
-- **Prod : version v2h depuis le 05/10 à 20h52** (métiers du fil des maths, `docs/metiers/CONTRAT-metiers.md` v0.4 ter,
+- **Prod : version v2i depuis le 07/10 à 15h59 Paris** (Métiers v0.6, sources citées par lien,
+  `docs/metiers/CONTRAT-metiers-v06.md` ; go de Matteo 11753 ; merge `e22929fc`, déploiement Railway `f5a6a405`,
+  `src_v2_sha 7f241fce98a1`, prompt v6 `733f41e451a5`, base inchangée `c44cb994d85e`). **Ce code ne sert que la v2i** :
+  `ORIENTIA_V2_VERSION=v2h` refuse de démarrer ; retour arrière = revert du merge `e22929fc` (procédure :
+  `docs/metiers/PROCEDURE-prod-v06.md`, section 6 ; l'ancien déploiement `8e7d565c` est retiré par Railway).
+- **v2h du 05/10 à 20h52 au 07/10** (métiers du fil des maths, `docs/metiers/CONTRAT-metiers.md` v0.4 ter,
   délégation de Matteo 11567 ; back `8e7d565c`, merge `97413b24`, `src_v2_sha 1bcaad534375`, base `c44cb994d85e` dans
   `data/embeddings/base_c_20261005_metiers/`). La v2h = v2g + outil `metiers`, contrôle C5. Retour arrière : REPRISE,
   entrée du 05/10 à 20h52. Ce qui suit décrit la v2g puis la v2f.

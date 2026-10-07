@@ -1,4 +1,9 @@
-# Mise en prod de la v0.6 (v2i) : procédure préparée, NON exécutée (07/10/2026)
+# Mise en prod de la v0.6 (v2i) : procédure préparée, puis exécutée le 07/10/2026 (go de Matteo 11753)
+
+**Exécutée** : #237 `e02ee893` (déploiement `3990783a` SKIPPED) ; #238 `e22929fc` ; déploiement Railway `f5a6a405`
+SUCCESS ; `/health` public sans écart ; canary run 37633041068 vert ; 3 tours réels verts. Écart à la procédure : le
+retour Railway au déploiement précédent (section 6.1) n'est plus disponible, Railway a retiré `8e7d565c` ; le retour
+arrière est le revert seul (6.2). Détail : REPRISE, entrée du 07/10 à 15h59.
 
 Demandée par Jarvis (07/10, après sa relecture du rebanc) : préparer sans rien exécuter, en attendant le go de Matteo.
 Chaque geste se fait sur go nommé ; aucun ne se fait parce que ce document existe. Procédure F4 des lots précédents
