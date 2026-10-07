@@ -732,11 +732,21 @@ V06_DIRECTS = "Formation minimale (Onisep) pour ces métiers :"
 V06_SANS_DIRECT = "L'Onisep ne cite cette mention comme formation minimale d'aucun métier relié."
 V06_SUITES = ("Masters compatibles avec cette licence (MESR, arrêté du 29/06/2026), et les métiers dont chacun est la "
               "formation minimale (Onisep) :")
+# Couverture, rebanc du 07/10 soir (P2 Q1.1, « compatible avec 8 mentions de master ») : la sortie ne listait que les
+# masters qui portent des métiers, sans dire le total ; la licence Mathématiques en a 25 dans ma base (= l'arrêté).
+V06_SUITES_COMPTE = ("Masters compatibles avec cette licence (MESR, arrêté du 29/06/2026) : {n} dans ma base ; les {k} "
+                     "ci-dessous sont la formation minimale (Onisep) de métiers reliés, avec ces métiers ; les {n} sont "
+                     "dans l'outil suites :")
 V06_ETAPES = "Accès par étapes (dans l'ordre) :"
 V06_VOIE_RELIEE = " (voie reliée : {reliee} seulement ; {autre} n'est pas reliée)"
 V06_CONDITIONS = "Conditions et extraits officiels de ces étapes : appelle metiers avec le métier."
 V06_TETE_METIER = "Métier : {libelle}."
-V06_NIVEAU = "{id} niveau d'accès (fiche Onisep) : {niveau}."
+# Rebanc du 07/10 soir (P1 Q9.1) : « niveau d'accès : bac + 3 », juste avant la formation minimale, a été lu comme la
+# condition d'entrée en formation (« le DE infirmier, accessible avec un niveau bac + 3 ») : le niveau est celui du
+# MÉTIER, et la ligne le dit.
+V06_NIVEAU = ("{id} niveau d'accès au métier (fiche Onisep) : {niveau} (niveau d'études pour exercer, pas pour entrer en "
+              "formation).")
+NIVEAU_METIER = "niveau d'accès au métier : {niveau}"
 V06_MINIMALES = "Formation minimale (Onisep), parmi les mentions de ma base ; liste limitée, la fiche en cite d'autres :"
 V06_MINIMALES_SANS_VOIE = ("Formation minimale (Onisep), parmi les mentions de ma base ; liste limitée, la fiche peut en "
                            "citer d'autres :")
@@ -1003,12 +1013,13 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                 e = _lien_metier(con, men, m)
                 enrs[e["id"]] = e
                 niveau = _niveau(con, m)
-                lignes.append(f"- {_ligne(e)} {lm}" + _parenthese(niveau and f"niveau d'accès : {niveau}",
+                lignes.append(f"- {_ligne(e)} {lm}" + _parenthese(niveau and NIVEAU_METIER.format(niveau=niveau),
                                                                    _suffixe_fiche(con, e)))
         else:
             lignes.append(V06_SANS_DIRECT)
         if avec_metiers:
-            lignes.append(V06_SUITES)
+            lignes.append(V06_SUITES_COMPTE.format(n=len(suites), k=len(avec_metiers))
+                          if len(avec_metiers) < len(suites) and _sabotage() != "liste_complete" else V06_SUITES)
             for s, ms in avec_metiers:
                 c = _compat(con, men, s)
                 enrs[c["id"]] = c

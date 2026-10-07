@@ -1,3 +1,46 @@
+# REPRISE APRÈS /clear (07/10, ~18h50 Paris) : LIRE CETTE SECTION D'ABORD
+
+Ordre 2026-10-07-1611. Branche `feat/couverture-lots-1-2` (worktree `~/projets/OrientIA-wt-metiers`), pas de PR, rien en
+prod. Matteo a validé l'**option B** (11791, relayé par Jarvis) : corriger hors ligne, par mécanisme (pas de prompt), les
+défauts du rebanc LIÉS AU LOT ; vérifier par rejeu ; puis prod SANS nouveau banc payant, avec témoins réels info et santé
+en prod. **Ni merge ni prod sans go de Matteo.** Matteo demande que je revérifie tout en repartant.
+
+## Où on en est (dans l'ordre)
+
+1. Relecture de Matteo recopiée (11782, 11784 : `docs/couverture/relecture_11784.py`, rejouable), base relue
+   construite et installée : canonique `77ab04b31eb8`, fichier `fd46fb1a0ff4` (copie
+   `~/projets/_orientai-ref/couverture-lots12/bases/base_lots12_77ab04b31eb8_relue.sqlite`).
+2. Rebanc v2i payant joué (go 11787), 36 tours, 0,7609 USD : `results/demo/2026-10-07-couverture-rebanc/` (CRITERE.md
+   commité avant, RAPPORT.md, archives, notation par deux juges + union). **Verdict de Jarvis (méthode 5 bis) :
+   NON-RÉGRESSION NON TENUE**, 18 fautes de fait sur 14 tours contre 11 et 10 ; N3 à N6 tenus (0 réécriture, 9,2 s,
+   0,0211 USD par tour). Mes erreurs de lecture sont listées en tête du RAPPORT. Preuves de Jarvis :
+   `/tmp/claude-1000/-home-matteo-linux/5fe2a0ba-f1ba-4969-b2e4-c12ab6bb1261/scratchpad/verif-rebanc2/`.
+3. Les 5 corrections (témoins : `tests/test_couverture_correctifs_rebanc.py`, rejeu du tour RÉEL du rebanc par la
+   classe `Rejeu` de `docs/metiers/mesures/rejeu_banc_0710.py`, chercher_connaissance relu dans l'archive) :
+   - **C1 FAIT** (rendu des `[[...]]` mal formés) : `vf.normaliser_crochets` appelé en tête de `rendre_citations_v06` ;
+     un `[[a → b]]` garde le dernier identifiant connu, les autres formes gardent leurs identifiants connus, sinon rien.
+     Levier `crochets_mal_formes_laisses` (vu rendre la chaîne exacte de P1 Q3.1). Témoins verts.
+   - **C2 FAIT** (total des masters compatibles, P2 Q1.1 « 8 mentions ») : `V06_SUITES_COMPTE` (« 25 dans ma base ; les 8
+     ci-dessous... ; les 25 sont dans l'outil suites »), levier existant `liste_complete`. 25 = base = arrêté (mesuré).
+   - **C3 FAIT** (niveau, P1 Q9.1 « DE accessible avec un niveau bac + 3 ») : `V06_NIVEAU` dit « niveau d'accès au
+     métier ... (niveau d'études pour exercer, pas pour entrer en formation) », `NIVEAU_METIER` dans les listes de
+     licences ; témoin sur la sortie réelle de « infirmier ». Pas de levier (formulation, pas une garantie).
+   - **C4 VÉRIFIÉ, pas de code** (PASS/LAS, P3 Q9.1) : la phrase vient de la fiche Onisep (« Quelques instituts
+     proposent d'intégrer la 2e année du cursus après un PASS ou une LAS », juste : arrêté art. 19 III), généralisée
+     par le modèle à « étudiants en PASS ou LAS » et attribuée à `legi-...-11` (art. 19 I-II : 2e semestre de la 1re
+     année). Corpus pas mal découpé (art. 19 I-II en section 11, III-V en section 12). Backlog B12 (lot 6). À dire à Jarvis.
+   - **C5 À FAIRE** (B11, P3 Q8.1 « et 13 autres ») : le libellé `NOM_NON_EXACT` dit « dont le nom contient ces mots »
+     alors que la recherche passe par les synonymes ; et le compte « (et 13 autres) » ne tient pas (12 listés + 13 =
+     25, le compte rendu est 17, lecture de Jarvis). Jarvis : à faire si c'est mécanique (libellé et compte exacts,
+     témoin rouge sur P3 Q8.1 puis vert) ; si cela touche la recherche elle-même, backlog et le dire.
+4. Reste : C5 ; empreintes (`src_v2_sha` change à chaque modification de `src/v2` : 5 tests d'empreinte rouges ATTENDUS
+   jusqu'au relevé, sur `git archive` du commit) ; suite complète réseau coupé (`ip link set lo up`) ; vérificateurs ;
+   PR en brouillon ; procédure de prod mise à jour (base relue finale `fd46fb1a0ff4`/`77ab04b31eb8`, témoins réels info
+   et santé) ; REPRISE ; message à Jarvis. Les tests de sorties maths ont été mis à jour après le rebanc (commit
+   « tests de sorties maths mis à jour après le rebanc »).
+
+---
+
 # État de l'ordre 2026-10-07-1611 (couverture info et santé, lots 1 et 2) au checkpoint du 07/10, 16h40 Paris
 
 Note de reprise écrite avant un `/clear` demandé par Matteo (via Jarvis). Branche `feat/couverture-lots-1-2` (worktree

@@ -3,6 +3,22 @@
 Go de Matteo 11787, relayé par Jarvis ; critère écrit et commité avant (`CRITERE.md`, 8556cb1c). À relire par Jarvis
 (relecture indépendante) avant toute conclusion transmise à Matteo. Aucun merge, aucune prod.
 
+## Verdict après la relecture indépendante de Jarvis (07/10, méthode 5 bis, celle des seuils)
+
+**NON-RÉGRESSION NON TENUE** : N1 et N2 dépassés, **18 fautes de fait sur 14 tours** (14 sur 12 sans les fautes
+« strictes » non sourcées), contre 11 et 10 ; N3 à N6 tenus. Mon instrument régresse aussi (+2 fautes, +2 tours contre
+le 07/10). Preuves de Jarvis : son espace de travail (`verif-rebanc2/`). Erreurs de ma lecture, corrigées ici :
+- P1 Q3.1 : l'identifiant `[[m-039a9a23 → m-65e03a10]]` n'est PAS effacé ; il est dans la réponse rendue (le rendu ne
+  reconnaît pas la flèche). Faute visible, que j'avais rangée parmi les identifiants effacés.
+- P2 Q1.1 : « Le ministère juge ta licence compatible avec 8 mentions de master » ; la sortie `suites` en compte 25 ;
+  la sortie `metiers` ne liste que les 8 qui ont des métiers, sans dire le total. Faute manquée.
+- P1 Q8.1 : « en PSI ou MPI si tu suis l'option sciences de l'ingénieur » : l'article 4 n'exige l'option que pour la
+  PSI. Faute manquée (un juge l'avait mise en NON_SOURCEE).
+- P3 Q8.1 « et 13 autres » : 12 noms listés et 13 autres font 25, quand le compte rendu est 17 ; ce n'est pas seulement
+  le libellé de l'outil (B11), le compte lui-même ne tient pas.
+Suite proposée par Jarvis à Matteo : corriger hors ligne, par mécanisme, les défauts liés au lot, vérifier par rejeu,
+puis prod avec témoins réels, sans nouveau banc payant (sur son go).
+
 ## 0. Résumé
 
 - **N3 à N6 tenus, avec marge** : 0 réécriture (6 au 07/10), latence médiane 9,2 s (12,3), 0,0211 USD facturés par
