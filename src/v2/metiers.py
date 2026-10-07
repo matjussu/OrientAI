@@ -372,13 +372,36 @@ def _meta(con, metiers: list[tuple[str, str]], sens: bool, sources: dict[str, se
             "mentions_master": sorted(set(mentions_master or [])), **autres}
 
 
+# Couverture, lot 2 (ordre 2026-10-07-1611) : diplômes de santé, dont le libellé (celui de la formation Onisep) porte
+# déjà le type (« diplôme d'État d'infirmier », « BTS diététique et nutrition »).
+NIVEAUX_SANTE = ("diplome_etat", "certificat_capacite", "dts", "bts")
+
+
+def niveau_lisible(niveau: str | None, libelle: str) -> str:
+    """« licence « X » » ou « master « X » » ; pour un diplôme de santé, son libellé seul (il dit déjà son type)."""
+    return f"« {libelle} »" if niveau in NIVEAUX_SANTE else f"{niveau} « {libelle} »"
+
+
+def _sante_demandee(con, mention: str) -> tuple[str, str] | None:
+    """Un diplôme de santé demandé par son libellé exact (normé), ou None."""
+    demande = norme_libelle(mention)
+    trouves = [(k, lib) for k, lib, niv in con.execute(
+        f"SELECT noeud_id, libelle, type_formation FROM noeud WHERE type_noeud = 'diplome_national' AND type_formation "
+        f"IN ({', '.join('?' * len(NIVEAUX_SANTE))})", NIVEAUX_SANTE) if norme_libelle(lib) == demande]
+    return trouves[0] if len(trouves) == 1 else None
+
+
 def _mention_demandee(con, mention: str | None) -> tuple[str, str]:
     """Clé `dn:` et libellé d'une mention demandée avec son niveau. v0.5 (mineur, audit C m5) : « d' » accepté, et un
-    sigle calculé (initiales des mots pleins : MIASHS) désigne sa mention s'il n'en désigne qu'une."""
+    sigle calculé (initiales des mots pleins : MIASHS) désigne sa mention s'il n'en désigne qu'une. Couverture, lot 2 :
+    un diplôme de santé se demande par son libellé (« BTS diététique et nutrition »)."""
     m = re.match(r"\s*(licence|master)s?\s+(?:mention\s+|en\s+|de\s+|d['’]\s*)?(.+)$", mention or "", re.I)
     if not m:
+        sante = _sante_demandee(con, mention or "")
+        if sante:
+            return sante
         raise bc.FiltreInvalide("précise le niveau et la mention, ex. « master Actuariat » ou « licence "
-                                "Mathématiques »")
+                                "Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »")
     niveau, cle = m.group(1).lower(), f"dn:{m.group(1).lower()}:{norme_libelle(m.group(2))}"
     connues = {r[0]: r[1] for r in con.execute(
         "SELECT noeud_id, libelle FROM noeud WHERE type_noeud = 'diplome_national' AND noeud_id LIKE ?",
@@ -970,7 +993,7 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
         etapes = con.execute("SELECT vers FROM etape_lue WHERE de = ? ORDER BY vers", (men,)).fetchall()
         if not directs and not avec_metiers and not etapes:
             continue
-        lignes.append(f"{typ.capitalize()} {lib} :")
+        lignes.append(f"{lib[:1].upper()}{lib[1:]} :" if typ in NIVEAUX_SANTE else f"{typ.capitalize()} {lib} :")
         if directs:
             lignes.append(V06_DIRECTS)
             for m, lm in directs:
@@ -1058,8 +1081,8 @@ def vers_parcours_v06(con, table: TableNoms, metier: str, niveau_eleve: str | No
         enrs[e["id"]] = e
         minimales.append(e)
         nb = con.execute("SELECT count(*) FROM lien_lu WHERE vers = ? AND nature = 'releve_de'", (de,)).fetchone()[0]
-        directs.append(f"- {_ligne(e)} {niveau_de} « {lib_de} » ({nb} formation{'s' if nb > 1 else ''} de cette "
-                       f"mention dans ma base)")
+        directs.append(f"- {_ligne(e)} {niveau_lisible(niveau_de, lib_de)} ({nb} formation{'s' if nb > 1 else ''} de "
+                       f"{'ce diplôme' if niveau_de in NIVEAUX_SANTE else 'cette mention'} dans ma base)")
         if niveau_de == "master":
             licences = con.execute("SELECT de, libelle_de FROM lien_lu WHERE vers = ? AND nature = "
                                    "'compatible_reglementaire' ORDER BY libelle_de", (de,)).fetchall()

@@ -1,0 +1,101 @@
+# État de l'ordre 2026-10-07-1611 (couverture info et santé, lots 1 et 2) au checkpoint du 07/10, 16h40 Paris
+
+Note de reprise écrite avant un `/clear` demandé par Matteo (via Jarvis). Branche `feat/couverture-lots-1-2` (worktree
+`~/projets/OrientIA-wt-metiers`), poussée ; PAS de PR ; rien en prod ; 0 USD.
+
+## Décisions déjà prises (Jarvis, 07/10, sur la conception `CONCEPTION-lots-1-2.md`, commit f88491ce)
+
+- Écart 67 contre 62 licences info rattachables : mon chiffre fait foi.
+- **Masters info inclus dans le lot** (mêmes règles F1 que les masters maths ; alias ambigus listés, jamais au jugé). Si
+  la relecture des alias s'alourdit : licences + santé d'abord, masters en second commit.
+- Noeuds santé : `dn:diplome_etat:...`, `dn:certificat_capacite:...`, `dn:dts:...`, `dn:bts:...`.
+- Témoin UAI : témoin seul ; les 69 fiches en écart vont en annexe de la liste de relecture, avec motif probable.
+- Tout métier dont le lien au diplôme n'est pas évident pour un lycéen (ex. « assistant/e médical/e » par le D.E
+  infirmier) : section « à trancher » de la liste.
+- Sources de Jarvis (vérifiées) : `~/projets/_orientai-ref/sources-info-sante-2026-10-07/` (notes-sources.txt,
+  notes-rncp-textes-reglementaires.txt, arrêté IDE 2026). À porter en table et notes : Idéo sous **ODbL** (attribution +
+  partage à l'identique) ; infirmier réingénié (arrêté du 20/02/2026, RNCP42589 au 01/09/2026, remplace RNCP39923 : dire
+  dans la table si FOR.2378 pointe encore l'ancienne fiche) ; audioprothésiste expire 31/12/2026 ; BTS diététique et
+  biologie médicale réformés en 2027 ; grade de licence NON vérifié pour ergo, psychomot, manip radio, orthoptie : ne pas
+  l'écrire ; insertion santé : « non applicable, pas de dispositif officiel » ; BTS SIO non renommé (corriger au backlog
+  lot 4 l'hypothèse SIO -> SNO de l'état des lieux) ; ROME v3/v4 jamais joints par code sans table de passage ; SCEI pour
+  le lot 7.
+
+## Fait (code, non encore dans une PR)
+
+1. **Lot 1** (`src/collect/graphe_fil_maths.py`) : `CLES_PERIMETRE = (dom:aff:maths, dom:aff:info)` pour licences ET
+   masters ; contrôle T-FIL-PERIMETRE sur `cle IN ('maths','info')` et ne compte plus que les liens vers `dn:licence:` /
+   `dn:master:` ; T-FIL-NIVEAU accepte les liens santé (règle `correspondance_for_sante_2026`, types santé des deux côtés).
+2. **Étapes restreintes aux maths** (`graphe_metiers.Metiers.construire`) : `etapes(self.mentions((CLE_AFFICHAGE,)))`.
+   Mesuré : sans ça, les 300 masters info atteignaient enseignant-chercheur par « doctorat en mathématiques » et les
+   licences Droit/Lettres le CAPES de maths. Avec : `etape_lue` et les liens d'étape identiques à la prod (26 liens).
+3. **Lot 2** : table `data/reference/metiers/correspondance_for_sante.csv` extraite par `src/collect/correspondance_sante.py`
+   (règle : même type de diplôme, mêmes mots une fois le type retiré, une seule FOR ; `--verifier` ; garde la relecture) :
+   14 filières, 14 FOR, 640 fiches, statut `propose`. `graphe_metiers` : `ReferencesMetiers.sante`, `Metiers.sante()`
+   (noeuds + `releve_de`), jointure par la FOR de la table dans `mention_vers_metiers`, `statut_lien_mention` rabat à
+   `propose` si la ligne n'est pas `valide`, contrôle **T-SANTE-RELEVE** et son levier `metier_sante_autre_diplome`
+   (vu rougir sur son seul contrôle) ; règle déclarée dans `data/reference/debouches/regles.csv`.
+4. **Alias MIAGE** (`alias_mention_metier.csv`, FOR.10998, `propose`, à relire) : même cas que MIASHS.
+5. **Outil `metiers`** (`src/v2/metiers.py`) : `NIVEAUX_SANTE`, `niveau_lisible`, `_sante_demandee` (un diplôme de santé
+   se demande par son libellé exact) ; tête « Diplôme d'État d'infirmier : » ; « formations de ce diplôme ».
+6. **Base construite** : canonique `8403a226d37b`, fichier `e9bac15950bd`, installée dans
+   `data/processed/base_etape_c.sqlite` du worktree (la copie de prod c44cb994d85e reste dans
+   `~/projets/_orientai-ref/metiers/audit-2026-10-06/base_prod_c44cb994d85e.sqlite`). Copies et mesures :
+   `~/projets/_orientai-ref/couverture-lots12/` (bases, base relue simulée `4e615e08b4e9`, sorties c1/c5).
+   Construire : `PYTHONPATH=. python -m src.collect.base_etape_c --sortie <dossier> --sans-copie-resultats` (58 s ; une
+   à la fois). Témoin : le code d'avant redonne `4d0624541bda` (canonique de prod).
+
+## Mesures (scripts : `docs/couverture/mesures/`, c1/c5 de Jarvis paramétrés par `COUV_BASE`, `COUV_OUT`)
+
+| | Ancienne (prod) | Construite (propose invisibles) | Relecture simulée |
+|---|---|---|---|
+| maths, complètes / >= 1 métier | 25,1 % / 62,3 % | identique | identique |
+| info | 0,8 % / 3,0 % | 2,2 % / 9,0 % (licences par les masters maths compatibles) | 23,7 % / 32,5 % |
+| santé | 0 % / 0 % | 0 % / 0 % | 38,6 % / 44,4 % (IFSI 344/344, diplômes 185/185, BTS 111/111 ; PASS/LAS hors lot) |
+
+Info relu, reste : masters 39 sans métier (MIAGE avant l'alias ; à remesurer après l'alias), BTS/BUT/titres (hors lot).
+Outil `metiers` sur les appels du banc du 07/10, nouveau code, ancienne base contre nouvelle (`diff_sorties_metiers_bases.py`) :
+82 appels identiques, 28 lignes changées, **toutes expliquées** (22 lignes de licences compatibles et 6 de « mentions
+proches » : nouvelles mentions de licence des doubles info) ; effet du code seul : le message d'erreur d'une mention
+invalide (« ... ou le diplôme de santé »), 4 appels MPSI.
+
+## En cours au checkpoint
+
+Suite de tests sur la NOUVELLE base (`METIERS_BASE=$PWD/data/processed/base_etape_c.sqlite`) : 5 échecs, tous des
+comptes mesurés sur l'ancienne base, à recompter et expliquer (pas à remplacer à l'aveugle) :
+- `test_fil_maths.py::test_vue_cache_les_liens_rejetes...` : `seconde_mention_double_licence` dans `lien_lu` 36 -> 46 ;
+- `test_fil_maths.py::test_insertion_des_masters_rendue...` : masters avec `paysage_mention_master` valide 172 -> 453
+  (masters info rattachés à leur insertion par la règle validée 11360 : à vérifier que c'est voulu) ;
+- `test_socle_debouches.py::test_vue_ne_rend_aucun_lien_a_relire` : liens cachés 34 -> 674 (640 santé `propose` + ...) ;
+- `test_metiers_v06_prototype.py::test_identifiants_distincts_et_stables` : 974 -> 1374 enregistrements (nouvelles
+  compatibilités `c-` des licences des doubles, liens `m-` santé et info) ; vérifier toujours 0 collision ;
+- `test_metiers.py::test_api_v2h...` et les tests d'empreinte : `src_v2_sha` à recalculer à la fin (et `ATTENDU`,
+  `empreintes_attendues.json` : nouveau code ET nouvelle base `e9bac15950bd` / `8403a226d37b`).
+Déjà mis à jour : `test_metiers.py` (cible du nouveau levier, alias MIAGE `propose`).
+
+## Reste à faire (ordre de l'ordre)
+
+1. Finir les tests ci-dessus ; ajouter `tests/test_couverture_lots12.py` : témoins + (IFSI vers infirmier/ère, BTS
+   diététique vers diététicien/ne, licence Informatique vers développeur/euse, après relecture simulée sur copie) et −
+   (licence Droit simple non rattachée à INFORMATIQUE, LAS info non rattachée, FOR.6592 jointe à rien, LLCER `psup:24026`
+   en alarme, aucune étape depuis un noeud info) ; règle de la table (manipulateur/trice oui, IBODE et IPA non).
+2. Remesurer c5 après l'alias MIAGE ; vérifier le 453 des insertions de masters.
+3. Notes de sources dans la table (colonne `note`) : sources de Jarvis (section ci-dessus).
+4. **Liste de relecture pour Matteo** (point 4) : par diplôme, métiers proposés, FOR/MET + lien Onisep, lisible, courte ;
+   sections « à trancher » (assistant/e médical/e...) et annexe des 69 fiches UAI ; alias MIAGE ; 5 mentions de doubles
+   sans FOR (Droit-Info, Éco-Maths, Info-SV, MPSI, MSV).
+5. `couverture.py --verifier`, `metiers_fiches --verifier`, `correspondance_sante --verifier`.
+6. Empreintes (`src_v2_sha`, base) ; suite complète verte réseau coupé.
+7. Procédure de prod (nouvelle base sur le volume dans un dossier NEUF, variable `ORIENTIA_BASE_C_PATH`, code ; retour
+   arrière : variable vers `base_c_20261005_metiers` ET revert ; Railway retire l'ancien déploiement) ; rien sans go.
+8. Backlog et REPRISE avec mesures, dont lots 3 à 8 de l'état des lieux et la correction SIO.
+9. order-done à Jarvis.
+
+## Pièges connus
+
+- Ne jamais construire deux bases en parallèle (mémoire). Construire hors de l'arbre (`--sortie`), installer ensuite.
+- `formations_etape_b2.json` du worktree est un LIEN vers le dépôt principal : le lire seulement.
+- Le lexique des métiers (F2) ne lit que `metier_lu` : rien ne change avant la relecture de Matteo.
+- Les étapes relues sont celles du fil MATHS : ne jamais les étendre implicitement.
+- Le relecteur doit valider deux fichiers pour un diplôme de santé : la ligne de `correspondance_for_sante.csv` ET la ligne
+  de `relecture_mentions.csv` de son noeud (sinon les liens restent `propose`).

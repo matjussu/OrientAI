@@ -50,6 +50,10 @@ SOURCE_FICHES = "onisep_ideo_fiches_metiers"
 SOURCE_ACTIONS = "onisep_ideo_actions_es"
 SOURCE_ROME = "rome_4_0_v61"
 SOURCE_RNCP = "rncp_export_2026_10"
+# Couverture, lot 2 (ordre 2026-10-07-1611) : diplômes de santé vers leur formation Onisep (correspondance_sante.py).
+CLE_SANTE = "dom:aff:sante"
+TYPES_SANTE = ("ifsi", "diplome_sante", "bts")
+REGLE_SANTE = "correspondance_for_sante_2026"
 # v0.3 : les trois étapes génériques ont un type de noeud à elles, `etape` (un fait n'a qu'un type de portée, T-PORTEE ;
 # et une étape générique n'est pas une mention qui porte des fiches). `nature` dit ce qu'est l'étape.
 ETAPES = {"concours": "etape:capes_externe:mathematiques",
@@ -198,6 +202,8 @@ class ReferencesMetiers:
     alias: dict[str, dict] = field(default_factory=dict)       # noeud de mention -> ligne d'alias
     etapes: list[dict] = field(default_factory=list)
     noms: list[dict] = field(default_factory=list)             # v0.4 bis : noms de métier relus (absents de la source)
+    # Couverture, lot 2 : noeud de diplôme de santé -> ligne de `correspondance_for_sante.csv` (une FOR par ligne).
+    sante: dict[str, dict] = field(default_factory=dict)
 
     @classmethod
     def charger(cls) -> "ReferencesMetiers":
@@ -216,7 +222,14 @@ class ReferencesMetiers:
             if (x["mention_noeud"], x["metier"]) in r.decides:
                 raise ValueError(f"liens_metiers_decides.csv : décision en double {x['mention_noeud']} -> {x['metier']}")
             r.decides[(x["mention_noeud"], x["metier"])] = x
-        for x in [*r.relecture.values(), *r.alias.values(), *r.etapes, *r.decides.values(), *r.noms]:
+        for x in lire_csv(REFERENCES / "correspondance_for_sante.csv"):
+            if not x["noeud"]:
+                continue                                  # ligne sans correspondance : aucun noeud, aucun lien
+            if x["noeud"] in r.sante:
+                raise ValueError(f"correspondance_for_sante.csv : noeud en double {x['noeud']}")
+            r.sante[x["noeud"]] = x
+        for x in [*r.relecture.values(), *r.alias.values(), *r.etapes, *r.decides.values(), *r.noms,
+                  *r.sante.values()]:
             if x["statut"] == "valide" and (not x["relu_par"] or not x["relu_le"]):
                 raise ValueError(f"ligne valide sans relecteur ni date : {x}")
         return r
@@ -224,7 +237,8 @@ class ReferencesMetiers:
     @staticmethod
     def fichiers() -> list[Path]:
         return [REFERENCES / n for n in ("relecture_mentions.csv", "alias_mention_metier.csv", "etapes_relevees.csv",
-                                         "liens_metiers_decides.csv", "noms_metiers_relus.csv")] \
+                                         "liens_metiers_decides.csv", "noms_metiers_relus.csv",
+                                         "correspondance_for_sante.csv")] \
             + sorted(PAGES.glob("*"))
 
 
@@ -239,6 +253,8 @@ def statut_lien_mention(refs: ReferencesMetiers, mention: str, alias: bool, meti
     if r is None:
         return {"statut": "propose", "relu_par": None, "relu_le": None}
     if alias and refs.alias[mention]["statut"] != "valide":
+        return {"statut": "propose", "relu_par": None, "relu_le": None}
+    if mention in refs.sante and refs.sante[mention]["statut"] != "valide":
         return {"statut": "propose", "relu_par": None, "relu_le": None}
     return {"statut": r["statut"], "relu_par": r["relu_par"] or None, "relu_le": r["relu_le"] or None}
 
@@ -299,10 +315,13 @@ class Metiers:
             "regle_version": self.c.version(regle), "relu_par": relu_par, "relu_le": relu_le, "preuve": preuve,
             "motif": motif, "ordre": None, "raison_affichee": None, "role": None, "source_id": source_id}, "lien")
 
-    def mentions(self) -> dict[str, tuple[str, str]]:
+    def mentions(self, cles: tuple[str, ...] | None = None) -> dict[str, tuple[str, str]]:
         """Mentions nationales atteintes par le fil (liens `releve_de` des fiches du périmètre) : noeud -> (niveau,
-        mention normée), lues sur le graphe en mémoire."""
+        mention normée), lues sur le graphe en mémoire. `cles` restreint aux fiches de ces affichages."""
         perimetre = set(self.fil.perimetre)
+        if cles is not None:
+            from src.collect.graphe_fil_maths import perimetre as perimetre_affichage
+            perimetre &= set().union(*(perimetre_affichage(self.g, c) for c in cles))
         out = {}
         for (de, vers, nat), li in self.g.lien.items():
             if nat == "releve_de" and de in perimetre and vers.startswith("dn:") and li["statut"] in EXPOSES:
@@ -352,7 +371,9 @@ class Metiers:
     def mention_vers_metiers(self, mentions: dict[str, tuple[str, str]]) -> None:
         for noeud, (niveau, men) in sorted(mentions.items()):
             alias = self.refs.alias.get(noeud)
-            if alias:
+            if noeud in self.refs.sante:
+                fos, preuve_jointure = {self.refs.sante[noeud]["FOR"]}, f"correspondance_for_sante.csv:{noeud}"
+            elif alias:
                 fos, preuve_jointure = {alias["FOR"]}, f"alias_mention_metier.csv:{noeud}"
             else:
                 fos, preuve_jointure = self.index.get(libelle_for_attendu(niveau, men), set()), "jointure exacte"
@@ -410,11 +431,46 @@ class Metiers:
             else:
                 self.comptes["etape_faits_a_relire"] += 1
 
+    def sante(self) -> dict[str, tuple[str, str]]:
+        """Couverture, lot 2 : chaque fiche de santé (rangement principal Santé, type de la table) vers le noeud de son
+        diplôme, par la filière exacte d'une ligne de `correspondance_for_sante.csv` ; noeud -> (niveau, spécialité)."""
+        from src.collect.graphe_fil_maths import perimetre
+        par_filiere = {(x["type"], x["filiere"]): x for x in self.refs.sante.values()}
+        out: dict[str, tuple[str, str]] = {}
+        for fid in sorted(perimetre(self.g, CLE_SANTE)):
+            f = self.fil.formations.get(fid) or {}
+            x = par_filiere.get((f.get("type"), f.get("filiere")))
+            if x is None:
+                if f.get("type") in TYPES_SANTE:
+                    self.comptes["sante_fiches_sans_ligne"] += 1
+                    self.alarmes.append(f"santé : fiche sans ligne de correspondance : {fid} « {f.get('filiere')} »")
+                continue
+            noeud = x["noeud"]
+            if noeud not in self.g.noeud:
+                self.g.ajouter_noeud(noeud, "diplome_national", x["libelle_for"], REGLE_SANTE,
+                                     type_formation=x["niveau"],
+                                     attributs={"niveau": x["niveau"], "source": SOURCE_FICHES, "FOR": x["FOR"]})
+                # L'identifiant `onisep_for` est posé par `mention_vers_metiers`, avec sa source (Idéo-Actions ou fiches).
+            self._lien(fid, noeud, "releve_de", REGLE_SANTE, source_id="parcoursup_2025",
+                       preuve=f"filière Parcoursup « {f['filiere']} » ; correspondance_for_sante.csv:{noeud}",
+                       statut=x["statut"], relu_par=x["relu_par"] or None, relu_le=x["relu_le"] or None)
+            self.comptes["sante_fiches_reliees"] += 1
+            out[noeud] = (x["niveau"], noeud.split(":", 2)[2])
+        return out
+
     def construire(self) -> None:
         mentions = self.mentions()
         self.comptes["mentions"] = len(mentions)
         self.mention_vers_metiers(mentions)
-        self.etapes(mentions)
+        # Les étapes génériques relues (CAPES de mathématiques, M2E, doctorat en mathématiques ; etapes_relevees.csv,
+        # « *licences_fil », « *masters_fil ») restent celles du fil des MATHS : la couverture info (lot 1) ne les étend
+        # pas. Mesure du 07/10 : sans cette restriction, les 300 masters info atteignaient enseignant-chercheur par le
+        # doctorat en mathématiques, et les licences Droit ou Lettres le CAPES de mathématiques.
+        from src.collect.graphe_fil_maths import CLE_AFFICHAGE
+        self.etapes(self.mentions((CLE_AFFICHAGE,)))
+        sante = self.sante()
+        self.comptes["sante_diplomes"] = len(sante)
+        self.mention_vers_metiers(sante)
 
     def meta(self) -> dict:
         return {"comptes": dict(sorted(self.comptes.items()))}
@@ -514,6 +570,10 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
             a = refs.alias.get(de)
             if a is None or a["FOR"] != fo:
                 exact.append((de, vers, f"alias absent ou autre FOR ({fo})"))
+        elif jointure.startswith("correspondance_for_sante.csv:"):
+            x = refs.sante.get(de)
+            if x is None or x["FOR"] != fo or x["libelle_for"] != lib:
+                exact.append((de, vers, f"ligne de santé absente ou autre FOR ({fo})"))
         elif de not in mention or norme_libelle(lib) != libelle_for_attendu(de.split(":")[1], mention[de]):
             exact.append((de, vers, f"« {lib} » n'est pas la mention de {de}"))
     relu = []
@@ -546,7 +606,17 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
         a, att = json.loads(attributs or "{}"), attendus.get(noeud.removeprefix("met:"))
         if att is None or any(a.get(k) != v for k, v in att.items()):
             noms.append((noeud, sorted(set(a.get("noms") or []) ^ set((att or {}).get("noms") or []))[:3]))
+    # Couverture, lot 2 : chaque lien d'une fiche de santé vers son diplôme a sa source et sa preuve, et la filière de la
+    # fiche est celle de la ligne de correspondance que nomme la preuve.
+    sante = []
+    for de, vers, src, preuve, filiere in q(
+            "SELECT l.de, l.vers, l.source_id, l.preuve, f.filiere FROM lien l LEFT JOIN formation f ON f.id = l.de "
+            "WHERE l.regle_id = ?", REGLE_SANTE):
+        x = refs.sante.get(vers)
+        if not src or not preuve or x is None or x["filiere"] != filiere or f"correspondance_for_sante.csv:{vers}" not in preuve:
+            sante.append((de, vers, filiere))
     fautes = {
+        "T-SANTE-RELEVE": sante[:5],
         "T-METIER-NOMS": noms[:5],
         "T-METIER-EXACT": exact[:5],
         "T-METIER-RELU": relu[:5],
@@ -630,6 +700,11 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         # Le lien qu'une décision de Matteo désigne disparaît : la décision ne décide plus rien.
         de, vers = sorted(ReferencesMetiers.charger().decides)[0]
         con.execute("DELETE FROM lien WHERE de = ? AND vers = ? AND nature IN ('accessible_avec', 'rncp_vise')", (de, vers))
+    elif nom == "metier_sante_autre_diplome":
+        # Couverture, lot 2 : une fiche de santé pointe le diplôme d'une autre filière (la preuve, elle, ne change pas).
+        de, vers = un("SELECT de, vers FROM lien WHERE regle_id = ? ORDER BY de", REGLE_SANTE)
+        autre = un("SELECT DISTINCT vers FROM lien WHERE regle_id = ? AND vers <> ? ORDER BY vers", REGLE_SANTE, vers)[0]
+        con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers = ? AND regle_id = ?", (autre, de, vers, REGLE_SANTE))
     elif nom == "metier_nom_invente":
         # Un nom écrit à la main, sans la source ni une ligne de noms_metiers_relus.csv (depuis 11562, « professeur de
         # mathématiques » est relu : le sabotage prend un nom que personne n'a relu).

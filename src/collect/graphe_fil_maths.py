@@ -47,6 +47,11 @@ PDF = REFERENCES / "sources/bo_esr_2026_29_annexe_compat_licence_master.pdf"
 LIENS_DECIDES = REFERENCES / "liens_fil_decides.csv"
 URL_PDF = "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf"
 CLE_AFFICHAGE = "dom:aff:maths"
+# Couverture, lot 1 (ordre 2026-10-07-1611, conception `docs/couverture/CONCEPTION-lots-1-2.md`, validée par Jarvis) : la
+# même règle s'applique aux licences et aux masters dont le rangement principal s'affiche « Informatique » (libellé relu
+# par Matteo, 11302).
+CLES_PERIMETRE = (CLE_AFFICHAGE, "dom:aff:info")
+CLES_VUE_PERIMETRE = ("maths", "info")
 EXPOSES = ("exact_code", "valide")
 # Règles dont le statut vient d'une ligne de référence relue (validation par règle, contrat 16.5 et 17).
 REGLES_RELUES = ("seconde_mention_double_licence", "paysage_mention_master")
@@ -330,7 +335,7 @@ class FilMaths:
                 self.comptes["insertion_avec_taux"] += 1
 
     def construire(self) -> None:
-        fiches = perimetre(self.g)
+        fiches = set().union(*(perimetre(self.g, cle) for cle in CLES_PERIMETRE))
         licences = sorted(f for f in fiches if self.formations.get(f, {}).get("type") == "licence")
         masters = sorted(f for f in fiches if self.formations.get(f, {}).get("type") == "master")
         self.perimetre = licences + masters
@@ -442,7 +447,11 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
                 (l.nature = 'releve_de' AND a.type_noeud = 'formation' AND a.type_formation = b.type_formation
                  AND b.type_formation IN ('licence', 'master'))
              OR (l.nature = 'compatible_reglementaire' AND a.type_noeud = 'diplome_national'
-                 AND a.type_formation = 'licence' AND b.type_formation = 'master')) LIMIT 5""")
+                 AND a.type_formation = 'licence' AND b.type_formation = 'master')
+             -- Couverture, lot 2 : une fiche de santé vers le diplôme de sa ligne de correspondance (graphe_metiers).
+             OR (l.nature = 'releve_de' AND l.regle_id = 'correspondance_for_sante_2026' AND a.type_noeud = 'formation'
+                 AND a.type_formation IN ('ifsi', 'diplome_sante', 'bts')
+                 AND b.type_formation IN ('diplome_etat', 'certificat_capacite', 'dts', 'bts'))) LIMIT 5""")
         + q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
             JOIN noeud b ON b.noeud_id = l.vers WHERE l.nature = 'compatible_reglementaire'
             AND (a.type_noeud <> 'diplome_national' OR b.type_noeud <> 'diplome_national') LIMIT 5"""),
@@ -461,9 +470,13 @@ def perimetre_ecarts(con: sqlite3.Connection) -> list:
         return [("meta fil_maths absente : périmètre de la construction inconnu",)]
     memoire = set(json.loads(ecrit[0])["perimetre"])
     vue = {r[0] for r in con.execute("""SELECT DISTINCT r.id FROM rangement_lu r JOIN formation f ON f.id = r.id
-        WHERE r.role = 'principal' AND r.cle = 'maths' AND f.type IN ('licence', 'master')""")}
+        WHERE r.role = 'principal' AND r.cle IN ({}) AND f.type IN ('licence', 'master')""".format(
+        ", ".join(repr(c) for c in CLES_VUE_PERIMETRE)))}
+    # Les mentions de licence et de master seules : les diplômes de santé (lot 2, `graphe_metiers.Sante`) ont leur
+    # propre règle et leur propre contrôle.
     relies = {r[0] for r in con.execute("""SELECT DISTINCT l.de FROM lien l JOIN noeud b ON b.noeud_id = l.vers
-        WHERE b.type_noeud = 'diplome_national' AND l.nature = 'releve_de'""")}
+        WHERE b.type_noeud = 'diplome_national' AND l.nature = 'releve_de'
+        AND (b.noeud_id LIKE 'dn:licence:%' OR b.noeud_id LIKE 'dn:master:%')""")}
     return ([(x, "dans la vue, pas dans la construction") for x in sorted(vue - memoire)]
             + [(x, "dans la construction, pas dans la vue") for x in sorted(memoire - vue)]
             + [(x, "relié au fil hors périmètre") for x in sorted(relies - memoire)])[:5]

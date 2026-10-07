@@ -48,6 +48,7 @@ CIBLES = {
     "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT",
     "etape_transition_echue": "T-ETAPE-PERIODE",
     "metier_nom_invente": "T-METIER-NOMS",
+    "metier_sante_autre_diplome": "T-SANTE-RELEVE",       # couverture, lot 2 (ordre 2026-10-07-1611)
 }
 SIMULATION = "simulation-test"
 
@@ -118,7 +119,8 @@ def test_relecture_11546_recopiee():
     assert len(refs.relecture) == 23
     assert {(x["statut"], x["relu_par"], x["message"]) for x in refs.relecture.values()} == {("valide", "Matteo", "11546")}
     assert {(x["FOR"], x["statut"], x["relu_par"]) for x in refs.alias.values()} == {
-        ("FOR.10455", "valide", "Matteo"), ("FOR.11886", "valide", "Matteo")}
+        ("FOR.10455", "valide", "Matteo"), ("FOR.11886", "valide", "Matteo"),
+        ("FOR.10998", "propose", "")}       # MIAGE, couverture lot 1 (07/10) : à relire par Matteo
     assert {(m, x["statut"]) for (_, m), x in refs.decides.items()} == {
         ("met:MET.554", "rejete"), ("met:MET.436", "rejete"), ("met:MET.28", "rejete"), ("met:MET.762", "rejete")}
 
