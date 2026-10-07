@@ -80,10 +80,12 @@ def test_vue_cache_les_liens_rejetes_et_la_source_non_etablie(tmp_path):
                        "AND l.nature = lu.nature WHERE l.statut NOT IN ('exact_code', 'valide')").fetchone()[0] == 0
     caches = con.execute("SELECT count(*) FROM lien WHERE regle_id = 'seconde_mention_double_licence' "
                          "AND statut = 'rejete'").fetchone()[0]
-    assert caches == 6, "les 6 liens retirés doivent exister en rejete : sinon le filtre ne serait pas éprouvé"
+    # 6 retirés par 11360 (maths) + 6 par 11784 (doubles info de Paris-Saclay, même motif) ; 36 lus pour les maths + 4
+    # doubles info validées par 11784.
+    assert caches == 12, "les liens retirés doivent exister en rejete : sinon le filtre ne serait pas éprouvé"
     assert con.execute("SELECT count(*) FROM lien_lu WHERE regle_id = 'seconde_mention_double_licence'").fetchone()[0] \
         == con.execute("SELECT count(*) FROM lien WHERE regle_id = 'seconde_mention_double_licence' "
-                       "AND statut = 'valide'").fetchone()[0] == 36
+                       "AND statut = 'valide'").fetchone()[0] == 40
     copie = tmp_path / "base.sqlite"
     shutil.copyfile(VRAIE_BASE, copie)
     c = sqlite3.connect(copie)
@@ -110,11 +112,13 @@ def test_licence_mathematiques_vers_ses_masters():
 
 @SANS_BASE
 def test_insertion_des_masters_rendue_par_ses_seuls_liens_valides():
-    # Règle 11.5 validée (11360) : les 172 masters rattachés lisent leur insertion, et eux seuls parmi les masters.
+    # Règle 11.5 validée sur les maths (11360, 172 masters) puis sur l'info (11784, 281 masters, ligne à part) : les
+    # masters rattachés lisent leur insertion, et eux seuls parmi les masters ; chacun porte la relecture de SON périmètre.
     con = lecture(VRAIE_BASE)
-    rattaches = {r[0] for r in con.execute("SELECT de FROM lien WHERE regle_id = 'paysage_mention_master' "
-                                           "AND statut = 'valide' AND relu_par = 'Matteo (11360)'")}
-    assert len(rattaches) == 172
+    par = {qui: {r[0] for r in con.execute("SELECT de FROM lien WHERE regle_id = 'paysage_mention_master' AND statut = "
+                                           "'valide' AND relu_par = ?", (qui,))} for qui in ("Matteo (11360)", "Matteo (11784)")}
+    assert len(par["Matteo (11360)"]) == 172 and len(par["Matteo (11784)"]) == 281
+    rattaches = par["Matteo (11360)"] | par["Matteo (11784)"]
     lus = {r[0] for r in con.execute("SELECT DISTINCT i.id FROM insertion_lue i JOIN formation f ON f.id = i.id "
                                      "WHERE f.type = 'master'")}
     assert lus == rattaches
@@ -240,7 +244,7 @@ def test_decision_sur_un_lien_absent_rougit_t_fil_decide():
     # liens_fil_decides.csv (Matteo 11360) : une décision qui ne désigne aucun lien construit ne décide rien.
     con = lecture(VRAIE_BASE)
     refs = fil.ReferencesFil.charger()
-    assert len(refs.decides) == 6 and "T-FIL-DECIDE" not in fil.controler(con, refs)
+    assert len(refs.decides) == 16 and "T-FIL-DECIDE" not in fil.controler(con, refs)   # 6 de 11360, 10 de 11784
     refs.decides[("psup:28849", fil.id_mention("licence", "Droit"), "seconde_mention_double_licence")] = {
         "statut": "rejete", "relu_par": "test", "relu_le": "2026-10-04"}
     assert "T-FIL-DECIDE" in fil.controler(con, refs)

@@ -32,10 +32,13 @@ PRECISION_SENS = ("L'Onisep cite ce diplôme comme formation minimale pour exerc
                   "ce que font les diplômés.")
 LIBELLE_APRES_MASTER = "Après un master {mention}, l'Onisep cite"
 SANS_SALAIRE = "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
-PAS_RELIE = "je n'ai pas encore relié cette formation à des métiers (seul le fil des maths l'est, après relecture)."
+# Couverture, lots 1 et 2 (07/10) : « seul le fil des maths » était devenu faux ; sont reliées, après relecture de Matteo,
+# les licences et masters des maths et de l'informatique, et des diplômes de santé (11546, 11784).
+RELIES = "les licences et masters des maths et de l'informatique, et des diplômes de santé"
+PAS_RELIE = f"je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : {RELIES})."
 SANS_METIER_DIRECT = "l'Onisep ne décrit pas de métier pour cette mention seule"
-METIER_PAS_RELIE = ("« {metier} » : je n'ai pas encore relié ce métier aux formations de ma base (seul le fil des maths "
-                    "l'est, après relecture).")
+METIER_PAS_RELIE = ("« {metier} » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après "
+                    f"relecture : {RELIES}).")
 PLUSIEURS_FICHES = ("« {metier} » est le nom de plusieurs fiches métiers de l'Onisep ; je ne choisis pas à ta place. "
                     "Fiches :")
 NOM_NON_EXACT = ("« {metier} » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom contient ces "
@@ -49,9 +52,9 @@ SOURCE_ETAPES_V04 = ("L'Onisep ne porte que la fiche du métier (niveau d'accès
                      "n'est pas une « formation minimale » au sens de l'Onisep.")
 # v0.5 (contrat 14, G1, M3, M4) : la sortie métier vers parcours se lit par blocs de source.
 BLOC_ONISEP = "Selon l'Onisep, formation minimale requise pour ce métier, parmi les mentions de ma base :"
-LISTE_LIMITEE = ("Liste limitée aux mentions de ma base reliées au fil des maths ; la fiche Onisep cite d'autres "
+LISTE_LIMITEE = ("Liste limitée aux formations de ma base déjà reliées ; la fiche Onisep cite d'autres "
                  "formations (voir sa voie d'accès ci-dessous).")
-LISTE_LIMITEE_SANS_VOIE = ("Liste limitée aux mentions de ma base reliées au fil des maths ; la fiche Onisep peut citer "
+LISTE_LIMITEE_SANS_VOIE = ("Liste limitée aux formations de ma base déjà reliées ; la fiche Onisep peut citer "
                            "d'autres formations.")
 BLOC_COMPAT = ("Selon le MESR (arrêté du 29/06/2026, liste officielle de compatibilité licence vers master ; ce n'est pas "
                "l'Onisep), licences compatibles avec chacun de ces masters :")

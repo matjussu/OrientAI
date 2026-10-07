@@ -148,9 +148,8 @@ def test_vue_ne_rend_aucun_lien_a_relire():
     valides_fil = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'valide' "
                                              "AND regle_id = 'paysage_mention_master'")}
     # Témoins : 34 rejets (19 bachelors, 15 doubles diplômes) et 5 liens relus valides (décisions de Matteo 11277) ;
-    # fil : 172 masters des maths rattachés, règle validée par Matteo (11360) sur leur échantillon ; 281 masters info
-    # rattachés par la même règle, propose : la validation est bornée à son périmètre (lot 1, base fd3bd2fd7032).
-    assert len(caches) == 34 and len(valides) == 5 and len(caches_fil) == 281 and len(valides_fil) == 172
+    # fil : 172 masters des maths (11360) et 281 masters info (11784, ligne de son périmètre) rattachés, aucun à relire.
+    assert len(caches) == 34 and len(valides) == 5 and len(caches_fil) == 0 and len(valides_fil) == 453
     rendus = {r[0] for r in con.execute("SELECT DISTINCT id FROM insertion_lue")}
     assert not caches & rendus and valides <= rendus and valides_fil <= rendus and not caches_fil & rendus
 

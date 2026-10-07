@@ -1,8 +1,9 @@
 """Couverture, lots 1 et 2 (ordre 2026-10-07-1611, `docs/couverture/CONCEPTION-lots-1-2.md`, section 5, critère 3) :
 témoins positifs et négatifs sur la base construite, et règle de la table de correspondance santé.
 
-Identifiants relevés par requête sur la base fd3bd2fd7032 (07/10), jamais tapés de mémoire. Les témoins qui demandent
-l'état relu le simulent sur une COPIE (même procédé que tests/test_metiers.py) : la relecture de Matteo n'a pas eu lieu.
+Identifiants relevés par requête sur la base fd3bd2fd7032 (07/10), jamais tapés de mémoire. Depuis la relecture de Matteo
+(11782, 11784, recopiée par docs/couverture/relecture_11784.py), la base porte l'état relu ; le témoin négatif retire la
+relecture d'un diplôme sur une COPIE (même procédé que tests/test_metiers.py).
 """
 from __future__ import annotations
 
@@ -19,7 +20,6 @@ from src.collect import graphe_metiers as gm
 
 RACINE = Path(__file__).resolve().parents[1]
 BASE = Path(os.environ.get("METIERS_BASE", RACINE / "data/processed/base_etape_c.sqlite"))
-SIMULATION = "simulation-test"
 
 
 def _base_sante() -> bool:
@@ -43,15 +43,15 @@ def lecture(p: Path) -> sqlite3.Connection:
     return sqlite3.connect(f"file:{p}?mode=ro", uri=True)
 
 
-def relue(tmp_path: Path, noeud: str) -> sqlite3.Connection:
-    """Copie où les deux relectures d'un diplôme sont simulées : sa ligne de table (liens releve_de des fiches) et sa
-    ligne de relecture des métiers (liens accessible_avec)."""
+def non_relue(tmp_path: Path, noeud: str) -> sqlite3.Connection:
+    """Copie où la relecture d'un diplôme est retirée : ses liens de fiches (releve_de) et de métiers (accessible_avec)
+    repassent `propose`, l'état d'avant la réponse de Matteo."""
     c = tmp_path / "base.sqlite"
     shutil.copyfile(BASE, c)
     with sqlite3.connect(c) as con:
-        con.execute("UPDATE lien SET statut = 'valide', relu_par = ?, relu_le = '2026-10-07' WHERE statut = 'propose' "
+        con.execute("UPDATE lien SET statut = 'propose', relu_par = NULL, relu_le = NULL WHERE statut = 'valide' "
                     "AND ((nature = 'releve_de' AND vers = ?) OR (nature = 'accessible_avec' AND de = ?))",
-                    (SIMULATION, noeud, noeud))
+                    (noeud, noeud))
     return lecture(c)
 
 
@@ -68,8 +68,18 @@ def metiers_de_fiche(con: sqlite3.Connection, fiche: str) -> set[str]:
     ("psup:10658", "dn:bts:DIETETIQUE ET NUTRITION", "diététicien/ne"),         # BTS diététique et nutrition
 ])
 def test_sante_atteint_son_metier_apres_relecture_seulement(fiche, noeud, metier, tmp_path):
-    assert metier not in metiers_de_fiche(lecture(BASE), fiche), "propose : rien d'exposé avant la relecture"
-    assert metier in metiers_de_fiche(relue(tmp_path, noeud), fiche)
+    assert metier in metiers_de_fiche(lecture(BASE), fiche)
+    assert metier not in metiers_de_fiche(non_relue(tmp_path, noeud), fiche), "propose : rien d'exposé sans relecture"
+
+
+@SANS_BASE
+def test_retraits_de_11784_non_rendus():
+    con = lecture(BASE)
+    for de, met in (("dn:diplome_etat:INFIRMIER", "met:MET.7819"), ("dn:licence:LETTRES", "met:MET.44")):
+        assert con.execute("SELECT statut, relu_par FROM lien WHERE de = ? AND vers = ? AND nature = 'accessible_avec'",
+                           (de, met)).fetchone() == ("rejete", "Matteo")
+        assert con.execute("SELECT count(*) FROM metier_lu WHERE de = ? AND metier = ?", (de, met)).fetchone() == (0,)
+    assert "infirmier/ère" in metiers_de_fiche(con, "psup:23015")       # le reste du diplôme est rendu
 
 
 @SANS_BASE
@@ -136,7 +146,8 @@ def _table() -> list[dict]:
 
 def test_table_une_for_par_filiere_et_variantes_ecartees():
     t = _table()
-    assert len(t) == 14 and len({x["FOR"] for x in t}) == 14 and all(x["statut"] == "propose" for x in t)
+    assert len(t) == 14 and len({x["FOR"] for x in t}) == 14
+    assert {(x["statut"], x["relu_par"], x["message"]) for x in t} == {("valide", "Matteo", "11782, 11784")}
     assert sum(int(x["fiches"]) for x in t) == 640
     fors = {x["FOR"] for x in t}
     assert {"FOR.1112", "FOR.6827"} <= fors                                    # manipulateur : D.E et DTS
@@ -157,3 +168,16 @@ def test_regle_meme_type_memes_mots():
     assert meme("FOR.2378", "FOR.2378")                        # D.E infirmier
     assert not meme("FOR.2378", "FOR.7664")                    # bloc opératoire
     assert not meme("FOR.2378", "FOR.6592")                    # pratique avancée
+
+
+def test_relecture_11784_recopiee():
+    from src.collect import graphe_fil_maths as fil
+    refs = gm.ReferencesMetiers.charger()
+    assert len([x for x in refs.relecture.values() if x["message"] == "11782, 11784"]) == 21
+    assert {(m, x["statut"]) for (_, m), x in refs.decides.items() if x["message"] == "11782, 11784"} == {
+        ("met:MET.7819", "rejete"), ("met:MET.44", "rejete")}
+    f = fil.ReferencesFil.charger()
+    assert {(x["perimetre"], x["relu_par"]) for x in f.relues["paysage_mention_master"]} == {
+        ("maths", "Matteo (11360)"), ("info", "Matteo (11784)")}
+    d = [x for x in f.decides.values() if x["relu_par"] == "Matteo (11784)"]
+    assert len(d) == 10 and sum(x["statut"] == "rejete" for x in d) == 6
