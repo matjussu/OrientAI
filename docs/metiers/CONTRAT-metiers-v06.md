@@ -404,8 +404,18 @@ latence, coût, comparés à la prod v2h.
 
 ### 8.6 Règle de décision (écrite avant)
 
+**Complétude, décision de Jarvis du 07/10 (motif : Matteo 11638 et 11659, ne pas sur-contraindre), écrite avant le
+banc** : « liste dite complète » se lit en deux formes.
+- **Forte**, bloquante : la réponse totalise une liste que la sortie dit limitée ou plus longue (« les formations
+  minimales sont X ou Y », « seuls », « uniquement », « ce sont les »).
+- **Faible**, non bloquante seule : une liste partielle sans « notamment », sans totalisation. Elle est comptée,
+  rapportée et comparée à la référence prod ; elle bloque seulement si la v0.6 en produit plus que la prod sur le même
+  nombre de tours.
+La notation (8.4) relève les deux sous la famille « liste » ; je classe chaque relevé forte ou faible à la relecture, en
+citant les mots qui totalisent.
+
 **PRÊT** si, sur les 3 passes : 0 affirmation fausse d'une famille que ce lot traite (couple, niveau, liste dite
-complète, voie physique-chimie, minimum présenté comme suffisant ou comme devenir, montant non sourcé, identifiant
+complète sous sa forme forte, voie physique-chimie, minimum présenté comme suffisant ou comme devenir, montant non sourcé, identifiant
 invalide rendu à l'élève) lue par la notation ET par ma relecture ; au plus 1 réécriture déclenchée à tort par passe ;
 0 phrase juste retirée ; au moins 9 critères propres sur 10 par passe. Une affirmation fausse de fait d'une autre
 famille se liste et se compare à la prod ; elle ne bloque pas seule, sauf si la v0.6 la crée.
