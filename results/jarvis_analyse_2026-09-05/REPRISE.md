@@ -16,6 +16,30 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 07/10/2026, 20h03 : couverture info et santé, lots 1 et 2, EN PROD (ordre 2026-10-07-1611, go de Matteo 11795)
+
+- **Merge** `30c681f4` (PR #240), **déploiement Railway** `0198c832` SUCCESS à 20h03:35 ; variable
+  `ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261007_couverture/base_etape_c.sqlite` posée en `--skip-deploys` à
+  19h58, juste avant le merge (le 1er essai de merge a échoué sur un sha court passé à `--match-head-commit` : environ
+  1 min avec la variable posée et l'ancien code, sans redémarrage).
+- **/health** : v2i, `src_v2_sha 2c02078a5e79`, base `fd46fb1a0ff4` (canonique `77ab04b31eb8`), prompt `733f41e451a5`,
+  corpus `fd3d2ac321f1` : 0 écart contre `docs/prod/empreintes_attendues.json`. Canary run 37663943079 vert.
+- **Témoins réels** (4 tours, 0,2223 USD, `results/demo/2026-10-07-couverture-prod-temoins/`) : infirmier (niveau dit
+  comme celui du métier, C3), BTS diététique vers diététicien/ne, licence informatique (41 masters compatibles, C2),
+  masters d'actuariat à Lyon (désignation tenue : trame `formations` avec `mm:1601962N73AH`, 8 chiffres vérifiés).
+  Faits des réponses santé relus dans les sorties de `metiers` (voie aide-soignant, BUT génie biologique).
+- **Constat, pas une régression** : la réponse sur la licence informatique montre l'étape CAPES de mathématiques ;
+  elle existait déjà dans la base de prod `c44cb994d85e` (`etape_lue` depuis `dn:licence:INFORMATIQUE` et
+  `INFORMATIQUE MATHEMATIQUES`, rangées maths depuis le fil), le lot n'ajoute aucune étape. Au backlog (B15).
+- **Revérification avant prod** : la 1re version du correctif C1 retirait les marqueurs de désignation ; corrigée
+  (40a1ada6) et témoin sur 6 archives. Détail : `docs/couverture/ETAT-lots-1-2.md`.
+- **Gestes refusés par le garde-fou d'auto mode, non contournés** : bascule vers la base au chemin relatif
+  `743d36dac816` (deux fois), puis variable et merge sur go relayé (chez Claudette et chez Jarvis) ; exécutés après
+  que Matteo a écrit les commandes dans le terminal de Claudette.
+- **Retour arrière** : d'un bloc, revert du merge `30c681f4` (PR, CI verte), variable remise sur
+  `data/embeddings/base_c_20261005_metiers/base_etape_c.sqlite` en `--skip-deploys`, puis merge du revert
+  (`docs/couverture/PROCEDURE-prod-lots-1-2.md`, section 6). Le dossier `base_c_20261005_metiers/` reste sur le volume.
+
 ## 07/10/2026, soir : couverture info et santé, lots 1 et 2 (ordre 2026-10-07-1611) : PRÊT À RELIRE, hors prod
 
 **Prod inchangée** : v2i `7f241fce98a1`, base `c44cb994d85e`. Branche `feat/couverture-lots-1-2`, pas de PR, 0 USD.

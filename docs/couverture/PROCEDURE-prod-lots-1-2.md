@@ -25,8 +25,11 @@ la procédure de changement de base du 02/10 (`docs/correctifs/2026-10-02-bachel
   `~/projets/_orientai-ref/couverture-lots12/bases/base_lots12_77ab04b31eb8_relue.sqlite`.
 - **Prérequis (état au 07/10 soir, revérifié après /clear)** :
   1. FAIT : relecture de Matteo (11782, 11784) recopiée par `docs/couverture/relecture_11784.py`.
-  2. FAIT par le code : aucune étape (CAPES de mathématiques) depuis un noeud info (étapes restreintes aux maths,
-     `graphe_metiers.Metiers.construire` ; témoin dans `tests/test_couverture_lots12.py`).
+  2. FAIT par le code : le lot n'ajoute aucune étape (étapes restreintes aux mentions rangées maths,
+     `graphe_metiers.Metiers.construire` ; témoin dans `tests/test_couverture_lots12.py`). Correction du 07/10, 20h :
+     la licence Informatique et la double Informatique-Mathématiques, rangées maths depuis le fil, portaient DÉJÀ
+     l'étape CAPES de mathématiques dans la base de prod `c44cb994d85e` (mesuré) ; « aucune étape depuis un noeud
+     info » était trop large. Backlog B15.
   3. TRANCHÉ (07/10 soir, Jarvis, go de Matteo 11795) : **c'est `fd46fb1a0ff4` qui part**, la base du rebanc. Elle
      embarque le chemin ABSOLU du worktree dans `meta.entrees.corpus.chemin` (la base de prod `c44cb994d85e` porte
      `data/processed/...` en relatif) : son sha fichier n'est reproductible que dans ce worktree ; la canonique
