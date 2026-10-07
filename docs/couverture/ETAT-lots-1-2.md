@@ -72,6 +72,22 @@ Outil `metiers` sur les appels du banc du 07/10, nouveau code, ancienne base con
 proches » : nouvelles mentions de licence des doubles info) ; effet du code seul : le message d'erreur d'une mention
 invalide (« ... ou le diplôme de santé »), 4 appels MPSI.
 
+## Couverture c5 sur fd3bd2fd7032 (reprise 07/10, après la borne et l'alias MIAGE)
+
+Relecture simulée versionnée : `docs/couverture/mesures/simuler_relecture.py` ; copies dans
+`_orientai-ref/couverture-lots12/bases/base_lots12_fd3b_relue*.sqlite` ; sorties `mesures/couverture_c1_c5/out_fd3b_*`.
+
+| complètes / >= 1 métier | construite | relue (métiers et santé) | relue + règles du fil (insertion, secondes mentions) |
+|---|---|---|---|
+| maths | 25,1 % / 62,3 % | identique | identique |
+| info | 2,2 % / 8,9 % | 2,2 % / 36,0 % | 26,9 % / 36,0 % |
+| santé | 0 % / 0 % | 38,6 % / 44,4 % | identique |
+
+Info : masters 319 sur 319 avec au moins un métier une fois relus (39 sans métier au checkpoint : alias MIAGE) ; licences
+60 sur 60 avec suite et métier ; doubles 21 sur 22 (LLCER en alarme). Les masters info ne sont complets (insertion) qu'avec
+la règle 11.5 relue pour l'info : 9, puis 284. Le « 23,7 % » du checkpoint comptait des insertions passées valides sans
+relecture. Santé : IFSI 344/344, diplômes 185/185, BTS 111/111 avec un métier ; PASS/LAS hors lot.
+
 ## Tests sur fd3bd2fd7032 (reprise 07/10, 17h)
 
 Suite complète réseau coupé : 4264 réussis, 54 ignorés, 8 échecs, dont 4 `test_fumee_v2` qui sont un artefact de
