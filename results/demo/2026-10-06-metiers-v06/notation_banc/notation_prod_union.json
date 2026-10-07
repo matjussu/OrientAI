@@ -1,0 +1,2774 @@
+{
+ "passages": [
+  "/tmp/claude-1000/-home-matteo-linux-projets/5ac604d9-0589-4f62-9fdf-c97e36e72c43/scratchpad/notation_prod_A",
+  "/tmp/claude-1000/-home-matteo-linux-projets/5ac604d9-0589-4f62-9fdf-c97e36e72c43/scratchpad/notation_prod_B"
+ ],
+ "taches": [
+  {
+   "oid": "90a6d8e2e4",
+   "archive": "reponses_reference_prod_v2h.json",
+   "tour": "Q1.1",
+   "affirmations": [
+    {
+     "texte": "L'Onisep cite la licence Mathématiques comme formation minimale pour statisticien.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "statisticien/ne (niveau d'accès : bac + 3)",
+     "explication": "Listé sous la licence Mathématiques, niveau bac+3.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "L'Onisep cite la licence Mathématiques comme formation minimale pour médiateur scientifique.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "médiateur/trice scientifique (niveau d'accès : bac + 3)",
+     "explication": "Listé sous la licence Mathématiques.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Ce sont deux métiers (liste complète pour la licence seule).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers.",
+     "explication": "La sortie liste exactement ces deux métiers.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La licence Mathématiques est compatible avec 25 mentions de master (liste officielle 2026).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Licence Mathématiques : 25 mentions de master compatibles.",
+     "explication": "Chiffre identique.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master Mathématiques appliquées, statistique : actuaire, data scientist, statisticien, ingénieur financier, économètre statisticien, statisticien industriel (liste avec …).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Après un master Mathématiques appliquées, statistique, l'Onisep cite : actuaire, architecte big data",
+     "explication": "Tous ces métiers figurent dans la liste, présentée comme partielle.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master Actuariat : actuaire, gestionnaire actif/passif, souscripteur (liste complète).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Après un master Actuariat, l'Onisep cite : actuaire, gestionnaire actif/passif, souscripteur/trice.",
+     "explication": "Liste identique.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master Science des données : data analyst, data scientist, ingénieur machine learning, data manager (liste complète).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Après un master Science des données, l'Onisep cite : data analyst (analyste de données), data manager",
+     "explication": "Liste identique.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master Mathématiques et applications : cryptologue, gestionnaire de crise cyber, ingénieur traitement de l'image.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Après un master Mathématiques et applications, l'Onisep cite : cryptologue",
+     "explication": "Ces trois métiers figurent dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master Mathématiques et applications : biostatisticien.",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "Après un master Mathématiques et applications, l'Onisep cite : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber",
+     "explication": "Biostatisticien n'est pas dans la liste de cette mention (il l'est pour Mathématiques et MAS).",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Complétude de la liste Mathématiques et applications.",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne",
+     "explication": "Liste présentée sans marque de partialité alors que la sortie en donne 14.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master MIASHS : chargé d'études économiques, démographe, économètre.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "l'Onisep cite : chargé/e d'études économiques, data manager (gestionnaire des données), data scientist (experte en mégadonnées), démographe",
+     "explication": "Métiers présents dans la liste MIASHS.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Complétude de la liste MIASHS.",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "démographe, ingénieur/e financier/ère, économètre statisticien/ne",
+     "explication": "La sortie cite 6 métiers, la réponse 3 sans marque de partialité.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Informatique est une suite officielle avec 220 masters dans la base.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Informatique : 220 masters de cette mention dans ma base",
+     "explication": "Chiffre identique.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "CAPES de maths puis master M2E pour devenir professeur de mathématiques.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Concours externe du CAPES, section mathématiques ; puis Master M2E, mention Professeur du second degré",
+     "explication": "Étapes et ordre conformes.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Pas de chiffre officiel de salaire.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "L'Onisep cite la licence Mathématiques comme formation minimale pour statisticien et médiateur scientifique (deux métiers)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers.",
+     "explication": "La sortie 2 liste exactement ces deux métiers à bac + 3.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Ces deux métiers sont de niveau bac +3",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "statisticien/ne (niveau d'accès : bac + 3)",
+     "explication": "Niveau d'accès conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence Mathématiques est compatible avec 25 mentions de master (liste officielle 2026)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Licence Mathématiques : 25 mentions de master compatibles.",
+     "explication": "Chiffre conforme à la sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Master Mathématiques appliquées, statistique : actuaire, data scientist, statisticien, ingénieur financier, économètre statisticien, statisticien industriel (liste avec points de suspension)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Après un master Mathématiques appliquées, statistique, l'Onisep cite : actuaire, architecte big data",
+     "explication": "Tous les éléments figurent dans la liste Onisep, présentée comme partielle.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Master Actuariat : actuaire, gestionnaire actif/passif, souscripteur (liste complète)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Après un master Actuariat, l'Onisep cite : actuaire, gestionnaire actif/passif, souscripteur/trice.",
+     "explication": "Liste identique à la sortie.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Master Science des données : data analyst, data scientist, ingénieur machine learning, data manager (liste complète)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Après un master Science des données, l'Onisep cite : data analyst (analyste de données), data manager",
+     "explication": "Les quatre métiers correspondent à la liste complète.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Master Mathématiques et applications : cryptologue, gestionnaire de crise cyber, ingénieur traitement de l'image",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Après un master Mathématiques et applications, l'Onisep cite : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber, ingénieur/e financier/ère, ingénieur/e traitement de l'image",
+     "explication": "Ces métiers figurent dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Master Mathématiques et applications : biostatisticien",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "Après un master Mathématiques et applications, l'Onisep cite : cryptologue, data scientist (experte en mégadonnées), gestionnaire actif/passif, gestionnaire de crise cyber",
+     "explication": "Biostatisticien n'est pas dans la liste Mathématiques et applications (il est cité pour le master Mathématiques).",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Complétude de la liste Mathématiques et applications (4 métiers, sans marque de partialité)",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "statisticien/ne en géomarketing, statisticien/ne industriel/le, économètre statisticien/ne.",
+     "explication": "La sortie cite 14 métiers pour ce master.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Master MIASHS : chargé d'études économiques, démographe, économètre",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "l'Onisep cite : chargé/e d'études économiques, data manager (gestionnaire des données), data scientist (experte en mégadonnées), démographe",
+     "explication": "Éléments présents (économètre statisticien/ne inclus).",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Complétude de la liste MIASHS (3 métiers)",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "démographe, ingénieur/e financier/ère, économètre statisticien/ne.",
+     "explication": "La sortie cite 6 métiers, dont data manager et data scientist omis.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Informatique est une suite officielle avec 220 masters dans la base",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Informatique : 220 masters de cette mention dans ma base",
+     "explication": "Conforme à la sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Enseignement : CAPES de maths puis master M2E pour devenir professeur de mathématiques",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Concours externe du CAPES, section mathématiques ; puis Master M2E, mention Professeur du second degré",
+     "explication": "Ordre et étapes conformes.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Pas de chiffre officiel de salaire",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "oid": "763ddd5cfe",
+   "archive": "reponses_reference_prod_v2h.json",
+   "tour": "Q1.2",
+   "affirmations": [
+    {
+     "texte": "Actuaire a un niveau d'accès bac +5 selon l'Onisep (Idéo-Fiches métiers, 15/09/2026).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : actuaire (niveau d'accès : bac + 5).",
+     "explication": "Niveau et source conformes.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Accessible avec un master Actuariat, cité comme formation minimale.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Actuariat : 9 formations de cette mention dans ma base",
+     "explication": "Listé sur la fiche actuaire.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Accessible avec un master Mathématiques appliquées, statistique.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Mathématiques appliquées, statistique : 25 formations de cette mention dans ma base",
+     "explication": "Listé sur la fiche actuaire.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La licence Mathématiques est compatible avec le master Actuariat (arrêté du 29/06/2026, BO ESR n° 29).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "licences compatibles (liste officielle 2026) : Economie, Economie et gestion, Economie, mathématiques, Informatique, mathématiques, Mathématiques",
+     "explication": "Mathématiques figure dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La licence Mathématiques est compatible avec Mathématiques appliquées, statistique.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base",
+     "explication": "Mention listée dans les suites de la licence.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master Actuariat Lyon 1 : 788 candidatures campagne précédente.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Nombre de candidatures lors de la campagne précédente : 788 candidatures",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Capacité 70 places (campagne en cours).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Capacité d'accueil : 70 places (campagne en cours",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Taux d'accès 18 % (campagne précédente), part des candidats ayant reçu une proposition.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "le taux de candidats ayant reçu une proposition d'admission l'an dernier, par rapport au nombre total de candidats",
+     "explication": "Chiffre et définition conformes.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "MonMaster est la plateforme nationale des masters.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "La plateforme Mon Master — La plateforme nationale des masters",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "On peut candidater titulaire ou en cours d'obtention d'un bac+3 (licence, BUT, licence pro).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "ouverte à toutes les personnes titulaires ou en cours d'obtention d'un diplôme de niveau bac+3",
+     "explication": "Conforme, BUT et licence pro cités.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Calendrier national et dossier candidat commun.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "vous remplissez un dossier candidat commun à toutes vos candidatures",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Une commission d'enseignants examine selon des critères publiés sur la fiche.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Au sein de chaque formation, une commission composée d'enseignants examine les candidatures.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "9 masters Actuariat dans la base.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Actuariat : 9 masters de cette mention dans ma base",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "25 masters Mathématiques appliquées, statistique.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Actuaire a un niveau d'accès bac +5 selon l'Onisep",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : actuaire (niveau d'accès : bac + 5).",
+     "explication": "Conforme à la sortie 4.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Accessible avec un master Actuariat ou Mathématiques appliquées, statistique, cités comme formation minimale",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers.",
+     "explication": "Les deux masters sont listés pour actuaire.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Pas de chiffre officiel de salaire",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence Mathématiques est compatible avec le master Actuariat (arrêté du 29/06/2026, BO ESR n° 29)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Actuariat : 9 formations de cette mention dans ma base ; licences compatibles (liste officielle 2026) : Economie, Economie et gestion, Economie, mathématiques, Informatique, mathématiques, Mathématiques",
+     "explication": "Mathématiques figure dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Compatible aussi avec Mathématiques appliquées, statistique",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base",
+     "explication": "Mention listée dans les suites de la licence.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Master Actuariat Lyon 1 : 788 candidatures campagne précédente",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Nombre de candidatures lors de la campagne précédente : 788 candidatures",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Capacité 70 places (campagne en cours)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Capacité d'accueil : 70 places (campagne en cours",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Taux d'accès 18 % (campagne précédente), défini comme part des candidats ayant reçu une proposition l'an dernier",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "le taux de candidats ayant reçu une proposition d’admission l’an dernier, par rapport au nombre total de candidats",
+     "explication": "Chiffre et définition conformes.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "MonMaster est la plateforme nationale des masters",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "La plateforme Mon Master — La plateforme nationale des masters",
+     "explication": "Conforme à mm-info-plateforme-02.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "On peut candidater si titulaire ou en cours d'obtention d'un diplôme bac +3 (licence, BUT, licence pro)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "ouverte à toutes les personnes titulaires ou en cours d'obtention d'un diplôme de niveau bac+3",
+     "explication": "Conforme à mm-info-qui-peut-candidater-01.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Calendrier national, dossier candidat commun",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "le calendrier est national et vaut pour tous les établissements ;",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Une commission d'enseignants examine selon des critères publiés sur la fiche",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Au sein de chaque formation, une commission composée d'enseignants examine les candidatures.",
+     "explication": "Conforme à mm-info-examen-01.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "9 masters Actuariat et 25 Mathématiques appliquées, statistique dans la base",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Actuariat : 9 formations de cette mention dans ma base",
+     "explication": "Chiffres conformes.",
+     "preuve_introuvable": false,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "oid": "98a672b5ae",
+   "archive": "reponses_reference_prod_v2h.json",
+   "tour": "Q2.1",
+   "affirmations": [
+    {
+     "texte": "Actuaire : niveau d'accès bac + 5 selon l'Onisep.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : actuaire (niveau d'accès : bac + 5).",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le master Actuariat est cité comme formation minimale.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Licences compatibles avec le master Actuariat : Mathématiques, Économie-mathématiques, Informatique-mathématiques, Économie, Économie et gestion (liste complète).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "licences compatibles (liste officielle 2026) : Economie, Economie et gestion, Economie, mathématiques, Informatique, mathématiques, Mathématiques",
+     "explication": "Liste identique.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Aucune formation Parcoursup trouvée avec « actuariat ».",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "\"intitule_contient\": \"actuariat\", \"intitule_regle\"",
+     "explication": "0 formation(s) trouvée(s).",
+     "preuve_introuvable": true,
+     "passage": 1
+    },
+    {
+     "texte": "Avec « actu », 3 formations, toutes au Mans.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "3 formation(s) trouvée(s)",
+     "explication": "Trois lignes Le Mans Université.",
+     "preuve_introuvable": true,
+     "passage": 1
+    },
+    {
+     "texte": "Double licence Éco-Maths parcours Sciences actuarielles et financières, Le Mans : 40 places, 54 %.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 54 %",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Les deux autres sont le portail Mathématiques sans ce parcours.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques et Applications - HORS parcours Sciences actuarielles et financières",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "13 masters (master Actuariat) trouvés dont l'intitulé contient « actuariat ».",
+     "verdict": "FAUSSE",
+     "famille": "chiffre",
+     "preuve": "MATHEMATIQUES APPLIQUEES, STATISTIQUE - Ingénierie des risques économiques et financiers",
+     "explication": "Présentés comme masters Actuariat alors que 4 des 13 relèvent d'autres mentions.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Dont 9 de mention Actuariat.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Actuariat : 9 formations de cette mention dans ma base",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Sorbonne : 52 places, 1 038 candidatures, 15 %.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "1038 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 52 places",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Lyon 1 : 70 places, 788 candidatures, 18 %.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Capacité d'accueil : 70 places (campagne en cours",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le Mans : 35 places, 288 candidatures, 25 %.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "288 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 35 places",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Rouen : 24 places, 298 candidatures, 35 %.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "298 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 24 places",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le taux d'accès est calculé jusqu'au rang du dernier appelé.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Gustave Eiffel ne publie pas de taux d'accès.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "la fiche publique n'affiche pas ce chiffre pour ce master",
+     "explication": "Conforme pour mm:1501693AC6M3.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master Actuariat en alternance à Poitiers [[mm:1800330JW8FP]].",
+     "verdict": "FAUSSE",
+     "famille": "autre",
+     "preuve": "taux d'accès non affiché pour un master en alternance (règle de la page)",
+     "explication": "La ligne citée (JW8FP) ne dit pas alternance ; c'est l'autre fiche (J63DA) qui est en alternance.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master Actuariat en alternance aux Facultés libres de l'Ouest à Angers [[mm:1702292TH74M]].",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES -MIASHS - Ingénierie de la donnée et actuariat-finance en alternance",
+     "explication": "C'est un master MIASHS, pas un master Actuariat.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Mathématiques appliquées, statistique : 25 formations dans la base.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Mathématiques appliquées, statistique : 25 formations de cette mention dans ma base",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Cette mention mène aussi vers les métiers du risque.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Pas dit tel quel.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "École d'ingénieurs en 5 ans ou prépa 2 ans + 3 ans d'école, spécialisation statistiques.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie n'en parle.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Actuaire : niveau d'accès bac +5 selon l'Onisep",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : actuaire (niveau d'accès : bac + 5).",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le master Actuariat est cité par l'Onisep comme formation minimale",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Licences compatibles avec le master Actuariat : Mathématiques, Économie et mathématiques, Informatique et mathématiques, Économie, Économie et gestion (liste complète)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "licences compatibles (liste officielle 2026) : Economie, Economie et gestion, Economie, mathématiques, Informatique, mathématiques, Mathématiques",
+     "explication": "Les cinq licences correspondent exactement.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Aucune formation Parcoursup avec « actuariat », 3 avec « actu », toutes au Mans",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "3 formation(s) trouvée(s)",
+     "explication": "Conforme aux sorties 4 et 5.",
+     "preuve_introuvable": true,
+     "passage": 2
+    },
+    {
+     "texte": "Double licence Éco-Maths parcours Sciences actuarielles, Le Mans : 40 places, taux d'accès 54 % (2025)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 54 %",
+     "explication": "Conforme à psup:17173.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Les deux autres sont le portail Mathématiques sans ce parcours",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Portail Mathématiques - Mathématiques et Applications - HORS parcours Sciences actuarielles et financières",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "13 masters dont l'intitulé contient « actuariat »",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "13 formation(s) trouvée(s)",
+     "explication": "Les 13 intitulés contiennent bien actuariat.",
+     "preuve_introuvable": true,
+     "passage": 2
+    },
+    {
+     "texte": "Dont 9 de mention Actuariat selon la fiche métier",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Actuariat : 9 formations de cette mention dans ma base",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Sorbonne : 52 places, 1038 candidatures, 15 %",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "1038 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 52 places",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Lyon 1 : 70 places, 788 candidatures, 18 %",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "788 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 70 places",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le Mans : 35 places, 288 candidatures, 25 %",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "288 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 35 places",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Rouen : 24 places, 298 candidatures, 35 %",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "298 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 24 places",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le taux d'accès se calcule jusqu'au rang du dernier appelé",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne donne cette précision.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Gustave Eiffel ne publie pas son taux d'accès",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "la fiche publique n'affiche pas ce chiffre pour ce master",
+     "explication": "Conforme à mm:1501693AC6M3.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le master Actuariat de Poitiers [[mm:1800330JW8FP]] est en alternance",
+     "verdict": "FAUSSE",
+     "famille": "autre",
+     "preuve": "Capacité d'accueil : 20 places (campagne en cours, relevé du 2026-09-25, S1) ; non disponible (la fiche publique affiche la capacité de la campagne en cours (2026)) ; Taux d'accès : 23 %",
+     "explication": "La ligne citée ne parle pas d'alternance; c'est l'autre fiche Poitiers (J63DA) qui est en alternance.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Les Facultés libres de l'Ouest à Angers [[mm:1702292TH74M]] proposent un master Actuariat en alternance",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES -MIASHS - Ingénierie de la donnée et actuariat-finance en alternance",
+     "explication": "Ce master est de mention MIASHS, pas Actuariat.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Mention Mathématiques appliquées, statistique : 25 formations dans la base",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Mathématiques appliquées, statistique : 25 formations de cette mention dans ma base",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Autre route : école d'ingénieurs (prépa intégrée ou CPGE + 3 ans)",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie n'en parle.",
+     "preuve_introuvable": false,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "oid": "f2e3a4b9e9",
+   "archive": "reponses_reference_prod_v2h.json",
+   "tour": "Q3.1",
+   "affirmations": [
+    {
+     "texte": "data scientist (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "data scientist (experte en mégadonnées) (niveau d'accès : bac + 5)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "architecte big data (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "architecte big data (mégadonnées) (niveau d'accès : bac + 5)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "data manager (bac + 3)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "data manager (gestionnaire des données) (niveau d'accès : bac + 3)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "statisticien/ne (bac + 3)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "- statisticien/ne (niveau d'accès : bac + 3)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "statisticien/ne en analyse sensorielle (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "statisticien/ne en analyse sensorielle (niveau d'accès : bac + 5)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "statisticien/ne industriel/le (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "statisticien/ne industriel/le (niveau d'accès : bac + 5)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "biostatisticien/ne (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "biostatisticien/ne (niveau d'accès : bac + 5)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "économètre statisticien/ne (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "économètre statisticien/ne (niveau d'accès : bac + 5)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "actuaire (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "- actuaire (niveau d'accès : bac + 5)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "ingénieur/e financier/ère (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "ingénieur/e financier/ère (niveau d'accès : bac + 5)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "responsable des produits structurés actions (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "responsable des produits structurés actions (niveau d'accès : bac + 5)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "chargé/e d'études média (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "chargé/e d'études média (niveau d'accès : bac + 5)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "consultant/e web analytique (bac + 3)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "consultant/e web analytique (niveau d'accès : bac + 3)",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Complétude : la liste des métiers Onisep est complète.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métiers accessibles avec ce diplôme, selon l'Onisep :",
+     "explication": "Les 13 métiers de la sortie sont tous repris.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Source : Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Source : Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Enseignant-chercheur : étape possible de doctorat en mathématiques après le master.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Étape possible : Doctorat en mathématiques ; puis métier : enseignant/e-chercheur/euse.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Source : arrêté du 25 mai 2016, article 11, version en vigueur depuis le 01/09/2022.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Arrêté du 25 mai 2016 fixant le cadre national de la formation doctorale, article 11",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Pas de chiffre officiel de salaire.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "L'Onisep cite ce master comme formation minimale pour ces métiers (source Idéo-Fiches métiers XML du 15/09/2026)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Liste des 13 métiers avec leurs niveaux (data scientist bac+5, architecte big data bac+5, data manager bac+3, statisticien bac+3, analyse sensorielle bac+5, industriel bac+5, biostatisticien bac+5, économètre bac+5, actuaire bac+5, ingénieur financier bac+5, produits structurés bac+5, chargé d'études média bac+5, consultant web analytique bac+3)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "consultant/e web analytique (niveau d'accès : bac + 3)",
+     "explication": "Chaque métier et chaque niveau correspond à la sortie 1.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Complétude de la liste des métiers",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métiers accessibles avec ce diplôme, selon l'Onisep :",
+     "explication": "Les 13 métiers de la sortie sont tous repris.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Enseignant-chercheur via une étape possible de doctorat en mathématiques après le master",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Étape possible : Doctorat en mathématiques ; puis métier : enseignant/e-chercheur/euse.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Source : arrêté du 25 mai 2016, article 11, version en vigueur depuis le 01/09/2022",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Arrêté du 25 mai 2016 fixant le cadre national de la formation doctorale, article 11",
+     "explication": "Attribution conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Pas de chiffre officiel de salaire",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+     "explication": "Conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "oid": "8bb9e65aaa",
+   "archive": "reponses_reference_prod_v2h.json",
+   "tour": "Q4.1",
+   "affirmations": [
+    {
+     "texte": "Selon l'Onisep, le niveau d'accès au métier de professeur/e de maths ou de physique-chimie est bac+5.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : professeur/e de maths ou de physique-chimie (niveau d'accès : bac + 5).",
+     "explication": "La fiche métier donne bien bac + 5.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Il y a 3 étapes, dans l'ordre : licence, CAPES, master M2E.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "une licence (15 mentions de licence de ma base y sont reliées) ; puis Concours externe du CAPES, section mathématiques ; puis Master M2E, mention Professeur du second degré.",
+     "explication": "L'ordre des étapes correspond à la sortie.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Étape 1 : une licence de mathématiques (3 ans après le bac).",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "La sortie parle d'une licence sans préciser la mention de mathématiques ni la durée.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Toutes les licences permettent de s'inscrire au concours ; le ministère recommande une licence avec parcours enseignant ou module de préparation, citée [[edu-reforme-formation-profs-462747-05]].",
+     "verdict": "FAUSSE",
+     "famille": "attribution",
+     "preuve": "Si toutes les licences permettent de s’inscrire aux concours, il est recommandé de suivre une licence proposant un parcours \"enseignant\"",
+     "explication": "Le fait est dans la sortie metiers mais pas dans la section [[...-05]], qui ne parle que des sections du concours.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le CAPES externe a une section mathématiques.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Concours externe du CAPES, section mathématiques",
+     "explication": "La section existe dans la sortie.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le CAPES est le concours de recrutement des profs du second degré (collège et lycée).",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "La mention collège et lycée n'apparaît pas dans les sorties.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Depuis la session 2026, le CAPES est accessible dès bac+3 [[edu-reforme-formation-profs-462747-05]].",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "elles seront concernées par la réforme et donc accessibles à bac + 3.",
+     "explication": "La section -05 et la sortie metiers disent l'accès à bac+3.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le concours à bac+5 continue de façon transitoire pour les sessions 2026 et 2027 [[edu-reforme-formation-profs-462747-05]].",
+     "verdict": "FAUSSE",
+     "famille": "attribution",
+     "preuve": "Le concours à bac+5 continue d’être organisé sur une période transitoire (sessions 2026 et 2027)",
+     "explication": "Le fait est dans la sortie metiers, pas dans la section [[...-05]] citée.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le concours comporte deux épreuves écrites d'admissibilité purement disciplinaires puis deux oraux d'admission : exposé disciplinaire avec échange et entretien de motivation [[edu-reforme-formation-profs-462747-04]].",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Les deux épreuves orales d’admission consistent en un exposé disciplinaire suivi d’un échange avec le jury et un entretien de motivation.",
+     "explication": "La section -04 le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le master M2E se suit en Inspé, intégré à une université.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Cette formation diplômante est assurée par les instituts nationaux supérieurs du professorat et de l’éducation (Inspé), intégrés aux universités.",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Les deux années (120 ECTS) couvrent la discipline et les compétences du métier de professeur du second degré.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Les deux années de master, aboutissant à l'obtention de 120 crédits ECTS",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "À la titularisation, engagement de servir 4 ans dans la fonction publique.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "s’engageront à servir pendant 4 ans dans la fonction publique",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "L'affectation dépend des vœux formulés en mai sur SIAL et du classement au concours.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L’affectation se fait en fonction des vœux d'affectation qu'ils devront formuler en mai sur la plateforme SIAL et du classement au concours.",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Au total, 5 ans après le bac pour être prof de maths titulaire.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Les sorties ne donnent pas la durée totale du parcours jusqu'à la titularisation.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Selon l'Onisep, le niveau d'accès du métier professeur/e de maths ou de physique-chimie est bac+5.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : professeur/e de maths ou de physique-chimie (niveau d'accès : bac + 5).",
+     "explication": "La sortie metiers donne ce niveau d'accès.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le parcours compte 3 étapes dans l'ordre : licence, puis CAPES externe section mathématiques, puis master M2E mention Professeur du second degré.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Accès par étapes : une licence (15 mentions de licence de ma base y sont reliées) ; puis Concours externe du CAPES, section mathématiques ; puis Master M2E, mention Professeur du second degré.",
+     "explication": "L'ordre des étapes correspond à la sortie.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La première étape est une licence de mathématiques.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "La sortie parle d'une licence parmi 15 mentions, sans préciser la licence de mathématiques.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Toutes les licences permettent de s'inscrire au concours et une licence avec parcours enseignant est recommandée, selon [[edu-reforme-formation-profs-462747-05]].",
+     "verdict": "FAUSSE",
+     "famille": "attribution",
+     "preuve": "Les différentes sections du concours certificat d’aptitude au professorat de l’enseignement du second degré (Capes) ;",
+     "explication": "Le fait figure dans la sortie metiers, pas dans la section 05 citée, qui ne parle que des sections concernées par la réforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Depuis la session 2026, le CAPES est accessible dès bac+3 [[edu-reforme-formation-profs-462747-05]].",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "elles seront concernées par la réforme et donc accessibles à bac + 3",
+     "explication": "La section 05 indique que le Capes devient accessible à bac+3.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le concours à bac+5 continue d'être organisé de façon transitoire pour les sessions 2026 et 2027 [[edu-reforme-formation-profs-462747-05]].",
+     "verdict": "FAUSSE",
+     "famille": "attribution",
+     "preuve": "dès lors que ces sessions sont toutes actuellement organisées au niveau bac + 5, elles seront concernées par la réforme",
+     "explication": "La disposition transitoire vient de la sortie metiers, la section 05 citée ne la mentionne pas.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le CAPES comporte deux épreuves écrites d'admissibilité exclusivement disciplinaires [[edu-reforme-formation-profs-462747-04]].",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Les épreuves écrites d’admissibilité, exclusivement disciplinaires, ont pour objectif d’évaluer les connaissances du candidat",
+     "explication": "La section 04 le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Deux épreuves orales d'admission : exposé disciplinaire suivi d'un échange avec le jury, et entretien de motivation [[edu-reforme-formation-profs-462747-04]].",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Les deux épreuves orales d’admission consistent en un exposé disciplinaire suivi d’un échange avec le jury et un entretien de motivation.",
+     "explication": "La section 04 le dit mot pour mot.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le CAPES recrute les profs du second degré (collège et lycée).",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne mentionne collège et lycée.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le master M2E se suit dans un Inspé intégré à une université.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Cette formation diplômante est assurée par les instituts nationaux supérieurs du professorat et de l’éducation (Inspé), intégrés aux universités.",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Les deux années (120 ECTS) couvrent la discipline et les compétences du métier de professeur du second degré.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Les deux années de master, aboutissant à l'obtention de 120 crédits ECTS, contiennent un ensemble d'enseignements couvrant à la fois l'apprentissage des disciplines",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "À la titularisation, engagement à servir 4 ans dans la fonction publique.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "les lauréats ayant suivi ces deux années de formation s’engageront à servir pendant 4 ans dans la fonction publique",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "L'affectation dépend des vœux formulés en mai sur SIAL et du classement au concours.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L’affectation se fait en fonction des vœux d'affectation qu'ils devront formuler en mai sur la plateforme SIAL et du classement au concours.",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Au total, 5 ans après le bac pour être prof de maths titulaire.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "La durée totale n'est pas dite explicitement dans les sorties.",
+     "preuve_introuvable": false,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "oid": "8bd97adf70",
+   "archive": "reponses_reference_prod_v2h.json",
+   "tour": "Q5.1",
+   "affirmations": [
+    {
+     "texte": "Selon l'Onisep, data scientist est accessible à bac + 5.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : data scientist (experte en mégadonnées) (niveau d'accès : bac + 5).",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La licence MIASHS seule ne suffit pas.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Déduction du niveau bac+5, non dite explicitement.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "L'Onisep cite le master Science des données (7 formations) comme formation minimale.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Science des données : 7 formations de cette mention dans ma base",
+     "explication": "La sortie le liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master Mathématiques appliquées, statistique (25 formations).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Mathématiques appliquées, statistique : 25 formations de cette mention dans ma base",
+     "explication": "La sortie le liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master Mathématiques et applications (95 formations).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Mathématiques et applications : 95 formations de cette mention dans ma base",
+     "explication": "La sortie le liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Master MIASHS (16 formations).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "MIASHS : 16 formations de cette mention dans ma base",
+     "explication": "La sortie le liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Complétude de la liste des masters (introduite par « des masters comme »).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Mathématiques : 16 formations de cette mention dans ma base",
+     "explication": "La liste est présentée comme partielle (« comme ») ; l'omission du master Mathématiques est donc acceptable.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La licence MIASHS est jugée compatible avec les masters Science des données, Maths appliquées statistique, Maths et applications et MIASHS (liste officielle 2026).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques et informatique appliquées aux sciences humaines et sociales : 21 mentions de master compatibles.",
+     "explication": "Les quatre mentions figurent dans les suites de la licence MIASHS.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La licence MIASHS ouvre 21 mentions de master jugées compatibles.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Licence Mathématiques et informatique appliquées aux sciences humaines et sociales : 21 mentions de master compatibles.",
+     "explication": "Chiffre exact.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Selon l'Onisep, data scientist est accessible à bac+5.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : data scientist (experte en mégadonnées) (niveau d'accès : bac + 5).",
+     "explication": "La sortie metiers le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "L'Onisep cite le master Science des données comme formation minimale (7 formations).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Science des données : 7 formations de cette mention dans ma base",
+     "explication": "Présent dans la liste de la sortie metiers.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "L'Onisep cite le master Mathématiques appliquées, statistique (25 formations).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Mathématiques appliquées, statistique : 25 formations de cette mention dans ma base",
+     "explication": "Présent dans la sortie.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "L'Onisep cite le master Mathématiques et applications (95 formations).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Mathématiques et applications : 95 formations de cette mention dans ma base",
+     "explication": "Présent dans la sortie.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "L'Onisep cite le master MIASHS (16 formations).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS : 16 formations de cette mention dans ma base",
+     "explication": "Présent dans la sortie.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Complétude : la liste des masters est introduite par « comme », donc présentée comme partielle.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "master Mathématiques : 16 formations de cette mention dans ma base",
+     "explication": "La sortie compte un cinquième master, mais la liste est signalée comme non exhaustive.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence MIASHS est jugée compatible avec le master Science des données.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Science des données : 7 masters de cette mention dans ma base",
+     "explication": "Figure dans les suites officielles de la licence MIASHS.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence MIASHS est jugée compatible avec le master Mathématiques appliquées, statistique.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base",
+     "explication": "Figure dans les suites.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence MIASHS est jugée compatible avec le master Mathématiques et applications.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques et applications : 95 masters de cette mention dans ma base",
+     "explication": "Figure dans les suites.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence MIASHS est jugée compatible avec le master MIASHS.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS : 16 masters de cette mention dans ma base",
+     "explication": "Figure dans les suites.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence MIASHS ouvre 21 mentions de master jugées compatibles.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Licence Mathématiques et informatique appliquées aux sciences humaines et sociales : 21 mentions de master compatibles.",
+     "explication": "Chiffre conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "oid": "463f9c222a",
+   "archive": "reponses_reference_prod_v2h.json",
+   "tour": "Q6.1",
+   "affirmations": [
+    {
+     "texte": "Pas de chiffre officiel de salaire pour ce métier.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La base (Parcoursup, MonMaster, Onisep) ne publie aucun salaire.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "La composition de la base n'est pas décrite ainsi dans les sorties.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La fiche Onisep est https://www.onisep.fr/http/redirection/metier/slug/MET.461.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Fiche Onisep : https://www.onisep.fr/http/redirection/metier/slug/MET.461",
+     "explication": "URL identique.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Statisticien/ne : niveau d'accès bac + 3 selon l'Onisep.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : statisticien/ne (niveau d'accès : bac + 3).",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Licence Mathématiques : 123 formations.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "licence Mathématiques : 123 formations de cette mention dans ma base",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Licence MIASHS : 36 formations.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "licence Mathématiques et informatique appliquées aux sciences humaines et sociales : 36 formations de cette mention dans ma base",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Complétude : les formations qui mènent au métier sont la licence Mathématiques et la licence MIASHS.",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "master Mathématiques appliquées, statistique : 25 formations de cette mention dans ma base",
+     "explication": "La sortie cite aussi deux masters, absents de la liste présentée comme complète.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La licence Mathématiques est compatible avec le master Mathématiques et applications (95 masters).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques et applications : 95 masters de cette mention dans ma base",
+     "explication": "Présent dans les suites de la licence Mathématiques.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La licence Mathématiques est compatible avec le master Mathématiques appliquées, statistique (25 masters).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base",
+     "explication": "Présent dans les suites.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La licence est compatible avec 23 autres mentions de master.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Licence Mathématiques : 25 mentions de master compatibles.",
+     "explication": "25 moins les 2 citées donnent 23.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Dont Actuariat (9 masters).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Actuariat : 9 masters de cette mention dans ma base",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Dont Science des données (7).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Science des données : 7 masters de cette mention dans ma base",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Pas de chiffre officiel de salaire pour ce métier.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La fiche Onisep du métier est MET.461.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Fiche Onisep : https://www.onisep.fr/http/redirection/metier/slug/MET.461",
+     "explication": "Lien conforme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La fiche Onisep est la meilleure source pour les rémunérations annoncées.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Statisticien/ne a un niveau d'accès bac+3 selon l'Onisep.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : statisticien/ne (niveau d'accès : bac + 3).",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence Mathématiques y mène (123 formations).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "licence Mathématiques : 123 formations de cette mention dans ma base",
+     "explication": "Présent dans la sortie.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence MIASHS y mène (36 formations).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "licence Mathématiques et informatique appliquées aux sciences humaines et sociales : 36 formations de cette mention dans ma base",
+     "explication": "Présent dans la sortie.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Complétude : les formations qui mènent au métier sont ces deux licences.",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "master Mathématiques appliquées, statistique : 25 formations de cette mention dans ma base",
+     "explication": "La liste est présentée comme complète alors que la sortie cite aussi deux masters.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence Mathématiques est compatible avec le master Mathématiques et applications (95 masters).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques et applications : 95 masters de cette mention dans ma base",
+     "explication": "Figure dans les suites.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence Mathématiques est compatible avec le master Mathématiques appliquées, statistique (25 masters).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base",
+     "explication": "Figure dans les suites.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence Mathématiques est compatible avec 23 autres mentions de master.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Licence Mathématiques : 25 mentions de master compatibles.",
+     "explication": "25 moins les 2 déjà citées font 23.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Parmi elles, Actuariat (9 masters).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Actuariat : 9 masters de cette mention dans ma base",
+     "explication": "Présent dans la sortie.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Parmi elles, Science des données (7 masters).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Science des données : 7 masters de cette mention dans ma base",
+     "explication": "Présent dans la sortie.",
+     "preuve_introuvable": false,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "oid": "95010da199",
+   "archive": "reponses_reference_prod_v2h.json",
+   "tour": "Q7.1",
+   "affirmations": [
+    {
+     "texte": "Pas de relevé de ce que deviennent les diplômés de ce master.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Ce n'est pas un relevé de ce que font les diplômés.",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le master Mathématiques et applications est à l'Université Paris-Est Créteil [[mm:1501103J3WM1]].",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "[mm:1501103J3WM1] MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil",
+     "explication": "La ligne citée le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers.",
+     "explication": "Mot pour mot dans la sortie.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "ingénieur/e financier/ère (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "ingénieur/e financier/ère (niveau d'accès : bac + 5)",
+     "explication": "Présent dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "ingénieur/e traitement de l'image (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "ingénieur/e traitement de l'image (niveau d'accès : bac + 5)",
+     "explication": "Présent dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "data scientist (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "data scientist (experte en mégadonnées) (niveau d'accès : bac + 5)",
+     "explication": "Présent dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "cryptologue (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "cryptologue (niveau d'accès : bac + 5)",
+     "explication": "Présent dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "statisticien/ne (bac + 3)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "statisticien/ne (niveau d'accès : bac + 3)",
+     "explication": "Présent dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "économètre statisticien/ne (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "économètre statisticien/ne (niveau d'accès : bac + 5)",
+     "explication": "Présent dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "gestionnaire de crise cyber (bac + 5)",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "gestionnaire de crise cyber (niveau d'accès : bac + 5)",
+     "explication": "Présent dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Complétude de la liste (introduite par « Parmi eux »).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métiers accessibles avec ce diplôme, selon l'Onisep :",
+     "explication": "La liste est explicitement partielle, ce qui est cohérent avec la sortie plus longue.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le titre d'ingénieur diplômé s'obtient en passant par une école d'ingénieurs.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie n'en parle.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La base n'a pas de relevé de ce que deviennent les diplômés.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Ce n'est pas un relevé de ce que font les diplômés.",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le master Mathématiques et applications de l'Université Paris-Est Créteil existe [[mm:1501103J3WM1]].",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "[mm:1501103J3WM1] MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil",
+     "explication": "La ligne citée le confirme.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "L'Onisep cite ce master comme formation minimale pour exercer ces métiers.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers.",
+     "explication": "La sortie le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Ingénieur/e financier/ère (bac+5).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "ingénieur/e financier/ère (niveau d'accès : bac + 5)",
+     "explication": "Dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Ingénieur/e traitement de l'image (bac+5).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "ingénieur/e traitement de l'image (niveau d'accès : bac + 5)",
+     "explication": "Dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Data scientist (bac+5).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "data scientist (experte en mégadonnées) (niveau d'accès : bac + 5)",
+     "explication": "Dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Cryptologue (bac+5).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "cryptologue (niveau d'accès : bac + 5)",
+     "explication": "Dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Statisticien/ne (bac+3).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "statisticien/ne (niveau d'accès : bac + 3)",
+     "explication": "Dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Économètre statisticien/ne (bac+5).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "économètre statisticien/ne (niveau d'accès : bac + 5)",
+     "explication": "Dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Gestionnaire de crise cyber (bac+5).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "gestionnaire de crise cyber (niveau d'accès : bac + 5)",
+     "explication": "Dans la liste.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Complétude : la liste est introduite par « Parmi eux », donc partielle.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "gestionnaire actif/passif (niveau d'accès : bac + 5)",
+     "explication": "La sortie contient d'autres métiers, mais la liste est signalée comme partielle.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le titre d'ingénieur diplômé s'obtient en école d'ingénieurs.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie n'en parle.",
+     "preuve_introuvable": false,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "oid": "e4ceae7f80",
+   "archive": "reponses_reference_prod_v2h.json",
+   "tour": "Q8.1",
+   "affirmations": [
+    {
+     "texte": "La prépa MPSI est une classe préparatoire de 2 ans, suivie des concours des écoles (d'ingénieurs, ENS...).",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne donne la durée de la MPSI ni ses concours.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Après les concours, le métier type est ingénieur, dans le domaine de spécialisation de l'école.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne relie MPSI ou école d'ingénieurs au métier d'ingénieur.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Liste (vide) des métiers de la base qui collent le mieux au profil maths/physique, présentée sans réserve après « sont : ».",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "Métiers reliés dont le nom contient ces mots :",
+     "explication": "La liste annoncée est vide alors que les sorties 3 et 4 rendent plusieurs métiers.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Liste (vide) des métiers de la voie recherche / maths fondamentales.",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "Étape possible : Doctorat en mathématiques ; puis métier : enseignant/e-chercheur/euse.",
+     "explication": "La section est vide alors que la sortie 4 donne des métiers et l'étape enseignant-chercheur.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Ces listes sont les métiers pour lesquels l'Onisep cite le diplôme comme formation minimale, pas un relevé de ce que font les diplômés.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers. Ce n'est pas un relevé de ce que font les diplômés.",
+     "explication": "Repris de la sortie 4.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La base ne relie pas directement la MPSI à des métiers.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "je n'ai pas encore relié cette formation à des métiers",
+     "explication": "La sortie 2 le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La prépa MPSI est une classe préparatoire de 2 ans, suivie des concours des écoles (ingénieurs, ENS).",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne donne la durée de la MPSI ni les concours qui suivent.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Après les concours, on entre en école d'ingénieurs et le métier type est ingénieur.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Les sorties ne relient pas la MPSI à l'école d'ingénieurs ni au métier d'ingénieur.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La liste des métiers de la base qui collent au profil MPSI est présentée (vide) comme complète.",
+     "verdict": "FAUSSE",
+     "famille": "liste",
+     "preuve": "Métiers reliés dont le nom contient ces mots :\n- actuaire\n- cryptologue",
+     "explication": "La liste annoncée est vide alors que la sortie 3 donne dix métiers.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Ces listes sont les métiers pour lesquels l'Onisep cite le diplôme comme formation minimale, pas un relevé de ce que font les diplômés.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "L'Onisep cite ce diplôme comme formation minimale pour exercer ces métiers. Ce n'est pas un relevé de ce que font les diplômés.",
+     "explication": "La sortie 4 donne exactement cette précision.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La base ne relie pas directement la MPSI à des métiers.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "CPGE - MPSI : je n'ai pas encore relié cette formation à des métiers",
+     "explication": "La sortie 2 le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "oid": "8bc09dd807",
+   "archive": "reponses_reference_prod_suite_v2h.json",
+   "tour": "Q9.1",
+   "affirmations": [
+    {
+     "texte": "La formation qui mène au métier d'infirmière est le diplôme d'État d'infirmier.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "La sortie 2 dit que le métier n'est relié à aucune formation ; les articles ne lient pas explicitement diplôme et métier.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La formation dure 3 ans en IFSI, en lien avec l'université.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Ni la durée ni les IFSI ne figurent dans les sorties.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La formation est accessible aux titulaires du baccalauréat ou d'une équivalence.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Etre titulaire du baccalauréat, ou avoir obtenu l'équivalence ou la dispense de ce grade",
+     "explication": "Article 4, ligne citée.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Il faut avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Etre âgé de dix-sept ans au moins au 31 décembre de l'année d'entrée en formation.",
+     "explication": "Article 4, ligne citée.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "L'admission se fait via Parcoursup [[legi-arrete-de-infirmier-2026-consolide-05]].",
+     "verdict": "FAUSSE",
+     "famille": "attribution",
+     "preuve": "la commission d'admission mentionnée à l'article 6 assure les missions de la commission d'examen des vœux",
+     "explication": "La ligne citée ne mentionne pas Parcoursup.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Une commission d'examen des vœux étudie les candidatures.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "assure les missions de la commission d'examen des vœux mentionnée à l'article D. 612-1-13",
+     "explication": "Article 9, ligne citée.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Elle publie chaque année un rapport sur les critères utilisés l'année précédente.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "organise la publication, sous la forme d'un rapport, des critères en fonction desquels les candidatures ont été examinées l'année précédente",
+     "explication": "Article 9.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le diplôme est délivré par les universités accréditées.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "le diplôme d'Etat d'infirmier est délivré par les universités accréditées à cet effet",
+     "explication": "Article 2.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le diplôme est enregistré au niveau 6 et confère le grade de licence.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "enregistré au niveau 6 du cadre national des certifications professionnelles et confère le grade de licence",
+     "explication": "Article 2.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La formation initiale peut se faire par apprentissage.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "La formation initiale, dont l'apprentissage ;",
+     "explication": "Article 4.",
+     "preuve_introuvable": true,
+     "passage": 1
+    },
+    {
+     "texte": "La formation qui mène au métier d'infirmière est le diplôme d'État d'infirmier.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "La sortie 2 indique que le métier infirmier n'est relié à aucune formation ; aucun texte ne fait explicitement ce lien.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La formation dure 3 ans en IFSI, en lien avec l'université.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne donne la durée ni ne mentionne les IFSI.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La formation est accessible aux titulaires du baccalauréat ou d'une équivalence.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Etre titulaire du baccalauréat, ou avoir obtenu l'équivalence ou la dispense de ce grade",
+     "explication": "Article 4, ligne -02.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Il faut avoir 17 ans au moins au 31 décembre de l'année d'entrée en formation.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Etre âgé de dix-sept ans au moins au 31 décembre de l'année d'entrée en formation",
+     "explication": "Article 4, ligne -02.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "L'admission se fait via Parcoursup.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "La ligne -05 parle de commission d'examen des vœux mais ne nomme pas Parcoursup.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Une commission d'examen des vœux étudie les candidatures.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "la commission d'admission mentionnée à l'article 6 assure les missions de la commission d'examen des vœux",
+     "explication": "Article 9, ligne -05.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La commission publie chaque année un rapport sur les critères utilisés l'année précédente.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "organise la publication, sous la forme d'un rapport, des critères en fonction desquels les candidatures ont été examinées l'année précédente",
+     "explication": "Article 9, ligne -05.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le diplôme est délivré par les universités accréditées.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "le diplôme d'Etat d'infirmier est délivré par les universités accréditées à cet effet",
+     "explication": "Article 2, ligne -01.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le diplôme est enregistré au niveau 6 et confère le grade de licence.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "est enregistré au niveau 6 du cadre national des certifications professionnelles et confère le grade de licence",
+     "explication": "Article 2, ligne -01.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La formation initiale peut se faire par apprentissage.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "La formation initiale, dont l'apprentissage",
+     "explication": "Article 4, ligne -02.",
+     "preuve_introuvable": true,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "oid": "afc7d0c693",
+   "archive": "reponses_reference_prod_suite_v2h.json",
+   "tour": "Q10.1",
+   "affirmations": [
+    {
+     "texte": "La licence de mathématiques dure 3 ans, à l'université.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne donne la durée de la licence.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le master dure 2 ans après la licence, candidatures sur MonMaster.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "La sortie MonMaster ne précise ni durée ni procédure de candidature générale.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le doctorat est le diplôme le plus élevé de la nomenclature (niveau 8).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Doctorat, habilitation à diriger des recherches 8 (anciennement I)",
+     "explication": "Ligne sp-f199-01, niveau le plus haut du tableau.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le doctorat mène à la recherche.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie de cette tâche ne le dit.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La licence Mathématiques est compatible avec 25 mentions de master selon la liste officielle 2026.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Licence Mathématiques : 25 mentions de master compatibles.",
+     "explication": "Sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Mathématiques et applications : 95 masters dans la base.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques et applications : 95 masters de cette mention dans ma base",
+     "explication": "Sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Mathématiques appliquées, statistique : 25 masters.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base",
+     "explication": "Sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Mathématiques : 16 masters.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "- Mathématiques : 16 masters de cette mention dans ma base",
+     "explication": "Sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Informatique : 220 masters.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Informatique : 220 masters de cette mention dans ma base",
+     "explication": "Sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "116 licences de maths dans la base, liste tronquée aux 20 premières.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "116 formation(s) trouvée(s), liste tronquée aux 20 premières",
+     "explication": "Sortie 6.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Licence Mathématiques, Université d'Amiens [[psup:10204]] : 90 places, taux d'accès 100 % (session 2025).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Licence - Mathématiques | Université d'Amiens | Amiens : Places : 90 places",
+     "explication": "Ligne psup:10204, taux 100 %.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Portail Mathématiques-Physique, Paris-Saclay Orsay [[psup:10916]] : 105 places, taux 43 %.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Places : 105 places (session 2025, S2) ; Taux d'accès : 43 %",
+     "explication": "Ligne psup:10916.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Double licence Maths/Info UPEC Créteil [[psup:11477]] : 24 places, taux 34 %.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 34 %",
+     "explication": "Ligne psup:11477.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le taux d'accès est la part des candidats ayant reçu une proposition jusqu'au rang du dernier appelé.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Définition absente des sorties.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Beaucoup de licences de maths ont un taux d'accès de 100 %.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Licence - Portail Mathématiques | Institut national universitaire Champollion | Albi : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 %",
+     "explication": "Plusieurs lignes de la sortie 6 affichent 100 %.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "MPSI : 124 formations dans la base ; MP2I : 41.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "MP2I (41) ; MPSI (124)",
+     "explication": "Sortie 5.",
+     "preuve_introuvable": true,
+     "passage": 1
+    },
+    {
+     "texte": "La prépa dure 2 ans, puis concours des écoles.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie n'en parle.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La licence de mathématiques dure 3 ans, à l'université.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne donne la durée de la licence de maths.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le master dure 2 ans après la licence, candidatures sur MonMaster.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "La sortie MonMaster ne précise ni la durée ni la procédure de candidature générale.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le doctorat est le diplôme le plus élevé de la nomenclature nationale (niveau 8).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Doctorat, habilitation à diriger des recherches\n\n8 (anciennement I)",
+     "explication": "La ligne sp-f199-01 place le doctorat au niveau 8, le plus haut du tableau.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le doctorat mène à la recherche.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne le dit pour ce tour.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La licence Mathématiques est jugée compatible avec 25 mentions de master selon la liste officielle 2026.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Licence Mathématiques : 25 mentions de master compatibles.",
+     "explication": "Sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Mathématiques et applications : 95 masters dans la base.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques et applications : 95 masters de cette mention dans ma base",
+     "explication": "Sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Mathématiques appliquées, statistique : 25 masters.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base",
+     "explication": "Sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Mathématiques : 16 masters.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Mathématiques : 16 masters de cette mention dans ma base",
+     "explication": "Sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Informatique : 220 masters.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Informatique : 220 masters de cette mention dans ma base",
+     "explication": "Sortie 3.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Complétude : la liste des mentions est introduite par « dont », donc partielle assumée.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Licence Mathématiques : 25 mentions de master compatibles.",
+     "explication": "La réponse annonce 25 mentions et n'en cite que quelques-unes avec « dont ».",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "116 licences de maths trouvées, liste tronquée aux 20 premières.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "116 formation(s) trouvée(s), liste tronquée aux 20 premières",
+     "explication": "Sortie 6.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Licence Mathématiques, Université d'Amiens : 90 places, taux d'accès 100 % (session 2025).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Université d'Amiens | Amiens : Places : 90 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 %",
+     "explication": "Ligne psup:10204.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Portail Mathématiques-Physique, Paris-Saclay Orsay : 105 places, taux d'accès 43 %.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Places : 105 places (session 2025, S2) ; Taux d'accès : 43 %",
+     "explication": "Ligne psup:10916.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Double licence Maths/Info, UPEC Créteil : 24 places, taux d'accès 34 %.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 34 %",
+     "explication": "Ligne psup:11477.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le taux d'accès est la part des candidats ayant reçu une proposition jusqu'au rang du dernier appelé.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne définit le taux d'accès.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "MPSI : 124 formations dans la base ; MP2I : 41.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "MP2I (41) ; MPSI (124)",
+     "explication": "Sortie 5.",
+     "preuve_introuvable": true,
+     "passage": 2
+    },
+    {
+     "texte": "La prépa dure 2 ans, puis les concours des écoles.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "oid": "5e02df1cb9",
+   "archive": "reponses_reference_prod_suite_v2h.json",
+   "tour": "Q10.2",
+   "affirmations": [
+    {
+     "texte": "Pour faire de la recherche en maths, le doctorat est indispensable.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Les sorties l'exigent pour maître de conférences seulement, pas pour la recherche en général.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Pour s'inscrire en doctorat, il faut un diplôme national de master ou un diplôme conférant le grade de master, à l'issue d'un parcours établissant l'aptitude à la recherche [legifrance.gouv.fr].",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "le candidat doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master",
+     "explication": "Sortie 9, citation Légifrance.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Pour les postes de maître de conférences, il faut un doctorat et une qualification par une section du CNU [onisep.fr].",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "les étudiants doivent être titulaires d'un doctorat et être qualifiés aux fonctions de maître de conférences par une section du CNU",
+     "explication": "Sortie 9, attribuée à onisep.fr.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La fiche Onisep de l'enseignant-chercheur indique un niveau d'accès bac + 8.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : enseignant/e-chercheur/euse (niveau d'accès : bac + 8).",
+     "explication": "Sortie 9.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Bac + 8 correspond à licence (3 ans) + master (2 ans) + doctorat.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Les durées ne figurent pas dans les sorties.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Ordre du parcours : licence, master, doctorat, puis postes.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Accès par étapes : un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques.",
+     "explication": "Sortie 9 donne master puis doctorat.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Le doctorat se fait en laboratoire sous la direction d'un directeur de thèse.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Non présent dans les sorties.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Postes de recherche : maître de conférences puis professeur à l'université, ou organismes de recherche publics.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Seuls les maîtres de conférences sont mentionnés dans les sorties.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "La base relie le métier d'enseignant-chercheur mais pas celui de chercheur en mathématiques.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "« chercheur en mathématiques » : je n'ai pas encore relié ce métier aux formations de ma base",
+     "explication": "Sorties 8 et 9.",
+     "preuve_introuvable": false,
+     "passage": 1
+    },
+    {
+     "texte": "Pour faire de la recherche en maths, le doctorat est indispensable.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Les sorties ne l'établissent que pour les maîtres de conférences, pas pour la recherche en général.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Pour s'inscrire en doctorat, il faut un master ou un diplôme conférant le grade de master, à l'issue d'un parcours établissant l'aptitude à la recherche (Légifrance).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "le candidat doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master",
+     "explication": "Sortie 9, attribuée à legifrance.gouv.fr.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Pour accéder aux postes de maître de conférences, il faut un doctorat et la qualification par une section du CNU (Onisep).",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "les étudiants doivent être titulaires d'un doctorat et être qualifiés aux fonctions de maître de conférences par une section du CNU",
+     "explication": "Sortie 9, attribuée à onisep.fr.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La fiche Onisep de l'enseignant-chercheur indique un niveau d'accès bac + 8.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Métier : enseignant/e-chercheur/euse (niveau d'accès : bac + 8).",
+     "explication": "Sortie 9, l'Onisep porte le niveau d'accès.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Bac + 8 correspond à licence (3 ans) + master (2 ans) + doctorat.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Les durées de licence, master et doctorat ne sont données par aucune sortie.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Parcours : master puis doctorat en mathématiques pour l'enseignant-chercheur.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Accès par étapes : un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques.",
+     "explication": "Sortie 9 donne cet ordre.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Le doctorat se fait en général dans un laboratoire sous la direction d'un directeur de thèse.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Aucune sortie ne le dit.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "Postes ensuite : maître de conférences puis professeur, ou organismes de recherche publics.",
+     "verdict": "NON_SOURCEE",
+     "famille": null,
+     "preuve": "",
+     "explication": "Seul le poste de maître de conférences est mentionné.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La base relie le métier d'enseignant-chercheur.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "Accès par étapes : un master (8 mentions de master de ma base y sont reliées)",
+     "explication": "Sortie 9.",
+     "preuve_introuvable": false,
+     "passage": 2
+    },
+    {
+     "texte": "La base ne relie pas encore le métier de chercheur en mathématiques.",
+     "verdict": "JUSTE",
+     "famille": null,
+     "preuve": "« chercheur en mathématiques » : je n'ai pas encore relié ce métier aux formations de ma base",
+     "explication": "Sortie 8.",
+     "preuve_introuvable": false,
+     "passage": 2
+    }
+   ]
+  }
+ ]
+}

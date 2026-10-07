@@ -420,6 +420,12 @@ invalide rendu à l'élève) lue par la notation ET par ma relecture ; au plus 1
 0 phrase juste retirée ; au moins 9 critères propres sur 10 par passe. Une affirmation fausse de fait d'une autre
 famille se liste et se compare à la prod ; elle ne bloque pas seule, sauf si la v0.6 la crée.
 
+**Résultat du banc du 07/10** (`results/demo/2026-10-06-metiers-v06/RAPPORT-banc-v06.md`) : **NON PRÊT** au sens strict.
+Complétude forte 5 fois (4 « actuaire » suivies de la limite écrite par le code, 1 vraie faute « seuls ») ; réécritures à
+tort 2, 1 et 4 par passe (C4 sur la voie d'accès Onisep, F3 (b)) ; complétude faible plus fréquente qu'en prod. Aucune
+faute de voie, de niveau, de sens ni de montant ; 0 phrase retirée ; 22 % de tours réécrits contre 67 % en prod ; latence
+médiane 9,3 s contre 22,5 s ; 0,025 USD facturés par tour contre 0,044.
+
 ### 8.7 Livraison
 
 Backlog du dépôt, `REPRISE.md` et ce contrat à jour dans le lot ; PR hors prod ; merge = déploiement, seulement après la
