@@ -16,6 +16,26 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 07/10/2026, soir : couverture info et santé, lots 1 et 2 (ordre 2026-10-07-1611) : PRÊT À RELIRE, hors prod
+
+**Prod inchangée** : v2i `7f241fce98a1`, base `c44cb994d85e`. Branche `feat/couverture-lots-1-2`, pas de PR, 0 USD.
+Dossier : `docs/couverture/` (conception, état, liste de relecture, procédure de prod, backlog, mesures).
+- **Fait** : lot 1, licences (67) et masters info (300) reliés à leur mention nationale par la règle F1 ; lot 2, table
+  `correspondance_for_sante.csv` (14 filières, 14 FOR, 640 fiches, `propose`) et diplômes de santé dans l'outil
+  `metiers`. Étapes restreintes aux mentions du fil des maths (`etape_lue` identique à la prod).
+- **Défaut trouvé et corrigé** : la validation 11360 des règles `seconde_mention_double_licence` et
+  `paysage_mention_master`, faite sur un échantillon des maths, s'étendait à l'info (281 insertions de masters et 10
+  secondes mentions `valide` sans relecture, dont 6 du motif rejeté par 11360). `regles_relues_fil.csv` porte désormais
+  le périmètre relu ; témoin T-FIL-RELUE rouge sur la base fautive, vert sur la corrigée, levier
+  `fil_relu_hors_perimetre`. Audit des statuts hérités : 1 seul valide neuf (alias MIASHS, table relue en entier).
+- **Mesures** (base canonique `fd3bd2fd7032`, fichier `cfac10e24afa`, provisoire) : c5 état relu simulé, info 36,0 %
+  avec un métier (masters 319/319), santé 44,4 % (IFSI 344, diplômes 185, BTS 111) ; maths identiques. Suite complète
+  réseau coupé 4283 réussis, 0 échec ; vérificateurs verts ; `src_v2_sha 2b9ee606f116`.
+- **Attend** : la réponse de Matteo à `docs/couverture/RELECTURE-lots-1-2.md` ; la décision sur l'étape CAPES de
+  maths montrée aux 63 formations info sans CAPES NSI (backlog B1). Puis recopie, reconstruction, empreintes relevées
+  de nouveau, PR, et la procédure `docs/couverture/PROCEDURE-prod-lots-1-2.md` (code et base en UN déploiement, dans
+  les deux sens).
+
 ## 07/10/2026, 15h59 Paris : Métiers v0.6 EN PROD, la v2i est servie (go de Matteo 11753, ordres 2026-10-05-1805 et 2026-10-07-1423)
 
 **RETOUR ARRIÈRE : revert du merge `e22929fc` UNIQUEMENT** (`git revert -m 1 e22929fc`, PR, merge sur go) : il redéploie la

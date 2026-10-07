@@ -110,6 +110,13 @@ comptes mesurés sur l'ancienne base, à recompter et expliquer (pas à remplace
   `empreintes_attendues.json` : nouveau code ET nouvelle base `e9bac15950bd` / `8403a226d37b`).
 Déjà mis à jour : `test_metiers.py` (cible du nouveau levier, alias MIAGE `propose`).
 
+## Avancement au soir du 07/10
+
+Points 1 à 8 faits (commits de la branche) : tests recomptés, `tests/test_couverture_lots12.py`, c5 remesuré, notes de
+sources, `RELECTURE-lots-1-2.md`, vérificateurs, empreintes (`src_v2_sha 2b9ee606f116`, base `cfac10e24afa`
+provisoire), `PROCEDURE-prod-lots-1-2.md`, `BACKLOG.md`, REPRISE. Reste : order-done ; puis, après la réponse de Matteo,
+recopie de sa relecture (script nommant son message), reconstruction, empreintes, PR.
+
 ## Reste à faire (ordre de l'ordre)
 
 1. Finir les tests ci-dessus ; ajouter `tests/test_couverture_lots12.py` : témoins + (IFSI vers infirmier/ère, BTS
