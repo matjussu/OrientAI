@@ -11,23 +11,35 @@ la procédure de changement de base du 02/10 (`docs/correctifs/2026-10-02-bachel
 
 ## 0. Ce qui change, et ce qui n'est pas prêt
 
-- **Code** : `src/v2/metiers.py` (diplômes de santé dans l'outil `metiers`), `src/collect/*` (construction) ;
-  `src_v2_sha 2b9ee606f116` (avant `7f241fce98a1`). `src/**` est surveillé par Railway : le merge déploie.
+- **Code** : `src/v2/metiers.py` (diplômes de santé dans l'outil `metiers`, correctifs C2, C3, C5 du rebanc),
+  `src/v2/verificateur.py` (C1), `src/v2/outils.py` (message de `suites`), `src/collect/*` (construction) ;
+  `src_v2_sha 2c02078a5e79` relevé sur `git archive` de 40a1ada6 (avant `7f241fce98a1` en prod, `6feb16e2f28d` au
+  rebanc). `src/**` est surveillé par Railway : le merge déploie.
+- **Ce qui sera servi n'a pas été mesuré tel quel par un banc payant** : le rebanc du 07/10 a tourné sur `6feb16e2f28d` ;
+  les correctifs C1 à C5 sont vérifiés hors ligne par rejeu des tours réels (option B, Matteo 11791). Effet mesuré du
+  code seul sur les 274 appels et 108 réponses archivés (bancs maths du 06/10, témoins prod, rebanc du 07/10) : 1 seul
+  rendu change (P1 Q3.1, le défaut visé) ; lignes d'outil changées toutes classées (C2 20, C3 678, C5 310), 0 non expliquée.
 - **Base** : nouvelle base à envoyer sur le volume, dans un dossier NEUF, avec sa variable. Le code exige son sha
   (`ATTENDU["base_sha256"]`) : **code et base vont ensemble, dans un seul déploiement**, dans les deux sens.
-- **Pas prêt (prérequis, dans l'ordre)** :
-  1. réponse de Matteo à `docs/couverture/RELECTURE-lots-1-2.md`, recopiée dans les fichiers de relecture par un script
-     rejouable qui nomme son message (forme de `docs/metiers/relecture_11546.py`) ;
-  2. décision sur l'étape « CAPES de mathématiques » montrée aux 63 formations info (Jarvis, 07/10 : trompeur sans le
-     CAPES NSI ; backlog) : la montrer telle quelle, la masquer pour l'info, ou attendre l'étape NSI ;
-  3. reconstruction de la base au chemin du dépôt (`meta.entrees` embarque le chemin du corpus), une seule à la fois ;
-     relevé de son sha et de son empreinte canonique ; `ATTENDU` et `docs/prod/empreintes_attendues.json` remis à jour
-     (les valeurs actuelles `cfac10e24afa` / `fd3bd2fd7032` sont provisoires : la relecture change les références) ;
-  4. suite complète verte réseau coupé (`unshare -rn` avec `ip link set lo up` : sans lui, 4 tests de fumée tombent
-     sur l'instrument, mesure du 07/10) ; `couverture.py --verifier`, `metiers_fiches --verifier`,
-     `correspondance_sante --verifier` ; PR ouverte, CI verte.
-- Sans les prérequis 1 et 2, mettre en prod n'exposerait que la partie `exact_code` (licences et masters info reliés à
-  leur mention, leurs masters compatibles, l'étape CAPES) et aucun métier de santé : à ne pas faire sans décision.
+  Base de référence : `fd46fb1a0ff4` (canonique `77ab04b31eb8`), copie
+  `~/projets/_orientai-ref/couverture-lots12/bases/base_lots12_77ab04b31eb8_relue.sqlite`.
+- **Prérequis (état au 07/10 soir, revérifié après /clear)** :
+  1. FAIT : relecture de Matteo (11782, 11784) recopiée par `docs/couverture/relecture_11784.py`.
+  2. FAIT par le code : aucune étape (CAPES de mathématiques) depuis un noeud info (étapes restreintes aux maths,
+     `graphe_metiers.Metiers.construire` ; témoin dans `tests/test_couverture_lots12.py`).
+  3. **À DÉCIDER** : `fd46fb1a0ff4` embarque le chemin ABSOLU du worktree dans `meta.entrees.corpus.chemin`
+     (`/home/.../OrientIA-wt-metiers/data/...` ; la base de prod `c44cb994d85e` porte `data/processed/...` en relatif) :
+     son sha fichier n'est reproductible que dans ce worktree. Aucun code d'exécution ne lit ce champ (grep de `entrees`
+     dans `src/api`, `src/v2`, `src/base_c` : 0, mesure du 07/10 soir). Une base construite avec
+     `--corpus data/processed/formations_etape_b2.json` existe : `743d36dac816`, même canonique `77ab04b31eb8`, seule
+     différence dans `meta` = ce chemin, sha identique sur deux constructions (déterministe), copie
+     `_orientai-ref/couverture-lots12/bases/base_lots12_77ab04b31eb8_corpus_relatif_743d36dac816.sqlite`. La basculer
+     demande d'écraser la base installée du worktree (geste refusé par le garde-fou de l'agent le 07/10 : à faire par
+     Matteo ou sur son accord), puis `ATTENDU["base_sha256"]` et `empreintes_attendues.json` ; `src_v2_sha` ne change
+     pas (la base n'est pas dans `src/v2`). Sans bascule, c'est `fd46fb1a0ff4` qui part, et rien n'est faux, seulement
+     non reproductible au fichier près (la canonique, elle, l'est).
+  4. FAIT sur 58b67bea : suite complète réseau coupé verte, `couverture.py --verifier`, `metiers_fiches --verifier`,
+     `correspondance_sante --verifier` (code 0 chacun). Reste : PR ouverte, CI verte.
 
 ## 1. État à relever avant le go (lecture seule)
 
@@ -70,8 +82,18 @@ Sur la tête finale de la PR, clone propre dans l'espace jetable, réseau coupé
 
 1. `GET /health` : bloc v2 égal à `docs/prod/empreintes_attendues.json` de main ; `mistral_cle` actif.
 2. Canary : `gh workflow run canary-answer.yml`, run vert.
-3. Tours réels sur la prod (sur go de coût ; 3 tours ont coûté 0,1515 USD au tarif plein le 07/10, REPRISE, entrée de 15h59) : une question IFSI vers infirmier, une licence
-   Informatique vers ses masters et métiers, une question maths déjà jouée le 07/10 (sortie inchangée attendue).
+3. Tours réels sur la prod, après le go de Matteo (4 tours ; 3 tours ont coûté 0,1515 USD au tarif plein le 07/10,
+   REPRISE, entrée de 15h59). Chaque question, ce qu'elle témoigne, et ce qui la ferait rougir :
+   - **santé** « Comment devenir infirmier ? » : outil `metiers` sur infirmier/ère, D.E d'infirmier et IFSI cités avec
+     leur source ; le niveau bac + 3 dit comme celui du MÉTIER, jamais comme condition d'entrée en IFSI (C3, P1 Q9.1) ;
+   - **santé** « Quels métiers avec un BTS diététique et nutrition ? » : diététicien/ne (lot 2, diplôme de santé
+     demandé par son libellé exact) ;
+   - **info** « Quels métiers après une licence informatique ? » : métiers par les masters compatibles, et le total
+     dit juste (41 masters compatibles dans la base, C2) ; aucune étape CAPES pour l'info ;
+   - **maths, non-régression et désignation** « Quels masters d'actuariat à Lyon ? » : les masters désignés restent
+     (blocs de formation du front, `designees` non vide dans la trace) ; c'est le chemin que la première version de C1
+     cassait (`[[mm:...]]` retirés avant `_designer`), invisible au rebanc. « Après une licence de maths ? » en
+     complément si le budget le permet (25 masters compatibles, C2).
 
 ## 6. Retour arrière (UN déploiement aussi)
 
