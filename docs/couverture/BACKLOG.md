@@ -16,6 +16,7 @@ Chaque ligne porte sa mesure ou dit qu'elle n'en a pas. Ordre 2026-10-07-1611 ; 
 | B7 | Insertion des formations de santé | Aucun dispositif officiel d'open data pour les diplômes d'État, certificats et DTS (relevé de Jarvis, 07/10 : InserSup sans DE de santé) ; BTS de santé dans InserJeunes. | Critère I « non applicable » écrit pour les DE, CC et DTS ; BTS de santé au lot insertion. |
 | B8 | Instrument de test réseau coupé | `unshare -rn` laisse `lo` éteint : 4 tests de `test_fumee_v2` tombent en `ConnectError` (mesure du 07/10) ; verts avec `ip link set lo up`. | Écrire la commande complète dans le CLAUDE.md du dépôt (section 5) au prochain passage. |
 | B9 | Liste de relecture : critère « à trancher » des masters | Le critère de nom marquait la plupart des métiers des masters (première version de la liste, 07/10) ; remplacé par R1 (sous bac + 2) pour licences et masters. | Si Matteo veut un autre critère pour les masters, l'écrire avant la prochaine liste. |
+| B10 | Forme de la sortie `metiers` d'une licence quand ses masters compatibles portent beaucoup de métiers (option C, Jarvis 07/10) | Hors ligne, appels du banc du 07/10, base de prod contre base relue : « licence Mathématiques » 3 636 -> 5 612 caractères, 27 -> 56 métiers (masters Informatique et Cybersécurité compatibles, relus en 11784) ; la v0.4 avait raccourci une sortie de 6 094 caractères. | Décision de Matteo si le rebanc montre un problème (par ex. métiers limités par master, « appelle metiers avec le master »). |
 
 ## Lots 3 à 8 de l'état des lieux
 
