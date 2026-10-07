@@ -82,13 +82,16 @@ ATTENDU_V2F = {
 
 
 # Empreintes de la v2i servie par ce code (contrat Métiers v0.6 ; correctif hors ligne de l'ordre 2026-10-07-1423) :
-# prompt v6 (le v5 validé en 11645, trois lignes corrigées et validées en 11746), base inchangée c44cb994d85e.
-# `src_v2_sha` change à chaque modification de `src/v2` : il est relevé sur le code final du lot, comme pour chaque
-# version (tests/api/test_v2_route.py).
+# prompt v6 (le v5 validé en 11645, trois lignes corrigées et validées en 11746). Couverture, lots 1 et 2 (ordre
+# 2026-10-07-1611) : src_v2_sha 2b9ee606f116 (avant 7f241fce98a1 : diplômes de santé dans l'outil metiers), relevé
+# sur `git archive` du commit le 07/10 ; base cfac10e24afa (canonique fd3bd2fd7032), avant c44cb994d85e. La base est
+# provisoire : recopier la relecture de Matteo change les fichiers de référence, donc la base ; ses deux valeurs se
+# relèvent à nouveau après elle. `src_v2_sha` change à chaque modification de `src/v2` : il est relevé sur le code final
+# du lot, comme pour chaque version (tests/api/test_v2_route.py).
 ATTENDU = {
-    "src_v2_sha": "7f241fce98a1",
+    "src_v2_sha": "2b9ee606f116",
     "prompt_fichier_sha": "733f41e451a5",
-    "base_sha256": "c44cb994d85e186ca3588b44991c145e878f5e5508924963ecd1c7e3b9240c0c",
+    "base_sha256": "cfac10e24afa6bfa1e3da19c7928957d9755b9d2081478721adf490d5f125614",
     "corpus_sha": "fd3d2ac321f1",
 }
 ATTENDU_V2I = ATTENDU   # nom des bancs et des tests de la v2i, même objet
