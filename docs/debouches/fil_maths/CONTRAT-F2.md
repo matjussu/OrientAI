@@ -203,7 +203,9 @@ du go F4.
     `src.api.v2.demarrer`).
   - banc v0.6 du 07/10 (`results/demo/2026-10-06-metiers-v06/RAPPORT-banc-v06.md`, section 5) : C4 relève les masters
     écrits dans la voie d'accès Onisep rendue par l'outil (6 réécritures à tort) ; F3 (b) à 1 relevé juste sur 3 (trace
-    seule par la règle 4.1) ; totalisation « actuaire » 4 fois sur 36 tours ; « seuls » faux 1 fois (P2 Q7.1) ;
+    seule par la règle 4.1) ; totalisation « actuaire » 4 fois sur 36 tours (levier : la liste limitée portée par
+    l'enregistrement) ; « seuls » faux 1 fois (P2 Q7.1) ; P1 Q5.1 relevé par Jarvis (titre MIASHS), à relire ;
+    v0.6 clôturée hors prod le 07/10 (Matteo 11687) : correctif hors ligne, rebanc d'environ 0,9 USD, prod sur go ;
   - export de prod pour une référence : `cout_facture` n'existe pas sur `main` (outillage de la branche v0.5), copier
     `comptage.py` et `battery/config.py` dans l'export, ni `src/v2` ni `src/api`.
 - **Année de l'élève ignorée** (relevé par Jarvis le 05/10, hors du lot Métiers, non corrigé) : banc ciblé du 05/10,

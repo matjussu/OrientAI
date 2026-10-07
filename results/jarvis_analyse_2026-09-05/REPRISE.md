@@ -16,7 +16,31 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
-## 07/10/2026 : Métiers v0.6, banc contre la prod : NON PRÊT au sens strict, hors prod
+## 07/10/2026, matin : Métiers v0.6 CLÔTURÉE hors prod (Matteo 11684, 11687 : la prod viendra plus tard)
+
+**État figé** : prod inchangée, v2h `1bcaad534375`, prompt v4, base `c44cb994d85e`. Branche
+`feat/metiers-v06-sources-par-lien` poussée, PR #238 en BROUILLON, rien de mergé. Un go prod (11681) a été donné puis
+annulé (11684) : la seule étape faite est une bascule LOCALE de la procédure F4 (v2i par défaut dans `src/api/v2.py`,
+`empreintes_attendues.json` en v2i / prompt `7c410e00efb7`, 3 tests), non commitée ni poussée, sauvegardée en correctif
+(`bascule_v2i_non_commitee.patch`, scratchpad de la session) ; elle rougit encore 5 tests (vecteurs SSE V12 à V14 et V17
+de `test_forme_route.py`, `test_la_prod_sert_la_v2h_par_defaut`) : à finir au moment de la prod, pas avant.
+PR #237 (docs du 05/10) : ouverte, mergeable, CI verte ; en conflit avec #238 sur REPRISE seulement (deux entrées en
+tête, à garder toutes deux).
+
+**Reprise prévue** :
+1. correctif hors ligne des 3 points mesurés au banc (`results/demo/2026-10-06-metiers-v06/RAPPORT-banc-v06.md`) :
+   - C4 ne compte pas les masters cités par un outil (voie d'accès Onisep rendue par l'outil v0.6) : 6 réécritures à
+     tort sur 36 tours (P1 Q6.1, P1 Q8.1, P2 Q1.1, P3 Q2.1, P3 Q6.1, P3 Q8.1) ; les compter comme adossés, comme F2 ;
+   - F3 (b) en trace seule : 1 relevé juste sur 3 (rejeu 8.1 : 1/1 ; banc : 0/2, « économie » lu comme un master) ;
+   - liste limitée portée par l'enregistrement, pour les 4 totalisations « actuaire » (P1 Q2.1, P2 Q1.2, P2 Q2.1,
+     P3 Q1.2 : « ce sont les deux formations minimales citées par l'Onisep », suivies de la limite écrite par le code) ;
+2. vraies fautes relevées, non couvertes par un contrôle : P2 Q7.1 « seuls les deux cités plus haut sont reliés à ce
+   master » (statisticien/ne industriel/le l'est aussi) ; P1 Q5.1, relevé par Jarvis (titre MIASHS), à relire ;
+3. rejeu hors ligne du vérificateur sur le banc du 07/10 (sans coût), puis rebanc v0.6 (environ 0,9 USD facturés, sur
+   go), puis prod sur go de Matteo (procédure F4, bascule ci-dessus à finir, témoin d'image avant le merge, retour
+   arrière = revert du merge).
+
+## 07/10/2026 : Métiers v0.6, banc contre la prod : NON PRÊT au sens strict de 8.6
 
 Rapport : `results/demo/2026-10-06-metiers-v06/RAPPORT-banc-v06.md`. 36 tours v2i et 12 tours de la prod
 `1bcaad534375` (export `git archive`), 1,4268 USD facturés sur 2,00. Bloquants de 8.6 : complétude forte 5 fois (4
