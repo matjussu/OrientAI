@@ -42,7 +42,11 @@ def _metiers(outils, **kw):
 # ── Identifiants (contrat 2.1) ────────────────────────────────────────────────────────────────────────────────
 def test_identifiants_distincts_et_stables(con):
     ids = mt.cles_enregistrements(con)
-    assert len(ids) == 974                     # 972 clés de données + 2 groupes d'étape (licences, masters)
+    # 974 sur la base de prod c44cb994d85e (972 clés de données + 2 groupes d'étape) ; sur la base relue 77ab04b31eb8
+    # (lots 1-2, 11784) : + 269 c- (268 compatibilités de l'annexe des licences info et doubles, 1 par l'alias MIASHS),
+    # + 93 m- (liens métier relus), + 131 f- (faits Onisep des métiers de santé, d'info, et des 7 de la licence Droit
+    # atteinte par une double validée) ; aucun id de prod changé.
+    assert len(ids) == 1467
     assert mt.ident("m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec") == mt.ident(
         "m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec")
 

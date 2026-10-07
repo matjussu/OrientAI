@@ -1,0 +1,8 @@
+{"affirmations": [
+{"texte": "Métiers bac + 5 dont ce master est formation minimale : actuaire, architecte big data, biostatisticien, chargé d'études média, data scientist, ingénieur financier, responsable produits structurés actions, statisticien en analyse sensorielle, statisticien industriel, économètre statisticien", "verdict": "JUSTE", "famille": "", "preuve": "[[m-ac5090d8]] actuaire (niveau d'accès : bac + 5 ; sa fiche en cite 7)", "explication": "Les dix métiers sont listés en sortie 1 avec niveau bac + 5."},
+{"texte": "Métiers bac + 3 : consultant web analytique, data manager, statisticien", "verdict": "JUSTE", "famille": "", "preuve": "[[m-2676b3d1]] consultant/e web analytique (niveau d'accès : bac + 3", "explication": "Conforme à la sortie 1."},
+{"texte": "Complétude de la liste des métiers (13)", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "Les 13 métiers de la sortie sont tous repris."},
+{"texte": "Ce master peut mener au doctorat en mathématiques puis au métier d'enseignant-chercheur", "verdict": "JUSTE", "famille": "", "preuve": "[[e-177ccfcd]] Doctorat en mathématiques ; puis [[m-35ff1f8c]] métier : enseignant/e-chercheur/euse.", "explication": "Étapes et ordre conformes."},
+{"texte": "Ce sont des conditions d'accès, pas le devenir des diplômés", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "Dit par la sortie 1."},
+{"texte": "Pas de chiffre officiel de salaire", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.", "explication": "Dit par la sortie 1."}
+]}

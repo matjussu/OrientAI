@@ -105,6 +105,8 @@ def test_suites_d_une_fiche_suit_ses_mentions_rendues(fil):
     assert retiree.meta["licences"] == ["Economie, mathématiques"]
     hors = fil.executer("suites", {"id": next(i for i in fil.par_id if i.startswith("mm:"))})
     assert hors.meta["nb"] == 0 and "aucune suite connue dans ma base" in hors.texte
+    # Couverture, lot 1 (revérification du 07/10 soir) : « seules les licences rangées en maths » était devenu faux.
+    assert "(seules les licences rangées en maths ou en informatique sont reliées" in hors.texte
 
 
 @SANS_BASE

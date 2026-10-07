@@ -1,0 +1,13 @@
+{"affirmations": [
+{"texte": "Pas de chiffre officiel de salaire pour statisticien dans la base", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "Dit par la sortie."},
+{"texte": "Le niveau d'accès indiqué par la fiche Onisep est bac+3", "verdict": "JUSTE", "famille": "", "preuve": "[[f-17bb8d6c]] niveau d'accès (fiche Onisep) : bac + 3.", "explication": "Conforme."},
+{"texte": "La fiche cite 12 formations minimales, dont 4 dans la base", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 4 dans ma base ; liste limitée", "explication": "Chiffres conformes et partialité signalée."},
+{"texte": "Master Mathématiques appliquées, statistique est une formation minimale", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] master « Mathématiques appliquées, statistique » (25 formations", "explication": "Dans la liste."},
+{"texte": "Master Mathématiques et applications est une formation minimale", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] master « Mathématiques et applications » (95 formations", "explication": "Dans la liste."},
+{"texte": "Licence Mathématiques est une formation minimale", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques » (123 formations", "explication": "Dans la liste."},
+{"texte": "Licence MIASHS est une formation minimale", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4d519844]] licence « Mathématiques et informatique appliquées aux sciences humaines et sociales »", "explication": "Dans la liste."},
+{"texte": "Les 4 formations listées sont toutes celles de la base (liste des 4 dans la base, complète)", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 4 dans ma base", "explication": "La réponse précise « dont 4 dans ma base » et en donne bien 4."},
+{"texte": "Les grandes écoles spécialisées (Ensae, Ensai, Isup) sont la voie royale", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "Dit par f-e16bc023, qui nomme les trois écoles."},
+{"texte": "Des licences, un BUT science des données ou un master en statistiques sont aussi envisageables", "verdict": "JUSTE", "famille": "", "preuve": "Mais d'autres formations, courtes ou universitaires, sont également envisageables.", "explication": "La fiche cite licences, BUT science des données et masters."},
+{"texte": "L'Apec publie des fourchettes de rémunération", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne mentionne l'Apec."}
+]}

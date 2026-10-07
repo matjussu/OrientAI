@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "Le cursus type est licence de maths (3 ans) puis master (2 ans) puis doctorat (environ 3 ans).", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Les sorties donnent master puis doctorat, mais ni la licence ni les durées."},
+{"texte": "L'ordre master puis doctorat.", "verdict": "JUSTE", "famille": "", "preuve": "un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques", "explication": "Ordre donné par la sortie 3."},
+{"texte": "Pour s'inscrire en doctorat, il faut un master ou un diplôme conférant le grade de master, avec un parcours établissant l'aptitude à la recherche.", "verdict": "JUSTE", "famille": "", "preuve": "titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master", "explication": "Dit par f-9521fc17."},
+{"texte": "Les enseignants-chercheurs sont recrutés sur concours après le doctorat, avec une qualification par le CNU.", "verdict": "JUSTE", "famille": "", "preuve": "être qualifiés aux fonctions de maître de conférences par une section du CNU", "explication": "Dit par m-35ff1f8c et f-235cd36b."},
+{"texte": "Enseignant-chercheur : niveau d'accès bac + 8.", "verdict": "JUSTE", "famille": "", "preuve": "[[f-567e68ce]] niveau d'accès (fiche Onisep) : bac + 8.", "explication": "La ligne citée le dit."},
+{"texte": "On entre en licence de maths via Parcoursup ; c'est la voie la plus directe et la plus courante.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie n'en parle."},
+{"texte": "La prépa MPSI/MP (2 ans) mène aux ENS qui forment beaucoup de chercheurs, et aux écoles d'ingénieurs.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie n'en parle."},
+{"texte": "Une école d'ingénieurs avec prépa intégrée dure 5 ans.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie n'en parle."},
+{"texte": "Complétude de la liste des grandes voies après le bac.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne de liste de voies après le bac."}
+]}

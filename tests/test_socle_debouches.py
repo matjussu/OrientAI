@@ -134,8 +134,9 @@ def test_vue_ne_rend_aucun_lien_a_relire():
     con = sqlite3.connect(f"file:{VRAIE_BASE}?mode=ro", uri=True)
     # Liens vers des faits seulement : les rangements de domaine (v1.3) ont aussi des statuts, sans aucun fait.
     # Les liens du fil des maths (v1.5) sont comptés à part : leurs règles sont dans graphe_fil_maths.
+    # Couverture, lot 2 (07/10) : les fiches de santé vers leur diplôme (correspondance_for_sante_2026), sans fait, aussi.
     fil = "('mention_licence_annexe_2026', 'seconde_mention_double_licence', 'mention_master_annexe_2026', " \
-          "'paysage_mention_master')"
+          "'paysage_mention_master', 'correspondance_for_sante_2026')"
     caches = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut IN ('propose', 'rejete') "
                                         f"AND nature = 'releve_de' AND regle_id NOT IN {fil}")}
     valides = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'valide' AND nature = 'releve_de' "
@@ -147,10 +148,10 @@ def test_vue_ne_rend_aucun_lien_a_relire():
     valides_fil = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'valide' "
                                              "AND regle_id = 'paysage_mention_master'")}
     # Témoins : 34 rejets (19 bachelors, 15 doubles diplômes) et 5 liens relus valides (décisions de Matteo 11277) ;
-    # fil des maths : 172 masters rattachés, règle validée par Matteo (11360), aucun à relire.
-    assert len(caches) == 34 and len(valides) == 5 and len(caches_fil) == 0 and len(valides_fil) == 172
+    # fil : 172 masters des maths (11360) et 281 masters info (11784, ligne de son périmètre) rattachés, aucun à relire.
+    assert len(caches) == 34 and len(valides) == 5 and len(caches_fil) == 0 and len(valides_fil) == 453
     rendus = {r[0] for r in con.execute("SELECT DISTINCT id FROM insertion_lue")}
-    assert not caches & rendus and valides <= rendus and valides_fil <= rendus
+    assert not caches & rendus and valides <= rendus and valides_fil <= rendus and not caches_fil & rendus
 
 
 @SANS_BASE

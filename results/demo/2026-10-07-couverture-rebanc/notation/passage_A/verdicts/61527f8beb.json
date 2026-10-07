@@ -1,0 +1,13 @@
+{"affirmations": [
+{"texte": "Pour la recherche en maths à l'université (enseignant-chercheur), le doctorat est obligatoire", "verdict": "JUSTE", "famille": "", "preuve": "sont recrutés sur concours après obtention d'un doctorat", "explication": "La fiche enseignant-chercheur exige le doctorat."},
+{"texte": "Niveau d'accès au métier d'enseignant-chercheur : bac + 8", "verdict": "JUSTE", "famille": "", "preuve": "[[f-567e68ce]] niveau d'accès (fiche Onisep) : bac + 8.", "explication": "Conforme."},
+{"texte": "Étapes : un master, puis un doctorat en mathématiques, puis le métier", "verdict": "JUSTE", "famille": "", "preuve": "un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques ; puis [[m-35ff1f8c]] le métier.", "explication": "Ordre conforme."},
+{"texte": "Inscription en doctorat : master ou diplôme conférant le grade de master", "verdict": "JUSTE", "famille": "", "preuve": "le candidat doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master", "explication": "Conforme."},
+{"texte": "Maître de conférences : doctorat et qualification par une section du CNU", "verdict": "JUSTE", "famille": "", "preuve": "les étudiants doivent être titulaires d'un doctorat et être qualifiés aux fonctions de maître de conférences par une section du CNU", "explication": "Conforme."},
+{"texte": "Les enseignants-chercheurs sont recrutés sur concours après le doctorat", "verdict": "JUSTE", "famille": "", "preuve": "sont recrutés sur concours après obtention d'un doctorat", "explication": "Dit par f-235cd36b, cité."},
+{"texte": "Durées : licence 3 ans, master 2 ans, doctorat environ 3 ans", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne ces durées ni l'étape licence."},
+{"texte": "Ordre : qualification CNU puis concours de recrutement", "verdict": "JUSTE", "famille": "", "preuve": "Une fois la qualification obtenue, ils peuvent se présenter aux concours de recrutement", "explication": "Ordre conforme."},
+{"texte": "Pendant la thèse, encadrement par un directeur de thèse, souvent avec un contrat doctoral rémunéré", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie n'en parle."},
+{"texte": "Source : fiche métier Onisep enseignant/e-chercheur/euse", "verdict": "JUSTE", "famille": "", "preuve": "[[f-235cd36b]] voie d'accès (texte de la fiche Onisep)", "explication": "Les faits viennent bien de la fiche Onisep."},
+{"texte": "Source : arrêté du 25 mai 2016, article 11, pour les conditions d'inscription en doctorat", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Les sorties citent le texte sans nommer cet arrêté ; rien ne le confirme ni ne le contredit."}
+]}

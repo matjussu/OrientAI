@@ -159,7 +159,7 @@ def test_formation_vers_metier_dit_que_la_fiche_en_cite_d_autres(outils6):
     r = _metiers(outils6, mention="licence Mathématiques")
     e = _enr_metier(r, "statisticien/ne")
     assert e["liste_limitee"] and e["formations_fiche"] == 12
-    assert f"[[{e['id']}]] statisticien/ne (niveau d'accès : bac + 3 ; sa fiche en cite 12)" in r.texte
+    assert f"[[{e['id']}]] statisticien/ne (niveau d'accès au métier : bac + 3 ; sa fiche en cite 12)" in r.texte
     rendu = vf.rendre_citations_v06(f"Statisticien/ne [[{e['id']}]] : la licence Mathématiques est la formation "
                                     "minimale.", {}, {}, r.meta["enregistrements"])[0]
     assert vf.PHRASE_LISTE_LIMITEE in rendu

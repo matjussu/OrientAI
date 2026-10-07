@@ -1,0 +1,15 @@
+{"affirmations": [
+{"texte": "La base ne dit pas ce que deviennent les diplômés, métier par métier.", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "La sortie le précise."},
+{"texte": "Le master Mathématiques et applications existe à Créteil.", "verdict": "JUSTE", "famille": "", "preuve": "[mm:1501103J3WM1] MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil", "explication": "La fiche est rendue."},
+{"texte": "Les données InserSup (promotions 2023 et 2024) suivent 17 diplômés sortis des études à 12 mois.", "verdict": "JUSTE", "famille": "", "preuve": "diplômés sortis des études, suivis à 12 mois 17 diplômés", "explication": "La fiche le dit."},
+{"texte": "Les données d'insertion ne donnent pas de détail par métier.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne précise l'absence de détail par métier, seulement taux non diffusé."},
+{"texte": "Le master Mathématiques et applications est formation minimale pour ingénieur/e financier/ère.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Le master est formation minimale pour ingénieur/e traitement de l'image.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Le master est formation minimale pour cryptologue.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-0e5c6a41]] cryptologue (niveau d'accès : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Le master est formation minimale pour data scientist.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-342b491c]] data scientist (experte en mégadonnées) (niveau d'accès : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Le master est formation minimale pour statisticien/ne.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] statisticien/ne (niveau d'accès : bac + 3", "explication": "Présent dans la liste."},
+{"texte": "Le master est formation minimale pour gestionnaire de crise cyber.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-cdabf6d8]] gestionnaire de crise cyber (niveau d'accès : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Les listes de métiers sont présentées comme partielles (parmi lesquels, points de suspension).", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "La réponse signale bien des listes partielles d'une liste plus longue."},
+{"texte": "Taux d'accès de 24 % à la campagne précédente.", "verdict": "JUSTE", "famille": "", "preuve": "Taux d'accès : 24 % (campagne précédente, relevé du 2026-09-25, S1)", "explication": "Citation directe."},
+{"texte": "25 places en capacité d'accueil pour la campagne en cours.", "verdict": "JUSTE", "famille": "", "preuve": "Capacité d'accueil : 25 places (campagne en cours, relevé du 2026-09-25, S1)", "explication": "Citation directe."}
+]}

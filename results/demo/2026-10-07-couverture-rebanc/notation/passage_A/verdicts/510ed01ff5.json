@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "Une prépa MPSI dure 2 ans, puis les concours des écoles.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle de la MPSI."},
+{"texte": "Le débouché direct de la MPSI est un diplôme d'ingénieur (bac + 5).", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne relie la MPSI au diplôme d'ingénieur."},
+{"texte": "Ingénieur/e logiciel : niveau d'accès bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "[[f-ade7c058]] niveau d'accès (fiche Onisep) : bac + 5.", "explication": "La ligne citée le dit."},
+{"texte": "Pour exercer ingénieur logiciel, il faut un bac + 5 (master ou diplôme d'ingénieur) en informatique.", "verdict": "JUSTE", "famille": "", "preuve": "il faut être titulaire d'un diplôme d'un bac + 5 (master ou diplôme d'ingénieur) en informatique", "explication": "La ligne f-3f1daba7 le dit."},
+{"texte": "Ingénieur/e calcul : niveau d'accès bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "[[f-59abe109]] niveau d'accès (fiche Onisep) : bac + 5.", "explication": "La ligne citée le dit."},
+{"texte": "Pour devenir ingénieur calcul, il faut un bac + 5 (diplôme d'ingénieur, master).", "verdict": "JUSTE", "famille": "", "preuve": "Pour devenir ingénieur calcul, il faut être titulaire d'un bac + 5 (diplôme d'ingénieur, master)", "explication": "La ligne f-223bd7a1 le dit."},
+{"texte": "Ingénieur/e financier/ère est un métier de la base dont le nom contient « ingénieur ».", "verdict": "JUSTE", "famille": "", "preuve": "Métiers reliés dont le nom contient ces mots", "explication": "Il figure dans la liste de la sortie 1."},
+{"texte": "Ingénieur/e intégration satellite est un métier de la base dont le nom contient « ingénieur ».", "verdict": "JUSTE", "famille": "", "preuve": "Métiers reliés dont le nom contient ces mots", "explication": "Il figure dans la liste de la sortie 1."},
+{"texte": "Il y a 13 autres métiers de la base dont le nom contient « ingénieur ».", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "La sortie dit « et 13 autres » pour une liste contenant aussi des métiers sans « ingénieur » dans le nom ; la propriété des 13 n'est pas établie."},
+{"texte": "Complétude de la liste des métiers contenant « ingénieur » (introduite par « notamment »).", "verdict": "JUSTE", "famille": "", "preuve": "- ingénieur/e intégration satellite", "explication": "La liste est explicitement partielle, ce qui est cohérent avec la sortie."}
+]}

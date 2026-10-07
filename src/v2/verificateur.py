@@ -84,7 +84,7 @@ SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_pass
              "r2_partielle", "temps_eleve_ignore", "residus_gardes", "r2_sans_substitution",
              "metiers_rendu_etroit", "r2_laisse_passer", "metiers_ids_collision", "rendu_sans_limite",
              "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie",
-             "limite_par_paragraphe")
+             "limite_par_paragraphe", "crochets_mal_formes_laisses")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -1620,10 +1620,37 @@ def phrase_voie(e: dict, en_jeu: set[str]) -> str | None:
                               autre=" et ".join(DISCIPLINES_LIBELLE[d] for d in sorted(autre)))
 
 
+_CROCHETS = re.compile(r"\[\[([^\[\]\n]{1,200})\]\]")
+_JETON_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]*")
+
+
+def normaliser_crochets(texte: str, connus) -> str:
+    """Un `[[...]]` qui n'est pas UN identifiant (flèche, espace, deux identifiants, virgule) est ramené à ses
+    identifiants connus de la conversation, chacun entre ses crochets, ou retiré s'il n'en a aucun : jamais affiché tel
+    quel. Mesure du 07/10 (rebanc des lots 1-2, P1 Q3.1) : « [[m-039a9a23 → m-65e03a10]] » restait dans la réponse
+    rendue, le rendu ne reconnaissant que `CITATION`. Levier `crochets_mal_formes_laisses`.
+    Un crochet à UN jeton n'est jamais touché, et un marqueur de désignation (`[[psup:...]]`, `[[mm:...]]`) est gardé :
+    `pipeline._designer` les lit après ce rendu. Revérification du 07/10 soir : la première version les retirait (101
+    lignes rendues changées sur les bancs maths du 06/10 et le rebanc du 07/10, formations désignées perdues)."""
+    from src.v2.designation import MARQUEUR
+    if _sabotage() == "crochets_mal_formes_laisses":
+        return texte
+
+    def un(m):
+        if _JETON_ID.fullmatch(m.group(1)):
+            return m.group(0)
+        ids = [t for t in _JETON_ID.findall(m.group(1)) if t in connus or MARQUEUR.fullmatch(f"[[{t}]]")]
+        if re.search(r"→|->|=>", m.group(1)):
+            ids = ids[-1:]                    # « a → b » : le modèle se corrige, l'identifiant visé est le dernier
+        return " ".join(f"[[{i}]]" for i in dict.fromkeys(ids))
+    return _CROCHETS.sub(un, texte or "")
+
+
 def rendre_citations_v06(texte: str, sections: dict, sources: dict, enregistrements: dict,
                          question: str = "") -> tuple[str, list[dict], list[dict]]:
     """Rend (texte, sources de procédure, sources de métiers pour la trame du front)."""
     from src.v2.metiers import disciplines
+    texte = normaliser_crochets(texte, {**sections, **enregistrements})
     citees: list[str] = []
     metiers: dict[str, dict] = {}
     sources_metiers: dict[str, dict] = {}

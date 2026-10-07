@@ -32,14 +32,21 @@ PRECISION_SENS = ("L'Onisep cite ce diplôme comme formation minimale pour exerc
                   "ce que font les diplômés.")
 LIBELLE_APRES_MASTER = "Après un master {mention}, l'Onisep cite"
 SANS_SALAIRE = "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
-PAS_RELIE = "je n'ai pas encore relié cette formation à des métiers (seul le fil des maths l'est, après relecture)."
+# Couverture, lots 1 et 2 (07/10) : « seul le fil des maths » était devenu faux ; sont reliées, après relecture de Matteo,
+# les licences et masters des maths et de l'informatique, et des diplômes de santé (11546, 11784).
+RELIES = "les licences et masters des maths et de l'informatique, et des diplômes de santé"
+PAS_RELIE = f"je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : {RELIES})."
 SANS_METIER_DIRECT = "l'Onisep ne décrit pas de métier pour cette mention seule"
-METIER_PAS_RELIE = ("« {metier} » : je n'ai pas encore relié ce métier aux formations de ma base (seul le fil des maths "
-                    "l'est, après relecture).")
+METIER_PAS_RELIE = ("« {metier} » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après "
+                    f"relecture : {RELIES}).")
 PLUSIEURS_FICHES = ("« {metier} » est le nom de plusieurs fiches métiers de l'Onisep ; je ne choisis pas à ta place. "
                     "Fiches :")
-NOM_NON_EXACT = ("« {metier} » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom contient ces "
-                 "mots :")
+# Rebanc du 07/10 soir (P3 Q8.1, B11) : « dont le nom contient ces mots » était faux pour 11 des 25 candidats de
+# « ingénieur », trouvés par un autre nom de leur fiche (actuaire par « ingénieur en assurances »), et le modèle l'a
+# recopié ; la ligne d'un tel candidat le dit (PAR_AUTRE_NOM).
+NOM_NON_EXACT = ("« {metier} » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom, ou un autre nom "
+                 "de leur fiche Onisep, contient ces mots :")
+PAR_AUTRE_NOM = " (par un autre nom de sa fiche Onisep)"
 RAPPELER = "Rappelle metiers avec le nom exact du métier voulu."
 ATTRIBUTION = "Source des métiers cités : {source}, licence {licence}."
 ATTRIBUTION_ETAPES = "Source des étapes vers {metier} : {source}."
@@ -49,9 +56,9 @@ SOURCE_ETAPES_V04 = ("L'Onisep ne porte que la fiche du métier (niveau d'accès
                      "n'est pas une « formation minimale » au sens de l'Onisep.")
 # v0.5 (contrat 14, G1, M3, M4) : la sortie métier vers parcours se lit par blocs de source.
 BLOC_ONISEP = "Selon l'Onisep, formation minimale requise pour ce métier, parmi les mentions de ma base :"
-LISTE_LIMITEE = ("Liste limitée aux mentions de ma base reliées au fil des maths ; la fiche Onisep cite d'autres "
+LISTE_LIMITEE = ("Liste limitée aux formations de ma base déjà reliées ; la fiche Onisep cite d'autres "
                  "formations (voir sa voie d'accès ci-dessous).")
-LISTE_LIMITEE_SANS_VOIE = ("Liste limitée aux mentions de ma base reliées au fil des maths ; la fiche Onisep peut citer "
+LISTE_LIMITEE_SANS_VOIE = ("Liste limitée aux formations de ma base déjà reliées ; la fiche Onisep peut citer "
                            "d'autres formations.")
 BLOC_COMPAT = ("Selon le MESR (arrêté du 29/06/2026, liste officielle de compatibilité licence vers master ; ce n'est pas "
                "l'Onisep), licences compatibles avec chacun de ces masters :")
@@ -372,13 +379,36 @@ def _meta(con, metiers: list[tuple[str, str]], sens: bool, sources: dict[str, se
             "mentions_master": sorted(set(mentions_master or [])), **autres}
 
 
+# Couverture, lot 2 (ordre 2026-10-07-1611) : diplômes de santé, dont le libellé (celui de la formation Onisep) porte
+# déjà le type (« diplôme d'État d'infirmier », « BTS diététique et nutrition »).
+NIVEAUX_SANTE = ("diplome_etat", "certificat_capacite", "dts", "bts")
+
+
+def niveau_lisible(niveau: str | None, libelle: str) -> str:
+    """« licence « X » » ou « master « X » » ; pour un diplôme de santé, son libellé seul (il dit déjà son type)."""
+    return f"« {libelle} »" if niveau in NIVEAUX_SANTE else f"{niveau} « {libelle} »"
+
+
+def _sante_demandee(con, mention: str) -> tuple[str, str] | None:
+    """Un diplôme de santé demandé par son libellé exact (normé), ou None."""
+    demande = norme_libelle(mention)
+    trouves = [(k, lib) for k, lib, niv in con.execute(
+        f"SELECT noeud_id, libelle, type_formation FROM noeud WHERE type_noeud = 'diplome_national' AND type_formation "
+        f"IN ({', '.join('?' * len(NIVEAUX_SANTE))})", NIVEAUX_SANTE) if norme_libelle(lib) == demande]
+    return trouves[0] if len(trouves) == 1 else None
+
+
 def _mention_demandee(con, mention: str | None) -> tuple[str, str]:
     """Clé `dn:` et libellé d'une mention demandée avec son niveau. v0.5 (mineur, audit C m5) : « d' » accepté, et un
-    sigle calculé (initiales des mots pleins : MIASHS) désigne sa mention s'il n'en désigne qu'une."""
+    sigle calculé (initiales des mots pleins : MIASHS) désigne sa mention s'il n'en désigne qu'une. Couverture, lot 2 :
+    un diplôme de santé se demande par son libellé (« BTS diététique et nutrition »)."""
     m = re.match(r"\s*(licence|master)s?\s+(?:mention\s+|en\s+|de\s+|d['’]\s*)?(.+)$", mention or "", re.I)
     if not m:
+        sante = _sante_demandee(con, mention or "")
+        if sante:
+            return sante
         raise bc.FiltreInvalide("précise le niveau et la mention, ex. « master Actuariat » ou « licence "
-                                "Mathématiques »")
+                                "Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »")
     niveau, cle = m.group(1).lower(), f"dn:{m.group(1).lower()}:{norme_libelle(m.group(2))}"
     connues = {r[0]: r[1] for r in con.execute(
         "SELECT noeud_id, libelle FROM noeud WHERE type_noeud = 'diplome_national' AND noeud_id LIKE ?",
@@ -483,22 +513,34 @@ def depuis_formation(con, par_id: dict, fid: str | None, mention: str | None) ->
     return texte, _meta(con, metiers, sens, par_metier, minimale, couples, textes, masters)
 
 
+def _mots(f: str) -> list[str]:
+    return [m.rstrip("S") for m in f.split() if m not in _VIDES]
+
+
+def _contient(cles: list[list[str]], f: str) -> bool:
+    mf = _mots(f)
+    return any(c and all(any(len(min(q, m, key=len)) >= 4 and abs(len(q) - len(m)) <= 2
+                             and (q.startswith(m) or m.startswith(q)) for m in mf)
+                         for q in c)
+               for c in cles)
+
+
 def _proches(t: TableNoms, nom: str) -> list[str]:
     """Métiers relus dont un nom contient tous les mots du nom demandé, au genre près (un mot vaut l'autre s'il en est le
     début à deux lettres près : « professeur » et « professeure », « statisticien » et « statisticienne » ; pas « math »
     et « mathématicien »). Propositions, jamais une réponse."""
-    def mots(f: str) -> list[str]:
-        return [m.rstrip("S") for m in f.split() if m not in _VIDES]
-    cles = [mots(c) for c in formes_nom(nom)]
+    cles = [_mots(c) for c in formes_nom(nom)]
     out = set()
     for f, noeuds in t.porteurs.items():
-        mf = mots(f)
-        for c in cles:
-            if c and all(any(len(min(q, m, key=len)) >= 4 and abs(len(q) - len(m)) <= 2
-                             and (q.startswith(m) or m.startswith(q)) for m in mf)
-                         for q in c):
-                out |= noeuds
+        if _contient(cles, f):
+            out |= noeuds
     return sorted(out, key=lambda n: t.libelle[n])
+
+
+def _par_libelle(t: TableNoms, noeud: str, nom: str) -> bool:
+    """Le libellé Onisep du métier contient-il lui-même les mots (même règle que `_proches`) ?"""
+    cles = [_mots(c) for c in formes_nom(nom)]
+    return any(_contient(cles, f) for f in formes_nom(t.libelle[noeud]))
 
 
 def _public_transition(niveau_eleve: str | None) -> list[str]:
@@ -528,7 +570,9 @@ def vers_parcours(con, table: TableNoms, metier: str, niveau_eleve: str | None =
         proches = _proches(table, metier)
         if proches:
             reste = len(proches) - MAX_CANDIDATS
-            lignes = [NOM_NON_EXACT.format(metier=metier), *[f"- {table.libelle[x]}" for x in proches[:MAX_CANDIDATS]],
+            lignes = [NOM_NON_EXACT.format(metier=metier),
+                      *[f"- {table.libelle[x]}" + ("" if _par_libelle(table, x, metier) else PAR_AUTRE_NOM)
+                        for x in proches[:MAX_CANDIDATS]],
                       *([f"(et {reste} autres)"] if reste > 0 else []), RAPPELER]
             return "\n".join(lignes), _meta(con, [], False, candidats=[table.libelle[x] for x in proches])
         flous = difflib.get_close_matches(norme_libelle(metier), list(table.porteurs), n=5, cutoff=0.6)
@@ -706,11 +750,21 @@ V06_DIRECTS = "Formation minimale (Onisep) pour ces métiers :"
 V06_SANS_DIRECT = "L'Onisep ne cite cette mention comme formation minimale d'aucun métier relié."
 V06_SUITES = ("Masters compatibles avec cette licence (MESR, arrêté du 29/06/2026), et les métiers dont chacun est la "
               "formation minimale (Onisep) :")
+# Couverture, rebanc du 07/10 soir (P2 Q1.1, « compatible avec 8 mentions de master ») : la sortie ne listait que les
+# masters qui portent des métiers, sans dire le total ; la licence Mathématiques en a 25 dans ma base (= l'arrêté).
+V06_SUITES_COMPTE = ("Masters compatibles avec cette licence (MESR, arrêté du 29/06/2026) : {n} dans ma base ; les {k} "
+                     "ci-dessous sont la formation minimale (Onisep) de métiers reliés, avec ces métiers ; les {n} sont "
+                     "dans l'outil suites :")
 V06_ETAPES = "Accès par étapes (dans l'ordre) :"
 V06_VOIE_RELIEE = " (voie reliée : {reliee} seulement ; {autre} n'est pas reliée)"
 V06_CONDITIONS = "Conditions et extraits officiels de ces étapes : appelle metiers avec le métier."
 V06_TETE_METIER = "Métier : {libelle}."
-V06_NIVEAU = "{id} niveau d'accès (fiche Onisep) : {niveau}."
+# Rebanc du 07/10 soir (P1 Q9.1) : « niveau d'accès : bac + 3 », juste avant la formation minimale, a été lu comme la
+# condition d'entrée en formation (« le DE infirmier, accessible avec un niveau bac + 3 ») : le niveau est celui du
+# MÉTIER, et la ligne le dit.
+V06_NIVEAU = ("{id} niveau d'accès au métier (fiche Onisep) : {niveau} (niveau d'études pour exercer, pas pour entrer en "
+              "formation).")
+NIVEAU_METIER = "niveau d'accès au métier : {niveau}"
 V06_MINIMALES = "Formation minimale (Onisep), parmi les mentions de ma base ; liste limitée, la fiche en cite d'autres :"
 V06_MINIMALES_SANS_VOIE = ("Formation minimale (Onisep), parmi les mentions de ma base ; liste limitée, la fiche peut en "
                            "citer d'autres :")
@@ -970,19 +1024,20 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
         etapes = con.execute("SELECT vers FROM etape_lue WHERE de = ? ORDER BY vers", (men,)).fetchall()
         if not directs and not avec_metiers and not etapes:
             continue
-        lignes.append(f"{typ.capitalize()} {lib} :")
+        lignes.append(f"{lib[:1].upper()}{lib[1:]} :" if typ in NIVEAUX_SANTE else f"{typ.capitalize()} {lib} :")
         if directs:
             lignes.append(V06_DIRECTS)
             for m, lm in directs:
                 e = _lien_metier(con, men, m)
                 enrs[e["id"]] = e
                 niveau = _niveau(con, m)
-                lignes.append(f"- {_ligne(e)} {lm}" + _parenthese(niveau and f"niveau d'accès : {niveau}",
+                lignes.append(f"- {_ligne(e)} {lm}" + _parenthese(niveau and NIVEAU_METIER.format(niveau=niveau),
                                                                    _suffixe_fiche(con, e)))
         else:
             lignes.append(V06_SANS_DIRECT)
         if avec_metiers:
-            lignes.append(V06_SUITES)
+            lignes.append(V06_SUITES_COMPTE.format(n=len(suites), k=len(avec_metiers))
+                          if len(avec_metiers) < len(suites) and _sabotage() != "liste_complete" else V06_SUITES)
             for s, ms in avec_metiers:
                 c = _compat(con, men, s)
                 enrs[c["id"]] = c
@@ -1058,8 +1113,8 @@ def vers_parcours_v06(con, table: TableNoms, metier: str, niveau_eleve: str | No
         enrs[e["id"]] = e
         minimales.append(e)
         nb = con.execute("SELECT count(*) FROM lien_lu WHERE vers = ? AND nature = 'releve_de'", (de,)).fetchone()[0]
-        directs.append(f"- {_ligne(e)} {niveau_de} « {lib_de} » ({nb} formation{'s' if nb > 1 else ''} de cette "
-                       f"mention dans ma base)")
+        directs.append(f"- {_ligne(e)} {niveau_lisible(niveau_de, lib_de)} ({nb} formation{'s' if nb > 1 else ''} de "
+                       f"{'ce diplôme' if niveau_de in NIVEAUX_SANTE else 'cette mention'} dans ma base)")
         if niveau_de == "master":
             licences = con.execute("SELECT de, libelle_de FROM lien_lu WHERE vers = ? AND nature = "
                                    "'compatible_reglementaire' ORDER BY libelle_de", (de,)).fetchall()

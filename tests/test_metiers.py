@@ -48,6 +48,7 @@ CIBLES = {
     "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT",
     "etape_transition_echue": "T-ETAPE-PERIODE",
     "metier_nom_invente": "T-METIER-NOMS",
+    "metier_sante_autre_diplome": "T-SANTE-RELEVE",       # couverture, lot 2 (ordre 2026-10-07-1611)
 }
 SIMULATION = "simulation-test"
 
@@ -115,11 +116,14 @@ def test_extraits_releves_se_relisent_dans_leur_page():
 
 def test_relecture_11546_recopiee():
     refs = gm.ReferencesMetiers.charger()
-    assert len(refs.relecture) == 23
-    assert {(x["statut"], x["relu_par"], x["message"]) for x in refs.relecture.values()} == {("valide", "Matteo", "11546")}
+    # Les 23 mentions de 11546 ; les 21 de la couverture (11782, 11784) sont dans tests/test_couverture_lots12.py.
+    d11546 = [x for x in refs.relecture.values() if x["message"] == "11546"]
+    assert len(d11546) == 23 and len(refs.relecture) == 44
+    assert {(x["statut"], x["relu_par"]) for x in d11546} == {("valide", "Matteo")}
     assert {(x["FOR"], x["statut"], x["relu_par"]) for x in refs.alias.values()} == {
-        ("FOR.10455", "valide", "Matteo"), ("FOR.11886", "valide", "Matteo")}
-    assert {(m, x["statut"]) for (_, m), x in refs.decides.items()} == {
+        ("FOR.10455", "valide", "Matteo"), ("FOR.11886", "valide", "Matteo"),
+        ("FOR.10998", "valide", "Matteo")}       # MIAGE : relu par Matteo le 07/10 (11784)
+    assert {(m, x["statut"]) for (_, m), x in refs.decides.items() if x["message"] == "11546"} == {
         ("met:MET.554", "rejete"), ("met:MET.436", "rejete"), ("met:MET.28", "rejete"), ("met:MET.762", "rejete")}
 
 
@@ -129,7 +133,7 @@ def test_seul_ce_qui_est_relu_est_lisible():
     lus = {(r[0], r[1]) for r in con.execute("SELECT de, metier FROM metier_lu")}
     valides = {(r[0], r[1]) for r in con.execute("SELECT de, vers FROM lien WHERE nature = 'accessible_avec' AND "
                                                   "statut = 'valide'")}
-    assert lus == valides and len(lus) == 82
+    assert lus == valides and len(lus) == 175          # 82 avant la couverture ; + 93 relus par 11784
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)
 
@@ -232,7 +236,10 @@ def test_licence_maths_passe_par_les_masters_et_le_concours(outils_relus):
     assert ("Étape possible (selon devenirenseignant.gouv.fr) : Concours externe du CAPES, section mathématiques ; puis "
             "Master M2E, mention Professeur du second degré ; puis métier : professeur/e de maths ou de physique-chimie "
             "(voie reliée : celle des mathématiques seulement).") in r.texte
-    assert "met:MET.85" in r.meta["metiers_ids"] and len(r.texte) < 3500
+    # 4 632 caractères depuis les lots 1-2 (masters Informatique et Cybersécurité compatibles, métiers relus en 11784 ;
+    # moins de 3 500 avant) ; mesurée au rebanc du 07/10 soir et rapportée (B10). Le plafond reste sous la sortie de 6 094
+    # caractères que la v0.4 avait jugée trop longue.
+    assert "met:MET.85" in r.meta["metiers_ids"] and len(r.texte) < 5000
     assert "accessible à bac+3" in _appel(outils_relus, metier="professeur/e de maths ou de physique-chimie").texte
 
 
@@ -266,7 +273,12 @@ def test_fiche_hors_fil_refus_explicite(outils_relus):
 
 
 def test_metier_hors_fil_refus_explicite(outils_relus):
-    r = _appel(outils_relus, metier="infirmier")
+    # « infirmier » est relié depuis la couverture (11784) ; le témoin est un métier en base sans aucun lien lu, relevé
+    # par requête (assistant/e commercial/e, retiré par R1 le 05/10).
+    (nom,) = outils_relus.base.con.execute(
+        "SELECT libelle FROM noeud WHERE type_noeud = 'metier' AND noeud_id NOT IN (SELECT metier FROM metier_lu) "
+        "ORDER BY noeud_id LIMIT 1").fetchone()
+    r = _appel(outils_relus, metier=nom)
     assert "pas encore relié ce métier" in r.texte and r.meta["nb"] == 0
 
 

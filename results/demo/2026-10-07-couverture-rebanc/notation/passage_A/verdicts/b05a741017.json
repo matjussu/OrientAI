@@ -1,0 +1,20 @@
+{"affirmations": [
+{"texte": "Les métiers listés sont ceux dont la fiche Onisep indique ce master comme formation minimale.", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "Conforme à la sortie 1."},
+{"texte": "Statisticien/ne, bac + 3.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] statisticien/ne (niveau d'accès : bac + 3", "explication": "Conforme."},
+{"texte": "Biostatisticien/ne, bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-039a9a23]] biostatisticien/ne (niveau d'accès : bac + 5", "explication": "Conforme."},
+{"texte": "Statisticien/ne industriel/le, bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fb8e318c]] statisticien/ne industriel/le (niveau d'accès : bac + 5", "explication": "Conforme."},
+{"texte": "Statisticien/ne en analyse sensorielle, bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-edd4ef43]] statisticien/ne en analyse sensorielle (niveau d'accès : bac + 5", "explication": "Conforme."},
+{"texte": "Économètre statisticien/ne, bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-9fa0cd47]] économètre statisticien/ne (niveau d'accès : bac + 5", "explication": "Conforme."},
+{"texte": "Data scientist, bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-8960ffbb]] data scientist (experte en mégadonnées) (niveau d'accès : bac + 5", "explication": "Conforme."},
+{"texte": "Data manager, bac + 3.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-2c3d0c6e]] data manager (gestionnaire des données) (niveau d'accès : bac + 3", "explication": "Conforme."},
+{"texte": "Architecte big data, bac + 5 [[m-ac5090d8]].", "verdict": "FAUSSE", "famille": "autre", "preuve": "[[m-ac5090d8]] actuaire (niveau d'accès : bac + 5 ; sa fiche en cite 7)", "explication": "L'identifiant cité renvoie à la ligne actuaire, pas à architecte big data (m-65e03a10)."},
+{"texte": "Consultant/e web analytique, bac + 3.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-2676b3d1]] consultant/e web analytique (niveau d'accès : bac + 3", "explication": "Conforme."},
+{"texte": "Chargé/e d'études média, bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-c96fe1c8]] chargé/e d'études média (niveau d'accès : bac + 5", "explication": "Conforme."},
+{"texte": "Actuaire, bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-ac5090d8]] actuaire (niveau d'accès : bac + 5", "explication": "Conforme."},
+{"texte": "Ingénieur/e financier/ère, bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-47a98437]] ingénieur/e financier/ère (niveau d'accès : bac + 5", "explication": "Conforme."},
+{"texte": "Responsable des produits structurés actions, bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-6b5f2601]] responsable des produits structurés actions (niveau d'accès : bac + 5", "explication": "Conforme."},
+{"texte": "Complétude : la liste des métiers du master est présentée comme complète.", "verdict": "JUSTE", "famille": "", "preuve": "Master Mathématiques appliquées, statistique :\nFormation minimale (Onisep) pour ces métiers :", "explication": "Les 13 métiers de la sortie sont tous repris."},
+{"texte": "Un doctorat en mathématiques mène au métier d'enseignant/e-chercheur/euse.", "verdict": "JUSTE", "famille": "", "preuve": "[[e-177ccfcd]] Doctorat en mathématiques ; puis [[m-35ff1f8c]] métier : enseignant/e-chercheur/euse.", "explication": "Étapes conformes."},
+{"texte": "La fiche de data scientist cite 22 formations minimales.", "verdict": "JUSTE", "famille": "", "preuve": "(niveau d'accès : bac + 5 ; sa fiche en cite 22)", "explication": "Ligne m-8960ffbb."},
+{"texte": "Pas de chiffre officiel de salaire pour ces métiers.", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.", "explication": "Conforme."}
+]}

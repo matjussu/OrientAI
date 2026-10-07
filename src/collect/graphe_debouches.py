@@ -105,6 +105,7 @@ SABOTAGES = {
     "fil_hors_texte": "un lien absent du texte : licence Mathématiques vers master Droit public",
     "fil_relu_sans_regle": "un rattachement d'insertion de master dont statut ou relecteur ne vient pas de la ligne de sa règle",
     "fil_niveau": "un master relié à une mention de licence",
+    "fil_relu_hors_perimetre": "la validation d'une règle du fil étendue à un master hors de son périmètre de relecture",
     # Métiers (contrat docs/metiers/CONTRAT-metiers.md v0.2, 7.3 ; src.collect.graphe_metiers).
     "metier_brut_altere": "T-SOURCE : une page archivée altérée d'un octet au chargement",
     "metier_par_ressemblance": "T-METIER-EXACT : une mention reliée à un métier par une FOR qui n'est pas la sienne",
@@ -114,6 +115,7 @@ SABOTAGES = {
     "metier_source_fermee": "T-METIER-LICENCE : la source des fiches « non établie » rendue par metier_lu",
     "metier_statut_expose": "T-METIER-STATUT : metier_lu et etape_lue rendent aussi les liens propose",
     "metier_decision_orpheline": "T-METIER-DECIDE : une décision de Matteo qui ne désigne plus aucun lien construit",
+    "metier_sante_autre_diplome": "T-SANTE-RELEVE : une fiche de santé reliée au diplôme d'une autre ligne de correspondance",
     "metier_nom_invente": "T-METIER-NOMS : un nom de métier écrit à la main, absent du brut Onisep (contrat Métiers v0.4)",
     "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT : l'extrait d'un lien d'étape paraphrasé",
     "etape_transition_echue": "T-ETAPE-PERIODE : une disposition transitoire échue rendue par fait_metier_lu",

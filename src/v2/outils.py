@@ -622,8 +622,10 @@ class Outils:
             licences, quoi = [cle], f"licence {couvertes[cle]}"
         licences = [x for x in licences if x in couvertes]
         if not licences:
-            return Resultat(texte=f"{quoi} : aucune suite connue dans ma base (seules les licences rangées en maths "
-                                  "sont reliées à la liste officielle 2026).", meta={"nb": 0, "mentions_master": []})
+            # Couverture, lot 1 (07/10) : les licences rangées en informatique sont reliées aussi (CLES_PERIMETRE).
+            return Resultat(texte=f"{quoi} : aucune suite connue dans ma base (seules les licences rangées en maths ou en "
+                                  "informatique sont reliées à la liste officielle 2026).",
+                            meta={"nb": 0, "mentions_master": []})
         lignes, mentions = [], []
         for lic in licences:
             # Masters de la base par mention : toutes les fiches MonMaster, mention normée comme pour les liens du fil

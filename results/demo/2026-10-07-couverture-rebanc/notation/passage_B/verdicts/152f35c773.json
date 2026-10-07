@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "Le cursus type comprend une licence de mathématiques de 3 ans à l'université.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne mentionne la licence ni sa durée dans ce parcours."},
+{"texte": "Le master (2 ans) précède le doctorat.", "verdict": "JUSTE", "famille": "", "preuve": "un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques", "explication": "L'ordre master puis doctorat est donné ; la durée de 2 ans n'est pas sourcée."},
+{"texte": "Le doctorat dure environ 3 ans.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne la durée du doctorat."},
+{"texte": "Pour s'inscrire en doctorat, il faut un master ou un diplôme conférant le grade de master, avec un parcours établissant l'aptitude à la recherche.", "verdict": "JUSTE", "famille": "", "preuve": "le candidat doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master", "explication": "Dit par la ligne citée."},
+{"texte": "L'enseignant-chercheur est recruté sur concours après le doctorat.", "verdict": "JUSTE", "famille": "", "preuve": "sont recrutés sur concours après obtention d'un doctorat", "explication": "Dit par la fiche Onisep."},
+{"texte": "Il faut une qualification par le CNU [[m-35ff1f8c]].", "verdict": "JUSTE", "famille": "", "preuve": "être qualifiés aux fonctions de maître de conférences par une section du CNU", "explication": "Dit par la ligne citée."},
+{"texte": "Niveau d'accès bac + 8.", "verdict": "JUSTE", "famille": "", "preuve": "[[f-567e68ce]] niveau d'accès (fiche Onisep) : bac + 8.", "explication": "Dit par la ligne citée."},
+{"texte": "La licence de maths est la voie la plus directe et la plus courante pour la recherche, accessible via Parcoursup.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie n'en parle."},
+{"texte": "La prépa MPSI/MP dure 2 ans et mène aux ENS, qui forment beaucoup de chercheurs en maths, et aux écoles d'ingénieurs.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle des prépas ni des ENS."},
+{"texte": "Une école d'ingénieurs avec prépa intégrée dure 5 ans.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie n'en parle."}
+]}

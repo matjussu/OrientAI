@@ -1,0 +1,7 @@
+{"affirmations": [
+{"texte": "Pas de chiffre officiel de salaire pour statisticien dans la base", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "Dit par la sortie 1."},
+{"texte": "Niveau d'accès bac+3 selon l'Onisep", "verdict": "JUSTE", "famille": "", "preuve": "[[f-17bb8d6c]] niveau d'accès (fiche Onisep) : bac + 3.", "explication": "Dit par f-17bb8d6c."},
+{"texte": "12 formations minimales, dont 4 dans la base, listées (2 masters, 2 licences)", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 4 dans ma base", "explication": "Les quatre éléments correspondent à la sortie et la liste est donnée comme partielle."},
+{"texte": "Les grandes écoles spécialisées sont la voie royale : ENSAE, ENSAI ou ISUP", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "Dit par f-e16bc023, qui nomme les trois écoles."},
+{"texte": "Aussi licences économie et gestion, MIASHS, licence pro métiers du décisionnel et de la statistique, BUT science des données, masters économétrie, statistiques, mathématiques appliquées", "verdict": "JUSTE", "famille": "", "preuve": "Licence pro mention métiers du décisionnel et de la statistique BUT science des données", "explication": "Éléments présents dans f-e16bc023, liste marquée par « ... »."}
+]}
