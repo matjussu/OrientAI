@@ -47,6 +47,8 @@ def main() -> int:
     ap.add_argument("--plafond", type=float, required=True, help="USD facturés, go de Jarvis")
     ap.add_argument("--prefixe", default=None)
     ap.add_argument("--passes", type=int, nargs="+", default=[1])
+    ap.add_argument("--questions", nargs="+", default=None,
+                    help="seulement ces questions du plan (ex. Q9 Q10), pour finir une série arrêtée par sa garde")
     ap.add_argument("--plafond-passe", type=float, default=None, help="USD facturés au plus par passe")
     ap.add_argument("--deja-facture", type=float, default=0.0, help="USD facturés déjà dépensés sous le même go")
     ap.add_argument("--pause-apres-premier", default=None, metavar="DOSSIER",
@@ -88,7 +90,7 @@ def _passe(a, passe, service, sv2, forme, cout_facture, total, joues):
         rapport["fin"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         sortie.write_text(json.dumps(rapport, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
-    for qid, messages in PLANS[a.plan]:
+    for qid, messages in [(q, m) for q, m in PLANS[a.plan] if not a.questions or q in a.questions]:
         cid = f"metiers-v06-{a.version}-p{passe}-{qid.lower()}-{uuid.uuid4().hex[:12]}"
         conv = {"id": qid, "conversation_id": cid, "tours": []}
         rapport["conversations"].append(conv)
