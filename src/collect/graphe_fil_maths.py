@@ -78,7 +78,8 @@ def sans_tiret_final(texte: str) -> str:
 class ReferencesFil:
     paires: list[dict] = field(default_factory=list)
     alias: dict[str, dict] = field(default_factory=dict)
-    relues: dict[str, dict] = field(default_factory=dict)
+    # Une ligne par règle et par périmètre relu (colonne `perimetre`), chacune avec son relecteur et son message.
+    relues: dict[str, list[dict]] = field(default_factory=dict)
     doubles: dict[str, dict] = field(default_factory=dict)
     # Décisions de Matteo sur un lien nommé (de, vers, règle) : priment sur la ligne de sa règle (11360 : 6 liens de
     # seconde mention retirés).
@@ -98,13 +99,18 @@ class ReferencesFil:
             if a["graphie_annexe"] in r.alias:
                 raise ValueError(f"alias_mention_master.csv : graphie en double {a['graphie_annexe']!r}")
             r.alias[a["graphie_annexe"]] = a
-        r.relues = {x["regle_id"]: x for x in lire_csv(REFERENCES / "regles_relues_fil.csv")}
+        r.relues = defaultdict(list)
+        for x in lire_csv(REFERENCES / "regles_relues_fil.csv"):
+            cles = x["perimetre"].split(",")
+            if not set(cles) <= set(CLES_VUE_PERIMETRE):
+                raise ValueError(f"regles_relues_fil.csv : périmètre inconnu {x['perimetre']!r} ({x['regle_id']})")
+            if any(set(cles) & set(y["perimetre"].split(",")) for y in r.relues[x["regle_id"]]):
+                raise ValueError(f"regles_relues_fil.csv : deux lignes pour un même périmètre ({x['regle_id']})")
+            r.relues[x["regle_id"]].append(x)
+        r.relues = dict(r.relues)
         manquantes = set(REGLES_RELUES) - set(r.relues)
         if manquantes:
             raise ValueError(f"regles_relues_fil.csv : règles sans ligne {sorted(manquantes)}")
-        for x in r.relues.values():
-            if not set(x["perimetre"].split(",")) <= set(CLES_VUE_PERIMETRE):
-                raise ValueError(f"regles_relues_fil.csv : périmètre inconnu {x['perimetre']!r} ({x['regle_id']})")
         r.doubles = {x["id"]: x for x in lire_csv(DOMAINES / "doubles_licences.csv")}
         for d in lire_csv(LIENS_DECIDES):
             if not d["relu_par"] or not d["relu_le"]:
@@ -407,14 +413,16 @@ WHERE (l.nature IN ({natures}) OR (l.nature = 'releve_de' AND v.type_noeud = 'di
 
 
 # ── Contrôles bloquants (contrat 17) ───────────────────────────────────────────────────────
-def statut_relu(r: dict, fid: str, par_cle: dict[str, set]) -> tuple:
+def statut_relu(lignes: list[dict], fid: str, par_cle: dict[str, set]) -> tuple:
     """(statut, relu_par, relu_le) d'un lien d'une règle relue. Une validation porte sur le périmètre où la règle a été
     relue (colonne `perimetre`, clés de `rangement_lu`) : hors de lui, le lien reste propose. Mesuré le 07/10 (lot 1,
     base 8403a226d37b) : sans cette borne, la validation 11360, faite sur un échantillon des maths, passait valides 281
-    insertions de masters info et 6 secondes mentions du motif que 11360 a retiré (doubles Paris-Saclay)."""
-    if r["statut"] == "valide" and not any(fid in par_cle.get(c, ()) for c in r["perimetre"].split(",")):
-        return ("propose", None, None)
-    return (r["statut"], r["relu_par"] or None, r["relu_le"] or None)
+    insertions de masters info et 6 secondes mentions du motif que 11360 a retiré (doubles Paris-Saclay). Une ligne par
+    périmètre relu : la validation de l'info (11784) n'attribue pas aux masters info la relecture des maths (11360)."""
+    for r in lignes:
+        if any(fid in par_cle.get(c, ()) for c in r["perimetre"].split(",")):
+            return (r["statut"], r["relu_par"] or None, r["relu_le"] or None)
+    return ("propose", None, None)
 
 
 def regle_relue(refs: ReferencesFil, regle: str, preuve: str | None, de: str = "", vers: str = "",
@@ -533,11 +541,14 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         con.execute("UPDATE lien SET statut = 'valide', relu_par = 'sabotage', relu_le = '2026-10-04' WHERE rowid = "
                     "(SELECT min(rowid) FROM lien WHERE regle_id = 'paysage_mention_master')")
     elif nom == "fil_relu_hors_perimetre":
-        # La validation d'une règle (11360, échantillon des maths) étendue à un master hors de son périmètre de relecture.
-        r = ReferencesFil.charger().relues["paysage_mention_master"]
+        # La relecture des maths (11360, leur échantillon) portée sur un master du seul périmètre info : hors du
+        # périmètre de sa ligne. Avant la relecture de l'info (11784), le lien visé était propose ; depuis, il porte la
+        # ligne de l'info, et le sabotage lui donne celle des maths.
+        (r,) = [x for x in ReferencesFil.charger().relues["paysage_mention_master"] if x["perimetre"] == "maths"]
         con.execute("UPDATE lien SET statut = ?, relu_par = ?, relu_le = ? WHERE rowid = (SELECT min(rowid) FROM lien "
-                    "WHERE regle_id = 'paysage_mention_master' AND statut = 'propose')",
-                    (r["statut"], r["relu_par"], r["relu_le"]))
+                    "WHERE regle_id = 'paysage_mention_master' AND de IN (SELECT id FROM rangement_lu WHERE role = "
+                    "'principal' AND cle = 'info') AND de NOT IN (SELECT id FROM rangement_lu WHERE role = 'principal' "
+                    "AND cle = 'maths'))", (r["statut"], r["relu_par"], r["relu_le"]))
     elif nom == "fil_niveau":
         # Un master relié à une mention de LICENCE.
         de = con.execute("SELECT de FROM lien WHERE regle_id = 'mention_master_annexe_2026' ORDER BY de").fetchone()[0]
