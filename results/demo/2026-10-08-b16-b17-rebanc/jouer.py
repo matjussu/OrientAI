@@ -41,6 +41,9 @@ J.PLANS["b16b17"] = LOT4.J.PLANS["lot4"] + NEUVES
 # Mini rebanc du correctif de la règle B17 (go de Matteo 11887, critère docs/couverture/b16_b17/CRITERE-correctif-b17.md) :
 # M3 et M5 seulement, mêmes messages, 3 tours par passe ; préfixe rebanc_b17corr, plafonds 0,15 par passe, 0,40 au total.
 J.PLANS["m3m5"] = [q for q in NEUVES if q[0] in ("M3", "M5")]
+# Mini rebanc de la suite (go de Matteo 11894, critère docs/couverture/b16_b17/CRITERE-suite-rebanc.md, C) : M1 à M5,
+# mêmes messages, 6 tours par passe ; préfixe rebanc_suite, plafonds 0,30 par passe, 0,85 au total.
+J.PLANS["m1m5"] = list(NEUVES)
 
 if __name__ == "__main__":
     sys.exit(J.main())
