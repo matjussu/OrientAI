@@ -1,0 +1,16 @@
+{"affirmations": [
+{"texte": "Enseignant-chercheur est le statut de la plupart des mathématiciens qui font de la recherche à l'université.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "La sortie le donne seulement comme métier proche."},
+{"texte": "Niveau d'accès bac + 8.", "verdict": "JUSTE", "famille": "", "preuve": "[[f-567e68ce]] niveau d'accès au métier (fiche Onisep) : bac + 8", "explication": "Conforme."},
+{"texte": "Étape 1 : un master, 8 mentions reliées.", "verdict": "JUSTE", "famille": "", "preuve": "[[e-3ac7925e]] un master (8 mentions de master de ma base y sont reliées)", "explication": "Conforme."},
+{"texte": "Étape 2 : doctorat en mathématiques, inscription avec master ou grade de master et aptitude à la recherche.", "verdict": "JUSTE", "famille": "", "preuve": "le candidat doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master", "explication": "Conforme, ordre respecté."},
+{"texte": "Étape 3 : doctorat, qualification CNU, puis concours organisé par les établissements.", "verdict": "JUSTE", "famille": "", "preuve": "Une fois la qualification obtenue, ils peuvent se présenter aux concours de recrutement organisés par les établissements", "explication": "Conforme à f-235cd36b et m-35ff1f8c."},
+{"texte": "Licence de mathématiques en 3 ans, voie la plus directe.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne le dit."},
+{"texte": "Classe préparatoire scientifique (2 ans puis concours), autre voie vers la recherche.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle de prépa."},
+{"texte": "La licence Mathématiques est jugée compatible avec 25 mentions de master (liste officielle 2026).", "verdict": "JUSTE", "famille": "", "preuve": "Licence Mathématiques : 25 mentions de master compatibles.", "explication": "Conforme."},
+{"texte": "Mathématiques et applications : 95 masters.", "verdict": "JUSTE", "famille": "", "preuve": "Mathématiques et applications : 95 masters de cette mention dans ma base", "explication": "Conforme."},
+{"texte": "Mathématiques : 16 masters.", "verdict": "JUSTE", "famille": "", "preuve": "Mathématiques : 16 masters de cette mention dans ma base", "explication": "Conforme."},
+{"texte": "Mathématiques appliquées, statistique : 25 masters.", "verdict": "JUSTE", "famille": "", "preuve": "Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base", "explication": "Conforme."},
+{"texte": "Mathématique physique est une mention compatible.", "verdict": "JUSTE", "famille": "", "preuve": "Mathématique physique : aucun master de cette mention dans ma base", "explication": "Figure dans la liste."},
+{"texte": "Histoire et philosophie des sciences est une mention compatible.", "verdict": "JUSTE", "famille": "", "preuve": "Histoire et philosophie des sciences : aucun master de cette mention dans ma base", "explication": "Figure dans la liste."},
+{"texte": "Complétude : la sélection est présentée comme partielle (« parmi elles », « ou encore »).", "verdict": "JUSTE", "famille": "", "preuve": "Licence Mathématiques : 25 mentions de master compatibles.", "explication": "Liste non présentée comme complète."}
+]}

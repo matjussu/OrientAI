@@ -1,0 +1,19 @@
+{"affirmations": [
+{"texte": "Ces métiers sont ceux pour lesquels l'Onisep indique ce master comme formation minimale, pas le devenir des diplômés.", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "La sortie présente ainsi la liste."},
+{"texte": "data scientist (experte en mégadonnées)", "verdict": "JUSTE", "famille": "", "preuve": "[[m-8960ffbb]] data scientist (experte en mégadonnées) (niveau d'accès", "explication": "Dans la liste."},
+{"texte": "architecte big data (mégadonnées)", "verdict": "JUSTE", "famille": "", "preuve": "[[m-65e03a10]] architecte big data (mégadonnées) (niveau d'accès", "explication": "Dans la liste."},
+{"texte": "data manager (gestionnaire des données)", "verdict": "JUSTE", "famille": "", "preuve": "[[m-2c3d0c6e]] data manager (gestionnaire des données) (niveau d'accès", "explication": "Dans la liste."},
+{"texte": "statisticien/ne", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] statisticien/ne (niveau d'accès au métier : bac + 3", "explication": "Dans la liste."},
+{"texte": "statisticien/ne industriel/le", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fb8e318c]] statisticien/ne industriel/le (niveau d'accès au métier", "explication": "Dans la liste."},
+{"texte": "statisticien/ne en analyse sensorielle", "verdict": "JUSTE", "famille": "", "preuve": "[[m-edd4ef43]] statisticien/ne en analyse sensorielle (niveau d'accès", "explication": "Dans la liste."},
+{"texte": "biostatisticien/ne", "verdict": "JUSTE", "famille": "", "preuve": "[[m-039a9a23]] biostatisticien/ne (niveau d'accès au métier : bac + 5", "explication": "Dans la liste."},
+{"texte": "économètre statisticien/ne", "verdict": "JUSTE", "famille": "", "preuve": "[[m-9fa0cd47]] économètre statisticien/ne (niveau d'accès au métier", "explication": "Dans la liste."},
+{"texte": "consultant/e web analytique", "verdict": "JUSTE", "famille": "", "preuve": "[[m-2676b3d1]] consultant/e web analytique (niveau d'accès au métier", "explication": "Dans la liste."},
+{"texte": "chargé/e d'études média", "verdict": "JUSTE", "famille": "", "preuve": "[[m-c96fe1c8]] chargé/e d'études média (niveau d'accès au métier", "explication": "Dans la liste."},
+{"texte": "actuaire", "verdict": "JUSTE", "famille": "", "preuve": "[[m-ac5090d8]] actuaire (niveau d'accès au métier : bac + 5", "explication": "Dans la liste."},
+{"texte": "ingénieur/e financier/ère", "verdict": "JUSTE", "famille": "", "preuve": "[[m-47a98437]] ingénieur/e financier/ère (niveau d'accès au métier", "explication": "Dans la liste."},
+{"texte": "responsable des produits structurés actions", "verdict": "JUSTE", "famille": "", "preuve": "[[m-6b5f2601]] responsable des produits structurés actions (niveau d'accès", "explication": "Dans la liste."},
+{"texte": "enseignant/e-chercheur/euse, accessible après un doctorat en mathématiques", "verdict": "JUSTE", "famille": "", "preuve": "[[e-177ccfcd]] Doctorat en mathématiques ; puis [[m-35ff1f8c]] métier : enseignant/e-chercheur/euse.", "explication": "La sortie donne cet accès par étapes."},
+{"texte": "Complétude : la liste des métiers est complète.", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "Les 13 métiers et l'accès par étapes rendus sont tous repris, sans ajout."},
+{"texte": "Pas de chiffre officiel de salaire pour ces métiers.", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.", "explication": "La sortie le dit."}
+]}

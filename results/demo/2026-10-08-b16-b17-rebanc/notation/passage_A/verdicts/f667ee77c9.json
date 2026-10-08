@@ -1,0 +1,13 @@
+{"affirmations": [
+{"texte": "Pas de chiffre officiel de salaire pour le métier de statisticien dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "La sortie le dit."},
+{"texte": "Le niveau d'accès au métier est bac + 3.", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 3", "explication": "Ligne f-17bb8d6c."},
+{"texte": "La fiche Onisep cite 12 formations minimales, dont 6 dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 6 dans ma base", "explication": "Sortie metiers."},
+{"texte": "Master Mathématiques appliquées, statistique.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] master « Mathématiques appliquées, statistique »", "explication": "Dans la liste."},
+{"texte": "Master Mathématiques et applications.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] master « Mathématiques et applications »", "explication": "Dans la liste."},
+{"texte": "Licence Mathématiques.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques » (123 formations", "explication": "Dans la liste."},
+{"texte": "Licence MIASHS.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4d519844]] licence « Mathématiques et informatique appliquées aux sciences humaines et sociales »", "explication": "Dans la liste."},
+{"texte": "Les deux parcours du BUT science des données.", "verdict": "JUSTE", "famille": "", "preuve": "« BUT science des données parcours exploration et modélisation statistique »", "explication": "Les deux parcours figurent dans la liste."},
+{"texte": "Complétude : les 6 formations de la base sont toutes listées, sur 12 annoncées.", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 6 dans ma base", "explication": "La réponse présente la liste comme les 6 de la base, ce qui est exact."},
+{"texte": "Les grandes écoles spécialisées (ENSAE, ENSAI, ISUP) sont la voie royale.", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "La fiche le dit et cite ces trois écoles."},
+{"texte": "Des formations universitaires sont envisageables jusqu'au bac + 5 avec des masters en économétrie, statistiques ou mathématiques appliquées.", "verdict": "JUSTE", "famille": "", "preuve": "Niveau bac + 5 Master mention économétrie, statistiques ; mention mathématiques appliquées, statistiques", "explication": "La fiche Onisep le dit."}
+]}

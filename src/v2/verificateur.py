@@ -78,7 +78,7 @@ import re
 
 from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
 
-SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
+SABOTAGES = ("compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_passer", "predecesseur_contexte_ligne", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
              "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer",
              "metier_laisse_passer", "noms_libelles_seuls",
              "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
@@ -86,7 +86,8 @@ SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_pass
              "r2_partielle", "temps_eleve_ignore", "residus_gardes", "r2_sans_substitution",
              "metiers_rendu_etroit", "r2_laisse_passer", "metiers_ids_collision", "rendu_sans_limite",
              "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie",
-             "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree")
+             "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree",
+             "predecesseur_portee_paragraphe", "cs_mention_ignoree", "relies_fige")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -155,6 +156,11 @@ def verifier(texte: str, valeurs: list[dict], eleve: list[tuple[float, str]] | N
 
 # ── Libellé (CONTRAT-etape4, 6.1) ────────────────────────────────────────────────────────────
 _NATIONAL = re.compile(r"\bnationa(?:l|le|ux|les)\b", re.IGNORECASE)
+# B17 : un taux du BTS SN rendu pour un CIEL se dit du SN. Nommé : « systèmes numériques », le sigle SN (en capitales),
+# « prédécesseur », ou le verbe de l'arrêté (« remplace », « remplacé »).
+_PREDECESSEUR = re.compile(r"syst[eè]mes? num[eé]riques|pr[ée]d[ée]cesseur|\bremplac|\bancien(?:ne)? BTS\b",
+                           re.IGNORECASE)
+_SIGLE_SN = re.compile(r"\bSN\b")
 _PAR_AN = re.compile(r"par an\b|/\s?an\b|\bannuel", re.IGNORECASE)
 _CYCLE = re.compile(r"du cycle|au total|pour tout le cycle|sur tout le cycle", re.IGNORECASE)
 
@@ -174,11 +180,60 @@ def _contexte(ligne: str, texte: str) -> str:
     return ligne
 
 
-def _faute_de_libelle(porteur: dict, contexte: str) -> str | None:
-    """Ce que la phrase contredit dans le libellé ou la portée du porteur, ou None."""
+_OUVRE_SECTION = re.compile(r"^\s*\*\*[^*]+\*\*.*:\s*$")
+
+
+def _contexte_predecesseur(ligne: str, texte: str) -> str:
+    """B17, correctif (Matteo 11887) : où un taux du SN peut être dit du SN. La ligne du chiffre, son paragraphe (lignes
+    non vides contiguës, l'en-tête d'un tableau compris) et, pour une ligne de liste ou de tableau, la ligne qui
+    introduit la liste : la dernière ligne ordinaire au-dessus, en remontant les lignes vides, les lignes de liste et
+    les sous-titres, comme l'intro de C5. Mesure du rebanc du 08/10 : 9 brouillons relevés à tort, le SN nommé dans
+    cette phrase (« Ces chiffres concernent le BTS Systèmes numériques [...] : » puis « - Taux d'emploi : 47 % »)."""
+    if _sabotage() == "predecesseur_contexte_ligne":
+        return _contexte(ligne, texte)
+    lignes = texte.split("\n")
+    i = next((k for k, lg in enumerate(lignes) if lg.strip() == ligne.strip()), None)
+    if i is None:
+        return _contexte(ligne, texte)
+    a, b = i, i
+    while a > 0 and lignes[a - 1].strip():
+        a -= 1
+    while b + 1 < len(lignes) and lignes[b + 1].strip():
+        b += 1
+    morceaux = lignes[a:b + 1]
+    if _EST_PUCE.match(ligne) or ligne.strip().startswith("|"):
+        j = i - 1
+        while j >= 0 and (not lignes[j].strip() or _EST_PUCE.match(lignes[j]) or lignes[j].strip().startswith("|")
+                          or _TITRE.match(lignes[j])):
+            j -= 1
+        if j >= 0:
+            morceaux = [lignes[j], *morceaux]
+    if _sabotage() == "predecesseur_portee_paragraphe":
+        return "\n".join(morceaux)
+    # Suite du rebanc (Matteo 11894, CRITERE-suite-rebanc.md, A.1) : la section au-dessus du chiffre, du dernier titre
+    # (compris) à la ligne du chiffre, jamais au-delà. Mesure du mini rebanc M3/M5 du 08/10 : 3 brouillons relevés
+    # alors que le SN était nommé plus haut sous le même titre (P2 M3.1, P2 M3.2, P2 M5.1, ce dernier retiré).
+    # Titre : `_TITRE`, ou une ligne qui commence en gras et finit par « : » (`_OUVRE_SECTION`, pour cette portée
+    # seulement ; arbitrage de Jarvis après la mesure : sans elle, le tableau de P2 M3.2 du rebanc, sous
+    # « **Comparaison avec l'option A du même lycée** (...) : », n'était plus relevé).
+    s = i
+    while s > 0 and not (_TITRE.match(lignes[s - 1]) or _OUVRE_SECTION.match(lignes[s - 1])):
+        s -= 1
+    s = s - 1 if s > 0 else 0
+    return "\n".join([*lignes[s:i], *morceaux])
+
+
+def _faute_de_libelle(porteur: dict, contexte: str, large: str | None = None) -> str | None:
+    """Ce que la phrase contredit dans le libellé ou la portée du porteur, ou None. `large` : le contexte de la règle du
+    prédécesseur (`_contexte_predecesseur`), les autres portées lisent `contexte`."""
     lib = (porteur.get("libelle") or "").lower()
     if porteur.get("portee") == "nationale" and not _NATIONAL.search(contexte):
         return "chiffre national, dis-le national"
+    vu = large if large is not None else contexte
+    if (porteur.get("portee") == "predecesseur" and not (_PREDECESSEUR.search(vu) or _SIGLE_SN.search(vu))
+            and _sabotage() != "predecesseur_laisse_passer"):
+        return ("chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un "
+                "chiffre du CIEL")
     if "du cycle" in lib and _PAR_AN.search(contexte):
         return "montant pour tout le cycle, pas par an"
     if ("par an" in lib or "annuel" in lib) and _CYCLE.search(contexte):
@@ -196,7 +251,9 @@ def mal_nommes(texte: str, adosses: list[dict], valeurs: list[dict]) -> list[dic
     for c in adosses:
         porteurs = [v for v in valeurs if v["unite"] == c["unite"] and abs(v["valeur"] - c["valeur"]) <= TOLERANCE[c["unite"]]]
         ctx = _contexte(c["ligne"], texte)
-        fautes = [_faute_de_libelle(p, ctx) for p in porteurs]
+        large = _contexte_predecesseur(c["ligne"], texte) if any(p.get("portee") == "predecesseur" for p in porteurs) \
+            else None
+        fautes = [_faute_de_libelle(p, ctx, large) for p in porteurs]
         if porteurs and all(fautes):
             p = porteurs[0]
             out.append({"valeur": c["valeur"], "unite": c["unite"], "ligne": c["ligne"], "faute": fautes[0],
@@ -269,7 +326,11 @@ def motif_incomplet(outils_du_tour: list[dict]) -> str | None:
                 raisons.append(f"une recherche {o['nom']} était vide (0 dans la base ne veut pas dire 0 en réalité)")
         elif o["nom"] == "trouver_formation":
             if m.get("tronque"):
-                raisons.append(f"trouver_formation a montré {m.get('montres', 10)} candidats sur {m.get('nb_candidats')}")
+                # B23, correctif 1 : le nombre de candidats n'est plus redit au modèle (il compte les correspondances
+                # partielles).
+                raisons.append(f"trouver_formation a montré {m.get('montres', 10)} candidats sur {m.get('nb_candidats')}"
+                               if _sabotage() == "compte_candidats_rendu" else
+                               f"trouver_formation a montré {m.get('montres', 10)} candidats, d'autres ne sont pas montrés")
             elif m.get("nb_candidats") == 0:
                 raisons.append("trouver_formation n'a rien trouvé (0 dans la base ne veut pas dire 0 en réalité)")
     return " ; ".join(dict.fromkeys(raisons)) or None

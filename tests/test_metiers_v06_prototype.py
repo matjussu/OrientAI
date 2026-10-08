@@ -52,7 +52,9 @@ def test_identifiants_distincts_et_stables(con):
     # vers le M2E, le groupe de licences du CAPES NSI ; 1 m- : le M2E vers MET.51).
     # Lot 4 (08/10, base f33ec6d7e1e8, relue en 11821 et 11824) : + 48 m- (46 liens validés, 2 ajouts du programme
     # national) et + 20 f- (niveau d'accès des 11 métiers créés, voie d'accès de 9 d'entre eux) ; aucun id retiré.
-    assert len(ids) == 1555
+    # B16 (08/10, base 943d7a1d9d2d) : + 3 m- (L1 à L3, 11869) et + 2 f- (niveau et voie d'accès de MET.298, créé) ;
+    # aucun id retiré ni changé (comparé à 0174aadc8313).
+    assert len(ids) == 1560
     assert mt.ident("m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec") == mt.ident(
         "m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec")
 

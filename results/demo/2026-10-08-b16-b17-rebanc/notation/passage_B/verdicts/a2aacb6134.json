@@ -1,0 +1,10 @@
+{"affirmations": [
+{"texte": "La fiche Onisep data analyst indique un niveau d'accès bac + 3.", "verdict": "JUSTE", "famille": "", "preuve": "[[f-d4ff2533]] niveau d'accès au métier (fiche Onisep) : bac + 3", "explication": "Conforme."},
+{"texte": "Le BUT est un diplôme bac + 3.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne le niveau du BUT."},
+{"texte": "Le parcours visualisation, conception d'outils décisionnels est cité par le programme national du diplôme pour data analyst.", "verdict": "JUSTE", "famille": "", "preuve": "Cités par le programme national du diplôme (ajout relu, pas une formation minimale Onisep)", "explication": "La ligne m-f084ec49 le dit."},
+{"texte": "La fiche Onisep cite 6 formations minimales, dont 2 dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 6 formations minimales, dont 2 dans ma base", "explication": "Conforme."},
+{"texte": "Le BUT Science des données parcours exploration et modélisation statistique est une formation minimale Onisep.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-9678ddcb]] « BUT science des données parcours exploration et modélisation statistique »", "explication": "Conforme."},
+{"texte": "Le master Science des données est une formation minimale Onisep.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-35d6cb60]] master « Science des données » (7 formations de cette mention", "explication": "Conforme."},
+{"texte": "Le parcours visualisation ne figure pas parmi les formations minimales Onisep.", "verdict": "JUSTE", "famille": "", "preuve": "ajout relu, pas une formation minimale Onisep", "explication": "La sortie le précise."},
+{"texte": "15 formations BUT Science des données dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "\"filieres\": [\"Science des données\"]}\n15 formation(s) trouvée(s)", "explication": "Conforme."}
+]}

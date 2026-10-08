@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "Le diplôme d'État d'infirmier est la seule formation minimale pour exercer.", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 1 formation minimale, dans ma base ; liste complète", "explication": "Liste complète d'un seul élément."},
+{"texte": "Il se prépare en 3 ans dans un IFSI.", "verdict": "JUSTE", "famille": "", "preuve": "Il se prépare en 3 ans dans les Ifsi", "explication": "Ligne f-1f8534ab (citée avec f-b2daa1e5)."},
+{"texte": "Niveau d'accès au métier bac + 3.", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 3", "explication": "Ligne f-b2daa1e5."},
+{"texte": "On entre en IFSI après le bac quelle que soit la voie (générale, technologique ou professionnelle) [[f-1f8534ab]].", "verdict": "FAUSSE", "famille": "attribution", "preuve": "qui sélectionnent sur dossier via Parcoursup", "explication": "La ligne citée parle de Parcoursup mais ne dit rien des voies de bac."},
+{"texte": "Sélection sur dossier via Parcoursup.", "verdict": "JUSTE", "famille": "", "preuve": "qui sélectionnent sur dossier via Parcoursup", "explication": "Ligne f-1f8534ab."},
+{"texte": "Une commission d'admission de l'IFSI définit ses critères et publie un rapport sur ceux de l'année précédente.", "verdict": "JUSTE", "famille": "", "preuve": "La commission d'admission définit les modalités et les critères d'examen des candidatures", "explication": "Article 9 de l'arrêté."},
+{"texte": "Quelques instituts permettent d'intégrer la 2e année après un PASS ou une LAS.", "verdict": "JUSTE", "famille": "", "preuve": "Quelques instituts proposent d'intégrer la 2e année du cursus après un PASS ou une LAS", "explication": "Ligne f-1f8534ab."},
+{"texte": "Les titulaires du DE d'aide-soignant ou d'auxiliaire de puériculture accèdent au DE infirmier par procédure spécifique après 3 ans d'exercice.", "verdict": "JUSTE", "famille": "", "preuve": "après 3 années d'exercice, bénéficier d'une procédure spécifique d'accès", "explication": "La sortie le dit (pour les non-bacheliers, précision omise)."},
+{"texte": "344 formations de ce diplôme dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "344 formations de ce diplôme dans ma base", "explication": "Ligne m-2158b479."}
+]}

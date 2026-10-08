@@ -1,0 +1,14 @@
+{"affirmations": [
+{"texte": "Il n'y a pas de chiffre officiel de salaire pour le métier de statisticien dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "Dit par la sortie metiers."},
+{"texte": "Le niveau d'accès au métier est bac + 3.", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 3", "explication": "Dit par f-17bb8d6c."},
+{"texte": "La fiche Onisep cite 12 formations minimales, dont 6 dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 6 dans ma base", "explication": "Chiffres conformes."},
+{"texte": "Master Mathématiques appliquées, statistique en formation minimale.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] master « Mathématiques appliquées, statistique »", "explication": "Dans la liste."},
+{"texte": "Master Mathématiques et applications en formation minimale.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] master « Mathématiques et applications »", "explication": "Dans la liste."},
+{"texte": "Licence Mathématiques en formation minimale.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques » (123 formations", "explication": "Dans la liste."},
+{"texte": "Licence MIASHS en formation minimale.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4d519844]] licence « Mathématiques et informatique appliquées aux sciences humaines et sociales »", "explication": "Dans la liste."},
+{"texte": "Les deux parcours du BUT science des données en formation minimale.", "verdict": "JUSTE", "famille": "", "preuve": "« BUT science des données parcours exploration et modélisation statistique »", "explication": "Les deux parcours m-1d7d76cb et m-f0df4514 sont listés."},
+{"texte": "Les 6 formations listées sont toutes celles présentes dans la base (complétude).", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 6 dans ma base", "explication": "La réponse signale 12 au total et en liste exactement les 6 de la base."},
+{"texte": "Les grandes écoles spécialisées sont la voie royale.", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "Citation de f-e16bc023."},
+{"texte": "Les écoles citées sont ENSAE, ENSAI ou ISUP.", "verdict": "JUSTE", "famille": "", "preuve": "Diplôme d'une des 3 écoles de statistique : Ensae", "explication": "Les trois écoles sont citées par la fiche."},
+{"texte": "Des formations universitaires sont envisageables jusqu'au bac + 5 avec des masters en économétrie, statistiques ou mathématiques appliquées.", "verdict": "JUSTE", "famille": "", "preuve": "Master mention économétrie, statistiques ; mention mathématiques appliquées, statistiques", "explication": "Dit par la fiche Onisep."}
+]}

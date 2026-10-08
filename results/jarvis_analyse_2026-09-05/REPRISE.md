@@ -16,6 +16,123 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 08/10/2026, soir : PR #245 prête, go de prod de Matteo 11903, AUCUN geste de prod fait (checkpoint avant /clear)
+
+- Go 11903 (« Oui go prod ! », sur la reco de Jarvis 11901 : prod avec D2 connu, B26 en tête du prochain passage).
+  Gestes de prod (volume, variable, merge) **après le /clear, sur la relance de Jarvis**.
+- PR #245 `feat/b16-b17-cs-ciel-b23` -> `main`, prête (pas brouillon), poussée ; CI verte sur bb604516 (pytest
+  bloquant) ; Railway a monté l'environnement de PR `orientia-api-orientai-pr-245` (pas la prod).
+- Procédure : `docs/couverture/PROCEDURE-prod-b16-b17.md` (dossier neuf `base_c_20261008_b16b17/`, base
+  `data/processed/base_etape_c.sqlite` 943d7a1d9d2d, 66 404 352 octets, et son manifeste ; variable en
+  `--skip-deploys` puis merge `--match-head-commit` ; retour arrière vers `base_c_20261008_lot4/`).
+- `docs/prod/empreintes_attendues.json` porte 1f2ad237465a / 943d7a1d9d2d / f6caa8588d94 (6a213bb0).
+
+## 08/10/2026, soir : suite du rebanc B16/B17 FAITE (go 11894, A à D), hors prod (ordre 2026-10-08-1350)
+
+**Prod inchangée** : v2i `87e8d08850af`, base `0174aadc8313`. Branche `feat/b16-b17-cs-ciel-b23` du worktree
+`~/projets/OrientIA-wt-metiers`, **non poussée, aucune PR**. Ni push ni PR ni prod sans go.
+
+- Critère : `docs/couverture/b16_b17/CRITERE-suite-rebanc.md` (6faad8d3). Rapport : `RAPPORT-suite-rebanc.md`, même
+  dossier. Mesures : `b16_b17/mesures/rejeu_suite_*`, `effet_b2*`, `effet_b3*`, `rendus_lot4_suite_*`.
+- A : B17 lit la section au-dessus du chiffre ; une ligne « **gras** ... : » ouvre aussi une section (variante arbitrée
+  par Jarvis après la mesure, S3 non tenu avec la règle écrite). b17069c5.
+- B.1 `metiers` : « certificat de spécialisation X » / « CS X » (f9cd7417). B.2 recherche d'un CS nommé en filtres
+  exacts (39ee5664). B.3 phrase « sont reliés » tirée de la base (c16035f2). Tous tenus.
+- `src_v2_sha` **1f2ad237465a** dans `ATTENDU` (relevé sur `git archive` de b472c166) ; suite réseau coupé 4385 verts,
+  1 échec = canary de prod (attendu).
+- C : mini rebanc M1-M5, préfixe `rebanc_suite`, **0,4411 USD**. D2 non tenu (P3 M2.1, fausse absence d'un CS : type
+  `autre` non filtrable, BACKLOG B26) ; D1, D3, D4, D5 tenus. Total payant du jour : 2,5744 USD.
+- D : BACKLOG B24 à B30 ; `docs/couverture/METHODE.md` (Matteo 11897 : test d'accès avant code, banc éclaireur).
+
+## 08/10/2026, 16h Paris (14h UTC) : checkpoint avant /clear, go de Matteo 11894 sur PROPOSITION-suite-rebanc.md (cfabbff5), RIEN DE CODÉ (ordre 2026-10-08-1350)
+
+**Prod inchangée** : v2i `87e8d08850af`, base `0174aadc8313`.
+- Worktree `~/projets/OrientIA-wt-metiers`, branche `feat/b16-b17-cs-ciel-b23`, **non poussée, aucune PR**. Tête : le
+  commit de ce checkpoint, au-dessus de cfabbff5.
+- Ni push ni PR avant le retour de Jarvis.
+
+**Bases et empreintes du lot** :
+- base du lot `943d7a1d9d2d` (canonique `f6caa8588d94`), installée dans `data/processed/` du worktree ; copie dans
+  `~/projets/_orientai-ref/couverture-b16-b17/bases/base_b16b17_f6caa8588d94.sqlite` ;
+- base de prod `0174aadc8313`, copie dans `~/projets/_orientai-ref/couverture-lot4/bases/` ;
+- `src_v2_sha` servi au dernier banc : `8ee248988c25`, inscrit dans `ATTENDU` de `src/api/v2.py` ;
+- `docs/prod/empreintes_attendues.json` (canary de prod) est inchangé, donc
+  `test_canary_exige_les_empreintes_de_la_version_par_defaut` rougit jusqu'à la prod. C'est attendu.
+
+**Fait, hors prod** :
+- B23 :
+  - fréquence mesurée ;
+  - correctif 1 : une recherche tronquée de `trouver_formation` ne dit plus le nombre de candidats (go 11860) ;
+  - QB mesurée sans code.
+- B16 : 82 certificats reliés à leurs métiers (C1 et C2 relus en 11874, L1 à L3 en 11869).
+- B17 :
+  - 175 CIEL en voie scolaire avec l'insertion du SN, nommé prédécesseur ;
+  - correctif de la portée « intro de liste et paragraphe » (go 11887).
+- Rebanc complet : `results/demo/2026-10-08-b16-b17-rebanc/RAPPORT.md`, corrigé après la relecture de Jarvis
+  (`~/projets/_orientai-ref/couverture-b16-b17-verif-rebanc-2026-10-08/RAPPORT.md`).
+  - Non tenu par B1 : sur P2 M2.1, le CS SNO est dit BTS SIO. A5 non tenu aussi : latence, indice de charge du
+    fournisseur.
+  - 1,8569 USD.
+- Mini rebanc M3/M5 : `RAPPORT-correctif-b17.md`. M-B non tenu (1 retrait d'une phrase juste), 0,2764 USD.
+- Total payant du jour : 2,1333 USD.
+
+**Go 11894, ordre de marche**, d'après `docs/couverture/b16_b17/PROPOSITION-suite-rebanc.md` (cfabbff5). Pour chaque
+point : critère commité avant le code, puis code, puis mesure hors ligne.
+1. **A, B17 portée « section »** : le SN peut être nommé au-dessus du chiffre dans la même section, jamais seulement
+   après. Rejeu S1 à S8, avec `rejeu_b17.py` étendu aux archives `reponses_rebanc_b17corr_*`. Levier
+   `predecesseur_portee_paragraphe`.
+2. **B.1, `metiers`** : « certificat de spécialisation X » ou « CS X » résolu vers `dn:cs:`. Témoins B1-a à B1-e,
+   levier `cs_mention_ignoree`.
+3. **B.2, `chercher_formations`** : une recherche qui nomme un CS est traduite en filtres exacts (filière C1/C2 et
+   intitulé « Certificat de Spécialisation »), **sans toucher au pré-filtre général**. Témoins 43 et 39 ; tous les
+   appels archivés qui ne nomment pas un CS identiques à l'octet ; levier `cs_intitule_prefiltre`.
+4. **B.3, `RELIES`** (`src/v2/metiers.py:42`, périmé) : construit à l'ouverture depuis les `type_formation` de
+   `metier_lu`. Un type sans libellé fait échouer l'ouverture. Levier `relies_fige`.
+5. Suite réseau coupé, puis empreinte relevée sur `git archive` et inscrite dans `ATTENDU`.
+6. **C, mini rebanc M1 à M5** : plan `m1m5` à ajouter au lanceur
+   `results/demo/2026-10-08-b16-b17-rebanc/jouer.py`, 18 tours, préfixe neuf, plafonds 0,30 par passe et 0,85 au
+   total, critères D1 à D5. Rapport brut à Jarvis.
+7. **D** : BACKLOG, à écrire (pré-filtre 50 général, « 416 », type `autre`, forme du message de réécriture,
+   désignations effacées), sans code.
+
+**Pièges** :
+- `data/processed/formations_etape_b2.json` du worktree est un **lien vers le fichier de `main`**
+  (`../OrientIA/data/processed/`). Ne jamais lancer `pipeline_donnee` dans le worktree. Reconstruire B-1, B-2 et C à la
+  main, avec `--entree`, `--sortie` ou `--corpus` vers le scratch, puis copier la base dans `data/processed/`. Le
+  pipeline s'arrête d'ailleurs dès l'étape A : le worktree n'a pas `formations.json`.
+- Python du dépôt : `../OrientIA/.venv/bin/python`, parce que le python système n'a pas `mistralai`.
+- Railway : le worktree n'est pas lié. Passer `railway run -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s
+  orientia-api env ORIENTIA_BASE_C_PATH=data/processed/base_etape_c.sqlite ...`, sans `railway link`.
+- Un rejeu qui importe le pipeline demande l'arbre complet (`git archive <sha>`, pas seulement `src`) : les prompts
+  sont dans `docs/`.
+- Suite réseau coupé : `unshare -rn sh -c 'ip link set lo up && ../OrientIA/.venv/bin/python -m pytest tests/ -q -p
+  no:cacheprovider'`.
+- Les juges aveugles ne voient pas une faute quand l'outil n'a rien trouvé (C1 de P2 M2.1) : la lecture complète des
+  tours M reste nécessaire.
+
+## 08/10/2026, après-midi : B16, B17, B23 (correctif 1) et QB, PRÊTS, hors prod (ordre 2026-10-08-1350)
+
+**Prod inchangée** : v2i `87e8d08850af`, base `0174aadc8313`. Branche `feat/b16-b17-cs-ciel-b23`, non poussée, aucune
+PR. Rien de payant joué.
+- **B23** : fréquence mesurée hors ligne (`docs/couverture/b23/RESULTAT-b23.md`), 1 faute nette sur 126 tours exposés.
+  Correctif 1 sur go 11860 : une recherche tronquée de `trouver_formation` ne dit plus son nombre de candidats. Effet
+  hors ligne : seule la 1re ligne des 96 appels tronqués change, sur 184 rejoués (`EFFET-correctif1.md`). QA refusée
+  (11869). QB mesurée sans code : 0 reprise de la ligne T2 sur une correspondance partielle (`RESULTAT-qb.md`).
+- **B16** : 82 certificats de spécialisation reliés à leurs métiers (table C1 C2 relue en 11874, liens L1 à L3 en
+  11869). L'outil `metiers` dit ce qu'est le diplôme par la donnée d'Idéo-Actions (bac + 1).
+- **B17** : 175 CIEL en voie scolaire reçoivent l'insertion du BTS SN de même lycée et même option, nommée
+  prédécesseur. Contrôle T-B17-OPTION ; le vérificateur exige que la phrase nomme le SN.
+- **Empreintes** : base `943d7a1d9d2d` (canonique `f6caa8588d94`), `src_v2_sha 8be64ee78bf2`. Copie :
+  `~/projets/_orientai-ref/couverture-b16-b17/bases/`. Mesures et écarts : `docs/couverture/b16_b17/CONCEPTION-b16-b17.md`,
+  sections 7 et 8.
+- **Pièges rencontrés** :
+  - `data/processed/formations_etape_b2.json` du worktree est un lien vers le fichier de `main` (`../OrientIA`). Ne
+    jamais lancer `pipeline_donnee` ici. Lancer B-1, B-2 et C à la main, avec `--sortie` vers le scratch ;
+  - `pipeline_donnee` s'arrête d'ailleurs dès l'étape A : le worktree n'a pas `formations.json`.
+- **Suite** : le rebanc demande un go de Matteo, sur le critère `docs/couverture/b16_b17/CRITERE-rebanc.md` (78 tours,
+  plafonds 0,85 par passe et 2,40 au total). Ensuite viennent la procédure de prod, puis le merge et la prod, chacun
+  sur go.
+
 ## 08/10/2026, 09h59 UTC : B15, lot 4 et correctif 2 EN PROD (ordre 2026-10-08-0820, go de Matteo 11836 puis direct)
 
 - **Merge** `d10daf51` (PR #243, `--match-head-commit` sur `a74062ba` complet), **déploiement Railway** `7cc4141f`

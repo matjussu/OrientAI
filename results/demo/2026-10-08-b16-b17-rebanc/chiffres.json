@@ -1,0 +1,129 @@
+{
+ "tours": 78,
+ "empreintes_servies": [
+  [
+   "8be64ee78bf2",
+   "943d7a1d9d2d",
+   "f6caa8588d94",
+   "733f41e451a5"
+  ]
+ ],
+ "en_erreur": [],
+ "facture_total": 1.8569,
+ "commun": {
+  "tours": 36,
+  "latence_mediane": 15.15,
+  "latence_p90": 58.43,
+  "latence_max": 122.3,
+  "facture_par_tour": 0.0243,
+  "reecritures": [
+   [
+    1,
+    "Q1",
+    1,
+    [
+     "F7_voie"
+    ]
+   ],
+   [
+    3,
+    "Q5",
+    1,
+    []
+   ]
+  ],
+  "retraits": 0
+ },
+ "N": {
+  "tours": 24,
+  "latence_mediane": 10.13,
+  "latence_p90": 39.72,
+  "latence_max": 63.66,
+  "facture_par_tour": 0.0194,
+  "reecritures": [],
+  "retraits": 0
+ },
+ "M": {
+  "tours": 18,
+  "latence_mediane": 15.57,
+  "latence_p90": 96.77,
+  "latence_max": 119.69,
+  "facture_par_tour": 0.0288,
+  "reecritures": [
+   [
+    1,
+    "M1",
+    1,
+    [
+     "F2_metier"
+    ]
+   ],
+   [
+    1,
+    "M3",
+    1,
+    []
+   ],
+   [
+    1,
+    "M5",
+    1,
+    []
+   ],
+   [
+    2,
+    "M1",
+    1,
+    []
+   ],
+   [
+    2,
+    "M3",
+    1,
+    []
+   ],
+   [
+    2,
+    "M3",
+    2,
+    []
+   ],
+   [
+    2,
+    "M5",
+    1,
+    []
+   ],
+   [
+    3,
+    "M2",
+    1,
+    []
+   ],
+   [
+    3,
+    "M3",
+    1,
+    []
+   ],
+   [
+    3,
+    "M3",
+    2,
+    []
+   ],
+   [
+    3,
+    "M5",
+    1,
+    []
+   ]
+  ],
+  "retraits": 1
+ },
+ "reecritures_par_passe": {
+  "1": 4,
+  "2": 4,
+  "3": 5
+ }
+}

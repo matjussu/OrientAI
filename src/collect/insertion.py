@@ -56,6 +56,19 @@ NIVEAU_INGENIEUR = frozenset({"Formation d'ingénieur Bac + 5"})
 NIVEAU_LIBELLE = {"Formation Bac + 3": "d'un bachelor (bac + 3)", "Formation Bac + 4": "d'une formation en bac + 4"}
 SABOTAGES = ("niveau_ignore",)
 
+# B17 (ordre 2026-10-08-1350, conception docs/couverture/b16_b17/CONCEPTION-b16-b17.md, section 2, go de Matteo 11869) :
+# le BTS CIEL remplace le BTS « systèmes numériques » (arrêté du 25/01/2023, art. 5 : 1re session du CIEL en 2025,
+# dernière du SN en 2024) et l'annexe VI fait correspondre les options A à A et B à B. Extrait archivé :
+# data/reference/metiers/sources/legifrance_JORFTEXT000047226070_ciel_art4_art5_annexe6.txt (tests/test_couverture_b16_b17.py
+# relit ces deux en-têtes). Une fiche CIEL sans taux CIEL dans son lycée reçoit la ligne SN de même UAI et de même option,
+# nommée comme prédécesseur, jamais comme le CIEL (contrôle T-B17-OPTION, graphe_debouches). InserJeunes cumul 2023-2024, mesuré le 08/10
+# (docs/couverture/b16_b17/mesures/etat_b16_b17_0174aadc8313.json) : CIEL 1 ligne sans taux, SN A 147, SN B 109.
+CIEL = "CYBERSECURITE INFORMATIQUE ET RESEAUX ELECTRONIQUE"
+PREDECESSEUR_CIEL = {"specialite": "SYSTEMES NUMERIQUES", "nom": "BTS systèmes numériques (SN)",
+                     "derniere_session": "2024",
+                     "texte": "arrêté du 25/01/2023, art. 5, et annexe VI pour l'option"}
+RATTACHEMENT_PREDECESSEUR = "uai_specialite_predecesseur"
+
 
 def _sabotage() -> str | None:
     s = os.environ.get("ORIENTIA_SABOTAGE_INSERTION") or None
@@ -235,15 +248,30 @@ class CalculInsertion:
         return self.ref.disponible(valeur, INSERSUP, f"promotion {ligne.get('promo')}", "paysage_etablissement")
 
     # ── InserJeunes ───────────────────────────────────────────────────────────────────────
-    def _inserjeunes(self, fiche: dict) -> dict:
-        cle = (fiche.get("cod_uai"), norme_libelle(fiche.get("filiere_detaillee")))
-        lignes = self.inserjeunes.get(cle, [])
-        if not lignes:
+    @staticmethod
+    def _option(libelle: str | None) -> str | None:
+        m = re.search(r"\bOPTION ([A-Z])\b", norme_libelle(libelle))
+        return m.group(1) if m else None
+
+    def _ciel(self, fiche: dict) -> dict:
+        """B17 : la ligne CIEL de ce lycée et de cette option si elle porte un taux ; sinon celle du SN, prédécesseur."""
+        uai, option = fiche.get("cod_uai"), self._option(fiche.get("filiere_detaillee"))
+        propres = [x for x in self.inserjeunes.get((uai, CIEL), []) if self._option(x.get("libelle_formation")) == option]
+        if propres and any(_a_un_taux(x) for x in self._lignes(propres)):
+            return self._publiees(propres, "uai_specialite")
+        sn = [x for x in self.inserjeunes.get((uai, PREDECESSEUR_CIEL["specialite"]), [])
+              if self._option(x.get("libelle_formation")) == option]
+        relation = (f"prédécesseur du BTS CIEL option {option}, dernière session en "
+                    f"{PREDECESSEUR_CIEL['derniere_session']} ; {PREDECESSEUR_CIEL['texte']}")
+        if not sn:
             return self.ref.non_disponible(
-                "InserJeunes ne publie pas ce BTS pour ce lycée (effectif trop faible ou lycée hors "
-                "dispositif)",
-                INSERJEUNES, INSERJEUNES_ANNEE, "uai_specialite",
+                "InserJeunes ne publie pas encore ce BTS (première session en 2025), ni le "
+                f"{PREDECESSEUR_CIEL['nom']}, son prédécesseur, de la même option dans ce lycée",
+                INSERJEUNES, INSERJEUNES_ANNEE, RATTACHEMENT_PREDECESSEUR,
             )
+        return self._publiees(sn, RATTACHEMENT_PREDECESSEUR, predecesseur=relation)
+
+    def _lignes(self, lignes: list[dict], predecesseur: str | None = None) -> list[dict]:
         sortie = []
         for ligne in sorted(lignes, key=lambda x: x.get("libelle_formation") or ""):
             indicateurs = {
@@ -251,25 +279,50 @@ class CalculInsertion:
                 "taux_emploi_12m": _taux(ligne.get("taux_emploi_12_mois")),
                 "taux_poursuite_etudes": _taux(ligne.get("taux_poursuite_etudes")),
             }
+            perimetre = {
+                "etablissement": ligne.get("libelle"),
+                "diplome": f"BTS {ligne.get('libelle_formation')}",
+                "granularite": GRANULARITE,
+                "code_formation_mefstat11": ligne.get("code_formation_mefstat11"),
+            }
+            if predecesseur:
+                # B17 : le diplôme mesuré est nommé, avec sa relation à la fiche (lue par lire_fiche et le vérificateur).
+                perimetre["diplome"] += f" ({predecesseur})"
+                perimetre["predecesseur"] = predecesseur
             sortie.append({
-                "perimetre": {
-                    "etablissement": ligne.get("libelle"),
-                    "diplome": f"BTS {ligne.get('libelle_formation')}",
-                    "granularite": GRANULARITE,
-                    "code_formation_mefstat11": ligne.get("code_formation_mefstat11"),
-                },
+                "perimetre": perimetre,
                 "effectif_sortants": None,  # non publié par InserJeunes
                 "indicateurs": indicateurs,
                 "non_diffuse": [k for k, v in indicateurs.items() if v is None],
             })
+        return sortie
+
+    def _publiees(self, lignes: list[dict], rattachement: str, predecesseur: str | None = None) -> dict:
+        sortie = self._lignes(lignes, predecesseur)
         if not any(_a_un_taux(x) for x in sortie):
             return self.ref.non_disponible(
-                "InserJeunes ne diffuse aucun taux pour ce BTS dans ce lycée (effectif trop faible)",
-                INSERJEUNES, INSERJEUNES_ANNEE, "uai_specialite",
+                "InserJeunes ne diffuse aucun taux pour ce BTS dans ce lycée (effectif trop faible)" if not predecesseur
+                else "InserJeunes ne publie pas encore ce BTS (première session en 2025), et ne diffuse aucun taux "
+                     f"pour le {PREDECESSEUR_CIEL['nom']}, son prédécesseur, de la même option dans ce lycée "
+                     "(effectif trop faible)",
+                INSERJEUNES, INSERJEUNES_ANNEE, rattachement,
             )
         valeur = {"dispositif": "InserJeunes", "promotion": INSERJEUNES_ANNEE, "regime": "voie scolaire",
                   "lignes": sortie}
-        return self.ref.disponible(valeur, INSERJEUNES, INSERJEUNES_ANNEE, "uai_specialite")
+        return self.ref.disponible(valeur, INSERJEUNES, INSERJEUNES_ANNEE, rattachement)
+
+    def _inserjeunes(self, fiche: dict) -> dict:
+        cle = (fiche.get("cod_uai"), norme_libelle(fiche.get("filiere_detaillee")))
+        if re.sub(r"\s+OPTION\s+.*$", "", cle[1]) == CIEL:
+            return self._ciel(fiche)
+        lignes = self.inserjeunes.get(cle, [])
+        if not lignes:
+            return self.ref.non_disponible(
+                "InserJeunes ne publie pas ce BTS pour ce lycée (effectif trop faible ou lycée hors "
+                "dispositif)",
+                INSERJEUNES, INSERJEUNES_ANNEE, "uai_specialite",
+            )
+        return self._publiees(lignes, "uai_specialite")
 
     def calculer(self, fiche: dict) -> dict:
         fili = fiche.get("fili_code")

@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "La base ne dit pas ce que deviennent les diplômés, métier par métier.", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "La sortie 2 le dit."},
+{"texte": "InserSup a suivi 17 diplômés sortis des études à 12 mois, promotions 2023 et 2024, toutes spécialités confondues.", "verdict": "JUSTE", "famille": "", "preuve": "diplômés sortis des études, suivis à 12 mois 17 diplômés", "explication": "La fiche le dit."},
+{"texte": "Le taux d'insertion n'est pas diffusé par la source.", "verdict": "JUSTE", "famille": "", "preuve": "toutes spécialités confondues ; taux non diffusé par la source", "explication": "La fiche le dit."},
+{"texte": "Aucun relevé par métier n'est publié.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne le dit explicitement."},
+{"texte": "Le master est formation minimale pour ingénieur/e financier/ère.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès au métier : bac + 5", "explication": "Ligne citée."},
+{"texte": "Le master est formation minimale pour ingénieur/e traitement de l'image.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès au métier", "explication": "Ligne citée."},
+{"texte": "Data scientist, cryptologue, statisticien industriel, gestionnaire de crise cyber, entre autres.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-342b491c]] data scientist (experte en mégadonnées) (niveau d'accès au métier : bac + 5", "explication": "Tous figurent dans la sortie 2 ; liste marquée partielle."},
+{"texte": "Après ce master, doctorat en mathématiques puis enseignant-chercheur.", "verdict": "JUSTE", "famille": "", "preuve": "[[e-f9caeef4]] Doctorat en mathématiques ; puis [[m-35ff1f8c]] métier : enseignant/e-chercheur/euse.", "explication": "La sortie 2 le dit."},
+{"texte": "« Ingénieur » tout court n'est pas un métier référencé dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "« ingénieur » n'est le nom exact d'aucun métier de ma base", "explication": "La sortie 3 le dit."}
+]}

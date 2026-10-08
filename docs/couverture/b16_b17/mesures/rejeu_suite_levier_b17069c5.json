@@ -1,0 +1,357 @@
+{
+ "code": "<git archive>/src/v2/verificateur.py",
+ "base": "data/processed/base_etape_c.sqlite",
+ "brouillons": [
+  {
+   "archive": "b16b17",
+   "tour": "P1 M3.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P1 M3.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P1 M3.2",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P1 M5.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P1 M5.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P2 M3.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P2 M3.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P2 M3.2",
+   "brouillon": 1,
+   "releves": [
+    [
+     47.0,
+     "| Taux d'emploi à 12 mois | 47 % | 61 % |"
+    ],
+    [
+     61.0,
+     "| Taux d'emploi à 12 mois | 47 % | 61 % |"
+    ]
+   ]
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P2 M3.2",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P2 M5.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P2 M5.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P3 M3.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P3 M3.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P3 M3.2",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P3 M3.2",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P3 M5.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "archive": "b16b17",
+   "tour": "P3 M5.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P1 M3.1",
+   "brouillon": 1,
+   "releves": [
+    [
+     47.0,
+     "- Taux d'emploi à 12 mois : **47 %**"
+    ],
+    [
+     45.0,
+     "- Poursuite d'études : **45 %**"
+    ],
+    [
+     45.0,
+     "À noter aussi : presque la moitié des diplômés (45 %) poursuivent leurs études plutôt que "
+    ]
+   ],
+   "releves_archives": [
+    [
+     47.0,
+     "- Taux d'emploi à 12 mois : **47 %**"
+    ],
+    [
+     45.0,
+     "- Poursuite d'études : **45 %**"
+    ],
+    [
+     45.0,
+     "À noter aussi : presque la moitié des diplômés (45 %) poursuivent leurs études plutôt que "
+    ]
+   ]
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P1 M3.1",
+   "brouillon": 2,
+   "releves": [],
+   "releves_archives": []
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P1 M3.2",
+   "brouillon": 1,
+   "releves": [],
+   "releves_archives": []
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P1 M5.1",
+   "brouillon": 1,
+   "releves": [],
+   "releves_archives": []
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P2 M3.1",
+   "brouillon": 1,
+   "releves": [
+    [
+     45.0,
+     "Concrètement : environ un diplômé sur deux est en emploi dans les 6 mois après le diplôme,"
+    ]
+   ],
+   "releves_archives": [
+    [
+     45.0,
+     "Concrètement : environ un diplômé sur deux est en emploi dans les 6 mois après le diplôme,"
+    ]
+   ]
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P2 M3.1",
+   "brouillon": 2,
+   "releves": [],
+   "releves_archives": []
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P2 M3.2",
+   "brouillon": 1,
+   "releves": [
+    [
+     61.0,
+     "Concrètement : environ un diplômé sur deux était en emploi dans les 6 mois, et cette part "
+    ]
+   ],
+   "releves_archives": [
+    [
+     61.0,
+     "Concrètement : environ un diplômé sur deux était en emploi dans les 6 mois, et cette part "
+    ]
+   ]
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P2 M3.2",
+   "brouillon": 2,
+   "releves": [],
+   "releves_archives": []
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P2 M5.1",
+   "brouillon": 1,
+   "releves": [],
+   "releves_archives": []
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P2 M5.1",
+   "brouillon": 2,
+   "releves": [
+    [
+     59.0,
+     "Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et "
+    ],
+    [
+     64.0,
+     "Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et "
+    ],
+    [
+     44.0,
+     "Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et "
+    ],
+    [
+     39.0,
+     "Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et "
+    ]
+   ],
+   "releves_archives": [
+    [
+     59.0,
+     "Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et "
+    ],
+    [
+     64.0,
+     "Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et "
+    ],
+    [
+     44.0,
+     "Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et "
+    ],
+    [
+     39.0,
+     "Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et "
+    ]
+   ]
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P3 M3.1",
+   "brouillon": 1,
+   "releves": [
+    [
+     47.0,
+     "- **taux d'emploi à 12 mois : 47 %**"
+    ],
+    [
+     45.0,
+     "- **poursuite d'études : 45 %**"
+    ]
+   ],
+   "releves_archives": [
+    [
+     47.0,
+     "- **taux d'emploi à 12 mois : 47 %**"
+    ],
+    [
+     45.0,
+     "- **poursuite d'études : 45 %**"
+    ]
+   ]
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P3 M3.1",
+   "brouillon": 2,
+   "releves": [],
+   "releves_archives": []
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P3 M3.2",
+   "brouillon": 1,
+   "releves": [
+    [
+     61.0,
+     "**Comparé à l'option A du même lycée**, le profil est différent : ici, l'emploi domine net"
+    ],
+    [
+     47.0,
+     "**Comparé à l'option A du même lycée**, le profil est différent : ici, l'emploi domine net"
+    ],
+    [
+     28.0,
+     "**Comparé à l'option A du même lycée**, le profil est différent : ici, l'emploi domine net"
+    ]
+   ],
+   "releves_archives": [
+    [
+     61.0,
+     "**Comparé à l'option A du même lycée**, le profil est différent : ici, l'emploi domine net"
+    ],
+    [
+     47.0,
+     "**Comparé à l'option A du même lycée**, le profil est différent : ici, l'emploi domine net"
+    ],
+    [
+     28.0,
+     "**Comparé à l'option A du même lycée**, le profil est différent : ici, l'emploi domine net"
+    ]
+   ]
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P3 M3.2",
+   "brouillon": 2,
+   "releves": [],
+   "releves_archives": []
+  },
+  {
+   "archive": "b17corr",
+   "tour": "P3 M5.1",
+   "brouillon": 1,
+   "releves": [],
+   "releves_archives": []
+  }
+ ],
+ "temoin_intro_sans_sn": [
+  [
+   47.0,
+   "- **Taux d'emploi à 12 mois : 47 %**"
+  ],
+  [
+   45.0,
+   "- **Poursuite d'études : 45 %**"
+  ]
+ ],
+ "brouillons_releves": 7
+}

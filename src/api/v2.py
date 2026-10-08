@@ -89,12 +89,18 @@ ATTENDU_V2F = {
 # relecture de Matteo 11782 et 11784 recopiée), avant c44cb994d85e. B15 et lot 4 de la couverture (ordre
 # 2026-10-08-0820) : src_v2_sha 87e8d08850af, relevé sur `git archive` de acef4a32 le 08/10 (correctif 2 du rebanc,
 # Matteo 11831 ; avant de49651b2eaf, le code du rebanc ; avant 2c02078a5e79, le code en prod) ; base relue f33ec6d7e1e8 / fichier 0174aadc8313 (relectures 11812, 11821, 11824 recopiées), avant
-# fd46fb1a0ff4. `src_v2_sha` change à chaque modification de `src/v2` : il est relevé sur le code final
-# du lot, comme pour chaque version (tests/api/test_v2_route.py).
+# fd46fb1a0ff4. B16, B17 et correctif 1 de B23 (ordre 2026-10-08-1350) : src_v2_sha 8ee248988c25, relevé sur
+# `git archive` de 329a12a1 le 08/10 (correctif de la règle du prédécesseur, Matteo 11887 ; avant 8be64ee78bf2, le
+# code du rebanc ; avant 87e8d08850af, le code en prod) ; base 943d7a1d9d2d (canonique f6caa8588d94 ;
+# relectures 11869 et 11874 recopiées), avant 0174aadc8313. Suite du rebanc (go 11894, même ordre) : src_v2_sha
+# 1f2ad237465a, relevé sur `git archive` de b472c166 le 08/10 (B17 portée section, CS par leur nom dans metiers et dans
+# la recherche, phrase « sont reliés » tirée de la base ; avant 8ee248988c25) ; même base. `src_v2_sha` change à chaque
+# modification de `src/v2` : il
+# est relevé sur le code final du lot, comme pour chaque version (tests/api/test_v2_route.py).
 ATTENDU = {
-    "src_v2_sha": "87e8d08850af",
+    "src_v2_sha": "1f2ad237465a",
     "prompt_fichier_sha": "733f41e451a5",
-    "base_sha256": "0174aadc831394ea64bf4d9be9480592915ba923bc9a7d2c2b92d65aeb1e6393",
+    "base_sha256": "943d7a1d9d2d1f2a44062215affd06ad5809e14f6953ed9bb9e201d28feca20d",
     "corpus_sha": "fd3d2ac321f1",
 }
 ATTENDU_V2I = ATTENDU   # nom des bancs et des tests de la v2i, même objet

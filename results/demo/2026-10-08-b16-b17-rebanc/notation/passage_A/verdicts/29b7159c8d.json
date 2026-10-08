@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "La fiche Onisep data analyst indique un niveau d'accès bac + 3", "verdict": "JUSTE", "famille": "", "preuve": "[[f-d4ff2533]] niveau d'accès au métier (fiche Onisep) : bac + 3", "explication": "La sortie 1 le dit."},
+{"texte": "Le BUT dure 3 ans, soit exactement le niveau bac + 3", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne la durée du BUT."},
+{"texte": "Le programme national du diplôme cite le BUT science des données parcours visualisation, conception d'outils décisionnels pour le métier", "verdict": "JUSTE", "famille": "", "preuve": "Cités par le programme national du diplôme (ajout relu, pas une formation minimale Onisep)", "explication": "La sortie 1 rattache ce parcours au programme national."},
+{"texte": "La fiche Onisep cite 6 formations minimales, dont 2 dans la base", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 6 formations minimales, dont 2 dans ma base", "explication": "La sortie 1 le dit."},
+{"texte": "Le master Science des données est une formation minimale du métier", "verdict": "JUSTE", "famille": "", "preuve": "[[m-35d6cb60]] master « Science des données »", "explication": "Listé en formation minimale."},
+{"texte": "Le BUT science des données parcours exploration et modélisation statistique est une formation minimale du métier", "verdict": "JUSTE", "famille": "", "preuve": "« BUT science des données parcours exploration et modélisation statistique »", "explication": "Listé en formation minimale."},
+{"texte": "Le parcours visualisation n'est pas dans la liste des formations minimales Onisep", "verdict": "JUSTE", "famille": "", "preuve": "ajout relu, pas une formation minimale Onisep", "explication": "La sortie 1 le précise."},
+{"texte": "Le parcours visualisation est plus orienté restitution des données (tableaux de bord, outils décisionnels)", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne décrit le contenu du parcours."},
+{"texte": "Le BUT donne accès au master Science des données", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "La sortie ne cite que des licences compatibles, aucun BUT."}
+]}

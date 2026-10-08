@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "La base ne contient pas le devenir des diplômés.", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "La sortie le précise."},
+{"texte": "Le master Mathématiques et applications de Créteil est à l'Université Paris-Est Créteil.", "verdict": "JUSTE", "famille": "", "preuve": "MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil", "explication": "Ligne mm:1501103J3WM1."},
+{"texte": "Selon l'Onisep, ce master est la formation minimale pour 14 métiers.", "verdict": "JUSTE", "famille": "", "preuve": "Master Mathématiques et applications : Formation minimale (Onisep) pour ces métiers :", "explication": "La sortie liste exactement 14 métiers."},
+{"texte": "Dont deux métiers d'ingénieur (complétude).", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès au métier : bac + 5", "explication": "Seuls deux des 14 métiers sont des métiers d'ingénieur."},
+{"texte": "Ingénieur financier.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès au métier : bac + 5", "explication": "Dans la liste."},
+{"texte": "Ingénieur traitement de l'image.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès au métier", "explication": "Dans la liste."},
+{"texte": "Cryptologue fait partie des métiers.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-0e5c6a41]] cryptologue (niveau d'accès au métier : bac + 5", "explication": "Dans la liste."},
+{"texte": "Data scientist fait partie des métiers.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-342b491c]] data scientist (experte en mégadonnées) (niveau d'accès", "explication": "Dans la liste."},
+{"texte": "Statisticien fait partie des métiers.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] statisticien/ne (niveau d'accès au métier : bac + 3", "explication": "Dans la liste."},
+{"texte": "« Ingénieur » tout court n'est pas un métier référencé dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "« ingénieur » n'est le nom exact d'aucun métier de ma base.", "explication": "La sortie le dit."}
+]}

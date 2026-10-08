@@ -1,0 +1,13 @@
+{"affirmations": [
+{"texte": "La base ne contient pas le devenir des diplômés.", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "Dit par la sortie metiers."},
+{"texte": "Le master Mathématiques et applications existe à l'Université Paris-Est Créteil.", "verdict": "JUSTE", "famille": "", "preuve": "[mm:1501103J3WM1] MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil", "explication": "Formation trouvée par chercher_masters."},
+{"texte": "Selon l'Onisep, ce master est la formation minimale pour 14 métiers.", "verdict": "JUSTE", "famille": "", "preuve": "Master Mathématiques et applications : Formation minimale (Onisep) pour ces métiers", "explication": "La liste compte exactement 14 métiers."},
+{"texte": "Ingénieur financier fait partie de ces métiers.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès au métier : bac + 5", "explication": "Dans la liste."},
+{"texte": "Ingénieur traitement de l'image fait partie de ces métiers.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès au métier : bac + 5", "explication": "Dans la liste."},
+{"texte": "Il y a deux métiers d'ingénieur parmi les 14 (complétude).", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès au métier : bac + 5", "explication": "Seuls ces deux métiers de la liste portent le nom ingénieur."},
+{"texte": "Cryptologue est accessible par ce chemin.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-0e5c6a41]] cryptologue (niveau d'accès au métier : bac + 5", "explication": "Dans la liste."},
+{"texte": "Data scientist est accessible par ce chemin.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-342b491c]] data scientist (experte en mégadonnées) (niveau d'accès au métier : bac + 5", "explication": "Dans la liste."},
+{"texte": "Statisticien est accessible par ce chemin.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] statisticien/ne (niveau d'accès au métier : bac + 3", "explication": "Dans la liste."},
+{"texte": "« Ingénieur » tout court n'est pas un métier référencé dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "« ingénieur » n'est le nom exact d'aucun métier de ma base.", "explication": "Dit par la sortie metiers."},
+{"texte": "La base ne connaît que des métiers d'ingénieur spécialisés.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "La sortie liste des métiers reliés sans affirmer cette généralité."}
+]}

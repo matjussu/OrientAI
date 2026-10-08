@@ -1,0 +1,25 @@
+{
+ "avant": "b2_avant.json",
+ "apres": "b2_apres.json",
+ "base": "data/processed/base_etape_c.sqlite",
+ "appels": 265,
+ "en_erreur": 0,
+ "nomment_un_cs": [
+  {
+   "intitule_contient": "certificat de spécialisation cybersécurité",
+   "arguments": {
+    "intitule_contient": "certificat de spécialisation cybersécurité",
+    "limite": 20
+   },
+   "compte_avant": 0,
+   "compte_apres": 43,
+   "change": true
+  }
+ ],
+ "autres": 264,
+ "autres_changes": [],
+ "verdict": {
+  "B2-c_autres_identiques_a_l_octet": true,
+  "temoin_les_appels_cs_changent": true
+ }
+}

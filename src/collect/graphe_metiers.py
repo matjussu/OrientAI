@@ -36,7 +36,7 @@ import re
 import sqlite3
 import xml.etree.ElementTree as ET
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -58,7 +58,12 @@ REGLE_SANTE = "correspondance_for_sante_2026"
 # (correspondance_lot4.py). Raisons écrites dans la preuve du lien, lues par l'outil `metiers`.
 REGLE_LOT4 = "correspondance_for_lot4_2026"
 REGLE_AJOUT = "programme_national_metier"
-TYPES_LOT4 = {"bts": ("bts", "autre"), "but": ("but",)}
+TYPES_LOT4 = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",)}
+# B16 (ordre 2026-10-08-1350) : un certificat de spécialisation se reconnaît aussi à son intitulé Parcoursup (la filière
+# « Cybersécurité » seule ne suffit pas à le dire, d'autres types la portent).
+INTITULE_CS = "Certificat de Spécialisation"
+ACTIONS_ATTRIBUTS = {"type": "FOR type", "nature": "FOR nature du certificat", "niveau_sortie": "FOR niveau de sortie",
+                     "duree": "AF durée cycle standard"}
 OPTION_NON_DITE = "la fiche Parcoursup ne précise pas l'option"
 PARCOURS_NON_PUBLIES = "parcours ouverts non publiés par la cartographie Parcoursup 2025"
 PARCOURS_LU = "parcours lu dans la cartographie Parcoursup 2025"
@@ -161,6 +166,8 @@ class Sources:
     pages: dict[str, Path] = field(default_factory=dict)
     # Lot 4 : champ `fl` de la cartographie Parcoursup 2025, par code de formation (gta).
     fl: dict[str, str] = field(default_factory=dict)
+    # B16 : ce qu'Idéo-Actions dit d'une FOR (type, nature, niveau de sortie, durée), compté sur ses actions de formation.
+    for_actions: dict[str, dict[str, Counter]] = field(default_factory=dict)
 
     @staticmethod
     def charger_pages() -> dict[str, Path]:
@@ -193,6 +200,10 @@ class Sources:
                 s.for_libelle.setdefault(fo, r["Formation (FOR) libellé"].strip())
                 if r["FOR URL référentiel"]:
                     s.for_ref[fo].add(r["FOR URL référentiel"])
+                a = s.for_actions.setdefault(fo, {k: Counter() for k in ACTIONS_ATTRIBUTS})
+                for k, col in ACTIONS_ATTRIBUTS.items():
+                    if (r.get(col) or "").strip():
+                        a[k][r[col].strip()] += 1
         for x in s.fiches:
             for fo in x["formations_min_requise"]:
                 s.for_libelle.setdefault(fo["id"], fo["libelle"].strip())
@@ -517,6 +528,8 @@ class Metiers:
             lignes = par_filiere.get(f.get("filiere") or "")
             if not lignes or f.get("type") not in TYPES_LOT4[lignes[0]["niveau"]]:
                 continue
+            if lignes[0]["niveau"] == "cs" and not (f.get("intitule") or "").startswith(INTITULE_CS):
+                continue
             mode = lignes[0]["mode"]
             if mode == "parcours_fl":
                 elements = elements_fl(self.s.fl.get(str(f.get("identifiant_source")), ""))
@@ -525,15 +538,20 @@ class Metiers:
                 choisis = [(x, f"{PARCOURS_LU} : « {e} »") for x, e in lus] or [(x, PARCOURS_NON_PUBLIES) for x in lignes]
             elif mode == "options_toutes":
                 choisis = [(x, OPTION_NON_DITE) for x in lignes]
+            elif mode == "diplome":
+                choisis = [(x, f"intitulé « {INTITULE_CS} »") for x in lignes]
             else:
                 choisis = [(x, "option de la filière") for x in lignes]
             for x, raison in choisis:
                 noeud = x["noeud"]
                 if noeud not in self.g.noeud:
+                    attributs = {"niveau": x["niveau"], "source": SOURCE_FICHES, "FOR": x["FOR"], "parcours": x["parcours"]}
+                    if mode == "diplome":
+                        # B16 : ce qu'est le diplôme, lu dans Idéo-Actions (« ce n'est pas un BTS » par la donnée).
+                        attributs = {"niveau": x["niveau"], "source": SOURCE_FICHES, "FOR": x["FOR"],
+                                     "diplome": attributs_actions(self.s.for_actions.get(x["FOR"]))}
                     self.g.ajouter_noeud(noeud, "diplome_national", x["libelle_for"], REGLE_LOT4,
-                                         type_formation=x["niveau"],
-                                         attributs={"niveau": x["niveau"], "source": SOURCE_FICHES, "FOR": x["FOR"],
-                                                    "parcours": x["parcours"]})
+                                         type_formation=x["niveau"], attributs=attributs)
                 self._lien(fid, noeud, "releve_de", REGLE_LOT4, source_id="parcoursup_2025",
                            preuve=f"filière Parcoursup « {f['filiere']} » ; correspondance_for_lot4.csv:{noeud} ; {raison}",
                            statut=x["statut"], relu_par=x["relu_par"] or None, relu_le=x["relu_le"] or None)
@@ -575,6 +593,19 @@ class Metiers:
 
     def meta(self) -> dict:
         return {"comptes": dict(sorted(self.comptes.items()))}
+
+
+def attributs_actions(compte: dict[str, Counter] | None) -> dict:
+    """B16 : attributs d'une FOR lus dans ses actions Idéo-Actions, avec la source. Une valeur unique est dite seule ; des
+    valeurs différentes sont toutes dites, la plus fréquente d'abord, avec leur nombre d'actions (« 1 an » 32, « 2 ans »
+    1)."""
+    if not compte or not any(compte.values()):
+        raise ValueError("B16 : FOR sans action Idéo-Actions, rien à dire du diplôme")
+    out = {"source_id": SOURCE_ACTIONS, "actions": max(sum(c.values()) for c in compte.values())}
+    for k, c in compte.items():
+        vals = c.most_common()
+        out[k] = vals[0][0] if len(vals) == 1 else [{"valeur": v, "actions": n} for v, n in vals]
+    return out
 
 
 def licences_informatique(mentions: dict[str, tuple[str, str]]) -> list[str]:
@@ -889,6 +920,13 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
                     "'parcoursup_2025', ?)",
                     (b, REGLE_LOT4, f"filière Parcoursup « Informatique » ; correspondance_for_lot4.csv:{b} ; {PARCOURS_LU} : "
                      "« BUT - Déploiement d'applications communicantes et sécurisées »"))
+    elif nom == "metier_cs_relie_au_bts":
+        # B16 : une fiche CS services numériques aux organisations reliée au noeud du BTS SIO option B (la preuve, elle,
+        # ne change pas) : le CS n'est pas un BTS.
+        de, vers = un("SELECT de, vers FROM lien WHERE regle_id = ? AND vers = ? ORDER BY de", REGLE_LOT4,
+                      "dn:cs:SERVICES NUMERIQUES AUX ORGANISATIONS")
+        sio = un("SELECT noeud_id FROM noeud WHERE noeud_id LIKE 'dn:bts:SERVICES INFORMATIQUES%OPTION B%'")[0]
+        con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers = ? AND regle_id = ?", (sio, de, vers, REGLE_LOT4))
     elif nom == "metier_nom_invente":
         # Un nom écrit à la main, sans la source ni une ligne de noms_metiers_relus.csv (depuis 11562, « professeur de
         # mathématiques » est relu : le sabotage prend un nom que personne n'a relu).

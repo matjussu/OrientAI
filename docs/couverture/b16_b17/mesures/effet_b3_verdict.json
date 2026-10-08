@@ -1,0 +1,13 @@
+{
+ "avant": "b3_avant.json",
+ "apres": "b3_apres.json",
+ "appels": 92,
+ "porteurs_avant": 19,
+ "changes": 19,
+ "changes_autrement": [],
+ "porteurs_inchanges": [],
+ "verdict": {
+  "B3-b_seule_la_phrase_change": true,
+  "porteurs_non_nul": true
+ }
+}

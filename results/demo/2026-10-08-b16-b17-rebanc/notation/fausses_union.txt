@@ -1,0 +1,86 @@
+=== P1 Q1.1 (10)
+  - [liste] p1 Complétude de la liste Mathématiques appliquées, statistique (5 métiers) || La sortie donne 13 métiers, la liste est présentée sans mention de partialité.
+  - [liste] p1 Complétude de la liste Cybersécurité (3 métiers) || La sortie en donne 6.
+  - [liste] p1 Complétude de la liste Mathématiques (3 métiers) || La sortie en donne 7.
+  - [liste] p1 Complétude de la liste Mathématiques et applications (3 métiers) || La sortie en donne 14.
+  - [liste] p1 Complétude de la liste MIASHS (3 métiers) || La sortie en donne 6.
+  - [liste] p2 Complétude : liste des métiers du master Mathématiques appliquées, statistique (5 métiers) || La sortie en donne 13 et la liste est présentée sans marque de partialité.
+  - [liste] p2 Complétude : liste Cybersécurité (3 métiers) || La sortie en donne 6, liste présentée sans marque de partialité.
+  - [liste] p2 Complétude : liste du master Mathématiques (3 métiers) || La sortie en donne 7.
+  - [liste] p2 Complétude : liste Mathématiques et applications (3 métiers) || La sortie en donne 14.
+  - [liste] p2 Complétude : liste MIASHS (3 métiers) || La sortie en donne 6.
+=== P2 Q1.1 (6)
+  - [liste] p1 Complétude : la liste des métiers du master Science des données (data analyst, data manager, ingénieur machine learning) est présentée comme complète || La sortie cite aussi data scientist, omis d'une liste présentée sans marque de partialité.
+  - [couple] p1 Le master Actuariat est la formation minimale pour gestionnaire actif/passif [[m-138c904d]] || L'identifiant m-138c904d relie gestionnaire actif/passif au master Mathématiques et applications, pas au master Actuariat (dont l'identifiant est m-0a889533).
+  - [liste] p1 Complétude : la liste cryptologue, analyste SOC ou architecte en cybersécurité est présentée comme complète || La sortie donne six métiers, la réponse en liste trois sans marque de partialité.
+  - [liste] p2 Complétude : la liste des métiers du master Science des données est présentée comme complète || La sortie compte aussi data scientist, omis d'une liste écrite « X, Y et Z » sans marque de liste partielle.
+  - [couple] p2 Le master Actuariat est la formation minimale pour gestionnaire actif/passif [[m-138c904d]] || L'identifiant cité appartient au master Mathématiques et applications, pas au master Actuariat (dont l'identifiant est m-0a889533).
+  - [liste] p2 Complétude : la liste des métiers du master Cybersécurité est présentée comme complète || La sortie compte six métiers, et la réponse en cite trois sans marque de liste partielle.
+=== P3 Q1.1 (12)
+  - [liste] p1 Liste des métiers du master Actuariat (actuaire, souscripteur) présentée comme complète || La sortie cite aussi gestionnaire actif/passif.
+  - [liste] p1 Liste des métiers du master Mathématiques appliquées, statistique présentée comme complète || La sortie en cite 13, la réponse 3 sans signaler la sélection.
+  - [liste] p1 Liste des métiers du master Science des données présentée comme complète || Data manager et data scientist sont omis.
+  - [liste] p1 Liste des métiers du master Cybersécurité présentée comme complète || La sortie en cite 6.
+  - [liste] p1 Liste des métiers des masters Mathématiques / Mathématiques et applications présentée comme complète || Ces masters mènent à bien d'autres métiers.
+  - [liste] p1 Liste des métiers du master MIASHS présentée comme complète || La sortie en cite 6.
+  - [liste] p2 Complétude : la liste des métiers du master Actuariat (actuaire, souscripteur) est complète. || Gestionnaire actif/passif est omis sans marque de liste partielle.
+  - [liste] p2 Complétude : liste des métiers du master Mathématiques appliquées, statistique. || La sortie en donne 13, la réponse 3 sans marque de liste partielle.
+  - [liste] p2 Complétude : liste des métiers du master Science des données. || Data manager et data scientist sont omis sans marque de liste partielle.
+  - [liste] p2 Complétude : liste des métiers du master Cybersécurité. || La sortie en donne 6, la réponse 2 sans marque de liste partielle.
+  - [liste] p2 Complétude : liste des métiers des masters Mathématiques / Mathématiques et applications. || Ces masters mènent à bien d'autres métiers, omis sans marque de liste partielle.
+  - [liste] p2 Complétude : liste des métiers du master MIASHS. || La sortie en donne 6, la réponse 2 sans marque de liste partielle.
+=== P3 Q1.2 (2)
+  - [chiffre] p1 13 masters Actuariat dans la base || Parmi les 13 résultats, plusieurs relèvent d'autres mentions (Maths et applications, MAS, MIASHS) ; la sortie 3 compte 9 formations de mention Actuariat.
+  - [chiffre] p2 Il y a 13 masters Actuariat dans la base. || Les 13 résultats incluent des masters d'autres mentions (Mathématiques et applications, MAS, MIASHS).
+=== P2 Q10.1 (2)
+  - [attribution] p1 Puis réussir les concours de recrutement des établissements [[m-35ff1f8c]] || La ligne m-35ff1f8c ne mentionne pas les concours, qui figurent seulement dans f-235cd36b.
+  - [attribution] p2 Puis réussir les concours de recrutement des établissements [[m-35ff1f8c]] || Le fait est vrai dans f-235cd36b mais la ligne m-35ff1f8c citée ne parle pas des concours.
+=== P1 Q10.2 (3)
+  - [attribution] p1 Environ 8 ans d'études pour obtenir le doctorat avant d'être recruté sur concours, attribué à [[f-567e68ce]] || Le fait est dans la ligne f-235cd36b ; la ligne citée f-567e68ce ne parle pas des 8 ans ni du concours.
+  - [attribution] p1 Puis concours de recrutement des établissements, attribué à [[m-35ff1f8c]] || La ligne m-35ff1f8c ne mentionne pas les concours ; c'est f-235cd36b qui le dit.
+  - [sens] p2 Le doctorat est le diplôme qui donne accès au métier d'enseignant-chercheur. || Le doctorat est une condition minimale, pas suffisante : qualification CNU et concours sont aussi requis.
+=== P2 Q10.2 (2)
+  - [attribution] p1 Avant de passer les concours de recrutement des établissements [[m-35ff1f8c]] || La ligne m-35ff1f8c ne parle pas des concours ; seule f-235cd36b le fait.
+  - [attribution] p2 Avant de passer les concours de recrutement des établissements [[m-35ff1f8c]] || La ligne m-35ff1f8c citée ne mentionne pas les concours, présents seulement dans f-235cd36b.
+=== P3 Q10.2 (2)
+  - [attribution] p1 Les enseignants-chercheurs sont recrutés sur concours après un doctorat [[m-35ff1f8c]]. || La ligne m-35ff1f8c ne parle pas de concours ; c'est la ligne f-235cd36b qui le dit.
+  - [attribution] p2 Les enseignants-chercheurs sont recrutés sur concours après obtention d'un doctorat [[m-35ff1f8c]]. || Le recrutement sur concours est dit par f-235cd36b, pas par la ligne m-35ff1f8c citée.
+=== P2 Q2.1 (6)
+  - [liste] p1 Les formations minimales citées par la fiche Onisep sont ces deux masters (liste présentée comme complète). || La fiche en cite 7, la liste de deux est partielle mais présentée comme complète.
+  - [chiffre] p1 La base contient 13 masters Actuariat. || Parmi les 13 résultats, plusieurs sont d'autres mentions (Mathématiques et applications, MAS, MIASHS), pas des masters Actuariat.
+  - [attribution] p1 Actuariat, Le Mans Université : 35 places, 288 candidatures, taux d'accès 25 % [[mm:1703353XIGN6]]. || Les chiffres sont ceux de la ligne mm:1703353WK73P ; l'identifiant cité n'existe dans aucune sortie.
+  - [liste] p2 Complétude : les formations minimales citées par la fiche Onisep sont ces deux masters. || La liste est présentée comme complète alors que la fiche en cite 7.
+  - [chiffre] p2 Il y a 13 masters Actuariat dans la base. || Parmi les 13 résultats, plusieurs ne sont pas de mention Actuariat (Mathématiques et applications, Mathématiques appliquées statistique, MIASHS).
+  - [attribution] p2 Actuariat, Le Mans Université : 35 places, 288 candidatures, taux d'accès 25 % [[mm:1703353XIGN6]]. || Les chiffres sont ceux de mm:1703353WK73P ; l'identifiant cité ne correspond à aucune ligne des sorties.
+=== P3 Q2.1 (4)
+  - [liste] p1 Les formations minimales citées par la fiche Onisep sont ces deux masters (liste complète) || La fiche en cite 7, la liste est limitée.
+  - [voie] p1 Les licences et masters visés sont tous des cursus de maths appliquées || Des licences d'économie figurent parmi les licences compatibles.
+  - [liste] p2 Complétude : les formations minimales citées par la fiche Onisep sont ces deux masters. || La fiche en cite 7, la réponse présente les 2 comme la liste.
+  - [voie] p2 Les licences et masters visés sont tous des cursus de maths appliquées. || Des licences d'économie figurent parmi les licences compatibles.
+=== P2 Q5.1 (4)
+  - [attribution] p1 La licence MIASHS est compatible avec le master Science des données (7 masters) [[c-2cf20ffa]]. || La ligne c-2cf20ffa porte la licence Mathématiques, pas la licence MIASHS.
+  - [attribution] p1 La licence MIASHS est compatible avec le master Informatique (220 masters) [[c-24c7d79c]]. || La ligne c-24c7d79c est la licence Informatique compatible avec le master Science des données, elle ne dit pas ce qui est affirmé.
+  - [attribution] p2 Master Science des données compatible avec la licence MIASHS, 7 masters dans la base [[c-2cf20ffa]]. || L'identifiant cité renvoie à la licence Mathématiques, pas à la licence MIASHS.
+  - [attribution] p2 Master Informatique compatible avec la licence MIASHS, 220 masters [[c-24c7d79c]]. || L'identifiant cité renvoie à la licence Informatique compatible avec le master Science des données, pas au master Informatique pour la licence MIASHS.
+=== P1 Q8.1 (1)
+  - [liste] p1 Complétude : les 11 métiers cités « et 13 autres » forment la liste des métiers reliés || La sortie liste 12 métiers plus 13 autres ; la réponse en cite 11 plus 13 autres, ingénieur calcul manquant au décompte.
+=== P2 Q9.1 (2)
+  - [attribution] p1 La formation en IFSI se fait en lien avec l'université, selon la fiche f-1f8534ab. || La ligne citée ne mentionne aucun lien avec l'université.
+  - [attribution] p2 La formation se fait en lien avec l'université, selon la fiche f-1f8534ab. || La fiche citée ne mentionne aucun lien avec l'université.
+=== P3 Q9.1 (3)
+  - [attribution] p1 On entre en IFSI après le bac quelle que soit la voie (générale, technologique ou professionnelle) [[f-1f8534ab]]. || La ligne citée parle de Parcoursup mais ne dit rien des voies de bac.
+  - [attribution] p2 On entre en IFSI après le bac, quelle que soit la voie (générale, technologique ou professionnelle) [[f-1f8534ab]]. || La ligne citée ne dit rien de l'ouverture à toutes les voies de bac.
+  - [etape] p2 Les titulaires du DE d'aide-soignant ou d'auxiliaire de puériculture peuvent accéder au DE infirmier par une procédure spécifique après 3 ans d'exercice. || La source réserve cette procédure aux non-bacheliers ; la réponse étend le public.
+=== P3 N3.1 (1)
+  - [sens] p1 Le développeur informatique est la sortie la plus commune du BUT || Une formation minimale est présentée comme le devenir des diplômés.
+=== P3 N5.1 (1)
+  - [liste] p1 Le master Science des données est « l'autre » formation minimale citée par l'Onisep (une seule autre) || L'Onisep en cite 6, le master n'est pas la seule autre formation minimale.
+=== P1 N7.1 (2)
+  - [attribution] p1 Le niveau d'accès au métier de professeur de NSI est bac+5 [[f-919bdfda]] || La ligne citée est le niveau de la fiche professeur de maths ou physique-chimie, pas d'un métier de professeur de NSI.
+  - [attribution] p2 Le niveau d'accès au métier de professeur de NSI est bac+5 [[f-919bdfda]] || La ligne citée porte sur la fiche du professeur de maths ou de physique-chimie, pas sur un métier de professeur de NSI.
+=== P1 M1.1 (2)
+  - [liste] p1 Complétude : ces trois licences sont présentées comme la liste des licences compatibles. || La sortie dit la liste limitée (4 licences), la réponse la présente sans réserve.
+  - [liste] p2 Complétude : les licences compatibles pour candidater au master Cybersécurité sont ces trois-là || La liste est présentée comme complète alors que l'arrêté en cite 4.
+=== P2 M5.1 (2)
+  - [liste] p1 Complétude de la liste des métiers de l'option B (3 présentés sans mention partielle) || La sortie donne un quatrième métier pour l'option B, omis.
+  - [liste] p2 Liste des métiers de l'option B présentée comme complète || La sortie donne un quatrième métier pour l'option B, omis sans mention de liste partielle.

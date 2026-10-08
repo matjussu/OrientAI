@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "BTS CIEL option A du lycée Jules Ferry à Versailles [[psup:10053]].", "verdict": "JUSTE", "famille": "", "preuve": "Option A : Informatique et réseaux | Lycée Jules Ferry | Versailles (Yvelines)", "explication": "Fiche psup:10053."},
+{"texte": "Les chiffres portent sur le BTS SN option A, prédécesseur du BTS CIEL option A, dernière session en 2024.", "verdict": "JUSTE", "famille": "", "preuve": "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024", "explication": "Sortie 2."},
+{"texte": "Taux d'emploi à 6 mois : 50 % (InserJeunes, cumul 2023-2024).", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 6 mois 50 % ; taux d'emploi à 12 mois 47 %", "explication": "Sortie 2."},
+{"texte": "Taux d'emploi à 12 mois : 47 %.", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 12 mois 47 % ; poursuite d'études 45 %", "explication": "Sortie 2."},
+{"texte": "Poursuite d'études : 45 %.", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 12 mois 47 % ; poursuite d'études 45 %", "explication": "Sortie 2."},
+{"texte": "Le BTS CIEL n'a pas encore de chiffres propres (trop récent).", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne dit que le CIEL est trop récent pour avoir ses chiffres."},
+{"texte": "La version en apprentissage [[psup_app:10057]] n'a pas de chiffre d'insertion : InserJeunes ne couvre que la voie scolaire.", "verdict": "JUSTE", "famille": "", "preuve": "InserJeunes lycée ne couvre que la voie scolaire", "explication": "Fiche psup_app:10057."},
+{"texte": "Formation sélective.", "verdict": "JUSTE", "famille": "", "preuve": "Versailles (Yvelines) | Public | formation sélective", "explication": "Fiche psup:10053."},
+{"texte": "Taux d'accès de 15 % en session 2025.", "verdict": "JUSTE", "famille": "", "preuve": "Taux d'accès : 15 % (session 2025, S4)", "explication": "Fiche psup:10053."},
+{"texte": "29 places.", "verdict": "JUSTE", "famille": "", "preuve": "Places : 29 places (session 2025, page relevée le 2026-09-25, S1)", "explication": "Fiche psup:10053."}
+]}

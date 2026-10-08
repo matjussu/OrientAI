@@ -1,0 +1,219 @@
+{
+ "code": "<git archive b4b5cbba>/src/v2/verificateur.py",
+ "base": "data/processed/base_etape_c.sqlite (943d7a1d9d2d)",
+ "brouillons": [
+  {
+   "tour": "P1 M3.1",
+   "brouillon": 1,
+   "releves": [
+    [
+     47.0,
+     "- **Taux d'emploi à 12 mois : 47 %**"
+    ],
+    [
+     45.0,
+     "- **Poursuite d'études : 45 %**"
+    ]
+   ]
+  },
+  {
+   "tour": "P1 M3.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P1 M3.2",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "tour": "P1 M5.1",
+   "brouillon": 1,
+   "releves": [
+    [
+     59.0,
+     "- Option A : taux d'emploi à 6 mois 38 %, à 12 mois 59 %, et 44 % des diplômés poursuivent"
+    ],
+    [
+     44.0,
+     "- Option A : taux d'emploi à 6 mois 38 %, à 12 mois 59 %, et 44 % des diplômés poursuivent"
+    ],
+    [
+     46.0,
+     "- Option B : taux d'emploi à 6 mois 46 %, à 12 mois 64 %, et 39 % poursuivent leurs études"
+    ],
+    [
+     64.0,
+     "- Option B : taux d'emploi à 6 mois 46 %, à 12 mois 64 %, et 39 % poursuivent leurs études"
+    ],
+    [
+     39.0,
+     "- Option B : taux d'emploi à 6 mois 46 %, à 12 mois 64 %, et 39 % poursuivent leurs études"
+    ]
+   ]
+  },
+  {
+   "tour": "P1 M5.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P2 M3.1",
+   "brouillon": 1,
+   "releves": [
+    [
+     47.0,
+     "- **taux d'emploi à 12 mois : 47 %**"
+    ],
+    [
+     45.0,
+     "- **poursuite d'études : 45 %**"
+    ]
+   ]
+  },
+  {
+   "tour": "P2 M3.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P2 M3.2",
+   "brouillon": 1,
+   "releves": [
+    [
+     47.0,
+     "| Taux d'emploi à 12 mois | 47 % | 61 % |"
+    ],
+    [
+     61.0,
+     "| Taux d'emploi à 12 mois | 47 % | 61 % |"
+    ]
+   ]
+  },
+  {
+   "tour": "P2 M3.2",
+   "brouillon": 2,
+   "releves": [
+    [
+     47.0,
+     "| Insertion, taux d'emploi à 12 mois | 47 % | 61 % |"
+    ],
+    [
+     61.0,
+     "| Insertion, taux d'emploi à 12 mois | 47 % | 61 % |"
+    ]
+   ]
+  },
+  {
+   "tour": "P2 M5.1",
+   "brouillon": 1,
+   "releves": [
+    [
+     59.0,
+     "- Option A : taux d'emploi à 6 mois de 38 %, à 12 mois de 59 %, et 44 % de poursuite d'étu"
+    ],
+    [
+     44.0,
+     "- Option A : taux d'emploi à 6 mois de 38 %, à 12 mois de 59 %, et 44 % de poursuite d'étu"
+    ],
+    [
+     46.0,
+     "- Option B : taux d'emploi à 6 mois de 46 %, à 12 mois de 64 %, et 39 % de poursuite d'étu"
+    ],
+    [
+     64.0,
+     "- Option B : taux d'emploi à 6 mois de 46 %, à 12 mois de 64 %, et 39 % de poursuite d'étu"
+    ],
+    [
+     39.0,
+     "- Option B : taux d'emploi à 6 mois de 46 %, à 12 mois de 64 %, et 39 % de poursuite d'étu"
+    ]
+   ]
+  },
+  {
+   "tour": "P2 M5.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P3 M3.1",
+   "brouillon": 1,
+   "releves": [
+    [
+     47.0,
+     "- **Taux d'emploi à 12 mois : 47 %**"
+    ],
+    [
+     45.0,
+     "- **Poursuite d'études : 45 %**"
+    ]
+   ]
+  },
+  {
+   "tour": "P3 M3.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P3 M3.2",
+   "brouillon": 1,
+   "releves": [
+    [
+     61.0,
+     "- **Taux d'emploi à 12 mois** (InserJeunes, promotion cumul 2023-2024) : **61 %**"
+    ],
+    [
+     28.0,
+     "- **Poursuite d'études** (InserJeunes, promotion cumul 2023-2024) : **28 %**"
+    ]
+   ]
+  },
+  {
+   "tour": "P3 M3.2",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P3 M5.1",
+   "brouillon": 1,
+   "releves": [
+    [
+     59.0,
+     "- Option A : taux d'emploi à 6 mois de 38 %, à 12 mois de 59 %, et 44 % de poursuite d'étu"
+    ],
+    [
+     44.0,
+     "- Option A : taux d'emploi à 6 mois de 38 %, à 12 mois de 59 %, et 44 % de poursuite d'étu"
+    ],
+    [
+     46.0,
+     "- Option B : taux d'emploi à 6 mois de 46 %, à 12 mois de 64 %, et 39 % de poursuite d'étu"
+    ],
+    [
+     64.0,
+     "- Option B : taux d'emploi à 6 mois de 46 %, à 12 mois de 64 %, et 39 % de poursuite d'étu"
+    ],
+    [
+     39.0,
+     "- Option B : taux d'emploi à 6 mois de 46 %, à 12 mois de 64 %, et 39 % de poursuite d'étu"
+    ]
+   ]
+  },
+  {
+   "tour": "P3 M5.1",
+   "brouillon": 2,
+   "releves": []
+  }
+ ],
+ "temoin_intro_sans_sn": [
+  [
+   47.0,
+   "- **Taux d'emploi à 12 mois : 47 %**"
+  ],
+  [
+   45.0,
+   "- **Poursuite d'études : 45 %**"
+  ]
+ ],
+ "brouillons_releves": 9
+}

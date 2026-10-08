@@ -1,0 +1,16 @@
+{"affirmations": [
+{"texte": "Le niveau d'accès au métier d'actuaire est bac + 5", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 5", "explication": "Conforme."},
+{"texte": "La fiche cite 7 formations minimales dont 2 dans la base : master Actuariat et master Mathématiques appliquées, statistique", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 7 formations minimales, dont 2 dans ma base", "explication": "Conforme."},
+{"texte": "L'Institut des actuaires reconnaît 8 formations initiales : Ensae, Dauphine, Isfa, Isup, Strasbourg 1, Euria, Essec", "verdict": "JUSTE", "famille": "", "preuve": "L'Institut des actuaires reconnaît 8 formations initiales donnant accès au statut d'actuaire associé", "explication": "Énumération identique à la fiche."},
+{"texte": "L'arrêté cite 10 licences compatibles avec le master Actuariat, dont 5 dans la base", "verdict": "JUSTE", "famille": "", "preuve": "l'arrêté cite 10 licences compatibles, dont 5 dans ma base", "explication": "Conforme."},
+{"texte": "Les 5 licences : Mathématiques, Économie-mathématiques, Informatique-mathématiques, Économie, Économie et gestion", "verdict": "JUSTE", "famille": "", "preuve": "[[c-a7bc8039]] « Economie » ; [[c-dc5e8bfd]] « Economie et gestion » ; [[c-f5399b04]] « Economie, mathématiques »", "explication": "Liste conforme."},
+{"texte": "13 masters liés à l'actuariat dans la base", "verdict": "JUSTE", "famille": "", "preuve": "13 formation(s) trouvée(s)", "explication": "Tous portent actuariat dans leur intitulé."},
+{"texte": "Lyon 1 : 70 places, 788 candidatures, 18 %", "verdict": "JUSTE", "famille": "", "preuve": "788 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 70 places", "explication": "Conforme."},
+{"texte": "Sorbonne : 52 places, 1038 candidatures, 15 %", "verdict": "JUSTE", "famille": "", "preuve": "1038 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 52 places", "explication": "Conforme."},
+{"texte": "Le Mans : 35 places, 288 candidatures, 25 %", "verdict": "JUSTE", "famille": "", "preuve": "288 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 35 places", "explication": "Conforme."},
+{"texte": "Strasbourg : 20 places, 181 candidatures, 15 %", "verdict": "JUSTE", "famille": "", "preuve": "181 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 20 places", "explication": "Conforme."},
+{"texte": "Rouen : 24 places, 298 candidatures, 35 %", "verdict": "JUSTE", "famille": "", "preuve": "298 candidatures (campagne précédente, relevé du 2026-09-25, S1) ; Capacité d'accueil : 24 places", "explication": "Conforme."},
+{"texte": "Brest : 30 places, 322 candidatures, 12 %, session 2025, absent de MonMaster 2026", "verdict": "JUSTE", "famille": "", "preuve": "322 candidatures (session 2025 ; master absent de MonMaster 2026", "explication": "Conforme."},
+{"texte": "Le taux d'accès est la part des candidats ayant reçu une proposition", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Définition absente des sorties."},
+{"texte": "Les écoles reconnues sont des cursus sélectifs aboutissant à bac + 5", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "La sélectivité n'est pas dans les sorties."}
+]}

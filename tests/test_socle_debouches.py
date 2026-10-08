@@ -36,6 +36,7 @@ CIBLES = {
     "portee": {"T-PORTEE"}, "origine": {"T-ORIGINE"}, "niveau": {"T-NIVEAU"}, "statut": {"T-STATUT"},
     "relecteur": {"T-RELECTEUR"}, "derive": {"T-DERIVE"}, "b1": {"T-MATRICE"}, "qualificatifs": {"T-QUALIFICATIFS"},
     "licence": {"T-LICENCE"}, "sous_type": {"T-MATRICE"}, "resume": {"T-RESUME"},
+    "predecesseur_option_croisee": {"T-B17-OPTION"},       # B17 (ordre 2026-10-08-1350)
 }
 # Les sabotages des domaines (rangement_*) ont leurs cibles dans tests/test_domaines.py, ceux du fil des maths (fil_*)
 # dans tests/test_fil_maths.py.

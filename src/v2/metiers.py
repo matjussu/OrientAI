@@ -39,11 +39,19 @@ LIBELLE_APRES_MASTER = "Après un master {mention}, l'Onisep cite"
 SANS_SALAIRE = "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
 # Couverture, lots 1 et 2 (07/10) : « seul le fil des maths » était devenu faux ; sont reliées, après relecture de Matteo,
 # les licences et masters des maths et de l'informatique, et des diplômes de santé (11546, 11784).
+# Texte figé d'avant la suite du rebanc, gardé pour le levier `relies_fige` : périmé depuis le lot 4 (la base relie aussi
+# des BUT, des BTS et des CS). La phrase servie est `phrase_relies`, construite depuis la base.
 RELIES = "les licences et masters des maths et de l'informatique, et des diplômes de santé"
 PAS_RELIE = f"je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : {RELIES})."
+PAS_RELIE_MODELE = "je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : {relies})."
+# Suite du rebanc B.3 (Matteo 11894) : libellé lisible de chaque type de `metier_lu`, dans l'ordre de la phrase. Un type
+# relié sans libellé fait échouer l'ouverture (`verifier_base`) plutôt que d'être tu.
+LIBELLES_RELIES = {"licence": "des licences", "master": "des masters", "doctorat": "des doctorats", "but": "des BUT",
+                   "bts": "des BTS", "cs": "des certificats de spécialisation", "diplome_etat": "des diplômes de santé",
+                   "certificat_capacite": "des diplômes de santé", "dts": "des diplômes de santé"}
 SANS_METIER_DIRECT = "l'Onisep ne décrit pas de métier pour cette mention seule"
 METIER_PAS_RELIE = ("« {metier} » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après "
-                    f"relecture : {RELIES}).")
+                    "relecture : {relies}).")
 PLUSIEURS_FICHES = ("« {metier} » est le nom de plusieurs fiches métiers de l'Onisep ; je ne choisis pas à ta place. "
                     "Fiches :")
 # Rebanc du 07/10 soir (P3 Q8.1, B11) : « dont le nom contient ces mots » était faux pour 11 des 25 candidats de
@@ -168,6 +176,25 @@ def verifier_base(con: sqlite3.Connection) -> None:
     vues = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'view'")}
     if not VUES <= vues:
         raise ValueError(f"base sans les vues métiers ({sorted(VUES - vues)}) : la v2h demande la base métiers")
+    phrase_relies(con)
+
+
+def phrase_relies(con: sqlite3.Connection) -> str:
+    """Ce que la base relie, par type de formation (suite du rebanc B.3). Mesure du rebanc du 08/10 : le texte figé ne
+    nommait ni les BUT, ni les BTS, ni les CS, et P3 M1.1 l'a recopié (fausse absence). Levier `relies_fige`."""
+    if _sabotage() == "relies_fige":
+        return RELIES
+    types = [r[0] for r in con.execute(
+        "SELECT DISTINCT n.type_formation FROM metier_lu m JOIN noeud n ON n.noeud_id = m.de")]
+    sans = sorted(t for t in types if t not in LIBELLES_RELIES)
+    if sans:
+        raise ValueError(f"types reliés sans libellé ({sans}) : ajouter leur libellé à LIBELLES_RELIES")
+    noms = list(dict.fromkeys(v for k, v in LIBELLES_RELIES.items() if k in types))
+    return noms[0] if len(noms) == 1 else f"{', '.join(noms[:-1])} et {noms[-1]}"
+
+
+def pas_relie(con: sqlite3.Connection) -> str:
+    return PAS_RELIE_MODELE.format(relies=phrase_relies(con))
 
 
 def table_noms(con: sqlite3.Connection) -> TableNoms:
@@ -421,7 +448,7 @@ def _meta(con, metiers: list[tuple[str, str]], sens: bool, sources: dict[str, se
 # déjà le type (« diplôme d'État d'infirmier », « BTS diététique et nutrition »).
 NIVEAUX_SANTE = ("diplome_etat", "certificat_capacite", "dts", "bts")
 # Lot 4 : niveaux dont le libellé du noeud porte déjà le diplôme (« BTS ... », « BUT ... parcours ... »).
-NIVEAUX_DIPLOMES = (*NIVEAUX_SANTE, "but")
+NIVEAUX_DIPLOMES = (*NIVEAUX_SANTE, "but", "cs")      # B16 : le libellé d'un CS dit déjà son type (« CS cybersécurité »)
 
 
 def niveau_lisible(niveau: str | None, libelle: str) -> str:
@@ -528,8 +555,37 @@ def _lot4_demande(con, mention: str) -> tuple[list[str], str] | None:
     return [choisis[0]["noeud"]], choisis[0]["libelle"]
 
 
+_CS_TETE = re.compile(r"\s*(?:(?i:certificats?\s+de\s+sp[ée]cialisation)|CS)\b(.*)$")
+
+
+def cs_demande(con, mention: str) -> tuple[list[str], str] | None:
+    """Suite du rebanc B16 (Matteo 11894, CRITERE-suite-rebanc.md, B.1) : un certificat de spécialisation nommé
+    (« certificat de spécialisation X » ou le sigle « CS X », en capitales). Le reste nomme le noeud `dn:cs:` en entier,
+    mêmes mots, mots vides retirés, sans correspondance approchée. Sans reste : tous. Reste inconnu : refus qui les
+    liste. None si la demande ne commence pas ainsi. Mesure du rebanc du 08/10 : la mention était refusée (T54) et les
+    métiers des CS n'étaient atteints que par l'identifiant de la fiche."""
+    m = _CS_TETE.match(mention or "")
+    if not m or _sabotage() == "cs_mention_ignoree":
+        return None
+    noeuds = [(k, lib) for k, lib in con.execute(
+        "SELECT noeud_id, libelle FROM noeud WHERE type_noeud = 'diplome_national' AND type_formation = 'cs' "
+        "ORDER BY noeud_id")]
+    reste = tuple(w for w in _mots_lot4(m.group(1)) if w != "CS")
+    if not reste:
+        return [k for k, _ in noeuds], "certificats de spécialisation"
+    choisis = [(k, lib) for k, lib in noeuds if _mots_lot4(re.sub(r"^\s*CS\s+", "", lib)) == reste]
+    if len(choisis) != 1:
+        raise bc.FiltreInvalide(f"« {mention.strip()} » ne nomme aucun certificat de spécialisation de ma base ; "
+                                f"ceux de ma base : {[lib for _, lib in noeuds]}")
+    return [choisis[0][0]], choisis[0][1]
+
+
 def _mentions_demandees(con, mention: str | None) -> tuple[list[str], str]:
-    """Noeuds demandés par une mention : une option, un parcours ou tout un diplôme du lot 4, sinon `_mention_demandee`."""
+    """Noeuds demandés par une mention : un certificat de spécialisation, une option, un parcours ou tout un diplôme du
+    lot 4, sinon `_mention_demandee`."""
+    cs = cs_demande(con, mention or "")
+    if cs:
+        return cs
     lot4 = _lot4_demande(con, mention or "")
     if lot4:
         return lot4
@@ -627,7 +683,7 @@ def depuis_formation(con, par_id: dict, fid: str | None, mention: str | None) ->
                 for s, t in v.items():
                     textes.setdefault(m, {}).setdefault(s, []).extend(t)
     if not lignes:
-        return f"{quoi} : {PAS_RELIE}", _meta(con, [], False)
+        return f"{quoi} : {pas_relie(con)}", _meta(con, [], False)
     texte = "\n".join([f"Métiers de {quoi}.", *lignes, SANS_SALAIRE, *_sources(con, sources)])
     return texte, _meta(con, metiers, sens, par_metier, minimale, couples, textes, masters)
 
@@ -697,7 +753,8 @@ def vers_parcours(con, table: TableNoms, metier: str, niveau_eleve: str | None =
         flous = difflib.get_close_matches(norme_libelle(metier), list(table.porteurs), n=5, cutoff=0.6)
         noms = list(dict.fromkeys(table.libelle[n] for f in flous for n in sorted(table.porteurs[f])))
         suite = f" Métiers proches que je connais : {noms}." if noms else ""
-        return METIER_PAS_RELIE.format(metier=metier) + suite, _meta(con, [], False, candidats=noms)
+        return METIER_PAS_RELIE.format(metier=metier, relies=phrase_relies(con)) + suite, _meta(con, [], False,
+                                                                                               candidats=noms)
     noeud = noeuds[0]
     libelle = table.libelle[noeud]
     url = con.execute("SELECT url_onisep FROM metier_lu WHERE metier = ? LIMIT 1", (noeud,)).fetchone()[0]
@@ -1150,6 +1207,23 @@ def _suffixe_fiche(con, e: dict) -> str:
     return V06_UNE_DES.format(n=n) if n > 1 else V06_SEULE
 
 
+def _ce_qu_est(con, noeud: str) -> str:
+    """B16 (ordre 2026-10-08-1350) : ce qu'est un diplôme dont le noeud porte les attributs Idéo-Actions (certificats de
+    spécialisation), dit par la donnée et non par une phrase : « (certificat de spécialisation ; diplôme national ou
+    diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an ; Onisep, Idéo-Actions) ». Vide pour les autres."""
+    a = json.loads((con.execute("SELECT attributs_json FROM noeud WHERE noeud_id = ?", (noeud,)).fetchone() or ["{}"])[0]
+                   or "{}").get("diplome")
+    if not a or _sabotage() == "cs_sans_nature":
+        return ""
+
+    def dire(v) -> str:
+        return v if isinstance(v, str) else ", ".join(f"{x['valeur']} ({x['actions']} formation{'s' * (x['actions'] > 1)})"
+                                                      for x in v)
+    morceaux = [dire(a["type"]), dire(a["nature"]), f"niveau de sortie : {dire(a['niveau_sortie'])}",
+                f"durée : {dire(a['duree'])}", "Onisep, Idéo-Actions"]
+    return f" ({' ; '.join(morceaux)})"
+
+
 def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None) -> tuple[str, dict, list[dict]]:
     """Diplôme vers métiers, en enregistrements. Le meta de la v0.5 est gardé (contrôles F2 à F7 : couples, niveaux,
     textes) ; `meta.enregistrements` porte les faits citables."""
@@ -1187,7 +1261,8 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                                lib)
         if not directs and not ajouts and not avec_metiers and not etapes:
             continue
-        lignes.append(f"{lib[:1].upper()}{lib[1:]} :" if typ in NIVEAUX_DIPLOMES else f"{typ.capitalize()} {lib} :")
+        lignes.append(f"{lib[:1].upper()}{lib[1:]}{_ce_qu_est(con, men)} :" if typ in NIVEAUX_DIPLOMES
+                      else f"{typ.capitalize()} {lib} :")
         if directs:
             lignes.append(V06_DIRECTS)
             for m, lm in directs:

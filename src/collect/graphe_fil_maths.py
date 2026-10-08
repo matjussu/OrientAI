@@ -481,7 +481,10 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
              -- en apprentissage sont typés « autre », mesure du 08/10).
              OR (l.nature = 'releve_de' AND l.regle_id = 'correspondance_for_lot4_2026' AND a.type_noeud = 'formation'
                  AND b.type_formation IN ('bts', 'but')
-                 AND (a.type_formation = b.type_formation OR a.type_formation = 'autre'))) LIMIT 5""")
+                 AND (a.type_formation = b.type_formation OR a.type_formation = 'autre'))
+             -- B16 : un certificat de spécialisation (typé « autre ») vers le noeud de son certificat.
+             OR (l.nature = 'releve_de' AND l.regle_id = 'correspondance_for_lot4_2026' AND a.type_noeud = 'formation'
+                 AND a.type_formation = 'autre' AND b.type_formation = 'cs')) LIMIT 5""")
         + q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
             JOIN noeud b ON b.noeud_id = l.vers WHERE l.nature = 'compatible_reglementaire'
             AND (a.type_noeud <> 'diplome_national' OR b.type_noeud <> 'diplome_national') LIMIT 5"""),
