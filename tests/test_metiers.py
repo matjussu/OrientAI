@@ -282,7 +282,7 @@ def test_fiche_hors_fil_refus_explicite(outils_relus):
     hors = next(f["id"] for f in outils_relus.index if f["type"] == "but" and not con.execute(
         "SELECT 1 FROM lien_lu WHERE de = ? AND nature = 'releve_de'", (f["id"],)).fetchone())
     r = _appel(outils_relus, id=hors)
-    assert mt.PAS_RELIE in r.texte and r.meta["nb"] == 0
+    assert mt.pas_relie(con) in r.texte and r.meta["nb"] == 0
 
 
 def test_metier_hors_fil_refus_explicite(outils_relus):

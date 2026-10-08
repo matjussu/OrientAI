@@ -202,7 +202,7 @@ def test_sans_relecture_de_la_table_rien_du_lot_n_est_lisible(tmp_path):
     con = copie(tmp_path, sans_relecture=True)
     noeuds = [x["noeud"] for x in _lire("correspondance_for_lot4.csv")]
     assert not con.execute("SELECT 1 FROM metier_lu WHERE de IN (%s)" % ",".join("?" * len(noeuds)), noeuds).fetchone()
-    assert mt.PAS_RELIE in fiche(con, "psup:3053")
+    assert mt.pas_relie(con) in fiche(con, "psup:3053")
 
 
 @SANS_BASE

@@ -387,3 +387,30 @@ def test_b2_une_filiere_donnee_n_est_jamais_remplacee():
 def test_b2d_levier_cs_intitule_prefiltre(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cs_intitule_prefiltre")
     assert "0 formation(s) trouvée(s)" in _chercher({"intitule_contient": "certificat de spécialisation cybersécurité"})
+
+
+# ── Suite du rebanc (Matteo 11894, CRITERE-suite-rebanc.md, B.3) : RELIES tiré de la base ─────────────────────────────
+@SANS_BASE
+def test_b3a_la_phrase_nomme_ce_que_la_base_relie():
+    con = sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
+    assert mt.phrase_relies(con) == ("des licences, des masters, des doctorats, des BUT, des BTS, des certificats de "
+                                     "spécialisation et des diplômes de santé")
+    assert mt.phrase_relies(con) in mt.pas_relie(con)
+
+
+@SANS_BASE
+def test_b3c_un_type_relie_sans_libelle_fait_echouer_l_ouverture(tmp_path):
+    c = tmp_path / "base.sqlite"
+    shutil.copyfile(BASE, c)
+    with sqlite3.connect(c) as con:
+        mt.verifier_base(con)
+        con.execute("UPDATE noeud SET type_formation = 'inconnu' WHERE noeud_id = 'dn:cs:CYBERSECURITE'")
+        with pytest.raises(ValueError, match="inconnu"):
+            mt.verifier_base(con)
+
+
+@SANS_BASE
+def test_b3d_levier_relies_fige(monkeypatch):
+    con = sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "relies_fige")
+    assert mt.pas_relie(con) == mt.PAS_RELIE
