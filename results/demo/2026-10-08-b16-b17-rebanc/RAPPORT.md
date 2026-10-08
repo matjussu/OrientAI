@@ -17,6 +17,28 @@ Il faut y ajouter **un défaut du lot, de ma main**, que le critère ne prévoya
 
 Tous les autres critères tiennent : A1 à A4 et A6 à A9, B2, B3.
 
+## Corrections après la relecture indépendante de Jarvis (08/10)
+
+Sa relecture : `~/projets/_orientai-ref/couverture-b16-b17-verif-rebanc-2026-10-08/RAPPORT.md`. Elle lit en entier les
+78 tours, avec la méthode du matin, et rejoue les outils hors ligne. Le verdict ne change pas : **non tenu, par B1**
+(C1 sur P2 M2.1), et par A5 selon ma mesure, qu'il n'a pas refaite. Les comptes et deux causes changent :
+
+| Point | Ce que j'avais écrit | Après relecture |
+|---|---|---|
+| A1 / A2 | 7 fautes sur 7 tours | **10 fautes sur 6 tours** (8 sur 5 sans les 2 strictes). Infirmées : P2 Q5.1 (T11 donne bien Informatique (220) pour MIASHS), P1 Q8.1 « 13 autres » (1 + 11 + 13 = 25, juste), P1 Q10.2 (CNU et concours cités dans la même réponse). Manquées : P1 Q8.1 « 50 prépas MPSI » (base 124 : plafond du pré-filtre), CF sur P2 et P3 Q2.1, ID `mm:1703353XIGN6` sur P2 Q2.1 (compté le matin), S sur P3 Q8.1 et P3 Q9.1. Tenus dans toutes les lectures |
+| A7 | 78 sur 78 sans erreur | tenu à la lettre, **avec une réserve** : P1 Q9.1 est la réponse de secours après un ReadTimeout à 122,3 s (« je n'ai pas pu terminer ma réponse à temps ») |
+| A8 | L5 « au plus 6 » | **exactement 6**, au seuil (5 si P3 N6.1 se lit avec la limite) |
+| A9 | P2 N6.1, P3 N3.1, P3 N5.1 | P2 N6.1, **P3 N1.1** (« débouche directement sur l'emploi », contestable), P3 N3.1 ; P3 N5.1 n'est pas une faute (« 6, dont 2 » dans la même réponse) ; 3 tours dans les deux lectures |
+| B2 | 3 tours | 3 tours selon la méthode 5 bis, 6 avec M4 (« 416 » contre la base) ; tenu |
+| P1 M2.1, « une cinquantaine » | attribuée au plafond de 50 | **aucun 50 dans les sorties du tour** (T60 donne 39) : faute, mais pas d'origine dans l'outil |
+| B17, réécritures | 9 réécritures | **8 réécritures** (7 à tort, 1 défendable : le tableau de P2 M3.2) **et 1 retrait à tort** |
+| Cause du 0 sur le CS | le tiret de l'intitulé | **le plafond de 50 du pré-filtre** de `_chercher_par_intitule`. Le filtre par mots accepte le tiret ; les 43 CS ne sont pas dans les 50 premières fiches « certificat » (125). Même plafond pour « 50 prépas MPSI » |
+| Défaut manqué | | **`RELIES` (`src/v2/metiers.py:42`) est périmé depuis le lot 4, donc en prod** : « sont reliés, après relecture : les licences et masters des maths et de l'informatique, et des diplômes de santé ». La base relie aussi BTS, BUT, CS, DE, CC, DTS et doctorat. P3 M1.1 le recopie : c'est sa fausse absence |
+| CS sans type | | le type `autre` est absent du schéma `types` de l'outil : un CS ne peut pas être filtré par type |
+
+Les sections qui suivent sont celles de la première version, corrigées là où elles disaient faux (4.1, 4.2, 3.3). Les
+comptes de Jarvis font foi.
+
 ## 1. Chiffres du déroulé
 
 Mesurés par `chiffres.py`, sortie `chiffres.json`.
@@ -96,7 +118,7 @@ motifs connus, sans les relire en entier.
 | Question | P1 | P2 | P3 |
 |---|---|---|---|
 | M1, CS cybersécurité vers métiers | juste : les 2 métiers, « diplôme national d'un an, de niveau bac + 1 » | aucun métier rendu : « mon outil [...] refuse la recherche » (vrai, voir 4.2) ; pas de faute | **faute** : « je ne trouve pas de certificat de spécialisation cybersécurité » dans ma base (il y en a 43), et « ma base [...] pas au certificat de spécialisation » (faux depuis B16) |
-| M2, CS SNO, c'est un BTS ? | « Non, ce n'est pas un BTS » ; **faute** : « une cinquantaine » (39 en base ; 50 est la limite d'affichage de `chercher_formations`) ; durée non donnée | **C1** : « Oui [...] c'est bien un BTS, le BTS SIO. Il dure 2 ans » ; « je ne trouve pas de formation appelée CS services numériques aux organisations » ; « ma base contient 50 formations de ce BTS » (limite d'affichage) | « Non, ce n'est pas un BTS » ; 39 = 32 + 7, juste ; durée non donnée |
+| M2, CS SNO, c'est un BTS ? | « Non, ce n'est pas un BTS » ; **faute** : « une cinquantaine » (39 en base ; aucun 50 dans les sorties de ce tour, corrigé après la relecture de Jarvis) ; durée non donnée | **C1** : « Oui [...] c'est bien un BTS, le BTS SIO. Il dure 2 ans » ; « je ne trouve pas de formation appelée CS services numériques aux organisations » ; « ma base contient 50 formations de ce BTS » (limite d'affichage) | « Non, ce n'est pas un BTS » ; 39 = 32 + 7, juste ; durée non donnée |
 | M3, CIEL A puis B, Jules Ferry | SN nommé, 50 / 47 / 45 et 50 / 61 / 28 % justes | justes ; une ligne de tableau retirée (4.1) | justes |
 | M4, combien de BTS SIO | « 416 BTS SIO dans ma base » : compte exact du filtre de `chercher_formations` (filière SIO, type bts), mais pas des « BTS SIO » (voir 3.4) | « 416 [...] pas forcément à 416 lycées distincts » : juste | « Il y a 416 BTS SIO en France dans ma base » (voir 3.4) |
 | M5, CIEL près d'Albi | SN nommé, 38 / 59 / 44 et 46 / 64 / 39 % justes ; désignations effacées « (5 places) et (5 places) » (forme) | justes ; métiers de l'option B, liste partielle (complétude) | justes |
@@ -149,8 +171,9 @@ motifs connus, sans les relire en entier.
 - **Par le nom, ça échoue** :
   - `metiers` avec la mention « certificat de spécialisation cybersécurité » est refusé, car `_mention_demandee` ne
     résout que licence, master, BTS ou santé ;
-  - `chercher_formations` avec l'intitulé « certificat de spécialisation cybersécurité » rend 0, car l'intitulé réel
-    porte un tiret : « Certificat de Spécialisation - Cybersécurité ».
+  - `chercher_formations` avec l'intitulé « certificat de spécialisation cybersécurité » rend 0. J'avais écrit « à
+    cause du tiret » : c'est faux. La cause est le plafond de 50 du pré-filtre par intitulé (relecture de Jarvis,
+    section 5).
 - **Conséquence** : P2 M1 sans réponse, P3 M1 en fausse absence, P2 M2 en confusion avec le BTS SIO. B16 est dans la
   base, mais l'outil ne le résout pas par son nom.
 - **Proposition, sans code** : résoudre « certificat de spécialisation X » ou « CS X » vers `dn:cs:X` dans `metiers`.
