@@ -301,3 +301,53 @@ def test_a_gras_puis_deux_points_ouvre_une_section():
 
 def test_b_gras_sans_deux_points_final_ne_coupe_pas_la_section():
     assert not _mal(GRAS_DEUX_POINTS.format(fin=", sur la même période."))
+
+
+# ── B16, suite du rebanc (Matteo 11894, CRITERE-suite-rebanc.md, B.1) : un CS demandé par son nom ──────────────────
+REFUS_AVANT = ("précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de "
+               "santé, ex. « BTS diététique et nutrition »")
+
+
+def _depuis_mention(mention: str):
+    con = sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
+    par_id = {fid: {"intitule": i} for fid, i in con.execute("SELECT id, intitule FROM formation")}
+    return con, mt.depuis_formation_v06(con, par_id, None, mention)
+
+
+@SANS_BASE
+def test_b1a_certificat_de_specialisation_par_son_nom():
+    con, (texte, _, _) = _depuis_mention("certificat de spécialisation cybersécurité")
+    assert mt.cs_demande(con, "certificat de spécialisation cybersécurité")[0] == ["dn:cs:CYBERSECURITE"]
+    assert [m for m, _ in mt._metiers_de(con, "dn:cs:CYBERSECURITE")] == ["met:MET.298", "met:MET.554"]
+    assert "installateur/trice en télécoms" in texte and "technicien/ne de maintenance en informatique" in texte
+    assert "niveau de sortie : bac + 1" in texte
+
+
+@SANS_BASE
+def test_b1b_cs_par_son_sigle():
+    con, (texte, _, _) = _depuis_mention("CS services numériques aux organisations")
+    assert mt.cs_demande(con, "CS services numériques aux organisations")[0] == [
+        "dn:cs:SERVICES NUMERIQUES AUX ORGANISATIONS"]
+    assert "technicien/ne de maintenance en informatique" in texte
+    assert "durée : 1 an (32 formations), 2 ans (1 formation)" in texte
+
+
+@SANS_BASE
+def test_b1c_cs_inconnu_refuse_avec_la_liste():
+    with pytest.raises(Exception, match=r"CS cybersécurité.*CS services numériques aux organisations"):
+        _depuis_mention("certificat de spécialisation cuisine")
+
+
+@SANS_BASE
+def test_b1_sigle_en_minuscules_ou_plus_long_n_est_pas_un_cs():
+    for m in ("cs cybersécurité", "CSS cybersécurité"):
+        with pytest.raises(Exception, match="précise le niveau"):
+            _depuis_mention(m)
+
+
+@SANS_BASE
+def test_b1e_levier_cs_mention_ignoree(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cs_mention_ignoree")
+    with pytest.raises(Exception) as e:
+        _depuis_mention("certificat de spécialisation cybersécurité")
+    assert str(e.value) == REFUS_AVANT

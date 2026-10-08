@@ -528,8 +528,37 @@ def _lot4_demande(con, mention: str) -> tuple[list[str], str] | None:
     return [choisis[0]["noeud"]], choisis[0]["libelle"]
 
 
+_CS_TETE = re.compile(r"\s*(?:(?i:certificats?\s+de\s+sp[ée]cialisation)|CS)\b(.*)$")
+
+
+def cs_demande(con, mention: str) -> tuple[list[str], str] | None:
+    """Suite du rebanc B16 (Matteo 11894, CRITERE-suite-rebanc.md, B.1) : un certificat de spécialisation nommé
+    (« certificat de spécialisation X » ou le sigle « CS X », en capitales). Le reste nomme le noeud `dn:cs:` en entier,
+    mêmes mots, mots vides retirés, sans correspondance approchée. Sans reste : tous. Reste inconnu : refus qui les
+    liste. None si la demande ne commence pas ainsi. Mesure du rebanc du 08/10 : la mention était refusée (T54) et les
+    métiers des CS n'étaient atteints que par l'identifiant de la fiche."""
+    m = _CS_TETE.match(mention or "")
+    if not m or _sabotage() == "cs_mention_ignoree":
+        return None
+    noeuds = [(k, lib) for k, lib in con.execute(
+        "SELECT noeud_id, libelle FROM noeud WHERE type_noeud = 'diplome_national' AND type_formation = 'cs' "
+        "ORDER BY noeud_id")]
+    reste = tuple(w for w in _mots_lot4(m.group(1)) if w != "CS")
+    if not reste:
+        return [k for k, _ in noeuds], "certificats de spécialisation"
+    choisis = [(k, lib) for k, lib in noeuds if _mots_lot4(re.sub(r"^\s*CS\s+", "", lib)) == reste]
+    if len(choisis) != 1:
+        raise bc.FiltreInvalide(f"« {mention.strip()} » ne nomme aucun certificat de spécialisation de ma base ; "
+                                f"ceux de ma base : {[lib for _, lib in noeuds]}")
+    return [choisis[0][0]], choisis[0][1]
+
+
 def _mentions_demandees(con, mention: str | None) -> tuple[list[str], str]:
-    """Noeuds demandés par une mention : une option, un parcours ou tout un diplôme du lot 4, sinon `_mention_demandee`."""
+    """Noeuds demandés par une mention : un certificat de spécialisation, une option, un parcours ou tout un diplôme du
+    lot 4, sinon `_mention_demandee`."""
+    cs = cs_demande(con, mention or "")
+    if cs:
+        return cs
     lot4 = _lot4_demande(con, mention or "")
     if lot4:
         return lot4
