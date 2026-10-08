@@ -36,7 +36,8 @@ nomme « systèmes numériques »). Tours M3/M5 archivés : 9 au rebanc (17 brou
 | S7 | Levier `predecesseur_portee_paragraphe`, qui rebranche le contexte de 329a12a1 : les 3 brouillons de S2 sont relevés de nouveau | rouge |
 | S8 | Tests du vérificateur et du lot verts | verts |
 
-Aucun autre brouillon des 34 ne change de relevé ; s'il en change un, il est nommé et lu dans le rapport.
+Aucun autre brouillon des 32 ne change de relevé ; s'il en change un, il est nommé et lu dans le rapport. (Écrit
+« 34 » avant la mesure : le rejeu compte 17 brouillons au rebanc et 15 au mini rebanc, `rejeu_suite_avant_329a12a1.json`.)
 
 ## B. Retrouver un certificat de spécialisation par son nom
 
