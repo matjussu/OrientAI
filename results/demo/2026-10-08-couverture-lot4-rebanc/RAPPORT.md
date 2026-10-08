@@ -110,7 +110,23 @@ aucun métier rejeté ni nœud non atteignable.
    l'est pas encore. » (à relire par Matteo), vérifié par rejeu des 6 tours sur les archives.
 2. **Entrée par mention des diplômes du lot 4** (P2 N4.2) : faire résoudre à `_mention_demandee` les libellés des
    options et parcours (« BTS CIEL option B ... ») ; vérifié par rejeu de P2 N4.2.
-3. **Doublon de rendu** (P1 N4.2) : cause à établir (phrase de limite et sources ajoutées deux fois).
+3. **Doublon de rendu** (P1 N4.2). Cause établie le 08/10, en lecture seule, sans code :
+   - **l'historique garde la réponse RENDUE** : `src/v2/pipeline.py:745`, `etat.historique += [..., {"role":
+     "assistant", "content": reponse}]`, après `rendre_citations_v06` et `_designer`. Au 2e tour, le modèle relit sa
+     réponse précédente avec le bloc « Sources : » et la phrase de limite que le RENDU y avait ajoutés, et il en imite
+     la forme : sa réponse brute de P1 N4.2 se termine déjà par « Sources : - Onisep : fiches métiers citées ... » ;
+   - **le rendu ajoute son propre bloc sans voir celui du modèle** (`rendre_citations_v06`, fin) : deux blocs ;
+   - **la phrase de limite n'est cherchée que dans le paragraphe qui porte la liste** (`_LIMITE_DITE` sur `brut`, le
+     paragraphe courant) : le modèle a écrit la sienne dans le paragraphe suivant (« Cette liste se limite aux formations
+     de ma base ; les fiches Onisep en citent d'autres (12 pour domoticien, ...) »), le rendu ne l'a pas vue et a inséré
+     `PHRASE_LISTE_LIMITEE` juste après la liste.
+   - **Antérieur au lot**, mesuré sur les archives : « Sources » doublé 1 fois sur 36 tours au 07/10 soir (P2 Q10.2), 2
+     fois sur 60 ici (P1 N4.2, P3 Q1.2), 0 au banc v0.6 du 06/10 ; limite doublée 1 fois ici (P1 N4.2), 0 avant. Toujours
+     au 2e tour d'une conversation. `rendre_citations_v06` et la mise à jour de l'historique ne sont pas touchés par le
+     lot 4 ni par B15.
+   - Pistes, à décider, non faites : retirer du brut du modèle un bloc « Sources : » final avant d'ajouter celui du rendu ;
+     ou garder dans l'historique la réponse sans les ajouts du rendu ; et chercher la limite dans le paragraphe suivant
+     aussi, comme le fait déjà F7 (« dans la phrase ou la suivante »).
 
 ## 5. Traces
 
