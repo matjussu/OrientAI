@@ -1,0 +1,96 @@
+{
+ "fiches": 3945,
+ "ciel": 459,
+ "ciel_voie_scolaire": 269,
+ "certificats": 82,
+ "rangement_lu_identique": true,
+ "releve_de_nouveaux": {
+  "CIEL vers son SN (prédécesseur)": 175,
+  "certificat vers dn:cs": 82
+ },
+ "releve_de_retires": 0,
+ "releve_de_nouveaux_autres_exemples": [],
+ "insertion_lue_fiches_changees": 175,
+ "insertion_lue_changees_hors_ciel_scolaire": [],
+ "insertion_resume_changes": 269,
+ "insertion_resume_changes_hors_ciel": [],
+ "ciel_scolaire_avec_un_taux": {
+  "A": 119,
+  "B": 56
+ },
+ "ciel_apprentissage_avec_insertion": 0,
+ "raisons_ciel_sans_taux": {
+  "InserJeunes ne publie pas encore ce BTS (première session en 2025), et ne diffuse aucun taux pour le BTS systèmes numériques (SN), son prédécesseur, de la même option dans ce lycée (effectif trop faible)": 73,
+  "InserJeunes ne publie pas encore ce BTS (première session en 2025), ni le BTS systèmes numériques (SN), son prédécesseur, de la même option dans ce lycée": 21,
+  "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)": 190
+ },
+ "avec_metier": {
+  "avant": 2321,
+  "apres": 2403,
+  "gagnent": 82,
+  "gagnent_hors_certificats": [],
+  "perdent": [],
+  "certificats_avec_metier": 82
+ },
+ "metier_lu": {
+  "nouveaux": [
+   [
+    "dn:cs:CYBERSECURITE",
+    "met:MET.298"
+   ],
+   [
+    "dn:cs:CYBERSECURITE",
+    "met:MET.554"
+   ],
+   [
+    "dn:cs:SERVICES NUMERIQUES AUX ORGANISATIONS",
+    "met:MET.554"
+   ]
+  ],
+  "retires": []
+ },
+ "tables": {
+  "formation": {
+   "retirees": 0,
+   "ajoutees": 0,
+   "hors_perimetre": 0,
+   "exemples_hors": []
+  },
+  "valeur": {
+   "retirees": 269,
+   "ajoutees": 269,
+   "hors_perimetre": 0,
+   "exemples_hors": []
+  },
+  "lieu": {
+   "retirees": 0,
+   "ajoutees": 0,
+   "hors_perimetre": 0,
+   "exemples_hors": []
+  },
+  "alternance_lien": {
+   "retirees": 0,
+   "ajoutees": 0,
+   "hors_perimetre": 0,
+   "exemples_hors": []
+  },
+  "fait": {
+   "retirees": 0,
+   "ajoutees": 522,
+   "hors_perimetre": 0,
+   "exemples_hors": []
+  },
+  "noeud": {
+   "retirees": 0,
+   "ajoutees": 176,
+   "hors_perimetre": 0,
+   "exemples_hors": []
+  },
+  "identifiant": {
+   "retirees": 0,
+   "ajoutees": 524,
+   "hors_perimetre": 0,
+   "exemples_hors": []
+  }
+ }
+}
