@@ -30,9 +30,10 @@ dernier geste Railway (variable et merge) vient de lui en direct, comme le 07/10
   `de49651b2eaf` ; le correctif 2 est vérifié hors ligne (`docs/couverture/lot4/CRITERE-correctif-mentions.md`, K1 à
   K5 : 56 appels `metiers` des deux bancs, 45 identiques à l'octet, les 11 autres nomment un diplôme du lot 4 refusé
   avant).
-- **Ce qui part avec un critère non tenu, décidé par Matteo** : B1 du rebanc (limite de voie de MET.51 absente des
-  réponses N6 et N7) ; le correctif 1 a été refusé (11831, 11833 : aucune phrase insérée par le code) ; la suite est au
-  backlog (B18).
+- **B1 du rebanc non tenu** (limite de voie de MET.51 absente des réponses N6 et N7) ; **départ en prod soumis à la
+  décision de Matteo sur la reco de Jarvis 11835** (règle « omission » au backlog, prod avec le correctif 2), pas encore
+  rendue au 08/10, 09h41 UTC. Le correctif 1 a été refusé (11831, 11833 : aucune phrase insérée par le code) ; la suite
+  est au backlog (B18).
 
 ## 1. État à relever avant le go (lecture seule)
 
