@@ -795,6 +795,8 @@ _MARQUES_V05 = {
     "arrete_doctorat_2016": re.compile(r"arrete (?:du 25 mai )?2016|formation doctorale|legifrance"),
     "annexe_compat_licence_master_2026": re.compile(r"compatib|liste officielle|arrete du 29|\bmesr\b"
                                                     r"|enseignement superieur"),
+    # Lot 4 : programme national du BUT (liens ajoutés, liens_metiers_ajoutes.csv).
+    "mesr_pn_but_2022": re.compile(r"programme national|\bmesr\b|enseignement superieur|ministere"),
 }
 _TERMES_ETAPE = re.compile(r"\b(CAPES|CONCOURS|M2E|INSPE|DOCTORAT|QUALIFICATION|HDR|AGREGATION)\b")
 _NIVEAU_MOT = re.compile(r"\b(LICENCES?|MASTERS?|BUT|BTS|DUT)\b")

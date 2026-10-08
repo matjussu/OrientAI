@@ -85,6 +85,33 @@ les 15 FOR**, à l'ordre près. Le lot n'utilise que notre source verrouillée (
 La règle de rattachement est la même qu'aux lots 1 à 3 : une FOR exacte, aucune ressemblance de nom (T-METIER-EXACT).
 Ce qui change, c'est que le métier est porté par l'option ou le parcours, pas par la fiche.
 
+### 1 ter. Second rangement principal du CIEL A : une extension du sens de « principal » (08/10)
+
+Décision de Matteo (11815, périmètre confirmé 11817), mécanisme R1 arbitré par Jarvis le 08/10.
+
+- **Jusqu'ici**, « principal » voulait dire « la spécialité, la mention ou le diplôme de la fiche ». Une fiche en avait
+  un seul, deux pour un double diplôme (contrôle T-PRINCIPAL).
+- **Avec ce lot**, une fiche peut recevoir un second principal par sa filière Parcoursup exacte, lu dans
+  `data/reference/domaines/principal_supplementaire.csv`. Une seule ligne y figure : BTS CIEL option A, secteur SISE 14
+  Informatique, en plus du groupe NSF 201 affiché ingénieur.
+- **Motif** : le filtre « domaines » de la recherche et la couverture c5 ne lisent que le principal. Le CIEL A était
+  déjà rangé info, mais en secondaire, donc invisible à un élève qui filtre « informatique ».
+- **Les deux autres voies ont été écartées** :
+  - faire lire aussi le secondaire au filtre aurait changé toutes les recherches filtrées ;
+  - afficher le groupe NSF 201 en info aurait emporté les 162 CIEL B et 4 titres professionnels (mesure du 08/10 :
+    463 fiches ont ce groupe pour principal).
+- **Bornes** :
+  - attribut `principal_supplementaire` sur la fiche, jamais avec un double diplôme (T-PRINCIPAL étendu) ;
+  - contrôle T-PRINCIPAL-SUPPLEMENTAIRE, qui rougit si une fiche hors de la table reçoit ce second principal (levier
+    `rangement_supplementaire_hors_perimetre`, vu rougir) ;
+  - ordre 1 = ingénieur, inchangé.
+- **Mesure du 08/10** : 297 fiches touchées. Elles passent de « secondaire info » à « principal ordre 2 info ». Aucune
+  ligne de `rangement_lu` hors CIEL A ne change.
+- **Front** : la fonction `rangement()` du panneau, appelée sur les blocs réels, rend deux badges (« Sciences de
+  l'ingénieur », « Informatique ») au lieu d'un badge et d'« Avec aussi : Informatique ». Une formation CIEL A
+  enregistrée entre dans les deux couloirs de la frise « Mes possibilités ». Les poursuites ne changent pas, puisqu'un
+  BTS ne mène à aucun master dans `poursuites.ts`.
+
 ### 1.2 Qualité des liens Onisep : les relire contre le programme national et le RNCP, pas les importer tels quels
 
 La lecture des programmes nationaux et du RNCP (RAPPORT § 1 à 6, LU) fait ressortir des liens Onisep sans appui dans
@@ -247,3 +274,32 @@ Questions telles que posées :
 
 À archiver avant le code : les extraits verbatim des pages citées (référentiel SIO p. 89, programmes nationaux,
 arrêté CIEL), dans `data/reference/metiers/sources/`, comme les pages de devenirenseignant pour B15.
+
+## 8. Construit et mesuré (08/10, branche `feat/b15-capes-nsi-lot4`)
+
+Base relue réelle : canonique `f33ec6d7e1e8`, fichier `0174aadc8313` (copie dans
+`~/projets/_orientai-ref/couverture-lot4/bases/`, installée dans `data/processed/` du worktree). Table relue en 11824,
+liens en 11821. Mesures rejouables : `docs/couverture/lot4/mesures/` (état, rendus, comparaison, simulation, sonde du
+front).
+
+| Critère (section 4) | Mesure | Verdict |
+|---|---|---|
+| 1, M état relu | SIO 417 sur 417 (416 + 1 typé autre), BUT 101 sur 101, CIEL 459 sur 459 (297 + 162) ; c5 : info bts et but, manque métier 0 | tenu |
+| 1 bis, rangement CIEL A | 297 fiches, principal ingénieur puis info ; 0 ligne de `rangement_lu` changée hors CIEL A | tenu |
+| 2, I | BTS 140 et BUT 25, inchangés ; aucun fait (donc aucun taux) porté par une option ou un parcours (garantie structurelle, vérifiée par lecture de la base) | tenu |
+| 3, non-régression | c5 : maths +15 fiches avec un métier, toutes BUT SD (rangés aussi maths) ; santé identique ; info : seules changent les fiches du lot. Outil `metiers`, 23 questions : les 13 hors lot identiques à l'octet, la fiche CS SNO aussi. Recherche : « info » 793 -> 1090 (+297 CIEL A, nouveaux identifiants tous CIEL A), « maths » et « ingénieur » identiques. Route `domaines` : 297 blocs changés, tous CIEL A | tenu |
+| 4, témoins | psup:3053 : parcours A et C seulement ; psup:35520 : « parcours non publiés » puis les 4 parcours ; SIO : les deux options ; CIEL A : aucun métier de l'option B ; CS SNO : non rattaché ; VCOD : ajouts sous leur propre tête | tenus (tests/test_couverture_lot4.py) |
+| 5, falsification | T-LOT4-RELEVE (2 leviers : autre option, parcours non ouvert), T-PRINCIPAL-SUPPLEMENTAIRE, chacun vu rougir ; témoins du rendu rejoués sous levier | tenu |
+
+**Nœuds métier non atteignables** (lien construit et rejeté, comme MET.554 en 11546) : MET.404, MET.489, MET.520,
+MET.543, MET.7994.
+
+**Défaut trouvé et corrigé pendant le lot** : le contrôle C5 ne voyait plus un « BUT Science des données » nommé
+dans une réponse. La forme « BUT SCIENCE DES DONNEES » du lexique masquait la mention (test G3 cas 2 rouge). Le lexique
+et les couples rendus passent par la même fonction, `mention_normee`, qui retire le mot du niveau pour les BUT et les
+BTS à option, et seulement pour eux : la santé ne change pas. Deux témoins couvrent les deux sens : une phrase juste
+n'est pas relevée sur la base relue, et elle l'est sur la base non relue.
+
+**Rebanc unique A + B, sur go de Matteo** : 12 questions (SIO, BUT avec et sans parcours lu, CIEL A et B, VCOD, plus
+les questions B15), 3 passes, 36 tours. Coût mesuré par tour : 0,025 USD au rebanc v0.6, 0,044 en prod, 0,056 aux
+témoins du 07/10. Estimation : entre 0,9 et 2,0 USD ; plafond proposé 2,00 USD.

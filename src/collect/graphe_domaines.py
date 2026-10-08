@@ -16,7 +16,9 @@ docs/domaines/m1/).
 - `rangee_dans` : formation vers un poste officiel, `role` principal ou secondaire. Principal = la mention, la
   spécialité ou le diplôme (deux pour une double licence, marquée `double_diplome` dans les attributs de la
   formation ; `ordre` 1 et 2 dans l'ordre de l'intitulé, Matteo 11313) ; secondaire = parcours, option,
-  majeure. La raison d'inclusion reste `formation.domaine` et `domaine_regle`, sans changement.
+  majeure. Exception tracée (lot 4 de la couverture, Matteo 11815 et 11817) : un second principal par filière exacte,
+  lu dans `principal_supplementaire.csv` (BTS CIEL option A : ingénieur, puis Informatique), marqué
+  `principal_supplementaire` dans les attributs ; jamais avec un double diplôme (T-PRINCIPAL). La raison d'inclusion reste `formation.domaine` et `domaine_regle`, sans changement.
 
 Levier de falsification : les sabotages `rangement_*` de `ORIENTIA_SABOTAGE_SOCLE` (src.collect.graphe_debouches).
 """
@@ -77,6 +79,7 @@ class ReferencesDomaines:
     doubles: dict[str, dict] = field(default_factory=dict)
     secondaires: dict[str, dict] = field(default_factory=dict)
     bts_nsf: dict[str, dict] = field(default_factory=dict)
+    principal_supplementaire: dict[str, dict] = field(default_factory=dict)
 
     @classmethod
     def charger(cls, dossier: Path = REFERENCES) -> "ReferencesDomaines":
@@ -92,6 +95,7 @@ class ReferencesDomaines:
         r.doubles = {x["id"]: x for x in lire_csv(dossier / "doubles_licences.csv")}
         r.secondaires = {x["regle_table_a"]: x for x in lire_csv(dossier / "secondaires_table_a.csv")}
         r.bts_nsf = {x["specialite"]: x for x in lire_csv(dossier / "bts_nsf.csv")}
+        r.principal_supplementaire = {x["filiere"]: x for x in lire_csv(dossier / "principal_supplementaire.csv")}
         return r
 
     def fichiers(self) -> list[Path]:
@@ -352,17 +356,27 @@ class Rangement:
         self.aff = {k: frozenset(v) for k, v in aff.items()}
         for f in self.formations:
             ps = self.principaux(f)
+            marque = "double_diplome" if len(ps) == 2 else None
+            sup = self.refs.principal_supplementaire.get(f.get("filiere") or "")
+            if sup:
+                # Lot 4 (Matteo 11815, 11817) : second principal par filière exacte, après le principal du diplôme.
+                if marque:
+                    raise ValueError(f"{f['id']} : principal supplémentaire sur un double diplôme")
+                ps = [*ps, {"poste": id_poste(sup["nomenclature"], sup["niveau"], sup["code"]),
+                            "regle": "domaine_principal_supplementaire", "statut": sup["statut"],
+                            "relu_par": sup["relu_par"], "relu_le": sup["relu_le"],
+                            "preuve": f"principal_supplementaire.csv:{f['filiere']}", "motif": sup["note"] or None}]
+                marque = "principal_supplementaire"
             # Deux principaux d'un double diplôme : même niveau (rôle principal tous les deux, marque double_diplome) ;
             # `ordre` suit l'intitulé (« Mathématiques / Informatique » : Maths puis Informatique), Matteo 11313.
             for i, p in enumerate(ps, 1):
                 self._lien(f["id"], p["poste"], "rangee_dans", p["regle"], statut=p["statut"], role="principal",
                            ordre=i, relu_par=p.get("relu_par"), relu_le=p.get("relu_le"), preuve=p.get("preuve"),
                            motif=p.get("motif"))
-            if len(ps) == 2:
+            if marque:
                 n = self.g.noeud[f["id"]]
                 attributs = json.loads(n["attributs_json"]) if n["attributs_json"] else {}
-                n["attributs_json"] = json.dumps({**attributs, "double_diplome": True}, ensure_ascii=False,
-                                                 sort_keys=True)
+                n["attributs_json"] = json.dumps({**attributs, marque: True}, ensure_ascii=False, sort_keys=True)
             for i, s in enumerate(self.secondaires(f, [p["poste"] for p in ps]), 1):
                 self._lien(f["id"], s["poste"], "rangee_dans", s["regle"], statut=s["statut"], role="secondaire",
                            ordre=i, relu_par=s.get("relu_par"), relu_le=s.get("relu_le"), preuve=s.get("preuve"),
@@ -421,6 +435,8 @@ def regle_relue(refs: ReferencesDomaines, de: str, vers: str, nature: str, regle
         return de_ligne(next((r for r in refs.par_type if r["id"] == preuve.split(":", 1)[1]), None))
     if preuve.startswith("bts_nsf.csv:"):
         return de_ligne(refs.bts_nsf.get(preuve.split(":", 1)[1]))
+    if preuve.startswith("principal_supplementaire.csv:"):
+        return de_ligne(refs.principal_supplementaire.get(preuve.split(":", 1)[1]))
     if regle == "domaine_double_licence":
         return de_ligne(refs.doubles.get(de))
     if regle in ("domaine_secondaire_inclusion", "domaine_secondaire_intitule"):
@@ -443,8 +459,16 @@ def controler(con: sqlite3.Connection, refs: ReferencesDomaines | None = None) -
         "T-PRINCIPAL": q(f"""SELECT f.id, count(l.vers), json_extract(n.attributs_json, '$.double_diplome')
             FROM formation f JOIN noeud n ON n.noeud_id = f.id LEFT JOIN lien l ON l.de = f.id AND {principal('l')}
             GROUP BY f.id HAVING count(l.vers) = 0 OR count(l.vers) > 2
-            OR (count(l.vers) = 2) <> (coalesce(json_extract(n.attributs_json, '$.double_diplome'), 0) = 1)
+            OR (count(l.vers) = 2) <> ((coalesce(json_extract(n.attributs_json, '$.double_diplome'), 0) = 1)
+                                       + (coalesce(json_extract(n.attributs_json, '$.principal_supplementaire'), 0) = 1)
+                                       = 1)
             LIMIT 5"""),
+        # Lot 4 : un second principal hors des filières de principal_supplementaire.csv (Matteo 11815, 11817).
+        "T-PRINCIPAL-SUPPLEMENTAIRE": [r for r in q(
+            "SELECT f.id, f.filiere, l.vers FROM formation f JOIN lien l ON l.de = f.id AND l.nature = 'rangee_dans' "
+            "AND l.regle_id = 'domaine_principal_supplementaire'")
+            if (x := refs.principal_supplementaire.get(r[1] or "")) is None
+            or r[2] != id_poste(x["nomenclature"], x["niveau"], x["code"])][:5],
         "T-HIERARCHIE": q("""WITH RECURSIVE monte(depart, poste, n) AS (
                 SELECT noeud_id, noeud_id, 0 FROM noeud WHERE type_noeud = 'domaine' AND noeud_id NOT LIKE 'dom:aff:%'
                 UNION ALL SELECT m.depart, l.vers, m.n + 1 FROM monte m
@@ -496,7 +520,18 @@ def alarmes(con: sqlite3.Connection) -> list[str]:
 
 def saboter(con: sqlite3.Connection, nom: str) -> None:
     un = lambda sql: con.execute(sql).fetchone()  # noqa: E731
-    if nom == "rangement_sans_principal":
+    if nom == "rangement_supplementaire_hors_perimetre":
+        # Lot 4 : une fiche hors CIEL A reçoit un second principal marqué (règle et attribut), comme un CIEL A.
+        # Statut et preuve cohérents avec une ligne absente (propose) : seul le périmètre est faux.
+        de, fil = un("SELECT f.id, f.filiere FROM formation f JOIN noeud n ON n.noeud_id = f.id WHERE f.type = 'bts' "
+                     "AND f.filiere NOT LIKE 'Cybersécurité%' AND json_extract(n.attributs_json, '$.double_diplome') "
+                     "IS NULL ORDER BY f.id")
+        con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version, role, ordre, preuve) VALUES "
+                    "(?, 'dom:sise:sect:14', 'rangee_dans', 'propose', 'domaine_principal_supplementaire', 'sabotage', "
+                    "'principal', 2, ?)", (de, f"principal_supplementaire.csv:{fil}"))
+        con.execute("UPDATE noeud SET attributs_json = json_set(coalesce(attributs_json, '{}'), "
+                    "'$.principal_supplementaire', 1) WHERE noeud_id = ?", (de,))
+    elif nom == "rangement_sans_principal":
         de = un("SELECT de FROM lien WHERE nature = 'rangee_dans' AND role = 'principal' AND de LIKE 'psup:%' "
                 "ORDER BY de")[0]
         con.execute("DELETE FROM lien WHERE de = ? AND nature = 'rangee_dans' AND role = 'principal'", (de,))

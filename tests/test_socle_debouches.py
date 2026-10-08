@@ -135,8 +135,9 @@ def test_vue_ne_rend_aucun_lien_a_relire():
     # Liens vers des faits seulement : les rangements de domaine (v1.3) ont aussi des statuts, sans aucun fait.
     # Les liens du fil des maths (v1.5) sont comptés à part : leurs règles sont dans graphe_fil_maths.
     # Couverture, lot 2 (07/10) : les fiches de santé vers leur diplôme (correspondance_for_sante_2026), sans fait, aussi.
+    # Couverture, lot 4 (08/10) : les fiches de BTS et de BUT vers leurs options et parcours, sans fait, aussi.
     fil = "('mention_licence_annexe_2026', 'seconde_mention_double_licence', 'mention_master_annexe_2026', " \
-          "'paysage_mention_master', 'correspondance_for_sante_2026')"
+          "'paysage_mention_master', 'correspondance_for_sante_2026', 'correspondance_for_lot4_2026')"
     caches = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut IN ('propose', 'rejete') "
                                         f"AND nature = 'releve_de' AND regle_id NOT IN {fil}")}
     valides = {r[0] for r in con.execute("SELECT de FROM lien WHERE statut = 'valide' AND nature = 'releve_de' "

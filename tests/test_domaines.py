@@ -34,6 +34,7 @@ SANS_BASE = pytest.mark.skipif(not _base_domaines(), reason="base de l'étape C 
 
 CIBLES = {
     "rangement_sans_principal": {"T-PRINCIPAL"}, "rangement_double_un_principal": {"T-PRINCIPAL"},
+    "rangement_supplementaire_hors_perimetre": {"T-PRINCIPAL-SUPPLEMENTAIRE"},             # lot 4 (Matteo 11815)
     "rangement_cycle": {"T-HIERARCHIE"}, "rangement_orphelin": {"T-HIERARCHIE"},
     "rangement_sans_affichage": {"T-AFFICHAGE"}, "rangement_secondaire_egal": {"T-SECONDAIRE"},
     "rangement_nature": {"T-NATURES"},

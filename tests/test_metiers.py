@@ -50,6 +50,8 @@ CIBLES = {
     "metier_nom_invente": "T-METIER-NOMS",
     "metier_sante_autre_diplome": "T-SANTE-RELEVE",       # couverture, lot 2 (ordre 2026-10-07-1611)
     "etape_nsi_hors_informatique": "T-ETAPE-NSI",          # B15 (ordre 2026-10-08-0820)
+    "metier_lot4_autre_option": "T-LOT4-RELEVE",           # couverture, lot 4 (même ordre)
+    "metier_lot4_parcours_non_ouvert": "T-LOT4-RELEVE",
 }
 SIMULATION = "simulation-test"
 
@@ -136,7 +138,9 @@ def test_seul_ce_qui_est_relu_est_lisible():
     lus = {(r[0], r[1]) for r in con.execute("SELECT de, metier FROM metier_lu")}
     valides = {(r[0], r[1]) for r in con.execute("SELECT de, vers FROM lien WHERE nature = 'accessible_avec' AND "
                                                   "statut = 'valide'")}
-    assert lus == valides and len(lus) == 176          # 82 avant la couverture ; + 93 relus par 11784 ; + 1 B15 (L8)
+    # 82 avant la couverture ; + 93 relus par 11784 ; + 1 B15 (L8) ; + 48 lot 4 (46 liens validés en 11821, table relue
+    # en 11824, et les 2 ajouts du programme national du BUT SD)
+    assert lus == valides and len(lus) == 224
     assert (gm.ETAPES["m2e_nsi"], "met:MET.51") in lus                   # L8 relue (11812)
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)
@@ -271,7 +275,11 @@ def test_mention_avec_for_sans_metier_le_dit(outils_relus):
 
 
 def test_fiche_hors_fil_refus_explicite(outils_relus):
-    hors = next(f["id"] for f in outils_relus.index if f["type"] == "bts")
+    # Depuis le lot 4, les 985 BTS de la base sont reliés (SIO, CIEL, santé ; mesure du 08/10 sur f33ec6d7e1e8) : le
+    # témoin est le premier BUT sans aucun diplôme lu (30 BUT hors informatique).
+    con = outils_relus.base.con
+    hors = next(f["id"] for f in outils_relus.index if f["type"] == "but" and not con.execute(
+        "SELECT 1 FROM lien_lu WHERE de = ? AND nature = 'releve_de'", (f["id"],)).fetchone())
     r = _appel(outils_relus, id=hors)
     assert mt.PAS_RELIE in r.texte and r.meta["nb"] == 0
 

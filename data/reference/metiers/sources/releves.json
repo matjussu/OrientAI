@@ -1,5 +1,5 @@
 {
- "note": "Pages relevées le 05/10/2026 par Claudette. devenirenseignant.gouv.fr : HTML brut tel que servi (curl, statut 200), pied de page « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 ». Légifrance : curl renvoie 403 ; texte de l'article 11 copié du DOM de la page (navigateur, innerText, mode texte_brut_html), paragraphes 1 et 2, vérifiés présents mot pour mot dans la page avec un témoin négatif.",
+ "note": "Pages relevées le 05/10/2026 par Claudette. devenirenseignant.gouv.fr : HTML brut tel que servi (curl, statut 200), pied de page « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 ». Légifrance : curl renvoie 403 ; texte de l'article 11 copié du DOM de la page (navigateur, innerText, mode texte_brut_html), paragraphes 1 et 2, vérifiés présents mot pour mot dans la page avec un témoin négatif. Lot 4 (08/10/2026) : programme national du BUT Science des données, PDF « Programme national 2022 - Mis à jour en 2023 » du ministère (identique à l'annexe que cite l'Onisep, RAPPORT de Jarvis § 2), texte extrait par pdftotext ; licence : texte officiel publié par l'administration.",
  "devenirenseignant_enseigner-au-college-ou-au-lycee-general-le-capes-1394.html": {
   "source_id": "devenirenseignant_2026",
   "url": "https://www.devenirenseignant.gouv.fr/enseigner-au-college-ou-au-lycee-general-le-capes-1394",
@@ -27,5 +27,12 @@
   "date_releve": "2026-10-05",
   "mode": "texte_brut_html (DOM, navigateur)",
   "sha256": "eb275609c83ab43c030ab0ece83cd181873ca87d04323b468c9c3f361926b6b4"
+ },
+ "mesr_pn_but_science_des_donnees_2023.txt": {
+  "source_id": "mesr_pn_but_2022",
+  "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-12/science-des-donn-es-30879.pdf",
+  "date_releve": "2026-10-08",
+  "mode": "texte du PDF officiel (pdftotext, mise en page gardée), téléchargé et extrait par la recherche de Jarvis du 08/10 ; PDF sha256 7991c10ea99d667af1192b0ae12c5fd9e306d8b15cd6ff54df72060be3d416e8",
+  "sha256": "f60d990ce9670d2488ff017a78b55695043fefa01eb3d4568bb7a1af040bac10"
  }
 }

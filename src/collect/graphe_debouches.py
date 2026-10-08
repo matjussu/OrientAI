@@ -91,6 +91,7 @@ SABOTAGES = {
     "resume": "un résumé d'insertion qui ne dit plus le nombre de lignes rendues",
     # Domaines (contrat v1.3, section 16 ; src.collect.graphe_domaines).
     "rangement_sans_principal": "une licence sans rangement principal",
+    "rangement_supplementaire_hors_perimetre": "un second principal marqué sur une fiche hors CIEL A (lot 4)",
     "rangement_double_un_principal": "une double licence réduite à un seul principal",
     "rangement_cycle": "un domaine SISE rendu enfant d'un de ses secteurs (cycle)",
     "rangement_orphelin": "le groupe NSF 331 « Santé » détaché de son sous-domaine",
@@ -120,6 +121,8 @@ SABOTAGES = {
     "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT : l'extrait d'un lien d'étape paraphrasé",
     "etape_transition_echue": "T-ETAPE-PERIODE : une disposition transitoire échue rendue par fait_metier_lu",
     "etape_nsi_hors_informatique": "T-ETAPE-NSI : une licence sans « informatique » reliée au CAPES NSI (B15)",
+    "metier_lot4_autre_option": "T-LOT4-RELEVE : une fiche CIEL A reliée au noeud de l'option B (lot 4)",
+    "metier_lot4_parcours_non_ouvert": "T-LOT4-RELEVE : un BUT relié à un parcours que sa formation n'ouvre pas (lot 4)",
 }
 
 
