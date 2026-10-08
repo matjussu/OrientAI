@@ -1,0 +1,14 @@
+{"affirmations": [
+{"texte": "La base ne suit pas le devenir des diplômés, elle donne les conditions d'accès aux métiers.", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "La sortie 3 le dit."},
+{"texte": "Le master Mathématiques et applications existe à l'Université Paris-Est Créteil.", "verdict": "JUSTE", "famille": "", "preuve": "MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil", "explication": "La sortie 1 le rend."},
+{"texte": "Le master est formation minimale pour ingénieur/e financier/ère.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès au métier : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Le master est formation minimale pour ingénieur/e traitement de l'image.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès au métier", "explication": "Présent dans la liste."},
+{"texte": "Deux métiers reliés portent « ingénieur/e » dans leur nom.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès au métier", "explication": "Seuls deux métiers de la liste de la sortie 3 portent ce mot."},
+{"texte": "Cryptologue est relié.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-0e5c6a41]] cryptologue (niveau d'accès au métier : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Data scientist est relié.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-342b491c]] data scientist (experte en mégadonnées) (niveau d'accès", "explication": "Présent dans la liste."},
+{"texte": "Statisticien/ne est relié.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] statisticien/ne (niveau d'accès au métier : bac + 3", "explication": "Présent dans la liste."},
+{"texte": "Gestionnaire actif/passif est relié.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-138c904d]] gestionnaire actif/passif (niveau d'accès au métier : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Complétude : la liste des autres métiers est présentée comme partielle (« parmi »).", "verdict": "JUSTE", "famille": "", "preuve": "[[m-cdabf6d8]] gestionnaire de crise cyber (niveau d'accès au métier", "explication": "La réponse dit « parmi », la liste n'est pas donnée comme complète."},
+{"texte": "Formation minimale = diplôme nécessaire, pas forcément suffisant ; la fiche peut demander une expérience ou une spécialisation.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne définit ce terme ainsi."},
+{"texte": "L'université Paris-Est Créteil publie une enquête d'insertion.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie n'en parle."}
+]}

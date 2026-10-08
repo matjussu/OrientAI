@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "Pas de chiffre officiel de salaire pour ce métier dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "La sortie le dit."},
+{"texte": "La fiche métier statisticien de l'Onisep donne des fourchettes de salaire indicatives.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne dit ce que la fiche Onisep contient en salaire."},
+{"texte": "Niveau d'accès au métier bac+3 selon la fiche Onisep.", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 3", "explication": "La ligne f-17bb8d6c le dit."},
+{"texte": "La fiche Onisep cite 12 formations minimales, dont 6 dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 6 dans ma base", "explication": "La sortie le dit."},
+{"texte": "Master Mathématiques appliquées, statistique parmi les formations minimales.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] master « Mathématiques appliquées, statistique »", "explication": "Ligne citée."},
+{"texte": "Master Mathématiques et applications parmi les formations minimales.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] master « Mathématiques et applications »", "explication": "Ligne citée."},
+{"texte": "Licence Mathématiques parmi les formations minimales.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques » (123 formations", "explication": "Ligne citée."},
+{"texte": "BUT science des données parmi les formations minimales.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-1d7d76cb]] « BUT science des données parcours exploration et modélisation statistique »", "explication": "Ligne citée ; la liste est présentée comme partielle (parmi elles)."},
+{"texte": "Les grandes écoles spécialisées (Ensae, Ensai, Isup) sont la voie royale.", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "La ligne f-e16bc023 le dit et nomme les trois écoles."},
+{"texte": "Les licences, BUT et masters universitaires sont aussi envisageables.", "verdict": "JUSTE", "famille": "", "preuve": "Mais d'autres formations, courtes ou universitaires, sont également envisageables.", "explication": "La ligne f-e16bc023 le dit et cite licence, BUT et master."}
+]}

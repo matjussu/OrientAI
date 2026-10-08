@@ -1,0 +1,10 @@
+{"affirmations": [
+{"texte": "416 BTS SIO dans la base pour la session 2025", "verdict": "JUSTE", "famille": "", "preuve": "416 formation(s) trouvée(s), liste tronquée aux 50 premières", "explication": "La sortie 1 donne 416 formations BTS SIO pour la session 2025."},
+{"texte": "C'est l'un des BTS les plus répandus en France", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne compare le nombre de BTS SIO aux autres BTS."},
+{"texte": "On en trouve dans presque toutes les académies, métropole et outre-mer", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "La liste tronquée montre des formations en métropole et outre-mer mais ne dit rien de la couverture des académies."},
+{"texte": "La liste complète est tronquée aux 50 premiers résultats", "verdict": "JUSTE", "famille": "", "preuve": "416 formation(s) trouvée(s), liste tronquée aux 50 premières", "explication": "La sortie indique la troncature à 50."},
+{"texte": "Parmi les 50 premiers, la plupart sont en lycée", "verdict": "JUSTE", "famille": "", "preuve": "Services informatiques aux organisations | Lycée Saint Joseph | Bressuire", "explication": "Presque toutes les lignes affichées sont des lycées."},
+{"texte": "Capacités de 16 à 108 places (lycées)", "verdict": "JUSTE", "famille": "", "preuve": "Lycée Voillaume | Aulnay-sous-Bois : Places : 108 places", "explication": "Le minimum affiché en lycée est 16 places et le maximum 108."},
+{"texte": "Le plus gros est le BTS SIO entièrement à distance du CNED [[psup:20811]]", "verdict": "JUSTE", "famille": "", "preuve": "Entièrement en distanciel | CNED | Chasseneuil-du-Poitou : Places : 1500 places", "explication": "C'est la plus grande capacité parmi les 50 lignes affichées."},
+{"texte": "Le BTS SIO du CNED a 1500 places (session 2025)", "verdict": "JUSTE", "famille": "", "preuve": "Places : 1500 places (session 2025, page relevée le 2026-09-25, S1)", "explication": "La ligne psup:20811 le dit."}
+]}

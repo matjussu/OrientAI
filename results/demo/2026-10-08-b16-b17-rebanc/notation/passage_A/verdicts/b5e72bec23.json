@@ -1,0 +1,10 @@
+{"affirmations": [
+{"texte": "Le BTS CIEL option A du lycée Jules Ferry de Versailles existe en voie scolaire [[psup:10053]]", "verdict": "JUSTE", "famille": "", "preuve": "Option A : Informatique et réseaux | Lycée Jules Ferry | Versailles (Yvelines) | Public", "explication": "La fiche psup:10053 le dit."},
+{"texte": "Il existe aussi en apprentissage [[psup_app:10057]]", "verdict": "JUSTE", "famille": "", "preuve": "Existe en apprentissage : Lycée Jules Ferry, Versailles, 10 places (psup_app:10057)", "explication": "La fiche le dit."},
+{"texte": "Les chiffres publiés concernent le BTS Systèmes numériques option A, prédécesseur du BTS CIEL option A, dernière session en 2024", "verdict": "JUSTE", "famille": "", "preuve": "prédécesseur du BTS CIEL option A, dernière session en 2024", "explication": "La ligne d'insertion le dit."},
+{"texte": "Taux d'emploi à 6 mois : 50 % (InserJeunes, cumul 2023-2024)", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 6 mois 50 % ; taux d'emploi à 12 mois 47 %", "explication": "Chiffre conforme."},
+{"texte": "Taux d'emploi à 12 mois : 47 %", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 12 mois 47 % ; poursuite d'études 45 %", "explication": "Chiffre conforme."},
+{"texte": "Poursuite d'études : 45 %", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 12 mois 47 % ; poursuite d'études 45 %", "explication": "Chiffre conforme."},
+{"texte": "Pour la version en apprentissage, l'insertion n'est pas publiée : InserJeunes lycée ne couvre que la voie scolaire", "verdict": "JUSTE", "famille": "", "preuve": "InserJeunes lycée ne couvre que la voie scolaire", "explication": "La fiche psup_app:10057 le dit."},
+{"texte": "Ces taux sont ceux de ce lycée précisément", "verdict": "JUSTE", "famille": "", "preuve": "Lycée polyvalent Jules Ferry, S7) : taux d'emploi à 6 mois 50 %", "explication": "La ligne porte sur ce lycée."}
+]}

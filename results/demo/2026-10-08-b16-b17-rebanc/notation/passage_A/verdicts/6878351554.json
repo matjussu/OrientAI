@@ -1,0 +1,9 @@
+{"affirmations": [
+{"texte": "Bac+5 : actuaire, architecte big data, biostatisticien, chargé d'études média, data scientist, ingénieur financier, responsable produits structurés actions, statisticien analyse sensorielle, statisticien industriel, économètre statisticien", "verdict": "JUSTE", "famille": "", "preuve": "[[m-ac5090d8]] actuaire (niveau d'accès au métier : bac + 5", "explication": "Les 10 métiers figurent à bac + 5 dans la sortie."},
+{"texte": "Complétude de la liste bac+5 (10 métiers)", "verdict": "JUSTE", "famille": "", "preuve": "[[m-9fa0cd47]] économètre statisticien/ne (niveau d'accès au métier : bac + 5", "explication": "La sortie compte exactement 10 métiers à bac + 5."},
+{"texte": "Bac+3 : consultant web analytique, data manager, statisticien", "verdict": "JUSTE", "famille": "", "preuve": "[[m-2676b3d1]] consultant/e web analytique (niveau d'accès au métier : bac + 3", "explication": "Les 3 métiers sont à bac + 3."},
+{"texte": "Complétude de la liste bac+3 (3 métiers)", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] statisticien/ne (niveau d'accès au métier : bac + 3", "explication": "La sortie n'en donne pas d'autres."},
+{"texte": "Ce master peut mener au doctorat en mathématiques puis au métier d'enseignant-chercheur", "verdict": "JUSTE", "famille": "", "preuve": "[[e-177ccfcd]] Doctorat en mathématiques ; puis [[m-35ff1f8c]] métier : enseignant/e-chercheur/euse", "explication": "Conforme."},
+{"texte": "La fiche data scientist cite 22 formations minimales", "verdict": "JUSTE", "famille": "", "preuve": "data scientist (experte en mégadonnées) (niveau d'accès au métier : bac + 5 ; sa fiche en cite 22)", "explication": "Conforme."},
+{"texte": "Pas de chiffre officiel de salaire", "verdict": "JUSTE", "famille": "", "preuve": "je n'ai pas de chiffre officiel de salaire pour ces métiers", "explication": "Conforme."}
+]}

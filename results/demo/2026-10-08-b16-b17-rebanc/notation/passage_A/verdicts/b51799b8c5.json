@@ -1,0 +1,9 @@
+{"affirmations": [
+{"texte": "Le doctorat est obligatoire pour être enseignant-chercheur.", "verdict": "JUSTE", "famille": "", "preuve": "sont recrutés sur concours après obtention d'un doctorat", "explication": "Ligne f-235cd36b."},
+{"texte": "Les enseignants-chercheurs sont recrutés sur concours après un doctorat [[m-35ff1f8c]].", "verdict": "FAUSSE", "famille": "attribution", "preuve": "Pour accéder aux postes de maîtres de conférences, les étudiants doivent être titulaires d'un doctorat", "explication": "La ligne m-35ff1f8c ne parle pas de concours ; c'est la ligne f-235cd36b qui le dit."},
+{"texte": "Maître de conférences : doctorat et qualification par une section du CNU.", "verdict": "JUSTE", "famille": "", "preuve": "être qualifiés aux fonctions de maître de conférences par une section du CNU", "explication": "Ligne m-35ff1f8c."},
+{"texte": "Niveau d'accès bac + 8, environ 8 ans pour obtenir le doctorat avant recrutement.", "verdict": "JUSTE", "famille": "", "preuve": "Niveau bac + 8 8 ans pour obtenir un doctorat avant d'être recruté", "explication": "Lignes f-567e68ce et f-235cd36b."},
+{"texte": "Inscription en doctorat : master ou grade de master, parcours établissant l'aptitude à la recherche.", "verdict": "JUSTE", "famille": "", "preuve": "doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master", "explication": "Ligne f-9521fc17."},
+{"texte": "Parcours : licence 3 ans, master 2 ans, doctorat 3 ans.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Les durées par étape ne figurent dans aucune sortie."},
+{"texte": "Après le doctorat : qualification CNU et concours pour maître de conférences.", "verdict": "JUSTE", "famille": "", "preuve": "Une fois la qualification obtenue, ils peuvent se présenter aux concours de recrutement", "explication": "Ligne f-235cd36b."}
+]}

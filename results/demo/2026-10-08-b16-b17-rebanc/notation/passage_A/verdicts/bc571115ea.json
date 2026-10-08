@@ -1,0 +1,10 @@
+{"affirmations": [
+{"texte": "Domoticien/ne, niveau bac + 2, option B", "verdict": "JUSTE", "famille": "", "preuve": "[[m-c30666e0]] domoticien/ne (niveau d'accès au métier : bac + 2", "explication": "Conforme."},
+{"texte": "Technicien/ne d'essais, niveau bac + 2", "verdict": "JUSTE", "famille": "", "preuve": "[[m-680d8246]] technicien/ne d'essais (niveau d'accès au métier : bac + 2", "explication": "Conforme."},
+{"texte": "Technicien/ne intégrateur/trice électronique, niveau bac + 2", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f33cd37b]] technicien/ne intégrateur/trice électronique (niveau d'accès au métier : bac + 2", "explication": "Conforme."},
+{"texte": "Technicien/ne télécoms et réseaux, niveau bac + 2", "verdict": "JUSTE", "famille": "", "preuve": "[[m-acf8c090]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2", "explication": "Conforme."},
+{"texte": "La liste de l'option B est complète", "verdict": "JUSTE", "famille": "", "preuve": "option B électronique et réseaux :\nFormation minimale (Onisep) pour ces métiers :", "explication": "La sortie donne exactement ces quatre métiers."},
+{"texte": "Technicien télécoms et réseaux est accessible par les deux options", "verdict": "JUSTE", "famille": "", "preuve": "[[m-649f66f6]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2", "explication": "Le métier figure sous l'option A et sous l'option B."},
+{"texte": "Les deux options partagent un tronc commun réseaux", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle du tronc commun."},
+{"texte": "Pas le devenir des diplômés ni de chiffre officiel de salaire", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.", "explication": "Conforme."}
+]}

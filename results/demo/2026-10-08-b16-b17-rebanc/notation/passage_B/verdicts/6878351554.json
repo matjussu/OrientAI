@@ -1,0 +1,8 @@
+{"affirmations": [
+{"texte": "Bac + 5 : actuaire, architecte big data, biostatisticien, chargé d'études média, data scientist, ingénieur financier, responsable produits structurés actions, statisticien en analyse sensorielle, statisticien industriel, économètre statisticien", "verdict": "JUSTE", "famille": "", "preuve": "[[m-ac5090d8]] actuaire (niveau d'accès au métier : bac + 5", "explication": "Les dix métiers sont listés au niveau bac + 5 dans la sortie."},
+{"texte": "Bac + 3 : consultant web analytique, data manager, statisticien", "verdict": "JUSTE", "famille": "", "preuve": "[[m-2676b3d1]] consultant/e web analytique (niveau d'accès au métier : bac + 3", "explication": "Les trois métiers sont au niveau bac + 3."},
+{"texte": "Complétude : 13 métiers listés", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "La sortie liste exactement ces 13 métiers."},
+{"texte": "Voie recherche : doctorat en mathématiques puis enseignant-chercheur", "verdict": "JUSTE", "famille": "", "preuve": "[[e-177ccfcd]] Doctorat en mathématiques ; puis [[m-35ff1f8c]] métier : enseignant/e-chercheur/euse.", "explication": "Étapes et ordre conformes."},
+{"texte": "La fiche data scientist cite 22 formations", "verdict": "JUSTE", "famille": "", "preuve": "data scientist (experte en mégadonnées) (niveau d'accès au métier : bac + 5 ; sa fiche en cite 22)", "explication": "Conforme."},
+{"texte": "Pas de chiffre officiel de salaire", "verdict": "JUSTE", "famille": "", "preuve": "je n'ai pas de chiffre officiel de salaire pour ces métiers", "explication": "Conforme."}
+]}

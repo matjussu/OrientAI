@@ -1,0 +1,14 @@
+{"affirmations": [
+{"texte": "BTS CIEL option B du lycée Jules Ferry à Versailles [[psup:10056]].", "verdict": "JUSTE", "famille": "", "preuve": "Option B : Electronique et réseaux | Lycée Jules Ferry | Versailles (Yvelines)", "explication": "Fiche psup:10056."},
+{"texte": "Les chiffres portent sur le BTS SN option B électronique et communications, prédécesseur du CIEL option B, dernière session en 2024.", "verdict": "JUSTE", "famille": "", "preuve": "BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024", "explication": "Sortie 4."},
+{"texte": "Taux d'emploi à 6 mois : 50 %.", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 6 mois 50 % ; taux d'emploi à 12 mois 61 %", "explication": "Sortie 4."},
+{"texte": "Taux d'emploi à 12 mois : 61 %.", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 12 mois 61 % ; poursuite d'études 28 %", "explication": "Sortie 4."},
+{"texte": "Poursuite d'études : 28 %.", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 12 mois 61 % ; poursuite d'études 28 %", "explication": "Sortie 4."},
+{"texte": "Pour l'option A, près d'un diplômé sur deux poursuivait ses études.", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 12 mois 47 % ; poursuite d'études 45 %", "explication": "Sortie 2, fiche option A."},
+{"texte": "Le BTS CIEL est trop récent pour avoir ses chiffres.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne le dit."},
+{"texte": "La version en apprentissage de l'option B n'a pas de chiffre d'insertion publié.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "La fiche psup_app:40651 n'a pas été lue ; seule celle de l'option A l'indique."},
+{"texte": "InserJeunes ne couvre que la voie scolaire.", "verdict": "JUSTE", "famille": "", "preuve": "InserJeunes lycée ne couvre que la voie scolaire", "explication": "Fiche psup_app:10057."},
+{"texte": "Formation sélective.", "verdict": "JUSTE", "famille": "", "preuve": "Versailles (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10056", "explication": "Sortie 4."},
+{"texte": "Taux d'accès de 31 % en session 2025.", "verdict": "JUSTE", "famille": "", "preuve": "Taux d'accès : 31 % (session 2025, S4)", "explication": "Sortie 4."},
+{"texte": "29 places.", "verdict": "JUSTE", "famille": "", "preuve": "Places : 29 places (session 2025, page relevée le 2026-09-25, S1) ; 29 places (session 2024, S2) ; 28 places", "explication": "Sortie 4."}
+]}

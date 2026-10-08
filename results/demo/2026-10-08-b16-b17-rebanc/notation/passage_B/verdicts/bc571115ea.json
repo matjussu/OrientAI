@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "Le BTS CIEL option B est la formation minimale (Onisep) pour les métiers listés (liste présentée comme complète).", "verdict": "JUSTE", "famille": "", "preuve": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux :\nFormation minimale (Onisep) pour ces métiers :", "explication": "La sortie donne exactement ces quatre métiers, sans mention de liste limitée."},
+{"texte": "Domoticien/ne, niveau d'accès bac + 2.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-c30666e0]] domoticien/ne (niveau d'accès au métier : bac + 2", "explication": "Conforme."},
+{"texte": "Technicien/ne d'essais, niveau d'accès bac + 2.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-680d8246]] technicien/ne d'essais (niveau d'accès au métier : bac + 2", "explication": "Conforme."},
+{"texte": "Technicien/ne intégrateur/trice électronique, niveau d'accès bac + 2.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f33cd37b]] technicien/ne intégrateur/trice électronique (niveau d'accès au métier : bac + 2", "explication": "Conforme."},
+{"texte": "Technicien/ne télécoms et réseaux, niveau d'accès bac + 2.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-acf8c090]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2", "explication": "Conforme."},
+{"texte": "Pas de relevé du devenir des diplômés ni de chiffre officiel de salaire.", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.", "explication": "La sortie le dit."},
+{"texte": "Technicien télécoms et réseaux est accessible par les deux options.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-649f66f6]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2", "explication": "Le métier figure sous l'option A et sous l'option B."},
+{"texte": "Les deux options partagent un tronc commun réseaux.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle du tronc commun."},
+{"texte": "Option A : administration de réseaux, maintenance, support.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-c595e5cb]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent", "explication": "Résumé fidèle des métiers de l'option A."}
+]}

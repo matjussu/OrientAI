@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "Le « Services informatiques aux organisations » est un BTS (BTS SIO).", "verdict": "JUSTE", "famille": "", "preuve": "BTS - Services - Services informatiques aux organisations | Lycée Saint Joseph | Bressuire", "explication": "Les sorties le présentent comme un BTS."},
+{"texte": "Le CS services numériques aux organisations dont parle l'élève est bien ce BTS.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne relie l'intitulé de l'élève au BTS SIO."},
+{"texte": "Le BTS SIO dure 2 ans.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne la durée."},
+{"texte": "Il se fait le plus souvent en lycée, public ou privé.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Les sorties montrent cinq lycées, sans statut public ou privé ni répartition."},
+{"texte": "Choix d'options en 2e année, par exemple cybersécurité ou développement d'applications.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle d'options."},
+{"texte": "Aucune formation appelée « services numériques aux organisations » n'est trouvée dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "\"intitule_contient\": \"services numériques aux organisations\"", "explication": "La sortie 1 rend 0 formation pour cet intitulé."},
+{"texte": "Le nom officiel est « BTS Services informatiques aux organisations ».", "verdict": "JUSTE", "famille": "", "preuve": "BTS - Services - Services informatiques aux organisations | Lycée de la Venise Verte | Niort", "explication": "L'intitulé figure tel quel dans les sorties."},
+{"texte": "La base contient 50 formations de ce BTS (session 2025).", "verdict": "JUSTE", "famille": "", "preuve": "50 formation(s) trouvée(s), liste tronquée aux 5 premières", "explication": "Dit par la sortie 2 (session 2025)."},
+{"texte": "Ces formations sont réparties dans toute la France.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Seules 5 formations sont affichées ; leur répartition n'est pas donnée."}
+]}

@@ -1,0 +1,10 @@
+{"affirmations": [
+{"texte": "Les chiffres publiés concernent le BTS SN option B électronique et communications, prédécesseur du BTS CIEL option B, dernière session en 2024", "verdict": "JUSTE", "famille": "", "preuve": "prédécesseur du BTS CIEL option B, dernière session en 2024", "explication": "La fiche psup:10056 le dit."},
+{"texte": "Option B : taux d'emploi à 6 mois 50 %", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 6 mois 50 % ; taux d'emploi à 12 mois 61 %", "explication": "Chiffre conforme."},
+{"texte": "Option B : taux d'emploi à 12 mois 61 %", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 12 mois 61 % ; poursuite d'études 28 %", "explication": "Chiffre conforme."},
+{"texte": "Option B : poursuite d'études 28 %", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 12 mois 61 % ; poursuite d'études 28 %", "explication": "Chiffre conforme."},
+{"texte": "Pour la version en apprentissage de l'option B, l'insertion n'est pas publiée (InserJeunes lycée ne couvre que la voie scolaire)", "verdict": "JUSTE", "famille": "", "preuve": "InserJeunes lycée ne couvre que la voie scolaire", "explication": "La fiche psup_app:40651 le dit."},
+{"texte": "Option A : emploi à 6 mois 50 %, poursuite d'études 45 %", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 6 mois 50 % ; taux d'emploi à 12 mois 47 % ; poursuite d'études 45 %", "explication": "Chiffres conformes à la fiche psup:10053."},
+{"texte": "À douze mois, l'option B affiche un taux d'emploi plus élevé que l'option A", "verdict": "JUSTE", "famille": "", "preuve": "taux d'emploi à 12 mois 61 % ; poursuite d'études 28 %", "explication": "61 % contre 47 %."},
+{"texte": "Ces taux sont ceux de ce lycée précisément", "verdict": "JUSTE", "famille": "", "preuve": "Lycée polyvalent Jules Ferry, S5) : taux d'emploi à 6 mois 50 %", "explication": "La ligne porte sur ce lycée."}
+]}
