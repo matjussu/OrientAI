@@ -1,0 +1,40 @@
+# Correctif 2 du rebanc du lot 4 : nommer une option ou un parcours du lot 4 dans l'outil `metiers` (critère, écrit avant le code)
+
+Go de Matteo 11831, relayé par Jarvis le 08/10 ; hors ligne, aucun appel payant, ni PR ni prod avant le retour de
+Jarvis. Le correctif 1 (limite de MET.51 au rendu) est refusé (« ce n'est pas du tout le bon fix ») : rien ne touche à la
+limite NSI.
+
+## Le défaut mesuré
+
+Rebanc du 08/10, P2 N4.2 (`results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json`) : le
+modèle appelle `metiers` avec une mention neuf fois (« BTS CIEL option B électronique et réseaux », « BTS CIEL »,
+« BTS cybersécurité informatique et réseaux électronique option électronique et réseaux »...) ; chaque appel rend
+« précise le niveau et la mention ». `_mention_demandee` ne connaît que « licence X », « master X » et un diplôme de
+santé par son libellé exact : aucune option ni aucun parcours du lot 4. La réponse finale n'a donc aucun métier de
+l'option B.
+
+## La règle, écrite avant le code
+
+Une demande désigne les options ou parcours du lot 4 (`correspondance_for_lot4.csv`) ainsi :
+- **le diplôme** : le niveau (`BTS`, `BUT`) suivi du nom de la spécialité en entier (mêmes mots, mots vides retirés),
+  ou de son sigle. Le sigle est dérivé, jamais tapé : initiales des mots pleins du nom (SIO, SD, RT ; « R&T » se lit
+  RT), ou suite des majuscules du nom de la filière Parcoursup (« Cybersécurité, Informatique et réseaux, ELectronique »
+  donne CIEL) ;
+- **l'option ou le parcours**, facultatif, après « option » ou « parcours » : sa lettre seule (« option B »), ou ses
+  mots en entier, avec ou sans la lettre (« option électronique et réseaux », « option B : électronique et réseaux ») ;
+- **sans option ni parcours** : toutes les options ou tous les parcours du diplôme, chacun sous son nom ;
+- **une option ou un parcours nommé mais inconnu, ou nommé en partie** (« option électronique et systèmes
+  communicants », « BTS CIEL électronique ») : refus, avec la liste des options ou parcours du diplôme ; jamais de
+  correspondance approchée.
+
+## Critères
+
+| # | Critère | Mesure attendue |
+|---|---|---|
+| K1 | P2 N4.1 et N4.2 rejoués au niveau de l'outil | les 9 appels `metiers` par mention de P2 N4, relus dans l'archive (aucun tapé) et rejoués sur la base `0174aadc8313` : chaque formulation complète de l'option B rend les 4 métiers lisibles de l'option B (domoticien/ne, technicien/ne d'essais, technicien/ne intégrateur/trice électronique, technicien/ne télécoms et réseaux) et aucun métier propre à l'option A ; « BTS CIEL » rend les deux options ; « BTS CIEL électronique » et l'option inconnue sont refusés avec la liste des options |
+| K2 | Non-régression de l'outil hors lot, à l'octet | tous les appels `metiers` des archives des bancs du 07/10 soir et du 08/10 (par mention, par fiche, par métier), rejoués sur la même base avec le code d'avant (`git archive` de 749649d4) et le code corrigé : sorties identiques à l'octet, sauf les appels qui nomment une option, un parcours ou un diplôme du lot 4, comptés et nommés ; plus les 23 questions de `docs/couverture/lot4/mesures/rendus_lot4.py`, identiques à l'octet |
+| K3 | Tests | `tests/test_couverture_lot4.py` : option B nommée par sa lettre et par ses mots ; diplôme seul ; refus d'une option partielle ou inconnue ; une mention de licence et un diplôme de santé inchangés |
+| K4 | Levier | un levier `ORIENTIA_SABOTAGE_V2` qui fait ignorer l'option nommée (toutes les options rendues) : le test « option B seule » doit rougir sous lui |
+| K5 | Suite complète | réseau coupé, verte (empreinte `src_v2_sha` à relever à nouveau, `src/v2` change) |
+
+Le sens « métier vers diplômes » et le rendu ne changent pas ; la limite NSI (L5) n'est pas touchée.
