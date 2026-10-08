@@ -129,13 +129,22 @@ ni fiche Onisep ni niveau d'accès, et le relier à une fiche par son nom serait
 
 ## 4. Critères de réussite, écrits avant le code
 
-1. **M, état relu** (liens `propose` validés par Matteo, rejets compris) : 416 BTS SIO sur 416 et 101 BUT sur 101 ont
-   au moins un métier, par une option ou un parcours **qu'ils ouvrent**, ou par les parcours du diplôme pour les
-   8 BUT sans parcours lu. Si Q1 est oui : CIEL 459 sur 459. Comptes rejoués par c5 sur la base relue, simulée puis
-   réelle.
+Complétés le 08/10 après les arbitrages de la section 6 (Matteo 11815, Jarvis 11816) : le CIEL entre dans le lot.
+
+1. **M, état relu** (liens `propose` validés par Matteo, rejets compris) : 416 BTS SIO sur 416, 101 BUT sur 101 et
+   **459 BTS CIEL sur 459** (297 option A, 162 option B) ont au moins un métier, par une option ou un parcours **qu'ils
+   ouvrent**, ou par les parcours du diplôme pour les 8 BUT sans parcours lu. Comptes rejoués par c5 sur la base
+   relue, simulée puis réelle ; le CIEL A compté dans l'affichage info une fois son rangement posé (1 bis).
+1 bis. **Rangement du CIEL A (297 fiches)** : rangé aussi en info, rangement ingénieur gardé ; CIEL B (162) inchangé.
+   Le mécanisme est à arbitrer avant le code (rangement principal unique, contrôle T-PRINCIPAL : question posée à
+   Jarvis le 08/10). Quel qu'il soit, **aucune fiche hors CIEL A ne change de rangement** (comparaison de
+   `rangement_lu` avant et après, à l'octet hors CIEL A).
 2. **I** : aucune régression (BTS 140, BUT 25) ; aucun taux attribué à un parcours ou à une option qu'il ne mesure pas.
 3. **Non-régression** :
    - c5 maths, lots 1-2 et B15 identiques ;
+   - **rendus info hors CIEL inchangés à l'octet** malgré l'arrivée du CIEL A en info : sorties des outils de recherche
+     filtrées « informatique » (listes, comptes), `metiers`, `suites`, route des domaines, sur une liste de questions
+     fixée avant le code ; seules les lignes CIEL A peuvent apparaître, et elles sont comptées ;
    - rendus de l'outil `metiers` identiques à l'octet sur une liste fixée avant le code (licences et masters maths et
      info, santé, B15), avant contre après ;
    - suite complète réseau coupé verte, hors empreintes relevées au moment de la PR.
@@ -201,6 +210,17 @@ Les 6 liens CIEL B n'entrent que si Q1 est oui.
 Détail FOR par FOR : `etat_lot4_fd46fb1a0ff4.json`, clé `metiers_par_for`.
 
 ## 6. Questions à trancher avant le code
+
+**Tranché le 08/10 (Matteo 11815, Jarvis 11816) :**
+- Q1 : le CIEL entre dans le lot. Option A rangée AUSSI en info, rangement ingénieur gardé ; option B : métiers
+  seulement, rangement inchangé. Mécanisme du second rangement à arbitrer (critère 1 bis).
+- Q2 : emplois RNCP pas en base, utilisés seulement pour la relecture.
+- Q3 : relecture lien par lien ; liste complète (extrait Onisep, programme national ou RNCP) vérifiée d'abord par
+  Jarvis.
+- Q4 : certificats de spécialisation au BACKLOG, item ouvert « à ne pas oublier » (B16).
+- Q5 : BTS SN pour l'insertion du CIEL, au lot 5 (B17).
+
+Questions telles que posées :
 
 - **Q1, CIEL** : il est rangé dans l'affichage ingénieur (459 fiches). Lot 4 :
   - (a) métiers seulement, rangement inchangé ;
