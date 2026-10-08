@@ -1,4 +1,13 @@
-# REPRISE (07/10, ~19h30 Paris, après la revérification demandée par Matteo 11791) : LIRE CETTE SECTION D'ABORD
+# REPRISE (08/10) : LOTS 1 ET 2 EN PROD DEPUIS LE 07/10 À 20H03, COMPLÉTÉS PAR B15 ET LE LOT 4
+
+Lots 1 et 2 en prod depuis le 07/10 à 20h03 Paris : merge `30c681f4` (PR #240), déploiement Railway `0198c832`, /health sans
+écart, canary vert, 4 témoins réels ; PR #241 (témoins et statut) mergée (`e88c7af3`). Complétés le 08/10 à 09h59 UTC
+par B15 et le lot 4 (merge `d10daf51`, `PROCEDURE-prod-lot4.md`), sur la même base construite par-dessus. Note de prod
+et retour arrière : `results/jarvis_analyse_2026-09-05/REPRISE.md`, qui fait foi. Reste ouvert : B10, B12 à B14, B16 à
+B23, lots 5 à 8 (`BACKLOG.md` ; B2 à B9 y sont des constats ou des actions sous condition), chaque item sur go. La
+section ci-dessous est l'état d'avant la prod, gardé tel quel.
+
+# REPRISE (07/10, ~19h30 Paris, après la revérification demandée par Matteo 11791), AVANT LA PROD
 
 Ordre 2026-10-07-1611. Branche `feat/couverture-lots-1-2` (worktree `~/projets/OrientIA-wt-metiers`), PR en brouillon,
 rien en prod. **Ni merge ni prod sans go de Matteo.** Option B (11791) : correctifs hors ligne, prod sans nouveau banc
