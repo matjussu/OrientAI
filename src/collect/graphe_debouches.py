@@ -34,7 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from src.base_c import CLES_GRAPHE, SCHEMA_GRAPHE  # noqa: F401 - réexportés pour la construction
-from src.collect.insertion import norme_libelle
+from src.collect.insertion import CIEL, PREDECESSEUR_CIEL, RATTACHEMENT_PREDECESSEUR, norme_libelle
 
 RACINE = Path(__file__).resolve().parents[2]
 REFERENCES = RACINE / "data/reference/debouches"
@@ -89,6 +89,7 @@ SABOTAGES = {
     "licence": "S15 : la vue de lecture rend une source « interdite »",
     "sous_type": "S16 : un bachelor relié au diplôme d'ingénieur de son école",
     "resume": "un résumé d'insertion qui ne dit plus le nombre de lignes rendues",
+    "predecesseur_option_croisee": "T-B17-OPTION : une fiche CIEL reliée à la ligne du BTS SN de l'autre option (B17)",
     # Domaines (contrat v1.3, section 16 ; src.collect.graphe_domaines).
     "rangement_sans_principal": "une licence sans rangement principal",
     "rangement_supplementaire_hors_perimetre": "un second principal marqué sur une fiche hors CIEL A (lot 4)",
@@ -123,6 +124,7 @@ SABOTAGES = {
     "etape_nsi_hors_informatique": "T-ETAPE-NSI : une licence sans « informatique » reliée au CAPES NSI (B15)",
     "metier_lot4_autre_option": "T-LOT4-RELEVE : une fiche CIEL A reliée au noeud de l'option B (lot 4)",
     "metier_lot4_parcours_non_ouvert": "T-LOT4-RELEVE : un BUT relié à un parcours que sa formation n'ouvre pas (lot 4)",
+    "metier_cs_relie_au_bts": "T-LOT4-RELEVE : un certificat de spécialisation relié au noeud d'une option du BTS SIO (B16)",
 }
 
 
@@ -639,7 +641,13 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         graphe_domaines.saboter(con, nom)
         con.commit()
         return
-    if nom == "matrice":
+    if nom == "predecesseur_option_croisee":
+        # B17 : la première fiche CIEL A reliée à son SN A pointe une ligne SN B (d'un autre lycée).
+        de, vers = un("SELECT l.de, l.vers FROM lien l JOIN noeud n ON n.noeud_id = l.vers WHERE l.regle_id = ? AND "
+                      "n.libelle LIKE 'BTS systemes numeriques option a %' ORDER BY l.de", RATTACHEMENT_PREDECESSEUR)
+        b = un("SELECT noeud_id FROM noeud WHERE libelle LIKE 'BTS systemes numeriques option b %' ORDER BY noeud_id")[0]
+        con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers = ?", (b, de, vers))
+    elif nom == "matrice":
         master = un("SELECT id FROM formation WHERE type = 'master' AND intitule LIKE '%nformatique%' ORDER BY id")[0]
         con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version) "
                     "VALUES (?, 'filiere:PASS', 'releve_de', 'exact_code', 'voie_nationale', 'sabotage')", (master,))
@@ -723,6 +731,26 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
 
 
 # ── Contrôles bloquants (contrat 7.4) et alarmes ───────────────────────────────────────────
+def controle_predecesseur(con: sqlite3.Connection) -> list[tuple]:
+    """B17 : ce que T-COHERENCE vérifie pour tout autre lien d'insertion, vérifié ici pour la règle du prédécesseur
+    (qui en sort) : une fiche BTS CIEL (clé fine), reliée à une ligne InserJeunes du BTS SN (libellé officiel normé), du
+    MÊME lycée (UAI), de la MÊME option (arrêté du 25/01/2023, annexe VI). Lu sur la base construite, pas sur le code."""
+    fautes = []
+    for de, vers, filiere, cle, lib_norme, lib, meme_uai in con.execute(
+            "SELECT l.de, l.vers, f.filiere, a.valeur, b.valeur, n.libelle, EXISTS (SELECT 1 FROM identifiant x JOIN "
+            "identifiant y ON y.noeud_id = l.vers AND y.systeme = 'uai' AND y.valeur = x.valeur WHERE x.noeud_id = l.de "
+            "AND x.systeme = 'uai') FROM lien l JOIN formation f ON f.id = l.de JOIN noeud n ON n.noeud_id = l.vers "
+            "LEFT JOIN identifiant a ON a.noeud_id = l.de AND a.systeme = 'cle_fine' "
+            "LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme' "
+            "WHERE l.nature = 'releve_de' AND l.regle_id = ?", (RATTACHEMENT_PREDECESSEUR,)):
+        a = re.search(r"Option ([AB]) :", filiere or "")
+        b = re.search(r"^BTS systemes numeriques option ([ab]) ", lib or "")
+        if not (a and b and a.group(1) == b.group(1).upper() and meme_uai and (cle or "").startswith(CIEL)
+                and lib_norme == PREDECESSEUR_CIEL["specialite"]):
+            fautes.append((de, vers, filiere, lib))
+    return fautes[:5]
+
+
 def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list], list[str]]:
     """{contrôle: [exemples de fautes]} (vide = vert) et la liste des alarmes non bloquantes."""
     q = lambda sql, *a: [tuple(r) for r in con.execute(sql, a).fetchall()]  # noqa: E731
@@ -745,11 +773,14 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             AND substr(f.domaine_portee, 1, instr(f.domaine_portee, ':') - 1) NOT IN ({supposes})
             AND NOT EXISTS (SELECT 1 FROM compatibilite_domaine d WHERE d.systeme || ':' || d.discipline = f.domaine_portee
             AND d.domaine = fm.domaine) LIMIT 5"""),
+        # B17 : la règle du prédécesseur relie par construction un AUTRE diplôme (le SN pour un CIEL) ; elle sort de
+        # T-COHERENCE et passe sous T-B17-OPTION, qui vérifie pour elle même lycée, CIEL, SN et même option.
         "T-COHERENCE": q(f"""SELECT l.de, l.vers, a.valeur, b.valeur FROM lien l
             JOIN noeud v ON v.noeud_id = l.vers AND v.type_noeud = 'diplome_etablissement'
             LEFT JOIN identifiant a ON a.noeud_id = l.de AND a.systeme = 'cle_fine'
             LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme'
             WHERE (l.statut = 'exact_code' OR (l.statut = 'valide' AND v.type_formation IN ({coherence})))
+            AND l.regle_id <> '{RATTACHEMENT_PREDECESSEUR}'
             AND (a.valeur IS NULL OR b.valeur IS NULL OR a.valeur <> b.valeur OR NOT EXISTS (
                 SELECT 1 FROM identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = x.systeme
                 AND y.valeur = x.valeur WHERE x.noeud_id = l.de
@@ -781,6 +812,7 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
         "T-DOUBLON": q("""SELECT id, champ, session, count(*) FROM valeur_lue GROUP BY id, champ, session
             HAVING count(*) > 1 LIMIT 5"""),
         "T-DERIVE": controle_derive(con, refs),
+        "T-B17-OPTION": controle_predecesseur(con),
     }
     from src.collect import graphe_domaines, graphe_fil_maths
     fautes.update(graphe_domaines.controler(con))

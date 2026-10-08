@@ -52,6 +52,7 @@ CIBLES = {
     "etape_nsi_hors_informatique": "T-ETAPE-NSI",          # B15 (ordre 2026-10-08-0820)
     "metier_lot4_autre_option": "T-LOT4-RELEVE",           # couverture, lot 4 (même ordre)
     "metier_lot4_parcours_non_ouvert": "T-LOT4-RELEVE",
+    "metier_cs_relie_au_bts": "T-LOT4-RELEVE",             # B16 (ordre 2026-10-08-1350)
 }
 SIMULATION = "simulation-test"
 
@@ -139,8 +140,8 @@ def test_seul_ce_qui_est_relu_est_lisible():
     valides = {(r[0], r[1]) for r in con.execute("SELECT de, vers FROM lien WHERE nature = 'accessible_avec' AND "
                                                   "statut = 'valide'")}
     # 82 avant la couverture ; + 93 relus par 11784 ; + 1 B15 (L8) ; + 48 lot 4 (46 liens validés en 11821, table relue
-    # en 11824, et les 2 ajouts du programme national du BUT SD)
-    assert lus == valides and len(lus) == 224
+    # en 11824, et les 2 ajouts du programme national du BUT SD) ; + 3 B16 (L1 à L3, 11869, table C1 C2 en 11874)
+    assert lus == valides and len(lus) == 227
     assert (gm.ETAPES["m2e_nsi"], "met:MET.51") in lus                   # L8 relue (11812)
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)

@@ -421,7 +421,7 @@ def _meta(con, metiers: list[tuple[str, str]], sens: bool, sources: dict[str, se
 # déjà le type (« diplôme d'État d'infirmier », « BTS diététique et nutrition »).
 NIVEAUX_SANTE = ("diplome_etat", "certificat_capacite", "dts", "bts")
 # Lot 4 : niveaux dont le libellé du noeud porte déjà le diplôme (« BTS ... », « BUT ... parcours ... »).
-NIVEAUX_DIPLOMES = (*NIVEAUX_SANTE, "but")
+NIVEAUX_DIPLOMES = (*NIVEAUX_SANTE, "but", "cs")      # B16 : le libellé d'un CS dit déjà son type (« CS cybersécurité »)
 
 
 def niveau_lisible(niveau: str | None, libelle: str) -> str:
@@ -1150,6 +1150,23 @@ def _suffixe_fiche(con, e: dict) -> str:
     return V06_UNE_DES.format(n=n) if n > 1 else V06_SEULE
 
 
+def _ce_qu_est(con, noeud: str) -> str:
+    """B16 (ordre 2026-10-08-1350) : ce qu'est un diplôme dont le noeud porte les attributs Idéo-Actions (certificats de
+    spécialisation), dit par la donnée et non par une phrase : « (certificat de spécialisation ; diplôme national ou
+    diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an ; Onisep, Idéo-Actions) ». Vide pour les autres."""
+    a = json.loads((con.execute("SELECT attributs_json FROM noeud WHERE noeud_id = ?", (noeud,)).fetchone() or ["{}"])[0]
+                   or "{}").get("diplome")
+    if not a or _sabotage() == "cs_sans_nature":
+        return ""
+
+    def dire(v) -> str:
+        return v if isinstance(v, str) else ", ".join(f"{x['valeur']} ({x['actions']} formation{'s' * (x['actions'] > 1)})"
+                                                      for x in v)
+    morceaux = [dire(a["type"]), dire(a["nature"]), f"niveau de sortie : {dire(a['niveau_sortie'])}",
+                f"durée : {dire(a['duree'])}", "Onisep, Idéo-Actions"]
+    return f" ({' ; '.join(morceaux)})"
+
+
 def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None) -> tuple[str, dict, list[dict]]:
     """Diplôme vers métiers, en enregistrements. Le meta de la v0.5 est gardé (contrôles F2 à F7 : couples, niveaux,
     textes) ; `meta.enregistrements` porte les faits citables."""
@@ -1187,7 +1204,8 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                                lib)
         if not directs and not ajouts and not avec_metiers and not etapes:
             continue
-        lignes.append(f"{lib[:1].upper()}{lib[1:]} :" if typ in NIVEAUX_DIPLOMES else f"{typ.capitalize()} {lib} :")
+        lignes.append(f"{lib[:1].upper()}{lib[1:]}{_ce_qu_est(con, men)} :" if typ in NIVEAUX_DIPLOMES
+                      else f"{typ.capitalize()} {lib} :")
         if directs:
             lignes.append(V06_DIRECTS)
             for m, lm in directs:

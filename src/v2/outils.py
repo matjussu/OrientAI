@@ -723,7 +723,10 @@ class Outils:
                     lignes.append(ligne)
                 # Libellé lisible (lot C, palier 0 : la réponse de secours affichait « insertion.taux_emploi_... »).
                 # Aucun ne dit « du cycle », « par an » ni « annuel » : le vérificateur de libellé n'en est pas changé.
-                valeurs += [{"valeur": float(lg[col]), "unite": INSERTION_UNITE[u],
+                # B17 : un taux du BTS SN, prédécesseur d'un CIEL, porte sa portée (le vérificateur exige que la
+                # phrase nomme le SN, comme il exige « national » pour un chiffre national).
+                pred = "predecesseur" if json.loads(lg.get("perimetre_json") or "{}").get("predecesseur") else None
+                valeurs += [{"valeur": float(lg[col]), "unite": INSERTION_UNITE[u], "portee": pred,
                              "id": fiche["formation"]["id"], "cle": f"insertion.{col}", "source_id": lg["source_id"],
                              "libelle": "" if sabotage() == "libelles_absents" else
                              f"Insertion, {lib} ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']})"}

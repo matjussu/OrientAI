@@ -78,7 +78,7 @@ def metier(con, nom: str) -> str:
 
 # ── Références ─────────────────────────────────────────────────────────────────────────────
 def test_table_relue_11824_et_decisions_11821():
-    table = _lire("correspondance_for_lot4.csv")
+    table = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] != "cs"]     # B16 : lignes cs à part
     assert len(table) == 15 and {(x["statut"], x["relu_par"], x["message"]) for x in table} == {("valide", "Matteo", "11824")}
     noeuds = {x["noeud"] for x in table}
     d = [x for x in _lire("liens_metiers_decides.csv") if x["mention_noeud"] in noeuds]
@@ -132,9 +132,11 @@ def test_recherche_info_rend_le_ciel_a_pas_le_ciel_b():
 @SANS_BASE
 def test_chaque_fiche_du_lot_atteint_un_metier():
     con = lecture()
-    fiches = {r[0] for r in con.execute("SELECT DISTINCT de FROM lien_lu WHERE regle_id = ?", (gm.REGLE_LOT4,))}
+    # B16 : les certificats (noeuds dn:cs:) passent par la même règle ; ils ont leurs comptes dans test_couverture_b16_b17.
+    fiches = {r[0] for r in con.execute("SELECT DISTINCT de FROM lien_lu WHERE regle_id = ? AND vers NOT LIKE 'dn:cs:%'",
+                                        (gm.REGLE_LOT4,))}
     avec = {r[0] for r in con.execute("SELECT DISTINCT l.de FROM lien_lu l JOIN metier_lu m ON m.de = l.vers WHERE "
-                                      "l.regle_id = ?", (gm.REGLE_LOT4,))}
+                                      "l.regle_id = ? AND l.vers NOT LIKE 'dn:cs:%'", (gm.REGLE_LOT4,))}
     par = dict(con.execute("SELECT filiere, count(*) FROM formation WHERE id IN (%s) GROUP BY filiere"
                            % ",".join("?" * len(avec)), sorted(avec)).fetchall())
     assert len(fiches) == len(avec) == 977
@@ -178,8 +180,10 @@ def test_ciel_a_n_atteint_aucun_metier_de_l_option_b(tmp_path):
 
 @SANS_BASE
 def test_certificat_de_specialisation_non_rattache():
+    # Lot 4 : le CS n'est pas un BTS (B2). Depuis B16, il relève de son propre certificat, jamais d'un noeud de BTS.
     con = lecture()
-    assert not con.execute("SELECT 1 FROM lien WHERE de = 'psup:33625' AND regle_id = ?", (gm.REGLE_LOT4,)).fetchone()
+    assert [r[0] for r in con.execute("SELECT vers FROM lien WHERE de = 'psup:33625' AND regle_id = ?",
+                                      (gm.REGLE_LOT4,))] == ["dn:cs:SERVICES NUMERIQUES AUX ORGANISATIONS"]
 
 
 @SANS_BASE

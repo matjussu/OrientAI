@@ -12,7 +12,9 @@ Règle (sur les libellés normés, mots vides retirés) :
 - BTS dont la filière ne porte pas d'option (SIO) : toutes les FOR « BTS <diplôme> option ... » ; mode `options_toutes`
   (la fiche Parcoursup ne dit pas l'option) ;
 - BUT : toutes les FOR « BUT <spécialité> parcours ... » ; mode `parcours_fl` (le graphe relie chaque fiche aux seuls
-  parcours lus dans la cartographie Parcoursup, champ `fl`).
+  parcours lus dans la cartographie Parcoursup, champ `fl`) ;
+- certificat de spécialisation (B16 : type « autre », intitulé « Certificat de Spécialisation - ... ») : la seule FOR
+  « CS <filière> », mêmes mots ; mode `diplome`.
 Aucune FOR trouvée : erreur, pas de ligne vide.
 
 La colonne `metiers_cites_onisep` liste les métiers dont la fiche Onisep cite la FOR (formation minimale requise), AVANT
@@ -43,8 +45,11 @@ RELECTURE = ("statut", "relu_par", "relu_le", "message", "note")
 # Périmètre décidé : (niveau, filière Parcoursup ou son début). Les deux options du CIEL partagent un début.
 PERIMETRE = (("bts", "Services informatiques aux organisations"),
              ("bts", "Cybersécurité, Informatique et réseaux, ELectronique - Option"),
-             ("but", "Informatique"), ("but", "Réseaux et télécommunications"), ("but", "Science des données"))
-TYPES = {"bts": ("bts", "autre"), "but": ("but",)}       # deux BTS en apprentissage sont typés « autre » (08/10)
+             ("but", "Informatique"), ("but", "Réseaux et télécommunications"), ("but", "Science des données"),
+             # B16 (ordre 2026-10-08-1350, lignes C1 et C2 relues par Matteo en 11874) : certificats de spécialisation.
+             ("cs", "Cybersécurité"), ("cs", "Services numériques aux organisations"))
+TYPES = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",)}  # deux BTS en apprentissage typés « autre » (08/10)
+INTITULE_CS = "Certificat de Spécialisation"   # B16 : un CS se lit aussi à son intitulé (graphe_metiers.INTITULE_CS)
 MOTS_VIDES = {"DE", "D", "DU", "DES", "LA", "LE", "LES", "L", "EN", "ET"}
 
 
@@ -64,8 +69,10 @@ def noeud(niveau: str, libelle_for: str) -> str:
 
 def lignes(con: sqlite3.Connection, for_libelle: dict[str, str]) -> list[dict]:
     fiches = Counter()
-    for typ, fil in con.execute("SELECT type, filiere FROM formation"):
+    for typ, fil, intitule in con.execute("SELECT type, filiere, intitule FROM formation"):
         for niv, debut in PERIMETRE:
+            if niv == "cs" and not (intitule or "").startswith(INTITULE_CS):
+                continue
             if typ in TYPES[niv] and (fil == debut or (debut.endswith("Option") and (fil or "").startswith(debut))):
                 fiches[(niv, fil)] += 1
     for niv, debut in PERIMETRE:
@@ -74,7 +81,10 @@ def lignes(con: sqlite3.Connection, for_libelle: dict[str, str]) -> list[dict]:
     out = []
     for (niv, fil), n in sorted(fiches.items()):
         m = re.fullmatch(r"(.*) - Option ([A-Z]) : (.*)", fil)
-        if niv == "bts" and m:
+        if niv == "cs":
+            mode, cible = "diplome", mots(f"CS {fil}")
+            fos = [fo for fo, lib in for_libelle.items() if mots(lib) == cible]
+        elif niv == "bts" and m:
             mode, cible = "option_filiere", mots(f"BTS {m.group(1)} option {m.group(2)} {m.group(3)}")
             fos = [fo for fo, lib in for_libelle.items() if mots(lib) == cible]
         elif niv == "bts":
@@ -83,11 +93,11 @@ def lignes(con: sqlite3.Connection, for_libelle: dict[str, str]) -> list[dict]:
         else:
             mode, debut = "parcours_fl", mots(f"BUT {fil} parcours")
             fos = [fo for fo, lib in for_libelle.items() if mots(lib)[:len(debut)] == debut]
-        if not fos or (mode == "option_filiere" and len(fos) != 1):
+        if not fos or (mode in ("option_filiere", "diplome") and len(fos) != 1):
             raise ValueError(f"{niv} « {fil} » : FOR {sorted(fos)} (règle : une seule pour une option, au moins une sinon)")
         for fo in sorted(fos):
             lib = for_libelle[fo]
-            parcours = re.split(r"\s+(?:option|parcours)\s+", lib, maxsplit=1)[-1]
+            parcours = "" if mode == "diplome" else re.split(r"\s+(?:option|parcours)\s+", lib, maxsplit=1)[-1]
             out.append({"niveau": niv, "filiere": fil, "fiches": n, "mode": mode, "noeud": noeud(niv, lib), "FOR": fo,
                         "libelle_for": lib, "parcours": parcours, "statut": "propose", "relu_par": "", "relu_le": "",
                         "message": "", "note": ""})

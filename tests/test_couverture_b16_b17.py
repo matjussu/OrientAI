@@ -1,0 +1,242 @@
+"""B16 et B17 (ordre 2026-10-08-1350, conception `docs/couverture/b16_b17/CONCEPTION-b16-b17.md`, critères section 4).
+
+B16 : les 82 certificats de spécialisation d'informatique reliés à leur diplôme (lignes C1 et C2 de
+`correspondance_for_lot4.csv`, relues par Matteo en 11874) puis à leurs métiers (L1 à L3, relus en 11869) ; l'outil
+`metiers` dit ce qu'est le diplôme par la donnée d'Idéo-Actions (certificat de spécialisation, niveau de sortie bac + 1).
+
+B17 : l'insertion d'une fiche BTS CIEL sans taux CIEL dans son lycée vient du BTS systèmes numériques de même UAI et de
+même option, nommé comme prédécesseur ; le vérificateur exige que la phrase nomme le SN.
+
+Identifiants relevés par requête sur la base construite le 08/10 : psup:40058 (CS cybersécurité, LPO Aragon-Picasso),
+psup:33625 (CS services numériques aux organisations), psup:10118 (BTS SIO).
+"""
+from __future__ import annotations
+
+import csv
+import os
+import shutil
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from src.collect import graphe_debouches as gd
+from src.collect import graphe_metiers as gm
+from src.collect.insertion import CIEL, RATTACHEMENT_PREDECESSEUR, CalculInsertion
+from src.collect.valeur_sourcee import Referentiel
+from src.v2 import metiers as mt
+from src.v2 import verificateur as vf
+
+RACINE = Path(__file__).resolve().parents[1]
+BASE = Path(os.environ.get("METIERS_BASE", RACINE / "data/processed/base_etape_c.sqlite"))
+REF = RACINE / "data/reference/metiers"
+EXTRAIT = REF / "sources/legifrance_JORFTEXT000047226070_ciel_art4_art5_annexe6.txt"
+CS_CYBER, CS_SNO = "dn:cs:CYBERSECURITE", "dn:cs:SERVICES NUMERIQUES AUX ORGANISATIONS"
+CIEL_FILIERE = "Cybersécurité, Informatique et réseaux, ELectronique - Option"
+
+
+def _base_b16() -> bool:
+    if not BASE.exists():
+        return False
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        return con.execute("SELECT 1 FROM noeud WHERE noeud_id = ?", (CS_CYBER,)).fetchone() is not None
+
+
+SANS_BASE = pytest.mark.skipif(not _base_b16(), reason="base B16/B17 non construite (METIERS_BASE)")
+
+
+def lecture(p: Path = BASE) -> sqlite3.Connection:
+    return sqlite3.connect(f"file:{p}?mode=ro", uri=True)
+
+
+def fiche(con, fid: str) -> str:
+    par_id = {i: {"intitule": t} for i, t in con.execute("SELECT id, intitule FROM formation")}
+    return mt.depuis_formation_v06(con, par_id, fid, None)[0]
+
+
+def _lire(nom: str) -> list[dict]:
+    with (REF / nom).open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter=";"))
+
+
+# ── Références ─────────────────────────────────────────────────────────────────────────────
+def test_c1_c2_relues_11874_et_l1_l3_relus_11869():
+    cs = [x for x in _lire("correspondance_for_lot4.csv") if x["niveau"] == "cs"]
+    assert [(x["noeud"], x["FOR"], x["mode"], x["statut"], x["message"]) for x in cs] == [
+        (CS_CYBER, "FOR.8513", "diplome", "valide", "11874"), (CS_SNO, "FOR.6826", "diplome", "valide", "11874")]
+    d = sorted((x["mention_noeud"], x["metier"], x["statut"], x["message"]) for x in _lire("liens_metiers_decides.csv")
+               if x["mention_noeud"].startswith("dn:cs:"))
+    assert d == [(CS_CYBER, "met:MET.298", "valide", "11869"), (CS_CYBER, "met:MET.554", "valide", "11869"),
+                 (CS_SNO, "met:MET.554", "valide", "11869")]
+
+
+def test_extrait_de_l_arrete_porte_les_options_a_vers_a_et_b_vers_b():
+    t = EXTRAIT.read_text(encoding="utf-8")
+    assert "dernière session du brevet de technicien supérieur « systèmes numériques »" in t and "a lieu en 2024" in t
+    assert ("BTS « Systèmes Numériques » Option A : informatique et réseaux créé par l'arrêté du 15 novembre 2013 "
+            "modifié BTS « Cybersécurité, Informatique et réseaux, Electronique » Option A : informatique et réseaux") in t
+    assert ("BTS « Systèmes Numériques » option B : électronique et communication créé par l'arrêté du 15 novembre 2013 "
+            "modifié BTS « Cybersécurité, Informatique et réseaux, Electronique » Option B : électronique et réseaux") in t
+
+
+# ── B16 ────────────────────────────────────────────────────────────────────────────────────
+@SANS_BASE
+def test_m_82_certificats_sur_82_avec_un_metier():
+    con = lecture()
+    cs = {r[0] for r in con.execute("SELECT id FROM formation WHERE intitule LIKE 'Certificat de Spécialisation%'")}
+    avec = {r[0] for r in con.execute("SELECT DISTINCT l.de FROM lien_lu l JOIN metier_lu m ON m.de = l.vers "
+                                      "WHERE l.nature = 'releve_de' AND l.vers LIKE 'dn:cs:%'")}
+    assert len(cs) == 82 and avec == cs
+
+
+@SANS_BASE
+def test_aucun_certificat_ne_releve_d_un_bts():
+    con = lecture()
+    assert con.execute("SELECT count(*) FROM lien l JOIN formation f ON f.id = l.de WHERE l.nature = 'releve_de' "
+                       "AND f.intitule LIKE 'Certificat de Spécialisation%' AND l.vers LIKE 'dn:bts:%'").fetchone()[0] == 0
+
+
+@SANS_BASE
+def test_cs_cybersecurite_atteint_ses_deux_metiers_et_dit_ce_qu_il_est():
+    t = fiche(lecture(), "psup:40058")
+    assert "installateur/trice en télécoms" in t and "technicien/ne de maintenance en informatique" in t
+    assert "certificat de spécialisation" in t and "niveau de sortie : bac + 1" in t and "Idéo-Actions" in t
+    assert "BTS" not in t
+
+
+@SANS_BASE
+def test_cs_sno_atteint_seulement_la_maintenance_et_dit_sa_duree():
+    t = fiche(lecture(), "psup:33625")
+    assert "technicien/ne de maintenance en informatique" in t and "installateur" not in t
+    assert "1 an (32 formations), 2 ans (1 formation)" in t
+
+
+@SANS_BASE
+def test_sortie_sio_ne_dit_rien_d_un_certificat():
+    assert "certificat de spécialisation" not in fiche(lecture(), "psup:10118")
+
+
+@SANS_BASE
+def test_levier_cs_sans_nature_fait_taire_la_nature(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cs_sans_nature")
+    t = fiche(lecture(), "psup:40058")
+    assert "installateur/trice en télécoms" in t and "certificat de spécialisation" not in t
+
+
+@SANS_BASE
+def test_levier_cs_relie_au_bts_rougit_t_lot4_releve(tmp_path):
+    c = tmp_path / "base.sqlite"
+    shutil.copyfile(BASE, c)
+    with sqlite3.connect(c) as con:
+        assert "T-LOT4-RELEVE" not in gm.controler(con)
+        gd.saboter(con, "metier_cs_relie_au_bts")
+        assert "T-LOT4-RELEVE" in gm.controler(con)
+
+
+# ── B17 : rattachement (données synthétiques, la règle seule) ─────────────────────────────
+def _calcul(lignes: list[dict]) -> CalculInsertion:
+    return CalculInsertion(insersup=[], inserjeunes=lignes, paysage_par_formation={}, referentiel=Referentiel())
+
+
+def _ij(libelle: str, emploi: str = "", poursuite: str = "", uai: str = "0000001A") -> dict:
+    return {"annee": "cumul 2023-2024", "uai": uai, "libelle": "Lycée Test", "libelle_formation": libelle,
+            "code_formation_mefstat11": "32221099999", "taux_emploi_6_mois": emploi, "taux_emploi_12_mois": "",
+            "taux_poursuite_etudes": poursuite}
+
+
+SN_A = "systemes numeriques option a : informatique et reseaux"
+SN_B = "systemes numeriques option b : electronique et communications"
+CIEL_A_IJ = "cybersecurite, informatique et reseaux, electronique, option a informatique et reseaux"
+
+
+def _fiche_ciel(option: str = "A") -> dict:
+    lib = {"A": "Informatique et réseaux", "B": "Electronique et réseaux"}[option]
+    return {"fili_code": "BTS", "cod_uai": "0000001A", "filiere_detaillee": f"{CIEL_FILIERE} {option} : {lib}"}
+
+
+def test_ciel_sans_taux_recoit_le_sn_de_son_option_nomme_predecesseur():
+    r = _calcul([_ij(SN_A, emploi="61"), _ij(SN_B, emploi="80")]).calculer(_fiche_ciel("A"))
+    assert r["statut"] == "disponible" and r.get("rattachement") == RATTACHEMENT_PREDECESSEUR
+    (ligne,) = r["valeur"]["lignes"]
+    assert ligne["indicateurs"]["taux_emploi_6m"] == 61.0
+    assert ligne["perimetre"]["diplome"].startswith("BTS systemes numeriques option a")
+    assert "prédécesseur du BTS CIEL option A" in ligne["perimetre"]["diplome"]
+    assert ligne["perimetre"]["predecesseur"].startswith("prédécesseur du BTS CIEL option A")
+
+
+def test_ciel_jamais_l_autre_option():
+    r = _calcul([_ij(SN_B, emploi="80")]).calculer(_fiche_ciel("A"))
+    assert r["statut"] == "non_disponible" and "prédécesseur" in r["raison"]
+
+
+def test_ciel_avec_son_propre_taux_garde_sa_ligne():
+    r = _calcul([_ij(CIEL_A_IJ, emploi="70"), _ij(SN_A, emploi="61")]).calculer(_fiche_ciel("A"))
+    (ligne,) = r["valeur"]["lignes"]
+    assert ligne["indicateurs"]["taux_emploi_6m"] == 70.0 and "predecesseur" not in ligne["perimetre"]
+
+
+def test_sn_sans_taux_le_dit():
+    r = _calcul([_ij(SN_A)]).calculer(_fiche_ciel("A"))
+    assert r["statut"] == "non_disponible" and "ne diffuse aucun taux pour le BTS systèmes numériques" in r["raison"]
+
+
+def test_bts_hors_ciel_inchange():
+    sio = {"fili_code": "BTS", "cod_uai": "0000001A", "filiere_detaillee": "Services informatiques aux organisations"}
+    r = _calcul([_ij("services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+                     emploi="50")]).calculer(sio)
+    assert r["rattachement"] == "uai_specialite" and "predecesseur" not in r["valeur"]["lignes"][0]["perimetre"]
+    assert CIEL == "CYBERSECURITE INFORMATIQUE ET RESEAUX ELECTRONIQUE"
+
+
+# ── B17 : base construite ──────────────────────────────────────────────────────────────────
+@SANS_BASE
+def test_i_175_ciel_en_voie_scolaire_avec_un_taux_du_sn():
+    con = lecture()
+    rows = con.execute("SELECT f.id, f.filiere, f.apprentissage, i.diplome, i.taux_emploi_6m, i.taux_emploi_12m, "
+                       "i.taux_poursuite_etudes FROM insertion_lue i JOIN formation f ON f.id = i.id "
+                       "WHERE f.filiere LIKE ?", (CIEL_FILIERE + "%",)).fetchall()
+    fiches = {r[0] for r in rows if any(v is not None for v in r[4:])}
+    par = {o: sum(1 for r in rows if r[0] in fiches and f"Option {o}" in r[1]) for o in "AB"}
+    assert len(fiches) == 175 and par == {"A": 119, "B": 56} and not any(r[2] for r in rows)
+    assert all("systemes numeriques" in r[3] and "prédécesseur du BTS CIEL" in r[3] for r in rows)
+
+
+@SANS_BASE
+def test_levier_option_croisee_rougit_t_b17_option(tmp_path):
+    refs = gd.References.charger()
+    c = tmp_path / "base.sqlite"
+    shutil.copyfile(BASE, c)
+    with sqlite3.connect(c) as con:
+        assert "T-B17-OPTION" not in gd.controler(con, refs)[0]
+        gd.saboter(con, "predecesseur_option_croisee")
+        assert "T-B17-OPTION" in gd.controler(con, refs)[0]
+
+
+# ── B17 : vérificateur ─────────────────────────────────────────────────────────────────────
+VAL = [{"valeur": 61.0, "unite": "pct", "id": "psup:x", "cle": "insertion.taux_emploi_6m", "source_id": "inserjeunes_bts",
+        "portee": "predecesseur", "libelle": "Insertion, taux d'emploi à 6 mois (InserJeunes, BTS systemes numeriques)"}]
+
+
+def _mal(texte: str) -> list[dict]:
+    v = vf.verifier(texte, VAL)
+    return vf.mal_nommes(texte, v["adosses"], VAL)
+
+
+def test_taux_du_sn_dit_du_ciel_est_mal_nomme():
+    assert _mal("Au lycée Test, le BTS CIEL affiche 61 % d'emploi à 6 mois.")
+
+
+def test_taux_du_sn_nomme_passe():
+    assert not _mal("Le BTS systèmes numériques, qu'il remplace, affichait 61 % d'emploi à 6 mois.")
+    assert not _mal("Son prédécesseur, le BTS SN, affichait 61 % d'emploi à 6 mois.")
+
+
+def test_levier_predecesseur_laisse_passer(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "predecesseur_laisse_passer")
+    assert not _mal("Au lycée Test, le BTS CIEL affiche 61 % d'emploi à 6 mois.")
+
+
+def test_un_taux_ordinaire_n_est_pas_concerne():
+    val = [{**VAL[0], "portee": None}]
+    v = vf.verifier("Le BTS CIEL affiche 61 % d'emploi.", val)
+    assert not vf.mal_nommes("Le BTS CIEL affiche 61 % d'emploi.", v["adosses"], val)

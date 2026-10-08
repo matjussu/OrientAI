@@ -78,7 +78,7 @@ import re
 
 from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
 
-SABOTAGES = ("compte_candidats_rendu", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
+SABOTAGES = ("compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_passer", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
              "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer",
              "metier_laisse_passer", "noms_libelles_seuls",
              "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
@@ -155,6 +155,11 @@ def verifier(texte: str, valeurs: list[dict], eleve: list[tuple[float, str]] | N
 
 # ── Libellé (CONTRAT-etape4, 6.1) ────────────────────────────────────────────────────────────
 _NATIONAL = re.compile(r"\bnationa(?:l|le|ux|les)\b", re.IGNORECASE)
+# B17 : un taux du BTS SN rendu pour un CIEL se dit du SN. Nommé : « systèmes numériques », le sigle SN (en capitales),
+# « prédécesseur », ou le verbe de l'arrêté (« remplace », « remplacé »).
+_PREDECESSEUR = re.compile(r"syst[eè]mes? num[eé]riques|pr[ée]d[ée]cesseur|\bremplac|\bancien(?:ne)? BTS\b",
+                           re.IGNORECASE)
+_SIGLE_SN = re.compile(r"\bSN\b")
 _PAR_AN = re.compile(r"par an\b|/\s?an\b|\bannuel", re.IGNORECASE)
 _CYCLE = re.compile(r"du cycle|au total|pour tout le cycle|sur tout le cycle", re.IGNORECASE)
 
@@ -179,6 +184,10 @@ def _faute_de_libelle(porteur: dict, contexte: str) -> str | None:
     lib = (porteur.get("libelle") or "").lower()
     if porteur.get("portee") == "nationale" and not _NATIONAL.search(contexte):
         return "chiffre national, dis-le national"
+    if (porteur.get("portee") == "predecesseur" and not (_PREDECESSEUR.search(contexte) or _SIGLE_SN.search(contexte))
+            and _sabotage() != "predecesseur_laisse_passer"):
+        return ("chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un "
+                "chiffre du CIEL")
     if "du cycle" in lib and _PAR_AN.search(contexte):
         return "montant pour tout le cycle, pas par an"
     if ("par an" in lib or "annuel" in lib) and _CYCLE.search(contexte):
