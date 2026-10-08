@@ -1,0 +1,25 @@
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+v2i passe 1 M1.1 : 0.018268 USD facturés (0.0298 au tarif plein), 5.4 s
+PAUSE : relire le journal, puis créer results/demo/2026-10-08-b16-b17-rebanc/continuer (ou results/demo/2026-10-08-b16-b17-rebanc/arreter)
+v2i passe 1 M2.1 : 0.064972 USD facturés (0.109727 au tarif plein), 25.8 s
+v2i passe 1 M3.1 : 0.019806 USD facturés (0.071657 au tarif plein), 8.2 s
+v2i passe 1 M3.2 : 0.027906 USD facturés (0.097256 au tarif plein), 9.9 s
+v2i passe 1 M4.1 : 0.01735 USD facturés (0.056863 au tarif plein), 7.1 s
+v2i passe 1 M5.1 : 0.036207 USD facturés (0.060883 au tarif plein), 14.7 s
+passe 1 : 0.1845 USD facturés (0.4262 au tarif plein) -> reponses_rebanc_suite_v2i_passe1.json
+v2i passe 2 M1.1 : 0.029527 USD facturés (0.065009 au tarif plein), 7.7 s
+v2i passe 2 M2.1 : 0.026112 USD facturés (0.076592 au tarif plein), 16.7 s
+v2i passe 2 M3.1 : 0.016561 USD facturés (0.051074 au tarif plein), 8.8 s
+v2i passe 2 M3.2 : 0.022378 USD facturés (0.07552 au tarif plein), 14.8 s
+v2i passe 2 M4.1 : 0.005008 USD facturés (0.02799 au tarif plein), 3.0 s
+v2i passe 2 M5.1 : 0.028794 USD facturés (0.065163 au tarif plein), 18.7 s
+passe 2 : 0.1284 USD facturés (0.3613 au tarif plein) -> reponses_rebanc_suite_v2i_passe2.json
+v2i passe 3 M1.1 : 0.012075 USD facturés (0.047153 au tarif plein), 6.9 s
+v2i passe 3 M2.1 : 0.040293 USD facturés (0.102789 au tarif plein), 25.2 s
+v2i passe 3 M3.1 : 0.014729 USD facturés (0.051904 au tarif plein), 6.3 s
+v2i passe 3 M3.2 : 0.020108 USD facturés (0.07204 au tarif plein), 13.3 s
+v2i passe 3 M4.1 : 0.004585 USD facturés (0.027567 au tarif plein), 4.2 s
+v2i passe 3 M5.1 : 0.036396 USD facturés (0.088732 au tarif plein), 15.8 s
+passe 3 : 0.1282 USD facturés (0.3902 au tarif plein) -> reponses_rebanc_suite_v2i_passe3.json
+total : 0.4411 USD facturés, dont 0.0000 avant cette commande
+exit=0
