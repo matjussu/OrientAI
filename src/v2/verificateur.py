@@ -86,7 +86,8 @@ SABOTAGES = ("compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_pa
              "r2_partielle", "temps_eleve_ignore", "residus_gardes", "r2_sans_substitution",
              "metiers_rendu_etroit", "r2_laisse_passer", "metiers_ids_collision", "rendu_sans_limite",
              "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie",
-             "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree")
+             "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree",
+             "predecesseur_portee_paragraphe")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -204,7 +205,16 @@ def _contexte_predecesseur(ligne: str, texte: str) -> str:
             j -= 1
         if j >= 0:
             morceaux = [lignes[j], *morceaux]
-    return "\n".join(morceaux)
+    if _sabotage() == "predecesseur_portee_paragraphe":
+        return "\n".join(morceaux)
+    # Suite du rebanc (Matteo 11894, CRITERE-suite-rebanc.md, A.1) : la section au-dessus du chiffre, du dernier titre
+    # (compris) à la ligne du chiffre, jamais au-delà. Mesure du mini rebanc M3/M5 du 08/10 : 3 brouillons relevés
+    # alors que le SN était nommé plus haut sous le même titre (P2 M3.1, P2 M3.2, P2 M5.1, ce dernier retiré).
+    s = i
+    while s > 0 and not _TITRE.match(lignes[s - 1]):
+        s -= 1
+    s = s - 1 if s > 0 else 0
+    return "\n".join([*lignes[s:i], *morceaux])
 
 
 def _faute_de_libelle(porteur: dict, contexte: str, large: str | None = None) -> str | None:

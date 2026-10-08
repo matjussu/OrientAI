@@ -264,3 +264,26 @@ def test_introduction_sans_sn_reste_relevee():
 def test_levier_predecesseur_contexte_ligne(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "predecesseur_contexte_ligne")
     assert _mal(INTRO_SN)
+
+
+# ── B17, suite du rebanc (Matteo 11894, CRITERE-suite-rebanc.md, A) : le SN nommé plus haut dans la section ─────────
+SECTION_SN = ("## L'emploi après\n\nCes chiffres sont ceux du BTS Systèmes numériques, son prédécesseur :\n"
+              "- Taux d'emploi à 12 mois : 59 %\n\nDonc oui, il y a de l'emploi : 61 % à 6 mois.")
+
+
+def test_sn_nomme_plus_haut_dans_la_section_passe():
+    assert not _mal(SECTION_SN)
+
+
+def test_s5_sn_nomme_seulement_apres_le_chiffre_reste_releve():
+    assert _mal("## Insertion\n\nLe BTS CIEL du lycée affiche 61 % d'emploi à 6 mois.\n\n"
+                "Ces chiffres sont ceux du BTS SN, son prédécesseur.")
+
+
+def test_s6_sn_nomme_seulement_dans_la_section_d_avant_reste_releve():
+    assert _mal(SECTION_SN.replace("\n\nDonc oui", "\n\n## Comparaison\n\nDonc oui"))
+
+
+def test_s7_levier_predecesseur_portee_paragraphe(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "predecesseur_portee_paragraphe")
+    assert _mal(SECTION_SN)
