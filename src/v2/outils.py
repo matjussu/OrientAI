@@ -60,7 +60,8 @@ AUTRES_MAX = 12
 # (F-NINF-21 et F-NSAN-10 : 0 candidat). Amendement v2 du contrat, section 3.
 RAYON_COMMUNE_KM = 20.0
 SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
-             "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes")
+             "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
+             "compte_candidats_rendu")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -791,9 +792,18 @@ class Outils:
             proches = difflib.get_close_matches(p.texte, etabs, n=5, cutoff=0.3)
             return Resultat(texte=f"aucune formation ne correspond à {p.texte!r} ; établissements proches : {proches}. "
                                   + PERIMETRE_VIDE, meta=meta)
-        lignes = [f"{len(cands)} candidat(s)" + (f", les {n} plus proches" if len(cands) > n else "")
-                  + (f", dont les {groupe} à égalité au meilleur score" if n == groupe > CANDIDATS else "")
-                  + " (à lire avec lire_fiche) :"]
+        # B23, correctif 1 (go de Matteo 11860) : une recherche tronquée ne dit plus son nombre de candidats. Il compte
+        # aussi les correspondances partielles, et il était lu comme un compte de formations (« ma base recense 985 BTS
+        # SIO » pour 416 au meilleur score ; docs/couverture/b23/RESULTAT-b23.md). Non tronquée, N = les montrés.
+        if len(cands) <= n:
+            tete = f"{len(cands)} candidat(s)"
+        elif sabotage() == "compte_candidats_rendu":
+            tete = (f"{len(cands)} candidat(s), les {n} plus proches"
+                    + (f", dont les {groupe} à égalité au meilleur score" if n == groupe > CANDIDATS else ""))
+        else:
+            tete = (f"les {n} candidats les plus proches" + (", tous à égalité au meilleur score" if n == groupe > CANDIDATS
+                                                              else "") + ", d'autres ne sont pas montrés")
+        lignes = [tete + " (à lire avec lire_fiche) :"]
         lignes += [f"- [{c['id']}] {c['intitule']}{_option(self.par_id[c['id']])} | {c['etablissement']} | "
                    f"{c['commune']}" + (f" ({str(c['distance_km']).replace('.', ',')} km)" if c["distance_km"] else "")
                    + f" (score {c['score']})" for c in out]

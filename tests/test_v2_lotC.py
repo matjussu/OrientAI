@@ -244,8 +244,9 @@ def test_groupe_trop_grand_garde_10_et_le_signal(outils):
     r = outils.executer("trouver_formation", {"texte": "licence informatique", "types": ["licence"]})
     assert r.meta["groupe_meilleur_score"] > GROUPE_MAX and len(r.ids) == 10 and r.meta["tronque"]
     assert r.meta["ex_aequo_caches"] == r.meta["groupe_meilleur_score"] - 10 and "non montrés" in r.texte
-    assert vf.motif_incomplet([{"nom": "trouver_formation", "execute": True, "meta": r.meta}]).startswith(
-        "trouver_formation a montré 10 candidats sur ")
+    # B23, correctif 1 (go 11860) : la raison dit les montrés et qu'il en existe d'autres, plus le nombre de candidats.
+    assert vf.motif_incomplet([{"nom": "trouver_formation", "execute": True, "meta": r.meta}]) == (
+        "trouver_formation a montré 10 candidats, d'autres ne sont pas montrés")
 
 
 # ── C5 : lexique d'absence ────────────────────────────────────────────────────────────────

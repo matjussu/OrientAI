@@ -78,7 +78,7 @@ import re
 
 from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
 
-SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
+SABOTAGES = ("compte_candidats_rendu", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
              "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer",
              "metier_laisse_passer", "noms_libelles_seuls",
              "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
@@ -269,7 +269,11 @@ def motif_incomplet(outils_du_tour: list[dict]) -> str | None:
                 raisons.append(f"une recherche {o['nom']} était vide (0 dans la base ne veut pas dire 0 en réalité)")
         elif o["nom"] == "trouver_formation":
             if m.get("tronque"):
-                raisons.append(f"trouver_formation a montré {m.get('montres', 10)} candidats sur {m.get('nb_candidats')}")
+                # B23, correctif 1 : le nombre de candidats n'est plus redit au modèle (il compte les correspondances
+                # partielles).
+                raisons.append(f"trouver_formation a montré {m.get('montres', 10)} candidats sur {m.get('nb_candidats')}"
+                               if _sabotage() == "compte_candidats_rendu" else
+                               f"trouver_formation a montré {m.get('montres', 10)} candidats, d'autres ne sont pas montrés")
             elif m.get("nb_candidats") == 0:
                 raisons.append("trouver_formation n'a rien trouvé (0 dans la base ne veut pas dire 0 en réalité)")
     return " ; ".join(dict.fromkeys(raisons)) or None
