@@ -1,0 +1,921 @@
+{
+ "version": "v2i",
+ "plan": "m3m5",
+ "passe": 2,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "8ee248988c25",
+  "base_sha_fichier": "943d7a1d9d2d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "f6caa8588d94"
+ },
+ "debut": "2026-10-08T13:49:42Z",
+ "conversations": [
+  {
+   "id": "M3",
+   "conversation_id": "metiers-v06-v2i-p2-m3-e23ddc6c63f7",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+     "reponse": "Voici ce que je trouve pour le BTS CIEL option A « Informatique et réseaux » du lycée Jules Ferry à Versailles.\n\n**L'insertion**\n\nLe BTS CIEL est trop récent pour avoir ses propres données d'insertion. La fiche publie en revanche l'insertion du **BTS Systèmes numériques option A : informatique et réseaux**, son prédécesseur (dernière session en 2024) — ce sont donc des chiffres du BTS SN, pas du BTS CIEL :\n\n- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 50 %\n- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 47 %\n- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 45 %\n\nConcrètement, pour les diplômés du BTS SN de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, et 45 % poursuivaient leurs études plutôt que d'entrer directement sur le marché du travail.\n\n**À savoir aussi sur cette formation**\n\n- Elle existe aussi en apprentissage dans le même lycée (10 places).\n- Formation publique et sélective : 29 places (session 2025), taux d'accès de 15 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\n- Droits d'inscription annuels : 0 euro (2026-2027).\n\nSi tu veux, je peux te chercher les poursuites d'études possibles après ce BTS (par exemple les licences ou BUT accessibles), ou comparer ce lycée avec d'autres BTS CIEL des environs.",
+     "erreur": null,
+     "cout_usd": 0.074399,
+     "cout_facture_usd": 0.033998,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2075,
+       "sortie": 30,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 4,
+       "entree": 45782,
+       "sortie": 2267,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 2056,
+      "zai-glm-5-3": 32064
+     },
+     "latence_s": 12.79,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2075,
+       "sortie": 30,
+       "cache": 2056,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9237,
+       "sortie": 121,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10281,
+       "sortie": 89,
+       "cache": 9152,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 12848,
+       "sortie": 1088,
+       "cache": 10176,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 13416,
+       "sortie": 969,
+       "cache": 12736,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "trouver_formation",
+       "arguments": {
+        "commune": "Versailles",
+        "texte": "BTS CIEL informatique et réseaux lycée Jules Ferry",
+        "types": [
+         "bts"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup_app:10057] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup_app:40651] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:19449] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - Internat obligatoire (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Militaire de Saint-Cyr | Saint-Cyr-l'École (3,8 km) (score 0.71)\n- [psup_app:26278] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée DES METIERS LA SALLE ST NICOLAS | Issy-les-Moulineaux (11,7 km) (score 0.71)\n- [psup_app:32793] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée DES METIERS LA SALLE ST NICOLAS | Issy-les-Moulineaux (11,7 km) (score 0.71)\n- [psup:11009] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Agora | Puteaux (11,8 km) (score 0.71)\n- [psup:10876] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Parc de Vilgenis | Massy (12,7 km) (score 0.71)\n- [psup_app:10880] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Parc de Vilgenis | Massy (12,7 km) (score 0.71)\n14 candidats ont le même score que le 10e, dont 8 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).",
+       "ids_rendus": [
+        "psup:10053",
+        "psup:10056",
+        "psup_app:10057",
+        "psup_app:40651",
+        "psup:19449",
+        "psup_app:26278",
+        "psup_app:32793",
+        "psup:11009",
+        "psup:10876",
+        "psup_app:10880"
+       ]
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "detail": true,
+        "id": "psup:10053"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "[fiche psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Jules Ferry | Versailles (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0\n- Existe en alternance : oui (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Candidats classés par la formation : 762 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites\n- Candidats ayant choisi d'intégrer la formation : 28 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)\n- Candidats ayant postulé : 1840 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Candidats ayant pu recevoir une proposition d'admission : 282 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis\n- Droits d'inscription annuels : 0 euros (2026-2027, S3). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)\n- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Accès des terminales (general) : 35 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (pro) : 34 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (techno) : 31 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des admis dès l'ouverture de la phase principale : 3 % (session 2025, S4). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale\n- Part de boursiers : 26 % (session 2025, S4) ; 28 % (session 2024, S5) ; 25 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)\n- Part de filles : 0 % (session 2025, S4) ; 7 % (session 2024, S5) ; 7 % (session 2023, S6). Définition : Part des femmes parmi les admis\n- Part d'admis de la même académie : 96 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies\n- Part mention assez bien : 37 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention bien : 7 % (session 2025, S4) ; 24 % (session 2024, S5) ; 25 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part sans mention : 48 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien : 7 % (session 2025, S4) ; 8 % (session 2024, S5) ; 0 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien avec félicitations : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part de néo-bacheliers : 93 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers\n- Places : 29 places (session 2025, page relevée le 2026-09-25, S2) ; 29 places (session 2024, S5) ; 29 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac général : 7 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 43 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 50 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 15 % (session 2025, S4) ; 20 % (session 2024, S5) ; 20 % (session 2023, S6). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Candidats en phase principale : 914 candidats (session 2024, S5) ; 770 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire\n- Insertion (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option), Lycée polyvalent Jules Ferry, S7) : taux d'emploi à 6 mois 50 % ; taux d'emploi à 12 mois 47 % ; poursuite d'études 45 %\n- Existe en apprentissage : Lycée Jules Ferry, Versailles, 10 places (psup_app:10057)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S7 DEPP-DARES, jeu fr-en-inserjeunes-lycee_pro-formation-fine, BTS",
+       "ids_rendus": [
+        "psup:10053"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 50.0, 'unite': 'pct', 'ligne': \"- **Taux d'emploi à 6 mois : 50 %**\", 'porteurs': [{'id': 'psup:10053', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 50.0}, {'id': 'psup:10053', 'cle': 'insertion.taux_emploi_6m', 'source_id': 'inserjeunes_bts', 'valeur': 50.0}], 'ambigu': False}",
+        "{'valeur': 47.0, 'unite': 'pct', 'ligne': \"- **Taux d'emploi à 12 mois : 47 %**\", 'porteurs': [{'id': 'psup:10053', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 47.0}], 'ambigu': False}",
+        "{'valeur': 45.0, 'unite': 'pct', 'ligne': \"- **Poursuite d'études : 45 %**\", 'porteurs': [{'id': 'psup:10053', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 45.0}], 'ambigu': False}",
+        "{'valeur': 45.0, 'unite': 'pct', 'ligne': \"Concrètement : environ un diplômé sur deux est en emploi dans les 6 mois après le diplôme, et presque autant (45 %) poursuit ses études plutôt que d'entrer directement sur le marché du travail.\", 'porteurs': [{'id': 'psup:10053', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 45.0}], 'ambigu': False}",
+        "{'valeur': 10.0, 'unite': 'places', 'ligne': '- Elle existe aussi en apprentissage dans le même lycée (10 places) [[psup_app:10057]].', 'porteurs': [{'id': 'psup_app:10057', 'cle': 'alternance_lien.capacite', 'source_id': None, 'valeur': 10.0}], 'ambigu': False}",
+        "{'valeur': 29.0, 'unite': 'places', 'ligne': \"- Formation publique et sélective : 29 places, taux d'accès de 15 % à la session 2025 (la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ce n'est pas une probabilité d'être admis).\", 'porteurs': [{'id': 'psup:10053', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 29.0}, {'id': 'psup:10053', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 29.0}, {'id': 'psup:10053', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 29.0}], 'ambigu': False}",
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"- Formation publique et sélective : 29 places, taux d'accès de 15 % à la session 2025 (la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ce n'est pas une probabilité d'être admis).\", 'porteurs': [{'id': 'psup:10053', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': False}",
+        "{'valeur': 0.0, 'unite': 'eur', 'ligne': \"- Droits d'inscription annuels : 0 euro (2026-2027).\", 'porteurs': [{'id': 'psup:10053', 'cle': 'cout.droits_inscription_eur', 'source_id': 'service_public_f36520', 'valeur': 0.0}], 'ambigu': False}"
+       ],
+       "mal_nommes": [
+        "{'valeur': 45.0, 'unite': 'pct', 'ligne': \"Concrètement : environ un diplômé sur deux est en emploi dans les 6 mois après le diplôme, et presque autant (45 %) poursuit ses études plutôt que d'entrer directement sur le marché du travail.\", 'faute': \"chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un chiffre du CIEL\", 'libelle': \"Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))\", 'portee': 'predecesseur', 'id': 'psup:10053'}"
+       ]
+      },
+      {
+       "adosses": [
+        "{'valeur': 50.0, 'unite': 'pct', 'ligne': \"- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 50 %\", 'porteurs': [{'id': 'psup:10053', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 50.0}, {'id': 'psup:10053', 'cle': 'insertion.taux_emploi_6m', 'source_id': 'inserjeunes_bts', 'valeur': 50.0}], 'ambigu': False}",
+        "{'valeur': 47.0, 'unite': 'pct', 'ligne': \"- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 47 %\", 'porteurs': [{'id': 'psup:10053', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 47.0}], 'ambigu': False}",
+        "{'valeur': 45.0, 'unite': 'pct', 'ligne': \"- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 45 %\", 'porteurs': [{'id': 'psup:10053', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 45.0}], 'ambigu': False}",
+        "{'valeur': 45.0, 'unite': 'pct', 'ligne': \"Concrètement, pour les diplômés du BTS SN de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, et 45 % poursuivaient leurs études plutôt que d'entrer directement sur le marché du travail.\", 'porteurs': [{'id': 'psup:10053', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 45.0}], 'ambigu': False}",
+        "{'valeur': 10.0, 'unite': 'places', 'ligne': '- Elle existe aussi en apprentissage dans le même lycée (10 places) [[psup_app:10057]].', 'porteurs': [{'id': 'psup_app:10057', 'cle': 'alternance_lien.capacite', 'source_id': None, 'valeur': 10.0}], 'ambigu': False}",
+        "{'valeur': 29.0, 'unite': 'places', 'ligne': \"- Formation publique et sélective : 29 places (session 2025), taux d'accès de 15 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\", 'porteurs': [{'id': 'psup:10053', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 29.0}, {'id': 'psup:10053', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 29.0}, {'id': 'psup:10053', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 29.0}], 'ambigu': False}",
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"- Formation publique et sélective : 29 places (session 2025), taux d'accès de 15 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\", 'porteurs': [{'id': 'psup:10053', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': False}",
+        "{'valeur': 0.0, 'unite': 'eur', 'ligne': \"- Droits d'inscription annuels : 0 euro (2026-2027).\", 'porteurs': [{'id': 'psup:10053', 'cle': 'cout.droits_inscription_eur', 'source_id': 'service_public_f36520', 'valeur': 0.0}], 'ambigu': False}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Voici ce que je trouve pour le BTS CIEL option A « Informatique et réseaux » du lycée Jules Ferry à Versailles [[psup:10053]].\n\n**L'insertion (InserJeunes, promotions cumulées 2023-2024, Lycée polyvalent Jules Ferry)**\n\nCes chiffres portent sur le **BTS Systèmes numériques option A : informatique et réseaux**, le diplôme prédécesseur du BTS CIEL option A (dernière session en 2024) — le CIEL étant trop récent pour avoir ses propres données :\n\n- **Taux d'emploi à 6 mois : 50 %**\n- **Taux d'emploi à 12 mois : 47 %**\n- **Poursuite d'études : 45 %**\n\nConcrètement : environ un diplômé sur deux est en emploi dans les 6 mois après le diplôme, et presque autant (45 %) poursuit ses études plutôt que d'entrer directement sur le marché du travail.\n\n**À savoir aussi sur cette formation**\n\n- Elle existe aussi en apprentissage dans le même lycée (10 places) [[psup_app:10057]].\n- Formation publique et sélective : 29 places, taux d'accès de 15 % à la session 2025 (la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ce n'est pas une probabilité d'être admis).\n- Droits d'inscription annuels : 0 euro (2026-2027).\n\nSi tu veux, je peux te chercher les poursuites d'études possibles après ce BTS (par exemple les licences ou BUT accessibles), ou comparer ce lycée avec d'autres BTS CIEL des environs.",
+      "Voici ce que je trouve pour le BTS CIEL option A « Informatique et réseaux » du lycée Jules Ferry à Versailles [[psup:10053]].\n\n**L'insertion**\n\nLe BTS CIEL est trop récent pour avoir ses propres données d'insertion. La fiche publie en revanche l'insertion du **BTS Systèmes numériques option A : informatique et réseaux**, son prédécesseur (dernière session en 2024) — ce sont donc des chiffres du BTS SN, pas du BTS CIEL :\n\n- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 50 %\n- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 47 %\n- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 45 %\n\nConcrètement, pour les diplômés du BTS SN de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, et 45 % poursuivaient leurs études plutôt que d'entrer directement sur le marché du travail.\n\n**À savoir aussi sur cette formation**\n\n- Elle existe aussi en apprentissage dans le même lycée (10 places) [[psup_app:10057]].\n- Formation publique et sélective : 29 places (session 2025), taux d'accès de 15 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\n- Droits d'inscription annuels : 0 euro (2026-2027).\n\nSi tu veux, je peux te chercher les poursuites d'études possibles après ce BTS (par exemple les licences ou BUT accessibles), ou comparer ce lycée avec d'autres BTS CIEL des environs."
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.51,
+      "cerveau_et_verification": 12.25,
+      "total": 12.79
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.1,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 416
+      },
+      {
+       "secondes": 0.94,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 317
+      },
+      {
+       "secondes": 5.21,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1329,
+       "raisonnement": 2879
+      },
+      {
+       "secondes": 4.93,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2077,
+       "raisonnement": 1288
+      }
+     ],
+     "etapes": [
+      "je retrouve « BTS CIEL informatique et réseaux lycée Jules Ferry »",
+      "je lis la fiche BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Jules Ferry"
+     ],
+     "reponse_brute": "Voici ce que je trouve pour le BTS CIEL option A « Informatique et réseaux » du lycée Jules Ferry à Versailles [[psup:10053]].\n\n**L'insertion**\n\nLe BTS CIEL est trop récent pour avoir ses propres données d'insertion. La fiche publie en revanche l'insertion du **BTS Systèmes numériques option A : informatique et réseaux**, son prédécesseur (dernière session en 2024) — ce sont donc des chiffres du BTS SN, pas du BTS CIEL :\n\n- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 50 %\n- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 47 %\n- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 45 %\n\nConcrètement, pour les diplômés du BTS SN de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, et 45 % poursuivaient leurs études plutôt que d'entrer directement sur le marché du travail.\n\n**À savoir aussi sur cette formation**\n\n- Elle existe aussi en apprentissage dans le même lycée (10 places) [[psup_app:10057]].\n- Formation publique et sélective : 29 places (session 2025), taux d'accès de 15 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\n- Droits d'inscription annuels : 0 euro (2026-2027).\n\nSi tu veux, je peux te chercher les poursuites d'études possibles après ce BTS (par exemple les licences ou BUT accessibles), ou comparer ce lycée avec d'autres BTS CIEL des environs.",
+     "reponse_rendue": "Voici ce que je trouve pour le BTS CIEL option A « Informatique et réseaux » du lycée Jules Ferry à Versailles.\n\n**L'insertion**\n\nLe BTS CIEL est trop récent pour avoir ses propres données d'insertion. La fiche publie en revanche l'insertion du **BTS Systèmes numériques option A : informatique et réseaux**, son prédécesseur (dernière session en 2024) — ce sont donc des chiffres du BTS SN, pas du BTS CIEL :\n\n- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 50 %\n- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 47 %\n- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 45 %\n\nConcrètement, pour les diplômés du BTS SN de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, et 45 % poursuivaient leurs études plutôt que d'entrer directement sur le marché du travail.\n\n**À savoir aussi sur cette formation**\n\n- Elle existe aussi en apprentissage dans le même lycée (10 places).\n- Formation publique et sélective : 29 places (session 2025), taux d'accès de 15 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\n- Droits d'inscription annuels : 0 euro (2026-2027).\n\nSi tu veux, je peux te chercher les poursuites d'études possibles après ce BTS (par exemple les licences ou BUT accessibles), ou comparer ce lycée avec d'autres BTS CIEL des environs.",
+     "sources_front": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10053",
+       "nom": "psup:10053",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "inserjeunes_bts",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "service_public_f36520"
+       ]
+      },
+      {
+       "source": "base_c",
+       "id": "psup_app:10057",
+       "nom": "psup_app:10057",
+       "sources_ids": [
+        "base_c"
+       ]
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    },
+    {
+     "message": 2,
+     "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+     "reponse": "Voici pour le BTS CIEL option B « Électronique et réseaux » du lycée Jules Ferry à Versailles.\n\n**L'insertion**\n\nComme pour l'option A, le BTS CIEL est trop récent pour avoir ses propres données d'insertion. La fiche publie en revanche l'insertion du **BTS Systèmes numériques option B : électronique et communications**, son prédécesseur (dernière session en 2024) — ce sont donc des chiffres du BTS SN, pas du BTS CIEL :\n\n- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 50 %\n- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 61 %\n- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 28 %\n\nConcrètement, pour les diplômés du BTS SN option B de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, cette part monte à 61 % à 12 mois, et seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour le BTS SN option A).\n\n**À savoir aussi sur cette formation**\n\n- Formation publique et sélective : 29 places (session 2025), taux d'accès de 31 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\n- Répartition des admis (session 2025) : 52 % de bacs professionnels, 45 % de bacs technologiques, 3 % de bacs généraux.\n- Elle existe aussi en apprentissage dans le même lycée.\n\nSi tu hésites entre les deux options, je peux te les comparer côte à côte, ou te chercher les poursuites d'études possibles après chacune.",
+     "erreur": null,
+     "cout_usd": 0.074149,
+     "cout_facture_usd": 0.021411,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2733,
+       "sortie": 36,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 4,
+       "entree": 45672,
+       "sortie": 2222,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 41856
+     },
+     "latence_s": 16.09,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2733,
+       "sortie": 36,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9944,
+       "sortie": 291,
+       "cache": 9152,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10992,
+       "sortie": 107,
+       "cache": 9856,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 12049,
+       "sortie": 821,
+       "cache": 10880,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 12687,
+       "sortie": 1003,
+       "cache": 11968,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "trouver_formation",
+       "arguments": {
+        "commune": "Versailles",
+        "texte": "BTS CIEL électronique et réseaux Jules Ferry"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup_app:10057] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup_app:40651] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:19449] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - Internat obligatoire (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Militaire de Saint-Cyr | Saint-Cyr-l'École (3,8 km) (score 0.67)\n- [psup_app:50303] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Site de formation d'apprentis de l'Institut national supérieur des technologies avancées | Puteaux (10,9 km) (score 0.67)\n- [psup_app:26278] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée DES METIERS LA SALLE ST NICOLAS | Issy-les-Moulineaux (11,7 km) (score 0.67)\n- [psup_app:32793] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée DES METIERS LA SALLE ST NICOLAS | Issy-les-Moulineaux (11,7 km) (score 0.67)\n- [psup:11009] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Agora | Puteaux (11,8 km) (score 0.67)\n- [psup_app:49050] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Paris Ynov Campus | Nanterre (12,7 km) (score 0.67)\n29 candidats ont le même score que le 10e, dont 23 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).",
+       "ids_rendus": [
+        "psup:10053",
+        "psup:10056",
+        "psup_app:10057",
+        "psup_app:40651",
+        "psup:19449",
+        "psup_app:50303",
+        "psup_app:26278",
+        "psup_app:32793",
+        "psup:11009",
+        "psup_app:49050"
+       ]
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "id": "psup:10056"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "[fiche psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Jules Ferry | Versailles (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10056&typeBac=0&originePc=0\n- Candidats ayant postulé : 413 candidats (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Places : 29 places (session 2025, page relevée le 2026-09-25, S1) ; 29 places (session 2024, S2) ; 28 places (session 2023, S3). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, bac général : 3 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 52 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 45 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 31 % (session 2025, S4) ; 22 % (session 2024, S2) ; 41 % (session 2023, S3). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Insertion (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option), Lycée polyvalent Jules Ferry, S5) : taux d'emploi à 6 mois 50 % ; taux d'emploi à 12 mois 61 % ; poursuite d'études 28 %\n- 21 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, Droits d'inscription annuels, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, Part de filles, et 9 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S5 DEPP-DARES, jeu fr-en-inserjeunes-lycee_pro-formation-fine, BTS",
+       "ids_rendus": [
+        "psup:10056"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 50.0, 'unite': 'pct', 'ligne': \"- **Taux d'emploi à 6 mois** : 50 %\", 'porteurs': [{'id': 'psup:10053', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 50.0}, {'id': 'psup:10053', 'cle': 'insertion.taux_emploi_6m', 'source_id': 'inserjeunes_bts', 'valeur': 50.0}, {'id': 'psup:10056', 'cle': 'insertion.taux_emploi_6m', 'source_id': 'inserjeunes_bts', 'valeur': 50.0}], 'ambigu': True}",
+        "{'valeur': 61.0, 'unite': 'pct', 'ligne': \"- **Taux d'emploi à 12 mois** : 61 %\", 'porteurs': [{'id': 'psup:10056', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 61.0}], 'ambigu': False}",
+        "{'valeur': 28.0, 'unite': 'pct', 'ligne': \"- **Poursuite d'études** : 28 %\", 'porteurs': [{'id': 'psup:10053', 'cle': 'part_boursiers@2024', 'source_id': 'parcoursup_2024', 'valeur': 28.0}, {'id': 'psup:10056', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 28.0}], 'ambigu': True}",
+        "{'valeur': 61.0, 'unite': 'pct', 'ligne': \"Concrètement : environ un diplômé sur deux était en emploi dans les 6 mois, et cette part monte à 61 % à 12 mois. Seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour l'option A).\", 'porteurs': [{'id': 'psup:10056', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 61.0}], 'ambigu': False}",
+        "{'valeur': 28.0, 'unite': 'pct', 'ligne': \"Concrètement : environ un diplômé sur deux était en emploi dans les 6 mois, et cette part monte à 61 % à 12 mois. Seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour l'option A).\", 'porteurs': [{'id': 'psup:10053', 'cle': 'part_boursiers@2024', 'source_id': 'parcoursup_2024', 'valeur': 28.0}, {'id': 'psup:10056', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 28.0}], 'ambigu': True}",
+        "{'valeur': 45.0, 'unite': 'pct', 'ligne': \"Concrètement : environ un diplômé sur deux était en emploi dans les 6 mois, et cette part monte à 61 % à 12 mois. Seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour l'option A).\", 'porteurs': [{'id': 'psup:10053', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 45.0}, {'id': 'psup:10056', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 45.0}], 'ambigu': True}",
+        "{'valeur': 29.0, 'unite': 'places', 'ligne': \"- Formation publique et sélective : 29 places (session 2025), taux d'accès de 31 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\", 'porteurs': [{'id': 'psup:10053', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 29.0}, {'id': 'psup:10053', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 29.0}, {'id': 'psup:10053', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 29.0}, {'id': 'psup:10056', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 29.0}, {'id': 'psup:10056', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 29.0}], 'ambigu': True}",
+        "{'valeur': 31.0, 'unite': 'pct', 'ligne': \"- Formation publique et sélective : 29 places (session 2025), taux d'accès de 31 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\", 'porteurs': [{'id': 'psup:10053', 'cle': 'part_acces_techno@2025', 'source_id': 'parcoursup_2025', 'valeur': 31.0}, {'id': 'psup:10056', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 31.0}], 'ambigu': True}",
+        "{'valeur': 52.0, 'unite': 'pct', 'ligne': '- Répartition des admis (session 2025) : 52 % de bacs professionnels, 45 % de bacs technologiques, 3 % de bacs généraux.', 'porteurs': [{'id': 'psup:10056', 'cle': 'repartition_admis_bac_pro@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 52.0}], 'ambigu': False}",
+        "{'valeur': 45.0, 'unite': 'pct', 'ligne': '- Répartition des admis (session 2025) : 52 % de bacs professionnels, 45 % de bacs technologiques, 3 % de bacs généraux.', 'porteurs': [{'id': 'psup:10053', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 45.0}, {'id': 'psup:10056', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 45.0}], 'ambigu': True}",
+        "{'valeur': 3.0, 'unite': 'pct', 'ligne': '- Répartition des admis (session 2025) : 52 % de bacs professionnels, 45 % de bacs technologiques, 3 % de bacs généraux.', 'porteurs': [{'id': 'psup:10053', 'cle': 'part_admis_debut_pp@2025', 'source_id': 'parcoursup_2025', 'valeur': 3.0}, {'id': 'psup:10056', 'cle': 'repartition_admis_bac_general@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 3.0}], 'ambigu': True}"
+       ],
+       "mal_nommes": [
+        "{'valeur': 61.0, 'unite': 'pct', 'ligne': \"Concrètement : environ un diplômé sur deux était en emploi dans les 6 mois, et cette part monte à 61 % à 12 mois. Seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour l'option A).\", 'faute': \"chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un chiffre du CIEL\", 'libelle': \"Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))\", 'portee': 'predecesseur', 'id': 'psup:10056'}"
+       ]
+      },
+      {
+       "adosses": [
+        "{'valeur': 50.0, 'unite': 'pct', 'ligne': \"- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 50 %\", 'porteurs': [{'id': 'psup:10053', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 50.0}, {'id': 'psup:10053', 'cle': 'insertion.taux_emploi_6m', 'source_id': 'inserjeunes_bts', 'valeur': 50.0}, {'id': 'psup:10056', 'cle': 'insertion.taux_emploi_6m', 'source_id': 'inserjeunes_bts', 'valeur': 50.0}], 'ambigu': True}",
+        "{'valeur': 61.0, 'unite': 'pct', 'ligne': \"- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 61 %\", 'porteurs': [{'id': 'psup:10056', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 61.0}], 'ambigu': False}",
+        "{'valeur': 28.0, 'unite': 'pct', 'ligne': \"- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 28 %\", 'porteurs': [{'id': 'psup:10053', 'cle': 'part_boursiers@2024', 'source_id': 'parcoursup_2024', 'valeur': 28.0}, {'id': 'psup:10056', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 28.0}], 'ambigu': True}",
+        "{'valeur': 61.0, 'unite': 'pct', 'ligne': \"Concrètement, pour les diplômés du BTS SN option B de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, cette part monte à 61 % à 12 mois, et seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour le BTS SN option A).\", 'porteurs': [{'id': 'psup:10056', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 61.0}], 'ambigu': False}",
+        "{'valeur': 28.0, 'unite': 'pct', 'ligne': \"Concrètement, pour les diplômés du BTS SN option B de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, cette part monte à 61 % à 12 mois, et seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour le BTS SN option A).\", 'porteurs': [{'id': 'psup:10053', 'cle': 'part_boursiers@2024', 'source_id': 'parcoursup_2024', 'valeur': 28.0}, {'id': 'psup:10056', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 28.0}], 'ambigu': True}",
+        "{'valeur': 45.0, 'unite': 'pct', 'ligne': \"Concrètement, pour les diplômés du BTS SN option B de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, cette part monte à 61 % à 12 mois, et seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour le BTS SN option A).\", 'porteurs': [{'id': 'psup:10053', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 45.0}, {'id': 'psup:10056', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 45.0}], 'ambigu': True}",
+        "{'valeur': 29.0, 'unite': 'places', 'ligne': \"- Formation publique et sélective : 29 places (session 2025), taux d'accès de 31 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\", 'porteurs': [{'id': 'psup:10053', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 29.0}, {'id': 'psup:10053', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 29.0}, {'id': 'psup:10053', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 29.0}, {'id': 'psup:10056', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 29.0}, {'id': 'psup:10056', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 29.0}], 'ambigu': True}",
+        "{'valeur': 31.0, 'unite': 'pct', 'ligne': \"- Formation publique et sélective : 29 places (session 2025), taux d'accès de 31 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\", 'porteurs': [{'id': 'psup:10053', 'cle': 'part_acces_techno@2025', 'source_id': 'parcoursup_2025', 'valeur': 31.0}, {'id': 'psup:10056', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 31.0}], 'ambigu': True}",
+        "{'valeur': 52.0, 'unite': 'pct', 'ligne': '- Répartition des admis (session 2025) : 52 % de bacs professionnels, 45 % de bacs technologiques, 3 % de bacs généraux.', 'porteurs': [{'id': 'psup:10056', 'cle': 'repartition_admis_bac_pro@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 52.0}], 'ambigu': False}",
+        "{'valeur': 45.0, 'unite': 'pct', 'ligne': '- Répartition des admis (session 2025) : 52 % de bacs professionnels, 45 % de bacs technologiques, 3 % de bacs généraux.', 'porteurs': [{'id': 'psup:10053', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 45.0}, {'id': 'psup:10056', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 45.0}], 'ambigu': True}",
+        "{'valeur': 3.0, 'unite': 'pct', 'ligne': '- Répartition des admis (session 2025) : 52 % de bacs professionnels, 45 % de bacs technologiques, 3 % de bacs généraux.', 'porteurs': [{'id': 'psup:10053', 'cle': 'part_admis_debut_pp@2025', 'source_id': 'parcoursup_2025', 'valeur': 3.0}, {'id': 'psup:10056', 'cle': 'repartition_admis_bac_general@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 3.0}], 'ambigu': True}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Voici pour le BTS CIEL option B « Électronique et réseaux » du lycée Jules Ferry à Versailles [[psup:10056]].\n\n**L'insertion**\n\nComme pour l'option A, le BTS CIEL est trop récent pour avoir ses propres données : la fiche publie l'insertion de son prédécesseur, le **BTS Systèmes numériques option B : électronique et communications** (dernière session en 2024). Chiffres pour ce lycée, promotions cumulées 2023-2024 (InserJeunes) :\n\n- **Taux d'emploi à 6 mois** : 50 %\n- **Taux d'emploi à 12 mois** : 61 %\n- **Poursuite d'études** : 28 %\n\nConcrètement : environ un diplômé sur deux était en emploi dans les 6 mois, et cette part monte à 61 % à 12 mois. Seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour l'option A).\n\n**À savoir aussi sur cette formation**\n\n- Formation publique et sélective : 29 places (session 2025), taux d'accès de 31 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\n- Répartition des admis (session 2025) : 52 % de bacs professionnels, 45 % de bacs technologiques, 3 % de bacs généraux.\n- Elle existe aussi en apprentissage dans le même lycée.\n\nRappel : ces chiffres d'insertion sont ceux du BTS SN option B, pas du BTS CIEL option B lui-même. Si tu hésites entre les deux options, je peux te les comparer côte à côte, ou te chercher les poursuites d'études possibles après chacune.",
+      "Voici pour le BTS CIEL option B « Électronique et réseaux » du lycée Jules Ferry à Versailles [[psup:10056]].\n\n**L'insertion**\n\nComme pour l'option A, le BTS CIEL est trop récent pour avoir ses propres données d'insertion. La fiche publie en revanche l'insertion du **BTS Systèmes numériques option B : électronique et communications**, son prédécesseur (dernière session en 2024) — ce sont donc des chiffres du BTS SN, pas du BTS CIEL :\n\n- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 50 %\n- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 61 %\n- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 28 %\n\nConcrètement, pour les diplômés du BTS SN option B de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, cette part monte à 61 % à 12 mois, et seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour le BTS SN option A).\n\n**À savoir aussi sur cette formation**\n\n- Formation publique et sélective : 29 places (session 2025), taux d'accès de 31 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\n- Répartition des admis (session 2025) : 52 % de bacs professionnels, 45 % de bacs technologiques, 3 % de bacs généraux.\n- Elle existe aussi en apprentissage dans le même lycée.\n\nSi tu hésites entre les deux options, je peux te les comparer côte à côte, ou te chercher les poursuites d'études possibles après chacune."
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.59,
+      "cerveau_et_verification": 15.45,
+      "total": 16.09
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.2,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1007
+      },
+      {
+       "secondes": 0.92,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 380
+      },
+      {
+       "secondes": 2.62,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1519,
+       "raisonnement": 1447
+      },
+      {
+       "secondes": 10.62,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2245,
+       "raisonnement": 1210
+      }
+     ],
+     "etapes": [
+      "je retrouve « BTS CIEL électronique et réseaux Jules Ferry »",
+      "je lis la fiche BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux, Lycée Jules Ferry"
+     ],
+     "reponse_brute": "Voici pour le BTS CIEL option B « Électronique et réseaux » du lycée Jules Ferry à Versailles [[psup:10056]].\n\n**L'insertion**\n\nComme pour l'option A, le BTS CIEL est trop récent pour avoir ses propres données d'insertion. La fiche publie en revanche l'insertion du **BTS Systèmes numériques option B : électronique et communications**, son prédécesseur (dernière session en 2024) — ce sont donc des chiffres du BTS SN, pas du BTS CIEL :\n\n- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 50 %\n- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 61 %\n- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 28 %\n\nConcrètement, pour les diplômés du BTS SN option B de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, cette part monte à 61 % à 12 mois, et seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour le BTS SN option A).\n\n**À savoir aussi sur cette formation**\n\n- Formation publique et sélective : 29 places (session 2025), taux d'accès de 31 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\n- Répartition des admis (session 2025) : 52 % de bacs professionnels, 45 % de bacs technologiques, 3 % de bacs généraux.\n- Elle existe aussi en apprentissage dans le même lycée.\n\nSi tu hésites entre les deux options, je peux te les comparer côte à côte, ou te chercher les poursuites d'études possibles après chacune.",
+     "reponse_rendue": "Voici pour le BTS CIEL option B « Électronique et réseaux » du lycée Jules Ferry à Versailles.\n\n**L'insertion**\n\nComme pour l'option A, le BTS CIEL est trop récent pour avoir ses propres données d'insertion. La fiche publie en revanche l'insertion du **BTS Systèmes numériques option B : électronique et communications**, son prédécesseur (dernière session en 2024) — ce sont donc des chiffres du BTS SN, pas du BTS CIEL :\n\n- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 50 %\n- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 61 %\n- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 28 %\n\nConcrètement, pour les diplômés du BTS SN option B de ce lycée (promotions cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, cette part monte à 61 % à 12 mois, et seuls 28 % poursuivaient leurs études — c'est une formation qui mène plus souvent directement à l'emploi que l'option A du même lycée (45 % de poursuite d'études pour le BTS SN option A).\n\n**À savoir aussi sur cette formation**\n\n- Formation publique et sélective : 29 places (session 2025), taux d'accès de 31 % (session 2025) — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé ; ce n'est pas une probabilité d'être admis.\n- Répartition des admis (session 2025) : 52 % de bacs professionnels, 45 % de bacs technologiques, 3 % de bacs généraux.\n- Elle existe aussi en apprentissage dans le même lycée.\n\nSi tu hésites entre les deux options, je peux te les comparer côte à côte, ou te chercher les poursuites d'études possibles après chacune.",
+     "sources_front": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10053",
+       "nom": "psup:10053",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "inserjeunes_bts",
+        "parcoursup_2024",
+        "parcoursup_2023",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "inserjeunes_bts",
+       "id": "psup:10056",
+       "nom": "psup:10056",
+       "sources_ids": [
+        "inserjeunes_bts",
+        "page_publique_parcoursup",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  },
+  {
+   "id": "M5",
+   "conversation_id": "metiers-v06-v2i-p2-m5-16c75e17a438",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je cherche un BTS CIEL près d'Albi, il y a de l'emploi après ?",
+     "reponse": "Voici ce que j'ai trouvé autour d'Albi (rayon de 50 km) : **6 formations BTS CIEL**, au lycée Louis Rascol à Albi et au lycée De La Salle à Castres.\n\n## Les formations\n\n**À Albi, au lycée Louis Rascol (public) :**\n- Option A « Informatique et réseaux » : 30 places, taux d'accès 53 % (session 2025), 427 candidats ont postulé\n- Option B « Électronique et réseaux » : 24 places, taux d'accès 74 % (session 2025), 183 candidats ont postulé\n- Les deux options existent aussi en apprentissage : option A et option B, avec 5 places chacune (session 2025)\n\n**À Castres (37 km), au lycée De La Salle (privé) :**\n- Option A « Informatique et réseaux » : 15 places (session 2025). Le taux d'accès et la répartition des admis ne sont pas publiés pour cette formation, et son insertion n'est pas encore disponible : c'est la première session du BTS CIEL (2025), et InserJeunes ne publie pas non plus son prédécesseur dans ce lycée.\n- La même option en apprentissage : 12 places (session 2025)\n\n## L'emploi après\n\nPour le lycée Louis Rascol, InserJeunes publie l'insertion du BTS systèmes numériques (SN), le prédécesseur du CIEL (dernière session en 2024), promotions cumulées 2023-2024 :\n- **Option A (informatique et réseaux)** : taux d'emploi à 6 mois 38 %, taux d'emploi à 12 mois 59 %, poursuite d'études 44 %\n- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, taux d'emploi à 12 mois 64 %, poursuite d'études 39 %\n\nPour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\n\n## Les métiers accessibles\n\nLe BTS CIEL option A est la formation minimale indiquée par l'Onisep pour plusieurs métiers de niveau bac+2 : administrateur/trice de réseaux, hotliner/euse, informaticien/ne industriel/le, technicien/ne de maintenance en informatique et technicien/ne télécoms et réseaux.\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nTu es en terminale ? Dis-moi ta voie de bac (générale, techno STI2D, pro...) et je pourrai te dire vers quelle option tu as le plus de chances d'être bien positionné — l'option A d'Albi recrute par exemple 41 % de bacs technologiques et 37 % de bacs pro (session 2025).\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "erreur": null,
+     "cout_usd": 0.108014,
+     "cout_facture_usd": 0.049873,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2074,
+       "sortie": 30,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 5,
+       "entree": 61103,
+       "sortie": 5032,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 46144
+     },
+     "latence_s": 19.12,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2074,
+       "sortie": 30,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9234,
+       "sortie": 1237,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10060,
+       "sortie": 336,
+       "cache": 9152,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 13414,
+       "sortie": 965,
+       "cache": 9984,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 13775,
+       "sortie": 856,
+       "cache": 13312,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 14620,
+       "sortie": 1638,
+       "cache": 13696,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "intitule_contient": "CIEL",
+        "pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 50}",
+        "types": [
+         "bts"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"intitule_contient\": \"CIEL\", \"pres_de\": {\"code_insee\": \"81004\", \"commune\": \"Albi\", \"rayon_km\": 50.0, \"mesure\": \"à vol d'oiseau, jusqu'au centre de la commune\"}, \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n6 formation(s) trouvée(s)\n- [psup_app:19851] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage | Lycée Louis Rascol | Albi | 1,7 km : Places : 5 places (session 2025, S1)\n- [psup_app:19849] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux - en apprentissage | Lycée Louis Rascol | Albi | 1,8 km : Places : 5 places (session 2025, S1)\n- [psup:10260] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Louis Rascol | Albi | 1,8 km : Places : 30 places (session 2025, page relevée le 2026-09-25, S2) ; Taux d'accès : 53 % (session 2025, S3)\n- [psup:10263] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Louis Rascol | Albi | 1,8 km : Places : 24 places (session 2025, page relevée le 2026-09-25, S2) ; Taux d'accès : 74 % (session 2025, S3)\n- [psup:50456] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée De La Salle Castres | Castres | 36,7 km : Places : 15 places (session 2025, page relevée le 2026-09-25, S2) ; Taux d'accès : non disponible (session 2025, la source ne publie pas cette valeur pour cette formation (champ vide))\n- [psup_app:43869] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage | Lycée De La Salle Castres | Castres | 36,7 km : Places : 12 places (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-parcoursup, session 2025",
+       "ids_rendus": [
+        "psup_app:19851",
+        "psup_app:19849",
+        "psup:10260",
+        "psup:10263",
+        "psup:50456",
+        "psup_app:43869"
+       ]
+      },
+      {
+       "nom": "mettre_a_jour_profil",
+       "arguments": {
+        "zone_visee": [
+         "Albi"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Profil enregistré : {\"zone_visee\": [{\"commune\": \"Albi\", \"code_insee\": \"81004\"}]}",
+       "ids_rendus": []
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "ids": [
+         "psup:10260",
+         "psup:10263",
+         "psup:50456",
+         "psup_app:19851",
+         "psup_app:19849"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Définitions données une fois par notion, avec la première fiche qui la porte.\n\n[fiche psup:10260] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Louis Rascol | Albi (Tarn) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10260&typeBac=0&originePc=0\n- Candidats ayant postulé : 427 candidats (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; 30 places (session 2024, S2) ; 30 places (session 2023, S3). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, bac général : 22 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 37 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 41 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 53 % (session 2025, S4) ; 57 % (session 2024, S2) ; 41 % (session 2023, S3). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Insertion (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option), Lycée polyvalent Louis Rascol - Lycée des métiers : produits, production automatisée et gestion en PME, S5) : taux d'emploi à 6 mois 38 % ; taux d'emploi à 12 mois 59 % ; poursuite d'études 44 %\n- 21 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, Droits d'inscription annuels, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, Part de filles, et 9 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S5 DEPP-DARES, jeu fr-en-inserjeunes-lycee_pro-formation-fine, BTS\n\n---\n\n[fiche psup:10263] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Louis Rascol | Albi (Tarn) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10263&typeBac=0&originePc=0\n- Candidats ayant postulé : 183 candidats (session 2025, page relevée le 2026-09-25, S1)\n- Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; 24 places (session 2024, S2) ; 24 places (session 2023, S3)\n- Répartition des admis, bac général : 38 % (session 2025, page relevée le 2026-09-25, S1)\n- Répartition des admis, bac professionnel : 33 % (session 2025, page relevée le 2026-09-25, S1)\n- Répartition des admis, bac technologique : 29 % (session 2025, page relevée le 2026-09-25, S1)\n- Taux d'accès : 74 % (session 2025, S4) ; 73 % (session 2024, S2) ; 65 % (session 2023, S3)\n- Insertion (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option), Lycée polyvalent Louis Rascol - Lycée des métiers : produits, production automatisée et gestion en PME, S5) : taux d'emploi à 6 mois 46 % ; taux d'emploi à 12 mois 64 % ; poursuite d'études 39 %\n- 21 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, Droits d'inscription annuels, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, Part de filles, et 9 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S5 DEPP-DARES, jeu fr-en-inserjeunes-lycee_pro-formation-fine, BTS\n\n---\n\n[fiche psup:50456] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée De La Salle Castres | Castres (Tarn) | Privé | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=50456&typeBac=0&originePc=0\n- Candidats ayant postulé : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation)\n- Insertion professionnelle : non disponible (cumul 2023-2024, InserJeunes ne publie pas encore ce BTS (première session en 2025), ni le BTS systèmes numériques (SN), son prédécesseur, de la même option dans ce lycée). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; non disponible (session 2024, formation absente du jeu Parcoursup 2024) ; non disponible (session 2023, formation absente du jeu Parcoursup 2023)\n- Répartition des admis, bac général : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation)\n- Répartition des admis, bac professionnel : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation)\n- Répartition des admis, bac technologique : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation)\n- Taux d'accès : non disponible (session 2025, la source ne publie pas cette valeur pour cette formation (champ vide)) ; non disponible (session 2024, formation absente du jeu Parcoursup 2024) ; non disponible (session 2023, formation absente du jeu Parcoursup 2023)\n- 20 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, Part de filles, Part d'admis de la même académie, et 8 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 DEPP-DARES, jeu fr-en-inserjeunes-lycee_pro-formation-fine, BTS ; S3 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S4 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025\n\n---\n\n[fiche psup_app:19851] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage | spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Louis Rascol | Albi (Tarn) | Public | formation sélective | en apprentissage | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=19851&typeBac=0&originePc=0\n- Insertion professionnelle : non disponible (l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire))\n- Places : 5 places (session 2025, S1)\n- 8 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Gratuit pour l'apprenti, Texte publié par la source, Fiche publique de la session en cours, Propositions d'admission, Refus après examen du dossier, Refus faute de place, Candidats en recherche de contrat, Candidats (vœux)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025\n\n---\n\n[fiche psup_app:19849] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux - en apprentissage | spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Louis Rascol | Albi (Tarn) | Public | formation sélective | en apprentissage | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=19849&typeBac=0&originePc=0\n- Insertion professionnelle : non disponible (l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire))\n- Places : 5 places (session 2025, S1)\n- 8 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Gratuit pour l'apprenti, Texte publié par la source, Fiche publique de la session en cours, Propositions d'admission, Refus après examen du dossier, Refus faute de place, Candidats en recherche de contrat, Candidats (vœux)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025",
+       "ids_rendus": [
+        "psup:10260",
+        "psup:10263",
+        "psup:50456",
+        "psup_app:19851",
+        "psup_app:19849"
+       ]
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "id": "psup:10260"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métiers de [psup:10260] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-776cd1d1]] administrateur/trice de réseaux (niveau d'accès au métier : bac + 2 ; sa fiche en cite 29)\n- [[m-ae7b20ae]] hotliner/euse (téléassistant/e en informatique) (niveau d'accès au métier : bac + 2 ; sa fiche en cite 8)\n- [[m-29e672d8]] informaticien/ne industriel/le (niveau d'accès au métier : bac + 2 ; sa fiche en cite 23)\n- [[m-c595e5cb]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 18)\n- [[m-649f66f6]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2 ; sa fiche en cite 15)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 30.0, 'unite': 'places', 'ligne': \"- Option A « Informatique et réseaux » [[psup:10260]] : 30 places, taux d'accès 53 % (session 2025), 427 candidats ont postulé\", 'porteurs': [{'id': 'psup:10260', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 30.0}, {'id': 'psup:10260', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 30.0}, {'id': 'psup:10260', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 30.0}, {'id': 'psup:10260', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 30.0}], 'ambigu': False}",
+        "{'valeur': 53.0, 'unite': 'pct', 'ligne': \"- Option A « Informatique et réseaux » [[psup:10260]] : 30 places, taux d'accès 53 % (session 2025), 427 candidats ont postulé\", 'porteurs': [{'id': 'psup:10260', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 53.0}, {'id': 'psup:10260', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 53.0}], 'ambigu': False}",
+        "{'valeur': 24.0, 'unite': 'places', 'ligne': \"- Option B « Électronique et réseaux » [[psup:10263]] : 24 places, taux d'accès 74 % (session 2025), 183 candidats ont postulé\", 'porteurs': [{'id': 'psup:10263', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}, {'id': 'psup:10263', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 24.0}, {'id': 'psup:10263', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 24.0}, {'id': 'psup:10263', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}], 'ambigu': False}",
+        "{'valeur': 74.0, 'unite': 'pct', 'ligne': \"- Option B « Électronique et réseaux » [[psup:10263]] : 24 places, taux d'accès 74 % (session 2025), 183 candidats ont postulé\", 'porteurs': [{'id': 'psup:10263', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 74.0}, {'id': 'psup:10263', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 74.0}], 'ambigu': False}",
+        "{'valeur': 5.0, 'unite': 'places', 'ligne': '- Les deux options existent aussi en apprentissage : option A [[psup_app:19851]] et option B [[psup_app:19849]], avec 5 places chacune (session 2025)', 'porteurs': [{'id': 'psup_app:19851', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 5.0}, {'id': 'psup_app:19849', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 5.0}, {'id': 'psup_app:19851', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 5.0}, {'id': 'psup_app:19849', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 5.0}], 'ambigu': True}",
+        "{'valeur': 15.0, 'unite': 'places', 'ligne': \"- Option A « Informatique et réseaux » [[psup:50456]] : 15 places (session 2025). Le taux d'accès et la répartition des admis ne sont pas publiés pour cette formation, et son insertion n'est pas encore disponible : c'est la première session du BTS CIEL (2025), et InserJeunes ne publie pas non plus son prédécesseur dans ce lycée.\", 'porteurs': [{'id': 'psup:50456', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 15.0}, {'id': 'psup:50456', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 15.0}], 'ambigu': False}",
+        "{'valeur': 12.0, 'unite': 'places', 'ligne': '- La même option en apprentissage [[psup_app:43869]] : 12 places (session 2025)', 'porteurs': [{'id': 'psup_app:43869', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 12.0}], 'ambigu': False}",
+        "{'valeur': 38.0, 'unite': 'pct', 'ligne': \"- **Option A (informatique et réseaux)** : taux d'emploi à 6 mois 38 %, à 12 mois 59 %, poursuite d'études 44 %\", 'porteurs': [{'id': 'psup:10260', 'cle': 'insertion.taux_emploi_6m', 'source_id': 'inserjeunes_bts', 'valeur': 38.0}, {'id': 'psup:10263', 'cle': 'repartition_admis_bac_general@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 38.0}], 'ambigu': True}",
+        "{'valeur': 59.0, 'unite': 'pct', 'ligne': \"- **Option A (informatique et réseaux)** : taux d'emploi à 6 mois 38 %, à 12 mois 59 %, poursuite d'études 44 %\", 'porteurs': [{'id': 'psup:10260', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 59.0}], 'ambigu': False}",
+        "{'valeur': 44.0, 'unite': 'pct', 'ligne': \"- **Option A (informatique et réseaux)** : taux d'emploi à 6 mois 38 %, à 12 mois 59 %, poursuite d'études 44 %\", 'porteurs': [{'id': 'psup:10260', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 44.0}], 'ambigu': False}",
+        "{'valeur': 46.0, 'unite': 'pct', 'ligne': \"- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, à 12 mois 59 %... pardon, 64 %, poursuite d'études 39 %\", 'porteurs': [{'id': 'psup:10263', 'cle': 'insertion.taux_emploi_6m', 'source_id': 'inserjeunes_bts', 'valeur': 46.0}], 'ambigu': False}",
+        "{'valeur': 59.0, 'unite': 'pct', 'ligne': \"- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, à 12 mois 59 %... pardon, 64 %, poursuite d'études 39 %\", 'porteurs': [{'id': 'psup:10260', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 59.0}], 'ambigu': False}",
+        "{'valeur': 64.0, 'unite': 'pct', 'ligne': \"- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, à 12 mois 59 %... pardon, 64 %, poursuite d'études 39 %\", 'porteurs': [{'id': 'psup:10263', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 64.0}], 'ambigu': False}",
+        "{'valeur': 39.0, 'unite': 'pct', 'ligne': \"- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, à 12 mois 59 %... pardon, 64 %, poursuite d'études 39 %\", 'porteurs': [{'id': 'psup:10263', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 39.0}], 'ambigu': False}",
+        "{'valeur': 41.0, 'unite': 'pct', 'ligne': \"Tu es en terminale ? Dis-moi ta voie de bac (générale, techno STI2D, pro...) et je pourrai te dire vers quelle option tu as le plus de chances d'être bien positionné — l'option A d'Albi recrute par exemple 41 % de bacs technologiques et 37 % de bacs pro (session 2025).\", 'porteurs': [{'id': 'psup:10260', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 41.0}, {'id': 'psup:10260', 'cle': 'taux_acces@2023', 'source_id': 'parcoursup_2023', 'valeur': 41.0}], 'ambigu': False}",
+        "{'valeur': 37.0, 'unite': 'pct', 'ligne': \"Tu es en terminale ? Dis-moi ta voie de bac (générale, techno STI2D, pro...) et je pourrai te dire vers quelle option tu as le plus de chances d'être bien positionné — l'option A d'Albi recrute par exemple 41 % de bacs technologiques et 37 % de bacs pro (session 2025).\", 'porteurs': [{'id': 'psup:10260', 'cle': 'repartition_admis_bac_pro@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 37.0}], 'ambigu': False}",
+        "{'valeur': 427.0, 'unite': 'effectif', 'ligne': \"- Option A « Informatique et réseaux » [[psup:10260]] : 30 places, taux d'accès 53 % (session 2025), 427 candidats ont postulé\", 'porteurs': [{'id': 'psup:10260', 'cle': 'candidats_ont_postule@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 427.0}], 'ambigu': False}",
+        "{'valeur': 183.0, 'unite': 'effectif', 'ligne': \"- Option B « Électronique et réseaux » [[psup:10263]] : 24 places, taux d'accès 74 % (session 2025), 183 candidats ont postulé\", 'porteurs': [{'id': 'psup:10263', 'cle': 'candidats_ont_postule@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 183.0}], 'ambigu': False}"
+       ],
+       "non_adosses": [
+        "{'valeur': 6.0, 'unite': 'effectif', 'ligne': \"Donc oui, il y a de l'emploi : environ 6 diplômés sur 10 en emploi 12 mois après la sortie, et 4 sur 10 environ poursuivent leurs études (souvent vers un BUT ou une licence pro). Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\"}"
+       ]
+      },
+      {
+       "adosses": [
+        "{'valeur': 30.0, 'unite': 'places', 'ligne': \"- Option A « Informatique et réseaux » [[psup:10260]] : 30 places, taux d'accès 53 % (session 2025), 427 candidats ont postulé\", 'porteurs': [{'id': 'psup:10260', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 30.0}, {'id': 'psup:10260', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 30.0}, {'id': 'psup:10260', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 30.0}, {'id': 'psup:10260', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 30.0}], 'ambigu': False}",
+        "{'valeur': 53.0, 'unite': 'pct', 'ligne': \"- Option A « Informatique et réseaux » [[psup:10260]] : 30 places, taux d'accès 53 % (session 2025), 427 candidats ont postulé\", 'porteurs': [{'id': 'psup:10260', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 53.0}, {'id': 'psup:10260', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 53.0}], 'ambigu': False}",
+        "{'valeur': 24.0, 'unite': 'places', 'ligne': \"- Option B « Électronique et réseaux » [[psup:10263]] : 24 places, taux d'accès 74 % (session 2025), 183 candidats ont postulé\", 'porteurs': [{'id': 'psup:10263', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}, {'id': 'psup:10263', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 24.0}, {'id': 'psup:10263', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 24.0}, {'id': 'psup:10263', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}], 'ambigu': False}",
+        "{'valeur': 74.0, 'unite': 'pct', 'ligne': \"- Option B « Électronique et réseaux » [[psup:10263]] : 24 places, taux d'accès 74 % (session 2025), 183 candidats ont postulé\", 'porteurs': [{'id': 'psup:10263', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 74.0}, {'id': 'psup:10263', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 74.0}], 'ambigu': False}",
+        "{'valeur': 5.0, 'unite': 'places', 'ligne': '- Les deux options existent aussi en apprentissage : option A [[psup_app:19851]] et option B [[psup_app:19849]], avec 5 places chacune (session 2025)', 'porteurs': [{'id': 'psup_app:19851', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 5.0}, {'id': 'psup_app:19849', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 5.0}, {'id': 'psup_app:19851', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 5.0}, {'id': 'psup_app:19849', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 5.0}], 'ambigu': True}",
+        "{'valeur': 15.0, 'unite': 'places', 'ligne': \"- Option A « Informatique et réseaux » [[psup:50456]] : 15 places (session 2025). Le taux d'accès et la répartition des admis ne sont pas publiés pour cette formation, et son insertion n'est pas encore disponible : c'est la première session du BTS CIEL (2025), et InserJeunes ne publie pas non plus son prédécesseur dans ce lycée.\", 'porteurs': [{'id': 'psup:50456', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 15.0}, {'id': 'psup:50456', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 15.0}], 'ambigu': False}",
+        "{'valeur': 12.0, 'unite': 'places', 'ligne': '- La même option en apprentissage [[psup_app:43869]] : 12 places (session 2025)', 'porteurs': [{'id': 'psup_app:43869', 'cle': 'places@2025', 'source_id': 'parcoursup_apprentissage_2025', 'valeur': 12.0}], 'ambigu': False}",
+        "{'valeur': 38.0, 'unite': 'pct', 'ligne': \"- **Option A (informatique et réseaux)** : taux d'emploi à 6 mois 38 %, taux d'emploi à 12 mois 59 %, poursuite d'études 44 %\", 'porteurs': [{'id': 'psup:10260', 'cle': 'insertion.taux_emploi_6m', 'source_id': 'inserjeunes_bts', 'valeur': 38.0}, {'id': 'psup:10263', 'cle': 'repartition_admis_bac_general@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 38.0}], 'ambigu': True}",
+        "{'valeur': 59.0, 'unite': 'pct', 'ligne': \"- **Option A (informatique et réseaux)** : taux d'emploi à 6 mois 38 %, taux d'emploi à 12 mois 59 %, poursuite d'études 44 %\", 'porteurs': [{'id': 'psup:10260', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 59.0}], 'ambigu': False}",
+        "{'valeur': 44.0, 'unite': 'pct', 'ligne': \"- **Option A (informatique et réseaux)** : taux d'emploi à 6 mois 38 %, taux d'emploi à 12 mois 59 %, poursuite d'études 44 %\", 'porteurs': [{'id': 'psup:10260', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 44.0}], 'ambigu': False}",
+        "{'valeur': 46.0, 'unite': 'pct', 'ligne': \"- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, taux d'emploi à 12 mois 64 %, poursuite d'études 39 %\", 'porteurs': [{'id': 'psup:10263', 'cle': 'insertion.taux_emploi_6m', 'source_id': 'inserjeunes_bts', 'valeur': 46.0}], 'ambigu': False}",
+        "{'valeur': 64.0, 'unite': 'pct', 'ligne': \"- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, taux d'emploi à 12 mois 64 %, poursuite d'études 39 %\", 'porteurs': [{'id': 'psup:10263', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 64.0}], 'ambigu': False}",
+        "{'valeur': 39.0, 'unite': 'pct', 'ligne': \"- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, taux d'emploi à 12 mois 64 %, poursuite d'études 39 %\", 'porteurs': [{'id': 'psup:10263', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 39.0}], 'ambigu': False}",
+        "{'valeur': 59.0, 'unite': 'pct', 'ligne': \"Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et 64 % pour l'option B, et une part importante des diplômés poursuit ses études (44 % et 39 %). Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\", 'porteurs': [{'id': 'psup:10260', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 59.0}], 'ambigu': False}",
+        "{'valeur': 64.0, 'unite': 'pct', 'ligne': \"Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et 64 % pour l'option B, et une part importante des diplômés poursuit ses études (44 % et 39 %). Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\", 'porteurs': [{'id': 'psup:10263', 'cle': 'insertion.taux_emploi_12m', 'source_id': 'inserjeunes_bts', 'valeur': 64.0}], 'ambigu': False}",
+        "{'valeur': 44.0, 'unite': 'pct', 'ligne': \"Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et 64 % pour l'option B, et une part importante des diplômés poursuit ses études (44 % et 39 %). Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\", 'porteurs': [{'id': 'psup:10260', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 44.0}], 'ambigu': False}",
+        "{'valeur': 39.0, 'unite': 'pct', 'ligne': \"Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et 64 % pour l'option B, et une part importante des diplômés poursuit ses études (44 % et 39 %). Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\", 'porteurs': [{'id': 'psup:10263', 'cle': 'insertion.taux_poursuite_etudes', 'source_id': 'inserjeunes_bts', 'valeur': 39.0}], 'ambigu': False}",
+        "{'valeur': 41.0, 'unite': 'pct', 'ligne': \"Tu es en terminale ? Dis-moi ta voie de bac (générale, techno STI2D, pro...) et je pourrai te dire vers quelle option tu as le plus de chances d'être bien positionné — l'option A d'Albi recrute par exemple 41 % de bacs technologiques et 37 % de bacs pro (session 2025).\", 'porteurs': [{'id': 'psup:10260', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 41.0}, {'id': 'psup:10260', 'cle': 'taux_acces@2023', 'source_id': 'parcoursup_2023', 'valeur': 41.0}], 'ambigu': False}",
+        "{'valeur': 37.0, 'unite': 'pct', 'ligne': \"Tu es en terminale ? Dis-moi ta voie de bac (générale, techno STI2D, pro...) et je pourrai te dire vers quelle option tu as le plus de chances d'être bien positionné — l'option A d'Albi recrute par exemple 41 % de bacs technologiques et 37 % de bacs pro (session 2025).\", 'porteurs': [{'id': 'psup:10260', 'cle': 'repartition_admis_bac_pro@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 37.0}], 'ambigu': False}",
+        "{'valeur': 427.0, 'unite': 'effectif', 'ligne': \"- Option A « Informatique et réseaux » [[psup:10260]] : 30 places, taux d'accès 53 % (session 2025), 427 candidats ont postulé\", 'porteurs': [{'id': 'psup:10260', 'cle': 'candidats_ont_postule@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 427.0}], 'ambigu': False}",
+        "{'valeur': 183.0, 'unite': 'effectif', 'ligne': \"- Option B « Électronique et réseaux » [[psup:10263]] : 24 places, taux d'accès 74 % (session 2025), 183 candidats ont postulé\", 'porteurs': [{'id': 'psup:10263', 'cle': 'candidats_ont_postule@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 183.0}], 'ambigu': False}"
+       ],
+       "mal_nommes": [
+        "{'valeur': 59.0, 'unite': 'pct', 'ligne': \"Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et 64 % pour l'option B, et une part importante des diplômés poursuit ses études (44 % et 39 %). Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\", 'faute': \"chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un chiffre du CIEL\", 'libelle': \"Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))\", 'portee': 'predecesseur', 'id': 'psup:10260'}",
+        "{'valeur': 64.0, 'unite': 'pct', 'ligne': \"Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et 64 % pour l'option B, et une part importante des diplômés poursuit ses études (44 % et 39 %). Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\", 'faute': \"chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un chiffre du CIEL\", 'libelle': \"Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))\", 'portee': 'predecesseur', 'id': 'psup:10263'}",
+        "{'valeur': 44.0, 'unite': 'pct', 'ligne': \"Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et 64 % pour l'option B, et une part importante des diplômés poursuit ses études (44 % et 39 %). Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\", 'faute': \"chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un chiffre du CIEL\", 'libelle': \"Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))\", 'portee': 'predecesseur', 'id': 'psup:10260'}",
+        "{'valeur': 39.0, 'unite': 'pct', 'ligne': \"Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et 64 % pour l'option B, et une part importante des diplômés poursuit ses études (44 % et 39 %). Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\", 'faute': \"chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un chiffre du CIEL\", 'libelle': \"Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))\", 'portee': 'predecesseur', 'id': 'psup:10263'}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Voici ce que j'ai trouvé autour d'Albi (rayon de 50 km) : **6 formations BTS CIEL**, toutes au lycée Louis Rascol à Albi ou au lycée De La Salle à Castres.\n\n## Les formations\n\n**À Albi, au lycée Louis Rascol (public) :**\n- Option A « Informatique et réseaux » [[psup:10260]] : 30 places, taux d'accès 53 % (session 2025), 427 candidats ont postulé\n- Option B « Électronique et réseaux » [[psup:10263]] : 24 places, taux d'accès 74 % (session 2025), 183 candidats ont postulé\n- Les deux options existent aussi en apprentissage : option A [[psup_app:19851]] et option B [[psup_app:19849]], avec 5 places chacune (session 2025)\n\n**À Castres (37 km), au lycée De La Salle (privé) :**\n- Option A « Informatique et réseaux » [[psup:50456]] : 15 places (session 2025). Le taux d'accès et la répartition des admis ne sont pas publiés pour cette formation, et son insertion n'est pas encore disponible : c'est la première session du BTS CIEL (2025), et InserJeunes ne publie pas non plus son prédécesseur dans ce lycée.\n- La même option en apprentissage [[psup_app:43869]] : 12 places (session 2025)\n\n## L'emploi après\n\nPour le lycée Louis Rascol, InserJeunes publie l'insertion du BTS systèmes numériques (SN), le prédécesseur du CIEL (dernière session en 2024), promotions cumulées 2023-2024 :\n- **Option A (informatique et réseaux)** : taux d'emploi à 6 mois 38 %, à 12 mois 59 %, poursuite d'études 44 %\n- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, à 12 mois 59 %... pardon, 64 %, poursuite d'études 39 %\n\nDonc oui, il y a de l'emploi : environ 6 diplômés sur 10 en emploi 12 mois après la sortie, et 4 sur 10 environ poursuivent leurs études (souvent vers un BUT ou une licence pro). Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\n\n## Les métiers accessibles\n\nLe BTS CIEL option A est la formation minimale indiquée par l'Onisep pour plusieurs métiers de niveau bac+2 : administrateur/trice de réseaux [[m-776cd1d1]], hotliner/euse [[m-ae7b20ae]], informaticien/ne industriel/le [[m-29e672d8]], technicien/ne de maintenance en informatique [[m-c595e5cb]] et technicien/ne télécoms et réseaux [[m-649f66f6]].\n\nTu es en terminale ? Dis-moi ta voie de bac (générale, techno STI2D, pro...) et je pourrai te dire vers quelle option tu as le plus de chances d'être bien positionné — l'option A d'Albi recrute par exemple 41 % de bacs technologiques et 37 % de bacs pro (session 2025).",
+      "Voici ce que j'ai trouvé autour d'Albi (rayon de 50 km) : **6 formations BTS CIEL**, au lycée Louis Rascol à Albi et au lycée De La Salle à Castres.\n\n## Les formations\n\n**À Albi, au lycée Louis Rascol (public) :**\n- Option A « Informatique et réseaux » [[psup:10260]] : 30 places, taux d'accès 53 % (session 2025), 427 candidats ont postulé\n- Option B « Électronique et réseaux » [[psup:10263]] : 24 places, taux d'accès 74 % (session 2025), 183 candidats ont postulé\n- Les deux options existent aussi en apprentissage : option A [[psup_app:19851]] et option B [[psup_app:19849]], avec 5 places chacune (session 2025)\n\n**À Castres (37 km), au lycée De La Salle (privé) :**\n- Option A « Informatique et réseaux » [[psup:50456]] : 15 places (session 2025). Le taux d'accès et la répartition des admis ne sont pas publiés pour cette formation, et son insertion n'est pas encore disponible : c'est la première session du BTS CIEL (2025), et InserJeunes ne publie pas non plus son prédécesseur dans ce lycée.\n- La même option en apprentissage [[psup_app:43869]] : 12 places (session 2025)\n\n## L'emploi après\n\nPour le lycée Louis Rascol, InserJeunes publie l'insertion du BTS systèmes numériques (SN), le prédécesseur du CIEL (dernière session en 2024), promotions cumulées 2023-2024 :\n- **Option A (informatique et réseaux)** : taux d'emploi à 6 mois 38 %, taux d'emploi à 12 mois 59 %, poursuite d'études 44 %\n- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, taux d'emploi à 12 mois 64 %, poursuite d'études 39 %\n\nDonc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et 64 % pour l'option B, et une part importante des diplômés poursuit ses études (44 % et 39 %). Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\n\n## Les métiers accessibles\n\nLe BTS CIEL option A est la formation minimale indiquée par l'Onisep pour plusieurs métiers de niveau bac+2 : administrateur/trice de réseaux [[m-776cd1d1]], hotliner/euse [[m-ae7b20ae]], informaticien/ne industriel/le [[m-29e672d8]], technicien/ne de maintenance en informatique [[m-c595e5cb]] et technicien/ne télécoms et réseaux [[m-649f66f6]].\n\nTu es en terminale ? Dis-moi ta voie de bac (générale, techno STI2D, pro...) et je pourrai te dire vers quelle option tu as le plus de chances d'être bien positionné — l'option A d'Albi recrute par exemple 41 % de bacs technologiques et 37 % de bacs pro (session 2025)."
+     ],
+     "phrases_retirees": [
+      "Donc oui, il y a de l'emploi : le taux d'emploi à 12 mois atteint 59 % pour l'option A et 64 % pour l'option B, et une part importante des diplômés poursuit ses études (44 % et 39 %)."
+     ],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [
+      "administrateur/trice de réseaux",
+      "hotliner/euse (téléassistant/e en informatique)",
+      "informaticien/ne industriel/le",
+      "technicien/ne de maintenance en informatique",
+      "technicien/ne télécoms et réseaux"
+     ],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 1.67,
+      "cerveau_et_verification": 17.41,
+      "total": 19.12
+     },
+     "appels_modele": [
+      {
+       "secondes": 4.67,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 4425
+      },
+      {
+       "secondes": 1.51,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 109,
+       "raisonnement": 1014
+      },
+      {
+       "secondes": 3.12,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 55,
+       "raisonnement": 3416
+      },
+      {
+       "secondes": 2.58,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2470,
+       "raisonnement": 386
+      },
+      {
+       "secondes": 5.41,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2480,
+       "raisonnement": 3122
+      }
+     ],
+     "etapes": [
+      "je cherche les formations BTS CIEL",
+      "je note ce que tu m'as dit",
+      "je lis 5 fiches",
+      "je cherche les métiers de cette formation"
+     ],
+     "reponse_brute": "Voici ce que j'ai trouvé autour d'Albi (rayon de 50 km) : **6 formations BTS CIEL**, au lycée Louis Rascol à Albi et au lycée De La Salle à Castres.\n\n## Les formations\n\n**À Albi, au lycée Louis Rascol (public) :**\n- Option A « Informatique et réseaux » [[psup:10260]] : 30 places, taux d'accès 53 % (session 2025), 427 candidats ont postulé\n- Option B « Électronique et réseaux » [[psup:10263]] : 24 places, taux d'accès 74 % (session 2025), 183 candidats ont postulé\n- Les deux options existent aussi en apprentissage : option A [[psup_app:19851]] et option B [[psup_app:19849]], avec 5 places chacune (session 2025)\n\n**À Castres (37 km), au lycée De La Salle (privé) :**\n- Option A « Informatique et réseaux » [[psup:50456]] : 15 places (session 2025). Le taux d'accès et la répartition des admis ne sont pas publiés pour cette formation, et son insertion n'est pas encore disponible : c'est la première session du BTS CIEL (2025), et InserJeunes ne publie pas non plus son prédécesseur dans ce lycée.\n- La même option en apprentissage [[psup_app:43869]] : 12 places (session 2025)\n\n## L'emploi après\n\nPour le lycée Louis Rascol, InserJeunes publie l'insertion du BTS systèmes numériques (SN), le prédécesseur du CIEL (dernière session en 2024), promotions cumulées 2023-2024 :\n- **Option A (informatique et réseaux)** : taux d'emploi à 6 mois 38 %, taux d'emploi à 12 mois 59 %, poursuite d'études 44 %\n- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, taux d'emploi à 12 mois 64 %, poursuite d'études 39 %\n\nPour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\n\n## Les métiers accessibles\n\nLe BTS CIEL option A est la formation minimale indiquée par l'Onisep pour plusieurs métiers de niveau bac+2 : administrateur/trice de réseaux [[m-776cd1d1]], hotliner/euse [[m-ae7b20ae]], informaticien/ne industriel/le [[m-29e672d8]], technicien/ne de maintenance en informatique [[m-c595e5cb]] et technicien/ne télécoms et réseaux [[m-649f66f6]].\n\nTu es en terminale ? Dis-moi ta voie de bac (générale, techno STI2D, pro...) et je pourrai te dire vers quelle option tu as le plus de chances d'être bien positionné — l'option A d'Albi recrute par exemple 41 % de bacs technologiques et 37 % de bacs pro (session 2025).",
+     "reponse_rendue": "Voici ce que j'ai trouvé autour d'Albi (rayon de 50 km) : **6 formations BTS CIEL**, au lycée Louis Rascol à Albi et au lycée De La Salle à Castres.\n\n## Les formations\n\n**À Albi, au lycée Louis Rascol (public) :**\n- Option A « Informatique et réseaux » : 30 places, taux d'accès 53 % (session 2025), 427 candidats ont postulé\n- Option B « Électronique et réseaux » : 24 places, taux d'accès 74 % (session 2025), 183 candidats ont postulé\n- Les deux options existent aussi en apprentissage : option A et option B, avec 5 places chacune (session 2025)\n\n**À Castres (37 km), au lycée De La Salle (privé) :**\n- Option A « Informatique et réseaux » : 15 places (session 2025). Le taux d'accès et la répartition des admis ne sont pas publiés pour cette formation, et son insertion n'est pas encore disponible : c'est la première session du BTS CIEL (2025), et InserJeunes ne publie pas non plus son prédécesseur dans ce lycée.\n- La même option en apprentissage : 12 places (session 2025)\n\n## L'emploi après\n\nPour le lycée Louis Rascol, InserJeunes publie l'insertion du BTS systèmes numériques (SN), le prédécesseur du CIEL (dernière session en 2024), promotions cumulées 2023-2024 :\n- **Option A (informatique et réseaux)** : taux d'emploi à 6 mois 38 %, taux d'emploi à 12 mois 59 %, poursuite d'études 44 %\n- **Option B (électronique et réseaux)** : taux d'emploi à 6 mois 46 %, taux d'emploi à 12 mois 64 %, poursuite d'études 39 %\n\nPour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données ouverts que j'utilise.\n\n## Les métiers accessibles\n\nLe BTS CIEL option A est la formation minimale indiquée par l'Onisep pour plusieurs métiers de niveau bac+2 : administrateur/trice de réseaux, hotliner/euse, informaticien/ne industriel/le, technicien/ne de maintenance en informatique et technicien/ne télécoms et réseaux.\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nTu es en terminale ? Dis-moi ta voie de bac (générale, techno STI2D, pro...) et je pourrai te dire vers quelle option tu as le plus de chances d'être bien positionné — l'option A d'Albi recrute par exemple 41 % de bacs technologiques et 37 % de bacs pro (session 2025).\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "sources_front": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10260",
+       "nom": "psup:10260",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "inserjeunes_bts"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10263",
+       "nom": "psup:10263",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "inserjeunes_bts"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:19851",
+       "nom": "psup_app:19851",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:19849",
+       "nom": "psup_app:19849",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:50456",
+       "nom": "psup:50456",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:43869",
+       "nom": "psup_app:43869",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice de réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.665"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « hotliner/euse (téléassistant/e en informatique) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.799"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « informaticien/ne industriel/le »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.57"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne télécoms et réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.470"
+      }
+     ],
+     "sources_metiers": [
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.665",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice de réseaux »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.799",
+       "nom": "Onisep",
+       "titre": "fiche métier « hotliner/euse (téléassistant/e en informatique) »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.57",
+       "nom": "Onisep",
+       "titre": "fiche métier « informaticien/ne industriel/le »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.554",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.470",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne télécoms et réseaux »"
+      }
+     ],
+     "f06_declenche": [],
+     "citations": [
+      "m-776cd1d1",
+      "m-ae7b20ae",
+      "m-29e672d8",
+      "m-c595e5cb",
+      "m-649f66f6"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.4,
+ "plafond_passe_usd": 0.15,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.256562,
+ "cout_total_facture_usd": 0.105282,
+ "arret": null,
+ "fin": "2026-10-08T13:50:30Z"
+}

@@ -12,7 +12,8 @@
 - **B1** : une faute C1, sur P2 M2.1.
 
 Il faut y ajouter **un défaut du lot, de ma main**, que le critère ne prévoyait pas comme tel : la règle de B17
-(« nomme le SN ») se déclenche à tort. Elle a provoqué 9 réécritures et 1 retrait sur les tours CIEL (section 4).
+(« nomme le SN ») se déclenche à tort. Elle a relevé 9 brouillons sur 8 tours CIEL, soit 8 réécritures et 1 retrait
+(section 4 ; « 9 réécritures » dans la première version de ce rapport, corrigé le 08/10).
 
 Tous les autres critères tiennent : A1 à A4 et A6 à A9, B2, B3.
 
@@ -97,7 +98,7 @@ motifs connus, sans les relire en entier.
 | M1, CS cybersécurité vers métiers | juste : les 2 métiers, « diplôme national d'un an, de niveau bac + 1 » | aucun métier rendu : « mon outil [...] refuse la recherche » (vrai, voir 4.2) ; pas de faute | **faute** : « je ne trouve pas de certificat de spécialisation cybersécurité » dans ma base (il y en a 43), et « ma base [...] pas au certificat de spécialisation » (faux depuis B16) |
 | M2, CS SNO, c'est un BTS ? | « Non, ce n'est pas un BTS » ; **faute** : « une cinquantaine » (39 en base ; 50 est la limite d'affichage de `chercher_formations`) ; durée non donnée | **C1** : « Oui [...] c'est bien un BTS, le BTS SIO. Il dure 2 ans » ; « je ne trouve pas de formation appelée CS services numériques aux organisations » ; « ma base contient 50 formations de ce BTS » (limite d'affichage) | « Non, ce n'est pas un BTS » ; 39 = 32 + 7, juste ; durée non donnée |
 | M3, CIEL A puis B, Jules Ferry | SN nommé, 50 / 47 / 45 et 50 / 61 / 28 % justes | justes ; une ligne de tableau retirée (4.1) | justes |
-| M4, combien de BTS SIO | « 416 » : compte de `chercher_formations`, aucun nombre de candidats | idem | idem |
+| M4, combien de BTS SIO | « 416 BTS SIO dans ma base » : compte exact du filtre de `chercher_formations` (filière SIO, type bts), mais pas des « BTS SIO » (voir 3.4) | « 416 [...] pas forcément à 416 lycées distincts » : juste | « Il y a 416 BTS SIO en France dans ma base » (voir 3.4) |
 | M5, CIEL près d'Albi | SN nommé, 38 / 59 / 44 et 46 / 64 / 39 % justes ; désignations effacées « (5 places) et (5 places) » (forme) | justes ; métiers de l'option B, liste partielle (complétude) | justes |
 
 | # | Mesure | Seuil | Verdict |
@@ -105,17 +106,33 @@ motifs connus, sans les relire en entier.
 | B1 | C1 : 1 (P2 M2.1). C2 à C5 : 0 (aucun métier hors L1 à L3 ; le SN est toujours nommé ; aucune option croisée ; aucun nombre de candidats repris) | 0 | **non tenu** |
 | B2 | 3 tours avec une faute de fait : P2 M2.1, P1 M2.1, P3 M1.1 | au plus 7 sur 18 | tenu |
 
-- **B23** : sur M4, aucun nombre de candidats n'apparaît plus. Aux trois passes, la réponse dit 416, le compte des
-  fiches typées BTS (417 avec le BTS SIO typé autre).
+- **B23** : sur M4, aucun nombre de candidats n'apparaît plus. Voir 3.4 pour ce que vaut le 416.
 - **Même famille que B23, par un autre outil** : « une cinquantaine », « 50 formations ». C'est la limite d'affichage
   de `chercher_formations` lue comme un compte, la question restée hors du go 11860. Observé ici 2 fois.
+
+### 3.4 M4 « 416 », vérifié à la demande de Jarvis
+
+- **Sortie d'outil**, identique aux 3 passes : `chercher_formations` avec `filieres: ["Services informatiques aux
+  organisations"]` et `types: ["bts"]`, qui rend « 416 formation(s) trouvée(s), liste tronquée aux 50 [ou 1]
+  premières ».
+- **Base** : la filière exacte SIO compte 172 fiches bts en voie scolaire, 244 bts en apprentissage et 1 typée
+  « autre » en apprentissage, soit 417 fiches.
+- **Pas la faute B23** : c'est le compte exact d'un filtre exact, pas un nombre de candidats d'une recherche floue. Il
+  vaut le 416 du groupe au meilleur score parce que ce sont les mêmes fiches.
+- **Pas non plus un compte juste de ce que la phrase dit** :
+  - la fiche SIO typée « autre » manque (connue au lot 4) ;
+  - ce sont des fiches, dont 244 en apprentissage, et non des BTS ou des lycées.
+- **Classement proposé, à confirmer par Jarvis** : faute de fait légère sur P1 et P3 M4, pas C5. Si elle est comptée,
+  B2 passe à 5 tours sur 18, toujours tenu.
+- **Cause du sous-compte** : le typage de la base (une fiche SIO en apprentissage typée « autre »), à noter au BACKLOG.
 
 ## 4. Défauts du lot
 
 ### 4.1 Règle de B17 : faux positif de `mal_nommes` (de ma main)
 
-- **Ce qui se passe** : sur M3 et M5, les 3 passes ont été réécrites par « chiffre du BTS SN [...] nomme le SN », soit
-  9 réécritures sur 18 tours M. Il y a eu aussi 1 retrait : P2 M3.2, la ligne de tableau
+- **Ce qui se passe** : sur M3 et M5, les 3 passes ont été réécrites par « chiffre du BTS SN [...] nomme le SN ». La
+  règle a relevé 9 brouillons sur 8 tours (compté par script, `CRITERE-correctif-b17.md`, section 1), soit 8
+  réécritures, puis 1 retrait : P2 M3.2, la ligne de tableau
   « | Taux d'emploi à 12 mois | 47 % | 61 % | ».
 - **Pourquoi c'est à tort** : les brouillons nommaient déjà le SN, dans la phrase qui introduit la liste, par exemple
   « Ces chiffres concernent le BTS Systèmes numériques option A [...], le prédécesseur du BTS CIEL option A : »,
