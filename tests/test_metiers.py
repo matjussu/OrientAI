@@ -108,13 +108,13 @@ def _brut_onisep() -> bool:
 @pytest.mark.skipif(not _brut_onisep(), reason="brut Onisep absent (hors git) : python -m src.collect.sources_officielles --telecharger")
 def test_extraits_releves_se_relisent_dans_leur_page():
     etapes = gm.ReferencesMetiers.charger().etapes
-    # 15 lignes relues (11546, 11551) ; 12 lignes de la voie NSI (B15, ordre 2026-10-08-0820), à relire.
+    # 15 lignes relues (11546, 11551) ; 12 lignes de la voie NSI (B15, ordre 2026-10-08-0820), relues en 11812.
     b15 = {"L6", "L7", "L8", *(f"F{i}" for i in range(11, 20))}
     assert len(etapes) == 27 and b15 <= {e["ligne_id"] for e in etapes}
     for e in etapes:
         assert e["extrait"] in gm.texte_source(e["page"], gm.Sources.charger_pages()), e["ligne_id"]
-        attendu = ("propose", "") if e["ligne_id"] in b15 else ("valide", "Matteo")
-        assert (e["statut"], e["relu_par"]) == attendu, e["ligne_id"]
+        assert (e["statut"], e["relu_par"]) == ("valide", "Matteo"), e["ligne_id"]
+        assert ("11812" in e["note"]) == (e["ligne_id"] in b15), e["ligne_id"]
 
 
 def test_relecture_11546_recopiee():
@@ -136,7 +136,8 @@ def test_seul_ce_qui_est_relu_est_lisible():
     lus = {(r[0], r[1]) for r in con.execute("SELECT de, metier FROM metier_lu")}
     valides = {(r[0], r[1]) for r in con.execute("SELECT de, vers FROM lien WHERE nature = 'accessible_avec' AND "
                                                   "statut = 'valide'")}
-    assert lus == valides and len(lus) == 175          # 82 avant la couverture ; + 93 relus par 11784
+    assert lus == valides and len(lus) == 176          # 82 avant la couverture ; + 93 relus par 11784 ; + 1 B15 (L8)
+    assert (gm.ETAPES["m2e_nsi"], "met:MET.51") in lus                   # L8 relue (11812)
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)
 

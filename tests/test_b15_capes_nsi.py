@@ -2,9 +2,10 @@
 « informatique » ; puis un master M2E propre à cette voie ; puis « professeur/e de collège et de lycée » (MET.51), dont
 la voie reliée se dit (arbitrage de Jarvis, 08/10).
 
-Les lignes L6 à L8 de `etapes_relevees.csv` sont `propose` : la base construite ne les montre pas. Les témoins qui
-demandent l'état relu le simulent sur une COPIE (même procédé que tests/test_metiers.py). La base est celle de
-`METIERS_BASE` ; sans le noeud CAPES NSI, les tests qui la lisent sont ignorés.
+Matteo a validé les lignes L6 à L8 et F11 à F19 de `etapes_relevees.csv` (message 11812, recopié le 08/10) : la base
+porte l'état relu. Le témoin « avant relecture » remet ces lignes `propose` sur une COPIE (même procédé que
+tests/test_couverture_lots12.py). La base est celle de `METIERS_BASE` ; sans le noeud CAPES NSI, les tests qui la lisent
+sont ignorés.
 """
 from __future__ import annotations
 
@@ -38,17 +39,22 @@ def _base_nsi() -> bool:
 SANS_BASE = pytest.mark.skipif(not _base_nsi(), reason="base avec l'étape CAPES NSI non construite (METIERS_BASE)")
 
 
-def _copie(tmp_path: Path, relue: bool, sabotage: str | None = None) -> sqlite3.Connection:
+def lecture(p: Path = BASE) -> sqlite3.Connection:
+    return sqlite3.connect(f"file:{p}?mode=ro", uri=True)
+
+
+def _copie(tmp_path: Path, relue: bool = True, sabotage: str | None = None) -> sqlite3.Connection:
+    """Copie de la base ; `relue=False` remet L6 à L8 `propose` (l'état d'avant la réponse de Matteo)."""
     c = tmp_path / f"base_{int(relue)}_{sabotage}.sqlite"
     shutil.copyfile(BASE, c)
     with sqlite3.connect(c) as con:
-        if relue:
-            n = con.execute("UPDATE lien SET statut = 'valide', relu_par = 'simulation-test', relu_le = '2026-10-08' "
-                            f"WHERE statut = 'propose' AND motif IN ({', '.join('?' * len(L6_A_L8))})", L6_A_L8).rowcount
-            assert n == 8, "simulation à vide : 6 licences, le M2E et le métier attendus"
+        if not relue:
+            n = con.execute("UPDATE lien SET statut = 'propose', relu_par = NULL, relu_le = NULL WHERE statut = "
+                            f"'valide' AND motif IN ({', '.join('?' * len(L6_A_L8))})", L6_A_L8).rowcount
+            assert n == 8, "retrait à vide : 6 licences, le M2E et le métier attendus"
         if sabotage:
             gd.saboter(con, sabotage)
-    return sqlite3.connect(f"file:{c}?mode=ro", uri=True)
+    return lecture(c)
 
 
 def _formation(con, mention: str) -> str:
@@ -88,15 +94,17 @@ def test_mise_en_garde_de_la_section_nsi():
 
 # ── Sur la base : témoins positifs et négatifs ──────────────────────────────────────────────────────────────────
 @SANS_BASE
-def test_construite_le_capes_nsi_reste_invisible_avant_relecture():
-    con = sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
-    assert con.execute("SELECT count(*) FROM lien WHERE vers = ? AND statut = 'propose'", (NSI,)).fetchone()[0] == 6
-    assert SECTION_NSI not in _formation(con, "licence Informatique")
+def test_relecture_11812_recopiee_et_rien_de_visible_sans_elle(tmp_path):
+    con = lecture()
+    assert con.execute("SELECT count(*) FROM lien WHERE vers = ? AND statut = 'valide' AND relu_par = 'Matteo'",
+                       (NSI,)).fetchone()[0] == 6
+    assert SECTION_NSI in _formation(con, "licence Informatique")
+    assert SECTION_NSI not in _formation(_copie(tmp_path, relue=False), "licence Informatique")
 
 
 @SANS_BASE
 def test_licence_informatique_mene_au_capes_nsi_puis_au_capes_de_maths(tmp_path):
-    t = _formation(_copie(tmp_path, relue=True), "licence Informatique")
+    t = _formation(lecture(), "licence Informatique")
     assert SECTION_NSI in t and SECTION_MATHS in t
     assert t.index(SECTION_NSI) < t.index(SECTION_MATHS)
     assert "professeur/e de collège et de lycée" + LIMITE_MET51 in t
@@ -104,24 +112,21 @@ def test_licence_informatique_mene_au_capes_nsi_puis_au_capes_de_maths(tmp_path)
 
 @SANS_BASE
 def test_licence_mathematiques_sans_capes_nsi(tmp_path):
-    con = _copie(tmp_path, relue=True)
-    t = _formation(con, "licence Mathématiques")
+    t = _formation(lecture(), "licence Mathématiques")
     assert SECTION_MATHS in t and SECTION_NSI not in t
     # Falsification : la licence Mathématiques reliée au CAPES NSI (levier etape_nsi_hors_informatique) se voit.
-    assert SECTION_NSI in _formation(_copie(tmp_path, relue=True, sabotage="etape_nsi_hors_informatique"),
-                                     "licence Mathématiques")
+    assert SECTION_NSI in _formation(_copie(tmp_path, sabotage="etape_nsi_hors_informatique"), "licence Mathématiques")
 
 
 @SANS_BASE
 def test_mention_composee_mene_aux_deux_capes(tmp_path):
-    t = _formation(_copie(tmp_path, relue=True),
-                   "licence Mathématiques et informatique appliquées aux sciences humaines et sociales")
+    t = _formation(lecture(), "licence Mathématiques et informatique appliquées aux sciences humaines et sociales")
     assert SECTION_NSI in t and SECTION_MATHS in t
 
 
 @SANS_BASE
 def test_professeur_de_college_et_de_lycee_dit_sa_voie(tmp_path, monkeypatch):
-    con = _copie(tmp_path, relue=True)
+    con = lecture()
     t = _metier(con, "professeur/e de collège et de lycée")
     assert SECTION_NSI in t and LIMITE_MET51 in t
     # Falsification : sans le mécanisme de voie (levier voie_toutes_disciplines), la limite disparaît.
@@ -132,9 +137,8 @@ def test_professeur_de_college_et_de_lycee_dit_sa_voie(tmp_path, monkeypatch):
 @SANS_BASE
 @pytest.mark.parametrize("nom", ["professeur/e de maths ou de physique-chimie", "enseignant/e-chercheur/euse"])
 def test_voie_nsi_ne_change_pas_les_metiers_des_maths(nom, tmp_path):
-    relue = _copie(tmp_path, relue=True)
-    assert _metier(relue, nom) == _metier(sqlite3.connect(f"file:{BASE}?mode=ro", uri=True), nom)
-    assert SECTION_NSI not in _metier(relue, nom)
+    assert _metier(lecture(), nom) == _metier(_copie(tmp_path, relue=False), nom)
+    assert SECTION_NSI not in _metier(lecture(), nom)
 
 
 def test_f7_voit_la_voie_limitee_de_met51(monkeypatch):

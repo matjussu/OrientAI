@@ -47,8 +47,10 @@ def test_identifiants_distincts_et_stables(con):
     # + 93 m- (liens métier relus), + 131 f- (faits Onisep des métiers de santé, d'info, et des 7 de la licence Droit
     # atteinte par une double validée) ; aucun id de prod changé. B15 (08/10, base construite bdee737287fa) : + 2 f-
     # (niveau et voie d'accès de MET.51, noeud créé par la ligne L8 encore à relire, qu'aucun lien lisible n'atteint :
-    # rendu « professeur de collège et de lycée » identique à la prod) ; aucun id de prod changé.
-    assert len(ids) == 1469
+    # rendu « professeur de collège et de lycée » identique à la prod) ; aucun id de prod changé. Après la relecture de
+    # Matteo (11812, base f9caea1b938f) : + 18 (9 f- des faits F11 à F19, 8 e- : 6 licences vers le CAPES NSI, le CAPES
+    # vers le M2E, le groupe de licences du CAPES NSI ; 1 m- : le M2E vers MET.51).
+    assert len(ids) == 1487
     assert mt.ident("m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec") == mt.ident(
         "m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec")
 

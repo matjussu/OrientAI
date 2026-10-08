@@ -7,6 +7,12 @@ que tu ne les as pas validées, la base les construit mais l'outil ne les montre
 Réponds ligne par ligne : « OK », « non », ou ta correction. Une ligne validée passe `valide`, relue par toi, à la date
 de ta réponse.
 
+**Réponse de Matteo, 08/10, message 11812 (relayé par Jarvis) : « Très bien c'est bon pour moi »**, validation globale
+de a1 à a6, b1, b2, c1, c2. Recopiée le 08/10 : L6 à L8 et F11 à F19 en `valide`, relu_par Matteo, relu_le
+2026-10-08 ; base reconstruite canonique `f9caea1b938f` (fichier `2e5bf8b89d83`, hors git). Rendus réels identiques aux
+rendus simulés, sauf « professeur de collège et de lycée », qui montre en plus les extraits des étapes NSI (faits F11 à
+F19, écrits pour les lignes valides seulement).
+
 ## (a) Les 6 mentions de licence reliées au CAPES NSI : un choix de pertinence de notre part
 
 La source dit que **toutes** les licences permettent de s'inscrire au concours (ligne F2, devenirenseignant.gouv.fr,
