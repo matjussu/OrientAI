@@ -16,6 +16,21 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 08/10/2026, 17h50 Paris : checkpoint avant /clear, go de Matteo 11916 sur B26, RIEN DE CODÉ
+
+**Prod** : v2i, `src_v2_sha 1f2ad237465a`, prompt v6 `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`
+(`base_c_20261008_b16b17/` du volume), merge de #245 `21105ab4`, déploiement `5dca2f03` ; docs de la mise en prod
+mergées en #246 (`3e8482a1`, SKIPPED, `/health` inchangé). `main` = `3e8482a1`.
+- **Chantier suivant : B26** (`docs/couverture/BACKLOG.md`, ligne B26 : le type `autre`, porté par les CS, absent du
+  schéma `types` de `chercher_formations` ; cause de D2, P3 M2.1). Au témoin de prod CS SNO, la réponse trouve 39 CS
+  mais dit ne pas connaître leur durée : à regarder dans le même passage.
+- **Où travailler** : worktree `~/projets/OrientIA-wt-metiers`, branche `feat/b26-type-autre-filtrable` partie de
+  `3e8482a1` (tête : le commit de ce checkpoint). `data/processed/base_etape_c.sqlite` du worktree = base de prod
+  `943d7a1d9d2d`, relue à 17h50.
+- **Méthode** (Matteo 11897, `docs/couverture/METHODE.md`) : mesurer d'abord quelles fiches sont `autre` (par
+  filière) et ce qu'un type `cs` ou `autre` changerait aux appels archivés ; test d'accès hors ligne (type x outil x
+  formulation) avant tout code ; banc éclaireur avant le grand banc, payant sur go.
+
 ## 08/10/2026, 17h40 Paris : B16, B17, correctif 1 de B23 et suite du rebanc EN PROD (ordre 2026-10-08-1350)
 
 **Prod** : v2i, `src_v2_sha 1f2ad237465a`, prompt v6 `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`, dans
