@@ -16,6 +16,29 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 08/10/2026, après-midi : B16, B17, B23 (correctif 1) et QB, PRÊTS, hors prod (ordre 2026-10-08-1350)
+
+**Prod inchangée** : v2i `87e8d08850af`, base `0174aadc8313`. Branche `feat/b16-b17-cs-ciel-b23`, non poussée, aucune
+PR. Rien de payant joué.
+- **B23** : fréquence mesurée hors ligne (`docs/couverture/b23/RESULTAT-b23.md`), 1 faute nette sur 126 tours exposés.
+  Correctif 1 sur go 11860 : une recherche tronquée de `trouver_formation` ne dit plus son nombre de candidats. Effet
+  hors ligne : seule la 1re ligne des 96 appels tronqués change, sur 184 rejoués (`EFFET-correctif1.md`). QA refusée
+  (11869). QB mesurée sans code : 0 reprise de la ligne T2 sur une correspondance partielle (`RESULTAT-qb.md`).
+- **B16** : 82 certificats de spécialisation reliés à leurs métiers (table C1 C2 relue en 11874, liens L1 à L3 en
+  11869). L'outil `metiers` dit ce qu'est le diplôme par la donnée d'Idéo-Actions (bac + 1).
+- **B17** : 175 CIEL en voie scolaire reçoivent l'insertion du BTS SN de même lycée et même option, nommée
+  prédécesseur. Contrôle T-B17-OPTION ; le vérificateur exige que la phrase nomme le SN.
+- **Empreintes** : base `943d7a1d9d2d` (canonique `f6caa8588d94`), `src_v2_sha 8be64ee78bf2`. Copie :
+  `~/projets/_orientai-ref/couverture-b16-b17/bases/`. Mesures et écarts : `docs/couverture/b16_b17/CONCEPTION-b16-b17.md`,
+  sections 7 et 8.
+- **Pièges rencontrés** :
+  - `data/processed/formations_etape_b2.json` du worktree est un lien vers le fichier de `main` (`../OrientIA`). Ne
+    jamais lancer `pipeline_donnee` ici. Lancer B-1, B-2 et C à la main, avec `--sortie` vers le scratch ;
+  - `pipeline_donnee` s'arrête d'ailleurs dès l'étape A : le worktree n'a pas `formations.json`.
+- **Suite** : le rebanc demande un go de Matteo, sur le critère `docs/couverture/b16_b17/CRITERE-rebanc.md` (78 tours,
+  plafonds 0,85 par passe et 2,40 au total). Ensuite viennent la procédure de prod, puis le merge et la prod, chacun
+  sur go.
+
 ## 08/10/2026, 09h59 UTC : B15, lot 4 et correctif 2 EN PROD (ordre 2026-10-08-0820, go de Matteo 11836 puis direct)
 
 - **Merge** `d10daf51` (PR #243, `--match-head-commit` sur `a74062ba` complet), **déploiement Railway** `7cc4141f`

@@ -233,3 +233,62 @@ certificat comme formation minimale.
 - **Q4, CIEL A dont le lycée n'a que du SN B** (3 fiches) : rien. Ma recommandation : oui, aucune option croisée.
 - **Q5, écart CIEL 17 contre 1** (0.2) : non bloquant. À re-verrouiller au lot 5.
 - **Q6, insertion des CS** : mesurer au lot 5 si InserJeunes les publie. Ma recommandation : hors de ce lot.
+
+## 7. Écarts à la conception, au moment du code
+
+Tous ont été annoncés à Jarvis avant ou pendant le code.
+
+- **Table** : C1 et C2 sont dans `correspondance_for_lot4.csv`, avec un mode neuf `diplome`, et non dans une table
+  neuve. Le mécanisme, les preuves et T-LOT4-RELEVE sont les mêmes (accord de Jarvis). C1 et C2 ont été relues à part
+  par Matteo (11874), après L1 à L3 (11869).
+- **Clé** : le préfixe de l'intitulé « Certificat de Spécialisation » s'ajoute à la filière et au type. Dans cette
+  base, la filière exacte « Cybersécurité » de type autre ne porte que les 43 certificats, mais d'autres types portent
+  aussi « Cybersécurité » (relevé de Jarvis).
+- **C5 (point 4 de la section 1) retiré** : C5 ne reconnaît un diplôme que par un mot de niveau (licence, master, BUT,
+  BTS, DUT : `_NIVEAU_MOT`). Y faire entrer les certificats changerait l'expression centrale de C5 pour toutes les
+  réponses. Les deux nœuds `dn:cs:` entrent dans le lexique par construction, mais sans mot de niveau C5 ne les lit
+  pas. Les métiers d'un certificat restent contrôlés par l'adossement des métiers (`metiers_non_adosses`).
+- **T-FIL-NIVEAU** admet le lien d'une fiche de type autre vers un nœud `cs`, par la règle du lot 4. Sans cela, la
+  construction s'arrêtait (mesuré : 5 fautes sur les fiches CS SNO).
+- **T-COHERENCE et le prédécesseur** : T-COHERENCE exige qu'un lien d'insertion `exact_code` relie le même diplôme ; le
+  lien vers le prédécesseur relie par construction un autre diplôme, et la construction s'arrêtait (mesuré : 5
+  fautes). Je n'ai pas passé ces liens en « relu », car Matteo a validé la règle (Q3, Q4) et non chaque lien. La règle
+  `uai_specialite_predecesseur` sort donc de T-COHERENCE, et **T-B17-OPTION** vérifie pour elle tout ce que
+  T-COHERENCE vérifiait : même lycée (UAI), fiche CIEL (clé fine), ligne du SN (libellé officiel normé), même option.
+  Le levier `predecesseur_option_croisee` est vu rougir.
+- **Levier d'option croisée** : il agit dans le graphe, sur une copie de la base construite, et non dans
+  `insertion.py`, où le voir rougir aurait demandé de reconstruire le corpus.
+
+## 8. Construit et mesuré (08/10, branche `feat/b16-b17-cs-ciel-b23`)
+
+Code : 727e181d, puis tests et mesures en 9675576c. Base reconstruite hors du worktree : B-1 et B-2 avec le code de la
+branche, sur `formations_etape_a.json` de `main` (02/10), puis C.
+
+| Empreinte | Valeur |
+|---|---|
+| Base, fichier | `943d7a1d9d2d` |
+| Base, canonique | `f6caa8588d94` |
+| `src_v2_sha` (git archive) | `8be64ee78bf2` |
+| Copie de la base | `~/projets/_orientai-ref/couverture-b16-b17/bases/base_b16b17_f6caa8588d94.sqlite` |
+
+Mesures, rejouables :
+- `mesures/comparer_bases.py`, sortie `comparer_bases_0174aadc8313_943d7a1d9d2d.json` (sha256 `d545183766c3`) ;
+- `mesures/COMPARAISON-rendus.md`, rendus du lot 4 rejoués sur `git archive` de 9d0bbf7b contre HEAD ;
+- `tests/test_couverture_b16_b17.py`.
+
+| Critère (section 4) | Mesure | Verdict |
+|---|---|---|
+| 1, M | 82 certificats sur 82 avec un métier ; MET.298 et MET.554 pour la cybersécurité, MET.554 seul pour SNO | tenu |
+| 2, non-régression | rendus `metiers` : 23 questions, seule la fiche CS SNO change ; recherche par domaine et bloc des domaines (3 945 formations) identiques ; `rangement_lu` identique ; 82 `releve_de` neufs (certificats), 0 retiré ; seules les 82 fiches gagnent un métier ; 7 tables comparées, 0 ligne hors du périmètre du lot | tenu |
+| 3, témoins | sortie `metiers` du CS cybersécurité : « certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an ; Onisep, Idéo-Actions » et ses deux métiers ; CS SNO : « 1 an (32 formations), 2 ans (1 formation) » ; aucun lien d'un certificat vers `dn:bts:` ; sortie SIO inchangée | tenus |
+| 4, falsification | `metier_cs_relie_au_bts` fait rougir T-LOT4-RELEVE ; `cs_sans_nature` fait taire la nature | tenu |
+| 5, I | CIEL en voie scolaire avec un taux : 0 avant, **175 après** (119 A, 56 B) ; 73 avec une ligne SN sans taux, et la raison le dit ; 21 sans ligne SN de leur option (13 + 5 + 3), raison dite ; apprentissage : 0, inchangé | tenu |
+| 6, insertion hors CIEL | `insertion_lue` : 175 fiches changées, toutes CIEL en voie scolaire ; résumé `insertion` : 269 changés, tous CIEL | tenu |
+| 7, option croisée | T-B17-OPTION vert sur la base ; `predecesseur_option_croisee` le fait rougir | tenu |
+| 8, vérificateur | « le BTS CIEL affiche 61 % » relevé mal nommé ; « le BTS systèmes numériques, qu'il remplace, affichait 61 % » et « le BTS SN » passent ; `predecesseur_laisse_passer` fait passer la faute | tenu |
+| 9, suite réseau coupé | 4358 réussis, 55 ignorés, 5 échecs. 4 portent sur les empreintes servies (`src_v2_sha` `8be64ee78bf2`, base `943d7a1d9d2d`, à relever à la PR) ; le 5e comptait les clés d'enregistrement (1555, devenu 1560 : +3 liens L1 à L3, +2 faits de MET.298, aucune clé retirée ni changée), test aligné | tenu, hors empreintes |
+
+**Clés d'enregistrement** : 1555 avant, 1560 après. Les 5 clés neuves sont les 3 liens L1 à L3 et les 2 faits du
+nœud créé MET.298 ; aucune clé n'est retirée ni changée, comparé à `0174aadc8313`.
+
+**Rebanc** : critère `CRITERE-rebanc.md`, commité avant tout appel, sur go de Matteo.
