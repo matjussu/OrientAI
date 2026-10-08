@@ -11,6 +11,8 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `essentiel_tout` : toute la fiche est rendue par défaut ;
 - `definitions_supprimees` : `lire_fiche` à plusieurs fiches ne donne plus aucune définition (au lieu d'une par notion) ;
 - `intitule_sous_chaine` : `intitule_contient` retrouve le motif n'importe où dans un mot (« ciel » dans « distanciel »).
+- `cs_intitule_prefiltre` : un intitulé qui nomme un certificat de spécialisation repasse par le pré-filtre par mot
+  (suite du rebanc B16, B.2).
 
 Étape 5 (docs/cerveau/etape5/CONTRAT-etape5.md, choix E5-2 à E5-4), seulement quand `conversation=True` (version v2e5) :
 `mettre_a_jour_profil` prend le schéma `MettreAJourProfilE5`, enregistre ce qui est valide quand une valeur est refusée,
@@ -61,7 +63,7 @@ AUTRES_MAX = 12
 RAYON_COMMUNE_KM = 20.0
 SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
-             "compte_candidats_rendu")
+             "compte_candidats_rendu", "cs_intitule_prefiltre")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -102,6 +104,10 @@ class PresDe(_Outil):
 class Tri(_Outil):
     champ: str = Field(description="taux_acces, places, candidats_ont_postule, distance... (liste dans l'erreur)")
     sens: Literal["asc", "desc"] = "desc"
+
+
+CS_INTITULE = "Certificat de Spécialisation"
+CS_REGLE = "certificat de spécialisation nommé : sa filière exacte et l'intitulé « Certificat de Spécialisation »"
 
 
 class ChercherFormations(_Outil):
@@ -543,6 +549,14 @@ class Outils:
                   tri=p.tri.model_dump() if p.tri else None)
         if getattr(p, "domaines", None):
             kw["domaines"] = p.domaines
+        cs = None if p.filieres else self._cs_nomme(p.intitule_contient)   # une filière donnée n'est jamais remplacée
+        if cs:
+            res = bc.chercher_formations(self.base, intitule_contient=CS_INTITULE, limite=p.limite,
+                                         **{**kw, "filieres": cs})
+            res["filtres_appliques"] = {**res["filtres_appliques"], "intitule_contient": p.intitule_contient,
+                                        "intitule_regle": CS_REGLE}
+            res["filieres_depliees"] = depliees
+            return self._rendu_recherche(res)
         ts = termes(p.intitule_contient) if p.intitule_contient else []
         if not ts or sabotage() == "intitule_sous_chaine":   # le sabotage rejoue l'étape 3 : sous-chaîne, sans sigle
             res = bc.chercher_formations(self.base, intitule_contient=p.intitule_contient, limite=p.limite, **kw)
@@ -550,6 +564,25 @@ class Outils:
             res = self._chercher_par_intitule(p, ts, kw)
         res["filieres_depliees"] = depliees
         return self._rendu_recherche(res)
+
+    def _cs_nomme(self, intitule: str | None) -> list[str] | None:
+        """Suite du rebanc B16 (Matteo 11894, CRITERE-suite-rebanc.md, B.2) : un intitulé qui nomme un certificat de
+        spécialisation (même règle que `metiers`, B.1) devient la filière exacte de ce CS, lue dans la base par les liens
+        `releve_de` des lignes C1 et C2 de `correspondance_for_lot4.csv`. Mesure du rebanc du 08/10 : le pré-filtre par
+        mot (« certificat », 125 fiches, plafond 50) ne gardait aucune des 43 CS cybersécurité (T101), ni des 39 CS
+        services numériques aux organisations (T140). None sinon, et la recherche est celle d'avant."""
+        from src.v2 import metiers as mt
+        if not intitule or sabotage() == "cs_intitule_prefiltre":
+            return None
+        try:
+            demande = mt.cs_demande(self.base.con, intitule)
+        except bc.FiltreInvalide:
+            return None
+        if not demande:
+            return None
+        return [r[0] for r in self.base.con.execute(
+            f"SELECT DISTINCT f.filiere FROM lien_lu l JOIN formation f ON f.id = l.de WHERE l.nature = 'releve_de' "
+            f"AND l.vers IN ({','.join('?' * len(demande[0]))}) ORDER BY f.filiere", demande[0])]
 
     def _chercher_par_intitule(self, p: ChercherFormations, ts: list, kw: dict) -> dict:
         """`intitule_contient` lu par mots (T1) : la base filtre d'abord par sous-chaîne sur le mot le plus long de

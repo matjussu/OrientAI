@@ -351,3 +351,39 @@ def test_b1e_levier_cs_mention_ignoree(monkeypatch):
     with pytest.raises(Exception) as e:
         _depuis_mention("certificat de spécialisation cybersécurité")
     assert str(e.value) == REFUS_AVANT
+
+
+# ── B16, suite du rebanc (Matteo 11894, CRITERE-suite-rebanc.md, B.2) : une recherche qui nomme un CS ────────────────
+def _chercher(args: dict) -> str:
+    import json as _json
+
+    from src.v2.outils import Outils
+    from src.v2.pipeline import EtatConversation
+    o = Outils(chemin_base=str(BASE), conversation=True, fil=True)
+    o.activer_metiers(v06=True)
+    return o.executer("chercher_formations", _json.dumps(args, ensure_ascii=False), EtatConversation()).texte
+
+
+@SANS_BASE
+def test_b2a_recherche_d_un_cs_par_son_nom():
+    t = _chercher({"intitule_contient": "certificat de spécialisation cybersécurité"})
+    assert "43 formation(s) trouvée(s)" in t and '"filieres": ["Cybersécurité"]' in t
+    assert "14 formation(s) trouvée(s)" in _chercher({"intitule_contient": "certificat de spécialisation cybersécurité",
+                                                      "apprentissage": True})
+
+
+@SANS_BASE
+def test_b2b_recherche_d_un_cs_par_son_sigle():
+    assert "39 formation(s) trouvée(s)" in _chercher({"intitule_contient": "CS services numériques aux organisations"})
+
+
+@SANS_BASE
+def test_b2_une_filiere_donnee_n_est_jamais_remplacee():
+    t = _chercher({"intitule_contient": "certificat de spécialisation cybersécurité", "filieres": ["Informatique"]})
+    assert "certificat de spécialisation nommé" not in t
+
+
+@SANS_BASE
+def test_b2d_levier_cs_intitule_prefiltre(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cs_intitule_prefiltre")
+    assert "0 formation(s) trouvée(s)" in _chercher({"intitule_contient": "certificat de spécialisation cybersécurité"})

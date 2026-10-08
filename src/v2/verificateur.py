@@ -87,7 +87,7 @@ SABOTAGES = ("compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_pa
              "metiers_rendu_etroit", "r2_laisse_passer", "metiers_ids_collision", "rendu_sans_limite",
              "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie",
              "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree",
-             "predecesseur_portee_paragraphe", "cs_mention_ignoree", "cs_intitule_prefiltre", "relies_fige")
+             "predecesseur_portee_paragraphe", "cs_mention_ignoree", "relies_fige")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
