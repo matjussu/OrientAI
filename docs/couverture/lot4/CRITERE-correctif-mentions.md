@@ -53,3 +53,10 @@ Défaut trouvé en codant : la normalisation habituelle (`insertion.norme_libell
 et « BUT SD parcours visualisation » rendait les deux parcours ; la résolution du lot 4 normalise sans couper
 (`correspondance_lot4.norme`), vu par le test du parcours nommé. Témoin d'image : `src.collect.graphe_metiers` et
 `correspondance_lot4`, importés par l'outil, s'importent depuis une copie de `src/` seule, sans aucun fichier de données.
+
+**Écart, écrit tel quel (relevé par Jarvis le 08/10)** : mon message du 08/10 disait « partielle ou inconnue : refus avec
+la liste ». C'est vrai quand la spécialité est reconnue (nom en entier ou sigle) et que l'option est partielle ou
+inconnue. Quand le NOM DE LA SPÉCIALITÉ lui-même est partiel (« BTS Cybersécurité, informatique et réseaux, option A :
+informatique et réseaux », « BTS cybersécurité informatique et réseaux », sans « électronique », P1 et P2 N4.1), la
+demande n'est pas reconnue comme du lot 4 et garde le refus générique (« ex. master Actuariat ou licence
+Mathématiques »), sans la liste des options. Au backlog : B22.
