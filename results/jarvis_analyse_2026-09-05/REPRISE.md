@@ -16,6 +16,23 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 08/10/2026, soir : B26/B30 PRÊT POUR LA PROD, PR #247, go de prod de Matteo 11939, AUCUN geste de prod (checkpoint avant /clear)
+
+**Prod inchangée** : v2i `1f2ad237465a`, base `943d7a1d9d2d` / `f6caa8588d94` (`base_c_20261008_b16b17/`).
+- PR **#247** `feat/b26-type-autre-filtrable` -> `main` (3e8482a1, ancêtre), prête, MERGEABLE ; CI pytest verte sur
+  7adec28a (relancée sur la tête de ce checkpoint : à relire avant le merge).
+- Procédure : `docs/couverture/PROCEDURE-prod-b26-b30.md`. **Code seul** : aucune base, aucune variable ; le merge
+  déploie, le revert du merge revient. Section 1 (état), section 2 (image : positif `2d580ad92793`, négatif avec
+  `src/v2/outils.py` de main monté par-dessus, 4 appels d'outils), section 4 (merge hors :15 à :35,
+  `--match-head-commit`), section 5 (`/health`, canary, 4 tours réels : M1, M2, recherche BTS qui nomme la filière
+  d'un CS, recherche ordinaire).
+- `docs/prod/empreintes_attendues.json` porte `2d580ad92793` (canary vert au déploiement, rouge entre le merge et la
+  fin du déploiement : d'où la fenêtre).
+- Mini rebanc C9 (go 11934) : `results/demo/2026-10-08-b26-b30-eclaireur/RAPPORT-rebanc.md`, 0,3541 USD ; D2 à D5 tenus,
+  D1 = 1 faute de compte (« plus de 50 » pour 43, M1 p1) -> BACKLOG B33 (ligne T2 lue comme un compte de lycées) et
+  B34 (vérificateur muet sur ce nombre), lot ménage du 09/10. Total payant du lot : 0,4059 USD.
+- Après le /clear, sur la relance de Jarvis : sections 1, 2, 4, 5 de la procédure.
+
 ## 08/10/2026, soir : B26 et B30 codés et joués à l'éclaireur, hors prod (ordre 2026-10-08-1755, go 11929)
 
 **Prod inchangée** (v2i `1f2ad237465a`, base `943d7a1d9d2d`). Branche `feat/b26-type-autre-filtrable` du worktree
