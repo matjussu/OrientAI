@@ -4,6 +4,17 @@ Go de Matteo 11827 (sur la demande 11826 de Jarvis), critère écrit et commité
 par Jarvis (relecture indépendante, sur les deux bancs) avant toute conclusion transmise à Matteo. Aucun merge, aucune
 prod.
 
+## Verdict après la relecture indépendante de Jarvis (08/10, méthode du 07/10 soir reconstituée)
+
+Sa relecture : `~/projets/_orientai-ref/couverture-lot4-verif-rebanc-2026-10-08/RAPPORT-relecture-jarvis.md`.
+- **A1, A2 tenus** : 17 fautes de fait sur 12 tours communs (seuils 18 et 14). Écarts avec ma lecture : il écarte P2
+  Q1.1 (forme « non comptée » le 07/10) et P3 Q6.1 (la fiche liste la licence de maths) ; il ajoute les 2 marqueurs
+  inexistants `mm:1703353XIGN6` (P3 Q1.2, P3 Q2.1), 2 complétudes fortes, « deux autres chemins » (P1 Q9.1) et 3 fautes
+  strictes.
+- **A3** : les 2 F7 sont justes. **A4 à A7, B2, B3 tenus.** **B1 NON TENU** par L5 (6 tours), comme dans ma lecture.
+- Reco transmise à Matteo (11830) : correctifs 1 (limite de MET.51 au rendu) et 2 (mentions du lot 4 dans `metiers`),
+  hors ligne avec rejeu ; doublon « Sources » au backlog. Rien n'est codé sans son go.
+
 ## 0. Résumé
 
 - **A3 à A7 tenus, B2 et B3 tenus** : déroulé 60 tours sur 60, empreinte exacte, aucun arrêt ; 0 retrait ; latence
@@ -28,9 +39,13 @@ prod.
 | A7 / B3 déroulé | 36 + 24 tours, 0 erreur, 0 arrêt, empreinte exacte dans les 3 archives | 36, 0, 0 | 36/36, 24/24 |
 | A3 réécritures à tort | 0 (2 réécrits : P1 Q1.1, P3 Q1.1, F7 justifiée) | 0 | au plus 1 par passe |
 | A4 retraits | 0 | 0 | 0 |
-| A5 latence médiane (p90, max) | 10,0 s (30,7 ; 65,4) | 9,2 s (31,6 ; 86,5) | au plus 11,0 s |
+| A5 latence médiane (p90, max) | 10,0 s (32,9 ; 65,4) | 9,2 s (32,6 ; 86,5) | au plus 11,0 s |
 | A6 coût facturé par tour | 0,0204 USD (0,7350 sur 36) | 0,0211 | au plus 0,0253 |
-| Tours neufs : latence médiane, coût par tour | 10,4 s (max 120,1), 0,0229 USD | | sans seuil |
+| Tours neufs : latence médiane, coût par tour | 10,4 s (p90 32,5 ; max 120,1), 0,0229 USD | | sans seuil |
+
+p90 au rang le plus proche (rang ⌈0,9 n⌉ des latences triées), la méthode qui redonne les 32,6 s du rapport du 07/10.
+**Correction** : la 1re version de ce rapport donnait 30,7 et 31,6 s, calculés au rang ⌊0,9 n⌋ (le 32e tour sur 36),
+qui n'est pas un 90e centile ; relevé par Jarvis. Interpolation inclusive : 31,8 s. Le p90 n'a pas de seuil.
 
 **Les 2 réécritures (A3).** P1 Q1.1 et P3 Q1.1 : F7 sur « le concours externe du CAPES, section mathématiques [...]
 puis le métier de professeur/e de maths ou de physique-chimie » sans dire que seule la voie des mathématiques est reliée.
@@ -136,3 +151,21 @@ aucun métier rejeté ni nœud non atteignable.
   `notation/fausses_union.txt`.
 - Lanceur : `railway run` depuis le dépôt principal (lié au projet `orientia-api`, pour la clé), chemins absolus vers ce
   worktree et `ORIENTIA_BASE_C_PATH` absolu ; le lanceur a vérifié la base `0174aadc8313`, le serveur les empreintes.
+
+## 6. Le marqueur `mm:1703353XIGN6` (P3 Q1.2, P3 Q2.1) : cause, et ce qui arrive à l'élève
+
+Établi le 08/10, en lecture seule, sur les archives et la base `0174aadc8313`.
+- **D'où il vient** : le modèle a collé deux identifiants voisins de la même sortie `chercher_masters`. Le préfixe
+  `1703353` est celui du Mans (`mm:1703353WK73P`, ACTUARIAT, Le Mans Université) ; la fin `XIGN6` est celle de
+  Bordeaux (`mm:1602453XIGN6`, MAS, Ingénierie des risques économiques et financiers). `mm:1703353XIGN6` n'existe pas
+  dans la base. Ma première recherche en `LIKE '%XIGN6%'` avait trouvé Bordeaux.
+- **Le vérificateur n'a pas adossé l'identifiant.** Une entrée de `verifications[].adosses` porte sur une valeur
+  chiffrée (35 places, 25 %), adossée à un porteur réel : ici `mm:1703353WK73P`, la vraie fiche du Mans, aux bonnes
+  valeurs. Le champ `ligne` recopie seulement la phrase du modèle où se trouve la valeur, marqueur compris.
+- **Ce que l'élève voit** : aucun identifiant. Le rendu retire tous les marqueurs (`designation.retirer`), et les chiffres
+  rendus pour Le Mans sont justes. Rejeu de `designation.designer` sur les deux réponses brutes : le marqueur est classé
+  invalide, motif « inconnu » (1 sur 7 en Q1.2, 1 sur 5 en Q2.1). **Conséquence** : la fiche du Mans n'est pas désignée,
+  donc absente de la trame `formations` que reçoit le front (pas de carte pour elle), sans aucun message.
+- **Aucun contrôle ne le relève** : F1 vérifie les `[[id]]` des enregistrements et des sections ; les marqueurs de
+  désignation `mm:` et `psup:` en sont exclus exprès (`normaliser_crochets` les garde pour `_designer`). L'invalidité
+  ne vit que dans la trace (`designations_invalides`), que le lanceur n'archive pas. Antérieur au lot.
