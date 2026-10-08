@@ -119,6 +119,7 @@ SABOTAGES = {
     "metier_nom_invente": "T-METIER-NOMS : un nom de métier écrit à la main, absent du brut Onisep (contrat Métiers v0.4)",
     "etape_extrait_paraphrase": "T-ETAPE-EXTRAIT : l'extrait d'un lien d'étape paraphrasé",
     "etape_transition_echue": "T-ETAPE-PERIODE : une disposition transitoire échue rendue par fait_metier_lu",
+    "etape_nsi_hors_informatique": "T-ETAPE-NSI : une licence sans « informatique » reliée au CAPES NSI (B15)",
 }
 
 

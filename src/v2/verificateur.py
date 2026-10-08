@@ -1518,12 +1518,13 @@ def voies_reliees(couples: dict, lexique: dict[str, tuple[str, str]]) -> dict[st
     """Métier -> disciplines de sa voie reliée, quand son libellé Onisep en porte d'autres (MET.85, « professeur/e de
     maths ou de physique-chimie », relié par le CAPES section mathématiques : {mathematiques}). Lu dans les couples
     rendus par l'outil (`via` = la première étape) ; l'enregistrement v0.6 portera le même champ (`voie_reliee`)."""
-    from src.v2.metiers import disciplines
+    from src.v2.metiers import TOUTES_DISCIPLINES, disciplines
     libelles = {n: lib for n, lib in lexique.values()}
     out: dict[str, set[str]] = {}
     for noeud, cs in couples.items():
         par_etape = set().union(*(disciplines(c.get("via")) for c in cs if c.get("via"))) if cs else set()
-        if par_etape and disciplines(libelles.get(noeud, "")) - par_etape:
+        # B15 : une fiche toutes disciplines (MET.51) reliée par une seule section a, elle aussi, une voie limitée.
+        if par_etape and (disciplines(libelles.get(noeud, "")) - par_etape or noeud in TOUTES_DISCIPLINES):
             out[noeud] = par_etape
     return out
 

@@ -67,8 +67,12 @@ BLOC_VOIE = ("Voie d'accès décrite par la fiche Onisep (texte de la fiche, ce 
 SUITES_PAR_SOURCE = ("Masters compatibles avec cette licence (liste officielle du MESR, arrêté du 29/06/2026) et, pour "
                      "chacun, les métiers que l'Onisep cite :")
 # v0.5 (contrat 14, M1, décision de Matteo 11579) : la physique-chimie aura sa propre voie (chantier sciences).
-DISCIPLINES = {"mathematiques": ("MATH",), "physique-chimie": ("PHYSIQUE", "CHIMIE")}
-DISCIPLINES_LIBELLE = {"mathematiques": "des mathématiques", "physique-chimie": "de la physique-chimie"}
+# B15 (ordre 2026-10-08-0820) : la section NSI du CAPES, dont la clé est le dernier segment de son étape
+# (`etape:capes_externe:numerique_sciences_informatiques`, `_discipline_etape`).
+DISCIPLINES = {"mathematiques": ("MATH",), "physique-chimie": ("PHYSIQUE", "CHIMIE"),
+               "numerique_sciences_informatiques": ("INFORMATI",)}
+DISCIPLINES_LIBELLE = {"mathematiques": "des mathématiques", "physique-chimie": "de la physique-chimie",
+                       "numerique_sciences_informatiques": "du numérique et des sciences informatiques"}
 VOIE_NON_RELIEE = ("La fiche Onisep « {metier} » couvre plusieurs disciplines. Ma base ne relie que la voie {reliee} "
                    "(sa section du concours) ; celle {autre} (sa propre section du concours) n'est pas encore reliée, "
                    "je ne la décris pas.")
@@ -77,6 +81,9 @@ VOIE_PARTIELLE = ("Voie reliée : celle {reliee} seulement ; celle {autre} (sa p
 # v0.5 (contrat 14, M2 ; contrat 5.2).
 MISE_EN_GARDE_CONCOURS = "Le concours demande une licence (bac+3) ; la section mathématiques évalue les mathématiques."
 MISE_EN_GARDE_AUTRE = "Une licence {mention} n'y prépare pas à elle seule."
+# B15 : la même mise en garde pour la section NSI (texte à relire par Matteo, RELECTURE-b15.md).
+MISE_EN_GARDE_SECTION = {"numerique_sciences_informatiques": "Le concours demande une licence (bac+3) ; la section "
+                         "numérique et sciences informatiques évalue cette discipline."}
 # v0.5 (contrat 14, M7) : public de la disposition transitoire, tiré du fait (« étudiants en cours de master »).
 TRANSITION_PUBLIC = ("Cette disposition transitoire ne concerne que les candidats déjà en master pendant ces sessions ; un "
                      "lycéen ou un étudiant de licence passera le concours à bac+3.")
@@ -271,14 +278,22 @@ def _guillemets(libelles: list[str]) -> str:
     return " ; ".join(f"« {x} »" for x in libelles)
 
 
-def _mise_en_garde(mention_libelle: str) -> str:
-    """M2 (contrat 5.2) : le concours demande une licence ; la section évalue sa discipline."""
+def _mise_en_garde(mention_libelle: str, etape: str = "etape:capes_externe:mathematiques") -> str:
+    """M2 (contrat 5.2) : le concours demande une licence ; la section évalue sa discipline (B15 : celle de l'étape)."""
     if _sabotage() == "sans_mise_en_garde":
         return ""
-    ligne = MISE_EN_GARDE_CONCOURS
-    if "mathematiques" not in disciplines(mention_libelle):
+    disc = _discipline_etape(etape) or "mathematiques"
+    ligne = MISE_EN_GARDE_SECTION.get(disc, MISE_EN_GARDE_CONCOURS)
+    if disc not in disciplines(mention_libelle):
         ligne += " " + MISE_EN_GARDE_AUTRE.format(mention=mention_libelle)
     return ligne
+
+
+def _ordre_etapes(etapes: list, libelle_depart: str) -> list:
+    """B15 : l'étape de la discipline du diplôme d'abord (licence Informatique : CAPES NSI, puis CAPES de mathématiques),
+    sinon l'ordre des identifiants. Chaque élément est une ligne dont le premier champ est l'étape."""
+    discs = disciplines(libelle_depart)
+    return sorted(etapes, key=lambda r: ((d := _discipline_etape(r[0])) is not None and d not in discs, r[0]))
 
 
 def _etapes(con, depart: str, deja: set[str], niveau_depart: str, libelle_depart: str) -> tuple[
@@ -288,8 +303,8 @@ def _etapes(con, depart: str, deja: set[str], niveau_depart: str, libelle_depart
     par le sens métier vers parcours (v0.4). Rend (lignes, métiers atteints, sources de chaque métier atteint, couples
     rendus par métier, textes de chaque source par métier)."""
     lignes, metiers, sources, couples, textes = [], [], {}, {}, {}
-    for vers, lib in con.execute("SELECT vers, libelle_vers FROM etape_lue WHERE de = ? ORDER BY vers",
-                                 (depart,)).fetchall():
+    for vers, lib in _ordre_etapes(con.execute("SELECT vers, libelle_vers FROM etape_lue WHERE de = ? ORDER BY vers",
+                                               (depart,)).fetchall(), libelle_depart):
         if vers in deja:
             continue
         chaine, cur, noeuds = [lib], vers, [vers]
@@ -319,7 +334,7 @@ def _etapes(con, depart: str, deja: set[str], niveau_depart: str, libelle_depart
         libs = [_court(con, s) for s in sorted(vues)]      # le libellé complet est sur la ligne « Source : »
         lignes.append(f"Étape possible (selon {' ; '.join(libs)}) : " + " ; puis ".join(chaine) + ".")
         if vers.startswith("etape:capes_externe:"):
-            garde = _mise_en_garde(libelle_depart)
+            garde = _mise_en_garde(libelle_depart, vers)
             if garde:
                 lignes.append(garde)
         for m in atteints:
@@ -757,6 +772,8 @@ V06_SUITES_COMPTE = ("Masters compatibles avec cette licence (MESR, arrêté du 
                      "dans l'outil suites :")
 V06_ETAPES = "Accès par étapes (dans l'ordre) :"
 V06_VOIE_RELIEE = " (voie reliée : {reliee} seulement ; {autre} n'est pas reliée)"
+# B15 (arbitrage de Jarvis, 08/10) : une fiche toutes disciplines atteinte par la voie d'une seule section.
+V06_VOIE_TOUTES = " (voie reliée : {reliee} seulement ; les autres sections du concours ne sont pas reliées)"
 V06_CONDITIONS = "Conditions et extraits officiels de ces étapes : appelle metiers avec le métier."
 V06_TETE_METIER = "Métier : {libelle}."
 # Rebanc du 07/10 soir (P1 Q9.1) : « niveau d'accès : bac + 3 », juste avant la formation minimale, a été lu comme la
@@ -771,7 +788,13 @@ V06_MINIMALES_SANS_VOIE = ("Formation minimale (Onisep), parmi les mentions de m
 V06_COMPAT = "Licences compatibles avec ces masters (MESR, arrêté du 29/06/2026) :"
 V06_VOIE_FICHE = "{id} voie d'accès (texte de la fiche Onisep) : « {texte} »"
 V06_SANS_SALAIRE = "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier."
-DISCIPLINES_NOM = {"mathematiques": "celle des mathématiques", "physique-chimie": "celle de la physique-chimie"}
+# B15 : fiches Onisep qui couvrent toutes les disciplines du concours sans en nommer aucune dans leur libellé ; la voie
+# reliée s'y dit toujours. MET.51 « professeur/e de collège et de lycée » : « Spécialiste d'une discipline (français,
+# mathématiques, anglais, histoire-géographie, ...) » (champ format_court, brut Idéo-Fiches métiers du 15/09/2026, lu le
+# 08/10) ; reliée par la seule voie NSI (etapes_relevees.csv, L8). Pas MET.880 : ses sorties maths restent identiques.
+TOUTES_DISCIPLINES = {"met:MET.51"}
+DISCIPLINES_NOM = {"mathematiques": "celle des mathématiques", "physique-chimie": "celle de la physique-chimie",
+                   "numerique_sciences_informatiques": "celle du numérique et des sciences informatiques"}
 # Comptes des sources entières (ordre 2026-10-07-1423, points 5, 5bis et C3) : la fiche Onisep d'un métier, l'annexe
 # de l'arrêté pour un master. Un nombre n'est dit que s'il est dans le fichier ; sinon la formulation prudente.
 # Formulation alignée sur l'exemple du prompt v6 (Matteo 11746) : « la fiche Onisep cite 7 formations minimales, dont 2
@@ -945,15 +968,19 @@ def _niveau_txt(con, metier: str) -> str:
     return f" (niveau d'accès : {n})" if n else ""
 
 
-def _voie(lib_metier: str, noeuds_chaine: list[str]) -> set[str]:
-    """Disciplines de la voie reliée quand le libellé du métier en porte d'autres (M1, décision de Matteo 11579)."""
+def _voie(lib_metier: str, noeuds_chaine: list[str], metier: str | None = None) -> set[str]:
+    """Disciplines de la voie reliée quand le libellé du métier en porte d'autres (M1, décision de Matteo 11579), ou
+    quand sa fiche les couvre toutes (B15, `TOUTES_DISCIPLINES`)."""
     discs = {_discipline_etape(n) for n in noeuds_chaine} - {None}
-    return discs if discs and disciplines(lib_metier) - discs and _sabotage() != "voie_toutes_disciplines" else set()
+    autres = disciplines(lib_metier) - discs or metier in TOUTES_DISCIPLINES
+    return discs if discs and autres and _sabotage() != "voie_toutes_disciplines" else set()
 
 
-def _suffixe_voie(voie: set[str], lib_metier: str) -> str:
+def _suffixe_voie(voie: set[str], lib_metier: str, metier: str | None = None) -> str:
     if not voie:
         return ""
+    if metier in TOUTES_DISCIPLINES:
+        return V06_VOIE_TOUTES.format(reliee=" et ".join(DISCIPLINES_NOM[d] for d in sorted(voie)))
     autre = disciplines(lib_metier) - voie
     return V06_VOIE_RELIEE.format(reliee=" et ".join(DISCIPLINES_NOM[d] for d in sorted(voie)),
                                   autre=" et ".join(DISCIPLINES_NOM[d] for d in sorted(autre)))
@@ -1021,7 +1048,8 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                                               "'compatible_reglementaire' ORDER BY libelle_vers", (men,))]
                   if men.startswith("dn:licence:") else [])
         avec_metiers = [(s, ms) for s in suites if (ms := _metiers_de(con, s))]
-        etapes = con.execute("SELECT vers FROM etape_lue WHERE de = ? ORDER BY vers", (men,)).fetchall()
+        etapes = _ordre_etapes(con.execute("SELECT vers FROM etape_lue WHERE de = ? ORDER BY vers", (men,)).fetchall(),
+                               lib)
         if not directs and not avec_metiers and not etapes:
             continue
         lignes.append(f"{lib[:1].upper()}{lib[1:]} :" if typ in NIVEAUX_SANTE else f"{typ.capitalize()} {lib} :")
@@ -1061,10 +1089,10 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                 chaine.append(f"{_ligne(e)} {e['vers']['libelle']}")
                 deja.add(cur)
                 for m, lm in _metiers_de(con, cur):
-                    v = _voie(lm, noeuds)
+                    v = _voie(lm, noeuds, m)
                     em = _lien_metier(con, cur, m, voie=v)
                     enrs[em["id"]] = em
-                    chaine.append(f"{_ligne(em)} métier : {lm}{_suffixe_voie(v, lm)}")
+                    chaine.append(f"{_ligne(em)} métier : {lm}{_suffixe_voie(v, lm, m)}")
                 suite = con.execute("SELECT vers FROM etape_lue WHERE de = ? ORDER BY vers LIMIT 1", (cur,)).fetchone()
                 if not suite or suite[0] in deja:
                     break
@@ -1072,7 +1100,7 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
                 noeuds.append(cur)
             lignes += [V06_ETAPES, " ; puis ".join(chaine) + "."]
             if vers.startswith("etape:capes_externe:"):
-                garde = _mise_en_garde(f"{typ} {lib}".split(" ", 1)[1])
+                garde = _mise_en_garde(f"{typ} {lib}".split(" ", 1)[1], vers)
                 if garde:
                     lignes.append(garde)
         if etapes:
@@ -1175,10 +1203,10 @@ def _etapes_v06(con, noeud, libelle, de, demande, niveau_eleve, enrs, valeurs) -
         e = _lien_etape(con, chaine[k - 1], x)
         enrs[e["id"]] = e
         morceaux.append(f"{_ligne(e)} {e['vers']['libelle']}")
-    v = _voie(libelle, etapes_noeuds)
+    v = _voie(libelle, etapes_noeuds, noeud)
     em = _lien_metier(con, de, noeud, voie=v)
     enrs[em["id"]] = em
-    morceaux.append(f"{_ligne(em)} le métier{_suffixe_voie(v, libelle)}")
+    morceaux.append(f"{_ligne(em)} le métier{_suffixe_voie(v, libelle, noeud)}")
     if isinstance(chaine[0], str) and chaine[0].startswith("dn:"):
         morceaux[0] = f"{_diplome(con, chaine[0])['niveau']} « {_diplome(con, chaine[0])['libelle']} » ; puis " + morceaux[0]
     lignes = [V06_ETAPES, " ; puis ".join(morceaux) + "."]

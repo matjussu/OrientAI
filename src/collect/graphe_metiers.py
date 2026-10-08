@@ -58,19 +58,33 @@ REGLE_SANTE = "correspondance_for_sante_2026"
 # et une étape générique n'est pas une mention qui porte des fiches). `nature` dit ce qu'est l'étape.
 ETAPES = {"concours": "etape:capes_externe:mathematiques",
           "m2e": "etape:m2e:professeur_second_degre",
-          "doctorat": "etape:doctorat:mathematiques"}
+          "doctorat": "etape:doctorat:mathematiques",
+          "concours_nsi": "etape:capes_externe:numerique_sciences_informatiques",
+          "m2e_nsi": "etape:m2e:professeur_second_degre:numerique_sciences_informatiques"}
 NOEUDS_ETAPES = {
     ETAPES["concours"]: ("concours", "Concours externe du CAPES, section mathématiques", None),
     ETAPES["m2e"]: ("master", "Master M2E, mention Professeur du second degré", "master"),
     ETAPES["doctorat"]: ("doctorat", "Doctorat en mathématiques", "doctorat"),
+    # B15 (ordre 2026-10-08-0820) : la voie NSI a son propre noeud M2E, de même libellé. Un noeud M2E partagé ferait
+    # mener le CAPES NSI à « professeur/e de maths ou de physique-chimie » (lien L3), et la lecture à rebours de
+    # `_bloc_etapes` ne suit que le premier prédécesseur d'une étape (src/v2/metiers.py, `cur[0]`).
+    ETAPES["concours_nsi"]: ("concours", "Concours externe du CAPES, section numérique et sciences informatiques", None),
+    ETAPES["m2e_nsi"]: ("master", "Master M2E, mention Professeur du second degré", "master"),
 }
+# B15 : licences reliées au CAPES NSI (« *licences_informatique ») : celles des affichages maths et info dont la mention
+# porte un mot qui commence par INFORMATI. Mesure du 08/10 sur la base de prod fd46fb1a0ff4 : 6 mentions (Informatique,
+# Informatique Mathématiques, Informatique Sciences de la vie, Droit Informatique, MIASHS, Mathématiques Physique
+# Chimie Informatique), les mêmes que celles de tout le graphe dont le libellé porte INFORMATI.
+MOT_INFORMATIQUE = "INFORMATI"
+CLE_INFO = "dom:aff:info"
 # R3 : un noeud métier ne porte que ces indicateurs, et aucun salaire.
 INDICATEURS_METIER = ("niveau_acces_metier", "voie_acces_metier", "competences_metier")
 INDICATEURS_ETAPE = ("etape_condition_acces", "etape_modalite", "etape_duree", "etape_remuneration", "etape_transition")
 # R2 (Matteo 11546) : les compétences ROME restent en base mais ne sont pas montrées (codes v3 parents trop larges) ;
 # la vue fait_metier_lu ne les rend pas.
 INDICATEURS_NON_MONTRES = ("competences_metier",)
-REGLES_ETAPES = ("capes_externe_bac3_2026", "m2e_laureats_2026", "doctorat_apres_master", "regle_relue_metier")
+REGLES_ETAPES = ("capes_externe_bac3_2026", "m2e_laureats_2026", "doctorat_apres_master", "regle_relue_metier",
+                 "capes_externe_nsi_bac3_2026")
 URL_FICHE = "https://www.onisep.fr/http/redirection/metier/slug/{}"
 MILLESIME_FICHES = "Idéo-Fiches métiers du 15/09/2026"
 MILLESIME_ROME = "ROME 4.0 v61 (15/06/2026)"
@@ -404,18 +418,21 @@ class Metiers:
                                preuve=f"RNCP{','.join(self.s.rncp(fo))} : {sorted(romes_rncp & set(x['codes_rome_v3']))}")
                     self.comptes["liens_rncp_vise"] += 1
 
-    def etapes(self, mentions: dict[str, tuple[str, str]]) -> None:
+    def etapes(self, mentions: dict[str, tuple[str, str]],
+               informatique: dict[str, tuple[str, str]] | None = None) -> None:
         for noeud, (nature, libelle, type_formation) in NOEUDS_ETAPES.items():
             if noeud not in self.g.noeud:
                 self.g.ajouter_noeud(noeud, "etape", libelle, "etape_generique", type_formation=type_formation,
                                      attributs={"nature": nature})
         licences = sorted(k for k, (niv, _) in mentions.items() if niv == "licence")
         masters = sorted(k for k, (niv, _) in mentions.items() if niv == "master")
+        licences_info = licences_informatique(informatique or {})
+        ensembles = {"*licences_fil": licences, "*masters_fil": masters, "*licences_informatique": licences_info}
         for e in self.refs.etapes:
             st = {"statut": e["statut"], "relu_par": e["relu_par"] or None, "relu_le": e["relu_le"] or None}
             preuve = f"{e['page']} : « {e['extrait']} »"
             if e["objet"] == "lien":
-                des = licences if e["de"] == "*licences_fil" else masters if e["de"] == "*masters_fil" else [e["de"]]
+                des = ensembles.get(e["de"], [e["de"]])
                 vers = e["vers"]
                 nature = "accessible_avec" if vers.startswith("met:") else "poursuite_possible"
                 if nature == "accessible_avec":
@@ -466,14 +483,21 @@ class Metiers:
         # « *licences_fil », « *masters_fil ») restent celles du fil des MATHS : la couverture info (lot 1) ne les étend
         # pas. Mesure du 07/10 : sans cette restriction, les 300 masters info atteignaient enseignant-chercheur par le
         # doctorat en mathématiques, et les licences Droit ou Lettres le CAPES de mathématiques.
+        # B15 : le CAPES NSI part des licences des affichages maths et info dont la mention porte « informatique ».
         from src.collect.graphe_fil_maths import CLE_AFFICHAGE
-        self.etapes(self.mentions((CLE_AFFICHAGE,)))
+        self.etapes(self.mentions((CLE_AFFICHAGE,)), self.mentions((CLE_AFFICHAGE, CLE_INFO)))
         sante = self.sante()
         self.comptes["sante_diplomes"] = len(sante)
         self.mention_vers_metiers(sante)
 
     def meta(self) -> dict:
         return {"comptes": dict(sorted(self.comptes.items()))}
+
+
+def licences_informatique(mentions: dict[str, tuple[str, str]]) -> list[str]:
+    """Licences dont la mention porte un mot qui commence par INFORMATI (B15)."""
+    return sorted(k for k, (niv, men) in mentions.items()
+                  if niv == "licence" and any(m.startswith(MOT_INFORMATIQUE) for m in men.split()))
 
 
 def fait_etape(e: dict) -> dict:
@@ -648,6 +672,10 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
             "SELECT 1 FROM lien WHERE de = ? AND vers = ? AND nature = 'accessible_avec'", *k)][:5],
         "T-ETAPE-PERIODE": q("""SELECT portee, indicateur, periode_fin FROM fait_metier_lu WHERE periode_fin IS NOT NULL
             AND CAST(periode_fin AS INTEGER) < CAST(strftime('%Y', 'now') AS INTEGER) LIMIT 5"""),
+        # B15 : le CAPES NSI ne part que d'une licence dont la mention porte « informatique », quel que soit son statut.
+        "T-ETAPE-NSI": [(de, vers) for de, vers in q(
+            "SELECT de, vers FROM lien WHERE vers = ? AND nature = 'poursuite_possible'", ETAPES["concours_nsi"])
+            if not (de.startswith("dn:licence:") and licences_informatique({de: ("licence", de.split(":", 2)[2])}))][:5],
     }
     return {k: v for k, v in fautes.items() if v}
 
@@ -715,6 +743,13 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
     elif nom == "etape_extrait_paraphrase":
         con.execute("UPDATE lien SET preuve = replace(preuve, 'accessible à bac+3', 'accessible dès le bac') "
                     "WHERE regle_id = 'capes_externe_bac3_2026'")
+    elif nom == "etape_nsi_hors_informatique":
+        # B15 : la licence Mathématiques reliée au CAPES NSI par une copie relue du lien de la licence Informatique (même
+        # source et même preuve, pour que la vue etape_lue la rende ; le contrôle, lui, ne lit pas le statut).
+        con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version, relu_par, relu_le, preuve, "
+                    "motif, source_id) SELECT ?, vers, nature, 'valide', regle_id, 'sabotage', 'Matteo', '2026-10-08', "
+                    "preuve, motif, source_id FROM lien WHERE de = ? AND vers = ? AND nature = 'poursuite_possible'",
+                    (id_mention("licence", "Mathématiques"), id_mention("licence", "Informatique"), ETAPES["concours_nsi"]))
     elif nom == "etape_transition_echue":
         con.execute("INSERT INTO fait (fait_id, portee, indicateur, famille, valeur_texte, unite, millesime, source_id, "
                     "origine, statistique, periode_debut, periode_fin, courant) VALUES (?, ?, 'etape_transition', "

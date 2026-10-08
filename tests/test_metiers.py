@@ -49,6 +49,7 @@ CIBLES = {
     "etape_transition_echue": "T-ETAPE-PERIODE",
     "metier_nom_invente": "T-METIER-NOMS",
     "metier_sante_autre_diplome": "T-SANTE-RELEVE",       # couverture, lot 2 (ordre 2026-10-07-1611)
+    "etape_nsi_hors_informatique": "T-ETAPE-NSI",          # B15 (ordre 2026-10-08-0820)
 }
 SIMULATION = "simulation-test"
 
@@ -107,10 +108,12 @@ def _brut_onisep() -> bool:
 @pytest.mark.skipif(not _brut_onisep(), reason="brut Onisep absent (hors git) : python -m src.collect.sources_officielles --telecharger")
 def test_extraits_releves_se_relisent_dans_leur_page():
     etapes = gm.ReferencesMetiers.charger().etapes
-    assert len(etapes) == 15
+    # 15 lignes relues (11546, 11551) ; 12 lignes de la voie NSI (B15, ordre 2026-10-08-0820), à relire.
+    b15 = {"L6", "L7", "L8", *(f"F{i}" for i in range(11, 20))}
+    assert len(etapes) == 27 and b15 <= {e["ligne_id"] for e in etapes}
     for e in etapes:
         assert e["extrait"] in gm.texte_source(e["page"], gm.Sources.charger_pages()), e["ligne_id"]
-        attendu = ("valide", "Matteo")
+        attendu = ("propose", "") if e["ligne_id"] in b15 else ("valide", "Matteo")
         assert (e["statut"], e["relu_par"]) == attendu, e["ligne_id"]
 
 
