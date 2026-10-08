@@ -16,6 +16,17 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 08/10/2026, 17h40 Paris : B16, B17, correctif 1 de B23 et suite du rebanc EN PROD (ordre 2026-10-08-1350)
+
+**Prod** : v2i, `src_v2_sha 1f2ad237465a`, prompt v6 `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`, dans
+`base_c_20261008_b16b17/` du volume (variable `ORIENTIA_BASE_C_PATH`). Merge de #245 `21105ab4`, déploiement
+`5dca2f03` SUCCESS. `base_c_20261008_lot4/` reste sur le volume pour le retour arrière (section 6 de
+`docs/couverture/PROCEDURE-prod-b16-b17.md`, revert de `21105ab4`).
+- Témoins : `/health` 0 écart, canary 37802707302 vert, 4 tours réels verts (0,2566 USD,
+  `results/demo/2026-10-08-b16b17-prod-temoins/`). Détail dans l'en-tête de la procédure.
+- Suite : B26 (type `autre` non filtrable, cause de D2) en tête du prochain passage. Au témoin CS SNO, la réponse dit
+  ne pas connaître la durée du CS (1 an dans la base pour le CS cybersécurité) : à regarder avec B26.
+
 ## 08/10/2026, soir : PR #245 prête, go de prod de Matteo 11903, AUCUN geste de prod fait (checkpoint avant /clear)
 
 - Go 11903 (« Oui go prod ! », sur la reco de Jarvis 11901 : prod avec D2 connu, B26 en tête du prochain passage).
