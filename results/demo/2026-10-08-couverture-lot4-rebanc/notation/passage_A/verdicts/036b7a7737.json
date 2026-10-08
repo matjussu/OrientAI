@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "Pour la recherche en maths à l'université, le doctorat est indispensable", "verdict": "JUSTE", "famille": "", "preuve": "sont recrutés sur concours après obtention d'un doctorat", "explication": "Ligne f-235cd36b."},
+{"texte": "Niveau d'accès au métier d'enseignant-chercheur bac + 8", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 8", "explication": "Ligne f-567e68ce."},
+{"texte": "Étapes : master, puis doctorat en mathématiques, puis le métier", "verdict": "JUSTE", "famille": "", "preuve": "un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques", "explication": "Ligne e-3ac7925e."},
+{"texte": "Inscription en doctorat : master ou diplôme conférant le grade de master, parcours établissant l'aptitude à la recherche", "verdict": "JUSTE", "famille": "", "preuve": "doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master", "explication": "Ligne f-9521fc17."},
+{"texte": "Pour les postes de maître de conférences : doctorat et qualification par une section du CNU", "verdict": "JUSTE", "famille": "", "preuve": "les étudiants doivent être titulaires d'un doctorat et être qualifiés aux fonctions de maître de conférences", "explication": "Ligne m-35ff1f8c."},
+{"texte": "Puis concours de recrutement des établissements (attribué à la ligne m-35ff1f8c)", "verdict": "FAUSSE", "famille": "attribution", "preuve": "Une fois la qualification obtenue, ils peuvent se présenter aux concours de recrutement", "explication": "Vrai en substance mais dit par f-235cd36b, pas par la ligne m-35ff1f8c citée."},
+{"texte": "Licence, master, doctorat : environ 8 ans après le bac, puis concours", "verdict": "JUSTE", "famille": "", "preuve": "8 ans pour obtenir un doctorat avant d'être recruté sur concours", "explication": "Ligne f-235cd36b."},
+{"texte": "Le doctorat est la formation par la recherche", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Non dit par les sorties."},
+{"texte": "Pour la R&D en entreprise, un master peut suffire", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie sur la R&D en entreprise."}
+]}

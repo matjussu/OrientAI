@@ -126,8 +126,12 @@ def test_etapes_partent_des_seules_mentions_du_perimetre_maths():
     # simple atteint le CAPES de maths par dn:licence:INFORMATIQUE, mention déjà du fil en prod (doubles Maths-Info)
     # et lien relu inchangé (etape_lue identique, audit du 07/10) ; aucune étape ne part d'une mention que seul
     # l'élargissement atteint, ni d'un diplôme de santé.
+    # B15 (ordre 2026-10-08-0820, relu en 11812) : seul le CAPES NSI part aussi de l'affichage info, et seulement d'une
+    # licence dont la mention porte « informatique ».
     con = lecture(BASE)
-    departs = {r[0] for r in con.execute("SELECT DISTINCT de FROM etape_lue WHERE type_de = 'diplome_national'")}
+    nsi = gm.ETAPES["concours_nsi"]
+    departs = {r[0] for r in con.execute("SELECT DISTINCT de FROM etape_lue WHERE type_de = 'diplome_national' AND "
+                                         "vers <> ?", (nsi,))}
     maths = {r[0] for r in con.execute(
         "SELECT DISTINCT l.vers FROM lien_lu l WHERE l.nature = 'releve_de' AND l.de IN "
         "(SELECT id FROM rangement_lu WHERE role = 'principal' AND cle = 'maths')")}
@@ -135,7 +139,9 @@ def test_etapes_partent_des_seules_mentions_du_perimetre_maths():
         f"SELECT DISTINCT vers FROM lien_lu WHERE nature = 'compatible_reglementaire' AND de IN "
         f"({', '.join('?' * len(maths))})", sorted(maths))}
     assert departs and departs <= maths, sorted(departs - maths)
-    assert not any(d.split(":")[1] in ("diplome_etat", "certificat_capacite", "dts", "bts") for d in departs)
+    vers_nsi = {r[0] for r in con.execute("SELECT de FROM etape_lue WHERE vers = ?", (nsi,))}
+    assert vers_nsi and vers_nsi == set(gm.licences_informatique({d: ("licence", d.split(":", 2)[2]) for d in vers_nsi}))
+    assert not any(d.split(":")[1] in ("diplome_etat", "certificat_capacite", "dts", "bts") for d in departs | vers_nsi)
 
 
 # ── Règle de la table de correspondance ────────────────────────────────────────────────────

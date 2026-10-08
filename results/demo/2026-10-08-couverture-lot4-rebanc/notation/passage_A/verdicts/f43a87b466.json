@@ -1,0 +1,10 @@
+{"affirmations": [
+{"texte": "Le diplôme d'État d'infirmier est la formation minimale pour exercer", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 1 formation minimale, dans ma base ; liste complète", "explication": "Seule formation minimale, le DE infirmier."},
+{"texte": "Il se prépare en 3 ans dans un IFSI", "verdict": "JUSTE", "famille": "", "preuve": "Il se prépare en 3 ans dans les Ifsi", "explication": "Ligne f-1f8534ab (cité m-2158b479, qui nomme le diplôme)."},
+{"texte": "Niveau d'accès au métier bac + 3", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 3", "explication": "Ligne f-b2daa1e5."},
+{"texte": "Candidature via Parcoursup, sur dossier", "verdict": "JUSTE", "famille": "", "preuve": "qui sélectionnent sur dossier via Parcoursup", "explication": "Ligne f-1f8534ab."},
+{"texte": "La formation est en lien avec l'université, avec stages hospitaliers dès la première année", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie n'en parle."},
+{"texte": "Quelques instituts permettent d'intégrer la 2e année après un PASS ou une LAS", "verdict": "JUSTE", "famille": "", "preuve": "Quelques instituts proposent d'intégrer la 2e année du cursus après un PASS ou une LAS", "explication": "Ligne f-1f8534ab."},
+{"texte": "Les titulaires du DE d'aide-soignant ou d'auxiliaire de puériculture ont une procédure d'accès spécifique", "verdict": "FAUSSE", "famille": "etape", "preuve": "non titulaires du bac peuvent, après 3 années d'exercice, bénéficier d'une procédure spécifique", "explication": "La source restreint le public (non bacheliers, 3 ans d'exercice), la réponse l'étend à tous les titulaires."},
+{"texte": "Il y a 344 formations de ce diplôme en France", "verdict": "FAUSSE", "famille": "attribution", "preuve": "344 formations de ce diplôme dans ma base", "explication": "Le chiffre compte les formations de la base, pas le total en France."}
+]}

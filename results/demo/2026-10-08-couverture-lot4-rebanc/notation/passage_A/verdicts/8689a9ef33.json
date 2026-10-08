@@ -1,0 +1,13 @@
+{"affirmations": [
+{"texte": "Actuaire : niveau bac + 5, niveau d'études pour exercer.", "verdict": "JUSTE", "famille": "", "preuve": "bac + 5 (niveau d'études pour exercer, pas pour entrer en formation)", "explication": "Conforme."},
+{"texte": "Parcours classique : licence (3 ans) puis master Actuariat (2 ans).", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Les durées et l'enchaînement ne figurent pas dans la sortie."},
+{"texte": "La formation minimale citée par l'Onisep est un master Actuariat ou un master Mathématiques appliquées, statistique.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-00af357c]] master « Actuariat » (9 formations de cette mention dans ma base)", "explication": "Les deux masters figurent."},
+{"texte": "Complétude : la formation minimale se limite à ces deux masters.", "verdict": "FAUSSE", "famille": "liste", "preuve": "la fiche Onisep cite 7 formations minimales, dont 2 dans ma base ; liste limitée", "explication": "La sortie dit sa liste limitée, la réponse la présente comme complète."},
+{"texte": "Licences compatibles dont Mathématiques, Économie mathématiques, Informatique mathématiques, Économie et gestion, Économie.", "verdict": "JUSTE", "famille": "", "preuve": "[[c-a7bc8039]] « Economie » ; [[c-dc5e8bfd]] « Economie et gestion » ; [[c-f5399b04]] « Economie, mathématiques »", "explication": "Conforme, liste marquée partielle."},
+{"texte": "Le cœur du métier est les probabilités et les statistiques.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Non dit par la sortie."},
+{"texte": "L'Institut des actuaires reconnaît 8 formations : ENSAE, Dauphine, ISFA Lyon 1, ISUP Paris 6, Strasbourg, EURIA Brest, ESSEC.", "verdict": "JUSTE", "famille": "", "preuve": "L'Institut des actuaires reconnaît 8 formations initiales donnant accès au statut d'actuaire associé", "explication": "Conforme à la fiche."},
+{"texte": "IRIAF de Poitiers et IMA de l'UCO d'Angers préparent aussi au métier.", "verdict": "JUSTE", "famille": "", "preuve": "l'IMA (Institut de mathématiques appliquées) de l'UCO d'Angers, etc.", "explication": "Conforme."},
+{"texte": "On accède à ces formations directement après prépa ou licence, ou via un master.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Modalités d'accès non dites."},
+{"texte": "Voie grandes écoles : CPGE puis ENSAE, ESSEC ou écoles avec filière actuariat.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "La CPGE n'apparaît pas dans la sortie."},
+{"texte": "Deux grandes voies depuis le bac : université et grandes écoles.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Synthèse non portée par la sortie."}
+]}

@@ -1,0 +1,8 @@
+avant psup:10053 {"principaux":["ingenieur"],"secondaires":["info"],"double":false}
+avant psup:10056 {"principaux":["ingenieur"],"secondaires":["info"],"double":false}
+avant psup:11477 {"principaux":["maths","info"],"secondaires":[],"double":true}
+avant psup:3053 {"principaux":["info"],"secondaires":[],"double":false}
+apres psup:10053 {"principaux":["ingenieur","info"],"secondaires":[],"double":false}
+apres psup:10056 {"principaux":["ingenieur"],"secondaires":["info"],"double":false}
+apres psup:11477 {"principaux":["maths","info"],"secondaires":[],"double":true}
+apres psup:3053 {"principaux":["info"],"secondaires":[],"double":false}

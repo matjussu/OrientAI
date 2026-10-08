@@ -49,6 +49,9 @@ CIBLES = {
     "etape_transition_echue": "T-ETAPE-PERIODE",
     "metier_nom_invente": "T-METIER-NOMS",
     "metier_sante_autre_diplome": "T-SANTE-RELEVE",       # couverture, lot 2 (ordre 2026-10-07-1611)
+    "etape_nsi_hors_informatique": "T-ETAPE-NSI",          # B15 (ordre 2026-10-08-0820)
+    "metier_lot4_autre_option": "T-LOT4-RELEVE",           # couverture, lot 4 (même ordre)
+    "metier_lot4_parcours_non_ouvert": "T-LOT4-RELEVE",
 }
 SIMULATION = "simulation-test"
 
@@ -107,11 +110,13 @@ def _brut_onisep() -> bool:
 @pytest.mark.skipif(not _brut_onisep(), reason="brut Onisep absent (hors git) : python -m src.collect.sources_officielles --telecharger")
 def test_extraits_releves_se_relisent_dans_leur_page():
     etapes = gm.ReferencesMetiers.charger().etapes
-    assert len(etapes) == 15
+    # 15 lignes relues (11546, 11551) ; 12 lignes de la voie NSI (B15, ordre 2026-10-08-0820), relues en 11812.
+    b15 = {"L6", "L7", "L8", *(f"F{i}" for i in range(11, 20))}
+    assert len(etapes) == 27 and b15 <= {e["ligne_id"] for e in etapes}
     for e in etapes:
         assert e["extrait"] in gm.texte_source(e["page"], gm.Sources.charger_pages()), e["ligne_id"]
-        attendu = ("valide", "Matteo")
-        assert (e["statut"], e["relu_par"]) == attendu, e["ligne_id"]
+        assert (e["statut"], e["relu_par"]) == ("valide", "Matteo"), e["ligne_id"]
+        assert ("11812" in e["note"]) == (e["ligne_id"] in b15), e["ligne_id"]
 
 
 def test_relecture_11546_recopiee():
@@ -133,7 +138,10 @@ def test_seul_ce_qui_est_relu_est_lisible():
     lus = {(r[0], r[1]) for r in con.execute("SELECT de, metier FROM metier_lu")}
     valides = {(r[0], r[1]) for r in con.execute("SELECT de, vers FROM lien WHERE nature = 'accessible_avec' AND "
                                                   "statut = 'valide'")}
-    assert lus == valides and len(lus) == 175          # 82 avant la couverture ; + 93 relus par 11784
+    # 82 avant la couverture ; + 93 relus par 11784 ; + 1 B15 (L8) ; + 48 lot 4 (46 liens validés en 11821, table relue
+    # en 11824, et les 2 ajouts du programme national du BUT SD)
+    assert lus == valides and len(lus) == 224
+    assert (gm.ETAPES["m2e_nsi"], "met:MET.51") in lus                   # L8 relue (11812)
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)
 
@@ -267,7 +275,11 @@ def test_mention_avec_for_sans_metier_le_dit(outils_relus):
 
 
 def test_fiche_hors_fil_refus_explicite(outils_relus):
-    hors = next(f["id"] for f in outils_relus.index if f["type"] == "bts")
+    # Depuis le lot 4, les 985 BTS de la base sont reliés (SIO, CIEL, santé ; mesure du 08/10 sur f33ec6d7e1e8) : le
+    # témoin est le premier BUT sans aucun diplôme lu (30 BUT hors informatique).
+    con = outils_relus.base.con
+    hors = next(f["id"] for f in outils_relus.index if f["type"] == "but" and not con.execute(
+        "SELECT 1 FROM lien_lu WHERE de = ? AND nature = 'releve_de'", (f["id"],)).fetchone())
     r = _appel(outils_relus, id=hors)
     assert mt.PAS_RELIE in r.texte and r.meta["nb"] == 0
 

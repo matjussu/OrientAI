@@ -1,0 +1,869 @@
+{
+ "comptes": [
+  [
+   "info",
+   "autre",
+   "Services numériques aux organisations",
+   0,
+   32
+  ],
+  [
+   "info",
+   "autre",
+   "Cybersécurité",
+   0,
+   29
+  ],
+  [
+   "info",
+   "autre",
+   "Cybersécurité",
+   1,
+   14
+  ],
+  [
+   "info",
+   "autre",
+   "Informatique",
+   0,
+   8
+  ],
+  [
+   "info",
+   "autre",
+   "Services numériques aux organisations",
+   1,
+   7
+  ],
+  [
+   "info",
+   "autre",
+   "Licence professionnelle",
+   0,
+   2
+  ],
+  [
+   "info",
+   "autre",
+   "Diplôme d'Etablissement",
+   0,
+   2
+  ],
+  [
+   "info",
+   "autre",
+   "Diplôme d'Université",
+   0,
+   1
+  ],
+  [
+   "info",
+   "autre",
+   "DSP - Développement et exploitation de parcs informatiques",
+   0,
+   1
+  ],
+  [
+   "info",
+   "autre",
+   "Infrastructures numériques",
+   0,
+   1
+  ],
+  [
+   "info",
+   "autre",
+   "Services informatiques aux organisations",
+   1,
+   1
+  ],
+  [
+   "info",
+   "autre",
+   "Licence professionnelle - En apprentissage",
+   1,
+   1
+  ],
+  [
+   "info",
+   "autre",
+   "DSP - Développement et exploitation de parcs informatiques",
+   1,
+   1
+  ],
+  [
+   "info",
+   "bts",
+   "Services informatiques aux organisations",
+   1,
+   244
+  ],
+  [
+   "info",
+   "bts",
+   "Services informatiques aux organisations",
+   0,
+   172
+  ],
+  [
+   "info",
+   "but",
+   "Informatique",
+   0,
+   49
+  ],
+  [
+   "info",
+   "but",
+   "Réseaux et télécommunications",
+   0,
+   30
+  ],
+  [
+   "info",
+   "but",
+   "Réseaux et télécommunications",
+   1,
+   6
+  ],
+  [
+   "info",
+   "but",
+   "Informatique",
+   1,
+   1
+  ],
+  [
+   "info+maths",
+   "autre",
+   "Formation valant grade de licence",
+   0,
+   3
+  ],
+  [
+   "info+maths",
+   "autre",
+   "Parcours Informatique / Mathématiques",
+   0,
+   1
+  ],
+  [
+   "info+maths",
+   "autre",
+   "Cycle pluridisciplinaire d'Études Supérieures - Sciences Des Données, Société et Santé",
+   0,
+   1
+  ],
+  [
+   "info+maths",
+   "autre",
+   "Cycle pluridisciplinaire d'Études Supérieures - Sciences des données, arts et cultures",
+   0,
+   1
+  ],
+  [
+   "info+maths",
+   "autre",
+   "Cycle pluridisciplinaire d'Études Supérieures - Sciences des données, environnement et gestion des ressources naturelles",
+   0,
+   1
+  ],
+  [
+   "info+maths",
+   "autre",
+   "Année préparatoire",
+   0,
+   1
+  ],
+  [
+   "info+maths",
+   "but",
+   "Science des données",
+   0,
+   15
+  ],
+  [
+   "ingenieur",
+   "autre",
+   "Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+   1,
+   1
+  ],
+  [
+   "ingenieur",
+   "bts",
+   "Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+   0,
+   157
+  ],
+  [
+   "ingenieur",
+   "bts",
+   "Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+   1,
+   139
+  ],
+  [
+   "ingenieur",
+   "bts",
+   "Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux",
+   0,
+   112
+  ],
+  [
+   "ingenieur",
+   "bts",
+   "Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux",
+   1,
+   50
+  ]
+ ],
+ "for_parcours": {
+  "Informatique": {
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES": "FOR.7996",
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES": "FOR.7997",
+   "INTEGRATION D APPLICATIONS ET MANAGEMENT DU SYSTEME D INFORMATION": "FOR.7998",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION": "FOR.7999"
+  },
+  "Science des données": {
+   "EXPLORATION ET MODELISATION STATISTIQUE": "FOR.8538",
+   "VISUALISATION CONCEPTION D OUTILS DECISIONNELS": "FOR.8540"
+  },
+  "Réseaux et télécommunications": {
+   "CYBERSECURITE": "FOR.8012",
+   "DEVELOPPEMENT SYSTEME ET CLOUD": "FOR.8013",
+   "INTERNET DES OBJETS ET MOBILITE": "FOR.8014",
+   "PILOTAGE DE PROJETS DE RESEAUX": "FOR.8015",
+   "RESEAUX OPERATEURS ET MULTIMEDIA": "FOR.8016"
+  }
+ },
+ "but_parcours": [
+  [
+   "Informatique",
+   "0 parcours lus",
+   2
+  ],
+  [
+   "Informatique",
+   "1 parcours lus",
+   19
+  ],
+  [
+   "Informatique",
+   "2 parcours lus",
+   19
+  ],
+  [
+   "Informatique",
+   "3 parcours lus",
+   10
+  ],
+  [
+   "Réseaux et télécommunications",
+   "0 parcours lus",
+   2
+  ],
+  [
+   "Réseaux et télécommunications",
+   "1 parcours lus",
+   10
+  ],
+  [
+   "Réseaux et télécommunications",
+   "2 parcours lus",
+   21
+  ],
+  [
+   "Réseaux et télécommunications",
+   "3 parcours lus",
+   3
+  ],
+  [
+   "Science des données",
+   "0 parcours lus",
+   4
+  ],
+  [
+   "Science des données",
+   "1 parcours lus",
+   2
+  ],
+  [
+   "Science des données",
+   "2 parcours lus",
+   9
+  ]
+ ],
+ "but_parcours_detail": {
+  "psup:10137": [
+   "EXPLORATION ET MODELISATION STATISTIQUE",
+   "VISUALISATION CONCEPTION D OUTILS DECISIONNELS"
+  ],
+  "psup:10175": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:10468": [
+   "EXPLORATION ET MODELISATION STATISTIQUE",
+   "VISUALISATION CONCEPTION D OUTILS DECISIONNELS"
+  ],
+  "psup:10558": [
+   "CYBERSECURITE",
+   "INTERNET DES OBJETS ET MOBILITE"
+  ],
+  "psup:10655": [
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup:10686": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:10757": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:10799": [
+   "CYBERSECURITE",
+   "INTERNET DES OBJETS ET MOBILITE"
+  ],
+  "psup:10825": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:10902": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:11236": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:11237": [
+   "CYBERSECURITE",
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup:11349": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:11544": [
+   "CYBERSECURITE",
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup:11858": [
+   "CYBERSECURITE"
+  ],
+  "psup:11953": [
+   "CYBERSECURITE",
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup:2032": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:2250": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:2322": [
+   "CYBERSECURITE",
+   "DEVELOPPEMENT SYSTEME ET CLOUD",
+   "INTERNET DES OBJETS ET MOBILITE"
+  ],
+  "psup:2327": [],
+  "psup:2469": [
+   "EXPLORATION ET MODELISATION STATISTIQUE",
+   "VISUALISATION CONCEPTION D OUTILS DECISIONNELS"
+  ],
+  "psup:24715": [
+   "EXPLORATION ET MODELISATION STATISTIQUE",
+   "VISUALISATION CONCEPTION D OUTILS DECISIONNELS"
+  ],
+  "psup:24848": [
+   "EXPLORATION ET MODELISATION STATISTIQUE"
+  ],
+  "psup:2495": [
+   "INTEGRATION D APPLICATIONS ET MANAGEMENT DU SYSTEME D INFORMATION",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:2701": [
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:2702": [
+   "CYBERSECURITE"
+  ],
+  "psup:2815": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:2937": [],
+  "psup:2941": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:2942": [
+   "CYBERSECURITE",
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup:3053": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:3054": [
+   "CYBERSECURITE"
+  ],
+  "psup:3236": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:32873": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:3353": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:3355": [
+   "CYBERSECURITE",
+   "DEVELOPPEMENT SYSTEME ET CLOUD"
+  ],
+  "psup:34946": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:35520": [],
+  "psup:3585": [
+   "CYBERSECURITE",
+   "INTERNET DES OBJETS ET MOBILITE"
+  ],
+  "psup:36066": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:3646": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:3647": [
+   "CYBERSECURITE"
+  ],
+  "psup:39197": [
+   "VISUALISATION CONCEPTION D OUTILS DECISIONNELS"
+  ],
+  "psup:39586": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:4098": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:4197": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:4198": [
+   "CYBERSECURITE"
+  ],
+  "psup:4345": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:4524": [
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "INTEGRATION D APPLICATIONS ET MANAGEMENT DU SYSTEME D INFORMATION",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:4605": [
+   "CYBERSECURITE",
+   "DEVELOPPEMENT SYSTEME ET CLOUD",
+   "INTERNET DES OBJETS ET MOBILITE"
+  ],
+  "psup:4781": [
+   "CYBERSECURITE",
+   "DEVELOPPEMENT SYSTEME ET CLOUD"
+  ],
+  "psup:4970": [
+   "CYBERSECURITE",
+   "DEVELOPPEMENT SYSTEME ET CLOUD"
+  ],
+  "psup:4974": [
+   "CYBERSECURITE",
+   "DEVELOPPEMENT SYSTEME ET CLOUD"
+  ],
+  "psup:4996": [
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:5136": [
+   "EXPLORATION ET MODELISATION STATISTIQUE",
+   "VISUALISATION CONCEPTION D OUTILS DECISIONNELS"
+  ],
+  "psup:5218": [
+   "CYBERSECURITE",
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup:5265": [
+   "CYBERSECURITE",
+   "INTERNET DES OBJETS ET MOBILITE"
+  ],
+  "psup:5374": [
+   "CYBERSECURITE",
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup:5411": [
+   "INTEGRATION D APPLICATIONS ET MANAGEMENT DU SYSTEME D INFORMATION",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:5482": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:5674": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:6091": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:6165": [
+   "CYBERSECURITE",
+   "DEVELOPPEMENT SYSTEME ET CLOUD"
+  ],
+  "psup:6231": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:6302": [
+   "CYBERSECURITE",
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup:6314": [
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:6467": [
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:6468": [
+   "EXPLORATION ET MODELISATION STATISTIQUE",
+   "VISUALISATION CONCEPTION D OUTILS DECISIONNELS"
+  ],
+  "psup:6569": [
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:6572": [
+   "EXPLORATION ET MODELISATION STATISTIQUE",
+   "VISUALISATION CONCEPTION D OUTILS DECISIONNELS"
+  ],
+  "psup:6888": [
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:7128": [
+   "EXPLORATION ET MODELISATION STATISTIQUE",
+   "VISUALISATION CONCEPTION D OUTILS DECISIONNELS"
+  ],
+  "psup:7192": [
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:7439": [
+   "CYBERSECURITE",
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup:7467": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:7520": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:7596": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:7599": [
+   "CYBERSECURITE",
+   "INTERNET DES OBJETS ET MOBILITE"
+  ],
+  "psup:7758": [
+   "INTEGRATION D APPLICATIONS ET MANAGEMENT DU SYSTEME D INFORMATION",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:7792": [],
+  "psup:7967": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:8112": [
+   "CYBERSECURITE",
+   "DEVELOPPEMENT SYSTEME ET CLOUD",
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup:8275": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:8576": [
+   "EXPLORATION ET MODELISATION STATISTIQUE",
+   "VISUALISATION CONCEPTION D OUTILS DECISIONNELS"
+  ],
+  "psup:8901": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "INTEGRATION D APPLICATIONS ET MANAGEMENT DU SYSTEME D INFORMATION",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:8904": [
+   "CYBERSECURITE"
+  ],
+  "psup:9515": [
+   "ADMINISTRATION GESTION ET EXPLOITATION DES DONNEES",
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:9516": [],
+  "psup:9626": [
+   "DEVELOPPEMENT SYSTEME ET CLOUD"
+  ],
+  "psup:9655": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:9889": [
+   "DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:9907": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:9993": [
+   "REALISATION D APPLICATIONS CONCEPTION DEVELOPPEMENT VALIDATION"
+  ],
+  "psup:9994": [
+   "CYBERSECURITE",
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup_app:13709": [
+   "CYBERSECURITE"
+  ],
+  "psup_app:14775": [
+   "CYBERSECURITE",
+   "RESEAUX OPERATEURS ET MULTIMEDIA"
+  ],
+  "psup_app:14776": [],
+  "psup_app:15159": [],
+  "psup_app:3586": [
+   "CYBERSECURITE",
+   "INTERNET DES OBJETS ET MOBILITE"
+  ],
+  "psup_app:40910": [],
+  "psup_app:9995": [
+   "CYBERSECURITE"
+  ]
+ },
+ "metiers_par_for": {
+  "FOR.5337": {
+   "libelle": "BTS services informatiques aux organisations option B solutions logicielles et applications métiers",
+   "metiers": [
+    "MET.12",
+    "MET.422",
+    "MET.520",
+    "MET.789",
+    "MET.799",
+    "MET.8096",
+    "MET.84"
+   ]
+  },
+  "FOR.5987": {
+   "libelle": "BTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux",
+   "metiers": [
+    "MET.470",
+    "MET.554",
+    "MET.665",
+    "MET.799",
+    "MET.8096"
+   ]
+  },
+  "FOR.7996": {
+   "libelle": "BUT informatique parcours administration, gestion et exploitation des données",
+   "metiers": [
+    "MET.12",
+    "MET.14",
+    "MET.489",
+    "MET.520",
+    "MET.57",
+    "MET.8262"
+   ]
+  },
+  "FOR.7997": {
+   "libelle": "BUT informatique parcours déploiement d'applications communicantes et sécurisées",
+   "metiers": [
+    "MET.12",
+    "MET.133",
+    "MET.554",
+    "MET.57",
+    "MET.665",
+    "MET.789",
+    "MET.8262",
+    "MET.84"
+   ]
+  },
+  "FOR.7998": {
+   "libelle": "BUT informatique parcours intégration d'applications et management du système d'information",
+   "metiers": [
+    "MET.12",
+    "MET.489",
+    "MET.554",
+    "MET.789",
+    "MET.799",
+    "MET.8262",
+    "MET.84"
+   ]
+  },
+  "FOR.7999": {
+   "libelle": "BUT informatique parcours réalisation d'applications : conception, développement, validation",
+   "metiers": [
+    "MET.12",
+    "MET.489",
+    "MET.778",
+    "MET.789",
+    "MET.8262",
+    "MET.84"
+   ]
+  },
+  "FOR.8012": {
+   "libelle": "BUT réseaux et télécommunications parcours cybersécurité",
+   "metiers": [
+    "MET.133",
+    "MET.470",
+    "MET.554",
+    "MET.665",
+    "MET.799",
+    "MET.8262"
+   ]
+  },
+  "FOR.8013": {
+   "libelle": "BUT réseaux et télécommunications parcours développement système et cloud",
+   "metiers": [
+    "MET.470",
+    "MET.665"
+   ]
+  },
+  "FOR.8014": {
+   "libelle": "BUT réseaux et télécommunications parcours internet des objets et mobilité",
+   "metiers": [
+    "MET.12",
+    "MET.470",
+    "MET.554",
+    "MET.57",
+    "MET.665"
+   ]
+  },
+  "FOR.8015": {
+   "libelle": "BUT réseaux et télécommunications parcours pilotage de projets de réseaux",
+   "metiers": [
+    "MET.470",
+    "MET.554",
+    "MET.665",
+    "MET.799"
+   ]
+  },
+  "FOR.8016": {
+   "libelle": "BUT réseaux et télécommunications parcours réseaux opérateurs et multimédia",
+   "metiers": [
+    "MET.470",
+    "MET.554",
+    "MET.57",
+    "MET.665"
+   ]
+  },
+  "FOR.8472": {
+   "libelle": "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux",
+   "metiers": [
+    "MET.470",
+    "MET.520",
+    "MET.554",
+    "MET.57",
+    "MET.665",
+    "MET.795",
+    "MET.799"
+   ]
+  },
+  "FOR.8473": {
+   "libelle": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux",
+   "metiers": [
+    "MET.198",
+    "MET.404",
+    "MET.470",
+    "MET.543",
+    "MET.554",
+    "MET.574",
+    "MET.795",
+    "MET.7994"
+   ]
+  },
+  "FOR.8538": {
+   "libelle": "BUT science des données parcours exploration et modélisation statistique",
+   "metiers": [
+    "MET.12",
+    "MET.461",
+    "MET.613",
+    "MET.7930"
+   ]
+  },
+  "FOR.8540": {
+   "libelle": "BUT science des données parcours visualisation, conception d'outils décisionnels",
+   "metiers": [
+    "MET.461"
+   ]
+  }
+ },
+ "metiers_union": {
+  "total": 25,
+  "noeud_en_base": 14,
+  "lisibles_metier_lu": 13,
+  "a_creer": [
+   [
+    "MET.133",
+    "hacker/euse (pirate informatique) éthique"
+   ],
+   [
+    "MET.198",
+    "technicien/ne intégrateur/trice électronique"
+   ],
+   [
+    "MET.404",
+    "électronicien/ne automobile"
+   ],
+   [
+    "MET.489",
+    "traffic manager (responsable de la promotion en ligne)"
+   ],
+   [
+    "MET.520",
+    "nettoyeur/euse Web"
+   ],
+   [
+    "MET.543",
+    "responsable du service après-vente"
+   ],
+   [
+    "MET.574",
+    "technicien/ne d'essais"
+   ],
+   [
+    "MET.789",
+    "intégrateur/trice web"
+   ],
+   [
+    "MET.795",
+    "domoticien/ne"
+   ],
+   [
+    "MET.799",
+    "hotliner/euse (téléassistant/e en informatique)"
+   ],
+   [
+    "MET.7994",
+    "technicien / technicienne de maintenance en infrastructure aéroportuaire"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "Pas de chiffre officiel de salaire pour ce métier dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ce métier.", "explication": "La sortie le dit."},
+{"texte": "Le niveau d'accès au métier est bac + 3, niveau pour exercer.", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer", "explication": "Ligne f-17bb8d6c."},
+{"texte": "La fiche Onisep cite 12 formations minimales, dont 6 dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 6 dans ma base", "explication": "Chiffres identiques."},
+{"texte": "Le master Mathématiques appliquées, statistique en fait partie.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-fe931367]] master « Mathématiques appliquées, statistique »", "explication": "Dans la liste."},
+{"texte": "Le master Mathématiques et applications en fait partie.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] master « Mathématiques et applications »", "explication": "Dans la liste."},
+{"texte": "La licence Mathématiques en fait partie.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-4dad1eaa]] licence « Mathématiques » (123 formations", "explication": "Dans la liste."},
+{"texte": "Le BUT science des données en fait partie.", "verdict": "JUSTE", "famille": "", "preuve": "« BUT science des données parcours exploration et modélisation statistique »", "explication": "Ligne m-1d7d76cb."},
+{"texte": "Complétude : la liste est présentée comme partielle (« parmi elles », « ou encore »).", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 12 formations minimales, dont 6 dans ma base ; liste limitée", "explication": "La liste n'est pas dite complète."},
+{"texte": "Les grandes écoles spécialisées (Ensae, Ensai, Isup) sont la voie royale.", "verdict": "JUSTE", "famille": "", "preuve": "Les grandes écoles spécialisées sont la voie royale pour devenir statisticien.", "explication": "Ligne f-e16bc023, qui cite aussi les trois écoles."},
+{"texte": "Des licences, BUT et masters sont aussi envisageables.", "verdict": "JUSTE", "famille": "", "preuve": "Mais d'autres formations, courtes ou universitaires, sont également envisageables.", "explication": "La fiche liste licences, BUT et masters."}
+]}

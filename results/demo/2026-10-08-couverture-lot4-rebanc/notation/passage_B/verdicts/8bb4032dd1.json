@@ -1,0 +1,10 @@
+{"affirmations": [
+{"texte": "Le programme national du BUT Science des données cite le parcours visualisation, conception d'outils décisionnels pour le métier de data analyst", "verdict": "JUSTE", "famille": "", "preuve": "Cités par le programme national du diplôme (ajout relu, pas une formation minimale Onisep) :", "explication": "La sortie 1 relie ce parcours [[m-f084ec49]] au métier via le programme national."},
+{"texte": "Le niveau d'accès au métier de data analyst est bac + 3", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 3", "explication": "La sortie 1 le dit."},
+{"texte": "Le BUT dure 3 ans en IUT et correspond exactement à bac + 3", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne la durée du BUT."},
+{"texte": "La fiche Onisep cite 6 formations minimales, dont 2 dans la base", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 6 formations minimales, dont 2 dans ma base", "explication": "La sortie 1 le dit."},
+{"texte": "Le master Science des données est formation minimale du data analyst", "verdict": "JUSTE", "famille": "", "preuve": "[[m-35d6cb60]] master « Science des données » (7 formations de cette mention dans ma base)", "explication": "La sortie 1 le liste."},
+{"texte": "Le BUT parcours exploration et modélisation statistique est formation minimale du data analyst", "verdict": "JUSTE", "famille": "", "preuve": "[[m-9678ddcb]] « BUT science des données parcours exploration et modélisation statistique »", "explication": "La sortie 1 le liste."},
+{"texte": "Complétude : les 2 formations de la base, présentées comme partie des 6", "verdict": "JUSTE", "famille": "", "preuve": "dont 2 dans ma base ; liste limitée", "explication": "La réponse signale que la liste est partielle, comme la sortie."},
+{"texte": "Le parcours visualisation n'est pas une formation minimale Onisep", "verdict": "JUSTE", "famille": "", "preuve": "(ajout relu, pas une formation minimale Onisep)", "explication": "La sortie 1 le dit."}
+]}

@@ -49,6 +49,8 @@ Leviers du lot correctif v0.5 (contrat Métiers, section 14), un par mécanisme,
 - `attribution_partout` (G4) : une marque de source compte n'importe où dans la réponse, négations comprises ;
 - `voie_toutes_disciplines` (M1) : la voie du CAPES de maths est rendue pour tout nom de MET.85 ;
 - `sans_mise_en_garde` (M2) : l'étape CAPES sans la mise en garde du contrat 5.2 ;
+- `lot4_option_ignoree` (lot 4, correctif 2) : une option ou un parcours nommé dans `metiers` est ignoré, toutes les
+  options du diplôme sont rendues ;
 - `liste_complete` (M3) : la liste des diplômes d'un métier sans sa limite, et sans le relevé d'exhaustivité ;
 - `source_generale` (M4) : la phrase générale de la v0.4 ter, sans la voie d'accès de la fiche Onisep ;
 - `pluriels_et_formes` (M5) : ni pluriels ramenés au singulier, ni formes exclues ;
@@ -84,7 +86,7 @@ SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_pass
              "r2_partielle", "temps_eleve_ignore", "residus_gardes", "r2_sans_substitution",
              "metiers_rendu_etroit", "r2_laisse_passer", "metiers_ids_collision", "rendu_sans_limite",
              "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie",
-             "limite_par_paragraphe", "crochets_mal_formes_laisses")
+             "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -795,6 +797,8 @@ _MARQUES_V05 = {
     "arrete_doctorat_2016": re.compile(r"arrete (?:du 25 mai )?2016|formation doctorale|legifrance"),
     "annexe_compat_licence_master_2026": re.compile(r"compatib|liste officielle|arrete du 29|\bmesr\b"
                                                     r"|enseignement superieur"),
+    # Lot 4 : programme national du BUT (liens ajoutés, liens_metiers_ajoutes.csv).
+    "mesr_pn_but_2022": re.compile(r"programme national|\bmesr\b|enseignement superieur|ministere"),
 }
 _TERMES_ETAPE = re.compile(r"\b(CAPES|CONCOURS|M2E|INSPE|DOCTORAT|QUALIFICATION|HDR|AGREGATION)\b")
 _NIVEAU_MOT = re.compile(r"\b(LICENCES?|MASTERS?|BUT|BTS|DUT)\b")
@@ -1518,12 +1522,13 @@ def voies_reliees(couples: dict, lexique: dict[str, tuple[str, str]]) -> dict[st
     """Métier -> disciplines de sa voie reliée, quand son libellé Onisep en porte d'autres (MET.85, « professeur/e de
     maths ou de physique-chimie », relié par le CAPES section mathématiques : {mathematiques}). Lu dans les couples
     rendus par l'outil (`via` = la première étape) ; l'enregistrement v0.6 portera le même champ (`voie_reliee`)."""
-    from src.v2.metiers import disciplines
+    from src.v2.metiers import TOUTES_DISCIPLINES, disciplines
     libelles = {n: lib for n, lib in lexique.values()}
     out: dict[str, set[str]] = {}
     for noeud, cs in couples.items():
         par_etape = set().union(*(disciplines(c.get("via")) for c in cs if c.get("via"))) if cs else set()
-        if par_etape and disciplines(libelles.get(noeud, "")) - par_etape:
+        # B15 : une fiche toutes disciplines (MET.51) reliée par une seule section a, elle aussi, une voie limitée.
+        if par_etape and (disciplines(libelles.get(noeud, "")) - par_etape or noeud in TOUTES_DISCIPLINES):
             out[noeud] = par_etape
     return out
 

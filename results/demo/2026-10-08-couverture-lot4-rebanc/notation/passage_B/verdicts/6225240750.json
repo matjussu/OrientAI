@@ -1,0 +1,14 @@
+{"affirmations": [
+{"texte": "Il existe un master Mathématiques et applications à Créteil [[mm:1501103J3WM1]].", "verdict": "JUSTE", "famille": "", "preuve": "[mm:1501103J3WM1] MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil", "explication": "La sortie chercher_masters le rend."},
+{"texte": "La base ne dit pas ce que deviennent les diplômés.", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés.", "explication": "La sortie metiers le précise."},
+{"texte": "Le master Mathématiques et applications est la formation minimale pour 14 métiers.", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "La liste qui suit compte 14 métiers."},
+{"texte": "Dont ingénieur/e financier/ère [[m-f96272e3]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès au métier : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Dont ingénieur/e traitement de l'image [[m-82b9e826]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès au métier", "explication": "Présent dans la liste."},
+{"texte": "Data scientist [[m-342b491c]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-342b491c]] data scientist (experte en mégadonnées) (niveau d'accès", "explication": "Présent dans la liste."},
+{"texte": "Cryptologue [[m-0e5c6a41]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-0e5c6a41]] cryptologue (niveau d'accès au métier : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Statisticien/ne [[m-803d8451]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] statisticien/ne (niveau d'accès au métier : bac + 3", "explication": "Présent dans la liste."},
+{"texte": "Gestionnaire actif/passif [[m-138c904d]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-138c904d]] gestionnaire actif/passif (niveau d'accès au métier", "explication": "Présent dans la liste."},
+{"texte": "Économètre statisticien/ne [[m-7d92b6e1]].", "verdict": "JUSTE", "famille": "", "preuve": "[[m-7d92b6e1]] économètre statisticien/ne (niveau d'accès au métier", "explication": "Présent dans la liste ; la liste est marquée partielle (parmi les autres)."},
+{"texte": "Le master ouvre la voie du doctorat en mathématiques, puis du métier d'enseignant-chercheur.", "verdict": "JUSTE", "famille": "", "preuve": "[[e-f9caeef4]] Doctorat en mathématiques ; puis [[m-35ff1f8c]] métier : enseignant/e-chercheur/euse.", "explication": "L'accès par étapes le dit."},
+{"texte": "Le métier ingénieur en général ne figure pas dans la liste.", "verdict": "JUSTE", "famille": "", "preuve": "« ingénieur » n'est le nom exact d'aucun métier de ma base.", "explication": "Aucun métier nommé ingénieur seul n'existe dans la base."}
+]}

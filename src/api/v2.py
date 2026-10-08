@@ -86,12 +86,15 @@ ATTENDU_V2F = {
 # 2026-10-07-1611) : src_v2_sha 2c02078a5e79, relevé sur `git archive` de 40a1ada6 le 07/10 (avant 6feb16e2f28d, le
 # code du rebanc : correctifs hors ligne C1 à C5 et message de suites, option B de Matteo 11791 ; avant 7f241fce98a1 :
 # diplômes de santé dans l'outil metiers, messages « reliés » vrais) ; base relue fd46fb1a0ff4 (canonique 77ab04b31eb8,
-# relecture de Matteo 11782 et 11784 recopiée), avant c44cb994d85e. `src_v2_sha` change à chaque modification de `src/v2` : il est relevé sur le code final
+# relecture de Matteo 11782 et 11784 recopiée), avant c44cb994d85e. B15 et lot 4 de la couverture (ordre
+# 2026-10-08-0820) : src_v2_sha 87e8d08850af, relevé sur `git archive` de acef4a32 le 08/10 (correctif 2 du rebanc,
+# Matteo 11831 ; avant de49651b2eaf, le code du rebanc ; avant 2c02078a5e79, le code en prod) ; base relue f33ec6d7e1e8 / fichier 0174aadc8313 (relectures 11812, 11821, 11824 recopiées), avant
+# fd46fb1a0ff4. `src_v2_sha` change à chaque modification de `src/v2` : il est relevé sur le code final
 # du lot, comme pour chaque version (tests/api/test_v2_route.py).
 ATTENDU = {
-    "src_v2_sha": "2c02078a5e79",
+    "src_v2_sha": "87e8d08850af",
     "prompt_fichier_sha": "733f41e451a5",
-    "base_sha256": "fd46fb1a0ff4714a0f31609648afa80692af63b7820658b65806f0c87dcbe91f",
+    "base_sha256": "0174aadc831394ea64bf4d9be9480592915ba923bc9a7d2c2b92d65aeb1e6393",
     "corpus_sha": "fd3d2ac321f1",
 }
 ATTENDU_V2I = ATTENDU   # nom des bancs et des tests de la v2i, même objet

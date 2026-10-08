@@ -45,8 +45,14 @@ def test_identifiants_distincts_et_stables(con):
     # 974 sur la base de prod c44cb994d85e (972 clés de données + 2 groupes d'étape) ; sur la base relue 77ab04b31eb8
     # (lots 1-2, 11784) : + 269 c- (268 compatibilités de l'annexe des licences info et doubles, 1 par l'alias MIASHS),
     # + 93 m- (liens métier relus), + 131 f- (faits Onisep des métiers de santé, d'info, et des 7 de la licence Droit
-    # atteinte par une double validée) ; aucun id de prod changé.
-    assert len(ids) == 1467
+    # atteinte par une double validée) ; aucun id de prod changé. B15 (08/10, base construite bdee737287fa) : + 2 f-
+    # (niveau et voie d'accès de MET.51, noeud créé par la ligne L8 encore à relire, qu'aucun lien lisible n'atteint :
+    # rendu « professeur de collège et de lycée » identique à la prod) ; aucun id de prod changé. Après la relecture de
+    # Matteo (11812, base f9caea1b938f) : + 18 (9 f- des faits F11 à F19, 8 e- : 6 licences vers le CAPES NSI, le CAPES
+    # vers le M2E, le groupe de licences du CAPES NSI ; 1 m- : le M2E vers MET.51).
+    # Lot 4 (08/10, base f33ec6d7e1e8, relue en 11821 et 11824) : + 48 m- (46 liens validés, 2 ajouts du programme
+    # national) et + 20 f- (niveau d'accès des 11 métiers créés, voie d'accès de 9 d'entre eux) ; aucun id retiré.
+    assert len(ids) == 1555
     assert mt.ident("m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec") == mt.ident(
         "m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec")
 

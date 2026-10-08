@@ -1,0 +1,13 @@
+{"affirmations": [
+{"texte": "La base ne dit pas ce que deviennent les diplômés.", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "Dit par la sortie 3."},
+{"texte": "Le master Mathématiques et applications existe à l'Université Paris-Est Créteil.", "verdict": "JUSTE", "famille": "", "preuve": "MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil", "explication": "Sortie 1."},
+{"texte": "Ce master est formation minimale pour ingénieur/e financier/ère.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès au métier : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Ce master est formation minimale pour ingénieur/e traitement de l'image.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès au métier : bac + 5", "explication": "Présent dans la liste."},
+{"texte": "Complétude : les métiers portant le titre d'ingénieur sont ingénieur financier et ingénieur traitement de l'image.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès au métier : bac + 5", "explication": "Ce sont les deux seuls de la liste dont le titre contient ingénieur."},
+{"texte": "Formation minimale pour cryptologue.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-0e5c6a41]] cryptologue (niveau d'accès au métier : bac + 5", "explication": "Présent."},
+{"texte": "Formation minimale pour data scientist.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-342b491c]] data scientist (experte en mégadonnées)", "explication": "Présent."},
+{"texte": "Formation minimale pour statisticien/ne.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] statisticien/ne (niveau d'accès au métier : bac + 3", "explication": "Présent."},
+{"texte": "Formation minimale pour gestionnaire actif/passif.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-138c904d]] gestionnaire actif/passif (niveau d'accès au métier : bac + 5", "explication": "Présent."},
+{"texte": "Complétude de la liste des autres métiers.", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "Liste introduite par 'comme', présentée comme partielle."},
+{"texte": "Le master mène par étapes au doctorat en mathématiques puis au métier d'enseignant-chercheur.", "verdict": "JUSTE", "famille": "", "preuve": "[[e-f9caeef4]] Doctorat en mathématiques ; puis [[m-35ff1f8c]] métier : enseignant/e-chercheur/euse.", "explication": "Ordre conforme."}
+]}

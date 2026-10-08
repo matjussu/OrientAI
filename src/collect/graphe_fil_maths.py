@@ -476,7 +476,12 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
              -- Couverture, lot 2 : une fiche de santé vers le diplôme de sa ligne de correspondance (graphe_metiers).
              OR (l.nature = 'releve_de' AND l.regle_id = 'correspondance_for_sante_2026' AND a.type_noeud = 'formation'
                  AND a.type_formation IN ('ifsi', 'diplome_sante', 'bts')
-                 AND b.type_formation IN ('diplome_etat', 'certificat_capacite', 'dts', 'bts'))) LIMIT 5""")
+                 AND b.type_formation IN ('diplome_etat', 'certificat_capacite', 'dts', 'bts'))
+             -- Couverture, lot 4 : une fiche de BTS ou de BUT vers une option ou un parcours de son diplôme (deux BTS
+             -- en apprentissage sont typés « autre », mesure du 08/10).
+             OR (l.nature = 'releve_de' AND l.regle_id = 'correspondance_for_lot4_2026' AND a.type_noeud = 'formation'
+                 AND b.type_formation IN ('bts', 'but')
+                 AND (a.type_formation = b.type_formation OR a.type_formation = 'autre'))) LIMIT 5""")
         + q("""SELECT l.de, l.vers, l.nature FROM lien l JOIN noeud a ON a.noeud_id = l.de
             JOIN noeud b ON b.noeud_id = l.vers WHERE l.nature = 'compatible_reglementaire'
             AND (a.type_noeud <> 'diplome_national' OR b.type_noeud <> 'diplome_national') LIMIT 5"""),

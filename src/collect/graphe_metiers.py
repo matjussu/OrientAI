@@ -54,23 +54,45 @@ SOURCE_RNCP = "rncp_export_2026_10"
 CLE_SANTE = "dom:aff:sante"
 TYPES_SANTE = ("ifsi", "diplome_sante", "bts")
 REGLE_SANTE = "correspondance_for_sante_2026"
+# Couverture, lot 4 (ordre 2026-10-08-0820) : BTS et BUT d'informatique vers leurs options et parcours
+# (correspondance_lot4.py). Raisons écrites dans la preuve du lien, lues par l'outil `metiers`.
+REGLE_LOT4 = "correspondance_for_lot4_2026"
+REGLE_AJOUT = "programme_national_metier"
+TYPES_LOT4 = {"bts": ("bts", "autre"), "but": ("but",)}
+OPTION_NON_DITE = "la fiche Parcoursup ne précise pas l'option"
+PARCOURS_NON_PUBLIES = "parcours ouverts non publiés par la cartographie Parcoursup 2025"
+PARCOURS_LU = "parcours lu dans la cartographie Parcoursup 2025"
 # v0.3 : les trois étapes génériques ont un type de noeud à elles, `etape` (un fait n'a qu'un type de portée, T-PORTEE ;
 # et une étape générique n'est pas une mention qui porte des fiches). `nature` dit ce qu'est l'étape.
 ETAPES = {"concours": "etape:capes_externe:mathematiques",
           "m2e": "etape:m2e:professeur_second_degre",
-          "doctorat": "etape:doctorat:mathematiques"}
+          "doctorat": "etape:doctorat:mathematiques",
+          "concours_nsi": "etape:capes_externe:numerique_sciences_informatiques",
+          "m2e_nsi": "etape:m2e:professeur_second_degre:numerique_sciences_informatiques"}
 NOEUDS_ETAPES = {
     ETAPES["concours"]: ("concours", "Concours externe du CAPES, section mathématiques", None),
     ETAPES["m2e"]: ("master", "Master M2E, mention Professeur du second degré", "master"),
     ETAPES["doctorat"]: ("doctorat", "Doctorat en mathématiques", "doctorat"),
+    # B15 (ordre 2026-10-08-0820) : la voie NSI a son propre noeud M2E, de même libellé. Un noeud M2E partagé ferait
+    # mener le CAPES NSI à « professeur/e de maths ou de physique-chimie » (lien L3), et la lecture à rebours de
+    # `_bloc_etapes` ne suit que le premier prédécesseur d'une étape (src/v2/metiers.py, `cur[0]`).
+    ETAPES["concours_nsi"]: ("concours", "Concours externe du CAPES, section numérique et sciences informatiques", None),
+    ETAPES["m2e_nsi"]: ("master", "Master M2E, mention Professeur du second degré", "master"),
 }
+# B15 : licences reliées au CAPES NSI (« *licences_informatique ») : celles des affichages maths et info dont la mention
+# porte un mot qui commence par INFORMATI. Mesure du 08/10 sur la base de prod fd46fb1a0ff4 : 6 mentions (Informatique,
+# Informatique Mathématiques, Informatique Sciences de la vie, Droit Informatique, MIASHS, Mathématiques Physique
+# Chimie Informatique), les mêmes que celles de tout le graphe dont le libellé porte INFORMATI.
+MOT_INFORMATIQUE = "INFORMATI"
+CLE_INFO = "dom:aff:info"
 # R3 : un noeud métier ne porte que ces indicateurs, et aucun salaire.
 INDICATEURS_METIER = ("niveau_acces_metier", "voie_acces_metier", "competences_metier")
 INDICATEURS_ETAPE = ("etape_condition_acces", "etape_modalite", "etape_duree", "etape_remuneration", "etape_transition")
 # R2 (Matteo 11546) : les compétences ROME restent en base mais ne sont pas montrées (codes v3 parents trop larges) ;
 # la vue fait_metier_lu ne les rend pas.
 INDICATEURS_NON_MONTRES = ("competences_metier",)
-REGLES_ETAPES = ("capes_externe_bac3_2026", "m2e_laureats_2026", "doctorat_apres_master", "regle_relue_metier")
+REGLES_ETAPES = ("capes_externe_bac3_2026", "m2e_laureats_2026", "doctorat_apres_master", "regle_relue_metier",
+                 "capes_externe_nsi_bac3_2026", "programme_national_metier")
 URL_FICHE = "https://www.onisep.fr/http/redirection/metier/slug/{}"
 MILLESIME_FICHES = "Idéo-Fiches métiers du 15/09/2026"
 MILLESIME_ROME = "ROME 4.0 v61 (15/06/2026)"
@@ -137,6 +159,8 @@ class Sources:
     rome_competences: dict[str, list[str]] = field(default_factory=dict)
     rncp_rome: dict[str, set] = field(default_factory=lambda: defaultdict(set))
     pages: dict[str, Path] = field(default_factory=dict)
+    # Lot 4 : champ `fl` de la cartographie Parcoursup 2025, par code de formation (gta).
+    fl: dict[str, str] = field(default_factory=dict)
 
     @staticmethod
     def charger_pages() -> dict[str, Path]:
@@ -188,6 +212,7 @@ class Sources:
             for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding="utf-8-sig"), delimiter=";"):
                 s.rncp_rome[r["Numero_Fiche"]].add(r["Codes_Rome_Code"])
         s.pages = cls.charger_pages()
+        s.fl = parcours_ouverts()
         return s
 
     def rncp(self, fo: str) -> list[str]:
@@ -204,6 +229,11 @@ class ReferencesMetiers:
     noms: list[dict] = field(default_factory=list)             # v0.4 bis : noms de métier relus (absents de la source)
     # Couverture, lot 2 : noeud de diplôme de santé -> ligne de `correspondance_for_sante.csv` (une FOR par ligne).
     sante: dict[str, dict] = field(default_factory=dict)
+    # Couverture, lot 4 : noeud d'option ou de parcours -> ligne de `correspondance_for_lot4.csv`.
+    lot4: dict[str, dict] = field(default_factory=dict)
+    lot4_lignes: list[dict] = field(default_factory=list)
+    # Lot 4 : liens vers un métier ajoutés par nous sur un texte officiel (`liens_metiers_ajoutes.csv`).
+    ajouts: list[dict] = field(default_factory=list)
 
     @classmethod
     def charger(cls) -> "ReferencesMetiers":
@@ -228,8 +258,14 @@ class ReferencesMetiers:
             if x["noeud"] in r.sante:
                 raise ValueError(f"correspondance_for_sante.csv : noeud en double {x['noeud']}")
             r.sante[x["noeud"]] = x
+        for x in lire_csv(REFERENCES / "correspondance_for_lot4.csv"):
+            if x["noeud"] in r.lot4 and r.lot4[x["noeud"]]["FOR"] != x["FOR"]:
+                raise ValueError(f"correspondance_for_lot4.csv : noeud {x['noeud']} porté par deux FOR")
+            r.lot4.setdefault(x["noeud"], x)
+            r.lot4_lignes.append(x)
+        r.ajouts = lire_csv(REFERENCES / "liens_metiers_ajoutes.csv")
         for x in [*r.relecture.values(), *r.alias.values(), *r.etapes, *r.decides.values(), *r.noms,
-                  *r.sante.values()]:
+                  *r.sante.values(), *r.lot4_lignes, *r.ajouts]:
             if x["statut"] == "valide" and (not x["relu_par"] or not x["relu_le"]):
                 raise ValueError(f"ligne valide sans relecteur ni date : {x}")
         return r
@@ -238,7 +274,8 @@ class ReferencesMetiers:
     def fichiers() -> list[Path]:
         return [REFERENCES / n for n in ("relecture_mentions.csv", "alias_mention_metier.csv", "etapes_relevees.csv",
                                          "liens_metiers_decides.csv", "noms_metiers_relus.csv",
-                                         "correspondance_for_sante.csv")] \
+                                         "correspondance_for_sante.csv", "correspondance_for_lot4.csv",
+                                         "liens_metiers_ajoutes.csv")] \
             + sorted(PAGES.glob("*"))
 
 
@@ -247,6 +284,11 @@ def statut_lien_mention(refs: ReferencesMetiers, mention: str, alias: bool, meti
     de la mention, rabattu à `propose` si la jointure passe par un alias qui n'est pas `valide` (R4 : les deux
     relectures sont nécessaires)."""
     d = refs.decides.get((mention, metier))
+    # Lot 4 : un lien validé ne se lit que si la ligne de son option ou de son parcours est relue aussi (comme R4 pour un
+    # alias) ; un rejet prime toujours. Mesure du 08/10 : sans ça, le sens métier montrait des options qu'aucune fiche
+    # n'atteint encore (0 formation).
+    if mention in refs.lot4 and refs.lot4[mention]["statut"] != "valide" and (d is None or d["statut"] != "rejete"):
+        return {"statut": "propose", "relu_par": None, "relu_le": None}
     if d is not None:
         return {"statut": d["statut"], "relu_par": d["relu_par"] or None, "relu_le": d["relu_le"] or None}
     r = refs.relecture.get(mention)
@@ -373,6 +415,8 @@ class Metiers:
             alias = self.refs.alias.get(noeud)
             if noeud in self.refs.sante:
                 fos, preuve_jointure = {self.refs.sante[noeud]["FOR"]}, f"correspondance_for_sante.csv:{noeud}"
+            elif noeud in self.refs.lot4:
+                fos, preuve_jointure = {self.refs.lot4[noeud]["FOR"]}, f"correspondance_for_lot4.csv:{noeud}"
             elif alias:
                 fos, preuve_jointure = {alias["FOR"]}, f"alias_mention_metier.csv:{noeud}"
             else:
@@ -404,18 +448,21 @@ class Metiers:
                                preuve=f"RNCP{','.join(self.s.rncp(fo))} : {sorted(romes_rncp & set(x['codes_rome_v3']))}")
                     self.comptes["liens_rncp_vise"] += 1
 
-    def etapes(self, mentions: dict[str, tuple[str, str]]) -> None:
+    def etapes(self, mentions: dict[str, tuple[str, str]],
+               informatique: dict[str, tuple[str, str]] | None = None) -> None:
         for noeud, (nature, libelle, type_formation) in NOEUDS_ETAPES.items():
             if noeud not in self.g.noeud:
                 self.g.ajouter_noeud(noeud, "etape", libelle, "etape_generique", type_formation=type_formation,
                                      attributs={"nature": nature})
         licences = sorted(k for k, (niv, _) in mentions.items() if niv == "licence")
         masters = sorted(k for k, (niv, _) in mentions.items() if niv == "master")
+        licences_info = licences_informatique(informatique or {})
+        ensembles = {"*licences_fil": licences, "*masters_fil": masters, "*licences_informatique": licences_info}
         for e in self.refs.etapes:
             st = {"statut": e["statut"], "relu_par": e["relu_par"] or None, "relu_le": e["relu_le"] or None}
             preuve = f"{e['page']} : « {e['extrait']} »"
             if e["objet"] == "lien":
-                des = licences if e["de"] == "*licences_fil" else masters if e["de"] == "*masters_fil" else [e["de"]]
+                des = ensembles.get(e["de"], [e["de"]])
                 vers = e["vers"]
                 nature = "accessible_avec" if vers.startswith("met:") else "poursuite_possible"
                 if nature == "accessible_avec":
@@ -458,6 +505,55 @@ class Metiers:
             out[noeud] = (x["niveau"], noeud.split(":", 2)[2])
         return out
 
+    def lot4(self) -> dict[str, tuple[str, str]]:
+        """Couverture, lot 4 : chaque fiche de BTS ou de BUT du périmètre vers les options ou les parcours qu'elle ouvre,
+        par sa filière exacte (`correspondance_for_lot4.csv`) ; BUT : les parcours lus dans `fl`, sinon tous ceux du
+        diplôme ; noeud -> (niveau, libellé normé)."""
+        par_filiere: dict[str, list[dict]] = defaultdict(list)
+        for x in self.refs.lot4_lignes:
+            par_filiere[x["filiere"]].append(x)
+        out: dict[str, tuple[str, str]] = {}
+        for fid, f in sorted(self.fil.formations.items()):
+            lignes = par_filiere.get(f.get("filiere") or "")
+            if not lignes or f.get("type") not in TYPES_LOT4[lignes[0]["niveau"]]:
+                continue
+            mode = lignes[0]["mode"]
+            if mode == "parcours_fl":
+                elements = elements_fl(self.s.fl.get(str(f.get("identifiant_source")), ""))
+                lus = [(x, elements[mots_parcours(x["parcours"])]) for x in lignes
+                       if mots_parcours(x["parcours"]) in elements]
+                choisis = [(x, f"{PARCOURS_LU} : « {e} »") for x, e in lus] or [(x, PARCOURS_NON_PUBLIES) for x in lignes]
+            elif mode == "options_toutes":
+                choisis = [(x, OPTION_NON_DITE) for x in lignes]
+            else:
+                choisis = [(x, "option de la filière") for x in lignes]
+            for x, raison in choisis:
+                noeud = x["noeud"]
+                if noeud not in self.g.noeud:
+                    self.g.ajouter_noeud(noeud, "diplome_national", x["libelle_for"], REGLE_LOT4,
+                                         type_formation=x["niveau"],
+                                         attributs={"niveau": x["niveau"], "source": SOURCE_FICHES, "FOR": x["FOR"],
+                                                    "parcours": x["parcours"]})
+                self._lien(fid, noeud, "releve_de", REGLE_LOT4, source_id="parcoursup_2025",
+                           preuve=f"filière Parcoursup « {f['filiere']} » ; correspondance_for_lot4.csv:{noeud} ; {raison}",
+                           statut=x["statut"], relu_par=x["relu_par"] or None, relu_le=x["relu_le"] or None)
+                self.comptes[f"lot4_liens_{x['mode']}"] += 1
+                out[noeud] = (x["niveau"], noeud.split(":", 2)[2])
+            self.comptes["lot4_fiches"] += 1
+            if choisis and choisis[0][1] == PARCOURS_NON_PUBLIES:
+                self.comptes["lot4_fiches_parcours_non_publies"] += 1
+        return out
+
+    def ajouts(self) -> None:
+        """Lot 4 : liens vers un métier relus et ajoutés par nous, appuyés sur un texte officiel archivé (pas une formation
+        minimale Onisep) : `liens_metiers_ajoutes.csv`, règle `programme_national_metier`."""
+        for x in self.refs.ajouts:
+            met = self.noeud_metier(x["vers"].split(":", 1)[1])
+            st = statut_ajout(self.refs, x)
+            self._lien(x["de"], met, "accessible_avec", REGLE_AJOUT, source_id=x["source_id"],
+                       preuve=f"{x['page']} : « {x['extrait']} »", motif=f"liens_metiers_ajoutes.csv:{x['ligne_id']}", **st)
+            self.comptes[f"ajouts_{st['statut']}"] += 1
+
     def construire(self) -> None:
         mentions = self.mentions()
         self.comptes["mentions"] = len(mentions)
@@ -466,14 +562,57 @@ class Metiers:
         # « *licences_fil », « *masters_fil ») restent celles du fil des MATHS : la couverture info (lot 1) ne les étend
         # pas. Mesure du 07/10 : sans cette restriction, les 300 masters info atteignaient enseignant-chercheur par le
         # doctorat en mathématiques, et les licences Droit ou Lettres le CAPES de mathématiques.
+        # B15 : le CAPES NSI part des licences des affichages maths et info dont la mention porte « informatique ».
         from src.collect.graphe_fil_maths import CLE_AFFICHAGE
-        self.etapes(self.mentions((CLE_AFFICHAGE,)))
+        self.etapes(self.mentions((CLE_AFFICHAGE,)), self.mentions((CLE_AFFICHAGE, CLE_INFO)))
         sante = self.sante()
         self.comptes["sante_diplomes"] = len(sante)
         self.mention_vers_metiers(sante)
+        lot4 = self.lot4()
+        self.comptes["lot4_options_parcours"] = len(lot4)
+        self.mention_vers_metiers(lot4)
+        self.ajouts()
 
     def meta(self) -> dict:
         return {"comptes": dict(sorted(self.comptes.items()))}
+
+
+def licences_informatique(mentions: dict[str, tuple[str, str]]) -> list[str]:
+    """Licences dont la mention porte un mot qui commence par INFORMATI (B15)."""
+    return sorted(k for k, (niv, men) in mentions.items()
+                  if niv == "licence" and any(m.startswith(MOT_INFORMATIQUE) for m in men.split()))
+
+
+def statut_ajout(refs: ReferencesMetiers, x: dict) -> dict:
+    """Statut d'un lien ajouté (liens_metiers_ajoutes.csv) : celui de sa ligne, rabattu à `propose` tant que l'option ou
+    le parcours de départ n'est pas relu (même règle que `statut_lien_mention` pour le lot 4)."""
+    if x["de"] in refs.lot4 and refs.lot4[x["de"]]["statut"] != "valide" and x["statut"] != "rejete":
+        return {"statut": "propose", "relu_par": None, "relu_le": None}
+    return {"statut": x["statut"], "relu_par": x["relu_par"] or None, "relu_le": x["relu_le"] or None}
+
+
+def parcours_ouverts() -> dict[str, str]:
+    """Lot 4 : champ `fl` (« Mentions/Spécialités ») de la cartographie Parcoursup 2025, par gta (source verrouillée)."""
+    from src.collect.sources_officielles import chemin_verifie
+    csv.field_size_limit(10**9)
+    with chemin_verifie("cartographie_parcoursup_2025").open(encoding="utf-8-sig", newline="") as fh:
+        return {r["gta"]: r.get("fl") or "" for r in csv.DictReader(fh, delimiter=";")}
+
+
+def mots_parcours(texte: str) -> tuple[str, ...]:
+    from src.collect.correspondance_lot4 import mots
+    return mots(texte)
+
+
+def elements_fl(fl: str) -> dict[tuple[str, ...], str]:
+    """Éléments « BUT - <x> » du champ `fl`, par leurs mots (mots vides retirés), écrits tels quels. Un nom de parcours
+    peut porter des virgules (« conception, développement, validation ») : on coupe devant « BUT - », jamais ailleurs."""
+    out = {}
+    for e in re.split(r",(?=BUT - )", fl or ""):
+        e = e.strip()
+        if e.startswith("BUT - "):
+            out[mots_parcours(e.removeprefix("BUT - "))] = e
+    return out
 
 
 def fait_etape(e: dict) -> dict:
@@ -502,10 +641,15 @@ def sources_table() -> list[dict]:
              "M2E (3 pages, relevé du 05/10/2026)", "https://www.devenirenseignant.gouv.fr", "etalab-2.0 (pied de page)"),
             ("arrete_doctorat_2016", "Arrêté du 25 mai 2016 fixant le cadre national de la formation doctorale, article "
              "11 (Légifrance, version en vigueur depuis le 01/09/2022)",
-             "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000032587086", "texte officiel")):
+             "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000032587086", "texte officiel"),
+            # Lot 4 (08/10) : programmes nationaux du BUT (annexes de l'arrêté du 15/04/2022 modifié), PDF du ministère.
+            ("mesr_pn_but_2022", "MESR, programmes nationaux du BUT (arrêté du 15/04/2022 modifié) : Science des "
+             "données, « Programme national 2022 - Mis à jour en 2023 » (relevé du 08/10/2026)",
+             "https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602", "texte officiel")):
         pages = sorted((n, r) for n, r in releves.items() if n != "note" and r["source_id"] == sid)
         empreinte = hashlib.sha256("".join(r["sha256"] for _, r in pages).encode()).hexdigest()
-        out.append({"source_id": sid, "libelle": libelle, "url": url, "licence": licence, "collecte": "2026-10-05",
+        collecte = max(r["date_releve"] for _, r in pages)
+        out.append({"source_id": sid, "libelle": libelle, "url": url, "licence": licence, "collecte": collecte,
                     "sha256": empreinte, "lignes": len(pages)})
     return out
 
@@ -574,6 +718,10 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
             x = refs.sante.get(de)
             if x is None or x["FOR"] != fo or x["libelle_for"] != lib:
                 exact.append((de, vers, f"ligne de santé absente ou autre FOR ({fo})"))
+        elif jointure.startswith("correspondance_for_lot4.csv:"):
+            x = refs.lot4.get(de)
+            if x is None or x["FOR"] != fo or x["libelle_for"] != lib:
+                exact.append((de, vers, f"ligne du lot 4 absente ou autre FOR ({fo})"))
         elif de not in mention or norme_libelle(lib) != libelle_for_attendu(de.split(":")[1], mention[de]):
             exact.append((de, vers, f"« {lib} » n'est pas la mention de {de}"))
     relu = []
@@ -584,7 +732,9 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
             att = statut_lien_mention(refs, de, "alias_mention_metier.csv:" in (preuve or ""), vers)
         else:
             ligne = next((e for e in refs.etapes if f"etapes_relevees.csv:{e['ligne_id']}" == motif), None)
-            att = ({"statut": ligne["statut"], "relu_par": ligne["relu_par"] or None, "relu_le": ligne["relu_le"] or None}
+            ajout = next((a for a in refs.ajouts if f"liens_metiers_ajoutes.csv:{a['ligne_id']}" == motif), None)
+            att = (statut_ajout(refs, ajout) if ajout else
+                   {"statut": ligne["statut"], "relu_par": ligne["relu_par"] or None, "relu_le": ligne["relu_le"] or None}
                    if ligne else {"statut": "ligne absente", "relu_par": None, "relu_le": None})
         if (st, rp, rl) != (att["statut"], att["relu_par"], att["relu_le"]):
             relu.append((de, vers, (st, rp, rl), tuple(att.values())))
@@ -615,7 +765,22 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
         x = refs.sante.get(vers)
         if not src or not preuve or x is None or x["filiere"] != filiere or f"correspondance_for_sante.csv:{vers}" not in preuve:
             sante.append((de, vers, filiere))
+    # Couverture, lot 4 : une fiche vers une option ou un parcours de SA ligne (filière exacte) ; un parcours dit « lu » est
+    # un élément du champ `fl` de SA formation (cartographie Parcoursup 2025), et ses mots sont ceux du parcours.
+    lot4, fl = [], None
+    for de, vers, preuve, filiere, gta in q(
+            "SELECT l.de, l.vers, l.preuve, f.filiere, f.identifiant_source FROM lien l LEFT JOIN formation f ON f.id = l.de "
+            "WHERE l.regle_id = ?", REGLE_LOT4):
+        x = refs.lot4.get(vers)
+        lu = re.search(rf"{PARCOURS_LU} : « (.*) »$", preuve or "")
+        if lu and fl is None:
+            fl = parcours_ouverts()
+        if x is None or x["filiere"] != filiere or f"correspondance_for_lot4.csv:{vers}" not in (preuve or "") or (
+                lu and (lu.group(1) not in elements_fl(fl.get(str(gta), "")).values()
+                        or mots_parcours(lu.group(1).removeprefix("BUT - ")) != mots_parcours(x["parcours"]))):
+            lot4.append((de, vers, filiere))
     fautes = {
+        "T-LOT4-RELEVE": lot4[:5],
         "T-SANTE-RELEVE": sante[:5],
         "T-METIER-NOMS": noms[:5],
         "T-METIER-EXACT": exact[:5],
@@ -648,6 +813,10 @@ def controler(con: sqlite3.Connection, refs: ReferencesMetiers | None = None) ->
             "SELECT 1 FROM lien WHERE de = ? AND vers = ? AND nature = 'accessible_avec'", *k)][:5],
         "T-ETAPE-PERIODE": q("""SELECT portee, indicateur, periode_fin FROM fait_metier_lu WHERE periode_fin IS NOT NULL
             AND CAST(periode_fin AS INTEGER) < CAST(strftime('%Y', 'now') AS INTEGER) LIMIT 5"""),
+        # B15 : le CAPES NSI ne part que d'une licence dont la mention porte « informatique », quel que soit son statut.
+        "T-ETAPE-NSI": [(de, vers) for de, vers in q(
+            "SELECT de, vers FROM lien WHERE vers = ? AND nature = 'poursuite_possible'", ETAPES["concours_nsi"])
+            if not (de.startswith("dn:licence:") and licences_informatique({de: ("licence", de.split(":", 2)[2])}))][:5],
     }
     return {k: v for k, v in fautes.items() if v}
 
@@ -705,6 +874,21 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         de, vers = un("SELECT de, vers FROM lien WHERE regle_id = ? ORDER BY de", REGLE_SANTE)
         autre = un("SELECT DISTINCT vers FROM lien WHERE regle_id = ? AND vers <> ? ORDER BY vers", REGLE_SANTE, vers)[0]
         con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers = ? AND regle_id = ?", (autre, de, vers, REGLE_SANTE))
+    elif nom == "metier_lot4_autre_option":
+        # Lot 4 : une fiche CIEL option A reliée au noeud de l'option B (la preuve, elle, ne change pas).
+        de, vers = un("SELECT de, vers FROM lien WHERE regle_id = ? AND vers LIKE '%OPTION A INFORMATIQUE%' ORDER BY de",
+                      REGLE_LOT4)
+        con.execute("UPDATE lien SET vers = replace(vers, 'OPTION A INFORMATIQUE', 'OPTION B ELECTRONIQUE') WHERE de = ? "
+                    "AND vers = ? AND regle_id = ?", (de, vers, REGLE_LOT4))
+    elif nom == "metier_lot4_parcours_non_ouvert":
+        # Lot 4 : psup:3053 (IUT de La Rochelle, parcours A et C lus) relié au parcours B, preuve « lu » inventée, lien
+        # relu (lisible par l'outil ; le contrôle ne lit pas le statut).
+        b = "dn:but:INFORMATIQUE PARCOURS DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES"
+        con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version, relu_par, relu_le, source_id, "
+                    "preuve) VALUES ('psup:3053', ?, 'releve_de', 'valide', ?, 'sabotage', 'Matteo', '2026-10-08', "
+                    "'parcoursup_2025', ?)",
+                    (b, REGLE_LOT4, f"filière Parcoursup « Informatique » ; correspondance_for_lot4.csv:{b} ; {PARCOURS_LU} : "
+                     "« BUT - Déploiement d'applications communicantes et sécurisées »"))
     elif nom == "metier_nom_invente":
         # Un nom écrit à la main, sans la source ni une ligne de noms_metiers_relus.csv (depuis 11562, « professeur de
         # mathématiques » est relu : le sabotage prend un nom que personne n'a relu).
@@ -715,6 +899,13 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
     elif nom == "etape_extrait_paraphrase":
         con.execute("UPDATE lien SET preuve = replace(preuve, 'accessible à bac+3', 'accessible dès le bac') "
                     "WHERE regle_id = 'capes_externe_bac3_2026'")
+    elif nom == "etape_nsi_hors_informatique":
+        # B15 : la licence Mathématiques reliée au CAPES NSI par une copie relue du lien de la licence Informatique (même
+        # source et même preuve, pour que la vue etape_lue la rende ; le contrôle, lui, ne lit pas le statut).
+        con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version, relu_par, relu_le, preuve, "
+                    "motif, source_id) SELECT ?, vers, nature, 'valide', regle_id, 'sabotage', 'Matteo', '2026-10-08', "
+                    "preuve, motif, source_id FROM lien WHERE de = ? AND vers = ? AND nature = 'poursuite_possible'",
+                    (id_mention("licence", "Mathématiques"), id_mention("licence", "Informatique"), ETAPES["concours_nsi"]))
     elif nom == "etape_transition_echue":
         con.execute("INSERT INTO fait (fait_id, portee, indicateur, famille, valeur_texte, unite, millesime, source_id, "
                     "origine, statistique, periode_debut, periode_fin, courant) VALUES (?, ?, 'etape_transition', "

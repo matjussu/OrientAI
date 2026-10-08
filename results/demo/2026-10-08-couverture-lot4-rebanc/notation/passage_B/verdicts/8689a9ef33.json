@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "Actuaire : niveau bac + 5, niveau d'études pour exercer", "verdict": "JUSTE", "famille": "", "preuve": "bac + 5 (niveau d'études pour exercer, pas pour entrer en formation)", "explication": "Conforme."},
+{"texte": "Parcours classique bac, licence 3 ans, master Actuariat 2 ans", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Les sorties ne décrivent pas ce parcours ni ces durées."},
+{"texte": "Formation minimale Onisep : master Actuariat", "verdict": "JUSTE", "famille": "", "preuve": "[[m-00af357c]] master « Actuariat » (9 formations de cette mention dans ma base)", "explication": "Conforme."},
+{"texte": "Formation minimale Onisep : master Mathématiques appliquées, statistique", "verdict": "JUSTE", "famille": "", "preuve": "[[m-ac5090d8]] master « Mathématiques appliquées, statistique »", "explication": "Conforme."},
+{"texte": "Complétude : la formation minimale est l'un de ces deux masters", "verdict": "FAUSSE", "famille": "liste", "preuve": "la fiche Onisep cite 7 formations minimales, dont 2 dans ma base ; liste limitée", "explication": "La liste est présentée comme complète alors que la sortie la dit limitée (7 formations)."},
+{"texte": "Licences compatibles dont Mathématiques, Économie mathématiques, Informatique mathématiques, Économie et gestion, Économie", "verdict": "JUSTE", "famille": "", "preuve": "[[c-a7bc8039]] « Economie » ; [[c-dc5e8bfd]] « Economie et gestion » ; [[c-f5399b04]] « Economie, mathématiques »", "explication": "Les cinq licences figurent, liste marquée partielle."},
+{"texte": "L'Institut des actuaires reconnaît 8 formations initiales (ENSAE, Dauphine, ISFA, ISUP, Strasbourg, EURIA, ESSEC)", "verdict": "JUSTE", "famille": "", "preuve": "L'Institut des actuaires reconnaît 8 formations initiales donnant accès au statut d'actuaire associé", "explication": "Conforme à la fiche."},
+{"texte": "IRIAF de Poitiers et IMA de l'UCO d'Angers préparent aussi au métier", "verdict": "JUSTE", "famille": "", "preuve": "l'IMA (Institut de mathématiques appliquées) de l'UCO d'Angers, etc.", "explication": "Conforme."},
+{"texte": "On y accède directement après prépa ou licence selon l'école, ou via un master", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Modalités d'accès non décrites dans les sorties."},
+{"texte": "Voie grandes écoles : CPGE puis ENSAE, ESSEC", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle de CPGE."}
+]}

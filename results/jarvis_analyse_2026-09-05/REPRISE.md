@@ -16,6 +16,41 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 08/10/2026, 09h46 UTC : go de prod donné (Matteo 11836), procédure ARRÊTÉE avant tout geste (Matteo 11838 : /clear d'abord)
+
+- **Reprendre** `docs/couverture/PROCEDURE-prod-lot4.md` à la section 2 (encadré « État d'exécution » en tête du
+  fichier). Section 1 faite à 09h44 UTC (prod inchangée : v2i `2c02078a5e79`, base `fd46fb1a0ff4`, variable sur
+  `base_c_20261007_couverture`, déploiement `0198c832`). Image construite sur `dc2b7706`, aucun conteneur lancé ; rien
+  sur le volume, aucune variable, #243 en brouillon, pas de merge.
+- **Après le /clear** : Jarvis renvoie le merge-approval 11836 en session-resume ; rejouer la section 1 (l'état peut
+  avoir bougé), annonce règle 14, puis le témoin d'image sur la tête finale de #243 (positif `0174aadc8313`, négatif
+  `fd46fb1a0ff4`), base sur le volume, variable en `--skip-deploys`, `gh pr ready 243`, merge hors :15-:35 avec
+  `--match-head-commit` et le sha COMPLET, `/health`, canary, 4 témoins réels (environ 0,2 USD). Si le garde-fou de
+  l'agent refuse un geste Railway ou le merge : ne pas contourner, `merge-blocked` à Jarvis avec la commande exacte.
+- **Base à envoyer** : `data/processed/base_etape_c.sqlite` du worktree, fichier `0174aadc8313` (65 687 552 octets),
+  copie `~/projets/_orientai-ref/couverture-lot4/bases/base_lot4_f33ec6d7e1e8_relue_11824.sqlite`.
+
+## 08/10/2026 : B15 (CAPES NSI), lot 4 (BTS et BUT d'informatique) et correctif 2, PRÊTS, hors prod (ordre 2026-10-08-0820)
+
+**Prod inchangée** : v2i `2c02078a5e79`, base `fd46fb1a0ff4`. Branche `feat/b15-capes-nsi-lot4`, PR unique en
+brouillon, rien de mergé. Procédure : `docs/couverture/PROCEDURE-prod-lot4.md` (code et base en UN déploiement, dans
+les deux sens ; dernier geste Railway de Matteo en direct).
+- **B15** : étape CAPES section NSI depuis les 6 licences dont la mention porte « informatique », M2E propre à la voie,
+  métier MET.51 avec sa limite de voie ; relu en 11812. `docs/couverture/b15/`.
+- **Lot 4** : 977 fiches (SIO 417, BUT 101, CIEL 459) vers leurs options et parcours (parcours de BUT lus dans la
+  cartographie Parcoursup 2025), puis 48 métiers lisibles (46 liens validés en 11821, 2 ajouts du programme national du
+  BUT SD) ; table relue en 11824 ; CIEL A rangé aussi info par un second principal (11815, 11817). Conception, critères
+  et mesures : `docs/couverture/CONCEPTION-lot-4.md`, `docs/couverture/lot4/`.
+- **Rebanc** (go 11827, 1,2839 USD, `results/demo/2026-10-08-couverture-lot4-rebanc/`) : après la relecture de Jarvis,
+  A1 et A2 tenus (17 fautes sur 12 tours, seuils 18 et 14), A3 à A7, B2, B3 tenus ; **B1 non tenu** (limite de voie de
+  MET.51 absente des 6 réponses N6 et N7, B18). Correctif 1 refusé par Matteo (11831, 11833 : aucune phrase insérée par
+  le code) ; correctif 2 fait et vérifié hors ligne (`docs/couverture/lot4/CRITERE-correctif-mentions.md`).
+- **Empreintes** : `src_v2_sha 87e8d08850af` (`git archive` de acef4a32), base fichier `0174aadc8313`, canonique
+  `f33ec6d7e1e8` ; copie de la base : `~/projets/_orientai-ref/couverture-lot4/bases/`. Suite complète réseau coupé :
+  4337 réussis, 0 échec.
+- **Backlog neuf** : B16 (certificats de spécialisation, à ne pas oublier), B17 (BTS SN, lot 5), B18 à B22 (limite NSI,
+  limite déformée, doublon « Sources », identifiant collé non désigné, refus générique d'un nom partiel).
+
 ## 07/10/2026, 20h03 : couverture info et santé, lots 1 et 2, EN PROD (ordre 2026-10-07-1611, go de Matteo 11795)
 
 - **Merge** `30c681f4` (PR #240), **déploiement Railway** `0198c832` SUCCESS à 20h03:35 ; variable

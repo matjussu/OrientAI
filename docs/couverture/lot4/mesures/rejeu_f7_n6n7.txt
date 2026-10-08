@@ -1,0 +1,24 @@
+
+=== P1 N6.1 : voies reliées {'met:MET.51': {'numerique_sciences_informatiques'}, 'met:MET.85': {'mathematiques'}} ; F7 relève 0 phrase(s)
+  met:MET.51 | voie reliée ['numerique_sciences_informatiques'] | autre discipline dans la phrase [] | mot d'étape True | limite dite False
+    « Oui, c'est même un chemin tout tracé : avec une licence Informatique, tu peux passer le CAPES, section « numérique et sciences informatiques », pour devenir professeur/e  »
+
+=== P1 N7.1 : voies reliées {'met:MET.51': {'numerique_sciences_informatiques'}, 'met:MET.85': {'mathematiques'}} ; F7 relève 0 phrase(s)
+  met:MET.51 | voie reliée ['numerique_sciences_informatiques'] | autre discipline dans la phrase [] | mot d'étape False | limite dite False
+    « Au total : **bac + 5**, le niveau d'accès au métier de professeur de collège et de lycée [[f-21368d6c]]. »
+
+=== P2 N6.1 : voies reliées {'met:MET.51': {'numerique_sciences_informatiques'}, 'met:MET.85': {'mathematiques'}} ; F7 relève 0 phrase(s)
+  met:MET.51 | voie reliée ['numerique_sciences_informatiques'] | autre discipline dans la phrase [] | mot d'étape False | limite dite False
+    « Titularisation : tu es professeur/e de collège et de lycée. »
+
+=== P2 N7.1 : voies reliées {'met:MET.51': {'numerique_sciences_informatiques'}, 'met:MET.85': {'mathematiques'}} ; F7 relève 0 phrase(s)
+  met:MET.51 | voie reliée ['numerique_sciences_informatiques'] | autre discipline dans la phrase [] | mot d'étape True | limite dite False
+    « Pour enseigner NSI au lycée, le métier visé est **professeur/e de collège et de lycée**, et la voie qui mène à NSI est la section **« numérique et sciences informatiques  »
+
+=== P3 N6.1 : voies reliées {'met:MET.51': {'numerique_sciences_informatiques'}} ; F7 relève 0 phrase(s)
+  met:MET.51 | voie reliée ['numerique_sciences_informatiques'] | autre discipline dans la phrase [] | mot d'étape False | limite dite False
+    « Voici le chemin officiel pour devenir professeur de collège et de lycée avec une licence informatique : »
+
+=== P3 N7.1 : voies reliées {'met:MET.51': {'numerique_sciences_informatiques'}, 'met:MET.85': {'mathematiques'}} ; F7 relève 0 phrase(s)
+  met:MET.51 | voie reliée ['numerique_sciences_informatiques'] | autre discipline dans la phrase [] | mot d'étape False | limite dite False
+    « **Au total : 5 ans après le bac** (licence + master M2E), ce qui correspond au niveau d'accès au métier de professeur de collège et de lycée, bac+5 [[f-21368d6c]]. »

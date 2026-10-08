@@ -1,0 +1,10 @@
+{"affirmations": [
+{"texte": "Le programme national du BUT Science des données cite le parcours visualisation comme menant au métier de data analyst", "verdict": "JUSTE", "famille": "", "preuve": "Cités par le programme national du diplôme (ajout relu, pas une formation minimale Onisep)", "explication": "La sortie 1 relie ce parcours au métier via le programme national."},
+{"texte": "Le niveau d'accès au métier de data analyst est bac + 3", "verdict": "JUSTE", "famille": "", "preuve": "[[f-d4ff2533]] niveau d'accès au métier (fiche Onisep) : bac + 3", "explication": "Dit par la sortie 1."},
+{"texte": "Le BUT dure 3 ans en IUT", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne la durée du BUT."},
+{"texte": "La fiche Onisep cite 6 formations minimales, dont 2 dans la base", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 6 formations minimales, dont 2 dans ma base", "explication": "Chiffres conformes à la sortie 1."},
+{"texte": "Le master Science des données est formation minimale", "verdict": "JUSTE", "famille": "", "preuve": "[[m-35d6cb60]] master « Science des données » (7 formations de cette mention dans ma base)", "explication": "Listé par la sortie 1."},
+{"texte": "Le BUT parcours exploration et modélisation statistique est formation minimale", "verdict": "JUSTE", "famille": "", "preuve": "[[m-9678ddcb]] « BUT science des données parcours exploration et modélisation statistique »", "explication": "Listé par la sortie 1."},
+{"texte": "Liste des 2 formations présentée comme partielle (2 sur 6)", "verdict": "JUSTE", "famille": "", "preuve": "dont 2 dans ma base ; liste limitée", "explication": "La réponse signale bien la limitation."},
+{"texte": "Le parcours visualisation n'est pas une formation minimale Onisep", "verdict": "JUSTE", "famille": "", "preuve": "ajout relu, pas une formation minimale Onisep", "explication": "Conforme à la sortie 1."}
+]}
