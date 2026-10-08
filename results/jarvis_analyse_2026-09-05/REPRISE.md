@@ -16,6 +16,21 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 08/10/2026, soir : B26 et B30 codés et joués à l'éclaireur, hors prod (ordre 2026-10-08-1755, go 11929)
+
+**Prod inchangée** (v2i `1f2ad237465a`, base `943d7a1d9d2d`). Branche `feat/b26-type-autre-filtrable` du worktree
+`~/projets/OrientIA-wt-metiers`, poussée, **aucune PR**. Ni PR ni prod sans go.
+- Proposition `docs/couverture/outils/PROPOSITION-b26-b30.md` (6fc2b1be), critères `CRITERE-b26-b30.md` commités avant
+  le code (50c186a4). Code 0e0d0ebf : M1 nature et durée dans `lire_fiche`, M2 type calculé `cs` (v2i seulement), M3
+  « N fiches CS de cette filière » dans une recherche typée sans `cs`, M4 règle « CS nommé » dans `trouver_formation`.
+  Leviers `fiche_sans_nature`, `cs_non_filtrable`, `cs_voisin_tu`, `cs_trouver_ignore` : chacun rougit ses tests.
+- Rejeu à l'octet des 1697 appels archivés : 6 changent (insertions d'une ligne, toutes attendues), 1691 identiques
+  (`outils/mesures/rejeu_lot_6fc2b1be_0e0d0ebf.json`). Test d'accès : 9 rouges au vert, 5 acceptés inchangés.
+- `src_v2_sha` **2d580ad92793** dans `ATTENDU` (44337258) ; suite réseau coupé 4396 verts, seul rouge = canary de prod.
+- Éclaireur C8 : `results/demo/2026-10-08-b26-b30-eclaireur/RAPPORT.md`, 0,0518 USD, tenu (M2 cherche en `cs`, dit
+  « pas un BTS », 1 an). Mini rebanc C9 : attend son go.
+- Lot du 09/10 (B24, B29) : mesure dans `~/projets/_orientai-ref/outils-b24-b29-2026-10-08/`, rien dans cette branche.
+
 ## 08/10/2026, 17h50 Paris : checkpoint avant /clear, go de Matteo 11916 sur B26, RIEN DE CODÉ
 
 **Prod** : v2i, `src_v2_sha 1f2ad237465a`, prompt v6 `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`
