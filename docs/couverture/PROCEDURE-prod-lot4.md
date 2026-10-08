@@ -4,6 +4,17 @@ Ordre 2026-10-08-0820. Préparée le 08/10 sans aucun geste de prod : chaque ét
 dernier geste Railway (variable et merge) vient de lui en direct, comme le 07/10. Forme reprise de
 `docs/couverture/PROCEDURE-prod-lots-1-2.md`.
 
+> **État d'exécution au 08/10, 09h46 UTC (arrêt demandé par Matteo, 11838 : /clear avant la prod)** :
+> - go de prod donné (11836, merge-approval relayé par Jarvis) ; annonce règle 14 faite ;
+> - section 1 FAITE (lecture seule, 09h44 UTC) : `/health` v2i `2c02078a5e79`, base `fd46fb1a0ff4` / `77ab04b31eb8`,
+>   `mistral_cle` actif ; `ORIENTIA_BASE_C_PATH` = `data/embeddings/base_c_20261007_couverture/base_etape_c.sqlite` ;
+>   déploiement actif `0198c832` SUCCESS ; volume sans `base_c_20261008_lot4/` ;
+> - section 2 COMMENCÉE : clone propre de la tête `dc2b7706ab299bb7cf647a8a1d8ade7b2c79610e` dans le scratchpad, image
+>   construite (`orientia-lot4:dc2b7706`, `sha256:8cdbd4d338dd`) ; AUCUN conteneur lancé, aucun témoin d'image joué ;
+> - sections 3 à 6 : RIEN. Pas d'upload, pas de variable, #243 toujours en brouillon, pas de merge.
+> La tête de #243 a changé depuis le merge-approval (3c390d04 -> la tête de ce commit, docs seules) : la CI doit être
+> verte sur la tête finale avant le merge, et le témoin d'image se rejoue sur elle.
+
 > **Principe : code et base partent en UN déploiement, et reviennent en UN déploiement.** Le code de la branche exige le
 > sha de la nouvelle base (`ATTENDU["base_sha256"]`), l'ancien code celui de l'ancienne : une variable seule ou un revert
 > seul ferait refuser le v2 (`V2_INDISPONIBLE`) jusqu'au déploiement suivant. Aller : variable en `--skip-deploys`, puis
