@@ -16,6 +16,23 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 08/10/2026, soir : suite du rebanc B16/B17 FAITE (go 11894, A à D), hors prod (ordre 2026-10-08-1350)
+
+**Prod inchangée** : v2i `87e8d08850af`, base `0174aadc8313`. Branche `feat/b16-b17-cs-ciel-b23` du worktree
+`~/projets/OrientIA-wt-metiers`, **non poussée, aucune PR**. Ni push ni PR ni prod sans go.
+
+- Critère : `docs/couverture/b16_b17/CRITERE-suite-rebanc.md` (6faad8d3). Rapport : `RAPPORT-suite-rebanc.md`, même
+  dossier. Mesures : `b16_b17/mesures/rejeu_suite_*`, `effet_b2*`, `effet_b3*`, `rendus_lot4_suite_*`.
+- A : B17 lit la section au-dessus du chiffre ; une ligne « **gras** ... : » ouvre aussi une section (variante arbitrée
+  par Jarvis après la mesure, S3 non tenu avec la règle écrite). b17069c5.
+- B.1 `metiers` : « certificat de spécialisation X » / « CS X » (f9cd7417). B.2 recherche d'un CS nommé en filtres
+  exacts (39ee5664). B.3 phrase « sont reliés » tirée de la base (c16035f2). Tous tenus.
+- `src_v2_sha` **1f2ad237465a** dans `ATTENDU` (relevé sur `git archive` de b472c166) ; suite réseau coupé 4385 verts,
+  1 échec = canary de prod (attendu).
+- C : mini rebanc M1-M5, préfixe `rebanc_suite`, **0,4411 USD**. D2 non tenu (P3 M2.1, fausse absence d'un CS : type
+  `autre` non filtrable, BACKLOG B26) ; D1, D3, D4, D5 tenus. Total payant du jour : 2,5744 USD.
+- D : BACKLOG B24 à B30 ; `docs/couverture/METHODE.md` (Matteo 11897 : test d'accès avant code, banc éclaireur).
+
 ## 08/10/2026, 16h Paris (14h UTC) : checkpoint avant /clear, go de Matteo 11894 sur PROPOSITION-suite-rebanc.md (cfabbff5), RIEN DE CODÉ (ordre 2026-10-08-1350)
 
 **Prod inchangée** : v2i `87e8d08850af`, base `0174aadc8313`.
