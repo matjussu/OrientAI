@@ -1,0 +1,154 @@
+{
+ "base": "data/processed/base_etape_c.sqlite",
+ "types": {
+  "bts": 985,
+  "las": 513,
+  "cpge": 485,
+  "master": 480,
+  "ifsi": 344,
+  "pass": 287,
+  "licence": 284,
+  "diplome_sante": 185,
+  "autre": 140,
+  "but": 131,
+  "titre_pro": 57,
+  "ecole_ingenieur": 40,
+  "cupge": 14
+ },
+ "autre_par_prefixe": {
+  "Certificat de Spécialisation": 82,
+  "C.M.I": 11,
+  "CUPGE": 9,
+  "FCIL": 9,
+  "Formation Bac+6": 6,
+  "Licence professionnelle": 4,
+  "Formation valant grade de licence": 3,
+  "Cycle pluridisciplinaire d'Études Supérieures": 3,
+  "Diplôme d'Université": 2,
+  "DSP": 2,
+  "Formation des écoles de commerce et de management Bac + 4": 2,
+  "Diplôme d'Etablissement": 2,
+  "BTS": 2,
+  "DEUST": 1,
+  "DN MADE": 1,
+  "Année Préparatoire aux formations de Licence Mathématiques et Informatique (L0)": 1
+ },
+ "cs_par_filiere_et_voie": [
+  [
+   "autre",
+   "Cybersécurité",
+   0,
+   29
+  ],
+  [
+   "autre",
+   "Cybersécurité",
+   1,
+   14
+  ],
+  [
+   "autre",
+   "Services numériques aux organisations",
+   0,
+   32
+  ],
+  [
+   "autre",
+   "Services numériques aux organisations",
+   1,
+   7
+  ]
+ ],
+ "noeuds_dn_avec_nature_duree": {
+  "dn:cs:CYBERSECURITE": {
+   "actions": 33,
+   "duree": "1 an",
+   "nature": "Diplôme national ou diplôme d'État",
+   "niveau_sortie": "bac + 1",
+   "source_id": "onisep_ideo_actions_es",
+   "type": "certificat de spécialisation"
+  },
+  "dn:cs:SERVICES NUMERIQUES AUX ORGANISATIONS": {
+   "actions": 33,
+   "duree": [
+    {
+     "actions": 32,
+     "valeur": "1 an"
+    },
+    {
+     "actions": 1,
+     "valeur": "2 ans"
+    }
+   ],
+   "nature": "Diplôme national ou diplôme d'État",
+   "niveau_sortie": "bac + 1",
+   "source_id": "onisep_ideo_actions_es",
+   "type": "certificat de spécialisation"
+  }
+ },
+ "fiches_reliees_a_ces_noeuds": 82,
+ "lire_fiche_comparer_archives": 437,
+ "lire_fiche_comparer_sur_un_cs": [
+  [
+   "lire_fiche",
+   {
+    "detail": true,
+    "id": "psup:33625"
+   }
+  ]
+ ],
+ "filieres_cs": [
+  "Cybersécurité",
+  "Services numériques aux organisations"
+ ],
+ "appels_types_nommant_une_filiere_cs": {
+  "chercher_formations": {
+   "appels_types": 712,
+   "nommant": [
+    {
+     "intitule_contient": "cybersécurité",
+     "limite": 50,
+     "types": [
+      "titre_pro"
+     ]
+    },
+    {
+     "intitule_contient": "services numériques aux organisations",
+     "limite": 5,
+     "types": [
+      "bts"
+     ]
+    },
+    {
+     "intitule_contient": "cybersécurité",
+     "types": [
+      "titre_pro"
+     ]
+    },
+    {
+     "filieres": [
+      "Informatique",
+      "Services informatiques aux organisations",
+      "Infrastructures numériques",
+      "Services numériques aux organisations"
+     ],
+     "pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 40}",
+     "types": [
+      "bts"
+     ]
+    }
+   ]
+  },
+  "trouver_formation": {
+   "appels_types": 128,
+   "nommant": [
+    {
+     "texte": "BTS CIEL cybersécurité informatique et réseaux",
+     "types": [
+      "bts"
+     ]
+    }
+   ]
+  }
+ }
+}

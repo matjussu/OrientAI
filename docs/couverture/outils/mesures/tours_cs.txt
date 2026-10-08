@@ -1,0 +1,91 @@
+
+== reponses_rebanc_b16b17_v2i_passe1.json M1 m1 : Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?
+   -> metiers {"mention": "certificat de spécialisation cybersécurité"} | 'erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététiqu'
+   -> trouver_formation {"texte": "certificat de spécialisation cybersécurité"} | "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:40058] Certificat de Spécialisation - Cyb"
+   -> metiers {"id": "psup:40058"} | "Métiers de [psup:40058] Certificat de Spécialisation - Cybersécurité : conditions d'accès selon des sources officielles, pas le devenir des "
+   -> metiers {"metier": "analyste SOC"} | "Métier : analyste SOC.\n[[f-275ee60d]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en fo"
+   -> metiers {"metier": "pentesteur"} | "« pentesteur » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : les licences et masters des ma"
+   -> metiers {"metier": "hacker éthique"} | "Métier : hacker/euse (pirate informatique) éthique.\n[[f-6dedea55]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour e"
+   durée dans la réponse : []
+
+== reponses_rebanc_b16b17_v2i_passe1.json M2 m1 : Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?
+   -> trouver_formation {"texte": "services numériques aux organisations"} | "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:33625] Certificat de Spécialisation - Ser"
+   -> chercher_formations {"intitule_contient": "services numériques", "limite": 20} | 'Filtres appliqués : {"session": "2025", "intitule_contient": "services numériques", "intitule_regle": "chaque mot du motif commence un mot d'
+   -> lire_fiche {"detail": true, "id": "psup:33625"} | '[fiche psup:33625] Certificat de Spécialisation - Services numériques aux organisations | Lycée Champlain | Chennevières-sur-Marne (Val-de-M'
+   -> chercher_connaissance {"question": "Qu'est-ce qu'un certificat de spécialisation (CS) et quelle est sa durée ?", "theme": "T5"} | "4 section(s) trouvée(s) pour « Qu'est-ce qu'un certificat de spécialisation (CS) et quelle est sa durée ? ». Cite chaque fait tiré d'une sec"
+   -> chercher_connaissance {"question": "Certificat de spécialisation CS : diplôme en un an après le bac, niveau, accès"} | 'Aucune section du corpus de procédures ne répond à « Certificat de spécialisation CS : diplôme en un an après le bac, niveau, accès » (tous '
+   durée dans la réponse : ["Pour la durée, je n'ai pas cette information vérifiée dans mes sources, donc je ne peux pas te la confirmer : regarde la fiche Parcoursup de la formation (le li"]
+
+== reponses_rebanc_b16b17_v2i_passe2.json M1 m1 : Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?
+   -> metiers {"mention": "certificat de spécialisation cybersécurité"} | 'erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététiqu'
+   -> chercher_formations {"intitule_contient": "certificat de spécialisation cybersécurité", "limite": 20} | 'Filtres appliqués : {"session": "2025", "intitule_contient": "certificat de spécialisation cybersécurité", "intitule_regle": "chaque mot du '
+   -> metiers {"mention": "CS cybersécurité"} | 'erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététiqu'
+   -> chercher_formations {"intitule_contient": "cybersécurité", "limite": 50, "types": ["titre_pro"]} | 'Filtres appliqués : {"session": "2025", "types": ["titre_pro"], "intitule_contient": "cybersécurité", "intitule_regle": "chaque mot du motif'
+   -> metiers {"metier": "analyste cybersécurité"} | "Métier : analyste SOC.\n[[f-275ee60d]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en fo"
+   -> metiers {"metier": "cybersécurité"} | "« cybersécurité » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom, ou un autre nom de leur fiche Onisep, contient c"
+   durée dans la réponse : []
+
+== reponses_rebanc_b16b17_v2i_passe2.json M2 m1 : Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?
+   -> chercher_formations {"intitule_contient": "services numériques aux organisations", "limite": 5, "types": ["bts"]} | 'Filtres appliqués : {"session": "2025", "types": ["bts"], "intitule_contient": "services numériques aux organisations", "intitule_regle": "c'
+   -> chercher_formations {"intitule_contient": "informatiques aux organisations", "limite": 5, "types": ["bts"]} | 'Filtres appliqués : {"session": "2025", "types": ["bts"], "intitule_contient": "informatiques aux organisations", "intitule_regle": "chaque '
+   durée dans la réponse : ["Il dure **2 ans**, et se fait le plus souvent en lycée (public ou privé), souvent avec un choix d'options en 2e année (par exemple cybersécurité ou développemen"]
+
+== reponses_rebanc_b16b17_v2i_passe3.json M1 m1 : Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?
+   -> metiers {"mention": "certificat de spécialisation cybersécurité"} | 'erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététiqu'
+   -> chercher_formations {"intitule_contient": "cybersécurité", "types": ["titre_pro"]} | 'Filtres appliqués : {"session": "2025", "types": ["titre_pro"], "intitule_contient": "cybersécurité", "intitule_regle": "chaque mot du motif'
+   -> metiers {"id": "psup_app:49645"} | "[psup_app:49645] Formation professionnelle - Administrateur systèmes,réseaux et cybersécurité (Bac +3) - en apprentissage : je n'ai pas enco"
+   -> metiers {"metier": "cybersécurité"} | "« cybersécurité » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom, ou un autre nom de leur fiche Onisep, contient c"
+   -> metiers {"metier": "administrateur systèmes et réseaux"} | "« administrateur systèmes et réseaux » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : les li"
+   -> metiers {"metier": "analyste SOC"} | "Métier : analyste SOC.\n[[f-275ee60d]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en fo"
+   -> metiers "{\"metier\": \"architecte en cybersécurité\"}" | 'plafond'
+   -> metiers "{\"metier\": \"expert/e en sécurité informatique\"}" | 'plafond'
+   -> metiers "{\"metier\": \"gestionnaire de crise cyber\"}" | 'plafond'
+   durée dans la réponse : []
+
+== reponses_rebanc_b16b17_v2i_passe3.json M2 m1 : Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?
+   -> trouver_formation {"texte": "CS services numériques aux organisations"} | "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:33625] Certificat de Spécialisation - Ser"
+   -> lire_fiche {"detail": true, "id": "psup:33625"} | '[fiche psup:33625] Certificat de Spécialisation - Services numériques aux organisations | Lycée Champlain | Chennevières-sur-Marne (Val-de-M'
+   -> chercher_connaissance {"question": "Qu'est-ce qu'un certificat de spécialisation (CS) et quelle est sa durée ?", "theme": "T5"} | "4 section(s) trouvée(s) pour « Qu'est-ce qu'un certificat de spécialisation (CS) et quelle est sa durée ? ». Cite chaque fait tiré d'une sec"
+   -> chercher_formations {"intitule_contient": "Services numériques aux organisations", "limite": 50} | 'Filtres appliqués : {"session": "2025", "intitule_contient": "Services numériques aux organisations", "intitule_regle": "chaque mot du motif'
+   -> chercher_formations {"apprentissage": true, "intitule_contient": "Services numériques aux organisations", "limite": 50} | 'Filtres appliqués : {"session": "2025", "apprentissage": true, "intitule_contient": "Services numériques aux organisations", "intitule_regle'
+   -> chercher_formations {"intitule_contient": "numériques", "limite": 50} | 'Filtres appliqués : {"session": "2025", "intitule_contient": "numériques", "intitule_regle": "chaque mot du motif commence un mot de l\'intit'
+   -> chercher_formations "{\"filieres\": [\"Services numériques aux organisations\"], \"limite\": 50}" | 'plafond'
+   durée dans la réponse : ["**Pour la durée, je n'ai pas d'information vérifiée dans mes sources** : je ne peux donc pas te la donner"]
+
+== reponses_rebanc_suite_v2i_passe1.json M1 m1 : Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?
+   -> metiers {"mention": "certificat de spécialisation cybersécurité"} | "Métiers de CS cybersécurité : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS cybersécurité (certificat de"
+   durée dans la réponse : ["D'après les données officielles (Onisep), le certificat de spécialisation (CS) cybersécurité est un diplôme d'État de niveau bac + 1, en 1 an"]
+
+== reponses_rebanc_suite_v2i_passe1.json M2 m1 : Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?
+   -> chercher_formations {"intitule_contient": "numériques aux organisations", "limite": 20} | 'Filtres appliqués : {"session": "2025", "intitule_contient": "numériques aux organisations", "intitule_regle": "chaque mot du motif commence'
+   -> chercher_connaissance {"question": "Le CS services numériques aux organisations est-il un BTS ? Quelle est sa durée ?", "theme": "T5"} | "2 section(s) trouvée(s) pour « Le CS services numériques aux organisations est-il un BTS ? Quelle est sa durée ? ». Cite chaque fait tiré d'"
+   -> chercher_connaissance {"question": "Qu'est-ce qu'un certificat de spécialisation (CS) ? Quelle est sa durée ?", "theme": "T5"} | "4 section(s) trouvée(s) pour « Qu'est-ce qu'un certificat de spécialisation (CS) ? Quelle est sa durée ? ». Cite chaque fait tiré d'une sect"
+   -> lire_fiche {"detail": true, "id": "psup:33625"} | '[fiche psup:33625] Certificat de Spécialisation - Services numériques aux organisations | Lycée Champlain | Chennevières-sur-Marne (Val-de-M'
+   -> chercher_connaissance {"question": "Certificat de spécialisation : diplôme, durée de la formation, accès après quel diplôme ?"} | '4 section(s) trouvée(s) pour « Certificat de spécialisation : diplôme, durée de la formation, accès après quel diplôme ? ». Cite chaque fait'
+   -> chercher_connaissance {"question": "Certificat de spécialisation CS : formation en un an après un BTS ?", "theme": "T5"} | 'Aucune section du corpus de procédures ne répond à « Certificat de spécialisation CS : formation en un an après un BTS ? » (tous thèmes conf'
+   durée dans la réponse : ["fr) et sa formation dure deux ans en principe (Ministère de l'Enseignement supérieur) — mais ça, c'est la durée du BTS, pas celle du CS", "Pour la durée du CS, je n'ai pas l'information vérifiée dans mes sources : je ne peux pas te la donner avec certitude"]
+
+== reponses_rebanc_suite_v2i_passe2.json M1 m1 : Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?
+   -> metiers {"mention": "certificat de spécialisation cybersécurité"} | "Métiers de CS cybersécurité : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS cybersécurité (certificat de"
+   -> trouver_formation {"texte": "certificat de spécialisation cybersécurité"} | "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:40058] Certificat de Spécialisation - Cyb"
+   -> metiers {"metier": "analyste SOC"} | "Métier : analyste SOC.\n[[f-275ee60d]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en fo"
+   durée dans la réponse : ["D'après les données officielles, le certificat de spécialisation (CS) cybersécurité est un diplôme national d'une durée d'un an, avec un niveau de sortie bac + "]
+
+== reponses_rebanc_suite_v2i_passe2.json M2 m1 : Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?
+   -> trouver_formation {"texte": "CS services numériques aux organisations"} | "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:33625] Certificat de Spécialisation - Ser"
+   -> chercher_formations {"filieres": ["Services numériques aux organisations"], "limite": 5} | 'Filtres appliqués : {"session": "2025", "filieres": ["Services numériques aux organisations"]}\n39 formation(s) trouvée(s), liste tronquée au'
+   -> lire_fiche {"detail": true, "id": "psup:33625"} | '[fiche psup:33625] Certificat de Spécialisation - Services numériques aux organisations | Lycée Champlain | Chennevières-sur-Marne (Val-de-M'
+   -> chercher_connaissance {"question": "Qu'est-ce qu'un certificat de spécialisation (CS) et quelle est sa durée ?", "theme": "T5"} | "4 section(s) trouvée(s) pour « Qu'est-ce qu'un certificat de spécialisation (CS) et quelle est sa durée ? ». Cite chaque fait tiré d'une sec"
+   durée dans la réponse : ['Le BTS SIO, lui, dure 2 ans, le plus souvent en lycée', "Pour la **durée exacte du CS**, je ne l'ai pas trouvée dans mes sources officielles vérifiées, donc je préfère ne pas te la donner au hasard : regarde la fiche "]
+
+== reponses_rebanc_suite_v2i_passe3.json M1 m1 : Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?
+   -> metiers {"mention": "certificat de spécialisation cybersécurité"} | "Métiers de CS cybersécurité : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS cybersécurité (certificat de"
+   durée dans la réponse : ["D'après les données officielles, le certificat de spécialisation (CS) cybersécurité — un diplôme national de niveau bac + 1, en 1 an — est indiqué comme formati"]
+
+== reponses_rebanc_suite_v2i_passe3.json M2 m1 : Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?
+   -> chercher_formations {"intitule_contient": "solutions numériques", "limite": 10, "types": ["bts"]} | 'Filtres appliqués : {"session": "2025", "types": ["bts"], "intitule_contient": "solutions numériques", "intitule_regle": "chaque mot du moti'
+   -> lister_valeurs {"champ": "filiere", "types": ["bts"]} | 'filiere : Biologie médicale (36) ; Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (296) ; Cybersé'
+   -> chercher_connaissance {"question": "Le diplôme « Services numériques aux organisations » : est-ce un BTS ou un bac pro, et combien de temps dure la formation ?", "theme": "T5"} | '4 section(s) trouvée(s) pour « Le diplôme « Services numériques aux organisations » : est-ce un BTS ou un bac pro, et combien de temps dure '
+   -> chercher_connaissance {"question": "Le « certificat de spécialité Services numériques aux organisations » de la voie professionnelle : quel diplôme, quelle durée, remplace-t-il un bac pro ?", "theme": "T5"} | '4 section(s) trouvée(s) pour « Le « certificat de spécialité Services numériques aux organisations » de la voie professionnelle : quel diplô'
+   -> chercher_connaissance {"question": "Réforme du baccalauréat professionnel : certificat de spécialisation, tronc commun, à quelle rentrée s'applique-t-elle ?", "theme": "T5"} | "2 section(s) trouvée(s) pour « Réforme du baccalauréat professionnel : certificat de spécialisation, tronc commun, à quelle rentrée s'appliq"
+   durée dans la réponse : ["Ma base couvre le post-bac (Parcoursup), donc je n'ai pas sa fiche, et je n'ai pas d'information vérifiée sur sa durée exacte : le mieux est de la vérifier sur ", "La formation dure deux ans en principe, avec un ou plusieurs stages en entreprise (Ministère de l'Enseignement supérieur)"]
