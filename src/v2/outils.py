@@ -63,7 +63,8 @@ AUTRES_MAX = 12
 RAYON_COMMUNE_KM = 20.0
 SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
-             "compte_candidats_rendu", "cs_intitule_prefiltre")
+             "compte_candidats_rendu", "cs_intitule_prefiltre", "fiche_sans_nature", "cs_non_filtrable", "cs_voisin_tu",
+             "cs_trouver_ignore")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -78,6 +79,14 @@ PERIMETRE_VIDE = ("0 dans la base ne veut pas dire 0 en réalité : la base couv
 
 TypeFormation = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi", "diplome_sante",
                         "ecole_ingenieur", "titre_pro"]
+# B26 (go de Matteo 11929) : la v2i filtre aussi les certificats de spécialisation, type calculé de la base
+# (bc.TYPES_CALCULES). Les versions antérieures gardent leur énumération, donc leur catalogue à l'octet.
+TypeFormationCs = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi", "diplome_sante",
+                          "ecole_ingenieur", "titre_pro", "cs"]
+DESCRIPTION_TYPES_CS = "« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS)"
+# B26, M3 : mots d'une filière de CS qui n'ont pas à figurer dans le texte cherché pour qu'elle soit nommée (mesure du
+# 08/10, mesures/etat_autre.py : 5 appels archivés typés nomment ainsi la filière d'un CS).
+MOTS_VIDES_FILIERE = frozenset({"aux", "de", "la", "le", "et"})
 
 
 def notion(cle: str) -> str:
@@ -261,6 +270,30 @@ class MetiersV06(Metiers):
 SCHEMAS_METIERS_V06: dict[str, type[BaseModel]] = {"metiers": MetiersV06}
 
 
+# B26 (go de Matteo 11929) : le type « cs » dans les trois outils qui filtrent par type, v2i seulement. Même titre et
+# même description que les schémas qu'ils remplacent : le catalogue ne change que par la valeur « cs » et sa définition.
+class ChercherFormationsCs(ChercherFormationsFil):
+    __doc__ = ChercherFormationsFil.__doc__
+    model_config = {**ChercherFormationsFil.model_config, "title": "ChercherFormationsFil"}
+    types: list[TypeFormationCs] | None = Field(None, description=DESCRIPTION_TYPES_CS)
+
+
+class TrouverFormationCs(TrouverFormation):
+    __doc__ = TrouverFormation.__doc__
+    model_config = {**TrouverFormation.model_config, "title": "TrouverFormation"}
+    types: list[TypeFormationCs] | None = Field(None, max_length=12, description=DESCRIPTION_TYPES_CS)
+
+
+class ListerValeursCs(ListerValeurs):
+    __doc__ = ListerValeurs.__doc__
+    model_config = {**ListerValeurs.model_config, "title": "ListerValeurs"}
+    types: list[TypeFormationCs] | None = Field(None, description=DESCRIPTION_TYPES_CS)
+
+
+SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsCs,
+                                          "trouver_formation": TrouverFormationCs, "lister_valeurs": ListerValeursCs}
+
+
 SCHEMAS: dict[str, type[BaseModel]] = {
     "chercher_formations": ChercherFormations, "chercher_masters": ChercherMasters,
     "trouver_formation": TrouverFormation, "lire_fiche": LireFiche, "comparer": Comparer,
@@ -287,6 +320,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
         schemas.update(SCHEMAS_FIL)
     if metiers:     # v2h : ajouté à la fin, le reste du catalogue v2g à l'octet
         schemas.update(SCHEMAS_METIERS_V06 if metiers_v06 else SCHEMAS_METIERS)
+        if metiers_v06:     # v2i, B26 : « cs » dans les types, chaque outil à sa place
+            schemas.update(SCHEMAS_CS)
     return [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                               "parameters": m.model_json_schema()}}
             for nom, m in schemas.items()]
@@ -365,6 +400,9 @@ class Outils:
         self.filieres_admises = [x for x, _ in bc.lister_valeurs(b, "filiere")]
         self.fil = False
         self.metiers_actif = False
+        self.metiers_v06 = False
+        self.cs_filiere: dict[str, str] = {}               # B26 : fiche CS -> sa filière (activer_metiers)
+        self.filieres_cs: dict[str, frozenset] = {}         # B26, M3 : filière de CS -> ses mots
         b.fermer()
         if fil:
             self.activer_fil()
@@ -402,6 +440,10 @@ class Outils:
             self.table_metiers = mt.table_noms(b.con)
             self.lexique_metiers = mt.lexique(b.con, self.table_metiers)
             self.lexique_diplomes = mt.lexique_diplomes(b.con)          # v0.5 (G3) : diplômes nommés avec un métier
+            self.cs_filiere = {r[0]: r[1] for r in b.con.execute(
+                f"SELECT f.id, f.filiere FROM formation f WHERE {bc.TYPES_CALCULES['cs']} ORDER BY f.id")}
+            self.filieres_cs = {fil: frozenset(normaliser(fil).split()) - MOTS_VIDES_FILIERE
+                                for fil in sorted(set(self.cs_filiere.values()))}
         finally:
             b.fermer()
         self.metiers_actif = True
@@ -451,6 +493,8 @@ class Outils:
         connus = {**TOUS_SCHEMAS, **SCHEMAS_FIL} if self.fil else TOUS_SCHEMAS
         if self.metiers_actif:
             connus = {**connus, **SCHEMAS_METIERS}
+        if self.metiers_v06 and sabotage() != "cs_non_filtrable":
+            connus = {**connus, **SCHEMAS_CS}
         if nom not in connus:
             proches = difflib.get_close_matches(nom, list(connus), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
@@ -556,14 +600,45 @@ class Outils:
             res["filtres_appliques"] = {**res["filtres_appliques"], "intitule_contient": p.intitule_contient,
                                         "intitule_regle": CS_REGLE}
             res["filieres_depliees"] = depliees
-            return self._rendu_recherche(res)
+            return self._avec_cs_voisins(self._rendu_recherche(res), p.types, p.filieres, p.intitule_contient,
+                                         lambda fil: self._compter_cs(fil, kw))
         ts = termes(p.intitule_contient) if p.intitule_contient else []
         if not ts or sabotage() == "intitule_sous_chaine":   # le sabotage rejoue l'étape 3 : sous-chaîne, sans sigle
             res = bc.chercher_formations(self.base, intitule_contient=p.intitule_contient, limite=p.limite, **kw)
         else:
             res = self._chercher_par_intitule(p, ts, kw)
         res["filieres_depliees"] = depliees
-        return self._rendu_recherche(res)
+        return self._avec_cs_voisins(self._rendu_recherche(res), p.types, p.filieres, p.intitule_contient,
+                                     lambda fil: self._compter_cs(fil, kw))
+
+    def _compter_cs(self, filiere: str, kw: dict) -> int:
+        """B26, M3 : fiches CS de cette filière qui passent les autres filtres de la recherche (types, filières, tri et
+        domaines mis à part)."""
+        autres = {k: v for k, v in kw.items() if k not in ("types", "filieres", "tri", "domaines")}
+        return bc.chercher_formations(self.base, types=["cs"], filieres=[filiere], limite=1, **autres)["nb_resultats"]
+
+    def _avec_cs_voisins(self, r: Resultat, types, filieres, texte, compter) -> Resultat:
+        """B26, M3 (go de Matteo 11929, condition a de Jarvis) : une recherche typée sans « cs » qui nomme la filière
+        d'un CS (filière demandée, ou tous ses mots dans le texte cherché) dit combien de fiches CS de cette filière
+        passent ses autres filtres. Le compte est un compte de fiches, pas de lycées (B25). Mesure du 08/10 : la
+        recherche de D2 (P3 M2.1) était en « bts » et rendait 0 sans dire que 39 CS portent cette filière. Rien si le
+        compte est nul, et rien hors de la v2i."""
+        if not self.metiers_v06 or not types or "cs" in types or sabotage() == "cs_voisin_tu":
+            return r
+        mots = set(normaliser(texte or "").split())
+        lignes = []
+        for fil, mf in self.filieres_cs.items():
+            if fil in (filieres or []) or (mf and mf <= mots):
+                n = compter(fil)
+                if n:
+                    lignes.append(f"Certificats de spécialisation : {n} fiche(s) de la filière « {fil} » passent les "
+                                  "autres filtres de cette recherche (formations Parcoursup, voies scolaire et "
+                                  "apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce "
+                                  "filtre de types exclut.")
+        if lignes:
+            r.texte = "\n".join([r.texte, *lignes])
+            r.meta["cs_voisins"] = len(lignes)
+        return r
 
     def _cs_nomme(self, intitule: str | None) -> list[str] | None:
         """Suite du rebanc B16 (Matteo 11894, CRITERE-suite-rebanc.md, B.2) : un intitulé qui nomme un certificat de
@@ -709,6 +784,10 @@ class Outils:
 
     def lister_valeurs(self, p: ListerValeurs, etat=None) -> Resultat:
         v = bc.lister_valeurs(self.base, p.champ, p.types)
+        if p.champ == "type" and self.metiers_v06 and (not p.types or "cs" in p.types):
+            # B26 : le type calculé est une valeur admise du filtre ; ses fiches restent comptées aussi dans « autre ».
+            n = len(self.cs_filiere)
+            v = sorted([*v, ("cs", n)]) if n else v
         return Resultat(texte=f"{p.champ} : " + " ; ".join(f"{x} ({n})" for x, n in v), meta={"nb": len(v)})
 
     def lire_fiche(self, p: LireFiche, etat=None) -> Resultat:
@@ -738,7 +817,7 @@ class Outils:
         detail = detail_demande or sabotage() == "essentiel_tout"
         gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in ESSENTIEL}
         sources: list[str] = []
-        lignes = [f._entete(fiche)]
+        lignes = [f._entete(fiche)] + self._nature_diplome(fiche["formation"]["id"])
         definies = set() if definies is None else definies
         for champ, entrees in f._par_champ(gardees).items():
             definir = champ not in definies and sabotage() != "definitions_supprimees"
@@ -785,6 +864,24 @@ class Outils:
         return Resultat(texte="\n".join(lignes), valeurs=valeurs, ids=[fiche["formation"]["id"]],
                         meta={"detail": detail, "valeurs_rendues": len(gardees), "valeurs_fiche": len(tout)})
 
+    def _nature_diplome(self, fid: str) -> list[str]:
+        """B30, M1 (go de Matteo 11929) : le diplôme auquel la fiche est reliée, avec sa nature, son niveau et sa durée
+        quand son noeud les porte (Idéo-Actions), même donnée et même rendu que metiers. Mesure du 08/10
+        (mesures/tours_cs.txt) : à « ça dure combien ? », le modèle lit la fiche (4 tours sur 6), jamais metiers, et la
+        fiche ne disait pas la durée. Seuls les deux noeuds dn:cs: portent ces attributs (82 fiches) ; rien hors v2i."""
+        from src.v2 import metiers as mt
+        if not self.metiers_v06 or sabotage() == "fiche_sans_nature":
+            return []
+        con = self.base.con
+        lignes = []
+        for (noeud,) in con.execute("SELECT vers FROM lien_lu WHERE de = ? AND nature = 'releve_de' "
+                                    "AND type_vers = 'diplome_national' ORDER BY vers", (fid,)):
+            nature = mt._ce_qu_est(con, noeud)
+            if nature:
+                lib = con.execute("SELECT libelle FROM noeud WHERE noeud_id = ?", (noeud,)).fetchone()[0]
+                lignes.append(f"- Diplôme : {lib}{nature}")
+        return lignes
+
     def trouver_formation(self, p: TrouverFormation, etat=None) -> Resultat:
         ts = termes(p.texte)
         if not ts:
@@ -801,16 +898,24 @@ class Outils:
                 except bc.FiltreInvalide:
                     pass
         types = set(bc._deplier_types(p.types)) if p.types else None
+        cs_nomme = self._cs_trouve(p.texte)
+
+        def distance(f) -> float | None:
+            """0 dans la commune, la distance à moins de RAYON_COMMUNE_KM, None au-delà."""
+            if codes is None or f["codes_insee"] & codes:
+                return 0.0
+            d = [bc.haversine_km(la, lo, c[0], c[1]) for la, lo in f["coords"] for c in centres]
+            return min(d) if d and min(d) <= RAYON_COMMUNE_KM else None
+
         cands = []
         for f in self.index:
-            if types and f["type"] not in types:
+            if types and f["type"] not in types and not ("cs" in types and f["id"] in self.cs_filiere):
                 continue
-            dist = 0.0
-            if codes is not None and not (f["codes_insee"] & codes):
-                d = [bc.haversine_km(la, lo, c[0], c[1]) for la, lo in f["coords"] for c in centres]
-                if not d or min(d) > RAYON_COMMUNE_KM:
-                    continue
-                dist = min(d)
+            if cs_nomme is not None and f["id"] not in cs_nomme:
+                continue
+            dist = distance(f)
+            if dist is None:
+                continue
             trouves = [t for t in ts if any(all(m in f["mots"] for m in lec) for lec in t)]
             if trouves:
                 cands.append((len(trouves) / len(ts), f, trouves, dist))
@@ -823,11 +928,14 @@ class Outils:
                 "termes_trouves": [" / ".join(" ".join(lec) for lec in t) for t in tr]} for s, f, tr, d in garde]
         meta = {"requete_normalisee": normaliser(p.texte), "nb_candidats": len(cands), "tronque": len(cands) > n,
                 "montres": len(out), "groupe_meilleur_score": groupe}
+        voisins = (lambda fil: sum(1 for f in self.index if self.cs_filiere.get(f["id"]) == fil
+                                   and distance(f) is not None))
         if not out:
             etabs = sorted({f["etablissement"] for f in self.index})
             proches = difflib.get_close_matches(p.texte, etabs, n=5, cutoff=0.3)
-            return Resultat(texte=f"aucune formation ne correspond à {p.texte!r} ; établissements proches : {proches}. "
-                                  + PERIMETRE_VIDE, meta=meta)
+            return self._avec_cs_voisins(
+                Resultat(texte=f"aucune formation ne correspond à {p.texte!r} ; établissements proches : {proches}. "
+                               + PERIMETRE_VIDE, meta=meta), p.types, None, p.texte, voisins)
         # B23, correctif 1 (go de Matteo 11860) : une recherche tronquée ne dit plus son nombre de candidats. Il compte
         # aussi les correspondances partielles, et il était lu comme un compte de formations (« ma base recense 985 BTS
         # SIO » pour 416 au meilleur score ; docs/couverture/b23/RESULTAT-b23.md). Non tronquée, N = les montrés.
@@ -852,7 +960,26 @@ class Outils:
             lignes.append(f"{egaux} candidats ont le même score que le 10e, dont {caches} non montrés : pour les voir "
                           "tous, utilise chercher_formations avec des filtres (type, commune, intitulé).")
             meta["ex_aequo_caches"] = caches
-        return Resultat(texte="\n".join(lignes), ids=[c["id"] for c in out], meta=meta | {"candidats": out})
+        return self._avec_cs_voisins(Resultat(texte="\n".join(lignes), ids=[c["id"] for c in out],
+                                              meta=meta | {"candidats": out}), p.types, None, p.texte, voisins)
+
+    def _cs_trouve(self, texte: str) -> set[str] | None:
+        """B26, M4 (go de Matteo 11929) : un texte qui nomme un certificat de spécialisation (règle `cs_demande` de B.1,
+        la même que B.2 dans chercher_formations) ne garde que les fiches reliées à ce CS. Mesure du 08/10 (test
+        d'accès) : « CS cybersécurité » rendait 10 masters et aucun CS, les 510 fiches « cybersécurité » étant à égalité.
+        None sinon, et la recherche est celle d'avant ; hors de la v2i aussi."""
+        from src.v2 import metiers as mt
+        if not self.metiers_v06 or sabotage() == "cs_trouver_ignore":
+            return None
+        try:
+            demande = mt.cs_demande(self.base.con, texte)
+        except bc.FiltreInvalide:
+            return None
+        if not demande:
+            return None
+        return {r[0] for r in self.base.con.execute(
+            f"SELECT DISTINCT de FROM lien_lu WHERE nature = 'releve_de' AND vers IN ({','.join('?' * len(demande[0]))})",
+            demande[0])}
 
     def comparer(self, p: Comparer, etat=None) -> Resultat:
         ids = [i.strip().strip("[]") for i in p.ids]

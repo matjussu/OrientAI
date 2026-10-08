@@ -24,9 +24,14 @@ from src.collect.communes import cle_nom
 BASE_DEFAUT = Path(__file__).resolve().parents[2] / "data/processed/base_etape_c.sqlite"
 
 TYPES = ("pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi", "diplome_sante",
-         "ecole_ingenieur", "titre_pro", "master", "autre")
+         "ecole_ingenieur", "titre_pro", "master", "autre", "cs")
 # « licence » inclut la LAS : une LAS est une licence avec option accès santé (règle du gate C).
 DEPLIAGE_TYPES = {"licence": ("licence", "las")}
+# B26 (ordre 2026-10-08-1755, go de Matteo 11929) : « cs » est un type calculé, pas une valeur de formation.type. Ce sont
+# les fiches que lien_lu relie par releve_de à un diplôme dn:cs: ; elles gardent le type « autre » dans la base, qui
+# en compte 140 dont 58 sans rapport avec les CS (docs/couverture/outils/mesures/etat_autre_943d.json : 82 CS sur
+# 943d7a1d9d2d). Seule la v2i expose ce type à son modèle.
+TYPES_CALCULES = {"cs": "f.id IN (SELECT de FROM lien_lu WHERE nature = 'releve_de' AND vers LIKE 'dn:cs:%')"}
 # Les tris et les seuils peuvent porter sur un champ non montré (open data gardée pour les filtres, contrat de
 # concordance du 25/09) ; sa valeur n'est jamais renvoyée.
 TRIS_POSTBAC = ("taux_acces", "places", "candidats_ont_postule", "part_bac_general_neobacheliers_bilan_final",
@@ -79,9 +84,9 @@ def lister_valeurs(base: Base, champ: str, types: list[str] | None = None) -> li
     sql = f"SELECT {col} AS v, COUNT(DISTINCT f.id) AS n FROM formation f JOIN lieu l ON l.id = f.id WHERE {col} IS NOT NULL"
     args: list = []
     if types:
-        tt = _deplier_types(types)
-        sql += f" AND f.type IN ({','.join('?' * len(tt))})"
-        args += tt
+        cond, stockes = _filtre_types(types)
+        sql += f" AND {cond}"
+        args += stockes
     return [(r["v"], r["n"]) for r in base.con.execute(sql + f" GROUP BY {col} ORDER BY {col}", args)]
 
 
@@ -90,6 +95,16 @@ def _deplier_types(types: list[str]) -> list[str]:
         if t not in TYPES:
             raise FiltreInvalide(f"type {t!r} inconnu ; admis : {', '.join(TYPES)}")
     return sorted({x for t in types for x in DEPLIAGE_TYPES.get(t, (t,))})
+
+
+def _filtre_types(types: list[str]) -> tuple[str, list[str]]:
+    """Condition SQL d'un filtre de types et ses arguments : les types stockés par f.type, les types calculés par leur
+    condition (TYPES_CALCULES), réunis par OU."""
+    tt = _deplier_types(types)
+    stockes = [t for t in tt if t not in TYPES_CALCULES]
+    conds = ([f"f.type IN ({','.join('?' * len(stockes))})"] if stockes else []) + \
+        [TYPES_CALCULES[t] for t in tt if t in TYPES_CALCULES]
+    return "(" + " OR ".join(conds) + ")", stockes
 
 
 def _verifier_liste(base: Base, champ: str, demandees: list[str], types: list[str] | None = None) -> None:
@@ -175,10 +190,10 @@ def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitu
     sql = ["SELECT f.* FROM formation f WHERE f.espace IN (%s)" % ",".join("?" * len(espaces))]
     args: list = list(espaces)
     if types:
-        tt = _deplier_types(types)
-        sql.append(f"AND f.type IN ({','.join('?' * len(tt))})")
-        args += tt
-        appliques["types"] = tt
+        cond, stockes = _filtre_types(types)
+        sql.append(f"AND {cond}")
+        args += stockes
+        appliques["types"] = _deplier_types(types)
     if filieres:
         _verifier_liste(base, "filiere", filieres)
         sql.append(f"AND f.filiere IN ({','.join('?' * len(filieres))})")
