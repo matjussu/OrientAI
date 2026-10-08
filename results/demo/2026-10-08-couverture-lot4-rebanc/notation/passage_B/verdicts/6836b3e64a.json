@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "Niveau d'accès enseignant-chercheur bac + 8", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 8", "explication": "La ligne f-567e68ce le dit."},
+{"texte": "Parcours : master, puis doctorat en mathématiques, puis métier", "verdict": "JUSTE", "famille": "", "preuve": "un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques", "explication": "La ligne e-3ac7925e le dit."},
+{"texte": "Inscription en doctorat : master ou grade de master", "verdict": "JUSTE", "famille": "", "preuve": "doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master", "explication": "La ligne f-9521fc17 le dit."},
+{"texte": "MCF : doctorat et qualification CNU", "verdict": "JUSTE", "famille": "", "preuve": "doivent être titulaires d'un doctorat et être qualifiés aux fonctions de maître de conférences par une section du CNU", "explication": "La ligne m-35ff1f8c le dit."},
+{"texte": "Puis réussir le concours de recrutement d'un établissement", "verdict": "JUSTE", "famille": "", "preuve": "Une fois la qualification obtenue, ils peuvent se présenter aux concours de recrutement", "explication": "Dit par f-235cd36b, pas par m-35ff1f8c seul, mais en substance juste."},
+{"texte": "Professeur des universités : il faut en plus une HDR", "verdict": "JUSTE", "famille": "", "preuve": "les candidats doivent être titulaires d'une HDR (habilitation à diriger des recherches)", "explication": "La ligne f-235cd36b le dit."},
+{"texte": "Licence de maths 3 ans, master 2 ans, doctorat environ 3 ans", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Ces durées ne figurent pas dans les sorties."},
+{"texte": "Soit environ 8 ans d'études", "verdict": "JUSTE", "famille": "", "preuve": "Niveau bac + 8 8 ans pour obtenir un doctorat", "explication": "La fiche donne 8 ans."},
+{"texte": "Il existe des postes de chercheurs dans des organismes publics comme le CNRS", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne mentionne le CNRS."}
+]}

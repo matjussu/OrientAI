@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "Le métier d'enseignant-chercheur a un niveau d'accès bac + 8.", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 8", "explication": "Ligne f-567e68ce."},
+{"texte": "Étapes dans l'ordre : master, doctorat en mathématiques, métier.", "verdict": "JUSTE", "famille": "", "preuve": "un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques", "explication": "Ligne e-3ac7925e."},
+{"texte": "Pour s'inscrire en doctorat, il faut un diplôme national de master ou conférant le grade de master.", "verdict": "JUSTE", "famille": "", "preuve": "le candidat doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master", "explication": "Ligne f-9521fc17."},
+{"texte": "Pour être maître de conférences : doctorat, qualification CNU, puis concours d'établissement.", "verdict": "JUSTE", "famille": "", "preuve": "Une fois la qualification obtenue, ils peuvent se présenter aux concours de recrutement organisés par les établissements", "explication": "Lignes m-35ff1f8c et f-235cd36b."},
+{"texte": "Licence de mathématiques en 3 ans.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne mentionne la licence ni sa durée."},
+{"texte": "Master en 2 ans.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Durée non donnée."},
+{"texte": "Doctorat environ 3 ans.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Durée non donnée."},
+{"texte": "Voie licence de maths à l'université puis master et doctorat.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne décrit cette voie."},
+{"texte": "Voie CPGE 2 ans puis concours dont l'ENS.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie sur la CPGE ou l'ENS."},
+{"texte": "Complétude : deux grandes voies après le bac.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne liste les voies après le bac."}
+]}

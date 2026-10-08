@@ -1,0 +1,13 @@
+{"affirmations": [
+{"texte": "Le diplôme d'État d'infirmier est la formation minimale requise", "verdict": "JUSTE", "famille": "", "preuve": "[[m-2158b479]] « diplôme d'État d'infirmier » (344 formations", "explication": "Seule formation minimale citée par la fiche."},
+{"texte": "Niveau bac + 3", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 3", "explication": "La ligne f-b2daa1e5 le dit."},
+{"texte": "Le DE se prépare en 3 ans en IFSI", "verdict": "JUSTE", "famille": "", "preuve": "Il se prépare en 3 ans dans les Ifsi", "explication": "La ligne f-1f8534ab le dit."},
+{"texte": "En lien avec une université", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne mentionne le lien avec l'université."},
+{"texte": "Sélection sur dossier via Parcoursup", "verdict": "JUSTE", "famille": "", "preuve": "qui sélectionnent sur dossier via Parcoursup", "explication": "La ligne f-1f8534ab le dit."},
+{"texte": "Il faut le bac ou une équivalence/dispense", "verdict": "JUSTE", "famille": "", "preuve": "Etre titulaire du baccalauréat, ou avoir obtenu l'équivalence ou la dispense", "explication": "Article 4 de l'arrêté."},
+{"texte": "Avoir au moins 17 ans au 31 décembre de l'année d'entrée", "verdict": "JUSTE", "famille": "", "preuve": "Etre âgé de dix-sept ans au moins au 31 décembre de l'année d'entrée", "explication": "Article 4 de l'arrêté."},
+{"texte": "AS ou AP non bacheliers, après 3 ans d'exercice, procédure spécifique (entretien et épreuves)", "verdict": "JUSTE", "famille": "", "preuve": "après 3 années d'exercice, bénéficier d'une procédure spécifique d'accès (sur entretien et épreuves)", "explication": "La ligne f-1f8534ab le dit."},
+{"texte": "AS avec 3 ans d'expérience intègrent la 2e année via la formation continue après un parcours de 3 mois", "verdict": "JUSTE", "famille": "", "preuve": "peuvent intégrer la formation d'infirmier en deuxième année", "explication": "Article 20, conditions conformes."},
+{"texte": "Deux autres chemins existent (liste présentée comme complète)", "verdict": "FAUSSE", "famille": "liste", "preuve": "Quelques instituts proposent d'intégrer la 2e année du cursus après un PASS ou une LAS", "explication": "Les sorties donnent d'autres voies (PASS/LAS, article 19) omises."},
+{"texte": "344 formations de ce diplôme dans la base", "verdict": "JUSTE", "famille": "", "preuve": "(344 formations de ce diplôme dans ma base)", "explication": "Chiffre conforme."}
+]}

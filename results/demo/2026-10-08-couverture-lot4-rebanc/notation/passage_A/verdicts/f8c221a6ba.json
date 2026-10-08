@@ -1,0 +1,10 @@
+{"affirmations": [
+{"texte": "Domoticien/ne : métier dont le BTS CIEL option B est la formation minimale (Onisep), niveau bac + 2", "verdict": "JUSTE", "famille": "", "preuve": "[[m-c30666e0]] domoticien/ne (niveau d'accès au métier : bac + 2 ; sa fiche en cite 12)", "explication": "La sortie 4 le dit pour l'option B."},
+{"texte": "Technicien/ne d'essais, niveau bac + 2", "verdict": "JUSTE", "famille": "", "preuve": "[[m-680d8246]] technicien/ne d'essais (niveau d'accès au métier : bac + 2 ; sa fiche en cite 18)", "explication": "Conforme à la sortie 4."},
+{"texte": "Technicien/ne intégrateur/trice électronique, niveau bac + 2", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f33cd37b]] technicien/ne intégrateur/trice électronique (niveau d'accès au métier : bac + 2 ; sa fiche en cite 13)", "explication": "Conforme à la sortie 4."},
+{"texte": "Technicien/ne télécoms et réseaux, niveau bac + 2", "verdict": "JUSTE", "famille": "", "preuve": "[[m-acf8c090]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2 ; sa fiche en cite 15)", "explication": "Conforme à la sortie 4."},
+{"texte": "La liste des 4 métiers de l'option B est complète", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "La sortie 4 rend exactement ces quatre métiers."},
+{"texte": "Les fiches citent 12, 18, 13 et 15 formations minimales", "verdict": "JUSTE", "famille": "", "preuve": "technicien/ne d'essais (niveau d'accès au métier : bac + 2 ; sa fiche en cite 18)", "explication": "Les quatre chiffres correspondent à la sortie 4."},
+{"texte": "Pas de chiffre officiel de salaire pour ces métiers", "verdict": "JUSTE", "famille": "", "preuve": "Salaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.", "explication": "Dit par la sortie 4."},
+{"texte": "Technicien/ne télécoms et réseaux apparaît dans les deux options", "verdict": "JUSTE", "famille": "", "preuve": "[[m-649f66f6]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2 ; sa fiche en cite 15)", "explication": "Présent dans les sorties 2 et 4."}
+]}

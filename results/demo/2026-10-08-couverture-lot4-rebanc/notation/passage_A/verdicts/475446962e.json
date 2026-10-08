@@ -1,0 +1,8 @@
+{"affirmations": [
+{"texte": "Métiers bac+5 : actuaire, architecte big data, biostatisticien/ne, chargé/e d'études média, data scientist, ingénieur/e financier/ère, responsable des produits structurés actions, statisticien/ne en analyse sensorielle, statisticien/ne industriel/le, économètre statisticien/ne.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-ac5090d8]] actuaire (niveau d'accès au métier : bac + 5", "explication": "Les dix métiers et leurs identifiants sont dans la sortie au niveau bac + 5."},
+{"texte": "Complétude de la liste bac+5 (10 métiers).", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "La sortie ne donne pas d'autre métier bac + 5."},
+{"texte": "Métiers bac+3 : consultant/e web analytique, data manager, statisticien/ne.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-2676b3d1]] consultant/e web analytique (niveau d'accès au métier : bac + 3", "explication": "Les trois sont au niveau bac + 3 dans la sortie, et la liste est complète."},
+{"texte": "Certaines fiches demandent en plus une expérience ou une spécialisation.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Rien de tel dans les sorties."},
+{"texte": "Le master peut mener au doctorat en mathématiques, puis au métier d'enseignant/e-chercheur/euse.", "verdict": "JUSTE", "famille": "", "preuve": "[[e-177ccfcd]] Doctorat en mathématiques ; puis [[m-35ff1f8c]] métier : enseignant/e-chercheur/euse", "explication": "Conforme."},
+{"texte": "Pas de chiffre officiel de salaire.", "verdict": "JUSTE", "famille": "", "preuve": "je n'ai pas de chiffre officiel de salaire pour ces métiers", "explication": "Conforme."}
+]}

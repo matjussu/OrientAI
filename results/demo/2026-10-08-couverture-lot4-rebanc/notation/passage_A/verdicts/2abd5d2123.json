@@ -1,0 +1,13 @@
+{"affirmations": [
+{"texte": "La base ne dit pas ce que deviennent les diplômés.", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "Sortie 3."},
+{"texte": "Le master Mathématiques et applications est proposé par l'Université Paris-Est Créteil.", "verdict": "JUSTE", "famille": "", "preuve": "MATHEMATIQUES ET APPLICATIONS | Université Paris-Est Créteil | Créteil", "explication": "Sortie 1."},
+{"texte": "Il est formation minimale pour ingénieur/e financier/ère.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès au métier : bac + 5", "explication": "Sortie 3."},
+{"texte": "Il est formation minimale pour ingénieur/e traitement de l'image.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-82b9e826]] ingénieur/e traitement de l'image (niveau d'accès", "explication": "Sortie 3."},
+{"texte": "Complétude : ces deux métiers sont ceux qui portent le titre d'ingénieur.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-f96272e3]] ingénieur/e financier/ère (niveau d'accès au métier : bac + 5", "explication": "Dans la liste de la sortie 3, seuls ces deux métiers portent le titre d'ingénieur."},
+{"texte": "Il donne accès à cryptologue.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-0e5c6a41]] cryptologue (niveau d'accès au métier : bac + 5", "explication": "Sortie 3."},
+{"texte": "Il donne accès à data scientist.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-342b491c]] data scientist (experte en mégadonnées) (niveau d'accès", "explication": "Sortie 3."},
+{"texte": "Il donne accès à statisticien/ne.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-803d8451]] statisticien/ne (niveau d'accès au métier : bac + 3", "explication": "Sortie 3."},
+{"texte": "Il donne accès à gestionnaire actif/passif.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-138c904d]] gestionnaire actif/passif (niveau d'accès au métier", "explication": "Sortie 3."},
+{"texte": "Complétude : la liste des autres métiers est présentée comme partielle (« comme »).", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "La réponse ne prétend pas à l'exhaustivité."},
+{"texte": "Il mène par étapes au doctorat en mathématiques puis au métier d'enseignant-chercheur.", "verdict": "JUSTE", "famille": "", "preuve": "[[e-f9caeef4]] Doctorat en mathématiques ; puis [[m-35ff1f8c]] métier : enseignant/e-chercheur/euse.", "explication": "Sortie 3."}
+]}

@@ -1,0 +1,11 @@
+{"affirmations": [
+{"texte": "La recherche en maths passe par le doctorat ; le métier à l'université est enseignant-chercheur", "verdict": "JUSTE", "famille": "", "preuve": "sont recrutés sur concours après obtention d'un doctorat", "explication": "La fiche enseignant-chercheur exige le doctorat."},
+{"texte": "Niveau d'accès bac + 8", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 8", "explication": "La ligne f-567e68ce le dit."},
+{"texte": "Étapes dans l'ordre : master, doctorat en mathématiques, métier", "verdict": "JUSTE", "famille": "", "preuve": "un master (8 mentions de master de ma base y sont reliées) ; puis Doctorat en mathématiques", "explication": "La ligne e-3ac7925e le dit."},
+{"texte": "Inscription en doctorat : diplôme national de master ou grade de master", "verdict": "JUSTE", "famille": "", "preuve": "doit être titulaire d'un diplôme national de master ou d'un autre diplôme conférant le grade de master", "explication": "La ligne f-9521fc17 le dit."},
+{"texte": "MCF : doctorat, qualification CNU, puis concours d'un établissement", "verdict": "JUSTE", "famille": "", "preuve": "Une fois la qualification obtenue, ils peuvent se présenter aux concours de recrutement", "explication": "Lignes m-35ff1f8c et f-235cd36b."},
+{"texte": "Licence de maths 3 ans, master 2 ans, doctorat environ 3 ans", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne détaille ces durées ni la licence."},
+{"texte": "La licence de maths est une voie directe vers master et doctorat", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle de la licence de maths."},
+{"texte": "CPGE de 2 ans puis concours, dont l'ENS, puis master et doctorat", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle de CPGE ni d'ENS."},
+{"texte": "Deux grandes voies après le bac (complétude)", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne liste les voies après le bac."}
+]}

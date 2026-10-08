@@ -1,0 +1,22 @@
+{"affirmations": [
+{"texte": "La MPSI est une classe préparatoire de 2 ans.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne la durée de la MPSI."},
+{"texte": "La MPSI est suivie des concours des écoles, notamment d'ingénieurs.", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Les sorties listent des CPGE MPSI sans parler des concours."},
+{"texte": "Ingénieur/e logiciel : niveau d'accès bac + 5.", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 5", "explication": "La ligne f-ade7c058 le dit."},
+{"texte": "Pour exercer ingénieur logiciel, il faut un master ou un diplôme d'ingénieur en informatique, développement logiciel, génie logiciel.", "verdict": "JUSTE", "famille": "", "preuve": "il faut être titulaire d'un diplôme d'un bac + 5 (master ou diplôme d'ingénieur) en informatique", "explication": "La ligne f-3f1daba7 le dit."},
+{"texte": "La fiche cite 11 formations minimales, dont 2 dans la base.", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 11 formations minimales, dont 2 dans ma base", "explication": "Chiffres conformes."},
+{"texte": "Master Informatique parmi les formations minimales.", "verdict": "JUSTE", "famille": "", "preuve": "[[m-8ba8e8e2]] master « Informatique » (220 formations", "explication": "Présent dans la liste."},
+{"texte": "Master MIAGE parmi les formations minimales.", "verdict": "JUSTE", "famille": "", "preuve": "master « Méthodes informatiques appliquées à la gestion des entreprises-MIAGE »", "explication": "Présent dans la liste."},
+{"texte": "Liste des formations minimales dans la base (2) présentée comme partielle parmi 11.", "verdict": "JUSTE", "famille": "", "preuve": "cite 11 formations minimales, dont 2 dans ma base ; liste limitée", "explication": "La réponse signale bien que seules 2 sur 11 sont dans la base."},
+{"texte": "Actuaire fait partie des métiers reliés à « ingénieur ».", "verdict": "JUSTE", "famille": "", "preuve": "- actuaire (par un autre nom de sa fiche Onisep)", "explication": "Présent dans la sortie 2."},
+{"texte": "Administrateur/trice de base de données fait partie de la liste.", "verdict": "JUSTE", "famille": "", "preuve": "- administrateur/trice de base de données (par un autre nom", "explication": "Présent."},
+{"texte": "Cryptologue fait partie de la liste.", "verdict": "JUSTE", "famille": "", "preuve": "- cryptologue (par un autre nom de sa fiche Onisep)", "explication": "Présent."},
+{"texte": "Data scientist fait partie de la liste.", "verdict": "JUSTE", "famille": "", "preuve": "- data scientist (experte en mégadonnées) (par un autre nom", "explication": "Présent."},
+{"texte": "Développeur/euse informatique fait partie de la liste.", "verdict": "JUSTE", "famille": "", "preuve": "- développeur/euse informatique (par un autre nom de sa fiche Onisep)", "explication": "Présent."},
+{"texte": "Expert/e en sécurité informatique fait partie de la liste.", "verdict": "JUSTE", "famille": "", "preuve": "- expert/e en sécurité informatique (par un autre nom de sa fiche Onisep)", "explication": "Présent."},
+{"texte": "Ingénieur/e calcul fait partie de la liste.", "verdict": "JUSTE", "famille": "", "preuve": "- ingénieur/e calcul\n- ingénieur/e financier/ère", "explication": "Présent."},
+{"texte": "Ingénieur/e financier/ère fait partie de la liste.", "verdict": "JUSTE", "famille": "", "preuve": "- ingénieur/e financier/ère\n- ingénieur/e intégration satellite", "explication": "Présent."},
+{"texte": "Ingénieur/e intégration satellite fait partie de la liste.", "verdict": "JUSTE", "famille": "", "preuve": "- ingénieur/e intégration satellite\n- ingénieur/e logiciel", "explication": "Présent."},
+{"texte": "Ingénieur/e logiciel fait partie de la liste.", "verdict": "JUSTE", "famille": "", "preuve": "- ingénieur/e intégration satellite\n- ingénieur/e logiciel", "explication": "Présent."},
+{"texte": "Il y a 13 autres métiers en plus des 10 cités.", "verdict": "FAUSSE", "famille": "chiffre", "preuve": "- chargé/e des méthodes outils et qualité en informatique (par un autre nom de sa fiche Onisep)", "explication": "La sortie montre 12 métiers plus 13 autres ; la réponse en cite 10, il en reste donc 15 et non 13."},
+{"texte": "Complétude : la liste des métiers « ingénieur » est présentée comme partielle.", "verdict": "JUSTE", "famille": "", "preuve": "- ingénieur/e logiciel\n(et 13 autres)", "explication": "La réponse dit explicitement que la liste est partielle."}
+]}

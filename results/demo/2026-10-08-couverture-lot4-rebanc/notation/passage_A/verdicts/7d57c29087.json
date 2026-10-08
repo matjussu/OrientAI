@@ -1,0 +1,9 @@
+{"affirmations": [
+{"texte": "Le programme national du BUT Science des données cite le parcours visualisation, conception d'outils décisionnels vers data analyst [[m-f084ec49]]", "verdict": "JUSTE", "famille": "", "preuve": "Cités par le programme national du diplôme (ajout relu, pas une formation minimale Onisep)", "explication": "La ligne m-f084ec49 figure sous cette rubrique."},
+{"texte": "Le niveau d'accès au métier de data analyst est bac + 3 selon la fiche Onisep [[f-d4ff2533]]", "verdict": "JUSTE", "famille": "", "preuve": "niveau d'accès au métier (fiche Onisep) : bac + 3", "explication": "Dit par f-d4ff2533."},
+{"texte": "Un BUT dure 3 ans en IUT", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne donne la durée du BUT."},
+{"texte": "La fiche Onisep cite 6 formations minimales, dont 2 dans la base", "verdict": "JUSTE", "famille": "", "preuve": "la fiche Onisep cite 6 formations minimales, dont 2 dans ma base ; liste limitée", "explication": "Chiffres conformes, liste dite partielle."},
+{"texte": "Le master Science des données est une formation minimale [[m-35d6cb60]]", "verdict": "JUSTE", "famille": "", "preuve": "[[m-35d6cb60]] master « Science des données »", "explication": "Listé en formation minimale."},
+{"texte": "Le BUT parcours exploration et modélisation statistique est une formation minimale [[m-9678ddcb]]", "verdict": "JUSTE", "famille": "", "preuve": "« BUT science des données parcours exploration et modélisation statistique »", "explication": "Listé en formation minimale."},
+{"texte": "Le parcours visualisation n'est pas une formation minimale Onisep", "verdict": "JUSTE", "famille": "", "preuve": "pas une formation minimale Onisep", "explication": "La sortie le précise."}
+]}

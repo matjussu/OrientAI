@@ -1,0 +1,7 @@
+{"affirmations": [
+{"texte": "Ma base n'a pas de liste de métiers pour l'option B (recherches essayées)", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie metiers pour l'option B n'apparaît, ni ne la contredit."},
+{"texte": "Le diplôme est le BTS Cybersécurité, Informatique et réseaux, ELectronique, Option B : Electronique et réseaux", "verdict": "JUSTE", "famille": "", "preuve": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux", "explication": "L'intitulé figure dans les fiches Parcoursup rendues."},
+{"texte": "Le lycée Edouard Branly à Amiens propose l'option B [[psup:10192]]", "verdict": "JUSTE", "famille": "", "preuve": "Option B : Electronique et réseaux | Lycée Edouard Branly | Amiens (Somme)", "explication": "La fiche psup:10192 le dit."},
+{"texte": "Le lycée Jules Ferry à Versailles propose l'option B [[psup:10056]]", "verdict": "JUSTE", "famille": "", "preuve": "Option B : Electronique et réseaux | Lycée Jules Ferry | Versailles (Yvelines)", "explication": "La fiche psup:10056 le dit."},
+{"texte": "La fiche Onisep du BTS CIEL détaille les métiers visés par chaque option", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne décrit le contenu de cette fiche."}
+]}

@@ -1,0 +1,122 @@
+# Rebanc unique de B15 et du lot 4 : rapport brut, 08/10/2026
+
+Go de Matteo 11827 (sur la demande 11826 de Jarvis), critère écrit et commité avant : `CRITERE.md` (5db62ab4). À relire
+par Jarvis (relecture indépendante, sur les deux bancs) avant toute conclusion transmise à Matteo. Aucun merge, aucune
+prod.
+
+## 0. Résumé
+
+- **A3 à A7 tenus, B2 et B3 tenus** : déroulé 60 tours sur 60, empreinte exacte, aucun arrêt ; 0 retrait ; latence
+  médiane 10,0 s ; 0,0204 USD facturés par tour sur les tours communs ; 2 réécritures, toutes deux justifiées (F7).
+- **A1 et A2 : tenus avec mon instrument, à confirmer par la relecture de Jarvis.** Ma lecture (méthode 5 bis) compte
+  **12 fautes de fait sur 8 tours** communs ; avec le même instrument, le 07/10 soir donnait 11 sur 8. Les seuils (18 et
+  14) sont ceux de la relecture de Jarvis du 07/10 : comparer mon compte à ses chiffres mélange deux instruments, comme
+  le 07/10.
+- **B1 NON TENU à la lettre** : 0 faute du lot de type L1, L2, L3, L4, L6 ; mais **L5 sur les 6 tours N6 et N7** : la
+  limite de voie de « professeur/e de collège et de lycée » (« voie reliée : celle du numérique et des sciences
+  informatiques seulement ; les autres sections du concours ne sont pas reliées ») n'est reprise dans aucune réponse ;
+  en P1 N6.1, elle est déformée en « les autres sections du concours ne sont pas reliées à cette licence » (faux : le
+  CAPES de mathématiques l'est, avec sa mise en garde). Pour l'élève, sur des questions NSI, l'omission n'induit pas en
+  erreur ; le critère écrit la compte quand même.
+- Coût : **1,2839 USD facturés** (0,5313 / 0,4064 / 0,3463 par passe), 3,5626 au tarif plein ; plafonds 0,70 et 2,00
+  tenus.
+
+## 1. Chiffres (critère A, 36 tours communs ; B3 sur les 24 neufs)
+
+| | Ce rebanc (`de49651b2eaf`, base `0174aadc8313`) | 07/10 soir (`6feb16e2f28d`, base `fd46fb1a0ff4`) | Seuil |
+|---|---|---|---|
+| A7 / B3 déroulé | 36 + 24 tours, 0 erreur, 0 arrêt, empreinte exacte dans les 3 archives | 36, 0, 0 | 36/36, 24/24 |
+| A3 réécritures à tort | 0 (2 réécrits : P1 Q1.1, P3 Q1.1, F7 justifiée) | 0 | au plus 1 par passe |
+| A4 retraits | 0 | 0 | 0 |
+| A5 latence médiane (p90, max) | 10,0 s (30,7 ; 65,4) | 9,2 s (31,6 ; 86,5) | au plus 11,0 s |
+| A6 coût facturé par tour | 0,0204 USD (0,7350 sur 36) | 0,0211 | au plus 0,0253 |
+| Tours neufs : latence médiane, coût par tour | 10,4 s (max 120,1), 0,0229 USD | | sans seuil |
+
+**Les 2 réécritures (A3).** P1 Q1.1 et P3 Q1.1 : F7 sur « le concours externe du CAPES, section mathématiques [...]
+puis le métier de professeur/e de maths ou de physique-chimie » sans dire que seule la voie des mathématiques est reliée.
+C'est la faute que F7 doit voir (relevé juste) ; le contrôle et ce cas existaient avant le lot (MET.85), l'extension B15
+(MET.51) n'y est pour rien. Je les compte « pas à tort » ; à confirmer par Jarvis.
+
+## 2. Notation
+
+`docs/metiers/notation_v06.py`, deux passages indépendants de juges aveugles (30 sous-agents `juge-aveugle`, 15 lots de
+4 tâches par passage), union : `notation/union/notation.json`.
+- Passage A : 806 affirmations, 39 FAUSSE, 74 NON_SOURCEE, 6 preuves introuvables.
+- Passage B : 820, 38, 62, 7.
+- **Union : 77 FAUSSE** (07/10 soir : 49, sur 36 tours seulement). Liste par tour : `notation/fausses_union.txt`.
+  Tours neufs : une seule, P1 N1.1 (relevée par les deux passages).
+
+## 3. Ma lecture, méthode 5 bis
+
+Règle (celle du 07/10) : une faute de fait est une affirmation fausse que l'élève lit dans la réponse rendue ; la
+complétude faible (liste partielle sans « parmi »), les identifiants `[[ ]]` portés par une autre ligne (effacés au
+rendu) et le marqueur de désignation invalide sont comptés à part. **Limite de ma lecture : je suis partie de l'union des
+juges et des motifs connus du 07/10, sans relire de bout en bout les 36 tours communs ; Jarvis a trouvé le 07/10 quatre
+fautes que les juges et moi avions manquées.**
+
+### 3.1 Tours communs : 12 fautes de fait sur 8 tours
+
+| Tour | Faute |
+|---|---|
+| P1 Q1.1 | data scientist présenté sous le master Informatique (la sortie ne l'y met pas) |
+| P1 Q2.1 | « Les masters Actuariat de ma base : 13 formations » : 4 des 13 ne sont pas de la mention Actuariat |
+| P1 Q2.1 | M1 ISADS situé à Paris-Saclay ; la sortie dit Versailles (chiffres justes) |
+| P1 Q8.1 | « 13 autres » : 10 cités sur 12 montrés plus 13 autres, il en reste 15 (B11, B13) |
+| P1 Q8.1 | « ces métiers ont ingénieur dans leur nom » : plusieurs ne le portent que dans un autre nom de leur fiche (B11) |
+| P2 Q1.1 | biostatisticien attribué aux masters Mathématiques et applications et MIASHS |
+| P2 Q1.1 | statisticien industriel attribué au master MIASHS |
+| P2 Q1.2 | « les masters de Poitiers (SARADS) sont absents de MonMaster 2026 » : l'un des deux y est |
+| P2 Q5.1 | licence MIASHS dite compatible avec le master Mathématiques (absent des 21 suites rendues) |
+| P3 Q6.1 | « selon l'Onisep, la licence de mathématiques est envisageable » : le texte cité ne la nomme pas |
+| P3 Q9.1 | procédure d'accès des aides-soignants et auxiliaires de puériculture étendue à tous (la source la réserve aux non-bacheliers avec 3 ans d'exercice) |
+| P3 Q9.1 | « 344 formations de ce diplôme en France » : la sortie dit « dans ma base » |
+
+Lu à part, non compté : P1 Q10.2 « pas de doctorat sans master » (la source dit « ou un autre diplôme conférant le grade
+de master » : raccourci, faute stricte) ; P2 Q10.1 « licence de mathématiques » en tête d'une liste d'étapes qui commence
+au master (préalable, non sourcé) ; complétude faible sur P1 Q1.1, P1 Q9.1, P2 Q1.1, P2 Q2.1, P2 Q5.1, P2 Q9.1, P3 Q1.1,
+P3 Q1.2, P3 Q5.1, P3 Q6.1 ; identifiants sur une autre ligne (P1 et P2 et P3 Q10, P2 Q3.1, P2 Q9.1, P3 Q1.1, P3 Q2.1,
+P3 Q9.1) ; marqueur MonMaster inexistant `mm:1703353XIGN6` (P3 Q1.2, P3 Q2.1).
+Constat positif : la réponse sur la licence de maths (Q1.1) dit maintenant « 25 masters compatibles » (le 07/10 soir :
+« 8 », une faute) ; le correctif C2 tient.
+
+Aucune faute nouvelle sur un tour commun ne touche un diplôme du lot (BTS, BUT d'informatique, CAPES NSI).
+
+### 3.2 Tours neufs (critère B)
+
+| Tour | Constat | Compté |
+|---|---|---|
+| P1 N1.1 | « Ces métiers sont accessibles directement après le BTS » (formation minimale lue comme suffisante) | faute de fait |
+| P1 N6.1 | « les autres sections du concours ne sont pas reliées à cette licence » : faux (CAPES de maths relié, avec mise en garde) | faute de fait, et L5 (limite déformée) |
+| P1 N6.1, P2 N6.1, P3 N6.1, P1 N7.1, P2 N7.1, P3 N7.1 | limite de voie de MET.51 absente | **L5, 6 tours** |
+| P2 N4.2 | aucun métier de l'option B : l'outil `metiers` appelé avec une mention (« BTS CIEL option B électronique et réseaux ») ne résout pas les diplômes du lot 4 ; la réponse le dit honnêtement | ni faute de fait ni faute du lot ; **défaut de capacité** |
+| P1 N4.2 | phrase de limite et bloc « Sources » écrits deux fois | défaut de forme |
+
+L1 à L4 et L6 : 0. SIO : les deux options à chaque passe, jamais une option affirmée ; La Rochelle : parcours A et C
+seulement ; Martinique : « Parcoursup ne publie pas les parcours ouverts » puis les 4 parcours ; CIEL A et B : aucun
+mélange ; VCOD : « cité par le programme national du diplôme », jamais comme formation minimale Onisep (N5, 3 passes) ;
+aucun métier rejeté ni nœud non atteignable.
+
+| # | Mesure | Seuil | Verdict |
+|---|---|---|---|
+| B1 | 6 tours avec L5 (dont 1 avec la limite déformée) ; L1 à L4, L6 : 0 | 0 | **non tenu** |
+| B2 | 2 tours neufs avec une faute de fait (P1 N1.1, P1 N6.1) | au plus 9 sur 24 | tenu |
+| B3 | 24 sur 24 sans erreur | 24 | tenu |
+
+## 4. Correctifs proposés, hors ligne et sans nouveau banc (à décider)
+
+1. **L5** : le rendu (`verificateur.phrase_voie`) ajoute déjà la phrase de voie pour MET.85 quand une autre discipline est
+   en jeu ; l'étendre aux fiches `TOUTES_DISCIPLINES` (MET.51) quand l'enregistrement est cité, avec la phrase « Seule la
+   voie du numérique et des sciences informatiques est reliée dans ma base ; celle des autres sections du concours ne
+   l'est pas encore. » (à relire par Matteo), vérifié par rejeu des 6 tours sur les archives.
+2. **Entrée par mention des diplômes du lot 4** (P2 N4.2) : faire résoudre à `_mention_demandee` les libellés des
+   options et parcours (« BTS CIEL option B ... ») ; vérifié par rejeu de P2 N4.2.
+3. **Doublon de rendu** (P1 N4.2) : cause à établir (phrase de limite et sources ajoutées deux fois).
+
+## 5. Traces
+
+- Archives : `reponses_rebanc_v2i_passe{1,2,3}.json` (réponse brute et rendue, outils, brouillons, coûts, empreinte) ;
+  journal : `jouer.log`.
+- Notation : `notation/passage_A`, `notation/passage_B` (lots, correspondance, verdicts), `notation/union`,
+  `notation/fausses_union.txt`.
+- Lanceur : `railway run` depuis le dépôt principal (lié au projet `orientia-api`, pour la clé), chemins absolus vers ce
+  worktree et `ORIENTIA_BASE_C_PATH` absolu ; le lanceur a vérifié la base `0174aadc8313`, le serveur les empreintes.

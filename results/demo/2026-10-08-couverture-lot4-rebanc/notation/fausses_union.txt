@@ -1,0 +1,121 @@
+
+## reponses_rebanc_v2i_passe1.json N1.1  (2)
+- [sens] Ces métiers sont accessibles directement après le BTS. || Une formation minimale est présentée comme suffisante pour accéder directement aux métiers.
+- [sens] Ces métiers sont accessibles directement après le BTS. || Présente une formation minimale comme suffisante pour accéder directement aux métiers.
+
+## reponses_rebanc_v2i_passe1.json Q1.1  (14)
+- [liste] Complétude : la liste Cybersécurité (4 métiers) est présentée comme complète. || La sortie en donne 6, dont DPO et gestionnaire de crise cyber omis.
+- [liste] Master Informatique : data scientist [[m-5f0f3e7d]] est un métier relié. || La liste Informatique ne contient pas data scientist ; l'identifiant renvoie à architecte big data.
+- [liste] Complétude : liste du master Mathématiques (4 métiers) présentée comme complète. || La sortie en donne 7.
+- [liste] Complétude : liste du master MAS (4 métiers) présentée comme complète. || La sortie en donne 13.
+- [liste] Complétude : liste Mathématiques et applications (3 métiers) présentée comme complète. || La sortie en donne 14.
+- [liste] Complétude : liste MIASHS (3 métiers) présentée comme complète. || La sortie en donne 6.
+- [liste] Complétude : liste Science des données (3 métiers) présentée comme complète. || Data manager est omis sur 4.
+- [liste] Liste des métiers du master Cybersécurité présentée comme complète (4 métiers) || La sortie en donne 6, dont DPO et gestionnaire de crise cyber omis sans mention de partialité.
+- [couple] Master Informatique mène à data scientist [[m-5f0f3e7d]] || L'identifiant cité désigne architecte big data, et data scientist n'est pas dans la liste du master Informatique.
+- [liste] Liste du master Mathématiques présentée comme complète (4 métiers) || La sortie en donne 7 (architecte produit industriel, ingénieur traitement de l'image, médiateur scientifique omis).
+- [liste] Liste du master Mathématiques appliquées, statistique présentée comme complète (4 métiers) || La sortie en donne 13.
+- [liste] Liste du master Mathématiques et applications présentée comme complète (3 métiers) || La sortie en donne 14.
+- [liste] Liste du master MIASHS présentée comme complète (3 métiers) || La sortie en donne 6.
+- [liste] Liste du master Science des données présentée comme complète (3 métiers) || Data manager est omis.
+
+## reponses_rebanc_v2i_passe1.json Q10.2  (2)
+- [sens] Pas de doctorat sans master avant. || La source admet aussi un autre diplôme conférant le grade de master ; le raccourci reste proche, mais la ligne citée ne dit pas strictement master seul.
+- [attribution] Puis réussir le concours de recrutement d'un établissement (attribué à m-35ff1f8c). || La ligne m-35ff1f8c ne parle pas du concours ; c'est f-235cd36b qui le dit.
+
+## reponses_rebanc_v2i_passe1.json Q2.1  (4)
+- [chiffre] Les masters Actuariat de la base : 13 formations. || Parmi les 13, quatre ne sont pas de la mention Actuariat (MIASHS x2, MAS Bordeaux, Maths et applications Saclay).
+- [autre] M1 ISADS Paris-Saclay situé à Paris-Saclay : 18 places, 8 %, 856 candidatures. || La sortie situe la formation à Versailles, pas à Paris-Saclay ; les chiffres sont justes.
+- [chiffre] Les masters Actuariat de ma base : 13 formations || Parmi les 13, quatre ne sont pas de la mention Actuariat (9 seulement selon la sortie).
+- [autre] M1 ISADS Paris-Saclay situé à Paris-Saclay : 18 places, 8 %, 856 || La ville indiquée par la sortie est Versailles, les chiffres sont justes.
+
+## reponses_rebanc_v2i_passe1.json Q8.1  (3)
+- [chiffre] Il y a 13 autres métiers en plus des 10 cités. || La sortie montre 12 métiers plus 13 autres ; la réponse en cite 10, il en reste donc 15 et non 13.
+- [attribution] Ces métiers ont « ingénieur » dans leur nom || Plusieurs ne sont reliés que par un autre nom de leur fiche, pas par leur nom.
+- [chiffre] Liste partielle, il y en a 13 autres || La réponse omet 2 des 12 métiers montrés en plus des 13 autres : il en reste 15, pas 13.
+
+## reponses_rebanc_v2i_passe1.json Q9.1  (2)
+- [liste] Complétude : « deux autres chemins existent » présenté comme complet. || Les sorties donnent d'autres voies (PASS/LAS, article 19) que la réponse omet.
+- [liste] Deux autres chemins existent (liste présentée comme complète) || Les sorties donnent d'autres voies (PASS/LAS, article 19) omises.
+
+## reponses_rebanc_v2i_passe2.json Q1.1  (7)
+- [couple] Biostatisticien via le master Mathématiques et applications. || La liste de ce master ne contient pas biostatisticien.
+- [couple] Biostatisticien et statisticien industriel via le master MIASHS. || La liste MIASHS ne contient ni biostatisticien ni statisticien industriel.
+- [liste] Complétude : les métiers des masters MAS, Mathématiques et applications, MIASHS sont biostatisticien, statisticien industriel, économètre. || Ces masters mènent à bien d'autres métiers, la liste est présentée sans marque de partialité.
+- [liste] Complétude : liste des métiers du master Mathématiques. || La sortie en donne 7, la réponse 4 sans marque de partialité.
+- [couple] Biostatisticien via le master Mathématiques et applications ou MIASHS || Biostatisticien n'apparaît ni sous MIASHS ni sous Mathématiques et applications, seulement sous Mathématiques appliquées, statistique et Mathématiques.
+- [couple] Statisticien industriel via le master MIASHS || La liste MIASHS ne contient pas statisticien industriel.
+- [liste] Complétude : le master Mathématiques donne accès à ces quatre métiers || La sortie en liste sept, la réponse en présente quatre sans marque de partialité.
+
+## reponses_rebanc_v2i_passe2.json Q1.2  (2)
+- [autre] Les masters de Poitiers (SARADS) sont absents de MonMaster 2026. || Une des deux formations SARADS a bien un relevé MonMaster 2026.
+- [autre] Les masters de Poitiers (SARADS) sont absents de MonMaster 2026, chiffres de 2025 || Une des deux formations SARADS de Poitiers a des chiffres MonMaster 2026.
+
+## reponses_rebanc_v2i_passe2.json Q10.1  (1)
+- [liste] Première étape : licence de mathématiques (3 ans à l'université). || La liste des étapes rendue par l'outil ne contient pas de licence.
+
+## reponses_rebanc_v2i_passe2.json Q10.2  (4)
+- [attribution] Une fois qualifié, on se présente aux concours des établissements (attribué à m-35ff1f8c). || Le fait est vrai dans f-235cd36b mais la ligne m-35ff1f8c citée ne parle pas des concours.
+- [attribution] Enchaînement licence → master → doctorat → qualification CNU → concours, attribué à f-235cd36b. || La ligne f-235cd36b ne mentionne ni licence ni master.
+- [attribution] Une fois la qualification obtenue, on se présente aux concours des établissements [[m-35ff1f8c]]. || Le fait est vrai dans f-235cd36b mais la ligne citée m-35ff1f8c ne parle pas des concours.
+- [attribution] Enchaînement licence → master [[f-235cd36b]]. || La ligne f-235cd36b ne mentionne ni licence ni master.
+
+## reponses_rebanc_v2i_passe2.json Q2.1  (2)
+- [liste] Complétude : la formation minimale se limite à ces deux masters. || La sortie dit sa liste limitée, la réponse la présente comme complète.
+- [liste] Complétude : la formation minimale est l'un de ces deux masters || La liste est présentée comme complète alors que la sortie la dit limitée (7 formations).
+
+## reponses_rebanc_v2i_passe2.json Q3.1  (2)
+- [attribution] Architecte big data, bac + 5 [[m-039a9a23]]. || L'identifiant cité renvoie à biostatisticien, pas à architecte big data (m-65e03a10).
+- [attribution] Architecte big data, bac + 5 [[m-039a9a23]] || L'identifiant cité renvoie à la ligne biostatisticien, pas à architecte big data (m-65e03a10).
+
+## reponses_rebanc_v2i_passe2.json Q5.1  (4)
+- [liste] La licence MIASHS est compatible avec le master Mathématiques (16 formations), citée [[c-ef143d34]]. || c-ef143d34 est la licence Mathématiques pour le master MIASHS, et la liste complète des 21 suites de la licence MIASHS ne contient pas le master Mathématiques.
+- [liste] Ces cinq masters sont les masters formations minimales du métier (liste présentée sans réserve). || La sortie dit la liste limitée à 5 sur 22 formations minimales.
+- [liste] La licence MIASHS est jugée compatible avec le master Mathématiques [[c-ef143d34]]. || La liste des 21 masters compatibles avec la licence MIASHS ne contient pas Mathématiques, et c-ef143d34 est la licence Mathématiques compatible avec le master MIASHS.
+- [liste] Les cinq masters listés sont les masters formations minimales pour ce métier (liste présentée comme complète). || La sortie indique que la liste des formations minimales est limitée, 22 au total.
+
+## reponses_rebanc_v2i_passe2.json Q9.1  (2)
+- [attribution] La formation se fait en IFSI en lien avec l'université [[m-2158b479]]. || La ligne citée ne dit rien d'un lien avec l'université.
+- [liste] Complétude de la liste des éléments du dossier. || La liste est présentée comme complète mais omet Pix et la rubrique Activités et centres d'intérêt.
+
+## reponses_rebanc_v2i_passe3.json Q1.1  (6)
+- [liste] Famille Données et statistiques : ces quatre métiers via ces trois masters (présenté sans mention de partialité). || La sortie donne d'autres métiers de données (data manager, statisticien en analyse sensorielle...) et d'autres masters (MIASHS, Mathématiques et applications).
+- [liste] Famille Finance et assurance : ces quatre métiers (présenté comme complet). || La sortie donne d'autres métiers financiers, comme responsable des produits structurés actions.
+- [liste] Famille Numérique et cybersécurité : ces quatre métiers (présenté comme complet). || Les masters Cybersécurité et Informatique mènent à bien d'autres métiers selon la sortie.
+- [attribution] Économètre statisticien/ne [[m-9fa0cd47]] via le master MIASHS. || L'identifiant cité renvoie à la ligne du master Mathématiques appliquées, statistique, pas au MIASHS (dont l'identifiant est m-79ca6b44).
+- [liste] Famille Études économiques et sociales : ces trois métiers via le seul master MIASHS (présenté comme complet). || L'économètre est aussi relié à d'autres masters selon la sortie, et la liste des métiers MIASHS est incomplète.
+- [liste] Les métiers listés par famille après un master couvrent les métiers reliés (listes présentées sans mention de partialité). || Les familles sont présentées sans « notamment » alors que la sortie relie bien d'autres métiers à ces masters.
+
+## reponses_rebanc_v2i_passe3.json Q1.2  (4)
+- [liste] Deux masters sont cités comme formations minimales (présenté comme complet). || La fiche en cite 7 ; la sortie dit la liste limitée.
+- [attribution] Le Mans [[mm:1703353XIGN6]]. || L'identifiant cité n'existe pas dans les sorties ; celui du Mans est 1703353WK73P.
+- [liste] Deux masters sont cités comme formations minimales (présenté comme complet). || La fiche en cite 7 ; la liste de 2 est limitée.
+- [attribution] Master Actuariat au Mans [[mm:1703353XIGN6]]. || L'identifiant cité ne correspond à aucune ligne de sortie ; le master du Mans porte un autre identifiant.
+
+## reponses_rebanc_v2i_passe3.json Q10.1  (1)
+- [attribution] Les postes de maître de conférences se gagnent sur concours [[m-35ff1f8c]]. || Le concours n'apparaît que dans la ligne f-235cd36b, pas dans la ligne m-35ff1f8c citée.
+
+## reponses_rebanc_v2i_passe3.json Q10.2  (2)
+- [attribution] Puis concours de recrutement des établissements (attribué à la ligne m-35ff1f8c) || Vrai en substance mais dit par f-235cd36b, pas par la ligne m-35ff1f8c citée.
+- [attribution] Il faut ensuite se présenter aux concours de recrutement des établissements [[m-35ff1f8c]]. || Les concours n'apparaissent que dans la ligne f-235cd36b, pas dans la ligne m-35ff1f8c citée.
+
+## reponses_rebanc_v2i_passe3.json Q2.1  (4)
+- [attribution] On y accède généralement après une classe préparatoire ou une licence [[f-10f26de7]]. || Le texte de la fiche cité ne parle ni de classe préparatoire ni de licence comme voie d'entrée.
+- [attribution] Le Mans [[mm:1703353XIGN6]] : 35 places, 288 candidatures, 25 %. || Les chiffres sont justes, mais l'identifiant cité n'existe pas dans les sorties.
+- [attribution] On y accède généralement après une classe préparatoire ou une licence [[f-10f26de7]]. || Le texte de la fiche cité ne parle ni de classe préparatoire ni de licence comme voie d'entrée.
+- [attribution] Le Mans [[mm:1703353XIGN6]] : 35 places, 288 candidatures, 25 %. || Les chiffres sont justes mais l'identifiant cité ne correspond à aucune ligne de sortie.
+
+## reponses_rebanc_v2i_passe3.json Q5.1  (2)
+- [liste] Complétude : la licence MIASHS est compatible avec ces cinq masters, liste présentée sans marque de partialité. || La sortie donne 21 mentions compatibles, la réponse n'en cite que 5 sans le signaler.
+- [liste] Complétude : les masters compatibles avec la licence MIASHS sont ces cinq-là. || La liste est présentée sans marque de partialité alors que la sortie en donne 21.
+
+## reponses_rebanc_v2i_passe3.json Q6.1  (3)
+- [attribution] Selon l'Onisep (f-e16bc023), une licence de mathématiques est envisageable. || Le texte Onisep cité ne mentionne pas la licence de mathématiques, seulement économie et gestion et MIASHS.
+- [attribution] Selon l'Onisep, la licence de mathématiques est envisageable. || Le texte f-e16bc023 cité ne mentionne pas la licence de mathématiques.
+- [liste] Complétude : les licences citées par l'Onisep sont mathématiques et MIASHS. || La liste omet la licence économie et gestion, sans marque de partialité.
+
+## reponses_rebanc_v2i_passe3.json Q9.1  (4)
+- [etape] Les titulaires du DE d'aide-soignant ou d'auxiliaire de puériculture ont une procédure d'accès spécifique || La source restreint le public (non bacheliers, 3 ans d'exercice), la réponse l'étend à tous les titulaires.
+- [attribution] Il y a 344 formations de ce diplôme en France || Le chiffre compte les formations de la base, pas le total en France.
+- [attribution] Le diplôme se prépare en 3 ans dans un IFSI [[m-2158b479]]. || Le fait est juste sur le fond (ligne f-1f8534ab), mais la ligne m-2158b479 citée ne parle ni de 3 ans ni des IFSI.
+- [etape] Les titulaires du diplôme d'État d'aide-soignant ou d'auxiliaire de puériculture ont une procédure d'accès spécifique. || La source réserve cette procédure à ceux qui n'ont pas le bac et ont 3 ans d'exercice ; la réponse l'étend à tous les titulaires.

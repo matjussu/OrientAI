@@ -1,0 +1,12 @@
+{"affirmations": [
+{"texte": "Les métiers listés sont ceux pour lesquels le BTS CIEL option A est la formation minimale selon l'Onisep", "verdict": "JUSTE", "famille": "", "preuve": "Formation minimale (Onisep) pour ces métiers :", "explication": "Attribution conforme."},
+{"texte": "Administrateur/trice de réseaux, bac + 2", "verdict": "JUSTE", "famille": "", "preuve": "[[m-776cd1d1]] administrateur/trice de réseaux (niveau d'accès au métier : bac + 2", "explication": "Conforme à la ligne citée."},
+{"texte": "Technicien/ne télécoms et réseaux, bac + 2", "verdict": "JUSTE", "famille": "", "preuve": "[[m-649f66f6]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2", "explication": "Conforme à la ligne citée."},
+{"texte": "Informaticien/ne industriel/le, bac + 2", "verdict": "JUSTE", "famille": "", "preuve": "[[m-29e672d8]] informaticien/ne industriel/le (niveau d'accès au métier : bac + 2", "explication": "Conforme à la ligne citée."},
+{"texte": "Hotliner/euse, bac + 2", "verdict": "JUSTE", "famille": "", "preuve": "[[m-ae7b20ae]] hotliner/euse (téléassistant/e en informatique) (niveau d'accès au métier : bac + 2", "explication": "Conforme à la ligne citée."},
+{"texte": "Technicien/ne de maintenance en informatique, bac ou équivalent", "verdict": "JUSTE", "famille": "", "preuve": "[[m-c595e5cb]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent", "explication": "Conforme à la ligne citée."},
+{"texte": "La liste des cinq métiers est complète", "verdict": "JUSTE", "famille": "", "preuve": "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux :", "explication": "La sortie donne exactement ces cinq métiers."},
+{"texte": "Certaines fiches métiers demandent en plus une expérience ou une spécialisation", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne le dit."},
+{"texte": "La liste décrit l'accès, pas le devenir des diplômés", "verdict": "JUSTE", "famille": "", "preuve": "conditions d'accès selon des sources officielles, pas le devenir des diplômés", "explication": "Repris de la sortie."},
+{"texte": "Beaucoup de diplômés de BTS poursuivent leurs études", "verdict": "NON_SOURCEE", "famille": "", "preuve": "", "explication": "Aucune sortie ne parle des poursuites d'études."}
+]}
