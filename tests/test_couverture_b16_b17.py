@@ -287,3 +287,17 @@ def test_s6_sn_nomme_seulement_dans_la_section_d_avant_reste_releve():
 def test_s7_levier_predecesseur_portee_paragraphe(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "predecesseur_portee_paragraphe")
     assert _mal(SECTION_SN)
+
+
+# Arbitrage de Jarvis (après la mesure de S3) : une ligne qui commence en gras et finit par « : » ouvre une section.
+GRAS_DEUX_POINTS = ("**Ce qu'il faut savoir**\n\nCes chiffres sont ceux du BTS Systèmes numériques, pas du BTS CIEL.\n\n"
+                    "**Comparaison avec l'option A du même lycée** (même source){fin}\n\n"
+                    "| | Option A | Option B |\n|---|---|---|\n| Taux d'emploi à 6 mois | 50 % | 61 % |")
+
+
+def test_a_gras_puis_deux_points_ouvre_une_section():
+    assert _mal(GRAS_DEUX_POINTS.format(fin=" :"))
+
+
+def test_b_gras_sans_deux_points_final_ne_coupe_pas_la_section():
+    assert not _mal(GRAS_DEUX_POINTS.format(fin=", sur la même période."))

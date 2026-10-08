@@ -180,6 +180,9 @@ def _contexte(ligne: str, texte: str) -> str:
     return ligne
 
 
+_OUVRE_SECTION = re.compile(r"^\s*\*\*[^*]+\*\*.*:\s*$")
+
+
 def _contexte_predecesseur(ligne: str, texte: str) -> str:
     """B17, correctif (Matteo 11887) : où un taux du SN peut être dit du SN. La ligne du chiffre, son paragraphe (lignes
     non vides contiguës, l'en-tête d'un tableau compris) et, pour une ligne de liste ou de tableau, la ligne qui
@@ -210,8 +213,11 @@ def _contexte_predecesseur(ligne: str, texte: str) -> str:
     # Suite du rebanc (Matteo 11894, CRITERE-suite-rebanc.md, A.1) : la section au-dessus du chiffre, du dernier titre
     # (compris) à la ligne du chiffre, jamais au-delà. Mesure du mini rebanc M3/M5 du 08/10 : 3 brouillons relevés
     # alors que le SN était nommé plus haut sous le même titre (P2 M3.1, P2 M3.2, P2 M5.1, ce dernier retiré).
+    # Titre : `_TITRE`, ou une ligne qui commence en gras et finit par « : » (`_OUVRE_SECTION`, pour cette portée
+    # seulement ; arbitrage de Jarvis après la mesure : sans elle, le tableau de P2 M3.2 du rebanc, sous
+    # « **Comparaison avec l'option A du même lycée** (...) : », n'était plus relevé).
     s = i
-    while s > 0 and not _TITRE.match(lignes[s - 1]):
+    while s > 0 and not (_TITRE.match(lignes[s - 1]) or _OUVRE_SECTION.match(lignes[s - 1])):
         s -= 1
     s = s - 1 if s > 0 else 0
     return "\n".join([*lignes[s:i], *morceaux])
