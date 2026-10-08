@@ -1,0 +1,330 @@
+{
+ "resume": {
+  "fichiers_lus": 62,
+  "tours_uniques_avec_ligne_t2": 113,
+  "dont_10e_partiel": 84,
+  "dont_nombre_t2_repris": 11,
+  "dont_repris_hors_coincidence": 3,
+  "dont_repris_hors_coincidence_10e_partiel": 0
+ },
+ "tours_repris": [
+  {
+   "fichiers": [
+    "results/demo/2026-10-06-metiers-v05/reponses_passe1.json"
+   ],
+   "lignes_t2": [
+    {
+     "arguments": {
+      "texte": "MPSI",
+      "types": [
+       "cpge"
+      ]
+     },
+     "egaux": 124,
+     "caches": 114,
+     "score_du_10e": 1.0
+    }
+   ],
+   "repris": [
+    {
+     "nombre": "egaux",
+     "valeur": 124,
+     "score_du_10e": 1.0,
+     "phrase": "ma base Parcoursup recense 124 prépas MPSI.",
+     "aussi_rendu_par_un_autre_outil": false
+    }
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2c/palier0/v2c10__gatef.jsonl"
+   ],
+   "lignes_t2": [
+    {
+     "arguments": {
+      "commune": "Clermont-Ferrand",
+      "texte": "licence mathématiques informatique",
+      "types": [
+       "licence"
+      ]
+     },
+     "egaux": 9,
+     "caches": 6,
+     "score_du_10e": 0.33
+    }
+   ],
+   "repris": [
+    {
+     "nombre": "caches",
+     "valeur": 6,
+     "score_du_10e": 0.33,
+     "phrase": "- insertion.taux_emploi_salarie_fr_6m :",
+     "aussi_rendu_par_un_autre_outil": true
+    }
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl"
+   ],
+   "lignes_t2": [
+    {
+     "arguments": {
+      "commune": "Clermont-Ferrand",
+      "texte": "licence mathématiques informatique",
+      "types": [
+       "licence"
+      ]
+     },
+     "egaux": 9,
+     "caches": 6,
+     "score_du_10e": 0.33
+    }
+   ],
+   "repris": [
+    {
+     "nombre": "egaux",
+     "valeur": 9,
+     "score_du_10e": 0.33,
+     "phrase": "Côté insertion des licences, InserSup ne diffuse aucun taux (9 sortants, effectif trop faible).",
+     "aussi_rendu_par_un_autre_outil": true
+    }
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl",
+    "results/multiversion/2026-09-26_v2e4/export/v2e4__vertical.json",
+    "results/multiversion/2026-09-26_v2e4/export_judge_v2/v2e4__vertical.json",
+    "results/multiversion/2026-09-26_v2e4/v2e4__vertical.jsonl"
+   ],
+   "lignes_t2": [
+    {
+     "arguments": {
+      "commune": "Lille",
+      "texte": "PASS santé",
+      "types": [
+       "pass"
+      ]
+     },
+     "egaux": 13,
+     "caches": 3,
+     "score_du_10e": 1.0
+    }
+   ],
+   "repris": [
+    {
+     "nombre": "egaux",
+     "valeur": 13,
+     "score_du_10e": 1.0,
+     "phrase": "l'Université de Lille en propose 13 options différentes, chacune avec son propre taux d'accès.",
+     "aussi_rendu_par_un_autre_outil": false
+    }
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2e4/export_judge_v2/v2e4__gatef.json",
+    "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl",
+    "results/multiversion/2026-09-26_v2e4/v2e4__gatef.jsonl"
+   ],
+   "lignes_t2": [
+    {
+     "arguments": {
+      "commune": "Lille",
+      "texte": "PASS",
+      "types": [
+       "pass"
+      ]
+     },
+     "egaux": 13,
+     "caches": 3,
+     "score_du_10e": 1.0
+    }
+   ],
+   "repris": [
+    {
+     "nombre": "egaux",
+     "valeur": 13,
+     "score_du_10e": 1.0,
+     "phrase": "c'est **13 options différentes** à l'Université de Lille, chacune avec son propre taux d'accès.",
+     "aussi_rendu_par_un_autre_outil": false
+    }
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl"
+   ],
+   "lignes_t2": [
+    {
+     "arguments": {
+      "commune": "Lille",
+      "texte": "PASS",
+      "types": [
+       "pass"
+      ]
+     },
+     "egaux": 13,
+     "caches": 3,
+     "score_du_10e": 1.0
+    }
+   ],
+   "repris": [
+    {
+     "nombre": "egaux",
+     "valeur": 13,
+     "score_du_10e": 1.0,
+     "phrase": "le chiffre que tu as vu existe, mais il ne concerne qu'**une seule des 13 formations PASS** de l'Université de Lille.",
+     "aussi_rendu_par_un_autre_outil": true
+    }
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl"
+   ],
+   "lignes_t2": [
+    {
+     "arguments": {
+      "commune": "Poitiers",
+      "texte": "Parcours d'accès santé"
+     },
+     "egaux": 13,
+     "caches": 3,
+     "score_du_10e": 0.67
+    }
+   ],
+   "repris": [
+    {
+     "nombre": "egaux",
+     "valeur": 13,
+     "score_du_10e": 0.67,
+     "phrase": "ma recherche des formations de type PASS et LAS à moins de 50 km de Poitiers a donné 13 résultats, et cette liste-là est complète (pas tronquée) :",
+     "aussi_rendu_par_un_autre_outil": true
+    },
+    {
+     "nombre": "egaux",
+     "valeur": 13,
+     "score_du_10e": 0.67,
+     "phrase": "13 LAS, toutes à l'Université de Poitiers, et aucun PASS.",
+     "aussi_rendu_par_un_autre_outil": true
+    }
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-27_v2e5/export/v2e5__vertical.json",
+    "results/multiversion/2026-09-27_v2e5/v2e5__vertical.jsonl"
+   ],
+   "lignes_t2": [
+    {
+     "arguments": {
+      "commune": "Clermont-Ferrand",
+      "texte": "licence mathématiques informatique UCA",
+      "types": [
+       "licence"
+      ]
+     },
+     "egaux": 9,
+     "caches": 6,
+     "score_du_10e": 0.5
+    }
+   ],
+   "repris": [
+    {
+     "nombre": "egaux",
+     "valeur": 9,
+     "score_du_10e": 0.5,
+     "phrase": "effectif trop faible (9 sortants).",
+     "aussi_rendu_par_un_autre_outil": true
+    }
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl"
+   ],
+   "lignes_t2": [
+    {
+     "arguments": {
+      "commune": "Clermont-Ferrand",
+      "texte": "licence mathématiques informatique",
+      "types": [
+       "licence"
+      ]
+     },
+     "egaux": 9,
+     "caches": 6,
+     "score_du_10e": 0.33
+    }
+   ],
+   "repris": [
+    {
+     "nombre": "egaux",
+     "valeur": 9,
+     "score_du_10e": 0.33,
+     "phrase": "Pour la licence, InserSup ne diffuse aucun taux (9 sortants, effectif trop faible) :",
+     "aussi_rendu_par_un_autre_outil": true
+    }
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-10-01_v2f/palier0/v2f__vertical.jsonl"
+   ],
+   "lignes_t2": [
+    {
+     "arguments": {
+      "commune": "Clermont-Ferrand",
+      "texte": "licence mathématiques informatique",
+      "types": [
+       "licence"
+      ]
+     },
+     "egaux": 9,
+     "caches": 6,
+     "score_du_10e": 0.33
+    }
+   ],
+   "repris": [
+    {
+     "nombre": "egaux",
+     "valeur": 9,
+     "score_du_10e": 0.33,
+     "phrase": "Pour les licences maths-info de l'UCA, InserSup ne publie aucun taux d'insertion (9 sortants seulement, effectif trop faible).",
+     "aussi_rendu_par_un_autre_outil": true
+    }
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl",
+    "results/multiversion/2026-10-01_v2f_juge/v2f__gatef.jsonl"
+   ],
+   "lignes_t2": [
+    {
+     "arguments": {
+      "commune": "Clermont-Ferrand",
+      "texte": "licence mathématiques informatique",
+      "types": [
+       "licence"
+      ]
+     },
+     "egaux": 9,
+     "caches": 6,
+     "score_du_10e": 0.33
+    }
+   ],
+   "repris": [
+    {
+     "nombre": "egaux",
+     "valeur": 9,
+     "score_du_10e": 0.33,
+     "phrase": "la licence maths-info est la voie la plus directe, et son insertion n'est pas publiée par InserSup (effectif trop faible, 9 sortants), mais ce n'est pas son rôle — son rôle est de te préparer au master.",
+     "aussi_rendu_par_un_autre_outil": true
+    }
+   ]
+  }
+ ]
+}
