@@ -40,6 +40,15 @@ def test_f1_non_tronquee_garde_son_compte(outils):  # noqa: F811
 
 
 @base_requise
+def test_f1_non_tronquee_avec_groupe_ex_aequo_inchangee(outils):  # noqa: F811
+    # Seconde forme non tronquée, oubliée par le critère et relevée par effet_correctif1.py (08/10) : 13 candidats tous
+    # à égalité, rendus en entier.
+    r = outils.executer("trouver_formation", {"texte": "ISFA actuariat"})
+    assert not r.meta["tronque"] and r.meta["groupe_meilleur_score"] == len(r.ids) > 10
+    assert _tete(r) == f"{len(r.ids)} candidat(s), dont les {len(r.ids)} à égalité au meilleur score (à lire avec lire_fiche) :"
+
+
+@base_requise
 def test_f6_raison_sans_nombre(outils):  # noqa: F811
     r = outils.executer("trouver_formation", SIO)
     raison = vf.motif_incomplet([{"nom": "trouver_formation", "execute": True, "meta": r.meta}])

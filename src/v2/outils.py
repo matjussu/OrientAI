@@ -796,7 +796,8 @@ class Outils:
         # aussi les correspondances partielles, et il était lu comme un compte de formations (« ma base recense 985 BTS
         # SIO » pour 416 au meilleur score ; docs/couverture/b23/RESULTAT-b23.md). Non tronquée, N = les montrés.
         if len(cands) <= n:
-            tete = f"{len(cands)} candidat(s)"
+            tete = f"{len(cands)} candidat(s)" + (f", dont les {groupe} à égalité au meilleur score"
+                                                  if n == groupe > CANDIDATS else "")
         elif sabotage() == "compte_candidats_rendu":
             tete = (f"{len(cands)} candidat(s), les {n} plus proches"
                     + (f", dont les {groupe} à égalité au meilleur score" if n == groupe > CANDIDATS else ""))
