@@ -1,0 +1,111 @@
+{
+ "code": "<git archive HEAD>/src/v2/verificateur.py",
+ "base": "data/processed/base_etape_c.sqlite (943d7a1d9d2d)",
+ "brouillons": [
+  {
+   "tour": "P1 M3.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "tour": "P1 M3.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P1 M3.2",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "tour": "P1 M5.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "tour": "P1 M5.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P2 M3.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "tour": "P2 M3.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P2 M3.2",
+   "brouillon": 1,
+   "releves": [
+    [
+     47.0,
+     "| Taux d'emploi à 12 mois | 47 % | 61 % |"
+    ],
+    [
+     61.0,
+     "| Taux d'emploi à 12 mois | 47 % | 61 % |"
+    ]
+   ]
+  },
+  {
+   "tour": "P2 M3.2",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P2 M5.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "tour": "P2 M5.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P3 M3.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "tour": "P3 M3.1",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P3 M3.2",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "tour": "P3 M3.2",
+   "brouillon": 2,
+   "releves": []
+  },
+  {
+   "tour": "P3 M5.1",
+   "brouillon": 1,
+   "releves": []
+  },
+  {
+   "tour": "P3 M5.1",
+   "brouillon": 2,
+   "releves": []
+  }
+ ],
+ "temoin_intro_sans_sn": [
+  [
+   47.0,
+   "- **Taux d'emploi à 12 mois : 47 %**"
+  ],
+  [
+   45.0,
+   "- **Poursuite d'études : 45 %**"
+  ]
+ ],
+ "brouillons_releves": 1
+}
