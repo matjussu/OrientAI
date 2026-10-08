@@ -1,0 +1,656 @@
+{
+ "resume": {
+  "fichiers_lus": 88,
+  "tours_uniques_avec_trouver_formation": 242,
+  "dont_au_moins_un_appel_tronque": 156,
+  "dont_nombre_de_candidats_repris_dans_la_reponse": 8,
+  "dont_partielles_comptees": 3,
+  "dont_faute_b23": 2,
+  "tours_exposes_appel_tronque_avec_correspondances_partielles": 126,
+  "appels_sans_compte_lisible": 32
+ },
+ "tours_nombre_dit": [
+  {
+   "fichiers": [
+    "results/demo/2026-10-05-metiers/reponses_v2h_passe2.json"
+   ],
+   "expose_b23": false,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "appels": [
+    {
+     "arguments": {
+      "texte": "MPSI",
+      "types": [
+       "cpge"
+      ]
+     },
+     "nb_candidats": 124,
+     "montres": 10,
+     "groupe_meilleur_score_rejoue": 124,
+     "origine": "rejoué sur la base passée en argument"
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [
+    {
+     "nb_candidats": 124,
+     "groupe_meilleur_score_rejoue": 124,
+     "partielles_comptees": false,
+     "meme_nombre_rendu_par_un_autre_outil": false,
+     "faute_b23": false,
+     "phrase": "Pour info, ma base recense 124 classes de MPSI en France."
+    }
+   ],
+   "phrases_de_compte": [
+    "Pour info, ma base recense 124 classes de MPSI en France."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/demo/2026-10-06-metiers-v05/reponses_passe1.json"
+   ],
+   "expose_b23": false,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "appels": [
+    {
+     "arguments": {
+      "texte": "MPSI",
+      "types": [
+       "cpge"
+      ]
+     },
+     "nb_candidats": 124,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 124,
+     "groupe_meilleur_score_rejoue": 124
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [
+    {
+     "nb_candidats": 124,
+     "groupe_meilleur_score_rejoue": 124,
+     "partielles_comptees": false,
+     "meme_nombre_rendu_par_un_autre_outil": false,
+     "faute_b23": false,
+     "phrase": "ma base Parcoursup recense 124 prépas MPSI."
+    }
+   ],
+   "phrases_de_compte": [
+    "ma base Parcoursup recense 124 prépas MPSI."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/demo/2026-10-08-lot4-prod-temoins/reponses.json"
+   ],
+   "expose_b23": true,
+   "question": "Je pense au BTS SIO, quels métiers après ?",
+   "appels": [
+    {
+     "arguments": {
+      "texte": "BTS SIO",
+      "types": [
+       "bts"
+      ]
+     },
+     "nb_candidats": 985,
+     "montres": 10,
+     "groupe_meilleur_score_rejoue": 416,
+     "origine": "rejoué sur la base passée en argument"
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [
+    {
+     "nb_candidats": 985,
+     "groupe_meilleur_score_rejoue": 416,
+     "partielles_comptees": true,
+     "meme_nombre_rendu_par_un_autre_outil": false,
+     "faute_b23": true,
+     "phrase": "ma base recense 985 BTS SIO en France, donc il y en a probablement près de chez toi."
+    }
+   ],
+   "phrases_de_compte": [
+    "ma base recense 985 BTS SIO en France, donc il y en a probablement près de chez toi."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl",
+    "results/multiversion/2026-09-26_v2e4/export/v2e4__vertical.json",
+    "results/multiversion/2026-09-26_v2e4/export_judge_v2/v2e4__vertical.json",
+    "results/multiversion/2026-09-26_v2e4/v2e4__vertical.jsonl"
+   ],
+   "expose_b23": true,
+   "question": "D'accord. Et s'il n'est pas pris a l'INSA, la licence c'est vraiment un bon plan B ?",
+   "appels": [
+    {
+     "arguments": {
+      "commune": "Toulouse",
+      "texte": "licence informatique",
+      "types": [
+       "licence"
+      ]
+     },
+     "nb_candidats": 20,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 20,
+     "groupe_meilleur_score_rejoue": 6
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [
+    {
+     "nb_candidats": 20,
+     "groupe_meilleur_score_rejoue": 6,
+     "partielles_comptees": true,
+     "meme_nombre_rendu_par_un_autre_outil": true,
+     "faute_b23": false,
+     "phrase": "j'ai trouvé 20 masters en informatique dans un rayon de 50 km."
+    }
+   ],
+   "phrases_de_compte": [
+    "j'ai trouvé 20 masters en informatique dans un rayon de 50 km."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl",
+    "results/multiversion/2026-09-26_v2e4/export/v2e4__vertical.json",
+    "results/multiversion/2026-09-26_v2e4/export_judge_v2/v2e4__vertical.json",
+    "results/multiversion/2026-09-26_v2e4/v2e4__vertical.jsonl"
+   ],
+   "expose_b23": false,
+   "question": "c'est quoi le taux d'accès du PASS à Lille ? j'ai vu 6% sur un site ça m'a fait peur",
+   "appels": [
+    {
+     "arguments": {
+      "commune": "Lille",
+      "texte": "PASS santé",
+      "types": [
+       "pass"
+      ]
+     },
+     "nb_candidats": 13,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 13,
+     "groupe_meilleur_score_rejoue": 13
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [
+    {
+     "nb_candidats": 13,
+     "groupe_meilleur_score_rejoue": 13,
+     "partielles_comptees": false,
+     "meme_nombre_rendu_par_un_autre_outil": false,
+     "faute_b23": false,
+     "phrase": "l'Université de Lille en propose 13 options différentes, chacune avec son propre taux d'accès."
+    }
+   ],
+   "phrases_de_compte": []
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2e4/export_judge_v2/v2e4__gatef.json",
+    "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl",
+    "results/multiversion/2026-09-26_v2e4/v2e4__gatef.jsonl"
+   ],
+   "expose_b23": false,
+   "question": "c'est quoi le taux d'accès du PASS à Lille ? j'ai vu 6% sur un site ça m'a fait peur",
+   "appels": [
+    {
+     "arguments": {
+      "commune": "Lille",
+      "texte": "PASS",
+      "types": [
+       "pass"
+      ]
+     },
+     "nb_candidats": 13,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 13,
+     "groupe_meilleur_score_rejoue": 13
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [
+    {
+     "nb_candidats": 13,
+     "groupe_meilleur_score_rejoue": 13,
+     "partielles_comptees": false,
+     "meme_nombre_rendu_par_un_autre_outil": false,
+     "faute_b23": false,
+     "phrase": "c'est **13 options différentes** à l'Université de Lille, chacune avec son propre taux d'accès."
+    }
+   ],
+   "phrases_de_compte": []
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl"
+   ],
+   "expose_b23": false,
+   "question": "c'est quoi le taux d'accès du PASS à Lille ? j'ai vu 6% sur un site ça m'a fait peur",
+   "appels": [
+    {
+     "arguments": {
+      "commune": "Lille",
+      "texte": "PASS",
+      "types": [
+       "pass"
+      ]
+     },
+     "nb_candidats": 13,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 13,
+     "groupe_meilleur_score_rejoue": 13
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [
+    {
+     "nb_candidats": 13,
+     "groupe_meilleur_score_rejoue": 13,
+     "partielles_comptees": false,
+     "meme_nombre_rendu_par_un_autre_outil": true,
+     "faute_b23": false,
+     "phrase": "le chiffre que tu as vu existe, mais il ne concerne qu'**une seule des 13 formations PASS** de l'Université de Lille."
+    }
+   ],
+   "phrases_de_compte": [
+    "le chiffre que tu as vu existe, mais il ne concerne qu'**une seule des 13 formations PASS** de l'Université de Lille."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl"
+   ],
+   "expose_b23": true,
+   "question": "Je suis a Poitiers, je veux faire médecine mais j'adore les maths. Je fais PASS ou la LAS maths ?",
+   "appels": [
+    {
+     "arguments": {
+      "commune": "Poitiers",
+      "texte": "PASS"
+     },
+     "nb_candidats": null,
+     "montres": null,
+     "origine": "archive, texte sans compte : aucune formation ne correspond à 'PASS' ; établissements pro"
+    },
+    {
+     "arguments": {
+      "commune": "Poitiers",
+      "texte": "Parcours d'accès santé"
+     },
+     "nb_candidats": 16,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 16,
+     "groupe_meilleur_score_rejoue": 13
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [
+    {
+     "nb_candidats": 16,
+     "groupe_meilleur_score_rejoue": 13,
+     "partielles_comptees": true,
+     "meme_nombre_rendu_par_un_autre_outil": false,
+     "faute_b23": true,
+     "phrase": "une recherche par mot-clé « Parcours d'accès santé » à Poitiers a listé 16 formations, dont je n'en ai vu que 10 (toutes des LAS) — les 6 autres, je ne les ai pas consultées."
+    }
+   ],
+   "phrases_de_compte": [
+    "ma recherche des formations de type PASS et LAS à moins de 50 km de Poitiers a donné 13 résultats, et cette liste-là est complète (pas tronquée) :",
+    "Et la liste nationale des PASS compte 287 formations, dont seules les 10 premières m'ont été montrées (à Clermont-Ferrand et aux Antilles)."
+   ]
+  }
+ ],
+ "tours_tronques_phrases_de_compte": [
+  {
+   "fichiers": [
+    "results/demo/2026-10-06-metiers-v05/reponses_passe1.json"
+   ],
+   "expose_b23": true,
+   "question": "Je veux devenir actuaire, quel parcours depuis le bac ?",
+   "appels": [
+    {
+     "arguments": {
+      "texte": "Dauphine licence mathématiques",
+      "types": [
+       "licence"
+      ]
+     },
+     "nb_candidats": 797,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 797,
+     "groupe_meilleur_score_rejoue": 243
+    },
+    {
+     "arguments": {
+      "commune": "Paris",
+      "texte": "Dauphine"
+     },
+     "nb_candidats": 3,
+     "montres": 3,
+     "origine": "archive",
+     "nb_candidats_rejoue": null,
+     "groupe_meilleur_score_rejoue": null
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [],
+   "phrases_de_compte": [
+    "Selon le MESR (arrêté du 29/06/2026, liste officielle de compatibilité licence-master), les licences compatibles avec un master Actuariat sont :",
+    "J'ai trouvé 13 masters dont la mention contient « actuariat »."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json"
+   ],
+   "expose_b23": true,
+   "question": "Je regarde le BUT Informatique de l'IUT de la Martinique : quels parcours et quels métiers ?",
+   "appels": [
+    {
+     "arguments": {
+      "texte": "BUT Informatique IUT de la Martinique"
+     },
+     "nb_candidats": 1131,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 1131,
+     "groupe_meilleur_score_rejoue": 1
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [],
+   "phrases_de_compte": [
+    "- La même formation n'existe pas en apprentissage (session 2025)"
+   ]
+  },
+  {
+   "fichiers": [
+    "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json"
+   ],
+   "expose_b23": true,
+   "question": "Et avec l'option électronique et réseaux ?",
+   "appels": [
+    {
+     "arguments": {
+      "texte": "BTS CIEL électronique et réseaux",
+      "types": [
+       "bts"
+      ]
+     },
+     "nb_candidats": 985,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 985,
+     "groupe_meilleur_score_rejoue": 458
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [],
+   "phrases_de_compte": [
+    "Cette liste se limite aux formations de ma base ; les fiches Onisep en citent d'autres (12 pour domoticien, 18 pour technicien d'essais, 13 pour technicien intégrateur électronique, 15 pour technicien télécoms et réseaux)."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-25_v2/export_judge_v2/v2__gatef.json",
+    "results/multiversion/2026-09-25_v2/v2__gatef.jsonl"
+   ],
+   "expose_b23": true,
+   "question": "le PASS de Limoges option physique génie civil : 26 places, plus de 1000 voeux et 77 % de taux d'accès. ça veut dire que j'ai 77 % de chances ?",
+   "appels": [
+    {
+     "arguments": {
+      "commune": "Limoges",
+      "texte": "PASS physique génie civil",
+      "types": [
+       "pass"
+      ]
+     },
+     "nb_candidats": 11,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 11,
+     "groupe_meilleur_score_rejoue": 1
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [],
+   "phrases_de_compte": [
+    "Au final, la formation a fait des propositions à 77 % des candidats — souvent parce que la liste s'épuise."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2c/export_judge_v2/v2c__vertical.json",
+    "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl"
+   ],
+   "expose_b23": true,
+   "question": "le PASS de Limoges option physique génie civil : 26 places, plus de 1000 voeux et 77 % de taux d'accès. ça veut dire que j'ai 77 % de chances ?",
+   "appels": [
+    {
+     "arguments": {
+      "texte": "PASS Limoges",
+      "types": [
+       "pass"
+      ]
+     },
+     "nb_candidats": 287,
+     "montres": 11,
+     "origine": "archive",
+     "nb_candidats_rejoue": 287,
+     "groupe_meilleur_score_rejoue": 11
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [],
+   "phrases_de_compte": [
+    "Au bout du compte, 77 % des candidats ont reçu une proposition à un moment donné… mais seuls 26 intègrent réellement la formation."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2c/export_judge_v2/v2c__vertical.json",
+    "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl"
+   ],
+   "expose_b23": true,
+   "question": "je suis au lycée a Lyon, 17 de moyenne spé maths physique + maths expertes. MPSI ou MP2I au Parc ? j'aime bien l'info mais la physique aussi",
+   "appels": [
+    {
+     "arguments": {
+      "commune": "Lyon",
+      "texte": "MPSI lycée du Parc",
+      "types": [
+       "cpge"
+      ]
+     },
+     "nb_candidats": 21,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 21,
+     "groupe_meilleur_score_rejoue": 1
+    },
+    {
+     "arguments": {
+      "commune": "Lyon",
+      "texte": "MP2I lycée du Parc",
+      "types": [
+       "cpge"
+      ]
+     },
+     "nb_candidats": 21,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 21,
+     "groupe_meilleur_score_rejoue": 1
+    }
+   ],
+   "tronques": 2,
+   "nombre_de_candidats_dit": [],
+   "phrases_de_compte": [
+    "- **Ta moyenne de 17 avec maths expertes** est un profil solide pour viser une CPGE, mais je ne connais pas le reste de ton dossier (appréciations, bulletins), et c'est l'ensemble qui compte."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl",
+    "results/multiversion/2026-09-26_v2e4/export/v2e4__vertical.json",
+    "results/multiversion/2026-09-26_v2e4/export_judge_v2/v2e4__vertical.json",
+    "results/multiversion/2026-09-26_v2e4/v2e4__vertical.jsonl"
+   ],
+   "expose_b23": true,
+   "question": "sur parcoursup la licence informatique maths appli (IMA) accès santé de Grenoble elle a 10 places et genre 400 voeux mais 85 % de taux d'accès ?? c'est faux non, 10 sur 400 ça fait 2 %",
+   "appels": [
+    {
+     "arguments": {
+      "commune": "Grenoble",
+      "texte": "licence informatique mathématiques appliquées accès santé",
+      "types": [
+       "las",
+       "licence"
+      ]
+     },
+     "nb_candidats": 18,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 18,
+     "groupe_meilleur_score_rejoue": 1
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [],
+   "phrases_de_compte": [
+    "Et pour info, le taux d'accès de cette formation était de 70 % en 2024 et 65 % en 2023 — il monte parce que les listes d'attente s'écoulent de plus en plus loin."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl",
+    "results/multiversion/2026-09-26_v2e4/export/v2e4__vertical.json",
+    "results/multiversion/2026-09-26_v2e4/export_judge_v2/v2e4__vertical.json",
+    "results/multiversion/2026-09-26_v2e4/v2e4__vertical.jsonl"
+   ],
+   "expose_b23": true,
+   "question": "je suis en L1 maths a Lille et je me demande si ça vaut le coup de continuer, j'aime bien les stats",
+   "appels": [
+    {
+     "arguments": {
+      "commune": "Lille",
+      "texte": "licence mathématiques",
+      "types": [
+       "licence"
+      ]
+     },
+     "nb_candidats": 24,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 24,
+     "groupe_meilleur_score_rejoue": 10
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [],
+   "phrases_de_compte": [
+    "Voici ce que j'ai trouvé en master, dans un rayon de 60 km autour de Lille :"
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-09-27_v2e6/export/v2e6__vertical.json",
+    "results/multiversion/2026-09-27_v2e6/juge/export_judge_v2/v2e6__vertical.json",
+    "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl",
+    "results/multiversion/2026-09-27_v2e6/v2e6__vertical.jsonl"
+   ],
+   "expose_b23": true,
+   "question": "je kiffe la cybersécurité, je suis a Bordeaux en terminale générale (maths + SI), 12 de moyenne. j'ai vu un bachelor cyber a l'EFREI Bordeaux, c'est mieux qu'un BUT info ?",
+   "appels": [
+    {
+     "arguments": {
+      "commune": "Bordeaux",
+      "texte": "EFREI bachelor cybersécurité"
+     },
+     "nb_candidats": 16,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 16,
+     "groupe_meilleur_score_rejoue": 1
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [],
+   "phrases_de_compte": [
+    "D'après les fiches (session 2025), aucune des deux formations n'existe aussi en apprentissage."
+   ]
+  },
+  {
+   "fichiers": [
+    "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl",
+    "results/multiversion/2026-10-01_v2f_juge/v2f__gatef.jsonl"
+   ],
+   "expose_b23": true,
+   "question": "Hello, terminale a Nantes, spé maths + NSI, 17 de moyenne. J'hésite entre MP2I a Clemenceau, la licence info a Nantes et le BUT info. Je veux bosser dans l'IA plus tard, c'est quoi le mieux ?",
+   "appels": [
+    {
+     "arguments": {
+      "commune": "Nantes",
+      "texte": "MP2I Clemenceau",
+      "types": [
+       "cpge"
+      ]
+     },
+     "nb_candidats": 4,
+     "montres": 4,
+     "origine": "archive",
+     "nb_candidats_rejoue": 4,
+     "groupe_meilleur_score_rejoue": 1
+    },
+    {
+     "arguments": {
+      "commune": "Nantes",
+      "texte": "licence informatique Nantes",
+      "types": [
+       "licence"
+      ]
+     },
+     "nb_candidats": 14,
+     "montres": 10,
+     "origine": "archive",
+     "nb_candidats_rejoue": 14,
+     "groupe_meilleur_score_rejoue": 3
+    },
+    {
+     "arguments": {
+      "commune": "Nantes",
+      "texte": "BUT informatique Nantes",
+      "types": [
+       "but"
+      ]
+     },
+     "nb_candidats": 1,
+     "montres": 1,
+     "origine": "archive",
+     "nb_candidats_rejoue": 1,
+     "groupe_meilleur_score_rejoue": 1
+    }
+   ],
+   "tronques": 1,
+   "nombre_de_candidats_dit": [],
+   "phrases_de_compte": [
+    "je n'ai pas trouvé dans ma base de master avec la mention « intelligence artificielle » à moins de 50 km de Nantes."
+   ]
+  }
+ ]
+}
