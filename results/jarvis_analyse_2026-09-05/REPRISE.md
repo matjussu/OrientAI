@@ -16,6 +16,22 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 08/10/2026, 09h59 UTC : B15, lot 4 et correctif 2 EN PROD (ordre 2026-10-08-0820, go de Matteo 11836 puis direct)
+
+- **Merge** `d10daf51` (PR #243, `--match-head-commit` sur `a74062ba` complet), **déploiement Railway** `7cc4141f`
+  SUCCESS ; variable `ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261008_lot4/base_etape_c.sqlite` posée en
+  `--skip-deploys` 3 s avant le merge. L'upload sur le volume a d'abord été refusé par le garde-fou d'auto mode ; il est
+  passé après le message direct de Matteo dans la session de Claudette (« go prod #243 ... »), comme le reste.
+- **/health** : v2i, `src_v2_sha 87e8d08850af`, base `0174aadc8313` (canonique `f33ec6d7e1e8`), prompt `733f41e451a5` :
+  0 écart avec `docs/prod/empreintes_attendues.json`. Canary run 37760492093 vert.
+- **Témoins réels** (4 tours, 0,2266 USD, `results/demo/2026-10-08-lot4-prod-temoins/`) : CIEL A près de Caen (6 CIEL A,
+  0 CIEL B), BUT de La Rochelle (parcours A et C seulement), SIO (deux options, aucune affirmée), CAPES NSI (section
+  NSI puis M2E, mise en garde maths) ; tous verts. Limite de voie de MET.51 absente (B18, connu).
+- **Défaut neuf, antérieur au lot** : « 985 BTS SIO » dit à l'élève, 417 dans la base ; c'est le nombre de candidats de
+  la recherche floue de `trouver_formation`. Backlog B23.
+- **Retour arrière** : `docs/couverture/PROCEDURE-prod-lot4.md`, section 6 (revert de `d10daf51`, variable remise sur
+  `base_c_20261007_couverture/` en `--skip-deploys`, merge du revert).
+
 ## 08/10/2026, 09h46 UTC : go de prod donné (Matteo 11836), procédure ARRÊTÉE avant tout geste (Matteo 11838 : /clear d'abord)
 
 - **Reprendre** `docs/couverture/PROCEDURE-prod-lot4.md` à la section 2 (encadré « État d'exécution » en tête du

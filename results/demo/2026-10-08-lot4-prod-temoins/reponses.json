@@ -1,0 +1,2027 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-08T10:00:36Z",
+ "tours": [
+  {
+   "temoin": "ciel-a-filtre-info-caen",
+   "question": "Quels BTS en informatique et réseaux près de Caen ?",
+   "statut": 200,
+   "latence_s": 10.34,
+   "cout_usd": 0.04165,
+   "formations_designees": 13,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les formations BTS en informatique",
+     "n": 1,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 13,
+     "erreur": null,
+     "texte": "13 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 2,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:2841",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+       "etablissement": "Lycée Institut Lemonnier",
+       "ville": "Caen",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:36635",
+       "nom": "BTS - Services - Services informatiques aux organisations - en apprentissage",
+       "etablissement": "Lycée Sainte Ursule",
+       "ville": "Caen",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:47519",
+       "nom": "BTS - Services - Services informatiques aux organisations - en apprentissage",
+       "etablissement": "CFA AFTEC Caen",
+       "ville": "Caen",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:18639",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+       "etablissement": "Lycée Jules Verne",
+       "ville": "Mondeville",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:49537",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+       "etablissement": "Lycée Charles Tellier",
+       "ville": "Condé-en-Normandie",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:2862",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+       "etablissement": "Lycée Paul Cornu",
+       "ville": "Lisieux",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:40558",
+       "nom": "BTS - Services - Services informatiques aux organisations - en apprentissage",
+       "etablissement": "CFA Pôle BTS alternance de Caen ST CONTEST",
+       "ville": "Saint-Contest",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:40987",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage",
+       "etablissement": "CFA Pôle BTS alternance de Caen ST CONTEST",
+       "ville": "Saint-Contest",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:49459",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage",
+       "etablissement": "Lycée Paul Cornu",
+       "ville": "Lisieux",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:2850",
+       "nom": "BTS - Services - Services informatiques aux organisations",
+       "etablissement": "Lycée Sainte Ursule",
+       "ville": "Caen",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:2826",
+       "nom": "BTS - Services - Services informatiques aux organisations",
+       "etablissement": "Lycée Jean Rostand",
+       "ville": "Caen",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:9666",
+       "nom": "BTS - Services - Services informatiques aux organisations",
+       "etablissement": "Lycée Saint-Joseph",
+       "ville": "Le Havre",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_apprentissage_2025",
+       "id": "psup_app:40648",
+       "nom": "BTS - Services - Services informatiques aux organisations - en apprentissage",
+       "etablissement": "CFA E2SE Ecole Supérieure des Services aux Entreprises",
+       "ville": "Caen",
+       "sources_ids": [
+        "parcoursup_apprentissage_2025"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "tableau",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:2841",
+         "espace": "psup",
+         "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "etablissement": "Lycée Institut Lemonnier",
+         "commune": "Caen",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2841&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 62,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2841&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:18639",
+         "espace": "psup",
+         "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "etablissement": "Lycée Jules Verne",
+         "commune": "Mondeville",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=18639&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 42,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=18639&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:49537",
+         "espace": "psup",
+         "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "etablissement": "Lycée Charles Tellier",
+         "commune": "Condé-en-Normandie",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=49537&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 66,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=49537&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:2862",
+         "espace": "psup",
+         "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "etablissement": "Lycée Paul Cornu",
+         "commune": "Lisieux",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2862&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 59,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2862&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:40987",
+         "espace": "psup_app",
+         "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage",
+         "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "etablissement": "CFA Pôle BTS alternance de Caen ST CONTEST",
+         "commune": "Saint-Contest",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=40987&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:49459",
+         "espace": "psup_app",
+         "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage",
+         "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "etablissement": "Lycée Paul Cornu",
+         "commune": "Lisieux",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=49459&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 3,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:2850",
+         "espace": "psup",
+         "nom": "BTS - Services - Services informatiques aux organisations",
+         "specialite": "spécialité Services informatiques aux organisations",
+         "etablissement": "Lycée Sainte Ursule",
+         "commune": "Caen",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2850&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 76,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 24,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2850&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:2826",
+         "espace": "psup",
+         "nom": "BTS - Services - Services informatiques aux organisations",
+         "specialite": "spécialité Services informatiques aux organisations",
+         "etablissement": "Lycée Jean Rostand",
+         "commune": "Caen",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2826&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 43,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=2826&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:9666",
+         "espace": "psup",
+         "nom": "BTS - Services - Services informatiques aux organisations",
+         "specialite": "spécialité Services informatiques aux organisations",
+         "etablissement": "Lycée Saint-Joseph",
+         "commune": "Le Havre",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9666&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 93,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 34,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9666&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:36635",
+         "espace": "psup_app",
+         "nom": "BTS - Services - Services informatiques aux organisations - en apprentissage",
+         "specialite": "spécialité Services informatiques aux organisations",
+         "etablissement": "Lycée Sainte Ursule",
+         "commune": "Caen",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=36635&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:47519",
+         "espace": "psup_app",
+         "nom": "BTS - Services - Services informatiques aux organisations - en apprentissage",
+         "specialite": "spécialité Services informatiques aux organisations",
+         "etablissement": "CFA AFTEC Caen",
+         "commune": "Caen",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47519&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:40648",
+         "espace": "psup_app",
+         "nom": "BTS - Services - Services informatiques aux organisations - en apprentissage",
+         "specialite": "spécialité Services informatiques aux organisations",
+         "etablissement": "CFA E2SE Ecole Supérieure des Services aux Entreprises",
+         "commune": "Caen",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=40648&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 10,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:40558",
+         "espace": "psup_app",
+         "nom": "BTS - Services - Services informatiques aux organisations - en apprentissage",
+         "specialite": "spécialité Services informatiques aux organisations",
+         "etablissement": "CFA Pôle BTS alternance de Caen ST CONTEST",
+         "commune": "Saint-Contest",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=40558&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "J'en ai trouvé 13 dans un rayon de 50 km autour de Caen (liste complète, session 2025). Il y a deux BTS différents dans le lot :\n\n**BTS CIEL, option A « Informatique et réseaux »** — la filière la plus proche de ta demande :\n- Lycée Institut Lemonnier, Caen (1,8 km) — 30 places, taux d'accès 62 %\n- Lycée Jules Verne, Mondeville (3,7 km) — 15 places, taux d'accès 42 %\n- Lycée Charles Tellier, Condé-en-Normandie (39,6 km) — 15 places, taux d'accès 66 %\n- Lycée Paul Cornu, Lisieux (43 km) — 15 places, taux d'accès 59 %\n- En apprentissage : CFA Pôle BTS alternance de Caen, Saint-Contest (4,1 km) — 25 places ; Lycée Paul Cornu, Lisieux — 3 places\n\n**BTS SIO « Services informatiques aux organisations »** — l'autre BTS informatique, orienté services :\n- Lycée Sainte Ursule, Caen (1,3 km) — 24 places, taux d'accès 76 %\n- Lycée Jean Rostand, Caen (2,9 km) — 35 places, taux d'accès 43 %\n- Lycée Saint-Joseph, Le Havre (49,4 km) — 34 places, taux d'accès 93 %\n- En apprentissage : Lycée Sainte Ursule, Caen — 15 places ; CFA AFTEC Caen — 15 places ; CFA E2SE, Caen — 10 places ; CFA Pôle BTS alternance, Saint-Contest — 25 places\n\nQuelques repères pour t'y retrouver :\n- Le taux d'accès est la part des candidats qui ont reçu une proposition jusqu'au rang du dernier appelé (session 2025) — ce n'est pas une probabilité d'être admis pour toi.\n- Les formations en apprentissage (CFA) n'ont pas de taux d'accès publié ici, seulement leurs places.\n\nTu es plutôt attiré par la voie initiale ou par l'apprentissage ? Et en quelle classe es-tu (terminale, quelle spécialité) ? Ça m'aiderait à affiner, par exemple en regardant la répartition des admis par type de bac sur les fiches qui t'intéressent."
+    },
+    {
+     "type": "done",
+     "latency_ms": 10290.7,
+     "conversation_id": "prod-lot4-ciel-a-filtre-info-caen-348dca42",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations BTS en informatique",
+        "trouve": 13,
+        "erreur": null,
+        "texte_fin": "13 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       }
+      ],
+      "chiffres_verifies": 20,
+      "fiches": 13,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.04165,
+     "profil_champs": [
+      "interets",
+      "zone_visee"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "domaines": [
+          "info"
+         ],
+         "limite": 20,
+         "pres_de": "{\"commune\": \"Caen\", \"rayon_km\": 50}",
+         "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "informatique",
+          "réseaux"
+         ],
+         "zone_visee": [
+          "Caen"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "but-la-rochelle",
+   "question": "Le BUT Informatique de l'IUT de La Rochelle, quels parcours et quels métiers ?",
+   "statut": 200,
+   "latence_s": 5.64,
+   "cout_usd": 0.049446,
+   "formations_designees": 1,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « BUT Informatique »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche BUT - Informatique, I.U.T. La Rochelle",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers de cette formation",
+     "n": 3,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 métiers trouvés"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2024",
+       "id": "psup:3053",
+       "nom": "BUT - Informatique",
+       "etablissement": "I.U.T. La Rochelle",
+       "ville": "La Rochelle",
+       "sources_ids": [
+        "parcoursup_2024",
+        "page_publique_parcoursup",
+        "parcoursup_2025",
+        "tableau_droits_2026_2027",
+        "service_public_f36520"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice de base de données »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.14"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « développeur/euse informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.12"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « intégrateur/trice web »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.789"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « testeur/euse en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.84"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:3053",
+         "espace": "psup",
+         "nom": "BUT - Informatique",
+         "specialite": "spécialité Informatique",
+         "etablissement": "I.U.T. La Rochelle",
+         "commune": "La Rochelle",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3053&typeBac=0&originePc=0",
+         "type": "but",
+         "type_libelle": "BUT (bachelor universitaire de technologie)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 48,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 87,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1201,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 69,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 31,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "part_acces_general",
+           "libelle": "Accès des terminales (general)",
+           "session": "2025",
+           "valeur": 70,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_pro",
+           "libelle": "Accès des terminales (pro)",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_techno",
+           "libelle": "Accès des terminales (techno)",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "eur",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          },
+          {
+           "champ": "candidats_ont_choisi_d_integrer",
+           "libelle": "Candidats ayant choisi d'intégrer la formation",
+           "session": "2025",
+           "valeur": 95,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_pu_recevoir_une_proposition",
+           "libelle": "Candidats ayant pu recevoir une proposition d'admission",
+           "session": "2025",
+           "valeur": 574,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_classes",
+           "libelle": "Candidats classés par la formation",
+           "session": "2025",
+           "valeur": 672,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "voeux_phase_principale",
+           "libelle": "Candidats en phase principale",
+           "session": "2024",
+           "valeur": 1221,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2024",
+            "libelle": "Parcoursup 2024 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup_2024/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "eur",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "part_meme_academie",
+           "libelle": "Part d'admis de la même académie",
+           "session": "2025",
+           "valeur": 55,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_boursiers",
+           "libelle": "Part de boursiers",
+           "session": "2025",
+           "valeur": 19,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_femmes",
+           "libelle": "Part de filles",
+           "session": "2025",
+           "valeur": 9,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_neobacheliers",
+           "libelle": "Part de néo-bacheliers",
+           "session": "2025",
+           "valeur": 97,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_admis_debut_pp",
+           "libelle": "Part des admis dès l'ouverture de la phase principale",
+           "session": "2025",
+           "valeur": 51,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_ab",
+           "libelle": "Part mention assez bien",
+           "session": "2025",
+           "valeur": 51,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_b",
+           "libelle": "Part mention bien",
+           "session": "2025",
+           "valeur": 31,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tb",
+           "libelle": "Part mention très bien",
+           "session": "2025",
+           "valeur": 1,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tbf",
+           "libelle": "Part mention très bien avec félicitations",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_sans_mention",
+           "libelle": "Part sans mention",
+           "session": "2025",
+           "valeur": 16,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "repartition_admis_autres",
+           "libelle": "Répartition des admis, autres diplômes",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=3053&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Le BUT Informatique de l'IUT de La Rochelle est une formation publique et sélective, comme tous les BUT (3 ans en IUT).\n\n## Les parcours\n\nSelon la cartographie Parcoursup 2025, cette formation ouvre 2 parcours :\n\n1. **Administration, gestion et exploitation des données** (AGED)\n2. **Réalisation d'applications : conception, développement, validation** (RACDV)\n\n## Les métiers auxquels chaque parcours donne accès\n\nCe sont les conditions d'accès officielles (formation minimale requise selon l'Onisep), pas le devenir des diplômés :\n\n**Parcours AGED** (données) :\n- Administrateur/trice de base de données — niveau d'accès bac + 3\n- Développeur/euse informatique — niveau d'accès bac + 2\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\n**Parcours RACDV** (développement) :\n- Développeur/euse informatique — niveau d'accès bac + 2\n- Intégrateur/trice web — niveau d'accès bac + 2\n- Testeur/euse en informatique — niveau d'accès bac + 2\n\n## Quelques repères sur la formation\n\n- **87 places** (session 2025)\n- **Taux d'accès : 48 %** (session 2025) — c'est la part des candidats qui ont reçu une proposition, pas une probabilité d'être admis pour toi\n- **Pas d'alternance** pour cette formation (session 2025)\n- Coût : 178 € de droits d'inscription annuels + 105 € de CVEC (2026-2027)\n- Insertion professionnelle : non publiée, la promotion 2024 comptait trop peu de sortants (15) pour qu'InserSup diffuse un taux\n\nTu veux que je compare ce BUT avec d'autres formations informatiques de la région, ou que je regarde ce qu'il faut pour y candidater ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 5647.9,
+     "conversation_id": "prod-lot4-but-la-rochelle-20ec7e98",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BUT Informatique »",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche BUT - Informatique, I.U.T. La Rochelle",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       },
+       {
+        "n": 3,
+        "outil": "metiers",
+        "texte": "je cherche les métiers de cette formation",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 métiers trouvés"
+       }
+      ],
+      "chiffres_verifies": 4,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.049446,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "La Rochelle",
+         "texte": "BUT Informatique",
+         "types": [
+          "but"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "psup:3053"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "id": "psup:3053"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "administrateur/trice de base de données",
+       "développeur/euse informatique",
+       "intégrateur/trice web",
+       "testeur/euse en informatique"
+      ],
+      "metiers_rendus": [
+       "administrateur/trice de base de données",
+       "développeur/euse informatique",
+       "intégrateur/trice web",
+       "testeur/euse en informatique"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "id": "psup:3053"
+        },
+        "nb": 4,
+        "candidats": null,
+        "caracteres": 1070,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "bts-sio",
+   "question": "Je pense au BTS SIO, quels métiers après ?",
+   "statut": 200,
+   "latence_s": 8.62,
+   "cout_usd": 0.053546,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du BTS Services informatiques aux organisations",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 8,
+     "erreur": null,
+     "texte": "8 métiers trouvés"
+    },
+    {
+     "type": "etape",
+     "texte": "je retrouve « BTS SIO »",
+     "n": 2,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 3,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice de réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.665"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne télécoms et réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.470"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « hotliner/euse (téléassistant/e en informatique) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.799"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « développeur/euse informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.12"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « intégrateur/trice web »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.789"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « testeur/euse en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.84"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « webmestre (administrateur/trice de site) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.422"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Le BTS SIO (Services informatiques aux organisations) ouvre des métiers différents selon l'option choisie, et l'Onisep distingue bien les deux :\n\n**Option A — Solutions d'infrastructure, systèmes et réseaux** (côté matériel et réseaux) :\n- administrateur/trice de réseaux\n- technicien/ne télécoms et réseaux\n- technicien/ne de maintenance en informatique\n- hotliner/euse (téléassistant/e en informatique)\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\n**Option B — Solutions logicielles et applications métiers** (côté développement) :\n- développeur/euse informatique\n- intégrateur/trice web\n- testeur/euse en informatique\n- webmestre (administrateur/trice de site)\n\nPour la plupart de ces métiers, le niveau d'accès est bac + 2, ce qui correspond justement au BTS (2 ans, le plus souvent en lycée). Le BTS SIO est la formation minimale requise pour y accéder selon l'Onisep : ça veut dire que ce diplôme t'y donne accès, pas que tous les diplômés y vont — je n'ai pas de relevé de ce que deviennent les diplômés, formation par formation.\n\nÀ savoir aussi : ma base recense 985 BTS SIO en France, donc il y en a probablement près de chez toi.\n\nDans quelle ville ou région voudrais-tu étudier ? Je peux te sortir la liste des BTS SIO de la zone, avec leurs chiffres d'admission.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 8689.3,
+     "conversation_id": "prod-lot4-bts-sio-175cb8f9",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du BTS Services informatiques aux organisations",
+        "trouve": 8,
+        "erreur": null,
+        "texte_fin": "8 métiers trouvés"
+       },
+       {
+        "n": 2,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BTS SIO »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 3,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.053546,
+     "profil_champs": [
+      "formations_citees",
+      "interets"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "BTS Services informatiques aux organisations"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "BTS SIO",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "informatique"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "administrateur/trice de réseaux",
+       "technicien/ne télécoms et réseaux",
+       "technicien/ne de maintenance en informatique",
+       "hotliner/euse (téléassistant/e en informatique)",
+       "développeur/euse informatique",
+       "intégrateur/trice web",
+       "testeur/euse en informatique",
+       "webmestre (administrateur/trice de site)"
+      ],
+      "metiers_rendus": [
+       "administrateur/trice de réseaux",
+       "hotliner/euse (téléassistant/e en informatique)",
+       "technicien/ne de maintenance en informatique",
+       "technicien/ne télécoms et réseaux",
+       "développeur/euse informatique",
+       "intégrateur/trice web",
+       "testeur/euse en informatique",
+       "webmestre (administrateur/trice de site)"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "mention": "BTS Services informatiques aux organisations"
+        },
+        "nb": 8,
+        "candidats": null,
+        "caracteres": 1404,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "capes-nsi",
+   "question": "Avec une licence informatique, je peux devenir prof au lycée ?",
+   "statut": 200,
+   "latence_s": 11.15,
+   "cout_usd": 0.081963,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier professeur de sciences numériques et informatique au lycée",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "nom de métier à préciser"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du licence Informatique",
+     "n": 2,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 67,
+     "erreur": null,
+     "texte": "67 métiers trouvés"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier professeur/e de collège et de lycée",
+     "n": 3,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 4,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "devenirenseignant_2026",
+       "nom": "Ministère de l'Éducation nationale",
+       "titre": "Enseigner au collège ou au lycée général : le Capes",
+       "provenance": "https://www.devenirenseignant.gouv.fr/enseigner-au-college-ou-au-lycee-general-le-capes-1394"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « professeur/e de collège et de lycée »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.51"
+      },
+      {
+       "source": "procedure",
+       "id": "devenirenseignant_2026",
+       "nom": "Ministère de l'Éducation nationale",
+       "titre": "Le master M2E : une formation professionnalisante pour les futurs enseignants et conseillers d’éducation",
+       "provenance": "https://www.devenirenseignant.gouv.fr/le-master-m2e-une-formation-professionnalisante-pour-les-futurs-enseignants-et-conseillers-d-1527"
+      },
+      {
+       "source": "procedure",
+       "id": "devenirenseignant_2026",
+       "nom": "Ministère de l'Éducation nationale",
+       "titre": "Master enseignement et éducation (M2E) : principes d’affectation et carte des formations",
+       "provenance": "https://www.devenirenseignant.gouv.fr/master-enseignement-et-education-m2e-principes-d-affectation-et-carte-des-formations-1654"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Oui, c'est une vraie voie d'accès. Voici le chemin officiel, étape par étape :\n\n**Le parcours**\n1. **Licence informatique** — depuis la session 2026, le concours externe du CAPES est accessible à bac+3. Toutes les licences permettent de s'inscrire aux concours, mais il est recommandé de suivre une licence proposant un parcours « enseignant » ou un module de préparation aux concours.\n2. **CAPES, section numérique et sciences informatiques** — c'est la section qui correspond à ta licence : elle évalue cette discipline.\n3. **Master M2E, mention Professeur du second degré** — les lauréats du concours accèdent ensuite à ce master en 2 ans (120 crédits ECTS), qui articule formation académique, pratique professionnelle et stages,. Il est assuré par les Inspé, intégrés aux universités.\n4. **Titularisation** — à l'issue, tu devras formuler des vœux d'affectation en mai sur la plateforme SIAL, et l'affectation dépend de ces vœux et de ton classement au concours.\n\n**À savoir**\n- Le niveau d'accès au métier est bac+5 : la licence seule ne suffit pas, il faut le master M2E.\n- La formation est **rémunérée** : environ 1 400 € nets/mois en M1 (élève fonctionnaire) et 1 800 € nets/mois en M2 (fonctionnaire stagiaire). Ce n'est pas le salaire du métier, c'est la rémunération pendant la formation.\n- À la titularisation, tu t'engages à servir 4 ans dans la fonction publique.\n- Le concours à bac+5 continue d'être organisé pendant une période transitoire (sessions 2026 et 2027), pour les étudiants déjà en master ; toi, tu passeras le concours à bac+3.\n- Détail : si tu visais plutôt le CAPES **mathématiques**, une licence Informatique n'y prépare pas à elle seule.\n\nTu es en terminale, en licence, ou tu hésites encore sur le choix de licence ?\n\nSources :\n- Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 10984.4,
+     "conversation_id": "prod-lot4-capes-nsi-a88387ba",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier professeur de sciences numériques et informatique au lycée",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "nom de métier à préciser"
+       },
+       {
+        "n": 2,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du licence Informatique",
+        "trouve": 67,
+        "erreur": null,
+        "texte_fin": "67 métiers trouvés"
+       },
+       {
+        "n": 3,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier professeur/e de collège et de lycée",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       },
+       {
+        "n": 4,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       }
+      ],
+      "chiffres_verifies": 2,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.081963,
+     "profil_champs": [
+      "interets"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "professeur de sciences numériques et informatique au lycée"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "licence Informatique"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "professeur/e de collège et de lycée"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "enseignement",
+          "informatique"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [
+       "développeur/euse informatique",
+       "médiateur/trice scientifique",
+       "animateur/trice 2D et 3D",
+       "chef/fe de projet multimédia",
+       "concepteur/trice de jeux vidéo",
+       "concepteur/trice de niveaux de jeu Web",
+       "concepteur/trice multimédia",
+       "designer/euse sonore",
+       "ingénieur/e calcul",
+       "analyste SOC",
+       "architecte en cybersécurité",
+       "cryptologue",
+       "délégué/ée à la protection des données (data protection officer)",
+       "expert/e en sécurité informatique",
+       "gestionnaire de crise cyber",
+       "administrateur/trice de logiciels de laboratoire",
+       "architecte big data (mégadonnées)",
+       "architecte des systèmes d'information",
+       "architecte produit industriel",
+       "architecte web",
+       "chargé/e des méthodes outils et qualité en informatique",
+       "chef/fe de produit technique en informatique",
+       "chef/fe de projet informatique",
+       "chef/fe de projet web-mobile",
+       "consultant/e SaaS (logiciel à la demande)",
+       "consultant/e informatique",
+       "formateur/trice en informatique",
+       "gestionnaire de parc informatique",
+       "informaticien/ne industriel/le",
+       "ingénieur/e financier/ère",
+       "ingénieur/e logiciel",
+       "ingénieur/e machine learning (apprentissage automatique)",
+       "ingénieur/e réalité virtuelle",
+       "ingénieur/e support",
+       "ingénieur/e système",
+       "ingénieur/e systèmes embarqués",
+       "ingénieur/e technico-commercial/e",
+       "ingénieur/e traitement de l'image",
+       "ingénieur/e télécoms et réseaux",
+       "ingénieur/e études et développement en logiciels de simulation",
+       "product owner (responsable de produit numérique)",
+       "spécialiste de l'accessibilité numérique",
+       "testeur/euse en informatique",
+       "webmestre (administrateur/trice de site)",
+       "data scientist (experte en mégadonnées)",
+       "gestionnaire actif/passif",
+       "responsable biométrie",
+       "responsable des produits structurés actions",
+       "statisticien/ne",
+       "statisticien/ne en analyse sensorielle",
+       "statisticien/ne en géomarketing",
+       "statisticien/ne industriel/le",
+       "économètre statisticien/ne",
+       "chargé/e d'études économiques",
+       "data manager (gestionnaire des données)",
+       "démographe",
+       "administrateur/trice de base de données",
+       "administrateur/trice de réseaux",
+       "consultant/e en informatique décisionnelle",
+       "gestionnaire de contrats informatiques",
+       "ingénieur/e technico-commercial/e en informatique",
+       "architecte réseaux",
+       "ingénieur/e intégration satellite",
+       "responsable du soutien logistique intégré",
+       "data analyst (analyste de données)",
+       "professeur/e de collège et de lycée",
+       "professeur/e de maths ou de physique-chimie",
+       "professeur/e de collège et de lycée"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "metier": "professeur de sciences numériques et informatique au lycée"
+        },
+        "nb": 0,
+        "candidats": [
+         "professeur/e de collège et de lycée"
+        ],
+        "caracteres": 314,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "mention": "licence Informatique"
+        },
+        "nb": 67,
+        "candidats": null,
+        "caracteres": 7151,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "metier": "professeur/e de collège et de lycée"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 4912,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_avant": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "87e8d08850af",
+  "base_sha_fichier": "0174aadc8313",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "f33ec6d7e1e8",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "87e8d08850af",
+  "base_sha_fichier": "0174aadc8313",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "f33ec6d7e1e8",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 4,
+  "instances_attendues": 1
+ },
+ "cout_total_usd": 0.2266,
+ "fin": "2026-10-08T10:01:12Z"
+}

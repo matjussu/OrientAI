@@ -4,9 +4,14 @@ Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable 
 FastAPI sur Railway, modèles Mistral (point d'accès UE). Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (07/10/2026)
+## 1. Statut (08/10/2026)
 
-- **Prod : couverture info et santé, lots 1 et 2, depuis le 07/10 à 20h03 Paris** (`docs/couverture/`, ordre
+- **Prod : B15 (CAPES NSI), lot 4 (BTS et BUT d'informatique) et correctif 2, depuis le 08/10 à 11h59 Paris**
+  (`docs/couverture/PROCEDURE-prod-lot4.md`, ordre 2026-10-08-0820, go de Matteo 11836 ; merge `d10daf51`, déploiement
+  Railway `7cc4141f`, `src_v2_sha 87e8d08850af`, base `0174aadc8313` (canonique `f33ec6d7e1e8`) dans
+  `data/embeddings/base_c_20261008_lot4/`, prompt v6 inchangé). Toujours la v2i. Retour arrière : revert de `d10daf51`
+  ET variable `ORIENTIA_BASE_C_PATH` remise sur `base_c_20261007_couverture/`, d'un bloc (section 6 de la procédure).
+- **Couverture info et santé, lots 1 et 2, du 07/10 à 20h03 Paris au 08/10** (`docs/couverture/`, ordre
   2026-10-07-1611, go de Matteo 11795 ; merge `30c681f4`, déploiement Railway `0198c832`, `src_v2_sha 2c02078a5e79`,
   base `fd46fb1a0ff4` (canonique `77ab04b31eb8`) dans `data/embeddings/base_c_20261007_couverture/`, prompt v6
   inchangé). Toujours la v2i. Retour arrière : revert de `30c681f4` ET variable `ORIENTIA_BASE_C_PATH` remise sur

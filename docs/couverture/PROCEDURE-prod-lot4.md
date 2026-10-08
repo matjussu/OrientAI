@@ -1,19 +1,22 @@
-# Mise en prod de B15, du lot 4 et du correctif 2 : procédure préparée, RIEN d'exécuté
+# Mise en prod de B15, du lot 4 et du correctif 2 : EXÉCUTÉE le 08/10/2026 (merge d10daf51, déploiement 7cc4141f)
 
 Ordre 2026-10-08-0820. Préparée le 08/10 sans aucun geste de prod : chaque étape se fait sur go nommé de Matteo ; le
 dernier geste Railway (variable et merge) vient de lui en direct, comme le 07/10. Forme reprise de
 `docs/couverture/PROCEDURE-prod-lots-1-2.md`.
 
-> **État d'exécution au 08/10, 09h46 UTC (arrêt demandé par Matteo, 11838 : /clear avant la prod)** :
-> - go de prod donné (11836, merge-approval relayé par Jarvis) ; annonce règle 14 faite ;
-> - section 1 FAITE (lecture seule, 09h44 UTC) : `/health` v2i `2c02078a5e79`, base `fd46fb1a0ff4` / `77ab04b31eb8`,
->   `mistral_cle` actif ; `ORIENTIA_BASE_C_PATH` = `data/embeddings/base_c_20261007_couverture/base_etape_c.sqlite` ;
->   déploiement actif `0198c832` SUCCESS ; volume sans `base_c_20261008_lot4/` ;
-> - section 2 COMMENCÉE : clone propre de la tête `dc2b7706ab299bb7cf647a8a1d8ade7b2c79610e` dans le scratchpad, image
->   construite (`orientia-lot4:dc2b7706`, `sha256:8cdbd4d338dd`) ; AUCUN conteneur lancé, aucun témoin d'image joué ;
-> - sections 3 à 6 : RIEN. Pas d'upload, pas de variable, #243 toujours en brouillon, pas de merge.
-> La tête de #243 a changé depuis le merge-approval (3c390d04 -> la tête de ce commit, docs seules) : la CI doit être
-> verte sur la tête finale avant le merge, et le témoin d'image se rejoue sur elle.
+> **État d'exécution : FAIT le 08/10/2026** (go de Matteo 11836, puis go direct dans la session de Claudette après
+> le refus du garde-fou d'auto mode sur la section 3 ; aucun geste refusé ensuite) :
+> - section 1 rejouée à 09h46 UTC, sans écart avec le relevé de 09h44 ;
+> - section 2 sur la tête finale `a74062bacf5979d6c2a7e07283b9cb02268a7db8` : image `orientia-lot4:a74062ba` (git archive),
+>   positif 0 écart sur les 9 clés des empreintes attendues (manifeste monté à côté de la base : sans lui,
+>   `base_empreinte` manque au `/health`, `src/api/v2.py` le lit là), négatif refusé « base_sha256 = fd46fb1a0ff4 au
+>   lieu de 0174aadc8313 », 3 appels `metiers` conformes ;
+> - section 3 : base et manifeste sur le volume à 09h55 UTC, taille 65 687 552 octets relue par `list --json` ;
+> - section 4 : variable en `--skip-deploys` à 09:56:28 UTC, merge `d10daf514b122a51dceca79cdf63a1cff8c485f5` à
+>   09:56:31 UTC, déploiement `7cc4141f` SUCCESS à 09h59 UTC (`0198c832` REMOVED) ;
+> - section 5 : `/health` 0 écart avec les empreintes de main, canary run 37760492093 vert, 4 témoins réels verts
+>   (0,2266 USD, `results/demo/2026-10-08-lot4-prod-temoins/`) ; défaut antérieur relevé au témoin SIO : B23.
+> Retour arrière : section 6, inchangée (revert de `d10daf51`).
 
 > **Principe : code et base partent en UN déploiement, et reviennent en UN déploiement.** Le code de la branche exige le
 > sha de la nouvelle base (`ATTENDU["base_sha256"]`), l'ancien code celui de l'ancienne : une variable seule ou un revert
