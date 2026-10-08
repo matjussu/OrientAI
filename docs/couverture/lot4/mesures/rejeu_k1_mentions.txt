@@ -1,0 +1,35 @@
+métiers de B : ['technicien/ne intégrateur/trice électronique', 'technicien/ne télécoms et réseaux', "technicien/ne d'essais", 'domoticien/ne'] | propres à A : ['technicien/ne de maintenance en informatique', 'informaticien/ne industriel/le', 'administrateur/trice de réseaux', 'hotliner/euse (téléassistant/e en informatique)']
+P1 N4.1 'BTS CIEL informatique et réseaux'
+   rend : B complète=False, un métier propre à A=True | Métiers de BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux
+P1 N4.1 'BTS CIEL'
+   rend : B complète=True, un métier propre à A=True | Métiers de BTS cybersécurité, informatique et réseaux, électronique : conditions d'accès selon des s
+P1 N4.1 'BTS informatique et réseaux'
+   REFUS : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »
+P1 N4.1 'BTS cybersécurité informatique et réseaux'
+   REFUS : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »
+P2 N4.1 'BTS CIEL option informatique et réseaux'
+   rend : B complète=False, un métier propre à A=True | Métiers de BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux
+P2 N4.1 'BTS Cybersécurité, informatique et réseaux, option A : informatique et réseaux'
+   REFUS : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »
+P2 N4.1 'BTS CIEL'
+   rend : B complète=True, un métier propre à A=True | Métiers de BTS cybersécurité, informatique et réseaux, électronique : conditions d'accès selon des s
+P2 N4.2 'BTS CIEL option électronique et réseaux'
+   rend : B complète=True, un métier propre à A=False | Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux
+P2 N4.2 'BTS CIEL option B électronique et réseaux'
+   rend : B complète=True, un métier propre à A=False | Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux
+P2 N4.2 'BTS CIEL électronique'
+   REFUS : « BTS CIEL électronique » ne nomme aucune option ni aucun parcours de BTS cybersécurité, informatique et réseaux, électronique dans ma base ; ses options et parcours : ['
+P2 N4.2 'BTS CIEL'
+   rend : B complète=True, un métier propre à A=True | Métiers de BTS cybersécurité, informatique et réseaux, électronique : conditions d'accès selon des s
+P2 N4.2 'BTS cybersécurité informatique et réseaux électronique option électronique et réseaux'
+   rend : B complète=True, un métier propre à A=False | Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux
+P2 N4.2 'BTS CIEL option électronique et systèmes communicants'
+   REFUS : « BTS CIEL option électronique et systèmes communicants » ne nomme aucune option ni aucun parcours de BTS cybersécurité, informatique et réseaux, électronique dans ma bas
+P3 N4.2 'BTS CIEL option électronique et réseaux'
+   rend : B complète=True, un métier propre à A=False | Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux
+P3 N4.2 'BTS CIEL'
+   rend : B complète=True, un métier propre à A=True | Métiers de BTS cybersécurité, informatique et réseaux, électronique : conditions d'accès selon des s
+P3 N4.2 'BTS CIEL électronique et réseaux'
+   rend : B complète=True, un métier propre à A=False | Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux
+P3 N4.2 'BTS CIEL option électronique et réseaux'
+   rend : B complète=True, un métier propre à A=False | Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux

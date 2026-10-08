@@ -252,3 +252,52 @@ def test_c5_couple_but_rendu_accepte_non_rendu_releve(tmp_path):
     assert _c5_data_analyst(BASE) == []
     copie(tmp_path, sans_relecture=True)
     assert [x["diplome"] for x in _c5_data_analyst(tmp_path / "base_1_None.sqlite")] == ["but science des donnees"]
+
+
+# ── Correctif 2 du rebanc (Matteo 11831) : une option ou un parcours nommé dans metiers ─────────────────────────────
+OPTION_B = "BTS CIEL option B électronique et réseaux"
+METIERS_B = ("domoticien/ne", "technicien/ne d'essais", "technicien/ne intégrateur/trice électronique")
+METIER_PROPRE_A = "administrateur/trice de réseaux"
+
+
+def mention(con, m: str) -> str:
+    return mt.depuis_formation_v06(con, {}, None, m)[0]
+
+
+@SANS_BASE
+@pytest.mark.parametrize("m", [OPTION_B, "BTS CIEL option électronique et réseaux", "BTS CIEL électronique et réseaux",
+                               "BTS cybersécurité informatique et réseaux électronique option électronique et réseaux"])
+def test_option_b_nommee_rend_ses_seuls_metiers(m):
+    t = mention(lecture(), m)
+    assert all(x in t for x in METIERS_B) and METIER_PROPRE_A not in t
+
+
+@SANS_BASE
+def test_option_nommee_levier_toutes_les_options(monkeypatch):
+    # Falsification (K4) : sous le levier, l'option nommée est ignorée et le métier propre à l'option A revient.
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "lot4_option_ignoree")
+    assert METIER_PROPRE_A in mention(lecture(), OPTION_B)
+
+
+@SANS_BASE
+@pytest.mark.parametrize("m, attendus", [("BTS CIEL", 2), ("BTS SIO", 2), ("BUT Informatique", 4), ("BUT R&T", 5),
+                                          ("BUT SD parcours visualisation, conception d'outils décisionnels", 1)])
+def test_diplome_seul_rend_toutes_ses_options(m, attendus):
+    t = mention(lecture(), m)
+    assert t.count(":\nFormation minimale (Onisep)") == attendus
+
+
+@SANS_BASE
+@pytest.mark.parametrize("m", ["BTS CIEL électronique", "BTS CIEL option électronique et systèmes communicants",
+                               "BUT Informatique parcours cybersécurité"])
+def test_option_partielle_ou_inconnue_refusee_avec_la_liste(m):
+    from src.base_c import outils as bc
+    with pytest.raises(bc.FiltreInvalide, match="ses options et parcours"):
+        mention(lecture(), m)
+
+
+@SANS_BASE
+def test_licence_et_diplome_de_sante_inchanges():
+    con = lecture()
+    assert mt._mentions_demandees(con, "licence Mathématiques")[0] == ["dn:licence:MATHEMATIQUES"]
+    assert mt._mentions_demandees(con, "BTS diététique et nutrition")[0] == ["dn:bts:DIETETIQUE ET NUTRITION"]

@@ -467,6 +467,76 @@ def _mention_demandee(con, mention: str | None) -> tuple[str, str]:
     return cle, f"{niveau} {connues[cle]}"
 
 
+def _norme_lot4(texte: str) -> str:
+    """Pas `norme_libelle` : elle coupe tout ce qui suit « parcours » (mesure du 08/10 : « BUT SD parcours ... » perdait
+    son parcours)."""
+    from src.collect.correspondance_lot4 import norme
+    return norme(texte)
+
+
+def _mots_lot4(texte: str) -> tuple[str, ...]:
+    return tuple(w for w in _norme_lot4(texte).split() if w not in _VIDES)
+
+
+def _lot4_demande(con, mention: str) -> tuple[list[str], str] | None:
+    """Couverture, lot 4 (correctif 2 du rebanc, Matteo 11831) : une option ou un parcours de BTS ou de BUT du lot 4
+    nommé dans la demande (règle : docs/couverture/lot4/CRITERE-correctif-mentions.md). Le diplôme, en tête : niveau, puis
+    le nom de la spécialité en entier, ou son sigle (initiales des mots pleins, ou majuscules de la filière Parcoursup :
+    « ELectronique » donne le EL de CIEL). Le reste, facultatif, après « option » ou « parcours » ou directement : la
+    lettre, ou les mots en entier, de l'option ou du parcours. Sans reste : toutes. Reste inconnu ou partiel : refus avec
+    la liste. None si la demande ne commence pas par une spécialité du lot 4."""
+    m = re.match(r"\s*(BTS|BUT)\s+(.+)$", mention or "", re.I)
+    if not m:
+        return None
+    niveau = m.group(1).lower()
+    noeuds = []
+    for noeud, lib, attributs in con.execute(
+            "SELECT noeud_id, libelle, attributs_json FROM noeud WHERE type_noeud = 'diplome_national' AND noeud_id "
+            "LIKE ? AND json_extract(attributs_json, '$.parcours') IS NOT NULL ORDER BY noeud_id", (f"dn:{niveau}:%",)):
+        parcours = json.loads(attributs)["parcours"]
+        spe = re.split(r"\s+(?:option|parcours)\s+", re.sub(r"^\s*(?:BTS|BUT)\s+", "", lib, flags=re.I), maxsplit=1)[0]
+        lettre = re.match(r"([A-Z])\s+(.*)$", parcours)
+        preuve = (con.execute("SELECT preuve FROM lien_lu WHERE vers = ? AND nature = 'releve_de' LIMIT 1", (noeud,))
+                  .fetchone() or [""])[0]
+        filiere = re.search(r"filière Parcoursup « ([^»]*?)(?: - Option[^»]*)? »", preuve or "")
+        sigles = {sigle(spe)} | ({"".join(re.findall(r"[A-Z]+", filiere.group(1)))} if filiere else set())
+        noeuds.append({"noeud": noeud, "libelle": lib, "spe": spe, "lettre": lettre.group(1) if lettre else None,
+                       "mots": _mots_lot4(lettre.group(2) if lettre else parcours),
+                       "sigles": {x for x in sigles if len(x) >= 2}})
+    jetons = _norme_lot4(m.group(2)).split()
+    du, reste = [], []
+    for k in range(len(jetons), 0, -1):          # la plus longue tête de la demande qui nomme une spécialité
+        tete = jetons[:k]
+        du = [x for x in noeuds if tuple(w for w in tete if w not in _VIDES) == _mots_lot4(x["spe"])
+              or "".join(tete) in x["sigles"]]
+        if du:
+            reste = jetons[k:]
+            break
+    if not du:
+        return None
+    nom = f"{m.group(1).upper()} {du[0]['spe']}"
+    if reste[:1] in (["OPTION"], ["PARCOURS"]):
+        reste = reste[1:]
+    if not reste or _sabotage() == "lot4_option_ignoree":
+        return [x["noeud"] for x in du], nom
+    lettre = reste[0] if len(reste[0]) == 1 else None
+    mots = tuple(w for w in (reste[1:] if lettre else reste) if w not in _VIDES)
+    choisis = [x for x in du if (lettre is None or x["lettre"] == lettre) and (not mots or mots == x["mots"])]
+    if len(choisis) != 1:
+        raise bc.FiltreInvalide(f"« {mention.strip()} » ne nomme aucune option ni aucun parcours de {nom} dans ma base ; "
+                                f"ses options et parcours : {[x['libelle'] for x in du]}")
+    return [choisis[0]["noeud"]], choisis[0]["libelle"]
+
+
+def _mentions_demandees(con, mention: str | None) -> tuple[list[str], str]:
+    """Noeuds demandés par une mention : une option, un parcours ou tout un diplôme du lot 4, sinon `_mention_demandee`."""
+    lot4 = _lot4_demande(con, mention or "")
+    if lot4:
+        return lot4
+    cle, quoi = _mention_demandee(con, mention)
+    return [cle], quoi
+
+
 def sigle(libelle: str) -> str:
     """Initiales des mots pleins d'un libellé de mention (« Mathématiques et informatique appliquées aux sciences
     humaines et sociales » : MIASHS)."""
@@ -484,8 +554,7 @@ def depuis_formation(con, par_id: dict, fid: str | None, mention: str | None) ->
             "ORDER BY regle_id, vers", (fid,))]
         quoi = f"[{fid}] {par_id[fid]['intitule']}"
     else:
-        cle, quoi = _mention_demandee(con, mention)
-        mentions = [cle]
+        mentions, quoi = _mentions_demandees(con, mention)
     lignes, metiers, sources, deja, sens = [], [], set(), set(), False
     par_metier: dict[str, set[str]] = {}       # v0.4 ter : sources du lien qui rend chaque métier
     minimale: set[str] = set()
@@ -1094,8 +1163,7 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
             "ORDER BY regle_id, vers", (fid,))]
         quoi = f"[{fid}] {par_id[fid]['intitule']}"
     else:
-        cle, quoi = _mention_demandee(con, mention)
-        mentions = [cle]
+        mentions, quoi = _mentions_demandees(con, mention)
     enrs: dict[str, dict] = {}
     lignes, deja = [], set()
     if fid:

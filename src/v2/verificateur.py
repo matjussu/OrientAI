@@ -49,6 +49,8 @@ Leviers du lot correctif v0.5 (contrat Métiers, section 14), un par mécanisme,
 - `attribution_partout` (G4) : une marque de source compte n'importe où dans la réponse, négations comprises ;
 - `voie_toutes_disciplines` (M1) : la voie du CAPES de maths est rendue pour tout nom de MET.85 ;
 - `sans_mise_en_garde` (M2) : l'étape CAPES sans la mise en garde du contrat 5.2 ;
+- `lot4_option_ignoree` (lot 4, correctif 2) : une option ou un parcours nommé dans `metiers` est ignoré, toutes les
+  options du diplôme sont rendues ;
 - `liste_complete` (M3) : la liste des diplômes d'un métier sans sa limite, et sans le relevé d'exhaustivité ;
 - `source_generale` (M4) : la phrase générale de la v0.4 ter, sans la voie d'accès de la fiche Onisep ;
 - `pluriels_et_formes` (M5) : ni pluriels ramenés au singulier, ni formes exclues ;
@@ -84,7 +86,7 @@ SABOTAGES = ("verificateur_laisse_passer", "garder_phrase", "libelle_laisse_pass
              "r2_partielle", "temps_eleve_ignore", "residus_gardes", "r2_sans_substitution",
              "metiers_rendu_etroit", "r2_laisse_passer", "metiers_ids_collision", "rendu_sans_limite",
              "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie",
-             "limite_par_paragraphe", "crochets_mal_formes_laisses")
+             "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
