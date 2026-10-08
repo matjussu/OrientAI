@@ -11,7 +11,10 @@ Suite du rebanc (critère `CRITERE-suite-rebanc.md`, A.2) : `--mini` ajoute les 
 (`reponses_rebanc_b17corr_*`), et pour chacun de leurs brouillons les relevés archivés (`verifications[k].mal_nommes`,
 même filtre), qui servent au témoin S1.
 
-    python3 -I docs/couverture/b16_b17/mesures/rejeu_b17.py <racine_code> <base.sqlite> [--temoin] [--mini]
+`--toutes` rejoue toutes les conversations, pas seulement M3 et M5 (arbitrage de Jarvis sur la variante « gras puis
+deux-points » : ses 18 lignes dans les archives du lot, dont 12 hors M3/M5).
+
+    python3 -I docs/couverture/b16_b17/mesures/rejeu_b17.py <racine_code> <base.sqlite> [--temoin] [--mini] [--toutes]
 """
 import ast
 import json
@@ -20,6 +23,7 @@ import sys
 racine, base = sys.argv[1:3]
 temoin = "--temoin" in sys.argv
 mini = "--mini" in sys.argv
+toutes = "--toutes" in sys.argv
 sys.path.insert(0, racine)
 from src.v2 import verificateur as vf  # noqa: E402
 from src.v2.outils import Outils  # noqa: E402
@@ -49,7 +53,7 @@ out = {"code": vf.__file__, "base": base, "brouillons": []}
 for prefixe, p in [("b16b17", p) for p in (1, 2, 3)] + ([("b17corr", p) for p in (1, 2, 3)] if mini else []):
     r = json.load(open(f"{D}/reponses_rebanc_{prefixe}_v2i_passe{p}.json", encoding="utf-8"))
     for c in r["conversations"]:
-        if c["id"] not in ("M3", "M5"):
+        if c["id"] not in ("M3", "M5") and not toutes:
             continue
         etat = EtatConversation()
         for t in c["tours"]:
