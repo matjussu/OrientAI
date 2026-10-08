@@ -1,0 +1,280 @@
+{
+ "base": "data/processed/base_etape_c.sqlite",
+ "cs_toutes_filieres": [
+  [
+   "info",
+   "Cybersécurité",
+   43
+  ],
+  [
+   "info",
+   "Services numériques aux organisations",
+   39
+  ]
+ ],
+ "cs_info": [
+  [
+   "Cybersécurité",
+   0,
+   "autre",
+   "Cybersécurité",
+   "cyber",
+   false,
+   "aucun releve_de",
+   29
+  ],
+  [
+   "Cybersécurité",
+   1,
+   "autre",
+   "Cybersécurité",
+   "cyber",
+   false,
+   "aucun releve_de",
+   14
+  ],
+  [
+   "Services numériques aux organisations",
+   0,
+   "autre",
+   "Services numériques aux organisations",
+   "informatique",
+   false,
+   "aucun releve_de",
+   32
+  ],
+  [
+   "Services numériques aux organisations",
+   1,
+   "autre",
+   "Services numériques aux organisations",
+   "informatique",
+   false,
+   "aucun releve_de",
+   7
+  ]
+ ],
+ "cs_info_total": 82,
+ "for_par_filiere": {
+  "Cybersécurité": [
+   "FOR.8513"
+  ],
+  "Services numériques aux organisations": [
+   "FOR.6826"
+  ]
+ },
+ "ideo_actions_par_for": {
+  "FOR.6826": {
+   "actions": 33,
+   "type": [
+    "certificat de spécialisation"
+   ],
+   "nature": [
+    "Diplôme national ou diplôme d'État"
+   ],
+   "niveau_sortie": [
+    "bac + 1"
+   ],
+   "duree": [
+    "1 an",
+    "2 ans"
+   ]
+  },
+  "FOR.8513": {
+   "actions": 33,
+   "type": [
+    "certificat de spécialisation"
+   ],
+   "nature": [
+    "Diplôme national ou diplôme d'État"
+   ],
+   "niveau_sortie": [
+    "bac + 1"
+   ],
+   "duree": [
+    "1 an"
+   ]
+  }
+ },
+ "metiers_par_for": {
+  "FOR.8513": [
+   {
+    "metier": "MET.298",
+    "nom": "installateur/trice en télécoms",
+    "noeud_en_base": false,
+    "lisible": false,
+    "niveau_acces": "bac ou équivalent"
+   },
+   {
+    "metier": "MET.554",
+    "nom": "technicien/ne de maintenance en informatique",
+    "noeud_en_base": true,
+    "lisible": true,
+    "niveau_acces": "bac ou équivalent"
+   }
+  ],
+  "FOR.6826": [
+   {
+    "metier": "MET.554",
+    "nom": "technicien/ne de maintenance en informatique",
+    "noeud_en_base": true,
+    "lisible": true,
+    "niveau_acces": "bac ou équivalent"
+   }
+  ]
+ },
+ "decisions_existantes_sur_ces_metiers": {
+  "MET.298": [],
+  "MET.554": [
+   [
+    "dn:licence:INFORMATIQUE",
+    "rejete",
+    "11546"
+   ],
+   [
+    "dn:bts:SERVICES INFORMATIQUES AUX ORGANISATIONS OPTION A SOLUTIONS D INFRASTRUCTURE SYSTEMES ET RESEAUX",
+    "valide",
+    "11821"
+   ],
+   [
+    "dn:but:INFORMATIQUE PARCOURS DEPLOIEMENT D APPLICATIONS COMMUNICANTES ET SECURISEES",
+    "rejete",
+    "11821"
+   ],
+   [
+    "dn:but:INFORMATIQUE PARCOURS INTEGRATION D APPLICATIONS ET MANAGEMENT DU SYSTEME D INFORMATION",
+    "rejete",
+    "11821"
+   ],
+   [
+    "dn:but:RESEAUX ET TELECOMMUNICATIONS PARCOURS CYBERSECURITE",
+    "rejete",
+    "11821"
+   ],
+   [
+    "dn:but:RESEAUX ET TELECOMMUNICATIONS PARCOURS INTERNET DES OBJETS ET MOBILITE",
+    "rejete",
+    "11821"
+   ],
+   [
+    "dn:but:RESEAUX ET TELECOMMUNICATIONS PARCOURS PILOTAGE DE PROJETS DE RESEAUX",
+    "rejete",
+    "11821"
+   ],
+   [
+    "dn:but:RESEAUX ET TELECOMMUNICATIONS PARCOURS RESEAUX OPERATEURS ET MULTIMEDIA",
+    "rejete",
+    "11821"
+   ],
+   [
+    "dn:bts:CYBERSECURITE INFORMATIQUE ET RESEAUX ELECTRONIQUE OPTION A INFORMATIQUE ET RESEAUX",
+    "valide",
+    "11821"
+   ],
+   [
+    "dn:bts:CYBERSECURITE INFORMATIQUE ET RESEAUX ELECTRONIQUE OPTION B ELECTRONIQUE ET RESEAUX",
+    "rejete",
+    "11821"
+   ]
+  ]
+ },
+ "ciel_fiches": [
+  [
+   "A",
+   0,
+   null,
+   157
+  ],
+  [
+   "A",
+   1,
+   null,
+   140
+  ],
+  [
+   "B",
+   0,
+   null,
+   112
+  ],
+  [
+   "B",
+   1,
+   null,
+   50
+  ]
+ ],
+ "inserjeunes_lignes": {
+  "CIEL option A": {
+   "lignes": 1,
+   "avec_un_taux": 0,
+   "avec_taux_emploi_6_mois": 0,
+   "libelles": [
+    "cybersecurite, informatique et reseaux, electronique, option a informatique et reseaux"
+   ]
+  },
+  "SN option A": {
+   "lignes": 147,
+   "avec_un_taux": 119,
+   "avec_taux_emploi_6_mois": 63,
+   "libelles": [
+    "systemes numeriques option a : informatique et reseaux"
+   ]
+  },
+  "SN option B": {
+   "lignes": 109,
+   "avec_un_taux": 54,
+   "avec_taux_emploi_6_mois": 19,
+   "libelles": [
+    "systemes numeriques option b : electronique et communications"
+   ]
+  }
+ },
+ "ciel_rapprochement_sn": [
+  [
+   "A",
+   "SN de l'autre option seulement",
+   3
+  ],
+  [
+   "A",
+   "SN même option, aucun taux diffusé",
+   22
+  ],
+  [
+   "A",
+   "SN même option, avec un taux",
+   119
+  ],
+  [
+   "A",
+   "apprentissage : jeu CFA absent de la base",
+   140
+  ],
+  [
+   "A",
+   "aucune ligne SN dans ce lycée",
+   13
+  ],
+  [
+   "B",
+   "SN même option, aucun taux diffusé",
+   51
+  ],
+  [
+   "B",
+   "SN même option, avec un taux",
+   56
+  ],
+  [
+   "B",
+   "apprentissage : jeu CFA absent de la base",
+   50
+  ],
+  [
+   "B",
+   "aucune ligne SN dans ce lycée",
+   5
+  ]
+ ]
+}

@@ -61,6 +61,10 @@ requête.
   plafond). Ils ne sont pas comptés dans les 126.
 - **Groupe rejoué sur la base actuelle** : il n'est retenu que si le rejeu redonne le N archivé (point 4). Sur les
   8 tours, il le redonne partout où l'archive porte N.
+- **Portée** : la mesure ne couvre que `trouver_formation`. Le même tour de Poitiers dit aussi « la liste nationale des
+  PASS compte 287 formations, dont seules les 10 premières m'ont été montrées », un nombre qui vient de
+  `chercher_formations` (287 trouvées, 10 montrées). Je n'ai pas mesuré si `chercher_formations` compte lui aussi des
+  correspondances partielles. Relevé par Jarvis le 08/10.
 - **Témoin positif** : le cas d'origine (985 BTS SIO) est retrouvé et classé faute par le script, sans traitement
   particulier.
 
