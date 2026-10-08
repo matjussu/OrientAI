@@ -1,0 +1,943 @@
+[
+ {
+  "arguments": {
+   "texte": "PASS santé Lyon",
+   "types": [
+    "pass"
+   ]
+  },
+  "avant": "287 candidat(s), les 15 plus proches, dont les 15 à égalité au meilleur score (à lire avec lire_fiche) :",
+  "apres": "les 15 candidats les plus proches, tous à égalité au meilleur score, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "MPSI",
+   "types": [
+    "cpge"
+   ]
+  },
+  "avant": "124 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "MPSI"
+  },
+  "avant": "124 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "Dauphine licence mathématiques",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "797 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BTS Services informatiques aux organisations",
+   "types": [
+    "bts"
+   ]
+  },
+  "avant": "985 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BUT Informatique IUT de la Martinique"
+  },
+  "avant": "1131 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BTS CIEL cybersécurité informatique et réseaux",
+   "types": [
+    "bts"
+   ]
+  },
+  "avant": "985 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BTS CIEL électronique et réseaux",
+   "types": [
+    "bts"
+   ]
+  },
+  "avant": "985 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BTS SIO Services informatiques aux organisations",
+   "types": [
+    "bts"
+   ]
+  },
+  "avant": "985 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BUT Informatique IUT de la Martinique",
+   "types": [
+    "but"
+   ]
+  },
+  "avant": "131 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BTS CIEL",
+   "types": [
+    "bts"
+   ]
+  },
+  "avant": "985 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BUT Science des données",
+   "types": [
+    "but"
+   ]
+  },
+  "avant": "131 candidat(s), les 15 plus proches, dont les 15 à égalité au meilleur score (à lire avec lire_fiche) :",
+  "apres": "les 15 candidats les plus proches, tous à égalité au meilleur score, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BUT Informatique Martinique",
+   "types": [
+    "but"
+   ]
+  },
+  "avant": "131 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BTS CIEL informatique et réseaux",
+   "types": [
+    "bts"
+   ]
+  },
+  "avant": "985 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BTS SIO",
+   "types": [
+    "bts"
+   ]
+  },
+  "avant": "985 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Clermont-Ferrand",
+   "texte": "licence mathématiques informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "16 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Montreuil",
+   "texte": "BUT informatique",
+   "types": [
+    "but"
+   ]
+  },
+  "avant": "15 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Nantes",
+   "texte": "licence informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "14 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MPSI lycée du Parc",
+   "types": [
+    "cpge"
+   ]
+  },
+  "avant": "21 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MP2I lycée du Parc",
+   "types": [
+    "cpge"
+   ]
+  },
+  "avant": "21 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "licence informatique maths appliquées accès santé",
+   "commune": "Grenoble"
+  },
+  "avant": "52 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "double licence maths informatique",
+   "commune": "Paris",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "134 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "portail maths informatique",
+   "commune": "Paris",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "124 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Limoges",
+   "texte": "PASS physique génie civil",
+   "types": [
+    "pass"
+   ]
+  },
+  "avant": "11 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "INSA Lyon"
+  },
+  "avant": "126 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "MPSI Louis-le-Grand",
+   "types": [
+    "cpge"
+   ]
+  },
+  "avant": "143 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "économie et gestion Dauphine",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "66 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "économie et gestion"
+  },
+  "avant": "26 candidat(s), les 12 plus proches, dont les 12 à égalité au meilleur score (à lire avec lire_fiche) :",
+  "apres": "les 12 candidats les plus proches, tous à égalité au meilleur score, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "licence psychologie",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "797 candidat(s), les 23 plus proches, dont les 23 à égalité au meilleur score (à lire avec lire_fiche) :",
+  "apres": "les 23 candidats les plus proches, tous à égalité au meilleur score, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "licence informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "797 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "licence informatique Artois",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "797 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Villeurbanne",
+   "texte": "licence informatique Lyon 1",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "21 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "licence informatique Paul Sabatier",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "20 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "INSA Rennes"
+  },
+  "avant": "88 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "Licence Informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "20 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "IMA accès santé informatique",
+   "types": [
+    "las"
+   ]
+  },
+  "avant": "14 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "Sorbonne psychomotricité"
+  },
+  "avant": "78 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "Institut supérieur de rééducation psychomotrice"
+  },
+  "avant": "205 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "D.E Psychomotricien Sorbonne"
+  },
+  "avant": "129 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Poitiers",
+   "texte": "LAS maths",
+   "types": [
+    "las"
+   ]
+  },
+  "avant": "13 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "double licence mathématiques informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "134 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "portail maths info",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "124 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Lille",
+   "texte": "mathématiques sciences humaines et sociales",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "20 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Angers",
+   "texte": "licence mathématiques PPPE"
+  },
+  "avant": "41 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Lille",
+   "texte": "La Salle prépa MPSI",
+   "types": [
+    "cpge"
+   ]
+  },
+  "avant": "14 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "double licence mathématiques informatique"
+  },
+  "avant": "73 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Saint-Denis",
+   "texte": "licence mathématiques",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "133 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Saint-Étienne",
+   "texte": "portail maths accès santé",
+   "types": [
+    "pass",
+    "las"
+   ]
+  },
+  "avant": "19 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "MP2I Clemenceau",
+   "types": [
+    "cpge"
+   ]
+  },
+  "avant": "46 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "licence informatique mathématiques appliquées accès santé",
+   "types": [
+    "las",
+    "licence"
+   ]
+  },
+  "avant": "18 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "informatique mathématiques"
+  },
+  "avant": "32 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "accès santé"
+  },
+  "avant": "21 candidat(s), les 19 plus proches, dont les 19 à égalité au meilleur score (à lire avec lire_fiche) :",
+  "apres": "les 19 candidats les plus proches, tous à égalité au meilleur score, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "portail mathématiques informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "124 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "PASS Limoges",
+   "types": [
+    "pass"
+   ]
+  },
+  "avant": "287 candidat(s), les 11 plus proches, dont les 11 à égalité au meilleur score (à lire avec lire_fiche) :",
+  "apres": "les 11 candidats les plus proches, tous à égalité au meilleur score, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "licence éco-gestion Dauphine",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "797 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "Dauphine éco-gestion"
+  },
+  "avant": "26 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "Sciences Po"
+  },
+  "avant": "172 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "école nationale supérieure d'architecture"
+  },
+  "avant": "149 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Villetaneuse",
+   "texte": "BUT informatique"
+  },
+  "avant": "140 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "BUT informatique Doua IUT Lyon 1",
+   "types": [
+    "but"
+   ]
+  },
+  "avant": "131 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "licence informatique Lyon 1",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "797 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "BUT informatique"
+  },
+  "avant": "37 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "licence informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "20 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "licence informatique mathématiques appliquées accès santé",
+   "types": [
+    "las"
+   ]
+  },
+  "avant": "14 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "psychomotricité Sorbonne"
+  },
+  "avant": "78 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "licence maths PPPE Angers",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "797 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "portail maths accès santé Saint-Étienne",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "734 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Clermont-Ferrand",
+   "texte": "licence maths-info",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "16 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "IMA accès santé"
+  },
+  "avant": "22 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "INSA Toulouse"
+  },
+  "avant": "112 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "licence informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "21 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Angers",
+   "texte": "licence maths PPPE",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "31 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "double licence mathématiques informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "20 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Saint-Étienne",
+   "texte": "portail maths accès santé",
+   "types": [
+    "las",
+    "licence"
+   ]
+  },
+  "avant": "14 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Lille",
+   "texte": "licence mathématiques",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "24 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "Sciences Po Paris"
+  },
+  "avant": "1299 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "Paris-Dauphine",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "145 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "Université Paris-Dauphine"
+  },
+  "avant": "1792 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "IMA accès santé informatique mathématiques appliquées",
+   "types": [
+    "las"
+   ]
+  },
+  "avant": "14 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "licence mathématiques informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "797 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "accès santé informatique mathématiques appliquées",
+   "types": [
+    "las"
+   ]
+  },
+  "avant": "14 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Poitiers",
+   "texte": "Parcours d'accès santé"
+  },
+  "avant": "16 candidat(s), les 13 plus proches, dont les 13 à égalité au meilleur score (à lire avec lire_fiche) :",
+  "apres": "les 13 candidats les plus proches, tous à égalité au meilleur score, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "licence informatique maths appliquées IMA accès santé",
+   "types": [
+    "las"
+   ]
+  },
+  "avant": "14 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Clermont-Ferrand",
+   "texte": "licence mathématiques informatique UCA",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "16 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "Institut National des Sciences Appliquées Lyon"
+  },
+  "avant": "1580 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "Dauphine éco-gestion",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "47 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Clermont-Ferrand",
+   "texte": "licence mathématiques et informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "16 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Bordeaux",
+   "texte": "EFREI bachelor cybersécurité"
+  },
+  "avant": "16 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "licence accès santé informatique mathématiques appliquées",
+   "commune": "Grenoble",
+   "types": [
+    "las"
+   ]
+  },
+  "avant": "14 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Angers",
+   "texte": "licence maths PPPE"
+  },
+  "avant": "41 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Saint-Étienne",
+   "texte": "portail maths accès santé",
+   "types": [
+    "las"
+   ]
+  },
+  "avant": "11 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "texte": "Leconte de Lisle prépa",
+   "types": [
+    "cpge"
+   ]
+  },
+  "avant": "485 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "double licence mathématiques informatique Paris Cité",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "134 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Paris",
+   "texte": "portail mathématiques informatique Paris Cité",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "134 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "informatique mathématiques appliquées accès santé IMA",
+   "types": [
+    "las",
+    "licence"
+   ]
+  },
+  "avant": "18 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ },
+ {
+  "arguments": {
+   "commune": "Nantes",
+   "texte": "licence informatique Nantes",
+   "types": [
+    "licence"
+   ]
+  },
+  "avant": "14 candidat(s), les 10 plus proches (à lire avec lire_fiche) :",
+  "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :"
+ }
+]

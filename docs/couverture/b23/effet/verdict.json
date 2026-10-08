@@ -1,0 +1,20 @@
+{
+ "code_avant": "git archive 9d0bbf7b (main), src/v2/outils.py",
+ "code_apres": "git archive b4af3f21, src/v2/outils.py",
+ "base": "data/processed/base_etape_c.sqlite (fichier 0174aadc8313)",
+ "appels": 184,
+ "en_erreur": 0,
+ "tronques": 96,
+ "non_tronques": 88,
+ "changes": 96,
+ "changes_hors_1re_ligne": [],
+ "non_tronques_changes": [],
+ "nombre_apres": [],
+ "temoin_nombre_avant": 96,
+ "verdict": {
+  "1_seule_la_1re_ligne_change": true,
+  "2_aucun_non_tronque_ne_change": true,
+  "3_aucun_nombre_apres": true,
+  "3_temoin_avant_releve_tous_les_tronques": true
+ }
+}
