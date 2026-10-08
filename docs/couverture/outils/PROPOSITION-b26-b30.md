@@ -103,7 +103,7 @@ sabotage pour le test de falsification (règle 9).
 |---|---|---|---|---|
 | M1 | **B30** : `lire_fiche` d'une fiche reliée à un diplôme qui porte nature, niveau et durée les dit, avec la source (même donnée et même rendu que `metiers`, `_ce_qu_est`) | « ça dure combien », « c'est un BTS ? » sur le chemin que prend le modèle (4 / 6) | 82 fiches concernées ; 1 appel archivé sur 437 change (`psup:33625`) | `fiche_sans_nature` |
 | M2 | **B26** : type `cs` filtrable (fiches reliées par `releve_de` à un `dn:cs:`) dans `chercher_formations`, `trouver_formation`, `lister_valeurs` ; libellé dans `TYPES_PHRASE` ; `autre` reste hors schéma | refus de schéma ; D2 quand le modèle choisit `cs` | 0 appel archivé ne change (à vérifier à l'octet) ; catalogue changé | `cs_non_filtrable` |
-| M3 | **B26** : une recherche typée sans `cs` (`chercher_formations`, `trouver_formation`) qui nomme la filière d'un CS dit combien de CS portent cette filière (compte de la base) | D2 quand le modèle filtre en `bts` (« c'est un BTS ? ») | 5 appels archivés changent (4 CS, 1 bruit CIEL, Q3) | `cs_voisin_tu` |
+| M3 | **B26** : une recherche typée sans `cs` (`chercher_formations`, `trouver_formation`) qui nomme la filière d'un CS dit combien de CS portent cette filière, en nommant l'unité : des fiches (formations Parcoursup, voies scolaire et apprentissage confondues), pas des lycées, pour ne pas rouvrir B25 (condition de Jarvis) | D2 quand le modèle filtre en `bts` (« c'est un BTS ? ») | 5 appels archivés changent (4 CS, 1 bruit CIEL, Q3) | `cs_voisin_tu` |
 | M4 | **B26** : `trouver_formation` applique la règle B.2 (`cs_demande`) : un texte qui nomme un CS ne garde que ses fiches | « CS cybersécurité » -> masters | 2 appels archivés concernés, tous deux déjà verts : à rejouer à l'octet | `cs_trouver_ignore` |
 
 Ce qui reste hors du lot : `metiers` pour « BTS X » (lot B29), le nom sans « CS » non typé (lot B24), le retypage de
@@ -113,12 +113,15 @@ pas (à vérifier dans le rejeu C2).
 
 ### Critères (écrits avant le code)
 
+Sur go, ces critères sont repris dans `CRITERE-b26-b30.md`, commité avant la première ligne de code, avec le
+diff à l'octet des appels archivés non concernés pour chaque mécanisme (condition de Jarvis).
+
 - C1 (M1) : `lire_fiche` des 82 fiches CS dit nature, niveau, durée et source ; les 436 autres appels archivés
   identiques à l'octet ; levier -> les 82 perdent la ligne (rouge).
 - C2 (M2) : `types: ["cs"]` rend 82 fiches (43 + 39) ; `types: ["cs"]` + « services numériques aux organisations »
   rend 39 ; `lister_valeurs(type)` dit `cs (82)` ; tous les appels archivés identiques à l'octet ; levier -> refus de
   schéma (rouge).
-- C3 (M3) : les 4 appels CS disent le nombre de CS de la filière ; les 835 autres appels typés identiques à l'octet ;
+- C3 (M3) : les 4 appels CS disent le nombre de fiches CS de la filière, avec l'unité « fiches » et les deux voies confondues ; les 835 autres appels typés identiques à l'octet ;
   levier -> la ligne disparaît (rouge).
 - C4 (M4) : `trouver_formation` « CS cybersécurité » rend 10 CS ; les 195 autres appels archivés identiques à l'octet ;
   levier -> masters (rouge).
