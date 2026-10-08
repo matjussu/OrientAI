@@ -16,6 +16,17 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 08/10/2026, soir : PR #245 prête, go de prod de Matteo 11903, AUCUN geste de prod fait (checkpoint avant /clear)
+
+- Go 11903 (« Oui go prod ! », sur la reco de Jarvis 11901 : prod avec D2 connu, B26 en tête du prochain passage).
+  Gestes de prod (volume, variable, merge) **après le /clear, sur la relance de Jarvis**.
+- PR #245 `feat/b16-b17-cs-ciel-b23` -> `main`, prête (pas brouillon), poussée ; CI verte sur bb604516 (pytest
+  bloquant) ; Railway a monté l'environnement de PR `orientia-api-orientai-pr-245` (pas la prod).
+- Procédure : `docs/couverture/PROCEDURE-prod-b16-b17.md` (dossier neuf `base_c_20261008_b16b17/`, base
+  `data/processed/base_etape_c.sqlite` 943d7a1d9d2d, 66 404 352 octets, et son manifeste ; variable en
+  `--skip-deploys` puis merge `--match-head-commit` ; retour arrière vers `base_c_20261008_lot4/`).
+- `docs/prod/empreintes_attendues.json` porte 1f2ad237465a / 943d7a1d9d2d / f6caa8588d94 (6a213bb0).
+
 ## 08/10/2026, soir : suite du rebanc B16/B17 FAITE (go 11894, A à D), hors prod (ordre 2026-10-08-1350)
 
 **Prod inchangée** : v2i `87e8d08850af`, base `0174aadc8313`. Branche `feat/b16-b17-cs-ciel-b23` du worktree
