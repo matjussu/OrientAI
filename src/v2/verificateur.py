@@ -78,7 +78,7 @@ import re
 
 from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
 
-SABOTAGES = ("compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_passer", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
+SABOTAGES = ("compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_passer", "predecesseur_contexte_ligne", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
              "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer",
              "metier_laisse_passer", "noms_libelles_seuls",
              "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
@@ -179,12 +179,42 @@ def _contexte(ligne: str, texte: str) -> str:
     return ligne
 
 
-def _faute_de_libelle(porteur: dict, contexte: str) -> str | None:
-    """Ce que la phrase contredit dans le libellé ou la portée du porteur, ou None."""
+def _contexte_predecesseur(ligne: str, texte: str) -> str:
+    """B17, correctif (Matteo 11887) : où un taux du SN peut être dit du SN. La ligne du chiffre, son paragraphe (lignes
+    non vides contiguës, l'en-tête d'un tableau compris) et, pour une ligne de liste ou de tableau, la ligne qui
+    introduit la liste : la dernière ligne ordinaire au-dessus, en remontant les lignes vides, les lignes de liste et
+    les sous-titres, comme l'intro de C5. Mesure du rebanc du 08/10 : 9 brouillons relevés à tort, le SN nommé dans
+    cette phrase (« Ces chiffres concernent le BTS Systèmes numériques [...] : » puis « - Taux d'emploi : 47 % »)."""
+    if _sabotage() == "predecesseur_contexte_ligne":
+        return _contexte(ligne, texte)
+    lignes = texte.split("\n")
+    i = next((k for k, lg in enumerate(lignes) if lg.strip() == ligne.strip()), None)
+    if i is None:
+        return _contexte(ligne, texte)
+    a, b = i, i
+    while a > 0 and lignes[a - 1].strip():
+        a -= 1
+    while b + 1 < len(lignes) and lignes[b + 1].strip():
+        b += 1
+    morceaux = lignes[a:b + 1]
+    if _EST_PUCE.match(ligne) or ligne.strip().startswith("|"):
+        j = i - 1
+        while j >= 0 and (not lignes[j].strip() or _EST_PUCE.match(lignes[j]) or lignes[j].strip().startswith("|")
+                          or _TITRE.match(lignes[j])):
+            j -= 1
+        if j >= 0:
+            morceaux = [lignes[j], *morceaux]
+    return "\n".join(morceaux)
+
+
+def _faute_de_libelle(porteur: dict, contexte: str, large: str | None = None) -> str | None:
+    """Ce que la phrase contredit dans le libellé ou la portée du porteur, ou None. `large` : le contexte de la règle du
+    prédécesseur (`_contexte_predecesseur`), les autres portées lisent `contexte`."""
     lib = (porteur.get("libelle") or "").lower()
     if porteur.get("portee") == "nationale" and not _NATIONAL.search(contexte):
         return "chiffre national, dis-le national"
-    if (porteur.get("portee") == "predecesseur" and not (_PREDECESSEUR.search(contexte) or _SIGLE_SN.search(contexte))
+    vu = large if large is not None else contexte
+    if (porteur.get("portee") == "predecesseur" and not (_PREDECESSEUR.search(vu) or _SIGLE_SN.search(vu))
             and _sabotage() != "predecesseur_laisse_passer"):
         return ("chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un "
                 "chiffre du CIEL")
@@ -205,7 +235,9 @@ def mal_nommes(texte: str, adosses: list[dict], valeurs: list[dict]) -> list[dic
     for c in adosses:
         porteurs = [v for v in valeurs if v["unite"] == c["unite"] and abs(v["valeur"] - c["valeur"]) <= TOLERANCE[c["unite"]]]
         ctx = _contexte(c["ligne"], texte)
-        fautes = [_faute_de_libelle(p, ctx) for p in porteurs]
+        large = _contexte_predecesseur(c["ligne"], texte) if any(p.get("portee") == "predecesseur" for p in porteurs) \
+            else None
+        fautes = [_faute_de_libelle(p, ctx, large) for p in porteurs]
         if porteurs and all(fautes):
             p = porteurs[0]
             out.append({"valeur": c["valeur"], "unite": c["unite"], "ligne": c["ligne"], "faute": fautes[0],

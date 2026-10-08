@@ -240,3 +240,27 @@ def test_un_taux_ordinaire_n_est_pas_concerne():
     val = [{**VAL[0], "portee": None}]
     v = vf.verifier("Le BTS CIEL affiche 61 % d'emploi.", val)
     assert not vf.mal_nommes("Le BTS CIEL affiche 61 % d'emploi.", v["adosses"], val)
+
+
+# ── B17, correctif (Matteo 11887) : le SN nommé dans l'introduction de la liste ou dans le paragraphe ───────────────
+INTRO_SN = ("Ces chiffres concernent le BTS Systèmes numériques option A, le prédécesseur du BTS CIEL option A :\n"
+            "- Taux d'emploi à 6 mois : 61 %\n- Poursuite d'études : 45 %")
+
+
+def test_sn_nomme_dans_l_introduction_de_la_liste_passe():
+    assert not _mal(INTRO_SN)
+    assert not _mal("**Insertion**\n\nLe BTS SN, son prédécesseur, affichait :\n\n**Option A**\n- Taux d'emploi : 61 %")
+
+
+def test_sn_nomme_dans_le_paragraphe_passe():
+    assert not _mal("Pour le BTS SN de ce lycée, prédécesseur du CIEL, le taux d'emploi à 6 mois était de 61 %.")
+
+
+def test_introduction_sans_sn_reste_relevee():
+    assert _mal(INTRO_SN.replace("le BTS Systèmes numériques option A, le prédécesseur du BTS CIEL option A",
+                                 "ce BTS"))
+
+
+def test_levier_predecesseur_contexte_ligne(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "predecesseur_contexte_ligne")
+    assert _mal(INTRO_SN)
