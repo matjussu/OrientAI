@@ -16,7 +16,7 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
-## 08/10/2026, 16h UTC : checkpoint avant /clear, go de Matteo 11894 sur PROPOSITION-suite-rebanc.md (cfabbff5), RIEN DE CODÉ (ordre 2026-10-08-1350)
+## 08/10/2026, 16h Paris (14h UTC) : checkpoint avant /clear, go de Matteo 11894 sur PROPOSITION-suite-rebanc.md (cfabbff5), RIEN DE CODÉ (ordre 2026-10-08-1350)
 
 **Prod inchangée** : v2i `87e8d08850af`, base `0174aadc8313`.
 - Worktree `~/projets/OrientIA-wt-metiers`, branche `feat/b16-b17-cs-ciel-b23`, **non poussée, aucune PR**. Tête : le
