@@ -31,8 +31,8 @@ dernier geste Railway (variable et merge) vient de lui en direct, comme le 07/10
   K5 : 56 appels `metiers` des deux bancs, 45 identiques à l'octet, les 11 autres nomment un diplôme du lot 4 refusé
   avant).
 - **B1 du rebanc non tenu** (limite de voie de MET.51 absente des réponses N6 et N7) ; **départ en prod soumis à la
-  décision de Matteo sur la reco de Jarvis 11835** (règle « omission » au backlog, prod avec le correctif 2), pas encore
-  rendue au 08/10, 09h41 UTC. Le correctif 1 a été refusé (11831, 11833 : aucune phrase insérée par le code) ; la suite
+  décision de Matteo sur la reco de Jarvis 11835** (règle « omission » au backlog, prod avec le correctif 2) : rendue
+  en 11836 (« Oui très bien je suis d'accord go pour la prod »), relayée par Jarvis le 08/10 à 09h44 UTC. Le correctif 1 a été refusé (11831, 11833 : aucune phrase insérée par le code) ; la suite
   est au backlog (B18).
 
 ## 1. État à relever avant le go (lecture seule)
