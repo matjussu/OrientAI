@@ -1,0 +1,535 @@
+{
+ "code": "<git archive>/src/v2/outils.py",
+ "base": "data/processed/base_etape_c.sqlite",
+ "cyb": "psup:40058",
+ "sno": "psup:33625",
+ "cas": [
+  {
+   "cs": "cyber",
+   "formulation": "nom complet",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "certificat de spécialisation cybersécurité"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": true,
+   "texte": "Métiers de CS cybersécurité : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS cybersécurité (certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an ; Onisep, Idéo-Actions) :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-7a4fa4e6]] installateur/trice en télécoms (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 3)\n- [[m-eb517180]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 18)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "cs": "cyber",
+   "formulation": "sigle",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "CS cybersécurité"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": true,
+   "texte": "Métiers de CS cybersécurité : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS cybersécurité (certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an ; Onisep, Idéo-Actions) :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-7a4fa4e6]] installateur/trice en télécoms (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 3)\n- [[m-eb517180]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 18)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "cs": "cyber",
+   "formulation": "sigle court",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "CS cyber"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "erreur : « CS cyber » ne nomme aucun certificat de spécialisation de ma base ; ceux de ma base : ['CS cybersécurité', 'CS services numériques aux organisations']"
+  },
+  {
+   "cs": "cyber",
+   "formulation": "par la fiche",
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:40058"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 1,
+   "fiches_rendues": 1,
+   "nomme_cs": true,
+   "dit_duree": true,
+   "texte": "Métiers de [psup:40058] Certificat de Spécialisation - Cybersécurité : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS cybersécurité (certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an ; Onisep, Idéo-Actions) :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-7a4fa4e6]] installateur/trice en télécoms (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 3)\n- [[m-eb517180]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 18)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "cs": "cyber",
+   "formulation": "c'est un BTS ?",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS cybersécurité"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": false,
+   "dit_duree": false,
+   "texte": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »"
+  },
+  {
+   "cs": "sno",
+   "formulation": "nom complet",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "certificat de spécialisation services numériques aux organisations"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": true,
+   "texte": "Métiers de CS services numériques aux organisations : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS services numériques aux organisations (certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an (32 formations), 2 ans (1 formation) ; Onisep, Idéo-Actions) :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-0d50c106]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 18)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "cs": "sno",
+   "formulation": "sigle",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "CS services numériques aux organisations"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": true,
+   "texte": "Métiers de CS services numériques aux organisations : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS services numériques aux organisations (certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an (32 formations), 2 ans (1 formation) ; Onisep, Idéo-Actions) :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-0d50c106]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 18)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "cs": "sno",
+   "formulation": "sigle de filière",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "CS SNO"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "erreur : « CS SNO » ne nomme aucun certificat de spécialisation de ma base ; ceux de ma base : ['CS cybersécurité', 'CS services numériques aux organisations']"
+  },
+  {
+   "cs": "sno",
+   "formulation": "par la fiche",
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:33625"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 1,
+   "fiches_rendues": 1,
+   "nomme_cs": true,
+   "dit_duree": true,
+   "texte": "Métiers de [psup:33625] Certificat de Spécialisation - Services numériques aux organisations : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS services numériques aux organisations (certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an (32 formations), 2 ans (1 formation) ; Onisep, Idéo-Actions) :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-0d50c106]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 18)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "cs": "sno",
+   "formulation": "c'est un BTS ?",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS services numériques aux organisations"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": false,
+   "dit_duree": false,
+   "texte": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »"
+  },
+  {
+   "cs": "cyber",
+   "formulation": "nom complet",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "certificat de spécialisation cybersécurité"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 20,
+   "fiches_rendues": 20,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"filieres\": [\"Cybersécurité\"], \"intitule_contient\": \"certificat de spécialisation cybersécurité\", \"intitule_regle\": \"certificat de spécialisation nommé : sa filière exacte et l'intitulé « Certificat de Spécialisation »\"}\n43 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:40058] Certificat de Spécialisation - Cybersécurité | LPO ARAGON-PICASSO | Givors : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 38 % (session 2025, S2)\n- [psup:42622] Certificat de Spécialisation - Cybersécurité | Lycée Chevalier Saint-Georges | Les Abymes : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 89 % (session 2025, S2)\n- [psup:42630] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Coetlogon | Rennes : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 42 % (session 2025, S2)\n- [psup:42670] Certificat de Spécialisation - Cybersécurité | Lycée Costebelle | Hyères : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 47 % (session 2025, S2)\n- [psup:42685] Certificat de Spécialisation - Cybersécurité | Lycée Nelson Mandela | Poitiers : Places : 10 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:42707] Certificat de Spécialisation - Cybersécurité | Lycée Polyvalent Chevrollier | Angers : Places : 10 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 68 % (session 2025, S2)\n- [psup:42708] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Nicolas Appert | Orvault : Places : 8 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 42 % (session 2025, S2)\n- [psup:42709] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Gustave Ferrie | Paris : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 30 % (session 2025, S2)\n- [psup:42710] Certificat de Spécialisation - Cybersécurité | Lycée Louis Armand | Paris : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 34 % (session 2025, S2)\n- [psup:42722] Certificat de Spécialisation - Cybersécurité | LPO LYCEE DES METIERS ALGOUD - LAFFEMAS | Valence : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 62 % (session 2025, S2)\n- [psup:42726] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Leonard De Vinci | Bagneux : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 15 % (session 2025, S2)\n- [psup:43271] Certificat de Spécialisation - Cybersécurité | Lycée des métiers Jacques Brel | Lormont : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 18 % (session 2025, S2)\n- [psup:43297] Certificat de Spécialisation - Cybersécurité | Lycée Maryse Bastie | Limoges : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 75 % (session 2025, S2)\n- [psup:43458] Certificat de Spécialisation - Cybersécurité | Lycée professionnel des métiers Jules Raimu | Nîmes : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 43 % (session 2025, S2)\n- [psup:43564] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Jean Moulin | Béziers : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 37 % (session 2025, S2)\n- [psup:44314] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Ampere | Marseille : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 57 % (session 2025, S2)\n- [psup:44315] Certificat de Spécialisation - Cybersécurité | Lycée Philippe de Girard | Avignon : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:44323] Certificat de Spécialisation - Cybersécurité | Lycée Jean Monnet - Mermoz | Aurillac : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 26 % (session 2025, S2)\n- [psup:44430] Certificat de Spécialisation - Cybersécurité | Lycée professionnel des Métiers Jean-Baptiste Clément | Sedan : Places : 6 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:45074] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Simone de Beauvoir | Gragnague : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 56 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  },
+  {
+   "cs": "cyber",
+   "formulation": "sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "CS cybersécurité"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 20,
+   "fiches_rendues": 20,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"filieres\": [\"Cybersécurité\"], \"intitule_contient\": \"CS cybersécurité\", \"intitule_regle\": \"certificat de spécialisation nommé : sa filière exacte et l'intitulé « Certificat de Spécialisation »\"}\n43 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:40058] Certificat de Spécialisation - Cybersécurité | LPO ARAGON-PICASSO | Givors : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 38 % (session 2025, S2)\n- [psup:42622] Certificat de Spécialisation - Cybersécurité | Lycée Chevalier Saint-Georges | Les Abymes : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 89 % (session 2025, S2)\n- [psup:42630] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Coetlogon | Rennes : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 42 % (session 2025, S2)\n- [psup:42670] Certificat de Spécialisation - Cybersécurité | Lycée Costebelle | Hyères : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 47 % (session 2025, S2)\n- [psup:42685] Certificat de Spécialisation - Cybersécurité | Lycée Nelson Mandela | Poitiers : Places : 10 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:42707] Certificat de Spécialisation - Cybersécurité | Lycée Polyvalent Chevrollier | Angers : Places : 10 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 68 % (session 2025, S2)\n- [psup:42708] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Nicolas Appert | Orvault : Places : 8 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 42 % (session 2025, S2)\n- [psup:42709] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Gustave Ferrie | Paris : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 30 % (session 2025, S2)\n- [psup:42710] Certificat de Spécialisation - Cybersécurité | Lycée Louis Armand | Paris : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 34 % (session 2025, S2)\n- [psup:42722] Certificat de Spécialisation - Cybersécurité | LPO LYCEE DES METIERS ALGOUD - LAFFEMAS | Valence : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 62 % (session 2025, S2)\n- [psup:42726] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Leonard De Vinci | Bagneux : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 15 % (session 2025, S2)\n- [psup:43271] Certificat de Spécialisation - Cybersécurité | Lycée des métiers Jacques Brel | Lormont : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 18 % (session 2025, S2)\n- [psup:43297] Certificat de Spécialisation - Cybersécurité | Lycée Maryse Bastie | Limoges : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 75 % (session 2025, S2)\n- [psup:43458] Certificat de Spécialisation - Cybersécurité | Lycée professionnel des métiers Jules Raimu | Nîmes : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 43 % (session 2025, S2)\n- [psup:43564] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Jean Moulin | Béziers : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 37 % (session 2025, S2)\n- [psup:44314] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Ampere | Marseille : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 57 % (session 2025, S2)\n- [psup:44315] Certificat de Spécialisation - Cybersécurité | Lycée Philippe de Girard | Avignon : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:44323] Certificat de Spécialisation - Cybersécurité | Lycée Jean Monnet - Mermoz | Aurillac : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 26 % (session 2025, S2)\n- [psup:44430] Certificat de Spécialisation - Cybersécurité | Lycée professionnel des Métiers Jean-Baptiste Clément | Sedan : Places : 6 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:45074] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Simone de Beauvoir | Gragnague : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 56 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  },
+  {
+   "cs": "cyber",
+   "formulation": "filière",
+   "outil": "chercher_formations",
+   "arguments": {
+    "filieres": [
+     "Cybersécurité"
+    ]
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 20,
+   "fiches_rendues": 20,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"filieres\": [\"Cybersécurité\"]}\n43 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:40058] Certificat de Spécialisation - Cybersécurité | LPO ARAGON-PICASSO | Givors : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 38 % (session 2025, S2)\n- [psup:42622] Certificat de Spécialisation - Cybersécurité | Lycée Chevalier Saint-Georges | Les Abymes : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 89 % (session 2025, S2)\n- [psup:42630] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Coetlogon | Rennes : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 42 % (session 2025, S2)\n- [psup:42670] Certificat de Spécialisation - Cybersécurité | Lycée Costebelle | Hyères : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 47 % (session 2025, S2)\n- [psup:42685] Certificat de Spécialisation - Cybersécurité | Lycée Nelson Mandela | Poitiers : Places : 10 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:42707] Certificat de Spécialisation - Cybersécurité | Lycée Polyvalent Chevrollier | Angers : Places : 10 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 68 % (session 2025, S2)\n- [psup:42708] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Nicolas Appert | Orvault : Places : 8 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 42 % (session 2025, S2)\n- [psup:42709] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Gustave Ferrie | Paris : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 30 % (session 2025, S2)\n- [psup:42710] Certificat de Spécialisation - Cybersécurité | Lycée Louis Armand | Paris : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 34 % (session 2025, S2)\n- [psup:42722] Certificat de Spécialisation - Cybersécurité | LPO LYCEE DES METIERS ALGOUD - LAFFEMAS | Valence : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 62 % (session 2025, S2)\n- [psup:42726] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Leonard De Vinci | Bagneux : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 15 % (session 2025, S2)\n- [psup:43271] Certificat de Spécialisation - Cybersécurité | Lycée des métiers Jacques Brel | Lormont : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 18 % (session 2025, S2)\n- [psup:43297] Certificat de Spécialisation - Cybersécurité | Lycée Maryse Bastie | Limoges : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 75 % (session 2025, S2)\n- [psup:43458] Certificat de Spécialisation - Cybersécurité | Lycée professionnel des métiers Jules Raimu | Nîmes : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 43 % (session 2025, S2)\n- [psup:43564] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Jean Moulin | Béziers : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 37 % (session 2025, S2)\n- [psup:44314] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Ampere | Marseille : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 57 % (session 2025, S2)\n- [psup:44315] Certificat de Spécialisation - Cybersécurité | Lycée Philippe de Girard | Avignon : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:44323] Certificat de Spécialisation - Cybersécurité | Lycée Jean Monnet - Mermoz | Aurillac : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 26 % (session 2025, S2)\n- [psup:44430] Certificat de Spécialisation - Cybersécurité | Lycée professionnel des Métiers Jean-Baptiste Clément | Sedan : Places : 6 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:45074] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Simone de Beauvoir | Gragnague : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 56 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  },
+  {
+   "cs": "cyber",
+   "formulation": "c'est un BTS ? (types bts)",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "cybersécurité"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 20,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"intitule_contient\": \"cybersécurité\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n50 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Jules Ferry | Versailles : Places : 29 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 15 % (session 2025, S2)\n- [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Jules Ferry | Versailles : Places : 29 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 31 % (session 2025, S2)\n- [psup:10139] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Institut Catholique Supérieur Saint André | Niort : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 45 % (session 2025, S2)\n- [psup:10191] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Edouard Branly | Amiens : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 46 % (session 2025, S2)\n- [psup:10192] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Edouard Branly | Amiens : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 52 % (session 2025, S2)\n- [psup:10239] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée La Providence | Amiens : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 65 % (session 2025, S2)\n- [psup:10260] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Louis Rascol | Albi : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 53 % (session 2025, S2)\n- [psup:10263] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Louis Rascol | Albi : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 74 % (session 2025, S2)\n- [psup:10317] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Antoine Bourdelle | Montauban : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 75 % (session 2025, S2)\n- [psup:10334] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée de Lorgues - Thomas Edison | Lorgues : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 47 % (session 2025, S2)\n- [psup:10408] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Rouvière | Toulon : Places : 21 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 46 % (session 2025, S2)\n- [psup:10422] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Philippe de Girard | Avignon : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 47 % (session 2025, S2)\n- [psup:10431] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Alphonse Benoit | L'Isle-sur-la-Sorgue : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 43 % (session 2025, S2)\n- [psup:10432] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Alphonse Benoit | L'Isle-sur-la-Sorgue : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 46 % (session 2025, S2)\n- [psup:10463] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Polyvalent Privé Saint Jean Baptiste la Salle | Avignon : Places : 18 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 53 % (session 2025, S2)\n- [psup:10493] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Ensemble scolaire Saint- Gabriel Saint- Michel | Saint-Laurent-sur-Sèvre : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 80 % (session 2025, S2)\n- [psup:10494] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Ensemble scolaire Saint- Gabriel Saint- Michel | Saint-Laurent-sur-Sèvre : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 77 % (session 2025, S2)\n- [psup:10546] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | LGT Jean de Lattre de Tassigny | La Roche-sur-Yon : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 35 % (session 2025, S2)\n- [psup:10548] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | LGT Jean de Lattre de Tassigny | La Roche-sur-Yon : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 67 % (session 2025, S2)\n- [psup:10591] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Nelson Mandela | Poitiers : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 58 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nCertificats de spécialisation : 43 fiche(s) de la filière « Cybersécurité » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut."
+  },
+  {
+   "cs": "cyber",
+   "formulation": "type autre",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "autre"
+    ],
+    "intitule_contient": "cybersécurité"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "erreur : paramètres invalides : types.0 : Input should be 'pass', 'las', 'licence', 'but', 'bts', 'cpge', 'cupge', 'ifsi', 'diplome_sante', 'ecole_ingenieur', 'titre_pro' or 'cs' ; valeurs proches : ['but', 'titre_pro', 'cupge']"
+  },
+  {
+   "cs": "cyber",
+   "formulation": "type cs",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "cs"
+    ],
+    "intitule_contient": "cybersécurité"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 20,
+   "fiches_rendues": 20,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"cs\"], \"intitule_contient\": \"cybersécurité\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n43 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:40058] Certificat de Spécialisation - Cybersécurité | LPO ARAGON-PICASSO | Givors : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 38 % (session 2025, S2)\n- [psup:42622] Certificat de Spécialisation - Cybersécurité | Lycée Chevalier Saint-Georges | Les Abymes : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 89 % (session 2025, S2)\n- [psup:42630] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Coetlogon | Rennes : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 42 % (session 2025, S2)\n- [psup:42670] Certificat de Spécialisation - Cybersécurité | Lycée Costebelle | Hyères : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 47 % (session 2025, S2)\n- [psup:42685] Certificat de Spécialisation - Cybersécurité | Lycée Nelson Mandela | Poitiers : Places : 10 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:42707] Certificat de Spécialisation - Cybersécurité | Lycée Polyvalent Chevrollier | Angers : Places : 10 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 68 % (session 2025, S2)\n- [psup:42708] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Nicolas Appert | Orvault : Places : 8 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 42 % (session 2025, S2)\n- [psup:42709] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Gustave Ferrie | Paris : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 30 % (session 2025, S2)\n- [psup:42710] Certificat de Spécialisation - Cybersécurité | Lycée Louis Armand | Paris : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 34 % (session 2025, S2)\n- [psup:42722] Certificat de Spécialisation - Cybersécurité | LPO LYCEE DES METIERS ALGOUD - LAFFEMAS | Valence : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 62 % (session 2025, S2)\n- [psup:42726] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Leonard De Vinci | Bagneux : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 15 % (session 2025, S2)\n- [psup:43271] Certificat de Spécialisation - Cybersécurité | Lycée des métiers Jacques Brel | Lormont : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 18 % (session 2025, S2)\n- [psup:43297] Certificat de Spécialisation - Cybersécurité | Lycée Maryse Bastie | Limoges : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 75 % (session 2025, S2)\n- [psup:43458] Certificat de Spécialisation - Cybersécurité | Lycée professionnel des métiers Jules Raimu | Nîmes : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 43 % (session 2025, S2)\n- [psup:43564] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Jean Moulin | Béziers : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 37 % (session 2025, S2)\n- [psup:44314] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Ampere | Marseille : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 57 % (session 2025, S2)\n- [psup:44315] Certificat de Spécialisation - Cybersécurité | Lycée Philippe de Girard | Avignon : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:44323] Certificat de Spécialisation - Cybersécurité | Lycée Jean Monnet - Mermoz | Aurillac : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 26 % (session 2025, S2)\n- [psup:44430] Certificat de Spécialisation - Cybersécurité | Lycée professionnel des Métiers Jean-Baptiste Clément | Sedan : Places : 6 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:45074] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Simone de Beauvoir | Gragnague : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 56 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  },
+  {
+   "cs": "sno",
+   "formulation": "nom complet",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "certificat de spécialisation services numériques aux organisations"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 20,
+   "fiches_rendues": 20,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"filieres\": [\"Services numériques aux organisations\"], \"intitule_contient\": \"certificat de spécialisation services numériques aux organisations\", \"intitule_regle\": \"certificat de spécialisation nommé : sa filière exacte et l'intitulé « Certificat de Spécialisation »\"}\n39 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:33625] Certificat de Spécialisation - Services numériques aux organisations | Lycée Champlain | Chennevières-sur-Marne : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 19 % (session 2025, S2)\n- [psup:33720] Certificat de Spécialisation - Services numériques aux organisations | Lycée Raymond Naves | Toulouse : Places : 20 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 17 % (session 2025, S2)\n- [psup:33817] Certificat de Spécialisation - Services numériques aux organisations | Lycée Auguste Blanqui | Saint-Ouen-sur-Seine : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 55 % (session 2025, S2)\n- [psup:33865] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Henri Brulle | Libourne : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 49 % (session 2025, S2)\n- [psup:33872] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Ducharmoy | Saint-Claude : Places : 16 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:33910] Certificat de Spécialisation - Services numériques aux organisations | Lycée Jean ZAY | Orléans : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:34384] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel de Faaa | Faaa : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 94 % (session 2025, S2)\n- [psup:34979] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Lumina Sophie | Schœlcher : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 78 % (session 2025, S2)\n- [psup:35008] Certificat de Spécialisation - Services numériques aux organisations | Lycée du Pays de Saint Omer (LYPSO) | Saint-Omer : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 63 % (session 2025, S2)\n- [psup:35010] Certificat de Spécialisation - Services numériques aux organisations | Lycée des métiers René Cassin | Strasbourg : Places : 14 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 47 % (session 2025, S2)\n- [psup:35024] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Rene Cassin | Paris : Places : 16 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 35 % (session 2025, S2)\n- [psup:36219] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Guynemer | Oloron-Sainte-Marie : Places : 14 places (session 2025, S2) ; Taux d'accès : 21 % (session 2025, S2)\n- [psup:36428] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Isabelle Viviani | Épinal : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 27 % (session 2025, S2)\n- [psup:36429] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Jean Mace | Fameck : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 21 % (session 2025, S2)\n- [psup:36457] Certificat de Spécialisation - Services numériques aux organisations | Lycée Felix Le Dantec | Lannion : Places : 16 places (session 2025, S2) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:36480] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel des Coteaux | Cannes : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 27 % (session 2025, S2)\n- [psup:36493] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Claret | Toulon : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 31 % (session 2025, S2)\n- [psup:36809] Certificat de Spécialisation - Services numériques aux organisations | Lycée Monge | Charleville-Mézières : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 48 % (session 2025, S2)\n- [psup:37710] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Saint-Jean De Montmartre | Paris : Places : 20 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 53 % (session 2025, S2)\n- [psup:39114] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Le Dolmen | Poitiers : Places : 12 places (session 2025, S2) ; Taux d'accès : 65 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  },
+  {
+   "cs": "sno",
+   "formulation": "sigle",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "CS services numériques aux organisations"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 20,
+   "fiches_rendues": 20,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"filieres\": [\"Services numériques aux organisations\"], \"intitule_contient\": \"CS services numériques aux organisations\", \"intitule_regle\": \"certificat de spécialisation nommé : sa filière exacte et l'intitulé « Certificat de Spécialisation »\"}\n39 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:33625] Certificat de Spécialisation - Services numériques aux organisations | Lycée Champlain | Chennevières-sur-Marne : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 19 % (session 2025, S2)\n- [psup:33720] Certificat de Spécialisation - Services numériques aux organisations | Lycée Raymond Naves | Toulouse : Places : 20 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 17 % (session 2025, S2)\n- [psup:33817] Certificat de Spécialisation - Services numériques aux organisations | Lycée Auguste Blanqui | Saint-Ouen-sur-Seine : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 55 % (session 2025, S2)\n- [psup:33865] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Henri Brulle | Libourne : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 49 % (session 2025, S2)\n- [psup:33872] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Ducharmoy | Saint-Claude : Places : 16 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:33910] Certificat de Spécialisation - Services numériques aux organisations | Lycée Jean ZAY | Orléans : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:34384] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel de Faaa | Faaa : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 94 % (session 2025, S2)\n- [psup:34979] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Lumina Sophie | Schœlcher : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 78 % (session 2025, S2)\n- [psup:35008] Certificat de Spécialisation - Services numériques aux organisations | Lycée du Pays de Saint Omer (LYPSO) | Saint-Omer : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 63 % (session 2025, S2)\n- [psup:35010] Certificat de Spécialisation - Services numériques aux organisations | Lycée des métiers René Cassin | Strasbourg : Places : 14 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 47 % (session 2025, S2)\n- [psup:35024] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Rene Cassin | Paris : Places : 16 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 35 % (session 2025, S2)\n- [psup:36219] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Guynemer | Oloron-Sainte-Marie : Places : 14 places (session 2025, S2) ; Taux d'accès : 21 % (session 2025, S2)\n- [psup:36428] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Isabelle Viviani | Épinal : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 27 % (session 2025, S2)\n- [psup:36429] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Jean Mace | Fameck : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 21 % (session 2025, S2)\n- [psup:36457] Certificat de Spécialisation - Services numériques aux organisations | Lycée Felix Le Dantec | Lannion : Places : 16 places (session 2025, S2) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:36480] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel des Coteaux | Cannes : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 27 % (session 2025, S2)\n- [psup:36493] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Claret | Toulon : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 31 % (session 2025, S2)\n- [psup:36809] Certificat de Spécialisation - Services numériques aux organisations | Lycée Monge | Charleville-Mézières : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 48 % (session 2025, S2)\n- [psup:37710] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Saint-Jean De Montmartre | Paris : Places : 20 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 53 % (session 2025, S2)\n- [psup:39114] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Le Dolmen | Poitiers : Places : 12 places (session 2025, S2) ; Taux d'accès : 65 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  },
+  {
+   "cs": "sno",
+   "formulation": "nom sans CS",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "services numériques aux organisations"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": false,
+   "dit_duree": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"intitule_contient\": \"services numériques aux organisations\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n0 formation(s) trouvée(s), liste tronquée aux 20 premières\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le numérique, la santé et les maths, et l'apprentissage seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas »."
+  },
+  {
+   "cs": "sno",
+   "formulation": "filière",
+   "outil": "chercher_formations",
+   "arguments": {
+    "filieres": [
+     "Services numériques aux organisations"
+    ]
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 20,
+   "fiches_rendues": 20,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"filieres\": [\"Services numériques aux organisations\"]}\n39 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:33625] Certificat de Spécialisation - Services numériques aux organisations | Lycée Champlain | Chennevières-sur-Marne : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 19 % (session 2025, S2)\n- [psup:33720] Certificat de Spécialisation - Services numériques aux organisations | Lycée Raymond Naves | Toulouse : Places : 20 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 17 % (session 2025, S2)\n- [psup:33817] Certificat de Spécialisation - Services numériques aux organisations | Lycée Auguste Blanqui | Saint-Ouen-sur-Seine : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 55 % (session 2025, S2)\n- [psup:33865] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Henri Brulle | Libourne : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 49 % (session 2025, S2)\n- [psup:33872] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Ducharmoy | Saint-Claude : Places : 16 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:33910] Certificat de Spécialisation - Services numériques aux organisations | Lycée Jean ZAY | Orléans : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:34384] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel de Faaa | Faaa : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 94 % (session 2025, S2)\n- [psup:34979] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Lumina Sophie | Schœlcher : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 78 % (session 2025, S2)\n- [psup:35008] Certificat de Spécialisation - Services numériques aux organisations | Lycée du Pays de Saint Omer (LYPSO) | Saint-Omer : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 63 % (session 2025, S2)\n- [psup:35010] Certificat de Spécialisation - Services numériques aux organisations | Lycée des métiers René Cassin | Strasbourg : Places : 14 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 47 % (session 2025, S2)\n- [psup:35024] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Rene Cassin | Paris : Places : 16 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 35 % (session 2025, S2)\n- [psup:36219] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Guynemer | Oloron-Sainte-Marie : Places : 14 places (session 2025, S2) ; Taux d'accès : 21 % (session 2025, S2)\n- [psup:36428] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Isabelle Viviani | Épinal : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 27 % (session 2025, S2)\n- [psup:36429] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Jean Mace | Fameck : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 21 % (session 2025, S2)\n- [psup:36457] Certificat de Spécialisation - Services numériques aux organisations | Lycée Felix Le Dantec | Lannion : Places : 16 places (session 2025, S2) ; Taux d'accès : 51 % (session 2025, S2)\n- [psup:36480] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel des Coteaux | Cannes : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 27 % (session 2025, S2)\n- [psup:36493] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Claret | Toulon : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 31 % (session 2025, S2)\n- [psup:36809] Certificat de Spécialisation - Services numériques aux organisations | Lycée Monge | Charleville-Mézières : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 48 % (session 2025, S2)\n- [psup:37710] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Saint-Jean De Montmartre | Paris : Places : 20 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 53 % (session 2025, S2)\n- [psup:39114] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Le Dolmen | Poitiers : Places : 12 places (session 2025, S2) ; Taux d'accès : 65 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  },
+  {
+   "cs": "sno",
+   "formulation": "c'est un BTS ? (types bts, D2)",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "bts"
+    ],
+    "intitule_contient": "services numériques aux organisations"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"intitule_contient\": \"services numériques aux organisations\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n0 formation(s) trouvée(s), liste tronquée aux 20 premières\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le numérique, la santé et les maths, et l'apprentissage seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas ».\nCertificats de spécialisation : 39 fiche(s) de la filière « Services numériques aux organisations » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut."
+  },
+  {
+   "cs": "sno",
+   "formulation": "c'est un BTS ? (types bts, filière)",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "bts"
+    ],
+    "filieres": [
+     "Services numériques aux organisations"
+    ]
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"filieres\": [\"Services numériques aux organisations\"]}\n0 formation(s) trouvée(s)\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le numérique, la santé et les maths, et l'apprentissage seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas ».\nCertificats de spécialisation : 39 fiche(s) de la filière « Services numériques aux organisations » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut."
+  },
+  {
+   "cs": "sno",
+   "formulation": "type autre",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "autre"
+    ],
+    "filieres": [
+     "Services numériques aux organisations"
+    ]
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "erreur : paramètres invalides : types.0 : Input should be 'pass', 'las', 'licence', 'but', 'bts', 'cpge', 'cupge', 'ifsi', 'diplome_sante', 'ecole_ingenieur', 'titre_pro' or 'cs' ; valeurs proches : ['but', 'titre_pro', 'cupge']"
+  },
+  {
+   "cs": "sno",
+   "formulation": "lister les filières BTS (D2)",
+   "outil": "lister_valeurs",
+   "arguments": {
+    "champ": "filiere",
+    "types": [
+     "bts"
+    ]
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": false,
+   "dit_duree": false,
+   "texte": "filiere : Biologie médicale (36) ; Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (296) ; Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (162) ; Diététique et nutrition (38) ; Opticien-Lunetier (30) ; Prothésiste dentaire (7) ; Services informatiques aux organisations (416)"
+  },
+  {
+   "cs": "tous",
+   "formulation": "lister les types",
+   "outil": "lister_valeurs",
+   "arguments": {
+    "champ": "type"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "type : autre (140) ; bts (985) ; but (131) ; cpge (485) ; cs (82) ; cupge (14) ; diplome_sante (185) ; ecole_ingenieur (40) ; ifsi (344) ; las (513) ; licence (284) ; master (480) ; pass (287) ; titre_pro (57)"
+  },
+  {
+   "cs": "cyber",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "certificat de spécialisation cybersécurité"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 10,
+   "fiches_rendues": 10,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:40058] Certificat de Spécialisation - Cybersécurité | LPO ARAGON-PICASSO | Givors (score 1.0)\n- [psup:42622] Certificat de Spécialisation - Cybersécurité | Lycée Chevalier Saint-Georges | Les Abymes (score 1.0)\n- [psup:42630] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Coetlogon | Rennes (score 1.0)\n- [psup:42670] Certificat de Spécialisation - Cybersécurité | Lycée Costebelle | Hyères (score 1.0)\n- [psup:42685] Certificat de Spécialisation - Cybersécurité | Lycée Nelson Mandela | Poitiers (score 1.0)\n- [psup:42707] Certificat de Spécialisation - Cybersécurité | Lycée Polyvalent Chevrollier | Angers (score 1.0)\n- [psup:42708] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Nicolas Appert | Orvault (score 1.0)\n- [psup:42709] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Gustave Ferrie | Paris (score 1.0)\n- [psup:42710] Certificat de Spécialisation - Cybersécurité | Lycée Louis Armand | Paris (score 1.0)\n- [psup:42722] Certificat de Spécialisation - Cybersécurité | LPO LYCEE DES METIERS ALGOUD - LAFFEMAS | Valence (score 1.0)\n43 candidats ont le même score que le 10e, dont 33 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "cs": "cyber",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "CS cybersécurité"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 10,
+   "fiches_rendues": 10,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:40058] Certificat de Spécialisation - Cybersécurité | LPO ARAGON-PICASSO | Givors (score 0.5)\n- [psup:42622] Certificat de Spécialisation - Cybersécurité | Lycée Chevalier Saint-Georges | Les Abymes (score 0.5)\n- [psup:42630] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Coetlogon | Rennes (score 0.5)\n- [psup:42670] Certificat de Spécialisation - Cybersécurité | Lycée Costebelle | Hyères (score 0.5)\n- [psup:42685] Certificat de Spécialisation - Cybersécurité | Lycée Nelson Mandela | Poitiers (score 0.5)\n- [psup:42707] Certificat de Spécialisation - Cybersécurité | Lycée Polyvalent Chevrollier | Angers (score 0.5)\n- [psup:42708] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Nicolas Appert | Orvault (score 0.5)\n- [psup:42709] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Gustave Ferrie | Paris (score 0.5)\n- [psup:42710] Certificat de Spécialisation - Cybersécurité | Lycée Louis Armand | Paris (score 0.5)\n- [psup:42722] Certificat de Spécialisation - Cybersécurité | LPO LYCEE DES METIERS ALGOUD - LAFFEMAS | Valence (score 0.5)\n43 candidats ont le même score que le 10e, dont 33 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "cs": "cyber",
+   "formulation": "c'est un BTS ? (types bts)",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "cybersécurité",
+    "types": [
+     "bts"
+    ]
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 10,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:10139] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Institut Catholique Supérieur Saint André | Niort (score 1.0)\n- [psup:10191] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Edouard Branly | Amiens (score 1.0)\n- [psup:10192] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Edouard Branly | Amiens (score 1.0)\n- [psup:10239] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée La Providence | Amiens (score 1.0)\n- [psup:10260] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Louis Rascol | Albi (score 1.0)\n- [psup:10263] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Louis Rascol | Albi (score 1.0)\n- [psup:10317] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Antoine Bourdelle | Montauban (score 1.0)\n- [psup:10334] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée de Lorgues - Thomas Edison | Lorgues (score 1.0)\n458 candidats ont le même score que le 10e, dont 448 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).\nCertificats de spécialisation : 43 fiche(s) de la filière « Cybersécurité » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut."
+  },
+  {
+   "cs": "sno",
+   "formulation": "nom complet",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "certificat de spécialisation services numériques aux organisations"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 10,
+   "fiches_rendues": 10,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:33625] Certificat de Spécialisation - Services numériques aux organisations | Lycée Champlain | Chennevières-sur-Marne (score 1.0)\n- [psup:33720] Certificat de Spécialisation - Services numériques aux organisations | Lycée Raymond Naves | Toulouse (score 1.0)\n- [psup:33817] Certificat de Spécialisation - Services numériques aux organisations | Lycée Auguste Blanqui | Saint-Ouen-sur-Seine (score 1.0)\n- [psup:33865] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Henri Brulle | Libourne (score 1.0)\n- [psup:33872] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Ducharmoy | Saint-Claude (score 1.0)\n- [psup:33910] Certificat de Spécialisation - Services numériques aux organisations | Lycée Jean ZAY | Orléans (score 1.0)\n- [psup:34384] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel de Faaa | Faaa (score 1.0)\n- [psup:34979] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Lumina Sophie | Schœlcher (score 1.0)\n- [psup:35008] Certificat de Spécialisation - Services numériques aux organisations | Lycée du Pays de Saint Omer (LYPSO) | Saint-Omer (score 1.0)\n- [psup:35010] Certificat de Spécialisation - Services numériques aux organisations | Lycée des métiers René Cassin | Strasbourg (score 1.0)\n39 candidats ont le même score que le 10e, dont 29 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "cs": "sno",
+   "formulation": "sigle",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "CS services numériques aux organisations"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 10,
+   "fiches_rendues": 10,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:33625] Certificat de Spécialisation - Services numériques aux organisations | Lycée Champlain | Chennevières-sur-Marne (score 0.75)\n- [psup:33720] Certificat de Spécialisation - Services numériques aux organisations | Lycée Raymond Naves | Toulouse (score 0.75)\n- [psup:33817] Certificat de Spécialisation - Services numériques aux organisations | Lycée Auguste Blanqui | Saint-Ouen-sur-Seine (score 0.75)\n- [psup:33865] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Henri Brulle | Libourne (score 0.75)\n- [psup:33872] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Ducharmoy | Saint-Claude (score 0.75)\n- [psup:33910] Certificat de Spécialisation - Services numériques aux organisations | Lycée Jean ZAY | Orléans (score 0.75)\n- [psup:34384] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel de Faaa | Faaa (score 0.75)\n- [psup:34979] Certificat de Spécialisation - Services numériques aux organisations | Lycée professionnel Lumina Sophie | Schœlcher (score 0.75)\n- [psup:35008] Certificat de Spécialisation - Services numériques aux organisations | Lycée du Pays de Saint Omer (LYPSO) | Saint-Omer (score 0.75)\n- [psup:35010] Certificat de Spécialisation - Services numériques aux organisations | Lycée des métiers René Cassin | Strasbourg (score 0.75)\n39 candidats ont le même score que le 10e, dont 29 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "cs": "sno",
+   "formulation": "sigle de filière",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "CS SNO"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 0,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "aucune formation ne correspond à 'CS SNO' ; établissements proches : ['CFA SAINT JOSEPH', 'IFSI SANTEST', 'CFA ITIS', 'CNED', 'IFSI CH St-Omer']. 0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le numérique, la santé et les maths, et l'apprentissage seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas »."
+  },
+  {
+   "cs": "sno",
+   "formulation": "c'est un BTS ? (types bts)",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "services numériques aux organisations",
+    "types": [
+     "bts"
+    ]
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 0,
+   "fiches_rendues": 10,
+   "nomme_cs": true,
+   "dit_duree": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10118] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée Saint Joseph | Bressuire (score 0.67)\n- [psup:10135] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée de la Venise Verte | Niort (score 0.67)\n- [psup:10167] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée des Métiers Édouard Gand | Amiens (score 0.67)\n- [psup:10231] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée Saint Remi | Amiens (score 0.67)\n- [psup:10388] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée Bonaparte | Toulon (score 0.67)\n- [psup:10416] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée Theodore Aubanel | Avignon (score 0.67)\n- [psup:10486] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | LGT Savary de Mauléon | Les Sables-d'Olonne (score 0.67)\n- [psup:10501] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée Notre Dame Du Roc | La Roche-sur-Yon (score 0.67)\n- [psup:10579] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée Guy Chauvet | Loudun (score 0.67)\n- [psup:10596] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée Aliénor d' Aquitaine | Poitiers (score 0.67)\n416 candidats ont le même score que le 10e, dont 406 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).\nCertificats de spécialisation : 39 fiche(s) de la filière « Services numériques aux organisations » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut."
+  },
+  {
+   "cs": "cyber",
+   "formulation": "ça dure combien / c'est quoi",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:40058",
+    "detail": true
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 1,
+   "fiches_rendues": 1,
+   "nomme_cs": true,
+   "dit_duree": true,
+   "texte": "[fiche psup:40058] Certificat de Spécialisation - Cybersécurité | LPO ARAGON-PICASSO | Givors (Rhône) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=40058&typeBac=0&originePc=0\n- Diplôme : CS cybersécurité (certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an ; Onisep, Idéo-Actions)\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Candidats classés par la formation : 114 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites\n- Candidats ayant choisi d'intégrer la formation : 12 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)\n- Candidats ayant postulé : 152 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Candidats ayant pu recevoir une proposition d'admission : 58 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis\n- Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet intitulé). Définition : Ce que coûte la formation : droits, CVEC ou frais publiés, avec la source de chaque montant. Ne dit pas : Le logement et le matériel\n- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Insertion professionnelle : non disponible (aucune source d'insertion par formation rattachée pour ce type de formation). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Accès des terminales (general) : 26 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (pro) : 39 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (techno) : 35 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des admis dès l'ouverture de la phase principale : 0 % (session 2025, S4). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale\n- Part de boursiers : 40 % (session 2025, S4) ; 0 % (session 2024, S5) ; 67 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)\n- Part de filles : 40 % (session 2025, S4) ; 55 % (session 2024, S5) ; 0 % (session 2023, S6). Définition : Part des femmes parmi les admis\n- Part d'admis de la même académie : 100 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies\n- Part mention assez bien : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention bien : 0 % (session 2025, S4) ; 0 % (session 2024, S5) ; 0 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part sans mention : 100 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien : 0 % (session 2025, S4) ; 0 % (session 2024, S5) ; 0 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien avec félicitations : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part de néo-bacheliers : 100 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers\n- Places : 12 places (session 2025, page relevée le 2026-09-25, S2) ; 12 places (session 2024, S5) ; 14 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac général : 33 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 25 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 42 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 38 % (session 2025, S4) ; 83 % (session 2024, S5) ; 95 % (session 2023, S6). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Candidats en phase principale : 258 candidats (session 2024, S5) ; 66 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023"
+  },
+  {
+   "cs": "sno",
+   "formulation": "ça dure combien / c'est quoi",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:33625",
+    "detail": true
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 1,
+   "fiches_rendues": 1,
+   "nomme_cs": true,
+   "dit_duree": true,
+   "texte": "[fiche psup:33625] Certificat de Spécialisation - Services numériques aux organisations | Lycée Champlain | Chennevières-sur-Marne (Val-de-Marne) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33625&typeBac=0&originePc=0\n- Diplôme : CS services numériques aux organisations (certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an (32 formations), 2 ans (1 formation) ; Onisep, Idéo-Actions)\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Candidats classés par la formation : 24 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites\n- Candidats ayant choisi d'intégrer la formation : 5 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)\n- Candidats ayant postulé : 125 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Candidats ayant pu recevoir une proposition d'admission : 24 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis\n- Coût : non disponible (aucune formation Onisep de ce lieu ne correspond à cet intitulé). Définition : Ce que coûte la formation : droits, CVEC ou frais publiés, avec la source de chaque montant. Ne dit pas : Le logement et le matériel\n- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Insertion professionnelle : non disponible (aucune source d'insertion par formation rattachée pour ce type de formation). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Accès des terminales (general) : 9 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (pro) : 74 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (techno) : 17 % (session 2025, S4). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des admis dès l'ouverture de la phase principale : 50 % (session 2025, S4). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale\n- Part de boursiers : 67 % (session 2025, S4) ; 56 % (session 2024, S5) ; 40 % (session 2023, S6). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)\n- Part de filles : 17 % (session 2025, S4) ; 22 % (session 2024, S5) ; 31 % (session 2023, S6). Définition : Part des femmes parmi les admis\n- Part d'admis de la même académie : 100 % (session 2025, S4). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies\n- Part mention assez bien : 50 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention bien : 17 % (session 2025, S4) ; 0 % (session 2024, S5) ; 0 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part sans mention : 33 % (session 2025, S4). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien : 0 % (session 2025, S4) ; 0 % (session 2024, S5) ; 0 % (session 2023, S6). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien avec félicitations : 0 % (session 2025, S4). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part de néo-bacheliers : 100 % (session 2025, S4). Définition : Libellé officiel : % d'admis néo bacheliers\n- Places : 24 places (session 2025, page relevée le 2026-09-25, S2) ; 24 places (session 2024, S5) ; 16 places (session 2023, S6). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac général : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 80 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 20 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 19 % (session 2025, S4) ; 35 % (session 2024, S5) ; 82 % (session 2023, S6). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Candidats en phase principale : 171 candidats (session 2024, S5) ; 72 candidats (session 2023, S6). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Onisep, Idéo-Actions de formation initiale, univers enseignement supérieur ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S5 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023"
+  },
+  {
+   "cs": "sno",
+   "formulation": "essentiel",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:33625"
+   },
+   "erreur": null,
+   "fiches_cs_rendues": 1,
+   "fiches_rendues": 1,
+   "nomme_cs": true,
+   "dit_duree": true,
+   "texte": "[fiche psup:33625] Certificat de Spécialisation - Services numériques aux organisations | Lycée Champlain | Chennevières-sur-Marne (Val-de-Marne) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33625&typeBac=0&originePc=0\n- Diplôme : CS services numériques aux organisations (certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an (32 formations), 2 ans (1 formation) ; Onisep, Idéo-Actions)\n- Candidats ayant postulé : 125 candidats (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Insertion professionnelle : non disponible (aucune source d'insertion par formation rattachée pour ce type de formation). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; 24 places (session 2024, S2) ; 16 places (session 2023, S3). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, bac général : 0 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 80 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 20 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 19 % (session 2025, S4) ; 35 % (session 2024, S2) ; 82 % (session 2023, S3). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- 20 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, Part de filles, Part d'admis de la même académie, et 8 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  }
+ ]
+}
