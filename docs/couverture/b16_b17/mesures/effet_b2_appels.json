@@ -1,0 +1,1610 @@
+[
+{
+"intitule_contient": "actuari",
+"limite": 30
+},
+{
+"intitule_contient": "actuariat",
+"limite": 20
+},
+{
+"intitule_contient": "actu",
+"limite": 20
+},
+{
+"intitule_contient": "assurance",
+"limite": 20
+},
+{
+"intitule_contient": "actu",
+"limite": 10
+},
+{
+"intitule_contient": "MPSI",
+"limite": 5,
+"types": [
+"cpge"
+]
+},
+{
+"intitule_contient": "services numériques",
+"limite": 20
+},
+{
+"intitule_contient": "CIEL",
+"pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "certificat de spécialisation cybersécurité",
+"limite": 20
+},
+{
+"intitule_contient": "cybersécurité",
+"limite": 50,
+"types": [
+"titre_pro"
+]
+},
+{
+"intitule_contient": "services numériques aux organisations",
+"limite": 5,
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "informatiques aux organisations",
+"limite": 5,
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "cybersécurité",
+"types": [
+"titre_pro"
+]
+},
+{
+"intitule_contient": "Services numériques aux organisations",
+"limite": 50
+},
+{
+"apprentissage": true,
+"intitule_contient": "Services numériques aux organisations",
+"limite": 50
+},
+{
+"intitule_contient": "numériques",
+"limite": 50
+},
+{
+"departements": [
+"972"
+],
+"intitule_contient": "numérique",
+"limite": 50
+},
+{
+"intitule_contient": "mathématiques",
+"limite": 20,
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "informatique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+{
+"apprentissage": true,
+"intitule_contient": "électro",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+{
+"apprentissage": true,
+"intitule_contient": "électric",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "INSA",
+"types": [
+"ecole_ingenieur"
+],
+"limite": 20
+},
+{
+"intitule_contient": "Sciences Appliquées",
+"limite": 20
+},
+{
+"communes": [
+"Paris"
+],
+"intitule_contient": "psychologie",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "psychologie",
+"limite": 50,
+"pres_de": "{\"commune\": \"Paris\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "vétérinaire",
+"limite": 30
+},
+{
+"intitule_contient": "architecture",
+"limite": 20
+},
+{
+"intitule_contient": "aéronautique",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "aero",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "aéro",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "spatial",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "chimie",
+"types": [
+"but"
+]
+},
+{
+"communes": [
+"Rennes"
+],
+"intitule_contient": "ECG",
+"types": [
+"cpge"
+]
+},
+{
+"communes": [
+"Rennes"
+],
+"intitule_contient": "MIASHS"
+},
+{
+"intitule_contient": "UX",
+"types": [
+"titre_pro"
+]
+},
+{
+"intitule_contient": "STAPS",
+"types": [
+"las"
+]
+},
+{
+"intitule_contient": "kinésithérapie",
+"limite": 20
+},
+{
+"intitule_contient": "CIEL",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "CIEL",
+"regions": [
+"Bretagne"
+],
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "CIEL",
+"types": [
+"bts"
+]
+},
+{
+"communes": [
+"Villeurbanne"
+],
+"filieres": [
+"Informatique"
+],
+"intitule_contient": "Mathématiques / Informatique",
+"types": [
+"licence"
+]
+},
+{
+"communes": [
+"Villeurbanne"
+],
+"intitule_contient": "Mathématiques / Informatique",
+"types": [
+"licence"
+]
+},
+{
+"apprentissage": true,
+"intitule_contient": "informatique",
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 50}",
+"types": [
+"titre_pro"
+]
+},
+{
+"intitule_contient": "CIEL",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "Orthophonie",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 300}"
+},
+{
+"intitule_contient": "Orthophonie"
+},
+{
+"intitule_contient": "électroradiologie",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+},
+{
+"intitule_contient": "imagerie médicale",
+"limite": 50
+},
+{
+"communes": [
+"Paris"
+],
+"intitule_contient": "psychomotric"
+},
+{
+"intitule_contient": "kiné",
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "masso",
+"limite": 10,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+},
+{
+"intitule_contient": "kinésithérapie",
+"limite": 50,
+"types": [
+"diplome_sante"
+]
+},
+{
+"intitule_contient": "maïeutique",
+"limite": 50,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+{
+"intitule_contient": "sage-femme",
+"limite": 50
+},
+{
+"intitule_contient": "diététique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 100}"
+},
+{
+"intitule_contient": "ergothérapie",
+"limite": 30,
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+},
+{
+"intitule_contient": "ergo",
+"limite": 30,
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+},
+{
+"departements": [
+"59"
+],
+"intitule_contient": "MIASHS"
+},
+{
+"intitule_contient": "MIASHS",
+"limite": 50
+},
+{
+"departements": [
+"59"
+],
+"intitule_contient": "sciences humaines et sociales",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "manipulateur",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"diplome_sante"
+]
+},
+{
+"intitule_contient": "imagerie",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"diplome_sante"
+]
+},
+{
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "double licence",
+"types": [
+"licence"
+]
+},
+{
+"communes": [
+"Grenoble"
+],
+"intitule_contient": "math",
+"types": [
+"licence"
+]
+},
+{
+"apprentissage": true,
+"intitule_contient": "informatique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+{
+"intitule_contient": "MP2I",
+"limite": 10,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 150}",
+"types": [
+"cpge"
+]
+},
+{
+"intitule_contient": "informatique",
+"limite": 15,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "informatique",
+"limite": 15,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"ecole_ingenieur"
+]
+},
+{
+"intitule_contient": "INSA Lyon",
+"types": [
+"ecole_ingenieur"
+]
+},
+{
+"communes": [
+"Villeurbanne",
+"Lyon"
+],
+"intitule_contient": "INSA",
+"types": [
+"ecole_ingenieur"
+]
+},
+{
+"apprentissage": true,
+"intitule_contient": "électr",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 20}",
+"types": [
+"bts"
+]
+},
+{
+"apprentissage": true,
+"intitule_contient": "électrotechnique",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "électrotechnique",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "DNMADE",
+"limite": 10
+},
+{
+"intitule_contient": "arts plastiques",
+"limite": 10,
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "psychologie",
+"types": [
+"las"
+]
+},
+{
+"intitule_contient": "STAPS",
+"limite": 20
+},
+{
+"intitule_contient": "sport",
+"limite": 20
+},
+{
+"intitule_contient": "sport",
+"limite": 20,
+"types": [
+"but",
+"bts"
+]
+},
+{
+"intitule_contient": "animation",
+"limite": 20,
+"types": [
+"but",
+"bts"
+]
+},
+{
+"intitule_contient": "EFREI",
+"limite": 50
+},
+{
+"apprentissage": true,
+"intitule_contient": "EFREI",
+"limite": 50
+},
+{
+"intitule_contient": "vétérinaire",
+"limite": 20
+},
+{
+"intitule_contient": "GEA",
+"limite": 10,
+"types": [
+"but"
+]
+},
+{
+"communes": [
+"Paris"
+],
+"intitule_contient": "économie et gestion",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+{
+"communes": [
+"Paris"
+],
+"intitule_contient": "sciences des organisations",
+"limite": 10,
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "SLAM",
+"limite": 20,
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "aéronautique",
+"limite": 50,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+{
+"communes": [
+"Nantes"
+],
+"intitule_contient": "architecture",
+"limite": 20
+},
+{
+"intitule_contient": "archi",
+"limite": 20
+},
+{
+"intitule_contient": "MIASHS",
+"limite": 10
+},
+{
+"intitule_contient": "audiovisuel",
+"limite": 10,
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "cinéma",
+"limite": 5,
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "marketing digital",
+"types": [
+"titre_pro"
+]
+},
+{
+"intitule_contient": "gestion des entreprises",
+"limite": 10,
+"types": [
+"but"
+]
+},
+{
+"intitule_contient": "DCG",
+"limite": 20
+},
+{
+"intitule_contient": "Psychologie",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "masso-kinésithérapie",
+"limite": 20,
+"types": [
+"diplome_sante"
+]
+},
+{
+"intitule_contient": "kinésithérapie",
+"limite": 20,
+"types": [
+"diplome_sante"
+]
+},
+{
+"intitule_contient": "informatique",
+"limite": 5,
+"types": [
+"ecole_ingenieur"
+]
+},
+{
+"communes": [
+"Villeurbanne"
+],
+"intitule_contient": "Informatique",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+{
+"communes": [
+"Toulouse"
+],
+"intitule_contient": "INSA",
+"limite": 20
+},
+{
+"communes": [
+"Toulouse"
+],
+"intitule_contient": "ingénieur INSA",
+"limite": 20,
+"types": [
+"ecole_ingenieur"
+]
+},
+{
+"communes": [
+"Nantes"
+],
+"intitule_contient": "informatique",
+"types": [
+"but"
+]
+},
+{
+"intitule_contient": "math",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "CIEL",
+"limite": 20,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 60}",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "CIEL",
+"limite": 1,
+"types": [
+"bts"
+]
+},
+{
+"communes": [
+"Grenoble"
+],
+"intitule_contient": "accès santé",
+"types": [
+"las"
+]
+},
+{
+"intitule_contient": "orthophonie",
+"limite": 50
+},
+{
+"intitule_contient": "kiné",
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+},
+{
+"communes": [
+"Toulouse"
+],
+"intitule_contient": "STAPS",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "kinésithérapie",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "kiné",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+},
+{
+"intitule_contient": "kinésithérapeute"
+},
+{
+"intitule_contient": "psychomotric",
+"pres_de": "{\"commune\": \"Paris\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "électroradiologie",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "imagerie médicale",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+},
+{
+"intitule_contient": "maïeutique"
+},
+{
+"intitule_contient": "diététique",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+{
+"intitule_contient": "2e année",
+"pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 60}",
+"types": [
+"licence"
+]
+},
+{
+"communes": [
+"Nancy"
+],
+"intitule_contient": "math",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "kinésithérapie",
+"limite": 50,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+{
+"intitule_contient": "ergothérapie",
+"limite": 50,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+{
+"intitule_contient": "masseur",
+"limite": 50,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+{
+"intitule_contient": "ergothérapeute",
+"limite": 50,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+{
+"intitule_contient": "MIASHS",
+"regions": [
+"Hauts-de-France"
+]
+},
+{
+"intitule_contient": "sciences humaines",
+"regions": [
+"Hauts-de-France"
+]
+},
+{
+"communes": [
+"Paris"
+],
+"intitule_contient": "Portail Mathématiques",
+"limite": 50,
+"types": [
+"licence"
+]
+},
+{
+"departements": [
+"972"
+],
+"intitule_contient": "informat",
+"limite": 50
+},
+{
+"departements": [
+"972"
+],
+"intitule_contient": "numéri",
+"limite": 50
+},
+{
+"departements": [
+"972"
+],
+"intitule_contient": "développeur",
+"limite": 50
+},
+{
+"intitule_contient": "CIEL",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "manipulateur",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "imagerie",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "électroradiologie",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+{
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "mathématiques et informatique"
+},
+{
+"communes": [
+"Paris"
+],
+"intitule_contient": "Double licence",
+"types": [
+"licence"
+]
+},
+{
+"communes": [
+"Paris"
+],
+"intitule_contient": "Portail",
+"types": [
+"licence"
+]
+},
+{
+"communes": [
+"Paris"
+],
+"intitule_contient": "Portail Math",
+"types": [
+"licence"
+]
+},
+{
+"communes": [
+"Nantes"
+],
+"intitule_contient": "Informatique",
+"types": [
+"but"
+]
+},
+{
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "math",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "cyber",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 60}"
+},
+{
+"intitule_contient": "CIEL",
+"limite": 20,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "CIEL",
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "orthophonie"
+},
+{
+"intitule_contient": "kiné",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}"
+},
+{
+"intitule_contient": "STAPS",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}"
+},
+{
+"intitule_contient": "kinésithérapie",
+"limite": 50
+},
+{
+"intitule_contient": "masso",
+"limite": 50
+},
+{
+"intitule_contient": "kiné",
+"communes": [
+"Toulouse"
+],
+"limite": 20
+},
+{
+"intitule_contient": "maïeutique",
+"limite": 50
+},
+{
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}",
+"types": [
+"diplome_sante"
+]
+},
+{
+"intitule_contient": "diététique",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "kinésithérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+"types": [
+"diplome_sante"
+]
+},
+{
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+"types": [
+"diplome_sante"
+]
+},
+{
+"intitule_contient": "kinésithérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}"
+},
+{
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}"
+},
+{
+"intitule_contient": "ergothérapie",
+"limite": 50
+},
+{
+"intitule_contient": "MIASHS"
+},
+{
+"departements": [
+"59",
+"62"
+],
+"intitule_contient": "économie",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "TSI",
+"limite": 20,
+"types": [
+"cpge"
+]
+},
+{
+"apprentissage": true,
+"intitule_contient": "électr",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "électr",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+{
+"apprentissage": true,
+"intitule_contient": "électr",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 100}",
+"types": [
+"bts"
+]
+},
+{
+"communes": [
+"Lyon"
+],
+"intitule_contient": "INSA",
+"types": [
+"ecole_ingenieur"
+]
+},
+{
+"intitule_contient": "INSA",
+"types": [
+"ecole_ingenieur"
+]
+},
+{
+"communes": [
+"Toulouse"
+],
+"intitule_contient": "informatique",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "Gestion des entreprises et des administrations",
+"limite": 10,
+"types": [
+"but"
+]
+},
+{
+"communes": [
+"Nantes"
+],
+"intitule_contient": "architecture"
+},
+{
+"intitule_contient": "architecture",
+"limite": 50
+},
+{
+"intitule_contient": "audiovisuel",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "cinéma",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "marketing",
+"limite": 20,
+"types": [
+"titre_pro"
+]
+},
+{
+"intitule_contient": "données",
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 150}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+{
+"intitule_contient": "MIASHS",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "ECG",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"types": [
+"cpge"
+]
+},
+{
+"intitule_contient": "comptabilité",
+"limite": 30
+},
+{
+"intitule_contient": "paysage"
+},
+{
+"intitule_contient": "paysagiste"
+},
+{
+"intitule_contient": "STAPS",
+"limite": 10,
+"types": [
+"las"
+]
+},
+{
+"intitule_contient": "kinésithérapie",
+"limite": 15
+},
+{
+"intitule_contient": "orthophon",
+"limite": 10
+},
+{
+"intitule_contient": "professionnelle",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "licence professionnelle"
+},
+{
+"intitule_contient": "manipulateur",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"diplome_sante"
+]
+},
+{
+"intitule_contient": "imagerie",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"diplome_sante"
+]
+},
+{
+"departements": [
+"972"
+],
+"intitule_contient": "informatique",
+"limite": 50
+},
+{
+"intitule_contient": "imagerie",
+"limite": 50,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "mathématiques",
+"limite": 20,
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+{
+"communes": [
+"Saint-Martin-d'Hères",
+"Grenoble"
+],
+"intitule_contient": "Accès Santé",
+"types": [
+"las"
+]
+},
+{
+"communes": [
+"Paris"
+],
+"intitule_contient": "Portail Mathématiques",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "cyber",
+"limite": 20
+},
+{
+"intitule_contient": "CIEL",
+"limite": 20,
+"tri": "{\"champ\": \"part_bac_pro\", \"sens\": \"desc\"}",
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "CIEL",
+"limite": 20,
+"tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"bts"
+]
+},
+{
+"communes": [
+"Béziers"
+],
+"intitule_contient": "math",
+"limite": 50
+},
+{
+"intitule_contient": "Mathématiques",
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 15}",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "maïeutique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 200}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+{
+"intitule_contient": "informatique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+{
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "double licence",
+"session": "2025"
+},
+{
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "math"
+},
+{
+"communes": [
+"Beziers"
+],
+"intitule_contient": "math"
+},
+{
+"intitule_contient": "cybersécurité",
+"limite": 20
+},
+{
+"communes": [
+"Grenoble"
+],
+"intitule_contient": "BCPST",
+"types": [
+"cpge"
+]
+},
+{
+"intitule_contient": "informatique",
+"limite": 50,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+{
+"apprentissage": true,
+"intitule_contient": "électrotechnique",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+{
+"apprentissage": true,
+"intitule_contient": "maintenance systèmes",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+{
+"communes": [
+"Paris"
+],
+"intitule_contient": "psych",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "DNMADE",
+"limite": 20
+},
+{
+"intitule_contient": "arts plastiques",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "Langues étrangères appliquées",
+"limite": 5,
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "Dauphine",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "aéronautique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "aero",
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "audiovisuel",
+"limite": 5,
+"types": [
+"bts"
+]
+},
+{
+"intitule_contient": "ENSAI",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "MIASHS",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}"
+},
+{
+"intitule_contient": "économique et commerciale",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"types": [
+"cpge"
+]
+},
+{
+"intitule_contient": "comptabilité",
+"limite": 10
+},
+{
+"intitule_contient": "DCG",
+"limite": 10
+},
+{
+"intitule_contient": "comptable",
+"limite": 10
+},
+{
+"intitule_contient": "paysag",
+"limite": 20
+},
+{
+"communes": [
+"Toulouse"
+],
+"intitule_contient": "INSA",
+"types": [
+"ecole_ingenieur"
+]
+},
+{
+"intitule_contient": "mathématiques",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "cybersécurité",
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "orthophonie",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 150}"
+},
+{
+"intitule_contient": "orthophoniste"
+},
+{
+"intitule_contient": "imagerie médicale",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+{
+"communes": [
+"Paris"
+],
+"intitule_contient": "psychomotric",
+"limite": 20
+},
+{
+"intitule_contient": "kiné",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+{
+"intitule_contient": "STAPS",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "kinésithérapie",
+"limite": 10
+},
+{
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 100}"
+},
+{
+"intitule_contient": "ergothérapeute",
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+},
+{
+"intitule_contient": "kinésithérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"
+},
+{
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"
+},
+{
+"communes": [
+"Angers"
+],
+"intitule_contient": "professorat des écoles",
+"limite": 20
+},
+{
+"departements": [
+"59",
+"62"
+],
+"intitule_contient": "MIASHS"
+},
+{
+"departements": [
+"59",
+"62"
+],
+"intitule_contient": "sciences humaines",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "journalisme",
+"limite": 20
+},
+{
+"intitule_contient": "presse",
+"limite": 20
+},
+{
+"intitule_contient": "média",
+"limite": 20
+},
+{
+"apprentissage": true,
+"departements": [
+"59"
+],
+"intitule_contient": "informatique",
+"limite": 50
+},
+{
+"intitule_contient": "TSI",
+"types": [
+"cpge"
+]
+},
+{
+"intitule_contient": "électroradiologie",
+"limite": 20
+},
+{
+"intitule_contient": "imagerie médicale",
+"limite": 20
+},
+{
+"intitule_contient": "pilote",
+"limite": 20
+},
+{
+"intitule_contient": "théâtre",
+"limite": 20
+},
+{
+"intitule_contient": "art dramatique",
+"limite": 20
+},
+{
+"intitule_contient": "spectacle",
+"limite": 20
+},
+{
+"intitule_contient": "dramatique",
+"limite": 20
+},
+{
+"intitule_contient": "électroradiologie",
+"limite": 50
+},
+{
+"intitule_contient": "aéronautique",
+"limite": 20
+},
+{
+"intitule_contient": "aviation",
+"limite": 20
+},
+{
+"intitule_contient": "ENAC",
+"limite": 20
+},
+{
+"intitule_contient": "musique",
+"limite": 20
+},
+{
+"intitule_contient": "conservatoire",
+"limite": 20
+},
+{
+"intitule_contient": "math",
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "biolog",
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "informatique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 100}",
+"types": [
+"licence",
+"cupge",
+"cpge",
+"ecole_ingenieur"
+]
+},
+{
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "math",
+"limite": 50
+},
+{
+"intitule_contient": "mathématiques",
+"limite": 50,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+{
+"intitule_contient": "maïeutique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 150}"
+},
+{
+"intitule_contient": "sage",
+"limite": 50
+},
+{
+"intitule_contient": "mathématiques et informatique",
+"types": [
+"licence"
+]
+}
+]
