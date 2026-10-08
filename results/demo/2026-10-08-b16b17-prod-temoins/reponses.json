@@ -1,0 +1,1617 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-08T15:41:37Z",
+ "tours": [
+  {
+   "temoin": "cs-cyber-metiers",
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "statut": 200,
+   "latence_s": 4.54,
+   "cout_usd": 0.031302,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du certificat de spécialisation cybersécurité",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 métiers trouvés"
+    },
+    {
+     "type": "etape",
+     "texte": "je retrouve « certificat de spécialisation cybersécurité »",
+     "n": 2,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « installateur/trice en télécoms »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.298"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Le certificat de spécialisation (CS) cybersécurité est un diplôme national d'un an, de niveau bac + 1. Dans ma base, il apparaît comme la formation minimale pour deux métiers :\n\n- **installateur/trice en télécoms** — niveau d'accès au métier : bac ou équivalent\n- **technicien/ne de maintenance en informatique** — niveau d'accès au métier : bac ou équivalent\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nAttention, « formation minimale » veut dire que ce diplôme est le minimum indiqué pour exercer ces métiers : il est nécessaire, mais pas forcément suffisant à lui seul — la fiche du métier peut demander en plus une expérience ou une spécialisation.\n\nPour les métiers plus spécialisés de la cybersécurité (type analyste sécurité), il faut en général viser des diplômes de niveau supérieur — si tu veux, je peux chercher quelles formations y mènent.\n\nCe CS se prépare dans pas mal de lycées en France (j'en vois à Givors, Rennes, Poitiers, Angers, Paris, Valence…). Tu en vises un en particulier, ou tu cherches près de chez toi ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 4533.4,
+     "conversation_id": "prod-b16b17-cs-cyber-metiers-56804a9c",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du certificat de spécialisation cybersécurité",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 métiers trouvés"
+       },
+       {
+        "n": 2,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « certificat de spécialisation cybersécurité »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.031302,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "certificat de spécialisation cybersécurité"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "certificat de spécialisation cybersécurité"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "installateur/trice en télécoms",
+       "technicien/ne de maintenance en informatique"
+      ],
+      "metiers_rendus": [
+       "installateur/trice en télécoms",
+       "technicien/ne de maintenance en informatique"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "mention": "certificat de spécialisation cybersécurité"
+        },
+        "nb": 2,
+        "candidats": null,
+        "caracteres": 627,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "cs-sno-nature",
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "statut": 200,
+   "latence_s": 8.8,
+   "cout_usd": 0.073448,
+   "formations_designees": 3,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les formations numériques aux organisations",
+     "n": 1,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 39,
+     "erreur": null,
+     "texte": "39 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations Solutions numériques",
+     "n": 2,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 formation trouvée"
+    },
+    {
+     "type": "etape",
+     "texte": "je regarde les filières",
+     "n": 3,
+     "outil": "lister_valeurs"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 7,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche Certificat de Spécialisation - Services numériques aux organisations, Lycée Champlain",
+     "n": 4,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : « Certificat de spécialisation : durée, niveau d'entrée et… »",
+     "n": 5,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:33625",
+       "nom": "Certificat de Spécialisation - Services numériques aux organisations",
+       "etablissement": "Lycée Champlain",
+       "ville": "Chennevières-sur-Marne",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:33625",
+         "espace": "psup",
+         "nom": "Certificat de Spécialisation - Services numériques aux organisations",
+         "specialite": null,
+         "etablissement": "Lycée Champlain",
+         "commune": "Chennevières-sur-Marne",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33625&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Services numériques aux organisations",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 19,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 24,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33625&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 125,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33625&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:33720",
+         "espace": "psup",
+         "nom": "Certificat de Spécialisation - Services numériques aux organisations",
+         "specialite": null,
+         "etablissement": "Lycée Raymond Naves",
+         "commune": "Toulouse",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33720&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Services numériques aux organisations",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 17,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33720&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:33817",
+         "espace": "psup",
+         "nom": "Certificat de Spécialisation - Services numériques aux organisations",
+         "specialite": null,
+         "etablissement": "Lycée Auguste Blanqui",
+         "commune": "Saint-Ouen-sur-Seine",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33817&typeBac=0&originePc=0",
+         "type": "autre",
+         "type_libelle": "Services numériques aux organisations",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 55,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 12,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=33817&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Non, ce n'est pas un BTS. Le CS « Services numériques aux organisations » est un **Certificat de Spécialisation** : un diplôme à part, proposé surtout en lycée professionnel. J'en trouve 39 dans ma base sur Parcoursup, par exemple au lycée Champlain à Chennevières-sur-Marne, au lycée Raymond Naves à Toulouse ou au lycée Auguste Blanqui à Saint-Ouen.\n\nPour te donner un ordre d'idée sur l'une d'elles : au lycée Champlain, la formation est publique et sélective, avec 24 places et un taux d'accès de 19 % à la session 2025 ; 80 % des admis venaient d'un bac professionnel et 20 % d'un bac technologique.\n\nSur la durée exacte du CS, je n'ai pas d'information vérifiée dans mes sources : je ne peux donc pas te la confirmer. Tu la trouveras sur la fiche officielle Parcoursup de la formation (le lien est sur chaque fiche) ou sur l'Onisep.\n\nÀ ne pas confondre : le **BTS SIO** (Services informatiques aux organisations), lui, est bien un BTS — 2 ans, le plus souvent en lycée — et il est beaucoup plus répandu (416 formations dans ma base).\n\nTu cherches ce CS pour après un bac pro, ou tu hésites avec un BTS SIO ? Si tu me dis ta ville, je peux te lister ce qui existe près de chez toi."
+    },
+    {
+     "type": "done",
+     "latency_ms": 9145.3,
+     "conversation_id": "prod-b16b17-cs-sno-nature-57cc634f",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations numériques aux organisations",
+        "trouve": 39,
+        "erreur": null,
+        "texte_fin": "39 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations Solutions numériques",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 formation trouvée"
+       },
+       {
+        "n": 3,
+        "outil": "lister_valeurs",
+        "texte": "je regarde les filières",
+        "trouve": 7,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 4,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche Certificat de Spécialisation - Services numériques aux organisations, Lycée Champlain",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       },
+       {
+        "n": 5,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : « Certificat de spécialisation : durée, niveau d'entrée et… »",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucune page officielle ne couvre la question"
+       }
+      ],
+      "chiffres_verifies": 4,
+      "fiches": 3,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.073448,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "intitule_contient": "numériques aux organisations",
+         "limite": 5
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "intitule_contient": "Solutions numériques",
+         "limite": 5
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lister_valeurs",
+        "arguments": {
+         "champ": "filiere",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "psup:33625"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Certificat de spécialisation : durée, niveau d'entrée et d'accès sur Parcoursup"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "ciel-a-jules-ferry",
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "statut": 200,
+   "latence_s": 8.95,
+   "cout_usd": 0.075886,
+   "formations_designees": 1,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « BTS CIEL informatique et réseaux »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Jules Ferry",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10053",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+       "etablissement": "Lycée Jules Ferry",
+       "ville": "Versailles",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "inserjeunes_bts"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:10053",
+         "espace": "psup",
+         "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "etablissement": "Lycée Jules Ferry",
+         "commune": "Versailles",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 29,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1840,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 7,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 50,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 43,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "part_acces_general",
+           "libelle": "Accès des terminales (general)",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_pro",
+           "libelle": "Accès des terminales (pro)",
+           "session": "2025",
+           "valeur": 34,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_techno",
+           "libelle": "Accès des terminales (techno)",
+           "session": "2025",
+           "valeur": 31,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_choisi_d_integrer",
+           "libelle": "Candidats ayant choisi d'intégrer la formation",
+           "session": "2025",
+           "valeur": 28,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_pu_recevoir_une_proposition",
+           "libelle": "Candidats ayant pu recevoir une proposition d'admission",
+           "session": "2025",
+           "valeur": 282,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_classes",
+           "libelle": "Candidats classés par la formation",
+           "session": "2025",
+           "valeur": 762,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "voeux_phase_principale",
+           "libelle": "Candidats en phase principale",
+           "session": "2024",
+           "valeur": 914,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2024",
+            "libelle": "Parcoursup 2024 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup_2024/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 0,
+           "unite": "eur",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          },
+          {
+           "champ": "insertion.taux_poursuite_etudes",
+           "libelle": "Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))",
+           "session": null,
+           "valeur": 45,
+           "unite": "pct",
+           "source": {
+            "id": "inserjeunes_bts",
+            "libelle": "InserJeunes",
+            "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_12m",
+           "libelle": "Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))",
+           "session": null,
+           "valeur": 47,
+           "unite": "pct",
+           "source": {
+            "id": "inserjeunes_bts",
+            "libelle": "InserJeunes",
+            "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_6m",
+           "libelle": "Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))",
+           "session": null,
+           "valeur": 50,
+           "unite": "pct",
+           "source": {
+            "id": "inserjeunes_bts",
+            "libelle": "InserJeunes",
+            "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+           }
+          },
+          {
+           "champ": "part_meme_academie",
+           "libelle": "Part d'admis de la même académie",
+           "session": "2025",
+           "valeur": 96,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_boursiers",
+           "libelle": "Part de boursiers",
+           "session": "2025",
+           "valeur": 26,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_femmes",
+           "libelle": "Part de filles",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_neobacheliers",
+           "libelle": "Part de néo-bacheliers",
+           "session": "2025",
+           "valeur": 93,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_admis_debut_pp",
+           "libelle": "Part des admis dès l'ouverture de la phase principale",
+           "session": "2025",
+           "valeur": 3,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_ab",
+           "libelle": "Part mention assez bien",
+           "session": "2025",
+           "valeur": 37,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_b",
+           "libelle": "Part mention bien",
+           "session": "2025",
+           "valeur": 7,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tb",
+           "libelle": "Part mention très bien",
+           "session": "2025",
+           "valeur": 7,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tbf",
+           "libelle": "Part mention très bien avec félicitations",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_sans_mention",
+           "libelle": "Part sans mention",
+           "session": "2025",
+           "valeur": 48,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "repartition_admis_autres",
+           "libelle": "Répartition des admis, autres diplômes",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "J'ai trouvé la formation : le BTS Cybersécurité, Informatique et réseaux, ELectronique – Option A : Informatique et réseaux du lycée Jules Ferry à Versailles.\n\n**L'insertion publiée pour ce lycée** — attention, ces chiffres sont ceux du BTS Systèmes numériques option A : informatique et réseaux, le prédécesseur du BTS CIEL option A (dernière session en 2024), pas du BTS CIEL lui-même :\n\n- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 50 %\n- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 47 %\n- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option))** : 45 %\n\nCes données InserJeunes portent donc sur le BTS Systèmes numériques (SN) option A, qui a précédé le BTS CIEL option A : c'est la donnée la plus proche disponible pour ce lycée, mais aucune promotion de BTS CIEL n'a encore de chiffre publié.\n\nÀ retenir : pour les diplômés du BTS SN option A de ce lycée, environ la moitié étaient en emploi à 6 mois, et près d'un sur deux a poursuivi ses études après le BTS.\n\nSi tu veux, je peux te chercher les poursuites d'études possibles après ce BTS dans le secteur (licences professionnelles, BUT, écoles) — dis-moi dans quelle zone tu cherches."
+    },
+    {
+     "type": "done",
+     "latency_ms": 9115.6,
+     "conversation_id": "prod-b16b17-ciel-a-jules-ferry-ce65e3b5",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BTS CIEL informatique et réseaux »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux, Lycée Jules Ferry",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 3,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": true
+     },
+     "cout_usd": 0.075886,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Versailles",
+         "texte": "BTS CIEL informatique et réseaux",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "psup:10053"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "licences-maths-toulouse",
+   "question": "Quelles licences de mathématiques à Toulouse ?",
+   "statut": 200,
+   "latence_s": 11.86,
+   "cout_usd": 0.075961,
+   "formations_designees": 4,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les formations licences Mathématiques à Toulouse",
+     "n": 1,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 2,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis encore 2 fiches",
+     "n": 4,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:4189",
+       "nom": "Licence - Portail Mathématiques",
+       "etablissement": "Université Toulouse III - Université Toulouse",
+       "ville": "Toulouse",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:27525",
+       "nom": "Licence - Portail Mathématiques",
+       "etablissement": "Université Toulouse III - Université Toulouse",
+       "ville": "Toulouse",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:31831",
+       "nom": "Double licence - Mathématiques / Informatique - Mathématiques-Informatique en Double Licence (MIDL)",
+       "etablissement": "Université Toulouse III - Université Toulouse",
+       "ville": "Toulouse",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:35875",
+       "nom": "Licence - Double diplôme - Licence Mathématiques - DU Parcours Spéciaux",
+       "etablissement": "Université Toulouse III - Université Toulouse",
+       "ville": "Toulouse",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:4189",
+         "espace": "psup",
+         "nom": "Licence - Portail Mathématiques",
+         "specialite": "mention Mathématiques",
+         "etablissement": "Université Toulouse III - Université Toulouse",
+         "commune": "Toulouse",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4189&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 61,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 124,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4189&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 3091,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4189&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:27525",
+         "espace": "psup",
+         "nom": "Licence - Portail Mathématiques",
+         "specialite": "majeure Mathématiques",
+         "etablissement": "Université Toulouse III - Université Toulouse",
+         "commune": "Toulouse",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27525&typeBac=0&originePc=0",
+         "type": "las",
+         "type_libelle": "LAS (licence avec option accès santé)",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 64,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 36,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27525&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1131,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27525&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:31831",
+         "espace": "psup",
+         "nom": "Double licence - Mathématiques / Informatique - Mathématiques-Informatique en Double Licence (MIDL)",
+         "specialite": "mention Mathématiques",
+         "etablissement": "Université Toulouse III - Université Toulouse",
+         "commune": "Toulouse",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31831&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": true
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 29,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 36,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31831&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1434,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31831&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:35875",
+         "espace": "psup",
+         "nom": "Licence - Double diplôme - Licence Mathématiques - DU Parcours Spéciaux",
+         "specialite": "mention Mathématiques",
+         "etablissement": "Université Toulouse III - Université Toulouse",
+         "commune": "Toulouse",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35875&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 63,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 45,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35875&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 762,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35875&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "J'en ai trouvé 4, toutes à l'Université Toulouse III (public), pour la session 2025 :\n\n**Les deux portails « classiques » (formations non sélectives)**\n- **Licence - Portail Mathématiques** : 124 places, 3091 candidats ayant postulé, taux d'accès de 61 % (session 2025). C'est la voie d'entrée principale, la plus large.\n- **Licence - Portail Mathématiques, avec option santé (LAS)** : 36 places, 1131 candidats ayant postulé, taux d'accès de 64 % (session 2025). Même portail maths, mais avec l'option santé qui ouvre l'accès aux études de médecine, maïeutique, odontologie, pharmacie et kinésithérapie.\n\n**Les deux voies sélectives**\n- **Double licence Mathématiques / Informatique (MIDL)** : 36 places, 1434 candidats ayant postulé, taux d'accès de 29 % (session 2025) — la plus demandée et la plus sélective des quatre. 100 % des admis venaient d'un bac général.\n- **Licence Mathématiques - DU Parcours Spéciaux** : 45 places, 762 candidats ayant postulé, taux d'accès de 63 % (session 2025).\n\nPetit point de vocabulaire : le taux d'accès, c'est la part des candidats qui ont reçu une proposition d'admission jusqu'au rang du dernier appelé — ce n'est pas une probabilité d'être pris pour toi en particulier.\n\nTu es en terminale générale avec la spécialité maths, ou tu envisages plutôt une autre voie ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 12109.1,
+     "conversation_id": "prod-b16b17-licences-maths-toulouse-accd9e2d",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations licences Mathématiques à Toulouse",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       },
+       {
+        "n": 4,
+        "outil": "lire_fiche",
+        "texte": "je lis encore 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 13,
+      "fiches": 4,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.075961,
+     "profil_champs": [
+      "formations_citees",
+      "interets",
+      "zone_visee"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "communes": [
+          "Toulouse"
+         ],
+         "filieres": [
+          "Mathématiques"
+         ],
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "mathématiques"
+         ],
+         "zone_visee": [
+          "Toulouse"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:27525",
+          "psup:4189"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:31831",
+          "psup:35875"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_avant": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "1f2ad237465a",
+  "base_sha_fichier": "943d7a1d9d2d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "f6caa8588d94",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "1f2ad237465a",
+  "base_sha_fichier": "943d7a1d9d2d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "f6caa8588d94",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 4,
+  "instances_attendues": 1
+ },
+ "cout_total_usd": 0.2566,
+ "fin": "2026-10-08T15:42:13Z"
+}

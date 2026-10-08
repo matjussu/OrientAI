@@ -1,9 +1,31 @@
-# Mise en prod de B16, B17, du correctif 1 de B23 et de la suite du rebanc : PRÉPARÉE, rien d'exécuté
+# Mise en prod de B16, B17, du correctif 1 de B23 et de la suite du rebanc : EXÉCUTÉE le 08/10/2026 (merge 21105ab4, déploiement 5dca2f03)
 
 Ordre 2026-10-08-1350. Go de prod de Matteo 11903 (« Oui go prod ! »), sur la reco de Jarvis 11901 : prod maintenant
 avec D2 connu, B26 en tête du prochain passage. Préparée le 08/10 sans aucun geste de prod ; forme reprise de
 `docs/couverture/PROCEDURE-prod-lot4.md`. Les gestes Railway (volume, variable, merge) se font après le /clear, sur la
 relance de Jarvis.
+
+
+> **État d'exécution : FAIT le 08/10/2026** (go de Matteo 11903 relayé par Jarvis, puis go direct dans la session de
+> Claudette après le refus du garde-fou d'auto mode sur la section 3 ; aucun geste refusé ensuite) :
+> - section 1 à 14h47 UTC : prod `87e8d08850af` / `0174aadc8313` / `f33ec6d7e1e8`, variable sur
+>   `base_c_20261008_lot4/`, actif `7cc4141f`, `base_c_20261008_b16b17/` absent, `main` 9d0bbf7b ancêtre de la tête ;
+>   rejouée à 15h36 UTC avant le merge (tête 513a6c25 inchangée, MERGEABLE, pytest vert) ;
+> - section 2 sur la tête finale `513a6c2577141ff6cc0b0e1c06e553c60b026458` : image `orientia-b16b17:513a6c25`
+>   (git archive, `--network none`), positif 0 écart avec `docs/prod/empreintes_attendues.json`, négatif refusé
+>   « base_sha256 = 0174aadc8313 au lieu de 943d7a1d9d2d », les 4 appels d'outils conformes. Écart à la procédure,
+>   sans effet : ces 4 appels chargent `src.collect.correspondance_lot4` mais pas `src.collect.graphe_metiers`, importé
+>   paresseusement (`src/v2/metiers.py`, `metiers` sur une formation reliée seulement) ; son import a été vérifié à
+>   part dans l'image ;
+> - section 3 : base et manifeste sur le volume à 15h08 UTC, tailles 66 404 352 et 54 500 octets relues par
+>   `list --json`, égales aux fichiers locaux ;
+> - section 4 (attendu 15h36 UTC pour sortir de la fenêtre :15 à :35 du canary) : variable en `--skip-deploys`,
+>   relue, puis merge `21105ab444897d480758aa2e42f4e1722adf5c2d` à 15:36:52 UTC, déploiement `5dca2f03` SUCCESS à
+>   15h40 UTC ;
+> - section 5 : `/health` 0 écart avec les empreintes de main, `mistral_cle` actif, canary run 37802707302 vert,
+>   4 témoins réels verts (0,2566 USD, `results/demo/2026-10-08-b16b17-prod-temoins/`). Au témoin CS SNO, la
+>   réponse trouve 39 CS (pas de fausse absence, D2 non rencontré) mais dit ne pas connaître la durée du CS.
+> Retour arrière : section 6, inchangée (revert de `21105ab4`).
 
 > **Principe : code et base partent en UN déploiement, et reviennent en UN déploiement.** Le code de la branche exige le
 > sha de la nouvelle base (`ATTENDU["base_sha256"]` = 943d7a1d9d2d), l'ancien code celui de l'ancienne (0174aadc8313) :
