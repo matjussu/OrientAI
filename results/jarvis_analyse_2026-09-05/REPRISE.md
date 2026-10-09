@@ -16,6 +16,19 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 09/10/2026, 11h39 Paris : lot ménage EN PROD (merge 36814989, déploiement 128ad861), 4 témoins réels sans rouge
+
+**Prod** : v2i, `src_v2_sha 088cfd5ed5d8`, base inchangée `943d7a1d9d2d` / `f6caa8588d94` (`base_c_20261008_b16b17/`),
+prompt v6 `733f41e451a5` ; merge de #249 `36814989`, déploiement Railway `128ad861`. Canary run 37912703530 vert ;
+4 tours réels 0,2127 USD (`results/demo/2026-10-09-menage-prod-temoins/`). Relevés complets en tête de
+`docs/couverture/PROCEDURE-prod-menage.md`. Retour arrière : revert de `36814989` (section 6), aucune variable.
+- Écart de procédure, corrigé dans le doc : le témoin négatif « `outils.py` de main monté » refuse par une ImportError
+  (`TYPES_PHRASE`), avant le garde d'empreinte ; rejoué avec un fichier qui s'importe et diffère d'un octet, le garde
+  mord (« 7cebf491decf au lieu de 088cfd5ed5d8 »).
+- Le refus T3 n'a pas été servi en réel (le modèle trouve le BTS CIEL par `trouver_formation`) : témoigné hors ligne.
+- Total payant du lot : 2,1708 USD (éclaireur 0,0919 + rebanc 1,8662 + témoins prod 0,2127).
+- Suite : B32 (corpus CS, croyance « SNO = SIO »), B35, B36 au BACKLOG ; prochain lot sur go.
+
 ## 09/10/2026, 11h Paris : lot ménage PRÊT POUR LA PROD, PR #249, go de prod de Matteo 11968, AUCUN geste de prod (checkpoint avant /clear)
 
 **Prod inchangée** : v2i, `src_v2_sha 2d580ad92793`, base `943d7a1d9d2d` / `f6caa8588d94` (`base_c_20261008_b16b17/`),

@@ -1,9 +1,32 @@
-# Mise en prod du lot ménage des outils : PRÉPARÉE, aucun geste de prod
+# Mise en prod du lot ménage des outils : EXÉCUTÉE le 09/10/2026 (merge 36814989, déploiement 128ad861)
 
 Ordre 2026-10-09-0820. Go de prod de Matteo 11968 (« Oui go prod »), sur la reco de Jarvis 11966, après le grand
 rebanc C15 (`results/demo/2026-10-09-menage-eclaireur/RAPPORT-rebanc.md`) et la relecture indépendante de Jarvis
 (`~/projets/_orientai-ref/menage-verif-rebanc-2026-10-09/RAPPORT.md`). Préparée le 09/10 sans aucun geste de prod ; les
 gestes (merge) se font après le /clear, sur la relance de Jarvis.
+
+> **État d'exécution : FAIT le 09/10/2026** (go de Matteo 11968 relayé par Jarvis le 09/10 à 09:33 UTC ; aucun geste
+> refusé par le garde-fou) :
+> - section 1 à 09:34 UTC : prod v2i `2d580ad92793` / `943d7a1d9d2d` / `f6caa8588d94`, `mistral_cle` ok, variable sur
+>   `base_c_20261008_b16b17/` (inchangée), base du worktree `943d7a1d9d2d` = base servie, actif `6e58755e`, `main`
+>   7cc887c3 ancêtre de la tête ; PR #249 tête `846575c0736fc9364ca308099d4aa74dca4d513b`, MERGEABLE / CLEAN, pytest
+>   vert sur cette tête ;
+> - section 2 sur cette tête : image `orientia-menage:846575c0` (git archive, `--network none`), positif 0 écart avec
+>   `docs/prod/empreintes_attendues.json` ; les 5 appels d'outils conformes (CIEL `bts` 458, MPSI `cpge` 124, refus
+>   « BTS cybersécurité » avec 5 diplômes proches, CIEL A et B en tête, « CS cybersécurité » compris ; `lister_valeurs
+>   type` sans `autre` ni `master`, `cs (82)` ; SNO `bts` 0 avec la ligne « 39 fiche(s) » avant « 0 dans la base »).
+>   **Négatif : écart à la section 2.3**, voir la note sous cette section ;
+> - section 3 : rien (code seul) ;
+> - section 4 : merge `36814989b524026cfeb3fe96455ee9060bce0441` à 09:36:15 UTC, `--match-head-commit` sur la tête
+>   complète ; déploiement `128ad861` SUCCESS relevé à 09:39:30 UTC ;
+> - section 5 : `/health` 0 écart avec les empreintes de main (`088cfd5ed5d8`, `943d7a1d9d2d` / `f6caa8588d94`),
+>   `mistral_cle` actif, canary run 37912703530 vert, 4 témoins réels sans rouge (0,2127 USD,
+>   `results/demo/2026-10-09-menage-prod-temoins/`). Compte : 458 = 296 (option A) + 162 (option B), « des formations,
+>   pas des établissements ». BTS cybersécurité : le modèle passe par `trouver_formation` et nomme le BTS CIEL avant tout
+>   appel à `metiers` ; le refus T3 n'est donc pas servi en réel et reste témoigné par la section 2 ; métiers par option,
+>   tous dans les sorties ; pas de « CS après un BTS ». Licences de maths à Toulouse : 4, aucun CS, aucune ligne CS. CS
+>   cybersécurité : les 2 métiers, bac + 1, 1 an, aucun « plus de / au moins N ».
+> Retour arrière : section 6, inchangée (revert de `36814989`).
 
 > **Principe : code seul, UN déploiement à l'aller, UN au retour.** La base ne change pas (`943d7a1d9d2d`, en prod depuis
 > le 08/10 à 17h40 dans `base_c_20261008_b16b17/`) : aucun envoi sur le volume, aucune variable. Le merge déploie ; le
@@ -55,6 +78,13 @@ Sur la tête finale de la PR, `git archive` dans l'espace jetable, réseau coup�
    dessus en lecture seule (`-v <main>/src/v2/outils.py:/app/src/v2/outils.py:ro`) : le v2 doit refuser
    (`V2_INDISPONIBLE`, « src_v2_sha = <autre> au lieu de 088cfd5ed5d8 »). Un code autre que celui mesuré ne démarre
    pas.
+
+   **Note du 09/10, écrite après la mesure** : ce négatif ne mesure pas ce qu'il annonce. `src/v2/outils.py` de main
+   échoue à l'import (`cannot import name 'TYPES_PHRASE'`, lu par `src/v2/pipeline.py`) : le v2 refuse bien, mais avant
+   le garde d'empreinte, qui n'est alors pas exercé. Négatif joué à sa place : le `src/v2/outils.py` de la tête plus une
+   ligne de commentaire, monté en lecture seule, qui s'importe et ne diffère que d'un octet : refus « ce n'est pas le
+   cerveau mesuré : src_v2_sha = 7cebf491decf au lieu de 088cfd5ed5d8 ». Pour un lot qui déplace un nom entre
+   fichiers du v2, c'est cette forme qui est discriminante.
 4. Appels hors ligne des outils dans le conteneur du positif (v2i) :
    - `chercher_formations` `{"intitule_contient": "CIEL", "types": ["bts"], "limite": 5}` : **458** formations (T1 ; 50
      sur le code de prod) ;
