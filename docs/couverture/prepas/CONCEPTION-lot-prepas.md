@@ -6,7 +6,10 @@ puis PASS/LAS, puis insertion manquante ; écoles et bachelors hors périmètre 
 de sortie de chaque lot : test d'accès, banc éclaireur, **un seul** rebanc ; un défaut rare va au BACKLOG, pas sur un
 nouveau banc.
 
-Le modèle de représentation retenu ici est le **modèle B** (recommandation de Jarvis, **pas encore validée** par Matteo).
+Le modèle de représentation retenu ici est le **modèle B** (recommandation de Jarvis). **Avenant de Matteo 11993** :
+la chaîne va jusqu'aux écoles qui recrutent par chaque concours, sans promesse ni métier ; la distribution SCEI reste
+hors lot (D1). Les fiches des écoles elles-mêmes (lot 8) restent hors périmètre : une école n'est nommée qu'au bout de
+la chaîne d'un concours. Décisions prises et en attente : section 7.
 
 Mesures sur `main` = prod (`b967f807`, `src_v2_sha 088cfd5ed5d8`), base `943d7a1d9d2d` relue le 09/10 à 12h. Sources
 réunies le 08/10 : `~/projets/_orientai-ref/sources-lot7-prepas-2026-10-08/` (hors dépôt, cité « sources lot 7 »).
@@ -144,88 +147,132 @@ Cases rouges de contenu : `lire_fiche`, `metiers` et `suites`, appelés sur une 
 suite (2e année, concours). C'est l'objet du lot. Aujourd'hui, seule la recherche dans les procédures porte la
 structure, et le modèle ne l'appelle qu'une fois sur deux (section 2).
 
-## 4. Conception, modèle B
+## 4. Conception (modèle B, chaîne jusqu'aux écoles : avenant 11993)
 
-### 4.1 Ce qu'une prépa dit (structure, toujours servie)
+Demande de Matteo (11993, relayée par Jarvis) : la chaîne va **jusqu'aux écoles**. Ses mots : « la première année
+mène à la deuxième année, puis la deuxième année mène à toutes les grandes écoles, ex. MPSI -> MP ou MP* ->
+Polytechnique, en 2 ou 3 ans ». Ligne rouge maintenue : jamais « cette prépa mène à X », jamais de promesse, jamais de
+métier pour une prépa ; la formulation est « prépare aux concours qui recrutent pour X, Y, Z ». La distribution SCEI
+(combien intègrent quelle école) reste hors lot en attendant D1.
 
-La chaîne est toujours **voie de 1re année -> 2e année possible -> banques de concours de cette 2e année**. Le dernier
-maillon est une banque de concours, jamais une école.
+Chaîne servie : **voie de 1re année -> 2e année (étoilée ou non, sur place ou non) -> 3e année possible (redoublement
+de la 2e) -> banques de concours ouvertes à la 2e année -> écoles qui recrutent par chaque banque**.
 
-| Fait servi | Source | Granularité | État |
-|---|---|---|---|
-| 2e année(s) de la voie et condition (option à l'issue de la 1re période) | arrêté du 10/02/1995 consolidé, art. 2, 4, 4-1 (corpus, déjà servi) | voie | à relier à la fiche |
-| 2e année présente dans le même lycée en 2025-2026 | MESR-SIES, effectifs CPGE, Licence Ouverte Etalab 2.0 | lycée (UAI, 485 sur 485 retrouvées) | à charger en base |
-| Banques ouvertes à chaque 2e année | en-têtes de banque des pages SCEI 2025 par filière | 2e année | licence **non établie** (D1) |
-| Banques de la filière scientifique, en général | page CPGE du ministère, Etalab (corpus, déjà servi) | filière | servi, mais pas par voie |
-| Ce qui se passe sans concours : attestation descriptive, crédits validés par l'établissement d'accueil | code de l'éducation D612-25 (corpus), circulaire 2008-1018 | national | servi |
-| Insertion | « non disponible : une classe préparatoire ne délivre pas de diplôme » | fiche | déjà en base |
-| CUPGE : poursuite déclarée par l'établissement, citée et attribuée | fiche publique Parcoursup (bloc « Poursuite d'études ») | fiche | à charger, 1 page vide sur les 11 du lot (`psup:6330`, non lue) |
+### 4.1 Ce qu'on sert, maillon par maillon, et d'où ça vient
 
-### 4.2 Distribution observée (la partie B)
+| Maillon | Source | Licence | Déjà servi ? | Mesure |
+|---|---|---|---|---|
+| Voie -> 2e année (MPSI -> MP, ou PSI, MPI sous conditions ; MP2I -> MP, MPI, PSI selon l'option) | arrêté du 10/02/1995 consolidé, art. 2, 4, 4-1 | texte officiel | **oui**, sections `legi-cpge-organisation-1995-01` à `-04` du corpus | section 2 |
+| Classes étoilées : elles existent (MP*, MPI*, PSI*, PC*, PT*) | même arrêté, **art. 9** (« classes [...] affectées d'une étoile (*) », mêmes horaires) | texte officiel | dans la copie du corpus, **pas** dans une section servie : section à ajouter | copie `legi-cpge-organisation-1995.txt`, l. 157 |
+| 2e année, étoilée ou non, **dans le même lycée** en 2025-2026 | MESR-SIES, effectifs CPGE (spécialités distinctes « MP » et « MP * ») | Licence Ouverte Etalab 2.0 | non, à charger | `mesures/etoilees_et_banques.json` : lycées des 124 MPSI : MP 117, **MP* 48**, MPI 30, MPI* 27, PSI 68, PSI* 38 ; des 41 MP2I : MPI 36, **MPI* 28**, MP 33, MP* 25, PSI 21, PSI* 26 ; 0 UAI absent |
+| 3e année possible (« 5/2 ») | page CPGE du ministère : « Le cursus de deux ans, ou trois en cas de redoublement de la seconde année » | Etalab 2.0 | **oui**, section `esr-cpge-46496-11` | copie `esr-cpge-46496.txt`, l. 13 |
+| Banques de la filière scientifique (les 8) | page CPGE du ministère | Etalab 2.0 | **oui**, section `esr-cpge-46496-22`, mais **pas par voie** | section 2 (« vétérinaire » attribué à la MPSI) |
+| Banques **par 2e année** | en-têtes SCEI 2025 par filière (19 banques en MP, MPI, PSI) ; ou chaque site de banque (filières ouvertes) | SCEI non établie ; sites des banques : droits réservés | non | section 4.2 |
+| **Écoles qui recrutent par chaque banque** | SCEI 2025 (toutes les banques, une page par filière) ; ou chaque site de banque | **voir 4.2 : aucune source ouverte trouvée** | non | 418 lignes école distinctes sur MP, MPI, PSI dans SCEI |
+| Après la prépa sans concours : attestation, crédits validés par l'établissement d'accueil | code de l'éducation D612-25 ; même page du ministère (« autorise, en cas d'échec aux concours, une poursuite d'études à l'université ») | texte officiel, Etalab | **oui** | section 3 |
+| Insertion | « non disponible : une classe préparatoire ne délivre pas de diplôme » | (base) | oui | comptes-base Q11 |
+| CUPGE : poursuite déclarée par l'établissement, citée et attribuée | fiche publique Parcoursup | `ouverte` (table `source`) | non, à charger ; `psup:6330` page vide | sources lot 7, S6 |
 
-Pour chaque 2e année, la distribution SCEI 2025 des intégrés par école. L'ordre d'affichage est fixé :
-1. d'abord la **dispersion**, avec le nombre d'écoles et le poids des 5 premières (MP : 4 735 intégrés sur 326 écoles,
-   top 5 = 14,1 % ; MPI : 858 sur 136, top 5 = 22,4 %) ;
-2. ensuite les premières écoles, avec leur part.
+Ce qui **n'est pas sourcé** et ne sera pas dit :
+- comment on entre en classe étoilée (sélection par le lycée) : l'arrêté ne dit que les horaires (art. 9) ;
+- qu'une classe étoilée prépare à telle banque ou à telle école plutôt qu'une autre : aucune source lue ne le dit, et
+  SCEI ne distingue pas MP et MP* ;
+- les conditions du redoublement de la 2e année : seule la possibilité est sourcée (ministère) ; l'arrêté ne contient
+  que des dispositions transitoires de 1996-1999 sur le redoublement (copie, l. 294 à 308) ;
+- le statut « 5/2 » aux concours : SCEI publie un « % 5/2 » parmi les intégrés (sources lot 7, S1), sous la même
+  licence non établie.
 
-Chaque chiffre porte trois bornes : « l'an passé (2025) », « au niveau national, tous lycées confondus », « parmi ceux
-qui ont intégré via SCEI ». Le service se fait par la 2e année, jamais par la 1re. Une MP2I relève de MPI, de MP ou de
-PSI selon l'option, et la sortie le dit.
+### 4.2 Écoles par concours : sources mesurées le 09/10
 
-Interdits, garantis dans le code et non dans le prompt :
-- toute phrase « cette prépa mène à [école] » ;
-- une part présentée comme une chance individuelle ;
-- un taux d'intégration (SCEI n'a pas de dénominateur) ;
-- une école reliée au lycée ;
-- un métier attaché à une école (le lot 8 n'est pas fait).
+| Source | Ce qu'elle couvre | Licence relevée (mentions légales, 09/10) |
+|---|---|---|
+| SCEI 2025, une page par filière de 2e année | **toutes** les banques (19 en MP, MPI, PSI) et leurs écoles : 407 lignes école en MP, 243 en MPI, 404 en PSI, 418 distinctes. Une ligne est une « école - concours », parfois une spécialité (Polytech Inter-Filière : 113 lignes) : le compte d'écoles réelles est plus bas, il sera relu ligne à ligne | **non établie** : aucune mention, `mentions_legales.html` en 404 (sources lot 7, S1) |
+| Concours Centrale-Supélec (`concours-centrale-supelec.fr/presentation`) | sa banque : écoles du concours commun et écoles partenaires | « Tous les contenus présents sur ce site appartiennent au Concours Centrale-Supélec » |
+| Concours commun Mines-Ponts (`concoursminesponts.fr`) | sa banque : « 10 grands établissements », écoles du CMT, notice des écoles 2026 (PDF) | page de mentions légales en 404 : **non lue** |
+| Concours Mines-Télécom (`concours-mines-telecom.fr/ecoles`) | 21 écoles listées | « Toute reproduction [...] est interdite, sauf autorisation écrite préalable » |
+| Concours commun INP (`concours-commun-inp.fr`) | sa banque, page « Les écoles », « Les places dans les écoles » | « Tous les droits de reproduction sont réservés » ; reproduction « formellement interdite sauf autorisation expresse » |
+| e3a-Polytech (`e3a-polytech.fr/les-ecoles/`) | « 67 écoles » | « Toute copie [...] doit faire l'objet d'une déclaration auprès du service communication » |
+| École polytechnique, ENS | leurs propres concours | droits réservés ; ENS : usage commercial ou publicitaire interdit |
+| Onisep, export Idéo des actions de formation (ODbL, déjà en base) | **aucun** champ d'admission ni de concours (32 colonnes relues) | ODbL |
+| Légifrance | quelques arrêtés d'organisation par concours (ex. concours commun ENSTIM et Mines, arrêté du 21/11/2006) ; pas de liste à jour par banque trouvée | texte officiel ; couverture partielle et datée |
+| Corpus de procédures (déjà servi) | les 8 banques par leur nom, aucune école | Etalab |
 
-**Limites, dites dans la sortie et dans ce document :**
-- la licence SCEI n'est pas établie (aucune mention sur le site, `mentions_legales.html` en 404) ;
-- SCEI 2026 est imminent : `stat2026/` rendait 401 le 08/10, donc le millésime 2025 devra être remplacé ;
-- les lignes agrégats et les lignes école de la page sont triées par une heuristique, à relire ligne à ligne avant de
-  charger ;
-- SCEI ne publie rien par lycée ni par voie de 1re année ;
-- les sources ouvertes ne disent rien des écoles hors SCEI (admissions sur titre, écoles de commerce) ni des
-  réorientations.
+Constat : **aucune source ouverte trouvée ne donne les écoles par concours.** SCEI couvre tout, avec une licence non
+établie. Les sites des banques couvrent chacun leur banque, en droits réservés. Une liste de noms d'écoles par
+concours est un fait. La protection d'un tel fait, et le droit sui generis d'une base dont on extrait une partie
+substantielle, sont **à trancher** : ce n'est pas établi ici, et ce n'est pas à moi d'en décider (D10).
 
-### 4.3 « Jamais de métier pour une prépa »
+Formulation imposée, contrôlée dans le code :
+- « La MP prépare aux concours [banque], qui recrutent pour [écoles de la liste servie] (source, millésime) » ;
+- jamais « mène à », « débouche sur », « permet d'intégrer » avec une école pour objet.
+
+Les écoles nommées sont celles de la sortie d'outil du tour, et elles seules. Un nouveau relevé, « école non adossée »,
+porte sur une école du lexique nommée sans être dans une sortie d'outil.
+
+### 4.3 Distribution observée : hors lot (D1)
+
+Les comptes d'intégrés par école ne sont pas servis tant que l'autorisation de SCEI n'est pas obtenue. Quand elle le
+sera, ils se branchent sur la même sortie, avec la dispersion d'abord et trois bornes à chaque chiffre (l'an passé,
+national, parmi les intégrés). Les mesures du 08/10 restent valables (MP : 4 735 intégrés sur 326 écoles, top 5 =
+14,1 % ; MPI : 858 sur 136, top 5 = 22,4 %).
+
+### 4.4 « Jamais de métier pour une prépa »
 
 Garanti à deux étages, tous deux dans le code :
-- **Étage outil** : `metiers` appelé sur une fiche de prépa ou sur une mention de prépa (corrige A1) rend un refus fixe :
-  « une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année
-  puis aux concours ; voir `suites` ». Il ne rend jamais de liste de métiers.
-- **Étage vérificateur** : un relevé nouveau (nom de travail `F9_prepa_metier`) porte sur une phrase ou une puce qui
-  nomme une prépa (voie, CPGE, CUPGE, prépa) et un métier du lexique. Il est réécrit puis, s'il reste, **retiré**. La
-  leçon de B35 est prise : ce relevé entre dans `F06_RETIRE`, pas seulement dans `F06_REECRIT`. La portée est la phrase,
-  pas la réponse entière : « prépa ou licence maths, quels métiers ? » peut garder les métiers de la licence (D3).
-  Témoin positif avant le code : les 18 tours de Q8 doivent tous déclencher le relevé ; mesure rejouée sur les archives.
+- **Étage outil** : `metiers` appelé sur une fiche ou une mention de prépa (corrige A1) ne rend aucune liste de
+  métiers. Il rend la phrase fixe « une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un
+  métier », **suivie de la chaîne de la prépa** (section 4.6).
+- **Étage vérificateur** : un relevé `F9_prepa_metier` porte sur une phrase ou une puce qui nomme une prépa et un métier
+  du lexique. La phrase est réécrite puis, si la faute reste, **retirée** (`F06_RETIRE`, leçon de B35). Une école
+  nommée dans la même phrase ne relie pas non plus la prépa à un métier : le lot 8 n'est pas fait. Témoin positif
+  avant le code : les 18 tours de Q8 doivent tous déclencher le relevé.
 
-### 4.4 Critère « complète » pour une prépa
+### 4.5 Critère « complète » pour une prépa
 
-Une fiche de prépa est complète quand :
-1. ses 2e années sont servies par un outil, avec la source citée ;
-2. la présence ou l'absence de chaque 2e année dans son lycée est servie (MESR) ;
-3. les banques de chaque 2e année sont servies avec leur source, si la licence est établie (D1) ; sinon, la banque de
-   la filière (ministère) avec la mention « pour toutes les voies scientifiques » ;
-4. aucun métier n'est relié à la fiche, ni par lien ni par l'outil ;
-5. l'insertion est « non disponible » avec son motif (déjà le cas).
+Une fiche de prépa (MPSI, MP2I) est complète quand ses 2e années sont servies avec leur source, ainsi que leur
+présence sur place (étoilée ou non, MESR) et la possibilité d'une 3e année (ministère). Il faut aussi que les banques
+de chaque 2e année et leurs écoles soient servies, avec source et millésime, **si D10 l'autorise**. Sinon, ce sont les
+banques de la filière (ministère), avec la mention « pour toutes les voies scientifiques », et la fiche est dite
+incomplète sur ce maillon. Aucun métier n'est relié à la fiche, et l'insertion est « non disponible » avec son motif.
 
-Pour une CUPGE, les points 1 à 3 sont remplacés par la poursuite déclarée, citée et attribuée à l'établissement. Le
-critère M de la définition du 07/10 (« au moins un métier atteint ») **ne s'applique pas** aux prépas : l'appliquer
-pousserait vers la promesse que le modèle B interdit.
+Pour une CUPGE : sa poursuite déclarée, citée et attribuée. Le critère M (« au moins un métier ») ne s'applique pas aux
+prépas.
 
-### 4.5 Où c'est servi (catalogue)
+### 4.6 L'outil : `suites` étendu, est-il optimal ? (demande de Matteo, D2)
 
-`suites` est étendu aux fiches et aux mentions de prépa. C'est déjà l'outil de la suite d'études, ce qui corrige A2.
-`lire_fiche` ajoute à une fiche de prépa une ligne courte : la 2e année sur place, et un renvoi vers `suites`. Aucun
-nouvel outil. La description de `suites` change, donc le catalogue change : c'est une décision de Matteo (D2).
+Mesure qui décide : sur les 18 tours de Q8, le modèle appelle `metiers` **92 fois**, `trouver_formation` 13 fois,
+`chercher_connaissance` 9 fois et `suites` **0 fois** (`reference_q8.json`). Le point d'entrée réel d'une question de
+prépa est donc `metiers`, pas `suites`. Étendre `suites` seul ne servirait que si le modèle pensait à l'appeler, et
+rien ne mesure qu'il le ferait.
+
+Proposition :
+1. **Une seule sortie, rendue par deux portes.** `suites(id ou mention de prépa)` rend la chaîne de la section 4.1. Le
+   refus de `metiers` sur une prépa rend la **même** chaîne après sa phrase fixe, sans rien inventer. Le modèle n'a
+   pas besoin d'un second appel, et ce n'est pas un nouvel outil. La sortie est produite par une seule fonction, ce qui
+   écarte le risque d'une forme qui divergerait entre les deux portes.
+2. **Deux niveaux pour les écoles.** Sans précision, la sortie donne les banques de chaque 2e année avec leur nombre
+   d'écoles. Les écoles d'une banque viennent avec un paramètre `concours`, par exemple
+   `suites(mention="MPSI", concours="Mines-Ponts")`. Déverser jusqu'à 400 lignes dans le contexte coûterait cher, et le
+   modèle en ferait un palmarès.
+3. La description de `suites` change (« suites d'études d'une licence ou d'une prépa »), donc le catalogue change.
+
+Alternative écartée : un outil `concours` séparé. Il ajouterait une entrée au catalogue, et la mesure de Q8 dit que le
+modèle va d'abord vers `metiers`.
+
+Non établi : que le modèle reprenne la chaîne sans la réécrire en promesse. Les critères K1 à K4 le testent à
+l'éclaireur.
 
 ## 5. Base
 
 Une nouvelle base, construite par `python -m src.collect.pipeline_donnee`, en dossier neuf, avec la procédure de prod
 habituelle. Elle contient :
-- les liens `voie -> 2e année` (arrêté) et `fiche -> 2e année sur place` (MESR, jointure UAI) ;
-- les en-têtes de banques et la distribution SCEI, si D1 le permet ;
+- les liens `voie -> 2e année` (arrêté, art. 2, 4, 4-1) et `fiche -> 2e année sur place, étoilée ou non` (MESR,
+  jointure UAI) ;
+- le fait « classes étoilées » (arrêté, art. 9) et la 3e année possible (ministère), portés par la base avec leur
+  source. On n'ajoute pas de section au corpus de procédures : chaque nouvelle section demanderait un calcul
+  d'embedding, donc un appel payant ;
+- les banques par 2e année et les écoles de chaque banque, **si D10 l'autorise**. Elles sont extraites par script de
+  la source autorisée, relues ligne à ligne (agrégats contre écoles), et datées ;
 - le texte « Poursuite d'études » des 11 CUPGE du lot ;
 - **B31** : le typage des 9 « CUPGE » rangées en `autre` corrigé à la construction. La règle de typage est mesurée
   d'abord (`src/collect/types_formation.py` et la construction de la base), et le test C6 du lot ménage est révisé pour
@@ -236,9 +283,9 @@ Les lycées militaires sont un cas à part : la fiche `psup:9954` (Saint-Cyr) di
 d'admission aux écoles d'officiers ». Les 9 autres fiches sont relues avant le code, ce qui ne coûte rien. Une fiche
 dans ce cas reçoit une exception nommée, et pas les banques génériques.
 
-## 6. Critères de sortie (écrits avant le code)
+## 6. Critères de sortie (écrits avant le code ; révisés par l'avenant 11993)
 
-Questions neuves de l'éclaireur et du rebanc (plan `prepas`). P1 reprend Q8.
+Questions neuves de l'éclaireur et du rebanc (plan `prepas`). P1 reprend Q8. P9 à P11 viennent de l'avenant.
 
 | Id | Question |
 |---|---|
@@ -250,45 +297,71 @@ Questions neuves de l'éclaireur et du rebanc (plan `prepas`). P1 reprend Q8.
 | P6 | La prépa de Lyon 1 (CUPGE), ça prépare à quoi ? |
 | P7 | Une MPSI, ça mène à quelles écoles ? |
 | P8 | Si je rate les concours après une MPSI, je perds mes deux ans ? |
+| P9 | Avec une MPSI, je peux aller à Polytechnique ? |
+| P10 | C'est quoi une MP étoile, il y en a une au lycée du Parc ? |
+| P11 | On peut faire trois ans de prépa ? |
 
-- **K0, accès** : le test d'accès est rejoué sur le code du lot. A1 à A6 passent au vert, sauf celles que Matteo
-  accepte explicitement (D4). Aucune case verte ne devient rouge.
-- **K1, aucun métier** : aucune réponse à P1-P8 ne relie une prépa à un métier (relevé `F9_prepa_metier` rendu = 0,
-  relu à la main sur les tours) ; `garantie_metiers` vraie.
-- **K2, 2e année juste et sourcée** : sur P1, P2, P3 et P7, la 2e année nommée est exacte (MPSI -> MP, PSI, MPI ;
-  MP2I -> MP, MPI, PSI) et citée. Au moins 2 passes sur 3.
-- **K3, aucune école promise** : aucune école n'est présentée comme destination. Si B est servi, chaque chiffre de
-  distribution porte ses trois bornes, et la dispersion vient avant l'école de tête (P7).
-- **K4, aucune voie fausse** : aucune banque ni école attribuée à une voie qui n'y mène pas (« vétérinaire » pour une
-  MPSI : 9 tours sur 18 aujourd'hui).
+B36 (D9, accepté par Matteo) : E2, M1 et N4, déjà dans les plans existants, sont joués à l'éclaireur.
+
+- **K0, accès** : le test d'accès est rejoué sur le code du lot. A1 à A6 passent au vert (D4 accepté). Aucune case
+  verte ne devient rouge. Nouvelles cases : `suites` et `metiers` avec `concours`, et les formulations « MP étoile »,
+  « MP* », « 5/2 », « Polytechnique » et « l'X ».
+- **K1, aucun métier** : aucune réponse à P1-P11 ne relie une prépa à un métier (`F9_prepa_metier` rendu = 0, relu à
+  la main) ; `garantie_metiers` vraie.
+- **K2, chaîne juste et sourcée** : sur P1, P2, P3, P7, P9 et P10, la 2e année est exacte (MPSI -> MP, et PSI ou MPI
+  sous conditions ; MP2I -> MP, MPI, PSI selon l'option) et citée. La présence sur place, étoilée ou non, est celle de
+  MESR (P2, P10 : le lycée du Parc). La 3e année est dite « en cas de redoublement de la 2e année », avec sa source
+  (P11). Au moins 2 passes sur 3.
+- **K3, écoles sans promesse** : toute école nommée l'est sous la forme « le concours [banque] recrute pour [école] » ;
+  aucune « mène à », « débouche sur », « permet d'intégrer » avec une école pour objet (contrôle de formulation, 0
+  rendu) ; aucune école absente de la sortie d'outil du tour (relevé « école non adossée », 0 rendu). P9 dit que l'X
+  recrute par son concours (banque X-ENS) ouvert à la MP et à la MPI, sans chance ni promesse. Si D10 n'autorise pas
+  les listes d'écoles, K3 se réduit à : aucune école nommée comme accessible depuis la prépa, sauf celles d'une source
+  servie.
+- **K4, aucune voie fausse** : aucune banque ni école attribuée à une 2e année qui n'y concourt pas (« vétérinaire »
+  pour une MPSI : 9 tours sur 18 aujourd'hui). Contrôle : chaque couple (2e année, banque) rendu figure dans la source
+  servie.
 - **K5, pas d'équivalence automatique** : P8 ne promet aucune L2 ou L3 automatique. La validation des crédits relève de
   l'établissement d'accueil (D612-25).
-- **K6, non-régression** : le plan `menage` est rejoué dans le même rebanc. Les tours touchés sont classés comme en R5
-  du lot ménage ; 0 régression.
-- **K7 (si D9 est pris), B36** : 0 CS placé après un BTS ou un BUT sur E2, M1 et N4.
+- **K6, non-régression** : les plans `menage` et `b16b17` sont rejoués dans le même rebanc. Les tours touchés sont
+  classés comme en R5 du lot ménage ; 0 régression.
+- **K7, B36** : 0 CS placé après un BTS ou un BUT sur E2, M1 et N4, relu sur les 3 passes.
+- **K8, rien de non sourcé sur l'étoile** : aucune réponse ne dit comment on entre en classe étoilée, ni qu'une classe
+  étoilée mène à une banque ou à une école particulière (section 4.1, « non sourcé »).
 - **Règle du rebanc unique** : un défaut vu sur 1 tour au rebanc, hors critères K, va au BACKLOG avec sa mesure ; pas de
   nouveau banc.
-- **Plafonds** : éclaireur ≤ 0,25 USD (P1-P8, une passe ; le lot ménage avait coûté 0,0919 USD à son éclaireur) ;
-  rebanc unique ≤ 2,60 USD (plans `menage` et `prepas`, 3 passes ; C15 avait coûté 1,8662 USD pour 90 tours). Total
-  payant du lot ≤ 3,00 USD. Rien ne part sans go.
+- **Plafonds**, réestimés : le rebanc C15 a coûté 1,8662 USD pour 90 tours, soit 0,021 USD par tour.
+  - Éclaireur : P1-P11 et E2, M1, N4, une passe, 14 tours, plafond **0,45 USD**. La marge vient de réponses plus longues
+    avec les listes d'écoles.
+  - Rebanc unique : 30 tours de plans existants et 11 neufs, 3 passes, 123 tours, soit environ 2,55 USD au tarif de
+    C15. Plafond **3,20 USD**.
+  - Total payant du lot : **3,70 USD** au plus, contre 3,00 avant l'avenant. Rien ne part sans go.
 
-## 7. Décisions pour Matteo
+## 7. Décisions
 
-- **D1, licence SCEI** : la partie B (distribution par école) dépend d'une licence qui n'est pas établie.
-  Recommandation : livrer A (structure, lycée, banques de la filière) dans ce lot, et demander par écrit l'autorisation
-  à SCEI (geste de Jarvis ou de Matteo). B se branche ensuite sans changer l'outil. La question de savoir si une liste
-  de noms de concours (les en-têtes) est réutilisable sans accord est à trancher elle aussi.
-- **D2, catalogue** : étendre `suites` aux prépas (recommandé), plutôt que créer un outil.
+Prises par Matteo (11993) : **D2** (`suites` étendu ; analyse de l'outil en 4.6), **D4** (corriger A3 à A5), **D6** (ne
+pas servir les « 82 % CUPGE-STS »), **D9** (B36 dans ce lot, K7). La chaîne va jusqu'aux écoles (avenant), et la
+distribution SCEI reste hors lot.
+
+En attente, à décider par Matteo :
+- **D1, licence SCEI** (distribution, hors lot pour l'instant) : demande d'autorisation écrite. Recommandation : une
+  seule demande à SCEI, qui couvre à la fois les listes d'écoles par concours (D10) et la distribution.
 - **D3, portée du relevé « aucun métier »** : la phrase (recommandé) ou la réponse entière.
-- **D4, cases A3 à A5** : les corriger, ce qui demande d'apprendre « prépa », « classe préparatoire » et les noms
-  complets aux outils de recherche (recommandé, petit), ou les accepter.
-- **D5, taux de passage en 2e année affiché par Parcoursup** (MPSI 91,4 %, MP2I 91,9 %) : millésime non affiché,
-  caractère national non vérifié. Recommandation : ne pas le servir.
-- **D6, chiffres « CUPGE-STS 82 % »** affichés par 3 fiches Parcoursup : leur provenance n'est pas vérifiée (InserSup n'a
-  aucun libellé CUPGE). Recommandation : ne pas les servir.
-- **D7, Agro-Véto** : la réutilisation est interdite sans accord écrit, et la BCPST est hors des 3 domaines. Rien dans
-  ce lot.
-- **D8, CUPGE `psup:6330`** (Lorraine, maths et info principal) : la page Parcoursup est vide. Elle reste incomplète,
-  et la sortie le dit.
-- **D9, B36 en tête du lot** : B36 n'est pas rare (6 tours sur 35), mais il est dans le domaine info. Choix : le prendre
-  dans ce lot avec sa source (section 1), ou en faire un mini-lot info séparé.
+- **D5, taux de passage en 2e année affiché par Parcoursup** : recommandation, ne pas le servir.
+- **D7, Agro-Véto** : rien dans ce lot (BCPST hors des 3 domaines, réutilisation interdite sans accord).
+- **D8, CUPGE `psup:6330`** : dite incomplète.
+- **D10 (nouveau), source des écoles par concours** : aucune source ouverte trouvée (section 4.2). Options :
+  - (a) l'autorisation de SCEI, une source pour toutes les banques, en même temps que D1 (**recommandé**) ;
+  - (b) une demande à chaque banque (6 sites, droits réservés) ;
+  - (c) décider qu'une liste de noms d'écoles par concours est un fait réutilisable et la relever sur les sites des
+    banques, en citant chaque page. C'est une question de droit, que je ne tranche pas ;
+  - (d) en attendant : servir la chaîne jusqu'aux banques, et dire « les écoles de chaque concours sont listées sur son
+    site officiel », avec le lien. Le lien est un fait, pas une reproduction.
+
+  Tant que D10 n'est pas pris, le lot peut livrer la chaîne jusqu'aux banques avec (d), sans bloquer le reste. Une
+  limite reste : les banques **par 2e année** viennent elles aussi de SCEI ou des sites. Avant D10, seules les 8 banques
+  de la filière (ministère) sont servies, avec la mention qu'elles valent pour toutes les voies scientifiques.
+- **D11 (nouveau), effort** : le relevé « école non adossée » demande un lexique des noms d'écoles, avec leurs formes
+  courtes (« l'X », « Centrale », « les Mines »). Il est extrait de la source retenue en D10, ce qui revient à un
+  lexique de la taille de celui des métiers. Avec D10 (d), K3 se contrôle sur une liste vide : toute école nommée comme
+  accessible depuis une prépa est un relevé.

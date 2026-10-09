@@ -1,0 +1,121 @@
+{
+ "etoilees_par_voie": {
+  "MPSI": {
+   "fiches": 124,
+   "uai_absents_mesr": 0,
+   "MP": 117,
+   "MP *": 48,
+   "MPI": 30,
+   "MPI *": 27,
+   "PSI": 68,
+   "PSI *": 38
+  },
+  "MP2I": {
+   "fiches": 41,
+   "uai_absents_mesr": 0,
+   "MP": 33,
+   "MP *": 25,
+   "MPI": 36,
+   "MPI *": 28,
+   "PSI": 21,
+   "PSI *": 26
+  }
+ },
+ "scei_lignes_ecole_par_banque": {
+  "Autres écoles E3A": {
+   "MP": 14,
+   "MPI": 9,
+   "PSI": 15
+  },
+  "Avenir Prépas": {
+   "MP": 20,
+   "MPI": 7,
+   "PSI": 20
+  },
+  "Banque CENTRALE-SUPELEC": {
+   "MP": 38,
+   "MPI": 20,
+   "PSI": 37
+  },
+  "Banque ECOLE POLYTECHNIQUE - interENS": {
+   "MP": 7,
+   "MPI": 6
+  },
+  "Banque ENS PARIS-SACLAY - ECOLE POLYTECHNIQUE": {
+   "PSI": 4
+  },
+  "Banque épreuves CCINP": {
+   "MP": 13,
+   "MPI": 9,
+   "PSI": 13
+  },
+  "Banque épreuves CCINP Inter-Filière": {
+   "MP": 3,
+   "MPI": 2,
+   "PSI": 3
+  },
+  "CESI": {
+   "MP": 26,
+   "MPI": 26,
+   "PSI": 26
+  },
+  "Concours Commun INP": {
+   "MP": 50,
+   "MPI": 32,
+   "PSI": 48
+  },
+  "Concours Commun MINES-PONTS": {
+   "MP": 11,
+   "MPI": 12,
+   "PSI": 12
+  },
+  "Concours ECOLE POLYTECHNIQUE Etr.": {
+   "MP": 1,
+   "MPI": 1,
+   "PSI": 1
+  },
+  "Concours Ingeni’Up": {
+   "MP": 8,
+   "MPI": 8,
+   "PSI": 8
+  },
+  "Concours Mines - Télécom": {
+   "MP": 26,
+   "MPI": 19,
+   "PSI": 26
+  },
+  "Concours POLYTECH": {
+   "MPI": 35
+  },
+  "Concours POLYTECH Inter-Filière": {
+   "MP": 113,
+   "PSI": 113
+  },
+  "E3A - Inter-Filière": {
+   "MP": 1,
+   "MPI": 1,
+   "PSI": 1
+  },
+  "EPITA - ESME - IPSA": {
+   "MP": 11,
+   "MPI": 11,
+   "PSI": 11
+  },
+  "Groupe INSA": {
+   "MP": 50,
+   "MPI": 30,
+   "PSI": 51
+  },
+  "Puissance Alpha": {
+   "MP": 15,
+   "MPI": 15,
+   "PSI": 15
+  }
+ },
+ "scei_lignes_ecole_distinctes": {
+  "MP": 407,
+  "MPI": 243,
+  "PSI": 404
+ },
+ "scei_banques": 19
+}
