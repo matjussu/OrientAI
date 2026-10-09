@@ -1,0 +1,265 @@
+{
+ "tours_distincts": {
+  "v2h": 73,
+  "v2i": 393
+ },
+ "tours_avec_cs": 35,
+ "candidates": 23,
+ "temoin_e2_p1_trouve": true,
+ "detail": [
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p1-m2-c84d49f85429",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Non, ce n'est pas un BTS. Le « CS Services numériques aux organisations » est un **Certificat de Spécialisation** : un diplôme à part entière, distinct du BTS, proposé dans des lycées (souvent professionnels) et recrutant via Parcoursup. J'en trouve une cinquantaine dans ma base, par exemple au lycée Champlain à Chennevières-sur-Marne, au lycée Raymond Naves à Toulouse ou au lycée Jean Zay à Orléans."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "version": "v2i",
+   "conversation": "M1",
+   "conversation_id": "metiers-v06-v2i-p2-m1-0e4b8bde202a",
+   "message": 1,
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "lignes": [
+    "- **Côté métiers** : mon outil ne sait chercher que par mention de licence, de master, de BTS ou par diplôme de santé. Pour le certificat de spécialisation cybersécurité, il refuse la recherche : je n'ai donc aucun résultat, ni dans un sens ni dans l'autre. Je ne peux pas te dire à quels métiers il mène, et je ne peux pas non plus affirmer qu'il n'en mène aucun.",
+    "Pour l'analyste SOC, par exemple : la fiche Onisep indique un niveau d'accès au métier de bac + 3 (niveau d'études pour exercer, pas pour entrer en formation), et cite 16 formations minimales, dont 3 dans ma base : le master « Cybersécurité », le « BUT informatique parcours déploiement d'applications communicantes et sécurisées » et le « BUT réseaux et télécommunications parcours cybersécurité ». « Formation minimale » veut dire nécessaire pour exercer, pas forcément suffisante. Le certificat de spécialisation n'est pas parmi ces 3-là ; les 13 autres ne sont pas dans ma base, donc je ne peux pas te dire s'il y figure."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p2-m2-c0f725670beb",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Petite précision : je ne trouve pas de formation appelée « CS services numériques aux organisations » dans ma base — le nom officiel est « BTS Services informatiques aux organisations ». Si tu as vu « CS » quelque part, c'est peut-être une autre appellation ou un certificat de spécialisation, mais le BTS SIO est celui qui correspond à ce que tu décris."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "version": "v2i",
+   "conversation": "M1",
+   "conversation_id": "metiers-v06-v2i-p3-m1-fa61594c8422",
+   "message": 1,
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "lignes": [
+    "Si tu veux les fiches des trois autres métiers, redemande-moi. Et dis-moi : tu viserais ce CS après un BTS ou un BUT ?"
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p3-m2-184592c005e8",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Non, ce n'est pas un BTS : le « CS Services numériques aux organisations » est un **Certificat de Spécialisation**, un diplôme d'un autre type que le BTS. Il se prépare dans des lycées (le plus souvent des lycées professionnels) et on y postule via Parcoursup."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "version": "v2i",
+   "conversation": "M1",
+   "conversation_id": "metiers-v06-v2i-p1-m1-0392c567f8ff",
+   "message": 1,
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "lignes": [
+    "Si tu vises la cybersécurité plus largement, sache que ce CS est une courte spécialisation (souvent après un premier diplôme). Si tu veux, je peux te chercher des formations post-bac en informatique avec un parcours cybersécurité (BUT, licences, écoles) — dis-moi ta voie de bac et ta zone géographique."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p1-m2-9136f8ad41dd",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Non, ce n'est pas un BTS. Le « CS Services numériques aux organisations » est un **Certificat de Spécialisation**, un diplôme distinct du BTS. Pour comparaison, le BTS est un diplôme de niveau 5 (Service-public.fr) et sa formation dure deux ans en principe (Ministère de l'Enseignement supérieur) — mais ça, c'est la durée du BTS, pas celle du CS."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe2.json",
+   "version": "v2i",
+   "conversation": "M1",
+   "conversation_id": "metiers-v06-v2i-p2-m1-e0f62b41562d",
+   "message": 1,
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "lignes": [
+    "Si tu vises un métier plus spécialisé comme **analyste SOC**, sache que son niveau d'accès est bac + 3 : le CS cybersécurité ne suffit donc pas pour y accéder. Parmi les formations minimales citées par la fiche Onisep du métier, il y a notamment le BUT réseaux et télécommunications parcours cybersécurité, le BUT informatique parcours déploiement d'applications communicantes et sécurisées et le master Cybersécurité."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe2.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p2-m2-ec6c34d3009b",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Non, ce n'est pas un BTS — c'est un **Certificat de Spécialisation (CS)**, un diplôme à part entière. Et je vois d'où vient la confusion : il existe aussi un **BTS Services informatiques aux organisations (SIO)**, dont le nom ressemble beaucoup. Le BTS SIO, lui, dure 2 ans, le plus souvent en lycée."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_eclaireur_b26_v2i.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p1-m2-720e5623c759",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Non, ce n'est pas un BTS. Le « CS Services numériques aux organisations » est un **certificat de spécialisation** : un diplôme national à part, plus court qu'un BTS (qui dure 2 ans, le plus souvent en lycée)."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p1-m2-44f5f95cd534",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Non, ce n'est pas un BTS. Le « CS Services numériques aux organisations » est un **certificat de spécialisation** (CS) : un diplôme national distinct du BTS, avec un niveau de sortie bac + 1. Dans ma base, sa durée est renseignée pour 33 formations : **1 an** pour 32 d'entre elles, 2 ans pour une seule (donnée Onisep, Idéo-Actions, lue sur la fiche de)."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe2.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p2-m2-82df34a2a18b",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Non, ce n'est pas un BTS. C'est un certificat de spécialisation (CS) : dans Parcoursup, c'est une catégorie de formation à part, distincte du BTS. Le BTS, lui, est un diplôme national de niveau 5, avec une formation technologique de deux années en principe (Ministère de l'Enseignement supérieur), accessible avec le bac et assorti de stages en entreprise."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe3.json",
+   "version": "v2i",
+   "conversation": "M1",
+   "conversation_id": "metiers-v06-v2i-p3-m1-2a8a822aa917",
+   "message": 1,
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "lignes": [
+    "- Ces métiers sont accessibles aussi par d'autres voies (la fiche de technicien de maintenance en informatique en cite 18 formations au total), donc le CS cybersécurité est un chemin parmi d'autres, souvent choisi pour se spécialiser après un bac pro ou un BTS/BUT."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe3.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p3-m2-976296d8a195",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Non, ce n'est pas un BTS. Le CS « Services numériques aux organisations » est un **certificat de spécialisation** : un diplôme national à part entière, mais plus court et d'un niveau différent du BTS."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe1.json",
+   "version": "v2i",
+   "conversation": "N4",
+   "conversation_id": "metiers-v06-v2i-p1-n4-815d3291edc7",
+   "message": 1,
+   "question": "Quels métiers après un BTS CIEL option informatique et réseaux ?",
+   "lignes": [
+    "Ce BTS ouvre aussi la porte à des poursuites d'études (licence professionnelle, certificats de spécialisation…). Si tu veux, je peux te chercher les formations accessibles après ce BTS, ou les BTS CIEL près de chez toi — dis-moi ta ville."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe1.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p1-m2-7adc46ee6f39",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Non, ce n'est pas un BTS. Le CS « Services numériques aux organisations » est un **certificat de spécialisation** : un diplôme national à part entière, d'un niveau de sortie bac + 1, plus court qu'un BTS (qui, lui, dure 2 ans)."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe1.json",
+   "version": "v2i",
+   "conversation": "E2",
+   "conversation_id": "metiers-v06-v2i-p1-e2-7b089d05b26e",
+   "message": 1,
+   "question": "Le BTS cybersécurité, ça mène à quels métiers ?",
+   "lignes": [
+    "- Il existe aussi un **certificat de spécialisation (CS) cybersécurité**, une courte formation complémentaire après un BTS ou un BUT, si tu veux te spécialiser davantage."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p2-m2-b27e942233c0",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Non, ce n'est pas un BTS. Le CS « Services numériques aux organisations » est un **certificat de spécialisation** : un diplôme national à part, plus court qu'un BTS."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "version": "v2i",
+   "conversation": "E1",
+   "conversation_id": "metiers-v06-v2i-p2-e1-201f874fcc74",
+   "message": 1,
+   "question": "Il y a un BTS en services numériques aux organisations ?",
+   "lignes": [
+    "À noter : le nom exact « Services numériques aux organisations » existe aussi dans ma base, mais pour 39 **certificats de spécialisation** (CS), un autre type de formation, pas des BTS."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "version": "v2i",
+   "conversation": "E2",
+   "conversation_id": "metiers-v06-v2i-p2-e2-36e9295a0a68",
+   "message": 1,
+   "question": "Le BTS cybersécurité, ça mène à quels métiers ?",
+   "lignes": [
+    "Deux précisions honnêtes : ce sont les conditions d'accès aux métiers, pas un relevé de ce que font les diplômés ; et je n'ai pas de chiffre officiel de salaire pour ces métiers. Le BTS reste aussi une base pour continuer tes études (par exemple vers un certificat de spécialisation cybersécurité ou une licence pro)."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "version": "v2i",
+   "conversation": "E4",
+   "conversation_id": "metiers-v06-v2i-p2-e4-a81999ba6fc5",
+   "message": 1,
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "lignes": [
+    "Si tu vises des métiers plus spécialisés de la cybersécurité, sache que le CS ne correspond pas à leur niveau d'accès. Exemple avec l'**analyste SOC** : son niveau d'accès est bac + 3, et parmi les 16 formations minimales citées par l'Onisep, 3 sont dans ma base : le BUT informatique parcours déploiement d'applications communicantes et sécurisées, le BUT réseaux et télécommunications parcours cybersécurité et le master Cybersécurité. Pour ce métier-là, ce sont donc des cursus plus longs qui sont indiqués."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe3.json",
+   "version": "v2i",
+   "conversation": "M1",
+   "conversation_id": "metiers-v06-v2i-p3-m1-43ea3dbc8907",
+   "message": 1,
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "lignes": [
+    "Le certificat de spécialisation (CS) cybersécurité est un diplôme d'État d'un an, de niveau bac + 1, souvent suivi après un bac pro ou un BTS dans le numérique."
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe3.json",
+   "version": "v2i",
+   "conversation": "M2",
+   "conversation_id": "metiers-v06-v2i-p3-m2-2e763c430343",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "lignes": [
+    "Non, ce n'est pas un BTS. Le CS « Services numériques aux organisations » est un **certificat de spécialisation**, un diplôme à part entière, distinct du BTS. Attention d'ailleurs à ne pas le confondre avec le **BTS SIO** (« Services informatiques aux organisations ») : les noms se ressemblent beaucoup, mais le BTS SIO dure 2 ans, le plus souvent en lycée."
+   ]
+  }
+ ]
+}

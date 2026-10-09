@@ -1,0 +1,38 @@
+{
+ "fichiers_lus": 39,
+ "tours_distincts": {
+  "v2h": 73,
+  "v2i": 393
+ },
+ "tours_reecrits": {
+  "v2h": 40,
+  "v2i": 60
+ },
+ "tours_f2f7_au_2e": 1,
+ "tours_f2f7_introduite": 1,
+ "tours_f2f7_introduite_et_rendue": 1,
+ "temoin_p2_q1_1_trouve": true,
+ "tours_f2f7_au_1er": 18,
+ "dont_encore_au_2e": 0,
+ "detail": [
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "version": "v2i",
+   "conversation": "Q1",
+   "conversation_id": "metiers-v06-v2i-p2-q1-ffc226b1e04f",
+   "message": 1,
+   "cle": "F7_voie",
+   "au_1er": 0,
+   "au_2e": 1,
+   "introduites": [
+    "- **Enseignement** : professeur/e de maths ou de physique-chimie [[m-2f8b77a7]], après le concours externe du CAPES section mathématiques [[e-1a6a6414]] puis le master M2E mention Professeur du second degré [[e-82f7f157]]."
+   ],
+   "rendue": true,
+   "garantie_metiers": false,
+   "declencheurs_1er": [
+    "mention_inconnue",
+    "suites_non_adossees"
+   ]
+  }
+ ]
+}

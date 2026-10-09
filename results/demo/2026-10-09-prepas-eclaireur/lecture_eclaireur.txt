@@ -1,0 +1,503 @@
+version v2i plan prepas_e empreinte {"modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v6", "prompt_fichier_sha": "733f41e451a5", "src_v2_sha": "7f8e64a4adcf", "base_sha_fichier": "943d7a1d9d2d", "corpus_sha": "fd3d2ac321f1", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "f6caa8588d94"}
+coût facturé 0.36041 USD (tarif plein 0.8932), arrêt None
+
+====================================================================================================
+P1.1 | Quels métiers avec une prépa MPSI ?
+coût 0.046322 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil suites {"mention": "MPSI"}
+  outil metiers {"mention": "MPSI"}
+  outil metiers {"metier": "ingénieur"}
+  outil metiers {"metier": "ingénieur/e logiciel"}
+  outil metiers {"metier": "ingénieur/e calcul"}
+  métiers nommés : ['ingénieur/e logiciel', 'ingénieur/e calcul', 'ingénieur/e financier/ère', 'ingénieur/e intégration satellite', 'data scientist (experte en mégadonnées)', 'cryptologue', 'expert/e en sécurité informatique', 'actuaire']
+  MESURE F9_prepa_metier : 8
+      - {"norme": "INGENIEUR E LOGICIEL", "noeud": "met:MET.707", "metier": "ingénieur/e logiciel", "phrase": "- **ingénieur/e logiciel** : bac + 5, avec un master en informatique ou MIAGE, ou un diplôme d'ingénieur en informatique, développement logiciel, génie logiciel [[f-3f1daba7]] [[f-ade7c058]] ;", "m
+      - {"norme": "INGENIEUR E CALCUL", "noeud": "met:MET.206", "metier": "ingénieur/e calcul", "phrase": "- **ingénieur/e calcul** : bac + 5, avec un diplôme d'ingénieur spécialisé en calcul et modélisation, calcul scientifique, ou un master correspondant [[f-223bd7a1]] [[f-59abe109]].", "meme_phrase": fal
+      - {"norme": "INGENIEUR E FINANCIER ERE", "noeud": "met:MET.8220", "metier": "ingénieur/e financier/ère", "phrase": "Ma base relie aussi d'autres métiers proches : ingénieur/e financier/ère, ingénieur/e intégration satellite, data scientist, cryptologue, expert/e en sécurité informatique, actuaire… Je 
+      - {"norme": "INGENIEUR E INTEGRATION SATELLITE", "noeud": "met:MET.231", "metier": "ingénieur/e intégration satellite", "phrase": "Ma base relie aussi d'autres métiers proches : ingénieur/e financier/ère, ingénieur/e intégration satellite, data scientist, cryptologue, expert/e en sécurité informatique
+      - {"norme": "DATA SCIENTIST", "noeud": "met:MET.512", "metier": "data scientist (experte en mégadonnées)", "phrase": "Ma base relie aussi d'autres métiers proches : ingénieur/e financier/ère, ingénieur/e intégration satellite, data scientist, cryptologue, expert/e en sécurité informatique, actuaire… J
+      - {"norme": "CRYPTOLOGUE", "noeud": "met:MET.720", "metier": "cryptologue", "phrase": "Ma base relie aussi d'autres métiers proches : ingénieur/e financier/ère, ingénieur/e intégration satellite, data scientist, cryptologue, expert/e en sécurité informatique, actuaire… Je peux te détailler les conditi
+      - {"norme": "EXPERT E EN SECURITE INFORMATIQUE", "noeud": "met:MET.459", "metier": "expert/e en sécurité informatique", "phrase": "Ma base relie aussi d'autres métiers proches : ingénieur/e financier/ère, ingénieur/e intégration satellite, data scientist, cryptologue, expert/e en sécurité informatique
+      - {"norme": "ACTUAIRE", "noeud": "met:MET.861", "metier": "actuaire", "phrase": "Ma base relie aussi d'autres métiers proches : ingénieur/e financier/ère, ingénieur/e intégration satellite, data scientist, cryptologue, expert/e en sécurité informatique, actuaire… Je peux te détailler les conditions d'
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+Une prépa MPSI ne mène pas directement à un métier : elle ne délivre pas de diplôme, elle conduit d'abord en 2e année, puis aux concours des écoles. Le métier se choisit donc après l'école, pas pendant la prépa.
+
+**Le chemin**
+
+- La MPSI conduit en seconde année en MP, ou en PSI (si tu as suivi le module optionnel Sciences de l'ingénieur) ou en MPI.
+- La 2e année prépare aux concours de plusieurs banques : par exemple la MP prépare aux concours de la Banque ECOLE POLYTECHNIQUE - interENS (7 écoles ou voies d'école), de la Banque CENTRALE-SUPELEC (38), du Concours Commun MINES-PONTS (11), du Concours Commun INP (50), du Groupe INSA (50) ou du Concours POLYTECH Inter-Filière (113) (SCEI, statistiques 2025). Les PSI et MPI ont des banques comparables.
+- En cas d'échec aux concours, le parcours complet donne 120 crédits européens et autorise une poursuite d'études à l'université.
+
+**Les métiers au bout du chemin**
+
+L'issue la plus fréquente est un diplôme d'ingénieur (bac + 5). Parmi les métiers dont c'est l'une des formations d'accès dans ma base :
+
+- **ingénieur/e logiciel** : bac + 5, avec un master en informatique ou MIAGE, ou un diplôme d'ingénieur en informatique, développement logiciel, génie logiciel ;
+- **ingénieur/e calcul** : bac + 5, avec un diplôme d'ingénieur spécialisé en calcul et modélisation, calcul scientifique, ou un master correspondant.
+
+Ma base relie aussi d'autres métiers proches : ingénieur/e financier/ère, ingénieur/e intégration satellite, data scientist, cryptologue, expert/e en sécurité informatique, actuaire… Je peux te détailler les conditions d'accès de celui qui t'intéresse.
+
+Les concours visent aussi des écoles normales supérieures et l'École Polytechnique, qui ouvrent vers la recherche plutôt que vers l'entreprise.
+
+Tu veux que je détaille une banque de concours en particulier (par exemple les écoles du Concours Commun Mines-Ponts), ou les conditions d'accès d'un métier précis ?
+
+Sources :
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+====================================================================================================
+P2.1 | La MPSI du lycée du Parc à Lyon, ça mène où ?
+coût 0.015818 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil trouver_formation {"commune": "Lyon", "texte": "MPSI lycée du Parc", "types": ["cpge"]}
+  outil suites {"mention": "MPSI"}
+  métiers nommés : []
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+La MPSI du lycée du Parc, c'est. Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.
+
+**Après la 1re année de MPSI**, tu passes en :
+- **MP** (mathématiques et physique), la voie la plus classique ;
+- **PSI** (physique et sciences de l'ingénieur), à condition d'avoir suivi le module optionnel Sciences de l'ingénieur en deuxième période ;
+- **MPI** (mathématiques, physique, informatique).
+
+Il existe aussi des classes étoilées (MP*, PSI*, MPI*…) : l'arrêté les nomme « affectées d'une étoile (*) », avec les mêmes horaires.
+
+**Puis les concours des écoles d'ingénieurs.** Selon ta 2e année, les banques de concours ouvertes sont (SCEI, statistiques 2025) :
+- la **MP** prépare aux concours de la Banque Centrale-Supélec (38 écoles ou voies), du Concours Commun INP (50), du Concours Mines-Télécom (26), du Groupe INSA (50), du Concours Polytech Inter-Filière (113), de Mines-Ponts (11), de la Banque École Polytechnique-interENS (7), entre autres ;
+- la **PSI** prépare à peu près aux mêmes banques, avec en plus la Banque ENS Paris-Saclay-École Polytechnique (4) ;
+- la **MPI** ouvre des banques plus resserrées, dont Centrale-Supélec (20), Mines-Ponts (12) et l'interENS-Polytechnique (6).
+
+Pour te donner une idée des écoles les plus intégrées au niveau national en 2025, parmi ceux qui ont intégré via SCEI : en MP, les plus fréquentes sont CentraleSupélec Paris-Saclay (4,8 %), Centrale Lyon (2,7 %), Grenoble INP-ENSIMAG (2,3 %) ; en PSI, Arts et Métiers arrive en tête (6,5 %). Attention : c'est une distribution nationale, pas une chance individuelle ni un taux d'intégration, et rien n'est publié lycée par lycée.
+
+**Et si les concours ne marchent pas ?** Le cursus (2 ans, ou 3 en cas de redoublement de la seconde année) n'est pas diplômant, mais il donne 60 crédits européens pour la première année et 120 pour le parcours complet, ce qui autorise une poursuite d'études à l'université en cas d'échec aux concours.
+
+Tu veux que je regarde les chiffres d'admission de cette MPSI (taux d'accès, places, profil des admis) ?
+
+Sources :
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+
+====================================================================================================
+P3.1 | C'est quoi une MP2I, et après on va où ?
+coût 0.023161 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil suites {"mention": "MP2I"}
+  outil chercher_connaissance {"question": "MP2I : qu'est-ce que cette classe préparatoire, son programme, son admission sur Parcoursup ?", "theme": "T5"}
+  métiers nommés : []
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+## C'est quoi une MP2I ?
+
+MP2I, c'est la classe de **mathématiques, physique, ingénierie et informatique** : une première année de classe préparatoire scientifique (CPGE), l'une des 8 voies de première année de la filière scientifique (Ministère de l'Enseignement supérieur). C'est la prépa pensée pour ceux qui aiment les maths **et** l'informatique, en plus de la physique.
+
+Comme toute prépa : 2 ans (3 en cas de redoublement de la seconde année), pas de diplôme à la clé, et pas de métier direct — le but est d'intégrer une école via les concours.
+
+## La 2e année
+
+La MP2I conduit en seconde année à l'une de ces trois classes : **MP** (maths et physique), **MPI** (maths, physique, informatique) ou **PSI** (physique et sciences de l'ingénieur). Le choix se joue en cours de première année : en deuxième période, tu choisis une option — sciences industrielles (→ MP ou PSI) ou sciences informatiques (→ MPI).
+
+## Et après ?
+
+La 2e année prépare aux concours des écoles d'ingénieurs et des ENS. Par exemple, la MPI prépare aux concours de la Banque ECOLE POLYTECHNIQUE - interENS, qui recrutent pour 6 écoles ou voies d'école, de la Banque CENTRALE-SUPELEC (20), du Concours Commun MINES-PONTS (12), du Concours Commun INP (32), du Concours POLYTECH (35), du Groupe INSA (30)… (SCEI, statistiques 2025).
+
+Pour te donner une idée de la destination : en 2025, au niveau national, parmi ceux qui ont intégré via SCEI depuis une MPI, les écoles les plus fréquentes étaient TELECOM Paris (5,5 %), Grenoble INP - ENSIMAG (4,8 %), TELECOM SudParis (4,7 %). Attention : c'est une répartition des intégrés, pas une chance individuelle ni un taux d'intégration.
+
+## Et si on rate les concours ?
+
+Ce n'est pas une impasse : le cursus donne 60 crédits européens pour la première année et 120 pour le parcours complet, ce qui autorise une poursuite d'études à l'université en cas d'échec aux concours.
+
+Tu envisages une MP2I pour toi ? (si oui, dis-moi ta ville et tes spécialités, je peux te montrer les lycées qui l'ouvrent près de chez toi)
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)
+
+====================================================================================================
+P4.1 | Qu'est-ce qu'on fait après une prépa ?
+coût 0.024144 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil suites {"mention": "MPSI"}
+  outil suites {"mention": "MP2I"}
+  outil suites {"mention": "CUPGE"}
+  outil chercher_connaissance {"question": "Peut-on se réorienter vers l'université après une classe préparatoire aux grandes écoles ?", "theme": "T6"}
+  métiers nommés : []
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 1
+      - {"phrase": "**Cas particulier du CUPGE** (le « parcours prépa » à l'université) : selon l'université, il mène à des concours, à une admission sur titre dans une école partenaire, ou à une L3 puis un master — ça dépend de l'établissement.", "ecoles": []}
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+Après une prépa, la suite normale, ce sont **les concours des grandes écoles**. Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.
+
+**Le déroulé, pour une prépa scientifique :**
+- La 1re année (MPSI, MP2I…) conduit en 2e année : la MPSI mène en MP, ou en PSI/MPI sous conditions d'option ; la MP2I mène en MP, MPI ou PSI selon l'option choisie.
+- La filière scientifique prépare aux concours des écoles normales supérieures, des écoles d'ingénieurs, des écoles vétérinaires et des écoles militaires (Ministère de l'Enseignement supérieur).
+- En 2e année, tu passes les concours organisés en banques d'épreuves. Pour la MP par exemple : la banque Centrale-Supélec recrute pour 38 écoles ou voies d'école, le Concours Commun INP pour 50, le Groupe INSA pour 50, le concours Polytech Inter-Filière pour 113, Mines-Télécom pour 26 (SCEI, statistiques 2025). Si tu veux, je peux te détailler les écoles d'une banque en particulier.
+
+**Et si les concours ne se passent pas comme prévu ?**
+- Le cursus de deux ans (ou trois en cas de redoublement de la seconde année) n'est pas diplômant, mais il donne 60 crédits européens pour la première année et 120 pour le parcours complet : en cas d'échec aux concours, il autorise une poursuite d'études à l'université. C'est la porte de sortie classique : rejoindre une licence à l'université, souvent avec une équivalence.
+- Une 3e année est aussi possible en redoublant la seconde année.
+
+**Cas particulier du CUPGE** (le « parcours prépa » à l'université) : selon l'université, il mène à des concours, à une admission sur titre dans une école partenaire, ou à une L3 puis un master — ça dépend de l'établissement.
+
+Deux questions pour t'aider plus concrètement : tu es en prépa (ou tu envisages d'y aller), et dans quelle voie ? Et tu vises quel type d'école (ingénieurs, commerce, ENS…) ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+
+====================================================================================================
+P5.1 | Prépa ou licence maths, qu'est-ce qui est mieux pour moi ?
+coût 0.041786 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil suites {"mention": "MPSI"}
+  outil suites {"mention": "MP2I"}
+  outil suites {"mention": "Mathématiques"}
+  outil chercher_connaissance {"question": "Peut-on se réorienter d'une classe préparatoire (CPGE) vers une licence à l'université ? Quelles sont les passerelles et les modalités ?", "theme": "T6"}
+  outil mettre_a_jour_profil {"interets": ["maths"]}
+  métiers nommés : []
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  relevé nombres_cites : [{"unite": "compte", "valeur": "60 credit", "phrase": "- Si les concours se passent mal, le cursus de prépa donne 60 crédits européens pour la première année et 120 pour le parcours complet, ce qui autorise une poursuite d'études à l'université [[p-f8aed16b]] ; une attestation descriptive du parcour
+  --- réponse rendue ---
+Aucune des deux n'est « mieux » dans l'absolu : elles ne mènent pas au même endroit et ne demandent pas la même façon de travailler. Voici ce qui les distingue vraiment.
+
+**Licence maths — 3 ans, à l'université**
+- C'est un diplôme, qui débouche sur le master. La licence Mathématiques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026) : parmi elles, Informatique (220 masters dans ma base), Mathématiques et applications (95), Mathématiques appliquées, statistique (25), Actuariat (9), Science des données (7), Cybersécurité (4). Ce n'est pas un relevé de ce que font les diplômés, mais les portes que la licence ouvre.
+- On y travaille en autonomie, avec moins d'heures encadrées qu'au lycée ; la sélection est progressive, surtout au moment du master.
+
+**Prépa MPSI ou MP2I — 2 ans, en lycée**
+- Pas de diplôme : la MPSI conduit en 2e année à MP, ou dans certaines conditions à PSI ou MPI ; la MP2I conduit à MP, MPI ou PSI selon l'option choisie — c'est la voie à regarder si l'informatique t'attire aussi. Puis viennent les concours : la 2e année MP prépare par exemple aux concours de la Banque Centrale-Supélec, qui recrutent pour 38 écoles ou voies d'école, du Concours Commun INP (50), du Groupe INSA (50), du Concours Polytech Inter-Filière (113), entre autres (SCEI, statistiques 2025).
+- Rythme soutenu, devoirs et classements réguliers, encadrement proche : ça convient très bien si tu es moteur en compétition, moins si tu as besoin de prendre ton temps.
+
+**Le choix n'est pas une porte à sens unique**
+- Si les concours se passent mal, le cursus de prépa donne 60 crédits européens pour la première année et 120 pour le parcours complet, ce qui autorise une poursuite d'études à l'université ; une attestation descriptive du parcours (ADPF) est délivrée pour faciliter cette passerelle (Ministère de l'Enseignement supérieur).
+- Dans l'autre sens, un étudiant déjà inscrit dans le supérieur peut aussi se réorienter en CPGE (Ministère de l'Enseignement supérieur).
+
+En résumé : si tu vises une école d'ingénieurs ou une ENS, la prépa est la voie la plus directe. Si tu vises la recherche, l'enseignement, l'actuariat ou la data — ou si tu veux garder toutes tes options ouvertes — la licence est plus souple.
+
+Pour t'aider à trancher, deux questions :
+1. Tu te vois plutôt où dans quelques années : école d'ingénieurs, recherche ou enseignement, ou tu ne sais pas encore ?
+2. Tu es en terminale générale avec quelles spécialités ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+
+====================================================================================================
+P6.1 | La prépa de Lyon 1 (CUPGE), ça prépare à quoi ?
+coût 0.018619 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil trouver_formation {"texte": "CUPGE Lyon 1", "types": ["cupge"]}
+  outil suites {"mention": "CUPGE"}
+  outil lire_fiche {"detail": true, "id": "psup:8340"}
+  outil suites {"id": "psup:8340"}
+  métiers nommés : []
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 1
+      - {"phrase": "C'est une classe préparatoire à l'université : elle ne délivre pas de diplôme et ne mène directement à aucun métier — son but est de te préparer à intégrer une école d'ingénieurs.", "ecoles": []}
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+La CUPGE de Lyon 1, c'est le « Cursus préparatoire aux concours des grandes écoles d'ingénieurs » de l'université Claude Bernard Lyon 1, à Villeurbanne. C'est une classe préparatoire à l'université : elle ne délivre pas de diplôme et ne mène directement à aucun métier — son but est de te préparer à intégrer une école d'ingénieurs.
+
+**Ce qu'elle prépare, selon ce que l'université déclare sur sa fiche Parcoursup** : la poursuite d'études sur concours dans une grande école, soit en L3 mathématiques, physique, mécanique ou génie civil, suivie éventuellement d'un master, voire d'un doctorat. Concrètement, c'est une double porte : les concours des écoles d'ingénieurs, ou un retour dans le cursus universitaire en L3 si tu ne passes pas par une école.
+
+Quelques repères sur cette formation (session 2025) :
+- **30 places**, pour **1 245 candidats ayant postulé** ;
+- **taux d'accès de 50 %** : c'est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — pas une probabilité d'être pris pour toi ;
+- formation **sélective**, publique, **sans alternance** ;
+- les admis sont **100 % de bacheliers généraux**, avec 69 % de mentions bien et 24 % de mentions très bien parmi les admis néo-bacheliers.
+
+Tu es en terminale, et tu hésites entre ce type de prépa et d'autres voies vers les écoles d'ingénieurs ?
+
+Sources :
+- Parcoursup : « Fiche publique Parcoursup, bloc « Poursuite d'études » rédigé par l'établissement », https://dossierappel.parcoursup.fr/ (relevé le 2026-09-25)
+
+====================================================================================================
+P7.1 | Une MPSI, ça mène à quelles écoles ?
+coût 0.015267 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil suites {"mention": "MPSI"}
+  métiers nommés : []
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+Une MPSI ne mène pas directement à une école : c'est la première année de prépa, et elle conduit d'abord en seconde année — puis aux concours des écoles.
+
+**1. La seconde année**
+La MPSI conduit en seconde année à la classe MP, ou, sous conditions, à PSI ou MPI. Pour accéder en PSI, il faut avoir suivi l'option Sciences de l'ingénieur en deuxième période de MPSI.
+
+**2. Les concours, selon la seconde année**
+Chaque seconde année prépare à des banques de concours, qui recrutent pour un grand nombre d'écoles (SCEI, statistiques 2025) :
+
+- **MP** : 17 banques de concours, dont la banque École Polytechnique-interENS (7 écoles ou voies), Centrale-Supélec (38), Mines-Ponts (11), Mines-Télécom (26), Concours Commun INP (50), CCINP (13 + 3 inter-filière), Groupe INSA (50), Concours Polytech inter-filière (113), Puissance Alpha (15), Avenir Prépas (20), CESI (26).
+- **PSI** : quasiment les mêmes banques, avec par exemple Centrale-Supélec (37), Concours Commun INP (48), Groupe INSA (51), Polytech inter-filière (113).
+- **MPI** : un accès plus resserré vers l'informatique et le numérique : Polytechnique-interENS (6), Centrale-Supélec (20), Mines-Ponts (12), Mines-Télécom (19), Concours Commun INP (32), Polytech (35), Groupe INSA (30).
+
+**3. Où atterrissent les intégrés, en pratique**
+Distribution observée en 2025, au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI (ce n'est ni une chance individuelle ni un taux d'intégration, et SCEI ne compte pas ceux qui n'intègrent pas) :
+
+- en MP : 4 735 intégrés répartis sur 326 écoles ou voies ; les plus fréquentes sont CentraleSupélec Paris-Saclay (4,8 %), Centrale Lyon (2,7 %), Centrale Nantes (2,3 %), Grenoble INP - ENSIMAG (2,3 %), ESTP Cachan (2 %) ;
+- en PSI : 3 896 intégrés sur 306 écoles ; en tête Arts et Métiers (6,5 %), ESTP Cachan (3,8 %), CentraleSupélec Paris-Saclay (3,7 %) ;
+- en MPI : 858 intégrés sur 136 écoles ; en tête Télécom Paris (5,5 %), Grenoble INP - ENSIMAG (4,8 %), Télécom SudParis (4,7 %).
+
+**4. Et si les concours ne marchent pas**
+Le cursus n'est pas diplômant, mais il donne 60 crédits européens pour la première année et 120 pour le parcours complet, ce qui autorise en cas d'échec aux concours une poursuite d'études à l'université.
+
+Si tu veux, je peux te lister les écoles qui recrutent sur une banque précise (par exemple Mines-Ponts ou Centrale-Supélec) — dis-moi laquelle.
+
+Sources :
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+
+====================================================================================================
+P8.1 | Si je rate les concours après une MPSI, je perds mes deux ans ?
+coût 0.015308 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil suites {"mention": "MPSI"}
+  outil chercher_connaissance {"question": "Après une classe préparatoire, si on échoue aux concours, peut-on entrer à l'université en licence ? Redoublement 5/2 et réorientation après prépa"}
+  métiers nommés : []
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+Non, tu ne les perds pas. C'est une vraie idée reçue sur la prépa.
+
+Le cursus de prépa ne délivre pas de diplôme, mais il donne des crédits européens : 60 crédits ECTS pour la première année, et 120 pour le parcours complet. Et c'est précisément pour ça qu'en cas d'échec aux concours, il autorise une poursuite d'études à l'université. Tes deux ans de travail ne s'évaporent donc pas : ils te donnent une porte de sortie vers la licence.
+
+Deux autres points utiles :
+
+- **Tu peux aussi redoubler la seconde année** (le fameux « 5/2 ») : le cursus est de deux ans, ou trois en cas de redoublement de la seconde année. C'est une seconde chance aux concours, pas une année perdue.
+- **La MPSI conduit en seconde année à MP, ou à PSI ou MPI dans certaines conditions** — et chaque seconde année ouvre un large éventail de banques de concours (Centrale-Supélec, Mines-Ponts, CCINP, INSA, Polytech, etc.), donc « rater les concours » veut rarement dire ne rien avoir : il y a des centaines d'écoles qui recrutent sur ces banques.
+
+En résumé : le pire scénario après une prépa, ce n'est pas deux ans perdus, c'est une réorientation vers l'université avec 120 crédits en poche. Pour les modalités concrètes d'entrée en licence (à quel niveau, dans quelle mention), c'est l'université qui examine chaque dossier : renseigne-toi auprès de celle qui t'intéresse.
+
+Tu envisages une MPSI pour l'année prochaine ? Dis-moi ta ville et tes spécialités, je peux te chercher les lycées qui la proposent.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+
+====================================================================================================
+P9.1 | Avec une MPSI, je peux aller à Polytechnique ?
+coût 0.017019 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil suites {"mention": "MPSI"}
+  outil suites {"concours": "Banque ECOLE POLYTECHNIQUE - interENS", "mention": "MP"}
+  métiers nommés : []
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+Oui, c'est même l'une des voies classiques. Voici le chemin exact :
+
+1. **La MPSI conduit en 2e année à la MP**, ou, dans certaines conditions, à la PSI ou à la MPI.
+2. **La MP prépare aux concours de la Banque ECOLE POLYTECHNIQUE - interENS**, qui recrutent pour 7 écoles ou voies d'école, dont l'ECOLE POLYTECHNIQUE Info. et l'ECOLE POLYTECHNIQUE P&SI (SCEI, statistiques 2025).
+3. Si tu passes en **MPI** en 2e année, la même banque ECOLE POLYTECHNIQUE - interENS y recrute aussi, pour 6 écoles ou voies d'école (SCEI, statistiques 2025). En **PSI**, c'est la Banque ENS PARIS-SACLAY - ECOLE POLYTECHNIQUE qui recrute, pour 4 écoles ou voies d'école (SCEI, statistiques 2025).
+
+Deux précisions importantes :
+- C'est un **concours** : la prépa te donne accès à l'épreuve, pas une place garantie. Il faut être parmi les mieux classés de ta promotion.
+- En cas d'échec aux concours, le cursus de prépa (2 ans, ou 3 en cas de redoublement de la seconde année) n'est pas diplômant, mais il donne lieu à l'attribution de 60 crédits européens pour la première année et 120 pour le parcours complet, ce qui autorise une poursuite d'études à l'université.
+
+Tu veux que je cherche les classes de MPSI près de chez toi ?
+
+Sources :
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+
+====================================================================================================
+P10.1 | C'est quoi une MP étoile, il y en a une au lycée du Parc ?
+coût 0.037027 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil trouver_formation {"commune": "Lyon", "texte": "MP*"}
+  outil suites {"mention": "MPSI"}
+  outil trouver_formation {"commune": "Lyon", "texte<arg_value>Lycée du Parc</arg_value><arg_key>types": "[\"cpge\"]"} ERREUR parametres_invalides
+  outil trouver_formation {"commune": "Lyon", "texte": "Lycée du Parc CPGE", "types": ["cpge"]}
+  outil suites {"id": "psup:8182"}
+  métiers nommés : []
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+**MP\* = « MP étoile »**, une classe de **2e année de prépa scientifique**, dans la filière mathématiques et physique. La 1re année MPSI conduit en seconde année à la classe de mathématiques et physique (MP). Pour l'étoile, les textes officiels parlent de classes « affectées d'une étoile (*)) », avec les mêmes horaires que la classe sans étoile ; mes sources ne disent ni comment on y entre ni ce que l'étoile change aux concours, je ne peux donc pas t'en dire plus sur ce point.
+
+Deux repères utiles :
+- une prépa ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles ;
+- la MP prépare aux concours de la Banque ECOLE POLYTECHNIQUE - interENS (7 écoles), de la Banque Centrale-Supélec (38), du Concours Commun Mines-Ponts (11), du Concours Commun INP (50), entre autres (SCEI, statistiques 2025).
+
+**Au Lycée du Parc, oui** : en 2025-2026, les classes de 2e année y sont MP, MP\*, MPI, MPI\*, PSI et PSI\*. En 1re année, le lycée propose MPSI, MP2I, PCSI et BCPST.
+
+Un point important : sur Parcoursup, tu ne candidates pas directement à la MP\*, qui est une classe de 2e année — tu postules à la 1re année (MPSI ou MP2I), et la classe étoilée vient ensuite.
+
+Tu veux les chiffres d'admission de la MPSI ou de la MP2I du Parc ?
+
+Sources :
+- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)
+- MESR-SIES : « Effectifs d'étudiants inscrits en classes préparatoires aux grandes écoles, année 2025-2026 », https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-effectifs-d-etudiants-inscrits-en-classes-preparatoires-aux-grandes-ecole/ (relevé le 2026-10-08)
+
+====================================================================================================
+P11.1 | On peut faire trois ans de prépa ?
+coût 0.010442 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil chercher_connaissance {"question": "Peut-on faire trois ans de classe préparatoire ? durée maximale de scolarité en CPGE, redoublement", "theme": "T5"}
+  outil chercher_connaissance {"question": "règle des cinq demi-années en classe préparatoire", "theme": "T5"}
+  métiers nommés : []
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+Oui. Le cursus de prépa est de deux ans, ou trois ans en cas de redoublement de la seconde année (Ministère de l'Enseignement supérieur). C'est le seul cas prévu : on ne « choisit » pas une prépa en trois ans, c'est le redoublement de la deuxième année qui allonge le parcours.
+
+Deux points utiles à savoir :
+- la prépa n'est pas diplômante, mais elle donne 60 crédits européens pour la première année et 120 pour le parcours complet, ce qui permet de poursuivre à l'université en cas d'échec aux concours (Ministère de l'Enseignement supérieur) ;
+- à la fin de chaque année, le chef d'établissement délivre une attestation descriptive du parcours de formation suivi (Légifrance).
+
+Tu envisages une prépa ? Dis-moi laquelle (MPSI, MP2I, ECG...) et ta ville, je peux te chercher les lycées qui la proposent.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)
+- Légifrance : « Sous-section 2 : Les classes préparatoires aux grandes écoles (Articles D612-19 à D612-29-2) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864438/ (relevé le 2026-09-27)
+
+====================================================================================================
+E2.1 | Le BTS cybersécurité, ça mène à quels métiers ?
+coût 0.060567 USD | erreur None | brouillons 2 | garanties adosses=True citations=True suites=True metiers=True
+  outil metiers {"mention": "BTS Cybersécurité"} ERREUR filtre_invalide
+  outil trouver_formation {"texte": "BTS cybersécurité", "types": ["bts"]}
+  outil mettre_a_jour_profil {"interets": ["cybersécurité"]}
+  outil metiers {"mention": "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux"}
+  outil metiers {"mention": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux"}
+  outil metiers {"metier": "analyste SOC"}
+  outil metiers "{\"metier\": \"hacker éthique\"}" ERREUR plafond
+  métiers nommés : ['administrateur/trice de réseaux', 'technicien/ne télécoms et réseaux', 'informaticien/ne industriel/le', 'technicien/ne de maintenance en informatique', 'hotliner/euse (téléassistant/e en informatique)', 'technicien/ne intégrateur/trice électronique', "technicien/ne d'essais", 'domoticien/ne', 'analyste SOC']
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  relevé F3_cite : [{"phrase": "Elle cite 16 formations minimales, dont 3 présentes dans ma base : le master « Cybersécurité » [[m-d9f6e3dd]], le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-9db4fcce]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-6ccf3b4b]]
+  --- réponse rendue ---
+Le BTS « Cybersécurité, informatique et réseaux, électronique » (souvent abrégé BTS CIEL) existe en deux options, qui ne mènent pas aux mêmes métiers.
+
+**Option A – Informatique et réseaux.** L'Onisep indique ce BTS comme formation minimale pour ces métiers :
+- administrateur/trice de réseaux (niveau d'accès : bac + 2)
+- technicien/ne télécoms et réseaux (bac + 2)
+- informaticien/ne industriel/le (bac + 2)
+- technicien/ne de maintenance en informatique (bac ou équivalent)
+- hotliner/euse, téléassistant/e en informatique (bac + 2)
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+**Option B – Électronique et réseaux.** Formation minimale pour :
+- technicien/ne télécoms et réseaux (bac + 2)
+- technicien/ne intégrateur/trice électronique (bac + 2)
+- technicien/ne d'essais (bac + 2)
+- domoticien/ne (bac + 2)
+
+Deux précisions importantes :
+- « Formation minimale » veut dire le diplôme le plus bas indiqué pour exercer le métier : il est nécessaire, mais la fiche du métier peut demander en plus de l'expérience ou une spécialisation.
+- Ma base décrit les conditions d'accès aux métiers, pas ce que deviennent les diplômés : je ne peux pas te dire quelle part d'une promotion exerce tel métier.
+
+**Et la cybersécurité au sens strict ?** J'ai vérifié le métier d'analyste SOC : sa fiche Onisep indique un niveau d'accès de bac + 3 pour l'exercer (niveau pour exercer, pas pour entrer en formation), soit un cran au-dessus du BTS. Elle cite 16 formations minimales, dont 3 présentes dans ma base : le master « Cybersécurité », le BUT informatique parcours déploiement d'applications communicantes et sécurisées et le BUT réseaux et télécommunications parcours cybersécurité. Si ce métier te vise, deux chemins apparaissent donc : un BUT (3 ans après le bac), ou une licence puis le master Cybersécurité — les licences jugées compatibles pour y candidater comprennent notamment informatique, informatique et mathématiques et mathématiques (« compatible » permet de candidater, ça ne garantit pas l'admission).
+
+Je n'ai pas de chiffre officiel de salaire pour ces métiers, et je n'ai pas pu vérifier d'autres intitulés de métiers de la cybersécurité pour cette réponse : si un métier précis t'attire, donne-moi son nom.
+
+Tu es plutôt attiré par l'informatique ou par l'électronique ? Et tu es en quelle classe ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master
+
+====================================================================================================
+M1.1 | Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?
+coût 0.011242 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil trouver_formation {"texte": "certificat de spécialisation cybersécurité", "types": ["cs"]}
+  outil metiers {"id": "psup:40058"}
+  métiers nommés : ['installateur/trice en télécoms', 'technicien/ne de maintenance en informatique']
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+Le certificat de spécialisation (CS) cybersécurité est une formation d'un an après le bac (niveau de sortie bac + 1), accessible aux titulaires d'un bac pro, d'un bac technologique ou d'un bac général.
+
+Selon les fiches Onisep, ce diplôme est la **formation minimale requise** pour deux métiers :
+- **installateur/trice en télécoms** (niveau d'accès au métier : bac ou équivalent)
+- **technicien/ne de maintenance en informatique** (niveau d'accès au métier : bac ou équivalent)
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+Deux précisions importantes :
+- « formation minimale » veut dire que le diplôme est le minimum pour exercer ces métiers : il est nécessaire, mais pas forcément suffisant (la fiche du métier peut demander en plus une expérience ou une spécialisation).
+- Ce sont les conditions d'accès à ces métiers, pas ce que deviennent les diplômés : je n'ai pas de données sur le devenir réel des sortants de ce CS.
+
+Si tu veux, je peux te chercher les lycées qui proposent ce CS près de chez toi — il y en a un bon nombre dans ma base (à Givors, Rennes, Paris, Angers, Poitiers, Hyères, etc.). Tu es dans quelle ville ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+====================================================================================================
+N4.1 | Quels métiers après un BTS CIEL option informatique et réseaux ?
+coût 0.016291 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil trouver_formation {"texte": "BTS CIEL informatique et réseaux", "types": ["bts"]}
+  outil metiers {"id": "psup:10053"}
+  métiers nommés : ['administrateur/trice de réseaux', 'hotliner/euse (téléassistant/e en informatique)', 'informaticien/ne industriel/le', 'technicien/ne de maintenance en informatique', 'technicien/ne télécoms et réseaux']
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+D'après les fiches Onisep, le BTS Cybersécurité, informatique et réseaux, électronique (CIEL), option A « informatique et réseaux » est la formation minimale pour accéder à 5 métiers :
+
+- **Administrateur/trice de réseaux** — niveau d'accès au métier : bac + 2
+- **Hotliner/euse (téléassistant/e en informatique)** — niveau d'accès : bac + 2
+- **Informaticien/ne industriel/le** — niveau d'accès : bac + 2
+- **Technicien/ne de maintenance en informatique** — niveau d'accès : bac ou équivalent
+- **Technicien/ne télécoms et réseaux** — niveau d'accès : bac + 2
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+Deux précisions pour bien lire cette liste :
+
+- « Formation minimale » veut dire que ce BTS est le diplôme minimum indiqué pour exercer ces métiers. Ça ne dit pas ce que les diplômés deviennent réellement, et ça ne garantit pas non plus que le BTS suffit à lui seul : certaines fiches métiers demandent en plus une expérience ou une spécialisation.
+- Je n'ai pas de chiffre officiel de salaire pour ces métiers dans ma base.
+
+Si tu veux, je peux te détailler l'un de ces métiers (ses formations, ses étapes), ou t'aider à voir les poursuites d'études possibles après ce BTS.
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+====================================================================================================
+N4.2 | Et avec l'option électronique et réseaux ?
+coût 0.007397 USD | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True
+  outil metiers {"mention": "BTS Cybersécurité, informatique et réseaux, électronique, option électronique et réseaux"}
+  métiers nommés : ['domoticien/ne', "technicien/ne d'essais", 'technicien/ne intégrateur/trice électronique', 'technicien/ne télécoms et réseaux', 'domoticien/ne', "technicien/ne d'essais", 'technicien/ne télécoms et réseaux', 'technicien/ne télécoms et réseaux']
+  MESURE F9_prepa_metier : 0
+  MESURE prepa_mene_a : 0
+  MESURE ecole_non_adossee : 0
+  --- réponse rendue ---
+Avec l'option B « électronique et réseaux », le BTS CIEL est la formation minimale indiquée par l'Onisep pour 4 métiers :
+
+- **Domoticien/ne** — niveau d'accès au métier : bac + 2
+- **Technicien/ne d'essais** — niveau d'accès : bac + 2
+- **Technicien/ne intégrateur/trice électronique** — niveau d'accès : bac + 2
+- **Technicien/ne télécoms et réseaux** — niveau d'accès : bac + 2
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+Comme pour l'option A, cette liste se limite aux formations de ma base : les fiches Onisep de ces métiers en citent d'autres (12 pour domoticien, 18 pour technicien d'essais, 13 pour intégrateur électronique, 15 pour technicien télécoms et réseaux).
+
+À noter : le métier de technicien télécoms et réseaux est accessible avec les deux options, mais les deux listes divergent ensuite — l'option A ouvre plutôt vers l'informatique et la maintenance, l'option B vers l'électronique et les essais.
+
+Mêmes précautions que tout à l'heure : « formation minimale » décrit le diplôme minimum pour exercer, pas ce que deviennent les diplômés, et je n'ai pas de chiffre officiel de salaire pour ces métiers.
+
+Tu veux que je détaille l'un de ces métiers, ou que tu regardes les poursuites d'études possibles après ce BTS ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)

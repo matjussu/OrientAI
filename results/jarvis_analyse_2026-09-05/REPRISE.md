@@ -16,6 +16,76 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 09/10/2026, soir : lot prépas PRÊT POUR LA PROD, PR #251, go de prod de Matteo 12016, AUCUN geste de prod (checkpoint avant /clear)
+
+**Prod inchangée** (v2i, `088cfd5ed5d8`, base `943d7a1d9d2d`). PR #251 (`feat/lot-prepas` vers `main` b967f807), code
+seul, `src_v2_sha` **edd5e5192553**. Le merge attend le merge-approval de Jarvis après /clear.
+- Crash WSL à 15h02, reprise à 17h15 sur le session-resume de Jarvis : rien de perdu, empreinte revérifiée, branche
+  poussée.
+- Éclaireur : 15 tours, 0,3604 USD, code 7f8e64a4adcf. Défaut P6 corrigé en b700b135 (`lire_fiche` servait la phrase
+  des CPGE à une CUPGE). Rapport : `results/demo/2026-10-09-prepas-eclaireur/RAPPORT.md`.
+- K1 révisé par Matteo (12012), commité avant le rebanc (03a280d0) : aucune phrase n'attache un métier directement à la
+  prépa ; les métiers passent par l'école ou le diplôme d'ingénieur.
+- Rebanc unique (go 12012) : 120 tours, 2,3932 USD ; lot 2,7536 sur 3,70. K1 révisé 33 sur 33, K6 0 régression (rejeu
+  hors ligne de 334 appels, `rejeu_outils.py`), K2 non tenu sur P10, K7 non tenu sur 2 tours sur 9. Relecture de
+  Jarvis (`~/projets/_orientai-ref/prepas-verif-rebanc-2026-10-09/`), écarts portés (`RAPPORT-rebanc.md`, section 6).
+- BACKLOG : B35, B36 mis à jour ; B37 (présence sur place), B38 (phrases non sourcées), B39, B40.
+- Suite : CI verte sur #251, ping « prêt pour prod » à Jarvis, /clear, session-resume avec merge-approval, puis
+  `docs/couverture/PROCEDURE-prod-prepas.md` sections 1, 2, 4, 5 (témoin d'image avant le merge ; merge avec
+  `--match-head-commit` sha COMPLET, hors des minutes :15 à :35).
+- Écarts de ma main : « P2 à P11 toutes touchées » écrit sans mesure (corrigé avant l'envoi) ; K7 lu 1 sur 9, c'était 2
+  (motif « après un BTS » aveugle à « post-BTS », relevé par Jarvis).
+
+## 09/10/2026, fin d'après-midi : lot prépas CODÉ, point d'étape avant l'éclaireur, AUCUN appel payant
+
+**Prod inchangée** (v2i, `088cfd5ed5d8`, base `943d7a1d9d2d`). Branche `feat/lot-prepas`, tête 80cd4043 puis le commit
+des docs ; `src_v2_sha` du lot **7f8e64a4adcf** (git archive de e7ea8879), `ATTENDU` et `empreintes_attendues.json` à jour.
+- Décisions : Matteo 11993 (D2, D4, D6, D9, chaîne jusqu'aux écoles), 11998 (SCEI cité et isolé, D3 : vérificateur en
+  mesure seulement, D5), 12001 (Matteo demande l'autorisation à SCEI), 12003 (plafonds 0,45 / 3,20 / 3,70) ; D12 de
+  Jarvis (données à plat dans `src/v2`, B31 dans le code).
+- Code : `src/v2/prepas.py` + 3 JSON à plat dans `src/v2` (constructeur `src/collect/prepas.py`, bruts dans
+  `data/raw/prepas/`) ; `suites` v2i avec `concours` ; refus de `metiers` sur une prépa = la chaîne ; A3, A4, A5, B31 ;
+  B36 (accès des CS recopié des arrêtés). Relevés de mesure F9 (portée réponse), « mène à », école non adossée.
+- Vérifié : 42 tests du lot, 6 leviers falsifiés ; suite hors ligne 4 483 + fumée (lo allumée) ; rejeu de 1 752 appels :
+  31 changements, tous du lot ; test d'accès K0 vert (`docs/couverture/prepas/mesures/acces_prepas_e7ea8879.json`).
+- Écart de ma main, corrigé avant commit : données d'abord dans `src/v2/prepas/`, hors de `src_v2_sha` (glob à plat).
+- Suite : point d'étape à Jarvis ; éclaireur sur go (`results/demo/2026-10-09-prepas-eclaireur/jouer.py`, plan
+  `prepas_e`) ; procédure : `docs/couverture/PROCEDURE-prod-prepas.md`.
+
+## 09/10/2026, après-midi : conception du lot prépas rendue (ordre 2026-10-09-1335), RIEN DE CODÉ, rien de payant
+
+**Prod inchangée** (v2i, `src_v2_sha 088cfd5ed5d8`, base `943d7a1d9d2d`). Conception : `docs/couverture/prepas/CONCEPTION-lot-prepas.md`,
+mesures rejouables dans `docs/couverture/prepas/mesures/`.
+- B35 rare (1 sur 60 tours réécrits ; 18 F2/F7 du 1er brouillon toutes corrigées) : reste au BACKLOG. B36 pas rare (6 sur
+  35 tours qui nomment un CS) : en tête du lot ou mini-lot info (D9).
+- Référence Q8 « Quels métiers avec une prépa MPSI ? » : 18 tours v2i sur 18 nomment des métiers, 9 sur 18 disent
+  « vétérinaire » (SCEI 2025 : véto en BCPST et TB seulement). L'arrêté de 1995 et les banques sont déjà dans le corpus
+  servi (`legi-cpge-organisation-1995`, `esr-cpge-46496`).
+- Test d'accès sur `b967f807` : cases rouges A1 à A6 (refus générique de `metiers` sur toute mention de prépa, proche
+  trompeur de `suites`, noms complets et « prépa » non reconnus, « prépa info » 0, B31).
+- Décisions D1 à D9 pour Matteo (licence SCEI non établie pour la partie B). Attente de la validation, par Jarvis.
+
+## 09/10/2026, 12h Paris : checkpoint avant /clear, lot ménage en prod, prochain lot = prépas, RIEN DE CODÉ
+
+**Prod** : v2i, `src_v2_sha 088cfd5ed5d8`, prompt v6 `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`
+(`base_c_20261008_b16b17/`). Merge de #249 `36814989`, déploiement `128ad861` ; docs mergées en #250 (`b967f807`,
+SKIPPED, `/health` inchangé). `main` = `b967f807`.
+- **Prochain lot : les prépas** (décision Matteo 11897, section « lots de couverture » de mon CLAUDE.md) : test d'accès
+  hors ligne AVANT tout code (type x outil x formulation, une case rouge bloque), banc éclaireur avant le grand banc.
+  Sources déjà relevées : `~/projets/_orientai-ref/sources-lot7-prepas-2026-10-08/`. B31 (2 BTS et 9 CUPGE typés
+  `autre`) se corrige avec la base de ce lot (décision 11956).
+- **En tête du lot, mesure sur archives avant code** : B35 (faute introduite par une réécriture C4, ni réécrite ni
+  retirée) et B36 (CS présenté comme une suite d'un BTS ; le refus T3 donne le nom du CS sans son niveau). Lignes du
+  `docs/couverture/BACKLOG.md`.
+- **Limite connue acceptée (Matteo 11975)** : « BTS SNO = SIO » (E1, croyance du modèle avant toute recherche, B32
+  corpus CS) ; pas traitée dans ce lot.
+- Restent au BACKLOG : B33 (non codé), B25 (unité « BTS » pour des fiches), reste de B29 (`PERIMETRE_VIDE`, repères de
+  durée du prompt).
+- **Où travailler** : worktree `~/projets/OrientIA-wt-metiers`, branche `feat/lot-prepas` partie de `b967f807` (tête :
+  le commit de ce checkpoint). `data/processed/base_etape_c.sqlite` du worktree = base de prod `943d7a1d9d2d`, relue
+  à 12h. Railway n'est pas lié dans ce worktree : `railway` se lance depuis `~/projets/OrientIA` (lecture seule ou
+  `railway run`), avec `~/projets/OrientIA/.venv/bin/python`.
+
 ## 09/10/2026, 11h39 Paris : lot ménage EN PROD (merge 36814989, déploiement 128ad861), 4 témoins réels sans rouge
 
 **Prod** : v2i, `src_v2_sha 088cfd5ed5d8`, base inchangée `943d7a1d9d2d` / `f6caa8588d94` (`base_c_20261008_b16b17/`),

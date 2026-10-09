@@ -88,7 +88,7 @@ SABOTAGES = ("compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_pa
              "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie",
              "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree",
              "predecesseur_portee_paragraphe", "cs_mention_ignoree", "relies_fige", "refus_generique",
-             "comptes_non_controles")
+             "comptes_non_controles", "prepa_sans_dispersion", "cs_sans_acces")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -1849,3 +1849,57 @@ def couples_cites_v06(a: "AnalyseC5", enregistrements: dict) -> list[dict]:
                 if m["noeud"] not in metiers:
                     out.append({"phrase": u["phrase"], "metier": m["metier"], "diplome": ""})
     return out
+
+
+# ── Lot prépas : relevés de MESURE (D3, Matteo 11998) ───────────────────────────────────────
+# Ils ne déclenchent ni réécriture ni retrait (absents de F06_REECRIT et de F06_RETIRE, calculés sur la réponse finale
+# seulement, jamais sur un brouillon) et n'entrent dans aucune garantie : ils comptent, pour K1 et K3 du lot
+# (docs/couverture/prepas/CONCEPTION-lot-prepas.md, section 6). « éviter au maximum que le vérificateur modifie les
+# réponses » (Matteo 11998).
+PREPA_MESURES = ("F9_prepa_metier", "prepa_mene_a", "ecole_non_adossee")
+_PREPA_MOT = re.compile(r"\bpr[ée]pas?\b|\bcpge\b|\bcupge\b|\bmpsi\b|\bmp2i\b|classes? pr[ée]paratoires?|"
+                        r"\bmpi?\s?\*|\bmpi? [ée]toil[ée]e?\b", re.IGNORECASE)
+_MENE_A = re.compile(r"\bm[èe]ne(?:nt|r)?\s+(?:directement\s+)?(?:à|a|aux|vers)\b|d[ée]bouche(?:nt|r)?\s+sur|"
+                     r"permet(?:tent)?\s+d['’]int[ée]grer|\bgaranti\w*", re.IGNORECASE)
+
+
+def _phrases(texte: str) -> list[str]:
+    return [ph.strip() for ligne in (texte or "").split("\n") for ph in _PHRASE.split(ligne) if ph.strip()]
+
+
+def prepa_metiers(texte: str, lexique: dict) -> list[dict]:
+    """F9 (mesure) : une réponse qui nomme une prépa et des métiers du lexique ; chaque métier porte `meme_phrase` si la
+    prépa est nommée dans sa phrase. Portée : la RÉPONSE, pas la phrase. Calibrage du 09/10 sur les 18 tours v2i de Q8
+    (« Quels métiers avec une prépa MPSI ? », tous fautifs d'après la référence du lot) : par phrase, 1 sur 18 ; par
+    réponse, 18 sur 18 (la prépa est nommée en tête, les métiers dans les puces). Un relevé se relit à la main (K1) :
+    une réponse « prépa ou licence » peut nommer à bon droit les métiers de la licence."""
+    if not _PREPA_MOT.search(texte or ""):
+        return []
+    return [{**x, "meme_phrase": bool(_PREPA_MOT.search(x["phrase"]))} for x in metiers_nommes(texte, lexique)]
+
+
+def prepa_mene_a(texte: str, ecoles: dict[str, str]) -> list[dict]:
+    """Mesure : une phrase qui nomme une prépa et dit qu'elle « mène à », « débouche sur », « permet d'intégrer » ou
+    « garantit », avec une école (lexique SCEI) ou le mot « école » dans la même phrase."""
+    out = []
+    for ph in _phrases(texte):
+        if _PREPA_MOT.search(ph) and _MENE_A.search(ph):
+            n = f" {_sans_accents(ph).lower()} "
+            nommees = [lib for f, lib in ecoles.items() if f" {f} " in re.sub(r"[^a-z0-9]+", " ", n)]
+            if nommees or re.search(r"\b[ée]coles?\b", ph, re.IGNORECASE):
+                out.append({"phrase": ph, "ecoles": sorted(set(nommees))})
+    return out
+
+
+def ecoles_non_adossees(texte: str, ecoles: dict[str, str], textes_outils: list[str]) -> list[dict]:
+    """Mesure : une école du lexique SCEI nommée dans la réponse, absente de toutes les sorties d'outil du tour."""
+    def norme(t: str) -> str:
+        return " " + re.sub(r"[^a-z0-9]+", " ", _sans_accents(t or "").lower()) + " "
+    rendu = norme(" ".join(textes_outils))
+    out = []
+    for ph in _phrases(texte):
+        n = norme(ph)
+        for f, lib in ecoles.items():
+            if f" {f} " in n and f" {f} " not in rendu:
+                out.append({"phrase": ph, "ecole": lib})
+    return list({(x["ecole"], x["phrase"]): x for x in out}.values())

@@ -486,6 +486,13 @@ def diplomes_proches(con, mention: str) -> list[str]:
         if commun:
             pre = _PREFIXE_NIVEAU.get(typ)
             nom = f"{pre} {lib}" if pre and not lib.lower().startswith(pre) else lib
+            if typ == "cs" and _sabotage() != "cs_sans_acces":
+                # B36 (lot prépas, D9) : un CS proposé comme proche dit ce qu'il est et son niveau de sortie. Mesure du
+                # 09/10 (prepas/mesures/mesure_b36.json) : en E2 p2, la liste des proches faisait entrer « CS
+                # cybersécurité » sans son niveau, et le modèle l'a placé après un BTS.
+                noeud = con.execute("SELECT noeud_id FROM noeud WHERE type_noeud = 'diplome_national' AND libelle = ? "
+                                    "AND type_formation = 'cs'", (lib,)).fetchone()
+                nom += _ce_qu_est(con, noeud[0]) if noeud else ""
             scores.append((-commun, nom))
     return [nom for _, nom in sorted(set(scores))][:PROCHES_MAX]
 
@@ -1254,6 +1261,14 @@ def _ce_qu_est(con, noeud: str) -> str:
     return f" ({' ; '.join(morceaux)})"
 
 
+def _acces_cs(noeud: str) -> str | None:
+    """B36 (lot prépas, D9 ; Matteo 11993) : la condition d'accès d'un CS, recopiée de son arrêté de création
+    (src/v2/cs_acces.json). Mesure du 09/10 : 6 tours sur les 35 qui nomment un CS le plaçaient après un BTS ou un
+    BUT, sans qu'aucune sortie d'outil le dise ; les deux arrêtés ouvrent l'accès aux titulaires d'un baccalauréat."""
+    from src.v2 import prepas
+    return prepas.acces_cs(noeud)
+
+
 def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None) -> tuple[str, dict, list[dict]]:
     """Diplôme vers métiers, en enregistrements. Le meta de la v0.5 est gardé (contrôles F2 à F7 : couples, niveaux,
     textes) ; `meta.enregistrements` porte les faits citables."""
@@ -1293,6 +1308,9 @@ def depuis_formation_v06(con, par_id: dict, fid: str | None, mention: str | None
             continue
         lignes.append(f"{lib[:1].upper()}{lib[1:]}{_ce_qu_est(con, men)} :" if typ in NIVEAUX_DIPLOMES
                       else f"{typ.capitalize()} {lib} :")
+        acces = _acces_cs(men)
+        if acces:
+            lignes.append(acces)
         if directs:
             lignes.append(V06_DIRECTS)
             for m, lm in directs:

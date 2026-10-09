@@ -100,11 +100,15 @@ ATTENDU_V2F = {
 # 1f2ad237465a, le code en prod) ; même base. Lot ménage des outils, T1 et T2 (ordre 2026-10-09-0820, go 11950) :
 # src_v2_sha e4f5875e40f8, relevé sur `git archive` de 40aae973 le 09/10 (pré-filtre sans plafond, types qui suivent la
 # base ; avant 2d580ad92793, le code en prod) ; même base. Suite du lot (T3, B34, M3, go 11956) : src_v2_sha
-# 088cfd5ed5d8, relevé sur `git archive` de b3d9dfc2 le 09/10 (avant e4f5875e40f8) ; même base. `src_v2_sha` change à chaque
+# 088cfd5ed5d8, relevé sur `git archive` de b3d9dfc2 le 09/10 (avant e4f5875e40f8) ; même base. Lot prépas (ordre
+# 2026-10-09-1335, décisions de Matteo 11993, 11998, 12001) : src_v2_sha 7f8e64a4adcf, relevé sur `git archive` de
+# e7ea8879 le 09/10 (chaîne d'une prépa, données à plat dans src/v2, B31 dans le code, B36 ; avant 088cfd5ed5d8, le code
+# en prod) ; même base. Correctif de l'éclaireur (P6, ligne lire_fiche d'une CUPGE) : src_v2_sha edd5e5192553, relevé
+# sur `git archive` de b700b135 le 09/10 (avant 7f8e64a4adcf, le code de l'éclaireur). `src_v2_sha` change à chaque
 # modification de `src/v2` : il
 # est relevé sur le code final du lot, comme pour chaque version (tests/api/test_v2_route.py).
 ATTENDU = {
-    "src_v2_sha": "088cfd5ed5d8",
+    "src_v2_sha": "edd5e5192553",
     "prompt_fichier_sha": "733f41e451a5",
     "base_sha256": "943d7a1d9d2d1f2a44062215affd06ad5809e14f6953ed9bb9e201d28feca20d",
     "corpus_sha": "fd3d2ac321f1",

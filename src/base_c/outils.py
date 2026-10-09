@@ -108,13 +108,14 @@ def _deplier_types(base: Base, types: list[str]) -> list[str]:
     return sorted({x for t in types for x in DEPLIAGE_TYPES.get(t, (t,))})
 
 
-def _filtre_types(base: Base, types: list[str]) -> tuple[str, list[str]]:
+def _filtre_types(base: Base, types: list[str], en_plus: dict[str, str] | None = None) -> tuple[str, list[str]]:
     """Condition SQL d'un filtre de types et ses arguments : les types stockés par f.type, les types calculés par leur
-    condition (TYPES_CALCULES), réunis par OU."""
+    condition (TYPES_CALCULES), réunis par OU. `en_plus` : une condition de plus pour un type, passée par l'appelant
+    (lot prépas, B31 : la règle vit dans src/v2, sous l'empreinte du cerveau ; sans elle, rien ne change ici)."""
     tt = _deplier_types(base, types)
     stockes = [t for t in tt if t not in TYPES_CALCULES]
     conds = ([f"f.type IN ({','.join('?' * len(stockes))})"] if stockes else []) + \
-        [TYPES_CALCULES[t] for t in tt if t in TYPES_CALCULES]
+        [TYPES_CALCULES[t] for t in tt if t in TYPES_CALCULES] + [(en_plus or {})[t] for t in tt if t in (en_plus or {})]
     return "(" + " OR ".join(conds) + ")", stockes
 
 
@@ -194,14 +195,14 @@ def _cle(champ: str, session: str | None) -> str:
 
 def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitule_contient, apprentissage, statut,
                 communes, departements, regions, regions_academiques, pres_de, seuils, session, champs, tri, limite,
-                champs_defaut, tris_admis, secteurs=None, domaines=None) -> dict:
+                champs_defaut, tris_admis, secteurs=None, domaines=None, types_en_plus=None) -> dict:
     if limite is not None and (limite < 1 or limite > LIMITE_MAX):
         raise FiltreInvalide(f"limite {limite} hors de [1, {LIMITE_MAX}]")
     appliques: dict = {"session": session}
     sql = ["SELECT f.* FROM formation f WHERE f.espace IN (%s)" % ",".join("?" * len(espaces))]
     args: list = list(espaces)
     if types:
-        cond, stockes = _filtre_types(base, types)
+        cond, stockes = _filtre_types(base, types, types_en_plus)
         sql.append(f"AND {cond}")
         args += stockes
         appliques["types"] = _deplier_types(base, types)
@@ -356,7 +357,8 @@ def chercher_formations(base: Base, *, types: list[str] | None = None, filieres:
                         part_bac_techno_min: float | None = None,  # >=, part parmi les admis néo-bacheliers
                         part_bac_pro_min: float | None = None,     # >=, idem
                         session: str = "2025", champs: list[str] | None = None, tri: dict | None = None,
-                        limite: int | None = 20, domaines: list[str] | None = None) -> dict:
+                        limite: int | None = 20, domaines: list[str] | None = None,
+                        types_en_plus: dict[str, str] | None = None) -> dict:
     """Formations post-bac (Parcoursup et apprentissage) qui passent tous les filtres. `limite=None` : toutes, sans
     plafond (usage interne : le pré-filtre de la recherche par intitulé, B24 ; le modèle reste borné par son schéma)."""
     if session not in ("2023", "2024", "2025"):
@@ -368,7 +370,8 @@ def chercher_formations(base: Base, *, types: list[str] | None = None, filieres:
                        intitule_contient=intitule_contient, apprentissage=apprentissage, statut=statut,
                        communes=communes, departements=departements, regions=regions, regions_academiques=None,
                        pres_de=pres_de, seuils=seuils, session=session, champs=champs, tri=tri, limite=limite,
-                       champs_defaut=CHAMPS_DEFAUT_POSTBAC, tris_admis=TRIS_POSTBAC, domaines=domaines)
+                       champs_defaut=CHAMPS_DEFAUT_POSTBAC, tris_admis=TRIS_POSTBAC, domaines=domaines,
+                       types_en_plus=types_en_plus)
 
 
 def chercher_masters(base: Base, *, mention_contient: str | None = None, secteurs: list[str] | None = None,

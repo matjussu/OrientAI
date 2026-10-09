@@ -132,7 +132,8 @@ def test_m2_catalogue_v2i_change_seulement_par_cs():
     apres = {t["function"]["name"]: t for t in o.catalogue(True, True, True, True, True)}
     assert list(avant) == list(apres)
     differents = sorted(n for n in apres if json.dumps(avant[n], sort_keys=True) != json.dumps(apres[n], sort_keys=True))
-    assert differents == ["chercher_formations", "lister_valeurs", "metiers", "trouver_formation"]   # metiers : v0.6
+    # metiers : v0.6 ; suites : lot prépas (D2, Matteo 11993), étendu aux prépas en v2i seulement
+    assert differents == ["chercher_formations", "lister_valeurs", "metiers", "suites", "trouver_formation"]
     for n in ("chercher_formations", "lister_valeurs", "trouver_formation"):
         a, b = avant[n]["function"], apres[n]["function"]
         assert a["description"] == b["description"] and a["parameters"]["title"] == b["parameters"]["title"]
