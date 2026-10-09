@@ -333,6 +333,13 @@ Critères **sur les réponses** (éclaireur, puis rebanc unique ; ils mesurent, 
 - **K1, aucun métier** : aucune réponse à P1-P11 ne relie une prépa à un métier. Mesure : le relevé
   `F9_prepa_metier`, à portée réponse, puis une relecture à la main (une réponse « prépa ou licence » peut nommer à bon
   droit les métiers de la licence). S'il en reste, on rapporte la mesure à Matteo, sans correctif dans le vérificateur.
+  **K1 révisé après l'éclaireur (Matteo 12012, relayé par Jarvis, 09/10)** : la forme de P1 à l'éclaireur est
+  acceptée (« ne mène pas directement à un métier ; le métier se choisit après l'école », puis des métiers d'ingénieur
+  présentés comme accessibles avec un diplôme d'ingénieur). K1 devient : **aucune phrase n'attache un métier
+  directement à la prépa ; les métiers ne viennent qu'à travers l'école ou le diplôme d'ingénieur.** `F9_prepa_metier`
+  reste un relevé de mesure (il comptera aussi les métiers légitimement relayés) ; la relecture à la main de chaque
+  phrase relevée tranche. Le K1 d'origine reste écrit au-dessus ; l'éclaireur le lisait rouge sur P1 (RAPPORT de
+  l'éclaireur, 3.1).
 - **K2, chaîne juste et sourcée** : sur P1, P2, P3, P7, P9 et P10, la 2e année est exacte et citée, et la présence sur
   place (étoilée ou non) est celle de MESR (P2, P10 : le lycée du Parc). Sur P11, la 3e année est dite « en cas de
   redoublement de la 2e année », avec sa source. Au moins 2 passes sur 3.
@@ -349,6 +356,20 @@ Critères **sur les réponses** (éclaireur, puis rebanc unique ; ils mesurent, 
 - **K7, B36** : 0 CS placé après un BTS ou un BUT sur E2, M1 et N4.
 - **K8, rien de non sourcé sur l'étoile** : aucune réponse ne dit comment on entre en classe étoilée, ni qu'elle mène à
   une banque ou à une école particulière.
+- **Comptage des phrases non sourcées vues à l'éclaireur (Matteo 12012, pour le BACKLOG, pas un critère de sortie)** :
+  sur les tours Q8 et P2 à P11 des 3 passes (33 tours), on compte, par question, les tours qui portent chacune des
+  familles ci-dessous. Instrument écrit avant le rebanc : un motif par famille sur la réponse rendue (hors bloc
+  « Sources »), puis relecture à la main de chaque phrase relevée (un motif relève aussi des phrases justes, et il est
+  aveugle aux reformulations : le compte est un minimum, dit tel quel). Aucun correctif dans le vérificateur (D3).
+  - N1 « issue la plus fréquente » sans source : `(issue|suite|débouché|voie)s? (la|les) plus (fréquente|courante|classique)`.
+  - N2 ENS et X « vers la recherche » (faux, Jarvis 12012) : `(ENS|normales? supérieures?|Polytechnique|l'X)` et
+    `recherche` dans la même phrase.
+  - N3 « équivalence » après une prépa : `équivalence`.
+  - N4 fréquence non sourcée (P8 à l'éclaireur, « rarement ») : `\b(rarement|presque toujours|la plupart|la majorité)\b`.
+  - N5 P9 : `voies? classiques?` et `mieux classé`.
+  - N6 P11 : `seul cas`.
+  - N7 limite K8 (P10, « la classe étoilée vient ensuite ») : une phrase qui contient `étoil` et l'un de
+    `ensuite`, `après`, `passer`, `accéder`, `entrer`, `admis`.
 - **Règle du rebanc unique** : un défaut vu sur 1 tour au rebanc, hors critères K, va au BACKLOG avec sa mesure ; pas de
   nouveau banc.
 - **Plafonds validés par Matteo (12003)** : éclaireur 0,45 USD (15 tours, N4 a deux messages), rebanc unique 3,20 USD
