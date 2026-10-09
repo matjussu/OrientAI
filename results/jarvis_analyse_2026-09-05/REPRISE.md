@@ -16,6 +16,23 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 09/10/2026, matin : lot ménage CODÉ ET JOUÉ À L'ÉCLAIREUR, grand rebanc C15 en attente du go de Matteo
+
+**Prod inchangée** (v2i, `src_v2_sha 2d580ad92793`, base `943d7a1d9d2d`). Branche `feat/menage-outils-b24-b29` du
+worktree `~/projets/OrientIA-wt-metiers`, poussée, **aucune PR**. Critères : `docs/couverture/menage/CRITERE-menage.md`
+(1392bef8 pour T1/T2, 5c5d6ea9 et 338efbdf pour la suite), tous commités avant leur code.
+- T1 (pré-filtre sans plafond), T2 (types qui suivent la base), T3 (refus avec diplômes proches), B34 (comptes approchés,
+  v2i), M3 (ligne CS avant la consigne, avec l'appel). Leviers `prefiltre_plafonne`, `types_figes`, `refus_generique`,
+  `comptes_non_controles`, `cs_voisin_apres`. `src_v2_sha` **088cfd5ed5d8** dans `ATTENDU` et
+  `empreintes_attendues.json`.
+- Rejeu à l'octet : 25 puis 14 appels attendus changent, 0 hors liste ; catalogues identiques ; suite réseau coupé verte.
+- Mesures : `MESURE-t3-b33-b34-m3.md`. B33 non codé (1 sur 66). B31 (2 BTS en `autre`) avec le lot prépas.
+- Éclaireur C14 : `results/demo/2026-10-09-menage-eclaireur/RAPPORT.md`, 0,0919 USD. E2-E4 tenus ; E1 non tenu en amont
+  de M3 (le modèle remplace SNO par SIO avant toute recherche) : M3 gardée, « non jugée » (Jarvis, d'accord) ; B32
+  (corpus CS) = prochain lot.
+- **Suite** : grand rebanc C15 tel qu'écrit (plan `menage`, 3 passes, plafond 2,60, `--pause-apres-premier`), sur go de
+  Matteo seulement ; puis procédure de prod (code seul).
+
 ## 09/10/2026, 08h20 Paris : go de Matteo 11950 sur le lot ménage des outils, RIEN DE CODÉ (checkpoint avant /clear)
 
 **Prod** : v2i, `src_v2_sha 2d580ad92793`, prompt v6 `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`
