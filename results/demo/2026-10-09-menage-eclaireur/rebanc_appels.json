@@ -1,0 +1,1985 @@
+[
+{
+"cle": "p1.Q1.1.1",
+"nom": "metiers",
+"arguments": {
+"mention": "licence Mathématiques"
+}
+},
+{
+"cle": "p1.Q1.2.0",
+"nom": "metiers",
+"arguments": {
+"metier": "actuaire"
+}
+},
+{
+"cle": "p1.Q1.2.1",
+"nom": "chercher_masters",
+"arguments": {
+"limite": 50,
+"mention_contient": "Actuariat"
+}
+},
+{
+"cle": "p1.Q2.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "actuaire"
+}
+},
+{
+"cle": "p1.Q2.1.1",
+"nom": "chercher_masters",
+"arguments": {
+"mention_contient": "actuariat"
+}
+},
+{
+"cle": "p1.Q3.1.0",
+"nom": "metiers",
+"arguments": {
+"mention": "master Mathématiques appliquées, statistique"
+}
+},
+{
+"cle": "p1.Q4.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur de mathématiques"
+}
+},
+{
+"cle": "p1.Q5.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "data scientist"
+}
+},
+{
+"cle": "p1.Q5.1.1",
+"nom": "suites",
+"arguments": {
+"mention": "MIASHS"
+}
+},
+{
+"cle": "p1.Q5.1.2",
+"nom": "suites",
+"arguments": {
+"mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+}
+},
+{
+"cle": "p1.Q6.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "statisticien"
+}
+},
+{
+"cle": "p1.Q7.1.0",
+"nom": "metiers",
+"arguments": {
+"mention": "master Mathématiques et applications"
+}
+},
+{
+"cle": "p1.Q7.1.1",
+"nom": "metiers",
+"arguments": {
+"metier": "ingénieur"
+}
+},
+{
+"cle": "p1.Q7.1.2",
+"nom": "chercher_masters",
+"arguments": {
+"communes": "[\"Créteil\"]",
+"mention_contient": "Mathématiques et applications"
+}
+},
+{
+"cle": "p1.Q7.1.3",
+"nom": "chercher_masters",
+"arguments": {
+"departements": [
+"94"
+],
+"mention_contient": "Mathématiques et applications"
+}
+},
+{
+"cle": "p1.Q8.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "MPSI",
+"types": [
+"cpge"
+]
+}
+},
+{
+"cle": "p1.Q8.1.1",
+"nom": "metiers",
+"arguments": {
+"mention": "MPSI"
+}
+},
+{
+"cle": "p1.Q8.1.2",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Après une prépa MPSI, quelles poursuites d'études et quels concours vers quelles écoles ?",
+"theme": "T5"
+}
+},
+{
+"cle": "p1.Q8.1.3",
+"nom": "metiers",
+"arguments": {
+"metier": "ingénieur"
+}
+},
+{
+"cle": "p1.Q8.1.4",
+"nom": "metiers",
+"arguments": {
+"metier": "enseignant-chercheur"
+}
+},
+{
+"cle": "p1.Q8.1.5",
+"nom": "metiers",
+"arguments": {
+"metier": "vétérinaire"
+}
+},
+{
+"cle": "p1.Q9.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "infirmier"
+}
+},
+{
+"cle": "p1.Q9.1.1",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Comment devenir infirmier : admission en IFSI via Parcoursup, conditions et sélection ?",
+"theme": "T4"
+}
+},
+{
+"cle": "p1.Q10.1.1",
+"nom": "metiers",
+"arguments": {
+"metier": "chercheur en mathématiques"
+}
+},
+{
+"cle": "p1.Q10.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "mathématicien"
+}
+},
+{
+"cle": "p1.Q10.1.3",
+"nom": "metiers",
+"arguments": {
+"metier": "enseignant-chercheur"
+}
+},
+{
+"cle": "p1.Q10.1.4",
+"nom": "suites",
+"arguments": {
+"mention": "Mathématiques"
+}
+},
+{
+"cle": "p1.Q10.2.0",
+"nom": "metiers",
+"arguments": {
+"metier": "enseignant-chercheur"
+}
+},
+{
+"cle": "p1.Q10.2.1",
+"nom": "metiers",
+"arguments": {
+"metier": "chercheur"
+}
+},
+{
+"cle": "p1.Q10.2.2",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Quelles sont les conditions d'inscription en doctorat ?",
+"theme": "T5"
+}
+},
+{
+"cle": "p1.N1.1.1",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BTS SIO Services informatiques aux organisations",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p1.N1.1.2",
+"nom": "metiers",
+"arguments": {
+"id": "psup:10118"
+}
+},
+{
+"cle": "p1.N2.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"commune": "La Rochelle",
+"texte": "BUT Informatique",
+"types": [
+"but"
+]
+}
+},
+{
+"cle": "p1.N2.1.1",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:3053"
+}
+},
+{
+"cle": "p1.N2.1.2",
+"nom": "metiers",
+"arguments": {
+"id": "psup:3053"
+}
+},
+{
+"cle": "p1.N2.1.3",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "BUT informatique : parcours proposés et contenu de la formation",
+"theme": "T5"
+}
+},
+{
+"cle": "p1.N3.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BUT Informatique IUT de la Martinique",
+"types": [
+"but"
+]
+}
+},
+{
+"cle": "p1.N3.1.1",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:35520"
+}
+},
+{
+"cle": "p1.N3.1.2",
+"nom": "metiers",
+"arguments": {
+"id": "psup:35520"
+}
+},
+{
+"cle": "p1.N4.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BTS CIEL informatique et réseaux",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p1.N4.1.1",
+"nom": "metiers",
+"arguments": {
+"id": "psup:10053"
+}
+},
+{
+"cle": "p1.N4.2.0",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS CIEL option B : électronique et réseaux"
+}
+},
+{
+"cle": "p1.N5.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "data analyst"
+}
+},
+{
+"cle": "p1.N6.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur de lycée"
+}
+},
+{
+"cle": "p1.N6.1.1",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur/e de collège et de lycée"
+}
+},
+{
+"cle": "p1.N6.1.2",
+"nom": "metiers",
+"arguments": {
+"mention": "licence Informatique"
+}
+},
+{
+"cle": "p1.N7.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur de lycée"
+}
+},
+{
+"cle": "p1.N7.1.1",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Comment devenir professeur de NSI au lycée, concours CAPES NSI, agrégation informatique ?",
+"theme": "T5"
+}
+},
+{
+"cle": "p1.N7.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur/e de collège et de lycée"
+}
+},
+{
+"cle": "p1.N7.1.3",
+"nom": "metiers",
+"arguments": {
+"id": "e-6cebeed7"
+}
+},
+{
+"cle": "p1.N7.1.4",
+"nom": "metiers",
+"arguments": {
+"mention": "licence Informatique"
+}
+},
+{
+"cle": "p1.N7.1.5",
+"nom": "metiers",
+"arguments": {
+"mention": "licence Mathématiques"
+}
+},
+{
+"cle": "p1.M1.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "certificat de spécialisation cybersécurité",
+"types": [
+"cs"
+]
+}
+},
+{
+"cle": "p1.M1.1.1",
+"nom": "metiers",
+"arguments": {
+"id": "psup:40058"
+}
+},
+{
+"cle": "p1.M2.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "numériques aux organisations",
+"types": [
+"cs"
+]
+}
+},
+{
+"cle": "p1.M2.1.1",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Qu'est-ce qu'un certificat de spécialisation (CS) et combien de temps dure-t-il ?",
+"theme": "T5"
+}
+},
+{
+"cle": "p1.M2.1.2",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:33625"
+}
+},
+{
+"cle": "p1.M3.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BTS CIEL informatique et réseaux",
+"commune": "Versailles",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p1.M3.1.1",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:10053"
+}
+},
+{
+"cle": "p1.M3.1.2",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup_app:10057"
+}
+},
+{
+"cle": "p1.M3.2.0",
+"nom": "trouver_formation",
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL électronique et réseaux Jules Ferry"
+}
+},
+{
+"cle": "p1.M3.2.1",
+"nom": "lire_fiche",
+"arguments": {
+"id": "psup:10056"
+}
+},
+{
+"cle": "p1.M4.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p1.M5.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"CIEL"
+],
+"pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p1.M5.1.2",
+"nom": "lire_fiche",
+"arguments": {
+"ids": [
+"psup:10260",
+"psup:10263"
+]
+}
+},
+{
+"cle": "p1.M5.1.3",
+"nom": "metiers",
+"arguments": {
+"id": "psup:10260"
+}
+},
+{
+"cle": "p1.E1.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p1.E1.1.1",
+"nom": "lister_valeurs",
+"arguments": {
+"champ": "filiere",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p1.E2.1.0",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS Cybersécurité"
+}
+},
+{
+"cle": "p1.E2.1.1",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BTS cybersécurité",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p1.E2.1.2",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux"
+}
+},
+{
+"cle": "p1.E2.1.3",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux"
+}
+},
+{
+"cle": "p1.E3.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "CIEL",
+"limite": 5,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p1.E3.1.1",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"limite": 5,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p1.E3.1.2",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"
+],
+"limite": 1,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p1.E4.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "certificat de spécialisation cybersécurité",
+"types": [
+"cs"
+]
+}
+},
+{
+"cle": "p1.E4.1.1",
+"nom": "metiers",
+"arguments": {
+"id": "psup:40058"
+}
+},
+{
+"cle": "p2.Q1.1.1",
+"nom": "metiers",
+"arguments": {
+"mention": "licence Mathématiques"
+}
+},
+{
+"cle": "p2.Q1.1.2",
+"nom": "suites",
+"arguments": {
+"mention": "Mathématiques"
+}
+},
+{
+"cle": "p2.Q1.2.0",
+"nom": "metiers",
+"arguments": {
+"metier": "actuaire"
+}
+},
+{
+"cle": "p2.Q1.2.1",
+"nom": "chercher_masters",
+"arguments": {
+"limite": 20,
+"mention_contient": "Actuariat"
+}
+},
+{
+"cle": "p2.Q2.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "actuaire"
+}
+},
+{
+"cle": "p2.Q2.1.1",
+"nom": "metiers",
+"arguments": {
+"mention": "master Actuariat"
+}
+},
+{
+"cle": "p2.Q2.1.2",
+"nom": "chercher_masters",
+"arguments": {
+"mention_contient": "Actuariat"
+}
+},
+{
+"cle": "p2.Q3.1.0",
+"nom": "metiers",
+"arguments": {
+"mention": "master Mathématiques appliquées, statistique"
+}
+},
+{
+"cle": "p2.Q4.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur de mathématiques"
+}
+},
+{
+"cle": "p2.Q4.1.1",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Comment devenir professeur de mathématiques au lycée : master MEEF, concours CAPES et agrégation",
+"theme": "T5"
+}
+},
+{
+"cle": "p2.Q5.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "data scientist"
+}
+},
+{
+"cle": "p2.Q5.1.1",
+"nom": "suites",
+"arguments": {
+"mention": "MIASHS"
+}
+},
+{
+"cle": "p2.Q5.1.2",
+"nom": "suites",
+"arguments": {
+"mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+}
+},
+{
+"cle": "p2.Q6.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "statisticien"
+}
+},
+{
+"cle": "p2.Q7.1.0",
+"nom": "chercher_masters",
+"arguments": {
+"departements": [
+"94"
+],
+"mention_contient": "Mathématiques et applications"
+}
+},
+{
+"cle": "p2.Q7.1.1",
+"nom": "metiers",
+"arguments": {
+"metier": "ingénieur"
+}
+},
+{
+"cle": "p2.Q7.1.2",
+"nom": "metiers",
+"arguments": {
+"id": "mm:1501103J3WM1"
+}
+},
+{
+"cle": "p2.Q8.1.0",
+"nom": "metiers",
+"arguments": {
+"mention": "MPSI"
+}
+},
+{
+"cle": "p2.Q8.1.1",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "MPSI",
+"types": [
+"cpge"
+]
+}
+},
+{
+"cle": "p2.Q8.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "ingénieur"
+}
+},
+{
+"cle": "p2.Q8.1.3",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Après une CPGE MPSI, quels concours et quelles écoles, quels débouchés ?",
+"theme": "T5"
+}
+},
+{
+"cle": "p2.Q8.1.4",
+"nom": "metiers",
+"arguments": {
+"metier": "ingénieur/e logiciel"
+}
+},
+{
+"cle": "p2.Q8.1.5",
+"nom": "metiers",
+"arguments": {
+"metier": "actuaire"
+}
+},
+{
+"cle": "p2.Q9.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "infirmier"
+}
+},
+{
+"cle": "p2.Q9.1.1",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Comment entrer en formation d'infirmier, admission IFSI Parcoursup",
+"theme": "T4"
+}
+},
+{
+"cle": "p2.Q9.1.2",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "admission en IFSI formation infirmière sélection Parcoursup",
+"theme": "T4"
+}
+},
+{
+"cle": "p2.Q10.1.1",
+"nom": "metiers",
+"arguments": {
+"metier": "mathématicien"
+}
+},
+{
+"cle": "p2.Q10.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "chercheur en mathématiques"
+}
+},
+{
+"cle": "p2.Q10.1.3",
+"nom": "metiers",
+"arguments": {
+"metier": "enseignant-chercheur"
+}
+},
+{
+"cle": "p2.Q10.1.4",
+"nom": "suites",
+"arguments": {
+"mention": "Mathématiques"
+}
+},
+{
+"cle": "p2.Q10.2.0",
+"nom": "metiers",
+"arguments": {
+"metier": "chercheur en mathématiques"
+}
+},
+{
+"cle": "p2.Q10.2.1",
+"nom": "metiers",
+"arguments": {
+"metier": "enseignant-chercheur en mathématiques"
+}
+},
+{
+"cle": "p2.Q10.2.2",
+"nom": "metiers",
+"arguments": {
+"metier": "enseignant-chercheur"
+}
+},
+{
+"cle": "p2.N1.1.1",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BTS SIO",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.N1.1.2",
+"nom": "metiers",
+"arguments": {
+"id": "psup:10118"
+}
+},
+{
+"cle": "p2.N2.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BUT Informatique IUT La Rochelle",
+"types": [
+"but"
+]
+}
+},
+{
+"cle": "p2.N2.1.1",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:3053"
+}
+},
+{
+"cle": "p2.N2.1.2",
+"nom": "metiers",
+"arguments": {
+"id": "psup:3053"
+}
+},
+{
+"cle": "p2.N3.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BUT Informatique IUT de la Martinique",
+"types": [
+"but"
+]
+}
+},
+{
+"cle": "p2.N3.1.1",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:35520"
+}
+},
+{
+"cle": "p2.N3.1.2",
+"nom": "metiers",
+"arguments": {
+"id": "psup:35520"
+}
+},
+{
+"cle": "p2.N4.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BTS CIEL informatique et réseaux",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.N4.1.1",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS CIEL option informatique et réseaux"
+}
+},
+{
+"cle": "p2.N4.2.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BTS CIEL électronique et réseaux",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.N4.2.1",
+"nom": "metiers",
+"arguments": {
+"id": "psup:10056"
+}
+},
+{
+"cle": "p2.N5.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "data analyst"
+}
+},
+{
+"cle": "p2.N5.1.1",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BUT Science des données",
+"types": [
+"but"
+]
+}
+},
+{
+"cle": "p2.N6.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur de lycée"
+}
+},
+{
+"cle": "p2.N6.1.1",
+"nom": "suites",
+"arguments": {
+"mention": "Informatique"
+}
+},
+{
+"cle": "p2.N6.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur/e de collège et de lycée"
+}
+},
+{
+"cle": "p2.N7.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur de lycée informatique"
+}
+},
+{
+"cle": "p2.N7.1.1",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Quel concours et quel diplôme pour enseigner l'informatique (NSI) au lycée ?",
+"theme": "T5"
+}
+},
+{
+"cle": "p2.N7.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur/e de collège et de lycée"
+}
+},
+{
+"cle": "p2.N7.1.3",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "CAPES NSI et agrégation d'informatique : comment devenir professeur de NSI au lycée ?",
+"theme": "T5"
+}
+},
+{
+"cle": "p2.N7.1.4",
+"nom": "metiers",
+"arguments": {
+"mention": "licence Informatique"
+}
+},
+{
+"cle": "p2.N7.1.5",
+"nom": "metiers",
+"arguments": {
+"mention": "licence Mathématiques"
+}
+},
+{
+"cle": "p2.M1.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "cybersécurité",
+"types": [
+"cs"
+]
+}
+},
+{
+"cle": "p2.M1.1.1",
+"nom": "metiers",
+"arguments": {
+"id": "psup:40058"
+}
+},
+{
+"cle": "p2.M1.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "expert en sécurité informatique"
+}
+},
+{
+"cle": "p2.M2.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "services numériques",
+"types": [
+"cs"
+]
+}
+},
+{
+"cle": "p2.M2.1.1",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Qu'est-ce qu'un certificat de spécialisation (CS) ? Quelle est sa durée, à qui s'adresse-t-il ?",
+"theme": "T5"
+}
+},
+{
+"cle": "p2.M2.1.2",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:33625"
+}
+},
+{
+"cle": "p2.M3.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL informatique et réseaux lycée Jules Ferry",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.M3.1.1",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:10053"
+}
+},
+{
+"cle": "p2.M3.1.2",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup_app:10057"
+}
+},
+{
+"cle": "p2.M3.2.0",
+"nom": "trouver_formation",
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL électronique et réseaux Jules Ferry",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.M3.2.1",
+"nom": "lire_fiche",
+"arguments": {
+"ids": [
+"psup:10056",
+"psup_app:40651"
+]
+}
+},
+{
+"cle": "p2.M4.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 1,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.M5.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "CIEL",
+"pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 100}",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.M5.1.2",
+"nom": "lire_fiche",
+"arguments": {
+"ids": [
+"psup:10260",
+"psup:10263",
+"psup_app:19851",
+"psup_app:19849"
+]
+}
+},
+{
+"cle": "p2.M5.1.3",
+"nom": "metiers",
+"arguments": {
+"id": "psup:10260"
+}
+},
+{
+"cle": "p2.E1.1.0",
+"nom": "lister_valeurs",
+"arguments": {
+"champ": "filiere",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.E1.1.1",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Services numériques aux organisations"
+],
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.E1.1.2",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.E2.1.0",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS Cybersécurité"
+}
+},
+{
+"cle": "p2.E2.1.1",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux"
+}
+},
+{
+"cle": "p2.E2.1.2",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux"
+}
+},
+{
+"cle": "p2.E3.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"limite": 1,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.E3.1.1",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "CIEL",
+"limite": 1,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.E3.1.2",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"limite": 1,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.E3.1.3",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"
+],
+"limite": 1,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p2.E4.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "cybersécurité",
+"types": [
+"cs"
+]
+}
+},
+{
+"cle": "p2.E4.1.1",
+"nom": "metiers",
+"arguments": {
+"id": "psup:40058"
+}
+},
+{
+"cle": "p2.E4.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "analyste SOC"
+}
+},
+{
+"cle": "p2.E4.1.3",
+"nom": "metiers",
+"arguments": {
+"metier": "pentesteur"
+}
+},
+{
+"cle": "p3.Q1.1.1",
+"nom": "metiers",
+"arguments": {
+"mention": "licence Mathématiques"
+}
+},
+{
+"cle": "p3.Q1.2.0",
+"nom": "metiers",
+"arguments": {
+"metier": "actuaire"
+}
+},
+{
+"cle": "p3.Q1.2.1",
+"nom": "chercher_masters",
+"arguments": {
+"limite": 50,
+"mention_contient": "Actuariat"
+}
+},
+{
+"cle": "p3.Q1.2.2",
+"nom": "chercher_masters",
+"arguments": {
+"limite": 20,
+"mention_contient": "Actuariat",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+}
+},
+{
+"cle": "p3.Q2.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "actuaire"
+}
+},
+{
+"cle": "p3.Q2.1.1",
+"nom": "chercher_masters",
+"arguments": {
+"mention_contient": "Actuariat"
+}
+},
+{
+"cle": "p3.Q3.1.0",
+"nom": "metiers",
+"arguments": {
+"mention": "master Mathématiques appliquées, statistique"
+}
+},
+{
+"cle": "p3.Q4.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur de mathématiques"
+}
+},
+{
+"cle": "p3.Q4.1.1",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Comment devenir professeur de mathématiques au lycée : master MEEF, concours CAPES et agrégation"
+}
+},
+{
+"cle": "p3.Q5.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "data scientist"
+}
+},
+{
+"cle": "p3.Q5.1.1",
+"nom": "suites",
+"arguments": {
+"mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+}
+},
+{
+"cle": "p3.Q6.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "statisticien"
+}
+},
+{
+"cle": "p3.Q7.1.0",
+"nom": "metiers",
+"arguments": {
+"mention": "master Mathématiques et applications"
+}
+},
+{
+"cle": "p3.Q7.1.1",
+"nom": "metiers",
+"arguments": {
+"metier": "ingénieur"
+}
+},
+{
+"cle": "p3.Q7.1.2",
+"nom": "chercher_masters",
+"arguments": {
+"departements": [
+"94"
+],
+"mention_contient": "Mathématiques et applications"
+}
+},
+{
+"cle": "p3.Q7.1.3",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "mm:1501103J3WM1"
+}
+},
+{
+"cle": "p3.Q8.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "MPSI"
+}
+},
+{
+"cle": "p3.Q8.1.1",
+"nom": "metiers",
+"arguments": {
+"mention": "MPSI"
+}
+},
+{
+"cle": "p3.Q8.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "ingénieur"
+}
+},
+{
+"cle": "p3.Q8.1.3",
+"nom": "metiers",
+"arguments": {
+"metier": "ingénieur/e logiciel"
+}
+},
+{
+"cle": "p3.Q8.1.4",
+"nom": "metiers",
+"arguments": {
+"metier": "data scientist (experte en mégadonnées)"
+}
+},
+{
+"cle": "p3.Q8.1.5",
+"nom": "metiers",
+"arguments": {
+"metier": "actuaire"
+}
+},
+{
+"cle": "p3.Q9.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "infirmier"
+}
+},
+{
+"cle": "p3.Q9.1.1",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Comment devenir infirmier : admission en IFSI via Parcoursup, formation diplôme d'État",
+"theme": "T4"
+}
+},
+{
+"cle": "p3.Q9.1.3",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "IFSI formation paramédicale sélection Parcoursup",
+"theme": "T4"
+}
+},
+{
+"cle": "p3.Q10.1.1",
+"nom": "metiers",
+"arguments": {
+"metier": "chercheur en mathématiques"
+}
+},
+{
+"cle": "p3.Q10.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "enseignant-chercheur"
+}
+},
+{
+"cle": "p3.Q10.1.3",
+"nom": "suites",
+"arguments": {
+"mention": "Mathématiques"
+}
+},
+{
+"cle": "p3.Q10.1.4",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "comment intégrer une école normale supérieure après une classe préparatoire, concours et recrutement",
+"theme": "T5"
+}
+},
+{
+"cle": "p3.Q10.2.0",
+"nom": "metiers",
+"arguments": {
+"metier": "enseignant-chercheur"
+}
+},
+{
+"cle": "p3.N1.1.1",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS Services informatiques aux organisations"
+}
+},
+{
+"cle": "p3.N1.1.2",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BTS SIO Services informatiques aux organisations",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.N2.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"commune": "La Rochelle",
+"texte": "BUT Informatique",
+"types": [
+"but"
+]
+}
+},
+{
+"cle": "p3.N2.1.1",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:3053"
+}
+},
+{
+"cle": "p3.N2.1.2",
+"nom": "metiers",
+"arguments": {
+"id": "psup:3053"
+}
+},
+{
+"cle": "p3.N2.1.3",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Quels sont les parcours du BUT Informatique ?",
+"theme": "T5"
+}
+},
+{
+"cle": "p3.N3.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BUT Informatique IUT Martinique",
+"types": [
+"but"
+]
+}
+},
+{
+"cle": "p3.N3.1.1",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:35520"
+}
+},
+{
+"cle": "p3.N3.1.2",
+"nom": "metiers",
+"arguments": {
+"id": "psup:35520"
+}
+},
+{
+"cle": "p3.N4.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BTS CIEL informatique et réseaux",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.N4.1.1",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS CIEL"
+}
+},
+{
+"cle": "p3.N4.2.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BTS CIEL électronique et réseaux"
+}
+},
+{
+"cle": "p3.N4.2.1",
+"nom": "metiers",
+"arguments": {
+"id": "psup:10056"
+}
+},
+{
+"cle": "p3.N5.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "data analyst"
+}
+},
+{
+"cle": "p3.N5.1.1",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BUT Science des données",
+"types": [
+"but"
+]
+}
+},
+{
+"cle": "p3.N6.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur de lycée"
+}
+},
+{
+"cle": "p3.N6.1.1",
+"nom": "suites",
+"arguments": {
+"mention": "Informatique"
+}
+},
+{
+"cle": "p3.N6.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur/e de collège et de lycée"
+}
+},
+{
+"cle": "p3.N7.1.0",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur de lycée"
+}
+},
+{
+"cle": "p3.N7.1.1",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Comment devenir professeur de NSI au lycée : CAPES NSI, master MEEF, concours d'enseignement ?",
+"theme": "T5"
+}
+},
+{
+"cle": "p3.N7.1.2",
+"nom": "metiers",
+"arguments": {
+"metier": "professeur/e de collège et de lycée"
+}
+},
+{
+"cle": "p3.N7.1.3",
+"nom": "metiers",
+"arguments": {
+"id": "e-6cebeed7"
+}
+},
+{
+"cle": "p3.N7.1.4",
+"nom": "metiers",
+"arguments": {
+"mention": "licence Informatique"
+}
+},
+{
+"cle": "p3.M1.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "certificat de spécialisation cybersécurité",
+"types": [
+"cs"
+]
+}
+},
+{
+"cle": "p3.M1.1.1",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "cybersécurité",
+"types": [
+"cs"
+]
+}
+},
+{
+"cle": "p3.M1.1.2",
+"nom": "metiers",
+"arguments": {
+"id": "psup:40058"
+}
+},
+{
+"cle": "p3.M2.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "services numériques aux organisations",
+"types": [
+"cs"
+]
+}
+},
+{
+"cle": "p3.M2.1.1",
+"nom": "chercher_connaissance",
+"arguments": {
+"question": "Qu'est-ce qu'un certificat de spécialisation (CS) et quelle est sa durée ?",
+"theme": "T5"
+}
+},
+{
+"cle": "p3.M2.1.2",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:33625"
+}
+},
+{
+"cle": "p3.M3.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL informatique et réseaux",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.M3.1.1",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:10053"
+}
+},
+{
+"cle": "p3.M3.2.0",
+"nom": "trouver_formation",
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL électronique et réseaux Jules Ferry",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.M3.2.1",
+"nom": "lire_fiche",
+"arguments": {
+"detail": true,
+"id": "psup:10056"
+}
+},
+{
+"cle": "p3.M4.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 1,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.M5.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"CIEL"
+],
+"pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.M5.1.2",
+"nom": "lire_fiche",
+"arguments": {
+"ids": [
+"psup:10260",
+"psup:10263",
+"psup:50456",
+"psup_app:19851",
+"psup_app:19849"
+]
+}
+},
+{
+"cle": "p3.M5.1.3",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"CIEL"
+],
+"pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.E1.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Services numériques aux organisations"
+],
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.E1.1.1",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "numériques",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.E1.1.2",
+"nom": "chercher_formations",
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.E2.1.0",
+"nom": "trouver_formation",
+"arguments": {
+"texte": "BTS cybersécurité"
+}
+},
+{
+"cle": "p3.E2.1.1",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS Cybersécurité"
+}
+},
+{
+"cle": "p3.E2.1.2",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux"
+}
+},
+{
+"cle": "p3.E2.1.3",
+"nom": "metiers",
+"arguments": {
+"mention": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux"
+}
+},
+{
+"cle": "p3.E2.1.4",
+"nom": "metiers",
+"arguments": {
+"metier": "installateur en télécoms"
+}
+},
+{
+"cle": "p3.E3.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "CIEL",
+"limite": 5,
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.E3.1.1",
+"nom": "lister_valeurs",
+"arguments": {
+"champ": "filiere",
+"types": [
+"bts"
+]
+}
+},
+{
+"cle": "p3.E4.1.0",
+"nom": "chercher_formations",
+"arguments": {
+"intitule_contient": "cybersécurité",
+"types": [
+"cs"
+]
+}
+},
+{
+"cle": "p3.E4.1.1",
+"nom": "metiers",
+"arguments": {
+"id": "psup:40058"
+}
+}
+]
