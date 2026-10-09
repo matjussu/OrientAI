@@ -1,0 +1,1045 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-09T09:40:07Z",
+ "tours": [
+  {
+   "temoin": "compte-bts-ciel",
+   "question": "Combien y a-t-il de BTS CIEL en France ?",
+   "statut": 200,
+   "latence_s": 7.0,
+   "cout_usd": 0.038208,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les formations BTS CIEL",
+     "n": 1,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 458,
+     "erreur": null,
+     "texte": "458 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je regarde les filières",
+     "n": 2,
+     "outil": "lister_valeurs"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 7,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:11274",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+       "etablissement": "Lycée Jean Rostand",
+       "ville": "Villepinte",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:10493",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+       "etablissement": "Ensemble scolaire Saint- Gabriel Saint- Michel",
+       "ville": "Saint-Laurent-sur-Sèvre",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Il y a **458 BTS CIEL** (Cybersécurité, Informatique et réseaux, ELectronique) dans ma base pour la session 2025, répartis en deux options :\n\n- **Option A : Informatique et réseaux** — 296 formations\n- **Option B : Électronique et réseaux** — 162 formations\n\nAttention, ce sont des formations, pas des établissements : un même lycée propose souvent les deux options, qui comptent alors comme deux formations distinctes.\n\nC'est un BTS très répandu : on en trouve partout en France, des lycées d'Île-de-France aux Antilles. Les taux d'accès varient beaucoup selon les villes — de 6 % à Paris à 80 % dans certains lycées de province (session 2025).\n\nTu cherches un BTS CIEL dans une région ou une ville en particulier ? Je peux te sortir la liste des formations près de chez toi, avec leurs places et leurs taux d'accès."
+    },
+    {
+     "type": "done",
+     "latency_ms": 7239.5,
+     "conversation_id": "prod-menage-compte-bts-ciel-d49d3417",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations BTS CIEL",
+        "trouve": 458,
+        "erreur": null,
+        "texte_fin": "458 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "lister_valeurs",
+        "texte": "je regarde les filières",
+        "trouve": 7,
+        "erreur": null,
+        "texte_fin": ""
+       }
+      ],
+      "chiffres_verifies": 2,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.038208,
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "intitule_contient": "CIEL",
+         "limite": 50,
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lister_valeurs",
+        "arguments": {
+         "champ": "filiere",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "bts-cyber-metiers",
+   "question": "Le BTS cybersécurité, ça mène à quels métiers ?",
+   "statut": 200,
+   "latence_s": 19.34,
+   "cout_usd": 0.095844,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « BTS cybersécurité »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du BTS Cybersécurité, informatique et réseaux, électronique",
+     "n": 2,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 8,
+     "erreur": null,
+     "texte": "8 métiers trouvés"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier analyste SOC",
+     "n": 3,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier pentesteur",
+     "n": 4,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "nom de métier à préciser"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier hacker éthique",
+     "n": 5,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice de réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.665"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne télécoms et réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.470"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « informaticien/ne industriel/le »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.57"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « hotliner/euse (téléassistant/e en informatique) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.799"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne intégrateur/trice électronique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.198"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne d'essais »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.574"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « domoticien/ne »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.795"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « analyste SOC »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.8262"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « hacker/euse (pirate informatique) éthique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.133"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Le BTS s'appelle en réalité « BTS Cybersécurité, Informatique et réseaux, Électronique » (CIEL), et il existe en deux options qui ne mènent pas aux mêmes métiers.\n\n**Option A – Informatique et réseaux** : ce BTS est indiqué comme formation minimale pour accéder à ces métiers :\n- administrateur/trice de réseaux (niveau d'accès : bac + 2)\n- technicien/ne télécoms et réseaux (bac + 2)\n- informaticien/ne industriel/le (bac + 2)\n- technicien/ne de maintenance en informatique (bac ou équivalent)\n- hotliner/euse, c'est-à-dire téléassistant/e en informatique (bac + 2)\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\n**Option B – Électronique et réseaux** :\n- technicien/ne télécoms et réseaux (bac + 2)\n- technicien/ne intégrateur/trice électronique (bac + 2)\n- technicien/ne d'essais (bac + 2)\n- domoticien/ne (bac + 2)\n\nDeux précisions importantes :\n- Ce sont les **conditions d'accès** à ces métiers (le diplôme minimum que l'Onisep indique pour y entrer), pas ce que deviennent forcément les diplômés. Une formation minimale est nécessaire, mais pas toujours suffisante : certaines fiches métiers demandent en plus une expérience ou une spécialisation.\n- Pour chaque métier, ce BTS n'est qu'une des formations possibles : la fiche de l'administrateur de réseaux en cite par exemple 29 au total.\n\n**Si tu vises la cybersécurité au sens strict**, les métiers spécialisés demandent un niveau plus élevé :\n- **Analyste SOC** : niveau d'accès bac + 3. Sa fiche Onisep cite 16 formations minimales, dont 3 dans ma base : le master « Cybersécurité », le BUT informatique parcours « déploiement d'applications communicantes et sécurisées » et le BUT réseaux et télécommunications parcours « cybersécurité ».\n- **Hacker éthique** (pirate informatique éthique) : niveau d'accès bac + 3. Sa fiche cite 10 formations minimales, dont 2 dans ma base : le BUT informatique parcours « déploiement d'applications communicantes et sécurisées » et le BUT réseaux et télécommunications parcours « cybersécurité ».\n\nAutrement dit, le BTS CIEL te met surtout sur les métiers de technicien réseaux et informatique, et c'est plutôt le BUT (3 ans) ou un cursus jusqu'au master qui ouvre les métiers purement cybersécurité. Si tu me dis où tu habites et ta voie de bac, je peux te chercher les BTS CIEL ou les BUT cybersécurité près de chez toi avec leurs chiffres d'admission.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 20709.7,
+     "conversation_id": "prod-menage-bts-cyber-metiers-bde696d1",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BTS cybersécurité »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du BTS Cybersécurité, informatique et réseaux, électronique",
+        "trouve": 8,
+        "erreur": null,
+        "texte_fin": "8 métiers trouvés"
+       },
+       {
+        "n": 3,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier analyste SOC",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       },
+       {
+        "n": 4,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier pentesteur",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "nom de métier à préciser"
+       },
+       {
+        "n": 5,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier hacker éthique",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.095844,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Cybersécurité"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "BTS cybersécurité",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "BTS Cybersécurité, informatique et réseaux, électronique"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "analyste SOC"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "pentesteur"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "hacker éthique"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "administrateur/trice de réseaux",
+       "technicien/ne télécoms et réseaux",
+       "informaticien/ne industriel/le",
+       "technicien/ne de maintenance en informatique",
+       "hotliner/euse (téléassistant/e en informatique)",
+       "technicien/ne intégrateur/trice électronique",
+       "technicien/ne d'essais",
+       "domoticien/ne",
+       "administrateur/trice de réseaux",
+       "analyste SOC",
+       "hacker/euse (pirate informatique) éthique"
+      ],
+      "metiers_rendus": [
+       "administrateur/trice de réseaux",
+       "hotliner/euse (téléassistant/e en informatique)",
+       "informaticien/ne industriel/le",
+       "technicien/ne de maintenance en informatique",
+       "technicien/ne télécoms et réseaux",
+       "domoticien/ne",
+       "technicien/ne d'essais",
+       "technicien/ne intégrateur/trice électronique",
+       "analyste SOC",
+       "hacker/euse (pirate informatique) éthique"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "mention": "BTS Cybersécurité, informatique et réseaux, électronique"
+        },
+        "nb": 8,
+        "candidats": null,
+        "caracteres": 1496,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "metier": "analyste SOC"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 975,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "metier": "pentesteur"
+        },
+        "nb": 0,
+        "candidats": [
+         "hacker/euse (pirate informatique) éthique",
+         "correcteur/trice"
+        ],
+        "caracteres": 330,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "metier": "hacker éthique"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 627,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [
+       "F2_metier"
+      ],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "licences-maths-toulouse",
+   "question": "Quelles licences de mathématiques à Toulouse ?",
+   "statut": 200,
+   "latence_s": 3.92,
+   "cout_usd": 0.029531,
+   "formations_designees": 4,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les formations licences Mathématiques à Toulouse",
+     "n": 1,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 formations trouvées"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:4189",
+       "nom": "Licence - Portail Mathématiques",
+       "etablissement": "Université Toulouse III - Université Toulouse",
+       "ville": "Toulouse",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:27525",
+       "nom": "Licence - Portail Mathématiques",
+       "etablissement": "Université Toulouse III - Université Toulouse",
+       "ville": "Toulouse",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:31831",
+       "nom": "Double licence - Mathématiques / Informatique - Mathématiques-Informatique en Double Licence (MIDL)",
+       "etablissement": "Université Toulouse III - Université Toulouse",
+       "ville": "Toulouse",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:35875",
+       "nom": "Licence - Double diplôme - Licence Mathématiques - DU Parcours Spéciaux",
+       "etablissement": "Université Toulouse III - Université Toulouse",
+       "ville": "Toulouse",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:4189",
+         "espace": "psup",
+         "nom": "Licence - Portail Mathématiques",
+         "specialite": "mention Mathématiques",
+         "etablissement": "Université Toulouse III - Université Toulouse",
+         "commune": "Toulouse",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4189&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 61,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 124,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4189&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:27525",
+         "espace": "psup",
+         "nom": "Licence - Portail Mathématiques",
+         "specialite": "majeure Mathématiques",
+         "etablissement": "Université Toulouse III - Université Toulouse",
+         "commune": "Toulouse",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27525&typeBac=0&originePc=0",
+         "type": "las",
+         "type_libelle": "LAS (licence avec option accès santé)",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 64,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 36,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=27525&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:35875",
+         "espace": "psup",
+         "nom": "Licence - Double diplôme - Licence Mathématiques - DU Parcours Spéciaux",
+         "specialite": "mention Mathématiques",
+         "etablissement": "Université Toulouse III - Université Toulouse",
+         "commune": "Toulouse",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35875&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 63,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 45,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35875&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:31831",
+         "espace": "psup",
+         "nom": "Double licence - Mathématiques / Informatique - Mathématiques-Informatique en Double Licence (MIDL)",
+         "specialite": "mention Mathématiques",
+         "etablissement": "Université Toulouse III - Université Toulouse",
+         "commune": "Toulouse",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31831&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": true
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 29,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 36,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31831&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "À Toulouse, je trouve 4 licences de mathématiques, toutes à l'Université Toulouse III (session 2025) :\n\n- **Licence - Portail Mathématiques** : 124 places, taux d'accès de 61 % (session 2025)\n- **Licence - Portail Mathématiques** : 36 places, taux d'accès de 64 % (session 2025)\n- **Licence - Double diplôme - Licence Mathématiques - DU Parcours Spéciaux** : 45 places, taux d'accès de 63 % (session 2025)\n- **Double licence - Mathématiques / Informatique (MIDL)** : 36 places, taux d'accès de 29 % (session 2025)\n\nÀ savoir : le taux d'accès est la part des candidats qui ont reçu une proposition jusqu'au rang du dernier appelé — ce n'est pas une probabilité d'être admis pour toi. La double licence maths-info est nettement plus sélective que les portails classiques.\n\nTu es en terminale générale avec des spécialités maths, ou dans une autre situation ? Ça m'aiderait à te dire laquelle correspond le mieux à ton profil."
+    },
+    {
+     "type": "done",
+     "latency_ms": 4042.5,
+     "conversation_id": "prod-menage-licences-maths-toulouse-7d1e58d8",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations licences Mathématiques à Toulouse",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 formations trouvées"
+       }
+      ],
+      "chiffres_verifies": 8,
+      "fiches": 4,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.029531,
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "communes": [
+          "Toulouse"
+         ],
+         "filieres": [
+          "Mathématiques"
+         ],
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "cs-cyber-metiers",
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "statut": 200,
+   "latence_s": 8.19,
+   "cout_usd": 0.049082,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les formations certificats de spécialisation cybersécurité",
+     "n": 1,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 43,
+     "erreur": null,
+     "texte": "43 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers de cette formation",
+     "n": 2,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 métiers trouvés"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « installateur/trice en télécoms »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.298"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Le certificat de spécialisation (CS) cybersécurité est un diplôme d'État d'un an, de niveau bac + 1. Selon les fiches officielles de l'Onisep, il est indiqué comme formation minimale pour deux métiers :\n\n- **technicien/ne de maintenance en informatique** — niveau d'accès au métier : bac ou équivalent\n- **installateur/trice en télécoms** — niveau d'accès au métier : bac ou équivalent\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nDeux précisions importantes :\n\n- Ce sont les **conditions d'accès** à ces métiers (le diplôme que l'Onisep indique comme le minimum pour les exercer), pas une liste de ce que deviennent les diplômés. La fiche du métier de technicien de maintenance en informatique cite d'ailleurs 18 formations minimales possibles, dont ce CS.\n- Je n'ai pas de chiffre officiel de salaire pour ces métiers dans ma base.\n\nSi tu vises des postes plus élevés en cybersécurité (analyste, ingénieur sécurité…), le CS est plutôt une première marche : des formations plus longues comme un BUT informatique ou une licence mènent à d'autres niveaux d'accès. Tu veux que je regarde quelles formations cybersécurité existent près de chez toi ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 8489.1,
+     "conversation_id": "prod-menage-cs-cyber-metiers-30158161",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations certificats de spécialisation cybersécurité",
+        "trouve": 43,
+        "erreur": null,
+        "texte_fin": "43 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "metiers",
+        "texte": "je cherche les métiers de cette formation",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 métiers trouvés"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.049082,
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "intitule_contient": "cybersécurité",
+         "types": [
+          "cs"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "id": "psup:40058"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "technicien/ne de maintenance en informatique",
+       "installateur/trice en télécoms",
+       "technicien/ne de maintenance en informatique"
+      ],
+      "metiers_rendus": [
+       "installateur/trice en télécoms",
+       "technicien/ne de maintenance en informatique"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "id": "psup:40058"
+        },
+        "nb": 2,
+        "candidats": null,
+        "caracteres": 668,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_avant": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "088cfd5ed5d8",
+  "base_sha_fichier": "943d7a1d9d2d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "f6caa8588d94",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "088cfd5ed5d8",
+  "base_sha_fichier": "943d7a1d9d2d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "f6caa8588d94",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 4,
+  "instances_attendues": 1
+ },
+ "cout_total_usd": 0.2127,
+ "fin": "2026-10-09T09:40:48Z"
+}
