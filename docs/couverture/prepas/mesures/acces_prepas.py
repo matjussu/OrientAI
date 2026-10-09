@@ -85,6 +85,14 @@ C = [  # (type, formulation, outil, arguments)
     ("MPSI", "« c'est quoi / ça mène où » (fiche)", "lire_fiche", {"id": MPSI_LYON, "detail": True}),
     ("MP2I", "« c'est quoi / ça mène où » (fiche)", "lire_fiche", {"id": MP2I, "detail": True}),
     ("CUPGE", "« c'est quoi / ça mène où » (fiche)", "lire_fiche", {"id": CUPGE, "detail": True}),
+    # --- K0, cases ajoutées par le lot (CONCEPTION-lot-prepas.md, section 6)
+    ("MPSI", "« MP étoile »", "metiers", {"mention": "MP étoile"}),
+    ("MPSI", "« MP* »", "suites", {"mention": "MP*"}),
+    ("MPSI", "« MPSI, Polytechnique ? » (concours X)", "suites", {"mention": "MPSI", "concours": "Polytechnique"}),
+    ("MPSI", "« l'X » (concours)", "suites", {"mention": "MPSI", "concours": "X-ENS"}),
+    ("MPSI", "« Mines-Ponts » (concours)", "suites", {"mention": "MPSI", "concours": "Mines-Ponts"}),
+    ("prépa", "« 5/2, trois ans de prépa »", "suites", {"mention": "prépa"}),
+    ("MP2I", "« MPI ou MP après MP2I »", "suites", {"id": MP2I}),
     # --- chercher_connaissance (hors liste de METHODE.md, lu pour « c'est quoi » ; repli lexical sans réseau)
     ("prépa", "« qu'est-ce qu'on fait après une prépa »", "chercher_connaissance", {"question": "qu'est-ce qu'on fait après une prépa", "theme": "T5"}),
     ("MPSI", "« c'est quoi une MPSI »", "chercher_connaissance", {"question": "c'est quoi une MPSI"}),

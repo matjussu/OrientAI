@@ -1,0 +1,480 @@
+{
+ "compte": {
+  "B31_cupge": 4,
+  "B36_acces_cs": 4,
+  "lire_fiche_prepa": 18,
+  "chaine_prepa": 4,
+  "B36_proches": 1
+ },
+ "detail": [
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+    "types": [
+     "cpge",
+     "cupge"
+    ]
+   },
+   "motif": "B31_cupge",
+   "plus": [
+    "9 formation(s) trouvée(s)",
+    "- [psup:16920] CUPGE - Parcours scientifique renforcé | Nantes Université | Nantes | 0,4 km : Places : 36 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 44 % (session 2025, S2)"
+   ],
+   "moins": [
+    "8 formation(s) trouvée(s)"
+   ]
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "communes": [
+     "Montpellier"
+    ],
+    "types": [
+     "cpge",
+     "cupge"
+    ],
+    "limite": 50
+   },
+   "motif": "B31_cupge",
+   "plus": [
+    "11 formation(s) trouvée(s)",
+    "- [psup:48673] CUPGE - Sciences de la Vie/Sciences de l'environnement (SVSE) option Prépa concours Agro Véto (PCAV) | Université de Montpellier | Montpellier : Places : 32 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 33 % (session 2025, S2)"
+   ],
+   "moins": [
+    "10 formation(s) trouvée(s)"
+   ]
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "communes": [
+     "Montpellier"
+    ],
+    "types": [
+     "cpge",
+     "cupge"
+    ]
+   },
+   "motif": "B31_cupge",
+   "plus": [
+    "11 formation(s) trouvée(s)",
+    "- [psup:48673] CUPGE - Sciences de la Vie/Sciences de l'environnement (SVSE) option Prépa concours Agro Véto (PCAV) | Université de Montpellier | Montpellier : Places : 32 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 33 % (session 2025, S2)"
+   ],
+   "moins": [
+    "10 formation(s) trouvée(s)"
+   ]
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+    "types": [
+     "cupge"
+    ]
+   },
+   "motif": "B31_cupge",
+   "plus": [
+    "1 formation(s) trouvée(s)",
+    "- [psup:16920] CUPGE - Parcours scientifique renforcé | Nantes Université | Nantes | 0,4 km : Places : 36 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 44 % (session 2025, S2)",
+    "Sources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+   ],
+   "moins": [
+    "0 formation(s) trouvée(s)",
+    "0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le numérique, la santé et les maths, et l'apprentissage seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas »."
+   ]
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "detail": true,
+    "id": "psup:33625"
+   },
+   "motif": "B36_acces_cs",
+   "plus": [
+    "- Accès en formation : « L'accès en formation à la mention complémentaire services numériques aux organisations est ouvert aux candidats titulaires des baccalauréats professionnels, des baccalauréats technologiques et des baccalauréats généraux. » (Arrêté du 14 décembre 2020 portant création de la mention complémentaire services numériques aux organisations (JO du 22 janvier 2021, NOR MENE2035350A ; Bulletin officiel n° 6 du 11 février 2021), article 2, https://www.education.gouv.fr/sites/default/files/imported_files/documents/BO_6_MENJS_V4_1381076.pdf). Créé comme « mention complémentaire », renommé « certificat de spécialisation » (Décret n° 2023-824 du 25 août 2023 (JO du 27 août 2023, NOR MENE2320610D))."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "detail": true,
+    "id": "psup:6988"
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, PSI."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:4065",
+     "psup:4217"
+    ]
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:32116"
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI*, PSI, PSI*."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:8974"
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI*, PSI*."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:32116",
+     "psup:32042"
+    ]
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI*, PSI, PSI*."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:4217"
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:11879",
+     "psup:36001",
+     "psup:26387",
+     "psup:30772"
+    ]
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MPI, PSI*.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MPI, PSI*."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:6842"
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:8235",
+     "psup:8291",
+     "psup:8550",
+     "psup:32114",
+     "psup:39554"
+    ]
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, PSI.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:8182",
+     "psup:31680"
+    ]
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:6842",
+     "psup:6735",
+     "psup:7327",
+     "psup:7326",
+     "psup:2058"
+    ]
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, PSI.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:10257"
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:31726",
+     "psup:31257",
+     "psup:4524",
+     "psup:39560",
+     "psup:31670"
+    ]
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:32116",
+     "psup:32042",
+     "psup:39126"
+    ]
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI*, PSI, PSI*."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:7916",
+     "psup:31686",
+     "psup:39956",
+     "psup:8061",
+     "psup:7975"
+    ]
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI, MPI*, PSI, PSI*.",
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : PSI."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:4671"
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, PSI, PSI*."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:32116",
+     "psup:32042",
+     "psup:39126",
+     "psup:5482"
+    ]
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI*, PSI, PSI*."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "lire_fiche",
+   "arguments": {
+    "detail": true,
+    "id": "psup:32116"
+   },
+   "motif": "lire_fiche_prepa",
+   "plus": [
+    "- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche. 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : MP, MP*, MPI*, PSI, PSI*."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:10021"
+   },
+   "motif": "chaine_prepa",
+   "plus": [
+    "Suite d'études : [psup:10021] CPGE - MPSI.",
+    "Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.",
+    "1. 2e année [[p-f9636bc8]] : « La classe de mathématique, physique et sciences de l'ingénieur (MPSI) conduit en seconde année à la classe de mathématique et physique (MP) ou, dans les conditions fixées aux articles 4 et 18 ci-dessous, à la classe de physique et sciences de l'ingénieur (PSI) ou à celle de mathématiques, physique, informatique (MPI) ; »",
+    "   Condition [[p-b7be79b8]] : « En deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI). »",
+    "   Classes étoilées (MP*, MPI*, PSI*…) [[p-2a302925]] : l'arrêté les nomme « affectées d'une étoile (*) », avec les mêmes horaires. Comment on y entre, et ce qu'elles changent aux concours : non dit par ces sources.",
+    "   Dans ce lycée (Lycée Jeanne D'Albret) en 2025-2026 [[p-fe15e149]] : MP, PSI ; pas de MPI sur place (elle se fait alors dans un autre lycée)."
+   ],
+   "moins": [
+    "[psup:10021] CPGE - MPSI : je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : des licences, des masters, des doctorats, des BUT, des BTS, des certificats de spécialisation et des diplômes de santé)."
+   ]
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "MPSI"
+   },
+   "motif": "chaine_prepa",
+   "plus": [
+    "Suite d'études : MPSI.",
+    "Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.",
+    "1. 2e année [[p-f9636bc8]] : « La classe de mathématique, physique et sciences de l'ingénieur (MPSI) conduit en seconde année à la classe de mathématique et physique (MP) ou, dans les conditions fixées aux articles 4 et 18 ci-dessous, à la classe de physique et sciences de l'ingénieur (PSI) ou à celle de mathématiques, physique, informatique (MPI) ; »",
+    "   Condition [[p-b7be79b8]] : « En deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI). »",
+    "   Classes étoilées (MP*, MPI*, PSI*…) [[p-2a302925]] : l'arrêté les nomme « affectées d'une étoile (*) », avec les mêmes horaires. Comment on y entre, et ce qu'elles changent aux concours : non dit par ces sources.",
+    "2. 3e année possible et après la prépa sans concours [[p-f8aed16b]] : « Le cursus de deux ans, ou trois en cas de redoublement de la seconde année, n’est pas diplômant, mais, dans la mesure où il s’inscrit dans le schéma européen des études fondé sur les trois grades de licence, master et doctorat, et où il donne lieu à l’attribution de 60 crédits européens pour la première année d’études et de 120 pour le parcours complet de formation, il autorise, en cas d’échec aux concours, une poursuite d’études à l’université. »"
+   ],
+   "moins": [
+    "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : des licences, des masters, des doctorats, des BUT, des BTS, des certificats de spécialisation et des diplômes de santé)."
+   ]
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "CPGE MPSI"
+   },
+   "motif": "chaine_prepa",
+   "plus": [
+    "Suite d'études : MPSI.",
+    "Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.",
+    "1. 2e année [[p-f9636bc8]] : « La classe de mathématique, physique et sciences de l'ingénieur (MPSI) conduit en seconde année à la classe de mathématique et physique (MP) ou, dans les conditions fixées aux articles 4 et 18 ci-dessous, à la classe de physique et sciences de l'ingénieur (PSI) ou à celle de mathématiques, physique, informatique (MPI) ; »",
+    "   Condition [[p-b7be79b8]] : « En deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI). »",
+    "   Classes étoilées (MP*, MPI*, PSI*…) [[p-2a302925]] : l'arrêté les nomme « affectées d'une étoile (*) », avec les mêmes horaires. Comment on y entre, et ce qu'elles changent aux concours : non dit par ces sources.",
+    "2. 3e année possible et après la prépa sans concours [[p-f8aed16b]] : « Le cursus de deux ans, ou trois en cas de redoublement de la seconde année, n’est pas diplômant, mais, dans la mesure où il s’inscrit dans le schéma européen des études fondé sur les trois grades de licence, master et doctorat, et où il donne lieu à l’attribution de 60 crédits européens pour la première année d’études et de 120 pour le parcours complet de formation, il autorise, en cas d’échec aux concours, une poursuite d’études à l’université. »"
+   ],
+   "moins": [
+    "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : des licences, des masters, des doctorats, des BUT, des BTS, des certificats de spécialisation et des diplômes de santé)."
+   ]
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:10043"
+   },
+   "motif": "chaine_prepa",
+   "plus": [
+    "Suite d'études : [psup:10043] CPGE - MPSI.",
+    "Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.",
+    "1. 2e année [[p-f9636bc8]] : « La classe de mathématique, physique et sciences de l'ingénieur (MPSI) conduit en seconde année à la classe de mathématique et physique (MP) ou, dans les conditions fixées aux articles 4 et 18 ci-dessous, à la classe de physique et sciences de l'ingénieur (PSI) ou à celle de mathématiques, physique, informatique (MPI) ; »",
+    "   Condition [[p-b7be79b8]] : « En deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI). »",
+    "   Classes étoilées (MP*, MPI*, PSI*…) [[p-2a302925]] : l'arrêté les nomme « affectées d'une étoile (*) », avec les mêmes horaires. Comment on y entre, et ce qu'elles changent aux concours : non dit par ces sources.",
+    "   Dans ce lycée (Lycée Hoche) en 2025-2026 [[p-b078e0c3]] : MP, MP*, MPI, MPI*, PSI*."
+   ],
+   "moins": [
+    "[psup:10043] CPGE - MPSI : je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : des licences, des masters, des doctorats, des BUT, des BTS, des certificats de spécialisation et des diplômes de santé)."
+   ]
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "certificat de spécialisation cybersécurité"
+   },
+   "motif": "B36_acces_cs",
+   "plus": [
+    "Accès en formation : « L’accès en formation à la spécialité « cybersécurité » de mention complémentaire est ouvert aux candidats titulaires des baccalauréats professionnels, des baccalauréats technologiques et des baccalauréats généraux. » (Arrêté du 6 février 2023 portant création de la spécialité « cybersécurité » de mention complémentaire (JO du 10 mars 2023, NOR MENE2303765A), article 4, https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/joe_20230310_0059_0011_MC_cyber.pdf). Créé comme « mention complémentaire », renommé « certificat de spécialisation » (Décret n° 2023-824 du 25 août 2023 (JO du 27 août 2023, NOR MENE2320610D))."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:40058"
+   },
+   "motif": "B36_acces_cs",
+   "plus": [
+    "Accès en formation : « L’accès en formation à la spécialité « cybersécurité » de mention complémentaire est ouvert aux candidats titulaires des baccalauréats professionnels, des baccalauréats technologiques et des baccalauréats généraux. » (Arrêté du 6 février 2023 portant création de la spécialité « cybersécurité » de mention complémentaire (JO du 10 mars 2023, NOR MENE2303765A), article 4, https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/joe_20230310_0059_0011_MC_cyber.pdf). Créé comme « mention complémentaire », renommé « certificat de spécialisation » (Décret n° 2023-824 du 25 août 2023 (JO du 27 août 2023, NOR MENE2320610D))."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "CS cybersécurité"
+   },
+   "motif": "B36_acces_cs",
+   "plus": [
+    "Accès en formation : « L’accès en formation à la spécialité « cybersécurité » de mention complémentaire est ouvert aux candidats titulaires des baccalauréats professionnels, des baccalauréats technologiques et des baccalauréats généraux. » (Arrêté du 6 février 2023 portant création de la spécialité « cybersécurité » de mention complémentaire (JO du 10 mars 2023, NOR MENE2303765A), article 4, https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/joe_20230310_0059_0011_MC_cyber.pdf). Créé comme « mention complémentaire », renommé « certificat de spécialisation » (Décret n° 2023-824 du 25 août 2023 (JO du 27 août 2023, NOR MENE2320610D))."
+   ],
+   "moins": []
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS Cybersécurité"
+   },
+   "motif": "B36_proches",
+   "plus": [
+    "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux', 'BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux', 'BUT réseaux et télécommunications parcours cybersécurité', \"CS cybersécurité (certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an ; Onisep, Idéo-Actions)\", 'master Cybersécurité']"
+   ],
+   "moins": [
+    "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux', 'BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux', 'BUT réseaux et télécommunications parcours cybersécurité', 'CS cybersécurité', 'master Cybersécurité']"
+   ]
+  }
+ ]
+}
