@@ -16,6 +16,26 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 09/10/2026, soir : lot prépas PRÊT POUR LA PROD, PR #251, go de prod de Matteo 12016, AUCUN geste de prod (checkpoint avant /clear)
+
+**Prod inchangée** (v2i, `088cfd5ed5d8`, base `943d7a1d9d2d`). PR #251 (`feat/lot-prepas` vers `main` b967f807), code
+seul, `src_v2_sha` **edd5e5192553**. Le merge attend le merge-approval de Jarvis après /clear.
+- Crash WSL à 15h02, reprise à 17h15 sur le session-resume de Jarvis : rien de perdu, empreinte revérifiée, branche
+  poussée.
+- Éclaireur : 15 tours, 0,3604 USD, code 7f8e64a4adcf. Défaut P6 corrigé en b700b135 (`lire_fiche` servait la phrase
+  des CPGE à une CUPGE). Rapport : `results/demo/2026-10-09-prepas-eclaireur/RAPPORT.md`.
+- K1 révisé par Matteo (12012), commité avant le rebanc (03a280d0) : aucune phrase n'attache un métier directement à la
+  prépa ; les métiers passent par l'école ou le diplôme d'ingénieur.
+- Rebanc unique (go 12012) : 120 tours, 2,3932 USD ; lot 2,7536 sur 3,70. K1 révisé 33 sur 33, K6 0 régression (rejeu
+  hors ligne de 334 appels, `rejeu_outils.py`), K2 non tenu sur P10, K7 non tenu sur 2 tours sur 9. Relecture de
+  Jarvis (`~/projets/_orientai-ref/prepas-verif-rebanc-2026-10-09/`), écarts portés (`RAPPORT-rebanc.md`, section 6).
+- BACKLOG : B35, B36 mis à jour ; B37 (présence sur place), B38 (phrases non sourcées), B39, B40.
+- Suite : CI verte sur #251, ping « prêt pour prod » à Jarvis, /clear, session-resume avec merge-approval, puis
+  `docs/couverture/PROCEDURE-prod-prepas.md` sections 1, 2, 4, 5 (témoin d'image avant le merge ; merge avec
+  `--match-head-commit` sha COMPLET, hors des minutes :15 à :35).
+- Écarts de ma main : « P2 à P11 toutes touchées » écrit sans mesure (corrigé avant l'envoi) ; K7 lu 1 sur 9, c'était 2
+  (motif « après un BTS » aveugle à « post-BTS », relevé par Jarvis).
+
 ## 09/10/2026, fin d'après-midi : lot prépas CODÉ, point d'étape avant l'éclaireur, AUCUN appel payant
 
 **Prod inchangée** (v2i, `088cfd5ed5d8`, base `943d7a1d9d2d`). Branche `feat/lot-prepas`, tête 80cd4043 puis le commit
