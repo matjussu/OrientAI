@@ -385,8 +385,13 @@ def test_b2_une_filiere_donnee_n_est_jamais_remplacee():
 
 @SANS_BASE
 def test_b2d_levier_cs_intitule_prefiltre(monkeypatch):
+    """Lot ménage, T1 (09/10) : sans le plafond du pré-filtre, le nom complet passe aussi par la recherche par mots (43,
+    sans la filière exacte) ; le 0 du nom complet sous ce levier venait du plafond, pas de l'absence de B.2. Ce que B.2
+    apporte encore, mesuré le 09/10 : la filière exacte, et le sigle « CS » (0 sans B.2, 43 et 39 avec)."""
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cs_intitule_prefiltre")
-    assert "0 formation(s) trouvée(s)" in _chercher({"intitule_contient": "certificat de spécialisation cybersécurité"})
+    assert '"filieres": ["Cybersécurité"]' not in _chercher({"intitule_contient": "certificat de spécialisation "
+                                                                                  "cybersécurité"})
+    assert "0 formation(s) trouvée(s)" in _chercher({"intitule_contient": "CS services numériques aux organisations"})
 
 
 # ── Suite du rebanc (Matteo 11894, CRITERE-suite-rebanc.md, B.3) : RELIES tiré de la base ─────────────────────────────

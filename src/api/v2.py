@@ -97,11 +97,13 @@ ATTENDU_V2F = {
 # la recherche, phrase « sont reliés » tirée de la base ; avant 8ee248988c25) ; même base. B26 et B30 (ordre
 # 2026-10-08-1755, go 11929) : src_v2_sha 2d580ad92793, relevé sur `git archive` de 0e0d0ebf le 08/10 (type cs, CS
 # voisins d'une recherche typée, CS nommé dans trouver_formation, nature et durée dans lire_fiche ; avant
-# 1f2ad237465a, le code en prod) ; même base. `src_v2_sha` change à chaque
+# 1f2ad237465a, le code en prod) ; même base. Lot ménage des outils, T1 et T2 (ordre 2026-10-09-0820, go 11950) :
+# src_v2_sha e4f5875e40f8, relevé sur `git archive` de 40aae973 le 09/10 (pré-filtre sans plafond, types qui suivent la
+# base ; avant 2d580ad92793, le code en prod) ; même base. `src_v2_sha` change à chaque
 # modification de `src/v2` : il
 # est relevé sur le code final du lot, comme pour chaque version (tests/api/test_v2_route.py).
 ATTENDU = {
-    "src_v2_sha": "2d580ad92793",
+    "src_v2_sha": "e4f5875e40f8",
     "prompt_fichier_sha": "733f41e451a5",
     "base_sha256": "943d7a1d9d2d1f2a44062215affd06ad5809e14f6953ed9bb9e201d28feca20d",
     "corpus_sha": "fd3d2ac321f1",
