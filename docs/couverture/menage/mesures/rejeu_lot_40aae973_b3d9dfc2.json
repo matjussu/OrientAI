@@ -1,0 +1,166 @@
+{
+ "avant": "/tmp/claude-1000/-home-matteo-linux-projets/8dc8311a-2ba3-4580-a59c-24c78017c7b0/scratchpad/apres.json",
+ "apres": "/tmp/claude-1000/-home-matteo-linux-projets/8dc8311a-2ba3-4580-a59c-24c78017c7b0/scratchpad/apres2.json",
+ "par_outil": {
+  "chercher_formations": {
+   "appels": 970,
+   "changes": 5,
+   "liste": [
+    {
+     "arguments": {
+      "intitule_contient": "cybersécurité",
+      "limite": 50,
+      "types": [
+       "titre_pro"
+      ]
+     },
+     "avant": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"titre_pro\"], \"intitule_contient\": \"cybersécurité\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n2 formation(s) trouvée(s)\n- [psup_app:49645] Formation professionnelle - Administrateur systèmes,réseaux et cybersécurité (Bac +3) - en apprentissage | ECOLE SUPERIEURE D'INFORMATIQUE | Nevers : Places : 15 places (session 2025, S1)\n- [psup_app:49646] Formation professionnelle - Administrateur systèmes,réseaux et cybersécurité (Bac +3) - en apprentissage | FACULTE DES METIERS - Campus de Lorient - CCI 56 | Lorient : Places : 20 places (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025\nCertificats de spécialisation : 43 fiche(s) de la filière « Cybersécurité » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut.",
+     "apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"titre_pro\"], \"intitule_contient\": \"cybersécurité\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n2 formation(s) trouvée(s)\n- [psup_app:49645] Formation professionnelle - Administrateur systèmes,réseaux et cybersécurité (Bac +3) - en apprentissage | ECOLE SUPERIEURE D'INFORMATIQUE | Nevers : Places : 15 places (session 2025, S1)\n- [psup_app:49646] Formation professionnelle - Administrateur systèmes,réseaux et cybersécurité (Bac +3) - en apprentissage | FACULTE DES METIERS - Campus de Lorient - CCI 56 | Lorient : Places : 20 places (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025\nCertificats de spécialisation : 43 fiche(s) de la filière « Cybersécurité » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut. Pour les voir : la même recherche avec types: [\"cs\"]."
+    },
+    {
+     "arguments": {
+      "intitule_contient": "services numériques aux organisations",
+      "limite": 5,
+      "types": [
+       "bts"
+      ]
+     },
+     "avant": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"intitule_contient\": \"services numériques aux organisations\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n0 formation(s) trouvée(s)\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le numérique, la santé et les maths, et l'apprentissage seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas ».\nCertificats de spécialisation : 39 fiche(s) de la filière « Services numériques aux organisations » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut.",
+     "apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"intitule_contient\": \"services numériques aux organisations\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n0 formation(s) trouvée(s)\nCertificats de spécialisation : 39 fiche(s) de la filière « Services numériques aux organisations » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut. Pour les voir : la même recherche avec types: [\"cs\"].\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le numérique, la santé et les maths, et l'apprentissage seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas »."
+    },
+    {
+     "arguments": {
+      "intitule_contient": "cybersécurité",
+      "types": [
+       "titre_pro"
+      ]
+     },
+     "avant": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"titre_pro\"], \"intitule_contient\": \"cybersécurité\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n2 formation(s) trouvée(s)\n- [psup_app:49645] Formation professionnelle - Administrateur systèmes,réseaux et cybersécurité (Bac +3) - en apprentissage | ECOLE SUPERIEURE D'INFORMATIQUE | Nevers : Places : 15 places (session 2025, S1)\n- [psup_app:49646] Formation professionnelle - Administrateur systèmes,réseaux et cybersécurité (Bac +3) - en apprentissage | FACULTE DES METIERS - Campus de Lorient - CCI 56 | Lorient : Places : 20 places (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025\nCertificats de spécialisation : 43 fiche(s) de la filière « Cybersécurité » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut.",
+     "apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"titre_pro\"], \"intitule_contient\": \"cybersécurité\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n2 formation(s) trouvée(s)\n- [psup_app:49645] Formation professionnelle - Administrateur systèmes,réseaux et cybersécurité (Bac +3) - en apprentissage | ECOLE SUPERIEURE D'INFORMATIQUE | Nevers : Places : 15 places (session 2025, S1)\n- [psup_app:49646] Formation professionnelle - Administrateur systèmes,réseaux et cybersécurité (Bac +3) - en apprentissage | FACULTE DES METIERS - Campus de Lorient - CCI 56 | Lorient : Places : 20 places (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025\nCertificats de spécialisation : 43 fiche(s) de la filière « Cybersécurité » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut. Pour les voir : la même recherche avec types: [\"cs\"]."
+    },
+    {
+     "arguments": {
+      "filieres": [
+       "Services numériques aux organisations"
+      ],
+      "limite": 20,
+      "types": [
+       "bts"
+      ]
+     },
+     "avant": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"filieres\": [\"Services numériques aux organisations\"]}\n0 formation(s) trouvée(s)\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le numérique, la santé et les maths, et l'apprentissage seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas ».\nCertificats de spécialisation : 39 fiche(s) de la filière « Services numériques aux organisations » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut.",
+     "apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"filieres\": [\"Services numériques aux organisations\"]}\n0 formation(s) trouvée(s)\nCertificats de spécialisation : 39 fiche(s) de la filière « Services numériques aux organisations » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut. Pour les voir : la même recherche avec types: [\"cs\"].\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le numérique, la santé et les maths, et l'apprentissage seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas »."
+    },
+    {
+     "arguments": {
+      "filieres": [
+       "Informatique",
+       "Services informatiques aux organisations",
+       "Infrastructures numériques",
+       "Services numériques aux organisations"
+      ],
+      "pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 40}",
+      "types": [
+       "bts"
+      ]
+     },
+     "avant": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"filieres\": [\"Informatique\", \"Services informatiques aux organisations\", \"Infrastructures numériques\", \"Services numériques aux organisations\"], \"pres_de\": {\"code_insee\": \"62498\", \"commune\": \"Lens\", \"rayon_km\": 40.0, \"mesure\": \"à vol d'oiseau, jusqu'au centre de la commune\"}}\n17 formation(s) trouvée(s)\n- [psup:7347] BTS - Services - Services informatiques aux organisations | Lycée Andre Malraux | Béthune | 14,8 km : Places : 37 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 63 % (session 2025, S2)\n- [psup:7420] BTS - Services - Services informatiques aux organisations | Lycée Baudimont Saint-Charles | Arras | 16,6 km : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 93 % (session 2025, S2)\n- [psup_app:48560] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Baudimont Saint-Charles | Arras | 16,6 km : Places : 20 places (session 2025, S3)\n- [psup:33494] BTS - Services - Services informatiques aux organisations | EPSI - Site d'ARRAS | Arras | 16,8 km : Places : 20 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:7407] BTS - Services - Services informatiques aux organisations | Lycée Guy Mollet | Arras | 17,8 km : Places : 67 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 61 % (session 2025, S2)\n- [psup_app:40196] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Guy Mollet | Arras | 17,8 km : Places : 15 places (session 2025, S3)\n- [psup_app:34108] BTS - Services - Services informatiques aux organisations - en apprentissage | Campus Eductive Lille VAUBAN | Lille | 26,3 km : Places : 20 places (session 2025, S3)\n- [psup:6874] BTS - Services - Services informatiques aux organisations | Lycée Gaston Berger | Lille | 26,6 km : Places : 70 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 34 % (session 2025, S2)\n- [psup_app:18950] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Gaston Berger | Lille | 26,6 km : Places : 48 places (session 2025, S3)\n- [psup_app:38810] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Gaston Berger | Lille | 26,6 km : Places : 10 places (session 2025, S3)\n- [psup:33495] BTS - Services - Services informatiques aux organisations | EPSI Ecole Privée des Sciences Informatiques de LILLE | Lille | 27,8 km : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 66 % (session 2025, S2)\n- [psup_app:42427] BTS - Services - Services informatiques aux organisations - en apprentissage | Diderot Education Lille (Cours Diderot - EDNH - EGPN) | Lille | 27,8 km : Places : 20 places (session 2025, S3)\n- [psup_app:47164] BTS - Services - Services informatiques aux organisations - en apprentissage | My Digital School - Ecole multimédia de LILLE | Lille | 27,8 km : Places : 20 places (session 2025, S3)\n- [psup_app:47883] BTS - Services - Services informatiques aux organisations - en apprentissage | Lille YNOV Campus | Lille | 27,8 km : Places : 20 places (session 2025, S3)\n- [psup_app:47661] BTS - Services - Services informatiques aux organisations - en apprentissage | ECOR / ECAR LILLE | Villeneuve-d'Ascq | 29,0 km : Places : 60 places (session 2025, S3)\n- [psup_app:25559] BTS - Services - Services informatiques aux organisations - en apprentissage | AFPI ALTERNANCE CFAI LILLE METROPOLE | Marcq-en-Barœul | 31,6 km : Places : 13 places (session 2025, S3)\n- [psup:6905] BTS - Services - Services informatiques aux organisations | Lycée Saint Rémi | Roubaix | 38,2 km : Places : 33 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 62 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S3 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025\nCertificats de spécialisation : 3 fiche(s) de la filière « Services numériques aux organisations » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut.",
+     "apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"filieres\": [\"Informatique\", \"Services informatiques aux organisations\", \"Infrastructures numériques\", \"Services numériques aux organisations\"], \"pres_de\": {\"code_insee\": \"62498\", \"commune\": \"Lens\", \"rayon_km\": 40.0, \"mesure\": \"à vol d'oiseau, jusqu'au centre de la commune\"}}\n17 formation(s) trouvée(s)\n- [psup:7347] BTS - Services - Services informatiques aux organisations | Lycée Andre Malraux | Béthune | 14,8 km : Places : 37 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 63 % (session 2025, S2)\n- [psup:7420] BTS - Services - Services informatiques aux organisations | Lycée Baudimont Saint-Charles | Arras | 16,6 km : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 93 % (session 2025, S2)\n- [psup_app:48560] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Baudimont Saint-Charles | Arras | 16,6 km : Places : 20 places (session 2025, S3)\n- [psup:33494] BTS - Services - Services informatiques aux organisations | EPSI - Site d'ARRAS | Arras | 16,8 km : Places : 20 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:7407] BTS - Services - Services informatiques aux organisations | Lycée Guy Mollet | Arras | 17,8 km : Places : 67 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 61 % (session 2025, S2)\n- [psup_app:40196] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Guy Mollet | Arras | 17,8 km : Places : 15 places (session 2025, S3)\n- [psup_app:34108] BTS - Services - Services informatiques aux organisations - en apprentissage | Campus Eductive Lille VAUBAN | Lille | 26,3 km : Places : 20 places (session 2025, S3)\n- [psup:6874] BTS - Services - Services informatiques aux organisations | Lycée Gaston Berger | Lille | 26,6 km : Places : 70 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 34 % (session 2025, S2)\n- [psup_app:18950] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Gaston Berger | Lille | 26,6 km : Places : 48 places (session 2025, S3)\n- [psup_app:38810] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Gaston Berger | Lille | 26,6 km : Places : 10 places (session 2025, S3)\n- [psup:33495] BTS - Services - Services informatiques aux organisations | EPSI Ecole Privée des Sciences Informatiques de LILLE | Lille | 27,8 km : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 66 % (session 2025, S2)\n- [psup_app:42427] BTS - Services - Services informatiques aux organisations - en apprentissage | Diderot Education Lille (Cours Diderot - EDNH - EGPN) | Lille | 27,8 km : Places : 20 places (session 2025, S3)\n- [psup_app:47164] BTS - Services - Services informatiques aux organisations - en apprentissage | My Digital School - Ecole multimédia de LILLE | Lille | 27,8 km : Places : 20 places (session 2025, S3)\n- [psup_app:47883] BTS - Services - Services informatiques aux organisations - en apprentissage | Lille YNOV Campus | Lille | 27,8 km : Places : 20 places (session 2025, S3)\n- [psup_app:47661] BTS - Services - Services informatiques aux organisations - en apprentissage | ECOR / ECAR LILLE | Villeneuve-d'Ascq | 29,0 km : Places : 60 places (session 2025, S3)\n- [psup_app:25559] BTS - Services - Services informatiques aux organisations - en apprentissage | AFPI ALTERNANCE CFAI LILLE METROPOLE | Marcq-en-Barœul | 31,6 km : Places : 13 places (session 2025, S3)\n- [psup:6905] BTS - Services - Services informatiques aux organisations | Lycée Saint Rémi | Roubaix | 38,2 km : Places : 33 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 62 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S3 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025\nCertificats de spécialisation : 3 fiche(s) de la filière « Services numériques aux organisations » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut. Pour les voir : la même recherche avec types: [\"cs\"]."
+    }
+   ]
+  },
+  "trouver_formation": {
+   "appels": 198,
+   "changes": 1,
+   "liste": [
+    {
+     "arguments": {
+      "texte": "BTS CIEL cybersécurité informatique et réseaux",
+      "types": [
+       "bts"
+      ]
+     },
+     "avant": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:10139] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Institut Catholique Supérieur Saint André | Niort (score 1.0)\n- [psup:10191] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Edouard Branly | Amiens (score 1.0)\n- [psup:10192] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Edouard Branly | Amiens (score 1.0)\n- [psup:10239] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée La Providence | Amiens (score 1.0)\n- [psup:10260] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Louis Rascol | Albi (score 1.0)\n- [psup:10263] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Louis Rascol | Albi (score 1.0)\n- [psup:10317] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Antoine Bourdelle | Montauban (score 1.0)\n- [psup:10334] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée de Lorgues - Thomas Edison | Lorgues (score 1.0)\n458 candidats ont le même score que le 10e, dont 448 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).\nCertificats de spécialisation : 43 fiche(s) de la filière « Cybersécurité » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut.",
+     "apres": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:10139] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Institut Catholique Supérieur Saint André | Niort (score 1.0)\n- [psup:10191] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Edouard Branly | Amiens (score 1.0)\n- [psup:10192] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Edouard Branly | Amiens (score 1.0)\n- [psup:10239] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée La Providence | Amiens (score 1.0)\n- [psup:10260] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Louis Rascol | Albi (score 1.0)\n- [psup:10263] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Louis Rascol | Albi (score 1.0)\n- [psup:10317] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Antoine Bourdelle | Montauban (score 1.0)\n- [psup:10334] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée de Lorgues - Thomas Edison | Lorgues (score 1.0)\n458 candidats ont le même score que le 10e, dont 448 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).\nCertificats de spécialisation : 43 fiche(s) de la filière « Cybersécurité » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut. Pour les voir : la même recherche avec types: [\"cs\"]."
+    }
+   ]
+  },
+  "lister_valeurs": {
+   "appels": 15,
+   "changes": 0,
+   "liste": []
+  },
+  "lire_fiche": {
+   "appels": 411,
+   "changes": 0,
+   "liste": []
+  },
+  "comparer": {
+   "appels": 29,
+   "changes": 0,
+   "liste": []
+  },
+  "metiers": {
+   "appels": 90,
+   "changes": 8,
+   "liste": [
+    {
+     "arguments": {
+      "mention": "MPSI"
+     },
+     "avant": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »",
+     "apres": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : des licences, des masters, des doctorats, des BUT, des BTS, des certificats de spécialisation et des diplômes de santé)."
+    },
+    {
+     "arguments": {
+      "mention": "diplôme d'ingénieur"
+     },
+     "avant": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »",
+     "apres": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : des licences, des masters, des doctorats, des BUT, des BTS, des certificats de spécialisation et des diplômes de santé)."
+    },
+    {
+     "arguments": {
+      "mention": "CPGE MPSI"
+     },
+     "avant": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »",
+     "apres": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; je n'ai pas encore relié cette formation à des métiers (sont reliés, après relecture : des licences, des masters, des doctorats, des BUT, des BTS, des certificats de spécialisation et des diplômes de santé)."
+    },
+    {
+     "arguments": {
+      "mention": "doctorat Mathématiques"
+     },
+     "avant": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »",
+     "apres": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['licence Informatique, mathématiques', 'licence Mathématiques', 'licence Mathématiques et informatique appliquées aux sciences humaines et sociales', 'master Mathématiques', 'master Mathématiques appliquées, statistique']"
+    },
+    {
+     "arguments": {
+      "mention": "BTS Diététique"
+     },
+     "avant": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »",
+     "apres": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['BTS diététique et nutrition']"
+    },
+    {
+     "arguments": {
+      "mention": "BTS informatique et réseaux"
+     },
+     "avant": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »",
+     "apres": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux', 'BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux', \"BTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux\", 'BUT informatique parcours administration, gestion et exploitation des données', \"BUT informatique parcours déploiement d'applications communicantes et sécurisées\"]"
+    },
+    {
+     "arguments": {
+      "mention": "BTS cybersécurité informatique et réseaux"
+     },
+     "avant": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »",
+     "apres": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux', 'BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux', 'BUT réseaux et télécommunications parcours cybersécurité', \"BTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux\", 'BUT informatique parcours administration, gestion et exploitation des données']"
+    },
+    {
+     "arguments": {
+      "mention": "BTS Cybersécurité, informatique et réseaux, option A : informatique et réseaux"
+     },
+     "avant": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »",
+     "apres": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux', 'BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux', \"BTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux\", 'BUT réseaux et télécommunications parcours cybersécurité', 'BTS services informatiques aux organisations option B solutions logicielles et applications métiers']"
+    }
+   ]
+  }
+ }
+}
