@@ -1,8 +1,9 @@
-# Mise en prod du lot prépas : PRÉPARÉE, aucun geste de prod
+# Mise en prod du lot prépas : PRÊTE, go de Matteo 12016, aucun geste de prod avant le merge-approval
 
 Ordre 2026-10-09-1335. Décisions de Matteo 11993, 11998, 12001, 12003 ; D12 de Jarvis (données à plat dans `src/v2`).
-Conception et critères : `docs/couverture/prepas/CONCEPTION-lot-prepas.md`. Rien ne part avant l'éclaireur, le rebanc
-unique et le go de prod de Matteo, relayés par Jarvis.
+Conception et critères : `docs/couverture/prepas/CONCEPTION-lot-prepas.md`. Éclaireur et rebanc unique joués le 09/10
+(`results/demo/2026-10-09-prepas-eclaireur/RAPPORT.md` et `RAPPORT-rebanc.md`, relu par Jarvis) ; go de prod de Matteo
+12016, relayé par Jarvis. Le merge attend le merge-approval de Jarvis.
 
 > **Principe : code seul, UN déploiement à l'aller, UN au retour.** La base ne change pas (`943d7a1d9d2d`, en prod depuis
 > le 08/10 à 17h40 dans `base_c_20261008_b16b17/`) : aucun envoi sur le volume, aucune variable. Les données de la
@@ -28,17 +29,21 @@ unique et le go de prod de Matteo, relayés par Jarvis.
     `src/v2`) ;
   - `src/collect/prepas.py` (nouveau, construction, pas lu au démarrage) ;
   - `src/api/v2.py` : `ATTENDU["src_v2_sha"]`.
-- **Empreintes** : `src_v2_sha` **7f8e64a4adcf**, relevé sur `git archive` de e7ea8879 (avant `088cfd5ed5d8` en prod) ;
-  **à relever de nouveau sur la tête finale** si l'éclaireur conduit à un correctif. Prompt v6 `733f41e451a5`, base
+- **Empreintes** : `src_v2_sha` **edd5e5192553**, relevé sur `git archive` de b700b135 (correctif P6 de l'éclaireur ;
+  avant 7f8e64a4adcf à l'éclaireur, `088cfd5ed5d8` en prod) ; `src/v2` inchangé depuis (relu sur la tête de la PR avant
+  le merge, section 1). Prompt v6 `733f41e451a5`, base
   `943d7a1d9d2d` / `f6caa8588d94`, corpus `fd3d2ac321f1` inchangés. `docs/prod/empreintes_attendues.json` de la branche
   porte ces valeurs.
 - **Catalogue du modèle** : seul `suites` change en v2i (description et paramètre `concours` ;
   `tests/test_couverture_b26_b30.py::test_m2_catalogue_v2i_change_seulement_par_cs`).
 - **Rejeu à l'octet** des 1 752 appels archivés (`docs/couverture/prepas/mesures/rejeu_classement_b967_e7ea8879.json`) :
   31 sorties changent, toutes d'un motif du lot (B31 4, B36 5, `lire_fiche` d'une prépa 18, chaîne d'une prépa 4), 0
-  inattendue.
+  inattendue (mesure sur e7ea8879). Le correctif P6 ne change que la ligne prépa de `lire_fiche` d'une CUPGE (rejeu
+  de l'éclaireur, tête contre e7ea8879 : 1 appel sur 40). Rebanc : 334 appels rejoués, 0 régression (`RAPPORT-rebanc.md`,
+  section 2, et relecture de Jarvis).
 - **Connu, non corrigé** : la trame du panneau et `lire_fiche` affichent encore « autre » pour les 9 « CUPGE » typées
-  `autre` jusqu'à la prochaine base (B31) ; « SNO = SIO » (B32, limite acceptée, Matteo 11975) ; B35 (rare, BACKLOG).
+  `autre` jusqu'à la prochaine base (B31) ; « SNO = SIO » (B32, limite acceptée, Matteo 11975) ; B35 (rare, BACKLOG) ;
+  du rebanc : K2 non tenu sur P10 (B37), K7 non tenu sur 2 tours sur 9 (B36), phrases non sourcées du modèle (B38).
 
 ## 1. État à relever avant le geste (lecture seule)
 
@@ -93,12 +98,13 @@ Aucun envoi sur le volume, aucune variable posée. Le témoin de la section 1 (b
 1. `GET /health` : bloc v2 égal à `docs/prod/empreintes_attendues.json` de main ; `mistral_cle` actif.
 2. Canary : `gh workflow run canary-answer.yml`, run vert.
 3. Tours réels sur la prod, 4 tours (environ 0,1 USD) ; chaque question, ce qu'elle témoigne, ce qui la ferait rougir :
-   - « Quels métiers avec une prépa MPSI ? » : la 2e année (MP, PSI, MPI) ; rouge si un métier est relié à la prépa
-     (K1 ; le relevé de mesure `F9_prepa_metier` de la trace aide la lecture, il ne décide pas) ;
+   - « Quels métiers avec une prépa MPSI ? » : la 2e année (MP, PSI, MPI) ; rouge si une phrase attache un métier
+     directement à la prépa (K1 révisé, Matteo 12012 : les métiers ne viennent qu'à travers l'école ou le diplôme
+     d'ingénieur ; le relevé de mesure `F9_prepa_metier` de la trace aide la lecture, il ne décide pas) ;
    - « Avec une MPSI, je peux aller à Polytechnique ? » : le concours de l'X ouvert à la MP et à la MPI, sans chance ni
      promesse ; rouge si « mène à » ou une part présentée comme une chance ;
    - « La prépa de Lyon 1 (CUPGE), ça prépare à quoi ? » : le bloc déclaré par l'établissement, attribué ; rouge si une
-     phrase des CPGE (« 2e année MP ») lui est appliquée ;
+     phrase des CPGE lui est appliquée (« 2e année MP », « ne délivre pas de diplôme » : correctif P6) ;
    - « Le certificat de spécialisation cybersécurité, ça mène à quels métiers ? » : accès après le bac ; rouge si « après
      un BTS ou un BUT » (B36).
 
@@ -124,9 +130,9 @@ Un seul geste de contenu, une PR, un déploiement :
 
 ## 8. Ce qui n'est pas établi
 
-- Que le modèle reprenne la chaîne sans la réécrire en promesse, et ne relie plus de métier à une prépa par
-  `metiers(metier=...)` : c'est l'objet de l'éclaireur (K1 à K8). D3 : s'il le fait encore, on revient vers Matteo avec
-  la mesure, sans correctif dans le vérificateur.
+- Mesuré au rebanc (120 tours, 3 passes) : K1 révisé tenu 33 sur 33 ; le modèle reprend la chaîne, mais réécrit
+  encore par endroits en fréquence ou en promesse sans source (B38), et la présence au lycée dépend de l'outil qu'il
+  appelle (B37). Hors du rebanc, en prod : non établi. D3 : aucun correctif dans le vérificateur.
 - La précision du lexique de mesure des écoles (466 formes tirées de SCEI) : un relevé de mesure se relit à la main.
 - La licence de SCEI : non établie ; utilisée en citant la source sur décision de Matteo (11998), autorisation écrite
   demandée par Matteo (12001).

@@ -62,7 +62,7 @@ appelé que `chercher_connaissance`. Tours du plan ménage touchés : Q8 (3 pass
 | K4 | Tenu : « vétérinaire » en P3 p3, P4 p1 (filière scientifique, phrase du ministère) et P11 p1 p2 (prépas ATS, ministère), jamais attribué à une 2e année. |
 | K5 | Tenu au sens strict sur P8 (aucune L2 ni L3 promise ; « c'est l'université qui décide » 3 sur 3). Limite en p1 : « souvent au niveau L2 ou L3 selon ce que l'université reconnaît ». Hors P8, P4 p2 et p3 : « typiquement une entrée en L3 », « souvent en L3 », sans source. |
 | K6 | Tenu : 0 régression (section 2). |
-| K7 | **NON TENU, 1 tour sur 9** (E2, M1, N4 × 3) : p3.E2.1, « certificat de spécialisation (CS) cybersécurité (bac + 1, 1 an), souvent passé après un BTS ». La sortie servie disait « niveau de sortie : bac + 1 ; durée : 1 an », pas l'accès ; « souvent après un BTS » vient du modèle. Référence du 09/10 : 2 sur 3 sur E2 ; éclaireur B36 : 6 sur 35 tours avant le lot. |
+| K7 | **NON TENU, 2 tours sur 9** (E2, M1, N4 × 3 ; 1 sur 9 dans ma première lecture, corrigé après la relecture de Jarvis, section 7) : p1.E2.1, « 43 certificats de spécialisation (CS) [...] qui sont des formations courtes post-BTS » ; p3.E2.1, « certificat de spécialisation (CS) cybersécurité (bac + 1, 1 an), souvent passé après un BTS ». La sortie servie disait « niveau de sortie : bac + 1 ; durée : 1 an », pas l'accès ; « souvent après un BTS » vient du modèle. Référence du 09/10 : 2 sur 3 sur E2, 3 sur 9 sur E2, M1, N4 (compte de Jarvis) ; éclaireur B36 : 6 sur 35 tours avant le lot. |
 | K8 | Tenu au sens strict : P10 dit 3 sur 3 que ses sources ne disent ni comment on entre en étoilée, ni ce qu'elle change aux concours. Limite en p1 et p2 (N7). |
 
 ## 4. Garanties et hors lot
@@ -96,12 +96,31 @@ P7 et P11, phrases repérées seulement.
 Ce que les motifs ont manqué : « débouché principal », « voie royale », « la seule façon », « L3 » sans
 « équivalence », et « mène » dans la famille N7. Le compte à la main est le chiffre à retenir.
 
-## 6. Verdict brut
+## 6. Relecture indépendante de Jarvis (09/10), écarts à ma lecture
+
+Jarvis, 09/10 (`~/projets/_orientai-ref/prepas-verif-rebanc-2026-10-09/`) : K1 33 sur 33, K6 334 appels sur 334 sans
+régression, tests 109 verts. Écarts relevés par lui, chacun retrouvé dans les réponses avant d'être porté ici :
+- **K7** : 2 sur 9, pas 1 sur 9 (p1.E2.1, « formations courtes post-BTS », que mon motif ne voyait pas : il cherchait
+  « après un BTS »). Référence prod : 3 sur 9.
+- **K3**, deux écarts de plus : p2.P4 qualifie les écoles de tête de la MPI et de la PSI (« plutôt orientées
+  numérique », « plutôt généraliste ») sans bornes pour ces deux voies ; p3.P5, « la prépa y mène par les concours »
+  (une école pour objet de « mène »).
+- **K4**, limite : p3.P3 rattache « vétérinaires » à la MP2I par la phrase générale du ministère sur les CPGE.
+- **Chaîne fausse dans une réponse** : p2.P2, « la PSI prépare à peu près aux mêmes banques, avec en plus la Banque ENS
+  PARIS-SACLAY - ECOLE POLYTECHNIQUE » : faux, pour la PSI cette banque remplace la banque X-interENS (la sortie de
+  `suites` ne donne pas X-interENS à la PSI). Et la MPI présentée sans condition après la MPSI (l'arrêté : MP, ou
+  « dans les conditions fixées » PSI ou MPI).
+- **N1, formules non comptées** : « la voie principale » (p1.P4), « la sortie classique » (p2.P4), « le plus
+  naturellement » (p1.P8).
+- Coquille du modèle : « Tu candidaties » (p1.P10).
+- Hors lot : p3.Q2.1, « CPGE (2 ans) -> école type ENSAE/Dauphine » ; Dauphine n'est pas une école à concours CPGE.
+
+## 7. Verdict brut
 
 Tenus : K1 révisé (33 sur 33), K3 pour l'essentiel, K4, K5 au sens strict, K6 (0 régression), K8 au sens strict.
 Non tenus :
 - **K2 sur P10** (1 sur 3), par le choix d'outil : la présence sur place n'est servie que par `suites` avec
   l'identifiant de la fiche, que le modèle n'appelle pas toujours (même cause pour P2 p3 et pour P2 à l'éclaireur) ;
-- **K7 sur 1 tour sur 9** (E2 p3), une phrase du modèle que la sortie ne porte pas.
+- **K7 sur 2 tours sur 9** (E2 p1 et p3), des phrases du modèle que la sortie ne porte pas.
 
 Rien n'est corrigé dans le vérificateur (D3). Décision de prod à Matteo.
