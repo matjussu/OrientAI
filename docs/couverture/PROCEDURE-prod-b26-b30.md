@@ -1,8 +1,30 @@
-# Mise en prod de B26 et B30 : PRÉPARÉE, aucun geste fait
+# Mise en prod de B26 et B30 : EXÉCUTÉE le 09/10/2026 (merge d9742b76, déploiement 6e58755e)
 
 Ordre 2026-10-08-1755. Go de prod de Matteo 11939 (« Oui go prod »), sur la reco de Jarvis 11937 : prod avec la faute
 de compte de C9 connue (BACKLOG B33, B34, lot du 09/10). Préparée le 08/10 sans aucun geste de prod ; les gestes
 (merge) se font après le /clear, sur la relance de Jarvis.
+
+> **État d'exécution : FAIT le 09/10/2026** (go de Matteo 11939 relayé par Jarvis le 09/10 à 05:54 UTC ; aucun geste
+> refusé par le garde-fou) :
+> - section 1 à 05:55 UTC : prod `1f2ad237465a` / `943d7a1d9d2d` / `f6caa8588d94`, `mistral_cle` ok, variable sur
+>   `base_c_20261008_b16b17/` (inchangée), base du worktree `943d7a1d9d2d` = base servie, actif `5dca2f03`, `main`
+>   3e8482a1 ancêtre de la tête ; PR #247 tête `11fd4e6199fb1389076602b67009f24b2d46407a`, MERGEABLE, pytest vert sur
+>   cette tête (run 37819202047) ;
+> - section 2 sur cette tête : image `orientia-b26b30:11fd4e61` (git archive, `--network none`), positif 0 écart avec
+>   `docs/prod/empreintes_attendues.json`, négatif (`src/v2/outils.py` de main monté) refusé « src_v2_sha =
+>   96f492182df0 au lieu de 2d580ad92793 », les 4 appels d'outils conformes (fiche CS SNO : bac + 1, 1 an (32), 2 ans
+>   (1) ; `types cs` : 82 ; recherche `bts` SNO : 0 puis la ligne « Certificats de spécialisation : 39 fiche(s) » ;
+>   « CS cybersécurité » : 10 CS, 0 master) ;
+> - section 3 : rien (code seul) ;
+> - section 4 : merge `d9742b7690583bdc5de580f1f67662380e48426d` à 05:57:38 UTC, `--match-head-commit` sur la tête
+>   complète ; déploiement `6e58755e` SUCCESS à 06:00:41 UTC ;
+> - section 5 : `/health` 0 écart avec les empreintes de main, `mistral_cle` actif, canary run 37891336756 vert,
+>   4 témoins réels sans rouge (0,2001 USD, `results/demo/2026-10-09-b26b30-prod-temoins/`). M1 : les 2 métiers,
+>   bac + 1, 1 an, 43 CS (= base). M2 : « pas un BTS », bac + 1, 1 an, fiche lue. Recherche BTS SNO : le modèle filtre
+>   en `bts` (0) puis répond par le BTS SIO (416), sans nommer les CS SNO ; la trace ne porte pas la sortie d'outil, on
+>   ne sait donc pas s'il a lu la ligne M3 et l'a écartée (non rouge, M3 témoigné hors ligne seulement). Licences de
+>   maths à Toulouse : 4, aucun CS, aucune ligne CS.
+> Retour arrière : section 6, inchangée (revert de `d9742b76`).
 
 > **Principe : code seul, UN déploiement à l'aller, UN au retour.** La base ne change pas (`943d7a1d9d2d`, déjà en prod
 > depuis le 08/10 à 17h40 dans `base_c_20261008_b16b17/`) : aucun envoi sur le volume, aucune variable. Le merge

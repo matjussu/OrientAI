@@ -16,6 +16,17 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 09/10/2026, 08h00 Paris : B26 et B30 EN PROD (ordre 2026-10-08-1755, go de Matteo 11939)
+
+**Prod** : v2i, `src_v2_sha 2d580ad92793`, prompt v6 `733f41e451a5`, base inchangée `943d7a1d9d2d` / `f6caa8588d94`
+(`base_c_20261008_b16b17/`). Merge de #247 `d9742b76`, déploiement `6e58755e` SUCCESS. Retour arrière : revert de
+`d9742b76` (section 6 de `docs/couverture/PROCEDURE-prod-b26-b30.md`), aucune variable.
+- Témoins : `/health` 0 écart, canary 37891336756 vert, 4 tours réels sans rouge (0,2001 USD,
+  `results/demo/2026-10-09-b26b30-prod-temoins/`). Détail dans l'en-tête de la procédure.
+- Noté : à la recherche « BTS en services numériques aux organisations », le modèle filtre en `bts` puis répond par le
+  BTS SIO sans nommer les CS SNO ; la ligne M3 n'a toujours aucun effet observé en réel.
+- Suite : lot ménage du 09/10 (B24, B29, B33, B34).
+
 ## 08/10/2026, soir : B26/B30 PRÊT POUR LA PROD, PR #247, go de prod de Matteo 11939, AUCUN geste de prod (checkpoint avant /clear)
 
 **Prod inchangée** : v2i `1f2ad237465a`, base `943d7a1d9d2d` / `f6caa8588d94` (`base_c_20261008_b16b17/`).
