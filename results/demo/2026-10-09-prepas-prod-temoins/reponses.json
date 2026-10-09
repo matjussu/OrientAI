@@ -1,0 +1,1123 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-09T17:41:30Z",
+ "tours": [
+  {
+   "temoin": "mpsi-metiers",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "statut": 200,
+   "latence_s": 26.83,
+   "cout_usd": 0.091299,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence MPSI",
+     "n": 1,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 mentions de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du MPSI",
+     "n": 2,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 métiers trouvés"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier ingénieur",
+     "n": 3,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "nom de métier à préciser"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier ingénieur/e logiciel",
+     "n": 4,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "legi-cpge-organisation-1995",
+       "nom": "Légifrance",
+       "titre": "Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)",
+       "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373"
+      },
+      {
+       "source": "procedure",
+       "id": "scei_statistiques_2025",
+       "nom": "SCEI",
+       "titre": "SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)",
+       "provenance": "https://www.scei-concours.fr/statistiques.html"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « ingénieur/e logiciel »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.707"
+      },
+      {
+       "source": "procedure",
+       "id": "esr-cpge-46496",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Une prépa MPSI ne mène à **aucun métier directement** : elle ne délivre pas de diplôme. C'est une classe préparatoire aux concours des écoles, en deux temps.\n\n**Le chemin après une MPSI**\n\n1. La MPSI conduit en 2e année à MP, ou à PSI (à condition d'avoir suivi le module optionnel Sciences de l'ingénieur), ou à MPI.\n2. La 2e année prépare aux concours qui recrutent pour les écoles. Par exemple, la MP prépare aux concours de la Banque ECOLE POLYTECHNIQUE - interENS (7 écoles ou voies), de la Banque CENTRALE-SUPELEC (38), du Concours Commun MINES-PONTS (11), du Concours Commun INP (50), du Groupe INSA (50), du Concours POLYTECH Inter-Filière (113), et d'autres banques (SCEI, statistiques 2025).\n\n**Donc quels métiers ?**\n\nCeux qu'ouvrent les diplômes de ces écoles : essentiellement le métier d'ingénieur, dans tous les domaines que couvrent ces écoles (informatique, télécoms, mécanique, énergie, finance...). Par exemple, pour exercer ingénieur/e logiciel, il faut un bac +5 : master en informatique ou diplôme d'ingénieur en informatique, développement logiciel, génie logiciel. Les concours mènent aussi aux ENS (enseignement et recherche).\n\nPour te donner une idée des écoles les plus intégrées : en MP, parmi ceux qui ont intégré via la SCEI en 2025, on trouve le plus souvent CentraleSupélec, Centrale Lyon, Centrale Nantes, Grenoble INP - ENSIMAG, ESTP — mais attention, c'est une répartition observée au niveau national, pas une chance individuelle ni un taux d'intégration.\n\n**Et si les concours ne marchent pas ?**\n\nLe cursus n'est pas diplômant, mais il donne 120 crédits européens pour le parcours complet, ce qui autorise une poursuite d'études à l'université en cas d'échec aux concours.\n\nTu veux que je te détaille les écoles qui recrutent sur une banque de concours en particulier (Mines-Ponts, Centrale-Supélec...) ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 28146.4,
+     "conversation_id": "prod-prepas-mpsi-metiers-177e5f49",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence MPSI",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 mentions de master"
+       },
+       {
+        "n": 2,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du MPSI",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 métiers trouvés"
+       },
+       {
+        "n": 3,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier ingénieur",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "nom de métier à préciser"
+       },
+       {
+        "n": 4,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier ingénieur/e logiciel",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.091299,
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Informatique"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "MPSI"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "MPSI"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "ingénieur"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "ingénieur/e logiciel"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "ingénieur/e logiciel"
+      ],
+      "metiers_rendus": [
+       "ingénieur/e logiciel"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "mention": "MPSI"
+        },
+        "nb": 3,
+        "candidats": null,
+        "caracteres": 6004,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "metier": "ingénieur"
+        },
+        "nb": 0,
+        "candidats": [
+         "actuaire",
+         "administrateur/trice de base de données",
+         "chargé/e des méthodes outils et qualité en informatique",
+         "chef/fe de produit technique en informatique",
+         "cryptologue",
+         "data scientist (experte en mégadonnées)",
+         "développeur/euse informatique",
+         "expert/e en sécurité informatique",
+         "ingénieur/e calcul",
+         "ingénieur/e financier/ère",
+         "ingénieur/e intégration satellite",
+         "ingénieur/e logiciel",
+         "ingénieur/e machine learning (apprentissage automatique)",
+         "ingénieur/e réalité virtuelle",
+         "ingénieur/e support",
+         "ingénieur/e système",
+         "ingénieur/e systèmes embarqués",
+         "ingénieur/e technico-commercial/e",
+         "ingénieur/e technico-commercial/e en informatique",
+         "ingénieur/e traitement de l'image",
+         "ingénieur/e télécoms et réseaux",
+         "ingénieur/e études et développement en logiciels de simulation",
+         "responsable du soutien logistique intégré",
+         "statisticien/ne en analyse sensorielle",
+         "statisticien/ne industriel/le"
+        ],
+        "caracteres": 906,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "metier": "ingénieur/e logiciel"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 2061,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "mpsi-polytechnique",
+   "question": "Avec une MPSI, je peux aller à Polytechnique ?",
+   "statut": 200,
+   "latence_s": 8.52,
+   "cout_usd": 0.055061,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence MPSI",
+     "n": 1,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 mentions de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche encore les suites officielles de la licence MPSI",
+     "n": 2,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 mentions de master"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "legi-cpge-organisation-1995",
+       "nom": "Légifrance",
+       "titre": "Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)",
+       "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373"
+      },
+      {
+       "source": "procedure",
+       "id": "scei_statistiques_2025",
+       "nom": "SCEI",
+       "titre": "SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)",
+       "provenance": "https://www.scei-concours.fr/statistiques.html"
+      },
+      {
+       "source": "procedure",
+       "id": "esr-cpge-46496",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Oui, c'est l'une des voies d'accès. Voici le chemin officiel :\n\n1. La MPSI conduit en seconde année à la classe de mathématiques et physique (MP), ou, dans certaines conditions, à PSI ou MPI.\n2. La MP prépare aux concours de la Banque ECOLE POLYTECHNIQUE - interENS, qui recrute pour 7 écoles ou voies d'école, dont l'École Polytechnique (SCEI, statistiques 2025). La MPI donne aussi accès à cette banque, avec 6 écoles ou voies d'école dont l'École Polytechnique, et la PSI à la Banque ENS Paris-Saclay - École Polytechnique, qui recrute aussi pour l'École Polytechnique.\n\nDonc oui : après une MPSI, tu peux passer le concours qui recrute pour Polytechnique.\n\nDeux points d'honnêteté :\n- Je n'ai pas de chiffre sur le nombre de places ou le taux d'admission à Polytechnique : c'est l'une des écoles les plus sélectives de France, mais je ne peux pas te donner de « chances » chiffrées.\n- À titre de repère, en MP l'an passé (2025), au niveau national, parmi ceux qui ont intégré une école via SCEI, les écoles les plus fréquentes étaient CentraleSupélec, Centrale Lyon, Centrale Nantes, Grenoble INP - ENSIMAG et l'ESTP — Polytechnique n'y apparaît pas, ce qui donne une idée de sa sélectivité, sans être un taux d'intégration.\n\nSi tu n'intègres pas, la prépa n'est pas une impasse : elle donne 60 crédits européens la première année et 120 pour le parcours complet, ce qui autorise une poursuite d'études à l'université.\n\nTu veux que je cherche les lycées avec MPSI près de chez toi ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 8936.5,
+     "conversation_id": "prod-prepas-mpsi-polytechnique-3bc324d9",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence MPSI",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 mentions de master"
+       },
+       {
+        "n": 2,
+        "outil": "suites",
+        "texte": "je cherche encore les suites officielles de la licence MPSI",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 mentions de master"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.055061,
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "MPSI"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "concours": "Banque ECOLE POLYTECHNIQUE - interENS",
+         "mention": "MPSI"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "cupge-lyon1",
+   "question": "La prépa de Lyon 1 (CUPGE), ça prépare à quoi ?",
+   "statut": 200,
+   "latence_s": 7.15,
+   "cout_usd": 0.090009,
+   "formations_designees": 1,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « CUPGE Lyon 1 »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence CUPGE",
+     "n": 2,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucune suite connue dans ma base"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche CUPGE - Cursus préparatoire aux concours des grandes écoles d'ingénieurs, Université Claude Bernard Lyon 1",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de cette licence",
+     "n": 4,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucune suite connue dans ma base"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:8340",
+       "nom": "CUPGE - Cursus préparatoire aux concours des grandes écoles d'ingénieurs",
+       "etablissement": "Université Claude Bernard Lyon 1",
+       "ville": "Villeurbanne",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "page_publique_parcoursup",
+       "nom": "Parcoursup",
+       "titre": "Parcoursup : « Fiche publique Parcoursup, bloc « Poursuite d'études » rédigé par l'établissement », https://dossierappel.parcoursup.fr/ (relevé le 2026-09-25)",
+       "provenance": "https://dossierappel.parcoursup.fr/"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:8340",
+         "espace": "psup",
+         "nom": "CUPGE - Cursus préparatoire aux concours des grandes écoles d'ingénieurs",
+         "specialite": null,
+         "etablissement": "Université Claude Bernard Lyon 1",
+         "commune": "Villeurbanne",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0",
+         "type": "cupge",
+         "type_libelle": "Cursus préparatoire aux concours des grandes écoles d'ingénieurs",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 50,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1245,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "part_acces_general",
+           "libelle": "Accès des terminales (general)",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_pro",
+           "libelle": "Accès des terminales (pro)",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_techno",
+           "libelle": "Accès des terminales (techno)",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_choisi_d_integrer",
+           "libelle": "Candidats ayant choisi d'intégrer la formation",
+           "session": "2025",
+           "valeur": 36,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_pu_recevoir_une_proposition",
+           "libelle": "Candidats ayant pu recevoir une proposition d'admission",
+           "session": "2025",
+           "valeur": 618,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_classes",
+           "libelle": "Candidats classés par la formation",
+           "session": "2025",
+           "valeur": 733,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "voeux_phase_principale",
+           "libelle": "Candidats en phase principale",
+           "session": "2024",
+           "valeur": 1282,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2024",
+            "libelle": "Parcoursup 2024 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup_2024/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_meme_academie",
+           "libelle": "Part d'admis de la même académie",
+           "session": "2025",
+           "valeur": 62,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_boursiers",
+           "libelle": "Part de boursiers",
+           "session": "2025",
+           "valeur": 10,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_femmes",
+           "libelle": "Part de filles",
+           "session": "2025",
+           "valeur": 39,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_neobacheliers",
+           "libelle": "Part de néo-bacheliers",
+           "session": "2025",
+           "valeur": 88,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_admis_debut_pp",
+           "libelle": "Part des admis dès l'ouverture de la phase principale",
+           "session": "2025",
+           "valeur": 9,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_ab",
+           "libelle": "Part mention assez bien",
+           "session": "2025",
+           "valeur": 3,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_b",
+           "libelle": "Part mention bien",
+           "session": "2025",
+           "valeur": 69,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tb",
+           "libelle": "Part mention très bien",
+           "session": "2025",
+           "valeur": 24,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tbf",
+           "libelle": "Part mention très bien avec félicitations",
+           "session": "2025",
+           "valeur": 3,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_sans_mention",
+           "libelle": "Part sans mention",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "repartition_admis_autres",
+           "libelle": "Répartition des admis, autres diplômes",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8340&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Le CUPGE de Lyon 1, c'est le « Cursus préparatoire aux concours des grandes écoles d'ingénieurs » de l'Université Claude Bernard Lyon 1, à Villeurbanne. C'est une formation publique et sélective.\n\n**À quoi ça mène**\n\nUn CUPGE est un parcours d'université qui prépare aux grandes écoles ; ce qu'il prépare dépend de l'université. Pour Lyon 1, l'établissement déclare sur sa fiche Parcoursup (bloc « Poursuite d'études », déclaratif et non contrôlé) : poursuite sur concours dans une grande école, soit en L3 mathématiques, physique, mécanique ou génie civil, suivi éventuellement d'un master, voire d'un doctorat.\n\nEn clair : tu prépares les concours des écoles d'ingénieurs, et si tu n'y entres pas, tu peux rebasculer en L3 à l'université dans ces disciplines. Comme toute prépa, ce parcours ne mène directement à aucun métier : c'est la porte vers les écoles ou la poursuite d'études longues.\n\n**Quelques repères chiffrés** (session 2025)\n\n- 30 places (capacité de l'établissement)\n- 1 245 candidats ayant postulé, 733 classés par la formation\n- Taux d'accès : 50 % — la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé (ce n'est pas ta probabilité d'être pris)\n- 100 % des admis venaient d'un bac général\n- Parmi les admis néo-bacheliers : 69 % avec une mention bien, 24 % avec une mention très bien, 3 % avec une mention très bien avec félicitations\n\nTu veux que je regarde ce que ça donne côté admission pour ton profil, ou que je compare avec d'autres voies vers les écoles d'ingénieurs (CPGE classiques, prépa intégrée, BUT) ?\n\nSources :\n- Parcoursup : « Fiche publique Parcoursup, bloc « Poursuite d'études » rédigé par l'établissement », https://dossierappel.parcoursup.fr/ (relevé le 2026-09-25)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 7437.6,
+     "conversation_id": "prod-prepas-cupge-lyon1-d99a91c0",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « CUPGE Lyon 1 »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence CUPGE",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucune suite connue dans ma base"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche CUPGE - Cursus préparatoire aux concours des grandes écoles d'ingénieurs, Université Claude Bernard Lyon 1",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       },
+       {
+        "n": 4,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de cette licence",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucune suite connue dans ma base"
+       }
+      ],
+      "chiffres_verifies": 7,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.090009,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "texte": "CUPGE Lyon 1",
+         "types": [
+          "cupge"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "CUPGE"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "psup:8340"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "id": "psup:8340"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "cs-cyber-metiers",
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "statut": 200,
+   "latence_s": 9.62,
+   "cout_usd": 0.05104,
+   "formations_designees": 0,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les formations certificats de spécialisation cybersécurité",
+     "n": 1,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 43,
+     "erreur": null,
+     "texte": "43 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers de cette formation",
+     "n": 2,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 métiers trouvés"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « installateur/trice en télécoms »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.298"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Le certificat de spécialisation (CS) cybersécurité est un diplôme national d'un an, de niveau bac + 1, ouvert aux titulaires d'un bac pro, d'un bac technologique ou d'un bac général.\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nSelon l'Onisep, ce diplôme est la **formation minimale requise** pour deux métiers :\n\n- **installateur/trice en télécoms** — niveau d'accès au métier : bac ou équivalent\n- **technicien/ne de maintenance en informatique** — niveau d'accès au métier : bac ou équivalent\n\nDeux précisions importantes :\n\n- « formation minimale » veut dire que ce diplôme est le minimum pour exercer ces métiers : il est nécessaire, mais pas toujours suffisant — la fiche du métier peut demander en plus une expérience ou une spécialisation.\n- Ce que je te donne là, ce sont les **conditions d'accès** à ces métiers, pas ce que deviennent réellement les diplômés : ma base ne dit pas quelles parts d'entre eux occupent ces postes.\n\nÀ noter aussi : le CS cybersécurité est le plus souvent une **spécialisation complémentaire**, typiquement après un bac pro (il a d'ailleurs été créé comme « mention complémentaire » avant d'être renommé). Si tu vises la cybersécurité à un niveau plus élevé, d'autres voies existent (BUT, écoles d'ingénieurs, licences), avec des métiers différents.\n\nIl y a 43 formations CS cybersécurité en France (session 2025). Tu veux que je cherche celles près de chez toi ? Dis-moi aussi ta voie de bac (générale, techno ou pro), ça m'aidera à te dire si cette voie colle avec ton profil.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 10109.2,
+     "conversation_id": "prod-prepas-cs-cyber-metiers-46fc64b1",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations certificats de spécialisation cybersécurité",
+        "trouve": 43,
+        "erreur": null,
+        "texte_fin": "43 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "metiers",
+        "texte": "je cherche les métiers de cette formation",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 métiers trouvés"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.05104,
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "intitule_contient": "cybersécurité",
+         "types": [
+          "cs"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "id": "psup:40058"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "installateur/trice en télécoms",
+       "technicien/ne de maintenance en informatique"
+      ],
+      "metiers_rendus": [
+       "installateur/trice en télécoms",
+       "technicien/ne de maintenance en informatique"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "id": "psup:40058"
+        },
+        "nb": 2,
+        "candidats": null,
+        "caracteres": 1328,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_avant": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "edd5e5192553",
+  "base_sha_fichier": "943d7a1d9d2d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "f6caa8588d94",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "edd5e5192553",
+  "base_sha_fichier": "943d7a1d9d2d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "f6caa8588d94",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 4,
+  "instances_attendues": 1
+ },
+ "cout_total_usd": 0.2874,
+ "fin": "2026-10-09T17:42:26Z"
+}

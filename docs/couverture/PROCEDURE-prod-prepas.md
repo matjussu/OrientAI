@@ -1,9 +1,38 @@
-# Mise en prod du lot prépas : PRÊTE, go de Matteo 12016, aucun geste de prod avant le merge-approval
+# Mise en prod du lot prépas : EXÉCUTÉE le 09/10/2026 (merge 5d5b92da, déploiement b26c87ad)
 
 Ordre 2026-10-09-1335. Décisions de Matteo 11993, 11998, 12001, 12003 ; D12 de Jarvis (données à plat dans `src/v2`).
 Conception et critères : `docs/couverture/prepas/CONCEPTION-lot-prepas.md`. Éclaireur et rebanc unique joués le 09/10
 (`results/demo/2026-10-09-prepas-eclaireur/RAPPORT.md` et `RAPPORT-rebanc.md`, relu par Jarvis) ; go de prod de Matteo
 12016, relayé par Jarvis. Le merge attend le merge-approval de Jarvis.
+
+> **État d'exécution : FAIT le 09/10/2026** (merge-approval de Jarvis à 17:34 UTC, go de Matteo 12016 ; aucun geste
+> refusé par un garde-fou) :
+> - section 1 à 17:34 UTC : prod v2i `088cfd5ed5d8`, prompt `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`,
+>   `mistral_cle` ok ; variable sur `base_c_20261008_b16b17/` (inchangée) ; base du worktree `943d7a1d9d2d` = base
+>   servie ; actif `128ad861` ; `main` b967f807 ancêtre de la tête ; PR #251 tête
+>   `123dfc6727c9abbb2306c324ccc72ef3c331c388`, MERGEABLE / CLEAN, pytest vert ; dépôt PRIVATE ;
+> - section 2 sur cette tête : image `orientia-prepas:123dfc67` (git archive, `--network none`, clé factice) ; les 3
+>   fichiers de données sont dans l'image ; positif 0 écart avec `docs/prod/empreintes_attendues.json` (`src_v2_sha`
+>   edd5e5192553) ; négatif (`prepas_chaine.json` plus un espace, JSON valide, monté en lecture seule) refusé par le
+>   garde : « src_v2_sha = b9bd0f3a0394 au lieu de edd5e5192553 » ; les 5 appels d'outils conformes (`metiers` MPSI :
+>   aucun métier, MP / PSI / MPI, banques ; `suites` psup:8182 : Lycée du Parc MP, MP*, MPI, MPI*, PSI, PSI* ;
+>   Mines-Ponts : 11, 12, 12 écoles et le lien officiel ; `cupge` : 23 ; `metiers` psup:40058 : accès après le bac,
+>   arrêté cité) ;
+> - section 3 : rien (code seul) ;
+> - section 4 : merge `5d5b92da31777a783827aff90b2b889e29983a44` à 17:37:45 UTC, `--match-head-commit` sur la tête
+>   complète ; déploiement `b26c87ad` SUCCESS relevé à 17:40:34 UTC ;
+> - section 5 : `/health` à 17:40:43 UTC, 0 écart avec les empreintes de main (`edd5e5192553`, `943d7a1d9d2d` /
+>   `f6caa8588d94`, prompt `733f41e451a5`), `mistral_cle` actif ; canary run 37967977998 vert ; 4 témoins réels sans
+>   rouge (`results/demo/2026-10-09-prepas-prod-temoins/`). MPSI : « ne mène à aucun métier directement », les métiers
+>   par les diplômes des écoles (K1 révisé tenu). Polytechnique : par la MP et la MPI (banque X-interENS), la PSI par
+>   la banque ENS Paris-Saclay - X, sans « mène à » ni chance. CUPGE Lyon 1 : le bloc déclaré par l'établissement,
+>   attribué, sans phrase des CPGE (P6 tenu). CS cybersécurité : accès après un bac pro, techno ou général (B36 tenu).
+>   Phrases non sourcées relevées (B38) : « Les concours mènent aussi aux ENS (enseignement et recherche) », « l'une des
+>   écoles les plus sélectives de France » et sélectivité déduite de la répartition SCEI, « typiquement après un bac
+>   pro ».
+> - **Écart au coût** : 0,2874 USD pour les 4 tours, contre « environ 0,1 » écrit en section 5.3, estimation non mesurée.
+>   La garde du script (0,25) se lit avant chaque tour : le 4e, parti à 0,2364, l'a dépassée.
+> Retour arrière : section 6, inchangée (revert de `5d5b92da`).
 
 > **Principe : code seul, UN déploiement à l'aller, UN au retour.** La base ne change pas (`943d7a1d9d2d`, en prod depuis
 > le 08/10 à 17h40 dans `base_c_20261008_b16b17/`) : aucun envoi sur le volume, aucune variable. Les données de la
