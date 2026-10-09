@@ -228,6 +228,13 @@ def test_a3_nom_complet_et_classe_preparatoire_trouvent_des_prepas(v2i):
                                            f"({','.join('?' * len(_ids(t)))})", list(_ids(t)))} <= {"cpge", "cupge"}
 
 
+def test_a3_le_sigle_seul_reste_la_recherche_d_avant(v2i):
+    """Rejeu du 09/10 : « MP2I » (sigle exact) était relu comme une prépa, sortie identique mais annotée."""
+    for sigle in ("MP2I", "MPSI", "mp2i"):
+        t = v2i.executer("chercher_formations", {"intitule_contient": sigle, "types": ["cpge"]}).texte
+        assert "lu_comme" not in t, sigle
+
+
 def test_a3_levier_mentions_ignorees_rougit(v2i, levier):
     levier("prepa_mentions_ignorees")
     t = v2i.executer("chercher_formations", {"intitule_contient": "mathématiques, physique et sciences de "

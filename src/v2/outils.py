@@ -641,9 +641,9 @@ class Outils:
         if not self.metiers_v06 or not p.intitule_contient or sabotage() == "prepa_mentions_ignorees":
             return None
         voie = pp.voie_demandee(p.intitule_contient)
-        n = normaliser(p.intitule_contient)
+        n = pp._norme(p.intitule_contient)          # pas `normaliser`, qui coupe « mp2i » en « mp 2 i »
         if voie in ("MPSI", "MP2I"):
-            if n == voie.lower():
+            if n == voie.lower():                   # le sigle lui-même : la recherche d'avant, inchangée
                 return None
             maj = {"intitule_contient": voie, "types": p.types or ["cpge"]}
         elif voie in ("CPGE", "CUPGE"):
