@@ -448,6 +448,7 @@ class Pipeline:
             v["suites_non_adossees"] = self._suites_non_adossees(texte, etat)
         if self.sources_par_lien:
             v.update(self._f06(texte, etat))
+            v["comptes_non_adosses"] = vf.comptes_non_adosses(texte, [o.get("texte") or "" for o in trace["outils"]])
         elif self.metiers:
             v.update(self._c5(texte, etat))
         trace["verifications"].append(v)
@@ -567,7 +568,7 @@ class Pipeline:
                                                     or v.get("citations_invalides") or v.get("nombres_cites"))
         if self.sources_par_lien:
             f06 = vf.message_v06(v)
-            procedure = " ".join(filter(None, [procedure, f06]))
+            procedure = " ".join(filter(None, [procedure, f06, vf.message_comptes(v.get("comptes_non_adosses", []))]))
             trace["f06_declenche"] = sorted(k for k in vf.F06_REECRIT if v.get(k))
         elif self.metiers:
             # v0.5 (décision de Jarvis du 06/10) : source ou sens absents sont des OMISSIONS, complétées par le code
@@ -617,6 +618,7 @@ class Pipeline:
             a_retirer |= vf.phrases_a_retirer_suites(v.get("suites_non_adossees", []))
         if self.sources_par_lien:
             a_retirer |= vf.phrases_a_retirer_metiers([x for k in vf.F06_RETIRE for x in v.get(k, [])])
+            a_retirer |= {c["phrase"] for c in v.get("comptes_non_adosses", [])}
         elif self.metiers:
             a_retirer |= vf.phrases_a_retirer_metiers([x for k in RETIRES_C5 for x in v.get(k, [])])
         if absences:
@@ -699,6 +701,8 @@ class Pipeline:
         vfin["absences"] = vf.absences(reponse) if vf.motif_incomplet(trace["outils"]) else []
         trace["verification_finale"] = vfin
         trace["garantie_adosses"] = not vfin["non_adosses"]
+        if self.sources_par_lien:     # B34 : tracé sur la réponse finale
+            vfin["comptes_non_adosses"] = vf.comptes_non_adosses(reponse, [o.get("texte") or "" for o in trace["outils"]])
         if self.connaissance:
             # Garanties recomptées sur le texte cité, puis rendu des citations en sources lisibles (E6-4 = a).
             rendues = {**etat.sections, **etat.metiers_enregistrements} if self.sources_par_lien else etat.sections

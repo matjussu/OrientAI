@@ -87,7 +87,8 @@ SABOTAGES = ("compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_pa
              "metiers_rendu_etroit", "r2_laisse_passer", "metiers_ids_collision", "rendu_sans_limite",
              "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie",
              "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree",
-             "predecesseur_portee_paragraphe", "cs_mention_ignoree", "relies_fige")
+             "predecesseur_portee_paragraphe", "cs_mention_ignoree", "relies_fige", "refus_generique",
+             "comptes_non_controles")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -385,6 +386,46 @@ def retirer_phrases(texte: str, valeurs: list[dict], eleve: list[tuple[float, st
             lignes_out.append(prefixe + " ".join(gardees))
     propre = re.sub(r"\n{3,}", "\n\n", "\n".join(lignes_out)).strip()
     return propre, retirees
+
+
+# B34, lot ménage (go de Matteo 11956, règle étroite) : un compte « plus de / au moins / près de N » suivi d'un nom de
+# compte ou de « dans ma base » n'entre dans aucune famille de `chiffres`. Mesure du 09/10 (mesures/
+# b34_comptes_non_controles.py) : 466 comptes dans 372 réponses archivées, 2 contrôlés, 1 seul faux, « j'en vois plus
+# de 50 dans ma base » pour 43 (mini rebanc C9, M1 p1), qu'aucune vérification n'avait relevé.
+_NOMS_COMPTE = (r"formations?|lyc[ée]es?|[ée]tablissements?|pr[ée]pas?|BTS|BUT|licences?|masters?|[ée]coles?|fiches?|CS|"
+                r"IFSI|m[ée]tiers?|dipl[ôo]mes?|certificats?|mentions?")
+_COMPTE_APPROCHE = re.compile(
+    r"\b(?:plus de|au moins|près de)\s+(\d{1,3}(?:[  ]\d{3})+|\d+)(?![.,]\d|\s?%|\s?€)"
+    r"(?!\s+(?:ans?|mois|semaines?|jours?|heures?|places?|km|euros?)\b)"
+    rf"(?:\s+[\w'’-]+){{0,3}}?\s+(?:{_NOMS_COMPTE}|dans ma base)\b", re.IGNORECASE)
+REECRITURE_COMPTES = ("Ces comptes ne figurent dans aucun résultat d'outil de ce tour : {liste}. Donne le nombre que "
+                      "l'outil a rendu, avec ce qu'il compte (des formations, pas des lycées), ou retire-le.")
+
+
+def _sans_espace_de_milliers(texte: str) -> str:
+    return re.sub(r"(?<=\d)[  ](?=\d{3}\b)", "", texte)
+
+
+def comptes_non_adosses(texte: str, textes_outils: list[str]) -> list[dict]:
+    """Comptes approchés (« plus de 50 lycées ») dont le nombre n'est dans aucune sortie d'outil du tour : chacun avec
+    la phrase qui le porte, découpée comme `retirer_phrases` la retire. Levier `comptes_non_controles`."""
+    if _sabotage() == "comptes_non_controles":
+        return []
+    sorties = _sans_espace_de_milliers(" ".join(textes_outils))
+    out = []
+    for ligne in (texte or "").split("\n"):
+        corps = re.match(r"^(\s*(?:[-*•]|\d+[.)]|#+|>)\s+)?(.*)$", ligne).group(2)
+        for phrase in _PHRASE.split(corps):
+            for m in _COMPTE_APPROCHE.finditer(phrase):
+                n = int(re.sub(r"\D", "", m.group(1)))
+                if not re.search(rf"(?<![\d,.]){n}(?![\d,]|\.\d)", sorties):
+                    out.append({"valeur": n, "texte": m.group(0), "phrase": phrase.strip()})
+    return out
+
+
+def message_comptes(comptes: list[dict]) -> str:
+    return REECRITURE_COMPTES.format(liste=", ".join(dict.fromkeys(f"« {c['texte']} »" for c in comptes))) \
+        if comptes else ""
 
 
 def _ligne_tableau_fautive(ligne: str, texte: str, valeurs: list[dict], eleve) -> bool:

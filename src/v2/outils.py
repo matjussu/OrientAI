@@ -64,7 +64,7 @@ RAYON_COMMUNE_KM = 20.0
 SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
              "compte_candidats_rendu", "cs_intitule_prefiltre", "fiche_sans_nature", "cs_non_filtrable", "cs_voisin_tu",
-             "cs_trouver_ignore", "prefiltre_plafonne", "types_figes")
+             "cs_trouver_ignore", "prefiltre_plafonne", "types_figes", "cs_voisin_apres")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -654,6 +654,7 @@ class Outils:
         if not self.metiers_v06 or not types or "cs" in types or sabotage() == "cs_voisin_tu":
             return r
         mots = set(normaliser(texte or "").split())
+        apres = sabotage() == "cs_voisin_apres"
         lignes = []
         for fil, mf in self.filieres_cs.items():
             if fil in (filieres or []) or (mf and mf <= mots):
@@ -662,10 +663,18 @@ class Outils:
                     lignes.append(f"Certificats de spécialisation : {n} fiche(s) de la filière « {fil} » passent les "
                                   "autres filtres de cette recherche (formations Parcoursup, voies scolaire et "
                                   "apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce "
-                                  "filtre de types exclut.")
-        if lignes:
+                                  "filtre de types exclut." + ("" if apres else " Pour les voir : la même recherche avec "
+                                                                                'types: ["cs"].'))
+        if not lignes:
+            return r
+        # Lot ménage, M3 (go de Matteo 11956) : sur un résultat vide, la ligne passe avant la consigne d'élargir. Mesure
+        # du 09/10 (MESURE-t3-b33-b34-m3.md) : au témoin de prod « Il y a un BTS en services numériques aux
+        # organisations ? », la ligne venait après « Élargis ou reformule » et le modèle a élargi vers le BTS SIO.
+        if PERIMETRE_VIDE in r.texte and not apres:
+            r.texte = r.texte.replace(PERIMETRE_VIDE, "\n".join(lignes) + "\n" + PERIMETRE_VIDE, 1)
+        else:
             r.texte = "\n".join([r.texte, *lignes])
-            r.meta["cs_voisins"] = len(lignes)
+        r.meta["cs_voisins"] = len(lignes)
         return r
 
     def _cs_nomme(self, intitule: str | None) -> list[str] | None:

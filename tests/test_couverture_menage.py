@@ -216,3 +216,156 @@ def test_c6_fiches_reliees_atteignables():
 
 def test_c6_temoin_sans_type_calcule():
     assert len(_hors_filtre({}) - EXCEPTIONS_TYPE_RELIE) == 82
+
+
+# ── C9 (T3) : refus générique de metiers avec les diplômes proches ────────────────────────
+def _refus(x, mention: str) -> str:
+    return x.executer("metiers", {"mention": mention}).texte
+
+
+def _proches(t: str) -> list[str]:
+    m = re.search(r"diplômes proches dans ma base : \[(.*)\]", t)
+    return re.findall(r"'([^']*)'|\"([^\"]*)\"", m.group(1)) and [a or b for a, b in re.findall(
+        r"'([^']*)'|\"([^\"]*)\"", m.group(1))] if m else []
+
+
+def test_c9_bts_dietetique(v2i):
+    assert _proches(_refus(v2i, "BTS Diététique")) == ["BTS diététique et nutrition"]
+
+
+def test_c9_bts_cybersecurite(v2i):
+    p = _proches(_refus(v2i, "BTS cybersécurité"))
+    assert p[0].startswith("BTS cybersécurité, informatique et réseaux, électronique option A") and "CS cybersécurité" in p
+    assert len(p) <= 5
+
+
+def test_c9_bts_sno(v2i):
+    assert _proches(_refus(v2i, "BTS services numériques aux organisations"))[0] == \
+        "CS services numériques aux organisations"
+
+
+def test_c9_niveau_toujours_dit(v2i):
+    p = _proches(_refus(v2i, "doctorat Mathématiques"))
+    assert p and all(re.match(r"(licence|master|doctorat|BTS|BUT|CS|diplôme|certificat|DTS) ", x, re.I) for x in p), p
+
+
+def test_c9_rien_de_proche_dit_ce_qui_est_relie(v2i):
+    t = _refus(v2i, "MPSI")
+    assert "diplômes proches" not in t and "sont reliés, après relecture : des licences" in t
+
+
+def test_c9_levier_refus_generique(v2i, levier):
+    levier("refus_generique")
+    assert "diplômes proches" not in _refus(v2i, "BTS Diététique")
+    assert "sont reliés" not in _refus(v2i, "MPSI")
+
+
+# ── C10 (B34) : compte « plus de / au moins / près de N » absent des sorties ──────────────
+from src.v2 import verificateur as vf  # noqa: E402
+
+PLUS_DE_50 = "Ce CS est proposé dans un grand nombre de lycées en France (j'en vois plus de 50 dans ma base)."
+
+
+def test_c10_releve_le_plus_de_50():
+    r = vf.comptes_non_adosses(PLUS_DE_50, ["43 formation(s) trouvée(s)"])
+    assert [c["valeur"] for c in r] == [50] and r[0]["phrase"] == PLUS_DE_50
+
+
+def test_c10_present_dans_une_sortie_non_releve():
+    assert not vf.comptes_non_adosses(PLUS_DE_50, ["les 50 premières"])
+
+
+@pytest.mark.parametrize("texte", ["Il faut avoir au moins 17 ans au 31 décembre.",
+                                   "Ce master est la formation minimale pour 14 métiers.",
+                                   "J'en compte 39 formations dans ma base.",
+                                   "Il y a plus de 3 % d'admis."])
+def test_c10_hors_regle_non_releve(texte):
+    assert not vf.comptes_non_adosses(texte, [""])
+
+
+def test_c10_levier(levier):
+    levier("comptes_non_controles")
+    assert not vf.comptes_non_adosses(PLUS_DE_50, [""])
+
+
+def test_c10_temoin_d_archives():
+    """Sur les réponses archivées (mesure B34), la règle relève le seul faux connu, rien d'autre."""
+    import json as _json
+    v = _json.loads((RACINE / "docs/couverture/menage/mesures/b34_regle_archives.json").read_text(encoding="utf-8"))
+    assert [x["nombre"] for x in v["releves"]] == ["plus de 50"] and v["reponses_lues"] >= 372
+
+
+# ── C11 (M3) : la ligne CS avant la consigne d'élargir, avec l'appel ─────────────────────
+SNO = "Services numériques aux organisations"
+
+
+def test_c11_vide_la_ligne_cs_avant_la_consigne(v2i):
+    t = chercher(v2i, types=["bts"], filieres=[SNO])
+    i, j = t.index("Certificats de spécialisation :"), t.index(o.PERIMETRE_VIDE)
+    assert i < j and 'types: ["cs"]' in t[i:j]
+
+
+def test_c11_trouver_vide(v2i):
+    """0 candidat en ifsi (relevé le 09/10), et la filière SNO nommée par le texte : la ligne vient avant la consigne."""
+    t = v2i.executer("trouver_formation", {"texte": "services numériques aux organisations", "types": ["ifsi"]}).texte
+    assert t.startswith("aucune formation ne correspond")
+    assert t.index("Certificats de spécialisation :") < t.index(o.PERIMETRE_VIDE)
+
+
+def test_c11_non_vide_la_ligne_reste_en_fin(v2i):
+    t = chercher(v2i, intitule_contient="cybersécurité", types=["titre_pro"], limite=50)
+    assert t.rstrip().splitlines()[-1].startswith("Certificats de spécialisation :") and 'types: ["cs"]' in t
+
+
+def test_c11_levier_cs_voisin_apres(v2i, levier):
+    levier("cs_voisin_apres")
+    t = chercher(v2i, types=["bts"], filieres=[SNO])
+    assert t.index("Certificats de spécialisation :") > t.index(o.PERIMETRE_VIDE) and 'types: ["cs"]' not in t
+
+
+# ── C10 dans le pipeline v2i : réécriture demandée, puis phrase retirée ──────────────────
+def _msg(texte="", appels=()):
+    import json as _json
+    from types import SimpleNamespace
+    calls = [SimpleNamespace(id=f"c{i}", function=SimpleNamespace(name=n, arguments=_json.dumps(a)))
+             for i, (n, a) in enumerate(appels)]
+    return SimpleNamespace(model="zai-glm-5-3", choices=[SimpleNamespace(
+        message=SimpleNamespace(content=texte, tool_calls=calls or None), finish_reason="stop")])
+
+
+class _Modele:
+    def __init__(self, reponses):
+        self.reponses, self.recus = list(reponses), []
+        self.chat = self
+
+    def complete(self, **kw):
+        self.recus.append(kw)
+        return self.reponses.pop(0)
+
+
+class _Filtre:
+    def classify(self, message, history=None):
+        from types import SimpleNamespace
+        return SimpleNamespace(label="in_scope", via="faux", reason="test", pre_written_response=None)
+
+
+def _tour_plus_de_50(v2i):
+    from src.v2.pipeline import EtatConversation, Pipeline
+    texte = "Le CS cybersécurité dure un an. " + PLUS_DE_50
+    modele = _Modele([_msg(appels=[("chercher_formations", {"intitule_contient": "cybersécurité", "types": ["cs"]})]),
+                      _msg(texte), _msg(texte)])
+    p = Pipeline(modele, outils=v2i, classifieur=_Filtre(), connaissance=True, conversation=True, fil=True,
+                 metiers=True, sources_par_lien=True, echeance_s=None, prompt="v6")
+    return p.repondre("Le CS cybersécurité ?", EtatConversation()), modele
+
+
+def test_c10_pipeline_reecrit_puis_retire(v2i):
+    r, modele = _tour_plus_de_50(v2i)
+    assert "« plus de 50 dans ma base »" in modele.recus[2]["messages"][-1]["content"]
+    assert "plus de 50" not in r["reponse"] and "dure un an" in r["reponse"]
+
+
+def test_c10_pipeline_levier(v2i, levier):
+    levier("comptes_non_controles")
+    r, modele = _tour_plus_de_50(v2i)
+    assert len(modele.recus) == 2 and "plus de 50" in r["reponse"]

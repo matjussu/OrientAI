@@ -465,6 +465,31 @@ def _sante_demandee(con, mention: str) -> tuple[str, str] | None:
     return trouves[0] if len(trouves) == 1 else None
 
 
+# T3, lot ménage (go de Matteo 11956) : mots de niveau retirés avant de comparer une demande aux diplômes reliés.
+_NIVEAUX_DEMANDE = {"BTS", "BUT", "LICENCE", "MASTER", "DOCTORAT", "CS", "DIPLOME", "CPGE"}
+_PREFIXE_NIVEAU = {"licence": "licence", "master": "master", "doctorat": "doctorat"}
+PROCHES_MAX = 5
+
+
+def diplomes_proches(con, mention: str) -> list[str]:
+    """Diplômes reliés (`metier_lu`) qui partagent un mot plein avec une demande refusée, au plus 5, rangés par nombre de
+    mots partagés puis par libellé, chacun avec son niveau. Mesure du 09/10 (docs/couverture/menage/
+    MESURE-t3-b33-b34-m3.md) : le refus générique ne nommait rien ; « BTS cybersécurité » et « BTS services numériques
+    aux organisations » le recevaient sans que le BTS CIEL ni le CS soient nommés (test d'accès de B26)."""
+    mots = set(_mots_lot4(mention)) - _NIVEAUX_DEMANDE
+    if not mots:
+        return []
+    scores = []
+    for typ, lib in con.execute("SELECT DISTINCT n.type_formation, n.libelle FROM noeud n WHERE n.type_noeud = "
+                                "'diplome_national' AND n.noeud_id IN (SELECT de FROM metier_lu)"):
+        commun = len(mots & (set(_mots_lot4(lib)) - _NIVEAUX_DEMANDE))
+        if commun:
+            pre = _PREFIXE_NIVEAU.get(typ)
+            nom = f"{pre} {lib}" if pre and not lib.lower().startswith(pre) else lib
+            scores.append((-commun, nom))
+    return [nom for _, nom in sorted(set(scores))][:PROCHES_MAX]
+
+
 def _mention_demandee(con, mention: str | None) -> tuple[str, str]:
     """Clé `dn:` et libellé d'une mention demandée avec son niveau. v0.5 (mineur, audit C m5) : « d' » accepté, et un
     sigle calculé (initiales des mots pleins : MIASHS) désigne sa mention s'il n'en désigne qu'une. Couverture, lot 2 :
@@ -474,8 +499,13 @@ def _mention_demandee(con, mention: str | None) -> tuple[str, str]:
         sante = _sante_demandee(con, mention or "")
         if sante:
             return sante
-        raise bc.FiltreInvalide("précise le niveau et la mention, ex. « master Actuariat » ou « licence "
-                                "Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition »")
+        refus = ("précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme "
+                 "de santé, ex. « BTS diététique et nutrition »")
+        if _sabotage() == "refus_generique":
+            raise bc.FiltreInvalide(refus)
+        proches = diplomes_proches(con, mention or "")
+        raise bc.FiltreInvalide(f"{refus} ; diplômes proches dans ma base : {proches}" if proches
+                                else f"{refus} ; {pas_relie(con)}")
     niveau, cle = m.group(1).lower(), f"dn:{m.group(1).lower()}:{norme_libelle(m.group(2))}"
     connues = {r[0]: r[1] for r in con.execute(
         "SELECT noeud_id, libelle FROM noeud WHERE type_noeud = 'diplome_national' AND noeud_id LIKE ?",
