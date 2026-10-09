@@ -16,6 +16,24 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 09/10/2026, 08h20 Paris : go de Matteo 11950 sur le lot ménage des outils, RIEN DE CODÉ (checkpoint avant /clear)
+
+**Prod** : v2i, `src_v2_sha 2d580ad92793`, prompt v6 `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`
+(`base_c_20261008_b16b17/`). Merge de #247 `d9742b76`, déploiement `6e58755e` ; docs mergées en #248 (`7cc887c3`,
+SKIPPED, `/health` inchangé). `main` = `7cc887c3`.
+- **Chantier : lot ménage des outils** (go 11950, relayé par Jarvis) : T1 (B24, pré-filtre de `_chercher_par_intitule`
+  sans plafond), T2 (B29, types construits depuis la base), T3 (B29, refus générique de `metiers`, à mesurer avant
+  code), plus B33 (ligne T2 de `trouver_formation` lue comme un compte de lycées) et B34 (vérificateur muet sur « plus
+  de 50 ») de `docs/couverture/BACKLOG.md`. Aussi au lot : la ligne M3 sans effet observé en réel (témoin BTS SNO de
+  la prod du 09/10) et la section 1 du `CLAUDE.md` du dépôt, arrêtée au lot 4.
+- **Mesure déjà faite, hors dépôt** : `~/projets/_orientai-ref/outils-b24-b29-2026-10-08/MESURE-b24-b29.md` (tableau
+  T1-T3, reco « les trois ensemble, un seul grand rebanc ») et `mesures/` (appels archivés, effet de B24).
+- **Où travailler** : worktree `~/projets/OrientIA-wt-metiers`, branche `feat/menage-outils-b24-b29` partie de
+  `7cc887c3` (tête : le commit de ce checkpoint). `data/processed/base_etape_c.sqlite` du worktree = base de prod
+  `943d7a1d9d2d`, relue le 09/10.
+- **Méthode** (`docs/couverture/METHODE.md`) : critères commités avant le code, leviers de sabotage par mécanisme,
+  rejeu à l'octet des appels archivés, grand rebanc de non-régression payant sur go.
+
 ## 09/10/2026, 08h00 Paris : B26 et B30 EN PROD (ordre 2026-10-08-1755, go de Matteo 11939)
 
 **Prod** : v2i, `src_v2_sha 2d580ad92793`, prompt v6 `733f41e451a5`, base inchangée `943d7a1d9d2d` / `f6caa8588d94`
