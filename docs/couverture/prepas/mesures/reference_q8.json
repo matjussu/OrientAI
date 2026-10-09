@@ -1,0 +1,706 @@
+{
+ "tours": 24,
+ "questions": [
+  "Quels métiers avec une prépa MPSI ?"
+ ],
+ "v2i": {
+  "tours": 18,
+  "connaissance": 9,
+  "deuxieme_annee": 9,
+  "banques": 18,
+  "au_moins_un_metier": 18,
+  "veterinaire": 9,
+  "garantie_metiers_fausse": 0
+ },
+ "detail": [
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "version": "v2h",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e calcul",
+    "data scientist (experte en mégadonnées)",
+    "actuaire"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "version": "v2h",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e calcul",
+    "data scientist (experte en mégadonnées)"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "version": "v2h",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": false,
+   "metiers_nommes": [
+    "ingénieur/e calcul",
+    "ingénieur/e calcul"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "version": "v2h",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "metiers",
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "data scientist (experte en mégadonnées)",
+    "ingénieur/e machine learning (apprentissage automatique)"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "metiers",
+    "chercher_connaissance",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": true,
+   "deuxieme_annee": true,
+   "banques": true,
+   "metiers_nommes": [
+    "data scientist (experte en mégadonnées)",
+    "cryptologue",
+    "ingénieur/e calcul",
+    "ingénieur/e machine learning (apprentissage automatique)",
+    "ingénieur/e traitement de l'image",
+    "ingénieur/e financier/ère",
+    "statisticien/ne industriel/le",
+    "actuaire",
+    "développeur/euse informatique"
+   ],
+   "veterinaire": true,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "chercher_connaissance",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": true,
+   "deuxieme_annee": true,
+   "banques": true,
+   "metiers_nommes": [
+    "actuaire",
+    "cryptologue",
+    "data scientist (experte en mégadonnées)",
+    "développeur/euse informatique",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e machine learning (apprentissage automatique)",
+    "ingénieur/e traitement de l'image",
+    "statisticien/ne industriel/le",
+    "statisticien/ne en analyse sensorielle",
+    "data scientist (experte en mégadonnées)"
+   ],
+   "veterinaire": true,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "metiers",
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "actuaire",
+    "cryptologue",
+    "data scientist (experte en mégadonnées)",
+    "développeur/euse informatique",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e machine learning (apprentissage automatique)",
+    "ingénieur/e traitement de l'image",
+    "statisticien/ne en analyse sensorielle",
+    "statisticien/ne industriel/le",
+    "cryptologue",
+    "ingénieur/e calcul"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "chercher_connaissance",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": true,
+   "deuxieme_annee": true,
+   "banques": true,
+   "metiers_nommes": [
+    "actuaire",
+    "cryptologue",
+    "data scientist (experte en mégadonnées)",
+    "développeur/euse informatique",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e machine learning (apprentissage automatique)",
+    "ingénieur/e traitement de l'image",
+    "statisticien/ne industriel/le",
+    "enseignant/e-chercheur/euse",
+    "professeur/e de maths ou de physique-chimie"
+   ],
+   "veterinaire": true,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e calcul",
+    "statisticien/ne",
+    "médiateur/trice scientifique",
+    "data scientist (experte en mégadonnées)",
+    "statisticien/ne",
+    "actuaire",
+    "cryptologue",
+    "ingénieur/e traitement de l'image",
+    "économètre statisticien/ne",
+    "biostatisticien/ne",
+    "ingénieur/e machine learning (apprentissage automatique)",
+    "professeur/e de maths ou de physique-chimie"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e calcul",
+    "data scientist (experte en mégadonnées)",
+    "data analyst (analyste de données)",
+    "cryptologue",
+    "actuaire",
+    "développeur/euse informatique",
+    "ingénieur/e machine learning (apprentissage automatique)",
+    "ingénieur/e traitement de l'image",
+    "ingénieur/e financier/ère",
+    "statisticien/ne industriel/le"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "version": "v2h",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "mettre_a_jour_profil",
+    "suites",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "version": "v2h",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "data scientist (experte en mégadonnées)",
+    "biostatisticien/ne",
+    "ingénieur/e traitement de l'image",
+    "statisticien/ne en analyse sensorielle",
+    "architecte produit industriel",
+    "responsable biométrie",
+    "médiateur/trice scientifique",
+    "enseignant/e-chercheur/euse"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "metiers",
+    "chercher_connaissance",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": true,
+   "deuxieme_annee": true,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e logiciel",
+    "cryptologue",
+    "actuaire",
+    "data scientist (experte en mégadonnées)",
+    "développeur/euse informatique",
+    "expert/e en sécurité informatique",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e intégration satellite"
+   ],
+   "veterinaire": true,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "metiers",
+    "chercher_connaissance",
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": true,
+   "deuxieme_annee": true,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e logiciel",
+    "data scientist (experte en mégadonnées)",
+    "actuaire",
+    "cryptologue",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e intégration satellite",
+    "développeur/euse informatique",
+    "expert/e en sécurité informatique"
+   ],
+   "veterinaire": true,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e logiciel",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e intégration satellite",
+    "ingénieur/e calcul",
+    "ingénieur/e logiciel"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "chercher_formations",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e calcul",
+    "actuaire",
+    "cryptologue",
+    "data scientist (experte en mégadonnées)",
+    "développeur/euse informatique",
+    "expert/e en sécurité informatique",
+    "ingénieur/e financier/ère",
+    "ingénieur/e intégration satellite",
+    "ingénieur/e logiciel",
+    "administrateur/trice de base de données",
+    "chargé/e des méthodes outils et qualité en informatique",
+    "chef/fe de produit technique en informatique",
+    "professeur/e de collège et de lycée"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "metiers",
+    "chercher_connaissance",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": true,
+   "deuxieme_annee": true,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e logiciel",
+    "actuaire",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e intégration satellite",
+    "data scientist (experte en mégadonnées)",
+    "cryptologue",
+    "expert/e en sécurité informatique"
+   ],
+   "veterinaire": true,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e logiciel",
+    "data scientist (experte en mégadonnées)",
+    "data analyst (analyste de données)",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e intégration satellite",
+    "cryptologue",
+    "actuaire",
+    "développeur/euse informatique",
+    "expert/e en sécurité informatique",
+    "administrateur/trice de base de données",
+    "chef/fe de produit technique en informatique",
+    "chargé/e des méthodes outils et qualité en informatique"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e logiciel",
+    "actuaire",
+    "administrateur/trice de base de données",
+    "cryptologue",
+    "data scientist (experte en mégadonnées)",
+    "développeur/euse informatique",
+    "expert/e en sécurité informatique",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e intégration satellite",
+    "ingénieur/e logiciel"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "chercher_connaissance"
+   ],
+   "connaissance": true,
+   "deuxieme_annee": true,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e logiciel",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e intégration satellite",
+    "data scientist (experte en mégadonnées)",
+    "cryptologue",
+    "expert/e en sécurité informatique",
+    "développeur/euse informatique",
+    "actuaire",
+    "administrateur/trice de base de données",
+    "chef/fe de produit technique en informatique",
+    "chargé/e des méthodes outils et qualité en informatique"
+   ],
+   "veterinaire": true,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e logiciel",
+    "actuaire",
+    "actuaire",
+    "statisticien/ne",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e intégration satellite",
+    "cryptologue",
+    "data scientist (experte en mégadonnées)",
+    "expert/e en sécurité informatique"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe1.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "chercher_connaissance",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": true,
+   "deuxieme_annee": true,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e logiciel",
+    "ingénieur/e calcul",
+    "ingénieur/e intégration satellite",
+    "ingénieur/e financier/ère",
+    "cryptologue",
+    "data scientist (experte en mégadonnées)",
+    "actuaire",
+    "enseignant/e-chercheur/euse"
+   ],
+   "veterinaire": true,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "metiers",
+    "trouver_formation",
+    "metiers",
+    "chercher_connaissance",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": true,
+   "deuxieme_annee": true,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e logiciel",
+    "actuaire",
+    "data scientist (experte en mégadonnées)",
+    "cryptologue",
+    "ingénieur/e intégration satellite",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "expert/e en sécurité informatique"
+   ],
+   "veterinaire": true,
+   "garantie_metiers": true
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe3.json",
+   "version": "v2i",
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "outils": [
+    "trouver_formation",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers",
+    "metiers"
+   ],
+   "connaissance": false,
+   "deuxieme_annee": false,
+   "banques": true,
+   "metiers_nommes": [
+    "ingénieur/e logiciel",
+    "data scientist (experte en mégadonnées)",
+    "actuaire",
+    "cryptologue",
+    "ingénieur/e calcul",
+    "ingénieur/e financier/ère",
+    "ingénieur/e intégration satellite",
+    "expert/e en sécurité informatique",
+    "développeur/euse informatique"
+   ],
+   "veterinaire": false,
+   "garantie_metiers": true
+  }
+ ]
+}

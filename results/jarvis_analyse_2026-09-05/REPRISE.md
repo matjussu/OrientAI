@@ -16,6 +16,19 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 09/10/2026, après-midi : conception du lot prépas rendue (ordre 2026-10-09-1335), RIEN DE CODÉ, rien de payant
+
+**Prod inchangée** (v2i, `src_v2_sha 088cfd5ed5d8`, base `943d7a1d9d2d`). Conception : `docs/couverture/prepas/CONCEPTION-lot-prepas.md`,
+mesures rejouables dans `docs/couverture/prepas/mesures/`.
+- B35 rare (1 sur 60 tours réécrits ; 18 F2/F7 du 1er brouillon toutes corrigées) : reste au BACKLOG. B36 pas rare (6 sur
+  35 tours qui nomment un CS) : en tête du lot ou mini-lot info (D9).
+- Référence Q8 « Quels métiers avec une prépa MPSI ? » : 18 tours v2i sur 18 nomment des métiers, 9 sur 18 disent
+  « vétérinaire » (SCEI 2025 : véto en BCPST et TB seulement). L'arrêté de 1995 et les banques sont déjà dans le corpus
+  servi (`legi-cpge-organisation-1995`, `esr-cpge-46496`).
+- Test d'accès sur `b967f807` : cases rouges A1 à A6 (refus générique de `metiers` sur toute mention de prépa, proche
+  trompeur de `suites`, noms complets et « prépa » non reconnus, « prépa info » 0, B31).
+- Décisions D1 à D9 pour Matteo (licence SCEI non établie pour la partie B). Attente de la validation, par Jarvis.
+
 ## 09/10/2026, 12h Paris : checkpoint avant /clear, lot ménage en prod, prochain lot = prépas, RIEN DE CODÉ
 
 **Prod** : v2i, `src_v2_sha 088cfd5ed5d8`, prompt v6 `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`
