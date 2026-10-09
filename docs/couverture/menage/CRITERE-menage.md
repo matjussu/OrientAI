@@ -99,8 +99,8 @@ le grand rebanc a son propre go.
 
 Mêmes appels (`mesures/appels.json`), avant = `git archive 40aae973` (T1/T2), après = `git archive` du commit de la
 suite, v2i, sans levier. **Seuls peuvent changer** : les 8 appels `metiers` qui reçoivent le refus générique
-(`t3_refus_generique_40aa.json`) et les 6 appels qui portent la ligne M3 sur 40aae973 (4 `chercher_formations`
-non vides et 2 vides, 1 `trouver_formation`... liste exacte écrite par `mesures/m3_appels_40aa.json`). Tout autre
+(`t3_refus_generique_40aa.json`) et les 6 appels qui portent la ligne M3 sur 40aae973 (5 `chercher_formations`,
+dont 2 à résultat vide, et 1 `trouver_formation` ; liste exacte relevée par script dans `mesures/m3_appels_40aa.json`). Tout autre
 changement est un échec. B34 ne change aucune sortie d'outil.
 
 ## Critères

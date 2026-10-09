@@ -1,0 +1,102 @@
+{
+ "code": "git archive 40aae973",
+ "m3": [
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "cybersécurité",
+    "limite": 50,
+    "types": [
+     "titre_pro"
+    ]
+   },
+   "vide": false
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "services numériques aux organisations",
+    "limite": 5,
+    "types": [
+     "bts"
+    ]
+   },
+   "vide": true
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "cybersécurité",
+    "types": [
+     "titre_pro"
+    ]
+   },
+   "vide": false
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "filieres": [
+     "Services numériques aux organisations"
+    ],
+    "limite": 20,
+    "types": [
+     "bts"
+    ]
+   },
+   "vide": true
+  },
+  {
+   "outil": "chercher_formations",
+   "arguments": {
+    "filieres": [
+     "Informatique",
+     "Services informatiques aux organisations",
+     "Infrastructures numériques",
+     "Services numériques aux organisations"
+    ],
+    "pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 40}",
+    "types": [
+     "bts"
+    ]
+   },
+   "vide": false
+  },
+  {
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BTS CIEL cybersécurité informatique et réseaux",
+    "types": [
+     "bts"
+    ]
+   },
+   "vide": false
+  }
+ ],
+ "t3_metiers": [
+  {
+   "mention": "MPSI"
+  },
+  {
+   "mention": "diplôme d'ingénieur"
+  },
+  {
+   "mention": "CPGE MPSI"
+  },
+  {
+   "mention": "doctorat Mathématiques"
+  },
+  {
+   "mention": "BTS Diététique"
+  },
+  {
+   "mention": "BTS informatique et réseaux"
+  },
+  {
+   "mention": "BTS cybersécurité informatique et réseaux"
+  },
+  {
+   "mention": "BTS Cybersécurité, informatique et réseaux, option A : informatique et réseaux"
+  }
+ ]
+}
