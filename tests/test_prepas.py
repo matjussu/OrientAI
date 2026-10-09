@@ -269,6 +269,9 @@ def test_lire_fiche_prepa(v2i):
     t = v2i.executer("lire_fiche", {"id": MPSI_PARC}).texte
     assert "ne mène directement à aucun métier" in t and "MP, MP*, MPI, MPI*, PSI, PSI*" in t
     assert "ne mène directement à aucun métier" not in v2i.executer("lire_fiche", {"id": CS_CYBER}).texte
+    # Éclaireur du 09/10 (P6) : une CUPGE ne reçoit pas la phrase des CPGE.
+    cupge = v2i.executer("lire_fiche", {"id": CUPGE_LYON1}).texte
+    assert prepas.PHRASE_CUPGE in cupge and "ne délivre pas de diplôme" not in cupge
 
 
 # ── B36 : la condition d'accès d'un CS, recopiée de son arrêté ─────────────────────────────

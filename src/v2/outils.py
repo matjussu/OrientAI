@@ -1065,8 +1065,13 @@ class Outils:
         f = self.par_id.get(fid)
         if not self.metiers_v06 or not pp.est_prepa(f):
             return []
-        ligne = ("- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite "
-                 "(2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche.")
+        if f["type"] == "cpge":
+            ligne = ("- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa "
+                     "suite (2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche.")
+        else:
+            # Éclaireur du 09/10 (P6) : la phrase des CPGE, servie ici à une CUPGE, a été reprise telle quelle ; elle
+            # n'est pas établie pour un parcours d'université (PHRASE_CUPGE).
+            ligne = f"- {pp.PHRASE_CUPGE} Ce que l'établissement déclare préparer : suites avec l'identifiant de cette fiche."
         ly = pp.CHAINE["lycees"]["fiches"].get(fid)
         if ly and ly["sur_place"]:
             ligne += (f" 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : "
