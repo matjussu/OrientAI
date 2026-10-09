@@ -1,0 +1,12862 @@
+{
+"chercher_formations": [
+{
+"arguments": {
+"communes": [
+"Lyon"
+],
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 15}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"domaines": [
+"info"
+],
+"limite": 5,
+"part_bac_pro_min": 20,
+"session": "2025",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"domaines": [
+"info"
+],
+"limite": 1,
+"session": "2025",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 3,
+"tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 3,
+"tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 20}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 5,
+"tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 5,
+"tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 5,
+"tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"domaines": [
+"maths"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"session": "2025"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 15,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"session": "2025",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"domaines": [
+"maths"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"domaines": [
+"maths"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 40}",
+"types": [
+"licence",
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 40}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"domaines": [
+"maths",
+"info"
+],
+"limite": 15,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 40}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"domaines": [
+"maths"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "actuari",
+"limite": 30
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 10,
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "actuariat",
+"limite": 20
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Actuariat"
+],
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "actu",
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "assurance",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Statistique et informatique décisionnelle"
+],
+"limite": 10
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques et informatique appliquées aux sciences humaines et sociales"
+],
+"limite": 10,
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"limite": 10,
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"domaines": [
+"maths"
+],
+"filieres": [
+"Mathématiques"
+],
+"limite": 5,
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 10,
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"domaines": [
+"maths"
+],
+"filieres": [
+"Mathématiques"
+],
+"limite": 20,
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"actuariat"
+],
+"limite": 10
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "actu",
+"limite": 10
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques",
+"Économie et mathématiques"
+],
+"limite": 10,
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "MPSI",
+"limite": 5,
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"filieres": [
+"Informatique"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"intitule_contient": "services numériques",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Science des données"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "certificat de spécialisation cybersécurité",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "cybersécurité",
+"limite": 50,
+"types": [
+"titre_pro"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "services numériques aux organisations",
+"limite": 5,
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "informatiques aux organisations",
+"limite": 5,
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 1,
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"CIEL"
+],
+"pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"La Rochelle"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"17300"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "cybersécurité",
+"types": [
+"titre_pro"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "Services numériques aux organisations",
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "Services numériques aux organisations",
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "numériques",
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services numériques aux organisations"
+],
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"
+],
+"pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "numériques aux organisations",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Versailles"
+],
+"intitule_contient": "CIEL"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services numériques aux organisations"
+],
+"limite": 5
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Versailles"
+],
+"intitule_contient": "CIEL",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "solutions numériques",
+"limite": 10,
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "numériques aux organisations",
+"limite": 5
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "Solutions numériques",
+"limite": 5
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"filieres": [
+"Mathématiques"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"972"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"domaines": [
+"info"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Caen\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Rodez\", \"rayon_km\": 80}",
+"types": [
+"but",
+"licence",
+"bts"
+]
+},
+"occurrences": 10
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"part_bac_techno_min": 35,
+"regions": [
+"Hauts-de-France"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 11
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"filieres": [
+"Réseaux et télécommunications",
+"Systèmes numériques",
+"Génie électrique"
+],
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"filieres": [
+"Réseaux et télécommunications",
+"Infrastructures numériques",
+"Services numériques aux organisations",
+"Génie électrique"
+],
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"filieres": [
+"Réseaux et télécommunications",
+"Infrastructures numériques",
+"Services numériques aux organisations"
+],
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"intitule_contient": "numérique",
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"types": [
+"cpge",
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"59"
+],
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"62",
+"80",
+"60",
+"02"
+],
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"limite": 20,
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"limite": 20,
+"tri": "{\"champ\": \"part_bac_pro\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"limite": 20,
+"tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"filieres": [
+"Manipulateur d'électroradiologie médicale",
+"Imagerie médicale et radiologie thérapeutique"
+],
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"D.E manipulateur/trice en électroradiologie médicale"
+],
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Imagerie médicale et radiologie thérapeutique"
+],
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"DTS Imagerie médicale et radiologie thérapeutique"
+],
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"filieres": [
+"MPSI",
+"MP2I",
+"PCSI"
+],
+"pres_de": "{\"commune\": \"Valenciennes\", \"rayon_km\": 50}",
+"taux_acces_min": 50,
+"types": [
+"cpge"
+]
+},
+"occurrences": 13
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations",
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Villetaneuse",
+"Montreuil"
+],
+"filieres": [
+"Informatique"
+],
+"limite": 10,
+"session": "2023",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "mathématiques",
+"limite": 20,
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 9
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"licence",
+"cupge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\": 50}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"limite": 10,
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\": 200}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"pass"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Bordeaux"
+],
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"but",
+"licence",
+"bts",
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"intitule_contient": "informatique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "électro",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "électric",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "INSA",
+"types": [
+"ecole_ingenieur"
+],
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "Sciences Appliquées",
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"filieres": [
+"Psychologie"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"intitule_contient": "psychologie",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Psychologie"
+],
+"pres_de": "{\"commune\": \"Paris\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "psychologie",
+"limite": 50,
+"pres_de": "{\"commune\": \"Paris\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 9
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Marseille\", \"rayon_km\": 50}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "vétérinaire",
+"limite": 30
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "architecture",
+"limite": 20
+},
+"occurrences": 10
+},
+{
+"arguments": {
+"filieres": [
+"Architecture"
+],
+"limite": 20
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"intitule_contient": "aéronautique",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"intitule_contient": "aero",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "aéro",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "spatial",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 10,
+"types": [
+"bts"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Audiovisuel"
+],
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Cinéma"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Chimie"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Chimie"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "chimie",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques",
+"MATHEMATIQUES ET APPLICATIONS",
+"MATHEMATIQUES APPLIQUEES, STATISTIQUE",
+"Mathématiques et informatique appliquées aux sciences humaines et sociales",
+"Science des données",
+"SCIENCE DES DONNEES"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"MPSI",
+"MP2I"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Economie et gestion",
+"Economie",
+"Administration économique et sociale"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"intitule_contient": "ECG",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"intitule_contient": "MIASHS"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"filieres": [
+"Mathématiques et informatique appliquées aux sciences humaines et sociales"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "UX",
+"types": [
+"titre_pro"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 5,
+"tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Formation d'ingénieur Bac + 5"
+],
+"limite": 10,
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"STAPS"
+],
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "STAPS",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapie",
+"limite": 20
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Psychologie"
+],
+"limite": 3,
+"types": [
+"licence"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 12
+},
+{
+"arguments": {
+"filieres": [
+"CIEL"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"regions": [
+"Bretagne"
+],
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations",
+"Réseaux et télécommunications"
+],
+"pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Systèmes numériques"
+],
+"pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Villeurbanne"
+],
+"filieres": [
+"Informatique"
+],
+"intitule_contient": "Mathématiques / Informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Villeurbanne"
+],
+"intitule_contient": "Mathématiques / Informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 25}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 25}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 20}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 20}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 100}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 20}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "informatique",
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 50}",
+"types": [
+"titre_pro"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Marseille\", \"rayon_km\": 100}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Marseille\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 12
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 1
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Villetaneuse",
+"Montreuil"
+],
+"filieres": [
+"Informatique"
+],
+"session": "2023",
+"types": [
+"but"
+]
+},
+"occurrences": 20
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques",
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Rodez\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations",
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"asc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 21
+},
+{
+"arguments": {
+"intitule_contient": "Orthophonie",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 300}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "Orthophonie"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Orthophonie"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Certificat de capacité d'Orthophoniste"
+],
+"limite": 25
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"limite": 20,
+"types": [
+"ifsi"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "électroradiologie",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "imagerie médicale",
+"limite": 50
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"intitule_contient": "psychomotric"
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"communes": [
+"Poitiers"
+],
+"types": [
+"pass"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\": 150}",
+"types": [
+"pass"
+]
+},
+"occurrences": 12
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"limite": 20,
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"filieres": [
+"STAPS"
+],
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "kiné",
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "masso",
+"limite": 10,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapie",
+"limite": 50,
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Clermont-Ferrand"
+],
+"limite": 50,
+"types": [
+"pass",
+"las",
+"diplome_sante"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "maïeutique",
+"limite": 50,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "sage-femme",
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 25}",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Tourcoing\", \"rayon_km\": 50}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "diététique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 100}",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 20}",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "ergothérapie",
+"limite": 30,
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "ergo",
+"limite": 30,
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Bobigny\", \"rayon_km\": 30}",
+"types": [
+"pass"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"departements": [
+"21",
+"58",
+"71",
+"89"
+],
+"limite": 50,
+"types": [
+"ifsi"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Masso-kinésithérapie"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Ergothérapie"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"D.E Ergothérapeute"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"intitule_contient": "MIASHS"
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"intitule_contient": "MIASHS",
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"intitule_contient": "sciences humaines et sociales",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Valenciennes\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"cpge",
+"cupge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 20,
+"part_bac_techno_min": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"cupge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Rodez\", \"departement\": \"12\", \"rayon_km\": 80}",
+"types": [
+"but",
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Rodez\", \"departement\": \"12\", \"rayon_km\": 80}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Rodez\", \"rayon_km\": 80}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but",
+"licence",
+"bts"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations",
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"part_bac_techno_min": 35,
+"regions": [
+"Hauts-de-France"
+],
+"tri": "{\"champ\": \"part_bac_techno\", \"sens\": \"desc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"part_bac_techno_min": 35,
+"regions": [
+"Hauts-de-France"
+],
+"tri": "{\"champ\": \"part_bac_techno_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"regions": [
+"Hauts-de-France"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"59"
+],
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"59"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"59"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 10
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"regions": [
+"Martinique"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"asc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 9
+},
+{
+"arguments": {
+"intitule_contient": "manipulateur",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "imagerie",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"D.E manipulateur/trice en électroradiologie médicale",
+"DTS Imagerie médicale et radiologie thérapeutique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 12
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "double licence",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Grenoble"
+],
+"types": [
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Grenoble"
+],
+"intitule_contient": "math",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Grenoble"
+],
+"limite": 50,
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Grenoble"
+],
+"types": [
+"pass"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"pass"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"cpge",
+"cupge"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 10
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but",
+"bts",
+"licence",
+"cpge",
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "informatique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "MP2I",
+"limite": 10,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 150}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\": 100}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\": 100}",
+"types": [
+"pass"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 15,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 15,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "informatique",
+"limite": 15,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "informatique",
+"limite": 15,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "INSA Lyon",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Villeurbanne",
+"Lyon"
+],
+"intitule_contient": "INSA",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"69"
+],
+"limite": 50,
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Électrotechnique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 20}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "électr",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 20}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 20}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "électrotechnique",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "électrotechnique",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "DNMADE",
+"limite": 10
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "arts plastiques",
+"limite": 10,
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Arts",
+"Design"
+],
+"limite": 10
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Psychologie"
+],
+"pres_de": "{\"commune\": \"Paris\", \"rayon_km\": 20}",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Bordeaux"
+],
+"types": [
+"pass"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Bordeaux"
+],
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "psychologie",
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"departements": [
+"33"
+],
+"types": [
+"pass"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"sport"
+],
+"limite": 20
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "STAPS",
+"limite": 20
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"intitule_contient": "sport",
+"limite": 20
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "sport",
+"limite": 20,
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "animation",
+"limite": 20,
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 10,
+"statut": "prive",
+"tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 5,
+"statut": "public",
+"tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "EFREI",
+"limite": 50
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "EFREI",
+"limite": 50
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 10,
+"statut": "public",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Marseille\", \"rayon_km\": 30}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "vétérinaire",
+"limite": 20
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"filieres": [
+"BCPST"
+],
+"limite": 10,
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Gestion des entreprises et des administrations"
+],
+"limite": 10,
+"types": [
+"but"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"intitule_contient": "GEA",
+"limite": 10,
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"intitule_contient": "économie et gestion",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"intitule_contient": "sciences des organisations",
+"limite": 10,
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"types": [
+"bts"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"intitule_contient": "SLAM",
+"limite": 20,
+"types": [
+"bts"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"intitule_contient": "aéronautique",
+"limite": 50,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Sciences pour l'ingénieur",
+"Mécanique",
+"Electronique, énergie électrique, automatique"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Nantes"
+],
+"intitule_contient": "architecture",
+"limite": 20
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "archi",
+"limite": 20
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 10
+},
+{
+"arguments": {
+"filieres": [
+"Science des données"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Statistique et science des données"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"cupge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": "[\"Rennes\"]<arg_key><arg_key>intitule_contient</arg_key><arg_value>ECG",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"filieres": [
+"MIASHS"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "MIASHS",
+"limite": 10
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"filieres": [
+"ECG"
+],
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "audiovisuel",
+"limite": 10,
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "cinéma",
+"limite": 5,
+"types": [
+"licence"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"intitule_contient": "marketing digital",
+"types": [
+"titre_pro"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Marketing"
+],
+"limite": 20
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Gestion"
+],
+"limite": 10,
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "gestion des entreprises",
+"limite": 10,
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 1,
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 1,
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "DCG",
+"limite": 20
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"filieres": [
+"Psychologie"
+],
+"limite": 5,
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Psychologie"
+],
+"limite": 20,
+"types": [
+"licence"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"intitule_contient": "Psychologie",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"intitule_contient": "masso-kinésithérapie",
+"limite": 20,
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapie",
+"limite": 20,
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 5,
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"intitule_contient": "informatique",
+"limite": 5,
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Villeurbanne"
+],
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Villeurbanne"
+],
+"intitule_contient": "Informatique",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"intitule_contient": "INSA",
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"intitule_contient": "ingénieur INSA",
+"limite": 20,
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"limite": 50,
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 15}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 15}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Marseille\", \"rayon_km\": 60}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Arles\", \"rayon_km\": 30}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Marseille\", \"rayon_km\": 60}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Nantes"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 9
+},
+{
+"arguments": {
+"communes": [
+"Nantes"
+],
+"intitule_contient": "informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"communes": [
+"Villetaneuse",
+"Montreuil"
+],
+"departements": [
+"93"
+],
+"filieres": [
+"Informatique"
+],
+"session": "2025",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Villetaneuse",
+"Montreuil"
+],
+"departements": [
+"93"
+],
+"filieres": [
+"Informatique"
+],
+"session": "2023",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Villetaneuse",
+"93048"
+],
+"filieres": [
+"Informatique"
+],
+"session": "2025",
+"types": [
+"but"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"communes": [
+"Villetaneuse",
+"93048"
+],
+"filieres": [
+"Informatique"
+],
+"session": "2023",
+"types": [
+"but"
+]
+},
+"occurrences": 9
+},
+{
+"arguments": {
+"communes": [
+"Villetaneuse",
+"93048"
+],
+"filieres": [
+"Informatique"
+],
+"session": "2024",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations",
+"Réseaux et télécommunications"
+],
+"limite": 50
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "math",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Rodez\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"limite": 20,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 60}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"limite": 1,
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 10
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, informatique et réseaux, électronique",
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"part_bac_pro_min": 5,
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Grenoble"
+],
+"intitule_contient": "accès santé",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Orthophonie"
+],
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "orthophonie",
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Certificat de capacité d'Orthophoniste"
+],
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "kiné",
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"intitule_contient": "STAPS",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"limite": 20,
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapie",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "kiné",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapeute"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "psychomotric",
+"pres_de": "{\"commune\": \"Paris\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "électroradiologie",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "imagerie médicale",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\": 50}",
+"types": [
+"pass"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\": 50}",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"regions": [
+"Nouvelle-Aquitaine"
+],
+"types": [
+"pass"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Ergothérapie"
+],
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"D.E Ergothérapeute"
+],
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 50}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"intitule_contient": "maïeutique"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Diététique"
+],
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Génie biologique"
+],
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Diététique et nutrition"
+],
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"intitule_contient": "diététique",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 10
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Bobigny\", \"rayon_km\": 30}",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 15,
+"pres_de": "{\"commune\": \"Bobigny\", \"rayon_km\": 30}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"ifsi",
+"diplome_sante"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 15,
+"part_bac_techno_min": 20,
+"pres_de": "{\"commune\": \"Bobigny\", \"rayon_km\": 30}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"ifsi",
+"diplome_sante"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 60}",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "2e année",
+"pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 60}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Nancy"
+],
+"types": [
+"las"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"communes": [
+"Nancy"
+],
+"intitule_contient": "math",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"21",
+"58",
+"71",
+"89"
+],
+"limite": 30,
+"types": [
+"ifsi"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapie",
+"limite": 50,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "ergothérapie",
+"limite": 50,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "masseur",
+"limite": 50,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "ergothérapeute",
+"limite": 50,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "MIASHS",
+"regions": [
+"Hauts-de-France"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "sciences humaines",
+"regions": [
+"Hauts-de-France"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"regions": [
+"Hauts-de-France"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"filieres": [
+"Mathématiques"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"filieres": [
+"Mathématiques"
+],
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"intitule_contient": "Portail Mathématiques",
+"limite": 50,
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"TSI"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 150}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"974"
+],
+"filieres": [
+"Mathématiques"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 10
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Valenciennes\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Rodez\", \"rayon_km\": 80}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but",
+"licence",
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Rodez\", \"rayon_km\": 80}",
+"types": [
+"but",
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Rodez\", \"rayon_km\": 80}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"filieres": [
+"Informatique"
+],
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"filieres": [
+"Services informatiques aux organisations",
+"Services numériques aux organisations",
+"Réseaux et télécommunications",
+"RESEAUX ET TELECOMMUNICATION",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Cybersécurité",
+"INFORMATIQUE"
+],
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"intitule_contient": "informat",
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"intitule_contient": "numéri",
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"intitule_contient": "développeur",
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"59"
+],
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"59"
+],
+"limite": 50,
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"limite": 50,
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 9
+},
+{
+"arguments": {
+"intitule_contient": "manipulateur",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "imagerie",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"intitule_contient": "électroradiologie",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"communes": [
+"Villetaneuse",
+"Montreuil"
+],
+"filieres": [
+"Informatique"
+],
+"session": "2024",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"filieres": [
+"Mathématiques et informatique"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"filieres": [
+"Mathématiques"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "mathématiques et informatique"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"intitule_contient": "Double licence",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"intitule_contient": "Portail",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"intitule_contient": "Portail Math",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Nantes"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"communes": [
+"Nantes"
+],
+"intitule_contient": "Informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Poitiers"
+],
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"departements": [
+"62"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 20}",
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 20}",
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 10
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 20}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 20}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Villeurbanne",
+"Lyon"
+],
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"departements": [
+"13"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"departements": [
+"13"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"communes": [
+"Villetaneuse",
+"Montreuil"
+],
+"filieres": [
+"Informatique"
+],
+"session": "2025",
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "math",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 30,
+"pres_de": "{\"commune\": \"Rodez\", \"rayon_km\": 80}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "cyber",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 60}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"limite": 20,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Grenoble",
+"Saint-Martin-d'Hères"
+],
+"limite": 50,
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"types": [
+"ifsi"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"intitule_contient": "orthophonie"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Certificat de capacité d'Orthophoniste"
+],
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 150}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"D.E manipulateur/trice en électroradiologie médicale"
+],
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"asc\"}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"DTS Imagerie médicale et radiologie thérapeutique"
+],
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"asc\"}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Poitiers"
+],
+"limite": 50,
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\":<arg_value>100}",
+"limite": 20,
+"types": [
+"pass"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\": 100}",
+"limite": 20,
+"types": [
+"pass"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}",
+"types": [
+"pass"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}",
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"STAPS"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "kiné",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "STAPS",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapie",
+"limite": 50
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "masso",
+"limite": 50
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "kiné",
+"communes": [
+"Toulouse"
+],
+"limite": 20
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 50,
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 100}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 100}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "maïeutique",
+"limite": 50
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Tourcoing\", \"rayon_km\": 50}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"ergothérapie"
+],
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "diététique",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Bobigny\", \"rayon_km\": 25}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Bobigny\", \"rayon_km\": 15}",
+"types": [
+"ifsi",
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "ergothérapie",
+"limite": 50
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "MIASHS"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"departements": [
+"59",
+"62"
+],
+"filieres": [
+"Mathématiques"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"departements": [
+"59",
+"62"
+],
+"intitule_contient": "économie",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 20,
+"part_bac_techno_min": 1,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "TSI",
+"limite": 20,
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"licence",
+"cupge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"but",
+"licence",
+"ecole_ingenieur",
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"bts",
+"but",
+"licence",
+"ecole_ingenieur"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"INFORMATIQUE"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"but",
+"licence",
+"ecole_ingenieur"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 30}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"filieres": [
+"Psychologie"
+],
+"types": [
+"las"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Électrotechnique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "électr",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"apprentissage": true,
+"limite": 50,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "électr",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "électr",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 100}",
+"types": [
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"departements": [
+"75"
+],
+"filieres": [
+"Psychologie"
+],
+"limite": 50,
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"asc\"}",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Psychologie"
+],
+"limite": 50,
+"regions": [
+"Île-de-France"
+],
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Lyon"
+],
+"intitule_contient": "INSA",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"intitule_contient": "INSA",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Lyon"
+],
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Design graphique"
+],
+"limite": 10
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Arts plastiques"
+],
+"limite": 10
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"STAPS"
+],
+"limite": 20
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"intitule_contient": "informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}",
+"types": [
+"but"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Marseille\", \"rayon_km\": 30}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"intitule_contient": "Gestion des entreprises et des administrations",
+"limite": 10,
+"types": [
+"but"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Nantes"
+],
+"intitule_contient": "architecture"
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"intitule_contient": "architecture",
+"limite": 50
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Architecture"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Aéronautique"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Mécanique"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "audiovisuel",
+"types": [
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "cinéma",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "marketing",
+"limite": 20,
+"types": [
+"titre_pro"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Marketing"
+],
+"limite": 20,
+"types": [
+"titre_pro"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Gestion"
+],
+"limite": 20,
+"types": [
+"titre_pro"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"licence",
+"cupge",
+"ecole_ingenieur"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "données",
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 150}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but",
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Économie"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "MIASHS",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "ECG",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"departements": [
+"23"
+],
+"limite": 20
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"departements": [
+"87",
+"63",
+"86",
+"36",
+"03"
+],
+"limite": 5
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Histoire"
+],
+"limite": 5,
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "comptabilité",
+"limite": 30
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "paysage"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "paysagiste"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 3,
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "STAPS",
+"limite": 10,
+"types": [
+"las"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"kinésithérapie"
+],
+"limite": 10,
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapie",
+"limite": 15
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "orthophon",
+"limite": 10
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "professionnelle",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "licence professionnelle"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"part_bac_techno_min": 35,
+"regions": [
+"Hauts-de-France"
+],
+"session": "2025",
+"types": [
+"but"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"regions": [
+"Martinique"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations",
+"Services numériques aux organisations",
+"Réseaux et télécommunications",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Titre professionnel - Développeur web et web mobile",
+"Titre professionnel - Concepteur développeur d'applications",
+"Science des données",
+"MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES -MIASHS",
+"METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE",
+"MP2I"
+],
+"regions": [
+"Martinique"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations",
+"Services numériques aux organisations",
+"Réseaux et télécommunications",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Titre professionnel - Développeur web et web mobile (Bac +2)",
+"Titre professionnel - Concepteur développeur d'applications (Bac +3)",
+"Science des données",
+"MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES -MIASHS",
+"METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE",
+"MP2I"
+],
+"regions": [
+"Martinique"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"INFORMATIQUE",
+"RESEAUX ET TELECOMMUNICATION",
+"Cybersécurité",
+"CYBERSECURITE",
+"AUDIOVISUEL, MEDIAS INTERACTIFS NUMERIQUES, JEUX",
+"Administrateur systèmes,réseaux et cybersécurité (Bac +3)",
+"Concepteur développeur d'applications (Bac +3)",
+"Développeur Informatique (Bac +2)",
+"Gestionnaire en maintenance et support informatique (Bac +2)",
+"Technicien d'infrastructure informatique et sécurité (Bac +2)",
+"Développeur intégrateur de solutions intranet/internet (Bac +2)",
+"Développeur de solutions numériques sécurisées (Bac +3)",
+"Développeur full stack (Bac+3)",
+"Concepteur développeur web full stack (Bac+3)",
+"Coordinateur de projets informatiques (infrastructures cloud, applicatives ou data)",
+"DSP - Développement et exploitation de parcs informatiques",
+"Infrastructures numériques",
+"Droit, Informatique",
+"Informatique, Mathématiques",
+"Parcours Informatique / Mathématiques",
+"Classe Préparatoire Universitaire Mathématiques - Physique - Informatique",
+"Cycle universitaire préparatoire aux grandes écoles - Parcours Informatique, Mathématiques",
+"Mathématiques, physique, chimie, informatique",
+"Titre professionnel - Technicien Supérieur en Automatique et Informatique Industrielle (Bac +2)",
+"TRAITEMENT DU SIGNAL ET DES IMAGES",
+"SCIENCE DES DONNEES"
+],
+"regions": [
+"Martinique"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "manipulateur",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"intitule_contient": "imagerie",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"limite": 50,
+"tri": "{\"champ\": \"part_bac_pro\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"limite": 50,
+"tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+"types": [
+"but"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}"
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 30,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\": 100}",
+"types": [
+"las"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Nancy"
+],
+"limite": 20,
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 200}",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 10,
+"pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 50}",
+"types": [
+"ifsi",
+"diplome_sante"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"54"
+],
+"limite": 50,
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"limite": 50,
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Créteil\", \"rayon_km\": 15}",
+"types": [
+"licence"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"departements": [
+"972"
+],
+"intitule_contient": "informatique",
+"limite": 50
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"59"
+],
+"filieres": [
+"Services informatiques aux organisations"
+],
+"types": [
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"regions": [
+"Hauts-de-France"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "imagerie",
+"limite": 50,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"MPSI",
+"MP2I",
+"PCSI"
+],
+"pres_de": "{\"commune\": \"Valenciennes\", \"rayon_km\": 50}",
+"taux_acces_min": 50,
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"limite": 20,
+"part_bac_pro_min": 20,
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Villetaneuse"
+],
+"filieres": [
+"Informatique"
+],
+"session": "2023",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"93048"
+],
+"filieres": [
+"Informatique"
+],
+"session": "2023",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"licence",
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "mathématiques",
+"limite": 20,
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Saint-Martin-d'Hères",
+"Grenoble"
+],
+"intitule_contient": "Accès Santé",
+"types": [
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"intitule_contient": "Portail Mathématiques",
+"types": [
+"licence"
+]
+},
+"occurrences": 9
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"cpge",
+"cupge",
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Lille"
+],
+"limite": 20,
+"types": [
+"pass"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 10,
+"types": [
+"pass"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"cpge",
+"cupge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+"session": "2025",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Rennes"
+],
+"limite": 50,
+"session": "2025",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"MPSI"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"session": "2025",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"MPSI"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 150}",
+"session": "2025",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 30,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"ifsi",
+"diplome_sante"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 60}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 40}",
+"types": [
+"but",
+"licence",
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 40}",
+"types": [
+"cpge",
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications",
+"Science du numérique",
+"Génie électrique"
+],
+"limite": 30,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 40}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications",
+"Génie électrique"
+],
+"limite": 30,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 40}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications"
+],
+"limite": 30,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 40}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Métiers du multimédia et de l'internet"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 40}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications",
+"Science des données"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 100}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications",
+"Science des données"
+],
+"limite": 20,
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 100}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 100}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"limite": 50,
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but",
+"licence",
+"bts",
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 200}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Réseaux et télécommunications"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"tri": "{\"champ\": \"candidats_ont_postule\", \"sens\": \"desc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"session": "2025",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "cyber",
+"limite": 20
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité"
+],
+"limite": 10
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"limite": 20,
+"tri": "{\"champ\": \"part_bac_pro\", \"sens\": \"desc\"}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "CIEL",
+"limite": 20,
+"tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"filieres": [
+"Mathématiques"
+],
+"limite": 50
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"types": [
+"cpge",
+"cupge"
+],
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Béziers"
+],
+"limite": 50
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Béziers"
+],
+"filieres": [
+"Mathématiques"
+],
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Béziers"
+],
+"intitule_contient": "math",
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Béziers\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Sciences de la vie",
+"Génie biologique"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"licence",
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 10,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"cpge",
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 10,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"ifsi",
+"diplome_sante"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Sciences de la vie"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"licence",
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"departements": [
+"38"
+],
+"limite": 10,
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 15}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Biologie",
+"Sciences de la vie"
+],
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 15}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "Mathématiques",
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 15}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Sciences de la vie"
+],
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 15}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Sciences de la vie et de la terre",
+"Sciences biomédicales",
+"Sciences pour la santé",
+"Mathématiques, Sciences de la vie",
+"Informatique, Sciences de la vie",
+"Chimie, Sciences de la vie"
+],
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 15}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"regions": [
+"Bretagne"
+],
+"types": [
+"but",
+"bts",
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"regions": [
+"Bretagne"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"regions": [
+"Bretagne"
+],
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"regions": [
+"Bretagne"
+],
+"tri": "{\"champ\": \"part_bac_techno\", \"sens\": \"desc\"}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"regions": [
+"Bretagne"
+],
+"tri": "{\"champ\": \"part_bac_techno_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Reims\", \"rayon_km\": 50}",
+"types": [
+"ifsi",
+"diplome_sante"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"filieres": [
+"Maïeutique"
+],
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 50}"
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"departements": [
+"63"
+],
+"limite": 50,
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "maïeutique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 200}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 30,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 150}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"asc\"}",
+"types": [
+"but",
+"bts",
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "informatique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 30}",
+"types": [
+"licence",
+"but",
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 30}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 30}",
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 150}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 150}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"62",
+"80",
+"02",
+"60"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"limite": 10,
+"tri": "{\"champ\": \"part_bac_pro\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"limite": 10,
+"tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"filieres": [
+"Informatique"
+],
+"session": "2025",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 60}",
+"session": "2025",
+"types": [
+"but"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "double licence",
+"session": "2025"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\": 150}",
+"types": [
+"las"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"departements": [
+"86"
+],
+"types": [
+"pass"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations",
+"Réseaux et télécommunications",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Science des données"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"limite": 1,
+"statut": "public",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"limite": 1,
+"statut": "prive",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 20}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications",
+"Génie électrique et informatique industrielle"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"session": "2025",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications",
+"Génie électrique et informatique industrielle"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"session": "2025",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications",
+"Electronique, énergie électrique, automatique"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"session": "2025",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications",
+"Electronique, énergie électrique, automatique"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"session": "2025",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Science des données"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"session": "2025",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications",
+"Science des données"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"licence",
+"cpge",
+"ecole_ingenieur",
+"cupge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 200}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"session": "2025",
+"tri": "{\"champ\": \"candidats_ont_postule\", \"sens\": \"desc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"session": "2025",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"MPSI",
+"MP2I"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"filieres": [
+"Mathématiques"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"types": [
+"cpge",
+"cupge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "math"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Beziers"
+],
+"filieres": [
+"Mathématiques"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Beziers"
+],
+"intitule_contient": "math"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Beziers"
+],
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "cybersécurité",
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité"
+],
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"CYBERSECURITE"
+],
+"limite": 10
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité"
+],
+"limite": 50
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"limite": 5
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"limite": 15,
+"tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 30,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 30}",
+"types": [
+"but",
+"licence",
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"regions": [
+"Nouvelle-Aquitaine"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Maïeutique"
+],
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Grenoble"
+],
+"types": [
+"pass",
+"ifsi"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Grenoble"
+],
+"filieres": [
+"Génie biologique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Grenoble"
+],
+"intitule_contient": "BCPST",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Grenoble"
+],
+"filieres": [
+"Sciences de la vie"
+],
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"limite": 30,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 15}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Biologie"
+],
+"limite": 30,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 15}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 15}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"regions": [
+"Bretagne"
+],
+"types": [
+"but",
+"bts",
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"part_bac_techno_min": 25,
+"regions": [
+"Bretagne"
+],
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"regions": [
+"Bretagne"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"regions": [
+"Bretagne"
+],
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Mathématiques",
+"Mathématiques et informatique appliquées aux sciences humaines et sociales"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "informatique",
+"limite": 50,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"ifsi",
+"diplome_sante"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"part_bac_techno\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"part_bac_techno_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 60}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 150}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Villeurbanne"
+],
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "électrotechnique",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"intitule_contient": "maintenance systèmes",
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 10,
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Psychologie"
+],
+"pres_de": "{\"commune\": \"Paris\", \"rayon_km\": 30}",
+"types": [
+"licence"
+],
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"intitule_contient": "psych",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "DNMADE",
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "arts plastiques",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 5,
+"statut": "prive",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "Langues étrangères appliquées",
+"limite": 5,
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Gestion des entreprises et des administrations"
+],
+"limite": 20,
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "Dauphine",
+"limite": 20,
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "aéronautique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Aéronautique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"filieres": [
+"Mécanique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "aero",
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "audiovisuel",
+"limite": 5,
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Science des données"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 150}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "ENSAI",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Économie"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "MIASHS",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "économique et commerciale",
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "comptabilité",
+"limite": 10
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "DCG",
+"limite": 10
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "comptable",
+"limite": 10
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "paysag",
+"limite": 20
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 10,
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations",
+"Systèmes numériques"
+],
+"pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 40}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations",
+"Infrastructures numériques",
+"Services numériques aux organisations"
+],
+"pres_de": "{\"commune\": \"Lens\", \"rayon_km\": 40}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Toulouse"
+],
+"intitule_contient": "INSA",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 20}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 20}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 150}",
+"types": [
+"but"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Rodez\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but",
+"bts",
+"licence",
+"cpge",
+"cupge",
+"ecole_ingenieur",
+"titre_pro"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "mathématiques",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Services informatiques aux organisations",
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"part_bac_pro_min": 5,
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "cybersécurité",
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"asc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 40}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "orthophonie",
+"pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 150}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "orthophoniste"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "imagerie médicale",
+"pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Paris"
+],
+"intitule_contient": "psychomotric",
+"limite": 20
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "kiné",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "STAPS",
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Masso-kinésithérapie"
+],
+"limite": 30
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapie",
+"limite": 10
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 60}",
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Nancy"
+],
+"filieres": [
+"Mathématiques"
+],
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 15}",
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 60}",
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 100}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "ergothérapeute",
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 100}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 50}",
+"types": [
+"pass"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 50}",
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Bobigny\", \"rayon_km\": 30}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"departements": [
+"21",
+"25",
+"39",
+"58",
+"70",
+"71",
+"89",
+"90"
+],
+"limite": 50,
+"types": [
+"ifsi"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Tourcoing\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"part_bac_pro\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Tourcoing\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"filieres": [
+"Masso-kinésithérapie",
+"Ergothérapie"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "kinésithérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "ergothérapie",
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Angers"
+],
+"intitule_contient": "professorat des écoles",
+"limite": 20
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"departements": [
+"59",
+"62"
+],
+"intitule_contient": "MIASHS"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"departements": [
+"59",
+"62"
+],
+"intitule_contient": "sciences humaines",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Valenciennes\", \"rayon_km\": 80}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"asc\"}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"part_bac_techno_min": 1,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"communes": [
+"Saint-Étienne"
+],
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"intitule_contient": "journalisme",
+"limite": 20
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"filieres": [
+"Journalisme"
+],
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "presse",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "média",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"59"
+],
+"intitule_contient": "informatique",
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Limoges\", \"rayon_km\": 60}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"asc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Réseaux et télécommunications",
+"Services numériques aux organisations",
+"Cybersécurité",
+"Concepteur développeur d'applications",
+"Développeur web et web mobile",
+"Administrateur systèmes,réseaux et cybersécurité",
+"Développeur de solutions numériques sécurisées",
+"Développeur full stack",
+"Développeur intégrateur de solutions intranet/internet",
+"Gestionnaire en maintenance et support informatique",
+"Technicien d'infrastructure informatique et sécurité",
+"Développeur Informatique",
+"Coordinateur de projets informatiques",
+"Infrastructures numériques",
+"DSP - Développement et exploitation de parcs informatiques",
+"Développeur intégrateur de solutions intranet/internet (Bac +2)",
+"Informatique, Mathématiques",
+"Mathématiques et informatique appliquées aux sciences humaines et sociales",
+"METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"limite": 50,
+"regions": [
+"Martinique"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Réseaux et télécommunications",
+"Services numériques aux organisations",
+"Cybersécurité",
+"Concepteur développeur d'applications (Bac +3)",
+"Titre professionnel - Concepteur développeur d'applications (Bac +3)",
+"Titre professionnel - Développeur web et web mobile (Bac +2)",
+"Administrateur systèmes,réseaux et cybersécurité (Bac +3)",
+"Développeur de solutions numériques sécurisées (Bac +3)",
+"Développeur full stack (Bac+3)",
+"Développeur intégrateur de solutions intranet/internet (Bac +2)",
+"Gestionnaire en maintenance et support informatique (Bac +2)",
+"Technicien d'infrastructure informatique et sécurité (Bac +2)",
+"Développeur Informatique (Bac +2)",
+"Coordinateur de projets informatiques (infrastructures cloud, applicatives ou data)",
+"Infrastructures numériques",
+"DSP - Développement et exploitation de parcs informatiques",
+"Informatique, Mathématiques",
+"Mathématiques et informatique appliquées aux sciences humaines et sociales",
+"METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"limite": 50,
+"regions": [
+"Martinique"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"tri": "{\"champ\": \"part_bac_pro\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"59"
+],
+"tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"44"
+],
+"filieres": [
+"Informatique"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+"types": [
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques et physique (MPSI)",
+"Mathématiques, physique et informatique (MP2I)"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"cupge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques, Physique et Sciences pour l'Ingénieur",
+"Mathématiques, physique, chimie, informatique",
+"Parcours mathématiques-physique"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but",
+"licence",
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\":<arg_value>100}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "TSI",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"limite": 5,
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "électroradiologie",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "imagerie médicale",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "pilote",
+"limite": 20
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"intitule_contient": "théâtre",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "art dramatique",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Théâtre"
+],
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "spectacle",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "dramatique",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "électroradiologie",
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"limite": 10,
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "aéronautique",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "aviation",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "ENAC",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "musique",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "conservatoire",
+"limite": 20
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 15,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 10,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 50}",
+"types": [
+"licence"
+],
+"filieres": [
+"Sciences de la vie"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 10,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 50}",
+"types": [
+"but"
+],
+"filieres": [
+"Génie biologique"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 10,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 50}",
+"types": [
+"pass",
+"diplome_sante"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 10,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 50}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Biologie"
+],
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "math",
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "biolog",
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Sciences de la vie",
+"Sciences de la vie et de la terre",
+"Sciences biomédicales",
+"Biologie médicale",
+"Chimie, Sciences de la vie",
+"Informatique, Sciences de la vie",
+"Mathématiques, Sciences de la vie"
+],
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"cupge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"session": "2025",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"MPSI"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"MP2I"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"MP2I"
+],
+"pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 300}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"MP2I"
+],
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Réseaux et télécommunications"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Science des données"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"limite": 50,
+"pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"departements": [
+"59",
+"62"
+],
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"limite": 50,
+"regions": [
+"Hauts-de-France"
+],
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 10,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 10}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"part_bac_techno\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"part_bac_techno_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"ifsi"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"part_bac_pro_min": 10,
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications"
+],
+"part_bac_pro_min": 10,
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"
+],
+"part_bac_pro_min": 10,
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique"
+],
+"limite": 20,
+"tri": "{\"champ\": \"part_bac_pro\", \"sens\": \"desc\"}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"
+],
+"limite": 20,
+"tri": "{\"champ\": \"part_bac_pro\", \"sens\": \"desc\"}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"
+],
+"limite": 20,
+"tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 30,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 50}"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 40,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 100}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "informatique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 100}",
+"types": [
+"licence",
+"cupge",
+"cpge",
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 100}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"asc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 50,
+"tri": "{\"champ\": \"places\", \"sens\": \"desc\"}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"intitule_contient": "math",
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Montpellier"
+],
+"limite": 50,
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Béziers"
+],
+"filieres": [
+"Mathématiques"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"communes": [
+"Béziers"
+],
+"types": [
+"cpge",
+"cupge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"pass",
+"ifsi",
+"diplome_sante"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Biologie",
+"Sciences de la vie",
+"Génie biologique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"licence",
+"but",
+"cpge",
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"licence",
+"cpge",
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"cpge",
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques",
+"Sciences de la vie",
+"Sciences de la vie et de la terre",
+"Mathématiques, Sciences de la vie"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"38"
+],
+"filieres": [
+"Mathématiques"
+],
+"limite": 50,
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "mathématiques",
+"limite": 50,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Sciences de la vie et de la terre",
+"Sciences biomédicales",
+"Chimie, Sciences de la vie",
+"Informatique, Sciences de la vie",
+"Sciences pour la santé"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 30}",
+"types": [
+"licence",
+"but",
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Services informatiques aux organisations"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+"types": [
+"but",
+"bts",
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations",
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"limite": 30,
+"regions": [
+"Bretagne"
+],
+"types": [
+"but",
+"bts",
+"licence",
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations"
+],
+"limite": 50,
+"regions": [
+"Bretagne"
+],
+"types": [
+"but",
+"bts",
+"licence",
+"ecole_ingenieur"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+"Réseaux et télécommunications"
+],
+"limite": 30,
+"regions": [
+"Bretagne"
+],
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications",
+"Services informatiques aux organisations",
+"Cybersécurité, informatique et réseaux, électronique"
+],
+"limite": 50,
+"regions": [
+"Bretagne"
+],
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Réseaux et télécommunications",
+"Services informatiques aux organisations",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"limite": 50,
+"regions": [
+"Bretagne"
+],
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations",
+"Réseaux et télécommunications",
+"Cybersécurité, informatique et réseaux, électronique option A"
+],
+"limite": 50,
+"regions": [
+"Bretagne"
+],
+"tri": "{\"champ\": \"part_bac_techno\", \"sens\": \"desc\"}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations",
+"Réseaux et télécommunications",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"limite": 50,
+"regions": [
+"Bretagne"
+],
+"tri": "{\"champ\": \"part_bac_techno\", \"sens\": \"desc\"}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"filieres": [
+"Informatique",
+"Services informatiques aux organisations",
+"Réseaux et télécommunications",
+"Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux"
+],
+"limite": 50,
+"regions": [
+"Bretagne"
+],
+"tri": "{\"champ\": \"part_bac_techno_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 100}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"63"
+],
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"departements": [
+"63"
+],
+"filieres": [
+"Maïeutique"
+],
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 50,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 150}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "maïeutique",
+"limite": 20,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 150}"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"limite": 20,
+"pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 150}",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "sage",
+"limite": 50
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"intitule_contient": "mathématiques et informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Maths et physique",
+"Maths, physique et informatique"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Mathématiques",
+"Parcours mathématiques-physique"
+],
+"pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"pres_de": "{\"commune\": \"Poitiers\", \"rayon_km\": 100}",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"apprentissage": true,
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"tri": "{\"champ\": \"taux_acces\", \"sens\": \"desc\"}",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 10,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Informatique"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"filieres": [
+"Services informatiques aux organisations"
+],
+"limite": 20,
+"pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 50}",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+}
+],
+"trouver_formation": [
+{
+"arguments": {
+"texte": "PASS santé Lyon",
+"types": [
+"pass"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "ISFA actuariat"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "MPSI",
+"types": [
+"cpge"
+]
+},
+"occurrences": 15
+},
+{
+"arguments": {
+"texte": "MPSI"
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"texte": "Dauphine licence mathématiques",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "Dauphine"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "actuariat"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "BTS SIO",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "La Rochelle",
+"texte": "BUT Informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"texte": "BUT Informatique IUT de la Martinique",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "BTS CIEL",
+"types": [
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"texte": "BTS CIEL électronique et réseaux",
+"types": [
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"texte": "certificat de spécialisation cybersécurité"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"texte": "services numériques aux organisations"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL informatique et réseaux",
+"types": [
+"bts"
+]
+},
+"occurrences": 9
+},
+{
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL électronique et réseaux lycée Jules Ferry",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "BUT Informatique",
+"commune": "Martinique",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "IUT de la Martinique informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL électronique et réseaux"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS Systèmes numériques électronique"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "BUT Informatique IUT de la Martinique"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "CS services numériques aux organisations"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL électronique et réseaux",
+"types": [
+"bts"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL électronique et réseaux Jules Ferry",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL informatique et réseaux lycée Jules Ferry",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Versailles",
+"texte": "BTS CIEL électronique et réseaux Jules Ferry"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "BTS Services informatiques aux organisations",
+"types": [
+"bts"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "BTS CIEL cybersécurité informatique et réseaux",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "BTS SIO Services informatiques aux organisations",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "BUT Science des données",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "BUT Informatique Martinique",
+"types": [
+"but"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "BTS CIEL informatique et réseaux",
+"types": [
+"bts"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Aubière",
+"texte": "BUT informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 31
+},
+{
+"arguments": {
+"commune": "Clermont-Ferrand",
+"texte": "licence mathématiques informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 25
+},
+{
+"arguments": {
+"commune": "Villetaneuse",
+"texte": "BUT informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 29
+},
+{
+"arguments": {
+"commune": "Montreuil",
+"texte": "BUT informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 20
+},
+{
+"arguments": {
+"commune": "Nantes",
+"texte": "MP2I Clemenceau",
+"types": [
+"cpge"
+]
+},
+"occurrences": 25
+},
+{
+"arguments": {
+"commune": "Nantes",
+"texte": "licence informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 16
+},
+{
+"arguments": {
+"commune": "Nantes",
+"texte": "BUT informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 14
+},
+{
+"arguments": {
+"commune": "Lyon",
+"texte": "MPSI lycée du Parc",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Lyon",
+"texte": "MP2I lycée du Parc",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "PASS",
+"types": [
+"pass"
+]
+},
+"occurrences": 19
+},
+{
+"arguments": {
+"texte": "licence informatique maths appliquées accès santé",
+"commune": "Grenoble"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "double licence maths informatique",
+"commune": "Paris",
+"types": [
+"licence"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"texte": "portail maths informatique",
+"commune": "Paris",
+"types": [
+"licence"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"commune": "Poitiers",
+"texte": "PASS",
+"types": [
+"pass"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "PASS santé",
+"commune": "Lille",
+"types": [
+"pass"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"commune": "Limoges",
+"texte": "PASS physique génie civil",
+"types": [
+"pass"
+]
+},
+"occurrences": 12
+},
+{
+"arguments": {
+"commune": "Bordeaux",
+"texte": "PASS santé Université de Bordeaux",
+"types": [
+"pass"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "INSA Lyon"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "MPSI Louis-le-Grand",
+"types": [
+"cpge"
+]
+},
+"occurrences": 9
+},
+{
+"arguments": {
+"texte": "INSA Lyon",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 9
+},
+{
+"arguments": {
+"texte": "Institut National des Sciences Appliquées Lyon",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "économie et gestion Dauphine",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "Dauphine"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "économie et gestion"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Rennes",
+"texte": "ECG économique et commerciale",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Rennes",
+"texte": "MIASHS"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "licence psychologie",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "licence informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Lens",
+"texte": "BUT informatique Lens",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "licence informatique Artois",
+"types": [
+"licence"
+]
+},
+"occurrences": 10
+},
+{
+"arguments": {
+"commune": "Villeurbanne",
+"texte": "BUT informatique Doua",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Villeurbanne",
+"texte": "licence informatique Lyon 1",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "EPITA"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "Efrei"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Bordeaux",
+"texte": "bachelor cyber EFREI"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "licence informatique Paul Sabatier",
+"types": [
+"licence"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "BUT informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 16
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "INSA Toulouse",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "INSA"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "INSA Rennes"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "Institut National des Sciences Appliquées",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "Licence Informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "IMA accès santé informatique",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Lille",
+"texte": "PASS",
+"types": [
+"pass"
+]
+},
+"occurrences": 18
+},
+{
+"arguments": {
+"texte": "psychomotricité",
+"commune": "Paris"
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"texte": "ISRP"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "ISRP psychomotricité"
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "Sorbonne psychomotricité"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "Institut supérieur de rééducation psychomotrice"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "D.E Psychomotricien Sorbonne"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Poitiers",
+"texte": "LAS maths",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Alençon",
+"texte": "ergothérapie"
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"commune": "Alençon",
+"texte": "Institut de formation en ergothérapie"
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"commune": "Lyon",
+"texte": "MPSI Parc",
+"types": [
+"cpge"
+]
+},
+"occurrences": 13
+},
+{
+"arguments": {
+"commune": "Lyon",
+"texte": "MP2I Parc",
+"types": [
+"cpge"
+]
+},
+"occurrences": 13
+},
+{
+"arguments": {
+"texte": "masso-kinésithérapie",
+"commune": "Bordeaux"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "double licence mathématiques informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 18
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "portail maths info",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Lille",
+"texte": "mathématiques sciences humaines et sociales",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Angers",
+"texte": "licence mathématiques PPPE"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Lille",
+"texte": "La Salle prépa MPSI",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "double licence mathématiques informatique"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "Leconte de Lisle",
+"types": [
+"cpge"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"commune": "Saint-Denis de La Réunion",
+"texte": "licence mathématiques",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Saint-Denis (974)",
+"texte": "licence mathématiques",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Saint-Denis",
+"texte": "licence mathématiques",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Saint-Étienne",
+"texte": "portail maths accès santé",
+"types": [
+"pass",
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "MP2I Clemenceau",
+"types": [
+"cpge"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "licence informatique mathématiques appliquées accès santé",
+"types": [
+"las",
+"licence"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "informatique mathématiques"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "accès santé"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "portail mathématiques informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 16
+},
+{
+"arguments": {
+"texte": "PASS Limoges",
+"types": [
+"pass"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"texte": "Gobelins"
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"texte": "licence éco-gestion Dauphine",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "Dauphine éco-gestion"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "Sciences Po"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Nantes",
+"texte": "architecture"
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"texte": "ENSA"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "école nationale supérieure d'architecture"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "INSA Rennes",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "La Fémis"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Villetaneuse",
+"texte": "BUT informatique"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Lens",
+"texte": "BUT informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 14
+},
+{
+"arguments": {
+"commune": "Lens",
+"texte": "licence informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "BUT informatique Doua IUT Lyon 1",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "licence informatique Lyon 1",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Toulouse"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "BUT informatique"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "licence informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 12
+},
+{
+"arguments": {
+"texte": "INSA",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"texte": "INSA Toulouse",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "EPITA",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"texte": "Efrei",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Bordeaux",
+"texte": "EFREI bachelor cyber"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "licence informatique mathématiques appliquées accès santé",
+"types": [
+"las"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "orthophonie"
+},
+"occurrences": 6
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "psychomotricité Sorbonne"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "ISRP psychomotricité"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "maïeutique sage-femme"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"texte": "licence maths PPPE Angers",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Lille",
+"texte": "MPSI La Salle",
+"types": [
+"cpge"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "portail maths accès santé Saint-Étienne",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Clermont-Ferrand",
+"texte": "licence maths-info",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "PASS santé",
+"types": [
+"pass"
+]
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "IMA accès santé"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Limoges",
+"texte": "PASS",
+"types": [
+"pass"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "INSA",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"texte": "INSA Toulouse"
+},
+"occurrences": 12
+},
+{
+"arguments": {
+"commune": "Villeurbanne",
+"texte": "BUT informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"commune": "Lyon",
+"texte": "licence informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"commune": "Bordeaux"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "EFREI"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "IFMK masso-kinésithérapie"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Lyon",
+"texte": "MPSI",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Lyon",
+"texte": "MP2I",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Lille",
+"texte": "MIASHS"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Angers",
+"texte": "licence maths PPPE",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Lille",
+"texte": "La Salle",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Toulouse",
+"texte": "double licence mathématiques informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"commune": "Saint-Étienne",
+"texte": "portail maths accès santé",
+"types": [
+"las",
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Lille",
+"texte": "licence mathématiques",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "DNMADE"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"texte": "Sciences Po Paris"
+},
+"occurrences": 7
+},
+{
+"arguments": {
+"texte": "Dauphine",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"texte": "Paris-Dauphine",
+"types": [
+"licence"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"texte": "Université Paris-Dauphine"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"texte": "architecture"
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"commune": "Lyon",
+"texte": "MPSI Le Parc",
+"types": [
+"cpge"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"commune": "Lyon",
+"texte": "MP2I Le Parc",
+"types": [
+"cpge"
+]
+},
+"occurrences": 5
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "IMA accès santé informatique mathématiques appliquées",
+"types": [
+"las"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"texte": "licence mathématiques informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Clermont-Ferrand",
+"texte": "mathématiques informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "accès santé informatique mathématiques appliquées",
+"types": [
+"las"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Poitiers",
+"texte": "PASS"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Poitiers",
+"texte": "Parcours d'accès santé"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "licence informatique maths appliquées IMA accès santé",
+"types": [
+"las"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "LAS licence accès santé",
+"types": [
+"las"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"commune": "Aubière",
+"texte": "BUT informatique Aubière",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Clermont-Ferrand",
+"texte": "licence mathématiques informatique UCA",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Bordeaux",
+"texte": "BUT informatique",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "Institut National des Sciences Appliquées Lyon"
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"texte": "Dauphine éco-gestion",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Clermont-Ferrand",
+"texte": "licence mathématiques et informatique",
+"types": [
+"licence"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "EFREI",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Bordeaux",
+"texte": "EFREI bachelor cybersécurité"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "licence accès santé informatique mathématiques appliquées",
+"commune": "Grenoble",
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "orthophoniste"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "psychomotricité Sorbonne",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "ISRP psychomotricité",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "Institut supérieur de rééducation psychomotrice",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Rouen",
+"texte": "ergothérapie"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Rouen",
+"texte": "Institut de formation en ergothérapie"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Angers",
+"texte": "licence maths PPPE"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Lille",
+"texte": "La Salle"
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Saint-Étienne",
+"texte": "portail maths accès santé",
+"types": [
+"las"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"texte": "Leconte de Lisle prépa",
+"types": [
+"cpge"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "double licence mathématiques informatique Paris Cité",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Paris",
+"texte": "portail mathématiques informatique Paris Cité",
+"types": [
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Grenoble",
+"texte": "informatique mathématiques appliquées accès santé IMA",
+"types": [
+"las",
+"licence"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Limoges",
+"texte": "PASS Limoges",
+"types": [
+"pass"
+]
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"texte": "journalisme"
+},
+"occurrences": 1
+},
+{
+"arguments": {
+"commune": "Nantes",
+"texte": "licence informatique Nantes",
+"types": [
+"licence"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Nantes",
+"texte": "BUT informatique Nantes",
+"types": [
+"but"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"commune": "Poitiers",
+"texte": "PASS santé",
+"types": [
+"pass"
+]
+},
+"occurrences": 2
+}
+],
+"lister_valeurs": [
+{
+"arguments": {
+"champ": "filiere",
+"types": [
+"bts"
+]
+},
+"occurrences": 27
+},
+{
+"arguments": {
+"champ": "filiere"
+},
+"occurrences": 72
+},
+{
+"arguments": {
+"champ": "filiere",
+"types": [
+"cpge"
+]
+},
+"occurrences": 18
+},
+{
+"arguments": {
+"champ": "filiere",
+"types": [
+"but"
+]
+},
+"occurrences": 13
+},
+{
+"arguments": {
+"champ": "filiere",
+"types": [
+"licence"
+]
+},
+"occurrences": 19
+},
+{
+"arguments": {
+"champ": "secteur_master"
+},
+"occurrences": 44
+},
+{
+"arguments": {
+"champ": "region_academique"
+},
+"occurrences": 15
+},
+{
+"arguments": {
+"champ": "filiere",
+"types": [
+"ecole_ingenieur"
+]
+},
+"occurrences": 4
+},
+{
+"arguments": {
+"champ": "filiere",
+"types": [
+"diplome_sante"
+]
+},
+"occurrences": 24
+},
+{
+"arguments": {
+"champ": "filiere",
+"types": [
+"diplome_sante",
+"ifsi"
+]
+},
+"occurrences": 2
+},
+{
+"arguments": {
+"champ": "filiere",
+"types": [
+"but",
+"bts"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"champ": "filiere",
+"types": [
+"ifsi",
+"diplome_sante"
+]
+},
+"occurrences": 8
+},
+{
+"arguments": {
+"champ": "filiere",
+"types": [
+"titre_pro"
+]
+},
+"occurrences": 3
+},
+{
+"arguments": {
+"champ": "filiere",
+"types": [
+"las"
+]
+},
+"occurrences": 3
+}
+]
+}

@@ -16,6 +16,53 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 08/10/2026, soir : B26/B30 PRÊT POUR LA PROD, PR #247, go de prod de Matteo 11939, AUCUN geste de prod (checkpoint avant /clear)
+
+**Prod inchangée** : v2i `1f2ad237465a`, base `943d7a1d9d2d` / `f6caa8588d94` (`base_c_20261008_b16b17/`).
+- PR **#247** `feat/b26-type-autre-filtrable` -> `main` (3e8482a1, ancêtre), prête, MERGEABLE ; CI pytest verte sur
+  7adec28a (relancée sur la tête de ce checkpoint : à relire avant le merge).
+- Procédure : `docs/couverture/PROCEDURE-prod-b26-b30.md`. **Code seul** : aucune base, aucune variable ; le merge
+  déploie, le revert du merge revient. Section 1 (état), section 2 (image : positif `2d580ad92793`, négatif avec
+  `src/v2/outils.py` de main monté par-dessus, 4 appels d'outils), section 4 (merge hors :15 à :35,
+  `--match-head-commit`), section 5 (`/health`, canary, 4 tours réels : M1, M2, recherche BTS qui nomme la filière
+  d'un CS, recherche ordinaire).
+- `docs/prod/empreintes_attendues.json` porte `2d580ad92793` (canary vert au déploiement, rouge entre le merge et la
+  fin du déploiement : d'où la fenêtre).
+- Mini rebanc C9 (go 11934) : `results/demo/2026-10-08-b26-b30-eclaireur/RAPPORT-rebanc.md`, 0,3541 USD ; D2 à D5 tenus,
+  D1 = 1 faute de compte (« plus de 50 » pour 43, M1 p1) -> BACKLOG B33 (ligne T2 lue comme un compte de lycées) et
+  B34 (vérificateur muet sur ce nombre), lot ménage du 09/10. Total payant du lot : 0,4059 USD.
+- Après le /clear, sur la relance de Jarvis : sections 1, 2, 4, 5 de la procédure.
+
+## 08/10/2026, soir : B26 et B30 codés et joués à l'éclaireur, hors prod (ordre 2026-10-08-1755, go 11929)
+
+**Prod inchangée** (v2i `1f2ad237465a`, base `943d7a1d9d2d`). Branche `feat/b26-type-autre-filtrable` du worktree
+`~/projets/OrientIA-wt-metiers`, poussée, **aucune PR**. Ni PR ni prod sans go.
+- Proposition `docs/couverture/outils/PROPOSITION-b26-b30.md` (6fc2b1be), critères `CRITERE-b26-b30.md` commités avant
+  le code (50c186a4). Code 0e0d0ebf : M1 nature et durée dans `lire_fiche`, M2 type calculé `cs` (v2i seulement), M3
+  « N fiches CS de cette filière » dans une recherche typée sans `cs`, M4 règle « CS nommé » dans `trouver_formation`.
+  Leviers `fiche_sans_nature`, `cs_non_filtrable`, `cs_voisin_tu`, `cs_trouver_ignore` : chacun rougit ses tests.
+- Rejeu à l'octet des 1697 appels archivés : 6 changent (insertions d'une ligne, toutes attendues), 1691 identiques
+  (`outils/mesures/rejeu_lot_6fc2b1be_0e0d0ebf.json`). Test d'accès : 9 rouges au vert, 5 acceptés inchangés.
+- `src_v2_sha` **2d580ad92793** dans `ATTENDU` (44337258) ; suite réseau coupé 4396 verts, seul rouge = canary de prod.
+- Éclaireur C8 : `results/demo/2026-10-08-b26-b30-eclaireur/RAPPORT.md`, 0,0518 USD, tenu (M2 cherche en `cs`, dit
+  « pas un BTS », 1 an). Mini rebanc C9 : attend son go.
+- Lot du 09/10 (B24, B29) : mesure dans `~/projets/_orientai-ref/outils-b24-b29-2026-10-08/`, rien dans cette branche.
+
+## 08/10/2026, 17h50 Paris : checkpoint avant /clear, go de Matteo 11916 sur B26, RIEN DE CODÉ
+
+**Prod** : v2i, `src_v2_sha 1f2ad237465a`, prompt v6 `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`
+(`base_c_20261008_b16b17/` du volume), merge de #245 `21105ab4`, déploiement `5dca2f03` ; docs de la mise en prod
+mergées en #246 (`3e8482a1`, SKIPPED, `/health` inchangé). `main` = `3e8482a1`.
+- **Chantier suivant : B26** (`docs/couverture/BACKLOG.md`, ligne B26 : le type `autre`, porté par les CS, absent du
+  schéma `types` de `chercher_formations` ; cause de D2, P3 M2.1). Au témoin de prod CS SNO, la réponse trouve 39 CS
+  mais dit ne pas connaître leur durée : à regarder dans le même passage.
+- **Où travailler** : worktree `~/projets/OrientIA-wt-metiers`, branche `feat/b26-type-autre-filtrable` partie de
+  `3e8482a1` (tête : le commit de ce checkpoint). `data/processed/base_etape_c.sqlite` du worktree = base de prod
+  `943d7a1d9d2d`, relue à 17h50.
+- **Méthode** (Matteo 11897, `docs/couverture/METHODE.md`) : mesurer d'abord quelles fiches sont `autre` (par
+  filière) et ce qu'un type `cs` ou `autre` changerait aux appels archivés ; test d'accès hors ligne (type x outil x
+  formulation) avant tout code ; banc éclaireur avant le grand banc, payant sur go.
+
 ## 08/10/2026, 17h40 Paris : B16, B17, correctif 1 de B23 et suite du rebanc EN PROD (ordre 2026-10-08-1350)
 
 **Prod** : v2i, `src_v2_sha 1f2ad237465a`, prompt v6 `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`, dans

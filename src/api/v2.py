@@ -94,11 +94,14 @@ ATTENDU_V2F = {
 # code du rebanc ; avant 87e8d08850af, le code en prod) ; base 943d7a1d9d2d (canonique f6caa8588d94 ;
 # relectures 11869 et 11874 recopiées), avant 0174aadc8313. Suite du rebanc (go 11894, même ordre) : src_v2_sha
 # 1f2ad237465a, relevé sur `git archive` de b472c166 le 08/10 (B17 portée section, CS par leur nom dans metiers et dans
-# la recherche, phrase « sont reliés » tirée de la base ; avant 8ee248988c25) ; même base. `src_v2_sha` change à chaque
+# la recherche, phrase « sont reliés » tirée de la base ; avant 8ee248988c25) ; même base. B26 et B30 (ordre
+# 2026-10-08-1755, go 11929) : src_v2_sha 2d580ad92793, relevé sur `git archive` de 0e0d0ebf le 08/10 (type cs, CS
+# voisins d'une recherche typée, CS nommé dans trouver_formation, nature et durée dans lire_fiche ; avant
+# 1f2ad237465a, le code en prod) ; même base. `src_v2_sha` change à chaque
 # modification de `src/v2` : il
 # est relevé sur le code final du lot, comme pour chaque version (tests/api/test_v2_route.py).
 ATTENDU = {
-    "src_v2_sha": "1f2ad237465a",
+    "src_v2_sha": "2d580ad92793",
     "prompt_fichier_sha": "733f41e451a5",
     "base_sha256": "943d7a1d9d2d1f2a44062215affd06ad5809e14f6953ed9bb9e201d28feca20d",
     "corpus_sha": "fd3d2ac321f1",

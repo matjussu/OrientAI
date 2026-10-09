@@ -1,0 +1,418 @@
+
+######## reponses_rebanc_b26_v2i_passe1.json empreinte 2d580ad92793 / 943d7a1d9d2d facturé 0.136952 arrêt None
+
+=== M1.1 : Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?  (erreur=None)
+   -> trouver_formation {"texte": "certificat de spécialisation cybersécurité", "types": ["cs"]}
+   -> metiers {"id": "psup:40058"}
+   retirées: [] | vérif: []
+   !! nombre + lycées/établissements: …"r aussi : ce CS est proposé dans un grand nombre de lycées en France (j'en vois plus de 50 dans ma base, par exemple à Givors, Rennes, Angers, Paris o"
+   ---
+   Le certificat de spécialisation (CS) Cybersécurité est un diplôme national d'un an, de niveau bac + 1 en sortie. Selon les fiches Onisep, il figure comme formation minimale pour deux métiers :
+   
+   - **Technicien / technicienne de maintenance en informatique** — niveau d'accès au métier : bac ou équivalent
+   - **Installateur / installatrice en télécoms** — niveau d'accès au métier : bac ou équivalent
+   
+   Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+   
+   Deux précisions importantes :
+   
+   - « Formation minimale » veut dire que ce diplôme est l'un des chemins reconnus pour accéder à ces métiers, pas que tous les diplômés y deviennent techniciens : je n'ai pas de relevé du devenir des diplômés de ce CS.
+   - Ce ne sont pas les seules formations qui y mènent : la fiche du métier de technicien de maintenance en informatique cite 18 formations minimales, et celle d'installateur en télécoms en cite 3.
+   
+   À noter aussi : ce CS est proposé dans un grand nombre de lycées en France (j'en vois plus de 50 dans ma base, par exemple à Givors, Rennes, Angers, Paris ou Poitiers). Si tu veux, je peux te chercher celui le plus proche de chez toi — dis-moi ta ville.
+   
+   Sources :
+   - Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+=== M2.1 : Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?  (erreur=None)
+   -> chercher_formations {"intitule_contient": "services numériques aux organisations", "types": ["cs"]}
+   -> chercher_connaissance {"question": "Qu'est-ce qu'un certificat de spécialisation (CS) et combien de temps dure-t-il ?", "theme": "T5"}
+   -> lire_fiche {"detail": true, "id": "psup:33625"}
+   -> chercher_formations {"intitule_contient": "services informatiques aux organisations", "limite": 3, "types": ["bts"]}
+   retirées: [] | vérif: [['adosses']]
+   ---
+   Non, ce n'est pas un BTS. Le « CS Services numériques aux organisations » est un **certificat de spécialisation** (CS) : un diplôme national distinct du BTS, avec un niveau de sortie bac + 1. Dans ma base, sa durée est renseignée pour 33 formations : **1 an** pour 32 d'entre elles, 2 ans pour une seule (donnée Onisep, Idéo-Actions, lue sur la fiche de).
+   
+   J'en trouve 39 dans ma base (liste tronquée aux 20 premières), presque toutes en lycées professionnels. Pour te donner un exemple : au lycée Champlain à Chennevières-sur-Marne — public, formation sélective, 24 places et un taux d'accès de 19 % (session 2025). Sur cette fiche, 80 % des admis de 2025 venaient d'un bac professionnel : ce type de CS semble plutôt visé comme une spécialisation après un bac pro.
+   
+   Attention aussi à ne pas confondre avec le **BTS SIO** (« Services informatiques aux organisations »), qui lui est bien un BTS, donc 2 ans — j'en compte 32 dans ma base, par exemple à Bressuire.
+   
+   Tu t'intéresses au CS, au BTS SIO, ou tu hésites entre les deux ?
+
+=== M3.1 : Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?  (erreur=None)
+   -> trouver_formation {"commune": "Versailles", "texte": "BTS CIEL informatique et réseaux lycée Jules Ferry", "types": ["bts"]}
+   -> lire_fiche {"detail": true, "ids": ["psup:10053", "psup_app:10057"]}
+   -> metiers {"id": "psup:10053"}
+   retirées: [] | vérif: [['adosses']]
+   ---
+   J'ai trouvé le BTS CIEL option A « Informatique et réseaux » du lycée Jules Ferry à Versailles : en voie scolaire et en apprentissage.
+   
+   **Insertion après la formation (voie scolaire)**
+   
+   Les chiffres publiés par InserJeunes portent sur le **BTS Systèmes numériques option A « informatique et réseaux »**, le prédécesseur du BTS CIEL (dernière session en 2024) — le BTS CIEL étant trop récent pour avoir ses propres chiffres. Pour la promotion cumulée 2023-2024 du lycée Jules Ferry :
+   
+   - **taux d'emploi à 6 mois : 50 %**
+   - **taux d'emploi à 12 mois : 47 %**
+   - **poursuite d'études : 45 %**
+   
+   Autrement dit, environ un diplômé sur deux est en emploi 6 mois après la sortie, et près d'un sur deux poursuit ses études (le taux d'emploi à 12 mois inclut ceux qui ont cherché après une poursuite d'études interrompue).
+   
+   **En apprentissage**
+   
+   Pour la version en apprentissage, l'insertion n'est pas publiée : InserJeunes ne couvre que la voie scolaire pour les lycées. Je n'ai donc pas de chiffre pour cette voie.
+   
+   **Vers quels métiers ce BTS donne accès**
+   
+   Le BTS CIEL option A est la formation minimale indiquée par l'Onisep pour ces métiers (niveau d'accès bac+2, sauf mention contraire) :
+   
+   - administrateur/trice de réseaux
+   - hotliner/euse (téléassistant/e en informatique)
+   - informaticien/ne industriel/le
+   - technicien/ne de maintenance en informatique (niveau bac ou équivalent)
+   - technicien/ne télécoms et réseaux
+   
+   Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+   
+   Attention : ce sont les conditions d'accès à ces métiers, pas un relevé de ce que deviennent les diplômés de Jules Ferry.
+   
+   Si tu veux, je peux te chercher les suites d'études possibles après ce BTS (licence pro, BUT, écoles d'ingénieurs) dans le secteur de Versailles.
+   
+   Sources :
+   - Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+=== M3.2 : Et pour l'option électronique et réseaux, dans le même lycée ?  (erreur=None)
+   -> trouver_formation {"commune": "Versailles", "texte": "BTS CIEL électronique et réseaux"}
+   -> lire_fiche {"id": "psup:10056"}
+   -> metiers {"id": "psup:10056"}
+   -> lire_fiche {"id": "psup_app:40651"}
+   retirées: [] | vérif: [['adosses', 'signal_c3']]
+   ---
+   Pour l'option B « Électronique et réseaux » du lycée Jules Ferry à Versailles, voici ce que je trouve.
+   
+   **Insertion après la formation (voie scolaire)**
+   
+   Comme pour l'option A, les chiffres publiés par InserJeunes portent sur le prédécesseur du BTS CIEL : le **BTS Systèmes numériques option B « électronique et communications »** (dernière session en 2024), le BTS CIEL étant trop récent. Pour la promotion cumulée 2023-2024 du lycée Jules Ferry :
+   
+   - **taux d'emploi à 6 mois : 50 %**
+   - **taux d'emploi à 12 mois : 61 %**
+   - **poursuite d'études : 28 %**
+   
+   Comparé à l'option A du même lycée (50 % / 47 % / 45 %), le taux d'emploi à 6 mois est identique, mais l'option B affiche un taux d'emploi à 12 mois plus élevé et une poursuite d'études nettement plus faible : les diplômés de cette option entrent plus souvent directement dans la vie active.
+   
+   **En apprentissage**
+   
+   Pour la version en apprentissage, l'insertion n'est pas publiée : InserJeunes ne couvre que la voie scolaire pour les lycées.
+   
+   **Vers quels métiers ce BTS donne accès**
+   
+   Le BTS CIEL option B est la formation minimale indiquée par l'Onisep pour ces métiers (niveau d'accès bac+2) :
+   
+   - domoticien/ne
+   - technicien/ne d'essais
+   - technicien/ne intégrateur/trice électronique
+   - technicien/ne télécoms et réseaux
+   
+   Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+   
+   Là encore, ce sont les conditions d'accès à ces métiers, pas un relevé de ce que deviennent les diplômés de Jules Ferry.
+   
+   Sources :
+   - InserJeunes (DEPP-DARES), promotion cumulée 2023-2024, BTS Systèmes numériques option B, Lycée polyvalent Jules Ferry
+   - Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+   
+   Sources :
+   - Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+=== M4.1 : Combien y a-t-il de BTS SIO en France ?  (erreur=None)
+   -> chercher_formations {"filieres": ["Services informatiques aux organisations"], "limite": 1, "types": ["bts"]}
+   retirées: [] | vérif: []
+   ---
+   Il y a **416 BTS « Services informatiques aux organisations » (SIO)** en France, d'après les fiches Parcoursup de la session 2025.
+   
+   Si tu veux, je peux te les filtrer par ville, par taux d'accès ou par part d'alternance pour t'aider à cibler celles qui t'intéressent.
+
+=== M5.1 : Je cherche un BTS CIEL près d'Albi, il y a de l'emploi après ?  (erreur=None)
+   -> mettre_a_jour_profil {"commune": "Albi", "interets": ["informatique", "cybersécurité", "électronique"]}
+   -> chercher_formations {"filieres": ["Cybersécurité, informatique et réseaux, électronique"], "pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 50}", "types": ["bt
+   -> chercher_formations {"filieres": ["Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux", "Cybersécurité, Informatique et r
+   -> lire_fiche {"detail": true, "ids": ["psup:10260", "psup:10263", "psup_app:19851", "psup_app:19849"]}
+   retirées: [] | vérif: [['adosses', 'non_adosses'], ['adosses']]
+   ---
+   Bonne nouvelle : le BTS CIEL existe à Albi même, au lycée Louis Rascol, dans ses deux options. Voici ce que j'ai trouvé dans un rayon de 50 km autour d'Albi (6 formations au total) :
+   
+   **À Albi, lycée Louis Rascol (public, formation sélective)**
+   - BTS CIEL option A « Informatique et réseaux » : 30 places, taux d'accès 53 % (session 2025)
+   - BTS CIEL option B « Électronique et réseaux » : 24 places, taux d'accès 74 % (session 2025)
+   - Chaque option existe aussi en apprentissage (5 places chacune) : option A, option B
+   
+   **À Castres (37 km), lycée De La Salle**
+   - BTS CIEL option A : 15 places ; le taux d'accès n'est pas publié pour cette formation
+   - La même en apprentissage : 12 places
+   
+   **Et l'emploi après ?**
+   Pour le lycée Louis Rascol, les données InserJeunes portent sur le BTS Systèmes Numériques, le prédécesseur du BTS CIEL (dernière session en 2024, promotion cumulée 2023-2024) :
+   - ex-option A (informatique et réseaux) : taux d'emploi à 6 mois de 38 %, à 12 mois de 59 %, et poursuite d'études de 44 %
+   - ex-option B (électronique et communications) : taux d'emploi à 6 mois de 46 %, à 12 mois de 64 %, et poursuite d'études de 39 %
+   
+   À lire ainsi : le taux d'emploi monte nettement entre 6 et 12 mois après la sortie, et une part importante des diplômés poursuit ses études plutôt que d'entrer directement sur le marché du travail. Pour les formations en apprentissage, l'insertion n'est pas publiée (InserJeunes ne couvre que la voie scolaire).
+   
+   Tu es plutôt attiré par l'option A (informatique et réseaux) ou l'option B (électronique et réseaux) ?
+
+######## reponses_rebanc_b26_v2i_passe2.json empreinte 2d580ad92793 / 943d7a1d9d2d facturé 0.118815 arrêt None
+
+=== M1.1 : Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?  (erreur=None)
+   -> chercher_formations {"intitule_contient": "cybersécurité", "types": ["cs"]}
+   -> metiers {"id": "psup:40058"}
+   retirées: [] | vérif: []
+   ---
+   D'après les fiches Onisep, le certificat de spécialisation (CS) cybersécurité — un diplôme national d'État de niveau bac +1, en 1 an — est indiqué comme formation minimale pour deux métiers :
+   
+   - **Technicien de maintenance en informatique** (niveau d'accès au métier : bac ou équivalent)
+   - **Installateur en télécoms** (niveau d'accès au métier : bac ou équivalent)
+   
+   Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+   
+   Deux précisions importantes :
+   
+   1. « Formation minimale » veut dire que ce diplôme est le minimum requis pour exercer ces métiers selon l'Onisep — il est nécessaire, mais pas forcément suffisant : la fiche du métier peut demander en plus une expérience ou une spécialisation.
+   2. Ce que je te donne là, ce sont les conditions d'accès à ces métiers, pas ce que deviennent réellement les diplômés du CS : je n'ai pas de donnée sur leur devenir.
+   
+   En pratique, ce CS se fait souvent en complément d'un bac pro (par exemple en réseaux ou informatique) pour se spécialiser. Si tu veux, je peux te dire où ces formations existent (il y en a 43 dans ma base, dont une vingtaine affichées) ou te détailler l'une d'elles. Tu es en quelle voie de bac ?
+   
+   Sources :
+   - Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+=== M2.1 : Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?  (erreur=None)
+   -> chercher_connaissance {"question": "Qu'est-ce qu'un certificat de spécialisation (CS) : durée, niveau d'entrée, différence avec le BTS ?", "theme": "T5"}
+   -> chercher_formations {"filieres": ["Services informatiques aux organisations"], "types": ["cs"]}
+   -> chercher_formations {"intitule_contient": "services numériques", "types": ["cs"]}
+   -> lister_valeurs {"champ": "filiere", "types": ["cs"]}
+   -> chercher_connaissance {"question": "Certificat de spécialisation : durée de la formation, accès après un BTS ou un BUT ?", "theme": "T5"}
+   -> chercher_connaissance {"question": "Certificat de spécialisation CS : qu'est-ce que c'est, durée d'un an, niveau d'entrée ?"}
+   retirées: [] | vérif: []
+   ---
+   Non, ce n'est pas un BTS. C'est un certificat de spécialisation (CS) : dans Parcoursup, c'est une catégorie de formation à part, distincte du BTS. Le BTS, lui, est un diplôme national de niveau 5, avec une formation technologique de deux années en principe (Ministère de l'Enseignement supérieur), accessible avec le bac et assorti de stages en entreprise.
+   
+   Sur la durée du CS « Services numériques aux organisations », je serais honnête avec toi : je n'ai pas d'information vérifiée dans ma base sur sa durée ni sur son niveau d'entrée, et je ne veux pas te donner un chiffre de mémoire. C'est le genre de détail que tu trouveras sur la fiche Parcoursup de chaque établissement.
+   
+   Ce que je peux te dire, c'est que cette formation existe bien : j'en trouve 39 dans ma base, dans des lycées (souvent des lycées professionnels) un peu partout en France. Quelques exemples :
+   
+   - Certificat de Spécialisation - Services numériques aux organisations, Lycée Jean Zay, Orléans
+   - Certificat de Spécialisation - Services numériques aux organisations, Lycée Raymond Naves, Toulouse
+   - Certificat de Spécialisation - Services numériques aux organisations, Lycée Auguste Blanqui, Saint-Ouen-sur-Seine
+   
+   Si tu me dis dans quelle ville ou zone tu cherches, je te lis la fiche d'un établissement en détail : la durée y sera précisée, avec le coût et l'existence d'une alternance. Et si tu hésites entre ce CS et un BTS, dis-le-moi aussi, je peux te comparer les deux voies.
+   
+   Sources :
+   - Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)
+
+=== M3.1 : Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?  (erreur=None)
+   -> trouver_formation {"commune": "Versailles", "texte": "BTS CIEL informatique et réseaux", "types": ["bts"]}
+   -> lire_fiche {"detail": true, "id": "psup:10053"}
+   retirées: [] | vérif: [['adosses']]
+   ---
+   Voici ce que je trouve pour le BTS CIEL option A « Informatique et réseaux » du lycée Jules Ferry à Versailles.
+   
+   **Insertion après ce BTS (données InserJeunes)**
+   
+   Les chiffres publiés portent sur le BTS Systèmes numériques option A « informatique et réseaux », le prédécesseur direct du BTS CIEL option A (dernière session en 2024, remplacé par le CIEL) :
+   
+   - **Taux d'emploi à 6 mois : 50 %**
+   - **Taux d'emploi à 12 mois : 47 %**
+   - **Poursuite d'études : 45 %**
+   
+   Ces chiffres concernent la promotion cumulée 2023-2024 du lycée polyvalent Jules Ferry. Autrement dit, environ la moitié des sortants sont en emploi dans l'année qui suit, et près d'un sur deux poursuit ses études (licence pro, BUT, école d'ingénieurs, etc.).
+   
+   **À savoir aussi sur cette formation**
+   
+   - Formation publique et sélective : taux d'accès de 15 % à la session 2025 (part des candidats ayant reçu une proposition).
+   - 29 places par an (capacité affichée, session 2025).
+   - Elle existe aussi en apprentissage au même lycée, avec 10 places.
+   
+   Si tu veux, je peux te chercher les suites d'études typiques après ce BTS (licences professionnelles, BUT, écoles) dans le secteur de Versailles.
+
+=== M3.2 : Et pour l'option électronique et réseaux, dans le même lycée ?  (erreur=None)
+   -> trouver_formation {"commune": "Versailles", "texte": "BTS CIEL électronique et réseaux", "types": ["bts"]}
+   -> lire_fiche {"id": "psup:10056"}
+   retirées: [] | vérif: [['adosses', 'mal_nommes'], ['adosses']]
+   ---
+   Voici ce que je trouve pour le BTS CIEL option B « Électronique et réseaux » du lycée Jules Ferry à Versailles.
+   
+   **Insertion après ce BTS**
+   
+   Aucun chiffre d'insertion n'est encore publié pour le BTS CIEL lui-même : les données InserJeunes disponibles portent sur son prédécesseur, le **BTS Systèmes numériques (SN) option B « électronique et communications »** (dernière session en 2024). Pour ce BTS SN, promotion cumulée 2023-2024 du lycée polyvalent Jules Ferry :
+   
+   - **Insertion, taux d'emploi à 6 mois : 50 %**
+   - **Insertion, taux d'emploi à 12 mois : 61 %**
+   - **Poursuite d'études : 28 %**
+   
+   **Comparaison avec l'option A (informatique et réseaux)**
+   
+   Les chiffres de l'option A sont eux aussi ceux du BTS Systèmes numériques (SN) option A « informatique et réseaux », prédécesseur du BTS CIEL option A, promotion cumulée 2023-2024 du même lycée :
+   
+   | | BTS SN option A (info et réseaux) | BTS SN option B (élec et communications) |
+   |---|---|---|
+   | Taux d'emploi à 6 mois | 50 % | 50 % |
+   | Taux d'emploi à 12 mois | 47 % | 61 % |
+   | Poursuite d'études | 45 % | 28 % |
+   
+   Concrètement : les sortants du BTS SN option B entrent plus souvent sur le marché du travail (61 % en emploi à 12 mois, et seulement 28 % poursuivent leurs études), tandis que ceux du BTS SN option A poursuivent beaucoup plus souvent leurs études (45 %), ce qui explique leur taux d'emploi plus bas à 12 mois — beaucoup sont encore en formation.
+   
+   À noter aussi : l'option B est un peu moins sélective à l'entrée (taux d'accès de 31 % à la session 2025, contre 15 % pour l'option A), avec la même capacité de 29 places.
+   
+   Veux-tu que je regarde les suites d'études possibles après l'une ou l'autre de ces options ?
+
+=== M4.1 : Combien y a-t-il de BTS SIO en France ?  (erreur=None)
+   -> chercher_formations {"filieres": ["Services informatiques aux organisations"], "limite": 5, "types": ["bts"]}
+   retirées: [] | vérif: []
+   ---
+   Il y a **416 BTS SIO** (Services informatiques aux organisations) en France, d'après ma base Parcoursup pour la session 2025.
+   
+   Si tu veux, je peux t'en faire une liste filtrée par région ou par ville, ou te montrer les plus accessibles (celles avec le taux d'accès le plus élevé). Tu cherches dans une zone en particulier ?
+
+=== M5.1 : Je cherche un BTS CIEL près d'Albi, il y a de l'emploi après ?  (erreur=None)
+   -> chercher_formations {"intitule_contient": "CIEL", "pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 80}", "types": ["bts"]}
+   -> mettre_a_jour_profil {"commune": "Albi"}
+   -> lire_fiche {"ids": ["psup:10260", "psup:10263", "psup:50456"]}
+   retirées: [] | vérif: [['adosses']]
+   ---
+   Oui, il y a du choix autour d'Albi, et j'ai des chiffres d'insertion pour le lycée le plus proche.
+   
+   ## Les BTS CIEL près d'Albi
+   
+   J'en ai trouvé **25 dans un rayon de 80 km** (liste tronquée aux 20 premières). Les plus proches :
+   
+   **À Albi même — Lycée Louis Rascol (public, formation sélective)** :
+   - **Option A : Informatique et réseaux** : 30 places (session 2025), 427 candidats ont postulé, taux d'accès de 53 % (session 2025) — c'est-à-dire la part des candidats qui ont reçu une proposition
+   - **Option B : Électronique et réseaux** : 24 places, 183 candidats ont postulé, taux d'accès de 74 %
+   - Les deux existent aussi **en apprentissage** : option A (5 places) et option B (5 places)
+   
+   **Un peu plus loin** :
+   - Lycée De La Salle à Castres (37 km, privé) : 15 places, taux d'accès non publié pour cette formation
+   - Gragnague (52 km), Rodez (58 km), Montauban (62 km), puis la région toulousaine (65 km et plus), en formation initiale comme en apprentissage
+   
+   ## L'emploi après
+   
+   Pour Louis Rascol, les chiffres InserJeunes (promotion cumul 2023-2024) portent sur le **BTS systèmes numériques, le prédécesseur du CIEL** (dernière session en 2024) :
+   - **Option A** : taux d'emploi à 6 mois de 38 %, à 12 mois de 59 %, et 44 % de poursuite d'études
+   - **Option B** : taux d'emploi à 6 mois de 46 %, à 12 mois de 64 %, et 39 % de poursuite d'études
+   
+   Autrement dit : une partie des diplômés trouve un emploi rapidement, et une autre poursuit en licence pro ou école d'ingénieurs. Pour Castres, l'insertion n'est pas encore publiée : le BTS CIEL y ouvre sa première session en 2025, et InserJeunes ne publie pas encore ce diplôme.
+   
+   Tu penches plutôt pour l'option A (informatique et réseaux) ou l'option B (électronique et réseaux) ?
+
+######## reponses_rebanc_b26_v2i_passe3.json empreinte 2d580ad92793 / 943d7a1d9d2d facturé 0.098339 arrêt None
+
+=== M1.1 : Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?  (erreur=None)
+   -> chercher_formations {"intitule_contient": "cybersécurité", "types": ["cs"]}
+   -> metiers {"id": "psup:40058"}
+   retirées: [] | vérif: []
+   ---
+   D'après les fiches officielles de l'Onisep, le certificat de spécialisation (CS) cybersécurité — un diplôme national d'un an, de niveau bac + 1 — est indiqué comme formation minimale pour deux métiers :
+   
+   - **installateur/trice en télécoms** (niveau d'accès au métier : bac ou équivalent)
+   - **technicien/ne de maintenance en informatique** (niveau d'accès au métier : bac ou équivalent)
+   
+   Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+   
+   Deux précisions importantes :
+   
+   - « Formation minimale » veut dire que ce CS est l'un des diplômes qui permettent d'accéder à ces métiers, pas que les diplômés y vont tous : c'est une condition d'accès, pas le devenir des diplômés.
+   - Ces métiers sont accessibles aussi par d'autres voies (la fiche de technicien de maintenance en informatique en cite 18 formations au total), donc le CS cybersécurité est un chemin parmi d'autres, souvent choisi pour se spécialiser après un bac pro ou un BTS/BUT.
+   
+   Si tu veux, je peux te chercher les CS cybersécurité près de chez toi (il y en a 43 dans ma base, dans des lycées professionnels un peu partout en France) — dis-moi ta ville.
+   
+   Sources :
+   - Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+=== M2.1 : Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?  (erreur=None)
+   -> chercher_connaissance {"question": "certificat de spécialisation CS : quel diplôme, quelle durée, quel niveau ?", "theme": "T5"}
+   -> chercher_formations {"intitule_contient": "services numériques aux organisations", "types": ["cs"]}
+   -> lire_fiche {"detail": true, "id": "psup:33625"}
+   retirées: [] | vérif: [['adosses']]
+   ---
+   Non, ce n'est pas un BTS. Le CS « Services numériques aux organisations » est un **certificat de spécialisation** : un diplôme national à part entière, mais plus court et d'un niveau différent du BTS.
+   
+   Concrètement, d'après la fiche d'une de ces formations :
+   - **Niveau de sortie : bac + 1** (alors qu'un BTS mène à bac + 2) ;
+   - **Durée : 1 an** pour la grande majorité des formations de ce type dans ma base (32 sur 33 ; une seule dure 2 ans) ;
+   - C'est une formation **sélective**, proposée sur Parcoursup, le plus souvent en lycée professionnel.
+   
+   À titre d'exemple sur la fiche que j'ai lue (Lycée Champlain, Chennevières-sur-Marne) : 24 places, taux d'accès de 19 % en session 2025, et 80 % des admis venaient d'un bac professionnel — ce type de formation s'adresse souvent à des bacheliers pro qui veulent se spécialiser en un an dans le numérique.
+   
+   J'en trouve 39 dans ma base (liste tronquée aux 20 premières), réparties dans toute la France. Si tu me dis dans quelle zone tu cherches, je peux te sortir celles près de chez toi.
+
+=== M3.1 : Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?  (erreur=None)
+   -> trouver_formation {"commune": "Versailles", "texte": "BTS CIEL informatique et réseaux", "types": ["bts"]}
+   -> lire_fiche {"detail": true, "id": "psup:10053"}
+   -> lire_fiche {"detail": true, "id": "psup_app:10057"}
+   retirées: [] | vérif: [['adosses', 'mal_nommes'], ['adosses']]
+   ---
+   Voici ce que je trouve pour le BTS CIEL option A « Informatique et réseaux » du lycée Jules Ferry à Versailles.
+   
+   **En voie scolaire**, l'insertion publiée pour ce lycée porte en réalité sur le **BTS Systèmes numériques (SN) option A : informatique et réseaux**, le prédécesseur de ce BTS CIEL (dernière session du SN en 2024) :
+   
+   - **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option)) : 50 %**
+   - **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option)) : 47 %**
+   - **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option)) : 45 %**
+   
+   Le BTS CIEL étant trop récent, l'insertion n'est pas encore mesurée sur ses propres diplômés : ces trois chiffres sont ceux du BTS SN option A, qui préparait aux mêmes métiers, et non du BTS CIEL lui-même.
+   
+   À retenir : environ un diplômé du BTS SN de ce lycée sur deux est en emploi dans les 6 mois après le diplôme, et près de la moitié (45 %) poursuit ses études plutôt que d'entrer directement dans la vie active.
+   
+   **En apprentissage**, je n'ai pas de chiffre d'insertion : les données InserJeunes pour les lycées ne couvrent que la voie scolaire, donc l'insertion de la version en apprentissage n'est pas publiée dans ma base. Ce n'est pas un zéro, c'est une absence de donnée.
+   
+   Si tu veux, je peux te chercher quelles formations viser en poursuite d'études après ce BTS, ou comparer ce lycée avec d'autres BTS CIEL de la région parisienne.
+
+=== M3.2 : Et pour l'option électronique et réseaux, dans le même lycée ?  (erreur=None)
+   -> trouver_formation {"commune": "Versailles", "texte": "BTS CIEL électronique et réseaux"}
+   -> lire_fiche {"id": "psup:10056"}
+   retirées: [] | vérif: [['adosses']]
+   ---
+   Voici ce que je trouve pour le BTS CIEL option B « Électronique et réseaux » du lycée Jules Ferry à Versailles.
+   
+   Comme pour l'option A, le BTS CIEL est trop récent pour avoir ses propres chiffres : l'insertion publiée porte sur son prédécesseur, le **BTS Systèmes numériques (SN) option B : électronique et communications** (dernière session du SN en 2024) :
+   
+   - **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option)) : 50 %**
+   - **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option)) : 61 %**
+   - **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systemes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option)) : 28 %**
+   
+   **La différence avec l'option A est nette** : à 6 mois, l'emploi est le même (50 %), mais à 12 mois l'option B fait mieux (61 % contre 47 %), et surtout ses diplômés entrent beaucoup plus directement dans la vie active : seulement 28 % poursuivent leurs études, contre 45 % pour l'option A. L'option A se présente plutôt comme un tremplin vers la poursuite d'études, l'option B comme une voie d'insertion professionnelle plus directe.
+   
+   **En apprentissage**, comme pour l'option A : l'insertion n'est pas publiée dans ma base (les données InserJeunes des lycées couvrent la voie scolaire), ce n'est pas un zéro.
+   
+   Veux-tu que je regarde quelles poursuites d'études sont possibles après l'option B, ou que je compare les deux options sur d'autres chiffres (taux d'accès, places, profils des admis) ?
+
+=== M4.1 : Combien y a-t-il de BTS SIO en France ?  (erreur=None)
+   -> chercher_formations {"filieres": ["Services informatiques aux organisations"], "limite": 1, "types": ["bts"]}
+   retirées: [] | vérif: []
+   ---
+   J'en trouve **416 BTS SIO** (Services informatiques aux organisations) dans ma base Parcoursup, pour la session 2025. C'est l'un des BTS les plus répandus en France.
+   
+   Si tu veux, je peux te les filtrer par ville ou par département, ou te montrer les plus accessibles selon ton profil. Tu es en quelle voie de bac, et dans quelle région ?
+
+=== M5.1 : Je cherche un BTS CIEL près d'Albi, il y a de l'emploi après ?  (erreur=None)
+   -> chercher_formations {"filieres": ["CIEL"], "limite": 20, "pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 100}", "tri": "{\"champ\": \"distance\", \"sens\": \"
+   -> lister_valeurs {"champ": "filiere", "types": ["bts"]}
+   -> lire_fiche {"ids": ["psup:10260", "psup:10263", "psup_app:19851", "psup_app:19849"]}
+   -> mettre_a_jour_profil {"interets": ["informatique", "cybersécurité", "réseaux", "électronique"], "zone_visee": ["Albi"]}
+   retirées: [] | vérif: [['adosses']]
+   ---
+   Oui, il y a du BTS CIEL directement à Albi, au lycée Louis Rascol, dans les deux options :
+   
+   **À Albi même (lycée Louis Rascol, public, formation sélective)**
+   - BTS CIEL option A « Informatique et réseaux » : 30 places (session 2025), 427 candidats ont postulé, taux d'accès de 53 % (session 2025) — c'est la part des candidats qui ont reçu une proposition, pas tes chances personnelles.
+   - BTS CIEL option B « Électronique et réseaux » : 24 places (session 2025), 183 candidats ont postulé, taux d'accès de 74 % (session 2025).
+   - Les deux existent aussi en apprentissage : option A et option B, avec 5 places chacune (session 2025).
+   
+   **Un peu plus loin** (j'ai trouvé 28 formations dans un rayon de 100 km, la liste est tronquée aux 20 premières) : Castres à 37 km (lycée De La Salle, option A), Rodez à 58 km (lycée Charles Carnus, option A, taux d'accès 81 %), Montauban à 62 km, puis la région toulousaine.
+   
+   **Sur l'emploi après** : pour le BTS CIEL d'Albi lui-même, les données d'insertion publiées portent sur son prédécesseur, le BTS Systèmes numériques (dernière session en 2024, remplacé par le CIEL). Pour les promotions cumulées 2023-2024 du lycée Rascol :
+   - ancienne option A (informatique et réseaux) : taux d'emploi à 6 mois de 38 %, à 12 mois de 59 %, et 44 % de poursuite d'études ;
+   - ancienne option B (électronique et communications) : taux d'emploi à 6 mois de 46 %, à 12 mois de 64 %, et 39 % de poursuite d'études.
+   
+   Autrement dit, une grosse part des diplômés continue en licence pro ou école d'ingénieurs plutôt que d'entrer directement dans la vie active — c'est courant après un BTS. Pour les formations en apprentissage, l'insertion n'est pas publiée dans les jeux de données que je lis.
+   
+   Tu es plutôt attiré par l'informatique et les réseaux (option A) ou l'électronique (option B) ?
+
+TOTAL facturé : 0.3541 USD

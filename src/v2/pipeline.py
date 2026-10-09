@@ -158,7 +158,7 @@ def _est_depassement(e: Exception) -> bool:
 TYPES_PHRASE = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT", "bts": "BTS",
                 "cpge": "prépas (CPGE)", "cupge": "prépas universitaires", "ifsi": "IFSI",
                 "diplome_sante": "diplômes paramédicaux", "ecole_ingenieur": "écoles d'ingénieurs",
-                "titre_pro": "titres professionnels"}
+                "titre_pro": "titres professionnels", "cs": "certificats de spécialisation"}
 CHAMPS_PHRASE = {"type": "les types de formation", "filiere": "les filières", "region": "les régions",
                  "departement": "les départements", "region_academique": "les régions académiques",
                  "secteur_master": "les secteurs de master"}
