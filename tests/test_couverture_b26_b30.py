@@ -144,7 +144,9 @@ def test_m2_catalogue_v2i_change_seulement_par_cs():
 def test_m3_d2_dit_les_39_fiches_et_leur_unite(v2i):
     t = chercher(v2i, intitule_contient="services numériques aux organisations", types=["bts"], limite=5)
     assert _compte(t) == 0
-    ligne = t.splitlines()[-1]
+    # Lot ménage, M3 (09/10) : sur un résultat vide, la ligne passe avant la consigne d'élargir ; elle n'est plus la
+    # dernière (critère C11 de docs/couverture/menage/CRITERE-menage.md).
+    ligne = next(x for x in t.splitlines() if x.startswith("Certificats de spécialisation :"))
     assert ligne.startswith(f"Certificats de spécialisation : 39 fiche(s) de la filière « {SNO} »")
     assert PAS_DES_LYCEES in ligne and "« cs »" in ligne
 

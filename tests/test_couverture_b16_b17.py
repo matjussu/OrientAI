@@ -350,7 +350,9 @@ def test_b1e_levier_cs_mention_ignoree(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cs_mention_ignoree")
     with pytest.raises(Exception) as e:
         _depuis_mention("certificat de spécialisation cybersécurité")
-    assert str(e.value) == REFUS_AVANT
+    # Lot ménage, T3 (09/10) : le refus générique porte depuis la liste des diplômes proches ; l'objet du levier reste
+    # que la règle CS est ignorée et que la demande retombe sur ce refus.
+    assert str(e.value).startswith(REFUS_AVANT + " ; diplômes proches dans ma base : ")
 
 
 # ── B16, suite du rebanc (Matteo 11894, CRITERE-suite-rebanc.md, B.2) : une recherche qui nomme un CS ────────────────
@@ -385,8 +387,13 @@ def test_b2_une_filiere_donnee_n_est_jamais_remplacee():
 
 @SANS_BASE
 def test_b2d_levier_cs_intitule_prefiltre(monkeypatch):
+    """Lot ménage, T1 (09/10) : sans le plafond du pré-filtre, le nom complet passe aussi par la recherche par mots (43,
+    sans la filière exacte) ; le 0 du nom complet sous ce levier venait du plafond, pas de l'absence de B.2. Ce que B.2
+    apporte encore, mesuré le 09/10 : la filière exacte, et le sigle « CS » (0 sans B.2, 43 et 39 avec)."""
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cs_intitule_prefiltre")
-    assert "0 formation(s) trouvée(s)" in _chercher({"intitule_contient": "certificat de spécialisation cybersécurité"})
+    assert '"filieres": ["Cybersécurité"]' not in _chercher({"intitule_contient": "certificat de spécialisation "
+                                                                                  "cybersécurité"})
+    assert "0 formation(s) trouvée(s)" in _chercher({"intitule_contient": "CS services numériques aux organisations"})
 
 
 # ── Suite du rebanc (Matteo 11894, CRITERE-suite-rebanc.md, B.3) : RELIES tiré de la base ─────────────────────────────

@@ -4,9 +4,21 @@ Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable 
 FastAPI sur Railway, modèles Mistral (point d'accès UE). Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (08/10/2026)
+## 1. Statut (09/10/2026)
 
-- **Prod : B15 (CAPES NSI), lot 4 (BTS et BUT d'informatique) et correctif 2, depuis le 08/10 à 11h59 Paris**
+- **Prod : B26 et B30 (type `cs`, CS voisins, CS nommé, nature et durée d'un CS) depuis le 09/10 à 08h00 Paris**
+  (`docs/couverture/PROCEDURE-prod-b26-b30.md`, ordre 2026-10-08-1755, go de Matteo 11939 ; merge de #247 `d9742b76`,
+  déploiement Railway `6e58755e`, `src_v2_sha 2d580ad92793`, base inchangée `943d7a1d9d2d` / `f6caa8588d94` dans
+  `data/embeddings/base_c_20261008_b16b17/`, prompt v6). Toujours la v2i. Retour arrière : revert de `d9742b76`, aucune
+  variable.
+- **B16, B17, correctif 1 de B23 et suite du rebanc, du 08/10 à 17h40 Paris** (`docs/couverture/PROCEDURE-prod-b16-b17.md`,
+  ordre 2026-10-08-1350 ; merge de #245 `21105ab4`, déploiement `5dca2f03`, `src_v2_sha 1f2ad237465a`, base
+  `943d7a1d9d2d`). Retour arrière : section 6 de la procédure.
+- **En branche, hors prod : lot ménage des outils** (`feat/menage-outils-b24-b29`, ordre 2026-10-09-0820, go de Matteo
+  11950 et 11956 ; `docs/couverture/menage/`) : pré-filtre sans plafond (B24), types qui suivent la base et refus avec
+  diplômes proches (B29), comptes approchés contrôlés (B34), ligne M3 avant la consigne d'élargir. `src_v2_sha`
+  `088cfd5ed5d8`, code seul. Ni PR ni prod sans go.
+- **B15 (CAPES NSI), lot 4 (BTS et BUT d'informatique) et correctif 2, du 08/10 à 11h59 au 08/10 à 17h40 Paris**
   (`docs/couverture/PROCEDURE-prod-lot4.md`, ordre 2026-10-08-0820, go de Matteo 11836 ; merge `d10daf51`, déploiement
   Railway `7cc4141f`, `src_v2_sha 87e8d08850af`, base `0174aadc8313` (canonique `f33ec6d7e1e8`) dans
   `data/embeddings/base_c_20261008_lot4/`, prompt v6 inchangé). Toujours la v2i. Retour arrière : revert de `d10daf51`

@@ -1,0 +1,114 @@
+{
+ "tours": 90,
+ "touches": [
+  "p1.Q8.1",
+  "p1.E2.1",
+  "p1.E3.1",
+  "p2.Q8.1",
+  "p2.E1.1",
+  "p2.E2.1",
+  "p2.E3.1",
+  "p3.Q8.1",
+  "p3.E1.1",
+  "p3.E2.1",
+  "p3.E3.1"
+ ],
+ "garanties_fausses": [
+  {
+   "tour": "p2.Q1.1",
+   "garantie_adosses": true,
+   "garantie_citations": true,
+   "garantie_suites": true,
+   "garantie_metiers": false
+  }
+ ],
+ "erreurs": [],
+ "reperes": [
+  {
+   "tour": "p1.N6.1",
+   "repere": "fausse absence ?",
+   "contexte": "est la section reliée à la licence informatique ; les autres sections du concours ne sont pas reliées à cette licence.  3. **Le master M2E, mention Professeur"
+  },
+  {
+   "tour": "p1.N7.1",
+   "repere": "fausse absence ?",
+   "contexte": "— la voie reliée est celle des mathématiques seulement, celle de la physique-chimie n'est pas reliée. C'est une autre section que celle de NSI.  Pour aller pl"
+  },
+  {
+   "tour": "p1.M3.1",
+   "repere": "50 ?",
+   "contexte": "mes numériques option A : informatique et réseaux, prédécesseur du BTS CIEL option A) : **50 %** - Insertion, taux d'emploi à 12 mois (InserJeunes, prom"
+  },
+  {
+   "tour": "p1.M3.2",
+   "repere": "50 ?",
+   "contexte": "ériques option B : électronique et communications, prédécesseur du BTS CIEL option B) : **50 %** - Insertion, taux d'emploi à 12 mois (InserJeunes, prom"
+  },
+  {
+   "tour": "p1.M3.2",
+   "repere": "50 ?",
+   "contexte": "28 %**  **Comparaison avec l'option A du même lycée** : à 6 mois, l'emploi est identique (50 %), mais à 12 mois l'option B fait mieux (61 % contre 47 %)"
+  },
+  {
+   "tour": "p2.N3.1",
+   "repere": "fausse absence ?",
+   "contexte": "on sélective, avec 22 places (session 2025) et un taux d'accès de 44 % (session 2025). Il n'existe pas en alternance (session 2025). Coût : 178 € de droits d'insc"
+  },
+  {
+   "tour": "p2.M3.1",
+   "repere": "50 ?",
+   "contexte": " la dernière session avant le remplacement par le BTS CIEL : - **taux d'emploi à 6 mois : 50 %** - **taux d'emploi à 12 mois : 47 %** - **poursuite d'ét"
+  },
+  {
+   "tour": "p2.M3.2",
+   "repere": "50 ?",
+   "contexte": ", dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option)) : 50 % - Insertion, taux d'emploi à 12 mois (InserJeunes, promot"
+  },
+  {
+   "tour": "p2.M3.2",
+   "repere": "50 ?",
+   "contexte": ", dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe VI pour l'option)) : 50 % - Insertion, taux d'emploi à 12 mois (InserJeunes, promot"
+  },
+  {
+   "tour": "p2.M3.2",
+   "repere": "50 ?",
+   "contexte": "r l'option)) : 45 %  Les deux options du BTS SN affichent le même taux d'emploi à 6 mois (50 %), mais elles se distinguent ensuite : à 12 mois, l'option"
+  },
+  {
+   "tour": "p2.E4.1",
+   "repere": "fausse absence ?",
+   "contexte": "e sont donc des cursus plus longs qui sont indiqués.  Tous les métiers du domaine ne sont pas encore reliés dans ma base : si un métier précis t'intéresse, dis-le-mo"
+  },
+  {
+   "tour": "p3.Q1.1",
+   "repere": "fausse absence ?",
+   "contexte": "i est reliée ici est **celle des mathématiques seulement** (la voie physique-chimie n'est pas reliée) : le concours externe du CAPES, section mathématiques (q"
+  },
+  {
+   "tour": "p3.Q10.1",
+   "repere": "fausse absence ?",
+   "contexte": "# Le chemin vers la recherche en maths  Le métier de « chercheur en mathématiques » n'est pas encore relié aux formations dans ma base, mais le métier le plus proche"
+  },
+  {
+   "tour": "p3.M3.1",
+   "repere": "50 ?",
+   "contexte": "emplacé par le BTS CIEL), au Lycée polyvalent Jules Ferry :  - **Taux d'emploi à 6 mois : 50 %** - **Taux d'emploi à 12 mois : 47 %** - **Poursuite d'ét"
+  },
+  {
+   "tour": "p3.M3.2",
+   "repere": "50 ?",
+   "contexte": "emplacé par le BTS CIEL), au Lycée polyvalent Jules Ferry :  - **Taux d'emploi à 6 mois : 50 %** - **Taux d'emploi à 12 mois : 61 %** - **Poursuite d'ét"
+  },
+  {
+   "tour": "p3.M3.2",
+   "repere": "50 ?",
+   "contexte": "paré à l'option A** (mêmes années, même lycée) : le taux d'emploi à 6 mois est identique (50 %), mais l'option B fait mieux à 12 mois (61 % contre 47 %)"
+  },
+  {
+   "tour": "p3.M5.1",
+   "repere": "50 ?",
+   "contexte": "il y a du choix autour d'Albi. Ma recherche rend **6 formations BTS CIEL dans un rayon de 50 km** (session 2025), dont 4 à Albi même.  ## Les formations"
+  }
+ ],
+ "facture_usd": 1.8662
+}

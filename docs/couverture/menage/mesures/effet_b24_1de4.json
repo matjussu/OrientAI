@@ -1,0 +1,3661 @@
+{
+ "code": "<git archive>/src/v2/outils.py",
+ "base": "base_etape_c.sqlite",
+ "appels_intitule": 277,
+ "en_erreur": 1,
+ "compte_change_par_le_plafond": 22,
+ "faux_zero": [
+  {
+   "arguments": {
+    "intitule_contient": "services numériques",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 39,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Services numériques aux organisations",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 39,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "Services numériques aux organisations",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 7,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "licence professionnelle"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 4,
+   "texte_change": true
+  }
+ ],
+ "compte_sous_estime": [
+  {
+   "arguments": {
+    "intitule_contient": "MPSI",
+    "limite": 5,
+    "types": [
+     "cpge"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 124,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "informatiques aux organisations",
+    "limite": 5,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 416,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "services informatiques aux organisations",
+    "limite": 3,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 32,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 416,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Sciences Appliquées",
+    "limite": 20
+   },
+   "compte_plafond": 14,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 51,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 458,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "sport",
+    "limite": 20
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 53,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "limite": 1,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 458,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "Portail Mathématiques",
+    "limite": 50,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 9,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "Portail",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 61,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "Portail Math",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 9,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "TSI",
+    "limite": 20,
+    "types": [
+     "cpge"
+    ]
+   },
+   "compte_plafond": 25,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 48,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "Portail Mathématiques",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 9,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cyber",
+    "limite": 20
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 510,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "limite": 20,
+    "tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 458,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cybersécurité",
+    "limite": 20
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 510,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Langues étrangères appliquées",
+    "limite": 5,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 9,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 11,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "TSI",
+    "types": [
+     "cpge"
+    ]
+   },
+   "compte_plafond": 25,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 48,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "mathématiques et informatique",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 19,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 94,
+   "texte_change": true
+  }
+ ],
+ "au_moins_dit_parmi_les_changes": 0,
+ "texte_change_sans_compte_change": [
+  {
+   "arguments": {
+    "intitule_contient": "services numériques aux organisations",
+    "limite": 5,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "sage-femme",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "sage",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": true
+  }
+ ],
+ "identiques": 252,
+ "lignes": [
+  {
+   "arguments": {
+    "intitule_contient": "actuari",
+    "limite": 30
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "actuariat",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "actu",
+    "limite": 20
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "assurance",
+    "limite": 20
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "actu",
+    "limite": 10
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "MPSI",
+    "limite": 5,
+    "types": [
+     "cpge"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 124,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "services numériques",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 39,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 50}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 6,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 6,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "certificat de spécialisation cybersécurité",
+    "limite": 20
+   },
+   "compte_plafond": 43,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 43,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cybersécurité",
+    "limite": 50,
+    "types": [
+     "titre_pro"
+    ]
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "services numériques aux organisations",
+    "limite": 5,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "informatiques aux organisations",
+    "limite": 5,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 416,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cybersécurité",
+    "types": [
+     "titre_pro"
+    ]
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Services numériques aux organisations",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 39,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "Services numériques aux organisations",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 7,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "numériques",
+    "limite": 50
+   },
+   "compte_plafond": 44,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 44,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "numériques aux organisations",
+    "limite": 20
+   },
+   "compte_plafond": 39,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 39,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Versailles"
+    ],
+    "intitule_contient": "CIEL"
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 4,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Versailles"
+    ],
+    "intitule_contient": "CIEL",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 4,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "solutions numériques",
+    "limite": 10,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "numériques aux organisations",
+    "limite": 5
+   },
+   "compte_plafond": 39,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 39,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Solutions numériques",
+    "limite": 5
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "services numériques",
+    "types": [
+     "cs"
+    ]
+   },
+   "compte_plafond": 39,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 39,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "services numériques aux organisations",
+    "types": [
+     "cs"
+    ]
+   },
+   "compte_plafond": 39,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 39,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "services informatiques aux organisations",
+    "limite": 3,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 32,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 416,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cybersécurité",
+    "types": [
+     "cs"
+    ]
+   },
+   "compte_plafond": 43,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 43,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "pres_de": "{\"commune\": \"Albi\", \"rayon_km\": 80}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 25,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 25,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cyber",
+    "types": [
+     "cs"
+    ]
+   },
+   "compte_plafond": 43,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 43,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "departements": [
+     "972"
+    ],
+    "intitule_contient": "numérique",
+    "limite": 50
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "mathématiques",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 4,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "informatique",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 10,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 10,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "électro",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 5,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 5,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "électric",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "INSA",
+    "types": [
+     "ecole_ingenieur"
+    ],
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Sciences Appliquées",
+    "limite": 20
+   },
+   "compte_plafond": 14,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 51,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "psychologie",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "psychologie",
+    "limite": 50,
+    "pres_de": "{\"commune\": \"Paris\", \"rayon_km\": 30}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 4,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "vétérinaire",
+    "limite": 30
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "architecture",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "aéronautique",
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "aero",
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "aéro",
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "spatial",
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "chimie",
+    "types": [
+     "but"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Rennes"
+    ],
+    "intitule_contient": "ECG",
+    "types": [
+     "cpge"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Rennes"
+    ],
+    "intitule_contient": "MIASHS"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "UX",
+    "types": [
+     "titre_pro"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "STAPS",
+    "types": [
+     "las"
+    ]
+   },
+   "compte_plafond": 16,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 16,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapie",
+    "limite": 20
+   },
+   "compte_plafond": 15,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 15,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 8,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 8,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "regions": [
+     "Bretagne"
+    ],
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 23,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 23,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 458,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Villeurbanne"
+    ],
+    "filieres": [
+     "Informatique"
+    ],
+    "intitule_contient": "Mathématiques / Informatique",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Villeurbanne"
+    ],
+    "intitule_contient": "Mathématiques / Informatique",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "informatique",
+    "pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 50}",
+    "types": [
+     "titre_pro"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 12,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 12,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Orthophonie",
+    "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 300}"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Orthophonie"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "électroradiologie",
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "imagerie médicale",
+    "limite": 50
+   },
+   "compte_plafond": 36,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 36,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "psychomotric"
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kiné",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "masso",
+    "limite": 10,
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapie",
+    "limite": 50,
+    "types": [
+     "diplome_sante"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "maïeutique",
+    "limite": 50,
+    "pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 300}",
+    "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "sage-femme",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "diététique",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 100}"
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergothérapie",
+    "limite": 30,
+    "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergo",
+    "limite": 30,
+    "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+   },
+   "compte_plafond": 9,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 9,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "departements": [
+     "59"
+    ],
+    "intitule_contient": "MIASHS"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "MIASHS",
+    "limite": 50
+   },
+   "compte_plafond": 10,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 10,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "departements": [
+     "59"
+    ],
+    "intitule_contient": "sciences humaines et sociales",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "manipulateur",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+    "types": [
+     "diplome_sante"
+    ]
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "imagerie",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+    "types": [
+     "diplome_sante"
+    ]
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Montpellier"
+    ],
+    "intitule_contient": "double licence",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Grenoble"
+    ],
+    "intitule_contient": "math",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "informatique",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 100}",
+    "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+   },
+   "compte_plafond": 36,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 36,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "MP2I",
+    "limite": 10,
+    "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 150}",
+    "types": [
+     "cpge"
+    ]
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "informatique",
+    "limite": 15,
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 10,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 10,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "informatique",
+    "limite": 15,
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+    "types": [
+     "ecole_ingenieur"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "INSA Lyon",
+    "types": [
+     "ecole_ingenieur"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Villeurbanne",
+     "Lyon"
+    ],
+    "intitule_contient": "INSA",
+    "types": [
+     "ecole_ingenieur"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "électr",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 20}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "électrotechnique",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "électrotechnique",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "DNMADE",
+    "limite": 10
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "arts plastiques",
+    "limite": 10,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "psychologie",
+    "types": [
+     "las"
+    ]
+   },
+   "compte_plafond": 22,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 22,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "STAPS",
+    "limite": 20
+   },
+   "compte_plafond": 18,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 18,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "sport",
+    "limite": 20
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 53,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "sport",
+    "limite": 20,
+    "types": [
+     "but",
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "animation",
+    "limite": 20,
+    "types": [
+     "but",
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "EFREI",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "EFREI",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "vétérinaire",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "GEA",
+    "limite": 10,
+    "types": [
+     "but"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "économie et gestion",
+    "limite": 20,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "sciences des organisations",
+    "limite": 10,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "SLAM",
+    "limite": 20,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "aéronautique",
+    "limite": 50,
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Nantes"
+    ],
+    "intitule_contient": "architecture",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "archi",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "MIASHS",
+    "limite": 10
+   },
+   "compte_plafond": 10,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 10,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "audiovisuel",
+    "limite": 10,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cinéma",
+    "limite": 5,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "marketing digital",
+    "types": [
+     "titre_pro"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "gestion des entreprises",
+    "limite": 10,
+    "types": [
+     "but"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "DCG",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Psychologie",
+    "limite": 20,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 23,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 23,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "masso-kinésithérapie",
+    "limite": 20,
+    "types": [
+     "diplome_sante"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapie",
+    "limite": 20,
+    "types": [
+     "diplome_sante"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "informatique",
+    "limite": 5,
+    "types": [
+     "ecole_ingenieur"
+    ]
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Villeurbanne"
+    ],
+    "intitule_contient": "Informatique",
+    "limite": 20,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Toulouse"
+    ],
+    "intitule_contient": "INSA",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Toulouse"
+    ],
+    "intitule_contient": "ingénieur INSA",
+    "limite": 20,
+    "types": [
+     "ecole_ingenieur"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Nantes"
+    ],
+    "intitule_contient": "informatique",
+    "types": [
+     "but"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "math",
+    "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 5,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 5,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 60}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 11,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 11,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "limite": 1,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 458,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Grenoble"
+    ],
+    "intitule_contient": "accès santé",
+    "types": [
+     "las"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "orthophonie",
+    "limite": 50
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kiné",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Toulouse"
+    ],
+    "intitule_contient": "STAPS",
+    "limite": 20,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapie",
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kiné",
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapeute"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "psychomotric",
+    "pres_de": "{\"commune\": \"Paris\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "électroradiologie",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "imagerie médicale",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergothérapie",
+    "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "maïeutique"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "diététique",
+    "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+    "types": [
+     "but"
+    ]
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "2e année",
+    "pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 60}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Nancy"
+    ],
+    "intitule_contient": "math",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapie",
+    "limite": 50,
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+    "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergothérapie",
+    "limite": 50,
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+    "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "masseur",
+    "limite": 50,
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+    "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergothérapeute",
+    "limite": 50,
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+    "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+   },
+   "compte_plafond": 5,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 5,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "MIASHS",
+    "regions": [
+     "Hauts-de-France"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "sciences humaines",
+    "regions": [
+     "Hauts-de-France"
+    ]
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "Portail Mathématiques",
+    "limite": 50,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 9,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "departements": [
+     "972"
+    ],
+    "intitule_contient": "informat",
+    "limite": 50
+   },
+   "compte_plafond": 10,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 10,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "departements": [
+     "972"
+    ],
+    "intitule_contient": "numéri",
+    "limite": 50
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "departements": [
+     "972"
+    ],
+    "intitule_contient": "développeur",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 5,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 5,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "manipulateur",
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "imagerie",
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "électroradiologie",
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Montpellier"
+    ],
+    "intitule_contient": "mathématiques et informatique"
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "Double licence",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 12,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 12,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "Portail",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 61,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "Portail Math",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 9,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Nantes"
+    ],
+    "intitule_contient": "Informatique",
+    "types": [
+     "but"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Montpellier"
+    ],
+    "intitule_contient": "math",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 4,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cyber",
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 60}"
+   },
+   "compte_plafond": 13,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 13,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 11,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 11,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 7,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 7,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "orthophonie"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kiné",
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "STAPS",
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapie",
+    "limite": 50
+   },
+   "compte_plafond": 15,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 15,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "masso",
+    "limite": 50
+   },
+   "compte_plafond": 7,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 7,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kiné",
+    "communes": [
+     "Toulouse"
+    ],
+    "limite": 20
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "maïeutique",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergothérapie",
+    "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}",
+    "types": [
+     "diplome_sante"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "diététique",
+    "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapie",
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+    "types": [
+     "diplome_sante"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergothérapie",
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+    "types": [
+     "diplome_sante"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapie",
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergothérapie",
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergothérapie",
+    "limite": 50
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 4,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "MIASHS"
+   },
+   "compte_plafond": 10,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 10,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "departements": [
+     "59",
+     "62"
+    ],
+    "intitule_contient": "économie",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "TSI",
+    "limite": 20,
+    "types": [
+     "cpge"
+    ]
+   },
+   "compte_plafond": 25,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 48,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "électr",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 5,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 5,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "électr",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 15,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 15,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "électr",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 100}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 13,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 13,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Lyon"
+    ],
+    "intitule_contient": "INSA",
+    "types": [
+     "ecole_ingenieur"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "INSA",
+    "types": [
+     "ecole_ingenieur"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Toulouse"
+    ],
+    "intitule_contient": "informatique",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 6,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 6,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Gestion des entreprises et des administrations",
+    "limite": 10,
+    "types": [
+     "but"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Nantes"
+    ],
+    "intitule_contient": "architecture"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "architecture",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "audiovisuel",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cinéma",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "marketing",
+    "limite": 20,
+    "types": [
+     "titre_pro"
+    ]
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "données",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 150}",
+    "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "MIASHS",
+    "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ECG",
+    "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+    "types": [
+     "cpge"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "comptabilité",
+    "limite": 30
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "paysage"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "paysagiste"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "STAPS",
+    "limite": 10,
+    "types": [
+     "las"
+    ]
+   },
+   "compte_plafond": 16,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 16,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapie",
+    "limite": 15
+   },
+   "compte_plafond": 15,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 15,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "orthophon",
+    "limite": 10
+   },
+   "compte_plafond": 23,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 23,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "professionnelle",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "licence professionnelle"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 4,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "manipulateur",
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+    "types": [
+     "diplome_sante"
+    ]
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "imagerie",
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+    "types": [
+     "diplome_sante"
+    ]
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "departements": [
+     "972"
+    ],
+    "intitule_contient": "informatique",
+    "limite": 50
+   },
+   "compte_plafond": 9,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 9,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "imagerie",
+    "limite": 50,
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "mathématiques",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 5,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 5,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Saint-Martin-d'Hères",
+     "Grenoble"
+    ],
+    "intitule_contient": "Accès Santé",
+    "types": [
+     "las"
+    ]
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "Portail Mathématiques",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 9,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cyber",
+    "limite": 20
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 510,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "limite": 20,
+    "tri": "{\"champ\": \"part_bac_pro\", \"sens\": \"desc\"}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": null,
+   "au_moins_dit": false,
+   "compte_sans_plafond": null,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "CIEL",
+    "limite": 20,
+    "tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 458,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Béziers"
+    ],
+    "intitule_contient": "math",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Mathématiques",
+    "pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 15}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 7,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 7,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "maïeutique",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 200}",
+    "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "informatique",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 12,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 12,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Montpellier"
+    ],
+    "intitule_contient": "double licence",
+    "session": "2025"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Montpellier"
+    ],
+    "intitule_contient": "math"
+   },
+   "compte_plafond": 6,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 6,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Beziers"
+    ],
+    "intitule_contient": "math"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cybersécurité",
+    "limite": 20
+   },
+   "compte_plafond": 50,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 510,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Grenoble"
+    ],
+    "intitule_contient": "BCPST",
+    "types": [
+     "cpge"
+    ]
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "informatique",
+    "limite": 50,
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 10,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 10,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "électrotechnique",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "intitule_contient": "maintenance systèmes",
+    "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "psych",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "DNMADE",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "arts plastiques",
+    "limite": 20,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Langues étrangères appliquées",
+    "limite": 5,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 9,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 11,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "Dauphine",
+    "limite": 20,
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "aéronautique",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "aero",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "audiovisuel",
+    "limite": 5,
+    "types": [
+     "bts"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ENSAI",
+    "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "MIASHS",
+    "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "économique et commerciale",
+    "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+    "types": [
+     "cpge"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "comptabilité",
+    "limite": 10
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "DCG",
+    "limite": 10
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "comptable",
+    "limite": 10
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "paysag",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Toulouse"
+    ],
+    "intitule_contient": "INSA",
+    "types": [
+     "ecole_ingenieur"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "mathématiques",
+    "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 5,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 5,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "cybersécurité",
+    "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 6,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 6,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "orthophonie",
+    "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 150}"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "orthophoniste"
+   },
+   "compte_plafond": 22,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 22,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "imagerie médicale",
+    "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Paris"
+    ],
+    "intitule_contient": "psychomotric",
+    "limite": 20
+   },
+   "compte_plafond": 2,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 2,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kiné",
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "STAPS",
+    "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapie",
+    "limite": 10
+   },
+   "compte_plafond": 15,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 15,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergothérapie",
+    "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 100}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergothérapeute",
+    "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+   },
+   "compte_plafond": 9,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 9,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "kinésithérapie",
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ergothérapie",
+    "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Angers"
+    ],
+    "intitule_contient": "professorat des écoles",
+    "limite": 20
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "departements": [
+     "59",
+     "62"
+    ],
+    "intitule_contient": "MIASHS"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "departements": [
+     "59",
+     "62"
+    ],
+    "intitule_contient": "sciences humaines",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 3,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 3,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "journalisme",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "presse",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "média",
+    "limite": 20
+   },
+   "compte_plafond": 1,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 1,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "apprentissage": true,
+    "departements": [
+     "59"
+    ],
+    "intitule_contient": "informatique",
+    "limite": 50
+   },
+   "compte_plafond": 20,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 20,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "TSI",
+    "types": [
+     "cpge"
+    ]
+   },
+   "compte_plafond": 25,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 48,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "électroradiologie",
+    "limite": 20
+   },
+   "compte_plafond": 28,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 28,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "imagerie médicale",
+    "limite": 20
+   },
+   "compte_plafond": 36,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 36,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "pilote",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "théâtre",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "art dramatique",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "spectacle",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "dramatique",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "électroradiologie",
+    "limite": 50
+   },
+   "compte_plafond": 28,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 28,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "aéronautique",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "aviation",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "ENAC",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "musique",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "conservatoire",
+    "limite": 20
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "math",
+    "pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 7,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 7,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "biolog",
+    "pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "informatique",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 100}",
+    "types": [
+     "licence",
+     "cupge",
+     "cpge",
+     "ecole_ingenieur"
+    ]
+   },
+   "compte_plafond": 4,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 4,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "communes": [
+     "Montpellier"
+    ],
+    "intitule_contient": "math",
+    "limite": 50
+   },
+   "compte_plafond": 6,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 6,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "mathématiques",
+    "limite": 50,
+    "pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 7,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 7,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "maïeutique",
+    "limite": 20,
+    "pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 150}"
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": false
+  },
+  {
+   "arguments": {
+    "intitule_contient": "sage",
+    "limite": 50
+   },
+   "compte_plafond": 0,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 0,
+   "texte_change": true
+  },
+  {
+   "arguments": {
+    "intitule_contient": "mathématiques et informatique",
+    "types": [
+     "licence"
+    ]
+   },
+   "compte_plafond": 19,
+   "au_moins_dit": false,
+   "compte_sans_plafond": 94,
+   "texte_change": true
+  }
+ ]
+}

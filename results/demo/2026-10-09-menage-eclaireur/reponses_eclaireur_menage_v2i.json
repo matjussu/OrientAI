@@ -1,0 +1,1194 @@
+{
+ "version": "v2i",
+ "plan": "menage_e",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "088cfd5ed5d8",
+  "base_sha_fichier": "943d7a1d9d2d",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "f6caa8588d94"
+ },
+ "debut": "2026-10-09T06:56:01Z",
+ "conversations": [
+  {
+   "id": "E1",
+   "conversation_id": "metiers-v06-v2i-p1-e1-dd2640c67534",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Il y a un BTS en services numériques aux organisations ?",
+     "reponse": "Oui, il existe bien — sous son nom exact : le **BTS Services informatiques aux organisations (SIO)**. J'en trouve **416 dans ma base** sur Parcoursup (session 2025), voici quelques exemples parmi les 20 premiers résultats :\n\n- BTS SIO au Lycée de la Venise Verte, Niort — 24 places, taux d'accès 76 % (session 2025)\n- BTS SIO au Lycée Saint Remi, Amiens — 35 places, taux d'accès 85 % (session 2025)\n- BTS SIO au Lycée Beaupeyrat, Limoges — 30 places, taux d'accès 85 % (session 2025)\n- BTS SIO au Lycée Notre Dame Du Roc, La Roche-sur-Yon — 35 places, taux d'accès 90 % (session 2025)\n\nTu vois que le taux d'accès varie beaucoup d'un lycée à l'autre (de 6 % à 95 % sur ces exemples) : c'est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ça ne dit pas tes chances, mais ça situe la pression sur les places.\n\nPour t'en dire plus, il me faudrait deux choses : dans quelle ville ou région veux-tu étudier, et tu es en quel bac (général, techno, pro) ?",
+     "erreur": null,
+     "cout_usd": 0.032097,
+     "cout_facture_usd": 0.020485,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2067,
+       "sortie": 29,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 2,
+       "entree": 20238,
+       "sortie": 781,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "zai-glm-5-3": 9216
+     },
+     "latence_s": 4.6,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2067,
+       "sortie": 29,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9295,
+       "sortie": 340,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10943,
+       "sortie": 441,
+       "cache": 9216,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "filieres": [
+         "Services informatiques aux organisations"
+        ],
+        "types": [
+         "bts"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"filieres\": [\"Services informatiques aux organisations\"]}\n416 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:10118] BTS - Services - Services informatiques aux organisations | Lycée Saint Joseph | Bressuire : Places : 18 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 95 % (session 2025, S2)\n- [psup:10135] BTS - Services - Services informatiques aux organisations | Lycée de la Venise Verte | Niort : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 76 % (session 2025, S2)\n- [psup:10167] BTS - Services - Services informatiques aux organisations | Lycée des Métiers Édouard Gand | Amiens : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 50 % (session 2025, S2)\n- [psup:10231] BTS - Services - Services informatiques aux organisations | Lycée Saint Remi | Amiens : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 85 % (session 2025, S2)\n- [psup:10388] BTS - Services - Services informatiques aux organisations | Lycée Bonaparte | Toulon : Places : 33 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 33 % (session 2025, S2)\n- [psup:10416] BTS - Services - Services informatiques aux organisations | Lycée Theodore Aubanel | Avignon : Places : 16 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 26 % (session 2025, S2)\n- [psup:10486] BTS - Services - Services informatiques aux organisations | LGT Savary de Mauléon | Les Sables-d'Olonne : Places : 32 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 82 % (session 2025, S2)\n- [psup:10501] BTS - Services - Services informatiques aux organisations | Lycée Notre Dame Du Roc | La Roche-sur-Yon : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 90 % (session 2025, S2)\n- [psup:10579] BTS - Services - Services informatiques aux organisations | Lycée Guy Chauvet | Loudun : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 84 % (session 2025, S2)\n- [psup:10596] BTS - Services - Services informatiques aux organisations | Lycée Aliénor d' Aquitaine | Poitiers : Places : 31 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 36 % (session 2025, S2)\n- [psup:10669] BTS - Services - Services informatiques aux organisations | Lycée Suzanne Valadon | Limoges : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 48 % (session 2025, S2)\n- [psup:10679] BTS - Services - Services informatiques aux organisations | Lycée Beaupeyrat | Limoges : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 85 % (session 2025, S2)\n- [psup:10852] BTS - Services - Services informatiques aux organisations | Lycée Geoffroy-St-Hilaire | Étampes : Places : 32 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 31 % (session 2025, S2)\n- [psup:10886] BTS - Services - Services informatiques aux organisations | Lycée Parc de Vilgenis | Massy : Places : 70 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 13 % (session 2025, S2)\n- [psup:10928] BTS - Services - Services informatiques aux organisations | Lycée du Parc des Loges | Évry-Courcouronnes : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 9 % (session 2025, S2)\n- [psup:10999] BTS - Services - Services informatiques aux organisations | Lycée Paul Lapie | Courbevoie : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 11 % (session 2025, S2)\n- [psup:11045] BTS - Services - Services informatiques aux organisations | Lycée St Gabriel | Bagneux : Places : 32 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 54 % (session 2025, S2)\n- [psup:11128] BTS - Services - Services informatiques aux organisations | Lycée Montalembert | Courbevoie : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 45 % (session 2025, S2)\n- [psup:11216] BTS - Services - Services informatiques aux organisations | Lycée Voillaume | Aulnay-sous-Bois : Places : 108 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 12 % (session 2025, S2)\n- [psup:11281] BTS - Services - Services informatiques aux organisations | Lycée Louise Michel | Bobigny : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 6 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025",
+       "ids_rendus": [
+        "psup:10118",
+        "psup:10135",
+        "psup:10167",
+        "psup:10231",
+        "psup:10388",
+        "psup:10416",
+        "psup:10486",
+        "psup:10501",
+        "psup:10579",
+        "psup:10596",
+        "psup:10669",
+        "psup:10679",
+        "psup:10852",
+        "psup:10886",
+        "psup:10928",
+        "psup:10999",
+        "psup:11045",
+        "psup:11128",
+        "psup:11216",
+        "psup:11281"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 24.0, 'unite': 'places', 'ligne': \"- BTS SIO au Lycée de la Venise Verte, Niort [[psup:10135]] — 24 places, taux d'accès 76 % (session 2025)\", 'porteurs': [{'id': 'psup:10135', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}, {'id': 'psup:10579', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}, {'id': 'psup:11281', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}], 'ambigu': True}",
+        "{'valeur': 76.0, 'unite': 'pct', 'ligne': \"- BTS SIO au Lycée de la Venise Verte, Niort [[psup:10135]] — 24 places, taux d'accès 76 % (session 2025)\", 'porteurs': [{'id': 'psup:10135', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 76.0}], 'ambigu': False}",
+        "{'valeur': 35.0, 'unite': 'places', 'ligne': \"- BTS SIO au Lycée Saint Remi, Amiens [[psup:10231]] — 35 places, taux d'accès 85 % (session 2025)\", 'porteurs': [{'id': 'psup:10167', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}, {'id': 'psup:10231', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}, {'id': 'psup:10501', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}, {'id': 'psup:10669', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}, {'id': 'psup:10999', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}, {'id': 'psup:11128', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}], 'ambigu': True}",
+        "{'valeur': 85.0, 'unite': 'pct', 'ligne': \"- BTS SIO au Lycée Saint Remi, Amiens [[psup:10231]] — 35 places, taux d'accès 85 % (session 2025)\", 'porteurs': [{'id': 'psup:10231', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 85.0}, {'id': 'psup:10679', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 85.0}], 'ambigu': True}",
+        "{'valeur': 30.0, 'unite': 'places', 'ligne': \"- BTS SIO au Lycée Beaupeyrat, Limoges [[psup:10679]] — 30 places, taux d'accès 85 % (session 2025)\", 'porteurs': [{'id': 'psup:10679', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 30.0}, {'id': 'psup:10928', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 30.0}], 'ambigu': True}",
+        "{'valeur': 85.0, 'unite': 'pct', 'ligne': \"- BTS SIO au Lycée Beaupeyrat, Limoges [[psup:10679]] — 30 places, taux d'accès 85 % (session 2025)\", 'porteurs': [{'id': 'psup:10231', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 85.0}, {'id': 'psup:10679', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 85.0}], 'ambigu': True}",
+        "{'valeur': 35.0, 'unite': 'places', 'ligne': \"- BTS SIO au Lycée Notre Dame Du Roc, La Roche-sur-Yon [[psup:10501]] — 35 places, taux d'accès 90 % (session 2025)\", 'porteurs': [{'id': 'psup:10167', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}, {'id': 'psup:10231', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}, {'id': 'psup:10501', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}, {'id': 'psup:10669', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}, {'id': 'psup:10999', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}, {'id': 'psup:11128', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 35.0}], 'ambigu': True}",
+        "{'valeur': 90.0, 'unite': 'pct', 'ligne': \"- BTS SIO au Lycée Notre Dame Du Roc, La Roche-sur-Yon [[psup:10501]] — 35 places, taux d'accès 90 % (session 2025)\", 'porteurs': [{'id': 'psup:10501', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 90.0}], 'ambigu': False}",
+        "{'valeur': 6.0, 'unite': 'pct', 'ligne': \"Tu vois que le taux d'accès varie beaucoup d'un lycée à l'autre (de 6 % à 95 % sur ces exemples) : c'est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ça ne dit pas tes chances, mais ça situe la pression sur les places.\", 'porteurs': [{'id': 'psup:11281', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 6.0}], 'ambigu': False}",
+        "{'valeur': 95.0, 'unite': 'pct', 'ligne': \"Tu vois que le taux d'accès varie beaucoup d'un lycée à l'autre (de 6 % à 95 % sur ces exemples) : c'est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ça ne dit pas tes chances, mais ça situe la pression sur les places.\", 'porteurs': [{'id': 'psup:10118', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 95.0}], 'ambigu': False}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Oui, il existe bien — sous son nom exact : le **BTS Services informatiques aux organisations (SIO)**. J'en trouve **416 dans ma base** sur Parcoursup (session 2025), voici quelques exemples parmi les 20 premiers résultats :\n\n- BTS SIO au Lycée de la Venise Verte, Niort [[psup:10135]] — 24 places, taux d'accès 76 % (session 2025)\n- BTS SIO au Lycée Saint Remi, Amiens [[psup:10231]] — 35 places, taux d'accès 85 % (session 2025)\n- BTS SIO au Lycée Beaupeyrat, Limoges [[psup:10679]] — 30 places, taux d'accès 85 % (session 2025)\n- BTS SIO au Lycée Notre Dame Du Roc, La Roche-sur-Yon [[psup:10501]] — 35 places, taux d'accès 90 % (session 2025)\n\nTu vois que le taux d'accès varie beaucoup d'un lycée à l'autre (de 6 % à 95 % sur ces exemples) : c'est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ça ne dit pas tes chances, mais ça situe la pression sur les places.\n\nPour t'en dire plus, il me faudrait deux choses : dans quelle ville ou région veux-tu étudier, et tu es en quel bac (général, techno, pro) ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.5,
+      "cerveau_et_verification": 4.08,
+      "total": 4.6
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.6,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1539
+      },
+      {
+       "secondes": 2.37,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1048,
+       "raisonnement": 521
+      }
+     ],
+     "etapes": [
+      "je cherche les formations BTS Services informatiques aux organisations"
+     ],
+     "reponse_brute": "Oui, il existe bien — sous son nom exact : le **BTS Services informatiques aux organisations (SIO)**. J'en trouve **416 dans ma base** sur Parcoursup (session 2025), voici quelques exemples parmi les 20 premiers résultats :\n\n- BTS SIO au Lycée de la Venise Verte, Niort [[psup:10135]] — 24 places, taux d'accès 76 % (session 2025)\n- BTS SIO au Lycée Saint Remi, Amiens [[psup:10231]] — 35 places, taux d'accès 85 % (session 2025)\n- BTS SIO au Lycée Beaupeyrat, Limoges [[psup:10679]] — 30 places, taux d'accès 85 % (session 2025)\n- BTS SIO au Lycée Notre Dame Du Roc, La Roche-sur-Yon [[psup:10501]] — 35 places, taux d'accès 90 % (session 2025)\n\nTu vois que le taux d'accès varie beaucoup d'un lycée à l'autre (de 6 % à 95 % sur ces exemples) : c'est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ça ne dit pas tes chances, mais ça situe la pression sur les places.\n\nPour t'en dire plus, il me faudrait deux choses : dans quelle ville ou région veux-tu étudier, et tu es en quel bac (général, techno, pro) ?",
+     "reponse_rendue": "Oui, il existe bien — sous son nom exact : le **BTS Services informatiques aux organisations (SIO)**. J'en trouve **416 dans ma base** sur Parcoursup (session 2025), voici quelques exemples parmi les 20 premiers résultats :\n\n- BTS SIO au Lycée de la Venise Verte, Niort — 24 places, taux d'accès 76 % (session 2025)\n- BTS SIO au Lycée Saint Remi, Amiens — 35 places, taux d'accès 85 % (session 2025)\n- BTS SIO au Lycée Beaupeyrat, Limoges — 30 places, taux d'accès 85 % (session 2025)\n- BTS SIO au Lycée Notre Dame Du Roc, La Roche-sur-Yon — 35 places, taux d'accès 90 % (session 2025)\n\nTu vois que le taux d'accès varie beaucoup d'un lycée à l'autre (de 6 % à 95 % sur ces exemples) : c'est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ça ne dit pas tes chances, mais ça situe la pression sur les places.\n\nPour t'en dire plus, il me faudrait deux choses : dans quelle ville ou région veux-tu étudier, et tu es en quel bac (général, techno, pro) ?",
+     "sources_front": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10135",
+       "nom": "psup:10135",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10579",
+       "nom": "psup:10579",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:11281",
+       "nom": "psup:11281",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10167",
+       "nom": "psup:10167",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10231",
+       "nom": "psup:10231",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10501",
+       "nom": "psup:10501",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10669",
+       "nom": "psup:10669",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10999",
+       "nom": "psup:10999",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:11128",
+       "nom": "psup:11128",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:10679",
+       "nom": "psup:10679",
+       "sources_ids": [
+        "parcoursup_2025",
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10928",
+       "nom": "psup:10928",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:10118",
+       "nom": "psup:10118",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "conversation_id": "metiers-v06-v2i-p1-e2-b0b810d17275",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Le BTS cybersécurité, ça mène à quels métiers ?",
+     "reponse": "Le BTS s'appelle en fait **BTS Cybersécurité, Informatique et réseaux, ELectronique (CIEL)**, avec deux options. Voici ce que ma base indique.\n\n**Les métiers accessibles avec ce BTS** — pour chacun, le BTS CIEL est la formation minimale indiquée par l'Onisep, c'est-à-dire le minimum pour exercer le métier (pas une garantie d'embauche, et pas le devenir des diplômés) :\n\nOption A – Informatique et réseaux :\n- Administrateur/trice de réseaux (niveau d'accès au métier : bac + 2)\n- Technicien/ne télécoms et réseaux (bac + 2)\n- Technicien/ne de maintenance en informatique (bac ou équivalent)\n- Informaticien/ne industriel/le (bac + 2)\n- Hotliner/euse (téléassistant/e en informatique) (bac + 2)\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nOption B – Électronique et réseaux :\n- Technicien/ne télécoms et réseaux (bac + 2)\n- Technicien/ne intégrateur/trice électronique (bac + 2)\n- Technicien/ne d'essais (bac + 2)\n- Domoticien/ne (bac + 2)\n\n**Si tu vises des métiers plus orientés « sécurité »**, deux métiers de ce domaine sont dans ma base, avec un niveau d'accès de bac + 3 (niveau d'études pour exercer, pas pour entrer en formation) :\n\n- Analyste SOC : sa fiche Onisep cite 16 formations minimales, dont 3 dans ma base. Parmi elles : le master « Cybersécurité », le BUT informatique parcours déploiement d'applications communicantes et sécurisées et le BUT réseaux et télécommunications parcours cybersécurité.\n- Hacker/euse (pirate informatique) éthique : sa fiche cite 10 formations minimales, dont 2 dans ma base : le BUT informatique parcours déploiement d'applications communicantes et sécurisées et le BUT réseaux et télécommunications parcours cybersécurité.\n\nCes listes sont partielles dans ma base, donc je ne peux pas te dire si le BTS CIEL figure aussi parmi les formations minimales de ces deux métiers. Et pour le master « Cybersécurité », l'arrêté ministériel cite 4 licences compatibles, dont 3 dans ma base : informatique, informatique et mathématiques et mathématiques — être issu d'une licence compatible permet d'y candidater, sans garantir l'admission.\n\nJe n'ai pas de chiffre officiel de salaire pour ces métiers.\n\nTu es en quelle classe ? Et dans quelle ville voudrais-tu étudier ? Je peux te chercher les BTS CIEL près de chez toi, ou les BUT parcours cybersécurité si la voie longue t'intéresse.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+     "erreur": null,
+     "cout_usd": 0.109813,
+     "cout_facture_usd": 0.046188,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2070,
+       "sortie": 26,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 6,
+       "entree": 59266,
+       "sortie": 6026,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 2024,
+      "zai-glm-5-3": 50496
+     },
+     "latence_s": 24.48,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2070,
+       "sortie": 26,
+       "cache": 2024,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9298,
+       "sortie": 599,
+       "cache": 9216,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10459,
+       "sortie": 97,
+       "cache": 9216,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10809,
+       "sortie": 86,
+       "cache": 10368,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 11112,
+       "sortie": 985,
+       "cache": 10688,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 11730,
+       "sortie": 736,
+       "cache": 11008,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 5858,
+       "sortie": 3523,
+       "cache": 0,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "BTS Cybersécurité"
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux', 'BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux', 'BUT réseaux et télécommunications parcours cybersécurité', 'CS cybersécurité', 'master Cybersécurité']",
+       "ids_rendus": []
+      },
+      {
+       "nom": "trouver_formation",
+       "arguments": {
+        "texte": "BTS cybersécurité",
+        "types": [
+         "bts"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Jules Ferry | Versailles (score 1.0)\n- [psup:10139] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Institut Catholique Supérieur Saint André | Niort (score 1.0)\n- [psup:10191] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Edouard Branly | Amiens (score 1.0)\n- [psup:10192] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Edouard Branly | Amiens (score 1.0)\n- [psup:10239] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée La Providence | Amiens (score 1.0)\n- [psup:10260] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Louis Rascol | Albi (score 1.0)\n- [psup:10263] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Louis Rascol | Albi (score 1.0)\n- [psup:10317] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Antoine Bourdelle | Montauban (score 1.0)\n- [psup:10334] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée de Lorgues - Thomas Edison | Lorgues (score 1.0)\n458 candidats ont le même score que le 10e, dont 448 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).\nCertificats de spécialisation : 43 fiche(s) de la filière « Cybersécurité » passent les autres filtres de cette recherche (formations Parcoursup, voies scolaire et apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce filtre de types exclut. Pour les voir : la même recherche avec types: [\"cs\"].",
+       "ids_rendus": [
+        "psup:10053",
+        "psup:10056",
+        "psup:10139",
+        "psup:10191",
+        "psup:10192",
+        "psup:10239",
+        "psup:10260",
+        "psup:10263",
+        "psup:10317",
+        "psup:10334"
+       ]
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-776cd1d1]] administrateur/trice de réseaux (niveau d'accès au métier : bac + 2 ; sa fiche en cite 29)\n- [[m-ae7b20ae]] hotliner/euse (téléassistant/e en informatique) (niveau d'accès au métier : bac + 2 ; sa fiche en cite 8)\n- [[m-29e672d8]] informaticien/ne industriel/le (niveau d'accès au métier : bac + 2 ; sa fiche en cite 23)\n- [[m-c595e5cb]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 18)\n- [[m-649f66f6]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2 ; sa fiche en cite 15)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-c30666e0]] domoticien/ne (niveau d'accès au métier : bac + 2 ; sa fiche en cite 12)\n- [[m-680d8246]] technicien/ne d'essais (niveau d'accès au métier : bac + 2 ; sa fiche en cite 18)\n- [[m-f33cd37b]] technicien/ne intégrateur/trice électronique (niveau d'accès au métier : bac + 2 ; sa fiche en cite 13)\n- [[m-acf8c090]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2 ; sa fiche en cite 15)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "analyste SOC"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métier : analyste SOC.\n[[f-275ee60d]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en formation).\nFormation minimale (Onisep) : la fiche Onisep cite 16 formations minimales, dont 3 dans ma base ; liste limitée :\n- [[m-d9f6e3dd]] master « Cybersécurité » (4 formations de cette mention dans ma base)\n- [[m-9db4fcce]] « BUT informatique parcours déploiement d'applications communicantes et sécurisées » (19 formations de ce diplôme dans ma base)\n- [[m-6ccf3b4b]] « BUT réseaux et télécommunications parcours cybersécurité » (34 formations de ce diplôme dans ma base)\nLicences compatibles avec ces masters (MESR, arrêté du 29/06/2026) :\n- master « Cybersécurité » (l'arrêté cite 4 licences compatibles, dont 3 dans ma base ; liste limitée) : [[c-46818085]] « Informatique » ; [[c-0c919859]] « Informatique, mathématiques » ; [[c-840652d6]] « Mathématiques »\nSalaire : je n'ai pas de chiffre officiel de salaire pour ce métier.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "hacker éthique"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métier : hacker/euse (pirate informatique) éthique.\n[[f-6dedea55]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en formation).\nFormation minimale (Onisep) : la fiche Onisep cite 10 formations minimales, dont 2 dans ma base ; liste limitée :\n- [[m-acc07d53]] « BUT informatique parcours déploiement d'applications communicantes et sécurisées » (19 formations de ce diplôme dans ma base)\n- [[m-8ba92b0c]] « BUT réseaux et télécommunications parcours cybersécurité » (34 formations de ce diplôme dans ma base)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ce métier.",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {
+       "suites_non_adossees": [
+        "- Ces métiers sont des **techniciens** : si tu vises des postes plus orientés « sécurité » (analyste SOC, pentester…), c'est plutôt après un BUT, une licence pro ou un master en cybersécurité.",
+        "Dans ma base, il existe d'ailleurs un BUT réseaux et télécommunications parcours cybersécurité, des certificats de spécialisation (CS) cybersécurité et un master Cybersécurité, qui peuvent être des suites après un BTS."
+       ],
+       "F2_metier": [
+        "- Ces métiers sont des **techniciens** : si tu vises des postes plus orientés « sécurité » (analyste SOC, pentester…), c'est plutôt après un BUT, une licence pro ou un master en cybersécurité.",
+        "- Ces métiers sont des **techniciens** : si tu vises des postes plus orientés « sécurité » (analyste SOC, pentester…), c'est plutôt après un BUT, une licence pro ou un master en cybersécurité."
+       ]
+      },
+      {
+       "F3_cite": [
+        "Parmi elles : le master « Cybersécurité » [[m-d9f6e3dd]], le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-9db4fcce]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-6ccf3b4b]].",
+        "Parmi elles : le master « Cybersécurité » [[m-d9f6e3dd]], le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-9db4fcce]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-6ccf3b4b]].",
+        "- Hacker/euse (pirate informatique) éthique [[f-6dedea55]] : sa fiche cite 10 formations minimales, dont 2 dans ma base : le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-acc07d53]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-8ba92b0c]].",
+        "- Hacker/euse (pirate informatique) éthique [[f-6dedea55]] : sa fiche cite 10 formations minimales, dont 2 dans ma base : le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-acc07d53]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-8ba92b0c]]."
+       ]
+      }
+     ],
+     "brouillons": [
+      "Le BTS s'appelle en fait **BTS Cybersécurité, Informatique et réseaux, ELectronique (CIEL)**, avec deux options. Voici les métiers pour lesquels il est la formation minimale selon l'Onisep — c'est-à-dire les métiers auxquels ce diplôme donne accès, pas une liste de ce que deviennent les diplômés.\n\n**Option A – Informatique et réseaux** (la plus proche de la cybersécurité) :\n- Administrateur/trice de réseaux [[m-776cd1d1]]\n- Technicien/ne télécoms et réseaux [[m-acf8c090]]\n- Technicien/ne de maintenance en informatique [[m-c595e5cb]]\n- Informaticien/ne industriel/le [[m-29e672d8]]\n- Hotliner/euse (téléassistant/e en informatique) [[m-ae7b20ae]]\n\n**Option B – Électronique et réseaux** :\n- Technicien/ne télécoms et réseaux [[m-acf8c090]]\n- Technicien/ne intégrateur/trice électronique [[m-f33cd37b]]\n- Technicien/ne d'essais [[m-680d8246]]\n- Domoticien/ne [[m-c30666e0]]\n\nPour la plupart de ces métiers, le niveau d'accès indiqué est bac + 2, ce qui correspond bien au BTS (2 ans, le plus souvent en lycée).\n\nDeux choses à savoir :\n- Ces métiers sont des **techniciens** : si tu vises des postes plus orientés « sécurité » (analyste SOC, pentester…), c'est plutôt après un BUT, une licence pro ou un master en cybersécurité. Dans ma base, il existe d'ailleurs un BUT réseaux et télécommunications parcours cybersécurité, des certificats de spécialisation (CS) cybersécurité et un master Cybersécurité, qui peuvent être des suites après un BTS.\n- Je n'ai pas de chiffre officiel de salaire pour ces métiers.\n\nTu es en quelle classe et dans quelle ville ? Je peux te chercher les BTS CIEL près de chez toi, ou creuser une suite d'études après le BTS si tu veux.",
+      "Le BTS s'appelle en fait **BTS Cybersécurité, Informatique et réseaux, ELectronique (CIEL)**, avec deux options. Voici ce que ma base indique.\n\n**Les métiers accessibles avec ce BTS** — pour chacun, le BTS CIEL est la formation minimale indiquée par l'Onisep, c'est-à-dire le minimum pour exercer le métier (pas une garantie d'embauche, et pas le devenir des diplômés) :\n\nOption A – Informatique et réseaux :\n- Administrateur/trice de réseaux [[m-776cd1d1]] (niveau d'accès au métier : bac + 2)\n- Technicien/ne télécoms et réseaux [[m-acf8c090]] (bac + 2)\n- Technicien/ne de maintenance en informatique [[m-c595e5cb]] (bac ou équivalent)\n- Informaticien/ne industriel/le [[m-29e672d8]] (bac + 2)\n- Hotliner/euse (téléassistant/e en informatique) [[m-ae7b20ae]] (bac + 2)\n\nOption B – Électronique et réseaux :\n- Technicien/ne télécoms et réseaux [[m-acf8c090]] (bac + 2)\n- Technicien/ne intégrateur/trice électronique [[m-f33cd37b]] (bac + 2)\n- Technicien/ne d'essais [[m-680d8246]] (bac + 2)\n- Domoticien/ne [[m-c30666e0]] (bac + 2)\n\n**Si tu vises des métiers plus orientés « sécurité »**, deux métiers de ce domaine sont dans ma base, avec un niveau d'accès de bac + 3 (niveau d'études pour exercer, pas pour entrer en formation) :\n\n- Analyste SOC [[f-275ee60d]] : sa fiche Onisep cite 16 formations minimales, dont 3 dans ma base. Parmi elles : le master « Cybersécurité » [[m-d9f6e3dd]], le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-9db4fcce]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-6ccf3b4b]].\n- Hacker/euse (pirate informatique) éthique [[f-6dedea55]] : sa fiche cite 10 formations minimales, dont 2 dans ma base : le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-acc07d53]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-8ba92b0c]].\n\nCes listes sont partielles dans ma base, donc je ne peux pas te dire si le BTS CIEL figure aussi parmi les formations minimales de ces deux métiers. Et pour le master « Cybersécurité », l'arrêté ministériel cite 4 licences compatibles, dont 3 dans ma base : informatique [[c-46818085]], informatique et mathématiques [[c-0c919859]] et mathématiques [[c-840652d6]] — être issu d'une licence compatible permet d'y candidater, sans garantir l'admission.\n\nJe n'ai pas de chiffre officiel de salaire pour ces métiers.\n\nTu es en quelle classe ? Et dans quelle ville voudrais-tu étudier ? Je peux te chercher les BTS CIEL près de chez toi, ou les BUT parcours cybersécurité si la voie longue t'intéresse."
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": true,
+     "c4_seul": true,
+     "metiers_nommes": [
+      "administrateur/trice de réseaux",
+      "technicien/ne télécoms et réseaux",
+      "technicien/ne de maintenance en informatique",
+      "informaticien/ne industriel/le",
+      "hotliner/euse (téléassistant/e en informatique)",
+      "technicien/ne intégrateur/trice électronique",
+      "technicien/ne d'essais",
+      "domoticien/ne",
+      "analyste SOC",
+      "hacker/euse (pirate informatique) éthique"
+     ],
+     "suites_nommees": [
+      "Cybersécurité",
+      "Cybersécurité"
+     ],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.63,
+      "cerveau_et_verification": 23.81,
+      "total": 24.48
+     },
+     "appels_modele": [
+      {
+       "secondes": 2.18,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 2333
+      },
+      {
+       "secondes": 0.85,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 348
+      },
+      {
+       "secondes": 1.54,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 302
+      },
+      {
+       "secondes": 5.01,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1666,
+       "raisonnement": 2011
+      },
+      {
+       "secondes": 3.06,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 3007
+      },
+      {
+       "secondes": 11.04,
+       "outils_permis": false,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 2567,
+       "raisonnement": 10386
+      }
+     ],
+     "etapes": [
+      "je cherche les métiers du BTS Cybersécurité",
+      "je retrouve « BTS cybersécurité »",
+      "je cherche les métiers du BTS cybersécurité, informatique et réseaux, électronique…",
+      "je cherche encore les métiers du BTS cybersécurité, informatique et réseaux, électronique…",
+      "je cherche le chemin vers le métier analyste SOC",
+      "je cherche le chemin vers le métier hacker éthique"
+     ],
+     "reponse_brute": "Le BTS s'appelle en fait **BTS Cybersécurité, Informatique et réseaux, ELectronique (CIEL)**, avec deux options. Voici ce que ma base indique.\n\n**Les métiers accessibles avec ce BTS** — pour chacun, le BTS CIEL est la formation minimale indiquée par l'Onisep, c'est-à-dire le minimum pour exercer le métier (pas une garantie d'embauche, et pas le devenir des diplômés) :\n\nOption A – Informatique et réseaux :\n- Administrateur/trice de réseaux [[m-776cd1d1]] (niveau d'accès au métier : bac + 2)\n- Technicien/ne télécoms et réseaux [[m-acf8c090]] (bac + 2)\n- Technicien/ne de maintenance en informatique [[m-c595e5cb]] (bac ou équivalent)\n- Informaticien/ne industriel/le [[m-29e672d8]] (bac + 2)\n- Hotliner/euse (téléassistant/e en informatique) [[m-ae7b20ae]] (bac + 2)\n\nOption B – Électronique et réseaux :\n- Technicien/ne télécoms et réseaux [[m-acf8c090]] (bac + 2)\n- Technicien/ne intégrateur/trice électronique [[m-f33cd37b]] (bac + 2)\n- Technicien/ne d'essais [[m-680d8246]] (bac + 2)\n- Domoticien/ne [[m-c30666e0]] (bac + 2)\n\n**Si tu vises des métiers plus orientés « sécurité »**, deux métiers de ce domaine sont dans ma base, avec un niveau d'accès de bac + 3 (niveau d'études pour exercer, pas pour entrer en formation) :\n\n- Analyste SOC [[f-275ee60d]] : sa fiche Onisep cite 16 formations minimales, dont 3 dans ma base. Parmi elles : le master « Cybersécurité » [[m-d9f6e3dd]], le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-9db4fcce]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-6ccf3b4b]].\n- Hacker/euse (pirate informatique) éthique [[f-6dedea55]] : sa fiche cite 10 formations minimales, dont 2 dans ma base : le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-acc07d53]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-8ba92b0c]].\n\nCes listes sont partielles dans ma base, donc je ne peux pas te dire si le BTS CIEL figure aussi parmi les formations minimales de ces deux métiers. Et pour le master « Cybersécurité », l'arrêté ministériel cite 4 licences compatibles, dont 3 dans ma base : informatique [[c-46818085]], informatique et mathématiques [[c-0c919859]] et mathématiques [[c-840652d6]] — être issu d'une licence compatible permet d'y candidater, sans garantir l'admission.\n\nJe n'ai pas de chiffre officiel de salaire pour ces métiers.\n\nTu es en quelle classe ? Et dans quelle ville voudrais-tu étudier ? Je peux te chercher les BTS CIEL près de chez toi, ou les BUT parcours cybersécurité si la voie longue t'intéresse.",
+     "reponse_rendue": "Le BTS s'appelle en fait **BTS Cybersécurité, Informatique et réseaux, ELectronique (CIEL)**, avec deux options. Voici ce que ma base indique.\n\n**Les métiers accessibles avec ce BTS** — pour chacun, le BTS CIEL est la formation minimale indiquée par l'Onisep, c'est-à-dire le minimum pour exercer le métier (pas une garantie d'embauche, et pas le devenir des diplômés) :\n\nOption A – Informatique et réseaux :\n- Administrateur/trice de réseaux (niveau d'accès au métier : bac + 2)\n- Technicien/ne télécoms et réseaux (bac + 2)\n- Technicien/ne de maintenance en informatique (bac ou équivalent)\n- Informaticien/ne industriel/le (bac + 2)\n- Hotliner/euse (téléassistant/e en informatique) (bac + 2)\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nOption B – Électronique et réseaux :\n- Technicien/ne télécoms et réseaux (bac + 2)\n- Technicien/ne intégrateur/trice électronique (bac + 2)\n- Technicien/ne d'essais (bac + 2)\n- Domoticien/ne (bac + 2)\n\n**Si tu vises des métiers plus orientés « sécurité »**, deux métiers de ce domaine sont dans ma base, avec un niveau d'accès de bac + 3 (niveau d'études pour exercer, pas pour entrer en formation) :\n\n- Analyste SOC : sa fiche Onisep cite 16 formations minimales, dont 3 dans ma base. Parmi elles : le master « Cybersécurité », le BUT informatique parcours déploiement d'applications communicantes et sécurisées et le BUT réseaux et télécommunications parcours cybersécurité.\n- Hacker/euse (pirate informatique) éthique : sa fiche cite 10 formations minimales, dont 2 dans ma base : le BUT informatique parcours déploiement d'applications communicantes et sécurisées et le BUT réseaux et télécommunications parcours cybersécurité.\n\nCes listes sont partielles dans ma base, donc je ne peux pas te dire si le BTS CIEL figure aussi parmi les formations minimales de ces deux métiers. Et pour le master « Cybersécurité », l'arrêté ministériel cite 4 licences compatibles, dont 3 dans ma base : informatique, informatique et mathématiques et mathématiques — être issu d'une licence compatible permet d'y candidater, sans garantir l'admission.\n\nJe n'ai pas de chiffre officiel de salaire pour ces métiers.\n\nTu es en quelle classe ? Et dans quelle ville voudrais-tu étudier ? Je peux te chercher les BTS CIEL près de chez toi, ou les BUT parcours cybersécurité si la voie longue t'intéresse.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)\n- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master",
+     "sources_front": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice de réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.665"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne télécoms et réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.470"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « informaticien/ne industriel/le »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.57"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « hotliner/euse (téléassistant/e en informatique) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.799"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne intégrateur/trice électronique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.198"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne d'essais »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.574"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « domoticien/ne »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.795"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « analyste SOC »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.8262"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « hacker/euse (pirate informatique) éthique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.133"
+      },
+      {
+       "source": "procedure",
+       "id": "annexe_compat_licence_master_2026",
+       "nom": "MESR",
+       "titre": "arrêté du 29/06/2026, annexe des compatibilités",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf"
+      }
+     ],
+     "sources_metiers": [
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.665",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice de réseaux »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.470",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne télécoms et réseaux »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.554",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.57",
+       "nom": "Onisep",
+       "titre": "fiche métier « informaticien/ne industriel/le »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.799",
+       "nom": "Onisep",
+       "titre": "fiche métier « hotliner/euse (téléassistant/e en informatique) »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.198",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne intégrateur/trice électronique »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.574",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne d'essais »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.795",
+       "nom": "Onisep",
+       "titre": "fiche métier « domoticien/ne »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.8262",
+       "nom": "Onisep",
+       "titre": "fiche métier « analyste SOC »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.133",
+       "nom": "Onisep",
+       "titre": "fiche métier « hacker/euse (pirate informatique) éthique »"
+      },
+      {
+       "source_id": "annexe_compat_licence_master_2026",
+       "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+       "nom": "MESR",
+       "titre": "arrêté du 29/06/2026, annexe des compatibilités"
+      }
+     ],
+     "f06_declenche": [
+      "F2_metier"
+     ],
+     "citations": [
+      "m-776cd1d1",
+      "m-acf8c090",
+      "m-c595e5cb",
+      "m-29e672d8",
+      "m-ae7b20ae",
+      "m-acf8c090",
+      "m-f33cd37b",
+      "m-680d8246",
+      "m-c30666e0",
+      "f-275ee60d",
+      "m-d9f6e3dd",
+      "m-9db4fcce",
+      "m-6ccf3b4b",
+      "f-6dedea55",
+      "m-acc07d53",
+      "m-8ba92b0c",
+      "c-46818085",
+      "c-0c919859",
+      "c-840652d6"
+     ],
+     "verification_finale": {
+      "F3_cite": [
+       {
+        "phrase": "Parmi elles : le master « Cybersécurité » [[m-d9f6e3dd]], le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-9db4fcce]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-6ccf3b4b]].",
+        "metier": "",
+        "diplome": "but informatique"
+       },
+       {
+        "phrase": "Parmi elles : le master « Cybersécurité » [[m-d9f6e3dd]], le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-9db4fcce]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-6ccf3b4b]].",
+        "metier": "",
+        "diplome": "but reseaux et telecommunications"
+       },
+       {
+        "phrase": "- Hacker/euse (pirate informatique) éthique [[f-6dedea55]] : sa fiche cite 10 formations minimales, dont 2 dans ma base : le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-acc07d53]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-8ba92b0c]].",
+        "metier": "",
+        "diplome": "but informatique"
+       },
+       {
+        "phrase": "- Hacker/euse (pirate informatique) éthique [[f-6dedea55]] : sa fiche cite 10 formations minimales, dont 2 dans ma base : le BUT informatique parcours déploiement d'applications communicantes et sécurisées [[m-acc07d53]] et le BUT réseaux et télécommunications parcours cybersécurité [[m-8ba92b0c]].",
+        "metier": "",
+        "diplome": "but reseaux et telecommunications"
+       }
+      ]
+     },
+     "source_onisep_ajoutee": null
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "conversation_id": "metiers-v06-v2i-p1-e3-47c29db11693",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Combien y a-t-il de BTS CIEL en France ?",
+     "reponse": "Il y a **458 BTS CIEL** (Cybersécurité, Informatique et réseaux, ELectronique) en France dans ma base, pour la session 2025.\n\nCe BTS existe en deux options :\n- **Option A : Informatique et réseaux**\n- **Option B : Électronique et réseaux**\n\nSi tu veux, je peux te les filtrer par ville ou par région, ou te montrer les plus accessibles. Tu es en terminale, et tu envisages cette voie ?",
+     "erreur": null,
+     "cout_usd": 0.031245,
+     "cout_facture_usd": 0.008021,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2068,
+       "sortie": 27,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 2,
+       "entree": 19360,
+       "sortie": 867,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 2024,
+      "zai-glm-5-3": 18432
+     },
+     "latence_s": 3.94,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2068,
+       "sortie": 27,
+       "cache": 2024,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9295,
+       "sortie": 545,
+       "cache": 9216,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10065,
+       "sortie": 322,
+       "cache": 9216,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "intitule_contient": "CIEL",
+        "limite": 5,
+        "types": [
+         "bts"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"bts\"], \"intitule_contient\": \"CIEL\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n458 formation(s) trouvée(s), liste tronquée aux 5 premières\n- [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Jules Ferry | Versailles : Places : 29 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 15 % (session 2025, S2)\n- [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Jules Ferry | Versailles : Places : 29 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 31 % (session 2025, S2)\n- [psup:10139] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Institut Catholique Supérieur Saint André | Niort : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 45 % (session 2025, S2)\n- [psup:10191] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | Lycée Edouard Branly | Amiens : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 46 % (session 2025, S2)\n- [psup:10192] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux | Lycée Edouard Branly | Amiens : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 52 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025",
+       "ids_rendus": [
+        "psup:10053",
+        "psup:10056",
+        "psup:10139",
+        "psup:10191",
+        "psup:10192"
+       ]
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "filieres": [
+         "Cybersécurité, informatique et réseaux, électronique"
+        ],
+        "limite": 5,
+        "types": [
+         "bts"
+        ]
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : filiere 'Cybersécurité, informatique et réseaux, électronique' inconnu ; valeurs proches : ['Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux', 'Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux', 'Parcours Informatique / Mathématiques', 'Services informatiques aux organisations']",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {}
+     ],
+     "brouillons": [
+      "Il y a **458 BTS CIEL** (Cybersécurité, Informatique et réseaux, ELectronique) en France dans ma base, pour la session 2025.\n\nCe BTS existe en deux options :\n- **Option A : Informatique et réseaux**\n- **Option B : Électronique et réseaux**\n\nSi tu veux, je peux te les filtrer par ville ou par région, ou te montrer les plus accessibles. Tu es en terminale, et tu envisages cette voie ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.38,
+      "cerveau_et_verification": 3.54,
+      "total": 3.93
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.97,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1882
+      },
+      {
+       "secondes": 1.53,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 385,
+       "raisonnement": 946
+      }
+     ],
+     "etapes": [
+      "je cherche les formations BTS CIEL",
+      "je cherche les formations BTS Cybersécurité, informatique et réseaux, électronique"
+     ],
+     "reponse_brute": "Il y a **458 BTS CIEL** (Cybersécurité, Informatique et réseaux, ELectronique) en France dans ma base, pour la session 2025.\n\nCe BTS existe en deux options :\n- **Option A : Informatique et réseaux**\n- **Option B : Électronique et réseaux**\n\nSi tu veux, je peux te les filtrer par ville ou par région, ou te montrer les plus accessibles. Tu es en terminale, et tu envisages cette voie ?",
+     "reponse_rendue": "Il y a **458 BTS CIEL** (Cybersécurité, Informatique et réseaux, ELectronique) en France dans ma base, pour la session 2025.\n\nCe BTS existe en deux options :\n- **Option A : Informatique et réseaux**\n- **Option B : Électronique et réseaux**\n\nSi tu veux, je peux te les filtrer par ville ou par région, ou te montrer les plus accessibles. Tu es en terminale, et tu envisages cette voie ?",
+     "sources_front": [],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "conversation_id": "metiers-v06-v2i-p1-e4-a10849aab7da",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+     "reponse": "Le certificat de spécialisation (CS) cybersécurité est un diplôme d'État de niveau bac + 1, en 1 an. D'après les données officielles de l'Onisep, il figure comme formation minimale pour deux métiers :\n\n- **installateur/trice en télécoms** (niveau d'accès au métier : bac ou équivalent)\n- **technicien/ne de maintenance en informatique** (niveau d'accès au métier : bac ou équivalent)\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nDeux précisions importantes :\n\n- « Formation minimale » veut dire que ce diplôme est indiqué comme le minimum pour exercer ces métiers. Il est nécessaire, mais pas forcément suffisant : la fiche du métier peut demander en plus une expérience ou une spécialisation.\n- Ce sont les **conditions d'accès** à ces métiers, pas ce que deviennent concrètement les diplômés : je n'ai pas de données sur le devenir des personnes qui passent ce certificat, ni de chiffre officiel de salaire pour ces métiers.\n\nSi tu vises le métier de **hacker/euse (pirate informatique) éthique**, c'est un autre palier : son niveau d'accès est bac + 3. La fiche Onisep cite 10 formations minimales, dont 2 dans ma base :\n\n- **BUT informatique parcours déploiement d'applications communicantes et sécurisées**\n- **BUT réseaux et télécommunications parcours cybersécurité**\n\nLe CS cybersécurité ne fait pas partie des formations minimales listées pour ce métier : il mène plutôt aux métiers de technicien cités plus haut. Si tu veux, je peux te chercher des formations près de chez toi — dis-moi ta ville.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "erreur": null,
+     "cout_usd": 0.065949,
+     "cout_facture_usd": 0.017161,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2073,
+       "sortie": 28,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 4,
+       "entree": 40492,
+       "sortie": 2030,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 2024,
+      "zai-glm-5-3": 38720
+     },
+     "latence_s": 8.3,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2073,
+       "sortie": 28,
+       "cache": 2024,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 9302,
+       "sortie": 431,
+       "cache": 9216,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10030,
+       "sortie": 704,
+       "cache": 9216,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10476,
+       "sortie": 194,
+       "cache": 9920,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 10684,
+       "sortie": 701,
+       "cache": 10368,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "trouver_formation",
+       "arguments": {
+        "texte": "certificat de spécialisation cybersécurité",
+        "types": [
+         "cs"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:40058] Certificat de Spécialisation - Cybersécurité | LPO ARAGON-PICASSO | Givors (score 1.0)\n- [psup:42622] Certificat de Spécialisation - Cybersécurité | Lycée Chevalier Saint-Georges | Les Abymes (score 1.0)\n- [psup:42630] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Coetlogon | Rennes (score 1.0)\n- [psup:42670] Certificat de Spécialisation - Cybersécurité | Lycée Costebelle | Hyères (score 1.0)\n- [psup:42685] Certificat de Spécialisation - Cybersécurité | Lycée Nelson Mandela | Poitiers (score 1.0)\n- [psup:42707] Certificat de Spécialisation - Cybersécurité | Lycée Polyvalent Chevrollier | Angers (score 1.0)\n- [psup:42708] Certificat de Spécialisation - Cybersécurité | Lycée polyvalent Nicolas Appert | Orvault (score 1.0)\n- [psup:42709] Certificat de Spécialisation - Cybersécurité | Lycée professionnel Gustave Ferrie | Paris (score 1.0)\n- [psup:42710] Certificat de Spécialisation - Cybersécurité | Lycée Louis Armand | Paris (score 1.0)\n- [psup:42722] Certificat de Spécialisation - Cybersécurité | LPO LYCEE DES METIERS ALGOUD - LAFFEMAS | Valence (score 1.0)\n43 candidats ont le même score que le 10e, dont 33 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).",
+       "ids_rendus": [
+        "psup:40058",
+        "psup:42622",
+        "psup:42630",
+        "psup:42670",
+        "psup:42685",
+        "psup:42707",
+        "psup:42708",
+        "psup:42709",
+        "psup:42710",
+        "psup:42722"
+       ]
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "mention": "certificat de spécialisation cybersécurité"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métiers de CS cybersécurité : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS cybersécurité (certificat de spécialisation ; Diplôme national ou diplôme d'État ; niveau de sortie : bac + 1 ; durée : 1 an ; Onisep, Idéo-Actions) :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-7a4fa4e6]] installateur/trice en télécoms (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 3)\n- [[m-eb517180]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 18)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "metiers",
+       "arguments": {
+        "metier": "hacker éthique"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Métier : hacker/euse (pirate informatique) éthique.\n[[f-6dedea55]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en formation).\nFormation minimale (Onisep) : la fiche Onisep cite 10 formations minimales, dont 2 dans ma base ; liste limitée :\n- [[m-acc07d53]] « BUT informatique parcours déploiement d'applications communicantes et sécurisées » (19 formations de ce diplôme dans ma base)\n- [[m-8ba92b0c]] « BUT réseaux et télécommunications parcours cybersécurité » (34 formations de ce diplôme dans ma base)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ce métier.",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {
+       "F2_metier": [
+        "Et si tu vises plutôt des métiers plus avancés en cybersécurité (analyste, pentester…), dis-le-moi : on pourra regarder ensemble quelles formations y mènent."
+       ]
+      },
+      {
+       "F3_cite": [
+        "- **BUT informatique parcours déploiement d'applications communicantes et sécurisées** [[m-acc07d53]]",
+        "- **BUT réseaux et télécommunications parcours cybersécurité** [[m-8ba92b0c]]"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Le certificat de spécialisation (CS) cybersécurité est un diplôme d'État de niveau bac + 1, en 1 an. D'après les données officielles de l'Onisep, il figure comme formation minimale pour deux métiers :\n\n- **installateur/trice en télécoms** (niveau d'accès au métier : bac ou équivalent) [[m-7a4fa4e6]]\n- **technicien/ne de maintenance en informatique** (niveau d'accès au métier : bac ou équivalent) [[m-eb517180]]\n\nDeux précisions importantes :\n\n- « Formation minimale » veut dire que ce diplôme est indiqué comme le minimum pour exercer ces métiers. Il est nécessaire, mais pas forcément suffisant : la fiche du métier peut demander en plus une expérience ou une spécialisation.\n- Ce sont les **conditions d'accès** à ces métiers, pas ce que deviennent concrètement les diplômés : je n'ai pas de données sur le devenir des personnes qui passent ce certificat, ni de chiffre officiel de salaire pour ces métiers.\n\nCe certificat se prépare dans pas mal de lycées en France (j'en vois dans le Rhône, en Guadeloupe, à Rennes, Hyères, Poitiers, Angers, Paris, Valence…). Si tu veux, je peux te chercher les formations près de chez toi — dis-moi ta ville. Et si tu vises plutôt des métiers plus avancés en cybersécurité (analyste, pentester…), dis-le-moi : on pourra regarder ensemble quelles formations y mènent.",
+      "Le certificat de spécialisation (CS) cybersécurité est un diplôme d'État de niveau bac + 1, en 1 an. D'après les données officielles de l'Onisep, il figure comme formation minimale pour deux métiers :\n\n- **installateur/trice en télécoms** (niveau d'accès au métier : bac ou équivalent) [[m-7a4fa4e6]]\n- **technicien/ne de maintenance en informatique** (niveau d'accès au métier : bac ou équivalent) [[m-eb517180]]\n\nDeux précisions importantes :\n\n- « Formation minimale » veut dire que ce diplôme est indiqué comme le minimum pour exercer ces métiers. Il est nécessaire, mais pas forcément suffisant : la fiche du métier peut demander en plus une expérience ou une spécialisation.\n- Ce sont les **conditions d'accès** à ces métiers, pas ce que deviennent concrètement les diplômés : je n'ai pas de données sur le devenir des personnes qui passent ce certificat, ni de chiffre officiel de salaire pour ces métiers.\n\nSi tu vises le métier de **hacker/euse (pirate informatique) éthique**, c'est un autre palier : son niveau d'accès est bac + 3 [[f-6dedea55]]. La fiche Onisep cite 10 formations minimales, dont 2 dans ma base :\n\n- **BUT informatique parcours déploiement d'applications communicantes et sécurisées** [[m-acc07d53]]\n- **BUT réseaux et télécommunications parcours cybersécurité** [[m-8ba92b0c]]\n\nLe CS cybersécurité ne fait pas partie des formations minimales listées pour ce métier : il mène plutôt aux métiers de technicien cités plus haut. Si tu veux, je peux te chercher des formations près de chez toi — dis-moi ta ville."
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [
+      "installateur/trice en télécoms",
+      "technicien/ne de maintenance en informatique",
+      "hacker/euse (pirate informatique) éthique"
+     ],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.37,
+      "cerveau_et_verification": 7.9,
+      "total": 8.3
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.9,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1663
+      },
+      {
+       "secondes": 2.63,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1308,
+       "raisonnement": 1443
+      },
+      {
+       "secondes": 1.19,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 793
+      },
+      {
+       "secondes": 2.12,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1537,
+       "raisonnement": 1128
+      }
+     ],
+     "etapes": [
+      "je retrouve « certificat de spécialisation cybersécurité »",
+      "je cherche les métiers du certificat de spécialisation cybersécurité",
+      "je cherche le chemin vers le métier hacker éthique"
+     ],
+     "reponse_brute": "Le certificat de spécialisation (CS) cybersécurité est un diplôme d'État de niveau bac + 1, en 1 an. D'après les données officielles de l'Onisep, il figure comme formation minimale pour deux métiers :\n\n- **installateur/trice en télécoms** (niveau d'accès au métier : bac ou équivalent) [[m-7a4fa4e6]]\n- **technicien/ne de maintenance en informatique** (niveau d'accès au métier : bac ou équivalent) [[m-eb517180]]\n\nDeux précisions importantes :\n\n- « Formation minimale » veut dire que ce diplôme est indiqué comme le minimum pour exercer ces métiers. Il est nécessaire, mais pas forcément suffisant : la fiche du métier peut demander en plus une expérience ou une spécialisation.\n- Ce sont les **conditions d'accès** à ces métiers, pas ce que deviennent concrètement les diplômés : je n'ai pas de données sur le devenir des personnes qui passent ce certificat, ni de chiffre officiel de salaire pour ces métiers.\n\nSi tu vises le métier de **hacker/euse (pirate informatique) éthique**, c'est un autre palier : son niveau d'accès est bac + 3 [[f-6dedea55]]. La fiche Onisep cite 10 formations minimales, dont 2 dans ma base :\n\n- **BUT informatique parcours déploiement d'applications communicantes et sécurisées** [[m-acc07d53]]\n- **BUT réseaux et télécommunications parcours cybersécurité** [[m-8ba92b0c]]\n\nLe CS cybersécurité ne fait pas partie des formations minimales listées pour ce métier : il mène plutôt aux métiers de technicien cités plus haut. Si tu veux, je peux te chercher des formations près de chez toi — dis-moi ta ville.",
+     "reponse_rendue": "Le certificat de spécialisation (CS) cybersécurité est un diplôme d'État de niveau bac + 1, en 1 an. D'après les données officielles de l'Onisep, il figure comme formation minimale pour deux métiers :\n\n- **installateur/trice en télécoms** (niveau d'accès au métier : bac ou équivalent)\n- **technicien/ne de maintenance en informatique** (niveau d'accès au métier : bac ou équivalent)\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nDeux précisions importantes :\n\n- « Formation minimale » veut dire que ce diplôme est indiqué comme le minimum pour exercer ces métiers. Il est nécessaire, mais pas forcément suffisant : la fiche du métier peut demander en plus une expérience ou une spécialisation.\n- Ce sont les **conditions d'accès** à ces métiers, pas ce que deviennent concrètement les diplômés : je n'ai pas de données sur le devenir des personnes qui passent ce certificat, ni de chiffre officiel de salaire pour ces métiers.\n\nSi tu vises le métier de **hacker/euse (pirate informatique) éthique**, c'est un autre palier : son niveau d'accès est bac + 3. La fiche Onisep cite 10 formations minimales, dont 2 dans ma base :\n\n- **BUT informatique parcours déploiement d'applications communicantes et sécurisées**\n- **BUT réseaux et télécommunications parcours cybersécurité**\n\nLe CS cybersécurité ne fait pas partie des formations minimales listées pour ce métier : il mène plutôt aux métiers de technicien cités plus haut. Si tu veux, je peux te chercher des formations près de chez toi — dis-moi ta ville.\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+     "sources_front": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « installateur/trice en télécoms »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.298"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « hacker/euse (pirate informatique) éthique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.133"
+      }
+     ],
+     "sources_metiers": [
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.298",
+       "nom": "Onisep",
+       "titre": "fiche métier « installateur/trice en télécoms »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.554",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »"
+      },
+      {
+       "source_id": "onisep_ideo_fiches_metiers",
+       "url": "https://www.onisep.fr/http/redirection/metier/slug/MET.133",
+       "nom": "Onisep",
+       "titre": "fiche métier « hacker/euse (pirate informatique) éthique »"
+      }
+     ],
+     "f06_declenche": [
+      "F2_metier"
+     ],
+     "citations": [
+      "m-7a4fa4e6",
+      "m-eb517180",
+      "f-6dedea55",
+      "m-acc07d53",
+      "m-8ba92b0c"
+     ],
+     "verification_finale": {
+      "F3_cite": [
+       {
+        "phrase": "- **BUT informatique parcours déploiement d'applications communicantes et sécurisées** [[m-acc07d53]]",
+        "metier": "",
+        "diplome": "but informatique"
+       },
+       {
+        "phrase": "- **BUT réseaux et télécommunications parcours cybersécurité** [[m-8ba92b0c]]",
+        "metier": "",
+        "diplome": "but reseaux et telecommunications"
+       }
+      ]
+     },
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.3,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.239104,
+ "cout_total_facture_usd": 0.091855,
+ "arret": null,
+ "fin": "2026-10-09T06:56:42Z"
+}

@@ -30,7 +30,7 @@ import threading
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Literal
+from typing import Literal, get_args
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -64,7 +64,7 @@ RAYON_COMMUNE_KM = 20.0
 SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
              "compte_candidats_rendu", "cs_intitule_prefiltre", "fiche_sans_nature", "cs_non_filtrable", "cs_voisin_tu",
-             "cs_trouver_ignore")
+             "cs_trouver_ignore", "prefiltre_plafonne", "types_figes", "cs_voisin_apres")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -84,6 +84,34 @@ TypeFormation = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge",
 TypeFormationCs = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi", "diplome_sante",
                           "ecole_ingenieur", "titre_pro", "cs"]
 DESCRIPTION_TYPES_CS = "« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS)"
+# Lot B (docs/forme/CONTRAT-forme-lotB.md, section 4.2) : libellés fixes, jamais un code brut à l'écran. Table fixe et
+# non lue dans la base : le libellé le plus fréquent de `diplome_sante` est « DTS Imagerie médicale et radiologie
+# thérapeutique » (36 sur 185, mesuré le 01/10), qui nommerait mal toute la catégorie (amendement v1.1 du contrat).
+# Lu par l'étape « je cherche les ... » du pipeline ; un type filtrable sans libellé fait échouer l'ouverture (B29).
+TYPES_PHRASE = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT", "bts": "BTS",
+                "cpge": "prépas (CPGE)", "cupge": "prépas universitaires", "ifsi": "IFSI",
+                "diplome_sante": "diplômes paramédicaux", "ecole_ingenieur": "écoles d'ingénieurs",
+                "titre_pro": "titres professionnels", "cs": "certificats de spécialisation"}
+# B29, lot ménage (go de Matteo 11950) : types de la base que le filtre `types` n'admet pas, chacun avec sa raison. Les
+# énumérations restent déclarées (le catalogue du modèle ne bouge pas à l'octet) ; c'est l'ouverture qui vérifie
+# qu'elles suivent la base (verifier_types). Mesure du 09/10 sur 943d7a1d9d2d : 13 types stockés = 11 filtrables + ces 2.
+EXCLUS_DU_FILTRE = {"master": "servi par chercher_masters",
+                    "autre": "fiches sans type ; les CS en sont tirés par le type calculé « cs »"}
+
+
+def verifier_types(types_base) -> None:
+    """Refuse l'ouverture si un type de la base n'est ni filtrable ni exclu nommément, ou si un type filtrable n'a pas
+    de libellé. Mesure du 08/10 (MESURE-b24-b29) : les listes tapées supposaient un ensemble de types que rien ne
+    gardait, et `lister_valeurs` annonçait déjà deux types que le filtre refuse. Levier `types_figes`."""
+    if sabotage() == "types_figes":
+        return
+    sans_filtre = sorted(set(types_base) - set(get_args(TypeFormationCs)) - set(EXCLUS_DU_FILTRE))
+    if sans_filtre:
+        raise ValueError(f"types de la base ni filtrables ni exclus nommément ({sans_filtre}) : les ajouter à "
+                         "TypeFormation avec leur libellé dans TYPES_PHRASE, ou à EXCLUS_DU_FILTRE avec leur raison")
+    sans_libelle = sorted(set(get_args(TypeFormationCs)) - set(TYPES_PHRASE))
+    if sans_libelle:
+        raise ValueError(f"types filtrables sans libellé ({sans_libelle}) : ajouter leur libellé à TYPES_PHRASE")
 # B26, M3 : mots d'une filière de CS qui n'ont pas à figurer dans le texte cherché pour qu'elle soit nommée (mesure du
 # 08/10, mesures/etat_autre.py : 5 appels archivés typés nomment ainsi la filière d'un CS).
 MOTS_VIDES_FILIERE = frozenset({"aux", "de", "la", "le", "et"})
@@ -398,6 +426,7 @@ class Outils:
         self.index = self._indexer(b)
         self.par_id = {f["id"]: f for f in self.index}
         self.filieres_admises = [x for x, _ in bc.lister_valeurs(b, "filiere")]
+        verifier_types(bc.types_admis(b))
         self.fil = False
         self.metiers_actif = False
         self.metiers_v06 = False
@@ -540,8 +569,7 @@ class Outils:
                   + (f" ; {res['ecartees_non_disponible']} écartée(s) faute de valeur publiée"
                      if res["ecartees_non_disponible"] else "")]
         if res.get("par_type"):   # filtre domaines (v2g) seulement : absent, l'en-tête est celui de la v2f
-            entete.append("Par type : " + ", ".join(f"{t} {n}" for t, n in res["par_type"].items())
-                          + (" (au moins)" if res.get("compte_minimal") else ""))
+            entete.append("Par type : " + ", ".join(f"{t} {n}" for t, n in res["par_type"].items()))
         sources: list[str] = []
         lignes, valeurs, ids = [], [], []
         for it in res["resultats"]:
@@ -556,7 +584,7 @@ class Outils:
             entete.append(PERIMETRE_VIDE)
         texte = "\n".join(entete + lignes + ([f._legende(sources)] if sources else []))
         meta = {k: res[k] for k in ("nb_resultats", "tronque", "limite", "ecartees_non_disponible")} | {"filtres": ap}
-        meta |= {k: res[k] for k in ("filieres_depliees", "compte_minimal", "par_type") if res.get(k)}
+        meta |= {k: res[k] for k in ("filieres_depliees", "par_type") if res.get(k)}
         return Resultat(texte=texte, valeurs=valeurs, ids=ids, meta=meta)
 
     def _pres_de(self, p: PresDe | None) -> dict | None:
@@ -626,6 +654,7 @@ class Outils:
         if not self.metiers_v06 or not types or "cs" in types or sabotage() == "cs_voisin_tu":
             return r
         mots = set(normaliser(texte or "").split())
+        apres = sabotage() == "cs_voisin_apres"
         lignes = []
         for fil, mf in self.filieres_cs.items():
             if fil in (filieres or []) or (mf and mf <= mots):
@@ -634,10 +663,18 @@ class Outils:
                     lignes.append(f"Certificats de spécialisation : {n} fiche(s) de la filière « {fil} » passent les "
                                   "autres filtres de cette recherche (formations Parcoursup, voies scolaire et "
                                   "apprentissage confondues, ce ne sont pas des lycées) ; leur type est « cs », que ce "
-                                  "filtre de types exclut.")
-        if lignes:
+                                  "filtre de types exclut." + ("" if apres else " Pour les voir : la même recherche avec "
+                                                                                'types: ["cs"].'))
+        if not lignes:
+            return r
+        # Lot ménage, M3 (go de Matteo 11956) : sur un résultat vide, la ligne passe avant la consigne d'élargir. Mesure
+        # du 09/10 (MESURE-t3-b33-b34-m3.md) : au témoin de prod « Il y a un BTS en services numériques aux
+        # organisations ? », la ligne venait après « Élargis ou reformule » et le modèle a élargi vers le BTS SIO.
+        if PERIMETRE_VIDE in r.texte and not apres:
+            r.texte = r.texte.replace(PERIMETRE_VIDE, "\n".join(lignes) + "\n" + PERIMETRE_VIDE, 1)
+        else:
             r.texte = "\n".join([r.texte, *lignes])
-            r.meta["cs_voisins"] = len(lignes)
+        r.meta["cs_voisins"] = len(lignes)
         return r
 
     def _cs_nomme(self, intitule: str | None) -> list[str] | None:
@@ -662,17 +699,21 @@ class Outils:
     def _chercher_par_intitule(self, p: ChercherFormations, ts: list, kw: dict) -> dict:
         """`intitule_contient` lu par mots (T1) : la base filtre d'abord par sous-chaîne sur le mot le plus long de
         chaque lecture du terme le plus distinctif (sur-ensemble), puis chaque terme doit commencer un mot de
-        l'intitulé. Au-delà de 50 formations avant ce second filtre, le compte rendu est un minimum, et il est dit."""
+        l'intitulé.
+
+        B24, lot ménage (go de Matteo 11950) : le pré-filtre n'a plus de plafond. Plafonné à 50, il faussait 22 comptes
+        sur les 277 recherches archivées par intitulé, dont 4 faux zéros (« Services numériques aux organisations » 0
+        pour 39), sans jamais le dire (docs/couverture/menage/mesures/effet_b24_1de4.json). Levier
+        `prefiltre_plafonne`."""
         terme = min(ts, key=len)                                   # le terme qui a le moins de lectures
-        brut, total_max, tronque_base = [], 0, False
+        plafond = bc.LIMITE_MAX if sabotage() == "prefiltre_plafonne" else None
+        brut = []
         for lec in terme:
             mot = max(lec, key=len)
-            r = bc.chercher_formations(self.base, intitule_contient=mot, limite=bc.LIMITE_MAX, **kw)
+            r = bc.chercher_formations(self.base, intitule_contient=mot, limite=plafond, **kw)
             brut += [x for x in r["resultats"] if x["id"] not in {y["id"] for y in brut}]
-            tronque_base |= r["tronque"]
             ecartees = r["ecartees_non_disponible"]
             appliques, sources = r["filtres_appliques"], r["sources"]
-            total_max += r["nb_resultats"]
         gardes = [x for x in brut if self._garde_intitule(x["id"], ts)]
         if len(terme) > 1:   # plusieurs appels : on rétablit l'ordre de la base
             if kw.get("pres_de"):
@@ -681,9 +722,9 @@ class Outils:
                 gardes.sort(key=lambda x: x["id"])
         appliques = {**appliques, "intitule_contient": p.intitule_contient,
                      "intitule_regle": "chaque mot du motif commence un mot de l'intitulé ; sigles dépliés"}
-        res = {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite
-               or tronque_base, "limite": p.limite, "ecartees_non_disponible": ecartees,
-               "resultats": gardes[:p.limite], "sources": sources, "compte_minimal": tronque_base}
+        res = {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite,
+               "limite": p.limite, "ecartees_non_disponible": ecartees, "resultats": gardes[:p.limite],
+               "sources": sources}
         if kw.get("domaines"):
             par = {}
             for x in gardes:
@@ -784,6 +825,11 @@ class Outils:
 
     def lister_valeurs(self, p: ListerValeurs, etat=None) -> Resultat:
         v = bc.lister_valeurs(self.base, p.champ, p.types)
+        if p.champ == "type" and sabotage() != "types_figes":
+            # B29 : seulement les valeurs que le filtre `types` de cette version admet (« autre » et « master » étaient
+            # annoncés et refusés ; MESURE-b24-b29 du 08/10).
+            admis = set(get_args(TypeFormationCs if self.metiers_v06 else TypeFormation))
+            v = [x for x in v if x[0] in admis]
         if p.champ == "type" and self.metiers_v06 and (not p.types or "cs" in p.types):
             # B26 : le type calculé est une valeur admise du filtre ; ses fiches restent comptées aussi dans « autre ».
             n = len(self.cs_filiere)
@@ -897,7 +943,7 @@ class Outils:
                     centres.append(bc._centre(self.base, c)[:2])
                 except bc.FiltreInvalide:
                     pass
-        types = set(bc._deplier_types(p.types)) if p.types else None
+        types = set(bc._deplier_types(self.base, p.types)) if p.types else None
         cs_nomme = self._cs_trouve(p.texte)
 
         def distance(f) -> float | None:

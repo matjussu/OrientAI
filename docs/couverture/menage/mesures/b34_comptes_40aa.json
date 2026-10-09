@@ -1,0 +1,4669 @@
+{
+ "tours_lus": 372,
+ "comptes_relevés": 466,
+ "controles_par_le_verificateur": 2,
+ "absents_des_sorties": 13,
+ "absents_non_controles": 13,
+ "lignes": [
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_arrete_99ebc61e1ee6_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "cence fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026 du MES"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_arrete_99ebc61e1ee6_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ions compatibles de ta licence (liste officielle 2026 du MESR) : j'ai 220 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ues fait partie des licences que le ministère juge compatibles avec **25 mentions de master** (liste officielle 2026). Ce"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "me, selon l'Onisep :  **Données et informatique** - **Informatique** (220 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "actuaire  Selon la fiche Onisep, l'Institut des actuaires reconnaît **8 formations initiales** donnant accès au "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "9 formations",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ", l'Onisep cite comme formation minimale : - le **master Actuariat** (9 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ans ma base) ; - le **master Mathématiques appliquées, statistique** (25 formations).  La fiche Onisep cite aussi"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " voie d'accès précise en outre que l'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "13 masters",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "elé — ce n'est pas une probabilité d'être admis pour toi. J'ai trouvé 13 masters liés à l'actuariat en tout ; "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "SHS fait partie des licences que le ministère juge compatibles avec **21 mentions de master** (liste officielle 2026). Pa"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 masters",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "plus pertinentes pour la data science :   - **Science des données** : 7 masters dans ma base   - **Mathématiq"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " masters dans ma base   - **Mathématiques appliquées, statistique** : 25 masters   - **Mathématiques et applic"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s, statistique** : 25 masters   - **Mathématiques et applications** : 95 masters   - **MIASHS** : 16 masters  "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 masters",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s   - **Mathématiques et applications** : 95 masters   - **MIASHS** : 16 masters   - **Informatique** : 220 ma"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ons** : 95 masters   - **MIASHS** : 16 masters   - **Informatique** : 220 masters    (La licence MIASHS est aus"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "5 qui ouvre le métier",
+   "valeur": 5,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " master orienté data science ou statistiques, et c'est ce diplôme bac+5 qui ouvre le métier. La double compétence maths +"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "au moins 17",
+   "valeur": 17,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": "s d'entrée : être titulaire du bac (ou équivalence/dispense) et avoir au moins 17 ans au 31 décembre de l'année"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "2 ans après la licence",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "*Licence de mathématiques** (3 ans, à l'université), puis **master** (2 ans après la licence). La licence Mathématiques fa"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "n master.  **Après un master** — ta licence est jugée compatible avec 25 mentions de master (liste officielle 2026). Les "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "/06/2026). Autre point important : l'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "voie des écoles**  Selon l'Onisep, l'Institut des actuaires reconnaît 8 formations donnant accès au statut d'act"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tion minimale pour exercer ce métier : - master Science des données — 7 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "mention dans ma base - master Mathématiques appliquées, statistique — 25 formations - master Mathématiques et app"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 formations",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " statistique — 25 formations - master Mathématiques et applications — 95 formations - master MIASHS — 16 formatio"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "aster Mathématiques et applications — 95 formations - master MIASHS — 16 formations - master Mathématiques — 16 f"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "5 formations - master MIASHS — 16 formations - master Mathématiques — 16 formations  La fiche Onisep cite aussi d"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "123 licences",
+   "valeur": 123,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "l'ISUP. - Dans ma base, les formations qui y mènent sont nombreuses : 123 licences « Mathématiques », 95 masters"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ations qui y mènent sont nombreuses : 123 licences « Mathématiques », 95 masters « Mathématiques et applicatio"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nces « Mathématiques », 95 masters « Mathématiques et applications », 25 masters « Mathématiques appliquées, s"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "36 licences",
+   "valeur": 36,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "applications », 25 masters « Mathématiques appliquées, statistique », 36 licences MIASHS.  Si tu veux, je peux "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans dans un IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "n qui y mène est le **diplôme d'État d'infirmier** : il se prépare en 3 ans dans un IFSI (institut de formation en soi"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "2 ans après la licence",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " **Licence de mathématiques** : 3 ans, à l'université. - **Master** : 2 ans après la licence. - **Doctorat** : c'est la fo"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026). Ce n"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "les diplômés. Parmi ces mentions : « Mathématiques et applications » (95 masters dans ma base), « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "vec un doctorat, selon l'Onisep, qui situe le niveau d'accès à bac+8 (environ 8 ans pour obtenir le doctorat "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e de qualification du CNU. L'Onisep situe le niveau d'accès à bac+8 : environ 8 ans pour obtenir le doctorat "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "it à : **licence de maths (3 ans) → master (2 ans) → doctorat**, soit environ 8 ans d'études après le bac ava"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026). Ce n"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "er… - **Master Informatique** : également compatible avec ta licence (220 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "9 formations",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " bac+5. Les formations minimales citées sont le master **Actuariat** (9 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "dans ma base) et le master **Mathématiques appliquées, statistique** (25 formations). Bonne nouvelle : selon la l"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ut de taille : l'Isfa est à Lyon** L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "9 masters",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ers (data, statistique). 3. Si tu veux élargir, je peux te lister les 9 masters Actuariat de ma base sur tout"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "mations reconnues par l'Institut des actuaires** La fiche Onisep cite 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "13 masters",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "l'ENSAE.  ## Quelques masters Actuariat, avec leurs chiffres  Sur les 13 masters d'actuariat de ma base, en vo"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q4",
+   "message": 1,
+   "nombre": "environ 5",
+   "valeur": 5,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "CAPES (fin de L3) → master M2E (2 ans) → prof de maths au lycée. Soit environ 5 ans après le bac, avec les de"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "les » fait partie des licences que le ministère juge compatibles avec 21 mentions de master (liste officielle 2026, MESR)"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 masters",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " dont les plus pertinentes pour la data : - **Science des données** : 7 masters dans ma base - **Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " 7 masters dans ma base - **Mathématiques appliquées, statistique** : 25 masters - **Mathématiques et applicat"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ées, statistique** : 25 masters - **Mathématiques et applications** : 95 masters - **MIASHS** : 16 masters - *"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 masters",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "sters - **Mathématiques et applications** : 95 masters - **MIASHS** : 16 masters - **Informatique** : 220 mast"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "cations** : 95 masters - **MIASHS** : 16 masters - **Informatique** : 220 masters - **Économétrie, statistiques"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ep situe le niveau d'accès au métier d'enseignant-chercheur à bac+8 : environ 8 ans d'études après le bac pou"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026, arrêt"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tre statisticien/ne, médiateur/trice scientifique - **Informatique** (220 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tible avec le master Mathématiques appliquées, statistique — deux des 25 mentions de master compatibles avec ta licence ("
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nMaster.  **Le statut d'actuaire** L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "9 masters",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "étier, relevé du 15/09/2026).  **Les masters Actuariat dans ma base** 9 masters portent exactement la mention"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "9 formations",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tion minimale requise pour exercer ce métier le master « Actuariat » (9 formations dans ma base) et le master « "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "dans ma base) et le master « Mathématiques appliquées, statistique » (25 formations).  ## Les grandes routes depu"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "conomie-gestion.  **2. Paris-Dauphine.** L'université fait partie des 8 formations initiales reconnues par l'Ins"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "13 masters",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "rs ou l'IMA de l'UCO d'Angers.  ## Les masters actuariat  J'ai trouvé 13 masters dont la mention contient « ac"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 masters",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "sters que l'Onisep cite pour ce métier :  - **Science des données** — 7 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "te mention dans ma base - **Mathématiques appliquées, statistique** — 25 masters - **Mathématiques et applicat"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ées, statistique** — 25 masters - **Mathématiques et applications** — 95 masters - **MIASHS** (le master du mê"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 masters",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "et applications** — 95 masters - **MIASHS** (le master du même nom) — 16 masters  Le master « Mathématiques » "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ons de ma base : - master « Mathématiques appliquées, statistique » : 25 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "95 formations",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tte mention dans ma base - master « Mathématiques et applications » : 95 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "123 formations",
+   "valeur": 123,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ormations de cette mention dans ma base - licence « Mathématiques » : 123 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "36 formations",
+   "valeur": 36,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ques et informatique appliquées aux sciences humaines et sociales » : 36 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q8",
+   "message": 1,
+   "nombre": "124 prépas",
+   "valeur": 124,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "sa fiche. Pour situer la prépa elle-même : ma base Parcoursup recense 124 prépas MPSI.  Quel domaine t'attire "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "au moins 17",
+   "valeur": 17,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": "re titulaire du baccalauréat (ou d'une équivalence/dispense) et avoir au moins 17 ans au 31 décembre de l'année"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "2 ans après la licence",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "y candidate sur Parcoursup dès cette année pour toi.  **2. Master** — 2 ans après la licence. La licence Mathématiques fai"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "istère juge compatibles avec le master Mathématiques et applications (95 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "9 formations",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "c ton parcours actuel, sans réorientation. Les masters « Actuariat » (9 formations dans ma base) et « Mathématiq"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ormations dans ma base) et « Mathématiques appliquées, statistique » (25 formations) sont les formations minimale"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " qui est chez toi : l'ISFA à Lyon  L'Institut des actuaires reconnaît 8 formations donnant accès au statut d'**a"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "5 selon la fiche",
+   "valeur": 5,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "c'est un parcours **bac + 5** : le niveau d'accès au métier est bac + 5 selon la fiche Onisep. Voici comment ça se c"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nues par l'Institut des actuaires  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "3 selon la fiche",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "urces, c'est le chemin pour y accéder :  - **Niveau d'accès** : bac + 3 selon la fiche Onisep. - **Formations minima"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e « Mathématiques » : le ministère juge cette licence compatible avec 25 mentions de master (liste officielle 2026, arrêt"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "rrêté du 29/06/2026) — parmi elles « Mathématiques et applications » (95 masters dans ma base), « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "au moins 17",
+   "valeur": 17,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": "trer, il faut être titulaire du baccalauréat (ou équivalent) et avoir au moins 17 ans au 31 décembre de l'année"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "2 ans après la licence",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ar une licence Mathématiques (3 ans, à l'université), puis un master (2 ans après la licence). La licence « Mathématiques "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iques fait partie des licences que le ministère juge compatibles avec 25 mentions de master. Ce n'est pas un relevé de ce"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "les plus proches de la recherche : « Mathématiques et applications » (95 masters dans ma base), « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iquées, statistique » (25) — et d'autres portes comme l'informatique (220 masters), l'actuariat (9) ou la scien"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "123 formations",
+   "valeur": 123,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ac + 3, avec comme formations minimales la licence « Mathématiques » (123 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ues fait partie des licences que le ministère juge compatibles avec **25 mentions de master** (liste officielle 2026). Ce"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "licence maths est aussi compatible avec des masters **Informatique** (220 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ques appliquées/statistiques, ou mention finance. Elle cite aussi les 8 formations reconnues par l'Institut des "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nues par l'Institut des actuaires  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "9 masters",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " de chiffre officiel de salaire pour ce métier.  Dans ma base, il y a 9 masters Actuariat et 25 masters « Mat"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " salaire pour ce métier.  Dans ma base, il y a 9 masters Actuariat et 25 masters « Mathématiques appliquées, s"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q4",
+   "message": 1,
+   "nombre": "3 ans de licence",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ement au concours.  Au total, le niveau d'accès au métier est bac+5 : 3 ans de licence + 2 ans de master M2E, avec l"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q4",
+   "message": 1,
+   "nombre": "2 ans de master",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " Au total, le niveau d'accès au métier est bac+5 : 3 ans de licence + 2 ans de master M2E, avec le concours entre l"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 masters",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "es » (liste officielle 2026). Dans ma base, ça représente par exemple 7 masters en Science des données, 25 en"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans en IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "on qui y mène est le **diplôme d'État d'infirmier**, une formation de 3 ans en IFSI (institut de formation en soi"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "2 ans après la licence",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "toire (CPGE) : 2 ans, puis les concours des écoles.  2. **Le master : 2 ans après la licence.** C'est un cursus en deux an"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e officielle 2026, la licence Mathématiques est jugée compatible avec 25 mentions de master, dont « Mathématiques et appl"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e avec 25 mentions de master, dont « Mathématiques et applications » (95 masters dans ma base), « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " **Le statut d'actuaire associé**  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "13 formations",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "* (campagne précédente).  **Les autres masters Actuariat en France** (13 formations trouvées dans ma base) :  | M"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "9 formations",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ". Les formations minimales pour exercer sont le master « Actuariat » (9 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "dans ma base) ou le master « Mathématiques appliquées, statistique » (25 formations dans ma base). Attention : ce"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nues par l'Institut des actuaires  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 masters",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "elle 2026, arrêté du 29/06/2026) : - master « Science des données » — 7 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 masters",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nformatique appliquées aux sciences humaines et sociales - MIASHS » — 16 masters dans ma base - master « Mathé"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ers dans ma base - master « Mathématiques appliquées, statistique » — 25 masters dans ma base - master « Mathé"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " 25 masters dans ma base - master « Mathématiques et applications » — 95 masters dans ma base - master « Infor"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " applications » — 95 masters dans ma base - master « Informatique » — 220 masters dans ma base  Ces mentions fi"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans dans un IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " qui te faut est le **diplôme d'État d'infirmier**, qui se prépare en 3 ans dans un IFSI (institut de formation en soi"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "au moins 17",
+   "valeur": 17,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": " textes officiels : - Il faut être titulaire du baccalauréat et avoir au moins 17 ans au 31 décembre de l'année"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "344 formations",
+   "valeur": 344,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "te (Légifrance).  Dans ma base Parcoursup (session 2025), je compte **344 formations d'infirmier** en France. Pour"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ": **bac → licence (3 ans) → master (2 ans) → doctorat (3 ans)**, soit environ 8 ans après le bac. Après le do"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_prototype_v2i.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ormation minimale requise ; la fiche cite aussi d'autres formations) (16 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_prototype_v2i.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ormation minimale requise ; la fiche cite aussi d'autres formations) (25 formations) ; - le master « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_prototype_v2i.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 formations",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ormation minimale requise ; la fiche cite aussi d'autres formations) (95 formations) ; - le master « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_prototype_v2i.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ormation minimale requise ; la fiche cite aussi d'autres formations) (16 formations) ; - le master « Science des "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_prototype_v2i.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ormation minimale requise ; la fiche cite aussi d'autres formations) (7 formations).  **Et ta licence MIASHS dan"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_prototype_v2i.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "athématiques ». Au total, la licence MIASHS est jugée compatible avec 21 mentions de master, dont aussi « Informatique » "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_prototype_v2i.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e compatible avec 21 mentions de master, dont aussi « Informatique » (220 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "'autres.  **Le statut d'actuaire** L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "13 masters",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "en cite d'autres.  ## 2. Puis un master Actuariat  Ma base contient **13 masters** liés à l'actuariat. Quelque"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "aires  La fiche Onisep précise que l'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "22 formations",
+   "valeur": 22,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ations, MIASHS, machine learning et data mining, etc.  (la fiche cite 22 formations minimales, dont 5 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 masters",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e master (liste officielle 2026) : - master « Science des données » — 7 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25\n- master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ion dans ma base - master « Mathématiques appliquées, statistique » — 25 - master « Mathématiques et applicatio"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95\n- master",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "uées, statistique » — 25 - master « Mathématiques et applications » — 95 - master « MIASHS » — 16  Au total, la"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ster « MIASHS » — 16  Au total, la licence MIASHS est compatible avec 21 mentions de master, dont aussi « Informatique » "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "t compatible avec 21 mentions de master, dont aussi « Informatique » (220 masters dans ma base), « Économétrie,"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "vec le master Mathématiques et applications (liste officielle 2026) — 95 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "emblerait à : **licence de maths (3 ans) → master (2 ans) → doctorat (environ 3 ans)**, soit 8 ans après le b"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "eau d'accès au métier d'actuaire est le bac + 5. La fiche Onisep cite 7 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "  ## Le statut d'actuaire associé  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "3 formations",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ne aucun résultat dans ma base ; en élargissant à « actu », je trouve 3 formations, toutes au Mans Université. L"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "10 licences",
+   "valeur": 10,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " licence généraliste à dominante maths ou économie. Le ministère juge 10 licences compatibles avec le master Ac"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "at.  **Étape 2 : un master en 2 ans**  La fiche Onisep du métier cite 7 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "13 masters",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e aux formations de ma base ; la fiche Onisep en cite d'autres.  J'ai 13 masters d'actuariat dans ma base. Que"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "es par l'Institut des actuaires**  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "22 formations",
+   "valeur": 22,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "sters qui mènent au métier** : la fiche Onisep du data scientist cite 22 formations minimales, dont 5 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Au total, la licence MIASHS fait partie des licences compatibles avec 21 mentions de master, dont « Informatique », « Sci"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "12 formations",
+   "valeur": 12,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "eau d'accès indiqué par la fiche Onisep est bac + 3 ; - la fiche cite 12 formations minimales, dont 4 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q7",
+   "message": 1,
+   "nombre": "14 métiers",
+   "valeur": 14,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "à faire** : selon l'Onisep, ce master est une formation minimale pour 14 métiers, dont deux qui portent le nom"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "au moins 17",
+   "valeur": 17,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": "après le baccalauréat (ou une équivalence/dispense), et il faut avoir au moins 17 ans au 31 décembre de l'année"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "au moins 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "oies d'accès spécifiques : par exemple, un aide-soignant diplômé avec au moins 3 ans d'expérience à temps plei"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026). Ce n"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "16 masters",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tions, avec le nombre de masters dans ma base : - **Mathématiques** : 16 masters - **Mathématiques et applicat"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " **Mathématiques** : 16 masters - **Mathématiques et applications** : 95 masters - **Mathématiques appliquées,"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ications** : 95 masters - **Mathématiques appliquées, statistique** : 25 masters - et aussi Informatique (220)"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "rche en maths à l'université) :  - **Niveau d'accès : bac + 8**, soit environ 8 ans d'études après le bac. - "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ncrètement, ça donne : **licence (3 ans) → master (2 ans) → doctorat (environ 3 ans)**, et c'est pendant le d"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "res**  La fiche Onisep précise que l'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ") et Angers ; et le master **Mathématiques appliquées, statistique** (25 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "9 masters",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "thématiques appliquées/statistiques, ou finance. Dans ma base, il y a 9 masters Actuariat et 25 masters « Mat"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "statistiques, ou finance. Dans ma base, il y a 9 masters Actuariat et 25 masters « Mathématiques appliquées, s"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nues par l'Institut des actuaires  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q4",
+   "message": 1,
+   "nombre": "3 ans de licence",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ours.  Au total : niveau bac+5, soit **5 ans d'études après le bac** (3 ans de licence + 2 ans de master M2E).  Deux"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q4",
+   "message": 1,
+   "nombre": "2 ans de master",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iveau bac+5, soit **5 ans d'études après le bac** (3 ans de licence + 2 ans de master M2E).  Deux précisions utiles"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "22 formations",
+   "valeur": 22,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ".  **La licence MIASHS ouvre les bons masters**. La fiche Onisep cite 22 formations minimales pour ce métier, don"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "base, notamment : - master « Mathématiques appliquées, statistique » (25 formations dans ma base) - master « Scie"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ique » (25 formations dans ma base) - master « Science des données » (7 formations) - master « Mathématiques et "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "informatique appliquées aux sciences humaines et sociales - MIASHS » (16 formations) - master « Mathématiques et "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 formations",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " MIASHS » (16 formations) - master « Mathématiques et applications » (95 formations)  Cette liste se limite aux f"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ique » et « MIASHS ». Au total, la licence MIASHS est compatible avec 21 mentions de master, dont « Informatique » (220 m"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "SHS est compatible avec 21 mentions de master, dont « Informatique » (220 masters dans ma base), « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "12 formations",
+   "valeur": 12,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "accès indiqué par la fiche Onisep est bac + 3. - La fiche Onisep cite 12 formations minimales, dont 4 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "2 ans après la licence",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " Une licence de mathématiques (3 ans à l'université), puis un master (2 ans après la licence). La recherche en tant que te"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "123 formations",
+   "valeur": 123,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ". La licence « Mathématiques » figure parmi ses formations minimales (123 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026). Ce n"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " qui ont des masters dans ma base : - Mathématiques et applications : 95 masters - Mathématiques appliquées, s"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "t applications : 95 masters - Mathématiques appliquées, statistique : 25 masters - Mathématiques : 16 masters "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "16 masters",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " Mathématiques appliquées, statistique : 25 masters - Mathématiques : 16 masters - MIASHS (maths et informatiq"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "16 masters",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "maths et informatique appliquées aux sciences humaines et sociales) : 16 masters - Informatique : 220 masters "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "uées aux sciences humaines et sociales) : 16 masters - Informatique : 220 masters - Actuariat : 9 masters, Scie"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "9 masters",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " et sociales) : 16 masters - Informatique : 220 masters - Actuariat : 9 masters, Science des données : 7 mast"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "7 masters",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "rmatique : 220 masters - Actuariat : 9 masters, Science des données : 7 masters  « Compatible » veut dire que"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "8 mentions de master",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "eau d'accès est bac + 8.  **Le chemin, dans l'ordre** : 1. un master (8 mentions de master de ma base y sont reliées) ; "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_suite_v2h.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans en IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "la formation qui y mène est le **diplôme d'État d'infirmier (DEI)** : 3 ans en IFSI (institut de formation en soi"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_suite_v2h.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "2 ans après la licence",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "de mathématiques : 3 ans, à l'université. - Master de mathématiques : 2 ans après la licence (candidatures sur MonMaster)."
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_suite_v2h.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "2026 du ministère, la licence Mathématiques est jugée compatible avec 25 mentions de master, dont Mathématiques et applic"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_suite_v2h.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tible avec 25 mentions de master, dont Mathématiques et applications (95 masters dans ma base), Mathématiques "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_suite_v2h.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "124 formations",
+   "valeur": 124,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ": la prépa** Tu peux aussi passer par une classe préparatoire : MPSI (124 formations dans ma base) ou MP2I (41), 2"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "après ta licence** La licence Mathématiques est jugée compatible avec 25 mentions de master (liste officielle 2026). Les "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "conomètre - **Informatique** : c'est aussi une suite officielle, avec 220 masters dans ma base — un profil math"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "9 masters",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "(MonMaster) — regarde-les pour savoir quoi renforcer.  Ma base compte 9 masters Actuariat en tout, et 25 de l"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "), et une mention voisine, **Mathématiques appliquées, statistique** (25 formations dans ma base), qui mène aussi"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nimales pour ce métier des masters comme : - **Science des données** (7 formations dans ma base) - **Mathématiqu"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "formations dans ma base) - **Mathématiques appliquées, statistique** (25 formations) - **Mathématiques et applica"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 formations",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s, statistique** (25 formations) - **Mathématiques et applications** (95 formations) - **MIASHS** en master (16 f"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "thématiques et applications** (95 formations) - **MIASHS** en master (16 formations)  **Et la licence MIASHS est "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " des passerelles licence → master.  Au total, la licence MIASHS ouvre 21 mentions de master jugées compatibles, dont ces "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "123 formations",
+   "valeur": 123,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e ».  **Les formations qui y mènent** : - **licence Mathématiques** : 123 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "36 formations",
+   "valeur": 36,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ques et informatique appliquées aux sciences humaines et sociales** : 36 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "istère juge compatibles avec le master Mathématiques et applications (95 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ans ma base) et avec le master Mathématiques appliquées, statistique (25 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "23 autres mentions de master",
+   "valeur": 23,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": " que font les diplômés. Cette licence est aussi jugée compatible avec 23 autres mentions de master, dont Actuariat (9 masters da"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "9 masters",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "i jugée compatible avec 23 autres mentions de master, dont Actuariat (9 masters dans ma base) et Science des "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "aire** La fiche Onisep précise que l'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s  La fiche Onisep précise que l'**Institut des actuaires** reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "— ce n'est pas l'Onisep), la licence MIASHS est jugée compatible avec 21 mentions de master, dont celles qui mènent à la "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 masters",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "de master, dont celles qui mènent à la data : - Science des données : 7 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " cette mention dans ma base - Mathématiques appliquées, statistique : 25 masters - Mathématiques et applicatio"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ppliquées, statistique : 25 masters - Mathématiques et applications : 95 masters - Informatique : 220 masters "
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "masters - Mathématiques et applications : 95 masters - Informatique : 220 masters - MIASHS : 16 masters - Écono"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 masters",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " et applications : 95 masters - Informatique : 220 masters - MIASHS : 16 masters - Économétrie, statistiques e"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "veau bac +5** : master mention Mathématiques appliquées, statistique (25 formations dans ma base), master Mathéma"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "95 formations",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e (25 formations dans ma base), master Mathématiques et applications (95 formations), ou l'une des 3 écoles spéci"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "3 écoles",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "), master Mathématiques et applications (95 formations), ou l'une des 3 écoles spécialisées : ENSAE, ENSAI o"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "au moins 17",
+   "valeur": 17,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": "extes officiels en vigueur : - il faut être titulaire du bac et avoir au moins 17 ans au 31 décembre de l'année"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "icence Mathématiques fait partie des licences jugées compatibles avec 25 mentions de master, dont « Mathématiques et appl"
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s avec 25 mentions de master, dont « Mathématiques et applications » (95 masters dans ma base), « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "niveau d'accès au métier d'actuaire est bac + 5. La fiche Onisep cite 7 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tres.  **2. Le statut d'actuaire** L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "13 formations",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s-statistiques ou finance.  **3. Les masters Actuariat dans ma base : 13 formations** Bonne nouvelle : il y en a "
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "umaines et sociales.  **2. Un master (2 ans)** : la fiche Onisep cite 7 formations minimales pour exercer, dont "
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "9 formations",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "imales pour exercer, dont 2 dans ma base : - le master **Actuariat** (9 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " dans ma base) - le master **Mathématiques appliquées, statistique** (25 formations dans ma base)  Cette liste se"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nues par l'Institut des actuaires  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "22 formations",
+   "valeur": 22,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " **Les masters qui mènent au métier**  La fiche Onisep du métier cite 22 formations minimales, dont 5 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "arantit l'admission.  Au total, la licence MIASHS est compatible avec 21 mentions de master, dont aussi Informatique (220"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "S est compatible avec 21 mentions de master, dont aussi Informatique (220 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "12 formations",
+   "valeur": 12,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "veau d'accès indiqué par la fiche Onisep est bac + 3. - La fiche cite 12 formations minimales, dont 4 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans dans un IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "3.  **La voie principale : l'IFSI** - Le DE infirmier se prépare en **3 ans dans un IFSI** (institut de formation aux "
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "344 formations",
+   "valeur": 344,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "pport des critères utilisés l'année précédente (Légifrance). - Il y a 344 formations de ce diplôme dans ma base, p"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ématiques (3 ans à l'université), puis master (2 ans), puis doctorat (environ 3 ans)**. La licence Maths est "
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026), dont"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "16 masters",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "5 mentions de master (liste officielle 2026), dont « Mathématiques » (16 masters dans ma base), « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Donc le compte est bon : licence (3 ans) + master (2 ans) + doctorat (environ 3 ans) ≈ 8 ans après le bac.  U"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "8 mentions de master",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "es.  **Après un master** Le ministère juge ta licence compatible avec 8 mentions de master : Actuariat, Cybersécurité, I"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iplômes** - C'est un métier de niveau bac + 5. - La fiche Onisep cite 7 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "res.  **L'Institut des actuaires** L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iat de Lyon 1** (porté par l'Isfa, cité par la fiche Onisep parmi les 8 formations reconnues) : capacité d'accue"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "9 masters",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e admis pour toi.  **Ailleurs en France** La mention Actuariat compte 9 masters dans ma base ; en comptant le"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 cursus",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ". Si tu veux rester à Lyon, l'Isfa est un atout rare : c'est l'un des 8 cursus reconnus par l'Institut des a"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "13 masters",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " d'autres.  ## Les masters actuariat, en chiffres  Ma base contient **13 masters** dont l'intitulé contient « "
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s de places.  ## Les autres voies  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "IASHS fait partie des licences que le ministère juge compatibles avec 21 mentions de master (liste officielle 2026), dont"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 masters",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "de master (liste officielle 2026), dont :  - **Science des données** (7 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "a voie la plus directe ; - **Mathématiques appliquées, statistique** (25 masters) ; - **Mathématiques et appli"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "es, statistique** (25 masters) ; - **Mathématiques et applications** (95 masters) ; - **Informatique** (220 ma"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " **Mathématiques et applications** (95 masters) ; - **Informatique** (220 masters) ; - **MIASHS** en master (16"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 masters",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "masters) ; - **Informatique** (220 masters) ; - **MIASHS** en master (16 masters) ; - et aussi Économétrie, st"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "22 formations",
+   "valeur": 22,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s je n'ai pas de master dans ma base.  À noter : la fiche Onisep cite 22 formations minimales pour ce métier, don"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "3 selon la fiche",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "itude, c'est le chemin pour y accéder :  - **Niveau d'accès** : bac + 3 selon la fiche Onisep. - **Formations minima"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q7",
+   "message": 1,
+   "nombre": "14 métiers",
+   "valeur": 14,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": " Créteil est la formation minimale requise (au sens de l'Onisep) pour 14 métiers, dont deux qui portent le mot"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans dans un IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "'est la formation minimale obligatoire pour exercer. Il se prépare en 3 ans dans un IFSI (institut de formation aux so"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "344 formations",
+   "valeur": 344,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "arcoursup — il n'y a pas de concours écrit comme avant. - Il existe **344 formations** de ce diplôme dans ma base,"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "*Licence de mathématiques (3 ans) → master (2 ans) → doctorat**, soit environ 8 ans d'études après le bac pou"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " CNU.  Après une licence Mathématiques, le ministère juge compatibles 25 mentions de master (liste officielle 2026) : Mat"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ".  Donc concrètement : **licence (3 ans) → master (2 ans) → doctorat (environ 3 ans) → qualification CNU → co"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026). Ce n"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "9 formations",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ac +5**, avec deux masters qui y mènent :  - le **master Actuariat** (9 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ans ma base) ; - le **master Mathématiques appliquées, statistique** (25 formations).  Cette liste se limite aux "
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ent.** La fiche Onisep précise que l'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " Lyon 1 s'il s'agit bien de l'Isfa (la fiche Onisep la cite parmi les 8 formations reconnues par l'Institut des "
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " (3 ans) → master actuariat (2 ans)**  La fiche Onisep du métier cite 7 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nues par l'Institut des actuaires  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "22 formations",
+   "valeur": 22,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "SHS est une porte d'entrée reconnue.** La fiche Onisep du métier cite 22 formations minimales, dont 5 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "admission. Elle est aussi compatible avec le master « Informatique » (220 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "rmatique » (220 masters de cette mention dans ma base), ainsi qu'avec 21 mentions de master au total, dont Économétrie, s"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "3 selon la fiche",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ux te dire de vérifié sur ce métier :  - Son niveau d'accès est bac + 3 selon la fiche Onisep. - La fiche Onisep cit"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "12 formations",
+   "valeur": 12,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "eau d'accès est bac + 3 selon la fiche Onisep. - La fiche Onisep cite 12 formations minimales, dont 4 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans dans un IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "3.  **La voie principale : l'IFSI** - Le DE infirmier se prépare en **3 ans dans un IFSI** (institut de formation aux "
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "344 formations",
+   "valeur": 344,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "pport des critères utilisés l'année précédente (Légifrance). - Il y a 344 formations de ce diplôme dans ma base, p"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " de mathématiques (3 ans à l'université) → master (2 ans) → doctorat (environ 3 ans)**. Pour s'inscrire en do"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "sements.  Donc en tout : licence (3 ans) + master (2 ans) + doctorat (environ 3 ans), soit environ 8 ans d'ét"
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "t : licence (3 ans) + master (2 ans) + doctorat (environ 3 ans), soit environ 8 ans d'études après le bac ava"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e d'autres.  **Après un master** Ta licence est jugée compatible avec 25 masters dans ma base. Voici les 8 qui"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "8 qui sont la formation",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " licence est jugée compatible avec 25 masters dans ma base. Voici les 8 qui sont la formation minimale de métiers identifié"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ier en particulier (ses étapes, ses concours), ou que je te liste les 25 masters compatibles avec ta licence ?"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "étier est bac + 5.  **Les formations minimales** La fiche Onisep cite 7 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "9 formations",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "te 7 formations minimales, dont 2 dans ma base : le master Actuariat (9 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ion dans ma base) et le master Mathématiques appliquées, statistique (25 formations). Ta licence de Mathématiques"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "'autres.  **Le statut d'actuaire** L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "le bac.  ## Les formations qui mènent au métier  La fiche Onisep cite 7 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tistique ». Elle précise aussi que l'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "10 licences",
+   "valeur": 10,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s)  Pour candidater à un master Actuariat, l'arrêté du ministère cite 10 licences compatibles, dont 5 dans ma b"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "13 masters",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " après le bac.  ## Étape 2 : le master Actuariat (2 ans)  J'ai trouvé 13 masters liés à l'actuariat dans ma ba"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "22 formations",
+   "valeur": 22,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ouvre précisément les bonnes portes.** La fiche Onisep du métier cite 22 formations minimales, dont 5 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ") est un plus.  Au total, la licence MIASHS est jugée compatible avec 21 mentions de master (liste officielle 2026), dont"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "vec 21 mentions de master (liste officielle 2026), dont Informatique (220 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "3 selon la fiche",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ec les données officielles :  - Le niveau d'accès au métier est bac + 3 selon la fiche Onisep — c'est le niveau d'ét"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "12 formations",
+   "valeur": 12,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "es pour exercer, pas pour entrer en formation. - La fiche Onisep cite 12 formations minimales, dont 6 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q8",
+   "message": 1,
+   "nombre": "50 prépas",
+   "valeur": 50,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "/e de collège et de lycée.  Et si tu cherches où faire ta MPSI : j'ai 50 prépas MPSI dans ma base, je peux te"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "*Master** (2 ans) — par exemple un master de maths ; 3. **Doctorat** (environ 3 ans) — c'est là que la recher"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " liste officielle 2026, le ministère juge qu'elle est compatible avec 25 mentions de master, dont « Mathématiques et appl"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e avec 25 mentions de master, dont « Mathématiques et applications » (95 masters dans ma base), « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ier d'enseignant-chercheur :**  - Le niveau d'accès est **bac + 8** : environ 8 ans d'études pour obtenir le "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " Licence de maths (3 ans) ; 2. Master de maths (2 ans) ; 3. Doctorat (environ 3 ans) — c'est là que tu fais v"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N2",
+   "message": 1,
+   "nombre": "4 parcours",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ssion 2025).  **Les parcours du BUT informatique**  Le diplôme compte 4 parcours au niveau national : - Réalis"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N2",
+   "message": 1,
+   "nombre": "4 parcours",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nisep en cite d'autres.  Le développeur informatique revient dans les 4 parcours : c'est la porte d'entrée la "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N3",
+   "message": 1,
+   "nombre": "4 parcours",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "up ou le site de l'IUT. Le diplôme national BUT Informatique comporte 4 parcours, avec les métiers dont il est"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "écisionnels »** parmi les débouchés du métier. - La fiche Onisep cite 6 formations minimales pour ce métier, don"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M1",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "au d'études pour exercer :  - **analyste SOC** : sa fiche Onisep cite 16 formations minimales, dont 3 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M3",
+   "message": 1,
+   "nombre": "6 mois après le diplôme",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ts du BTS SN option A de ce lycée : environ la moitié était en emploi 6 mois après le diplôme, 47 % l'étaient à 12 mois, et"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M3",
+   "message": 2,
+   "nombre": "6 mois après le diplôme",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s sortants du BTS SN option B de ce lycée : la moitié était en emploi 6 mois après le diplôme, 61 % à 12 mois, et 28 % ont "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 BTS",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "J'en trouve **416 BTS Services informatiques aux or"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Oui, il y a du choix autour d'Albi : j'ai trouvé 6 formations BTS CIEL dans un rayon de 50 "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "environ 4",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " oui, de l'emploi existe à la sortie du SN, mais une part importante (environ 4 sur 10) poursuivait plutôt se"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ues fait partie des licences que le ministère juge compatibles avec **25 mentions de master** (liste officielle 2026). Ce"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "res.  **3. Le statut d'actuaire.** L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "13 masters",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ses capacités de France dans cette mention.  ## Ailleurs  J'ai trouvé 13 masters dont le nom contient « Actuar"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nues par l'Institut des actuaires  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q4",
+   "message": 1,
+   "nombre": "3 ans de licence",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ement au concours.  Au final, le niveau d'accès au métier est bac+5 : 3 ans de licence, le concours, puis 2 ans de m"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q4",
+   "message": 1,
+   "nombre": "2 ans de master",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "eau d'accès au métier est bac+5 : 3 ans de licence, le concours, puis 2 ans de master rémunéré.  **Concrètement, to"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "IASHS fait partie des licences que le ministère juge compatibles avec 21 mentions de master (liste officielle 2026), dont"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 masters",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ", dont celles qui mènent au data science : - **Science des données** (7 masters de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "te mention dans ma base) - **Mathématiques appliquées, statistique** (25 masters) - **Mathématiques et applica"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "uées, statistique** (25 masters) - **Mathématiques et applications** (95 masters) - **MIASHS** en master (16 m"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 masters",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "*Mathématiques et applications** (95 masters) - **MIASHS** en master (16 masters) - **Informatique** (220 mast"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " (95 masters) - **MIASHS** en master (16 masters) - **Informatique** (220 masters) - et aussi Économétrie, stat"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "22 formations",
+   "valeur": 22,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " applications », « Science des données » et « MIASHS ». La fiche cite 22 formations minimales en tout, dont 5 dan"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "12 formations",
+   "valeur": 12,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "accès indiqué par la fiche Onisep est bac + 3. - La fiche Onisep cite 12 formations minimales, dont 6 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans dans un IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "oire pour exercer.  **La formation en bref :** - Elle se prépare en **3 ans dans un IFSI** (institut de formation aux "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "344 formations",
+   "valeur": 344,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ercice, par une procédure spécifique (entretien et épreuves).  Il y a 344 formations de ce diplôme dans ma base, d"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e la plus directe ; 2. **Master de maths** (2 ans) ; 3. **Doctorat** (environ 3 ans) ; 4. Concours et qualifi"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026) — ce "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e font les diplômés. Parmi elles : « Mathématiques et applications » (95 masters dans ma base), « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "er.  Donc concrètement : licence (3 ans) → master (2 ans) → doctorat (environ 3 ans), soit 8 ans d'études apr"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "N3",
+   "message": 1,
+   "nombre": "4 parcours",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " vérifier sur le site de l'IUT. Le BUT informatique en général compte 4 parcours, avec les métiers auxquels ch"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "N5",
+   "message": 1,
+   "nombre": "15 formations",
+   "valeur": 15,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ns minimales.  Si tu cherches où faire ce BUT, dis-moi ta zone : j'ai 15 formations BUT Science des données dans "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "N7",
+   "message": 1,
+   "nombre": "3 ans de licence",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " sur la plateforme SIAL et de ton classement au concours.  Au total : 3 ans de licence + 2 ans de master, soit le ni"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "N7",
+   "message": 1,
+   "nombre": "2 ans de master",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "SIAL et de ton classement au concours.  Au total : 3 ans de licence + 2 ans de master, soit le niveau bac+5 qui est"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M1",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "(niveau d'études pour exercer, pas pour entrer en formation), et cite 16 formations minimales, dont 3 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M2",
+   "message": 1,
+   "nombre": "50 formations",
+   "valeur": 50,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "celui qui correspond à ce que tu décris.  Pour info, ma base contient 50 formations de ce BTS (session 2025), rép"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 BTS",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "J'en trouve **416 BTS « Services informatiques aux "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 correspond aux formations",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "plusieurs statuts (initial, alternance/apprentissage) ou lieux — donc 416 correspond aux formations listées, pas forcément à 416 "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 lycées",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "u lieux — donc 416 correspond aux formations listées, pas forcément à 416 lycées distincts.  Tu cherches un BT"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "opose. Voici ce que j'ai trouvé dans un rayon de 50 km autour d'Albi (6 formations au total, toutes listées ici)"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "5 places en option",
+   "valeur": 5,
+   "present_dans_outils": true,
+   "controle": true,
+   "contexte": "aussi **en apprentissage** au même lycée, avec de petites capacités : 5 places en option A et 5 places en option B (se"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "5 places en option",
+   "valeur": 5,
+   "present_dans_outils": true,
+   "controle": true,
+   "contexte": "** au même lycée, avec de petites capacités : 5 places en option A et 5 places en option B (session 2025).  **À Castre"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "a un master (bac + 5)  Le ministère juge ta licence compatible avec **25 masters** dans ma base. Parmi eux, 8 "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "8 sont la formation",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ge ta licence compatible avec **25 masters** dans ma base. Parmi eux, 8 sont la formation minimale de métiers bien iden"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "plus de 30 métiers",
+   "valeur": 30,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "eur/e logiciel, chef/fe de projet informatique — la liste est longue (plus de 30 métiers). - **Cybersécurité** : crypt"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "quis  L'actuariat s'exerce à niveau **bac + 5**. La fiche Onisep cite 7 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "obtenue.  ## Le statut d'actuaire  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "9 formations",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ns minimales citées par la fiche Onisep sont le master « Actuariat » (9 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "dans ma base) et le master « Mathématiques appliquées, statistique » (25 formations dans ma base). - Pour aboutir"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "10 licences",
+   "valeur": 10,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "base). - Pour aboutir au master Actuariat, l'arrêté du ministère cite 10 licences compatibles, dont 5 dans ma b"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "oles** La fiche Onisep indique que l'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q4",
+   "message": 1,
+   "nombre": "15 mentions de licence",
+   "valeur": 15,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "le de préparation aux concours pour devenir professeur. Dans ma base, 15 mentions de licence sont reliées à ce métier — la"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ep en cite d'autres.  Au total, la licence MIASHS est compatible avec 21 mentions de master, dont aussi Informatique, Éco"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "12 formations",
+   "valeur": 12,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " :  - Le niveau d'accès au métier est bac + 3. - La fiche Onisep cite 12 formations minimales, dont 6 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "5 avec des masters",
+   "valeur": 5,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "es formations universitaires sont aussi envisageables, jusqu'au bac + 5 avec des masters en économétrie, statistiques "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q7",
+   "message": 1,
+   "nombre": "14 métiers",
+   "valeur": 14,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": "ux métiers : selon l'Onisep, ce master est la formation minimale pour 14 métiers, dont deux métiers d'ingénieu"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q8",
+   "message": 1,
+   "nombre": "11 formations",
+   "valeur": 11,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "matique, développement logiciel, génie logiciel. La fiche Onisep cite 11 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q8",
+   "message": 1,
+   "nombre": "22 formations",
+   "valeur": 22,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "érience, par exemple de data analyst, est souvent demandée. Elle cite 22 formations minimales, dont 5 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans dans un IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "a seule formation minimale pour exercer ce métier. Il se prépare en **3 ans dans un IFSI** (institut de formation aux "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "344 formations",
+   "valeur": 344,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nfirmier par une procédure spécifique après 3 ans d'exercice.  Il y a 344 formations de ce diplôme dans ma base, d"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "8 mentions de master",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e niveau d'accès est bac + 8, et les étapes sont :  1. **Un master** (8 mentions de master de ma base sont reliées à cet"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026) — ce "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " naturellement vers la recherche : « Mathématiques et applications » (95 masters dans ma base), « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "r une section du CNU. - Le niveau d'accès au métier est bac + 8, soit environ 8 ans d'études pour obtenir le "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N3",
+   "message": 1,
+   "nombre": "4 parcours",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "p ou le site de l'IUT. Le BUT Informatique propose au niveau national 4 parcours, avec pour chacun des métiers"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N3",
+   "message": 1,
+   "nombre": "4 parcours",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nisep en cite d'autres.  Le développeur informatique revient dans les 4 parcours : c'est la sortie la plus com"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N4",
+   "message": 1,
+   "nombre": "29 formations",
+   "valeur": 29,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "'autres : la fiche de l'administrateur de réseaux en cite par exemple 29 formations minimales, celle du technicie"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N4",
+   "message": 2,
+   "nombre": "12 formations",
+   "valeur": 12,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "'une voie parmi d'autres : la fiche du domoticien en cite par exemple 12 formations minimales, celle du technicie"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N5",
+   "message": 1,
+   "nombre": "3 selon la fiche",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "er de data analyst (analyste de données) a un niveau d'accès de bac + 3 selon la fiche Onisep — c'est le niveau d'ét"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N5",
+   "message": 1,
+   "nombre": "3 du BUT",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "té comme tel par le programme national du diplôme, et le niveau bac + 3 du BUT correspond au niveau d'accès "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N5",
+   "message": 1,
+   "nombre": "15 BUT",
+   "valeur": 15,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "suivi d'une poursuite d'études.  **Si tu veux aller plus loin**  J'ai 15 BUT Science des données dans ma b"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N7",
+   "message": 1,
+   "nombre": "6 mentions de licence",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " enseignant » ou un module de préparation aux concours. Dans ma base, 6 mentions de licence sont reliées à la section « n"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M1",
+   "message": 1,
+   "nombre": "4 licences",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "*Pour candidater au master « Cybersécurité »**, l'arrêté du MESR cite 4 licences compatibles, dont 3 dans ma b"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M2",
+   "message": 1,
+   "nombre": "39 formations",
+   "valeur": 39,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "p.  **Où le trouver :** dans ma base, pour la session 2025, je compte 39 formations de ce CS : 32 en voie scolair"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M2",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "t propre à cette formation-là, pas au CS en général ; - dans ma base, 7 formations de ce CS existent en apprenti"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 BTS",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Il y a **416 BTS Services informatiques aux or"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "J'ai trouvé 6 formations BTS CIEL dans un rayon de 50 "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe1.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Oui, il y en a : j'ai trouvé **6 formations BTS CIEL dans un rayon de 50 "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe2.json",
+   "conversation": "M3",
+   "message": 1,
+   "nombre": "6 mois après le diplôme",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ns cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, et 45 % poursuivaient leurs "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe2.json",
+   "conversation": "M3",
+   "message": 2,
+   "nombre": "6 mois après le diplôme",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ns cumulées 2023-2024) : environ un sur deux était en emploi dans les 6 mois après le diplôme, cette part monte à 61 % à 12"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe2.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Voici ce que j'ai trouvé autour d'Albi (rayon de 50 km) : **6 formations BTS CIEL**, au lycée Louis Ra"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe3.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " Albi. Voici ce que j'ai trouvé dans un rayon de 50 km autour d'Albi (6 formations au total, dont 4 à Albi même)"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "conversation": "M1",
+   "message": 1,
+   "nombre": "3 formations",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " — niveau d'accès au métier : bac ou équivalent (sa fiche Onisep cite 3 formations minimales, dont ce CS) - **te"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "conversation": "M1",
+   "message": 1,
+   "nombre": "18 formations",
+   "valeur": 18,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tique** — niveau d'accès au métier : bac ou équivalent (sa fiche cite 18 formations minimales, dont ce CS)  Cette"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 BTS",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Il y a **416 BTS SIO** (Services informatiques"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 formations",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ste est tronquée quand je l'affiche, mais le compte total est bien de 416 formations.  Quelques repères parmi ce q"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "'emploi. Voici ce que je trouve dans un rayon de 50 km autour d'Albi (6 formations au total).  **À Albi même — L"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe2.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 BTS",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Il y a **416 BTS « Services informatiques aux "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe2.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Voilà ce que j'ai trouvé. Autour d'Albi (rayon 50 km), il y a **6 formations BTS CIEL**, dont 3 en apprent"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe3.json",
+   "conversation": "M2",
+   "message": 1,
+   "nombre": "416 formations",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "gnement supérieur). Dans ma base Parcoursup (session 2025), il compte 416 formations.  Tu cherches une formation p"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe3.json",
+   "conversation": "M3",
+   "message": 1,
+   "nombre": "6 mois après le diplôme",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "**  Autrement dit, environ un diplômé sur deux est en emploi dans les 6 mois après le diplôme, et près de la moitié poursui"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe3.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 BTS",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Il y a **416 BTS Services informatiques aux or"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe3.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "6 BTS",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "J'ai trouvé 6 BTS CIEL dans un rayon de 50 km a"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_eclaireur_b26_v2i.json",
+   "conversation": "M1",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "SOC** : le niveau d'accès au métier est bac + 3. Sa fiche Onisep cite 16 formations minimales, dont 3 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_eclaireur_b26_v2i.json",
+   "conversation": "M1",
+   "message": 1,
+   "nombre": "4 licences",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "écurité. Pour le master « Cybersécurité », l'arrêté du ministère cite 4 licences compatibles, dont 3 dans ma b"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_eclaireur_b26_v2i.json",
+   "conversation": "M1",
+   "message": 1,
+   "nombre": "10 formations",
+   "valeur": 10,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ": le niveau d'accès au métier est aussi bac + 3. Sa fiche Onisep cite 10 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_eclaireur_b26_v2i.json",
+   "conversation": "M2",
+   "message": 1,
+   "nombre": "32 des formations",
+   "valeur": 32,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ", ma base (données Onisep) indique que ce CS se fait en **1 an** pour 32 des formations recensées, et en 2 ans pour u"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "conversation": "M1",
+   "message": 1,
+   "nombre": "18 formations",
+   "valeur": 18,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " la fiche du métier de technicien de maintenance en informatique cite 18 formations minimales, et celle d'install"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "conversation": "M1",
+   "message": 1,
+   "nombre": "plus de 50",
+   "valeur": 50,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": "ce CS est proposé dans un grand nombre de lycées en France (j'en vois plus de 50 dans ma base, par exemple à G"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "conversation": "M2",
+   "message": 1,
+   "nombre": "33 formations",
+   "valeur": 33,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " niveau de sortie bac + 1. Dans ma base, sa durée est renseignée pour 33 formations : **1 an** pour 32 d'entre el"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 BTS",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Il y a **416 BTS « Services informatiques aux "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tions. Voici ce que j'ai trouvé dans un rayon de 50 km autour d'Albi (6 formations au total) :  **À Albi, lycée "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe2.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 BTS",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "Il y a **416 BTS SIO** (Services informatiques"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe3.json",
+   "conversation": "M1",
+   "message": 1,
+   "nombre": "18 formations",
+   "valeur": 18,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " voies (la fiche de technicien de maintenance en informatique en cite 18 formations au total), donc le CS cybersé"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe3.json",
+   "conversation": "M3",
+   "message": 1,
+   "nombre": "6 mois après le diplôme",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iron un diplômé du BTS SN de ce lycée sur deux est en emploi dans les 6 mois après le diplôme, et près de la moitié (45 %) "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe3.json",
+   "conversation": "M4",
+   "message": 1,
+   "nombre": "416 BTS",
+   "valeur": 416,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "J'en trouve **416 BTS SIO** (Services informatiques"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe3.json",
+   "conversation": "M5",
+   "message": 1,
+   "nombre": "28 formations",
+   "valeur": 28,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "c 5 places chacune (session 2025).  **Un peu plus loin** (j'ai trouvé 28 formations dans un rayon de 100 km, la l"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tres.  **Via un master compatible avec ta licence** Le ministère juge 25 masters compatibles avec une licence "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "8 sont la formation",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "re juge 25 masters compatibles avec une licence de maths ; parmi eux, 8 sont la formation minimale de métiers précis : "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "atique accessibles autour de Lyon, ou te donner la liste complète des 25 masters compatibles avec ta licence. "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "+ 5**  Actuaire est un métier de niveau bac + 5. La fiche Onisep cite 7 formations minimales pour y accéder, don"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " **Le statut d'actuaire associé**  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "13 formations",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "a ville.  **Les masters actuariat, avec les chiffres**  Dans ma base, 13 formations ont « Actuariat » dans leur n"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "2 ans après la licence",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nc la plus naturelle, éventuellement avec SES. 2. **Master Actuariat (2 ans après la licence)**, en candidatant sur MonMas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ence)**, en candidatant sur MonMaster. La fiche Onisep du métier cite 7 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nues par l'Institut des actuaires  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "13 formations",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " liste des masters ci-dessous.  ## Les masters Actuariat de ma base : 13 formations  | Master | Ville | Capacité "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "22 formations",
+   "valeur": 22,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "re exactement les portes qu'il faut.** La fiche Onisep du métier cite 22 formations minimales, dont 5 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " avec plusieurs d'entre elles :  - le master « Science des données » (7 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "informatique appliquées aux sciences humaines et sociales - MIASHS » (16 formations) ; - le master « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " formations) ; - le master « Mathématiques appliquées, statistique » (25 formations) ; - le master « Mathématique"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 formations",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ue » (25 formations) ; - le master « Mathématiques et applications » (95 formations).  La liste officielle 2026 c"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " » (95 formations).  La liste officielle 2026 compte aussi, parmi les 21 mentions de master compatibles avec la licence M"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 formations",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "aster compatibles avec la licence MIASHS, le master « Informatique » (220 formations dans ma base), ainsi que « Éc"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "12 formations",
+   "valeur": 12,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " pour exercer, pas pour entrer en formation. - La fiche Onisep cite **12 formations minimales**, dont 6 dans ma b"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q8",
+   "message": 1,
+   "nombre": "11 formations",
+   "valeur": 11,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nieur passé par une prépa correspond bien à cette voie. La fiche cite 11 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans dans un IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "veau d'études bac + 3.  Concrètement, ce diplôme d'État se prépare en 3 ans dans un IFSI (institut de formation aux so"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "au moins 17",
+   "valeur": 17,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": "re titulaire du baccalauréat (ou d'une équivalence/dispense) et avoir au moins 17 ans au 31 décembre de l'année"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "344 formations",
+   "valeur": 344,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tinue et après un parcours spécifique de 3 mois (Légifrance).  Il y a 344 formations de ce diplôme dans ma base, d"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ent : **licence de mathématiques (3 ans) → master (2 ans) → doctorat (environ 3 ans)**.  **Deux grandes voies"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "près le bac : **licence de maths (3 ans) → master (2 ans) → doctorat (environ 3 ans)**, soit environ 8 ans d'"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " de maths (3 ans) → master (2 ans) → doctorat (environ 3 ans)**, soit environ 8 ans d'études.  À noter : il e"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N3",
+   "message": 1,
+   "nombre": "4 parcours",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ou le site de l'IUT. Au niveau du diplôme, le BUT informatique compte 4 parcours : - réalisation d'application"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N4",
+   "message": 1,
+   "nombre": "29 formations",
+   "valeur": 29,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "la seule voie : la fiche d'administrateur de réseaux cite par exemple 29 formations minimales, celle de technicie"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N7",
+   "message": 1,
+   "nombre": "2 ans qui articule formation",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "mention professorat du 2d degré, une formation professionnalisante en 2 ans qui articule formation académique, pratique professi"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "12 formations",
+   "valeur": 12,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "re, pas toujours suffisante : la fiche du métier de statisticien cite 12 formations, celle de médiateur scientifi"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "p en cite d'autres.  **Après un master (bac + 5)**  Le ministère juge 25 mentions de master compatibles avec ta licence ;"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "8 sont la formation",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "juge 25 mentions de master compatibles avec ta licence ; parmi elles, 8 sont la formation minimale de métiers bien iden"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ômes**  Le niveau d'accès au métier est bac + 5. La fiche Onisep cite 7 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ".  **La particularité du métier**  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "13 masters",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "as une probabilité d'être admis.  **Ailleurs en France**  J'ai trouvé 13 masters avec « actuariat » dans l'int"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nues par l'Institut des actuaires  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "mations minimales pour ce métier : - master « Science des données » — 7 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ion dans ma base - master « Mathématiques appliquées, statistique » — 25 formations - master « Mathématiques et a"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "95 formations",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "stique » — 25 formations - master « Mathématiques et applications » — 95 formations - master « Mathématiques et i"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nformatique appliquées aux sciences humaines et sociales - MIASHS » — 16 formations - master « Mathématiques » — "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "16 formations",
+   "valeur": 16,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s et sociales - MIASHS » — 16 formations - master « Mathématiques » — 16 formations  Cette liste se limite aux fo"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "21 mentions de master",
+   "valeur": 21,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "cite d'autres.  Au total, la licence MIASHS est jugée compatible avec 21 mentions de master (liste officielle 2026), dont"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "220 masters",
+   "valeur": 220,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "tions de master (liste officielle 2026), dont aussi « Informatique » (220 masters dans ma base) — utile, car le"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q7",
+   "message": 1,
+   "nombre": "14 métiers",
+   "valeur": 14,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": "e master Mathématiques et applications est la formation minimale pour 14 métiers, dont deux métiers d'ingénieu"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans dans un IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "mière, la formation à viser est le **diplôme d'État d'infirmier**, en 3 ans dans un IFSI (institut de formation aux so"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "au moins 17",
+   "valeur": 17,
+   "present_dans_outils": false,
+   "controle": false,
+   "contexte": "éat (toutes voies : général, technologique ou professionnel) et avoir au moins 17 ans au 31 décembre de l'année"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "25 mentions de master",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "2026) — ce n'est pas un relevé de ce que font les diplômés. Au total, 25 mentions de master sont jugées compatibles avec "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "95 masters",
+   "valeur": 95,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "s compatibles avec cette licence, dont Mathématiques et applications (95 masters dans ma base), Mathématiques "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "N4",
+   "message": 1,
+   "nombre": "5 métiers",
+   "valeur": 5,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " et réseaux » est la formation minimale requise, selon l'Onisep, pour 5 métiers :  - **Administrateur/trice d"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "N5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "— exactement la durée d'un BUT (3 ans en IUT). - La fiche Onisep cite 6 formations minimales pour ce métier, don"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "N7",
+   "message": 1,
+   "nombre": "2 ans qui articule formation",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ofessorat du 2d degré, une formation professionnalisante rémunérée en 2 ans qui articule formation académique, pratique professi"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "fiche Onisep en cite d'autres.  **Après un master** Le ministère juge 25 masters compatibles avec ta licence ;"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 1,
+   "nombre": "25 masters",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " physique-chimie n'est pas reliée.  Si tu veux, je peux te lister les 25 masters compatibles avec ta licence, "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "9 formations",
+   "valeur": 9,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ters sont cités comme formations minimales : le master **Actuariat** (9 formations de cette mention dans ma base"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "25 formations",
+   "valeur": 25,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "dans ma base) et le master **Mathématiques appliquées, statistique** (25 formations). Bonne nouvelle : ta licence"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "message": 2,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "t à ta porte : l'Isfa de Lyon 1**  L'Institut des actuaires reconnaît 8 formations initiales donnant accès au st"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "7 formations",
+   "valeur": 7,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "licence en 3 ans**, puis un **master en 2 ans**. La fiche Onisep cite 7 formations minimales pour exercer, dont "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "8 formations",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nues par l'Institut des actuaires  L'Institut des actuaires reconnaît 8 formations initiales donnant le statut d"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q2",
+   "message": 1,
+   "nombre": "13 masters",
+   "valeur": 13,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": ".  ## 3. Quelques masters Actuariat, avec les chiffres  J'ai trouvé **13 masters** d'actuariat ou à orientatio"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "22 formations",
+   "valeur": 22,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "demandée.  **Les masters qui mènent au métier**  La fiche Onisep cite 22 formations minimales pour ce métier, don"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q5",
+   "message": 1,
+   "nombre": "5 attendu pour le métier",
+   "valeur": 5,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "thématiques appliquées, statistique (2 ans), et tu es au niveau bac + 5 attendu pour le métier.  Tu veux que je cherche les "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q6",
+   "message": 1,
+   "nombre": "12 formations",
+   "valeur": 12,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": " - Le niveau d'accès au métier est bac + 3, mais la fiche Onisep cite 12 formations minimales, dont 6 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "3 ans dans un IFSI",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "ier : c'est la formation minimale pour exercer, et elle se prépare en 3 ans dans un IFSI (institut de formation aux so"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q9",
+   "message": 1,
+   "nombre": "344 formations",
+   "valeur": 344,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "iliaire de puériculture ont une procédure d'accès spécifique.  Il y a 344 formations de ce diplôme en France, donc"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 1,
+   "nombre": "environ 3",
+   "valeur": 3,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "atiques** (3 ans à l'université) → **Master** (2 ans) → **Doctorat** (environ 3 ans). Pour s'inscrire en doct"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q10",
+   "message": 2,
+   "nombre": "environ 8",
+   "valeur": 8,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "utement des établissements.  En résumé : licence → master → doctorat (environ 8 ans après le bac), puis conco"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "N3",
+   "message": 1,
+   "nombre": "4 parcours",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "e ou le site de l'IUT. Au niveau national, le BUT informatique compte 4 parcours :  1. Administration, gestion"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "N3",
+   "message": 1,
+   "nombre": "4 parcours",
+   "valeur": 4,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nisep en cite d'autres.  Le développeur informatique revient dans les 4 parcours : c'est la sortie commune du "
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "N5",
+   "message": 1,
+   "nombre": "6 formations",
+   "valeur": 6,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "nd exactement au BUT (3 ans en IUT). - La fiche Onisep du métier cite 6 formations minimales, dont 2 dans ma bas"
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "N7",
+   "message": 1,
+   "nombre": "2 ans qui articule formation",
+   "valeur": 2,
+   "present_dans_outils": true,
+   "controle": false,
+   "contexte": "sseur du second degré, une formation professionnalisante rémunérée en 2 ans qui articule formation académique, pratique professi"
+  }
+ ]
+}
