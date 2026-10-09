@@ -1,0 +1,141 @@
+{
+ "noeuds_relies": 56,
+ "refus_generiques": 10,
+ "lignes": [
+  {
+   "demande": "MPSI",
+   "source": "archive",
+   "mots": [
+    "MPSI"
+   ],
+   "proches": [],
+   "candidats": 0
+  },
+  {
+   "demande": "diplôme d'ingénieur",
+   "source": "archive",
+   "mots": [
+    "INGENIEUR"
+   ],
+   "proches": [],
+   "candidats": 0
+  },
+  {
+   "demande": "CPGE MPSI",
+   "source": "archive",
+   "mots": [
+    "MPSI"
+   ],
+   "proches": [],
+   "candidats": 0
+  },
+  {
+   "demande": "doctorat Mathématiques",
+   "source": "archive",
+   "mots": [
+    "MATHEMATIQUES"
+   ],
+   "proches": [
+    "Informatique, mathématiques",
+    "Mathématiques",
+    "Mathématiques",
+    "Mathématiques appliquées, statistique",
+    "Mathématiques et applications"
+   ],
+   "candidats": 7
+  },
+  {
+   "demande": "BTS Diététique",
+   "source": "archive",
+   "mots": [
+    "DIETETIQUE"
+   ],
+   "proches": [
+    "BTS diététique et nutrition"
+   ],
+   "candidats": 1
+  },
+  {
+   "demande": "BTS informatique et réseaux",
+   "source": "archive",
+   "mots": [
+    "INFORMATIQUE",
+    "RESEAUX"
+   ],
+   "proches": [
+    "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux",
+    "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux",
+    "BTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux",
+    "BUT informatique parcours administration, gestion et exploitation des données",
+    "BUT informatique parcours déploiement d'applications communicantes et sécurisées"
+   ],
+   "candidats": 19
+  },
+  {
+   "demande": "BTS cybersécurité informatique et réseaux",
+   "source": "archive",
+   "mots": [
+    "CYBERSECURITE",
+    "INFORMATIQUE",
+    "RESEAUX"
+   ],
+   "proches": [
+    "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux",
+    "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux",
+    "BUT réseaux et télécommunications parcours cybersécurité",
+    "BTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux",
+    "BUT informatique parcours administration, gestion et exploitation des données"
+   ],
+   "candidats": 21
+  },
+  {
+   "demande": "BTS Cybersécurité, informatique et réseaux, option A : informatique et réseaux",
+   "source": "archive",
+   "mots": [
+    "CYBERSECURITE",
+    "INFORMATIQUE",
+    "OPTION",
+    "RESEAUX"
+   ],
+   "proches": [
+    "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux",
+    "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux",
+    "BTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux",
+    "BUT réseaux et télécommunications parcours cybersécurité",
+    "BTS services informatiques aux organisations option B solutions logicielles et applications métiers"
+   ],
+   "candidats": 22
+  },
+  {
+   "demande": "BTS cybersécurité",
+   "source": "acces_b26",
+   "mots": [
+    "CYBERSECURITE"
+   ],
+   "proches": [
+    "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux",
+    "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux",
+    "BUT réseaux et télécommunications parcours cybersécurité",
+    "CS cybersécurité",
+    "Cybersécurité"
+   ],
+   "candidats": 5
+  },
+  {
+   "demande": "BTS services numériques aux organisations",
+   "source": "acces_b26",
+   "mots": [
+    "NUMERIQUES",
+    "ORGANISATIONS",
+    "SERVICES"
+   ],
+   "proches": [
+    "CS services numériques aux organisations",
+    "BTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux",
+    "BTS services informatiques aux organisations option B solutions logicielles et applications métiers",
+    "Audiovisuel, médias interactifs numériques, jeux"
+   ],
+   "candidats": 4
+  }
+ ]
+}

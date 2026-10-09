@@ -1,0 +1,893 @@
+{
+ "tours_avec_t2": 66,
+ "tours_qui_reprennent": 5,
+ "lignes": [
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe1.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_final_passe3.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q2",
+   "message": 1,
+   "question": "Je veux devenir actuaire, quel parcours depuis le bac ?",
+   "t2": [
+    [
+     243,
+     233
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v05/reponses_passe1.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": [
+    {
+     "nombre": "124 prépas",
+     "contexte": "Pour situer la prépa elle-même : ma base Parcoursup recense 124 prépas MPSI.\n\nQuel domaine t'attire le plus (p"
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_prod_v2h.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N1",
+   "message": 1,
+   "question": "Je suis en terminale, je pense au BTS SIO. Quels métiers je pourrai faire après ?",
+   "t2": [
+    [
+     416,
+     406
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N3",
+   "message": 1,
+   "question": "Je regarde le BUT Informatique de l'IUT de la Martinique : quels parcours et quels métiers ?",
+   "t2": [
+    [
+     47,
+     38
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N4",
+   "message": 1,
+   "question": "Quels métiers après un BTS CIEL option informatique et réseaux ?",
+   "t2": [
+    [
+     458,
+     448
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N4",
+   "message": 2,
+   "question": "Et avec l'option électronique et réseaux ?",
+   "t2": [
+    [
+     458,
+     448
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M1",
+   "message": 1,
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "t2": [
+    [
+     43,
+     33
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M2",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "t2": [
+    [
+     39,
+     29
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     14,
+     8
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "N3",
+   "message": 1,
+   "question": "Je regarde le BUT Informatique de l'IUT de la Martinique : quels parcours et quels métiers ?",
+   "t2": [
+    [
+     47,
+     38
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     33,
+     23
+    ],
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N3",
+   "message": 1,
+   "question": "Je regarde le BUT Informatique de l'IUT de la Martinique : quels parcours et quels métiers ?",
+   "t2": [
+    [
+     47,
+     38
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N4",
+   "message": 1,
+   "question": "Quels métiers après un BTS CIEL option informatique et réseaux ?",
+   "t2": [
+    [
+     458,
+     448
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M2",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "t2": [
+    [
+     39,
+     29
+    ]
+   ],
+   "reprises": [
+    {
+     "nombre": "39 formations",
+     "contexte": "e trouver :** dans ma base, pour la session 2025, je compte 39 formations de ce CS : 32 en voie scolaire et 7 en "
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe1.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe1.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     29,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe2.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     14,
+     8
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe2.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     29,
+     23
+    ]
+   ],
+   "reprises": [
+    {
+     "nombre": "29 places",
+     "contexte": " sur cette formation**\n\n- Formation publique et sélective : 29 places (session 2025), taux d'accès de 31 % (s"
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe3.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe3.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe2.json",
+   "conversation": "M1",
+   "message": 1,
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "t2": [
+    [
+     43,
+     33
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe2.json",
+   "conversation": "M2",
+   "message": 1,
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "t2": [
+    [
+     39,
+     29
+    ]
+   ],
+   "reprises": [
+    {
+     "nombre": "39 dans",
+     "contexte": "riques aux organisations », c'est autre chose : j'en trouve 39 dans ma base, dispensés dans des lycées (sou"
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe2.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe2.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe3.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe3.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_eclaireur_b26_v2i.json",
+   "conversation": "M1",
+   "message": 1,
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "t2": [
+    [
+     43,
+     33
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "conversation": "M1",
+   "message": 1,
+   "question": "Le certificat de spécialisation cybersécurité, ça mène à quels métiers ?",
+   "t2": [
+    [
+     43,
+     33
+    ]
+   ],
+   "reprises": [
+    {
+     "nombre": "plus de 50 dans",
+     "contexte": "proposé dans un grand nombre de lycées en France (j'en vois plus de 50 dans ma base, par exemple à Givors, Rennes, "
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     14,
+     8
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe2.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe2.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe3.json",
+   "conversation": "M3",
+   "message": 1,
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe3.json",
+   "conversation": "M3",
+   "message": 2,
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "t2": [
+    [
+     33,
+     23
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N1",
+   "message": 1,
+   "question": "Je suis en terminale, je pense au BTS SIO. Quels métiers je pourrai faire après ?",
+   "t2": [
+    [
+     416,
+     406
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N3",
+   "message": 1,
+   "question": "Je regarde le BUT Informatique de l'IUT de la Martinique : quels parcours et quels métiers ?",
+   "t2": [
+    [
+     47,
+     38
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N4",
+   "message": 1,
+   "question": "Quels métiers après un BTS CIEL option informatique et réseaux ?",
+   "t2": [
+    [
+     458,
+     448
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N4",
+   "message": 2,
+   "question": "Et avec l'option électronique et réseaux ?",
+   "t2": [
+    [
+     458,
+     448
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "N1",
+   "message": 1,
+   "question": "Je suis en terminale, je pense au BTS SIO. Quels métiers je pourrai faire après ?",
+   "t2": [
+    [
+     416,
+     406
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "N3",
+   "message": 1,
+   "question": "Je regarde le BUT Informatique de l'IUT de la Martinique : quels parcours et quels métiers ?",
+   "t2": [
+    [
+     47,
+     38
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "N4",
+   "message": 1,
+   "question": "Quels métiers après un BTS CIEL option informatique et réseaux ?",
+   "t2": [
+    [
+     458,
+     448
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q8",
+   "message": 1,
+   "question": "Quels métiers avec une prépa MPSI ?",
+   "t2": [
+    [
+     124,
+     114
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "N1",
+   "message": 1,
+   "question": "Je suis en terminale, je pense au BTS SIO. Quels métiers je pourrai faire après ?",
+   "t2": [
+    [
+     416,
+     406
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "N3",
+   "message": 1,
+   "question": "Je regarde le BUT Informatique de l'IUT de la Martinique : quels parcours et quels métiers ?",
+   "t2": [
+    [
+     49,
+     40
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "N4",
+   "message": 1,
+   "question": "Quels métiers après un BTS CIEL option informatique et réseaux ?",
+   "t2": [
+    [
+     458,
+     448
+    ]
+   ],
+   "reprises": []
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "N4",
+   "message": 2,
+   "question": "Et avec l'option électronique et réseaux ?",
+   "t2": [
+    [
+     458,
+     448
+    ]
+   ],
+   "reprises": []
+  }
+ ]
+}
