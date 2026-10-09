@@ -16,6 +16,21 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 09/10/2026, 11h Paris : lot ménage PRÊT POUR LA PROD, PR #249, go de prod de Matteo 11968, AUCUN geste de prod (checkpoint avant /clear)
+
+**Prod inchangée** : v2i, `src_v2_sha 2d580ad92793`, base `943d7a1d9d2d` / `f6caa8588d94` (`base_c_20261008_b16b17/`),
+déploiement `6e58755e`, `main` = `7cc887c3`.
+- PR **#249** `feat/menage-outils-b24-b29` -> `main`, MERGEABLE, pytest vert sur la tête (relire `gh pr checks 249` et
+  la tête avant le merge : ce checkpoint la change). Railway a monté l'environnement de PR `orientia-api-orientai-pr-249`
+  (pas la prod).
+- Procédure : `docs/couverture/PROCEDURE-prod-menage.md`. **Code seul** : aucune base, aucune variable ; le merge déploie,
+  le revert du merge revient. Section 1 (état), section 2 (image : positif `088cfd5ed5d8`, négatif avec
+  `src/v2/outils.py` de main monté, 5 appels d'outils), section 4 (merge hors :15 à :35, `--match-head-commit`),
+  section 5 (`/health`, canary, 4 tours réels : CIEL compté, « BTS cybersécurité », licences maths Toulouse, CS cyber).
+- Grand rebanc C15 : `results/demo/2026-10-09-menage-eclaireur/RAPPORT-rebanc.md` (1,8662 USD ; corrigé des 4 écarts de
+  la relecture de Jarvis). Total payant du lot : 1,9581 USD (éclaireur 0,0919 + rebanc 1,8662).
+- Après le /clear, sur la relance de Jarvis : sections 1, 2, 4, 5 de la procédure.
+
 ## 09/10/2026, matin : lot ménage CODÉ ET JOUÉ À L'ÉCLAIREUR, grand rebanc C15 en attente du go de Matteo
 
 **Prod inchangée** (v2i, `src_v2_sha 2d580ad92793`, base `943d7a1d9d2d`). Branche `feat/menage-outils-b24-b29` du
