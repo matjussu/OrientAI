@@ -120,7 +120,9 @@ def test_sortie_sio_ne_dit_rien_d_un_certificat():
 def test_levier_cs_sans_nature_fait_taire_la_nature(monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "cs_sans_nature")
     t = fiche(lecture(), "psup:40058")
-    assert "installateur/trice en télécoms" in t and "certificat de spécialisation" not in t
+    # Lot prépas (B36) : la ligne d'accès cite le décret qui renomme la mention complémentaire en « certificat de
+    # spécialisation » ; ce levier fait taire la NATURE (son marqueur : le niveau de sortie), pas l'accès (cs_sans_acces).
+    assert "installateur/trice en télécoms" in t and "niveau de sortie" not in t
 
 
 @SANS_BASE

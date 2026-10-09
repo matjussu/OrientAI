@@ -64,7 +64,8 @@ RAYON_COMMUNE_KM = 20.0
 SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine", "ex_aequo_coupes", "libelles_absents",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
              "compte_candidats_rendu", "cs_intitule_prefiltre", "fiche_sans_nature", "cs_non_filtrable", "cs_voisin_tu",
-             "cs_trouver_ignore", "prefiltre_plafonne", "types_figes", "cs_voisin_apres")
+             "cs_trouver_ignore", "prefiltre_plafonne", "types_figes", "cs_voisin_apres", "prepa_metiers",
+             "prepa_cupge_type_stocke", "prepa_mentions_ignorees")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -318,8 +319,28 @@ class ListerValeursCs(ListerValeurs):
     types: list[TypeFormationCs] | None = Field(None, description=DESCRIPTION_TYPES_CS)
 
 
+class SuitesCs(Suites):
+    """Suites d'études officielles. D'une licence : les mentions de master que le ministère juge compatibles avec sa
+    mention (liste officielle 2026), et combien de masters de la base portent chacune. D'une prépa (MPSI, MP2I, CUPGE) :
+    la 2e année et sa présence dans le lycée, les concours de chaque 2e année et les écoles qui y recrutent, avec leurs
+    sources ; une prépa ne mène directement à aucun métier. Donne une mention (« Mathématiques », « MPSI ») OU
+    l'identifiant d'une fiche. Ce n'est pas un relevé de ce que font les diplômés."""
+    model_config = {**Suites.model_config, "title": "Suites"}
+    mention: str | None = Field(None, max_length=120, description="mention de licence, ex. « Mathématiques », ou voie "
+                                "de prépa, ex. « MPSI »")
+    concours: str | None = Field(None, max_length=80, description="prépa seulement : la banque de concours dont on veut "
+                                 "les écoles, ex. « Mines-Ponts »")
+
+
+# Lot prépas (D2, Matteo 11993) : `suites` s'étend aux prépas en v2i seulement, les autres versions gardent leur schéma.
 SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsCs,
-                                          "trouver_formation": TrouverFormationCs, "lister_valeurs": ListerValeursCs}
+                                          "trouver_formation": TrouverFormationCs, "lister_valeurs": ListerValeursCs,
+                                          "suites": SuitesCs}
+# B31 (lot prépas, décision de Jarvis du 09/10 : correction en base reportée à la prochaine base) : 9 prépas
+# universitaires « CUPGE - » sont typées « autre » par la règle T10 (data/reference/types_etape_c.csv), qui ne lit que
+# leur libellé détaillé ; leur catégorie Parcoursup est « CUPGE - Sciences, technologie, santé » comme les 14 autres.
+# Mesure du 09/10 : `types: ["cupge"]` en rendait 14 sur 23. La règle vit ici, sous l'empreinte du cerveau.
+CUPGE_PAR_INTITULE = {"cupge": "f.intitule LIKE 'CUPGE - %'"}
 
 
 SCHEMAS: dict[str, type[BaseModel]] = {
@@ -514,6 +535,7 @@ class Outils:
                         "codes_insee": {x["code_insee"] for x in ls}, "mots": set(normaliser(botte).split()),
                         "coords": [(x["lat"], x["lon"]) for x in ls if x["lat"] is not None],
                         "etab_norm": normaliser(f["etablissement"] or ""), "specialite": f["specialite"],
+                        "filiere": f["filiere"],
                         "intitule_norm": normaliser(f["intitule"] or "")})
         return out
 
@@ -606,12 +628,70 @@ class Outils:
             out += trouvees or [fil]
         return list(dict.fromkeys(out)), depliees
 
+    def _cupge_par_intitule(self, f: dict) -> bool:
+        """B31 (CUPGE_PAR_INTITULE) : une fiche « CUPGE - » typée « autre » est une CUPGE (v2i)."""
+        return (self.metiers_v06 and sabotage() != "prepa_cupge_type_stocke"
+                and (f.get("intitule") or "").startswith("CUPGE - "))
+
+    def _intitule_prepa(self, p: ChercherFormations) -> tuple[ChercherFormations, str] | None:
+        """Lot prépas, A3 (D4, Matteo 11993) : un intitulé qui nomme une prépa autrement que par l'intitulé de ses fiches
+        (« CPGE - MPSI ») est lu comme elle. Mesure du 09/10 (test d'accès) : le nom complet de la MPSI rendait 10
+        licences d'un nom voisin et 0 MPSI ; « classe préparatoire » rendait 2 CUPGE et 0 CPGE ; « prépa maths », 0."""
+        from src.v2 import prepas as pp
+        if not self.metiers_v06 or not p.intitule_contient or sabotage() == "prepa_mentions_ignorees":
+            return None
+        voie = pp.voie_demandee(p.intitule_contient)
+        n = normaliser(p.intitule_contient)
+        if voie in ("MPSI", "MP2I"):
+            if n == voie.lower():
+                return None
+            maj = {"intitule_contient": voie, "types": p.types or ["cpge"]}
+        elif voie in ("CPGE", "CUPGE"):
+            maj = {"intitule_contient": None, "types": p.types or (["cupge"] if voie == "CUPGE" else ["cpge", "cupge"])}
+            dom = [d for d, m in (("maths", r"\bmath"), ("info", r"\binfo")) if re.search(m, n)]
+            if dom and not getattr(p, "domaines", None):
+                maj["domaines"] = dom
+        else:
+            return None
+        lu = ", ".join(f"{k} = {v}" for k, v in maj.items() if v)
+        return p.model_copy(update=maj), lu
+
+    def _prepas_secondaires(self, p, kw: dict, res: dict) -> str | None:
+        """Lot prépas, A4 (D4) : une recherche de prépas filtrée par domaine ne voit que le rangement principal ; les
+        prépas rangées dans ce domaine en secondaire sont comptées à part. Mesure du 09/10 : « prépa info » (cpge,
+        domaine info) rendait 0, alors que les 41 MP2I sont rangées en informatique en secondaire."""
+        if (not self.metiers_v06 or not p.types or not set(p.types) <= {"cpge", "cupge"} or not kw.get("domaines")
+                or sabotage() == "prepa_mentions_ignorees"):
+            return None
+        autres = {k: v for k, v in kw.items() if k not in ("domaines", "tri")}
+        tous = bc.chercher_formations(self.base, limite=None, **autres)["resultats"]
+        deja = {x["id"] for x in res["resultats"]} if not res.get("tronque") else set()
+        cles = kw["domaines"]
+        par_fil: dict[str, int] = {}
+        for x in tous:
+            if x["id"] in deja:
+                continue
+            roles = {r[0] for r in self.base.con.execute(
+                f"SELECT role FROM rangement_lu WHERE id = ? AND cle IN ({','.join('?' * len(cles))})", (x["id"], *cles))}
+            if roles == {"secondaire"}:
+                fil = self.par_id[x["id"]].get("filiere") or x["type"]
+                par_fil[fil] = par_fil.get(fil, 0) + 1
+        if not par_fil:
+            return None
+        detail = ", ".join(f"{k} {v}" for k, v in sorted(par_fil.items(), key=lambda t: (-t[1], t[0])))
+        return (f"Prépas rangées en {', '.join(cles)} en domaine SECONDAIRE, non comptées ci-dessus, qui passent les "
+                f"autres filtres : {sum(par_fil.values())} ({detail}). Pour les voir : la même recherche sans "
+                "« domaines », avec intitule_contient (ex. « MP2I »).")
+
     def _garde_intitule(self, id_: str, ts: list) -> bool:
         """Chaque terme du motif (sigle déplié) commence un mot de l'intitulé (T1)."""
         t = self.par_id[id_]["intitule_norm"]
         return all(any(_contient(t, " ".join(lec)) for lec in terme) for terme in ts)
 
     def chercher_formations(self, p: ChercherFormations, etat=None) -> Resultat:
+        lu = self._intitule_prepa(p)
+        if lu:
+            demande, (p, lu) = p.intitule_contient, lu
         filieres, depliees = self._filieres(p.filieres)
         kw = dict(types=p.types, filieres=filieres, apprentissage=p.apprentissage, statut=p.statut,
                   communes=[self._commune(c) for c in p.communes] if p.communes else None,
@@ -621,6 +701,8 @@ class Outils:
                   tri=p.tri.model_dump() if p.tri else None)
         if getattr(p, "domaines", None):
             kw["domaines"] = p.domaines
+        if p.types and "cupge" in p.types and self.metiers_v06 and sabotage() != "prepa_cupge_type_stocke":
+            kw["types_en_plus"] = CUPGE_PAR_INTITULE                       # B31
         cs = None if p.filieres else self._cs_nomme(p.intitule_contient)   # une filière donnée n'est jamais remplacée
         if cs:
             res = bc.chercher_formations(self.base, intitule_contient=CS_INTITULE, limite=p.limite,
@@ -636,8 +718,15 @@ class Outils:
         else:
             res = self._chercher_par_intitule(p, ts, kw)
         res["filieres_depliees"] = depliees
-        return self._avec_cs_voisins(self._rendu_recherche(res), p.types, p.filieres, p.intitule_contient,
-                                     lambda fil: self._compter_cs(fil, kw))
+        if lu:
+            res["filtres_appliques"] = {**res["filtres_appliques"], "intitule_demande": demande, "lu_comme": lu}
+        r = self._avec_cs_voisins(self._rendu_recherche(res), p.types, p.filieres, p.intitule_contient,
+                                  lambda fil: self._compter_cs(fil, kw))
+        secondaires = self._prepas_secondaires(p, kw, res)
+        if secondaires:
+            r.texte = r.texte.replace(PERIMETRE_VIDE, secondaires + "\n" + PERIMETRE_VIDE, 1) \
+                if PERIMETRE_VIDE in r.texte else r.texte + "\n" + secondaires
+        return r
 
     def _compter_cs(self, filiere: str, kw: dict) -> int:
         """B26, M3 : fiches CS de cette filière qui passent les autres filtres de la recherche (types, filières, tri et
@@ -745,9 +834,37 @@ class Outils:
             r.meta["mentions_master"] = sorted({self.mention_de[i] for i in r.ids if i in self.mention_de})
         return r
 
+    def _prepa(self, fid: str | None, mention: str | None, concours: str | None = None) -> Resultat | None:
+        """Lot prépas (D2, Matteo 11993) : la chaîne d'une prépa (src/v2/prepas.py), rendue par `suites` et par le refus
+        de `metiers` sur une prépa, par la même fonction. None si la demande n'est pas une prépa (v2i seulement)."""
+        from src.v2 import prepas as pp
+        if not self.metiers_v06:
+            return None
+        if fid:
+            fid = fid.strip("[] ")
+            f = self.par_id.get(fid)
+            if not pp.est_prepa(f):
+                return None
+            voie = (f["filiere"] if f["type"] == "cpge" and f["filiere"] in pp.CHAINE["arrete"]["voies"]
+                    else "CPGE" if f["type"] == "cpge" else "CUPGE")
+            texte, meta, valeurs = pp.chaine(voie, fid, f, concours)
+        else:
+            voie = pp.voie_demandee(mention)
+            if not voie:
+                return None
+            texte, meta, valeurs = pp.chaine(voie, concours=concours)
+        return Resultat(texte=texte, valeurs=valeurs, meta=meta)
+
     def suites(self, p: Suites, etat=None) -> Resultat:
         """Mentions de master compatibles avec une mention de licence (annexe de l'arrêté du 29/06/2026), lues dans
-        la vue lien_lu (liens exact_code ou valide d'une source ouverte, contrat débouchés 17.6)."""
+        la vue lien_lu (liens exact_code ou valide d'une source ouverte, contrat débouchés 17.6). Une prépa : sa chaîne
+        (lot prépas)."""
+        if bool(p.mention) != bool(p.id):
+            prepa = self._prepa(p.id, p.mention, getattr(p, "concours", None))
+            if prepa is not None:
+                return prepa
+        if getattr(p, "concours", None):
+            raise bc.FiltreInvalide("« concours » ne s'emploie que pour une prépa (MPSI, MP2I)")
         if bool(p.mention) == bool(p.id):
             raise bc.FiltreInvalide("donne soit « mention » (mention de licence), soit « id » (fiche de licence)")
         con = self.base.con
@@ -803,6 +920,14 @@ class Outils:
             raise bc.FiltreInvalide("donne soit « id » (fiche), soit « mention » (niveau et mention), soit « metier »")
         con = self.base.con
         if getattr(self, "metiers_v06", False):           # v2i (contrat Métiers v0.6, section 2)
+            if not p.metier and sabotage() != "prepa_metiers":
+                # Lot prépas (D3, Matteo 11998 : la garantie « aucun métier pour une prépa » est à l'étage outil) : une
+                # prépa, par sa fiche ou par son nom, reçoit la phrase fixe et sa chaîne, jamais une liste de métiers.
+                # Mesure du 09/10 (prepas/mesures/reference_q8.json) : à « Quels métiers avec une prépa MPSI ? », 92
+                # appels à metiers et 0 à suites sur 18 tours ; le refus générique ne disait rien de la suite.
+                prepa = self._prepa(p.id, p.mention)
+                if prepa is not None:
+                    return prepa
             if p.metier:
                 niveau = getattr(getattr(etat, "profil", None), "niveau_actuel", None)
                 texte, meta, valeurs = mt.vers_parcours_v06(con, self.table_metiers, p.metier, niveau)
@@ -863,7 +988,8 @@ class Outils:
         detail = detail_demande or sabotage() == "essentiel_tout"
         gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in ESSENTIEL}
         sources: list[str] = []
-        lignes = [f._entete(fiche)] + self._nature_diplome(fiche["formation"]["id"])
+        lignes = ([f._entete(fiche)] + self._nature_diplome(fiche["formation"]["id"])
+                  + self._ligne_prepa(fiche["formation"]["id"]))
         definies = set() if definies is None else definies
         for champ, entrees in f._par_champ(gardees).items():
             definir = champ not in definies and sabotage() != "definitions_supprimees"
@@ -926,7 +1052,26 @@ class Outils:
             if nature:
                 lib = con.execute("SELECT libelle FROM noeud WHERE noeud_id = ?", (noeud,)).fetchone()[0]
                 lignes.append(f"- Diplôme : {lib}{nature}")
+                acces = mt._acces_cs(noeud)      # B36 (lot prépas) : la condition d'accès de l'arrêté de création
+                if acces:
+                    lignes.append(f"- {acces}")
         return lignes
+
+    def _ligne_prepa(self, fid: str) -> list[str]:
+        """Lot prépas : une fiche de prépa dit qu'elle ne mène directement à aucun métier, ses 2e années dans le lycée
+        (MESR 2025-2026) et où lire sa suite. Mesure du 09/10 (test d'accès, acces_prepas_b967.json) : lire_fiche sur
+        une MPSI ne disait rien de la 2e année."""
+        from src.v2 import prepas as pp
+        f = self.par_id.get(fid)
+        if not self.metiers_v06 or not pp.est_prepa(f):
+            return []
+        ligne = ("- Classe préparatoire : elle ne délivre pas de diplôme et ne mène directement à aucun métier ; sa suite "
+                 "(2e année, concours, écoles qui y recrutent) : suites avec l'identifiant de cette fiche.")
+        ly = pp.CHAINE["lycees"]["fiches"].get(fid)
+        if ly and ly["sur_place"]:
+            ligne += (f" 2e années présentes dans ce lycée en 2025-2026 (MESR-SIES, effectifs CPGE) : "
+                      f"{', '.join(ly['sur_place'])}.")
+        return [ligne]
 
     def trouver_formation(self, p: TrouverFormation, etat=None) -> Resultat:
         ts = termes(p.texte)
@@ -955,7 +1100,8 @@ class Outils:
 
         cands = []
         for f in self.index:
-            if types and f["type"] not in types and not ("cs" in types and f["id"] in self.cs_filiere):
+            if types and f["type"] not in types and not ("cs" in types and f["id"] in self.cs_filiere) \
+                    and not ("cupge" in types and self._cupge_par_intitule(f)):
                 continue
             if cs_nomme is not None and f["id"] not in cs_nomme:
                 continue

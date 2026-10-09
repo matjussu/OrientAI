@@ -1,0 +1,1854 @@
+{
+ "sources": {
+  "arrete_1995": {
+   "id": "legi-cpge-organisation-1995",
+   "organisme": "Légifrance",
+   "libelle": "Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée)",
+   "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373",
+   "releve": "2026-09-27",
+   "licence": "texte officiel"
+  },
+  "esr_cpge": {
+   "id": "esr-cpge-46496",
+   "organisme": "Ministère de l'Enseignement supérieur",
+   "libelle": "Classes préparatoires aux grandes écoles (CPGE)",
+   "url": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496",
+   "releve": "2026-09-27",
+   "licence": "Licence Ouverte Etalab 2.0"
+  },
+  "mesr_cpge": {
+   "id": "mesr_effectifs_cpge_2025_26",
+   "organisme": "MESR-SIES",
+   "libelle": "Effectifs d'étudiants inscrits en classes préparatoires aux grandes écoles, année 2025-2026",
+   "url": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-effectifs-d-etudiants-inscrits-en-classes-preparatoires-aux-grandes-ecole/",
+   "releve": "2026-10-08",
+   "licence": "Licence Ouverte Etalab 2.0"
+  },
+  "psup_fiche": {
+   "id": "page_publique_parcoursup",
+   "organisme": "Parcoursup",
+   "libelle": "Fiche publique Parcoursup, bloc « Poursuite d'études » rédigé par l'établissement",
+   "url": "https://dossierappel.parcoursup.fr/",
+   "releve": "2026-09-25",
+   "licence": "ouverte"
+  }
+ },
+ "empreintes": {
+  "arrete_1995": "b32fdbd7a209fa4fa6c82be05c735f8c73c7940e09534da85bf95e0f38248bcf",
+  "esr_cpge": "e43b80e54780ad42061007fc1434af8867f4904c4292394a223bb6ab6b62a520",
+  "mesr_cpge": "be068ec0313006e5811bf08c9b7c3576ce5bc679ffbedd4e9897b13fd82a1810"
+ },
+ "arrete": {
+  "voies": {
+   "MPSI": {
+    "deuxiemes_annees": [
+     "MP",
+     "PSI",
+     "MPI"
+    ],
+    "phrase": "La classe de mathématique, physique et sciences de l'ingénieur (MPSI) conduit en seconde année à la classe de mathématique et physique (MP) ou, dans les conditions fixées aux articles 4 et 18 ci-dessous, à la classe de physique et sciences de l'ingénieur (PSI) ou à celle de mathématiques, physique, informatique (MPI) ;",
+    "article": "2",
+    "conditions_articles": [
+     "4 et 18"
+    ],
+    "option": "En deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI)."
+   },
+   "MP2I": {
+    "deuxiemes_annees": [
+     "MP",
+     "MPI",
+     "PSI"
+    ],
+    "phrase": "La classe de mathématiques, physique, ingénierie et informatique (MP2I) conduit en seconde année, dans les conditions fixées aux articles 4-1 et 18 ci-dessous, aux classes de mathématiques et physique (MP), mathématiques, physique, informatique (MPI) ou physique et sciences de l'ingénieur (PSI).",
+    "article": "2",
+    "conditions_articles": [
+     "4-1 et 18"
+    ],
+    "option": "Elle détermine l'accès des étudiants en classe de seconde année, l'option sciences industrielles conduisant en classe de mathématiques et physique (MP) ou de physique et sciences de l'ingénieur (PSI), et l'option de sciences informatiques en classe de mathématiques, physique, informatique (MPI)."
+   }
+  },
+  "etoile": {
+   "phrase": "L'organisation des études et les horaires hebdomadaires fixés aux titres Ier et VII du présent arrêté sont applicables aux classes mentionnées à l'article 7, affectées d'une étoile (*).",
+   "article": "9"
+  }
+ },
+ "ministere": {
+  "troisieme_annee": "Le cursus de deux ans, ou trois en cas de redoublement de la seconde année, n’est pas diplômant, mais, dans la mesure où il s’inscrit dans le schéma européen des études fondé sur les trois grades de licence, master et doctorat, et où il donne lieu à l’attribution de 60 crédits européens pour la première année d’études et de 120 pour le parcours complet de formation, il autorise, en cas d’échec aux concours, une poursuite d’études à l’université.",
+  "banques_filiere": "Les concours de la filière scientifique s’organisent en 8 grands concours communs ou banques d’épreuves : banques X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque filière PT, banque agro-véto, G2E.",
+  "prepare_aux": "La filière scientifique prépare aux concours des quatre écoles normales supérieures, des écoles d’ingénieurs, des écoles vétérinaires et des écoles militaires."
+ },
+ "lycees": {
+  "annee": "2025-2026",
+  "fiches": {
+   "psup:10021": {
+    "voie": "MPSI",
+    "uai": "0782132U",
+    "etablissement": "Lycée Jeanne D'Albret",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:10025": {
+    "voie": "MPSI",
+    "uai": "0782539L",
+    "etablissement": "Lycée Saint Exupéry",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:10043": {
+    "voie": "MPSI",
+    "uai": "0782562L",
+    "etablissement": "Lycée Hoche",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:10072": {
+    "voie": "MPSI",
+    "uai": "0783053V",
+    "etablissement": "Lycée Sainte Geneviève",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI*"
+    ]
+   },
+   "psup:10150": {
+    "voie": "MPSI",
+    "uai": "0800009A",
+    "etablissement": "Lycée Louis Thuillier",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI"
+    ]
+   },
+   "psup:10281": {
+    "voie": "MPSI",
+    "uai": "0810959C",
+    "etablissement": "Lycée La Borde Basse",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:10342": {
+    "voie": "MPSI",
+    "uai": "0830053G",
+    "etablissement": "Lycée Dumont d'Urville",
+    "sur_place": [
+     "MP",
+     "PSI*"
+    ]
+   },
+   "psup:10491": {
+    "voie": "MPSI",
+    "uai": "0851642Y",
+    "etablissement": "LGT PRIVE SAINT-FRANCOIS D'ASSISE",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:10584": {
+    "voie": "MPSI",
+    "uai": "0860035W",
+    "etablissement": "Lycée Camille Guérin",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:10660": {
+    "voie": "MPSI",
+    "uai": "0870015U",
+    "etablissement": "Lycée Gay-Lussac",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "PSI"
+    ]
+   },
+   "psup:10731": {
+    "voie": "MPSI",
+    "uai": "0880020U",
+    "etablissement": "Lycée Claude Gellee",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:10859": {
+    "voie": "MPSI",
+    "uai": "0910626L",
+    "etablissement": "Lycée Blaise Pascal",
+    "sur_place": [
+     "MP*",
+     "PSI"
+    ]
+   },
+   "psup:10861": {
+    "voie": "MPSI",
+    "uai": "0910627M",
+    "etablissement": "Lycée Jean Baptiste Corot",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:10926": {
+    "voie": "MPSI",
+    "uai": "0911251R",
+    "etablissement": "Lycée du Parc des Loges",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:11004": {
+    "voie": "MPSI",
+    "uai": "0920142E",
+    "etablissement": "Lycée Louis Pasteur",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI"
+    ]
+   },
+   "psup:11012": {
+    "voie": "MPSI",
+    "uai": "0920145H",
+    "etablissement": "Lycée Lakanal",
+    "sur_place": [
+     "MP",
+     "PSI*"
+    ]
+   },
+   "psup:11022": {
+    "voie": "MPSI",
+    "uai": "0920149M",
+    "etablissement": "Lycée Michelet",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:11048": {
+    "voie": "MPSI",
+    "uai": "0920904H",
+    "etablissement": "Lycée Sainte Marie",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:11189": {
+    "voie": "MPSI",
+    "uai": "0930125F",
+    "etablissement": "Lycée Paul Eluard",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:11200": {
+    "voie": "MPSI",
+    "uai": "0930830X",
+    "etablissement": "Lycée Albert Schweitzer",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI"
+    ]
+   },
+   "psup:11391": {
+    "voie": "MPSI",
+    "uai": "0940120V",
+    "etablissement": "Lycée Marcelin Berthelot",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:11561": {
+    "voie": "MPSI",
+    "uai": "0952196W",
+    "etablissement": "LYCEE POLYVALENT GUSTAVE MONOD",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:11574": {
+    "voie": "MPSI",
+    "uai": "0950649P",
+    "etablissement": "Lycée Camille Pissarro",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:11733": {
+    "voie": "MPSI",
+    "uai": "9710003B",
+    "etablissement": "Lycée Baimbridge",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:11783": {
+    "voie": "MPSI",
+    "uai": "9720003W",
+    "etablissement": "Lycée Bellevue",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:11879": {
+    "voie": "MPSI",
+    "uai": "9740001H",
+    "etablissement": "Lycée Leconte de Lisle",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "PSI*"
+    ]
+   },
+   "psup:13218": {
+    "voie": "MPSI",
+    "uai": "9741255W",
+    "etablissement": "Lycée Catholique St Charles",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:17639": {
+    "voie": "MPSI",
+    "uai": "0331503E",
+    "etablissement": "Lycée Sainte Marie Grand Lebrun",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:17642": {
+    "voie": "MPSI",
+    "uai": "0120022J",
+    "etablissement": "Lycée Ferdinand Foch",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:2000": {
+    "voie": "MPSI",
+    "uai": "0010013J",
+    "etablissement": "Lycée Lalande",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:2206": {
+    "voie": "MPSI",
+    "uai": "0060030A",
+    "etablissement": "Lycée Masséna",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI"
+    ]
+   },
+   "psup:2237": {
+    "voie": "MPSI",
+    "uai": "0060673Z",
+    "etablissement": "Lycée Stanislas",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:2314": {
+    "voie": "MPSI",
+    "uai": "0061642C",
+    "etablissement": "Lycée International de Valbonne",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:2405": {
+    "voie": "MPSI",
+    "uai": "0100022V",
+    "etablissement": "Lycée Chrestien de Troyes",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:25067": {
+    "voie": "MPSI",
+    "uai": "0451335G",
+    "etablissement": "Lycée Sainte-Croix Saint-Euverte",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:2527": {
+    "voie": "MPSI",
+    "uai": "0130002G",
+    "etablissement": "Lycée Paul Cezanne",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:2546": {
+    "voie": "MPSI",
+    "uai": "0130040Y",
+    "etablissement": "Lycée Thiers",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:2628": {
+    "voie": "MPSI",
+    "uai": "0131341M",
+    "etablissement": "Lycée Notre Dame De Sion",
+    "sur_place": [
+     "MP",
+     "MP*"
+    ]
+   },
+   "psup:2653": {
+    "voie": "MPSI",
+    "uai": "0131596P",
+    "etablissement": "Lycée Militaire d'Aix-en-Provence",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:2817": {
+    "voie": "MPSI",
+    "uai": "0140013N",
+    "etablissement": "Lycée Malherbe",
+    "sur_place": [
+     "MP",
+     "MP*"
+    ]
+   },
+   "psup:30164": {
+    "voie": "MPSI",
+    "uai": "0141164P",
+    "etablissement": "Lycée Sainte-Marie",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:3025": {
+    "voie": "MPSI",
+    "uai": "0170028N",
+    "etablissement": "Lycée Jean Dautet",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:3089": {
+    "voie": "MPSI",
+    "uai": "0180005H",
+    "etablissement": "Lycée Alain-Fournier",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:31677": {
+    "voie": "MP2I",
+    "uai": "9711032V",
+    "etablissement": "Lycée Charles Coeffin",
+    "sur_place": [
+     "MPI"
+    ]
+   },
+   "psup:31678": {
+    "voie": "MP2I",
+    "uai": "0590214M",
+    "etablissement": "Lycée Colbert",
+    "sur_place": [
+     "MPI*"
+    ]
+   },
+   "psup:31679": {
+    "voie": "MP2I",
+    "uai": "0870015U",
+    "etablissement": "Lycée Gay-Lussac",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "PSI"
+    ]
+   },
+   "psup:31680": {
+    "voie": "MP2I",
+    "uai": "0690026D",
+    "etablissement": "Lycée du Parc",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:31682": {
+    "voie": "MP2I",
+    "uai": "0750679F",
+    "etablissement": "Lycée Paul Valery",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "MPI*",
+     "PSI"
+    ]
+   },
+   "psup:31683": {
+    "voie": "MP2I",
+    "uai": "0510034K",
+    "etablissement": "Lycée Franklin Roosevelt",
+    "sur_place": [
+     "MPI",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:31686": {
+    "voie": "MP2I",
+    "uai": "0670080Y",
+    "etablissement": "Lycée Kléber",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:3177": {
+    "voie": "MPSI",
+    "uai": "0210015C",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:32080": {
+    "voie": "MP2I",
+    "uai": "0130040Y",
+    "etablissement": "Lycée Thiers",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:32098": {
+    "voie": "MP2I",
+    "uai": "0800009A",
+    "etablissement": "Lycée Louis Thuillier",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI"
+    ]
+   },
+   "psup:32099": {
+    "voie": "MP2I",
+    "uai": "0250007X",
+    "etablissement": "Lycée Victor Hugo",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI"
+    ]
+   },
+   "psup:32100": {
+    "voie": "MP2I",
+    "uai": "0330021U",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:32107": {
+    "voie": "MP2I",
+    "uai": "0210015C",
+    "etablissement": "Lycée Carnot",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:32110": {
+    "voie": "MP2I",
+    "uai": "0380027Y",
+    "etablissement": "Lycée Champollion",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:32111": {
+    "voie": "MP2I",
+    "uai": "0590119J",
+    "etablissement": "Lycée Faidherbe",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:32112": {
+    "voie": "MP2I",
+    "uai": "0590221V",
+    "etablissement": "Lycée Henri Wallon",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "PSI"
+    ]
+   },
+   "psup:32113": {
+    "voie": "MP2I",
+    "uai": "0420041S",
+    "etablissement": "Lycée Claude Fauriel",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*"
+    ]
+   },
+   "psup:32114": {
+    "voie": "MP2I",
+    "uai": "0690522T",
+    "etablissement": "Lycée Aux Lazaristes",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:32116": {
+    "voie": "MP2I",
+    "uai": "0440021J",
+    "etablissement": "Lycée général Clemenceau",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:32117": {
+    "voie": "MP2I",
+    "uai": "0061642C",
+    "etablissement": "Lycée International de Valbonne",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:32118": {
+    "voie": "MP2I",
+    "uai": "0370035M",
+    "etablissement": "Lycée Descartes",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:32122": {
+    "voie": "MP2I",
+    "uai": "0750655E",
+    "etablissement": "Lycée Louis Le Grand",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:32123": {
+    "voie": "MP2I",
+    "uai": "0750658H",
+    "etablissement": "Lycée Saint-Louis (6ème)",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:32124": {
+    "voie": "MP2I",
+    "uai": "0750699C",
+    "etablissement": "Lycée Janson De Sailly",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:32125": {
+    "voie": "MP2I",
+    "uai": "0753873C",
+    "etablissement": "Lycée Fénelon Sainte-Marie",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:32130": {
+    "voie": "MP2I",
+    "uai": "0310036W",
+    "etablissement": "Lycée Pierre De Fermat",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:32132": {
+    "voie": "MP2I",
+    "uai": "0782562L",
+    "etablissement": "Lycée Hoche",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:3315": {
+    "voie": "MPSI",
+    "uai": "0220056S",
+    "etablissement": "Lycée Francois Rabelais",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:3450": {
+    "voie": "MPSI",
+    "uai": "0250007X",
+    "etablissement": "Lycée Victor Hugo",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI"
+    ]
+   },
+   "psup:35995": {
+    "voie": "MP2I",
+    "uai": "0540038Y",
+    "etablissement": "Lycée Henri Poincaré",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI"
+    ]
+   },
+   "psup:35998": {
+    "voie": "MP2I",
+    "uai": "0860035W",
+    "etablissement": "Lycée Camille Guérin",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:36000": {
+    "voie": "MP2I",
+    "uai": "0560051B",
+    "etablissement": "Lycée Alain René Lesage",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "MPI*"
+    ]
+   },
+   "psup:36001": {
+    "voie": "MP2I",
+    "uai": "9740001H",
+    "etablissement": "Lycée Leconte de Lisle",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "PSI*"
+    ]
+   },
+   "psup:3621": {
+    "voie": "MPSI",
+    "uai": "0260035X",
+    "etablissement": "Lycée CAMILLE VERNET",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:3724": {
+    "voie": "MPSI",
+    "uai": "0280007F",
+    "etablissement": "Lycée Marceau",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:3759": {
+    "voie": "MPSI",
+    "uai": "0290007A",
+    "etablissement": "Lycée La Pérouse - Kerichen",
+    "sur_place": [
+     "MP",
+     "MP*"
+    ]
+   },
+   "psup:3791": {
+    "voie": "MPSI",
+    "uai": "0290063L",
+    "etablissement": "Lycée Naval",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:3849": {
+    "voie": "MPSI",
+    "uai": "0290338K",
+    "etablissement": "Lycée Sainte Anne",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:3926": {
+    "voie": "MPSI",
+    "uai": "0300021K",
+    "etablissement": "Lycée Alphonse DAUDET",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:39552": {
+    "voie": "MP2I",
+    "uai": "0630021F",
+    "etablissement": "Lycée La Fayette",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "PSI*"
+    ]
+   },
+   "psup:39553": {
+    "voie": "MP2I",
+    "uai": "0740003B",
+    "etablissement": "Lycée Berthollet",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "PSI*"
+    ]
+   },
+   "psup:39554": {
+    "voie": "MP2I",
+    "uai": "0692866R",
+    "etablissement": "Lycée La Martiniere Monplaisir",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:39560": {
+    "voie": "MP2I",
+    "uai": "0340038G",
+    "etablissement": "Lycée Joffre",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:39561": {
+    "voie": "MP2I",
+    "uai": "0760090K",
+    "etablissement": "Lycée Pierre Corneille",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:3960": {
+    "voie": "MPSI",
+    "uai": "0300080Z",
+    "etablissement": "Lycée Emmanuel d'Alzon",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:39817": {
+    "voie": "MP2I",
+    "uai": "0590060V",
+    "etablissement": "Lycée Alfred Kastler",
+    "sur_place": [
+     "MPI"
+    ]
+   },
+   "psup:39818": {
+    "voie": "MP2I",
+    "uai": "0620256S",
+    "etablissement": "Lycée Guy Mollet",
+    "sur_place": [
+     "MPI"
+    ]
+   },
+   "psup:39819": {
+    "voie": "MP2I",
+    "uai": "0593007Y",
+    "etablissement": "Lycée Frédéric OZANAM",
+    "sur_place": [
+     "MPI",
+     "PSI"
+    ]
+   },
+   "psup:4036": {
+    "voie": "MPSI",
+    "uai": "0310036W",
+    "etablissement": "Lycée Pierre De Fermat",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:4042": {
+    "voie": "MPSI",
+    "uai": "0310038Y",
+    "etablissement": "Lycée BELLEVUE",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:4271": {
+    "voie": "MPSI",
+    "uai": "0330021U",
+    "etablissement": "Lycée Montaigne",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:4278": {
+    "voie": "MPSI",
+    "uai": "0330023W",
+    "etablissement": "Lycée Camille Jullian",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:43003": {
+    "voie": "MP2I",
+    "uai": "0572341K",
+    "etablissement": "Lycée Jean XXIII",
+    "sur_place": [
+     "MPI",
+     "PSI"
+    ]
+   },
+   "psup:43009": {
+    "voie": "MP2I",
+    "uai": "0750698B",
+    "etablissement": "Lycée Claude Bernard",
+    "sur_place": [
+     "MPI",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:4481": {
+    "voie": "MPSI",
+    "uai": "0340038G",
+    "etablissement": "Lycée Joffre",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:4533": {
+    "voie": "MPSI",
+    "uai": "0340881Y",
+    "etablissement": "Lycée Notre Dame De La Merci",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:4671": {
+    "voie": "MPSI",
+    "uai": "0350710G",
+    "etablissement": "Lycée Francois René De Chateaubriand",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:47923": {
+    "voie": "MP2I",
+    "uai": "0300080Z",
+    "etablissement": "Lycée Emmanuel d'Alzon",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:4823": {
+    "voie": "MPSI",
+    "uai": "0370035M",
+    "etablissement": "Lycée Descartes",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:4920": {
+    "voie": "MPSI",
+    "uai": "0380027Y",
+    "etablissement": "Lycée Champollion",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:4961": {
+    "voie": "MPSI",
+    "uai": "0381513N",
+    "etablissement": "Ecole des Pupilles de l'Air - lycée de la défense",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:5233": {
+    "voie": "MPSI",
+    "uai": "0410002E",
+    "etablissement": "Lycée F Philibert Dessaignes",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:5279": {
+    "voie": "MPSI",
+    "uai": "0420041S",
+    "etablissement": "Lycée Claude Fauriel",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*"
+    ]
+   },
+   "psup:5421": {
+    "voie": "MPSI",
+    "uai": "0440021J",
+    "etablissement": "Lycée général Clemenceau",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:5492": {
+    "voie": "MPSI",
+    "uai": "0440163N",
+    "etablissement": "LGT Saint-Stanislas",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:5649": {
+    "voie": "MPSI",
+    "uai": "0450049J",
+    "etablissement": "Lycée Pothier",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:5896": {
+    "voie": "MPSI",
+    "uai": "0492532L",
+    "etablissement": "Lycée Saint Benoît",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:5953": {
+    "voie": "MPSI",
+    "uai": "0491966W",
+    "etablissement": "Lycée général et technologique Henri Bergson",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:6035": {
+    "voie": "MPSI",
+    "uai": "0501828R",
+    "etablissement": "Lycée Victor Grignard",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:6057": {
+    "voie": "MPSI",
+    "uai": "0510031G",
+    "etablissement": "Lycée CLEMENCEAU",
+    "sur_place": [
+     "MP",
+     "MP*"
+    ]
+   },
+   "psup:6061": {
+    "voie": "MPSI",
+    "uai": "0510034K",
+    "etablissement": "Lycée Franklin Roosevelt",
+    "sur_place": [
+     "MPI",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:6245": {
+    "voie": "MPSI",
+    "uai": "0540038Y",
+    "etablissement": "Lycée Henri Poincaré",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI"
+    ]
+   },
+   "psup:6419": {
+    "voie": "MPSI",
+    "uai": "0560025Y",
+    "etablissement": "Lycée Dupuy De Lôme",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:6435": {
+    "voie": "MPSI",
+    "uai": "0560051B",
+    "etablissement": "Lycée Alain René Lesage",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "MPI*"
+    ]
+   },
+   "psup:6517": {
+    "voie": "MPSI",
+    "uai": "0570029X",
+    "etablissement": "Lycée Jean Moulin",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:6525": {
+    "voie": "MPSI",
+    "uai": "0570054Z",
+    "etablissement": "Lycée Fabert",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI*"
+    ]
+   },
+   "psup:6734": {
+    "voie": "MPSI",
+    "uai": "0590063Y",
+    "etablissement": "Lycée Albert Chatelet",
+    "sur_place": [
+     "MP",
+     "PSI*"
+    ]
+   },
+   "psup:6746": {
+    "voie": "MPSI",
+    "uai": "0590071G",
+    "etablissement": "Lycée Jean Bart",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:6780": {
+    "voie": "MPSI",
+    "uai": "0590119J",
+    "etablissement": "Lycée Faidherbe",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:6841": {
+    "voie": "MPSI",
+    "uai": "0590221V",
+    "etablissement": "Lycée Henri Wallon",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "PSI"
+    ]
+   },
+   "psup:6896": {
+    "voie": "MPSI",
+    "uai": "0592916Z",
+    "etablissement": "Lycée Notre-Dame De Grace",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:6900": {
+    "voie": "MPSI",
+    "uai": "0592921E",
+    "etablissement": "Lycée Saint Rémi",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:6988": {
+    "voie": "MPSI",
+    "uai": "0593117T",
+    "etablissement": "Lycée polyvalent privé La Salle",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:7220": {
+    "voie": "MPSI",
+    "uai": "0600014P",
+    "etablissement": "Lycée Pierre d'Ailly",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:7326": {
+    "voie": "MPSI",
+    "uai": "0620006V",
+    "etablissement": "Lycée Robespierre",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:7460": {
+    "voie": "MPSI",
+    "uai": "0622949U",
+    "etablissement": "Lycée Mariette",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:7545": {
+    "voie": "MPSI",
+    "uai": "0630018C",
+    "etablissement": "Lycée Blaise Pascal",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI"
+    ]
+   },
+   "psup:7562": {
+    "voie": "MPSI",
+    "uai": "0630021F",
+    "etablissement": "Lycée La Fayette",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "PSI*"
+    ]
+   },
+   "psup:7603": {
+    "voie": "MPSI",
+    "uai": "0631068U",
+    "etablissement": "Lycée Godefroy De Bouillon",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:7704": {
+    "voie": "MPSI",
+    "uai": "0640055M",
+    "etablissement": "Lycée Louis Barthou",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:7844": {
+    "voie": "MPSI",
+    "uai": "0660010C",
+    "etablissement": "Lycée François Arago",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:7916": {
+    "voie": "MPSI",
+    "uai": "0670080Y",
+    "etablissement": "Lycée Kléber",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:7975": {
+    "voie": "MPSI",
+    "uai": "0671636P",
+    "etablissement": "Lycée ORT STRASBOURG",
+    "sur_place": [
+     "PSI"
+    ]
+   },
+   "psup:8096": {
+    "voie": "MPSI",
+    "uai": "0680031P",
+    "etablissement": "Lycée Albert Schweitzer",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI"
+    ]
+   },
+   "psup:8182": {
+    "voie": "MPSI",
+    "uai": "0690026D",
+    "etablissement": "Lycée du Parc",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:8235": {
+    "voie": "MPSI",
+    "uai": "0690082P",
+    "etablissement": "Lycée Jean Perrin",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:8291": {
+    "voie": "MPSI",
+    "uai": "0690522T",
+    "etablissement": "Lycée Aux Lazaristes",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:8550": {
+    "voie": "MPSI",
+    "uai": "0692866R",
+    "etablissement": "Lycée La Martiniere Monplaisir",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:8648": {
+    "voie": "MPSI",
+    "uai": "0711064W",
+    "etablissement": "Lycée Militaire d'Autun",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:8690": {
+    "voie": "MPSI",
+    "uai": "0720029R",
+    "etablissement": "Lycée Montesquieu",
+    "sur_place": [
+     "MP",
+     "PSI*"
+    ]
+   },
+   "psup:8732": {
+    "voie": "MPSI",
+    "uai": "0720896H",
+    "etablissement": "Lycée Militaire Prytanee National",
+    "sur_place": [
+     "MP*",
+     "PSI"
+    ]
+   },
+   "psup:8780": {
+    "voie": "MPSI",
+    "uai": "0730013T",
+    "etablissement": "Lycée Vaugelas",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:8844": {
+    "voie": "MPSI",
+    "uai": "0740003B",
+    "etablissement": "Lycée Berthollet",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "PSI*"
+    ]
+   },
+   "psup:8960": {
+    "voie": "MPSI",
+    "uai": "0750652B",
+    "etablissement": "Lycée Charlemagne",
+    "sur_place": [
+     "MP",
+     "MP*"
+    ]
+   },
+   "psup:8964": {
+    "voie": "MPSI",
+    "uai": "0750654D",
+    "etablissement": "Lycée Henri IV",
+    "sur_place": [
+     "MP",
+     "MP*"
+    ]
+   },
+   "psup:8974": {
+    "voie": "MPSI",
+    "uai": "0750655E",
+    "etablissement": "Lycée Louis Le Grand",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:8982": {
+    "voie": "MPSI",
+    "uai": "0750658H",
+    "etablissement": "Lycée Saint-Louis (6ème)",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:8986": {
+    "voie": "MPSI",
+    "uai": "0750660K",
+    "etablissement": "Lycée Fénelon",
+    "sur_place": [
+     "MP",
+     "MP*"
+    ]
+   },
+   "psup:8991": {
+    "voie": "MPSI",
+    "uai": "0750663N",
+    "etablissement": "Lycée Chaptal",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:8998": {
+    "voie": "MPSI",
+    "uai": "0750667T",
+    "etablissement": "Lycée Condorcet",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI*"
+    ]
+   },
+   "psup:9001": {
+    "voie": "MPSI",
+    "uai": "0750668U",
+    "etablissement": "Lycée Jacques Decour",
+    "sur_place": [
+     "MP",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:9043": {
+    "voie": "MPSI",
+    "uai": "0750679F",
+    "etablissement": "Lycée Paul Valery",
+    "sur_place": [
+     "MP",
+     "MPI",
+     "MPI*",
+     "PSI"
+    ]
+   },
+   "psup:9070": {
+    "voie": "MPSI",
+    "uai": "0750685M",
+    "etablissement": "Lycée Pierre-Gilles de Gennes - ENCPB",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:9114": {
+    "voie": "MPSI",
+    "uai": "0750693W",
+    "etablissement": "Lycée Buffon",
+    "sur_place": [
+     "MP*",
+     "PSI"
+    ]
+   },
+   "psup:9130": {
+    "voie": "MPSI",
+    "uai": "0750699C",
+    "etablissement": "Lycée Janson De Sailly",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:9467": {
+    "voie": "MPSI",
+    "uai": "0753840S",
+    "etablissement": "Lycée Stanislas",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "PSI",
+     "PSI*"
+    ]
+   },
+   "psup:9474": {
+    "voie": "MPSI",
+    "uai": "0753873C",
+    "etablissement": "Lycée Fénelon Sainte-Marie",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:9570": {
+    "voie": "MPSI",
+    "uai": "0760052U",
+    "etablissement": "Lycée François 1er",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:9586": {
+    "voie": "MPSI",
+    "uai": "0760090K",
+    "etablissement": "Lycée Pierre Corneille",
+    "sur_place": [
+     "MP",
+     "MP*",
+     "MPI",
+     "MPI*",
+     "PSI*"
+    ]
+   },
+   "psup:9796": {
+    "voie": "MPSI",
+    "uai": "0770927P",
+    "etablissement": "Lycée Francois Ier",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   },
+   "psup:9808": {
+    "voie": "MPSI",
+    "uai": "0770933W",
+    "etablissement": "Lycée Jacques Amyot",
+    "sur_place": [
+     "MP"
+    ]
+   },
+   "psup:9954": {
+    "voie": "MPSI",
+    "uai": "0780015T",
+    "etablissement": "Lycée Militaire de Saint-Cyr",
+    "sur_place": [
+     "MP",
+     "PSI"
+    ]
+   }
+  }
+ },
+ "cupge": {
+  "psup:10442": {
+   "etablissement": "Avignon Université",
+   "poursuite": "école d'ingénieur (toutes spécialités hors Agro ou Chimie) initial ou alternance, L3 Mathématiques, L3 Physique",
+   "page_relevee": true
+  },
+  "psup:13055": {
+   "etablissement": "Université de Lorraine - Faculté des Sciences et Technologies - site de Nancy (54)",
+   "poursuite": null,
+   "page_relevee": true
+  },
+  "psup:13838": {
+   "etablissement": "Clermont Auvergne INP",
+   "poursuite": "Après ces 2 première années, les étudiants se voient proposer un accès direct et de droit en 1ère année du cycle ingénieur ISIMA, habilitée CTI et labélisée QUALIOPI. La formation du cycle ingénieur est dispensée sur 3 ans : 1ère année est une année : de tronc commun. 2ème et 3ème années, tronc commun et spécialités parmi : Informatique des Systèmes Embarqués ; Génie Logiciel et Systèmes Informatiques ; Systèmes d'Information et Aide à la Décision ; Calcul et Modélisation Scientifiques ; Réseaux et sécurité informatique. Les étudiants peuvent, au cours de leur 3ème année, s'inscrire simultanément dans l'un des cursus : filière internationale ; Master Informatique ; Master Mathématiques ; Master Automatique Robotique ; Master Management et Administration des Entreprises ou une des 13 universités avec lesquelles l'ISIMA a des accords : Harbin(Chine), Oklahoma (Etats-Unis), … Ils peuvent également effectuer une partie de leur parcours à l'ISIMA en alternance.",
+   "page_relevee": true
+  },
+  "psup:16920": {
+   "etablissement": "Nantes Université",
+   "poursuite": "Ce parcours de deux années de Licence (L1 et L2) est résolument tourné vers des études longues (bac + 5 ou plus), avec des poursuites d'études en L3 (physique, mathématiques, informatique, mécanique, chimie) puis en Master ou en écoles d'ingénieurs (admission sur dossier après la L2 PSR : un partenariat est établi avec l'Ecole Centrale de Nantes, avec l'IMT-Atlantique ou Les Mines de Nancy ; ou sur concours pour d'autres écoles). Des poursuites d'études sont possibles dans un Master de l'Enseignement, de l'Education et de la Formation (MEEF), ou un des Cursus Master en Ingénierie (CMI) de l'UFR Sciences et Techniques. https://lyceens.univ-nantes.fr/sinformer-sur-les-filieres/parcours-scientifique-renforce-psr https://sciences-techniques.univ-nantes.fr/formations/parcours-scientifique-renforce-psr",
+   "page_relevee": true
+  },
+  "psup:19331": {
+   "etablissement": "Université de Caen Normandie",
+   "poursuite": "Les poursuites d'études suivantes ont été constatées : Cursus CUPGE : masters physique fondamentale (Paris-Sorbonne, Grenoble), ENS Paris Sciences Lettres, école des mines de Paris, ESTACA Poitiers, groupe INSA, Groupe Polytech, ESILV Paris, ENSI Caen, ESIX-Normandie. Liste des admissions constatées en écoles d'ingénieurs et dans les masters extérieurs (connexion anonyme)",
+   "page_relevee": true
+  },
+  "psup:19671": {
+   "etablissement": "Université de la Polynésie française",
+   "poursuite": "Les étudiants du CUPGE-MP se présentent, en fin de seconde année, aux quatre principales banques de concours d'entrée des grandes écoles d'ingénieurs : Concours Commun Mines-Ponts Concours Centrale-Supélec Concours Commun INP Concours e3a-Polytech Par ces concours, les étudiants accèdent à cinq milles places d'élèves-ingénieurs dans les grandes écoles.",
+   "page_relevee": true
+  },
+  "psup:2675": {
+   "etablissement": "Aix-Marseille Université - Site de Marseille Saint Charles",
+   "poursuite": "Les possibilités de poursuite d'étude pendant ou après une CUPGE sont multiples : 1. Ecole agro ou véto sur concours agro-véto voie licence ou Ecole Normale Supérieure (ENS) sur concours spécial. Pour les étudiants ayant un projet « véto » et donc préparant un concours offrant uniquement 58 places (rapporté au nombre d'inscrits, la probabilité d'avoir accès à ces écoles est la même que par le concours BCPST), il est toujours discuté d'une alternative ou réorientation en cas de non-réussite au concours. Il en va de même pour les étudiants qui s'engagent dans un projet \"agro\", même si le nombre de places au concours rapporté au nombre d'inscrits permet un taux d'admission élevé. 2. Ecole d'ingénieur (exemple Ecole Polytech, ISARA, Montpellier Sup Agro...) sur dossier ou Ecole Normale Supérieure (ENS) sur dossier. 3. Master, dont lié à l'environnement ou la santé. Le suivi individuel et hebdomadaire des étudiants permet d'anticiper des réorientations si nécessaire, et ce chaque semestre.",
+   "page_relevee": true
+  },
+  "psup:32078": {
+   "etablissement": "Université de Montpellier",
+   "poursuite": "Le parcours CUPGE – mécanique permet d’acquérir la capacité de résolution de problèmes technologiques et scientifiques et la maitrise des outils scientifiques pour l’ingénieur. Un autre axe prioritaire de la mention mécanique est l’ouverture sur les applications de la mécanique aux technologies utilisées dans des industries (de transports terrestres, maritimes, aériens, recherche spatiale et aux technologies de production d’énergie). Le parcours CUPGE de la licence de mécanique permet d’intégrer : Tous les Masters de Mécanique dispensés en france ou à l'étranger, et notamment le Master Mécanique de l’Université de Montpellier dans l’un de ses trois parcours : Conception et Développement de Produits Industriels (CDPI), Calcul et Simulation en Mécanique (CSIM) ou Biomécanique. le Master Sciences du Bois de l’UM Les Masters pour les Métiers de l’Enseignement Les Écoles d’Ingénieurs (dont Polytech Montpellier, les INSA, les Arts et Métiers, ...)",
+   "page_relevee": true
+  },
+  "psup:36102": {
+   "etablissement": "Université de Caen Normandie",
+   "poursuite": "Le CUPGE est une formation ayant pour vocation de préparer les candidats à l'entrée d'une grande école.",
+   "page_relevee": true
+  },
+  "psup:36345": {
+   "etablissement": "Université de Bretagne Sud - Site de Lorient",
+   "poursuite": "À l'issue des deux années de formation, les étudiants ont des atouts pour poursuivre leurs études : soit dans une école d'ingénieur après admission via un concours exclusivement réservé aux titulaires de 2 années de Licence, soit en 3ème année de licence, suivie d'une intégration dans une école d'ingénieur via un concours exclusivement réservé aux titulaires de 3 années de Licence, soit en 3ème année de licence, suivie d'une intégration en MASTER dans les domaines suivants : Physique, Mathématiques, Génie Mécanique et Matériaux, Éco-conception des polymères et composites, Thermique Énergétique, Génie Civil, Matériaux connectés…",
+   "page_relevee": true
+  },
+  "psup:36350": {
+   "etablissement": "Université de Bretagne Sud - Site de Vannes",
+   "poursuite": "À l'issue des deux années de formation, les étudiants poursuivent leurs études en cycle d'ingénieur proposant une admission sur dossier et entretien, ou vers d'autres formations scientifiques dans le domaine de l'ingénierie des sciences du numérique en licence et master. Parmi ces formations, les possibilités de poursuite d'étude jusqu'à BAC + 5, offertes à l'UBS, sont les suivantes : Licence Informatique ou mathématiques ENSIBS: École nationale supérieure d'ingénieurs de Bretagne Sud Master« Informatique » www-informatique.univ-ubs.fr/master-info/ Master« Erasmus Mundus » Master« Data science et modélisation statistique » Master« Ingénierie mathématique »",
+   "page_relevee": true
+  },
+  "psup:39570": {
+   "etablissement": "Université Toulouse III - Université Toulouse",
+   "poursuite": "Le Cycle Universitaire Préparatoire aux Grandes Ecoles de l'Université de Toulouse propose à tous les bacheliers scientifiques une formation ambitieuse qui, après validation des deux années du cursus, permet d'intégrer une école d'ingénieurs (sur dossier) ou de poursuivre en licence.",
+   "page_relevee": true
+  },
+  "psup:43557": {
+   "etablissement": "Ecole Nationale Supérieure des Sciences Appliquées et de Technologie, Université de Rennes",
+   "poursuite": "Admission sur titre à l'ENSSAT, école d'ingénieurs de l'Université de Rennes, ou poursuite en BUT 3 Réseaux & Télécom de l'IUT de Lannion si les critères minimaux d'entrée à l'ENSSAT ne sont pas atteints.",
+   "page_relevee": true
+  },
+  "psup:43558": {
+   "etablissement": "Ecole Nationale Supérieure des Sciences Appliquées et de Technologie, Université de Rennes",
+   "poursuite": "Admission sur titre à l'ENSSAT, école d'ingénieurs de l'Université de Rennes, ou poursuite en BUT 3 Mesures physiques de l'IUT de Lannion si les critères minimaux d'entrée à l'ENSSAT ne sont pas atteints.",
+   "page_relevee": true
+  },
+  "psup:44311": {
+   "etablissement": "Institut national universitaire Champollion",
+   "poursuite": "Les trois écoles partenaires – IMT mines Albi, IMT mines Alès et ISIS Castres– proposent des places pour les étudiants du parcours cycle ingénieur après la L2 et la L3. Selon le cas, l’étudiant pourra intégrer une des écoles avec le statut d’étudiant ou avec celui d’apprenti qui offrent des poursuites dans un large choix de domaines : Informatique et santé ; Eco-conception de matériaux ; Pharmaceutiques-agroalimentaire-cosmétiques ; Génie civil ; Génie industriel ; Mécatronique ; Matériaux et procédés pour le transport ; Informatique et IA ; Énergies renouvelables, production et construction durables.... Les étudiants pourront aussi porter leur candidature sur d’autres écoles d’ingénieurs sur dossier. L’étudiant, à l’issue de la formation, sera titulaire d’une Licence et pourra donc aussi accéder à des masters scientifiques (Physique, Chimie, EEA, Energie…) qui forment de nombreux ingénieurs dans différents domaines.",
+   "page_relevee": true
+  },
+  "psup:4549": {
+   "etablissement": "Université de Montpellier",
+   "poursuite": "Ecoles d'ingénieurs sur concours ou dossier après la L2 ou la L3 (réseau Polytech, INSA, PassIngénieur, ENS, ParisTech, groupe Centrale...). L3 et master de mathématiques, L3 et master de physique.",
+   "page_relevee": true
+  },
+  "psup:4550": {
+   "etablissement": "Université de Montpellier",
+   "poursuite": "Magistères et Écoles d'ingénieurssur concours ou dossier après L2 ou L3 (réseau Polytech, INSA, PassIngénieur, ...) ainsi que sur concours en L3 (ENS, ParisTech, groupe Centrale, ...) Masters de Physique",
+   "page_relevee": true
+  },
+  "psup:48010": {
+   "etablissement": "CY Cergy Paris Université",
+   "poursuite": "Le CUPGE - Scientifique prépare à l'intégration d'une école d'ingénieurs via la voie universitaire après la L2 ou après une L3 (Double L3 Maths-Physique (sélective), L3 Physique, L3 Mathématiques, L3 Chimie, L3 Physique-Chimie, L3 Génie Civil, L3 EEA) ou à une poursuite en Master, à CY Cergy Paris Université ou dans d'autres établissements.",
+   "page_relevee": true
+  },
+  "psup:48673": {
+   "etablissement": "Université de Montpellier",
+   "poursuite": "Les étudiants admis en L1 « Prépa Concours Agro Véto » et validant leur année de L1 PCAV ont vocation à poursuivre en L2 « Prépa Concours Agro Véto » l'année suivante. Le parcours PCAV en L1+L2 vise à préparer les étudiants à intégrer les écoles nationales d'agronomie et les écoles vétérinaires par la voie du Concours B ( https://www.concours-agro-veto.net/ ). D'autres poursuites d'études sont possibles (parfois sur candidature et sélection) à l'issue de la L1 et de la L2 PCAV, notamment : poursuite en L3 « Sciences de la Vie » et obtention du diplôme de licence dans un autre parcours de l'Université de Montpellier ou d'un autre établissement universitaire, admission sur dossier ou sur concours dans des écoles d'ingénieurs. Les poursuites d'étude des étudiants du parcours sont décrites sur la page du site internet du parcours : https://prepa-agroveto.edu.umontpellier.fr/debouches-formation/devenir-des-etudiants/.",
+   "page_relevee": true
+  },
+  "psup:6330": {
+   "etablissement": "Université de Lorraine - Faculté des Sciences et Technologies - site de Nancy (54)",
+   "poursuite": null,
+   "page_relevee": true
+  },
+  "psup:8144": {
+   "etablissement": "Université de Mulhouse",
+   "poursuite": "Selon son projet professionnel, l'étudiant pourra intégrer : Une école d'ingénieur du domaine de la physique ou de la chimie (l'ENSISA après consultation d’une commission conjointe, l'ENSCMU ou le réseau Polytech, CASTing, Mines, Paristech...sur Dossier ou sur Titre avec entretien au niveau L2 ou L3) Un Master de physique, de chimie, environnement et développement durable ou un Master matériaux.",
+   "page_relevee": true
+  },
+  "psup:8340": {
+   "etablissement": "Université Claude Bernard Lyon 1",
+   "poursuite": "Poursuite (sur concours) dans une grande école, soit en L3 mathématiques, physique, mécanique ou génie civil, suivi éventuellement par un master, voire doctorat.",
+   "page_relevee": true
+  },
+  "psup:9327": {
+   "etablissement": "Université Paris Cité",
+   "poursuite": "Pour plus d'informations sur les poursuites d'études, vous pouvez consulter la page dédiée : https://odf.u-paris.fr/fr/offre-de-formation/licence-XA/sciences-technologies-sante-STS/physique-K1T0IUJ7/licence-physique-cycle-universitaire-preparatoire-aux-grandes-ecoles-cupge-JRM6Q50Z.html",
+   "page_relevee": true
+  }
+ }
+}

@@ -454,6 +454,13 @@ class Pipeline:
         trace["verifications"].append(v)
         return v
 
+    def _mesures_prepa(self, texte: str, etat: EtatConversation) -> dict:
+        from src.v2 import prepas
+        ecoles = prepas.formes_ecoles()
+        return {"F9_prepa_metier": vf.prepa_metiers(texte, self.outils.lexique_metiers),
+                "prepa_mene_a": vf.prepa_mene_a(texte, ecoles),
+                "ecole_non_adossee": vf.ecoles_non_adossees(texte, ecoles, etat.textes_outils)}
+
     def _f06(self, texte: str, etat: EtatConversation) -> dict:
         """Contrôles de fait de la v0.6 (contrat Métiers v0.6, 4.2), lus contre ce que les outils ont rendu."""
         lex = self.outils.lexique_metiers
@@ -724,6 +731,9 @@ class Pipeline:
             trace["suites_nommees"] = [x["mention"] for x in vf.suites_nommees(reponse, self.outils.lexique_masters)]
         if self.sources_par_lien:
             vfin.update(self._f06(trace.get("reponse_citee", reponse), etat))
+            # Lot prépas (D3, Matteo 11998) : relevés de mesure, sur la réponse finale seulement ; ni réécriture, ni
+            # retrait, ni garantie (vf.PREPA_MESURES).
+            vfin.update(self._mesures_prepa(trace.get("reponse_citee", reponse), etat))
             # v0.6 (contrat 4.2) : aucun relevé actif ne reste ; la garantie ne prétend rien sur ce qu'aucun contrôle
             # ne voit (contrat 4.3).
             trace["garantie_metiers"] = not any(vfin[k] for k in vf.F06_REECRIT)

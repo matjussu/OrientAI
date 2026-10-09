@@ -235,13 +235,17 @@ def test_c9_bts_dietetique(v2i):
 
 def test_c9_bts_cybersecurite(v2i):
     p = _proches(_refus(v2i, "BTS cybersécurité"))
-    assert p[0].startswith("BTS cybersécurité, informatique et réseaux, électronique option A") and "CS cybersécurité" in p
+    assert p[0].startswith("BTS cybersécurité, informatique et réseaux, électronique option A")
+    # Lot prépas (B36) : le CS proposé comme proche dit ce qu'il est et son niveau de sortie.
+    cs = [x for x in p if x.startswith("CS cybersécurité")]
+    assert len(cs) == 1 and "niveau de sortie : bac + 1" in cs[0], p
     assert len(p) <= 5
 
 
 def test_c9_bts_sno(v2i):
-    assert _proches(_refus(v2i, "BTS services numériques aux organisations"))[0] == \
-        "CS services numériques aux organisations"
+    premier = _proches(_refus(v2i, "BTS services numériques aux organisations"))[0]
+    assert premier.startswith("CS services numériques aux organisations (certificat de spécialisation") and \
+        "niveau de sortie : bac + 1" in premier, premier
 
 
 def test_c9_niveau_toujours_dit(v2i):
@@ -250,14 +254,15 @@ def test_c9_niveau_toujours_dit(v2i):
 
 
 def test_c9_rien_de_proche_dit_ce_qui_est_relie(v2i):
-    t = _refus(v2i, "MPSI")
+    # « MPSI » servait d'exemple jusqu'au lot prépas ; c'est maintenant une prépa (sa chaîne, test_prepas.py).
+    t = _refus(v2i, "Sociologie")
     assert "diplômes proches" not in t and "sont reliés, après relecture : des licences" in t
 
 
 def test_c9_levier_refus_generique(v2i, levier):
     levier("refus_generique")
     assert "diplômes proches" not in _refus(v2i, "BTS Diététique")
-    assert "sont reliés" not in _refus(v2i, "MPSI")
+    assert "sont reliés" not in _refus(v2i, "Sociologie")
 
 
 # ── C10 (B34) : compte « plus de / au moins / près de N » absent des sorties ──────────────
