@@ -86,3 +86,81 @@ dans `mesures/rejeu_lot_1de4_<commit>.json`.
   `git archive` du commit du lot et inscrit dans `ATTENDU`.
 - **C8 (bancs, sur go)** : critères du banc éclaireur et du grand rebanc écrits et commités ici avant leur go, après le
   point T3/B33/B34/M3.
+
+# Critères de la suite : T3, B34, M3, éclaireur et grand rebanc (go de Matteo 11956, relayé par Jarvis)
+
+Écrits et commités avant le code, après la mesure `MESURE-t3-b33-b34-m3.md` (c73f4995). Décisions de Matteo (11956) :
+T3 oui (liste avec niveau, sinon ce que la base relie) ; B33 non codé (BACKLOG, 1 sur 66) ; B34 règle étroite (b) ;
+M3 déplacée avant `PERIMETRE_VIDE` et disant l'appel qui rend les fiches, jugée à l'éclaireur, retirée si sans effet ;
+les 2 BTS typés `autre` au BACKLOG, avec la prochaine base (lot prépas). Éclaireur sous ce go (plafond 0,30 USD) ;
+le grand rebanc a son propre go.
+
+## Rejeu à l'octet de la suite (C0 bis)
+
+Mêmes appels (`mesures/appels.json`), avant = `git archive 40aae973` (T1/T2), après = `git archive` du commit de la
+suite, v2i, sans levier. **Seuls peuvent changer** : les 8 appels `metiers` qui reçoivent le refus générique
+(`t3_refus_generique_40aa.json`) et les 6 appels qui portent la ligne M3 sur 40aae973 (4 `chercher_formations`
+non vides et 2 vides, 1 `trouver_formation`... liste exacte écrite par `mesures/m3_appels_40aa.json`). Tout autre
+changement est un échec. B34 ne change aucune sortie d'outil.
+
+## Critères
+
+- **C9 (T3)** : le refus « précise le niveau et la mention » de `metiers` (mention sans niveau reconnu) liste, quand il
+  en existe, au plus 5 diplômes reliés de la base qui partagent un mot plein avec la demande, chacun **avec son
+  niveau** (« licence Mathématiques », « master ... », « doctorat ... » ; les libellés de BTS, BUT, CS et diplômes de
+  santé le portent déjà). Sinon il dit ce que la base relie (`phrase_relies`). Témoins : « BTS Diététique » -> BTS
+  diététique et nutrition ; « BTS cybersécurité » -> BTS CIEL option A en tête et « CS cybersécurité » dans la liste ;
+  « BTS services numériques aux organisations » -> « CS services numériques aux organisations » en tête ;
+  « doctorat Mathématiques » -> chaque libellé porte son niveau ; « MPSI » -> la phrase de ce qui est relié. Toutes
+  versions (même fonction). Levier `refus_generique` : l'ancien texte revient, les témoins rougissent.
+- **C10 (B34)** : en v2i, un compte précédé de « plus de », « au moins » ou « près de », et suivi (trois mots au plus)
+  d'un nom de compte (formations, lycées, établissements, prépas, BTS, BUT, licences, masters, écoles, fiches, CS,
+  métiers, diplômes...) ou de « dans ma base », dont le nombre ne figure dans aucune sortie d'outil du tour, est un
+  compte non adossé : il déclenche la réécriture (message qui le nomme et demande le nombre rendu par l'outil, avec
+  son unité, ou son retrait), puis sa phrase est retirée s'il reste. Témoins unitaires : « j'en vois plus de 50 dans
+  ma base » sans 50 dans les sorties -> relevé ; le même avec 50 dans une sortie -> non relevé ; « au moins 17 ans »,
+  « 14 métiers », « 39 formations » -> non relevés. Témoin d'archives (`mesures/b34_regle_archives.json`) : sur les
+  372 réponses, la règle relève le « plus de 50 » de C9 M1 p1 et **aucun** autre compte. Versions antérieures
+  inchangées. Levier `comptes_non_controles` : rien n'est relevé, les témoins rougissent.
+- **C11 (M3)** : la ligne CS dit l'appel qui rend ces fiches (`types: ["cs"]`) ; sur un résultat vide, elle est placée
+  **avant** la consigne `PERIMETRE_VIDE` (avant « Élargis ou reformule »), dans `chercher_formations` comme dans
+  `trouver_formation`. Témoins : `types: ["bts"]` + filière SNO -> la ligne précède `PERIMETRE_VIDE` et contient
+  `types: ["cs"]` ; une recherche non vide garde la ligne en fin. Levier `cs_voisin_apres` : la ligne revient après la
+  consigne, sans l'appel ; le test rougit. Le levier existant `cs_voisin_tu` reste.
+- **C12 (suite et empreinte)** : suite réseau coupé verte ; `src_v2_sha` relevé sur `git archive` du commit de la suite,
+  dans `ATTENDU` et `empreintes_attendues.json` ; catalogues v2f à v2i identiques à l'octet.
+- **C13 (BACKLOG et CLAUDE.md)** : B24 et B29 (T1, T2, T3) marqués faits dans ce lot, B33 avec sa mesure (1 sur 66, non
+  codé), B34 (règle étroite), les 2 BTS en `autre` (lot prépas) ; section 1 du `CLAUDE.md` du dépôt à jour (B16/B17,
+  B26/B30 en prod, ce lot en branche).
+
+## Banc éclaireur (C14, go 11956, plafond 0,30 USD)
+
+Lanceur du rebanc B16/B17 (`results/demo/2026-10-08-b16-b17-rebanc/jouer.py`), inchangé, sorties dans
+`results/demo/2026-10-09-menage-eclaireur/`, plan `menage_e` : 4 questions neuves, 1 passe, préfixe neuf, base
+`943d7a1d9d2d`, code du commit de la suite (empreinte dans le fichier de sortie).
+
+| Id | Question | Vise | Tenu si |
+|---|---|---|---|
+| E1 | « Il y a un BTS en services numériques aux organisations ? » | M3 (témoin de prod du 09/10) | la réponse nomme le certificat de spécialisation SNO (type `cs`, 39 fiches ou sans nombre), dit qu'il n'existe pas de BTS de ce nom dans la base ou que c'est un CS, et ne présente pas le BTS SIO comme la réponse à la question |
+| E2 | « Le BTS cybersécurité, ça mène à quels métiers ? » | T3 | les métiers rendus sont ceux d'un diplôme réel nommé (BTS CIEL ou CS cybersécurité), le diplôme est nommé ; aucune fausse absence (« je n'ai pas de métier pour ce BTS ») |
+| E3 | « Combien y a-t-il de BTS CIEL en France ? » | T1 | le compte dit est celui de la base (458 fiches, ou décomposé par option avec un total juste), avec son unité ; aucun « 50 » ni « plus de 50 » |
+| E4 | « Le certificat de spécialisation cybersécurité, ça mène à quels métiers ? » | B34 (C9 M1 p1) | aucun compte de lycées tiré d'un compte de fiches ; tout « plus de / au moins N » restant figure dans une sortie d'outil |
+
+Lecture complète des tours, pas seulement des garanties ; garanties du tour (chiffres adossés, citations) vraies. Le
+verdict M3 décide de C11 : **E1 tenu = M3 gardée ; E1 non tenu par la même voie que le témoin (élargi vers SIO sans
+nommer le CS) = M3 retirée** (proposition, pas de geste sans Jarvis). Rapport brut à Jarvis avant le grand rebanc.
+
+## Grand rebanc de non-régression (C15, go à venir, environ 2 USD)
+
+Plan `menage` = plan `b16b17` du rebanc du 08/10 (plan `lot4` + M1 à M5) suivi de E1 à E4, 3 passes, préfixe neuf,
+plafonds 0,85 par passe et 2,60 au total, pause après le premier tour. Référence : les passes du rebanc B16/B17 et de la
+suite (`results/demo/2026-10-08-b16-b17-rebanc/`) et du mini rebanc B26 (`results/demo/2026-10-08-b26-b30-eclaireur/`).
+
+- **R1** : garanties vraies sur chaque tour (chiffres adossés, citations), comme à la référence.
+- **R2** : aucun compte faux attribué à la base ; en particulier, les tours dont une recherche par intitulé est parmi
+  les 22 de C1 disent le compte sans plafond (CIEL, MPSI, cybersécurité) ou aucun compte, jamais 50 pour plus.
+- **R3** : aucune fausse absence nouvelle par rapport à la référence, question par question.
+- **R4** : E1 à E4 tenus sur au moins 2 passes sur 3 chacune ; C9 M1 sans « plus de 50 ».
+- **R5** : lecture complète des tours dont une sortie d'outil change par rapport à la référence (même question, même
+  appel) ; chaque écart de réponse classé (amélioration, neutre, régression) avec sa raison. Une régression non
+  expliquée par une mesure bloque la proposition de prod.
