@@ -6,12 +6,16 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
 
 ## 1. Statut (09/10/2026)
 
-- **Prod : lot ménage des outils depuis le 09/10 à 11h39 Paris** (`docs/couverture/PROCEDURE-prod-menage.md`, ordre
-  2026-10-09-0820, go de Matteo 11968 ; merge de #249 `36814989`, déploiement Railway `128ad861`, `src_v2_sha
-  088cfd5ed5d8`, base inchangée `943d7a1d9d2d` / `f6caa8588d94` dans `data/embeddings/base_c_20261008_b16b17/`, prompt
-  v6 ; `docs/couverture/menage/`) : pré-filtre sans plafond (B24), types qui suivent la base et refus avec diplômes
-  proches (B29), comptes approchés contrôlés (B34), ligne M3 avant la consigne d'élargir. Toujours la v2i. Retour
-  arrière : revert de `36814989`, aucune variable.
+- **Prod : lot prépas depuis le 09/10 à 19h40 Paris** (`docs/couverture/PROCEDURE-prod-prepas.md`, ordre
+  2026-10-09-1335, go de Matteo 12016 ; merge de #251 `5d5b92da`, déploiement Railway `b26c87ad`, `src_v2_sha
+  edd5e5192553`, base inchangée `943d7a1d9d2d` / `f6caa8588d94` dans `data/embeddings/base_c_20261008_b16b17/`, prompt
+  v6 ; `docs/couverture/prepas/`) : chaîne d'une prépa (2e année, banques, écoles de SCEI citées, jamais un métier
+  attaché à la prépa), données à plat dans `src/v2` sous `src_v2_sha`, B31 dans le code, accès des CS (B36). SCEI isolé
+  dans `src/v2/prepas_scei_2025.json`, retrait en un geste (section 7 de la procédure). Toujours la v2i. Retour
+  arrière : revert de `5d5b92da`, aucune variable.
+- **Lot ménage des outils, du 09/10 à 11h39 au 09/10 à 19h40 Paris** (`docs/couverture/PROCEDURE-prod-menage.md`,
+  ordre 2026-10-09-0820, go de Matteo 11968 ; merge de #249 `36814989`, déploiement Railway `128ad861`, `src_v2_sha
+  088cfd5ed5d8`, base `943d7a1d9d2d`).
 - **B26 et B30 (type `cs`, CS voisins, CS nommé, nature et durée d'un CS), du 09/10 à 08h00 au 09/10 à 11h39 Paris**
   (`docs/couverture/PROCEDURE-prod-b26-b30.md`, ordre 2026-10-08-1755, go de Matteo 11939 ; merge de #247 `d9742b76`,
   déploiement Railway `6e58755e`, `src_v2_sha 2d580ad92793`, base `943d7a1d9d2d`).

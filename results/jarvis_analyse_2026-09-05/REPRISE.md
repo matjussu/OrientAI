@@ -16,6 +16,20 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 09/10/2026, 19h40 Paris : lot prépas EN PROD (merge 5d5b92da, déploiement b26c87ad), 4 témoins réels sans rouge
+
+**Prod** : v2i, `src_v2_sha edd5e5192553`, base inchangée `943d7a1d9d2d` / `f6caa8588d94` (`base_c_20261008_b16b17/`),
+prompt v6 `733f41e451a5` ; merge de #251 `5d5b92da`, déploiement Railway `b26c87ad`. Canary run 37967977998 vert ;
+4 tours réels 0,2874 USD (`results/demo/2026-10-09-prepas-prod-temoins/`). Relevés complets en tête de
+`docs/couverture/PROCEDURE-prod-prepas.md`. Retour arrière : revert de `5d5b92da` (section 6), aucune variable.
+- Témoin d'image : négatif porté par une DONNÉE (`prepas_chaine.json` plus un espace) refusé par le garde
+  d'empreinte, donc les données de la chaîne sont bien sous `src_v2_sha` dans l'image.
+- Témoins réels : K1 révisé, P6 et B36 tenus ; phrases non sourcées relevées (B38) sur 3 tours sur 4.
+- Écart : coût des témoins 0,2874 USD contre « environ 0,1 » estimé sans mesure dans la procédure ; garde de 0,25
+  dépassée au 4e tour (lue avant chaque tour).
+- Total payant du lot : 3,0410 USD (éclaireur 0,3604 + rebanc 2,3932 + témoins prod 0,2874), plafond 3,70.
+- Suite : B35 à B40 au BACKLOG ; réponse de SCEI attendue (Matteo 12001) ; prochain lot sur go.
+
 ## 09/10/2026, soir : lot prépas PRÊT POUR LA PROD, PR #251, go de prod de Matteo 12016, AUCUN geste de prod (checkpoint avant /clear)
 
 **Prod inchangée** (v2i, `088cfd5ed5d8`, base `943d7a1d9d2d`). PR #251 (`feat/lot-prepas` vers `main` b967f807), code
