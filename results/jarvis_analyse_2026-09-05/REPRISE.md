@@ -16,6 +16,27 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 09/10/2026, 12h Paris : checkpoint avant /clear, lot ménage en prod, prochain lot = prépas, RIEN DE CODÉ
+
+**Prod** : v2i, `src_v2_sha 088cfd5ed5d8`, prompt v6 `733f41e451a5`, base `943d7a1d9d2d` / `f6caa8588d94`
+(`base_c_20261008_b16b17/`). Merge de #249 `36814989`, déploiement `128ad861` ; docs mergées en #250 (`b967f807`,
+SKIPPED, `/health` inchangé). `main` = `b967f807`.
+- **Prochain lot : les prépas** (décision Matteo 11897, section « lots de couverture » de mon CLAUDE.md) : test d'accès
+  hors ligne AVANT tout code (type x outil x formulation, une case rouge bloque), banc éclaireur avant le grand banc.
+  Sources déjà relevées : `~/projets/_orientai-ref/sources-lot7-prepas-2026-10-08/`. B31 (2 BTS et 9 CUPGE typés
+  `autre`) se corrige avec la base de ce lot (décision 11956).
+- **En tête du lot, mesure sur archives avant code** : B35 (faute introduite par une réécriture C4, ni réécrite ni
+  retirée) et B36 (CS présenté comme une suite d'un BTS ; le refus T3 donne le nom du CS sans son niveau). Lignes du
+  `docs/couverture/BACKLOG.md`.
+- **Limite connue acceptée (Matteo 11975)** : « BTS SNO = SIO » (E1, croyance du modèle avant toute recherche, B32
+  corpus CS) ; pas traitée dans ce lot.
+- Restent au BACKLOG : B33 (non codé), B25 (unité « BTS » pour des fiches), reste de B29 (`PERIMETRE_VIDE`, repères de
+  durée du prompt).
+- **Où travailler** : worktree `~/projets/OrientIA-wt-metiers`, branche `feat/lot-prepas` partie de `b967f807` (tête :
+  le commit de ce checkpoint). `data/processed/base_etape_c.sqlite` du worktree = base de prod `943d7a1d9d2d`, relue
+  à 12h. Railway n'est pas lié dans ce worktree : `railway` se lance depuis `~/projets/OrientIA` (lecture seule ou
+  `railway run`), avec `~/projets/OrientIA/.venv/bin/python`.
+
 ## 09/10/2026, 11h39 Paris : lot ménage EN PROD (merge 36814989, déploiement 128ad861), 4 témoins réels sans rouge
 
 **Prod** : v2i, `src_v2_sha 088cfd5ed5d8`, base inchangée `943d7a1d9d2d` / `f6caa8588d94` (`base_c_20261008_b16b17/`),
