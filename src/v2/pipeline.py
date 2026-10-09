@@ -34,7 +34,7 @@ from src.v2 import prompt as prompts
 from src.v2 import designation as des
 from src.v2 import verificateur as vf
 from src.v2.connaissance import MODELE_EMBED, embedder
-from src.v2.outils import Outils, catalogue
+from src.v2.outils import TYPES_PHRASE, Outils, catalogue
 from src.v2.profil import Profil
 from src.v2.verificateur import REPONSE_VIDE, chiffres_eleve, message_reecriture, retirer_phrases, verifier
 
@@ -152,13 +152,6 @@ def _est_depassement(e: Exception) -> bool:
     return isinstance(e, httpx.TimeoutException)
 
 
-# Lot B (docs/forme/CONTRAT-forme-lotB.md, section 4.2) : libellés fixes, jamais un code brut à l'écran. Table fixe et
-# non lue dans la base : le libellé le plus fréquent de `diplome_sante` est « DTS Imagerie médicale et radiologie
-# thérapeutique » (36 sur 185, mesuré le 01/10), qui nommerait mal toute la catégorie (amendement v1.1 du contrat).
-TYPES_PHRASE = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT", "bts": "BTS",
-                "cpge": "prépas (CPGE)", "cupge": "prépas universitaires", "ifsi": "IFSI",
-                "diplome_sante": "diplômes paramédicaux", "ecole_ingenieur": "écoles d'ingénieurs",
-                "titre_pro": "titres professionnels", "cs": "certificats de spécialisation"}
 CHAMPS_PHRASE = {"type": "les types de formation", "filiere": "les filières", "region": "les régions",
                  "departement": "les départements", "region_academique": "les régions académiques",
                  "secteur_master": "les secteurs de master"}

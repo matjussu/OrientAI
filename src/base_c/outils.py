@@ -15,7 +15,7 @@ from __future__ import annotations
 import difflib
 import sqlite3
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from src.base_c import SANS_SESSION, haversine_km, montre_au_modele
@@ -23,8 +23,9 @@ from src.collect.communes import cle_nom
 
 BASE_DEFAUT = Path(__file__).resolve().parents[2] / "data/processed/base_etape_c.sqlite"
 
-TYPES = ("pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi", "diplome_sante",
-         "ecole_ingenieur", "titre_pro", "master", "autre", "cs")
+# Types admis par la couche base : lus dans la base à l'ouverture (`types_admis`), plus les types calculés. B29, lot
+# ménage (go de Matteo 11950) : la liste tapée qui les précédait était juste sur 943d7a1d9d2d (13 types stockés plus
+# « cs »), mais rien ne la gardait contre un type neuf (docs/couverture/menage/CRITERE-menage.md, C3).
 # « licence » inclut la LAS : une LAS est une licence avec option accès santé (règle du gate C).
 DEPLIAGE_TYPES = {"licence": ("licence", "las")}
 # B26 (ordre 2026-10-08-1755, go de Matteo 11929) : « cs » est un type calculé, pas une valeur de formation.type. Ce sont
@@ -51,6 +52,7 @@ class FiltreInvalide(ValueError):
 @dataclass
 class Base:
     con: sqlite3.Connection
+    types: tuple[str, ...] | None = field(default=None, repr=False)   # cache de types_admis
 
     @classmethod
     def ouvrir(cls, chemin: Path | str = BASE_DEFAUT) -> "Base":
@@ -84,23 +86,32 @@ def lister_valeurs(base: Base, champ: str, types: list[str] | None = None) -> li
     sql = f"SELECT {col} AS v, COUNT(DISTINCT f.id) AS n FROM formation f JOIN lieu l ON l.id = f.id WHERE {col} IS NOT NULL"
     args: list = []
     if types:
-        cond, stockes = _filtre_types(types)
+        cond, stockes = _filtre_types(base, types)
         sql += f" AND {cond}"
         args += stockes
     return [(r["v"], r["n"]) for r in base.con.execute(sql + f" GROUP BY {col} ORDER BY {col}", args)]
 
 
-def _deplier_types(types: list[str]) -> list[str]:
+def types_admis(base: Base) -> tuple[str, ...]:
+    """Les valeurs de formation.type de la base, puis les types calculés (TYPES_CALCULES)."""
+    if base.types is None:
+        stockes = [r[0] for r in base.con.execute("SELECT DISTINCT type FROM formation WHERE type IS NOT NULL ORDER BY type")]
+        base.types = (*stockes, *[t for t in TYPES_CALCULES if t not in stockes])
+    return base.types
+
+
+def _deplier_types(base: Base, types: list[str]) -> list[str]:
+    admis = types_admis(base)
     for t in types:
-        if t not in TYPES:
-            raise FiltreInvalide(f"type {t!r} inconnu ; admis : {', '.join(TYPES)}")
+        if t not in admis:
+            raise FiltreInvalide(f"type {t!r} inconnu ; admis : {', '.join(admis)}")
     return sorted({x for t in types for x in DEPLIAGE_TYPES.get(t, (t,))})
 
 
-def _filtre_types(types: list[str]) -> tuple[str, list[str]]:
+def _filtre_types(base: Base, types: list[str]) -> tuple[str, list[str]]:
     """Condition SQL d'un filtre de types et ses arguments : les types stockés par f.type, les types calculés par leur
     condition (TYPES_CALCULES), réunis par OU."""
-    tt = _deplier_types(types)
+    tt = _deplier_types(base, types)
     stockes = [t for t in tt if t not in TYPES_CALCULES]
     conds = ([f"f.type IN ({','.join('?' * len(stockes))})"] if stockes else []) + \
         [TYPES_CALCULES[t] for t in tt if t in TYPES_CALCULES]
@@ -184,16 +195,16 @@ def _cle(champ: str, session: str | None) -> str:
 def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitule_contient, apprentissage, statut,
                 communes, departements, regions, regions_academiques, pres_de, seuils, session, champs, tri, limite,
                 champs_defaut, tris_admis, secteurs=None, domaines=None) -> dict:
-    if limite < 1 or limite > LIMITE_MAX:
+    if limite is not None and (limite < 1 or limite > LIMITE_MAX):
         raise FiltreInvalide(f"limite {limite} hors de [1, {LIMITE_MAX}]")
     appliques: dict = {"session": session}
     sql = ["SELECT f.* FROM formation f WHERE f.espace IN (%s)" % ",".join("?" * len(espaces))]
     args: list = list(espaces)
     if types:
-        cond, stockes = _filtre_types(types)
+        cond, stockes = _filtre_types(base, types)
         sql.append(f"AND {cond}")
         args += stockes
-        appliques["types"] = _deplier_types(types)
+        appliques["types"] = _deplier_types(base, types)
     if filieres:
         _verifier_liste(base, "filiere", filieres)
         sql.append(f"AND f.filiere IN ({','.join('?' * len(filieres))})")
@@ -326,7 +337,8 @@ def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitu
     sources_ids = sorted({v["source_id"] for x in resultats for v in x["valeurs"].values() if v["source_id"]})
     sources = {r["source_id"]: {"libelle": r["libelle"], "url": r["url"]}
                for r in base.con.execute(f"SELECT * FROM source WHERE source_id IN ({','.join('?' * len(sources_ids))})", sources_ids)}
-    res = {"filtres_appliques": appliques, "nb_resultats": total, "tronque": total > limite, "limite": limite,
+    res = {"filtres_appliques": appliques, "nb_resultats": total, "tronque": limite is not None and total > limite,
+           "limite": limite,
            "ecartees_non_disponible": ecartees, "resultats": resultats, "sources": sources}
     if domaines:
         res["par_type"] = par_type   # décompte avant la troncature : rendu seulement avec le filtre domaines
@@ -344,8 +356,9 @@ def chercher_formations(base: Base, *, types: list[str] | None = None, filieres:
                         part_bac_techno_min: float | None = None,  # >=, part parmi les admis néo-bacheliers
                         part_bac_pro_min: float | None = None,     # >=, idem
                         session: str = "2025", champs: list[str] | None = None, tri: dict | None = None,
-                        limite: int = 20, domaines: list[str] | None = None) -> dict:
-    """Formations post-bac (Parcoursup et apprentissage) qui passent tous les filtres."""
+                        limite: int | None = 20, domaines: list[str] | None = None) -> dict:
+    """Formations post-bac (Parcoursup et apprentissage) qui passent tous les filtres. `limite=None` : toutes, sans
+    plafond (usage interne : le pré-filtre de la recherche par intitulé, B24 ; le modèle reste borné par son schéma)."""
     if session not in ("2023", "2024", "2025"):
         raise FiltreInvalide("session : 2023, 2024 ou 2025")
     seuils = [(c, s, b) for c, s, b in (("taux_acces", "min", taux_acces_min), ("taux_acces", "max", taux_acces_max),
