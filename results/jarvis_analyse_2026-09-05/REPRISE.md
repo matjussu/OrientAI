@@ -16,6 +16,22 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 09/10/2026, fin d'après-midi : lot prépas CODÉ, point d'étape avant l'éclaireur, AUCUN appel payant
+
+**Prod inchangée** (v2i, `088cfd5ed5d8`, base `943d7a1d9d2d`). Branche `feat/lot-prepas`, tête 80cd4043 puis le commit
+des docs ; `src_v2_sha` du lot **7f8e64a4adcf** (git archive de e7ea8879), `ATTENDU` et `empreintes_attendues.json` à jour.
+- Décisions : Matteo 11993 (D2, D4, D6, D9, chaîne jusqu'aux écoles), 11998 (SCEI cité et isolé, D3 : vérificateur en
+  mesure seulement, D5), 12001 (Matteo demande l'autorisation à SCEI), 12003 (plafonds 0,45 / 3,20 / 3,70) ; D12 de
+  Jarvis (données à plat dans `src/v2`, B31 dans le code).
+- Code : `src/v2/prepas.py` + 3 JSON à plat dans `src/v2` (constructeur `src/collect/prepas.py`, bruts dans
+  `data/raw/prepas/`) ; `suites` v2i avec `concours` ; refus de `metiers` sur une prépa = la chaîne ; A3, A4, A5, B31 ;
+  B36 (accès des CS recopié des arrêtés). Relevés de mesure F9 (portée réponse), « mène à », école non adossée.
+- Vérifié : 42 tests du lot, 6 leviers falsifiés ; suite hors ligne 4 483 + fumée (lo allumée) ; rejeu de 1 752 appels :
+  31 changements, tous du lot ; test d'accès K0 vert (`docs/couverture/prepas/mesures/acces_prepas_e7ea8879.json`).
+- Écart de ma main, corrigé avant commit : données d'abord dans `src/v2/prepas/`, hors de `src_v2_sha` (glob à plat).
+- Suite : point d'étape à Jarvis ; éclaireur sur go (`results/demo/2026-10-09-prepas-eclaireur/jouer.py`, plan
+  `prepas_e`) ; procédure : `docs/couverture/PROCEDURE-prod-prepas.md`.
+
 ## 09/10/2026, après-midi : conception du lot prépas rendue (ordre 2026-10-09-1335), RIEN DE CODÉ, rien de payant
 
 **Prod inchangée** (v2i, `src_v2_sha 088cfd5ed5d8`, base `943d7a1d9d2d`). Conception : `docs/couverture/prepas/CONCEPTION-lot-prepas.md`,

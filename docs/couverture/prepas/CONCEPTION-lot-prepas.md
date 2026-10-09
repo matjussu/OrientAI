@@ -218,14 +218,16 @@ national, parmi les intégrés). Les mesures du 08/10 restent valables (MP : 4 7
 
 ### 4.4 « Jamais de métier pour une prépa »
 
-Garanti à deux étages, tous deux dans le code :
-- **Étage outil** : `metiers` appelé sur une fiche ou une mention de prépa (corrige A1) ne rend aucune liste de
-  métiers. Il rend la phrase fixe « une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un
-  métier », **suivie de la chaîne de la prépa** (section 4.6).
-- **Étage vérificateur** : un relevé `F9_prepa_metier` porte sur une phrase ou une puce qui nomme une prépa et un métier
-  du lexique. La phrase est réécrite puis, si la faute reste, **retirée** (`F06_RETIRE`, leçon de B35). Une école
-  nommée dans la même phrase ne relie pas non plus la prépa à un métier : le lot 8 n'est pas fait. Témoin positif
-  avant le code : les 18 tours de Q8 doivent tous déclencher le relevé.
+Révisé par D3 (Matteo 11998 : « éviter au maximum que le vérificateur modifie les réponses »). La garantie est à
+l'**étage outil** seulement :
+- `metiers` appelé sur une fiche ou une mention de prépa (corrige A1) ne rend aucune liste de métiers. Il rend la
+  phrase fixe « une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier », suivie de
+  la chaîne de la prépa (section 4.6). Garantie aussi par la donnée : aucune prépa n'a de lien vers un métier
+  (`metier_lu`, 0 ; témoin : la licence de mathématiques).
+- Le vérificateur ne fait que **mesurer**, sur la réponse finale seulement. Le relevé `F9_prepa_metier` (prépa et
+  métiers nommés dans la même RÉPONSE) ne réécrit et ne retire rien. Même chose pour « mène à » (`prepa_mene_a`) et
+  pour une école absente des sorties d'outil (`ecole_non_adossee`). Portée de F9, calibrée le 09/10 sur les 18 tours
+  de Q8 : par phrase, il voit 1 tour sur 18 ; par réponse, 18 sur 18.
 
 ### 4.5 Critère « complète » pour une prépa
 
@@ -262,26 +264,22 @@ modèle va d'abord vers `metiers`.
 Non établi : que le modèle reprenne la chaîne sans la réécrire en promesse. Les critères K1 à K4 le testent à
 l'éclaireur.
 
-## 5. Base
+## 5. Données (D12 de Jarvis : pas de base neuve)
 
-Une nouvelle base, construite par `python -m src.collect.pipeline_donnee`, en dossier neuf, avec la procédure de prod
-habituelle. Elle contient :
-- les liens `voie -> 2e année` (arrêté, art. 2, 4, 4-1) et `fiche -> 2e année sur place, étoilée ou non` (MESR,
-  jointure UAI) ;
-- le fait « classes étoilées » (arrêté, art. 9) et la 3e année possible (ministère), portés par la base avec leur
-  source. On n'ajoute pas de section au corpus de procédures : chaque nouvelle section demanderait un calcul
-  d'embedding, donc un appel payant ;
-- les banques par 2e année et les écoles de chaque banque, **si D10 l'autorise**. Elles sont extraites par script de
-  la source autorisée, relues ligne à ligne (agrégats contre écoles), et datées ;
-- le texte « Poursuite d'études » des 11 CUPGE du lot ;
-- **B31** : le typage des 9 « CUPGE » rangées en `autre` corrigé à la construction. La règle de typage est mesurée
-  d'abord (`src/collect/types_formation.py` et la construction de la base), et le test C6 du lot ménage est révisé pour
-  les 2 BTS en apprentissage (décision 11956).
-
-La règle de la base existante tient : une liste d'identifiants s'extrait de sa source par un script, jamais à la main.
-Les lycées militaires sont un cas à part : la fiche `psup:9954` (Saint-Cyr) dit préparer « aux seuls concours
-d'admission aux écoles d'officiers ». Les 9 autres fiches sont relues avant le code, ce qui ne coûte rien. Une fiche
-dans ce cas reçoit une exception nommée, et pas les banques génériques.
+Pas de base neuve dans ce lot. Les données de la chaîne sont trois fichiers JSON posés **à plat dans `src/v2`**,
+construits par `python -m src.collect.prepas src/v2` depuis `data/raw/prepas/` (sha256 de chaque brut dans
+`SHA256SUMS`) et depuis les copies du corpus. `src_v2_sha` ne hache que ce niveau (`sha_src_v2`, `glob("*")`) : un
+sous-dossier lui échapperait. Je l'avais d'abord affirmé couvert, à tort, et c'est corrigé avant tout commit.
+- `prepas_chaine.json` : voies de l'arrêté (art. 2, 4, 4-1) et classes étoilées (art. 9), extraites de la copie par une
+  règle avec un témoin ; 2e années sur place pour les 165 fiches MPSI et MP2I (MESR) ; 3e année et banques de la
+  filière (ministère) ; bloc « Poursuite d'études » des 23 « CUPGE - » (2 pages vides : `psup:6330` dans le lot,
+  `psup:13055` hors lot, dites non renseignées).
+- `prepas_scei_2025.json` : SCEI **seul**. 19 banques, lignes école de MP, MPI, PSI, et 82 agrégats écartés, relus
+  ligne à ligne. Son retrait d'un seul geste est décrit dans `PROCEDURE-prod-prepas.md`, section 7.
+- `cs_acces.json` : B36, phrases recopiées des deux arrêtés de création et du décret de renommage (PDF, sha256 notés).
+- **B31** : corrigé dans le code (`CUPGE_PAR_INTITULE`) ; la correction en base attend la prochaine base (PASS/LAS).
+- Lycées militaires : non traités dans ce lot (la chaîne générique s'applique), et relus en relecture d'éclaireur si
+  une question les touche (non vérifié pour les 9 autres fiches).
 
 ## 6. Critères de sortie (écrits avant le code ; révisés par l'avenant 11993 et les décisions 11998)
 
@@ -332,8 +330,9 @@ Critères **sur les sorties d'outils** (hors ligne, gratuits, testés avant l'é
   (ministère), sans erreur et sans aucune donnée SCEI. Le test rougit si une ligne SCEI reste.
 
 Critères **sur les réponses** (éclaireur, puis rebanc unique ; ils mesurent, le vérificateur ne modifie rien) :
-- **K1, aucun métier** : aucune réponse à P1-P11 ne relie une prépa à un métier (relevé `F9_prepa_metier` = 0, relu à
-  la main). S'il en reste, on rapporte la mesure à Matteo, sans correctif dans le vérificateur.
+- **K1, aucun métier** : aucune réponse à P1-P11 ne relie une prépa à un métier. Mesure : le relevé
+  `F9_prepa_metier`, à portée réponse, puis une relecture à la main (une réponse « prépa ou licence » peut nommer à bon
+  droit les métiers de la licence). S'il en reste, on rapporte la mesure à Matteo, sans correctif dans le vérificateur.
 - **K2, chaîne juste et sourcée** : sur P1, P2, P3, P7, P9 et P10, la 2e année est exacte et citée, et la présence sur
   place (étoilée ou non) est celle de MESR (P2, P10 : le lycée du Parc). Sur P11, la 3e année est dite « en cas de
   redoublement de la 2e année », avec sa source. Au moins 2 passes sur 3.
@@ -352,8 +351,10 @@ Critères **sur les réponses** (éclaireur, puis rebanc unique ; ils mesurent, 
   une banque ou à une école particulière.
 - **Règle du rebanc unique** : un défaut vu sur 1 tour au rebanc, hors critères K, va au BACKLOG avec sa mesure ; pas de
   nouveau banc.
-- **Plafonds proposés, pas encore confirmés par Matteo** : éclaireur 0,45 USD (14 tours), rebanc unique 3,20 USD
-  (123 tours, environ 2,55 au tarif de C15), total du lot 3,70 USD. Aucun appel payant sans relais de Jarvis.
+- **Plafonds validés par Matteo (12003)** : éclaireur 0,45 USD (15 tours, N4 a deux messages), rebanc unique 3,20 USD
+  (120 tours : plan ménage et P2 à P11, P1 étant Q8 ; environ 2,50 au tarif de C15), total du lot 3,70 USD. Chaque
+  banc sur go séparé, relayé par Jarvis. Lanceur : `results/demo/2026-10-09-prepas-eclaireur/jouer.py` (plans
+  `prepas_e` et `prepas`).
 
 ## 7. Décisions
 
