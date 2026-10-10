@@ -16,6 +16,19 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 10/10/2026, fin de matinée : lot PASS/LAS CODÉ (go de Matteo 12041), point d'étape avant l'éclaireur, AUCUN appel payant
+
+**Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`). Branche `feat/lot-pass-las` du worktree
+`~/projets/OrientIA-wt-metiers`, tête après b8c69cb9 ; `src_v2_sha` du lot **39eec1ef1647**, base NEUVE **3b0cd297de49**
+(canonique **38c6f29d2d17**), installée dans `data/processed/` du worktree ; copies dans
+`~/projets/_orientai-ref/pass-las-2026-10-10/bases/` (prod 943d et lot 38c6). Détail : `docs/couverture/pass_las/POINT-ETAPE-code.md`.
+- Décisions : 12041 (D1 à D9) ; D5 précisé par Jarvis (annexes SIES à plat dans `src/v2`, base = le par-fiche seulement).
+- Construction : sorties dans le scratchpad (`data/processed/formations_etape_b2.json` est un LIEN vers le dépôt
+  principal) ; script `construire.sh` (corpus A, B-1, B-2, puis base), témoin : le code de main redonne `f6caa8588d94`.
+- Vérifié : B-5 0 écart hors liste ; rejeu 1 780 appels, 173 changent, 0 inattendu ; suite hors ligne 4 545 verts.
+- Suite : point d'étape à Jarvis ; éclaireur sur go (`results/demo/2026-10-10-pass-las-eclaireur/jouer.py`, plan
+  `pass_las_e`, plafond 0,70) ; puis rebanc unique ; procédure de prod à écrire (base neuve : dossier neuf + variable).
+
 ## 10/10/2026, matin : conception du lot PASS/LAS rendue (ordre 2026-10-10-0815), RIEN DE CODÉ, rien de payant
 
 **Prod inchangée** (v2i, `src_v2_sha edd5e5192553`, base `943d7a1d9d2d`, `main` = `2dfc1f78`). Branche

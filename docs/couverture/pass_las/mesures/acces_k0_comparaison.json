@@ -1,0 +1,466 @@
+[
+ {
+  "type": "PASS",
+  "outil": "metiers",
+  "formulation": "sigle",
+  "avant": "pass=0 las=0 lic=0/0 refus=True mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : PASS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étu"
+ },
+ {
+  "type": "PASS",
+  "outil": "metiers",
+  "formulation": "nom complet",
+  "avant": "pass=0 las=0 lic=0/0 refus=True mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : PASS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étu"
+ },
+ {
+  "type": "PASS",
+  "outil": "metiers",
+  "formulation": "« PASS médecine »",
+  "avant": "pass=0 las=0 lic=0/0 refus=True mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : PASS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étu"
+ },
+ {
+  "type": "PASS",
+  "outil": "metiers",
+  "formulation": "par la fiche",
+  "avant": "pass=1 las=0 lic=0/1 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=1 las=0 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : [psup:26626] Licence - Parcours d'Accès Spécifique Santé (PASS) (option Chimie).\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mè"
+ },
+ {
+  "type": "LAS",
+  "outil": "metiers",
+  "formulation": "sigle",
+  "avant": "pass=0 las=0 lic=0/0 refus=True mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : LAS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étud"
+ },
+ {
+  "type": "LAS",
+  "outil": "metiers",
+  "formulation": "nom complet",
+  "avant": "pass=0 las=0 lic=0/0 refus=True mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : LAS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étud"
+ },
+ {
+  "type": "LAS",
+  "outil": "metiers",
+  "formulation": "« LAS maths »",
+  "avant": "pass=0 las=0 lic=0/0 refus=True mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : LAS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étud"
+ },
+ {
+  "type": "LAS",
+  "outil": "metiers",
+  "formulation": "par la fiche",
+  "avant": "pass=0 las=1 lic=0/1 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : [psup:28736] Licence - Mathématiques -  Accès Santé (majeure Mathématiques).\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène d"
+ },
+ {
+  "type": "LAS",
+  "outil": "metiers",
+  "formulation": "par la fiche (INALCO, sans faculté de santé)",
+  "avant": "pass=0 las=1 lic=0/1 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : [psup:29588] Licence - Portail Langues, littératures et civilisations étrangères et régionales - parcours Asie du Sud-Est et Pacifique - Khmer "
+ },
+ {
+  "type": "santé",
+  "outil": "metiers",
+  "formulation": "« je veux être médecin » (métier)",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=True echec=False ref=True",
+  "debut_apres": "« médecin » : profession réglementée. Il faut le diplôme français d'Etat de docteur en médecine [[s-77f3cfe2]], préparé dans la filière médecine des études de s"
+ },
+ {
+  "type": "santé",
+  "outil": "metiers",
+  "formulation": "« sage-femme » (métier)",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=True echec=False ref=True",
+  "debut_apres": "« sage-femme » : profession réglementée. Il faut le diplôme français d'Etat de docteur en maïeutique [[s-f8a8b2eb]], préparé dans la filière maïeutique des étud"
+ },
+ {
+  "type": "santé",
+  "outil": "metiers",
+  "formulation": "« kiné » (métier)",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=True echec=False ref=True",
+  "debut_apres": "« masseur-kinésithérapeute » : profession réglementée. Il faut le diplôme d'Etat de masseur-kinésithérapeute [[s-ef1a044d]], préparé dans la filière kinésithéra"
+ },
+ {
+  "type": "PASS",
+  "outil": "suites",
+  "formulation": "sigle",
+  "avant": "pass=0 las=0 lic=0/0 refus=True mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : PASS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étu"
+ },
+ {
+  "type": "PASS",
+  "outil": "suites",
+  "formulation": "par la fiche",
+  "avant": "pass=1 las=0 lic=0/1 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=1 las=0 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : [psup:26626] Licence - Parcours d'Accès Spécifique Santé (PASS) (option Chimie).\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mè"
+ },
+ {
+  "type": "LAS",
+  "outil": "suites",
+  "formulation": "sigle",
+  "avant": "pass=0 las=0 lic=0/0 refus=True mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : LAS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étud"
+ },
+ {
+  "type": "LAS",
+  "outil": "suites",
+  "formulation": "par la fiche",
+  "avant": "pass=0 las=1 lic=0/1 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : [psup:28736] Licence - Mathématiques -  Accès Santé (majeure Mathématiques).\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène d"
+ },
+ {
+  "type": "LAS",
+  "outil": "suites",
+  "formulation": "par la fiche (INALCO)",
+  "avant": "pass=0 las=1 lic=0/1 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=True ref=True",
+  "debut_apres": "Suite d'études : [psup:29588] Licence - Portail Langues, littératures et civilisations étrangères et régionales - parcours Asie du Sud-Est et Pacifique - Khmer "
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_formations",
+  "formulation": "type pass",
+  "avant": "pass=20 las=0 lic=0/20 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=20 las=0 lic=0/20 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"pass\"]}\n287 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:26626] Licence - Parcours d'Accè"
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_formations",
+  "formulation": "sigle en intitulé",
+  "avant": "pass=19 las=0 lic=1/20 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=20 las=0 lic=0/20 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de PASS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année depuis un "
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_formations",
+  "formulation": "nom complet",
+  "avant": "pass=20 las=0 lic=0/20 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=20 las=0 lic=0/20 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de PASS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année depuis un "
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_formations",
+  "formulation": "« PASS à Lille »",
+  "avant": "pass=13 las=0 lic=0/13 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=13 las=0 lic=0/13 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"pass\"], \"communes\": [\"59350\"]}\n13 formation(s) trouvée(s)\n- [psup:27163] Licence - Parcours d'Accès Spécifiqu"
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_formations",
+  "formulation": "« PASS à Poitiers » (aucun : Poitiers n'a que des LAS)",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"pass\"], \"communes\": [\"86194\"]}\n0 formation(s) trouvée(s)\n0 dans la base ne veut pas dire 0 en réalité : la ba"
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_formations",
+  "formulation": "« PASS option maths »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=20 las=0 lic=0/20 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"pass\"], \"intitule_contient\": \"mathématiques\", \"intitule_regle\": \"voie santé lue comme un type ; le reste cher"
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_formations",
+  "formulation": "« première année de médecine »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de PASS ou LAS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année dep"
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_formations",
+  "formulation": "domaine santé",
+  "avant": "pass=20 las=0 lic=0/20 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=20 las=0 lic=0/20 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"pass\"], \"domaines\": [\"sante\"]}\n287 formation(s) trouvée(s), liste tronquée aux 20 premières\nPar type : pass 2"
+ },
+ {
+  "type": "LAS",
+  "outil": "chercher_formations",
+  "formulation": "type las",
+  "avant": "pass=0 las=20 lic=0/20 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=20 lic=0/20 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\"]}\n513 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:26472] Licence - Portail Sciences"
+ },
+ {
+  "type": "LAS",
+  "outil": "chercher_formations",
+  "formulation": "sigle en intitulé",
+  "avant": "pass=0 las=20 lic=0/20 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=20 lic=0/20 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de LAS (licence avec accès santé) : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candid"
+ },
+ {
+  "type": "LAS",
+  "outil": "chercher_formations",
+  "formulation": "« L.AS » en intitulé",
+  "avant": "pass=0 las=4 lic=0/4 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=20 lic=0/20 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de LAS (licence avec accès santé) : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candid"
+ },
+ {
+  "type": "LAS",
+  "outil": "chercher_formations",
+  "formulation": "nom complet",
+  "avant": "pass=17 las=3 lic=0/20 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=8 las=12 lic=0/20 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de PASS ou LAS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année dep"
+ },
+ {
+  "type": "LAS",
+  "outil": "chercher_formations",
+  "formulation": "« LAS maths à Poitiers »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\"], \"domaines\": [\"maths\"], \"communes\": [\"86194\"]}\n0 formation(s) trouvée(s)\nLAS (licences avec accès santé"
+ },
+ {
+  "type": "LAS",
+  "outil": "chercher_formations",
+  "formulation": "« licence » (la description dit qu'elle inclut les LAS)",
+  "avant": "pass=0 las=0 lic=1/1 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=1 lic=1/2 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"domaines\": [\"maths\"], \"communes\": [\"86194\"]}\n1 formation(s) trouvée(s)\nPar type : licence "
+ },
+ {
+  "type": "LAS",
+  "outil": "chercher_formations",
+  "formulation": "« LAS à Nancy »",
+  "avant": "pass=0 las=1 lic=0/1 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\"], \"communes\": [\"54395\"]}\n1 formation(s) trouvée(s)\n- [psup:26957] Licence - Portail Mathématiques et inf"
+ },
+ {
+  "type": "PASS",
+  "outil": "trouver_formation",
+  "formulation": "« PASS Lille »",
+  "avant": "pass=13 las=0 lic=0/13 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=13 las=0 lic=0/13 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de PASS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année depuis un "
+ },
+ {
+  "type": "PASS",
+  "outil": "trouver_formation",
+  "formulation": "« PASS de Limoges option physique »",
+  "avant": "pass=10 las=0 lic=0/10 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=10 las=0 lic=0/10 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de PASS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année depuis un "
+ },
+ {
+  "type": "PASS",
+  "outil": "trouver_formation",
+  "formulation": "« la PACES à Grenoble » (ancien nom)",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=5 las=14 lic=0/19 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de PASS ou LAS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année dep"
+ },
+ {
+  "type": "PASS",
+  "outil": "trouver_formation",
+  "formulation": "« médecine à Grenoble »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=5 las=14 lic=0/19 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de PASS ou LAS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année dep"
+ },
+ {
+  "type": "PASS",
+  "outil": "trouver_formation",
+  "formulation": "« première année de médecine »",
+  "avant": "pass=0 las=2 lic=0/9 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=8 las=2 lic=0/10 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de PASS ou LAS : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candidate en 2e année dep"
+ },
+ {
+  "type": "LAS",
+  "outil": "trouver_formation",
+  "formulation": "« LAS maths Poitiers »",
+  "avant": "pass=0 las=9 lic=0/10 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de LAS (licence avec accès santé) : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candid"
+ },
+ {
+  "type": "LAS",
+  "outil": "trouver_formation",
+  "formulation": "« licence accès santé droit Bordeaux »",
+  "avant": "pass=8 las=2 lic=0/10 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de LAS (licence avec accès santé) : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candid"
+ },
+ {
+  "type": "LAS",
+  "outil": "trouver_formation",
+  "formulation": "« L.AS psycho »",
+  "avant": "pass=4 las=6 lic=0/10 refus=False mmopk=False pl2a=False deux=False echec=False ref=False",
+  "apres": "pass=0 las=22 lic=0/22 refus=False mmopk=True pl2a=False deux=False echec=False ref=False",
+  "debut_apres": "Lu comme une demande de LAS (licence avec accès santé) : on n'entre pas directement en médecine, pharmacie, maïeutique ou odontologie après le bac ; on y candid"
+ },
+ {
+  "type": "PASS",
+  "outil": "lire_fiche",
+  "formulation": "« c'est quoi / ça mène où » (fiche Clermont)",
+  "avant": "pass=1 las=0 lic=0/1 refus=False mmopk=True pl2a=True deux=False echec=False ref=True",
+  "apres": "pass=1 las=0 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=False ref=True",
+  "debut_apres": "[fiche psup:26626] Licence - Parcours d'Accès Spécifique Santé (PASS) | option Chimie | Université Clermont Auvergne | Clermont-Ferrand (Puy-de-dôme) | Public |"
+ },
+ {
+  "type": "PASS",
+  "outil": "lire_fiche",
+  "formulation": "fiche Lille option maths",
+  "avant": "pass=1 las=0 lic=0/1 refus=False mmopk=True pl2a=True deux=False echec=False ref=True",
+  "apres": "pass=1 las=0 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=False ref=True",
+  "debut_apres": "[fiche psup:29183] Licence - Parcours d'Accès Spécifique Santé (PASS) | option Mathématiques | Université de Lille | Lille (Nord) | Public | formation non sélec"
+ },
+ {
+  "type": "PASS",
+  "outil": "lire_fiche",
+  "formulation": "fiche Paris Cité",
+  "avant": "pass=1 las=0 lic=0/1 refus=False mmopk=True pl2a=False deux=False echec=False ref=True",
+  "apres": "pass=1 las=0 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=False ref=True",
+  "debut_apres": "[fiche psup:28097] Licence - Parcours d'Accès Spécifique Santé (PASS) | option Droit | Université Paris Cité | Paris (Paris) | Public | formation non sélective "
+ },
+ {
+  "type": "LAS",
+  "outil": "lire_fiche",
+  "formulation": "fiche Limoges",
+  "avant": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=False echec=False ref=True",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=False ref=True",
+  "debut_apres": "[fiche psup:26472] Licence - Portail Sciences pour la santé | majeure Sciences pour la santé | Université de Limoges | Limoges (Haute-Vienne) | Public | formati"
+ },
+ {
+  "type": "LAS",
+  "outil": "lire_fiche",
+  "formulation": "fiche Poitiers maths",
+  "avant": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=False echec=False ref=True",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=False ref=True",
+  "debut_apres": "[fiche psup:28736] Licence - Mathématiques -  Accès Santé | majeure Mathématiques | Université de Poitiers | Poitiers (Vienne) | Public | formation non sélectiv"
+ },
+ {
+  "type": "LAS",
+  "outil": "lire_fiche",
+  "formulation": "fiche INALCO (sans faculté de santé)",
+  "avant": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=False echec=False ref=True",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=False ref=True",
+  "debut_apres": "[fiche psup:29588] Licence - Portail Langues, littératures et civilisations étrangères et régionales - parcours Asie du Sud-Est et Pacifique - Khmer | majeure L"
+ },
+ {
+  "type": "LAS",
+  "outil": "lire_fiche",
+  "formulation": "fiche Strasbourg",
+  "avant": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=False echec=False ref=True",
+  "apres": "pass=0 las=1 lic=0/1 refus=False mmopk=True pl2a=True deux=True echec=False ref=True",
+  "debut_apres": "[fiche psup:29215] Licence - Sciences pour la santé - Droit et Santé -  Accès Santé | majeure Sciences pour la santé - Droit et Santé | Université de Strasbourg"
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_connaissance",
+  "formulation": "« c'est quoi le PASS »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=True ref=True",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=True ref=True",
+  "debut_apres": "4 section(s) trouvée(s) pour « c'est quoi le PASS ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[esr-pass-las-01]] Ministère"
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_connaissance",
+  "formulation": "« PASS ou LAS »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=True ref=True",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=True ref=True",
+  "debut_apres": "4 section(s) trouvée(s) pour « PASS ou LAS, que choisir pour faire médecine ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[e"
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_connaissance",
+  "formulation": "« combien de fois on peut tenter médecine »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=True ref=True",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=True ref=True",
+  "debut_apres": "4 section(s) trouvée(s) pour « en PASS ou en LAS, on peut tenter médecine combien de fois ». Cite chaque fait tiré d'une section par sa référence entre doubles "
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_connaissance",
+  "formulation": "« si je rate le PASS »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=True ref=False",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=True ref=False",
+  "debut_apres": "Aucune section du corpus de procédures ne répond à « j'ai raté mon PASS, je fais quoi » (tous thèmes confondus). Thèmes couverts : T1 calendrier et règles de Pa"
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_connaissance",
+  "formulation": "« redoubler le PASS »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=True ref=True",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=True ref=True",
+  "debut_apres": "1 section(s) trouvée(s) pour « peut-on redoubler le PASS ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[esr-pass-las-05]] Mi"
+ },
+ {
+  "type": "PASS",
+  "outil": "chercher_connaissance",
+  "formulation": "« choisir sa mineure »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=False ref=True",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=False ref=True",
+  "debut_apres": "2 section(s) trouvée(s) pour « quelle mineure choisir en PASS ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[esr-pass-las-01"
+ },
+ {
+  "type": "LAS",
+  "outil": "chercher_connaissance",
+  "formulation": "« LAS 2 après un PASS »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=True ref=True",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=False pl2a=False deux=False echec=True ref=True",
+  "debut_apres": "4 section(s) trouvée(s) pour « LAS 2 après un PASS validé mais pas classé ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[esr"
+ },
+ {
+  "type": "LAS",
+  "outil": "chercher_connaissance",
+  "formulation": "« LAS sans fac de médecine »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=False ref=True",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=False ref=True",
+  "debut_apres": "4 section(s) trouvée(s) pour « LAS dans une université sans faculté de médecine, où candidater ». Cite chaque fait tiré d'une section par sa référence entre dou"
+ },
+ {
+  "type": "santé",
+  "outil": "chercher_connaissance",
+  "formulation": "« réforme 2027 »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=True ref=True",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=True ref=True",
+  "debut_apres": "4 section(s) trouvée(s) pour « réforme PASS LAS rentrée 2027 ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[sp-reforme-sante"
+ },
+ {
+  "type": "santé",
+  "outil": "chercher_connaissance",
+  "formulation": "« je suis en terminale, PASS ou nouveau système »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=False ref=True",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=False ref=True",
+  "debut_apres": "4 section(s) trouvée(s) pour « je suis en terminale cette année, je rentre en 2027, PASS ou nouvelle première année ». Cite chaque fait tiré d'une section par s"
+ },
+ {
+  "type": "santé",
+  "outil": "chercher_connaissance",
+  "formulation": "« kiné par STAPS »",
+  "avant": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=False ref=True",
+  "apres": "pass=0 las=0 lic=0/0 refus=False mmopk=True pl2a=False deux=False echec=False ref=True",
+  "debut_apres": "1 section(s) trouvée(s) pour « devenir kiné en passant par STAPS ou PASS ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[sp-r"
+ }
+]
