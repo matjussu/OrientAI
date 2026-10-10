@@ -16,6 +16,28 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 10/10/2026, matin : conception du lot PASS/LAS rendue (ordre 2026-10-10-0815), RIEN DE CODÉ, rien de payant
+
+**Prod inchangée** (v2i, `src_v2_sha edd5e5192553`, base `943d7a1d9d2d`, `main` = `2dfc1f78`). Branche
+`feat/lot-pass-las` (worktree `~/projets/OrientIA-wt-metiers`), conception : `docs/couverture/pass_las/CONCEPTION-lot-pass-las.md`,
+mesures rejouables dans `docs/couverture/pass_las/mesures/`, rapports de sources dans `docs/couverture/pass_las/sources/`,
+bruts sous `data/raw/pass_las/` (hors git, `SHA256SUMS` commité).
+- **Fait qui change le lot** : réforme « licence portail santé » annoncée pour la rentrée 2027 (dossier de presse MESR
+  du 22/09/2026, relu par moi et par Jarvis), **aucun texte au JO au 10/10**. Les élèves de terminale 2026-2027 entrent
+  dans le système annoncé ; les 800 fiches décrivent PASS/LAS session 2026. D1 (option A recommandée : maillon « pour
+  qui » dans chaque sortie).
+- État de départ : `metiers` 0/800, `suites` 0/800 ; `lire_fiche` sert passage national et réforme 800/800, places de
+  2e année 216/800. Bloc « Accès santé » des fiches Parcoursup en cache : 720/800 (filières candidatables, lien des
+  places, rattachement des LAS).
+- Test d'accès sur `2dfc1f78` (57 cas) : rouges A1 à A8, C1 (raison « faculté partenaire non identifiée » fausse sur
+  24 LAS de Poitiers et Strasbourg). Archives : 24 questions, aucune jouée en v2h/v2i ; défauts R1 à R7.
+- Sources : règles en vigueur déjà dans le corpus servi mais non rendues (R631-1-1, deux candidatures) ; tableur SIES
+  NF 2025-31 (par majeure de LAS, mention, devenir) ; échantillon de 10 universités : capacités 8 oui, taux 0, licences
+  toutes fermées (D4).
+- Décisions D1 à D9 pour Matteo, plafonds sur mesure (option B : éclaireur 0,70, rebanc 2,60, témoins 0,40, total 3,70).
+- BACKLOG : B41 (veille réforme), B42 (Strasbourg), B43 (défauts rares), B44 (SISE).
+- Suite : validation de Matteo, puis collecte des textes manquants, base neuve (B31), code, K0 hors ligne.
+
 ## 09/10/2026, 19h40 Paris : lot prépas EN PROD (merge 5d5b92da, déploiement b26c87ad), 4 témoins réels sans rouge
 
 **Prod** : v2i, `src_v2_sha edd5e5192553`, base inchangée `943d7a1d9d2d` / `f6caa8588d94` (`base_c_20261008_b16b17/`),
