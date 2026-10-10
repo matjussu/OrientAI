@@ -324,6 +324,13 @@ Accès, case par case :
 
 ### 6.6 Où vivent les données (D5)
 
+> **Écart à la lettre de D5, arbitré par Jarvis le 10/10 (message de 06:54Z, après le go de Matteo 12041)** : les annexes
+> SIES 2, 3 et 6 ne vont pas en base mais dans un JSON à plat sous `src/v2`, construit depuis le tableur brut et rendu
+> par la chaîne seulement ; la base neuve ne porte que le par-fiche (bloc Parcoursup, B31, C1, rentrée corrigée).
+> Raison mesurée dans le constructeur : un fait SIES de la base est attaché à une fiche et rendu par `lire_fiche` sur
+> chacune. Exigences : chaque chiffre relu cellule par cellule contre le tableur au test, portée portée par la donnée.
+> Détail : `CRITERE-pass-las.md`.
+
 B31 impose une base neuve dans ce lot (report acté le 09/10). Proposition :
 - **base neuve** : (1) le bloc « Accès santé » de chaque fiche (filières candidatables, lien des places) et le texte
   de présentation déclaré par l'établissement, lus dans les pages déjà en cache par le constructeur
