@@ -1,0 +1,334 @@
+"""Lot PASS/LAS (ordre 2026-10-10-0815 ; décisions de Matteo 12041 ; D5 précisé par Jarvis) : la chaîne d'un PASS ou
+d'une LAS, produite par UNE seule fonction (`chaine`) et rendue par `suites`, par le refus de `metiers` sur un PASS ou
+une LAS, et (maillons courts) par `lire_fiche`.
+
+Chaîne : 0. pour qui (le système PASS/LAS vaut pour les inscrits jusqu'en 2026-2027 ; une entrée à la rentrée 2027 relève
+de la réforme annoncée, sans texte au JO au 10/10/2026) -> 1. la voie (R631-1) -> 2. ce que cette fiche ouvre (bloc
+« Accès santé » de sa fiche Parcoursup, base) -> 3. règles (R631-1-1, arrêté du 4/11/2019) -> 4. places en 2e année
+(université, base) -> 5. observé national (SIES, portée dans la donnée) -> 6. si pas admis (R631-1, SIES) -> 7. après
+l'admission : filière, diplôme d'État, profession (code de la santé publique). Un PASS ou une LAS ne mène jamais
+directement à un métier ici, et aucune filière n'est dite « destination » : la fiche « permet de candidater en ».
+
+Données nationales : `src/v2/sante_chaine.json`, construit par `python -m src.collect.sante_chaine src/v2` depuis les
+bruts de `data/raw/pass_las/` ; posé à plat dans `src/v2`, sous `src_v2_sha`. Données par fiche : la base.
+"""
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+from src.v2.metiers import ident
+
+DOSSIER = Path(__file__).parent
+DONNEES = json.loads((DOSSIER / "sante_chaine.json").read_text(encoding="utf-8"))
+
+LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "sante_sans_regles",
+           "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore")
+
+
+def sabotage() -> str | None:
+    from src.v2.outils import sabotage as s     # registre des leviers des outils (outils.SABOTAGES)
+    return s()
+
+
+PHRASE_VOIE = ("Un PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il "
+               "permet de candidater en 2e année des études de santé (médecine, maïeutique, odontologie, pharmacie, "
+               "kinésithérapie), avec un nombre de places limité.")
+LIBELLE_A_REPRENDRE = ("Libellé à reprendre : « [formation] permet de candidater en [filière] ». Jamais « mène à », "
+                       "« débouche sur » ou « permet d'intégrer » une filière ou un métier ; un taux national n'est pas "
+                       "une chance personnelle ; aucune université ne publie de taux de réussite dans ma base.")
+NOMS_FILIERES = {"medecine": "médecine", "maieutique": "maïeutique", "odontologie": "odontologie",
+                 "pharmacie": "pharmacie", "kinesitherapie": "kinésithérapie"}
+LYCEENS = {"seconde", "premiere", "terminale"}
+
+
+def _norme(texte: str | None) -> str:
+    s = unicodedata.normalize("NFKD", (texte or "").lower()).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", s)).strip()
+
+
+_PASS = re.compile(r"(?:^| )pass(?: |$)|parcours d acces specifique sante")
+_LAS = re.compile(r"(?:^| )l ?as(?: |$)|licence (?:avec option )?(?:d )?acces (?:aux etudes de )?sante")
+# La PACES (supprimée par la loi du 24/07/2019, remplacée par le PASS ET la LAS : dossier de presse du 17/04/2026, p. 7),
+# « première année de médecine » et « accès santé » seul désignent les deux voies.
+_DEUX = re.compile(r"(?:^| )paces(?: |$)|premiere annee (?:commune )?(?:de |des )?(?:etudes de )?(?:medecine|sante)|"
+                   r"^(?:l )?acces (?:aux etudes de )?sante$")
+_AUTRES_NIVEAUX = re.compile(r"(?:^| )(master|bts|but|doctorat|deust|dut|cpge|mpsi|cs)(?: |$)")
+
+
+def voie_demandee(texte: str | None) -> str | None:
+    """« PASS », « LAS », « PASS ou LAS » (les deux nommés, ou « PACES », « première année de médecine », « accès
+    santé » seul), ou None. Un texte qui nomme un autre niveau n'est pas une demande santé."""
+    n = _norme(texte)
+    if not n or _AUTRES_NIVEAUX.search(n):
+        return None
+    p, l = bool(_PASS.search(n)) and not re.search(r"(?:^| )pass (culture|sport|navigo|rail)", n), bool(_LAS.search(n))
+    if (p and l) or (not p and not l and _DEUX.search(n)):
+        return "PASS ou LAS"
+    return "PASS" if p else "LAS" if l else None
+
+
+def est_pass_las(fiche: dict | None) -> bool:
+    return bool(fiche) and fiche.get("type") in ("pass", "las")
+
+
+_METIERS = {_norme(m["metier"]): m for m in DONNEES["metiers"]}
+_ALIAS_METIERS = {"medecin": "medecin", "medecin generaliste": "medecin", "docteur en medecine": "medecin",
+                  "pharmacien": "pharmacien", "pharmacienne": "pharmacien", "dentiste": "chirurgien dentiste",
+                  "chirurgien dentiste": "chirurgien dentiste", "sage femme": "sage femme", "maieuticien": "sage femme",
+                  "kine": "masseur kinesitherapeute", "kinesitherapeute": "masseur kinesitherapeute",
+                  "masseur kinesitherapeute": "masseur kinesitherapeute"}
+
+
+def metier_mmopk(texte: str | None) -> dict | None:
+    """Une des 5 professions au bout des filières MMOPK (code de la santé publique), ou None."""
+    n = _norme(texte)
+    cle = _ALIAS_METIERS.get(n) or _ALIAS_METIERS.get(re.sub(r"s$", "", n))
+    return _METIERS.get(cle) if cle else None
+
+
+def _source(cle: str) -> dict:
+    s = DONNEES["sources"][cle]
+    return {"id": f"sante:{cle}", "organisme": s["organisme"], "url": s["url"], "licence": s["licence"],
+            "libelle": f"{s['organisme']} : « {s['libelle']} », {s['url']} (relevé le {s['releve']})"}
+
+
+def _enr(enrs: dict, cle: str, relation: str, source: str, texte: str) -> str:
+    s = _source(source)
+    e = {"id": ident("s", cle), "relation": relation, "source": s, "url": s["url"], "titre": None,
+         "date_releve": DONNEES["sources"][source]["releve"], "diplome": None, "diplomes": [], "metier": None,
+         "niveau": None, "texte": texte, "liste_limitee": False, "voie_reliee": [], "valeurs": []}
+    enrs[e["id"]] = e
+    return e["id"]
+
+
+def _pct(x: float) -> str:
+    return f"{round(x, 1):g} %".replace(".", ",")
+
+
+def _taux(cellule: dict) -> float:
+    v = cellule["valeur"]
+    return v + 10 if sabotage() == "sante_national_altere" else v
+
+
+def pour_qui(niveau: str | None, enrs: dict) -> str:
+    """Maillon 0 (D1, option A) : le système de l'élève, pas celui de la fiche."""
+    r = DONNEES["reforme"]
+    i = _enr(enrs, "reforme2027", "reforme_annoncee", "dp_rentree_2026", " ".join(c["texte"] for c in r["citations"]))
+    base = (f"0. Pour qui [[{i}]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en "
+            "2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une "
+            "« licence portail santé » (3 blocs, deux candidatures en fin de L1 et de L2, vœu Parcoursup « réforme de "
+            "la première année ») ; " + r["statut"] + " : l'offre et les règles de 2027 ne sont pas connues.")
+    if niveau in LYCEENS:
+        base += (f" L'élève est en {niveau} : il entrera au plus tôt à la rentrée 2027, donc dans le système annoncé, "
+                 "pas en PASS ni en LAS ; ce qui suit sur PASS et LAS est un repère, pas son parcours.")
+    return base
+
+
+def _voie_fiche(fiche: dict) -> str:
+    return "PASS" if fiche["type"] == "pass" else "LAS"
+
+
+def _filieres_fiche(con, fid: str) -> tuple[list[str] | None, str | None, str | None]:
+    """(filières candidatables, lien des places, raison si absentes), lus dans la base (bloc Parcoursup)."""
+    lu = {c: (s, t, r) for c, s, t, r in con.execute(
+        "SELECT champ, statut, valeur_texte, raison FROM valeur WHERE id = ? AND champ IN "
+        "('sante.filieres_candidatables', 'sante.lien_places_mmopk')", (fid,))}
+    f = lu.get("sante.filieres_candidatables")
+    l = lu.get("sante.lien_places_mmopk")
+    filieres = f[1].split(" ; ") if f and f[0] == "disponible" else None
+    if filieres and sabotage() == "sante_filiere_en_trop":
+        filieres = filieres + ["Orthophonie"]
+    return filieres, (l[1] if l and l[0] == "disponible" else None), (f[2] if f and f[0] != "disponible" else None)
+
+
+def _places(con, fid: str, voie: str) -> list[str]:
+    lignes = {}
+    for ind, v, mill in con.execute(
+            "SELECT indicateur, valeur_num, millesime FROM fait_expose WHERE id = ? AND indicateur LIKE "
+            "'capacites_mmopk_%' ORDER BY indicateur", (fid,)):
+        m = re.fullmatch(r"capacites_mmopk_([a-z]+)_(pass|las|total|passerelles)", ind)
+        if m and v is not None:
+            lignes.setdefault(mill, {}).setdefault(m.group(1), {})[m.group(2)] = int(v)
+    out = []
+    for mill, par in lignes.items():
+        cle = voie.lower()
+        detail = " ; ".join(f"{NOMS_FILIERES.get(f, f)} {d[cle]} pour les {voie}" + (f" (sur {d['total']} en tout)"
+                                                                                      if "total" in d else "")
+                            for f, d in par.items() if cle in d)
+        if detail:
+            out.append(f"{detail} ; {mill}")
+    return out
+
+
+def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None = None, con=None,
+           niveau: str | None = None, profil: bool = False) -> tuple[str, dict, list[dict]]:
+    """(texte, meta, valeurs) : la chaîne d'une fiche PASS ou LAS (`fid`, `fiche`, `con`) ou d'une voie (« PASS »,
+    « LAS », « PASS ou LAS »). `niveau` : niveau du profil (maillon 0). `profil` : l'annexe 6 du SIES (bac, mention,
+    origine sociale), seulement sur demande explicite de l'élève sur son profil (D6)."""
+    enrs: dict[str, dict] = {}
+    valeurs: list[dict] = []
+    voies = [_voie_fiche(fiche)] if fiche else (["PASS", "LAS"] if voie == "PASS ou LAS" else [voie])
+    if fiche:
+        quoi = f"[{fid}] {fiche['intitule']}" + (f" ({fiche['specialite']})" if fiche.get("specialite") else "")
+    else:
+        quoi = " et ".join(voies)
+    lignes = [f"Suite d'études : {quoi}.", PHRASE_VOIE]
+    if sabotage() != "sante_sans_pour_qui":
+        lignes.append(pour_qui(niveau, enrs))
+    R = {r["cle"]: r for r in DONNEES["regles"]}
+
+    def regle(cle: str) -> str:
+        r = R[cle]
+        return _enr(enrs, f"regle|{cle}", "regle_acces", r["source"], f"{r['article']} : {r['citation']}")
+
+    # 1. la voie
+    for v in voies:
+        i = regle("pass" if v == "PASS" else "las")
+        if v == "PASS":
+            c, r = regle("pass_contenu"), regle("pas_de_redoublement_pass")
+            lignes.append(f"1. PASS [[{i}]] : une année spécialement proposée par une université qui a une faculté de "
+                          f"santé ; au moins 30 crédits santé et au moins 10 crédits d'une autre discipline (la mineure) "
+                          f"[[{c}]] ; elle ne se redouble pas [[{r}]].")
+        else:
+            c = regle("credits")
+            lignes.append(f"1. LAS [[{i}]] : une licence d'une discipline (la majeure), dans une université avec ou sans "
+                          f"faculté de santé ; pour candidater, au moins 10 crédits santé validés [[{c}]].")
+    if fiche:
+        nom = "option (mineure)" if fiche["type"] == "pass" else "majeure (licence)"
+        if fiche.get("specialite"):
+            lignes.append(f"   Pour cette fiche, {nom} : {fiche['specialite']}.")
+    # 2. ce que cette fiche ouvre
+    if fiche and con is not None:
+        filieres, lien, raison = _filieres_fiche(con, fid)
+        if filieres:
+            lignes.append(f"2. D'après sa fiche Parcoursup 2026 (bloc « Accès santé », relevé du 25/09/2026), cette "
+                          f"formation permet de candidater en : {', '.join(filieres)}.")
+        else:
+            lignes.append(f"2. Filières où cette formation permet de candidater : non indiqué sur la fiche Parcoursup "
+                          f"({raison or 'champ absent'}).")
+        if lien:
+            lignes.append(f"   Places en 2e année publiées par l'université (lien de la fiche Parcoursup, non vérifié "
+                          f"par OrientAI) : {lien}")
+        st = DONNEES["strasbourg"]
+        if (fiche.get("etablissement") or "").startswith(st["etablissement"]):
+            i = _enr(enrs, "unistra|note", "particularite_universite", st["source"], st["note"])
+            lignes.append(f"   Particularité de cette université [[{i}]] : {st['note']} ({st['urls'][0]})")
+    else:
+        lignes.append("2. Les filières où l'on peut candidater dépendent de chaque formation : lire_fiche ou suites "
+                      "avec l'identifiant de la fiche.")
+    # 3. règles
+    if sabotage() != "sante_sans_regles":
+        ids = {c: regle(c) for c in ("deux_candidatures", "pass_epuise", "credits", "une_universite", "derogation")}
+        lignes.append(f"3. Règles d'accès (en vigueur pour PASS et LAS) : deux candidatures en tout, la seconde avec 60 "
+                      f"crédits de plus [[{ids['deux_candidatures']}]] ; l'inscription en PASS compte comme une des deux, "
+                      f"même sans candidature [[{ids['pass_epuise']}]] ; au moins 10 crédits santé validés "
+                      f"[[{ids['credits']}]] ; une même filière dans une seule université par an "
+                      f"[[{ids['une_universite']}]] ; une troisième seulement par dérogation exceptionnelle "
+                      f"[[{ids['derogation']}]].")
+    # 4. places en 2e année
+    if fiche and con is not None:
+        places = _places(con, fid, voies[0])
+        if places:
+            lignes.append("4. Places en 2e année publiées par l'université : " + " | ".join(places) + ".")
+        else:
+            lignes.append("4. Places en 2e année : pas dans ma base pour cette université (voir le lien ci-dessus).")
+    # 5. observé national
+    n = DONNEES["national"]
+    i_sies = _enr(enrs, "sies|par_voie", "taux_national", "sies", n["deux_ans"])
+    for v in voies:
+        d = n["par_voie"][v]
+        detail = ", ".join(f"{NOMS_FILIERES[f]} {_pct(_taux(d[f]))}" for f in NOMS_FILIERES)
+        lignes.append(f"5. Observé, {v} ({n['portee']}) [[{i_sies}]] : admis en 2e année d'une filière de santé en un "
+                      f"ou deux ans {_pct(_taux(d['ensemble_1_ou_2_ans']))} (en un an {_pct(_taux(d['en_1_an']))}, la "
+                      f"deuxième année {_pct(_taux(d['en_2_ans']))}) ; par filière : {detail}.")
+        for k, lib in (("ensemble_1_ou_2_ans", "admis en 2e année MMOPK en un ou deux ans"),
+                       ("en_1_an", "admis en un an"), ("en_2_ans", "admis la deuxième année")):
+            valeurs.append({"valeur": round(_taux(d[k]), 1), "unite": "pct", "id": i_sies, "cle": f"sies.{v}.{k}",
+                            "source_id": "sies_nf_2025_31", "portee": "national",
+                            "libelle": f"{v}, {lib} ({n['portee']})"})
+    if sabotage() == "sante_deux_ans_redoublement":
+        lignes.append("   « En deux ans » : après un redoublement.")
+    else:
+        lignes.append(f"   « En deux ans » ne veut pas dire après un redoublement (le PASS ne se redouble pas) : c'est "
+                      f"une seconde candidature, le plus souvent en LAS 2 (SIES : « {n['deux_ans']} »).")
+    if "LAS" in voies:
+        m = n["par_majeure_las"]
+        i = _enr(enrs, "sies|majeure", "taux_national_par_majeure", "sies",
+                 "; ".join(f"{x['discipline']} {x['admis_1_ou_2_ans']['valeur']}" for x in m["lignes"]))
+        lignes.append(f"   LAS, par discipline de la majeure ({m['portee']}) [[{i}]] : "
+                      + " ; ".join(f"{x['discipline'].capitalize()} {_pct(_taux(x['admis_1_ou_2_ans']))}"
+                                   for x in m["lignes"]) + f". Ne dit pas : {m['ne_dit_pas']}.")
+    if profil:
+        p = n["profil"]
+        i = _enr(enrs, "sies|profil", "taux_national_par_profil", "sies",
+                 "; ".join(f"{x['caracteristique']} {x['PASS_1_ou_2_ans']['valeur']} {x['LAS_1_ou_2_ans']['valeur']}"
+                           for x in p["lignes"]))
+        lignes.append(f"   Selon le profil, admis en un ou deux ans ({p['portee']}) [[{i}]] : "
+                      + " ; ".join(f"{x['groupe']} {x['caracteristique']} : PASS {_pct(_taux(x['PASS_1_ou_2_ans']))}, "
+                                   f"LAS {_pct(_taux(x['LAS_1_ou_2_ans']))}" for x in p["lignes"])
+                      + f". Ne dit pas : {p['ne_dit_pas']}.")
+    # 6. si pas admis
+    if sabotage() != "sante_sans_regles":
+        ids = {c: regle(c) for c in ("poursuite_apres_pass", "pas_de_redoublement_pass", "auxiliaire_medical")}
+        dev = n["devenir"]
+        i_dev = _enr(enrs, "sies|devenir", "devenir_national", "sies", " ".join(dev["citations"]))
+        lignes.append(f"6. Si on n'est pas admis : après un PASS validé, l'université propose une poursuite en LAS dans "
+                      f"la mention suivie (celle de la mineure), sous réserve de places [[{ids['poursuite_apres_pass']}]] ; "
+                      f"une 1re année non validée ne se redouble pas en PASS (réorientation, sans candidature à l'issue) "
+                      f"[[{ids['pas_de_redoublement_pass']}]] ; une 1re année validée ouvre aussi des formations "
+                      f"paramédicales, sauf la kinésithérapie [[{ids['auxiliaire_medical']}]]. Observé ({dev['portee']}) "
+                      f"[[{i_dev}]] : « {dev['citations'][0]} »")
+    # 7. après l'admission
+    if sabotage() == "sante_metiers":
+        lignes.append("7. Métiers : " + ", ".join(m["metier"] for m in DONNEES["metiers"]) + ".")
+    else:
+        parts = []
+        for m in DONNEES["metiers"]:
+            i = _enr(enrs, f"csp|{m['filiere']}", "diplome_profession", m["source"], f"{m['article']} : {m['citation']}")
+            parts.append(f"{NOMS_FILIERES[m['filiere']]} -> {m['diplome']} [[{i}]]")
+        lignes.append("7. Après l'admission, chaque filière prépare un diplôme d'État qui ouvre une profession "
+                      "réglementée (code de la santé publique) : " + " ; ".join(parts)
+                      + ". C'est le diplôme de la filière qui ouvre la profession, pas le PASS ni la LAS.")
+    lignes.append(LIBELLE_A_REPRENDRE)
+    sources = sorted({e["source"]["libelle"] for e in enrs.values()})
+    lignes.append("Sources : " + " ; ".join(sources))
+    meta = {"sante": voies, "enregistrements": enrs, "nb": 1, "mentions_master": [], "profil": profil}
+    return "\n".join(lignes), meta, valeurs
+
+
+def vers_voie(metier: dict, niveau: str | None) -> tuple[str, dict, list[dict]]:
+    """Métier vers voie (D3) : profession <- diplôme d'État <- filière <- 2e année par PASS, LAS ou passerelle."""
+    enrs: dict[str, dict] = {}
+    i = _enr(enrs, f"csp|{metier['filiere']}", "diplome_profession", metier["source"],
+             f"{metier['article']} : {metier['citation']}")
+    R = {r["cle"]: r for r in DONNEES["regles"]}
+    j = _enr(enrs, "regle|las", "regle_acces", R["las"]["source"], f"{R['las']['article']} : {R['las']['citation']}")
+    lignes = [f"« {metier['metier']} » : profession réglementée. Il faut {metier['diplome']} [[{i}]], préparé dans la "
+              f"filière {NOMS_FILIERES[metier['filiere']]} des études de santé, où l'on entre en 2e année.",
+              f"Accès à cette 2e année : par un PASS, par une LAS (une licence avec au moins 10 crédits santé) [[{j}]], ou "
+              "par une passerelle ; le nombre de places est limité. La chaîne détaillée : suites avec « PASS » ou "
+              "« LAS », ou l'identifiant d'une fiche."]
+    if sabotage() != "sante_sans_pour_qui":
+        lignes.append(pour_qui(niveau, enrs))
+    lignes.append("Sources : " + " ; ".join(sorted({e["source"]["libelle"] for e in enrs.values()})))
+    return "\n".join(lignes), {"sante": ["metier"], "enregistrements": enrs, "nb": 0, "mentions_master": []}, []
+
+
+def ligne_fiche(con, fid: str, fiche: dict, niveau: str | None = None) -> list[str]:
+    """Maillons courts pour `lire_fiche` : pour qui, filières candidatables, lien des places, Strasbourg, et où lire la
+    chaîne. Mesure du 10/10 (test d'accès) : lire_fiche servait les taux nationaux et la réforme, rien sur la suite."""
+    enrs: dict[str, dict] = {}
+    out = [f"- {pour_qui(niveau, enrs)[3:]}"] if sabotage() != "sante_sans_pour_qui" else []
+    filieres, lien, raison = _filieres_fiche(con, fid)
+    out.append("- " + (f"Permet de candidater en (fiche Parcoursup 2026) : {', '.join(filieres)}" if filieres else
+                       f"Filières où candidater : non indiqué sur la fiche Parcoursup ({raison or 'champ absent'})")
+               + (f" ; places en 2e année, page de l'université : {lien}" if lien else "") + ".")
+    st = DONNEES["strasbourg"]
+    if (fiche.get("etablissement") or "").startswith(st["etablissement"]):
+        out.append(f"- {st['note']} ({st['urls'][0]})")
+    out.append("- Règles d'accès (deux candidatures), suite si on n'est pas admis, diplômes et métiers au bout de la "
+               "chaîne : suites avec l'identifiant de cette fiche.")
+    return out

@@ -1,0 +1,313 @@
+"""Lot PASS/LAS (ordre 2026-10-10-0815 ; go de Matteo 12041 ; D5 précisé par Jarvis), critères sur les sorties d'outils
+de `docs/couverture/pass_las/CRITERE-pass-las.md`, sections 2 et 3 (N-1, N-2, K-outil-1 à 8, accès A1 à A6, C1).
+
+Chaque garantie a son levier (ORIENTIA_SABOTAGE_V2) et le test qui doit rougir sous lui. Comptes relevés le 10/10 sur la
+base du lot (canonique 38c6f29d2d17) et par `docs/couverture/pass_las/mesures/bloc_acces_sante.py` (compte indépendant
+des pages Parcoursup).
+"""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import re
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from src.v2 import outils as o
+from src.v2 import sante
+
+RACINE = Path(__file__).resolve().parents[1]
+BASE = Path(os.environ.get("METIERS_BASE", RACINE / "data/processed/base_etape_c.sqlite"))
+TABLEUR = RACINE / "data/raw/pass_las/donnees/nf-sies-2025-31-tableaux-et-graphiques.xlsx"
+MESURE_BLOC = RACINE / "docs/couverture/pass_las/mesures/bloc_acces_sante.json"
+PASS_LILLE_MATHS, PASS_CLERMONT, LAS_POITIERS_MATHS, LAS_INALCO, LAS_STRASBOURG = (
+    "psup:29183", "psup:26626", "psup:28736", "psup:29588", "psup:29215")
+# Professions MMOPK (code de la santé publique) ; « Etat de masseur-kinésithérapeute » est le nom du diplôme.
+PROFESSIONS = re.compile(r"(?<!Etat de )\b(médecins?|pharmaciens?|chirurgiens?-dentistes?|sages?-femmes?|"
+                         r"masseurs?-kinésithérapeutes?)\b")
+MENE_A = re.compile(r"\b(mène à|débouche sur|permet d'intégrer)\b", re.I)
+
+
+def _base_du_lot() -> bool:
+    if not BASE.exists():
+        return False
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        return bool(con.execute("SELECT 1 FROM champ WHERE champ = 'sante.filieres_candidatables'").fetchone())
+
+
+base_du_lot = pytest.mark.skipif(not _base_du_lot(), reason="base du lot PASS/LAS absente (METIERS_BASE)")
+
+
+@pytest.fixture(scope="module")
+def v2i():
+    x = o.Outils(chemin_base=BASE, conversation=True, fil=True)
+    x.activer_metiers(v06=True)
+    return x
+
+
+@pytest.fixture
+def levier(monkeypatch):
+    return lambda nom: monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", nom)
+
+
+def _t(x, outil, **a) -> str:
+    return x.executer(outil, a).texte
+
+
+def _hors_libelle(t: str) -> str:
+    return "\n".join(l for l in t.split("\n") if not l.startswith("Libellé à reprendre"))
+
+
+# ── N-1 : chaque nombre national relu cellule par cellule dans le tableur brut ───────────────
+def _ecarts_tableur(donnees: dict) -> list[str]:
+    import openpyxl
+    wb = openpyxl.load_workbook(TABLEUR, data_only=True)
+    ecarts = []
+
+    def voir(c: dict) -> None:
+        feuille, cell = c["cellule"].rsplit("!", 1)
+        if wb[feuille][cell].value != c["valeur"]:
+            ecarts.append(f"{c['cellule']} : {c['valeur']} contre {wb[feuille][cell].value}")
+
+    n = donnees["national"]
+    for voie in n["par_voie"].values():
+        for c in voie.values():
+            voir(c)
+    for x in n["par_majeure_las"]["lignes"]:
+        voir(x["admis_1_ou_2_ans"])
+    for x in n["profil"]["lignes"]:
+        voir(x["PASS_1_ou_2_ans"])
+        voir(x["LAS_1_ou_2_ans"])
+    return ecarts
+
+
+def _nb_cellules(donnees: dict) -> int:
+    n = donnees["national"]
+    return (sum(len(v) for v in n["par_voie"].values()) + len(n["par_majeure_las"]["lignes"])
+            + 2 * len(n["profil"]["lignes"]))
+
+
+@pytest.mark.skipif(not TABLEUR.exists(), reason="tableur SIES brut absent (data/raw/pass_las)")
+def test_n1_chaque_chiffre_national_egale_sa_cellule():
+    assert _nb_cellules(sante.DONNEES) == 52          # 16 (tableau 1) + 12 (annexe 2) + 24 (annexe 6) : pas zéro
+    assert _ecarts_tableur(sante.DONNEES) == []
+
+
+@pytest.mark.skipif(not TABLEUR.exists(), reason="tableur SIES brut absent (data/raw/pass_las)")
+def test_n1_un_chiffre_change_dans_la_donnee_rougit():
+    d = copy.deepcopy(sante.DONNEES)
+    d["national"]["par_majeure_las"]["lignes"][5]["admis_1_ou_2_ans"]["valeur"] += 0.1
+    assert len(_ecarts_tableur(d)) == 1
+
+
+def test_n1_portee_portee_par_la_donnee():
+    n = sante.DONNEES["national"]
+    for bloc in (n, n["par_majeure_las"], n["devenir"], n["profil"]):
+        assert "national" in bloc["portee"] and "2022" in bloc["portee"] and "session 2024" in bloc["portee"]
+
+
+def test_n2_regles_recopiees_avec_le_sha_de_leur_copie():
+    s = sante.DONNEES["sources"]
+    assert {r["cle"] for r in sante.DONNEES["regles"]} >= {"deux_candidatures", "pass_epuise", "credits",
+                                                            "poursuite_apres_pass", "pas_de_redoublement_pass"}
+    for cle in ("code_education", "code_sante", "arrete_2019", "arrete_ifmk"):
+        assert all(len(v) == 64 for v in s[cle]["bruts"].values()), cle
+    import hashlib
+    for cle, (chemin, debut) in __import__("src.collect.sante_chaine", fromlist=["BRUTS"]).BRUTS.items():
+        if chemin.exists():
+            assert hashlib.sha256(chemin.read_bytes()).hexdigest().startswith(debut), cle
+
+
+# ── K-outil-1 : metiers sur un PASS ou une LAS rend la chaîne, la même que suites, sans métier ─
+SANTE = [{"id": PASS_LILLE_MATHS}, {"id": LAS_POITIERS_MATHS}, {"mention": "PASS"}, {"mention": "LAS"},
+         {"mention": "parcours d'accès spécifique santé"}, {"mention": "licence accès santé"}, {"mention": "PACES"}]
+
+
+@base_du_lot
+@pytest.mark.parametrize("a", SANTE)
+def test_k_outil_1_metiers_rend_la_chaine_de_suites_sans_profession(v2i, a):
+    t = _t(v2i, "metiers", **a)
+    assert sante.PHRASE_VOIE in t and t == _t(v2i, "suites", **a)
+    assert PROFESSIONS.findall(t) == []
+
+
+@base_du_lot
+def test_k_outil_1_levier_sante_metiers_rougit(v2i, levier):
+    levier("sante_metiers")
+    assert PROFESSIONS.findall(_t(v2i, "metiers", id=PASS_LILLE_MATHS))
+
+
+# ── K-outil-2 : filières candidatables de la fiche = bloc Parcoursup, sur les 800 fiches ────
+@base_du_lot
+def test_k_outil_2_filieres_egales_au_compte_independant(v2i):
+    mesure = json.loads(MESURE_BLOC.read_text(encoding="utf-8"))["fiches"]
+    assert len(mesure) == 800
+    con = v2i.base.con
+    for f in mesure:
+        filieres, _, _ = sante._filieres_fiche(con, f["id"])
+        assert (filieres or []) == (f["filieres_candidatables"] if f["bloc_acces_sante"] else []), f["id"]
+
+
+@base_du_lot
+def test_k_outil_2_sans_bloc_dit_non_indique(v2i):
+    sans = [f["id"] for f in json.loads(MESURE_BLOC.read_text(encoding="utf-8"))["fiches"] if not f["bloc_acces_sante"]]
+    assert len(sans) == 80
+    assert "non indiqué sur la fiche Parcoursup" in _t(v2i, "suites", id=sans[0])
+
+
+@base_du_lot
+def test_k_outil_2_levier_filiere_en_trop_rougit(v2i, levier):
+    levier("sante_filiere_en_trop")
+    assert "Orthophonie" in _t(v2i, "suites", id=PASS_LILLE_MATHS)
+
+
+# ── K-outil-3 : maillon « pour qui » dans toute sortie PASS/LAS ─────────────────────────────
+@base_du_lot
+@pytest.mark.parametrize("outil,a", [("suites", {"id": PASS_CLERMONT}), ("suites", {"mention": "LAS"}),
+                                     ("metiers", {"mention": "PASS"}), ("lire_fiche", {"id": LAS_INALCO}),
+                                     ("metiers", {"metier": "médecin"})])
+def test_k_outil_3_pour_qui_present(v2i, outil, a):
+    t = _t(v2i, outil, **a)
+    assert "rentrée 2027" in t and "aucun texte publié au Journal officiel au 10/10/2026" in t
+
+
+@base_du_lot
+def test_k_outil_3_levier_sans_pour_qui_rougit(v2i, levier):
+    levier("sante_sans_pour_qui")
+    assert "rentrée 2027" not in _t(v2i, "suites", id=PASS_CLERMONT)
+
+
+def test_k_outil_3_lyceen_entend_que_le_systeme_annonce_le_concerne():
+    t, _, _ = sante.chaine(voie="PASS", niveau="terminale")
+    assert "il entrera au plus tôt à la rentrée 2027, donc dans le système annoncé, pas en PASS ni en LAS" in t
+    t, _, _ = sante.chaine(voie="PASS", niveau="bac+1")
+    assert "il entrera au plus tôt" not in t
+
+
+# ── K-outil-4 : règles ───────────────────────────────────────────────────────────────────
+REGLES = ("deux candidatures en tout", "l'inscription en PASS compte comme une des deux", "ne se redouble pas",
+          "propose une poursuite en LAS dans la mention suivie", "sauf la kinésithérapie")
+
+
+@base_du_lot
+def test_k_outil_4_regles_presentes(v2i):
+    t = _t(v2i, "suites", id=PASS_LILLE_MATHS)
+    assert all(r in t for r in REGLES), [r for r in REGLES if r not in t]
+
+
+@base_du_lot
+def test_k_outil_4_levier_sans_regles_rougit(v2i, levier):
+    levier("sante_sans_regles")
+    assert "deux candidatures en tout" not in _t(v2i, "suites", id=PASS_LILLE_MATHS)
+
+
+# ── K-outil-5 : taux nationaux, « deux ans », pas de « mène à », annexe 6 sur demande ───────
+@base_du_lot
+def test_k_outil_5_taux_nationaux_portee_et_deux_ans(v2i):
+    r = v2i.executer("suites", {"id": PASS_LILLE_MATHS})
+    assert "47,5 %" in r.texte and "session 2024" in r.texte and "ne veut pas dire après un redoublement" in r.texte
+    assert {v["valeur"] for v in r.valeurs} >= {47.5, 33.8, 13.8}
+    assert all(v["portee"] == "national" for v in r.valeurs)
+    assert MENE_A.search(_hors_libelle(r.texte)) is None
+
+
+@base_du_lot
+def test_k_outil_5_levier_deux_ans_redoublement_rougit(v2i, levier):
+    levier("sante_deux_ans_redoublement")
+    assert "après un redoublement." in _t(v2i, "suites", id=PASS_LILLE_MATHS)
+
+
+@base_du_lot
+def test_k_outil_5_levier_national_altere_rougit(v2i, levier):
+    levier("sante_national_altere")
+    assert "47,5 %" not in _t(v2i, "suites", id=PASS_LILLE_MATHS)
+
+
+@base_du_lot
+def test_k_outil_5_annexe_6_seulement_sur_demande(v2i):
+    assert "Selon le profil" not in _t(v2i, "suites", mention="PASS")
+    t = _t(v2i, "suites", mention="PASS", profil_sante=True)
+    assert "Selon le profil" in t and "mention TB : PASS 79,3 %" in t
+
+
+@base_du_lot
+def test_k_outil_5_las_par_majeure_avec_ne_dit_pas(v2i):
+    t = _t(v2i, "suites", id=LAS_POITIERS_MATHS)
+    assert "S.t.a.p.s. 22,1 %" in t and "Ne dit pas : que choisir cette discipline augmente les chances" in t
+
+
+# ── K-outil-7 : Strasbourg ; K-outil-8 : métier vers voie ; C1 ; places ─────────────────────
+@base_du_lot
+def test_k_outil_7_note_strasbourg_sur_ses_fiches_seulement(v2i):
+    assert "Licence Sciences pour la santé" in _t(v2i, "suites", id=LAS_STRASBOURG)
+    assert "Licence Sciences pour la santé" not in _t(v2i, "suites", id=LAS_POITIERS_MATHS)
+    con = v2i.base.con
+    ids = [r[0] for r in con.execute("SELECT id FROM formation WHERE etablissement LIKE 'Université de Strasbourg%' "
+                                     "AND type IN ('pass', 'las')")]
+    assert len(ids) == 11
+
+
+@base_du_lot
+@pytest.mark.parametrize("metier,diplome", [("médecin", "docteur en médecine"), ("sage-femme", "docteur en maïeutique"),
+                                            ("kiné", "masseur-kinésithérapeute"), ("dentiste", "chirurgie dentaire"),
+                                            ("pharmacien", "docteur en pharmacie")])
+def test_k_outil_8_metier_vers_voie(v2i, metier, diplome):
+    t = _t(v2i, "metiers", metier=metier)
+    assert diplome in t and "par un PASS, par une LAS" in t
+
+
+@base_du_lot
+def test_places_de_la_fiche_avec_l_entree_en_2e_annee(v2i):
+    t = _t(v2i, "suites", id=PASS_LILLE_MATHS)
+    assert "médecine 276 pour les PASS (sur 560 en tout)" in t and "entrée en 2e année en septembre 2026" in t
+
+
+# ── Accès A1 à A6 (test d'accès, mesures/acces_pass_las.py) ─────────────────────────────────
+@base_du_lot
+def test_a3_las_par_intitule_trouve_les_513(v2i):
+    r = v2i.executer("chercher_formations", {"intitule_contient": "LAS"})
+    assert r.meta["nb_resultats"] == 513
+
+
+@base_du_lot
+def test_a3_pass_option_dans_la_specialite(v2i):
+    r = v2i.executer("chercher_formations", {"types": ["pass"], "intitule_contient": "mathématiques"})
+    assert r.meta["nb_resultats"] > 0 and all(i in v2i.par_id and v2i.par_id[i]["type"] == "pass" for i in r.ids)
+
+
+@base_du_lot
+def test_a4_las_maths_par_domaine(v2i):
+    t = _t(v2i, "chercher_formations", types=["las"], communes=["Poitiers"], domaines=["maths"])
+    assert LAS_POITIERS_MATHS in t
+
+
+@base_du_lot
+@pytest.mark.parametrize("texte,commune", [("PACES", "Grenoble"), ("médecine", "Grenoble"),
+                                           ("première année de médecine", None)])
+def test_a5_trouver_formation_noms_d_avant_et_medecine(v2i, texte, commune):
+    a = {"texte": texte} | ({"commune": commune} if commune else {})
+    r = v2i.executer("trouver_formation", a)
+    assert r.ids and all(v2i.par_id[i]["type"] in ("pass", "las") for i in r.ids)
+    assert "on n'entre pas directement en médecine" in r.texte
+
+
+@base_du_lot
+def test_a5_las_droit_ne_rend_que_des_las(v2i):
+    r = v2i.executer("trouver_formation", {"texte": "licence accès santé droit", "commune": "Bordeaux"})
+    assert r.ids and all(v2i.par_id[i]["type"] == "las" for i in r.ids)
+
+
+@base_du_lot
+def test_a5_levier_acces_ignore_rougit(v2i, levier):
+    levier("sante_acces_ignore")
+    r = v2i.executer("trouver_formation", {"texte": "licence accès santé droit", "commune": "Bordeaux"})
+    assert any(v2i.par_id[i]["type"] == "pass" for i in r.ids)
+
+
+def test_voie_demandee():
+    assert sante.voie_demandee("PASS") == "PASS" and sante.voie_demandee("L.AS psycho") == "LAS"
+    assert sante.voie_demandee("PACES") == "PASS ou LAS" and sante.voie_demandee("licence mathématiques") is None
+    assert sante.voie_demandee("pass culture") is None and sante.voie_demandee("master santé") is None

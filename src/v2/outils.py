@@ -65,7 +65,10 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              "appel_entier_refuse", "zone_ignoree", "portee_insertion_absente", "effectifs_juxtaposes",
              "compte_candidats_rendu", "cs_intitule_prefiltre", "fiche_sans_nature", "cs_non_filtrable", "cs_voisin_tu",
              "cs_trouver_ignore", "prefiltre_plafonne", "types_figes", "cs_voisin_apres", "prepa_metiers",
-             "prepa_cupge_type_stocke", "prepa_mentions_ignorees")
+             "prepa_cupge_type_stocke", "prepa_mentions_ignorees",
+             # Lot PASS/LAS (src/v2/sante.py, LEVIERS) : leviers des sorties d'outils (CRITERE-pass-las.md, section 3).
+             "sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "sante_sans_regles",
+             "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -323,13 +326,17 @@ class SuitesCs(Suites):
     """Suites d'études officielles. D'une licence : les mentions de master que le ministère juge compatibles avec sa
     mention (liste officielle 2026), et combien de masters de la base portent chacune. D'une prépa (MPSI, MP2I, CUPGE) :
     la 2e année et sa présence dans le lycée, les concours de chaque 2e année et les écoles qui y recrutent, avec leurs
-    sources ; une prépa ne mène directement à aucun métier. Donne une mention (« Mathématiques », « MPSI ») OU
-    l'identifiant d'une fiche. Ce n'est pas un relevé de ce que font les diplômés."""
+    sources ; une prépa ne mène directement à aucun métier. D'un PASS ou d'une LAS : pour qui (réforme de la rentrée
+    2027), les filières de santé où la fiche permet de candidater, les règles (deux candidatures), les places publiées,
+    les taux nationaux, la suite si l'on n'est pas admis, les diplômes au bout. Donne une mention (« Mathématiques »,
+    « MPSI », « PASS », « LAS ») OU l'identifiant d'une fiche. Ce n'est pas un relevé de ce que font les diplômés."""
     model_config = {**Suites.model_config, "title": "Suites"}
-    mention: str | None = Field(None, max_length=120, description="mention de licence, ex. « Mathématiques », ou voie "
-                                "de prépa, ex. « MPSI »")
+    mention: str | None = Field(None, max_length=120, description="mention de licence, ex. « Mathématiques », voie "
+                                "de prépa, ex. « MPSI », ou « PASS », « LAS »")
     concours: str | None = Field(None, max_length=80, description="prépa seulement : la banque de concours dont on veut "
                                  "les écoles, ex. « Mines-Ponts »")
+    profil_sante: bool = Field(False, description="PASS ou LAS seulement : true si l'élève demande ses chances selon "
+                               "son bac, sa mention ou son origine sociale (taux nationaux par profil)")
 
 
 # Lot prépas (D2, Matteo 11993) : `suites` s'étend aux prépas en v2i seulement, les autres versions gardent leur schéma.
@@ -628,6 +635,37 @@ class Outils:
             out += trouvees or [fil]
         return list(dict.fromkeys(out)), depliees
 
+    # Lot PASS/LAS (A3, A5) : mots qui disent la voie santé et ne sont pas à chercher dans un intitulé.
+    _MOTS_SANTE = {"pass", "las", "l", "as", "paces", "premiere", "annee", "commune", "de", "des", "d", "aux", "etudes",
+                   "etude", "medecine", "sante", "acces", "specifique", "parcours", "licence", "avec", "option",
+                   "pharmacie", "maieutique", "odontologie", "sage", "femme", "medecin", "dentaire", "chirurgie", "faire",
+                   "en", "1re", "1ere", "la", "le", "les", "une", "un"}
+    _FILIERES_SANTE = {"medecine", "pharmacie", "maieutique", "odontologie", "sage", "femme", "dentaire", "chirurgie",
+                       "medecin"}
+
+    def _texte_sante(self, texte: str | None) -> tuple[list[str], str, str] | None:
+        """(types, reste du texte, note) si le texte demande un PASS, une LAS, ou « médecine » seul (on n'y entre pas
+        après le bac), sinon None. Mesure du 10/10 (test d'accès) : « PACES », « médecine à Grenoble », « première année
+        de médecine » ne menaient à aucun PASS ; « licence accès santé droit » et « L.AS psycho » mêlaient PASS et LAS au
+        même score ; « LAS » par intitulé ne trouvait que 63 fiches sur 513."""
+        from src.v2 import sante as st
+        if not self.metiers_v06 or not texte or sabotage() == "sante_acces_ignore":
+            return None
+        mots = st._norme(texte).split()
+        voie = st.voie_demandee(texte)
+        utiles = set(mots) - {"etudes", "etude", "de", "des", "faire", "en", "premiere", "annee", "1re", "1ere", "la",
+                              "le", "les"}
+        if not voie and not (utiles and utiles <= self._FILIERES_SANTE):
+            return None
+        types = {"PASS": ["pass"], "LAS": ["las"]}.get(voie or "", ["pass", "las"])
+        reste = " ".join(m for m in mots if m not in self._MOTS_SANTE)
+        note = ("Lu comme une demande de " + {"PASS": "PASS", "LAS": "LAS (licence avec accès santé)"}.get(
+            voie or "", "PASS ou LAS") + " : on n'entre pas directement en médecine, pharmacie, maïeutique ou "
+                "odontologie après le bac ; on y candidate en 2e année depuis un PASS ou une LAS.")
+        if "paces" in mots:
+            note += " La PACES n'existe plus depuis 2020 : elle a été remplacée par le PASS et la LAS."
+        return types, reste, note
+
     def _cupge_par_intitule(self, f: dict) -> bool:
         """B31 (CUPGE_PAR_INTITULE) : une fiche « CUPGE - » typée « autre » est une CUPGE (v2i)."""
         return (self.metiers_v06 and sabotage() != "prepa_cupge_type_stocke"
@@ -683,13 +721,72 @@ class Outils:
                 f"autres filtres : {sum(par_fil.values())} ({detail}). Pour les voir : la même recherche sans "
                 "« domaines », avec intitule_contient (ex. « MP2I »).")
 
+    def _chercher_sante(self, p: ChercherFormations, reste: str, kw: dict) -> dict:
+        """Lot PASS/LAS (A3) : un PASS ou une LAS se cherche par sa voie (type) et par son option ou sa majeure, que
+        l'intitulé Parcoursup ne porte pas (« Licence - Parcours d'Accès Spécifique Santé (PASS) », option à part).
+        Mesure du 10/10 : « PASS option maths » rendait 0 ; « PASS » par intitulé rendait d'abord une licence STAPS
+        « Passerelle ». Chaque mot du reste doit commencer un mot de l'intitulé ou de la spécialité."""
+        res = bc.chercher_formations(self.base, limite=None, **kw)
+        ts = termes(reste) if reste else []
+        gardes = [x for x in res["resultats"] if all(any(_contient(
+            normaliser(f"{self.par_id[x['id']]['intitule']} {self.par_id[x['id']].get('specialite') or ''}"),
+            " ".join(lec)) for lec in terme) for terme in ts)]
+        appliques = {**res["filtres_appliques"], "intitule_contient": p.intitule_contient,
+                     "intitule_regle": "voie santé lue comme un type ; le reste cherché dans l'intitulé et l'option ou la "
+                                       "majeure"}
+        return {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite,
+                "limite": p.limite, "ecartees_non_disponible": res["ecartees_non_disponible"],
+                "resultats": gardes[:p.limite], "sources": res["sources"]}
+
+    def _las_secondaires(self, p, kw: dict, res: dict) -> str | None:
+        """Lot PASS/LAS (A4) : une LAS est une licence de sa discipline, rangée en santé en principal et dans sa
+        discipline en secondaire. Mesure du 10/10 : « LAS maths à Poitiers » par `domaines` rendait 0, et la LAS de
+        maths manquait aux recherches de licences de maths. Elles sont listées à part, dites LAS."""
+        if (not self.metiers_v06 or not kw.get("domaines") or sabotage() == "sante_acces_ignore"
+                or (p.types and not {"las", "licence"} & set(p.types))):
+            return None
+        autres = {k: v for k, v in kw.items() if k not in ("domaines", "tri", "types")}
+        tous = bc.chercher_formations(self.base, limite=None, types=["las"], **autres)["resultats"]
+        deja = {x["id"] for x in res["resultats"]}
+        cles = kw["domaines"]
+        trouvees = []
+        for x in tous:
+            if x["id"] in deja:
+                continue
+            roles = {r[0] for r in self.base.con.execute(
+                f"SELECT role FROM rangement_lu WHERE id = ? AND cle IN ({','.join('?' * len(cles))})", (x["id"], *cles))}
+            if "secondaire" in roles and "principal" not in roles:
+                trouvees.append(x)
+        if not trouvees:
+            return None
+        lignes = [f"LAS (licences avec accès santé) rangées en {', '.join(cles)} en domaine SECONDAIRE (la licence est "
+                  f"de cette discipline, l'accès santé en plus), non comptées ci-dessus : {len(trouvees)}."]
+        lignes += [f"- [{x['id']}] {x['intitule']}{_option(self.par_id[x['id']])} | {x['etablissement']} | "
+                   f"{x.get('commune') or ''}" for x in trouvees[:10]]
+        if len(trouvees) > 10:
+            lignes.append(f"et {len(trouvees) - 10} autres : la même recherche avec types [\"las\"] sans domaines.")
+        return "\n".join(lignes)
+
     def _garde_intitule(self, id_: str, ts: list) -> bool:
         """Chaque terme du motif (sigle déplié) commence un mot de l'intitulé (T1)."""
         t = self.par_id[id_]["intitule_norm"]
         return all(any(_contient(t, " ".join(lec)) for lec in terme) for terme in ts)
 
     def chercher_formations(self, p: ChercherFormations, etat=None) -> Resultat:
-        lu = self._intitule_prepa(p)
+        sante = self._texte_sante(p.intitule_contient) if p.intitule_contient and not p.filieres else None
+        note_filiere = None
+        if sante and not voie_sante(p.intitule_contient):
+            # Une filière seule (« médecine », « sage-femme ») : la recherche d'avant, plus la phrase qui oriente vers
+            # PASS et LAS (rendre les 800 fiches serait trop large ; mesure du 10/10 sur le test C1 du lot ménage).
+            sante, note_filiere = None, sante[2] + " Pour les voir : types [\"pass\", \"las\"]."
+        if sante and not p.types:
+            p = p.model_copy(update={"types": sante[0]})
+        elif sante and not set(p.types) & {"pass", "las"}:
+            sante = None
+        if not sante and p.intitule_contient and p.types and set(p.types) <= {"pass", "las"} and self.metiers_v06 \
+                and sabotage() != "sante_acces_ignore":
+            sante = (p.types, p.intitule_contient, None)        # « PASS » + « mathématiques » : l'option est hors intitulé
+        lu = None if sante else self._intitule_prepa(p)
         if lu:
             demande, (p, lu) = p.intitule_contient, lu
         filieres, depliees = self._filieres(p.filieres)
@@ -713,7 +810,9 @@ class Outils:
             return self._avec_cs_voisins(self._rendu_recherche(res), p.types, p.filieres, p.intitule_contient,
                                          lambda fil: self._compter_cs(fil, kw))
         ts = termes(p.intitule_contient) if p.intitule_contient else []
-        if not ts or sabotage() == "intitule_sous_chaine":   # le sabotage rejoue l'étape 3 : sous-chaîne, sans sigle
+        if sante:
+            res = self._chercher_sante(p, sante[1], {**kw, "types": p.types})
+        elif not ts or sabotage() == "intitule_sous_chaine":   # le sabotage rejoue l'étape 3 : sous-chaîne, sans sigle
             res = bc.chercher_formations(self.base, intitule_contient=p.intitule_contient, limite=p.limite, **kw)
         else:
             res = self._chercher_par_intitule(p, ts, kw)
@@ -722,7 +821,9 @@ class Outils:
             res["filtres_appliques"] = {**res["filtres_appliques"], "intitule_demande": demande, "lu_comme": lu}
         r = self._avec_cs_voisins(self._rendu_recherche(res), p.types, p.filieres, p.intitule_contient,
                                   lambda fil: self._compter_cs(fil, kw))
-        secondaires = self._prepas_secondaires(p, kw, res)
+        if (sante and sante[2]) or note_filiere:
+            r.texte = (note_filiere or sante[2]) + "\n" + r.texte
+        secondaires = self._prepas_secondaires(p, kw, res) or self._las_secondaires(p, kw, res)
         if secondaires:
             r.texte = r.texte.replace(PERIMETRE_VIDE, secondaires + "\n" + PERIMETRE_VIDE, 1) \
                 if PERIMETRE_VIDE in r.texte else r.texte + "\n" + secondaires
@@ -834,6 +935,28 @@ class Outils:
             r.meta["mentions_master"] = sorted({self.mention_de[i] for i in r.ids if i in self.mention_de})
         return r
 
+    def _sante(self, fid: str | None, mention: str | None, etat=None, profil: bool = False) -> Resultat | None:
+        """Lot PASS/LAS (D2, Matteo 12041) : la chaîne d'un PASS ou d'une LAS (src/v2/sante.py), rendue par `suites` et
+        par le refus de `metiers`, par la même fonction. None si la demande n'est pas un PASS ou une LAS (v2i seulement).
+        Mesure du 10/10 (test d'accès, acces_pass_las_2dfc1f78.json) : « PASS », « LAS » et leurs noms recevaient le
+        refus générique ou « mention inconnue » ; par la fiche, « aucune suite connue »."""
+        from src.v2 import sante as st
+        if not self.metiers_v06:
+            return None
+        niveau = getattr(getattr(etat, "profil", None), "niveau_actuel", None)
+        if fid:
+            fid = fid.strip("[] ")
+            f = self.par_id.get(fid)
+            if not st.est_pass_las(f):
+                return None
+            texte, meta, valeurs = st.chaine(fid, f, con=self.base.con, niveau=niveau, profil=profil)
+        else:
+            voie = st.voie_demandee(mention)
+            if not voie:
+                return None
+            texte, meta, valeurs = st.chaine(voie=voie, niveau=niveau, profil=profil)
+        return Resultat(texte=texte, valeurs=valeurs, meta=meta)
+
     def _prepa(self, fid: str | None, mention: str | None, concours: str | None = None) -> Resultat | None:
         """Lot prépas (D2, Matteo 11993) : la chaîne d'une prépa (src/v2/prepas.py), rendue par `suites` et par le refus
         de `metiers` sur une prépa, par la même fonction. None si la demande n'est pas une prépa (v2i seulement)."""
@@ -860,6 +983,9 @@ class Outils:
         la vue lien_lu (liens exact_code ou valide d'une source ouverte, contrat débouchés 17.6). Une prépa : sa chaîne
         (lot prépas)."""
         if bool(p.mention) != bool(p.id):
+            sante = self._sante(p.id, p.mention, etat, getattr(p, "profil_sante", False))
+            if sante is not None:
+                return sante
             prepa = self._prepa(p.id, p.mention, getattr(p, "concours", None))
             if prepa is not None:
                 return prepa
@@ -928,7 +1054,20 @@ class Outils:
                 prepa = self._prepa(p.id, p.mention)
                 if prepa is not None:
                     return prepa
+            if not p.metier:
+                # Lot PASS/LAS (K-outil-1) : un PASS ou une LAS reçoit la phrase fixe et sa chaîne, jamais une liste de
+                # métiers ; les métiers ne viennent qu'au bout, par la filière et son diplôme d'État.
+                sante = self._sante(p.id, p.mention, etat)
+                if sante is not None:
+                    return sante
             if p.metier:
+                from src.v2 import sante as st
+                m = st.metier_mmopk(p.metier)
+                if m is not None and sabotage() != "sante_acces_ignore":
+                    # Lot PASS/LAS (D3, A6) : les 5 professions au bout des filières MMOPK, lues à l'envers.
+                    niveau = getattr(getattr(etat, "profil", None), "niveau_actuel", None)
+                    texte, meta, valeurs = st.vers_voie(m, niveau)
+                    return Resultat(texte=texte, valeurs=valeurs, meta=meta)
                 niveau = getattr(getattr(etat, "profil", None), "niveau_actuel", None)
                 texte, meta, valeurs = mt.vers_parcours_v06(con, self.table_metiers, p.metier, niveau)
             else:
@@ -989,7 +1128,7 @@ class Outils:
         gardees = tout if detail else {k: v for k, v in tout.items() if notion(k) in ESSENTIEL}
         sources: list[str] = []
         lignes = ([f._entete(fiche)] + self._nature_diplome(fiche["formation"]["id"])
-                  + self._ligne_prepa(fiche["formation"]["id"]))
+                  + self._ligne_prepa(fiche["formation"]["id"]) + self._ligne_sante(fiche["formation"]["id"]))
         definies = set() if definies is None else definies
         for champ, entrees in f._par_champ(gardees).items():
             definir = champ not in definies and sabotage() != "definitions_supprimees"
@@ -1078,10 +1217,25 @@ class Outils:
                       f"{', '.join(ly['sur_place'])}.")
         return [ligne]
 
+    def _ligne_sante(self, fid: str) -> list[str]:
+        """Lot PASS/LAS : une fiche PASS ou LAS dit pour qui vaut ce système, où elle permet de candidater et où lire sa
+        chaîne. Mesure du 10/10 (test d'accès) : lire_fiche servait les taux nationaux et la réforme, rien sur la suite."""
+        from src.v2 import sante as st
+        f = self.par_id.get(fid)
+        if not self.metiers_v06 or not st.est_pass_las(f):
+            return []
+        return st.ligne_fiche(self.base.con, fid, f)
+
     def trouver_formation(self, p: TrouverFormation, etat=None) -> Resultat:
-        ts = termes(p.texte)
-        if not ts:
-            raise bc.FiltreInvalide("texte sans mot utile : donner l'intitulé, l'établissement ou la ville")
+        sante = None if p.types else self._texte_sante(p.texte)
+        if sante:
+            # Lot PASS/LAS (A5) : la voie santé devient un filtre de type, le reste du texte est cherché.
+            p = p.model_copy(update={"types": sante[0], "texte": sante[1] or p.texte})
+            ts = termes(sante[1]) if sante[1] else []
+        else:
+            ts = termes(p.texte)
+            if not ts:
+                raise bc.FiltreInvalide("texte sans mot utile : donner l'intitulé, l'établissement ou la ville")
         codes, centres = None, []
         if p.commune:
             cands = bc.trouver_commune(self.base, p.commune)
@@ -1113,6 +1267,9 @@ class Outils:
             dist = distance(f)
             if dist is None:
                 continue
+            if not ts:                     # lot PASS/LAS : rien d'autre que la voie, toutes les fiches du type
+                cands.append((1.0, f, [], dist))
+                continue
             trouves = [t for t in ts if any(all(m in f["mots"] for m in lec) for lec in t)]
             if trouves:
                 cands.append((len(trouves) / len(ts), f, trouves, dist))
@@ -1131,8 +1288,9 @@ class Outils:
             etabs = sorted({f["etablissement"] for f in self.index})
             proches = difflib.get_close_matches(p.texte, etabs, n=5, cutoff=0.3)
             return self._avec_cs_voisins(
-                Resultat(texte=f"aucune formation ne correspond à {p.texte!r} ; établissements proches : {proches}. "
-                               + PERIMETRE_VIDE, meta=meta), p.types, None, p.texte, voisins)
+                Resultat(texte=(sante[2] + "\n" if sante else "")
+                         + f"aucune formation ne correspond à {p.texte!r} ; établissements proches : {proches}. "
+                         + PERIMETRE_VIDE, meta=meta), p.types, None, p.texte, voisins)
         # B23, correctif 1 (go de Matteo 11860) : une recherche tronquée ne dit plus son nombre de candidats. Il compte
         # aussi les correspondances partielles, et il était lu comme un compte de formations (« ma base recense 985 BTS
         # SIO » pour 416 au meilleur score ; docs/couverture/b23/RESULTAT-b23.md). Non tronquée, N = les montrés.
@@ -1145,7 +1303,7 @@ class Outils:
         else:
             tete = (f"les {n} candidats les plus proches" + (", tous à égalité au meilleur score" if n == groupe > CANDIDATS
                                                               else "") + ", d'autres ne sont pas montrés")
-        lignes = [tete + " (à lire avec lire_fiche) :"]
+        lignes = ([sante[2]] if sante else []) + [tete + " (à lire avec lire_fiche) :"]
         lignes += [f"- [{c['id']}] {c['intitule']}{_option(self.par_id[c['id']])} | {c['etablissement']} | "
                    f"{c['commune']}" + (f" ({str(c['distance_km']).replace('.', ',')} km)" if c["distance_km"] else "")
                    + f" (score {c['score']})" for c in out]
@@ -1369,6 +1527,11 @@ def _contient(texte_norm: str, lecture: str) -> bool:
     """La lecture (une suite de mots normalisés) commence un mot du texte normalisé : « ciel » ne se trouve pas dans
     « distanciel », « kine » se trouve dans « kinesitherapie »."""
     return f" {lecture}" in f" {texte_norm}"
+
+
+def voie_sante(texte: str | None) -> str | None:
+    from src.v2 import sante as st
+    return st.voie_demandee(texte)
 
 
 def _option(f: dict) -> str:

@@ -259,9 +259,12 @@ def test_b31_cupge_par_intitule(v2i):
     assert "psup:16920" in t
 
 
-def test_b31_levier_type_stocke_rougit(v2i, levier):
+def test_b31_structurel_en_base_le_levier_du_code_est_inerte(v2i, levier):
+    """B31 est corrigé dans la base du lot PASS/LAS (règle T12, contrôle T-B31-PREFIXE falsifié par
+    b31_prefixe_partout, tests/test_pass_las_base.py) : le levier du code ne retire plus rien. Garantie devenue
+    structurelle ; elle est vérifiée par la construction et par les comptes de la base, plus par ce levier."""
     levier("prepa_cupge_type_stocke")
-    assert "14 formation(s)" in v2i.executer("chercher_formations", {"types": ["cupge"], "limite": 50}).texte
+    assert "23 formation(s)" in v2i.executer("chercher_formations", {"types": ["cupge"], "limite": 50}).texte
 
 
 # ── lire_fiche : la fiche d'une prépa dit qu'elle ne mène à aucun métier et où lire sa suite ─
