@@ -19,7 +19,7 @@
 ## 10/10/2026, fin de matinée : lot PASS/LAS CODÉ (go de Matteo 12041), point d'étape avant l'éclaireur, AUCUN appel payant
 
 **Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`). Branche `feat/lot-pass-las` du worktree
-`~/projets/OrientIA-wt-metiers`, tête après b8c69cb9 ; `src_v2_sha` du lot **39eec1ef1647**, base NEUVE **3b0cd297de49**
+`~/projets/OrientIA-wt-metiers`, tête après b8c69cb9 ; `src_v2_sha` du lot **a76e834fce8c** (39eec1ef1647 avant le conditionnel du maillon « pour qui »), base NEUVE **3b0cd297de49**
 (canonique **38c6f29d2d17**), installée dans `data/processed/` du worktree ; copies dans
 `~/projets/_orientai-ref/pass-las-2026-10-10/bases/` (prod 943d et lot 38c6). Détail : `docs/couverture/pass_las/POINT-ETAPE-code.md`.
 - Décisions : 12041 (D1 à D9) ; D5 précisé par Jarvis (annexes SIES à plat dans `src/v2`, base = le par-fiche seulement).

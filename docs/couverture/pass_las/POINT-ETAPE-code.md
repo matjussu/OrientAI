@@ -8,7 +8,7 @@ rien en prod.** Branche `feat/lot-pass-las`. Critères commités avant le code :
 | 955d21cf | base neuve par fiche : bloc « Accès santé », B31, C1, entrée en 2e année |
 | 5274a5ab | chaîne `src/v2/sante.py`, trois portes, accès A3 à A6, données nationales à plat |
 | 3974b181 | `lire_fiche` sans marqueur orphelin, LAS signalées quand un PASS manque, rejeu classé |
-| b8c69cb9 | empreintes : `src_v2_sha` **39eec1ef1647** (git archive de 3974b181), base **3b0cd297de49** (canonique **38c6f29d2d17**) |
+| b8c69cb9 | empreintes : `src_v2_sha` **a76e834fce8c** (git archive de 4e234cb2 ; 39eec1ef1647 sur 3974b181 avant la remarque de Jarvis sur le conditionnel du maillon « pour qui »), base **3b0cd297de49** (canonique **38c6f29d2d17**) |
 
 ## Critères, tels que mesurés
 
