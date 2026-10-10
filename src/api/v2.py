@@ -107,10 +107,14 @@ ATTENDU_V2F = {
 # sur `git archive` de b700b135 le 09/10 (avant 7f8e64a4adcf, le code de l'éclaireur). `src_v2_sha` change à chaque
 # modification de `src/v2` : il
 # est relevé sur le code final du lot, comme pour chaque version (tests/api/test_v2_route.py).
+# Lot PASS/LAS (ordre 2026-10-10-0815, go de Matteo 12041) : src_v2_sha 39eec1ef1647, relevé sur `git archive` de
+# 3974b181 le 10/10 (avant edd5e5192553, le code en prod) ; base NEUVE 3b0cd297de49, empreinte canonique 38c6f29d2d17
+# (avant 943d7a1d9d2d / f6caa8588d94 : bloc « Accès santé », B31, C1, entrée en 2e année). À merger avec l'envoi de la
+# base sur le volume et la variable ORIENTIA_BASE_C_PATH, jamais avant.
 ATTENDU = {
-    "src_v2_sha": "edd5e5192553",
+    "src_v2_sha": "39eec1ef1647",
     "prompt_fichier_sha": "733f41e451a5",
-    "base_sha256": "943d7a1d9d2d1f2a44062215affd06ad5809e14f6953ed9bb9e201d28feca20d",
+    "base_sha256": "3b0cd297de49fe04fcdf95a26395f4f3c8f367a383bda60fa8c324a41a4f7e11",
     "corpus_sha": "fd3d2ac321f1",
 }
 ATTENDU_V2I = ATTENDU   # nom des bancs et des tests de la v2i, même objet
