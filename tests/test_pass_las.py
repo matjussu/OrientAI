@@ -182,7 +182,9 @@ def test_k_outil_3_levier_sans_pour_qui_rougit(v2i, levier):
 
 def test_k_outil_3_lyceen_entend_que_le_systeme_annonce_le_concerne():
     t, _, _ = sante.chaine(voie="PASS", niveau="terminale")
-    assert "il entrera au plus tôt à la rentrée 2027, donc dans le système annoncé, pas en PASS ni en LAS" in t
+    assert ("il entrera au plus tôt à la rentrée 2027 ; si la réforme annoncée s'applique comme prévu, il entrera "
+            "dans ce nouveau système et non en PASS ou en LAS" in t)
+    assert "donc dans le système annoncé" not in t       # jamais énoncé comme certain : la réforme est sans texte
     t, _, _ = sante.chaine(voie="PASS", niveau="bac+1")
     assert "il entrera au plus tôt" not in t
 

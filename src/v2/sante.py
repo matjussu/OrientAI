@@ -127,8 +127,10 @@ def pour_qui(niveau: str | None, enrs: dict | None) -> str:
             "« licence portail santé » (3 blocs, deux candidatures en fin de L1 et de L2, vœu Parcoursup « réforme de "
             "la première année ») ; " + r["statut"] + " : l'offre et les règles de 2027 ne sont pas connues.")
     if niveau in LYCEENS:
-        base += (f" L'élève est en {niveau} : il entrera au plus tôt à la rentrée 2027, donc dans le système annoncé, "
-                 "pas en PASS ni en LAS ; ce qui suit sur PASS et LAS est un repère, pas son parcours.")
+        # Conditionnel porté par la source (remarque de Jarvis du 10/10, 07:42Z) : la réforme est annoncée, sans texte.
+        base += (f" L'élève est en {niveau} : il entrera au plus tôt à la rentrée 2027 ; si la réforme annoncée "
+                 "s'applique comme prévu, il entrera dans ce nouveau système et non en PASS ou en LAS ; ce qui suit sur "
+                 "PASS et LAS est un repère, pas son parcours.")
     return base
 
 
