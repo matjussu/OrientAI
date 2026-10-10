@@ -251,7 +251,6 @@ def _date_fr(iso: str) -> str:
 
 # ── calcul du champ `sante` d'une fiche ─────────────────────────────────────────────────────
 RAISON_HORS_PANEL = "hors du panel de 10 universités dont les pages ont été collectées à la main"
-RAISON_SANS_FACULTE = "faculté partenaire non identifiée dans les données ouvertes"
 RAISON_PASSAGE_NON_PUBLIE = "l'université ne publie pas de taux de passage sur les pages consultées"
 
 
@@ -284,8 +283,9 @@ class CalculSante:
     def _hors(self, voie: str, universite: str) -> str | None:
         if universite in self.recherches:
             return None
-        if voie == "LAS" and universite not in self.universites_avec_pass:
-            return RAISON_SANS_FACULTE
+        # C1 (lot PASS/LAS, 10/10) : « faculté partenaire non identifiée » était servi sur 205 LAS, dont les 24 de
+        # Poitiers et Strasbourg, dont la fiche Parcoursup renvoie vers leur propre page de places. La seule raison
+        # établie est que l'université n'est pas du panel ; le lien de la fiche porte le reste.
         return RAISON_HORS_PANEL
 
     def _passage_universite(self, voie: str, universite: str) -> dict:
@@ -324,7 +324,14 @@ class CalculSante:
                 for sid, fs in sorted(self._autres_sources(c).items())
             ],
         }
-        champ = self.ref.disponible(valeur, c.source_id, f"rentrée {c.rentree}", "universite_de_la_fiche")
+        from src.collect.sante_universites import ENTREES_2E_ANNEE
+        entree, preuve = ENTREES_2E_ANNEE.get(c.source_id, (None, f"rentrée {c.rentree}"))
+        valeur |= {"entree_2e_annee": entree, "entree_preuve": preuve}
+        # D4 (lot PASS/LAS) : le millésime dit l'entrée en 2e année visée, relue dans le document, jamais déduite de
+        # l'écriture de l'année seule.
+        millesime = (f"entrée en 2e année en {entree} (document : « {preuve} »)" if entree else
+                     f"« {preuve} » : le document ne dit pas quelle entrée en 2e année il vise")
+        champ = self.ref.disponible(valeur, c.source_id, millesime, "universite_de_la_fiche")
         return {**self._empreinte(champ, c.source_id), "portee": "universite"}
 
     @staticmethod

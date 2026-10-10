@@ -27,6 +27,27 @@ LECTURE_VISUELLE = {"univ_nantes_mmopk_2026_2027", "univ_lyon1_mmop_2026_2027"}
 
 RECHERCHES: dict[str, Recherche] = {}
 
+# Lot PASS/LAS (ordre 2026-10-10-0815, D4) : l'entrée en 2e année que vise chaque document, relue le 10/10 dans la phrase
+# citée (extrait de `extraits` ci-dessous ou en-tête du document). « 2026-2027 » désigne selon l'université l'entrée de
+# septembre 2026 ou celle de septembre 2027 (échantillon de 10 universités du 10/10) : on ne déduit rien de l'écriture
+# de l'année seule. None = le document ne le dit pas, et on l'écrit tel quel.
+ENTREES_2E_ANNEE: dict[str, tuple[str | None, str]] = {
+    "univ_bordeaux_mmop_2026_2027": ("septembre 2026", "rentrée universitaire 2026/27 : capacité d'accueil en vue "
+                                                       "d'admission en 2e ou 3e année"),
+    "univ_nantes_mmopk_2026_2027": ("septembre 2026", "Capacités d'accueil 2026-2027 pour MMOP-K 1er cycle (2ème et "
+                                                      "3ème année), délibération du 19/09/2025"),
+    "univ_lille_mmopk_2026": ("septembre 2026", "Capacités d'accueil en 2ème année [...] pour la rentrée universitaire 2026"),
+    "univ_lyon1_mmop_2026_2027": ("septembre 2026", "capacités d'accueil en 2ème ou 3ème année [...] pour l'année "
+                                                    "universitaire 2026-2027, délibération du 23/09/2025"),
+    "univ_montpellier_mmop_2026_2027": ("septembre 2026", "places ouvertes en DFGS2 en 2026-2027 (inscrits en 2025-2026)"),
+    "univ_paris_cite_jpo_2026": ("septembre 2026", "Pour la rentrée universitaire en filière en 2026-2027"),
+    "univ_spn_mmop_2026_2027": ("septembre 2026", "Capacités d'accueil en 2e année [...] pour l'année 2026-2027 "
+                                                  "(étudiants inscrits en accès santé en 2025-2026)"),
+    "univ_amu_mmop_rentree_2024": ("septembre 2024", "capacités d'accueil en 2ème et 3ème années [...] pour la rentrée "
+                                                     "2024"),
+    "univ_toulouse_mmopk_2025_2026": (None, "NUMERUS APERTUS PASS-LAS 2025/2026, document du 21/07/2025"),
+}
+
 
 def _ajouter(r: Recherche) -> None:
     RECHERCHES[r.universite] = r

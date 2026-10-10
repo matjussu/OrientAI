@@ -250,7 +250,10 @@ class Rangement:
                 return [{"poste": id_poste("sise", "sect", next(iter(sect))), "regle": "domaine_specialite_but",
                          "statut": "exact_code", "preuve": f"insersup:BUT:{spe}"}]
         elif t == "bts":
-            spe = re.sub(r"\s+-\s+option\s+.*$", "", sans_prefixe(f.get("specialite"), "spécialité"), flags=re.I)
+            # B31 (lot PASS/LAS) : les 2 BTS en apprentissage retypés par leur intitulé n'ont pas de spécialité, elle est
+            # dans la filière ; mesure du 10/10 : aucun autre BTS de la base n'a de spécialité vide.
+            spe = re.sub(r"\s+-\s+option\s+.*$", "", sans_prefixe(f.get("specialite") or f.get("filiere"), "spécialité"),
+                         flags=re.I)
             grp = self.bts.get(norme_libelle(spe))
             if grp and len(grp) == 1:
                 # Position du groupe NSF dans le MEFSTAT11 SUPPOSÉE (D5 du socle) : le classement d'une spécialité est

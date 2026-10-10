@@ -67,6 +67,27 @@ REPARTITION = {"repartition_admis_bac_general": "Bac général", "repartition_ad
                "repartition_admis_bac_pro": "Bac professionnel", "repartition_admis_autres": "Autres diplômes"}
 
 
+# Lot PASS/LAS (ordre 2026-10-10-0815, D5) : bloc « Accès santé » des fiches PASS et LAS. Titre en h3 OU en h4 selon le
+# gabarit : mesure du 10/10 (docs/couverture/pass_las/mesures/bloc_acces_sante.py), le motif h4 seul ratait 64 pages sur
+# 800 ; avec h3 et h4, 720 blocs et 0 page sans bloc qui contient pourtant la chaîne « Accès santé ».
+_BLOC_SANTE = re.compile(r"<h([34])[^>]*>\s*Accès santé\s*</h\1>(.*?)(?=<h[34]|<div class=\"fr-col)", re.S)
+_BLOC_SANTE_H4 = re.compile(r"<h4[^>]*>\s*Accès santé\s*</h4>(.*?)(?=<h[34]|<div class=\"fr-col)", re.S)
+_BADGE = re.compile(r'<span class="fr-badge[^"]*">([^<]+)</span>')
+_LIEN_PLACES = re.compile(r'<a id="lien-nombre-places-sante"[^>]*href="([^"]+)"')
+
+
+def lire_acces_sante(h: str, h4_seul: bool = False) -> dict | None:
+    """Bloc « Accès santé » : {"filieres": [...], "lien_places": url ou None}, ou None si la page n'en a pas.
+    `h4_seul` est le levier de l'audit (titre h4 seul, le défaut du premier motif du 10/10)."""
+    m = (_BLOC_SANTE_H4 if h4_seul else _BLOC_SANTE).search(h)
+    if not m:
+        return None
+    bloc = m.group(m.lastindex)
+    lien = _LIEN_PLACES.search(bloc)
+    return {"filieres": [html.unescape(b).strip() for b in _BADGE.findall(bloc)],
+            "lien_places": html.unescape(lien.group(1)) if lien else None}
+
+
 def lire_psup(h: str) -> dict:
     """Chiffres affichés par une fiche Parcoursup : {champ: {"valeur", "annee"?, "libelle"}}.
 

@@ -1,0 +1,35 @@
+{
+ "hors_liste": 0,
+ "par_table": {
+  "formation": {
+   "B31 : type | modif": 11
+  },
+  "valeur": {
+   "PASS/LAS : sante.capacites_universite | modif": 205,
+   "PASS/LAS : sante.filieres_candidatables | ajout": 800,
+   "PASS/LAS : sante.lien_places_mmopk | ajout": 800,
+   "PASS/LAS : sante.passage_universite | modif": 205
+  },
+  "champ": {
+   "champ neuf du lot | ajout": 2
+  },
+  "source": {},
+  "noeud": {
+   "B31 : rangement ou noeud de la fiche retypée | modif": 11
+  },
+  "lien": {
+   "B31 : rangement ou noeud de la fiche retypée | ajout": 5,
+   "B31 : rangement ou noeud de la fiche retypée | modif": 6,
+   "B31 : rangement ou noeud de la fiche retypée | retrait": 6
+  },
+  "fait": {
+   "PASS/LAS : capacités (millésime, D4) | ajout": 166,
+   "PASS/LAS : capacités (millésime, D4) | retrait": 166
+  },
+  "lieu": {},
+  "identifiant": {},
+  "indicateur": {},
+  "regle": {}
+ },
+ "exemples_hors_liste": {}
+}
