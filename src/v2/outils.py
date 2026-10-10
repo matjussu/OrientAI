@@ -1288,7 +1288,7 @@ class Outils:
             etabs = sorted({f["etablissement"] for f in self.index})
             proches = difflib.get_close_matches(p.texte, etabs, n=5, cutoff=0.3)
             return self._avec_cs_voisins(
-                Resultat(texte=(sante[2] + "\n" if sante else "")
+                Resultat(texte=(sante[2] + "\n" if sante else "") + self._las_sur_place(sante, distance)
                          + f"aucune formation ne correspond à {p.texte!r} ; établissements proches : {proches}. "
                          + PERIMETRE_VIDE, meta=meta), p.types, None, p.texte, voisins)
         # B23, correctif 1 (go de Matteo 11860) : une recherche tronquée ne dit plus son nombre de candidats. Il compte
@@ -1317,6 +1317,15 @@ class Outils:
             meta["ex_aequo_caches"] = caches
         return self._avec_cs_voisins(Resultat(texte="\n".join(lignes), ids=[c["id"] for c in out],
                                               meta=meta | {"candidats": out}), p.types, None, p.texte, voisins)
+
+    def _las_sur_place(self, sante, distance) -> str:
+        """Lot PASS/LAS : un PASS cherché là où il n'y en a pas, mais où il y a des LAS (Poitiers, Strasbourg : leurs
+        universités n'ont que des LAS). Archive F-HSAN-09 (v2f) : le modèle ne savait pas si Poitiers avait un PASS."""
+        if not sante or sante[0] != ["pass"]:
+            return ""
+        n = sum(1 for f in self.index if f["type"] == "las" and distance(f) is not None)
+        return (f"Aucun PASS à cet endroit, mais {n} LAS (licences avec accès santé) : la même recherche avec « LAS ».\n"
+                if n else "")
 
     def _cs_trouve(self, texte: str) -> set[str] | None:
         """B26, M4 (go de Matteo 11929) : un texte qui nomme un certificat de spécialisation (règle `cs_demande` de B.1,

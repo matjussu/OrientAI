@@ -113,12 +113,17 @@ def _taux(cellule: dict) -> float:
     return v + 10 if sabotage() == "sante_national_altere" else v
 
 
-def pour_qui(niveau: str | None, enrs: dict) -> str:
-    """Maillon 0 (D1, option A) : le système de l'élève, pas celui de la fiche."""
+def pour_qui(niveau: str | None, enrs: dict | None) -> str:
+    """Maillon 0 (D1, option A) : le système de l'élève, pas celui de la fiche. `enrs` None (lire_fiche, qui ne
+    transmet pas d'enregistrements) : la source est dite en clair, sans marqueur à citer."""
     r = DONNEES["reforme"]
-    i = _enr(enrs, "reforme2027", "reforme_annoncee", "dp_rentree_2026", " ".join(c["texte"] for c in r["citations"]))
-    base = (f"0. Pour qui [[{i}]] : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en "
-            "2026-2027 (règles ci-dessous). Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une "
+    if enrs is None:
+        ref, regles = " (ministère, dossier de presse du 22/09/2026)", ""
+    else:
+        i = _enr(enrs, "reforme2027", "reforme_annoncee", "dp_rentree_2026", " ".join(c["texte"] for c in r["citations"]))
+        ref, regles = f" [[{i}]]", " (règles ci-dessous)"
+    base = (f"0. Pour qui{ref} : PASS et LAS sont le système en vigueur pour les étudiants inscrits jusqu'en "
+            f"2026-2027{regles}. Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une "
             "« licence portail santé » (3 blocs, deux candidatures en fin de L1 et de L2, vœu Parcoursup « réforme de "
             "la première année ») ; " + r["statut"] + " : l'offre et les règles de 2027 ne sont pas connues.")
     if niveau in LYCEENS:
@@ -320,8 +325,7 @@ def vers_voie(metier: dict, niveau: str | None) -> tuple[str, dict, list[dict]]:
 def ligne_fiche(con, fid: str, fiche: dict, niveau: str | None = None) -> list[str]:
     """Maillons courts pour `lire_fiche` : pour qui, filières candidatables, lien des places, Strasbourg, et où lire la
     chaîne. Mesure du 10/10 (test d'accès) : lire_fiche servait les taux nationaux et la réforme, rien sur la suite."""
-    enrs: dict[str, dict] = {}
-    out = [f"- {pour_qui(niveau, enrs)[3:]}"] if sabotage() != "sante_sans_pour_qui" else []
+    out = [f"- {pour_qui(niveau, None)[3:]}"] if sabotage() != "sante_sans_pour_qui" else []
     filieres, lien, raison = _filieres_fiche(con, fid)
     out.append("- " + (f"Permet de candidater en (fiche Parcoursup 2026) : {', '.join(filieres)}" if filieres else
                        f"Filières où candidater : non indiqué sur la fiche Parcoursup ({raison or 'champ absent'})")

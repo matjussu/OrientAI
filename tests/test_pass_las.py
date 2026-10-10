@@ -311,3 +311,30 @@ def test_voie_demandee():
     assert sante.voie_demandee("PASS") == "PASS" and sante.voie_demandee("L.AS psycho") == "LAS"
     assert sante.voie_demandee("PACES") == "PASS ou LAS" and sante.voie_demandee("licence mathématiques") is None
     assert sante.voie_demandee("pass culture") is None and sante.voie_demandee("master santé") is None
+
+
+@base_du_lot
+def test_pass_absent_mais_las_sur_place(v2i):
+    t = _t(v2i, "trouver_formation", texte="PASS", commune="Poitiers")
+    assert "Aucun PASS à cet endroit, mais 13 LAS" in t
+
+
+@base_du_lot
+def test_lire_fiche_sans_marqueur_orphelin(v2i):
+    """Un marqueur [[id]] dans lire_fiche n'aurait pas d'enregistrement transmis au pipeline (relu le 10/10)."""
+    r = v2i.executer("lire_fiche", {"id": LAS_INALCO})
+    assert "[[s-" not in r.texte and "dossier de presse du 22/09/2026" in r.texte
+
+
+@base_du_lot
+def test_identifiants_sante_sans_collision(v2i):
+    """Le contrôle de collision de metiers.cles_enregistrements ne couvre que la base : ici, les enregistrements de la
+    chaîne santé, toutes portes confondues, ont un identifiant par contenu (même id = même texte)."""
+    vus: dict[str, str] = {}
+    sorties = [sante.chaine(voie="PASS ou LAS", profil=True), sante.chaine(PASS_LILLE_MATHS,
+               v2i.par_id[PASS_LILLE_MATHS], con=v2i.base.con), sante.chaine(LAS_STRASBOURG, v2i.par_id[LAS_STRASBOURG],
+               con=v2i.base.con)] + [sante.vers_voie(m, None) for m in sante.DONNEES["metiers"]]
+    for _, meta, _ in sorties:
+        for i, e in meta["enregistrements"].items():
+            assert vus.setdefault(i, e["texte"]) == e["texte"], i
+    assert len(vus) >= 20
