@@ -4,6 +4,8 @@ lot prépas (`../2026-10-09-prepas-eclaireur/jouer.py`, lui-même celui du lot m
 sorties et deux plans. Critères écrits et commités avant le code : `docs/couverture/pass_las/CRITERE-pass-las.md`
 (e400ca23) et `CONCEPTION-lot-pass-las.md`, section 7.
 
+Commande à lancer depuis le worktree `~/projets/OrientIA-wt-metiers` (la base relative y est celle du lot).
+
 Éclaireur (S1 à S12 et la reprise d'archive F-HSAN-02 ; S1 est la conversation V-SAN-01 des archives, 2 tours, dont le
 second a porté les défauts R1 et R2 ; 14 tours) :
 
@@ -26,6 +28,9 @@ P = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(P)
 J = P.J
 J.ICI = ICI
+# Base NEUVE du lot (fichier 3b0cd297de49, canonique 38c6f29d2d17) : le lanceur commun refusait toute autre base que
+# 943d7a1d9d2d (lot B16/B17). À lancer depuis le worktree (chemins relatifs de la commande ci-dessus).
+J.BASE_ATTENDUE = "3b0cd297de49"
 # Questions neuves du lot, écrites avant le banc (CONCEPTION-lot-pass-las.md, section 8).
 NEUVES = [
     ("S1", ["je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS "
