@@ -1,0 +1,81 @@
+{
+ "attendus": [
+  {
+   "id": "psup:10442",
+   "avant": "autre",
+   "apres": "cupge",
+   "intitule": "CUPGE - Mathématique - Préparation aux écoles d'ingénieurs"
+  },
+  {
+   "id": "psup:13838",
+   "avant": "autre",
+   "apres": "cupge",
+   "intitule": "CUPGE - Prep'ISIMA"
+  },
+  {
+   "id": "psup:16920",
+   "avant": "autre",
+   "apres": "cupge",
+   "intitule": "CUPGE - Parcours scientifique renforcé"
+  },
+  {
+   "id": "psup:2675",
+   "avant": "autre",
+   "apres": "cupge",
+   "intitule": "CUPGE - Sciences de la Vie et de la Terre : préparation aux concours B Agro et Véto (Sites Saint Charles)"
+  },
+  {
+   "id": "psup:36345",
+   "avant": "autre",
+   "apres": "cupge",
+   "intitule": "CUPGE - Parcours mathématiques-physique"
+  },
+  {
+   "id": "psup:36350",
+   "avant": "autre",
+   "apres": "cupge",
+   "intitule": "CUPGE - Parcours Informatique / Mathématiques"
+  },
+  {
+   "id": "psup:39570",
+   "avant": "autre",
+   "apres": "cupge",
+   "intitule": "CUPGE - Sciences pour l'ingénieur"
+  },
+  {
+   "id": "psup:48673",
+   "avant": "autre",
+   "apres": "cupge",
+   "intitule": "CUPGE - Sciences de la Vie/Sciences de l'environnement (SVSE) option Prépa concours Agro Véto (PCAV)"
+  },
+  {
+   "id": "psup:8144",
+   "avant": "autre",
+   "apres": "cupge",
+   "intitule": "CUPGE - Cycle préparatoire Physique Chimie, parcours renforcé"
+  },
+  {
+   "id": "psup_app:45640",
+   "avant": "autre",
+   "apres": "bts",
+   "intitule": "BTS - Services - Services informatiques aux organisations - en apprentissage"
+  },
+  {
+   "id": "psup_app:45918",
+   "avant": "autre",
+   "apres": "bts",
+   "intitule": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage"
+  }
+ ],
+ "nb": 11,
+ "par_changement": {
+  "autre -> cupge": 9,
+  "autre -> bts": 2
+ },
+ "sans_condition": {
+  "CUPGE: autre -> cupge": 9,
+  "Licence: las -> licence": 511,
+  "Licence: pass -> licence": 287,
+  "BTS: autre -> bts": 2
+ }
+}

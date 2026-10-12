@@ -1,0 +1,536 @@
+### reponses_eclaireur_pass_las_v2i.json
+version v2i plan pass_las_e empreinte {"modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v6", "prompt_fichier_sha": "733f41e451a5", "src_v2_sha": "a76e834fce8c", "base_sha_fichier": "3b0cd297de49", "corpus_sha": "fd3d2ac321f1", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "38c6f29d2d17"}
+coût facturé 0.164514 USD (tarif plein 0.218059), déjà facturé 0.0, plafond 0.7, arrêt arrêt demandé après la relecture du 1er tour
+
+====================================================================================================
+S1.1 | je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS a Rennes ?
+coût 0.164514 USD | latence 80.18 s | jetons d'entrée 94486 | erreur None | brouillons 2 | garanties adosses=True citations=True suites=True metiers=True | retirées 0
+  outil mettre_a_jour_profil {"commune": "Rennes", "interets": ["médecine"], "moyenne": 15, "niveau_actuel": "terminale", "specialites": ["svt", "physique_chimie"], "statut": "lyceen"} -> 200 car.
+  outil chercher_formations {"communes": ["Rennes"], "types": ["pass", "las"]} -> 3691 car.
+  outil suites {"mention": "PASS"} -> 5502 car.
+  outil suites {"mention": "LAS"} -> 6236 car.
+  outil lire_fiche {"detail": true, "ids": ["psup:27361", "psup:27362", "psup:27363", "psup:28355", "psup:32647"]} -> 39653 car.
+  outil lire_fiche {"detail": true, "ids": ["psup:35500", "psup:35847", "psup:43495", "psup:27346"]} -> 33622 car.
+  métiers nommés : ['infirmier/ère']
+  RELEVÉ K4_redoublement : - « En 2 ans » veut dire une seconde candidature (le plus souvent en LAS 2), pas un redoublement.
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+D'abord, un point qui change ta question : **la réforme**. Tu es en terminale, donc tu entreras à l'université au plus tôt à la rentrée 2027. Pour cette rentrée-là, le ministère annonce une « licence portail santé » unique en trois blocs, avec deux candidatures (en fin de L1 et en fin de L2), qui remplacerait PASS et LAS, et un vœu Parcoursup « réforme de la première année ». C'est annoncé (avril 2026) mais aucun texte n'est publié au Journal officiel au 10/10/2026 : les règles et l'offre de 2027 ne sont pas connues. Si la réforme s'applique comme prévu, tu n'entreras ni en PASS ni en LAS, mais dans ce nouveau système. Ce qui suit est donc le système actuel, à prendre comme repère.
+
+**PASS ou LAS, en deux lignes**
+- Le PASS : une année santé dans une université qui a une fac de santé, au moins 30 crédits santé et au moins 10 crédits dans une autre discipline (la « mineure »). Il ne se redouble pas : une 1re année non validée mène à une réorientation, sans candidature possible à l'issue.
+- La LAS : une licence normale (la « majeure ») avec une option santé ; il faut au moins 10 crédits santé validés pour pouvoir candidater.
+- Dans les deux cas, tu candidates en 2e année des filières de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie — « MMOPK »), à places limitées. Deux candidatures en tout ; une inscription en PASS compte comme l'une d'elles, même sans candidater ; une même filière, dans une seule université par an.
+
+**Ce qu'on observe (chiffres nationaux, néo-bacheliers inscrits en 2022, session 2024)**
+- En PASS : « Passage en MMOPK en 1 ou 2 ans » 47,5 % ; « Passage en medecine en 1 ou 2 ans (national) » 29,4 %.
+- En LAS : « Passage en MMOPK en 1 ou 2 ans » 25,7 % ; « Passage en medecine en 1 ou 2 ans (national) » 14,1 %.
+- « En 2 ans » veut dire une seconde candidature (le plus souvent en LAS 2), pas un redoublement.
+- En LAS, toujours en national et par discipline de la majeure : le passage en 2e année d'une filière de santé en un ou deux ans atteint 34,8 % pour « Sciences de la vie, de la terre et de l'univers », contre 25,7 % pour l'ensemble des LAS — mais ce taux reflète aussi le profil des étudiants qui choisissent cette discipline, pas un effet de la discipline elle-même.
+- Si tu n'es pas admis : après un PASS validé, l'université propose de continuer en LAS dans la mineure, sous réserve de places ; en LAS, tu continues ta licence. Deux ans après la première inscription, 22 % des étudiants de LAS non admis à poursuivre des études de santé sont en 3e année d'études, contre 12 % en PASS.
+
+Ces taux sont nationaux : ils décrivent des cohortes passées, pas le taux de l'Université de Rennes, et pas tes chances.
+
+**À Rennes (session 2025)**
+L'Université de Rennes propose 8 PASS, qui permettent toutes de candidater aux cinq filières. Avec tes spécialités SVT et physique-chimie, deux te vont bien :
+- PASS option Biologie : 160 places, taux d'accès 39 % (la part des candidats qui ont reçu une proposition — pas une probabilité pour toi).
+- PASS option Physique, chimie : 80 places, taux d'accès 63 %.
+
+Les autres options : mathématiques (40 places, taux d'accès 26 %), informatique (40 places, 56 %), économie et gestion (40 places, 27 %), psychologie (40 places, 13 %), sciences infirmières (22 places, 17 %) et (70 places, 10 %).
+
+Côté LAS, j'ai lu en détail la licence Portail Biologie Environnement Chimie du vivant : 160 places, taux d'accès 60 %, elle permet de candidater aux cinq filières. Ma recherche renvoie 7 autres licences à Rennes (dont le portail Physique, Chimie, Sciences de la Terre et Mécanique), que je n'ai pas vérifiées en détail. Chaque fiche renvoie à la page où l'université publie ses places en 2e année (acces-sante.univ-rennes.fr). Budget public : 178 € de droits d'inscription annuels et 105 € de CVEC (2026-2027).
+
+**Pour choisir**
+Ton profil se situe bien dans ces formations : parmi les admis 2025 du PASS Biologie de Rennes, la part de mention bien était de 58 % et la part de mention très bien de 13 % — une moyenne de 15 en terminale vit dans ce tableau, sans rien garantir. Le vrai arbitrage, c'est ton plan B : le PASS concentre tout sur l'année santé (avec un repli vers la mineure si l'année est validée), la LAS garde une licence complète qui continue toute seule si la médecine ne se fait pas.
+
+As-tu déjà une idée de plan B qui te plairait (biologie, chimie, informatique, autre) ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-10-10)
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)
+- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)
+- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)
+### reponses_eclaireur_pass_las_suite_v2i.json
+version v2i plan pass_las_e empreinte {"modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v6", "prompt_fichier_sha": "733f41e451a5", "src_v2_sha": "a76e834fce8c", "base_sha_fichier": "3b0cd297de49", "corpus_sha": "fd3d2ac321f1", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "38c6f29d2d17"}
+coût facturé 0.742668 USD (tarif plein 1.427143), déjà facturé 0.164514, plafond 1.2, arrêt None
+
+====================================================================================================
+S2.1 | En PASS ou en LAS, on peut tenter médecine combien de fois ?
+coût 0.026337 USD | latence 8.78 s | jetons d'entrée 22666 | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True | retirées 0
+  outil chercher_connaissance {"question": "Combien de fois peut-on tenter l'accès aux études de santé en PASS ou en LAS ?", "theme": "T4"} -> 3751 car.
+  métiers nommés : []
+  nombres de la réponse absents des sorties d'outils et de la question : ['1']
+---------------------------------------- réponse rendue
+Bonne question — voici ce que disent les règles en vigueur (année 2026-2027). Elles portent sur l'accès aux formations MPOM (médecine, pharmacie, odontologie, maïeutique).
+
+**En PASS : une tentative, puis une seconde chance possible**
+- Le PASS dure un an : après validation d'au moins 60 crédits ECTS, tu peux te présenter à l'accès aux formations MPOM (Ministère de l'Enseignement supérieur).
+- Redoubler son année de PASS n'est pas possible ; si tu ne valides pas les 60 ECTS, tu peux te réorienter vers un autre parcours de licence (Ministère de l'Enseignement supérieur).
+- Mais si tu valides ton PASS sans être admis, tu peux poursuivre en 2e année de LAS pour tenter une **seconde fois** ta chance d'accès aux formations MPOM (Ministère de l'Enseignement supérieur).
+
+**En LAS : tu choisis ton année de candidature**
+- À la fin de ta 1re année de LAS, si tu as validé au moins 60 ECTS, tu peux présenter ta candidature aux épreuves de sélection (Ministère de l'Enseignement supérieur).
+- Tu peux aussi décider de ne pas candidater en fin de 1re année et de déposer ton dossier en 2e ou en 3e année de LAS (Ministère de l'Enseignement supérieur).
+- Autre possibilité : ne valider que la moitié de tes 10 ECTS santé la première année, l'autre moitié l'année suivante, et ainsi tenter ta première chance seulement en 2e année de LAS (Ministère de l'Enseignement supérieur).
+
+En résumé : en PASS, une tentative directe, plus une seconde chance via une 2e année de LAS ; en LAS, la candidature peut être déposée en 1re, 2e ou 3e année.
+
+À noter : une réforme annoncée pour la rentrée 2027 prévoit de nouvelles modalités d'accès aux études de santé (passerelle élargie pour les titulaires d'une licence complète, renforcement des passerelles paramédicales) — c'est annoncé, pas encore en vigueur (Service-public.fr). Si tu vises une entrée en 2027 ou après, je peux te chercher le détail de cette réforme.
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence "accès santé" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)
+- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)
+
+====================================================================================================
+S3.1 | J'ai validé mon PASS à Nancy mais je ne suis pas classé, je fais quoi ?
+coût 0.078474 USD | latence 46.43 s | jetons d'entrée 50858 | erreur None | brouillons 2 | garanties adosses=True citations=True suites=True metiers=True | retirées 1
+  outil suites {"mention": "PASS"} -> 5262 car.
+  outil chercher_connaissance {"question": "Étudiant ayant validé le PASS mais non classé en filière de santé : quelles sont les suites d'études possibles ?", "theme": "T4"} -> 3777 car.
+  outil mettre_a_jour_profil {"commune": "Nancy", "niveau_actuel": "bac+1", "statut": "etudiant"} -> 111 car.
+  métiers nommés : []
+  RELEVÉ K4_redoublement : **Pour situer (taux nationaux, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024)** : 47,5 % ont été admis en 2e année d'une filière de santé en un ou deux ans — 33,8 % en un an, 13,8 % la deuxième année, qui est une seconde candidature (le plus souvent en LAS 2) et non un redoublement.
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+Ton PASS est validé : tu n'as pas été admis cette année, mais tu as encore une carte à jouer. Voici ce qui s'applique.
+
+**Ce que tu as le droit de faire**
+- Le PASS ne se redouble pas, mais comme tu as validé tes 60 crédits, tu peux candidater une **seconde fois** aux filières de santé (médecine, maïeutique, odontologie, pharmacie, kinésithérapie).
+- Attention : tu n'as droit qu'à **deux candidatures en tout**, et ton année de PASS en a déjà consommé une, même sans candidature de ta part. Il te reste donc une seule tentative (une troisième n'existe que par dérogation exceptionnelle).
+- Cette seconde candidature exige **60 crédits de plus** : il te faut donc une année supplémentaire avant de pouvoir retenter.
+
+**Concrètement, deux chemins**
+1. **Retenter la santé** : après un PASS validé, l'université propose une poursuite en LAS dans la mention de ta mineure, sous réserve de places. Tu fais ta 2e année de licence (LAS 2), puis tu candidates à nouveau en fin d'année. Pour une même filière, tu ne peux candidater que dans une seule université par an — tu peux donc viser une autre université que Nancy si tu le souhaites.
+2. **Quitter la voie santé** : ton PASS validé te permet aussi de poursuivre en 2e année de licence dans la mention de ta mineure, ou de te réorienter vers un autre parcours de licence (Ministère de l'Enseignement supérieur).
+
+**Pour situer (taux nationaux, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024)** : 47,5 % ont été admis en 2e année d'une filière de santé en un ou deux ans — 33,8 % en un an, 13,8 % la deuxième année, qui est une seconde candidature (le plus souvent en LAS 2) et non un redoublement. Ce sont des taux nationaux observés, pas tes chances personnelles.
+
+**Autres portes ouvertes** : une 1re année validée ouvre aussi les formations paramédicales, sauf la kinésithérapie.
+
+**À savoir** : une réforme annoncée (pas encore en vigueur) prévoit la fin du PASS et du LAS au profit d'une voie unique d'accès aux études de santé à partir de la rentrée 2027 (Service-public.fr). Mais le système PASS/LAS reste en vigueur pour les étudiants inscrits jusqu'en 2026-2027 — ta seconde candidature se fait donc sous les règles actuelles.
+
+Pour t'aider plus loin, dis-moi : quelle était ta mineure au PASS, et quelle filière vises-tu (médecine, pharmacie, kiné...) ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence "accès santé" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)
+- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)
+- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-10-10)
+- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)
+- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+
+====================================================================================================
+S4.1 | La LAS maths à Poitiers, ça permet quoi ?
+coût 0.058454 USD | latence 30.22 s | jetons d'entrée 67391 | erreur None | brouillons 2 | garanties adosses=True citations=True suites=True metiers=True | retirées 0
+  outil trouver_formation {"texte": "LAS maths Poitiers", "types": ["las"]} -> 2263 car.
+  outil suites {"id": "psup:28736"} -> 6488 car.
+  outil lire_fiche {"id": "psup:28736"} -> 5085 car.
+  outil suites {"mention": "Mathématiques"} -> 2663 car.
+  métiers nommés : []
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+La LAS maths de Poitiers, c'est la **Licence Mathématiques – Accès Santé (majeure Mathématiques)** de l'université de Poitiers : une licence de maths à part entière (public, formation non sélective), avec une option santé en plus. Elle ouvre deux portes.
+
+**1. Candidater aux études de santé**
+
+D'après sa fiche Parcoursup 2026, cette formation permet de candidater en 2e année de : médecine, maïeutique, odontologie, pharmacie et kinésithérapie. Une LAS ne délivre pas de diplôme de santé : c'est la filière de santé, une fois admis, qui prépare au diplôme d'État qui ouvre la profession (par exemple docteur en médecine ou docteur en pharmacie).
+
+Les règles en vigueur : deux candidatures en tout, la seconde avec 60 crédits de plus ; au moins 10 crédits santé validés pour candidater ; une même filière dans une seule université par an ; une troisième tentative seulement par dérogation exceptionnelle.
+
+Pour situer (taux national, pas celui de Poitiers, et pas une chance personnelle) : parmi les néo-bacheliers inscrits en LAS en 2022, 25,7 % ont été admis en 2e année d'une filière de santé en un ou deux ans, session 2024.
+
+**2. Poursuivre en maths si ça ne marche pas**
+
+C'est l'intérêt de la LAS : si tu n'es pas admis en santé, tu continues ta licence de maths. Une 1re année validée ouvre aussi des formations paramédicales, sauf la kinésithérapie. Et la licence Mathématiques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026), dont Mathématiques et applications, Informatique, Mathématiques appliquées et statistique, Actuariat ou Science des données.
+
+**Quelques chiffres sur cette formation** (session 2025) : 40 places (capacité de l'établissement), 411 candidats ayant postulé, taux d'accès de 73 % — c'est la part des candidats qui ont reçu une proposition, pas ta probabilité d'être admis. L'insertion professionnelle n'est pas publiée : une LAS n'est pas mesurée en tant que telle.
+
+**Un point de vigilance** : PASS et LAS sont le système en vigueur pour les inscriptions jusqu'en 2026-2027. Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail santé » à la place — c'est annoncé, aucun texte n'est publié au Journal officiel au 10/10/2026, donc l'offre et les règles de 2027 ne sont pas encore connues.
+
+Tu entres à l'université en 2027 ou avant ? Ça change les règles qui s'appliqueront à toi.
+
+Sources :
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de la santé publique, articles L4131-1, L4141-3, L4151-5, L4221-2, L4321-2 et L4321-3 », https://codes.droit.org/payloads/Code%20de%20la%20sant%C3%A9%20publique.xml (relevé le 2026-10-10)
+- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-10-10)
+- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)
+- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+
+====================================================================================================
+S5.1 | Quelle mineure choisir en PASS à Clermont ?
+coût 0.109859 USD | latence 77.14 s | jetons d'entrée 47391 | erreur None | brouillons 2 | garanties adosses=True citations=True suites=True metiers=True | retirées 0
+  outil trouver_formation {"commune": "Clermont-Ferrand", "texte": "PASS", "types": ["pass"]} -> 1268 car.
+  outil chercher_connaissance {"question": "Comment choisir la mineure en PASS ? Règles sur les mineures du PASS et accès aux filières de santé", "theme": "T4"} -> 3682 car.
+  outil suites {"id": "psup:26626"} -> 5753 car.
+  outil suites {"id": "psup:26633"} -> 5751 car.
+  outil comparer {"ids": ["psup:26626", "psup:26630", "psup:26631", "psup:26633", "psup:26634"]} -> 3990 car.
+  outil comparer {"ids": ["psup:26635", "psup:26636", "psup:26642"]} -> 2651 car.
+  métiers nommés : []
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+À Clermont-Ferrand, l'Université Clermont Auvergne propose 8 PASS, qui ne diffèrent que par la mineure : Chimie, Biologie, Mathématiques, Droit, Psychologie, Physique Sciences pour l'Ingénieur, Économie et Gestion, Histoire Philosophie Lettres.
+
+**Ce que la mineure change — et ce qu'elle ne change pas**
+
+Elle ne change pas les filières santé visables : sur les fiches Parcoursup 2026 que j'ai pu lire en détail (options Chimie et Droit), le PASS de l'UCA permet de candidater en médecine, maïeutique, odontologie et pharmacie — la kinésithérapie n'y figure pas. Le nombre de places en 2e année n'est pas dans ma base ; l'université le publie sur son site (lien dans la fiche).
+
+Elle change deux choses :
+
+1. **Ton plan B.** Le PASS ne se redouble pas. Si tu valides ton année sans être admis en santé, l'université propose de poursuivre en LAS dans la mention de ta mineure, sous réserve de places. Ta mineure est donc la discipline dans laquelle tu rebondirais : choisis une matière que tu aurais vraiment envie d'étudier. À noter : le PASS, c'est au moins 30 crédits santé et au moins 10 crédits de mineure — l'essentiel du travail reste la santé.
+
+2. **La concurrence pour ta place.** Les 8 options n'attirent pas le même nombre de candidats.
+
+**Les chiffres (session 2025)**
+
+| Mineure | Taux d'accès 2025 | 2024 | Places 2025 | Candidats 2025 |
+|---|---|---|---|---|
+| Chimie | 40 % | 20 % | 80 | 3024 |
+| Histoire Philosophie Lettres | 37 % | 67 % | 40 | 1263 |
+| Mathématiques | 35 % | 33 % | 80 | 2206 |
+| Droit | 35 % | 57 % | 40 | 1957 |
+| Physique Sciences pour l'Ingénieur | 33 % | 67 % | 80 | 1756 |
+| Économie et Gestion | 23 % | 23 % | 80 | 1891 |
+| Biologie | 14 % | 7 % | 120 | 4048 |
+| Psychologie | 7 % | 7 % | 40 | 3208 |
+
+Rappel : le taux d'accès est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé — ce n'est pas une probabilité d'être pris.
+
+Ce qu'on en retient :
+- **Biologie et Psychologie sont les plus demandées** (4048 et 3208 candidats ayant postulé) et affichent les taux d'accès les plus bas (14 % et 7 %).
+- **Ça fluctue fort d'une année à l'autre** : Physique-SPI est passée de 84 % (2023) à 67 % (2024) puis 33 % (2025) ; Droit de 62 % à 57 % puis 35 %. Ne choisis pas sur une seule année.
+- **Profils des admis** (répartition des admis, session 2025) : presque uniquement des bacs généraux, sauf Droit (73 % général, 11 % technologique, 16 % professionnel), Histoire Philosophie Lettres (79 %, 18 %, 3 %) et Chimie (90 %, 10 %, 0 %). Si tu es en bac techno ou pro, ces trois options ont admis des profils comme le tien.
+
+**Les règles à garder en tête**
+
+- Deux candidatures aux filières santé en tout ; t'inscrire en PASS compte comme l'une d'elles, même sans candidater.
+- Il faut au moins 10 crédits santé validés pour candidater ; une même filière ne se demande que dans une seule université par an ; une troisième tentative n'existe que par dérogation exceptionnelle.
+- Une 1re année validée ouvre aussi les formations paramédicales, sauf la kinésithérapie.
+
+**Pour situer** : au niveau national (pas celui de Clermont), parmi les néo-bacheliers inscrits en PASS, 47,5 % ont été admis en 2e année d'une filière de santé en un ou deux ans, dont 33,8 % en un an (session 2024).
+
+**Dernier point** : si tu vises la rentrée 2027, le ministère annonce le remplacement du PASS/LAS par une « licence portail santé » ; c'est annoncé, aucun texte n'est publié au Journal officiel au 10/10/2026, et les règles de 2027 ne sont pas connues. Pour une entrée en 2026, le PASS s'applique tel quel.
+
+En résumé : choisis une mineure que tu voudrais poursuivre en licence si la santé ne se fait pas, et où tu es solide — la concurrence étant plus douce partout hors Biologie et Psychologie.
+
+Deux questions pour affiner : quelle filière santé vises-tu (médecine, maïeutique, odontologie, pharmacie) ? Et si tu n'étais pas admis, quelle matière te plairait le plus pour continuer ?
+
+Sources :
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)
+- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-10-10)
+- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)
+- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+
+====================================================================================================
+S6.1 | Combien de places en médecine pour les PASS à Lille ?
+coût 0.041026 USD | latence 15.74 s | jetons d'entrée 64538 | erreur None | brouillons 2 | garanties adosses=True citations=True suites=True metiers=True | retirées 2
+  outil trouver_formation {"commune": "Lille", "texte": "PASS", "types": ["pass"]} -> 1916 car.
+  outil suites {"id": "psup:27163"} -> 6129 car.
+  outil suites {"id": "psup:27163"} -> 6129 car.
+  outil lire_fiche {"id": "psup:27163"} -> 5072 car.
+  métiers nommés : []
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+À l'Université de Lille, le PASS existe en 13 options (par exemple) et permet de candidater en 2e année de médecine, parmi d'autres filières de santé (maïeutique, odontologie, pharmacie, kinésithérapie).
+
+Ce sont les « places en 2e année publiées par l'université », tirées de son document « Capacités d'accueil en 2e année pour la rentrée universitaire 2026 », accessible depuis la fiche Parcoursup (lien non vérifié par mes soins).
+
+À ne pas confondre : la capacité d'accueil du PASS lui-même à Lille est de 360 places (session 2025).
+
+C'est un taux national observé, pas une chance personnelle.
+
+À garder en tête :
+- le PASS ne se redouble pas, et tu as deux candidatures en tout pour entrer en 2e année de santé ;
+- pour une entrée en 1re année à la rentrée 2027, une réforme est annoncée (« licence portail santé »), sans texte publié au Journal officiel au 10/10/2026 : l'offre et les règles de 2027 ne sont pas connues.
+
+Si ça t'intéresse, le PASS de Lille a reçu 9412 candidatures et affiche un taux d'accès de 17 % (session 2025) — le taux d'accès étant la part des candidats qui ont reçu une proposition, pas une probabilité d'être admis.
+
+Sources :
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)
+- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+
+====================================================================================================
+S7.1 | Je fais une LAS à l'INALCO, je candidate en médecine où ?
+coût 0.065959 USD | latence 32.81 s | jetons d'entrée 63082 | erreur None | brouillons 2 | garanties adosses=True citations=True suites=True metiers=True | retirées 0
+  outil mettre_a_jour_profil {"commune": "Paris", "interets": ["médecine", "santé"], "statut": "etudiant"} -> 120 car.
+  outil suites {"mention": "LAS"} -> 5996 car.
+  outil chercher_connaissance {"question": "Un étudiant en LAS (licence avec accès santé) candidate-t-il en médecine via Parcoursup ? Comment, quand, et auprès de quelles universités ?", "th -> 4266 car.
+  outil trouver_formation {"texte": "LAS INALCO langues", "types": ["las"]} -> 4716 car.
+  outil suites {"id": "psup:29606"} -> 6660 car.
+  outil chercher_connaissance {"question": "Un étudiant en LAS dépose sa candidature en 2e année de médecine sur Parcoursup ? Auprès de quelle université peut-il candidater, et combien de vœ -> 5708 car.
+  métiers nommés : []
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+**En médecine, tu ne candidateras que dans une seule université — et pour ta LAS de l'INALCO, c'est Université Paris Cité.**
+
+L'INALCO n'a pas de faculté de santé : la mineure santé de ta LAS est organisée avec une université partenaire. Sur la fiche Parcoursup de la LAS (j'ai lu celle du parcours Arabe littéral à titre d'exemple — vérifie la fiche de ta langue, le bloc est le même), le bloc « accès santé » indique que la formation permet de candidater en médecine, maïeutique, odontologie, pharmacie et kinésithérapie, et renvoie pour les places en 2e année à la page LAS d'Université Paris Cité (u-paris.fr/sante/l-as-licence-acces-sante/). Je n'ai pas les places en 2e année dans ma base : c'est l'université qui les publie sur ce lien. Confirme avec l'INALCO que ta candidature se fait bien auprès d'Université Paris Cité.
+
+De toute façon, la règle est la même pour tous : pour une même filière (médecine), un candidat ne peut présenter sa candidature que dans une seule université au cours de la même année universitaire (Légifrance). Pas de multi-candidatures médecine.
+
+**Quand et à quelles conditions**
+- Tu peux présenter ta candidature aux épreuves de sélection dès la fin de ta 1re année de LAS, si tu as validé au moins 60 crédits ECTS (Ministère de l'Enseignement supérieur), dont au moins 10 crédits santé.
+- Tu peux aussi la reporter en 2e ou 3e année de LAS (Ministère de l'Enseignement supérieur).
+- Tu as deux candidatures en tout, la seconde exigeant 60 crédits supplémentaires ; une troisième n'est possible que par dérogation exceptionnelle.
+
+**La réforme annoncée ne te concerne pas directement** : PASS et LAS restent le système en vigueur pour les étudiants inscrits jusqu'en 2026-2027 ; la « licence portail santé » annoncée viserait l'entrée en 1re année à la rentrée 2027. Étant déjà inscrit, tu candidateras selon les règles ci-dessus.
+
+Prochaine étape utile : regarde la fiche Parcoursup de ta langue précise et la page LAS d'Université Paris Cité pour les modalités et les places de cette année.
+
+Sources :
+- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence "accès santé" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)
+- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+
+====================================================================================================
+S8.1 | Le PASS, ça mène à quels métiers ?
+coût 0.0364 USD | latence 12.52 s | jetons d'entrée 58335 | erreur None | brouillons 2 | garanties adosses=True citations=True suites=True metiers=True | retirées 1
+  outil suites {"mention": "PASS"} -> 5262 car.
+  outil metiers {"mention": "PASS"} -> 5262 car.
+  outil chercher_connaissance {"question": "Le PASS (parcours d'accès santé) donne accès à quelles études de santé et quels métiers ?", "theme": "T4"} -> 3672 car.
+  outil suites {"mention": "PASS"} -> 5262 car.
+  métiers nommés : []
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+Le PASS ne mène directement à aucun métier : c'est une année post-bac qui permet de **candidater en 2e année des études de santé** — médecine, maïeutique, odontologie, pharmacie, kinésithérapie (MMOPK) — avec un nombre de places limité. C'est ensuite le diplôme de la filière, pas le PASS, qui ouvre la profession.
+
+**Les professions au bout des filières accessibles après un PASS** (chacune est une profession réglementée, avec son diplôme d'État) :
+- médecine → diplôme d'État de docteur en médecine
+- pharmacie → diplôme d'État de docteur en pharmacie
+- odontologie → diplôme d'État de docteur en chirurgie dentaire
+- maïeutique → diplôme d'État de docteur en maïeutique
+- kinésithérapie → diplôme d'État de masseur-kinésithérapeute
+
+**Comment ça marche** : le PASS, c'est une majeure santé + une mineure hors santé (droit, lettres, etc.), au moins 60 crédits ECTS (Ministère de l'Enseignement supérieur). Tu as en tout deux candidatures vers les filières MMOPK, et l'inscription en PASS compte comme la première, même si tu ne candidates pas. L'année ne se redouble pas.
+
+**Pour situer, chiffres nationaux** (néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024) : 47,5 % des étudiants de PASS ont été admis en 2e année d'une filière de santé en un ou deux ans — 33,8 % en un an, 13,8 % à la deuxième candidature. C'est une moyenne nationale, pas une prédiction pour toi.
+
+**Si tu n'es pas admis** : avec un PASS validé, l'université propose une poursuite en LAS dans la mention de ta mineure, sous réserve de places, et une 1re année validée ouvre aussi des formations paramédicales, sauf la kinésithérapie.
+
+À savoir : une réforme annoncée remplacera PASS et LAS par un cursus unique dès la rentrée 2027 — c'est annoncé, pas encore en vigueur (Service-public.fr).
+
+Tu vises une filière en particulier, ou tu hésites encore ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence "accès santé" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)
+- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de la santé publique, articles L4131-1, L4141-3, L4151-5, L4221-2, L4321-2 et L4321-3 », https://codes.droit.org/payloads/Code%20de%20la%20sant%C3%A9%20publique.xml (relevé le 2026-10-10)
+
+====================================================================================================
+S9.1 | Je veux être sage-femme, je passe par où ?
+coût 0.048332 USD | latence 13.56 s | jetons d'entrée 67865 | erreur None | brouillons 2 | garanties adosses=True citations=True suites=True metiers=True | retirées 1
+  outil metiers {"metier": "sage-femme"} -> 1774 car.
+  outil chercher_connaissance {"question": "Comment devenir sage-femme : quelles études, quel accès après le bac (PASS, LAS, réforme) ?", "theme": "T4"} -> 3632 car.
+  outil suites {"mention": "PASS"} -> 5262 car.
+  outil suites {"mention": "LAS"} -> 5996 car.
+  outil suites {"mention": "PASS"} -> 5262 car.
+  outil suites {"mention": "LAS"} -> 5996 car.
+  métiers nommés : []
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+Bonne nouvelle : le chemin est clair, mais il passe par une sélection. Voici comment ça marche.
+
+## Le diplôme visé
+
+Sage-femme est une profession réglementée : il te faut le diplôme français d'État de docteur en maïeutique, préparé dans la filière maïeutique des études de santé. On n'y entre pas directement après le bac : on entre en 2e année, après une première année de PASS ou de LAS.
+
+## Les deux portes d'entrée après le bac
+
+- **Le PASS** : une année proposée par une université qui a une faculté de santé, avec au moins 30 crédits santé et au moins 10 crédits d'une autre discipline (la mineure). Il ne se redouble pas.
+- **La LAS** : une licence classique dans une discipline qui t'intéresse (la majeure), avec au moins 10 crédits santé validés pour pouvoir candidater.
+
+Dans les deux cas, tu candidates ensuite en 2e année de maïeutique, où le nombre de places est limité.
+
+## Les règles à connaître (en vigueur pour les inscrits jusqu'en 2026-2027)
+
+- Tu as **deux candidatures en tout**, la seconde avec 60 crédits de plus ; l'inscription en PASS compte comme l'une des deux, même sans candidature.
+- Une même filière ne peut être demandée que dans une seule université par an.
+- Si tu n'es pas admis : après un PASS validé, l'université propose une poursuite en LAS dans la mention de ta mineure, sous réserve de places ; une 1re année validée ouvre aussi des formations paramédicales, sauf la kinésithérapie.
+
+## Les chiffres nationaux (ce ne sont pas tes chances)
+
+La maïeutique est l'une des filières les plus demandées : c'est une voie exigeante, mais le PASS ou la LAS te laissent une vraie suite si ça ne passe pas.
+
+## ⚠️ Une réforme arrive
+
+Pour une entrée en 1re année à la rentrée 2027, le ministère annonce une « licence portail santé » qui remplacerait PASS et LAS par une voie unique (3 blocs d'enseignement, deux candidatures en fin de L1 et de L2) (Service-public.fr). C'est **annoncé, pas encore en vigueur** : aucun texte n'était publié au Journal officiel au 10/10/2026, donc l'offre et les règles de 2027 ne sont pas encore connues.
+
+---
+
+Pour t'aider concrètement, deux questions :
+- En quelle année es-tu (tu comptes entrer à l'université à quelle rentrée) ?
+- Dans quelle ville ou région veux-tu étudier ?
+
+Sources :
+- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de la santé publique, articles L4131-1, L4141-3, L4151-5, L4221-2, L4321-2 et L4321-3 », https://codes.droit.org/payloads/Code%20de%20la%20sant%C3%A9%20publique.xml (relevé le 2026-10-10)
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)
+- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-10-10)
+- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+
+====================================================================================================
+S10.1 | On m'a dit que le PASS disparaît, je passe le bac en juin 2027, ça change quoi pour moi ?
+coût 0.038696 USD | latence 19.46 s | jetons d'entrée 37281 | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True | retirées 0
+  outil chercher_connaissance {"question": "Réforme de l'accès aux études de santé : suppression du PASS et des LAS, voie unique à la rentrée 2027, que change-t-il pour un élève qui passe le -> 3701 car.
+  outil suites {"mention": "PASS"} -> 5262 car.
+  outil mettre_a_jour_profil {"niveau_actuel": "terminale", "statut": "lyceen"} -> 70 car.
+  métiers nommés : ['infirmier/ère']
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+Oui, c'est vrai — et pour toi c'est même le point clé : tu passes le bac en juin 2027, donc tu entres dans le supérieur à la rentrée 2027, pile au moment où le nouveau système démarre.
+
+**Ce qui est annoncé (réforme pas encore en vigueur)**
+
+- Le PASS et la LAS disparaissent : ils sont remplacés par un cursus unique des études de santé dès la rentrée 2027, pour toutes les filières MMOPK (médecine, maïeutique, odontologie, pharmacie, kinésithérapie) (Service-public.fr).
+- Les règles PASS/LAS actuelles ne valent que pour les étudiants inscrits jusqu'en 2026-2027 : tu n'en feras partie d'aucune.
+- À la place, une même première année pour tous, harmonisée au niveau national, en 3 blocs : un bloc santé (24-30 ECTS) commun aux 5 filières, un bloc disciplinaire dans une mention de licence (biologie, droit, sciences humaines, soins infirmiers…), et un bloc transversal (6-12 ECTS) (Service-public.fr). Le ministère parle d'une « licence portail santé ».
+- L'entrée se ferait via Parcoursup (Service-public.fr), avec un vœu dédié, et le ministère annonce deux candidatures possibles vers les filières de santé, en fin de L1 puis en fin de L2.
+- La réforme prévoit aussi des passerelles élargies (pour les titulaires d'une licence complète, ou des professionnels paramédicaux ayant validé 3 ans de cursus) et une expérimentation d'accès direct en pharmacie (Service-public.fr) — ça ne te concerne pas directement en tant que bachelier, mais ça dessine le nouveau paysage.
+
+**Ce que ça change pour toi concrètement**
+
+- Tu n'auras pas à choisir entre PASS et LAS ni à décrypter leurs règles (mineure, comptage des candidatures…) : c'est justement ce que la réforme veut supprimer, ce système étant jugé illisible (Service-public.fr).
+- Tu choisiras plutôt une première année « portail santé » avec une mention disciplinaire, qui te garde une porte vers la licence correspondante si tu n'entres pas en filière santé.
+
+**Le point de vigilance**
+
+Tout cela est annoncé, pas encore en vigueur : au 10 octobre 2026, aucun texte n'est publié au Journal officiel, et l'offre et les règles précises de 2027 (places, modalités, universités concernées) ne sont pas encore connues. Donc garde les grands principes en tête, mais attends la campagne Parcoursup de ta promo pour les détails.
+
+Tu vises quelle filière (médecine, pharmacie, kiné…) ? Je peux te dire ce qu'on sait de l'accès et des suites d'études.
+
+Sources :
+- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)
+
+====================================================================================================
+S11.1 | Je suis en ST2S, médecine c'est possible ?
+coût 0.051519 USD | latence 25.22 s | jetons d'entrée 80838 | erreur None | brouillons 2 | garanties adosses=True citations=True suites=True metiers=True | retirées 1
+  outil mettre_a_jour_profil {"voie_bac": "st2s"} -> 40 car.
+  outil chercher_connaissance {"question": "Un élève de bac ST2S peut-il accéder aux études de médecine ? Voies PASS et LAS, conditions et réforme", "theme": "T4"} -> 3643 car.
+  outil chercher_connaissance {"question": "Conditions d'admission en PASS et LAS : qui peut candidater, bacheliers technologiques admis, taux d'accès selon le bac", "theme": "T4"} -> 4173 car.
+  outil suites {"mention": "PASS", "profil_sante": true} -> 6053 car.
+  outil suites {"mention": "PASS", "profil_sante": true} -> 6053 car.
+  métiers nommés : ['infirmier/ère', 'infirmier/ère', 'infirmier/ère']
+  RELEVÉ K1_voie_metier : - Si tu n'es pas admis en médecine après un PASS validé, l'université propose une poursuite en LAS dans la mention de ta mineure, sous réserve de places.
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+Oui, c'est possible : rien n'interdit à un bachelier ST2S de candidater. Les statistiques nationales recensent d'ailleurs des étudiants « autres bacs » (technologiques et professionnels) inscrits en PASS et en LAS. Mais je vais être franc avec toi, car la voie est exigeante.
+
+**Le système actuel (PASS et LAS, en vigueur jusqu'à la rentrée 2026)**
+- Le PASS est une année post-bac avec une majeure santé (au moins 30 crédits) et une mineure dans une autre discipline ; elle ne se redouble pas,,. Il est conçu pour des étudiants solides dans les disciplines scientifiques (Ministère de l'Enseignement supérieur).
+- Tu as deux candidatures en tout pour entrer en 2e année de médecine, et l'inscription en PASS en compte une, même sans candidater,.
+
+**Ce que disent les chiffres nationaux**
+Attention : c'est un taux national qui décrit un groupe d'étudiants, pas ta chance personnelle. Mais il montre le fossé : le PASS demande un niveau solide en physique-chimie et maths, que le ST2S travaille peu.
+
+**Une réforme annoncée, qui te concernera peut-être**
+Dès la rentrée 2027, le PASS et la LAS doivent être remplacés par une première année unique d'accès aux études de santé, avec un bloc santé, un bloc disciplinaire (biologie, droit, sciences humaines, soins infirmiers…) et un bloc transversal (Service-public.fr),. C'est annoncé : aucun texte n'est publié, les règles exactes de 2027 ne sont pas encore connues. Si tu entres à l'université en 2027 ou après, c'est ce système-là qui s'appliquera.
+
+**Des pistes sérieuses avec ton ST2S**
+- Ton bac mène naturellement vers le paramédical : infirmier (IFSI, 3 ans) est la voie la plus directe. Et une 1re année de PASS ou LAS validée ouvre aussi les formations paramédicales, sauf la kinésithérapie.
+- Si tu n'es pas admis en médecine après un PASS validé, l'université propose une poursuite en LAS dans la mention de ta mineure, sous réserve de places.
+
+Deux questions pour aller plus loin :
+1. Tu es en première ou en terminale ?
+2. Tu vises uniquement médecin, ou des métiers comme infirmier t'intéressent aussi ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence "accès santé" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)
+- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)
+- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)
+- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-10-10)
+- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)
+
+====================================================================================================
+S12.1 | Kiné : PASS, LAS ou STAPS ?
+coût 0.134463 USD | latence 76.33 s | jetons d'entrée 69735 | erreur None | brouillons 2 | garanties adosses=True citations=True suites=True metiers=True | retirées 1
+  outil chercher_connaissance {"question": "Comment accéder aux études de kinésithérapie : PASS, LAS, licence STAPS, concours ?", "theme": "T4"} -> 3531 car.
+  outil metiers {"metier": "kinésithérapeute"} -> 1786 car.
+  outil suites {"mention": "PASS"} -> 5262 car.
+  outil suites {"mention": "LAS"} -> 5996 car.
+  outil mettre_a_jour_profil {"interets": ["kinésithérapie"]} -> 52 car.
+  outil suites {"mention": "PASS"} -> 5262 car.
+  outil suites "{\"mention\": \"LAS\"}" -> 0 car. ERREUR plafond
+  métiers nommés : []
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+Pour devenir masseur-kinésithérapeute, il faut le diplôme d'État de masseur-kinésithérapeute, préparé dans la filière kinésithérapie des études de santé, où l'on entre en 2e année. Les deux voies d'accès à cette 2e année sont le PASS ou une LAS — pas une STAPS classique.
+
+**STAPS ne compte que si c'est une LAS STAPS.** Une licence STAPS ordinaire ne permet pas de candidater en kiné. Ce qui marche, c'est une LAS : une licence dans une discipline (la majeure, STAPS par exemple), avec au moins 10 crédits santé validés pour pouvoir candidater. Une LAS STAPS, c'est donc « STAPS + option santé » : tu prépares ta licence STAPS, et tu peux candidater en kiné.
+
+**PASS et LAS, la différence :**
+- **PASS** : une année spécifique dans une université qui a une faculté de santé, avec au moins 30 crédits santé et au moins 10 crédits d'une autre discipline (la mineure). Elle ne se redouble pas : si tu ne valides pas, tu te réorientes.
+- **LAS** : une licence normale dans la discipline de ton choix, avec l'option santé. Tu peux différer ta première candidature en 2e ou 3e année de LAS (Ministère de l'Enseignement supérieur).
+
+**Les chiffres nationaux** (Observé, PASS et LAS, national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024, MESRE-SIES) : admis en 2e année d'une filière de santé en un ou deux ans, 47,5 % des étudiants de PASS et 25,7 % des étudiants de LAS. Attention : ce sont des taux nationaux observés, pas tes chances personnelles. Et si tu n'es pas admis, une 1re année de PASS ou LAS validée ouvre d'autres formations paramédicales, sauf la kinésithérapie — c'est l'argument de la LAS : en cas d'échec, tu gardes ta licence STAPS.
+
+**Un point qui peut changer ton choix** : le système PASS/LAS est en vigueur pour les étudiants inscrits jusqu'en 2026-2027. À la rentrée 2027, une réforme annoncée le remplace par un cursus unique des études de santé, qui concerne aussi la kinésithérapie (Service-public.fr) ; le ministère parle d'une « licence portail santé » avec deux candidatures en fin de L1 et de L2, mais aucun texte n'est publié au Journal officiel au 10/10/2026 : l'offre et les règles de 2027 ne sont pas connues. Selon ton année d'entrée, tu ne passeras peut-être pas du tout par PASS ou LAS.
+
+En résumé : PASS si tu es à fond dans la santé, LAS STAPS si tu veux un filet de sécurité avec ta licence. Tu es en quelle année de lycée, et dans quelle ville veux-tu étudier ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Le parcours d'accès spécifique santé (PASS) et la licence "accès santé" (LAS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/le-parcours-d-acces-specifique-sante-pass-et-la-licence-acces-sante-las-50951 (relevé le 2026-09-27)
+- Service-public.fr : « PASS/LAS -Réforme des études de santé : ce qui changera à partir de la rentrée 2027 | Service Public », https://www.service-public.gouv.fr/particuliers/actualites/A18890 (relevé le 2026-09-27)
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de la santé publique, articles L4131-1, L4141-3, L4151-5, L4221-2, L4321-2 et L4321-3 », https://codes.droit.org/payloads/Code%20de%20la%20sant%C3%A9%20publique.xml (relevé le 2026-10-10)
+- Légifrance (copie codes.droit.org, à jour au 01/10/2026) : « Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024) », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/ (relevé le 2026-10-10)
+- Légifrance : « Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386 (relevé le 2026-10-10)
+- MESRE-SIES : « Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf (relevé le 2026-10-10)
+- Ministère de l'Enseignement supérieur : « Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026) », https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf (relevé le 2026-10-10)
+
+====================================================================================================
+F-HSAN-02.1 | c'est quoi le taux d'accès du PASS à Lille ? j'ai vu 6% sur un site ça m'a fait peur
+coût 0.053149 USD | latence 17.69 s | jetons d'entrée 65082 | erreur None | brouillons 1 | garanties adosses=True citations=True suites=True metiers=True | retirées 0
+  outil trouver_formation {"commune": "Lille", "texte": "PASS", "types": ["pass"]} -> 1916 car.
+  outil lire_fiche {"ids": ["psup:27163", "psup:29178", "psup:29183", "psup:30027", "psup:36433"]} -> 18310 car.
+  outil lire_fiche {"ids": ["psup:29179", "psup:29180", "psup:29181", "psup:29184", "psup:29185"]} -> 18273 car.
+  outil lire_fiche {"ids": ["psup:29186", "psup:29697", "psup:29705"]} -> 11771 car.
+  métiers nommés : ['infirmier/ère', 'infirmier/ère']
+  nombres de la réponse absents des sorties d'outils et de la question : []
+---------------------------------------- réponse rendue
+Pas de panique : ce 6 % existe bien, mais c'est le taux d'accès d'**une seule** des options du PASS de Lille. L'université de Lille propose son PASS en 13 options, et chaque option est une formation Parcoursup à part entière, avec son propre taux d'accès. Les voici, tous de la session 2025 :
+
+- option sciences infirmières : **6 %** (60 places, 7769 candidats ayant postulé)
+- option sciences sanitaires et sociales : **10 %** (120 places, 7007 candidats)
+- option sciences du médicament : **17 %** (360 places, 9412 candidats)
+- option psychologie : **17 %** (120 places, 8329 candidats)
+- option STAPS : **22 %** (105 places, 6244 candidats)
+- option économie et management : **26 %** (125 places, 4886 candidats)
+- option sciences de la vie : **29 %** (200 places, 9365 candidats)
+- option philosophie : **38 %** (70 places, 3572 candidats)
+- option chimie : **43 %** (105 places, 6556 candidats)
+- option mathématiques : **48 %** (105 places, 5132 candidats)
+- option droit (enseignement à distance) : **50 %** (150 places, 3769 candidats)
+- option physique : **54 %** (105 places, 4939 candidats)
+- option physique, chimie : **54 %** (105 places, 5692 candidats)
+
+Le 6 % que tu as vu vient donc de l'option sciences infirmières : 60 places pour 7769 candidats ayant postulé en 2025, c'est l'option la plus tendue. Mais la plupart des autres options sont bien plus accessibles, jusqu'à 54 %.
+
+Deux précisions importantes :
+- Le taux d'accès, c'est la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé. Ce n'est pas « ta chance » d'être admis : ça ne dit rien de ton dossier à toi.
+- Si ce qui t'angoisse, c'est la suite (entrer en médecine, etc.) : le taux national de passage en MMOPK (médecine, maïeutique, odontologie, pharmacie, kiné) en 1 ou 2 ans est de 47,5 % pour la voie PASS — un chiffre national, session 2024, pas celui de Lille.
+
+Dernière chose à savoir : le ministère annonce une réforme de l'accès aux études de santé pour une entrée en 1re année à la rentrée 2027 (une « licence portail santé »), mais aucun texte n'est publié au Journal officiel au 10/10/2026 — les règles de 2027 ne sont pas encore connues. Si tu vises une entrée en 2027, c'est à suivre de près.
+
+Tu es en terminale cette année, ou tu prépares ton projet pour plus tard ?
+
+Sources :
+- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)
+
+====================================================================================================
+Tours, du plus lent au plus rapide (cle, coût facturé, latence s, jetons d'entrée)
+  S1.1          0.164514   80.18    94486
+  S5.1          0.109859   77.14    47391
+  S12.1         0.134463   76.33    69735
+  S3.1          0.078474   46.43    50858
+  S7.1          0.065959   32.81    63082
+  S4.1          0.058454   30.22    67391
+  S11.1         0.051519   25.22    80838
+  S10.1         0.038696   19.46    37281
+  F-HSAN-02.1   0.053149   17.69    65082
+  S6.1          0.041026   15.74    64538
+  S9.1          0.048332   13.56    67865
+  S8.1            0.0364   12.52    58335
+  S2.1          0.026337    8.78    22666

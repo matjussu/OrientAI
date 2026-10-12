@@ -1,0 +1,23 @@
+{
+ "code": "/home/matteo_linux/projets/OrientIA-wt-metiers/src/v2/verificateur.py",
+ "fichiers_lus": 4779,
+ "temoin": {
+  "phrase": "Pour 100 bacheliers 2022 inscrits en PASS ou en L.AS, 29 ont été admis en un an.",
+  "lu": [
+   2022.0
+  ]
+ },
+ "reponses": 3698,
+ "chaines_toutes_cles_avec_motif": 65,
+ "phrases_distinctes_annee_apres_bacheliers": 1,
+ "dont_annee_lue_comme_effectif": 0,
+ "phrases_retirees_avec_annee_apres_bacheliers": 0,
+ "dont_annee_lue_comme_effectif_retirees": 0,
+ "liste": [
+  {
+   "phrase": "À noter : 39 % des admis néo-bacheliers 2025 venaient de bac techno — c'est une autre ambiance que la prépa.",
+   "effectif_annee": []
+  }
+ ],
+ "liste_retirees": []
+}

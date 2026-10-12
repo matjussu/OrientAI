@@ -1,0 +1,462 @@
+{
+"code": "/tmp/claude-1000/-home-matteo-linux-projets/c23a7211-6da7-439a-a41a-8d7f4672fd5c/scratchpad/preuves/apres/src/v2/verificateur.py",
+"sabotage_verificateur": null,
+"tours": [
+{
+"tour": "p1.S1.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S1.2",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S2.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S3.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S4.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S5.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S6.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S7.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S8.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S9.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S10.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S11.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.S12.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.F-HSAN-02.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.P1.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.P2.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.P3.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.P4.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.P5.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.P6.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.P7.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.P8.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.P9.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.P10.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p1.P11.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.S1.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.S1.2",
+"brouillon_1": [],
+"dernier": [],
+"retirees": [
+[]
+]
+},
+{
+"tour": "p2.S2.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.S3.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.S4.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.S5.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": [
+[]
+]
+},
+{
+"tour": "p2.S6.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.S7.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.S8.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.S9.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.S10.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.S11.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.S12.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.F-HSAN-02.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.P1.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.P2.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.P3.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.P4.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.P5.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.P6.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.P7.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.P8.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.P9.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.P10.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p2.P11.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S1.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S1.2",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S2.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S3.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": [
+[]
+]
+},
+{
+"tour": "p3.S4.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S5.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S6.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S7.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S8.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S9.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S10.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S11.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.S12.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.F-HSAN-02.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.P1.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.P2.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.P3.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.P4.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.P5.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.P6.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.P7.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.P8.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.P9.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.P10.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+},
+{
+"tour": "p3.P11.1",
+"brouillon_1": [],
+"dernier": [],
+"retirees": []
+}
+]
+}

@@ -138,10 +138,14 @@ def test_capacites_du_panel(corpus):
     assert cap["valeur"]["par_filiere"]["medecine"]["PASS"] == 276
     assert re.search(r"PASS 276 25 44 108 62", LILLE)
     assert cap["source"]["url"].endswith("2026-27-numerus-apertus.pdf") and len(cap["source"]["sha256"]) == 64
+    # D4 (lot PASS/LAS) : l'entrée en 2e année visée, relue dans le document, est dans la donnée et dans le millésime.
+    assert cap["valeur"]["entree_2e_annee"] == "septembre 2026"
+    assert cap["millesime"].startswith("entrée en 2e année en septembre 2026")
 
 
 def test_raisons_non_disponible(corpus):
-    assert _fiche(corpus, "las_nanterre")["sante"]["capacites_universite"]["raison"] == sante.RAISON_SANS_FACULTE
+    # C1 (lot PASS/LAS, 10/10) : plus de « faculté partenaire non identifiée » ; une LAS hors du panel dit « hors du panel ».
+    assert _fiche(corpus, "las_nanterre")["sante"]["capacites_universite"]["raison"] == sante.RAISON_HORS_PANEL
     assert _fiche(corpus, "pass_grenoble")["sante"]["capacites_universite"]["raison"] == sante.RAISON_HORS_PANEL
     orsay = _fiche(corpus, "pass_orsay")["sante"]["capacites_universite"]
     assert orsay["statut"] == "non_disponible" and orsay["source"]["urls_consultees"]

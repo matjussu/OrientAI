@@ -1,4 +1,12 @@
 {
   "regle": "Contrat Métiers v0.5, section 15 : une baisse de couverture (valeur, ou master qui passe de complet à en attente) n'est permise que si elle est écrite ici avant la construction, avec son motif et le message de décision. Forme d'une ligne : {\"valeur\": \"<section>|<clé>|<champ>\" ou \"registre|<licence>|<master>\", \"ancienne\": ..., \"nouvelle\": ..., \"motif\": \"...\", \"decision\": \"message de Matteo\"}.",
-  "baisses": []
+  "baisses": [
+    {
+      "valeur": "par_type_entree|autre|fiches",
+      "ancienne": 13,
+      "nouvelle": 10,
+      "motif": "B31 (lot PASS/LAS, ordre 2026-10-10-0815) : les fiches « CUPGE - » et les 2 BTS en apprentissage typés « autre » sont retypés cupge et bts ; reclassement, pas une perte : cupge passe de 11 à 19, et « atteignent_un_metier » reste 0 pour autre comme pour cupge (mesuré le 10/10 sur 943d7a1d9d2d et 3b0cd297de49). Écrite APRÈS la première construction de la base du lot, quand la garde l'a signalée : écart à la règle « avant la construction », dit au point d'étape.",
+      "decision": "Matteo 11956 (B31 avec la prochaine base) et 12041 (go sur la base neuve du lot PASS/LAS)"
+    }
+  ]
 }

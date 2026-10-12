@@ -152,6 +152,7 @@ class _OutilsCorpus:
     def __init__(self, recherche="mixte"):
         self.recherche, self._corpus = recherche, Corpus()
         self.index, self.par_id = [], {}
+        self.metiers_v06 = False        # comme Outils.__init__ : chercher_connaissance le lit (lot PASS/LAS, D-3)
 
     @property
     def corpus(self):

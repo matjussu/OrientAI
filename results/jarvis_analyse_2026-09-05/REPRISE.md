@@ -16,6 +16,94 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 12/10/2026, vers 10h : avant le go de prod PASS/LAS, relevé du §1, témoin d'image joué, procédure corrigée, AUCUN geste de prod
+
+**Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`, `/health` à 0 écart avec les empreintes de main).
+Session neuve après /clear, session-resume de Jarvis ; go de Jarvis pour les points ci-dessous, sans geste de prod.
+- Déploiement actif : **6de47062**, redeploy du même commit 5d5b92da (image reconstruite, digest 200161de ; b26c87ad
+  REMOVED), le 10/10 à 20h48 Paris. Origine non établie, hors de cette machine (WSL éteint du 10/10 11:42 au 11/10
+  23:51, journalctl relu par Jarvis) ; `/health` identique. Jarvis demande à Matteo.
+- Piège trouvé au relevé : le worktree n'est pas lié à Railway, et la base du checkout lié (`~/projets/OrientIA`) est
+  a49826ee3c9f. Le §4 tel qu'écrit (chemin relatif) aurait téléversé cette base. Procédure corrigée : commandes
+  railway depuis le dossier lié, chemins absolus du worktree, sha256sum avant l'upload sur le chemin exact (base
+  3b0cd297de49, manifeste 990c7eff0498) ; la tête ne s'écrit plus en dur (relevée au §1, sha complet).
+- §3 joué sur `git archive a4bb747f` : positif 0 écart sur 9 clés ; négatif refusé (« 943d7a1d9d2d au lieu de
+  3b0cd297de49 ») ; 11 chaînes attendues des appels hors ligne présentes ; B47 vide, levier `effectif_cohorte_lu`
+  rouge dans la même image.
+- Script des témoins réels écrit et testé à sec (`results/demo/2026-10-12-pass-las-prod-temoins/`, 6 scénarios, deux
+  leviers vus rougir).
+- Suite : go de Matteo relayé par Jarvis, puis procédure à partir du §2.
+
+## 12/10/2026, fin de matinée : rebanc PASS/LAS joué, correctifs du rebanc commités, AUCUN geste de prod
+
+**Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`). Branche `feat/lot-pass-las` ; `src_v2_sha` du lot
+**1f5a81990e68** (git archive de a54ed096 ; d3d02d57d1fa au rebanc), base **3b0cd297de49**, prompt et corpus inchangés.
+- Rebanc unique (go de Matteo 12065, option A) : 75 tours sur 75, **2,637578 USD** (plafond 4,20), rapport
+  `results/demo/2026-10-10-pass-las-eclaireur/RAPPORT-rebanc.md` (67093969) : K0 à K4, K6, K7 tenus sur 3 passes, K5
+  2 sur 3, 0 régression prépas (K6 rejoué, chercher_connaissance compris).
+- Correctifs (go de Matteo 12069), un commit chacun : B47 dans l'extracteur du vérificateur (4b44ff80), S6 places de
+  l'autre voie et passerelles (b670f26d), F-HSAN-02 définition citée de L612-3, IV dans lire_fiche (1c6af795, 863
+  fiches non sélectives sur 1 004, au-delà de PASS/LAS).
+- Vérifié (`docs/couverture/pass_las/mesures/`, lanceur `lancer_preuves_correctifs_rebanc.sh`) : suite complète 4 576
+  verts ; vérificateur sur les 75 tours 5/3/3 -> 0/0/0 ; 251 appels, 28 changent, 0 AUTRE ; archives hors lot 0 phrase
+  changée ; revérifié par Jarvis (empreinte, suite ciblée, leviers, rejeu du vérificateur).
+- BACKLOG : B47 corrigé, B49 à B55 ouverts. Suite : procédure de prod (base neuve, dossier neuf + variable), exécutée
+  par une session neuve sur go de Matteo.
+
+## 12/10/2026, matin : correctifs D-1 à D-3 de l'éclaireur PASS/LAS commités (reprise après le crash WSL du 10/10), AUCUN appel payant
+
+**Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`). Branche `feat/lot-pass-las` du worktree
+`~/projets/OrientIA-wt-metiers` ; `src_v2_sha` du lot **d3d02d57d1fa** (git archive de 1eec2feb ; a76e834fce8c à
+l'éclaireur), base **3b0cd297de49**, prompt et corpus inchangés. Détail : `docs/couverture/pass_las/POINT-ETAPE-code.md`,
+section « Correctifs de l'éclaireur ».
+- Éclaireur du 10/10 (go 12046 puis 12050, plafond 1,20) : 13 tours, **0,907182 USD** facturés, S1.2 non joué ;
+  rapport `results/demo/2026-10-10-pass-las-eclaireur/RAPPORT.md` (50e5d712), JSON bruts commités (0b6d4634).
+- Correctifs (feu vert de Jarvis, conditions 1 à 3) : D-1 chaque chiffre affiché déclaré (années exceptées, B47) ; D-2
+  kiné après une 1re année STS/STAPS, les deux moitiés de l'arrêté du 17/01/2020 ; D-3 règles d'accès jointes par
+  `chercher_connaissance` (outil, ni prompt ni corpus) ; garde du lanceur à 0,164514 par tour.
+- Vérifié : suite complète hors ligne sur git archive **4 561 verts, 0 échec** ; rejeu de l'éclaireur 58 appels,
+  21 changent, 0 inattendu, 7 phrases retirées sur 7 passeraient ; revérifié par Jarvis (empreinte, suite ciblée 121,
+  classement à l'octet).
+- Suite : **rebanc unique sur go budget de Matteo** (prévision `prevision_rebanc.json` : 3 passes 3,50 USD prévus, 4,18
+  au maximum mesuré par question ; 2 passes 2,34 / 2,78 ; au-dessus du plafond D8 de 2,60) ; puis procédure de prod
+  (base neuve : dossier neuf + variable). Backlog ouvert : B47 (année lue comme effectif, correctif du vérificateur en
+  petit lot séparé), B48 (écart des SHA256SUMS).
+
+## 10/10/2026, fin de matinée : lot PASS/LAS CODÉ (go de Matteo 12041), point d'étape avant l'éclaireur, AUCUN appel payant
+
+**Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`). Branche `feat/lot-pass-las` du worktree
+`~/projets/OrientIA-wt-metiers`, tête après b8c69cb9 ; `src_v2_sha` du lot **a76e834fce8c** (39eec1ef1647 avant le conditionnel du maillon « pour qui »), base NEUVE **3b0cd297de49**
+(canonique **38c6f29d2d17**), installée dans `data/processed/` du worktree ; copies dans
+`~/projets/_orientai-ref/pass-las-2026-10-10/bases/` (prod 943d et lot 38c6). Détail : `docs/couverture/pass_las/POINT-ETAPE-code.md`.
+- Décisions : 12041 (D1 à D9) ; D5 précisé par Jarvis (annexes SIES à plat dans `src/v2`, base = le par-fiche seulement).
+- Construction : sorties dans le scratchpad (`data/processed/formations_etape_b2.json` est un LIEN vers le dépôt
+  principal) ; script `construire.sh` (corpus A, B-1, B-2, puis base), témoin : le code de main redonne `f6caa8588d94`.
+- Vérifié : B-5 0 écart hors liste ; rejeu 1 780 appels, 173 changent, 0 inattendu ; suite hors ligne 4 545 verts.
+- Suite : point d'étape à Jarvis ; éclaireur sur go (`results/demo/2026-10-10-pass-las-eclaireur/jouer.py`, plan
+  `pass_las_e`, plafond 0,70) ; puis rebanc unique ; procédure de prod à écrire (base neuve : dossier neuf + variable).
+
+## 10/10/2026, matin : conception du lot PASS/LAS rendue (ordre 2026-10-10-0815), RIEN DE CODÉ, rien de payant
+
+**Prod inchangée** (v2i, `src_v2_sha edd5e5192553`, base `943d7a1d9d2d`, `main` = `2dfc1f78`). Branche
+`feat/lot-pass-las` (worktree `~/projets/OrientIA-wt-metiers`), conception : `docs/couverture/pass_las/CONCEPTION-lot-pass-las.md`,
+mesures rejouables dans `docs/couverture/pass_las/mesures/`, rapports de sources dans `docs/couverture/pass_las/sources/`,
+bruts sous `data/raw/pass_las/` (hors git, `SHA256SUMS` commité).
+- **Fait qui change le lot** : réforme « licence portail santé » annoncée pour la rentrée 2027 (dossier de presse MESR
+  du 22/09/2026, relu par moi et par Jarvis), **aucun texte au JO au 10/10**. Les élèves de terminale 2026-2027 entrent
+  dans le système annoncé ; les 800 fiches décrivent PASS/LAS session 2026. D1 (option A recommandée : maillon « pour
+  qui » dans chaque sortie).
+- État de départ : `metiers` 0/800, `suites` 0/800 ; `lire_fiche` sert passage national et réforme 800/800, places de
+  2e année 216/800. Bloc « Accès santé » des fiches Parcoursup en cache : 720/800 (filières candidatables, lien des
+  places, rattachement des LAS).
+- Test d'accès sur `2dfc1f78` (57 cas) : rouges A1 à A8, C1 (raison « faculté partenaire non identifiée » fausse sur
+  24 LAS de Poitiers et Strasbourg). Archives : 24 questions, aucune jouée en v2h/v2i ; défauts R1 à R7.
+- Sources : règles en vigueur déjà dans le corpus servi mais non rendues (R631-1-1, deux candidatures) ; tableur SIES
+  NF 2025-31 (par majeure de LAS, mention, devenir) ; échantillon de 10 universités : capacités 8 oui, taux 0, licences
+  toutes fermées (D4).
+- Décisions D1 à D9 pour Matteo, plafonds sur mesure (option B : éclaireur 0,70, rebanc 2,60, témoins 0,40, total 3,70).
+- BACKLOG : B41 (veille réforme), B42 (Strasbourg), B43 (défauts rares), B44 (SISE).
+- Suite : validation de Matteo, puis collecte des textes manquants, base neuve (B31), code, K0 hors ligne.
+
 ## 09/10/2026, 19h40 Paris : lot prépas EN PROD (merge 5d5b92da, déploiement b26c87ad), 4 témoins réels sans rouge
 
 **Prod** : v2i, `src_v2_sha edd5e5192553`, base inchangée `943d7a1d9d2d` / `f6caa8588d94` (`base_c_20261008_b16b17/`),

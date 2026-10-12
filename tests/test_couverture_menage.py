@@ -29,7 +29,9 @@ BASE = Path(os.environ.get("METIERS_BASE", RACINE / "data/processed/base_etape_c
 # C6 : fiches reliées à un diplôme de métier_lu qu'aucun type filtrable n'atteint, relevées le 09/10 sur 943d7a1d9d2d.
 # Défaut de la donnée (type « autre » pour un BTS en apprentissage), rapporté à Jarvis, en attente de Matteo. La liste ne
 # peut que se vider : une exception redevenue atteignable rougit aussi.
-EXCEPTIONS_TYPE_RELIE = {"psup_app:45640", "psup_app:45918"}
+# B31 corrigé dans la base du lot PASS/LAS (10/10) : les 2 BTS en apprentissage typés « autre » sont typés bts, ils
+# sont atteignables ; l'exception nommée devient vide, et le test rougirait si l'un redevenait inatteignable.
+EXCEPTIONS_TYPE_RELIE: set[str] = set()
 
 
 def _base_cs() -> bool:
@@ -80,7 +82,7 @@ def chercher(x, **a):
 
 
 # ── C1 (T1, B24) : pré-filtre sans plafond ────────────────────────────────────────────────
-TEMOINS_T1 = [({"intitule_contient": "CIEL", "types": ["bts"]}, 458),
+TEMOINS_T1 = [({"intitule_contient": "CIEL", "types": ["bts"]}, 459),   # 458 + psup_app:45918 (B31, lot PASS/LAS)
               ({"intitule_contient": "Services numériques aux organisations", "limite": 50}, 39),
               ({"intitule_contient": "licence professionnelle"}, 4),
               ({"intitule_contient": "MPSI", "types": ["cpge"], "limite": 5}, 124)]
@@ -108,7 +110,7 @@ def test_c1_plus_de_contradiction_zero_tronque(v2i):
 
 def test_c1_la_liste_rendue_reste_limitee(v2i):
     r = v2i.executer("chercher_formations", {"intitule_contient": "CIEL", "types": ["bts"], "limite": 5})
-    assert len(r.ids) == 5 and r.meta["tronque"] and r.meta["nb_resultats"] == 458
+    assert len(r.ids) == 5 and r.meta["tronque"] and r.meta["nb_resultats"] == 459   # B31 : + psup_app:45918
 
 
 def test_c1_levier_prefiltre_plafonne(v2i, levier):
@@ -194,7 +196,7 @@ def test_c5_lister_valeurs_type_v2h(v2h):
 def test_c5_levier_types_figes(v2i, levier):
     levier("types_figes")
     v = _valeurs_type(v2i)
-    assert v["autre"] == 140 and v["master"] == 480
+    assert v["autre"] == 129 and v["master"] == 480     # B31 (lot PASS/LAS) : 140 - 11 fiches retypées
 
 
 # ── C6 (T2) : chaque fiche d'un diplôme relié est atteignable par un type filtrable ───────

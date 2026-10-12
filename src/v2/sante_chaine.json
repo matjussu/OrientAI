@@ -1,0 +1,596 @@
+{
+ "_commande": "python -m src.collect.sante_chaine src/v2",
+ "sources": {
+  "code_education": {
+   "organisme": "Légifrance (copie codes.droit.org, à jour au 01/10/2026)",
+   "libelle": "Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024)",
+   "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/",
+   "licence": "texte officiel",
+   "releve": "2026-10-10",
+   "bruts": {
+    "code-education-codes-droit-org-lastup-2026-10-01.xml": "822d91cd210e273911df0272f44f2c6209185a78e1f6ded9c56736d952c69341"
+   }
+  },
+  "code_education_l612": {
+   "organisme": "Légifrance (copie codes.droit.org, à jour au 01/10/2026)",
+   "libelle": "Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi n° 2025-1249 du 22/12/2025)",
+   "url": "https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml",
+   "licence": "texte officiel",
+   "releve": "2026-10-10",
+   "bruts": {
+    "code-education-codes-droit-org-lastup-2026-10-01.xml": "822d91cd210e273911df0272f44f2c6209185a78e1f6ded9c56736d952c69341"
+   }
+  },
+  "code_sante": {
+   "organisme": "Légifrance (copie codes.droit.org, à jour au 01/10/2026)",
+   "libelle": "Code de la santé publique, articles L4131-1, L4141-3, L4151-5, L4221-2, L4321-2 et L4321-3",
+   "url": "https://codes.droit.org/payloads/Code%20de%20la%20sant%C3%A9%20publique.xml",
+   "licence": "texte officiel",
+   "releve": "2026-10-10",
+   "bruts": {
+    "code-sante-publique-codes-droit-org.xml": "03db008913e007d6356f7bf6c5576e43f759cda445b9d3e56a9733723827a5bc"
+   }
+  },
+  "arrete_2019": {
+   "organisme": "Légifrance",
+   "libelle": "Arrêté du 4 novembre 2019 relatif à l'accès aux formations de médecine, de pharmacie, d'odontologie et de maïeutique (consolidé)",
+   "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000039309386",
+   "licence": "texte officiel",
+   "releve": "2026-10-10",
+   "bruts": {
+    "legifrance-arrete-2019-11-04-consolide-releve-2026-10-10.txt": "09106c256e13bc5cd6c708cf5fceb2b5a2d97312767e74f28858dd2aad1bb2ac"
+   }
+  },
+  "arrete_ifmk": {
+   "organisme": "Légifrance",
+   "libelle": "Arrêté du 17 janvier 2020 relatif à l'admission dans les instituts préparant au diplôme d'État de masseur-kinésithérapeute (consolidé au 20/12/2025)",
+   "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000041429244",
+   "licence": "texte officiel",
+   "releve": "2026-10-10",
+   "bruts": {
+    "legifrance-arretes-kine-2020-01-17-consolide-et-2025-12-11-releve-2026-10-10.txt": "ac8be363c5dbb91bcf3bd19bc0117aea332261ea02df6141208fe6453bd2cbc0"
+   }
+  },
+  "dp_rentree_2026": {
+   "organisme": "Ministère de l'Enseignement supérieur",
+   "libelle": "Dossier de presse « Rentrée universitaire 2026 », section « Simplifier l'accès aux études de santé » (22/09/2026)",
+   "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/rentree26_dp_A4_220926_DIGITAL_BD_0.pdf",
+   "licence": "etalab-2.0 (pied de page du site du ministère)",
+   "releve": "2026-10-10",
+   "bruts": {
+    "mesr-dp-rentree-universitaire-2026-sept.pdf": "217000602b2a4302c54f8fd27a887fdb0b1660e18e12d0ac288fc0e164d816d0"
+   }
+  },
+  "dp_reforme_2026_04": {
+   "organisme": "Ministère de l'Enseignement supérieur et ministère de la Santé",
+   "libelle": "Dossier de presse « La réforme de la première année : vers une simplification de l'accès aux études de santé » (17/04/2026)",
+   "url": "https://www.enseignementsup-recherche.gouv.fr/fr/la-reforme-de-la-premiere-annee-vers-une-simplification-de-l-acces-aux-etudes-de-sante-101337",
+   "licence": "etalab-2.0 (pied de page du site du ministère)",
+   "releve": "2026-10-10",
+   "bruts": {
+    "dp_sante_2027.pdf": "87e80215efae9c4f22460f2a5e170c08f6f5aa1521d00bd16d08e2a1429f4b47"
+   }
+  },
+  "sies": {
+   "organisme": "MESRE-SIES",
+   "libelle": "Note Flash n°31 (novembre 2025), parcours et réussite des étudiants en première année d'études de santé, session 2024, et son tableur",
+   "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf",
+   "licence": "Licence Ouverte (page du SIES)",
+   "releve": "2026-10-10",
+   "bruts": {
+    "nf-sies-2025-31-tableaux-et-graphiques.xlsx": "9b7597b93fcd40b8127eceb9abd8230989d1a2d316e4982a3d48af0ce3a952c1",
+    "nf-sies-2025-31.pdf": "bd4e38d26f30ce23333642f117f75898fb8a10c12c43d832cd7f11b0b0f355c1"
+   }
+  },
+  "unistra": {
+   "organisme": "Université de Strasbourg, faculté de médecine",
+   "libelle": "Accès aux études de santé (pages de la faculté et de l'université, relevées le 10/10/2026)",
+   "url": "https://med.unistra.fr/formations/acces-aux-etudes-de-sante",
+   "licence": "reproduction substantielle interdite (mentions légales) : deux faits résumés, lien seulement",
+   "releve": "2026-10-10"
+  }
+ },
+ "reforme": {
+  "statut": "annoncée, aucun texte publié au Journal officiel au 10/10/2026 (recherche Légifrance du 10/10/2026)",
+  "releve": "2026-10-10",
+  "citations": [
+   {
+    "source": "dp_rentree_2026",
+    "texte": "La première année de « licence portail santé » se structurera autour de trois blocs d’enseignement : → Bloc Santé (24 – 30 ECTS) → Bloc Disciplinaire (24 – 30 ECTS) → Bloc Transversal (6 – 12 ECTS)"
+   },
+   {
+    "source": "dp_rentree_2026",
+    "texte": "Les modalités de sélection évoluent, avec deux candidatures possibles : en fin de première année et en fin de deuxième année de licence."
+   },
+   {
+    "source": "dp_rentree_2026",
+    "texte": "Ces nouveautés entreront en vigueur à la rentrée universitaire 2027 et feront l’objet de nouvelles modalités sur Parcoursup, où il faudra indiquer comme vœu principal « réforme de la première année », avec un sous-vœu disciplinaire."
+   },
+   {
+    "source": "dp_reforme_2026_04",
+    "texte": "Redoublement autorisé une fois."
+   }
+  ]
+ },
+ "regles": [
+  {
+   "cle": "pass",
+   "titre": "Le PASS est le « 2° » de R631-1",
+   "source": "code_education",
+   "article": "R631-1",
+   "citation": "2° Une année de formation du premier cycle de l'enseignement supérieur spécialement proposée par les universités comportant une unité de formation et de recherche de médecine, de pharmacie, d'odontologie, une structure de formation en maïeutique ou une composante qui assure ces formations au sens de l'article L. 713-4. Cette année permet aux étudiants d'accéder soit aux formations de médecine, de pharmacie, d'odontologie ou de maïeutique, soit à d'autres formations conduisant à la délivrance de diplômes permettant l'exercice des professions d'auxiliaire médical mentionnées dans le livre III de la quatrième partie du code de la santé publique, soit à des formations conduisant à un diplôme national de licence."
+  },
+  {
+   "cle": "las",
+   "titre": "La LAS est le « 1° » de R631-1 (une licence)",
+   "source": "code_education",
+   "article": "R631-1",
+   "citation": "1° Une formation du premier cycle de l'enseignement supérieur dans les conditions prévues au I de l'article R. 631-1-1 et de l'article R. 631-1-2 et conduisant à un diplôme national de licence dispensée dans une université comportant ou non une unité de formation et de recherche de médecine, de pharmacie, d'odontologie, une structure de formation en maïeutique ou une composante qui assure ces formations au sens de l'article L. 713-4 ;"
+  },
+  {
+   "cle": "deux_candidatures",
+   "titre": "Deux candidatures en tout",
+   "source": "code_education",
+   "article": "R631-1-1",
+   "citation": "Tout candidat peut présenter deux fois sa candidature pour une admission dans les formations de médecine, de pharmacie, d'odontologie ou de maïeutique sous réserve d'avoir validé au moins 60 crédits ECTS supplémentaires lors de sa seconde candidature."
+  },
+  {
+   "cle": "pass_epuise",
+   "titre": "L'inscription en PASS compte comme une chance",
+   "source": "code_education",
+   "article": "R631-1-1",
+   "citation": "L'inscription dans un parcours relevant de la catégorie mentionnée au 2° du I de l'article R. 631-1 épuise une des possibilités de candidature, que l'étudiant ait ou non obtenu 60 crédits ECTS et qu'il ait ou non eu la possibilité de déposer sa candidature pour une admission dans les formations de médecine, de pharmacie, d'odontologie ou de maïeutique."
+  },
+  {
+   "cle": "credits",
+   "titre": "Crédits exigés pour candidater",
+   "source": "code_education",
+   "article": "R631-1-1",
+   "citation": "Les candidats doivent avoir obtenu au moins 10 crédits ECTS dans des unités d'enseignement relevant du domaine de la santé."
+  },
+  {
+   "cle": "derogation",
+   "titre": "Troisième candidature : dérogation seulement",
+   "source": "code_education",
+   "article": "R631-1-1",
+   "citation": "Une dérogation permettant une troisième candidature justifiée par une situation exceptionnelle de l'étudiant peut être accordée par le président de l'université sur proposition du ou des directeurs concernés des unités de formation et de recherche"
+  },
+  {
+   "cle": "pass_contenu",
+   "titre": "Ce que comprend un PASS",
+   "source": "arrete_2019",
+   "article": "art. 3",
+   "citation": "au moins 30 crédits ECTS relevant du domaine de la santé incluant les 10 crédits ECTS définis au II de l'article 1 du présent arrêté ; - au moins 10 crédits ECTS dans des unités d'enseignement disciplinaires au choix de l'étudiant et, pour les élèves des écoles du service de santé des armées, après accord de l'autorité militaire, parmi l'offre de formation proposée par l'université et conçues pour permettre la poursuite d'études dans des diplômes nationaux de licence ;"
+  },
+  {
+   "cle": "une_universite",
+   "titre": "Une seule université par filière et par an",
+   "source": "arrete_2019",
+   "article": "art. 6",
+   "citation": "Un candidat ne peut présenter sa candidature pour une admission dans une même formation de médecine, de pharmacie, d'odontologie ou de maïeutique que dans une seule université au cours de la même année universitaire."
+  },
+  {
+   "cle": "poursuite_apres_pass",
+   "titre": "Après un PASS validé sans admission : poursuite proposée dans la mention suivie",
+   "source": "code_education",
+   "article": "R631-1",
+   "citation": "Les universités proposent aux candidats ayant validé le parcours de formation mentionné au 2°, mais ne poursuivant pas en deuxième année d'une formation de médecine, de pharmacie, d'odontologie ou de maïeutique, une poursuite d'études dans un ou plusieurs parcours de formation relevant du 1°. Cette poursuite d'études est proposée dans la mention suivie lors du parcours de formation antérieur, sous réserve des capacités d'accueil de l'université."
+  },
+  {
+   "cle": "auxiliaire_medical",
+   "titre": "Après une 1re année validée : formations paramédicales possibles, sauf kiné",
+   "source": "code_education",
+   "article": "R631-1",
+   "citation": "les étudiants qui ont validé une première année du parcours de formation antérieur mentionné au 1° ou au 2° mais qui ne poursuivent pas en deuxième année d'une formation de médecine, de pharmacie, d'odontologie ou de maïeutique peuvent être admis, dans des conditions prévues par arrêté des ministres chargés de l'enseignement supérieur et de la santé, dans une formation d'une durée minimale de trois ans conduisant à la délivrance de diplômes permettant l'exercice des professions d'auxiliaire médical mentionnées au livre III de la quatrième partie du code de la santé publique, à l'exception de la profession de masseur-kinésithérapeute."
+  },
+  {
+   "cle": "pas_de_redoublement_pass",
+   "titre": "Année non validée : réorientation, redoublement seulement en LAS, sans candidature",
+   "source": "code_education",
+   "article": "R631-1",
+   "citation": "Les étudiants inscrits dans une formation relevant du 1° ou du 2° du I qui ne valident pas leur première année peuvent se réorienter ou, pour les étudiants inscrits dans une formation relevant du 1° du I, demander un redoublement. Cette réorientation ou ce redoublement ne peut être effectué au sein d'une première année d'un des parcours de formation mentionnés aux 1° et 2° du I. Le redoublement est effectué au sein de la mention de licence correspondante sans possibilité de suivre ni de valider les crédits ECTS relevant du domaine de la santé. En cas de validation de cette année de réorientation ou de redoublement, la poursuite d'études peut être effectuée en deuxième année d'une formation mentionnée au 1° du I. Ces étudiants ne peuvent pas déposer une candidature pour l'accès en deuxième ou troisième année du premier cycle des formations de médecine, pharmacie, odontologie ou maïeutique à la fin de cette année de réorientation ou de redoublement."
+  },
+  {
+   "cle": "kine_pass_50",
+   "titre": "Kinésithérapie : au plus la moitié des places pour les PASS",
+   "source": "arrete_ifmk",
+   "article": "art. 2",
+   "citation": "Le nombre total d'étudiants admis au titre du I-2° de l'article 1er ne peut excéder 50 % du nombre de places autorisé par institut de formation."
+  },
+  {
+   "cle": "kine_sans_credits",
+   "titre": "Kinésithérapie : 10 crédits santé non exigés après une 1re année STS ou STAPS",
+   "source": "arrete_ifmk",
+   "article": "art. 1, I-1°",
+   "citation": "1° Les étudiants ayant validé une première année universitaire d'une formation du premier cycle de l'enseignement supérieur telle que définie au 1° de l'article R. 631-1 du code de l'éducation. Lorsque cette formation ne relève pas du domaine \" sciences, technologies, santé \" ou de la mention \" sciences et techniques des activités physiques et sportives \", les candidats doivent avoir obtenu les 10 crédits ECTS minimaux dans des unités d'enseignement relevant du domaine de la santé définis au I de l'article R. 631-1-1 du code de l'éducation ;"
+  },
+  {
+   "cle": "kine_parcours_publies",
+   "titre": "Kinésithérapie : l'université publie les parcours d'accès",
+   "source": "arrete_ifmk",
+   "article": "art. 1, II",
+   "citation": "II. - Dans le cadre de la procédure nationale de préinscription pour l'accès dans les formations initiales du premier cycle de l'enseignement supérieur, les universités indiquent, sur la plateforme Parcoursup et sur leur site internet, l'ensemble des parcours de formation permettant l'accès en deuxième année d'études en vue de l'obtention du diplôme d'Etat de masseur-kinésithérapeute."
+  },
+  {
+   "cle": "non_selective_en_tension",
+   "titre": "Formation non sélective : inscriptions quand les candidatures dépassent les places",
+   "source": "code_education_l612",
+   "article": "art. L612-3, IV",
+   "citation": "IV.-Pour l'accès aux formations autres que celles prévues au VI, lorsque le nombre de candidatures excède les capacités d'accueil d'une formation, les inscriptions sont prononcées par le président ou le directeur de l'établissement dans la limite des capacités d'accueil, au regard de la cohérence entre, d'une part, le projet de formation du candidat, les acquis de sa formation antérieure et ses compétences et, d'autre part, les caractéristiques de la formation."
+  }
+ ],
+ "metiers": [
+  {
+   "filiere": "medecine",
+   "metier": "médecin",
+   "diplome": "le diplôme français d'Etat de docteur en médecine",
+   "article": "L4131-1",
+   "source": "code_sante",
+   "citation": "Les titres de formation exigés en application du 1° de l'article L. 4111-1 sont pour l'exercice de la profession de médecin : 1° Soit le diplôme français d'Etat de docteur en médecine ;"
+  },
+  {
+   "filiere": "pharmacie",
+   "metier": "pharmacien",
+   "diplome": "le diplôme français d'Etat de docteur en pharmacie",
+   "article": "L4221-2",
+   "source": "code_sante",
+   "citation": "Sous réserve des dispositions des articles L. 4221-4 et L. 4221-5, les diplômes, certificats ou autres titres mentionnés au 1° de l'article L. 4221-1 sont le diplôme français d'Etat de docteur en pharmacie ou de pharmacien."
+  },
+  {
+   "filiere": "odontologie",
+   "metier": "chirurgien-dentiste",
+   "diplome": "le diplôme français d'Etat de docteur en chirurgie dentaire",
+   "article": "L4141-3",
+   "source": "code_sante",
+   "citation": "Les titres de formation exigés en application du 1° de l'article L. 4111-1 sont pour l'exercice de la profession de chirurgien-dentiste : 1° Soit le diplôme français d'Etat de docteur en chirurgie dentaire ;"
+  },
+  {
+   "filiere": "maieutique",
+   "metier": "sage-femme",
+   "diplome": "le diplôme français d'Etat de docteur en maïeutique",
+   "article": "L4151-5",
+   "source": "code_sante",
+   "citation": "Les titres de formation exigés en application du 1° de l'article L. 4111-1 sont pour l'exercice de la profession de sage-femme : 1° Soit le diplôme français d'Etat de sage-femme, pour les étudiants ayant débuté la deuxième année du premier cycle des études de maïeutique avant le 1er septembre 2024 ; 1° bis Soit le diplôme français d'Etat de docteur en maïeutique ;"
+  },
+  {
+   "filiere": "kinesitherapie",
+   "metier": "masseur-kinésithérapeute",
+   "diplome": "le diplôme d'Etat de masseur-kinésithérapeute",
+   "article": "L4321-2 et L4321-3",
+   "source": "code_sante",
+   "citation": "Peuvent exercer la profession de masseur-kinésithérapeute les personnes titulaires d'un diplôme, certificat ou titre mentionné aux articles L. 4321-3 et L. 4321-4 (L4321-3 :) Le diplôme d'Etat de masseur-kinésithérapeute est délivré après des études préparatoires et des épreuves dont la durée et le programme sont fixés par décret."
+  }
+ ],
+ "national": {
+  "portee": "national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)",
+  "source": "sies",
+  "par_voie": {
+   "PASS": {
+    "medecine": {
+     "valeur": 29.43,
+     "cellule": "Tableau 1!E6"
+    },
+    "maieutique": {
+     "valeur": 2.41,
+     "cellule": "Tableau 1!E7"
+    },
+    "odontologie": {
+     "valeur": 3.62,
+     "cellule": "Tableau 1!E8"
+    },
+    "pharmacie": {
+     "valeur": 7.9,
+     "cellule": "Tableau 1!E9"
+    },
+    "kinesitherapie": {
+     "valeur": 4.16,
+     "cellule": "Tableau 1!E10"
+    },
+    "ensemble_1_ou_2_ans": {
+     "valeur": 47.51,
+     "cellule": "Tableau 1!E12"
+    },
+    "en_1_an": {
+     "valeur": 33.75,
+     "cellule": "Tableau 1!E13"
+    },
+    "en_2_ans": {
+     "valeur": 13.76,
+     "cellule": "Tableau 1!E14"
+    }
+   },
+   "LAS": {
+    "medecine": {
+     "valeur": 14.05,
+     "cellule": "Tableau 1!F6"
+    },
+    "maieutique": {
+     "valeur": 1.21,
+     "cellule": "Tableau 1!F7"
+    },
+    "odontologie": {
+     "valeur": 2.15,
+     "cellule": "Tableau 1!F8"
+    },
+    "pharmacie": {
+     "valeur": 3.94,
+     "cellule": "Tableau 1!F9"
+    },
+    "kinesitherapie": {
+     "valeur": 4.39,
+     "cellule": "Tableau 1!F10"
+    },
+    "ensemble_1_ou_2_ans": {
+     "valeur": 25.74,
+     "cellule": "Tableau 1!F12"
+    },
+    "en_1_an": {
+     "valeur": 19.47,
+     "cellule": "Tableau 1!F13"
+    },
+    "en_2_ans": {
+     "valeur": 6.27,
+     "cellule": "Tableau 1!F14"
+    }
+   }
+  },
+  "deux_ans": "Pour 100 bacheliers 2022 inscrits en PASS ou en L.AS, 29 ont été admis en un an. Parmi les 71 qui n’ont pas été admis, 18 poursuivent en 1ère ou en 2ème année de L.AS et peuvent se présenter de nouveau aux examens d’accès en 2ème année de MMOPK ; ils sont ainsi 8 à être admis en MMOPK l’année suivante.",
+  "par_majeure_las": {
+   "portee": "national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES), L.AS seulement, par secteur disciplinaire de la majeure",
+   "ne_dit_pas": "que choisir cette discipline augmente les chances : le taux observé reflète aussi le profil des étudiants qui la choisissent",
+   "lignes": [
+    {
+     "discipline": "ADMINISTRATION ECONOMIQUE ET SOCIALE (A.E.S.)",
+     "admis_1_ou_2_ans": {
+      "valeur": 7,
+      "cellule": "Annexe 2 !B5"
+     }
+    },
+    {
+     "discipline": "DROIT - SCIENCES POLITIQUES",
+     "admis_1_ou_2_ans": {
+      "valeur": 7,
+      "cellule": "Annexe 2 !B6"
+     }
+    },
+    {
+     "discipline": "PLURI DROIT - SCIENCES ECONOMIQUES - AES",
+     "admis_1_ou_2_ans": {
+      "valeur": 7.8,
+      "cellule": "Annexe 2 !B7"
+     }
+    },
+    {
+     "discipline": "SCIENCES ECONOMIQUES - GESTION (HORS A.E.S.)",
+     "admis_1_ou_2_ans": {
+      "valeur": 18.8,
+      "cellule": "Annexe 2 !B8"
+     }
+    },
+    {
+     "discipline": "LANGUES",
+     "admis_1_ou_2_ans": {
+      "valeur": 19.1,
+      "cellule": "Annexe 2 !B9"
+     }
+    },
+    {
+     "discipline": "S.T.A.P.S.",
+     "admis_1_ou_2_ans": {
+      "valeur": 22.1,
+      "cellule": "Annexe 2 !B10"
+     }
+    },
+    {
+     "discipline": "PLURI SCIENCES",
+     "admis_1_ou_2_ans": {
+      "valeur": 22.3,
+      "cellule": "Annexe 2 !B11"
+     }
+    },
+    {
+     "discipline": "SCIENCES FONDAMENTALES ET APPLICATIONS",
+     "admis_1_ou_2_ans": {
+      "valeur": 24.3,
+      "cellule": "Annexe 2 !B12"
+     }
+    },
+    {
+     "discipline": "SCIENCES HUMAINES ET SOCIALES",
+     "admis_1_ou_2_ans": {
+      "valeur": 27,
+      "cellule": "Annexe 2 !B13"
+     }
+    },
+    {
+     "discipline": "LETTRES - SCIENCES DU LANGAGE - ARTS",
+     "admis_1_ou_2_ans": {
+      "valeur": 31.4,
+      "cellule": "Annexe 2 !B14"
+     }
+    },
+    {
+     "discipline": "SCIENCES DE LA VIE, DE LA TERRE ET DE L'UNIVERS",
+     "admis_1_ou_2_ans": {
+      "valeur": 34.8,
+      "cellule": "Annexe 2 !B15"
+     }
+    },
+    {
+     "discipline": "ENSEMBLE",
+     "admis_1_ou_2_ans": {
+      "valeur": 25.74,
+      "cellule": "Annexe 2 !B16"
+     }
+    }
+   ]
+  },
+  "devenir": {
+   "portee": "national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)",
+   "citations": [
+    "22 % des étudiants de L.AS non admis à poursuivre des études de santé sont en 3ème année d’études deux ans après leur première inscription contre 12 % en PASS.",
+    "Lecture : Sur 100 bacheliers 2022 inscrits en PASS ou en L.AS à la rentrée 2022, 29 ont été admis en 2ème année de MMOPK l'année suivante, 18 poursuivent en 1ère ou en 2ème année de L.AS, 40 se réorientent soit vers des licences hors L.AS (30), soit vers des formations en soins infirmiers - IFSI (5), soit vers d'autres formations (5) et enfin 13 sortent de l'enseignement supérieur."
+   ]
+  },
+  "profil": {
+   "portee": "national, néo-bacheliers inscrits en 2022 en 1re année de santé, session 2024 (MESRE-SIES)",
+   "ecart": "le sommaire du tableur écrit « néo-bacheliers 2021 » pour l'annexe 6 ; la feuille, son champ et ses totaux (47,51 et 25,74, égaux au Tableau 1 de la cohorte 2022) disent 2022",
+   "ne_dit_pas": "une chance personnelle ; ces taux décrivent des groupes d'étudiants",
+   "lignes": [
+    {
+     "groupe": "sexe",
+     "caracteristique": "Femme",
+     "PASS_1_ou_2_ans": {
+      "valeur": 46.7,
+      "cellule": "Annexe 6!I5"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 26.1,
+      "cellule": "Annexe 6!J5"
+     }
+    },
+    {
+     "groupe": "sexe",
+     "caracteristique": "Homme",
+     "PASS_1_ou_2_ans": {
+      "valeur": 49.3,
+      "cellule": "Annexe 6!I6"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 25.1,
+      "cellule": "Annexe 6!J6"
+     }
+    },
+    {
+     "groupe": "bac",
+     "caracteristique": "Bac scientifique",
+     "PASS_1_ou_2_ans": {
+      "valeur": 48.4,
+      "cellule": "Annexe 6!I8"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 28,
+      "cellule": "Annexe 6!J8"
+     }
+    },
+    {
+     "groupe": "bac",
+     "caracteristique": "Autres Bac",
+     "PASS_1_ou_2_ans": {
+      "valeur": 6,
+      "cellule": "Annexe 6!I9"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 3.9,
+      "cellule": "Annexe 6!J9"
+     }
+    },
+    {
+     "groupe": "mention",
+     "caracteristique": "TB",
+     "PASS_1_ou_2_ans": {
+      "valeur": 79.3,
+      "cellule": "Annexe 6!I12"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 66.5,
+      "cellule": "Annexe 6!J12"
+     }
+    },
+    {
+     "groupe": "mention",
+     "caracteristique": "B",
+     "PASS_1_ou_2_ans": {
+      "valeur": 51.8,
+      "cellule": "Annexe 6!I13"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 39.8,
+      "cellule": "Annexe 6!J13"
+     }
+    },
+    {
+     "groupe": "mention",
+     "caracteristique": "AB",
+     "PASS_1_ou_2_ans": {
+      "valeur": 22.2,
+      "cellule": "Annexe 6!I14"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 17.2,
+      "cellule": "Annexe 6!J14"
+     }
+    },
+    {
+     "groupe": "mention",
+     "caracteristique": "Sans mention",
+     "PASS_1_ou_2_ans": {
+      "valeur": 4.5,
+      "cellule": "Annexe 6!I15"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 3,
+      "cellule": "Annexe 6!J15"
+     }
+    },
+    {
+     "groupe": "origine sociale",
+     "caracteristique": "Très favorisée",
+     "PASS_1_ou_2_ans": {
+      "valeur": 57.6,
+      "cellule": "Annexe 6!I18"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 34.4,
+      "cellule": "Annexe 6!J18"
+     }
+    },
+    {
+     "groupe": "origine sociale",
+     "caracteristique": "Favorisée",
+     "PASS_1_ou_2_ans": {
+      "valeur": 42.4,
+      "cellule": "Annexe 6!I19"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 24.1,
+      "cellule": "Annexe 6!J19"
+     }
+    },
+    {
+     "groupe": "origine sociale",
+     "caracteristique": "Assez défavorisée",
+     "PASS_1_ou_2_ans": {
+      "valeur": 35.2,
+      "cellule": "Annexe 6!I20"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 18.9,
+      "cellule": "Annexe 6!J20"
+     }
+    },
+    {
+     "groupe": "origine sociale",
+     "caracteristique": "Défavorisée",
+     "PASS_1_ou_2_ans": {
+      "valeur": 22.5,
+      "cellule": "Annexe 6!I21"
+     },
+     "LAS_1_ou_2_ans": {
+      "valeur": 10.6,
+      "cellule": "Annexe 6!J21"
+     }
+    }
+   ]
+  }
+ },
+ "strasbourg": {
+  "etablissement": "Université de Strasbourg",
+  "source": "unistra",
+  "note": "À Strasbourg, ni PASS ni LAS au sens habituel : l'accès aux études de santé pour un néo-bachelier passe par la Licence Sciences pour la santé (ses parcours sont les fiches « LAS » de Parcoursup). Selon l'université, un PASS ou une LAS validé dans une autre université ne permet pas d'entrer en 2e année à Strasbourg.",
+  "urls": [
+   "https://med.unistra.fr/formations/acces-aux-etudes-de-sante",
+   "https://acces-etudes-sante.unistra.fr/fr/formation/sinformer/acceder-aux-etudes-sante"
+  ]
+ }
+}

@@ -88,6 +88,8 @@ SABOTAGES = {
     "alternance": "un lien d'alternance supprimé",
     "table_orpheline": "une table que l'audit ne connaît pas ajoutée à la base",
     "concordance_valeur": "un chiffre de page publique modifié (+1) : candidats ayant postulé de psup:7596",
+    "b31_prefixe_partout": "B31 : les règles de type sur l'intitulé passent en tête (798 PASS et LAS deviennent licence)",
+    "sante_bloc_h4_seul": "lot PASS/LAS : bloc « Accès santé » lu sur le titre h4 seul (64 pages perdues au 10/10)",
 }
 
 # Noms officiels des enveloppes d'insertion du corpus (contrat B v1.2) : InserJeunes (lycée pro, BTS) et
@@ -150,23 +152,37 @@ class RegleType:
     fili: str
     motif_type: re.Pattern | None
     type: str
+    motif_intitule: re.Pattern | None = None
 
 
-def charger_types(p: Path = TABLE_TYPES) -> list[RegleType]:
+def charger_types(p: Path = TABLE_TYPES, sabotage: str | None = None) -> list[RegleType]:
+    """Règles dans l'ordre de la table. B31 (lot PASS/LAS) : une règle peut lire l'intitulé (colonne `intitule`) ; ces
+    règles sont rangées juste avant T99 et ne typent donc que ce qui tomberait en « autre ». Levier de l'audit
+    `b31_prefixe_partout` : elles passent en tête, et retypent 798 PASS et LAS en licence (mesure du 10/10)."""
     regles = []
     for r in lire_csv(p):
         motif = None if r["type_formation"] == "*" else re.compile(r["type_formation"])
-        regles.append(RegleType(r["regle"], r["fili"], motif, r["type"]))
+        intitule = re.compile(r["intitule"]) if r.get("intitule") else None
+        regles.append(RegleType(r["regle"], r["fili"], motif, r["type"], intitule))
+    if sabotage == "b31_prefixe_partout":
+        regles = [r for r in regles if r.motif_intitule] + [r for r in regles if not r.motif_intitule]
     return regles
 
 
-def type_court(regles: list[RegleType], fili: str | None, type_formation: str | None) -> str:
+def type_court(regles: list[RegleType], fili: str | None, type_formation: str | None, intitule: str | None = None) -> str:
+    return regle_de_type(regles, fili, type_formation, intitule).type
+
+
+def regle_de_type(regles: list[RegleType], fili: str | None, type_formation: str | None,
+                  intitule: str | None = None) -> RegleType:
     for r in regles:
         if r.fili != "*" and r.fili != fili:
             continue
         if r.motif_type is not None and not r.motif_type.search(type_formation or ""):
             continue
-        return r.type
+        if r.motif_intitule is not None and not r.motif_intitule.search(intitule or ""):
+            continue
+        return r
     raise ValueError(f"aucune règle de type pour {fili!r} / {type_formation!r}")  # T99 attrape tout
 
 
@@ -226,9 +242,11 @@ class Constructeur:
     def __init__(self, corpus: list[dict], sabotage: str | None = None, avec_verrou: bool = True):
         self.corpus = corpus
         self.sabotage = sabotage
-        self.types = charger_types()
+        self.types = charger_types(sabotage=sabotage)
+        self.types_sans_intitule = [r for r in charger_types() if r.motif_intitule is None]
         self.champs = charger_champs()
         self.l = Lignes()
+        self.fautes_lot: dict[str, list] = {"T-B31-PREFIXE": [], "T-SANTE-BLOC": []}   # lot PASS/LAS
         self.verrou = charger_verrou() if avec_verrou else {}
         self._charger_bruts()
 
@@ -251,12 +269,12 @@ class Constructeur:
     def _charger_pages(self) -> None:
         """Relevé des pages publiques, vérifié fichier par fichier contre le manifeste versionné (comme les bruts
         verrouillés : un sha divergent lève avant toute écriture)."""
-        from src.collect.pages_publiques import lire_mm, lire_psup, pourcentage_affiche, texte_page
+        from src.collect.pages_publiques import lire_acces_sante, lire_mm, lire_psup, pourcentage_affiche, texte_page
         self.lire_mm, self.pourcentage = lire_mm, pourcentage_affiche
         m = json.loads(MANIFESTE_PAGES.read_text(encoding="utf-8"))
         self.releve_pages = m["bilan"]
         self.manifeste_pages = m["manifeste"]
-        self.pages_psup, self.pages_mm, self.presentes = {}, {}, {}
+        self.pages_psup, self.pages_mm, self.presentes, self.pages_sante = {}, {}, {}, {}
         for nom, e in self.manifeste_pages.items():
             if not e.get("sha256"):
                 continue
@@ -266,6 +284,9 @@ class Constructeur:
             if nom.startswith("psup/"):
                 h = corps.decode("utf-8", errors="replace")
                 self.pages_psup[nom[5:-5]] = (lire_psup(h), e["releve_le"])
+                # Lot PASS/LAS : bloc « Accès santé » (lu sur le HTML, titre h3 ou h4) et son témoin (la chaîne).
+                self.pages_sante[nom[5:-5]] = (lire_acces_sante(h, h4_seul=self.sabotage == "sante_bloc_h4_seul"),
+                                               "Accès santé" in h, e["releve_le"])
                 self.presentes[nom[5:-5]] = bool(self._EN_TETE_SESSION.search(texte_page(h)))
             else:
                 self.pages_mm[nom[3:-5]] = (json.loads(corps).get("content", []), e["releve_le"])
@@ -295,7 +316,7 @@ class Constructeur:
         raison_absente = None if lu is not None else self._raison_page_absente(f"psup/{cod}.html")
         for nom, c in self.champs.items():
             officiel = par_espace(c["nom_officiel"]).get(espace, "")
-            if not officiel.startswith(PREFIXE_PAGE):
+            if not officiel.startswith(PREFIXE_PAGE) or nom.startswith("sante."):   # santé : sante_page (lot PASS/LAS)
                 continue
             if nom == "fiche_publique_annee_en_cours":
                 if lu is None:
@@ -453,7 +474,13 @@ class Constructeur:
         espace = "psup" if f["source"] == "parcoursup" else "psup_app"
         cod = f["cod_aff_form"]
         id_ = f"{espace}:{cod}"
-        type_ = type_court(self.types, f.get("fili_code"), f.get("type_formation"))
+        regle = regle_de_type(self.types, f.get("fili_code"), f.get("type_formation"), f.get("nom"))
+        type_ = regle.type
+        if regle.motif_intitule is not None:
+            # B31 : une règle sur l'intitulé ne doit typer qu'une fiche que les autres règles rangent en « autre ».
+            sans = type_court(self.types_sans_intitule, f.get("fili_code"), f.get("type_formation"))
+            if sans != "autre":
+                self.fautes_lot["T-B31-PREFIXE"].append((f"{f['source']}:{f.get('cod_aff_form')}", sans, type_))
         filiere = (f.get("filiere_detaillee") or "")
         apprentissage = 1 if espace == "psup_app" else 0
         if filiere.endswith(SUFFIXE_APPRENTISSAGE):
@@ -476,6 +503,7 @@ class Constructeur:
         self.insertion(f, id_)
         if type_ in ("pass", "las"):
             self.sante(f, id_)
+            self.sante_page(id_, cod)
 
     def lieu_postbac(self, f: dict, id_: str, espace: str) -> None:
         dep = f.get("code_departement")
@@ -720,6 +748,37 @@ class Constructeur:
         else:
             self.l.valeur.append(_v(id_, "sante.reforme_2027", SANS_SESSION, statut="non_disponible",
                                     raison=(env or {}).get("raison") or "champ absent de la fiche du corpus", portee="nationale"))
+
+    def sante_page(self, id_: str, cod: str) -> None:
+        """Lot PASS/LAS (ordre 2026-10-10-0815, D5) : filières candidatables et lien de la page des places, lus dans le
+        bloc « Accès santé » de la fiche Parcoursup de la session en cours. Contrôle T-SANTE-BLOC : une page qui contient
+        la chaîne « Accès santé » sans bloc lu est une faute (le motif h4 seul en perdait 64, mesure du 10/10)."""
+        bloc, chaine, releve_le = self.pages_sante.get(cod, (None, False, None))
+        ident = f"g_ta_cod={cod};libelle=bloc Accès santé"
+        if bloc is None:
+            if chaine:
+                self.fautes_lot["T-SANTE-BLOC"].append((id_, "chaîne « Accès santé » présente, bloc non lu"))
+            raison = ("la fiche Parcoursup n'a pas de bloc « Accès santé »" if releve_le
+                      else self._raison_page_absente(f"psup/{cod}.html"))
+            for champ in ("sante.filieres_candidatables", "sante.lien_places_mmopk"):
+                self.l.valeur.append(_v(id_, champ, "2026", statut="non_disponible", raison=raison,
+                                        source_id="page_publique_parcoursup", identifiant=ident))
+            return
+        mill = f"relevé du {releve_le[:10]}"
+        if bloc["filieres"]:
+            self.l.valeur.append(_v(id_, "sante.filieres_candidatables", "2026", texte=" ; ".join(bloc["filieres"]),
+                                    source_id="page_publique_parcoursup", millesime=mill, identifiant=ident))
+        else:
+            self.l.valeur.append(_v(id_, "sante.filieres_candidatables", "2026", statut="non_disponible",
+                                    raison="le bloc « Accès santé » ne nomme aucune filière",
+                                    source_id="page_publique_parcoursup", identifiant=ident))
+        if bloc["lien_places"]:
+            self.l.valeur.append(_v(id_, "sante.lien_places_mmopk", "2026", texte=bloc["lien_places"],
+                                    source_id="page_publique_parcoursup", millesime=mill, identifiant=ident))
+        else:
+            self.l.valeur.append(_v(id_, "sante.lien_places_mmopk", "2026", statut="non_disponible",
+                                    raison="le bloc « Accès santé » ne donne pas de lien vers les places",
+                                    source_id="page_publique_parcoursup", identifiant=ident))
 
     # ── masters (brut MonMaster 2025 verrouillé)
     def masters(self) -> None:
@@ -1145,6 +1204,7 @@ def main(argv: list[str] | None = None) -> int:
         if sabotage_socle:
             graphe_debouches.saboter(con, sabotage_socle)
         fautes, alarmes = graphe_debouches.controler(con, refs)
+        fautes.update({k: v[:5] for k, v in c.fautes_lot.items() if v})       # lot PASS/LAS : B31, bloc santé
         alarmes = constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + metiers.alarmes + alarmes
         if not refs.derive:
             fautes["T-DERIVE"] = [("référence de dérive absente : la construire par --ecrire-reference-derive",)]

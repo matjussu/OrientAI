@@ -1,0 +1,24 @@
+{
+ "code_avant": "/tmp/claude-1000/-home-matteo-linux-projets/c23a7211-6da7-439a-a41a-8d7f4672fd5c/scratchpad/k6/main/src/v2/outils.py",
+ "code_apres": "/tmp/claude-1000/-home-matteo-linux-projets/c23a7211-6da7-439a-a41a-8d7f4672fd5c/scratchpad/k6/tete/src/v2/outils.py",
+ "comptes": {
+  "P chercher_connaissance identique": 13,
+  "P chercher_formations identique": 2,
+  "P lire_fiche identique": 7,
+  "P metiers identique": 6,
+  "P mettre_a_jour_profil identique": 3,
+  "P suites identique": 45,
+  "P trouver_formation identique": 12,
+  "S chercher_connaissance change": 30,
+  "S chercher_connaissance identique": 2,
+  "S chercher_formations identique": 11,
+  "S lire_fiche change": 27,
+  "S metiers change": 9,
+  "S metiers identique": 3,
+  "S mettre_a_jour_profil identique": 20,
+  "S suites change": 47,
+  "S trouver_formation identique": 14
+ },
+ "appels_P": 88,
+ "changes_P": []
+}
