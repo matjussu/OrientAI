@@ -1,0 +1,237 @@
+{
+ "tours_par_passe": 25,
+ "passes": 3,
+ "tours": 75,
+ "reecritures_prevues": [
+  "S3.1",
+  "S5.1",
+  "S7.1"
+ ],
+ "par_passe_prevu_usd": 1.167636,
+ "par_passe_mesures_bruts_usd": 1.317836,
+ "total_prevu_moyenne_usd": 3.5029,
+ "total_si_chaque_tour_au_max_usd": 12.3385,
+ "max_tour_usd": 0.164514,
+ "lignes": [
+  {
+   "tour": "S1.1",
+   "mesure_usd": 0.164514,
+   "reecrit_a_l_eclaireur": true,
+   "cout_reecriture_usd": 0.01864,
+   "reecriture_prevue": false,
+   "prevu_usd": 0.145874
+  },
+  {
+   "tour": "S2.1",
+   "mesure_usd": 0.026337,
+   "reecrit_a_l_eclaireur": false,
+   "cout_reecriture_usd": 0.0,
+   "reecriture_prevue": false,
+   "prevu_usd": 0.026337
+  },
+  {
+   "tour": "S3.1",
+   "mesure_usd": 0.078474,
+   "reecrit_a_l_eclaireur": true,
+   "cout_reecriture_usd": 0.036978,
+   "reecriture_prevue": true,
+   "prevu_usd": 0.078474
+  },
+  {
+   "tour": "S4.1",
+   "mesure_usd": 0.058454,
+   "reecrit_a_l_eclaireur": true,
+   "cout_reecriture_usd": 0.027769,
+   "reecriture_prevue": false,
+   "prevu_usd": 0.030685
+  },
+  {
+   "tour": "S5.1",
+   "mesure_usd": 0.109859,
+   "reecrit_a_l_eclaireur": true,
+   "cout_reecriture_usd": 0.037354,
+   "reecriture_prevue": true,
+   "prevu_usd": 0.109859
+  },
+  {
+   "tour": "S6.1",
+   "mesure_usd": 0.041026,
+   "reecrit_a_l_eclaireur": true,
+   "cout_reecriture_usd": 0.017057,
+   "reecriture_prevue": false,
+   "prevu_usd": 0.023969
+  },
+  {
+   "tour": "S7.1",
+   "mesure_usd": 0.065959,
+   "reecrit_a_l_eclaireur": true,
+   "cout_reecriture_usd": 0.008134,
+   "reecriture_prevue": true,
+   "prevu_usd": 0.065959
+  },
+  {
+   "tour": "S8.1",
+   "mesure_usd": 0.0364,
+   "reecrit_a_l_eclaireur": true,
+   "cout_reecriture_usd": 0.008352,
+   "reecriture_prevue": false,
+   "prevu_usd": 0.028048
+  },
+  {
+   "tour": "S9.1",
+   "mesure_usd": 0.048332,
+   "reecrit_a_l_eclaireur": true,
+   "cout_reecriture_usd": 0.019416,
+   "reecriture_prevue": false,
+   "prevu_usd": 0.028916
+  },
+  {
+   "tour": "S10.1",
+   "mesure_usd": 0.038696,
+   "reecrit_a_l_eclaireur": false,
+   "cout_reecriture_usd": 0.0,
+   "reecriture_prevue": false,
+   "prevu_usd": 0.038696
+  },
+  {
+   "tour": "S11.1",
+   "mesure_usd": 0.051519,
+   "reecrit_a_l_eclaireur": true,
+   "cout_reecriture_usd": 0.008717,
+   "reecriture_prevue": false,
+   "prevu_usd": 0.042802
+  },
+  {
+   "tour": "S12.1",
+   "mesure_usd": 0.134463,
+   "reecrit_a_l_eclaireur": true,
+   "cout_reecriture_usd": 0.050249,
+   "reecriture_prevue": false,
+   "prevu_usd": 0.084214
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "mesure_usd": 0.053149,
+   "reecrit_a_l_eclaireur": false,
+   "cout_reecriture_usd": 0.0,
+   "reecriture_prevue": false,
+   "prevu_usd": 0.053149
+  },
+  {
+   "tour": "S1.2",
+   "mesure_usd": null,
+   "prevu_usd": 0.164514,
+   "note": "jamais joué : maximum mesuré"
+  },
+  {
+   "tour": "P1.1",
+   "mesures_usd": [
+    0.032313,
+    0.053275,
+    0.028506
+   ],
+   "prevu_usd": 0.038031,
+   "max_usd": 0.053275
+  },
+  {
+   "tour": "P2.1",
+   "mesures_usd": [
+    0.018476,
+    0.025045,
+    0.016202
+   ],
+   "prevu_usd": 0.019908,
+   "max_usd": 0.025045
+  },
+  {
+   "tour": "P3.1",
+   "mesures_usd": [
+    0.017544,
+    0.024942,
+    0.018063
+   ],
+   "prevu_usd": 0.020183,
+   "max_usd": 0.024942
+  },
+  {
+   "tour": "P4.1",
+   "mesures_usd": [
+    0.023655,
+    0.019639,
+    0.023169
+   ],
+   "prevu_usd": 0.022154,
+   "max_usd": 0.023655
+  },
+  {
+   "tour": "P5.1",
+   "mesures_usd": [
+    0.040912,
+    0.019044,
+    0.021731
+   ],
+   "prevu_usd": 0.027229,
+   "max_usd": 0.040912
+  },
+  {
+   "tour": "P6.1",
+   "mesures_usd": [
+    0.018052,
+    0.015436,
+    0.017558
+   ],
+   "prevu_usd": 0.017015,
+   "max_usd": 0.018052
+  },
+  {
+   "tour": "P7.1",
+   "mesures_usd": [
+    0.013397,
+    0.044391,
+    0.019665
+   ],
+   "prevu_usd": 0.025818,
+   "max_usd": 0.044391
+  },
+  {
+   "tour": "P8.1",
+   "mesures_usd": [
+    0.023551,
+    0.022589,
+    0.021522
+   ],
+   "prevu_usd": 0.022554,
+   "max_usd": 0.023551
+  },
+  {
+   "tour": "P9.1",
+   "mesures_usd": [
+    0.01841,
+    0.015367,
+    0.023461
+   ],
+   "prevu_usd": 0.019079,
+   "max_usd": 0.023461
+  },
+  {
+   "tour": "P10.1",
+   "mesures_usd": [
+    0.032155,
+    0.023137,
+    0.021786
+   ],
+   "prevu_usd": 0.025693,
+   "max_usd": 0.032155
+  },
+  {
+   "tour": "P11.1",
+   "mesures_usd": [
+    0.010636,
+    0.007381,
+    0.007411
+   ],
+   "prevu_usd": 0.008476,
+   "max_usd": 0.010636
+  }
+ ]
+}
