@@ -1,0 +1,6 @@
+{
+ "mesure": "rejeu des 1 832 appels archivés : sorties sur de0392a2 + 77eb9bed44c5 contre ed1184ff + 9b47dad5f5e5 (12/10)",
+ "appels_changes": {"lire_fiche": 148},
+ "lignes_changees": {"D4_libelle_national": 1506, "D1_raison_master": 0, "autre": 0},
+ "note": "Aucun appel archivé ne lit l'un des 27 masters de D-1 : la correction D-1 est prouvée sur la base (tests/test_lot_insertion.py, test_d1_*, rouge sur 68ab218c61f8, vert sur 5b35c7eeebe1), pas par le rejeu."
+}
