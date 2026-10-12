@@ -125,7 +125,9 @@ def test_insertion_des_masters_rendue_par_ses_seuls_liens_valides():
     raisons = {r[0] for r in con.execute("SELECT v.raison FROM valeur v JOIN formation f ON f.id = v.id "
                                          "WHERE f.type = 'master' AND v.champ = 'insertion' AND v.id NOT IN "
                                          "(SELECT de FROM lien WHERE regle_id = 'paysage_mention_master')")}
-    assert raisons == {"insertion des masters non collectée (l'étape B-1 couvre le post-bac)"}
+    # Lot insertion, D-1 de l'éclaireur (go de Matteo 12124) : la raison d'avant le graphe, que ce test exigeait, était
+    # fausse ; les masters sans lien portent la cause mesurée (masters_sans_ligne_68ab218c61f8.json).
+    assert raisons == {fil.RAISONS_MASTER["mention_absente"], fil.RAISONS_MASTER["etablissement_absent"]}
 
 
 def test_extraction_versionnee_porte_ses_temoins():
