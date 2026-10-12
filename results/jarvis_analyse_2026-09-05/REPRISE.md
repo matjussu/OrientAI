@@ -16,6 +16,24 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 12/10/2026, vers 10h : avant le go de prod PASS/LAS, relevé du §1, témoin d'image joué, procédure corrigée, AUCUN geste de prod
+
+**Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`, `/health` à 0 écart avec les empreintes de main).
+Session neuve après /clear, session-resume de Jarvis ; go de Jarvis pour les points ci-dessous, sans geste de prod.
+- Déploiement actif : **6de47062**, redeploy du même commit 5d5b92da (image reconstruite, digest 200161de ; b26c87ad
+  REMOVED), le 10/10 à 20h48 Paris. Origine non établie, hors de cette machine (WSL éteint du 10/10 11:42 au 11/10
+  23:51, journalctl relu par Jarvis) ; `/health` identique. Jarvis demande à Matteo.
+- Piège trouvé au relevé : le worktree n'est pas lié à Railway, et la base du checkout lié (`~/projets/OrientIA`) est
+  a49826ee3c9f. Le §4 tel qu'écrit (chemin relatif) aurait téléversé cette base. Procédure corrigée : commandes
+  railway depuis le dossier lié, chemins absolus du worktree, sha256sum avant l'upload sur le chemin exact (base
+  3b0cd297de49, manifeste 990c7eff0498) ; la tête ne s'écrit plus en dur (relevée au §1, sha complet).
+- §3 joué sur `git archive a4bb747f` : positif 0 écart sur 9 clés ; négatif refusé (« 943d7a1d9d2d au lieu de
+  3b0cd297de49 ») ; 11 chaînes attendues des appels hors ligne présentes ; B47 vide, levier `effectif_cohorte_lu`
+  rouge dans la même image.
+- Script des témoins réels écrit et testé à sec (`results/demo/2026-10-12-pass-las-prod-temoins/`, 6 scénarios, deux
+  leviers vus rougir).
+- Suite : go de Matteo relayé par Jarvis, puis procédure à partir du §2.
+
 ## 12/10/2026, fin de matinée : rebanc PASS/LAS joué, correctifs du rebanc commités, AUCUN geste de prod
 
 **Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`). Branche `feat/lot-pass-las` ; `src_v2_sha` du lot

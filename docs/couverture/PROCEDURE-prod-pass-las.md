@@ -1,4 +1,4 @@
-# Mise en prod du lot PASS/LAS : PROCÉDURE ÉCRITE, NON EXÉCUTÉE
+# Mise en prod du lot PASS/LAS : PROCÉDURE ÉCRITE ; SECTION 3 JOUÉE LE 12/10, AUCUN GESTE DE PROD
 
 Ordre 2026-10-10-0815. Écrite le 12/10/2026 par Claudette, sans aucun geste de prod, sur la demande de Jarvis (après
 le rebanc, go de Matteo 12065, et les correctifs du rebanc, go 12069). Forme reprise de `PROCEDURE-prod-b16-b17.md`,
@@ -15,9 +15,10 @@ si un geste de prod a déjà eu lieu).
 
 ## 0. Ce que la PR embarque
 
-PR de `feat/lot-pass-las` vers `main`. Au 12/10 : tête **76dd0425** (poussée), `origin/main` **2dfc1f78**, ancêtre de
-la branche ; 101 fichiers, dont 11 sous `src/` (`git diff --stat origin/main HEAD -- src/`). `src/**` est surveillé par
-Railway : le merge déploie.
+PR de `feat/lot-pass-las` vers `main`. La tête ne s'écrit pas en dur ici : c'est **la tête relevée au §1, sha
+complet**, reprise telle quelle dans la description de la PR et dans `--match-head-commit`. `origin/main` **2dfc1f78**,
+ancêtre de la branche ; 11 fichiers sous `src/` (`git diff --name-only origin/main <tête> -- src/`), le total des
+fichiers se relève au §1 (102 sur a4bb747f, le 12/10). `src/**` est surveillé par Railway : le merge déploie.
 
 - **Code servi** (`src/v2`, sous `src_v2_sha`) :
   - `src/v2/sante.py` et `src/v2/sante_chaine.json` (à plat) : la chaîne d'une voie santé (pour qui, la voie, ce que la
@@ -42,14 +43,17 @@ Railway : le merge déploie.
 
 ## 1. État à relever avant le go (lecture seule)
 
+Commandes `railway` lancées depuis `~/projets/OrientIA` (dossier lié), jamais depuis le worktree : il n'est pas lié
+(« No linked project found », relevé le 12/10), et il ne se lie pas (pas de `railway link`).
+
 | Fait | Commande | Attendu (relevé à refaire le jour J) |
 |---|---|---|
 | Prod | `curl -s https://orientia-api-production.up.railway.app/health` | bloc `v2` : v2i, `src_v2_sha` edd5e5192553, prompt 733f41e451a5, base `943d7a1d9d2d` / `f6caa8588d94`, corpus fd3d2ac321f1 ; `mistral_cle` actif |
 | `ORIENTIA_BASE_C_PATH` | `railway variables --json` (lire ce nom seulement, jamais filtrer par préfixe) | `data/embeddings/base_c_20261008_b16b17/base_etape_c.sqlite` |
-| Déploiement actif | `railway deployment list` | `b26c87ad` (merge 5d5b92da) ou son successeur ; noter son id |
+| Déploiement actif | `railway deployment list` | `6de47062` au 12/10 (ou son successeur) ; noter son id. C'est un redeploy du même commit 5d5b92da (image reconstruite, digest 200161de ; `b26c87ad` REMOVED), le 10/10 à 20h48 Paris, origine non établie, hors de cette machine (WSL éteint du 10/10 11:42 au 11/10 23:51, journalctl relu par Jarvis) ; `/health` identique |
 | Volume | `railway volume files --volume orientia-api-volume list /` | `base_c_20261008_b16b17/` présent ; `base_c_20261012_passlas/` absent |
 | `main` | `git fetch && git rev-parse origin/main` | 2dfc1f78, ancêtre de la tête ; sinon merger `main` dans la branche, suite et CI vertes à nouveau, empreinte relue |
-| Tête | `git rev-parse origin/feat/lot-pass-las` | 76dd0425 ou un descendant qui ne touche pas `src/` (sinon : empreinte à relever de nouveau) |
+| Tête | `git rev-parse origin/feat/lot-pass-las` (sha complet, à noter : c'est lui que reprennent la PR et `--match-head-commit`) ; `git diff --stat origin/main <tête> \| tail -1` | un descendant de a54ed096 (dernier commit qui touche `src/`) qui ne touche pas `src/` : `git diff --name-only a54ed096 <tête> -- src/` vide (sinon : empreinte à relever de nouveau) |
 | Dépôt | `gh repo view --json visibility` | PRIVATE |
 
 ## 2. PR et CI (aucun déploiement)
@@ -60,6 +64,19 @@ Railway : le merge déploie.
 2. CI verte sur cette tête (`gh pr checks <n>`). Témoin : tous les checks au vert sur le sha de tête complet.
 
 ## 3. Témoin d'image (gratuit, avant tout geste Railway)
+
+> **Joué le 12/10 vers 09h55 Paris, avant le go, sur go de Jarvis**, sur `git archive a4bb747f` (image
+> `sha256:62cb0842`). Les commits suivants ne touchent ni `src/`, ni `data/procedures/`, ni les prompts, ni
+> `requirements.lock`, seuls fichiers que le `Dockerfile` copie : l'image de la tête finale est la même construction.
+> 1. Build réussi.
+> 2. Positif : `/health` v2 `ok: true`, v2i, 1f5a81990e68, 3b0cd297de49 / 38c6f29d2d17, 733f41e451a5, fd3d2ac321f1 :
+>    **0 écart sur 9 clés** avec `empreintes_attendues.json` de la branche.
+> 3. Négatif (943d7a1d9d2d au même chemin) : `ok: false`, « ce n'est pas le cerveau mesuré : base_sha256 =
+>    943d7a1d9d2d au lieu de 3b0cd297de49 ».
+> 4. Appels hors ligne par le service construit comme en prod (`src.api.v2.demarrer()`) : les 11 chaînes attendues
+>    présentes (S6 : 4, F-HSAN-02 : 3, D-3 : 2, D-2 : 2) ; B47 : 0 effectif, et le levier `effectif_cohorte_lu` dans la
+>    même image fait revenir 2022 comme effectif (le vide est discriminant). Un témoin positif tenté sur une phrase
+>    libre (« 276 étudiants... ») rendait 0 aussi : il ne prouvait rien, c'est le levier qui tient lieu de témoin.
 
 Sur la tête de la PR, `git archive` dans un dossier jetable (hors worktree), conteneur sans réseau :
 1. `docker build -t orientia-passlas:<tête courte> .` Témoin : build réussi.
@@ -87,23 +104,31 @@ Sur la tête de la PR, `git archive` dans un dossier jetable (hors worktree), co
 
 ## 4. Base sur le volume (aucun déploiement)
 
-1. `sha256sum data/processed/base_etape_c.sqlite` (worktree) : commence par 3b0cd297de49 ; 67 014 656 octets. Copie de
-   référence : `~/projets/_orientai-ref/pass-las-2026-10-10/bases/base_lot_38c6f29d2d17.sqlite` (même sha, relu le
-   12/10).
-2. `railway volume files --volume orientia-api-volume upload data/processed/base_etape_c.sqlite
-   /base_c_20261012_passlas/base_etape_c.sqlite`, puis `data/processed/base_etape_c.manifest.json` (54 495 octets) à
-   côté, sous ce nom fixe.
-3. Témoin : `railway volume files --volume orientia-api-volume list /base_c_20261012_passlas --json` : deux fichiers,
+Commandes `railway` lancées depuis `~/projets/OrientIA` (dossier lié), jamais un chemin relatif vers une donnée : la
+base de ce checkout est une autre base (a49826ee3c9f, relevé le 12/10), un chemin relatif la téléverserait.
+
+1. `W=/home/matteo_linux/projets/OrientIA-wt-metiers` ; `sha256sum $W/data/processed/base_etape_c.sqlite` : commence
+   par 3b0cd297de49 ; 67 014 656 octets. Copie de référence :
+   `~/projets/_orientai-ref/pass-las-2026-10-10/bases/base_lot_38c6f29d2d17.sqlite` (même sha, relu le 12/10).
+2. Témoin AVANT l'upload, sur le chemin exact passé à la commande (même variable `$W`, même chaîne) :
+   `sha256sum $W/data/processed/base_etape_c.sqlite $W/data/processed/base_etape_c.manifest.json` : la base commence
+   par **3b0cd297de49**, le manifeste par **990c7eff0498** (relevés le 12/10). Un autre sha : arrêt.
+3. `railway volume files --volume orientia-api-volume upload $W/data/processed/base_etape_c.sqlite
+   /base_c_20261012_passlas/base_etape_c.sqlite`, puis `$W/data/processed/base_etape_c.manifest.json` (54 495 octets)
+   à côté, sous ce nom fixe.
+4. Témoin : `railway volume files --volume orientia-api-volume list /base_c_20261012_passlas --json` : deux fichiers,
    tailles égales aux fichiers locaux (67 014 656 et 54 495). `base_c_20261008_b16b17/` est toujours là, intact
    (même liste qu'en section 1).
 
 ## 5. Variable et merge = mise en prod, en UN déploiement
 
+Commandes `railway` lancées depuis `~/projets/OrientIA` (dossier lié), jamais un chemin relatif vers une donnée.
+
 1. Hors des minutes :15 à :35 (canary à :23).
 2. `railway variables --set ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261012_passlas/base_etape_c.sqlite
    --skip-deploys`. Témoin : `railway variables --json`, ce nom seulement, porte la nouvelle valeur ; `railway
    deployment list` : aucun déploiement nouveau (le conteneur actif garde l'ancienne variable).
-3. Aussitôt : `gh pr merge <n> --merge --match-head-commit <sha de tête COMPLET>`, CI verte sur cette tête. Témoin :
+3. Aussitôt : `gh pr merge <n> --merge --match-head-commit <sha COMPLET de la tête relevée au §1>`, CI verte sur cette tête. Témoin :
    le sha du merge, noté.
 4. `railway deployment list` jusqu'à SUCCESS du déploiement du merge (la liste fait foi, pas le statut GitHub de
    Railway). Témoin : id du déploiement, statut SUCCESS. Railway retire ensuite l'ancien déploiement : aucun retour au
@@ -114,10 +139,13 @@ Sur la tête de la PR, `git archive` dans un dossier jetable (hors worktree), co
 1. `/health` : bloc `v2` égal à `docs/prod/empreintes_attendues.json` de `main` (v2i, 1f5a81990e68, 3b0cd297de49 /
    38c6f29d2d17, 733f41e451a5, fd3d2ac321f1), `ok: true` ; `mistral_cle` actif. Rouge : un seul écart.
 2. Canary : `gh workflow run canary-answer.yml`. Témoin : run vert.
-3. Tours réels sur la prod, dans les **0,40 USD réservés aux témoins** (D8). Script à écrire dans
-   `results/demo/2026-10-1x-pass-las-prod-temoins/jouer.py` sur la forme de
-   `results/demo/2026-10-09-prepas-prod-temoins/jouer.py` (lancé par `railway run`, `scripts.prod.fumee_v2.lire_flux`,
-   arrêt si `/health` ne sert pas les empreintes du lot). **Le `cout_usd` de l'événement `done` est au tarif plein**
+3. Tours réels sur la prod, dans les **0,40 USD réservés aux témoins** (D8). Script écrit le 12/10 :
+   `results/demo/2026-10-12-pass-las-prod-temoins/jouer.py`, sur la forme de
+   `results/demo/2026-10-09-prepas-prod-temoins/jouer.py` (lancé par `railway run` depuis `~/projets/OrientIA` avec le
+   chemin absolu du script, `scripts.prod.fumee_v2.lire_flux`, arrêt si le bloc `v2` de `/health` diffère d'une seule
+   clé de `docs/prod/empreintes_attendues.json`). Testé à sec par `tester_a_sec.py` du même dossier, réseau coupé, sans
+   clé : 6 scénarios verts ; levier `ORIENTIA_SABOTAGE_TEMOINS=garde_inerte` : garde et tour sans `done` rouges ;
+   `=health_ignoree` : écart d'empreinte rouge. Un tour sans `done` compte 0,1706 (coût inconnu). **Le `cout_usd` de l'événement `done` est au tarif plein**
    (`src/api/v2.cout_usd`, sans remise de cache, lu le 12/10) : la garde compte en tarif plein. **Garde : avant chaque
    tour, arrêt si le total + 0,1706 dépasse 0,40** (0,1706 : le plus cher des 75 tours du rebanc au tarif plein, p3
    S3.1). Une conversation d'un message par témoin, dans cet ordre (les trois premiers sont exigés, le quatrième est
@@ -137,6 +165,8 @@ Sur la tête de la PR, `git archive` dans un dossier jetable (hors worktree), co
 
 Le code de la branche refuse la base de prod, le code de prod refuse la base du lot : variable et code reviennent
 ensemble.
+
+Commandes `railway` lancées depuis `~/projets/OrientIA` (dossier lié), jamais un chemin relatif vers une donnée.
 1. Branche de revert du merge (`git revert -m 1 <sha du merge>`), PR vers `main`, CI verte. Témoin : PR MERGEABLE, CI
    verte ; rien ne s'est déployé (`railway deployment list` inchangé).
 2. `railway variables --set ORIENTIA_BASE_C_PATH=data/embeddings/base_c_20261008_b16b17/base_etape_c.sqlite
