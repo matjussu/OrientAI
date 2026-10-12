@@ -43,12 +43,34 @@ rien en prod.** Branche `feat/lot-pass-las`. Critères commités avant le code :
 - **Critère 0, seconde phrase** (« à règles neutralisées, même canonique ») : non tenue telle quelle, faute de levier qui
   neutralise toutes les règles du lot ; remplacée par B-5 (0 écart hors liste), plus précise.
 
+## Correctifs de l'éclaireur (12/10/2026)
+
+Éclaireur du 10/10 : 13 tours, 0,907182 USD (`results/demo/2026-10-10-pass-las-eclaireur/RAPPORT.md`, D-1 à D-3).
+Feu vert de Jarvis pour les correctifs, hors ligne, chacun avec son test et son levier ; arbitrages du 12/10 (ligne
+kiné seulement si la question nomme la kiné ; années écartées de la déclaration, B1 ; test de garde par la vraie
+`_passe`). Chaque commit a passé sa suite ciblée sur son propre `git archive`.
+
+| Commit | Contenu | Suite ciblée |
+|---|---|---|
+| 0b6d4634 | réponses brutes de l'éclaireur | |
+| bcc3c036 | D-1, chaque chiffre affiché par la chaîne déclaré (années exceptées, B47) ; leviers `sante_valeurs_partielles`, `sante_annees_declarees` | 100 verts |
+| 7f6b93b1 | D-2, kiné après une 1re année STS ou STAPS, les deux moitiés (art. 1, I-1° et II) ; leviers `sante_kine_sans_exception`, `sante_kine_sans_condition` | 103 verts |
+| d2ed9952 | D-3, règles d'accès jointes par `chercher_connaissance` (outil ; corpus inchangé, fd3d2ac321f1), ligne kiné si la question la nomme ; leviers `sante_regles_connaissance_absentes`, `sante_kine_jointe_partout` | 108 verts |
+| 1eec2feb | garde du lanceur : marge 0,164514 (plus cher des 46 tours mesurés) ; levier `ORIENTIA_SABOTAGE_LANCEUR=marge_figee` | 64 verts |
+| 43b4b7ea | empreintes : `src_v2_sha` **d3d02d57d1fa** (git archive de 1eec2feb) | complète : 4 561 verts, 0 échec |
+| 26c1addd | rejeu : 58 appels, 21 changent, 0 inattendu ; 7 phrases retirées, 7 passeraient | |
+| 356ef571 | README des sources : 6 transcriptions de Légifrance nommées à côté de leur sha | |
+| 3511506d | BACKLOG B47 (année lue comme effectif : 3 brouillons sur 13 réécrits au code final, 0 sur 3 698 réponses archivées) et B48 | |
+| e91c1213 | prévision du rebanc (`prevision_rebanc.json`) | |
+
 ## Ce qui attend
 
 - **Go de l'éclaireur** (plafond 0,70 USD, 14 tours) : `results/demo/2026-10-10-pass-las-eclaireur/jouer.py`, plan
   `pass_las_e`. La base du lot doit être celle du worktree (`ORIENTIA_BASE_C_PATH=data/processed/base_etape_c.sqlite`,
   fichier 3b0cd297de49).
-- Puis le rebanc unique (option B, 2,60 USD), puis la procédure de prod : **base neuve** (dossier neuf sur le volume,
+- (Fait le 10/10 : éclaireur, 0,907182 USD sous 1,20 ; correctifs le 12/10, section ci-dessus.)
+- Puis le rebanc unique, sur go budget de Matteo : la prévision mesurée (3 passes 3,50 USD prévus, 4,18 au maximum par
+  question) dépasse l'option B de la conception (2,60), puis la procédure de prod : **base neuve** (dossier neuf sur le volume,
   variable `ORIENTIA_BASE_C_PATH`), à écrire avant le go de prod.
 - Limites connues : D4 a seulement (9 universités chiffrées, lien pour les autres) ; « pass culture » et formes proches
   exclues à la main de la lecture « PASS ».

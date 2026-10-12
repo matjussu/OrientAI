@@ -16,6 +16,25 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 12/10/2026, matin : correctifs D-1 à D-3 de l'éclaireur PASS/LAS commités (reprise après le crash WSL du 10/10), AUCUN appel payant
+
+**Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`). Branche `feat/lot-pass-las` du worktree
+`~/projets/OrientIA-wt-metiers` ; `src_v2_sha` du lot **d3d02d57d1fa** (git archive de 1eec2feb ; a76e834fce8c à
+l'éclaireur), base **3b0cd297de49**, prompt et corpus inchangés. Détail : `docs/couverture/pass_las/POINT-ETAPE-code.md`,
+section « Correctifs de l'éclaireur ».
+- Éclaireur du 10/10 (go 12046 puis 12050, plafond 1,20) : 13 tours, **0,907182 USD** facturés, S1.2 non joué ;
+  rapport `results/demo/2026-10-10-pass-las-eclaireur/RAPPORT.md` (50e5d712), JSON bruts commités (0b6d4634).
+- Correctifs (feu vert de Jarvis, conditions 1 à 3) : D-1 chaque chiffre affiché déclaré (années exceptées, B47) ; D-2
+  kiné après une 1re année STS/STAPS, les deux moitiés de l'arrêté du 17/01/2020 ; D-3 règles d'accès jointes par
+  `chercher_connaissance` (outil, ni prompt ni corpus) ; garde du lanceur à 0,164514 par tour.
+- Vérifié : suite complète hors ligne sur git archive **4 561 verts, 0 échec** ; rejeu de l'éclaireur 58 appels,
+  21 changent, 0 inattendu, 7 phrases retirées sur 7 passeraient ; revérifié par Jarvis (empreinte, suite ciblée 121,
+  classement à l'octet).
+- Suite : **rebanc unique sur go budget de Matteo** (prévision `prevision_rebanc.json` : 3 passes 3,50 USD prévus, 4,18
+  au maximum mesuré par question ; 2 passes 2,34 / 2,78 ; au-dessus du plafond D8 de 2,60) ; puis procédure de prod
+  (base neuve : dossier neuf + variable). Backlog ouvert : B47 (année lue comme effectif, correctif du vérificateur en
+  petit lot séparé), B48 (écart des SHA256SUMS).
+
 ## 10/10/2026, fin de matinée : lot PASS/LAS CODÉ (go de Matteo 12041), point d'étape avant l'éclaireur, AUCUN appel payant
 
 **Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`). Branche `feat/lot-pass-las` du worktree
