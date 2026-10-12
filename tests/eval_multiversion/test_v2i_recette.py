@@ -138,3 +138,37 @@ def test_reserve_par_conversation_tenue(resultats):
 def test_temoin_sans_reserve_le_meme_banc_va_plus_loin(resultats):
     lanceur.jouer(Facturee(), "lot0", "t", log=lambda *_: None, plafonds=PLAFOND)
     assert json.loads((resultats / "t/budget.json").read_text())["depense_usd"]["mistral"] > 0.30 + 3 * 0.009
+
+
+# ───────────────────────── juge : cartes figées (lecture S) et cartes du jour (lecture A) ─────────────────────────
+
+def _cartes_figees(tmp_path, sans=None):
+    from src.eval.multiversion.mesures import EXPOSITION
+    expo = json.loads(EXPOSITION.read_text(encoding="utf-8"))["conversations"]
+    cartes = {cid: f"FIGEE {cid}" for cid, c in expo.items() if c["exposees"] and cid != sans}
+    p = tmp_path / "cartes.json"
+    p.write_text(json.dumps({"cartes": cartes}), encoding="utf-8")
+    return p
+
+
+def test_cartes_figees_refusent_une_conversation_a_fiches_manquante(tmp_path):
+    from src.eval.multiversion import juge
+    with pytest.raises(SystemExit, match="V-INF-01"):
+        juge.charger_cartes_figees(_cartes_figees(tmp_path, sans="V-INF-01"))
+
+
+def test_preparer_cartes_figees_et_cartes_du_jour_par_version(tmp_path, monkeypatch):
+    from src.eval.multiversion import juge
+    monkeypatch.setattr(juge, "RESULTATS", tmp_path)
+    monkeypatch.setattr(juge, "_cartes_vertical", lambda: {"V-INF-01": ["DUJOUR V-INF-01"]})
+    tag = tmp_path / "t"
+    tag.mkdir()
+    rec = {"id": "V-INF-01", "turn": 0, "question": "q", "history": [], "answer": "réponse", "error": None}
+    for v in ("s", "a"):
+        (tag / f"{v}__vertical.jsonl").write_text(json.dumps(rec) + "\n", encoding="utf-8")
+    juge.preparer("t", "g", ("vertical",), "jj", True, _cartes_figees(tmp_path), ("a",))
+    mapping = json.loads((tag / "jj/label_mapping.json").read_text())
+    prompts = {mapping[t["oid"]]["version"]: t["prompt"] for t in json.loads(
+        (tag / "jj/lots/vertical_001.json").read_text())["taches"]}
+    assert "FIGEE V-INF-01" in prompts["s"] and "DUJOUR" not in prompts["s"]
+    assert "DUJOUR V-INF-01" in prompts["a"] and "FIGEE" not in prompts["a"]
