@@ -1,9 +1,15 @@
 #!/bin/bash
-# Preuves finales des correctifs du rebanc : rejeu des sorties d'outils (K6 du rebanc), rejeu du vérificateur sur les
+# Preuves des correctifs du rebanc (B47, S6, F-HSAN-02) : rejeu des sorties d'outils, rejeu du vérificateur sur les
 # 75 tours, lecture des effectifs dans les archives ; code avant (8f2b3dd8) et code final (a54ed096), base du lot.
+#
+#     unshare -rn bash lancer_preuves_correctifs_rebanc.sh <dossier_de_travail>
+#
+# <dossier_de_travail>/avant et <dossier_de_travail>/apres : `git archive 8f2b3dd8` et `git archive a54ed096`, avec
+# data/processed et les bruts de data/raw (hors git) liés en lecture depuis le worktree. Sorties dans <dossier_de_travail> ;
+# puis classer_correctifs_rebanc.py et comparer_b47_archives.py. Le rejeu avant redonne à l'octet les tours de
+# rejeu_rebanc_k6_d3d02d57d1fa.json (67093969).
 set -euo pipefail
-P=/tmp/claude-1000/-home-matteo-linux-projets/c23a7211-6da7-439a-a41a-8d7f4672fd5c/scratchpad/preuves
-B2=/tmp/claude-1000/-home-matteo-linux-projets/c23a7211-6da7-439a-a41a-8d7f4672fd5c/scratchpad/b2
+P=${1:?dossier de travail}
 WT=/home/matteo_linux/projets/OrientIA-wt-metiers
 R=$WT/results/demo/2026-10-10-pass-las-eclaireur
 M=$WT/docs/couverture/pass_las/mesures
@@ -15,7 +21,7 @@ ip link set lo up
 for n in avant apres; do
     cd "$P/$n"
     env -u MISTRAL_API_KEY "$PY" -I "$M/rejeu_rebanc_k6.py" "$P/$n" "$BASE" "$P/outils_$n.json" "${REP[@]}" | tail -1
-    env -u MISTRAL_API_KEY "$PY" -I "$B2/b2_rebanc.py" "$P/$n" "$BASE" "${REP[@]}" > "$P/verif_$n.json"
-    env -u MISTRAL_API_KEY "$PY" -I "$B2/b2_extraire.py" "$P/$n" "$WT" > "$P/archives_$n.json"
+    env -u MISTRAL_API_KEY "$PY" -I "$M/b47_verificateur_rebanc.py" "$P/$n" "$BASE" "${REP[@]}" > "$P/verif_$n.json"
+    env -u MISTRAL_API_KEY "$PY" -I "$M/b47_effectifs_archives.py" "$P/$n" "$WT" > "$P/archives_$n.json"
 done
 echo fini
