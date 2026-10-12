@@ -122,10 +122,13 @@ ATTENDU_V2F = {
 # 38c6f29d2d17 : prédécesseurs des BTS de santé, jeu CFA, chiffre national InserSup). Le sha du fichier change d'une
 # construction à l'autre, pas le canonique (deux constructions du 12/10 : 77eb9bed44c5 et f4717a92e9d0, même canonique) :
 # c'est CE fichier qui part sur le volume. À merger avec l'envoi de la base et la variable ORIENTIA_BASE_C_PATH, jamais avant.
+# Correctifs D-1 et D-4 de l'éclaireur (go de Matteo 12124) : base NEUVE 9b47dad5f5e5, empreinte canonique 5b35c7eeebe1,
+# construite depuis l'arbre propre de 5fb78c6b (avant 77eb9bed44c5 / 68ab218c61f8 : cause mesurée du manque d'insertion
+# de 27 masters, libellés des champs nationaux) ; src/v2 inchangé, src_v2_sha 395490e8e6d1.
 ATTENDU = {
     "src_v2_sha": "395490e8e6d1",
     "prompt_fichier_sha": "733f41e451a5",
-    "base_sha256": "77eb9bed44c58903c9b2805bc62526610d17472f1f065255e54e038989e9403c",
+    "base_sha256": "9b47dad5f5e5bd40c4913815ab6b6557e92363eab0fa5bdf614df3a929da276f",
     "corpus_sha": "fd3d2ac321f1",
 }
 ATTENDU_V2I = ATTENDU   # nom des bancs et des tests de la v2i, même objet
