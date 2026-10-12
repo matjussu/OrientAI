@@ -1,4 +1,17 @@
-# Mise en prod du lot « rendu propre » : procédure (non jouée)
+# Mise en prod du lot « rendu propre » : procédure (JOUÉE le 12/10/2026, lot en prod)
+
+> **Jouée le 12/10/2026 sur go de Matteo 12157 (conditionnel) et « merge » de Jarvis après sa vérification.**
+> - §1 (16h34) : prod conforme (395490e8e6d1 / 9b47dad5f5e5, `mistral_cle` 200, `6eafe1fe` actif).
+> - §2 : relevés dans la section 2. PR #258, tête `ca157d4b4bd7707f89440964f2919934ba894a89`, MERGEABLE, pytest vert
+>   (run 38264260680).
+> - §4 : merge **`c37a315c51820dc6414eaee728b4969a81231c5d`** (14:40:36 UTC, 16h40 Paris), passé sans refus ;
+>   déploiement **`721aed21`** SUCCESS à 16h43 (6eafe1fe en REMOVED).
+> - §5 : `/health` 0 écart sur 9 clés avec `empreintes_attendues.json` de `main` (v2i, 3a3fc50237e5, 9b47dad5f5e5 /
+>   5b35c7eeebe1, 733f41e451a5, fd3d2ac321f1), `mistral_cle` 200 ; canary vert (run 38265086212, sur c37a315c) ;
+>   témoins réels demandés par Jarvis (R1 et R3, garde 0,25 USD) : 3 tours, **0,1893 USD**, aucun rouge, tous
+>   NON DISCRIMINANTS (aucun bloc Sources au tour CIEL, MPSI nommée par le modèle), lus à la main
+>   (`results/demo/2026-10-12-rendu-prod-temoins/reponses.json`, script testé à sec avec ses trois leviers).
+>   Défaut existant vu dans la réponse MPSI, non introduit par le lot : « etc.  ; », « etc. . » (BACKLOG B70).
 
 Ordre 2026-10-12-1535. Écrite le 12/10/2026 par Claudette, sans aucun geste de prod, après la vérification de la phase 2
 par Jarvis. Forme reprise de `PROCEDURE-prod-b26-b30.md`, le dernier lot en code seul. **Elle s'exécute sur go de

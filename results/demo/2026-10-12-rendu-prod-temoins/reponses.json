@@ -1,0 +1,873 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-12T14:44:55Z",
+ "plafond_usd": 0.25,
+ "marge_usd": 0.099023,
+ "tours": [
+  {
+   "temoin": "R3-ciel.1",
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "statut": 200,
+   "latence_s": 12.41,
+   "cout_usd": 0.074282,
+   "defauts": [],
+   "verdict": "aucun défaut visible (non discriminant)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « BTS CIEL informatique et réseaux »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10053",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+       "etablissement": "Lycée Jules Ferry",
+       "ville": "Versailles",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "inserjeunes_bts"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:10053",
+         "espace": "psup",
+         "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "etablissement": "Lycée Jules Ferry",
+         "commune": "Versailles",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 15,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 29,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1840,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10053&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:10057",
+         "espace": "psup_app",
+         "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage",
+         "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+         "etablissement": "Lycée Jules Ferry",
+         "commune": "Versailles",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10057&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 10,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Voici ce que je trouve pour le BTS CIEL option A « Informatique et réseaux » du lycée Jules Ferry à Versailles :\n\n**Insertion après le diplôme** — ces chiffres sont ceux du **BTS Systèmes numériques (SN) option A « informatique et réseaux »**, le prédécesseur de ce BTS CIEL (dernière session en 2024) :\n\n- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systèmes numériques option A : informatique et réseaux)** : 50 %\n- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systèmes numériques option A : informatique et réseaux)** : 47 %\n- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systèmes numériques option A : informatique et réseaux)** : 45 %\n\nLe BTS CIEL étant nouveau (première session en 2025), InserJeunes n'a pas encore de données sur lui : les chiffres ci-dessus portent donc sur le BTS SN option A, l'ancien diplôme équivalent, et non sur le BTS CIEL lui-même.\n\nÀ noter aussi : ces taux d'emploi ne disent rien de la qualité de l'emploi ni du lien avec le diplôme obtenu.\n\n**Si tu vises la version en apprentissage** : l'insertion professionnelle y est **non disponible** — InserJeunes ne publie pas encore ce BTS (première session en 2025), ni le BTS Systèmes numériques (SN) de la même option dans ce CFA.\n\nEn résumé, à Jules Ferry, environ la moitié des diplômés du BTS SN option A trouvaient un emploi dans l'année, et près d'un sur deux poursuivait ses études. Tu veux que je regarde les suites d'études possibles après ce BTS ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 12668.7,
+     "conversation_id": "prod-rendu-R3-ciel-501a2879",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BTS CIEL informatique et réseaux »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 3,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.074282,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Versailles",
+         "texte": "BTS CIEL informatique et réseaux",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:10053",
+          "psup_app:10057"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "R3-ciel.2",
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "statut": 200,
+   "latence_s": 7.29,
+   "cout_usd": 0.05402,
+   "defauts": [],
+   "verdict": "aucun défaut visible (non discriminant)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « BTS CIEL électronique et réseaux »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10053",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+       "etablissement": "Lycée Jules Ferry",
+       "ville": "Versailles",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "inserjeunes_bts"
+       ]
+      },
+      {
+       "source": "inserjeunes_bts",
+       "id": "psup:10056",
+       "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux",
+       "etablissement": "Lycée Jules Ferry",
+       "ville": "Versailles",
+       "sources_ids": [
+        "inserjeunes_bts",
+        "page_publique_parcoursup"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:10056",
+         "espace": "psup",
+         "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux",
+         "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux",
+         "etablissement": "Lycée Jules Ferry",
+         "commune": "Versailles",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10056&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           }
+          ],
+          "secondaires": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 31,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 29,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10056&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 413,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10056&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup_app:40651",
+         "espace": "psup_app",
+         "nom": "BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux - en apprentissage",
+         "specialite": "spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux",
+         "etablissement": "Lycée Jules Ferry",
+         "commune": "Versailles",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=40651&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "ingenieur",
+            "libelle": "Sciences de l'ingénieur"
+           }
+          ],
+          "secondaires": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 10,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Pour le BTS CIEL option B « Électronique et réseaux » du lycée Jules Ferry à Versailles, voici l'insertion :\n\n**Insertion après le diplôme** — comme pour l'option A, ces chiffres sont ceux du **BTS Systèmes numériques (SN) option B « électronique et communications »**, le prédécesseur de ce BTS CIEL (dernière session en 2024) :\n\n- **Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS systèmes numériques option B : électronique et communications)** : 50 %\n- **Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS systèmes numériques option B : électronique et communications)** : 61 %\n- **Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS systèmes numériques option B : électronique et communications)** : 28 %\n\nLe BTS CIEL étant nouveau (première session en 2025), InserJeunes n'a pas encore de données sur lui : ces chiffres portent sur l'ancien diplôme équivalent, pas sur le BTS CIEL lui-même. Et comme toujours, ces taux d'emploi ne disent rien de la qualité de l'emploi ni du lien avec le diplôme.\n\n**Version en apprentissage** : l'insertion professionnelle est **non disponible** — InserJeunes ne publie pas encore ce BTS, ni le BTS Systèmes numériques (SN) de la même option dans ce CFA.\n\nSi tu compares les deux options du lycée (toujours sur l'ancien BTS SN) : l'emploi à 6 mois est identique (50 %), mais l'option B affiche un meilleur taux d'emploi à 12 mois (61 % contre 47 %) et moins de poursuite d'études (28 % contre 45 %). L'option A semble plus souvent utilisée comme tremplin vers d'autres études, l'option B davantage comme diplôme d'insertion directe."
+    },
+    {
+     "type": "done",
+     "latency_ms": 7269.1,
+     "conversation_id": "prod-rendu-R3-ciel-501a2879",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BTS CIEL électronique et réseaux »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 8,
+      "fiches": 3,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.05402,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Versailles",
+         "texte": "BTS CIEL électronique et réseaux",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:10056",
+          "psup_app:40651"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "R1-mpsi-parc.1",
+   "question": "La MPSI du lycée du Parc à Lyon, ça mène où ?",
+   "statut": 200,
+   "latence_s": 14.33,
+   "cout_usd": 0.061023,
+   "defauts": [],
+   "verdict": "aucun défaut visible (non discriminant)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « MPSI lycée du Parc »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les suites officielles de la licence MPSI",
+     "n": 2,
+     "outil": "suites"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 mentions de master"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche CPGE - MPSI, Lycée du Parc",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:8182",
+       "nom": "CPGE - MPSI",
+       "etablissement": "Lycée du Parc",
+       "ville": "Lyon",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "legi-cpge-organisation-1995",
+       "nom": "Légifrance",
+       "titre": "Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)",
+       "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373"
+      },
+      {
+       "source": "procedure",
+       "id": "scei_statistiques_2025",
+       "nom": "SCEI",
+       "titre": "SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)",
+       "provenance": "https://www.scei-concours.fr/statistiques.html"
+      },
+      {
+       "source": "procedure",
+       "id": "esr-cpge-46496",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:8182",
+         "espace": "psup",
+         "nom": "CPGE - MPSI",
+         "specialite": "voie MPSI (mathématiques, physique et sciences de l'ingénieur)",
+         "etablissement": "Lycée du Parc",
+         "commune": "Lyon",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0",
+         "type": "cpge",
+         "type_libelle": "CPGE (classe préparatoire aux grandes écoles)",
+         "domaine": "sciences_fondamentales",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 10,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 142,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 7967,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 100,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=8182&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "La MPSI du lycée du Parc, comme toute classe préparatoire, ne délivre pas de diplôme et ne mène directement à aucun métier : elle conduit d'abord en 2e année, puis aux concours des écoles.\n\n**Le parcours en deux temps**\n\n1. **La 2e année** : la MPSI conduit en MP, ou en PSI (à condition d'avoir suivi le module optionnel Sciences de l'ingénieur en seconde période), ou encore en MPI. Au lycée du Parc, toutes ces 2e années existent en 2025-2026 : MP, MP*, MPI, MPI*, PSI et PSI*.\n2. **Les concours** : chaque 2e année prépare à des banques de concours, qui recrutent pour un grand nombre d'écoles (SCEI, statistiques 2025) :\n   - la MP prépare aux concours de la Banque Centrale-Supélec (38 écoles ou voies), du Concours commun INP (50), du groupe INSA (50), du concours Mines-Télécom (26), de Polytech Inter-Filière (113), de Mines-Ponts (11), et d'autres ;\n   - la PSI prépare à peu près aux mêmes banques : ENS Paris-Saclay - École polytechnique (4), Centrale-Supélec (37), Concours commun INP (48), INSA (51), Polytech Inter-Filière (113), etc.  ;\n   - la MPI, plus orientée informatique, prépare à Polytechnique-interENS (6), Centrale-Supélec (20), Mines-Ponts (12), Concours commun INP (32), INSA (30), etc. .\n\n**Où aboutissent les intégrés, au niveau national**\n\nPour te donner un ordre de grandeur (tous lycées confondus, en 2025, parmi ceux qui ont intégré via SCEI — ce n'est ni une chance individuelle ni un taux d'intégration, et rien n'est publié lycée par lycée) :\n- en MP : 4 735 intégrés répartis sur 326 écoles, les plus fréquentes étant CentraleSupélec Paris-Saclay (4,8 %), Centrale Lyon (2,7 %), Centrale Nantes (2,3 %), Grenoble INP - ENSIMAG (2,3 %) ;\n- en MPI : 858 intégrés sur 136 écoles, avec en tête Télécom Paris (5,5 %), Grenoble INP - ENSIMAG (4,8 %), Télécom SudParis (4,7 %).\n\n**Et si les concours ne marchent pas**\n\nLe parcours complet donne 120 crédits européens, ce qui autorise une poursuite d'études à l'université en cas d'échec aux concours.\n\n**Quelques chiffres sur la MPSI du Parc elle-même**\n\nC'est une formation sélective : 142 places (session 2025), 7 967 candidats ayant postulé (session 2025), et un taux d'accès de 10 % — c'est-à-dire la part des candidats qui ont reçu une proposition, pas une probabilité d'être admis pour toi. Les admis étaient 100 % bacheliers généraux (session 2025).\n\nTu veux que je détaille les écoles d'une banque de concours en particulier, ou que je compare la MPSI du Parc avec d'autres prépas de Lyon ?\n\nSources :\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles (version consolidée) », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 14704.0,
+     "conversation_id": "prod-rendu-R1-mpsi-parc-55948afc",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « MPSI lycée du Parc »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "suites",
+        "texte": "je cherche les suites officielles de la licence MPSI",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 mentions de master"
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche CPGE - MPSI, Lycée du Parc",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 11,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.061023,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Lyon",
+         "texte": "MPSI lycée du Parc",
+         "types": [
+          "cpge"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "suites",
+        "arguments": {
+         "mention": "MPSI"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "psup:8182"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_avant": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "3a3fc50237e5",
+  "base_sha_fichier": "9b47dad5f5e5",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "5b35c7eeebe1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "3a3fc50237e5",
+  "base_sha_fichier": "9b47dad5f5e5",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "5b35c7eeebe1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 2,
+  "instances_attendues": 1
+ },
+ "cout_total_usd": 0.189325,
+ "rouge": false,
+ "fin": "2026-10-12T14:45:31Z"
+}

@@ -16,6 +16,15 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 12/10/2026, 16h43 Paris : lot « rendu propre » EN PROD
+
+Ordre 2026-10-12-1535, go de Matteo 12157, « merge » de Jarvis après sa vérification. Procédure :
+`docs/couverture/PROCEDURE-prod-rendu.md` (relevés en tête). Merge de #258 **`c37a315c`**, déploiement Railway
+**`721aed21`** SUCCESS ; `src_v2_sha` 3a3fc50237e5, base 9b47dad5f5e5 / 5b35c7eeebe1, prompt et corpus inchangés :
+`/health` 0 écart sur 9 clés, canary vert (run 38265086212). Témoins réels : 3 tours, 0,1893 USD, aucun rouge, non
+discriminants (la preuve reste le rejeu à l'octet et le témoin d'image). Retour arrière : revert de `c37a315c`, rien
+d'autre. Défaut existant vu en prod et inscrit : B70 (citation après « etc. », ponctuation doublée).
+
 ## 12/10/2026, soir : lot « rendu propre », phase 2 codée et prouvée par rejeu, rien en prod
 
 Go de Matteo 12154 (D1 b, D2, D3 a, D4, D5 b, D6 a). Code `2550cb50`, `src_v2_sha` 3a3fc50237e5 (git archive), base,

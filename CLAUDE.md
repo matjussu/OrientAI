@@ -4,9 +4,14 @@ Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable 
 FastAPI sur Railway, modèles Mistral (point d'accès UE). Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (12/10/2026, 15h12)
+## 1. Statut (12/10/2026, 16h43)
 
-- **Prod : lot insertion depuis le 12/10 à 15h12 Paris** (`docs/couverture/PROCEDURE-prod-insertion.md`, ordre
+- **Prod : lot « rendu propre » depuis le 12/10 à 16h43 Paris** (`docs/couverture/PROCEDURE-prod-rendu.md`, ordre
+  2026-10-12-1535, go de Matteo 12157 ; merge de #258 `c37a315c`, déploiement Railway `721aed21`, `src_v2_sha
+  3a3fc50237e5`, base, prompt et corpus inchangés ; `docs/couverture/rendu/`) : le rendu écrit le nom de la fiche au lieu
+  d'un trou (B28, B40, B51), absorbe les séparateurs entre marqueurs (B52), fusionne les blocs « Sources » (B20),
+  étiquette d'étape juste sur une chaîne servie (B57). Code seul. Retour arrière : revert de `c37a315c`, rien d'autre.
+- **Lot insertion, du 12/10 à 15h12 au 12/10 à 16h43 Paris** (`docs/couverture/PROCEDURE-prod-insertion.md`, ordre
   2026-10-12-1120, go de Matteo 12129 ; merge de #256 `43ed85d0`, déploiement Railway `6eafe1fe`, `src_v2_sha
   395490e8e6d1`, base NEUVE `9b47dad5f5e5` / `5b35c7eeebe1` dans `data/embeddings/base_c_20261012_insertion/`, prompt
   v6 ; `docs/couverture/insertion/`) : insertion des BTS santé par l'ancien BTS (prédécesseur), des BTS en apprentissage
