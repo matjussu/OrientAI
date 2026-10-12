@@ -70,8 +70,8 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              "sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "sante_sans_regles",
              "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore",
              # Correctifs de l'éclaireur (RAPPORT.md du 10/10, D-1 à D-3).
-             "sante_valeurs_partielles", "sante_annees_declarees", "sante_kine_sans_exception",
-             "sante_kine_sans_condition")
+             "sante_valeurs_partielles", "sante_kine_sans_exception", "sante_kine_sans_condition",
+             "sante_regles_connaissance_absentes", "sante_annees_declarees", "sante_kine_jointe_partout")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -1413,7 +1413,16 @@ class Outils:
         meta = {"sections": [s["id"] for s in t.sections], "rien_trouve": t.rien_trouve, "perimees": t.perimees,
                 "mode": t.mode, "repli_lexical": repli, "termes": t.termes, "scores": t.scores,
                 "config_index": self.corpus.config_index if t.mode == "mixte" else None}
-        return Resultat(texte=self.corpus.rendu(t, p.theme), valeurs=self.corpus.valeurs(t.sections), ids=[], meta=meta)
+        texte = self.corpus.rendu(t, p.theme)
+        if self.metiers_v06:
+            # Lot PASS/LAS, D-3 (RAPPORT.md de l'éclaireur, 10/10) : une question de règle sans formation reçoit les
+            # règles de la chaîne (maillons 0 et 3), citables ; le corpus ne change pas.
+            from src.v2 import sante as st
+            r = st.regles_sans_formation(p.question, getattr(getattr(etat, "profil", None), "niveau_actuel", None))
+            if r:
+                texte += "\n\n" + r[0]
+                meta.update(r[1])
+        return Resultat(texte=texte, valeurs=self.corpus.valeurs(t.sections), ids=[], meta=meta)
 
     def mettre_a_jour_profil(self, p: MettreAJourProfil, etat=None) -> Resultat:
         code = self._commune(p.commune) if p.commune else None

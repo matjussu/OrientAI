@@ -438,7 +438,8 @@ KINE_CONDITION = "chaque université indique ces parcours sur Parcoursup et sur 
 
 
 def _kine(v2i) -> list[str]:
-    return [_t(v2i, "metiers", metier="kinésithérapeute"), _t(v2i, "suites", mention="LAS")]
+    return [_t(v2i, "metiers", metier="kinésithérapeute"), _t(v2i, "suites", mention="LAS"),
+            v2i.executer("chercher_connaissance", {"question": "Kiné : PASS, LAS ou STAPS ?", "theme": "T4"}).texte]
 
 
 @base_du_lot
@@ -458,3 +459,48 @@ def test_d2_kine_les_deux_moities_ensemble(v2i):
 def test_d2_levier_une_moitie_manque_rougit(v2i, levier, nom, absent):
     levier(nom)
     assert all(absent not in t for t in _kine(v2i))
+
+
+S2 = "Combien de fois peut-on tenter l'accès aux études de santé en PASS ou en LAS ?"
+
+
+@base_du_lot
+def test_d3_chercher_connaissance_sert_les_regles_citables(v2i):
+    """D-3 : S2 n'appelait que chercher_connaissance, dont la page ne dit ni « deux candidatures en tout » ni la
+    dérogation. Les règles de la chaîne y sont jointes, et chaque marqueur a son enregistrement (sinon il serait
+    orphelin dans le pipeline)."""
+    r = v2i.executer("chercher_connaissance", {"question": S2, "theme": "T4"})
+    assert "deux candidatures en tout" in r.texte and "dérogation exceptionnelle" in r.texte
+    marqueurs = set(re.findall(r"\[\[(s-[0-9a-f]+)\]\]", r.texte))
+    assert marqueurs and marqueurs <= set(r.meta["enregistrements"])
+    assert "sections" in r.meta                                           # la recherche du corpus est toujours là
+
+
+@base_du_lot
+def test_d3_ligne_kine_seulement_si_la_question_nomme_la_kine(v2i):
+    """Arbitrage de Jarvis du 12/10 (a) : les règles sont jointes à toute question PASS/LAS, la ligne kiné seulement si
+    la question nomme la kiné."""
+    r = v2i.executer("chercher_connaissance", {"question": S2, "theme": "T4"}).texte
+    assert "deux candidatures en tout" in r and "Kinésithérapie, cas particulier" not in r
+    for q in ("Kiné : PASS, LAS ou STAPS ?", "Devenir masseur-kinésithérapeute après une LAS ?",
+              "La kinésithérapie : PASS ou LAS ?"):
+        r = v2i.executer("chercher_connaissance", {"question": q, "theme": "T4"}).texte
+        assert "deux candidatures en tout" in r and KINE_EXCEPTION in r and KINE_CONDITION in r, q
+
+
+@base_du_lot
+def test_d3_levier_kine_jointe_partout_rougit(v2i, levier):
+    levier("sante_kine_jointe_partout")
+    assert "Kinésithérapie, cas particulier" in v2i.executer("chercher_connaissance", {"question": S2, "theme": "T4"}).texte
+
+
+@base_du_lot
+def test_d3_hors_sante_rien_n_est_joint(v2i):
+    r = v2i.executer("chercher_connaissance", {"question": "Comment se passe l'alternance en BTS SIO ?", "theme": "T4"})
+    assert "deux candidatures en tout" not in r.texte and "enregistrements" not in r.meta
+
+
+@base_du_lot
+def test_d3_levier_regles_absentes_rougit(v2i, levier):
+    levier("sante_regles_connaissance_absentes")
+    assert "deux candidatures en tout" not in v2i.executer("chercher_connaissance", {"question": S2, "theme": "T4"}).texte

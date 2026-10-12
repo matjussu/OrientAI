@@ -26,7 +26,8 @@ DONNEES = json.loads((DOSSIER / "sante_chaine.json").read_text(encoding="utf-8")
 
 LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "sante_sans_regles",
            "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore", "sante_valeurs_partielles",
-           "sante_annees_declarees", "sante_kine_sans_exception", "sante_kine_sans_condition")
+           "sante_kine_sans_exception", "sante_kine_sans_condition", "sante_regles_connaissance_absentes",
+           "sante_annees_declarees", "sante_kine_jointe_partout")
 
 
 def sabotage() -> str | None:
@@ -56,6 +57,8 @@ _LAS = re.compile(r"(?:^| )l ?as(?: |$)|licence (?:avec option )?(?:d )?acces (?
 # « première année de médecine » et « accès santé » seul désignent les deux voies.
 _DEUX = re.compile(r"(?:^| )paces(?: |$)|premiere annee (?:commune )?(?:de |des )?(?:etudes de )?(?:medecine|sante)|"
                    r"^(?:l )?acces (?:aux etudes de )?sante$")
+# « kiné », « kinésithérapie », « masseur-kinésithérapeute » (normalisés : kine, kinesitherapie, masseur kinesitherapeute).
+_KINE = re.compile(r"(?:^| )kine")
 _AUTRES_NIVEAUX = re.compile(r"(?:^| )(master|bts|but|doctorat|deust|dut|cpge|mpsi|cs)(?: |$)")
 
 
@@ -413,6 +416,29 @@ def vers_voie(metier: dict, niveau: str | None) -> tuple[str, dict, list[dict]]:
         lignes.append(pour_qui(niveau, enrs))
     lignes.append("Sources : " + " ; ".join(sorted({e["source"]["libelle"] for e in enrs.values()})))
     return "\n".join(lignes), {"sante": ["metier"], "enregistrements": enrs, "nb": 0, "mentions_master": []}, []
+
+
+def regles_sans_formation(texte: str | None, niveau: str | None) -> tuple[str, dict] | None:
+    """D-3 (éclaireur du 10/10, S2 : « on peut tenter médecine combien de fois ? » n'a appelé que
+    `chercher_connaissance`, dont la page ne dit ni « deux candidatures en tout » ni la dérogation) : quand une recherche
+    de connaissances porte sur PASS ou LAS (même lecteur `voie_demandee` que les autres portes), les maillons 0 et 3 de
+    la chaîne lui sont joints, avec leurs enregistrements. Rien dans le prompt (Matteo 11833). None sinon. Levier
+    `sante_regles_connaissance_absentes`. La ligne kiné (D-2) n'y est jointe que si la question nomme la kiné (arbitrage
+    de Jarvis du 12/10 : 8 des 21 sorties changées au rejeu la portaient, « combien de fois » compris) ; levier
+    `sante_kine_jointe_partout`."""
+    voie = voie_demandee(texte)
+    if not voie or sabotage() in ("sante_regles_connaissance_absentes", "sante_sans_regles"):
+        return None
+    enrs: dict[str, dict] = {}
+    voies = ["PASS", "LAS"] if voie == "PASS ou LAS" else [voie]
+    lignes = [f"Règles officielles de l'accès aux études de santé ({' et '.join(voies)}), à citer par leur référence :"]
+    if sabotage() != "sante_sans_pour_qui":
+        lignes.append(pour_qui(niveau, enrs))
+    kine = bool(_KINE.search(_norme(texte))) or sabotage() == "sante_kine_jointe_partout"
+    lignes += regles_acces(enrs, voies, kine)
+    lignes.append("La chaîne entière (places, chiffres nationaux, suite si on n'est pas admis) : suites avec "
+                  f"« {voie} ».")
+    return "\n".join(lignes), {"sante": voies, "enregistrements": enrs}
 
 
 def ligne_fiche(con, fid: str, fiche: dict, niveau: str | None = None) -> list[str]:
