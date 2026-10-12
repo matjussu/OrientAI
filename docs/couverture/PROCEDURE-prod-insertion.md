@@ -62,7 +62,22 @@ il ne se lie pas).
 
 ## 3. Témoin d'image (gratuit, avant tout geste Railway)
 
-**Pas encore joué.** Sur la tête de la PR, `git archive` dans un dossier jetable (hors worktree), conteneur sans réseau :
+> **Joué le 12/10 vers 14h50 Paris, avant le go, sur l'ordre de Jarvis (session-resume)**, sur `git archive 1fb2e76a`
+> (image `sha256:a95efcaf2754`, construite en 3 s depuis le cache ; C: libre 25 Go avant, pendant et après, sonde au
+> seuil de 15 Go). Script : `results/demo/2026-10-12-insertion-prod-temoins/temoin_image.py`, monté en lecture seule
+> dans les deux conteneurs. Les commits qui suivent 1fb2e76a ne touchent que `docs/` et `results/`, que le `Dockerfile`
+> ne copie pas : l'image de la tête finale est la même construction.
+> 1. Build réussi.
+> 2. Positif (base 9b47dad5f5e5 + manifeste 808dc9d7c688 au chemin de la future variable) : `/health` v2 `ok: true`,
+>    **0 écart sur 9 clés** avec `empreintes_attendues.json` de la branche (v2i, 395490e8e6d1, 9b47dad5f5e5 /
+>    5b35c7eeebe1, 733f41e451a5, fd3d2ac321f1).
+> 3. Négatif (base de prod 3b0cd297de49 + son manifeste au même chemin) : `ok: false`, « ce n'est pas le cerveau
+>    mesuré : base_sha256 = 3b0cd297de49 au lieu de 9b47dad5f5e5 ».
+> 4. `lire_fiche` par le service construit comme en prod (`src.api.v2.demarrer()`) : les 4 chaînes présentes (K1, K2,
+>    K3 + D-4, D-1). Contrôle dans la même image, base de prod lue par `Outils` direct (demarrer() la refuse) : les 4
+>    chaînes absentes. Le levier est la base montée, et il discrimine sur chacune des quatre.
+
+Sur la tête de la PR, `git archive` dans un dossier jetable (hors worktree), conteneur sans réseau :
 1. `docker build -t orientia-insertion:<tête courte> .` Témoin : build réussi.
 2. Conteneur `--network none`, `MISTRAL_API_KEY=factice`, la base du lot ET son manifeste montés en
    `-v <dossier>:/app/data/embeddings:ro` au chemin de la future variable
@@ -151,7 +166,6 @@ ensemble. Commandes `railway` depuis `~/projets/OrientIA`.
 
 ## 8. Ce qui n'est pas établi
 
-- Le témoin d'image (section 3) : pas encore joué ; les chaînes de la section 3.4 sont relevées hors conteneur.
 - Que l'upload d'une base de 67,8 Mo passe en une fois : 67,0 Mo est passée le 12/10 (PASS/LAS).
 - La place du volume après l'upload : à relever en section 1.
 - Que le modèle appelle `lire_fiche` au témoin 3 : 3 réponses sur 21 ne l'ont pas fait au rebanc (R-1) ; sans cet
