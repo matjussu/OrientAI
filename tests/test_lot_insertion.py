@@ -18,6 +18,7 @@ from pathlib import Path
 import pytest
 
 from src.collect import graphe_debouches as gd
+from src.collect import graphe_fil_maths as fil
 from src.collect import graphe_insertion_nationale as gn
 from src.v2 import verificateur as vf
 
@@ -47,6 +48,7 @@ def copie(tmp_path):
     ("apprentissage_vers_voie_scolaire", "T-APPRENTISSAGE"),
     ("predecesseur_sante_croise", "T-B17-OPTION"),
     ("national_mention_etrangere", "T-NATIONAL"),
+    ("fil_raison_master_perimee", "T-FIL-RAISON-MASTER"),     # D-1 de l'éclaireur
 ])
 def test_sabotage_rougit_son_controle(copie, nom, controle):
     refs = gd.References.charger()
@@ -74,6 +76,26 @@ def test_national_dit_national_et_jamais_pour_une_double_licence():
         doubles = con.execute("SELECT count(*) FROM lien l JOIN formation f ON f.id = l.de WHERE l.regle_id = ? "
                               "AND f.type = 'licence' AND upper(f.intitule) LIKE '%DOUBLE%'", (gn.REGLE,)).fetchone()[0]
     assert portees == {"nationale"} and doubles == 0
+
+
+@SANS_BASE
+def test_d1_masters_sans_ligne_portent_leur_cause_mesuree():
+    """D-1 (éclaireur, go de Matteo 12124) : plus aucune raison d'avant le graphe ; les masters sans ligne portent la
+    cause mesurée (masters_sans_ligne_68ab218c61f8.json : 23 mention absente, 4 établissement absent)."""
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        assert con.execute("SELECT count(*) FROM valeur WHERE raison = ?", (fil.RAISON_MASTER_B1,)).fetchone()[0] == 0
+        raisons = dict(con.execute("SELECT v.raison, count(*) FROM valeur v JOIN formation f ON f.id = v.id WHERE "
+                                   "f.type = 'master' AND v.champ = 'insertion' AND v.statut = 'non_disponible' "
+                                   "GROUP BY 1").fetchall())
+    assert raisons == {fil.RAISONS_MASTER["mention_absente"]: 23, fil.RAISONS_MASTER["etablissement_absent"]: 4}
+
+
+@SANS_BASE
+def test_d4_libelle_national_lisible_et_dit_national():
+    with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
+        libs = [r[0] for r in con.execute("SELECT libelle FROM champ WHERE champ LIKE 'insertion_nationale_%' "
+                                          "AND type_valeur <> 'groupe'")]
+    assert len(libs) == 3 and all("chiffre national" in l and not l.startswith("Insertion,") for l in libs)
 
 
 # ── K1 : vérificateur ──────────────────────────────────────────────────────────────────────

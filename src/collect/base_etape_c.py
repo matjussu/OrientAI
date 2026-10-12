@@ -819,7 +819,7 @@ class Constructeur:
                                         millesime="session 2025", identifiant=f"{ident};champ={officiel}"))
             self.page_master(id_, m)
             for groupe, raison in (("cout", "coût des masters non collecté (l'étape B-1 couvre le post-bac)"),
-                                   ("insertion", "insertion des masters non collectée (l'étape B-1 couvre le post-bac)")):
+                                   ("insertion", graphe_fil_maths.RAISON_MASTER_B1)):
                 self.l.valeur.append(_v(id_, groupe, SANS_SESSION, statut="non_disponible", raison=raison))
 
     _LIEU_MASTER = re.compile(r"^(?P<lib>.*) - (?P<commune>[^()]+?) \((?P<dep>[0-9AB]{2,3})\)$")
