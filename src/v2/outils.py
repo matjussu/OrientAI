@@ -72,7 +72,7 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # Correctifs de l'éclaireur (RAPPORT.md du 10/10, D-1 à D-3).
              "sante_valeurs_partielles", "sante_kine_sans_exception", "sante_kine_sans_condition",
              "sante_regles_connaissance_absentes", "sante_kine_jointe_partout",
-             "sante_places_voie_seule")
+             "sante_places_voie_seule", "non_selective_sans_definition")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -442,6 +442,15 @@ def termes(texte: str) -> list[list[list[str]]]:
 
 
 # ── Les outils ─────────────────────────────────────────────────────────────────────────────
+def _non_selective_sous_100(fiche: dict) -> bool:
+    """« formation non sélective » dont le taux d'accès de la session la plus récente est inférieur à 100 %."""
+    if fiche["formation"].get("selectivite") != "formation non sélective":
+        return False
+    taux = sorted((k, e) for k, e in fiche["valeurs"].items() if k.startswith("taux_acces@")
+                  and isinstance(e, dict) and e.get("statut") == "disponible" and e.get("valeur") is not None)
+    return bool(taux) and float(taux[-1][1]["valeur"]) < 100
+
+
 class Outils:
     """Une connexion SQLite par fil (sqlite3 ne partage pas une connexion entre fils)."""
 
@@ -1134,6 +1143,12 @@ class Outils:
         lignes = ([f._entete(fiche)] + self._nature_diplome(fiche["formation"]["id"])
                   + self._ligne_prepa(fiche["formation"]["id"]) + self._ligne_sante(fiche["formation"]["id"]))
         definies = set() if definies is None else definies
+        if ("non_selective" not in definies and sabotage() != "non_selective_sans_definition"
+                and _non_selective_sous_100(fiche)):
+            # F-HSAN-02 (rebanc PASS/LAS du 12/10) : une fois par appel, comme les autres définitions (T4).
+            from src.v2 import sante as st
+            lignes.append(st.definition_non_selective())
+            definies.add("non_selective")
         for champ, entrees in f._par_champ(gardees).items():
             definir = champ not in definies and sabotage() != "definitions_supprimees"
             lignes.append(f._ligne_champ(champ, entrees, sources, avec_definition=definir))

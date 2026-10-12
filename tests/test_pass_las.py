@@ -517,3 +517,52 @@ def test_d3_hors_sante_rien_n_est_joint(v2i):
 def test_d3_levier_regles_absentes_rougit(v2i, levier):
     levier("sante_regles_connaissance_absentes")
     assert "deux candidatures en tout" not in v2i.executer("chercher_connaissance", {"question": S2, "theme": "T4"}).texte
+
+
+# ── F-HSAN-02 (rebanc du 12/10) : définition citée de « formation non sélective » (code de l'éducation, L612-3, IV) ──
+DEFINITION_NS = "- Définition, formation non sélective avec un taux d'accès inférieur à 100 %"
+
+
+def _fiches_non_selectives(v2i) -> dict[str, str]:
+    """Une fiche non sélective par cas (taux sous 100 %, taux à 100 %, sans taux), cherchée dans la base du lot."""
+    from src.base_c import outils as bc
+    cas = {}
+    for (i,) in v2i.base.con.execute("SELECT id FROM formation WHERE selectivite = 'formation non sélective' "
+                                     "ORDER BY id"):
+        f = bc.lire_fiche(v2i.base, i)
+        taux = sorted((k, e["valeur"]) for k, e in f["valeurs"].items() if k.startswith("taux_acces@")
+                      and isinstance(e, dict) and e.get("statut") == "disponible" and e.get("valeur") is not None)
+        c = "sans_taux" if not taux else ("cent" if float(taux[-1][1]) >= 100 else "sous_cent")
+        cas.setdefault(c, i)
+        if len(cas) == 3:
+            return cas
+    raise AssertionError(f"cas introuvables dans la base : {cas}")
+
+
+@base_du_lot
+def test_fhsan02_definition_citee_quand_le_taux_est_sous_100(v2i):
+    cas = _fiches_non_selectives(v2i)
+    t = _t(v2i, "lire_fiche", id=cas["sous_cent"])
+    ligne = [l for l in t.splitlines() if l.startswith(DEFINITION_NS)]
+    assert len(ligne) == 1, t[:400]
+    d = ligne[0]
+    for mot in ("candidatures dépassent les places", "prononce les inscriptions", "projet de formation",
+                "acquis de la formation antérieure", "compétences", "caractéristiques de la formation",
+                "article L612-3, IV", "« IV.-Pour l'accès aux formations autres que celles prévues au VI",
+                "sha256 822d91cd210e"):
+        assert mot in d, mot
+    assert not re.search(r"sélection|concours", d, re.I)                  # ni « sélection » (VI) ni « concours »
+    assert DEFINITION_NS not in _t(v2i, "lire_fiche", id=cas["cent"])
+    assert DEFINITION_NS not in _t(v2i, "lire_fiche", id=cas["sans_taux"])
+
+
+@base_du_lot
+def test_fhsan02_definition_une_fois_par_appel(v2i):
+    t = _t(v2i, "lire_fiche", ids=["psup:29185", PASS_LILLE_MEDICAMENT])
+    assert t.count(DEFINITION_NS) == 1
+
+
+@base_du_lot
+def test_fhsan02_levier_sans_definition_rougit(v2i, levier):
+    levier("non_selective_sans_definition")
+    assert DEFINITION_NS not in _t(v2i, "lire_fiche", id=_fiches_non_selectives(v2i)["sous_cent"])

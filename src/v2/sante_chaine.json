@@ -11,6 +11,16 @@
     "code-education-codes-droit-org-lastup-2026-10-01.xml": "822d91cd210e273911df0272f44f2c6209185a78e1f6ded9c56736d952c69341"
    }
   },
+  "code_education_l612": {
+   "organisme": "Légifrance (copie codes.droit.org, à jour au 01/10/2026)",
+   "libelle": "Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi n° 2025-1249 du 22/12/2025)",
+   "url": "https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml",
+   "licence": "texte officiel",
+   "releve": "2026-10-10",
+   "bruts": {
+    "code-education-codes-droit-org-lastup-2026-10-01.xml": "822d91cd210e273911df0272f44f2c6209185a78e1f6ded9c56736d952c69341"
+   }
+  },
   "code_sante": {
    "organisme": "Légifrance (copie codes.droit.org, à jour au 01/10/2026)",
    "libelle": "Code de la santé publique, articles L4131-1, L4141-3, L4151-5, L4221-2, L4321-2 et L4321-3",
@@ -200,6 +210,13 @@
    "source": "arrete_ifmk",
    "article": "art. 1, II",
    "citation": "II. - Dans le cadre de la procédure nationale de préinscription pour l'accès dans les formations initiales du premier cycle de l'enseignement supérieur, les universités indiquent, sur la plateforme Parcoursup et sur leur site internet, l'ensemble des parcours de formation permettant l'accès en deuxième année d'études en vue de l'obtention du diplôme d'Etat de masseur-kinésithérapeute."
+  },
+  {
+   "cle": "non_selective_en_tension",
+   "titre": "Formation non sélective : inscriptions quand les candidatures dépassent les places",
+   "source": "code_education_l612",
+   "article": "art. L612-3, IV",
+   "citation": "IV.-Pour l'accès aux formations autres que celles prévues au VI, lorsque le nombre de candidatures excède les capacités d'accueil d'une formation, les inscriptions sont prononcées par le président ou le directeur de l'établissement dans la limite des capacités d'accueil, au regard de la cohérence entre, d'une part, le projet de formation du candidat, les acquis de sa formation antérieure et ses compétences et, d'autre part, les caractéristiques de la formation."
   }
  ],
  "metiers": [

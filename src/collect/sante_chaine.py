@@ -24,6 +24,7 @@ RELEVE = "2026-10-10"
 BRUTS = {
     "code_education": (RAW / "global/code-education-codes-droit-org-lastup-2026-10-01.xml",
                        "822d91cd210e"),
+    "code_education_l612": (RAW / "global/code-education-codes-droit-org-lastup-2026-10-01.xml", "822d91cd210e"),
     "code_sante": (RAW / "global/code-sante-publique-codes-droit-org.xml", "03db008913e0"),
     "arrete_2019": (RAW / "global/legifrance-arrete-2019-11-04-consolide-releve-2026-10-10.txt", "09106c256e13"),
     "arrete_ifmk": (RAW / "global/legifrance-arretes-kine-2020-01-17-consolide-et-2025-12-11-releve-2026-10-10.txt",
@@ -39,6 +40,13 @@ SOURCES = {
                        "libelle": "Code de l'éducation, articles R631-1 et R631-1-1 (version en vigueur depuis le 08/07/2024)",
                        "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864773/",
                        "licence": "texte officiel"},
+    # F-HSAN-02 (rebanc du 12/10) : même copie que « code_education », article différent, d'où une source à part.
+    "code_education_l612": {"organisme": "Légifrance (copie codes.droit.org, à jour au 01/10/2026)",
+                            "libelle": "Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi "
+                                       "n° 2025-1249 du 22/12/2025)",
+                            # URL du fichier réellement téléchargé (RAPPORT-global.md, source CODE).
+                            "url": "https://codes.droit.org/payloads/Code%20de%20l%27%C3%A9ducation.xml",
+                            "licence": "texte officiel"},
     "code_sante": {"organisme": "Légifrance (copie codes.droit.org, à jour au 01/10/2026)",
                    "libelle": "Code de la santé publique, articles L4131-1, L4141-3, L4151-5, L4221-2, L4321-2 et L4321-3",
                    # URL du fichier réellement téléchargé le 10/10 (l'adresse Légifrance n'a pas été relevée).
@@ -170,6 +178,13 @@ def regles() -> list[dict]:
          "art. 1, II",
          _passage(ifmk, "II. - Dans le cadre de la procédure nationale de préinscription",
                   "en vue de l'obtention du diplôme d'Etat de masseur-kinésithérapeute.", "arrêté IFMK, art. 1, II")),
+        # F-HSAN-02 (rebanc du 12/10, 3 passes) : « l'admission ne dépend pas d'un classement », « pas d'une sélection
+        # sur dossier » ; les outils ne disaient que « formation non sélective ». Le IV dit ce qui se passe en tension.
+        ("non_selective_en_tension", "Formation non sélective : inscriptions quand les candidatures dépassent les places",
+         "code_education_l612", "art. L612-3, IV",
+         _passage(_article(_brut("code_education_l612").read_text(encoding="utf-8"), "L612-3"),
+                  "IV.-Pour l'accès aux formations autres que celles prévues au VI",
+                  "et, d'autre part, les caractéristiques de la formation.", "L612-3")),
     ]
     return [{"cle": c, "titre": t, "source": s, "article": a, "citation": x} for c, t, s, a, x in out]
 
@@ -303,7 +318,8 @@ def strasbourg() -> dict:
 def construire() -> dict:
     sources = {k: {**v, "releve": RELEVE} for k, v in SOURCES.items()}
     for cle, (chemin, _) in BRUTS.items():
-        s = {"code_education": "code_education", "code_sante": "code_sante", "arrete_2019": "arrete_2019",
+        s = {"code_education": "code_education", "code_education_l612": "code_education_l612",
+             "code_sante": "code_sante", "arrete_2019": "arrete_2019",
              "arrete_ifmk": "arrete_ifmk", "dp_rentree_2026": "dp_rentree_2026", "dp_reforme_2026_04": "dp_reforme_2026_04",
              "sies_tableur": "sies", "sies_note": "sies"}[cle]
         sources[s].setdefault("bruts", {})[chemin.name] = hashlib.sha256(_brut(cle).read_bytes()).hexdigest()

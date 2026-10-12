@@ -27,7 +27,8 @@ DONNEES = json.loads((DOSSIER / "sante_chaine.json").read_text(encoding="utf-8")
 LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "sante_sans_regles",
            "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore", "sante_valeurs_partielles",
            "sante_kine_sans_exception", "sante_kine_sans_condition", "sante_regles_connaissance_absentes",
-           "sante_kine_jointe_partout", "sante_places_voie_seule")
+           "sante_kine_jointe_partout", "sante_places_voie_seule",
+           "non_selective_sans_definition")
 
 
 def sabotage() -> str | None:
@@ -441,6 +442,21 @@ def regles_sans_formation(texte: str | None, niveau: str | None) -> tuple[str, d
     lignes.append("La chaîne entière (places, chiffres nationaux, suite si on n'est pas admis) : suites avec "
                   f"« {voie} ».")
     return "\n".join(lignes), {"sante": voies, "enregistrements": enrs}
+
+
+def definition_non_selective() -> str:
+    """F-HSAN-02 (rebanc du 12/10, 3 passes sur 3) : à « le PASS de Lille est non sélectif », le modèle ajoutait
+    « l'admission ne dépend pas d'un classement », « pas d'une sélection sur dossier » ; les outils ne disaient que
+    « formation non sélective ». Le code de l'éducation, art. L612-3, IV, dit ce qui se passe quand les candidatures
+    dépassent les places : la définition le restitue, puis le cite mot pour mot, avec la copie et son empreinte."""
+    r = {x["cle"]: x for x in DONNEES["regles"]}["non_selective_en_tension"]
+    src = DONNEES["sources"][r["source"]]
+    (fichier, sha), = src["bruts"].items()
+    return ("- Définition, formation non sélective avec un taux d'accès inférieur à 100 % : quand les candidatures "
+            "dépassent les places, l'établissement prononce les inscriptions, dans la limite des places, au regard de la "
+            "cohérence entre le projet de formation, les acquis de la formation antérieure et les compétences du "
+            f"candidat, d'une part, et les caractéristiques de la formation, d'autre part. {src['libelle']} : "
+            f"« {r['citation']} » Source : {src['organisme']}, fichier {fichier}, sha256 {sha[:12]}.")
 
 
 def ligne_fiche(con, fid: str, fiche: dict, niveau: str | None = None) -> list[str]:
