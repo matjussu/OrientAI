@@ -212,7 +212,11 @@ def test_k_outil_5_taux_nationaux_portee_et_deux_ans(v2i):
     r = v2i.executer("suites", {"id": PASS_LILLE_MATHS})
     assert "47,5 %" in r.texte and "session 2024" in r.texte and "ne veut pas dire après un redoublement" in r.texte
     assert {v["valeur"] for v in r.valeurs} >= {47.5, 33.8, 13.8}
-    assert all(v["portee"] == "national" for v in r.valeurs)
+    # Les taux sont nationaux ; depuis D-1, les places de l'université (Lille, D4 a) sont déclarées aussi, sans portée.
+    # Le seul effectif des citations SIES était l'année « 2022 » (B47), écartée de la déclaration.
+    assert all(v["portee"] == "national" for v in r.valeurs if v["unite"] == "pct")
+    assert {v["unite"] for v in r.valeurs} == {"pct", "places"}
+    assert all(v["portee"] is None for v in r.valeurs if v["unite"] == "places")
     assert MENE_A.search(_hors_libelle(r.texte)) is None
 
 
@@ -340,3 +344,89 @@ def test_identifiants_sante_sans_collision(v2i):
         for i, e in meta["enregistrements"].items():
             assert vus.setdefault(i, e["texte"]) == e["texte"], i
     assert len(vus) >= 20
+
+
+# ── Correctifs de l'éclaireur du 10/10 (results/demo/2026-10-10-pass-las-eclaireur/RAPPORT.md, D-1 à D-3) ──────────
+LAS_BORDEAUX_DROIT = "psup:26607"     # LAS avec places publiées (Bordeaux, D4 a)
+
+
+def _sorties_chaine(v2i) -> dict[str, tuple[str, list]]:
+    out = {}
+    for nom, a in [("PASS", {"mention": "PASS"}), ("LAS", {"mention": "LAS"}),
+                   ("PASS ou LAS, profil", {"mention": "PASS ou LAS", "profil_sante": True}),
+                   ("PASS Lille", {"id": PASS_LILLE_MATHS}), ("LAS Bordeaux", {"id": LAS_BORDEAUX_DROIT}),
+                   ("PASS Clermont", {"id": PASS_CLERMONT}), ("LAS Strasbourg", {"id": LAS_STRASBOURG})]:
+        r = v2i.executer("suites", a)
+        out[nom] = (r.texte, r.valeurs)
+    return out
+
+
+def _b47(x: dict) -> bool:
+    """La seule exception de D-1 (arbitrage de Jarvis du 12/10, B1) : l'extracteur du vérificateur lit « bacheliers 2022
+    inscrits », dans la citation verbatim du SIES, comme un effectif de 2022 (BACKLOG B47). L'année n'est pas déclarée
+    (elle adosserait tout « 2022 » effectif) ; ce chiffre-là reste donc non adossé, et lui seul."""
+    return x["unite"] == "effectif" and x["valeur"] == 2022 and "Pour 100 bacheliers 2022 inscrits" in x["ligne"]
+
+
+@base_du_lot
+def test_d1_chaque_chiffre_affiche_par_la_chaine_est_declare(v2i):
+    """D-1 : le vérificateur retirait 7 phrases justes (par filière, places, profil), faute de valeur déclarée. Chaque
+    chiffre contrôlé de chaque sortie doit trouver sa valeur ; une sortie sans chiffre ne prouverait rien."""
+    from src.v2 import verificateur as vf
+    sorties = _sorties_chaine(v2i)
+    total = 0
+    for nom, (texte, valeurs) in sorties.items():
+        # La ligne « Sources : » porte des URL encodées (« sant%C3%A9 ») que l'extracteur lit comme « 3 % » (mesuré le
+        # 10/10) : elle est vérifiée à part, et ne doit plus rien contenir une fois l'encodage retiré.
+        corps, _, sources = texte.partition("\nSources : ")
+        assert vf.chiffres(re.sub(r"%[0-9A-F]{2}", "", sources)) == [], nom
+        n = len(vf.chiffres(corps))
+        assert n >= 8, (nom, n)
+        total += n
+        assert [x for x in vf.verifier(corps, valeurs)["non_adosses"] if not _b47(x)] == [], nom
+    places = [v for _, vs in sorties.values() for v in vs if v["unite"] == "places"]
+    assert {v["valeur"] for v in places} >= {276.0, 560.0}, "places de Lille (médecine, PASS) non déclarées"
+    assert total >= 100
+
+
+@base_du_lot
+def test_d1_les_phrases_retirees_a_l_eclaireur_passent(v2i):
+    """Les phrases retirées de S6, S11 et S12, telles que le modèle les avait écrites, contre les valeurs de `suites`."""
+    from src.v2 import verificateur as vf
+    lille = v2i.executer("suites", {"id": "psup:27163"})
+    profil = v2i.executer("suites", {"mention": "PASS", "profil_sante": True})
+    for phrase, valeurs in [
+        ("l'université publie 276 places en 2e année de médecine pour les PASS, sur 560 en tout", lille.valeurs),
+        ("au niveau national, 29,4 % ont été admis en 2e année de médecine en un ou deux ans", lille.valeurs),
+        ("les « autres bacs » admis en un ou deux ans sont 6 % en PASS et 3,9 % en LAS, contre 48,4 % et 28 % pour les "
+         "bacs scientifiques", profil.valeurs),
+        ("par filière, 4,2 % ont été admis en 2e année de kinésithérapie en un ou deux ans", lille.valeurs)]:
+        assert vf.chiffres(phrase), phrase
+        assert vf.verifier(phrase, valeurs)["non_adosses"] == [], phrase
+
+
+@base_du_lot
+def test_d1_aucune_annee_declaree(v2i):
+    """B1 (12/10) : une année n'est jamais déclarée comme valeur ; sinon un « 2022 inscrits » de la réponse serait adossé
+    par la citation SIES. Une sortie sans valeur déclarée ne prouverait rien."""
+    from src.v2 import verificateur as vf
+    valeurs = [v for _, vs in _sorties_chaine(v2i).values() for v in vs]
+    assert len(valeurs) >= 100
+    assert [v for v in valeurs if v["unite"] == "effectif" and 1900 <= v["valeur"] <= 2100] == []
+    assert vf.verifier("Ils étaient 2022 inscrits.", valeurs)["non_adosses"]
+
+
+@base_du_lot
+def test_d1_levier_annees_declarees_rougit(v2i, levier):
+    from src.v2 import verificateur as vf
+    levier("sante_annees_declarees")
+    valeurs = [v for _, vs in _sorties_chaine(v2i).values() for v in vs]
+    assert vf.verifier("Ils étaient 2022 inscrits.", valeurs)["non_adosses"] == []
+
+
+@base_du_lot
+def test_d1_levier_valeurs_partielles_rougit(v2i, levier):
+    from src.v2 import verificateur as vf
+    levier("sante_valeurs_partielles")
+    texte, valeurs = _sorties_chaine(v2i)["PASS Lille"]
+    assert vf.verifier(texte, valeurs)["non_adosses"]

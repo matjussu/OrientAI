@@ -25,7 +25,8 @@ DOSSIER = Path(__file__).parent
 DONNEES = json.loads((DOSSIER / "sante_chaine.json").read_text(encoding="utf-8"))
 
 LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "sante_sans_regles",
-           "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore")
+           "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore", "sante_valeurs_partielles",
+           "sante_annees_declarees")
 
 
 def sabotage() -> str | None:
@@ -104,6 +105,44 @@ def _enr(enrs: dict, cle: str, relation: str, source: str, texte: str) -> str:
     return e["id"]
 
 
+def _enr_base(enrs: dict, con, source_id: str, texte: str) -> str:
+    """Enregistrement d'un document d'université (places en 2e année, D4 a) : source lue dans la table `source`."""
+    lib, url, licence, collecte = con.execute("SELECT libelle, url, licence, collecte FROM source WHERE source_id = ?",
+                                              (source_id,)).fetchone()
+    s = {"id": source_id, "organisme": lib.split(",")[0], "url": url, "licence": licence,
+         "libelle": f"{lib}, {url} (relevé le {collecte})"}
+    e = {"id": ident("s", f"places|{source_id}"), "relation": "places_2e_annee", "source": s, "url": url,
+         "titre": None, "date_releve": collecte, "diplome": None, "diplomes": [], "metier": None, "niveau": None,
+         "texte": texte, "liste_limitee": False, "voie_reliee": [], "valeurs": []}
+    enrs[e["id"]] = e
+    return e["id"]
+
+
+def _val(valeurs: list, valeur: float, unite: str, id_: str, cle: str, libelle: str, source_id: str = "sies_nf_2025_31",
+         portee: str | None = "national") -> None:
+    """D-1 (éclaireur du 10/10) : chaque nombre affiché par la chaîne est déclaré ici, sinon le vérificateur retire la
+    phrase qui le cite (7 phrases justes retirées, dont « 276 places » en S6). Levier `sante_valeurs_partielles` : seuls
+    les trois taux d'ensemble par voie restent déclarés, comme avant le correctif."""
+    if sabotage() == "sante_valeurs_partielles" and not re.fullmatch(r"sies\.(PASS|LAS)\.(ensemble_1_ou_2_ans|en_1_an|"
+                                                                      r"en_2_ans)", cle):
+        return
+    valeurs.append({"valeur": valeur, "unite": unite, "id": id_, "cle": cle, "source_id": source_id, "portee": portee,
+                    "libelle": libelle})
+
+
+def _val_citation(valeurs: list, citation: str, id_: str, prefixe: str, portee: str) -> None:
+    """Les nombres d'une citation verbatim du SIES (« 22 % des étudiants de L.AS... ») : ceux que le vérificateur y lit
+    (son propre extracteur), déclarés tels quels. Rien n'est tapé ici. Sauf les années : l'extracteur lit « bacheliers
+    2022 inscrits » comme un effectif de 2022 (mesuré le 12/10, BACKLOG B47) ; déclaré, ce 2022 adosserait n'importe quel
+    « 2022 » effectif d'une réponse. Levier `sante_annees_declarees` : l'année est déclarée, comme avant."""
+    from src.v2 import verificateur as vf
+    for k, c in enumerate(vf.chiffres(citation)):
+        if (c.unit == "effectif" and float(c.value).is_integer() and 1900 <= c.value <= 2100
+                and sabotage() != "sante_annees_declarees"):
+            continue
+        _val(valeurs, c.value, c.unit, id_, f"{prefixe}.{k}", f"nombre de la citation SIES ({portee}) : « {citation} »")
+
+
 def _pct(x: float) -> str:
     return f"{round(x, 1):g} %".replace(".", ",")
 
@@ -151,22 +190,33 @@ def _filieres_fiche(con, fid: str) -> tuple[list[str] | None, str | None, str | 
     return filieres, (l[1] if l and l[0] == "disponible" else None), (f[2] if f and f[0] != "disponible" else None)
 
 
-def _places(con, fid: str, voie: str) -> list[str]:
+def _places(con, fid: str, voie: str, enrs: dict, valeurs: list) -> list[str]:
+    """Places en 2e année de l'université de la fiche (D4 a), chacune citable par l'enregistrement de son document."""
     lignes = {}
-    for ind, v, mill in con.execute(
-            "SELECT indicateur, valeur_num, millesime FROM fait_expose WHERE id = ? AND indicateur LIKE "
+    for ind, v, mill, src in con.execute(
+            "SELECT indicateur, valeur_num, millesime, source_id FROM fait_expose WHERE id = ? AND indicateur LIKE "
             "'capacites_mmopk_%' ORDER BY indicateur", (fid,)):
         m = re.fullmatch(r"capacites_mmopk_([a-z]+)_(pass|las|total|passerelles)", ind)
         if m and v is not None:
-            lignes.setdefault(mill, {}).setdefault(m.group(1), {})[m.group(2)] = int(v)
+            lignes.setdefault((mill, src), {}).setdefault(m.group(1), {})[m.group(2)] = int(v)
     out = []
-    for mill, par in lignes.items():
-        cle = voie.lower()
+    cle = voie.lower()
+    for (mill, src), par in lignes.items():
+        par = {f: d for f, d in par.items() if cle in d}
+        if not par:
+            continue
+        i = _enr_base(enrs, con, src, f"Places en 2e année, {mill}")
+        for f, d in par.items():
+            for k in (cle, "total"):
+                if k in d:
+                    _val(valeurs, float(d[k]), "places", i, f"places.{src}.{f}.{k}",
+                         f"places en 2e année de {NOMS_FILIERES.get(f, f)}, " + (f"pour les {voie}" if k == cle else
+                                                                                 "en tout") + f", {mill}",
+                         source_id=src, portee=None)
         detail = " ; ".join(f"{NOMS_FILIERES.get(f, f)} {d[cle]} pour les {voie}" + (f" (sur {d['total']} en tout)"
                                                                                       if "total" in d else "")
-                            for f, d in par.items() if cle in d)
-        if detail:
-            out.append(f"{detail} ; {mill}")
+                            for f, d in par.items())
+        out.append(f"[[{i}]] {detail} ; {mill}")
     return out
 
 
@@ -237,7 +287,7 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
                       f"[[{ids['derogation']}]].")
     # 4. places en 2e année
     if fiche and con is not None:
-        places = _places(con, fid, voies[0])
+        places = _places(con, fid, voies[0], enrs, valeurs)
         if places:
             lignes.append("4. Places en 2e année publiées par l'université : " + " | ".join(places) + ".")
         else:
@@ -253,18 +303,23 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
                       f"deuxième année {_pct(_taux(d['en_2_ans']))}) ; par filière : {detail}.")
         for k, lib in (("ensemble_1_ou_2_ans", "admis en 2e année MMOPK en un ou deux ans"),
                        ("en_1_an", "admis en un an"), ("en_2_ans", "admis la deuxième année")):
-            valeurs.append({"valeur": round(_taux(d[k]), 1), "unite": "pct", "id": i_sies, "cle": f"sies.{v}.{k}",
-                            "source_id": "sies_nf_2025_31", "portee": "national",
-                            "libelle": f"{v}, {lib} ({n['portee']})"})
+            _val(valeurs, round(_taux(d[k]), 1), "pct", i_sies, f"sies.{v}.{k}", f"{v}, {lib} ({n['portee']})")
+        for f in NOMS_FILIERES:
+            _val(valeurs, round(_taux(d[f]), 1), "pct", i_sies, f"sies.{v}.{f}",
+                 f"{v}, admis en 2e année de {NOMS_FILIERES[f]} en un ou deux ans ({n['portee']})")
     if sabotage() == "sante_deux_ans_redoublement":
         lignes.append("   « En deux ans » : après un redoublement.")
     else:
         lignes.append(f"   « En deux ans » ne veut pas dire après un redoublement (le PASS ne se redouble pas) : c'est "
                       f"une seconde candidature, le plus souvent en LAS 2 (SIES : « {n['deux_ans']} »).")
+        _val_citation(valeurs, n["deux_ans"], i_sies, "sies.citation.deux_ans", n["portee"])
     if "LAS" in voies:
         m = n["par_majeure_las"]
         i = _enr(enrs, "sies|majeure", "taux_national_par_majeure", "sies",
                  "; ".join(f"{x['discipline']} {x['admis_1_ou_2_ans']['valeur']}" for x in m["lignes"]))
+        for x in m["lignes"]:
+            _val(valeurs, round(_taux(x["admis_1_ou_2_ans"]), 1), "pct", i, f"sies.LAS.majeure.{x['discipline']}",
+                 f"LAS de majeure {x['discipline']}, admis en un ou deux ans ({m['portee']})")
         lignes.append(f"   LAS, par discipline de la majeure ({m['portee']}) [[{i}]] : "
                       + " ; ".join(f"{x['discipline'].capitalize()} {_pct(_taux(x['admis_1_ou_2_ans']))}"
                                    for x in m["lignes"]) + f". Ne dit pas : {m['ne_dit_pas']}.")
@@ -273,6 +328,11 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
         i = _enr(enrs, "sies|profil", "taux_national_par_profil", "sies",
                  "; ".join(f"{x['caracteristique']} {x['PASS_1_ou_2_ans']['valeur']} {x['LAS_1_ou_2_ans']['valeur']}"
                            for x in p["lignes"]))
+        for x in p["lignes"]:
+            for v in ("PASS", "LAS"):
+                _val(valeurs, round(_taux(x[f"{v}_1_ou_2_ans"]), 1), "pct", i,
+                     f"sies.{v}.profil.{x['groupe']}.{x['caracteristique']}",
+                     f"{v}, {x['groupe']} {x['caracteristique']}, admis en un ou deux ans ({p['portee']})")
         lignes.append(f"   Selon le profil, admis en un ou deux ans ({p['portee']}) [[{i}]] : "
                       + " ; ".join(f"{x['groupe']} {x['caracteristique']} : PASS {_pct(_taux(x['PASS_1_ou_2_ans']))}, "
                                    f"LAS {_pct(_taux(x['LAS_1_ou_2_ans']))}" for x in p["lignes"])
@@ -282,6 +342,7 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
         ids = {c: regle(c) for c in ("poursuite_apres_pass", "pas_de_redoublement_pass", "auxiliaire_medical")}
         dev = n["devenir"]
         i_dev = _enr(enrs, "sies|devenir", "devenir_national", "sies", " ".join(dev["citations"]))
+        _val_citation(valeurs, dev["citations"][0], i_dev, "sies.citation.devenir", dev["portee"])
         lignes.append(f"6. Si on n'est pas admis : après un PASS validé, l'université propose une poursuite en LAS dans "
                       f"la mention suivie (celle de la mineure), sous réserve de places [[{ids['poursuite_apres_pass']}]] ; "
                       f"une 1re année non validée ne se redouble pas en PASS (réorientation, sans candidature à l'issue) "
