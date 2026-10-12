@@ -27,7 +27,7 @@ DONNEES = json.loads((DOSSIER / "sante_chaine.json").read_text(encoding="utf-8")
 LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "sante_sans_regles",
            "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore", "sante_valeurs_partielles",
            "sante_kine_sans_exception", "sante_kine_sans_condition", "sante_regles_connaissance_absentes",
-           "sante_kine_jointe_partout")
+           "sante_kine_jointe_partout", "sante_places_voie_seule")
 
 
 def sabotage() -> str | None:
@@ -190,7 +190,11 @@ def _filieres_fiche(con, fid: str) -> tuple[list[str] | None, str | None, str | 
 
 
 def _places(con, fid: str, voie: str, enrs: dict, valeurs: list) -> list[str]:
-    """Places en 2e année de l'université de la fiche (D4 a), chacune citable par l'enregistrement de son document."""
+    """Places en 2e année de l'université de la fiche (D4 a), chacune citable par l'enregistrement de son document.
+    Rebanc du 12/10 (p3 S6) : avec « 276 pour les PASS (sur 560 en tout) » seul, le reste se devinait, et la réponse a dit
+    les 276 « partagées » avec les LAS. La part de l'autre voie et les passerelles sont donc dites quand le document les
+    donne (Lille : 276 PASS, 244 LAS, 34 passerelles, sur 560). Levier `sante_places_voie_seule` : la voie seule, comme
+    avant."""
     lignes = {}
     for ind, v, mill, src in con.execute(
             "SELECT indicateur, valeur_num, millesime, source_id FROM fait_expose WHERE id = ? AND indicateur LIKE "
@@ -200,20 +204,22 @@ def _places(con, fid: str, voie: str, enrs: dict, valeurs: list) -> list[str]:
             lignes.setdefault((mill, src), {}).setdefault(m.group(1), {})[m.group(2)] = int(v)
     out = []
     cle = voie.lower()
+    autre = "las" if cle == "pass" else "pass"
+    parts = [cle] if sabotage() == "sante_places_voie_seule" else [cle, autre, "passerelles"]
+    libelle = {"pass": "pour les PASS", "las": "pour les LAS", "passerelles": "par passerelles", "total": "en tout"}
     for (mill, src), par in lignes.items():
         par = {f: d for f, d in par.items() if cle in d}
         if not par:
             continue
         i = _enr_base(enrs, con, src, f"Places en 2e année, {mill}")
         for f, d in par.items():
-            for k in (cle, "total"):
+            for k in parts + ["total"]:
                 if k in d:
                     _val(valeurs, float(d[k]), "places", i, f"places.{src}.{f}.{k}",
-                         f"places en 2e année de {NOMS_FILIERES.get(f, f)}, " + (f"pour les {voie}" if k == cle else
-                                                                                 "en tout") + f", {mill}",
+                         f"places en 2e année de {NOMS_FILIERES.get(f, f)}, {libelle[k]}, {mill}",
                          source_id=src, portee=None)
-        detail = " ; ".join(f"{NOMS_FILIERES.get(f, f)} {d[cle]} pour les {voie}" + (f" (sur {d['total']} en tout)"
-                                                                                      if "total" in d else "")
+        detail = " ; ".join(f"{NOMS_FILIERES.get(f, f)} " + ", ".join(f"{d[k]} {libelle[k]}" for k in parts if k in d)
+                            + (f" (sur {d['total']} en tout)" if "total" in d else "")
                             for f, d in par.items())
         out.append(f"[[{i}]] {detail} ; {mill}")
     return out

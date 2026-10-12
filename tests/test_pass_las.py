@@ -269,7 +269,7 @@ def test_k_outil_8_metier_vers_voie(v2i, metier, diplome):
 @base_du_lot
 def test_places_de_la_fiche_avec_l_entree_en_2e_annee(v2i):
     t = _t(v2i, "suites", id=PASS_LILLE_MATHS)
-    assert "médecine 276 pour les PASS (sur 560 en tout)" in t and "entrée en 2e année en septembre 2026" in t
+    assert PLACES_LILLE_MEDECINE in t and "entrée en 2e année en septembre 2026" in t      # forme de S6 (12/10)
 
 
 # ── Accès A1 à A6 (test d'accès, mesures/acces_pass_las.py) ─────────────────────────────────
@@ -417,6 +417,33 @@ def test_d1_levier_valeurs_partielles_rougit(v2i, levier):
     levier("sante_valeurs_partielles")
     texte, valeurs = _sorties_chaine(v2i)["PASS Lille"]
     assert vf.verifier(texte, valeurs)["non_adosses"]
+
+
+PASS_LILLE_MEDICAMENT = "psup:27163"
+PLACES_LILLE_MEDECINE = "médecine 276 pour les PASS, 244 pour les LAS, 34 par passerelles (sur 560 en tout)"
+
+
+@base_du_lot
+def test_s6_places_disent_l_autre_voie_et_les_passerelles(v2i):
+    """Rebanc du 12/10, p3 S6 : avec « 276 pour les PASS (sur 560 en tout) » seul, la réponse a dit les 276 places
+    partagées avec les LAS. La chaîne dit la part de chaque voie que le document de l'université donne, et chaque nombre
+    est déclaré (D-1)."""
+    from src.v2 import verificateur as vf
+    r = v2i.executer("suites", {"id": PASS_LILLE_MEDICAMENT})
+    assert PLACES_LILLE_MEDECINE in r.texte
+    places = {v["valeur"] for v in r.valeurs if v["unite"] == "places"}
+    assert {276.0, 244.0, 34.0, 560.0} <= places
+    assert vf.verifier("À Lille, 244 places de médecine sont réservées aux LAS et 34 aux passerelles.",
+                       r.valeurs)["non_adosses"] == []
+    las = v2i.executer("suites", {"id": LAS_BORDEAUX_DROIT}).texte          # une LAS commence par sa voie
+    assert "médecine 195 pour les LAS, 195 pour les PASS, 30 par passerelles (sur 425 en tout)" in las
+
+
+@base_du_lot
+def test_s6_levier_voie_seule_rougit(v2i, levier):
+    levier("sante_places_voie_seule")
+    t = v2i.executer("suites", {"id": PASS_LILLE_MEDICAMENT}).texte
+    assert PLACES_LILLE_MEDECINE not in t and "244 pour les LAS" not in t
 
 
 KINE_EXCEPTION = "les 10 crédits santé ne sont pas exigés pour candidater en kinésithérapie"
