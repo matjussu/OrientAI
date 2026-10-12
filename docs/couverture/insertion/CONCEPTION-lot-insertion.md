@@ -280,6 +280,8 @@ non relu). Aucune moyenne calculée par nous (interdit par l'ordre).
 
 ### 9.4 Totaux révisés (règle D8 à 5 établissements)
 
+**Faux, corrigé en 10.2** : `totaux.py` compte une ligne par (fiche, domaine), et 48 fiches sont classées à la fois en maths et en info dans `fiches.json` ; elles sont comptées deux fois ci-dessous (D8 exclut 11 masters, pas 18). Les BUT Génie biologique (santé) n'y sont pas. Tableau gardé pour la trace.
+
 `mesures/totaux.py` -> `totaux_seuil5.json` (et `totaux_seuil1.json` pour comparer). Fiches principales maths / info /
 santé des types dont l'insertion est exigée.
 
@@ -338,3 +340,75 @@ Plafonds révisés (mêmes coûts par tour mesurés qu'en section 7) : éclaireu
 - **D11, BTS sans chiffre national** : aucun chiffre national publié par spécialité ; rien n'est servi, la réponse dit
   qu'on n'a pas le taux de cette formation. **Reco : oui** (et relire les notes DEPP au BACKLOG).
 - **D12, plafonds** : éclaireur 1,10, rebanc 2,40, témoins 0,40, total 3,90. **Reco : oui.**
+
+## 10. Phase 2 : code et mesures avant banc (12/10, go de Matteo 12106)
+
+Commits sur `feat/lot-insertion` : 84659551 (code), 8c133d20 (sabotages sur base), de0392a2 (empreintes), af1992ce
+(mesures). Reprise après le crash WSL de 12h29 : rien de perdu dans le dépôt, mesures refaites hors /tmp
+(`_orientai-ref/insertion-2026-10-12/phase2/`).
+
+### 10.1 Base, empreintes, suite
+
+- Base construite depuis l'arbre propre de 84659551 (`mesures/construire.sh`) : canonique **68ab218c61f8**, fichier
+  **77eb9bed44c5**. Une seconde construction du même code (12h22, avant le crash) donne le même canonique et un autre sha
+  de fichier (f4717a92e9d0) : le canonique est reproductible, le fichier non ; c'est 77eb9bed44c5 qui part sur le volume.
+- `src_v2_sha` **395490e8e6d1** sur `git archive` de 8c133d20 ; témoin : la même fonction redonne 1f5a81990e68 sur
+  6145f8bf, le code en prod. Prompt et corpus inchangés.
+- Suite complète réseau coupé sur 84659551 : 4569 passés, 4 échecs, tous des tests d'empreinte, verts après de0392a2
+  (96 tests d'empreinte et de route rejoués).
+
+### 10.2 Critères K0 et totaux (`mesures/k0_68ab218c61f8.json`, `totaux_base_68ab218c61f8.json`)
+
+| Critère | Mesure | Attendu |
+|---|---|---|
+| K0-1 | 62 fiches santé avec la ligne de l'ancien BTS et un taux | 62 |
+| K0-2 | 40 fiches CFA directes avec un taux, dont 10 avec l'emploi | 40, 10 |
+| K0-3 | 0 fiche en apprentissage reliée à la voie scolaire (témoin : 42 reliées au jeu CFA) | 0 |
+| K0-4 | 180 licences simples en portée nationale (540 valeurs, toutes « nationale ») ; 163 toujours sans taux | 180, 163 |
+| K0-7 | 0 double licence, 0 des 11 masters D8 avec un national | 0, 0 |
+| K0-8 | T-NATIONAL relit la clé exacte sur la base ; refus sous `national_cle_prefixe` | refus |
+| Neutralité | 0 fiche ne perd son taux | 0 |
+
+Totaux relus sur la base, une ligne par fiche, contre la prod 3b0cd297de49 :
+
+| Catégorie | Gagne un taux propre | Gagne le national seul | Taux propre + national |
+|---|---:|---:|---:|
+| BTS santé (prédécesseur) | 62 | | |
+| BTS en apprentissage (CFA) | 42 | | |
+| BUT (dont 7 en apprentissage) | | 82 | 49 |
+| Licences | | 163 | 17 |
+| Masters | | 55 | 409 |
+| **Total** | **104** | **300** | **475** |
+
+Deux écarts à la phase 1, signalés à Jarvis le 12/10 :
+- **30 BUT Génie biologique** (santé : 19 parcours biologie médicale, 11 diététique et nutrition) reçoivent le national
+  « BUT GENIE BIOLOGIQUE » (34 établissements, 837 sortants, 78,97 %) : 6 sans taux, 24 avec (D7). La phase 1 ne mesurait
+  que les BUT maths et info. Même règle ; témoin de clé 24 sur 24 (la clé égale le libellé de leur ligne InserSup).
+  Décision à Matteo (garder ou restreindre). Sans eux : 294 national seul, 451 taux propre + national.
+- **2 BTS CIEL option B en apprentissage** (psup_app:31917, 33619) reçoivent la ligne CFA du SN option B, leur
+  prédécesseur (poursuite seule, 40 % et 38 %) : la règle de la section 5.A appliquée au jeu CFA ; la phase 1 ne
+  comptait que les rapprochements directs.
+
+### 10.3 Leviers (règle 9, `mesures/leviers_84659551.txt`, `tests/test_lot_insertion.py`)
+
+| Garantie | Levier | Résultat |
+|---|---|---|
+| K0-1 prédécesseurs santé | `ORIENTIA_SABOTAGE_INSERTION=predecesseurs_coupes` | construit, K0-1 à 0 sur 62 |
+| T-B17-OPTION santé | sabotage de base `predecesseur_sante_croise` | rouge (test) |
+| K0-3 jamais la voie scolaire | sabotage de base `apprentissage_vers_voie_scolaire` | T-APPRENTISSAGE rouge (test) |
+| K0-7 doubles licences | `ORIENTIA_SABOTAGE_NATIONAL=national_double` | construction refusée, T-NATIONAL |
+| K0-8 clé exacte | `national_cle_prefixe` ; sabotage de base `national_mention_etrangere` | refusée, T-NATIONAL ; rouge (test) |
+| D8 seuil | `national_sans_seuil` | refusée, T-NATIONAL |
+| Portée nationale | `national_portee_etablissement` | refusée, T-PORTEE et T-NATIONAL |
+| K1 vérificateur | phrase qui attribue le taux de l'ancien BTS au nouveau | relevée (test) ; l'ancien nom nommé passe |
+
+Le levier de construction `voie_scolaire_en_apprentissage` a été retiré : il arrêtait la construction sur un nœud créé
+deux fois, avant T-APPRENTISSAGE, et ne prouvait donc pas ce contrôle (faux rouge, 12/10).
+
+### 10.4 Rejeu hors ligne des archives, K0-6 (`mesures/rejeu_classement_de0392a2.json`)
+
+1 832 appels distincts relevés dans `results/` ; rejoués sur le code et la base de prod (6145f8bf, 3b0cd297de49) puis
+sur ceux du lot (de0392a2, 77eb9bed44c5). Seul `lire_fiche` change : **189 appels sur 430, tous attendus** (une fiche du
+lot, et seulement des lignes d'insertion ou une renumérotation des sources), **0 inattendu**. Témoin : les 241 appels de
+`lire_fiche` qui ne lisent aucune fiche du lot ne changent pas. Le classement rougit sur deux défauts injectés (une valeur
+de places changée, une source retirée).

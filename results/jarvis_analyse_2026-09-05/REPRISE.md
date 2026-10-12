@@ -16,6 +16,26 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 12/10/2026, après-midi : lot insertion, phase 2 codée et mesurée, en attente de la vérification de Jarvis
+
+Ordre 2026-10-12-1120, go de Matteo 12106 (D1 à D12). Branche `feat/lot-insertion`, worktree
+`~/projets/OrientIA-wt-insertion` (partir d'`origin/main`, jamais du checkout `~/projets/OrientIA`, lié à Railway, qui
+porte une autre base). Rien en prod. Détail : `docs/couverture/insertion/CONCEPTION-lot-insertion.md`, section 10.
+- Code : prédécesseurs des BTS de santé (arrêtés du 27/11/2024), jeu InserJeunes des CFA (source `inserjeunes_cfa_bts`,
+  fichier hors git dans `data/raw/`, sha a768410bf8d6), chiffre national InserSup de la mention (module
+  `src/collect/graphe_insertion_nationale.py`), contrôles T-APPRENTISSAGE et T-NATIONAL.
+- Candidats : `src_v2_sha` 395490e8e6d1, base 77eb9bed44c5 / canonique 68ab218c61f8 (le sha du fichier change à chaque
+  construction, pas le canonique : c'est CE fichier qui part sur le volume ; copie dans
+  `_orientai-ref/insertion-2026-10-12/phase2/build_ref/c/`).
+- Mesures : K0 tenus, 104 taux propres + 300 national seul + 475 taux propre et national ; rejeu de 1 832 appels, 189
+  changements attendus, 0 inattendu. Deux écarts au périmètre de phase 1 (30 BUT Génie biologique, 2 CIEL en
+  apprentissage) remontés à Jarvis ; décision de Matteo attendue sur les Génie biologique.
+- Crash WSL à 12h29 pendant la phase 2 (2e en 3 jours, cause non établie). Une sonde mémoire tourne pendant les gestes
+  lourds (`phase2/memoire.log`, toutes les 30 s, WSL et Windows) : à 13h00, Windows est descendu à 372 Mo libres pendant
+  une construction. Un seul processus lourd à la fois.
+- Reste : vérification de Jarvis, éclaireur (16 questions, 1,10 USD), rebanc sur go séparé de Matteo (2,40), procédure
+  de prod. BACKLOG B58 à B61.
+
 ## 12/10/2026, 10h08 Paris : lot PASS/LAS EN PROD (go de Matteo 12076)
 
 **Prod : v2i, `src_v2_sha` 1f5a81990e68, base NEUVE 3b0cd297de49 / 38c6f29d2d17** dans
