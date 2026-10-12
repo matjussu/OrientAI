@@ -1,4 +1,24 @@
-# Mise en prod du lot PASS/LAS : PROCÉDURE ÉCRITE ; SECTION 3 JOUÉE LE 12/10, AUCUN GESTE DE PROD
+# Mise en prod du lot PASS/LAS : EXÉCUTÉE le 12/10/2026 (merge 9b375eea, déploiement 6c5787eb)
+
+> **État d'exécution : FAIT le 12/10/2026** (go de Matteo 12076 relayé par Jarvis à 07:58Z ; aucun geste refusé) :
+> - section 1 (vers 08h UTC, et rejouée avant la PR) : prod `edd5e5192553` / `943d7a1d9d2d` / `f6caa8588d94`, variable
+>   sur `base_c_20261008_b16b17/`, actif `6de47062` (relancé par Matteo le 10/10 après un problème de stockage sur le
+>   serveur, même commit 5d5b92da), `base_c_20261012_passlas/` absent, `main` 2dfc1f78 ancêtre de la tête
+>   `4fd448f07f328a42a1c1efc267a88881144d992f`, 0 fichier `src/` depuis a54ed096, dépôt PRIVATE ;
+> - section 2 : PR #254, MERGEABLE, run 38220813294 vert sur la tête. Railway y a créé un environnement de PR
+>   (`orientia-api-orientai-pr-254`, v2 refusé faute de base, clé Mistral copiée), disparu au merge (404) ; PR
+>   Environments désactivés par Matteo le 12/10 ;
+> - section 3 : jouée avant le go (bloc ci-dessous) ;
+> - section 4 : place du volume mesurée avant l'upload (demande de Jarvis, après le problème de stockage du 10/10) :
+>   1 478 Mo sur 5 000 ; témoin avant l'upload vert (3b0cd297de49, 990c7eff0498 sur les chemins absolus) ; sur le
+>   volume 67 014 656 et 54 495 octets, égaux aux fichiers locaux ; `base_c_20261008_b16b17/` intact ;
+> - section 5 à 08:03Z : variable relue, aucun déploiement nouveau ; merge
+>   `9b375eea760f3b43b044bb936cafb24922a4101b` à 08:03:49Z (`--match-head-commit`) ; déploiement
+>   `6c5787eb-6e02-404c-8452-022a45a81f66` SUCCESS à 08:07:59Z ;
+> - section 6 : `/health` 0 écart sur 9 clés avec `main` (relevé aussi par Jarvis à 08:07:55Z), `mistral_cle` actif ;
+>   canary run 38221744828 vert sur 9b375eea ; 4 témoins réels verts, 0,236882 USD
+>   (`results/demo/2026-10-12-pass-las-prod-temoins/reponses.json`), `lire_fiche` appelé au témoin 2 (mesuré). Deux
+>   observations versées au BACKLOG (B56, B57).
 
 Ordre 2026-10-10-0815. Écrite le 12/10/2026 par Claudette, sans aucun geste de prod, sur la demande de Jarvis (après
 le rebanc, go de Matteo 12065, et les correctifs du rebanc, go 12069). Forme reprise de `PROCEDURE-prod-b16-b17.md`,

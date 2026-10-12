@@ -4,10 +4,18 @@ Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable 
 FastAPI sur Railway, modèles Mistral (point d'accès UE). Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (09/10/2026)
+## 1. Statut (12/10/2026)
 
-- **Prod : lot prépas depuis le 09/10 à 19h40 Paris** (`docs/couverture/PROCEDURE-prod-prepas.md`, ordre
-  2026-10-09-1335, go de Matteo 12016 ; merge de #251 `5d5b92da`, déploiement Railway `b26c87ad`, `src_v2_sha
+- **Prod : lot PASS/LAS depuis le 12/10 à 10h08 Paris** (`docs/couverture/PROCEDURE-prod-pass-las.md`, ordre
+  2026-10-10-0815, go de Matteo 12076 ; merge de #254 `9b375eea`, déploiement Railway `6c5787eb`, `src_v2_sha
+  1f5a81990e68`, base NEUVE `3b0cd297de49` / `38c6f29d2d17` dans `data/embeddings/base_c_20261012_passlas/`, prompt
+  v6 ; `docs/couverture/pass_las/`) : chaîne d'une voie santé (PASS, LAS, kiné ; règles d'accès, places en 2e année,
+  chiffres nationaux SIES), B47 dans le vérificateur, définition de L612-3, IV dans `lire_fiche` (non sélectives à taux
+  d'accès sous 100 %). Toujours la v2i. Retour arrière : revert de `9b375eea` ET variable `ORIENTIA_BASE_C_PATH` remise
+  sur `base_c_20261008_b16b17/`, d'un bloc (section 7 de la procédure).
+- **Lot prépas, du 09/10 à 19h40 au 12/10 à 10h08 Paris** (`docs/couverture/PROCEDURE-prod-prepas.md`, ordre
+  2026-10-09-1335, go de Matteo 12016 ; merge de #251 `5d5b92da`, déploiement Railway `b26c87ad`, puis `6de47062`
+  relancé par Matteo le 10/10 à 20h48 après un problème de stockage sur le serveur (même commit), `src_v2_sha
   edd5e5192553`, base inchangée `943d7a1d9d2d` / `f6caa8588d94` dans `data/embeddings/base_c_20261008_b16b17/`, prompt
   v6 ; `docs/couverture/prepas/`) : chaîne d'une prépa (2e année, banques, écoles de SCEI citées, jamais un métier
   attaché à la prépa), données à plat dans `src/v2` sous `src_v2_sha`, B31 dans le code, accès des CS (B36). SCEI isolé

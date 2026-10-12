@@ -16,13 +16,31 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 12/10/2026, 10h08 Paris : lot PASS/LAS EN PROD (go de Matteo 12076)
+
+**Prod : v2i, `src_v2_sha` 1f5a81990e68, base NEUVE 3b0cd297de49 / 38c6f29d2d17** dans
+`data/embeddings/base_c_20261012_passlas/`, prompt 733f41e451a5 et corpus fd3d2ac321f1 inchangés. Merge de #254
+`9b375eea` (08:03:49Z), déploiement Railway `6c5787eb` SUCCESS à 08:07:59Z. Procédure
+`docs/couverture/PROCEDURE-prod-pass-las.md`, exécutée section par section, aucun témoin rouge.
+- Avant l'upload, place du volume mesurée (demande de Jarvis après le problème de stockage du 10/10) : 1 478 Mo sur
+  5 000. Base et manifeste sur le volume, tailles égales aux fichiers locaux ; `base_c_20261008_b16b17/` intact.
+- Témoins : `/health` 0 écart sur 9 clés avec `main` (relevé aussi par Jarvis) ; canary run 38221744828 vert ; 4
+  témoins réels verts, 0,236882 USD sous 0,40 (`results/demo/2026-10-12-pass-las-prod-temoins/`), `lire_fiche`
+  appelé au témoin de la licence en tension (mesuré). B56 (forme à risque de mauvaise lecture) et B57 (étiquette
+  d'étape) versés au BACKLOG.
+- PR Environments activés vers le 10/10 (env PR-254 créé avec la clé Mistral copiée, v2 refusé faute de base, disparu
+  au merge), désactivés par Matteo le 12/10. À vérifier sur la prochaine PR : son check « orientia-api » doit redire
+  « No deployment needed ».
+- Retour arrière : section 7 de la procédure (revert de `9b375eea` ET variable remise sur `base_c_20261008_b16b17/`,
+  d'un bloc).
+
 ## 12/10/2026, vers 10h : avant le go de prod PASS/LAS, relevé du §1, témoin d'image joué, procédure corrigée, AUCUN geste de prod
 
 **Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`, `/health` à 0 écart avec les empreintes de main).
 Session neuve après /clear, session-resume de Jarvis ; go de Jarvis pour les points ci-dessous, sans geste de prod.
 - Déploiement actif : **6de47062**, redeploy du même commit 5d5b92da (image reconstruite, digest 200161de ; b26c87ad
-  REMOVED), le 10/10 à 20h48 Paris. Origine non établie, hors de cette machine (WSL éteint du 10/10 11:42 au 11/10
-  23:51, journalctl relu par Jarvis) ; `/health` identique. Jarvis demande à Matteo.
+  REMOVED), le 10/10 à 20h48 Paris. Relancé par Matteo depuis Railway : le service était tombé à cause d'un problème
+  de stockage sur le serveur (réponse de Matteo relayée par Jarvis, 12/10) ; `/health` identique.
 - Piège trouvé au relevé : le worktree n'est pas lié à Railway, et la base du checkout lié (`~/projets/OrientIA`) est
   a49826ee3c9f. Le §4 tel qu'écrit (chemin relatif) aurait téléversé cette base. Procédure corrigée : commandes
   railway depuis le dossier lié, chemins absolus du worktree, sha256sum avant l'upload sur le chemin exact (base
