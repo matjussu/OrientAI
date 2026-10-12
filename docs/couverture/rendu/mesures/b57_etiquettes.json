@@ -1,0 +1,1646 @@
+{
+ "base_sha_fichier": "9b47dad5f5e5",
+ "appels_distincts": 121,
+ "erreurs": 0,
+ "touches": 3,
+ "par_outil_et_branche": {
+  "suites:prepa": 1,
+  "metiers:sante": 2
+ },
+ "etiquettes_zero_sans_contenu": 2,
+ "api_etapes_fin_zero": {
+  "aucune suite connue dans ma base": 2,
+  "aucun métier relié dans ma base": 1
+ },
+ "appels": [
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "licence Mathématiques"
+   },
+   "etiquette": "56 métiers trouvés",
+   "enregistrements": 97,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de licence Mathématiques : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nLicence Mathématiques :\nFormation minimale (On",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "actuaire"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 18,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : actuaire.\n[[f-4f467af1]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour entrer en formation).\nFormation mini",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "master Mathématiques appliquées, statistique"
+   },
+   "etiquette": "14 métiers trouvés",
+   "enregistrements": 15,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de master Mathématiques appliquées, statistique : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nMaster Mathématiques ap",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q3"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "professeur de mathématiques au lycée"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« professeur de mathématiques au lycée » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des master",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "professeur/e de maths ou de physique-chimie"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 14,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : professeur/e de maths ou de physique-chimie.\n[[f-919bdfda]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour e",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "data scientist"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 52,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : data scientist (experte en mégadonnées).\n[[f-a22d1446]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour entre",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q5"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "MIASHS"
+   },
+   "etiquette": "recherche refusée, je la reformule",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "erreur : mention de licence 'MIASHS' sans suite connue dans ma base ; mentions proches couvertes : ['Droit', 'Droit, informatique', 'Economie', 'Economie et ges",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q5"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "Mathématiques et informatique appliquées aux sciences humaines et sociales"
+   },
+   "etiquette": "21 mentions de master",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Suites officielles de licence Mathématiques et informatique appliquées aux sciences humaines et sociales.\nLibellé à reprendre pour chaque suite : « La licence [",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q5"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "statisticien"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 28,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : statisticien/ne.\n[[f-17bb8d6c]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en formation).\nFormati",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q6"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "Mathématiques"
+   },
+   "etiquette": "25 mentions de master",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Suites officielles de licence Mathématiques.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministère",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q6"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "ingénieur"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« ingénieur » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom, ou un autre nom de leur fiche Onisep, contient ces mots :\n- actuaire (pa",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q7"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "master Mathématiques et applications"
+   },
+   "etiquette": "15 métiers trouvés",
+   "enregistrements": 16,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de master Mathématiques et applications : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nMaster Mathématiques et applica",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q7"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "MPSI"
+   },
+   "etiquette": "3 métiers trouvés",
+   "enregistrements": 10,
+   "branche": [
+    "prepa"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : MPSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours de",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "CPGE MPSI"
+   },
+   "etiquette": "3 métiers trouvés",
+   "enregistrements": 10,
+   "branche": [
+    "prepa"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : MPSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours de",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "data scientist (experte en mégadonnées)"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 52,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : data scientist (experte en mégadonnées).\n[[f-a22d1446]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour entre",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "cryptologue"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 18,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : cryptologue.\n[[f-5f78ce4e]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour entrer en formation).\nFormation m",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "infirmier"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 3,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : infirmier/ère.\n[[f-b2daa1e5]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en formation).\nFormation",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q9"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "mathématicien"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« mathématicien » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des masters, des doctorats, des B",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q10"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "chercheur"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« chercheur » est le nom de plusieurs fiches métiers de l'Onisep ; je ne choisis pas à ta place. Fiches :\n- enseignant/e-chercheur/euse : relié à ma base.\n- ing",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q10"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "enseignant-chercheur"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 5,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : enseignant/e-chercheur/euse.\n[[f-567e68ce]] niveau d'accès au métier (fiche Onisep) : bac + 8 (niveau d'études pour exercer, pas pour entrer en formati",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe1.json",
+   "conversation": "Q10"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:10021"
+   },
+   "etiquette": "3 métiers trouvés",
+   "enregistrements": 11,
+   "branche": [
+    "prepa"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : [psup:10021] CPGE - MPSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, ",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe2.json",
+   "conversation": "Q8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "professeur de mathématiques"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 14,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : professeur/e de maths ou de physique-chimie.\n[[f-919bdfda]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour e",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "ingénieur/e calcul"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 8,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : ingénieur/e calcul.\n[[f-59abe109]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour entrer en formation).\nForm",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "enseignant/e-chercheur/euse"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 5,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : enseignant/e-chercheur/euse.\n[[f-567e68ce]] niveau d'accès au métier (fiche Onisep) : bac + 8 (niveau d'études pour exercer, pas pour entrer en formati",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_banc_v2i_passe3.json",
+   "conversation": "Q10"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "diplôme d'ingénieur"
+   },
+   "etiquette": "recherche refusée, je la reformule",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; j",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "enseignant"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« enseignant » est le nom de plusieurs fiches métiers de l'Onisep ; je ne choisis pas à ta place. Fiches :\n- professeur/e de collège et de lycée : relié à ma ba",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "chercheur en mathématiques"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« chercheur en mathématiques » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des masters, des doc",
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q10"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "vétérinaire"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« vétérinaire » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des masters, des doctorats, des BUT",
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "ingénieur/e logiciel"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 19,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : ingénieur/e logiciel.\n[[f-ade7c058]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour entrer en formation).\nFo",
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "mm:1501103J3WM1"
+   },
+   "etiquette": "15 métiers trouvés",
+   "enregistrements": 16,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [mm:1501103J3WM1] MATHEMATIQUES ET APPLICATIONS : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nMaster Mathématiques",
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q7"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "master Mathématiques"
+   },
+   "etiquette": "8 métiers trouvés",
+   "enregistrements": 9,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de master Mathématiques : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nMaster Mathématiques :\nFormation minimale (Onis",
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q7"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "chargé de recherche"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« chargé de recherche » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des masters, des doctorats,",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "Q10"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:10118"
+   },
+   "etiquette": "8 métiers trouvés",
+   "enregistrements": 8,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:10118] BTS - Services - Services informatiques aux organisations : conditions d'accès selon des sources officielles, pas le devenir des diplômé",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BUT Informatique"
+   },
+   "etiquette": "7 métiers trouvés",
+   "enregistrements": 11,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BUT informatique : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBUT informatique parcours administration, gestion e",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N2"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:35520"
+   },
+   "etiquette": "7 métiers trouvés",
+   "enregistrements": 11,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:35520] BUT - Informatique : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nParcoursup ne publie pas les parcour",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N3"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS CIEL option informatique et réseaux"
+   },
+   "etiquette": "5 métiers trouvés",
+   "enregistrements": 5,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux : conditions d'accès selon des sources officielles, pas le ",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS CIEL option électronique et réseaux"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 4,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux : conditions d'accès selon des sources officielles, pas le ",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "data analyst"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 14,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : data analyst (analyste de données).\n[[f-d4ff2533]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en ",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N5"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "professeur de lycée"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« professeur de lycée » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom, ou un autre nom de leur fiche Onisep, contient ces mots :\n- pr",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N6"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "licence Informatique"
+   },
+   "etiquette": "67 métiers trouvés",
+   "enregistrements": 113,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de licence Informatique : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nLicence Informatique :\nFormation minimale (Onis",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N6"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "professeur/e de collège et de lycée"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 14,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : professeur/e de collège et de lycée.\n[[f-21368d6c]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour entrer en",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N6"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "professeur de NSI"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« professeur de NSI » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des masters, des doctorats, d",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N7"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "professeur certifié"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« professeur certifié » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des masters, des doctorats,",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "N7"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "certificat de spécialisation cybersécurité"
+   },
+   "etiquette": "2 métiers trouvés",
+   "enregistrements": 2,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de CS cybersécurité : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS cybersécurité (certificat de spécialisation ; Di",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:40058"
+   },
+   "etiquette": "2 métiers trouvés",
+   "enregistrements": 2,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:40058] Certificat de Spécialisation - Cybersécurité : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS cybersé",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "analyste SOC"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 7,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : analyste SOC.\n[[f-275ee60d]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en formation).\nFormation ",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "pentesteur"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« pentesteur » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des masters, des doctorats, des BUT,",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "hacker éthique"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 3,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : hacker/euse (pirate informatique) éthique.\n[[f-6dedea55]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour ent",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS Services informatiques aux organisations"
+   },
+   "etiquette": "8 métiers trouvés",
+   "enregistrements": 8,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS services informatiques aux organisations : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS services informatiq",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "N1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:3053"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 5,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:3053] BUT - Informatique : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nParcours ouverts par cette formation,",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "N2"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS CIEL"
+   },
+   "etiquette": "8 métiers trouvés",
+   "enregistrements": 9,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS cybersé",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS cybersécurité, informatique et réseaux, électronique option électronique et réseaux"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 4,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux : conditions d'accès selon des sources officielles, pas le ",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "e-6cebeed7"
+   },
+   "etiquette": "recherche refusée, je la reformule",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "erreur : formation 'e-6cebeed7' inconnue",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "N7"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "CS cybersécurité"
+   },
+   "etiquette": "2 métiers trouvés",
+   "enregistrements": 2,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de CS cybersécurité : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nCS cybersécurité (certificat de spécialisation ; Di",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "analyste cybersécurité"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 7,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : analyste SOC.\n[[f-275ee60d]] niveau d'accès au métier (fiche Onisep) : bac + 3 (niveau d'études pour exercer, pas pour entrer en formation).\nFormation ",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "cybersécurité"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« cybersécurité » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom, ou un autre nom de leur fiche Onisep, contient ces mots :\n- analyste",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "ingénieur logiciel"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 19,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : ingénieur/e logiciel.\n[[f-ade7c058]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour entrer en formation).\nFo",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "Q8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "bts CIEL"
+   },
+   "etiquette": "8 métiers trouvés",
+   "enregistrements": 9,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS cybersé",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:10192"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 4,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:10192] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux : conditions d'accès selon ",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup_app:49645"
+   },
+   "etiquette": "aucun métier relié dans ma base",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "[psup_app:49645] Formation professionnelle - Administrateur systèmes,réseaux et cybersécurité (Bac +3) - en apprentissage : je n'ai pas encore relié cette forma",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "administrateur systèmes et réseaux"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« administrateur systèmes et réseaux » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des masters,",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:10260"
+   },
+   "etiquette": "5 métiers trouvés",
+   "enregistrements": 5,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:10260] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux : conditions d'accès selon ",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe2.json",
+   "conversation": "M5"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:10053"
+   },
+   "etiquette": "5 métiers trouvés",
+   "enregistrements": 5,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux : conditions d'accès selon ",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "conversation": "M3"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:10056"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 4,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux : conditions d'accès selon ",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "conversation": "M3"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "bts Cybersécurité, informatique et réseaux, électronique"
+   },
+   "etiquette": "8 métiers trouvés",
+   "enregistrements": 9,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS cybersé",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe1.json",
+   "conversation": "M5"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS Cybersécurité, informatique et réseaux, électronique"
+   },
+   "etiquette": "8 métiers trouvés",
+   "enregistrements": 9,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS cybersé",
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_suite_v2i_passe2.json",
+   "conversation": "M5"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS CIEL informatique et réseaux"
+   },
+   "etiquette": "5 métiers trouvés",
+   "enregistrements": 5,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux : conditions d'accès selon des sources officielles, pas le ",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS informatique et réseaux"
+   },
+   "etiquette": "recherche refusée, je la reformule",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; d",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS cybersécurité informatique et réseaux"
+   },
+   "etiquette": "recherche refusée, je la reformule",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; d",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "professeur de NSI au lycée"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« professeur de NSI au lycée » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des masters, des doc",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N7"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "Mathématiques appliquées et sciences sociales"
+   },
+   "etiquette": "recherche refusée, je la reformule",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "erreur : mention de licence 'Mathématiques appliquées et sciences sociales' sans suite connue dans ma base ; mentions proches couvertes : [\"Mathématiques, physi",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q5"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS Cybersécurité, informatique et réseaux, option A : informatique et réseaux"
+   },
+   "etiquette": "recherche refusée, je la reformule",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; d",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS CIEL option B électronique et réseaux"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 4,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux : conditions d'accès selon des sources officielles, pas le ",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS CIEL électronique"
+   },
+   "etiquette": "recherche refusée, je la reformule",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "erreur : « BTS CIEL électronique » ne nomme aucune option ni aucun parcours de BTS cybersécurité, informatique et réseaux, électronique dans ma base ; ses optio",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS cybersécurité informatique et réseaux électronique option électronique et réseaux"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 4,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux : conditions d'accès selon des sources officielles, pas le ",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "professeur au lycée"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« professeur au lycée » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom, ou un autre nom de leur fiche Onisep, contient ces mots :\n- pr",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "N6"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS CIEL électronique et réseaux"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 4,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux : conditions d'accès selon des sources officielles, pas le ",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "professeur de collège et de lycée"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 14,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : professeur/e de collège et de lycée.\n[[f-21368d6c]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour entrer en",
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "N7"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS Cybersécurité"
+   },
+   "etiquette": "recherche refusée, je la reformule",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; d",
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_eclaireur_menage_v2i.json",
+   "conversation": "E2"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux"
+   },
+   "etiquette": "5 métiers trouvés",
+   "enregistrements": 5,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option A informatique et réseaux : conditions d'accès selon des sources officielles, pas le ",
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_eclaireur_menage_v2i.json",
+   "conversation": "E2"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 4,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux : conditions d'accès selon des sources officielles, pas le ",
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_eclaireur_menage_v2i.json",
+   "conversation": "E2"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS CIEL option B : électronique et réseaux"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 4,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux : conditions d'accès selon des sources officielles, pas le ",
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe1.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "master Actuariat"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 5,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de master Actuariat : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nMaster Actuariat :\nFormation minimale (Onisep) pour",
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "conversation": "Q2"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "enseignant-chercheur en mathématiques"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« enseignant-chercheur en mathématiques » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des maste",
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "conversation": "Q10"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "Informatique"
+   },
+   "etiquette": "41 mentions de master",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Suites officielles de licence Informatique.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministère ",
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "conversation": "N6"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "professeur de lycée informatique"
+   },
+   "etiquette": "nom de métier à préciser",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "« professeur de lycée informatique » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des masters, d",
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "conversation": "N7"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "expert en sécurité informatique"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 18,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : expert/e en sécurité informatique.\n[[f-fdf084a4]] niveau d'accès au métier (fiche Onisep) : bac + 5 (niveau d'études pour exercer, pas pour entrer en f",
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "conversation": "M1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "installateur en télécoms"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 3,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : installateur/trice en télécoms.\n[[f-7c1be5c6]] niveau d'accès au métier (fiche Onisep) : bac ou équivalent (niveau d'études pour exercer, pas pour entr",
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe3.json",
+   "conversation": "E2"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "MPSI"
+   },
+   "etiquette": "3 mentions de master",
+   "enregistrements": 10,
+   "branche": [
+    "prepa"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : MPSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours de",
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_eclaireur_prepas_v2i.json",
+   "conversation": "P1"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "MP2I"
+   },
+   "etiquette": "3 mentions de master",
+   "enregistrements": 10,
+   "branche": [
+    "prepa"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : MP2I.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours de",
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_eclaireur_prepas_v2i.json",
+   "conversation": "P3"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "CUPGE"
+   },
+   "etiquette": "aucune suite connue dans ma base",
+   "enregistrements": 0,
+   "branche": [
+    "prepa"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : cycle universitaire préparatoire (CUPGE).\nUn CUPGE est un parcours d'université qui prépare aux grandes écoles ; ce qu'il prépare dépend de l'u",
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_eclaireur_prepas_v2i.json",
+   "conversation": "P4"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:8340"
+   },
+   "etiquette": "aucune suite connue dans ma base",
+   "enregistrements": 1,
+   "branche": [
+    "prepa"
+   ],
+   "touche": true,
+   "debut_sortie": "Suite d'études : [psup:8340] CUPGE - Cursus préparatoire aux concours des grandes écoles d'ingénieurs.\nUn CUPGE est un parcours d'université qui prépare aux gra",
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_eclaireur_prepas_v2i.json",
+   "conversation": "P6"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "concours": "Banque ECOLE POLYTECHNIQUE - interENS",
+    "mention": "MP"
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 3,
+   "branche": [
+    "prepa"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : 2e année MP.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux conc",
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_eclaireur_prepas_v2i.json",
+   "conversation": "P9"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:8182"
+   },
+   "etiquette": "3 mentions de master",
+   "enregistrements": 11,
+   "branche": [
+    "prepa"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : [psup:8182] CPGE - MPSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, p",
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_eclaireur_prepas_v2i.json",
+   "conversation": "P10"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS Cybersécurité, informatique et réseaux, électronique, option électronique et réseaux"
+   },
+   "etiquette": "4 métiers trouvés",
+   "enregistrements": 4,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS cybersécurité, informatique et réseaux, électronique option B électronique et réseaux : conditions d'accès selon des sources officielles, pas le ",
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_eclaireur_prepas_v2i.json",
+   "conversation": "N4"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "concours": "Banque ECOLE POLYTECHNIQUE - interENS",
+    "mention": "MPSI"
+   },
+   "etiquette": "3 mentions de master",
+   "enregistrements": 7,
+   "branche": [
+    "prepa"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : MPSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours de",
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe1.json",
+   "conversation": "P9"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "concours": "Banque ECOLE POLYTECHNIQUE - interENS",
+    "mention": "MPI"
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 3,
+   "branche": [
+    "prepa"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : 2e année MPI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux con",
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe3.json",
+   "conversation": "P9"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "concours": "Banque ENS PARIS-SACLAY - ECOLE POLYTECHNIQUE",
+    "mention": "PSI"
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 3,
+   "branche": [
+    "prepa"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : 2e année PSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux con",
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe3.json",
+   "conversation": "P9"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "PASS"
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 18,
+   "branche": [
+    "sante"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : PASS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étu",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S3"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:28736"
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 20,
+   "branche": [
+    "sante"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : [psup:28736] Licence - Mathématiques -  Accès Santé (majeure Mathématiques).\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène d",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S4"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:26626"
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 18,
+   "branche": [
+    "sante"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : [psup:26626] Licence - Parcours d'Accès Spécifique Santé (PASS) (option Chimie).\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mè",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S5"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:26633"
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 18,
+   "branche": [
+    "sante"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : [psup:26633] Licence - Parcours d'Accès Spécifique Santé (PASS) (option Droit).\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mèn",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S5"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:27163"
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 19,
+   "branche": [
+    "sante"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : [psup:27163] Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences du médicament).\nUn PASS ou une LAS ne délivre pas de diplôme d",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S6"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "LAS"
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 20,
+   "branche": [
+    "sante"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : LAS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étud",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S7"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:29606"
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 20,
+   "branche": [
+    "sante"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : [psup:29606] Licence - Portail Langues, littératures et civilisations étrangères et régionales - Parcours Arabe littéral (majeure Langues, litt",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S7"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "PASS"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 18,
+   "branche": [
+    "sante"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : PASS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étu",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S8"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "sage-femme"
+   },
+   "etiquette": "aucun métier relié dans ma base",
+   "enregistrements": 3,
+   "branche": [
+    "sante"
+   ],
+   "touche": true,
+   "debut_sortie": "« sage-femme » : profession réglementée. Il faut le diplôme français d'Etat de docteur en maïeutique [[s-f8a8b2eb]], préparé dans la filière maïeutique des étud",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S9"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "PASS",
+    "profil_sante": true
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 19,
+   "branche": [
+    "sante"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : PASS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étu",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S11"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "kinésithérapeute"
+   },
+   "etiquette": "aucun métier relié dans ma base",
+   "enregistrements": 5,
+   "branche": [
+    "sante"
+   ],
+   "touche": true,
+   "debut_sortie": "« masseur-kinésithérapeute » : profession réglementée. Il faut le diplôme d'Etat de masseur-kinésithérapeute [[s-ef1a044d]], préparé dans la filière kinésithéra",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S12"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:29588"
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 20,
+   "branche": [
+    "sante"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : [psup:29588] Licence - Portail Langues, littératures et civilisations étrangères et régionales - parcours Asie du Sud-Est et Pacifique - Khmer ",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_rebanc_pass_las_v2i_passe1.json",
+   "conversation": "S7"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "mention": "LAS",
+    "profil_sante": true
+   },
+   "etiquette": "1 mention de master",
+   "enregistrements": 21,
+   "branche": [
+    "sante"
+   ],
+   "touche": false,
+   "debut_sortie": "Suite d'études : LAS.\nUn PASS ou une LAS ne délivre pas de diplôme de santé et ne mène directement à aucun métier : il permet de candidater en 2e année des étud",
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_rebanc_pass_las_v2i_passe2.json",
+   "conversation": "S1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "metier": "diététicien"
+   },
+   "etiquette": "1 métier trouvé",
+   "enregistrements": 3,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métier : diététicien/ne.\n[[f-b6895352]] niveau d'accès au métier (fiche Onisep) : bac + 2 (niveau d'études pour exercer, pas pour entrer en formation).\nFormatio",
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_eclaireur_insertion_v2i.json",
+   "conversation": "N1"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS Analyses de biologie médicale"
+   },
+   "etiquette": "recherche refusée, je la reformule",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; d",
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_eclaireur_insertion_v2i.json",
+   "conversation": "N2"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS biologie médicale"
+   },
+   "etiquette": "3 métiers trouvés",
+   "enregistrements": 3,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS biologie médicale : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS biologie médicale :\nFormation minimale (On",
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_eclaireur_insertion_v2i.json",
+   "conversation": "N2"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:11477"
+   },
+   "etiquette": "72 métiers trouvés",
+   "enregistrements": 146,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:11477] Double licence - Mathématiques / Informatique - Mathématiques et Informatique : conditions d'accès selon des sources officielles, pas le",
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_eclaireur_insertion_v2i.json",
+   "conversation": "N12"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:10062"
+   },
+   "etiquette": "3 métiers trouvés",
+   "enregistrements": 3,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:10062] BTS - Services - Biologie médicale : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS biologie médical",
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_rebanc_insertion_v2i_passe1.json",
+   "conversation": "N2"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup_app:29486"
+   },
+   "etiquette": "8 métiers trouvés",
+   "enregistrements": 8,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup_app:29486] BTS - Services - Services informatiques aux organisations - en apprentissage : conditions d'accès selon des sources officielles, pas",
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_rebanc_insertion_v2i_passe1.json",
+   "conversation": "N6"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:22026"
+   },
+   "etiquette": "72 métiers trouvés",
+   "enregistrements": 146,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:22026] Double licence - Informatique / Mathématiques - Double Licence Informatique/Mathématiques : conditions d'accès selon des sources officie",
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_rebanc_insertion_v2i_passe2.json",
+   "conversation": "N12"
+  },
+  {
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:22026"
+   },
+   "etiquette": "50 mentions de master",
+   "enregistrements": 0,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Suites officielles de [psup:22026] Double licence - Informatique / Mathématiques - Double Licence Informatique/Mathématiques.\nLibellé à reprendre pour chaque su",
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_rebanc_insertion_v2i_passe2.json",
+   "conversation": "N12"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup:9082"
+   },
+   "etiquette": "3 métiers trouvés",
+   "enregistrements": 3,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de [psup:9082] BTS - Services - Biologie médicale : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS biologie médicale",
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_rebanc_insertion_v2i_passe3.json",
+   "conversation": "N3"
+  },
+  {
+   "outil": "metiers",
+   "arguments": {
+    "mention": "bts Services informatiques aux organisations"
+   },
+   "etiquette": "8 métiers trouvés",
+   "enregistrements": 8,
+   "branche": [],
+   "touche": false,
+   "debut_sortie": "Métiers de BTS services informatiques aux organisations : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS services informatiq",
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_rebanc_insertion_v2i_passe3.json",
+   "conversation": "N5"
+  }
+ ]
+}

@@ -16,6 +16,20 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 12/10/2026, soir : lot « rendu propre », phase 1 (mesure, causes, conception), rien en prod
+
+Ordre 2026-10-12-1535, go de Matteo 12151. Branche `feat/rendu-propre`, worktree `~/projets/OrientIA-wt-rendu`
+(depuis `origin/main` 3882b0fd). Aucun code de prod, aucun appel payant. Détail : `docs/couverture/rendu/CONCEPTION-lot-rendu.md`.
+- Mesure rejouable sur 2 130 tours v2 archivés (1 925 avec le texte d'avant rendu), scripts dans
+  `docs/couverture/rendu/mesures/` ; 12 témoins positifs retrouvés : 11 tours d'archive cités par l'ordre et le BACKLOG, et un contrôle positif pour B65, à compte nul.
+- Causes : B28, B40, B51 (16 tours, v2i 13 sur 684) et B52 (10 tours) viennent du **rendu** (marqueur en position de
+  nom effacé ; citations séparées par des virgules) ; B20 (12) du modèle qui imite le rendu au 2e tour ; B57 (3 appels
+  sur 121) d'une étiquette du code ; B69 (12 recopies sur 74 expositions) et B65 (0 sur 39) de la donnée.
+- Prototype hors prod : les correctifs R1 et R2 changent exactement les tours touchés, aucun autre ; 30 des 32
+  groupes remplacés sont de vrais trous, 1 cas limite, 1 nom redondant.
+- Reco : aucun banc payant (correctifs déterministes, prouvés par rejeu) ; B69 et B65 au lot de gel du contenu.
+  Décisions D1 à D6 envoyées à Jarvis (order-progress), go attendu avant tout code.
+
 ## 12/10/2026, 15h09 Paris : lot insertion EN PROD
 
 Ordre 2026-10-12-1120, go de Matteo 12129 relayé par Jarvis. Procédure : `docs/couverture/PROCEDURE-prod-insertion.md`
