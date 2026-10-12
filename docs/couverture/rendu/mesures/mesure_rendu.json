@@ -1,0 +1,2388 @@
+{
+ "perimetre": {
+  "tours_v2": 2130,
+  "avec_texte_avant_rendu": 1925,
+  "formats": {
+   "api": 179,
+   "banc": 757,
+   "multiversion": 1194
+  },
+  "questions_distinctes": 961
+ },
+ "toutes_versions": {
+  "B28_B40_B51 trou de désignation": {
+   "touches": 16,
+   "sur": 1925,
+   "par_version": {
+    "v2i": 13,
+    "v2f": 3
+   }
+  },
+  "B52 séparateur entre citations": {
+   "touches": 10,
+   "sur": 1925,
+   "par_version": {
+    "v2i": 5,
+    "v2e6": 5
+   }
+  },
+  "B20 sources ou limite doublées": {
+   "touches": 12,
+   "sur": 1925,
+   "par_version": {
+    "v2i": 9,
+    "v2e5": 1,
+    "v2e6": 1,
+    "v2f": 1
+   },
+   "dans_brouillon": 12,
+   "au_tour_1": 0
+  },
+  "B21 désignation invalide": {
+   "touches": 7,
+   "sur": 1925,
+   "par_version": {
+    "v2i": 7
+   }
+  },
+  "B65_B69 jargon ou libellé brut": {
+   "touches": 20,
+   "sur": 2130,
+   "par_version": {
+    "v2h": 6,
+    "v2i": 14
+   },
+   "par_type": {
+    "identifiant": 7,
+    "libelle_predecesseur": 13
+   },
+   "exposes_par_sortie_outil": {
+    "identifiant": 1604,
+    "etape_interne": 39,
+    "libelle_predecesseur": 74
+   },
+   "exposes_et_recopies": {
+    "identifiant": 1,
+    "libelle_predecesseur": 12
+   },
+   "par_etage": {
+    "identifiant:inconnu (rendu seul archivé)": 6,
+    "identifiant:modele:sortie_outil": 1,
+    "libelle_predecesseur:modele:sortie_outil": 12,
+    "libelle_predecesseur:inconnu (rendu seul archivé)": 1
+   }
+  },
+  "signature : parenthèse creuse": {
+   "touches": 2,
+   "sur": 2130,
+   "par_version": {
+    "v2i": 2
+   },
+   "par_etage": {
+    "rendu": 2
+   }
+  },
+  "signature : phrase creuse": {
+   "touches": 19,
+   "sur": 2130,
+   "par_version": {
+    "v2g": 1,
+    "v2i": 7,
+    "v2": 3,
+    "v2e4": 1,
+    "v2e4r": 1,
+    "v2e5": 1,
+    "v2e6": 4,
+    "v2f": 1
+   },
+   "par_etage": {
+    "inconnu (rendu seul archivé)": 1,
+    "rendu": 4,
+    "modele": 14
+   }
+  },
+  "signature : ponctuation orpheline": {
+   "touches": 10,
+   "sur": 2130,
+   "par_version": {
+    "v2g": 1,
+    "v2i": 6,
+    "v2e6": 2,
+    "v2f": 1
+   },
+   "par_etage": {
+    "inconnu (rendu seul archivé)": 2,
+    "rendu": 8
+   }
+  },
+  "signature : liste sans libellé": {
+   "touches": 4,
+   "sur": 2130,
+   "par_version": {
+    "v2f": 2,
+    "v2i": 2
+   },
+   "par_etage": {
+    "inconnu (rendu seul archivé)": 1,
+    "rendu": 3
+   }
+  }
+ },
+ "derniere_version": {
+  "B28_B40_B51 trou de désignation": {
+   "touches": 5,
+   "sur": 908,
+   "par_version": {
+    "v2i": 2,
+    "v2f": 3
+   }
+  },
+  "B52 séparateur entre citations": {
+   "touches": 6,
+   "sur": 908,
+   "par_version": {
+    "v2i": 1,
+    "v2e6": 5
+   }
+  },
+  "B20 sources ou limite doublées": {
+   "touches": 4,
+   "sur": 908,
+   "par_version": {
+    "v2i": 1,
+    "v2e6": 1,
+    "v2e5": 1,
+    "v2f": 1
+   },
+   "dans_brouillon": 4,
+   "au_tour_1": 0
+  },
+  "B21 désignation invalide": {
+   "touches": 0,
+   "sur": 908,
+   "par_version": {}
+  },
+  "B65_B69 jargon ou libellé brut": {
+   "touches": 0,
+   "sur": 961,
+   "par_version": {},
+   "par_type": {},
+   "exposes_par_sortie_outil": {
+    "identifiant": 737,
+    "libelle_predecesseur": 7,
+    "etape_interne": 27
+   },
+   "exposes_et_recopies": {},
+   "par_etage": {}
+  },
+  "signature : parenthèse creuse": {
+   "touches": 0,
+   "sur": 961,
+   "par_version": {},
+   "par_etage": {}
+  },
+  "signature : phrase creuse": {
+   "touches": 7,
+   "sur": 961,
+   "par_version": {
+    "v2i": 1,
+    "v2e4": 1,
+    "v2": 1,
+    "v2e6": 3,
+    "v2f": 1
+   },
+   "par_etage": {
+    "modele": 6,
+    "rendu": 1
+   }
+  },
+  "signature : ponctuation orpheline": {
+   "touches": 5,
+   "sur": 961,
+   "par_version": {
+    "v2i": 2,
+    "v2e6": 2,
+    "v2f": 1
+   },
+   "par_etage": {
+    "inconnu (rendu seul archivé)": 1,
+    "rendu": 4
+   }
+  },
+  "signature : liste sans libellé": {
+   "touches": 2,
+   "sur": 961,
+   "par_version": {
+    "v2i": 1,
+    "v2f": 1
+   },
+   "par_etage": {
+    "rendu": 2
+   }
+  }
+ },
+ "temoins": [
+  {
+   "defaut": "B28",
+   "regle": "trous_designation",
+   "fichier": "b16b17_v2i_passe3",
+   "conversation": "M2",
+   "extrait": "Cannes ([[psup:36480]]",
+   "retrouve": true
+  },
+  {
+   "defaut": "B28",
+   "regle": "trous_designation",
+   "fichier": "b16b17_v2i_passe1",
+   "conversation": "M5",
+   "extrait": "apprentissage : [[psup_app:19851]]",
+   "retrouve": true
+  },
+  {
+   "defaut": "B40",
+   "regle": "trous_designation",
+   "fichier": "eclaireur_prepas_v2i",
+   "conversation": "P2",
+   "extrait": "c'est [[psup:8182]]",
+   "retrouve": true
+  },
+  {
+   "defaut": "B40",
+   "regle": "trous_designation",
+   "fichier": "rebanc_prepas_v2i_passe3",
+   "conversation": "P10",
+   "extrait": "",
+   "retrouve": true
+  },
+  {
+   "defaut": "B51",
+   "regle": "trous_designation",
+   "fichier": "pass_las_v2i_passe3",
+   "conversation": "S1",
+   "extrait": "détaillés : [[psup:28355]]",
+   "retrouve": true
+  },
+  {
+   "defaut": "B52",
+   "regle": "separateurs_citations",
+   "fichier": "pass_las_v2i_passe1",
+   "conversation": "S9",
+   "extrait": "[[s-d0fff424]], [[s-3e3687f6]]",
+   "retrouve": true
+  },
+  {
+   "defaut": "B52",
+   "regle": "separateurs_citations",
+   "fichier": "pass_las_v2i_passe1",
+   "conversation": "S12",
+   "extrait": "[[s-2bceaa24]], ",
+   "retrouve": true
+  },
+  {
+   "defaut": "B20",
+   "regle": "sources_doublees",
+   "fichier": "b26_v2i_passe1",
+   "conversation": "M3",
+   "extrait": "sources",
+   "retrouve": true
+  },
+  {
+   "defaut": "B20",
+   "regle": "sources_doublees",
+   "fichier": "lot4-rebanc/reponses_rebanc_v2i_passe1",
+   "conversation": "N4",
+   "extrait": "limite",
+   "retrouve": true
+  },
+  {
+   "defaut": "B21",
+   "regle": "designations_invalides",
+   "fichier": "b16b17_v2i_passe2",
+   "conversation": "Q2",
+   "extrait": "mm:1703353XIGN6",
+   "retrouve": true
+  },
+  {
+   "defaut": "B69",
+   "regle": "jargon",
+   "fichier": "rebanc_insertion_v2i_passe1",
+   "conversation": "N1",
+   "extrait": "libelle_predecesseur",
+   "retrouve": true
+  },
+  {
+   "defaut": "B65",
+   "regle": "jargon:etape_interne",
+   "fichier": "src/collect/base_etape_c.py",
+   "conversation": "-",
+   "extrait": "coût des masters non collecté (l'étape B-1 couvre le post-bac)",
+   "retrouve": true
+  }
+ ],
+ "touches": [
+  {
+   "fichier": "results/demo/2026-10-03/reponses.json",
+   "conversation": "Q5",
+   "rang": 1,
+   "format": "api",
+   "version": "v2f",
+   "date": "2026-10-03",
+   "question": "Je suis à Lyon, je veux faire médecine : PASS ou LAS ?",
+   "avant_rendu": false,
+   "signatures": {
+    "liste_sans_libelle": {
+     "extraits": [
+      "rbanne), avec 10 parcours au total. Les plus gros : (710 places, taux d'accès 29 %)"
+     ],
+     "etage": "inconnu (rendu seul archivé)"
+    }
+   },
+   "jargon_expose": [],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-04-f3/reponses_passe1.json",
+   "conversation": "Q3",
+   "rang": 1,
+   "format": "api",
+   "version": "v2g",
+   "date": "2026-10-04",
+   "question": "Après une licence de maths, je peux faire quoi ?",
+   "avant_rendu": false,
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "st pas un relevé de ce que font les diplômés. Les voici, avec le nombre de m"
+     ],
+     "etage": "inconnu (rendu seul archivé)"
+    }
+   },
+   "jargon_expose": [],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-04-f3/reponses_passe1.json",
+   "conversation": "Q5",
+   "rang": 1,
+   "format": "api",
+   "version": "v2g",
+   "date": "2026-10-04",
+   "question": "Je suis à Lyon, je veux faire médecine : PASS ou LAS ?",
+   "avant_rendu": false,
+   "signatures": {
+    "ponctuation_orpheline": {
+     "extraits": [
+      "de 35 à 195 places, taux d'accès de 12 à 35 % (ex.,,)  **LAS** — plusieu"
+     ],
+     "etage": "inconnu (rendu seul archivé)"
+    }
+   },
+   "jargon_expose": [],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-05-metiers/reponses_v2h_passe1.json",
+   "conversation": "Q1",
+   "rang": 1,
+   "format": "api",
+   "version": "v2h",
+   "date": "2026-10-05",
+   "question": "Je suis en L1 maths à Lyon, je veux savoir vers quels métiers ça peut mener.",
+   "avant_rendu": false,
+   "signatures": {},
+   "jargon_expose": [],
+   "jargon": {
+    "identifiant": {
+     "extraits": [
+      "le concours externe du CAPES maths est accessible dès bac+3 [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. La voie classique reste le m",
+      " servir 4 ans dans la fonction publique à la titularisation [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. Le concours à bac+5 reste or",
+      "isé pendant une période transitoire (sessions 2026 et 2027) [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. - **La recherche** : après u",
+      "e d'un master ou d'un diplôme conférant le grade de master) [[Arrêté du 25 mai 2016 fixant l",
+      "cle 11 (Légifrance, version en vigueur depuis le 01/09/2022)]].  En résumé : les maths mènen"
+     ],
+     "etage": "inconnu (rendu seul archivé)",
+     "dans_sortie_outil": false
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-05-metiers/reponses_v2h_passe2.json",
+   "conversation": "Q1",
+   "rang": 1,
+   "format": "api",
+   "version": "v2h",
+   "date": "2026-10-05",
+   "question": "Je suis en L1 maths à Lyon, je veux savoir vers quels métiers ça peut mener.",
+   "avant_rendu": false,
+   "signatures": {},
+   "jargon_expose": [],
+   "jargon": {
+    "identifiant": {
+     "extraits": [
+      "thématiques est accessible à bac + 3 depuis la session 2026 [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. La formation passe par le ma",
+      " servir 4 ans dans la fonction publique à la titularisation [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. Le concours à bac + 5 reste ",
+      "isé pendant une période transitoire (sessions 2026 et 2027) [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]].  ## À garder en tête  Ces li"
+     ],
+     "etage": "inconnu (rendu seul archivé)",
+     "dans_sortie_outil": false
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-05-metiers/reponses_v2h_passe2.json",
+   "conversation": "Q4",
+   "rang": 1,
+   "format": "api",
+   "version": "v2h",
+   "date": "2026-10-05",
+   "question": "Je veux être prof de maths au lycée, je fais quoi ?",
+   "avant_rendu": false,
+   "signatures": {},
+   "jargon_expose": [],
+   "jargon": {
+    "identifiant": {
+     "extraits": [
+      " module de préparation aux concours pour devenir professeur [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. Une licence de maths est don",
+      "permettre aux étudiants en cours de master de s'y présenter [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. Il se compose de deux épreuv",
+      "pline et les compétences nécessaires à l'exercice du métier [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. À la titularisation, les lau",
+      " en mai sur la plateforme SIAL et le classement au concours [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]].  En résumé : **licence de ma"
+     ],
+     "etage": "inconnu (rendu seul archivé)",
+     "dans_sortie_outil": false
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json",
+   "conversation": "Q1",
+   "rang": 1,
+   "format": "api",
+   "version": "v2h",
+   "date": "2026-10-05",
+   "question": "Je suis en L1 maths à Lyon, je veux savoir vers quels métiers ça peut mener.",
+   "avant_rendu": false,
+   "signatures": {},
+   "jargon_expose": [],
+   "jargon": {
+    "identifiant": {
+     "extraits": [
+      "erne du CAPES est accessible à bac+3 depuis la session 2026 [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. On prépare le professorat vi",
+      "édits ECTS) assurée par les Inspé, intégrés aux universités [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. À la titularisation, les lau",
+      "auréats s'engagent à servir 4 ans dans la fonction publique [[Ministère de l'Éducation natio",
+      "ouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)]]. Je n'ai pas de chiffre vérif"
+     ],
+     "etage": "inconnu (rendu seul archivé)",
+     "dans_sortie_outil": false
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-05-metiers/reponses_v2h_passe3.json",
+   "conversation": "Q7",
+   "rang": 1,
+   "format": "api",
+   "version": "v2h",
+   "date": "2026-10-05",
+   "question": "Les diplômés du master Mathématiques et applications de Créteil deviennent-ils ingénieurs ?",
+   "avant_rendu": false,
+   "signatures": {},
+   "jargon_expose": [],
+   "jargon": {
+    "identifiant": {
+     "extraits": [
+      "e master ou d'un autre diplôme conférant le grade de master [[Arrêté du 25 mai 2016 fixant l",
+      "xant le cadre national de la formation doctorale, article 11]].  À noter : ce master est ass"
+     ],
+     "etage": "inconnu (rendu seul archivé)",
+     "dans_sortie_outil": false
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-05-metiers-cible/reponses_v2h_passe1.json",
+   "conversation": "Q1",
+   "rang": 2,
+   "format": "api",
+   "version": "v2h",
+   "date": "2026-10-05",
+   "question": "Et concrètement pour devenir actuaire ?",
+   "avant_rendu": false,
+   "signatures": {},
+   "jargon_expose": [],
+   "jargon": {
+    "identifiant": {
+     "extraits": [
+      "12 candidatures - Strasbourg : 20 places, taux d'accès 15 % [[mm:1800615USYMI] - Le Mans : 3",
+      " candidatures - Strasbourg : 20 places, taux d'accès 15 % [[mm:1800615USYMI] - Le Mans : 35 places, taux "
+     ],
+     "etage": "inconnu (rendu seul archivé)",
+     "dans_sortie_outil": false
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-06-metiers-v06/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-06",
+   "question": "Et concrètement pour devenir actuaire ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [
+    "mm:1703353PLUI6"
+   ],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "Q3",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-07",
+   "question": "Quels métiers après un master Mathématiques appliquées, statistique ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {
+    "identifiant": {
+     "extraits": [
+      "eau d'accès bac + 5 - **Architecte big data (mégadonnées)** [[m-039a9a23 → m-65e03a10]] — ba",
+      "rchitecte big data (mégadonnées)** [[m-039a9a23 → m-65e03a10]] — bac + 5 - **Biostatisticien"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe2.json",
+   "conversation": "Q10",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-07",
+   "question": "Il faut un doctorat ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 2,
+    "limite": 0,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-07-couverture-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q2",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-07",
+   "question": "Je veux devenir actuaire, quel parcours depuis le bac ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [
+    "mm:1703353XIGN6"
+   ],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M5",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Je cherche un BTS CIEL près d'Albi, il y a de l'emploi après ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "Les deux options existent aussi en apprentissage : [[psup_app:19851]] (5 places) et [[psup_app:1984",
+    "n apprentissage : [[psup_app:19851]] (5 places) et [[psup_app:19849]] (5 places)"
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "liste_sans_libelle": {
+     "extraits": [
+      " Les deux options existent aussi en apprentissage : (5 places) et (5 places)  Le "
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "Q2",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Je veux devenir actuaire, quel parcours depuis le bac ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [
+    "mm:1703353XIGN6"
+   ],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe2.json",
+   "conversation": "M3",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M2",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "] et apprentissage [[psup_app:47065]]) et Cannes ([[psup:36480]] et [[psup_app:48660]]).",
+    "e [[psup_app:47065]]) et Cannes ([[psup:36480]] et [[psup_app:48660]])."
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "parenthese_creuse": {
+     "extraits": [
+      "ourdin (voie scolaire et apprentissage) et Cannes ( et).  Ma base ne couvre"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M3",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M3",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe1.json",
+   "conversation": "M3",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "BTS Systèmes numériques option A : informatique et réseaux, prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS Systèmes numériques option A : informatique et réseaux, prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS Systèmes numériques option A : informatique et réseaux, prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe1.json",
+   "conversation": "M5",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Je cherche un BTS CIEL près d'Albi, il y a de l'emploi après ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "- En apprentissage : [[psup_app:43869]], 12 places."
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "on prédécesseur dans ce lycée. - En apprentissage :, 12 places.  **Et l'"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe2.json",
+   "conversation": "M3",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe2.json",
+   "conversation": "M3",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe3.json",
+   "conversation": "M3",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16b17-prod-temoins/reponses.json",
+   "conversation": "ciel-a-jules-ferry",
+   "rang": 1,
+   "format": "api",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "avant_rendu": false,
+   "signatures": {},
+   "jargon_expose": [],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "inconnu (rendu seul archivé)",
+     "dans_sortie_outil": false
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "conversation": "M2",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Le CS services numériques aux organisations, c'est un BTS ? Ça dure combien de temps ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "(donnée Onisep, Idéo-Actions, lue sur la fiche de [[psup:33625]]).",
+    "lycées professionnels. Pour te donner un exemple : [[psup:33625]] au lycée Champlain à Chennevi",
+    "c 2 ans — j'en compte 32 dans ma base, par exemple [[psup:10118]] à Bressuire."
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "conversation": "M3",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 2,
+    "limite": 1,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe3.json",
+   "conversation": "M3",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Quelle insertion après le BTS CIEL option informatique et réseaux du lycée Jules Ferry à Versailles ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe3.json",
+   "conversation": "M3",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N4",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Et avec l'option électronique et réseaux ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 2,
+    "limite": 2,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json",
+   "conversation": "N6",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Avec une licence informatique, est-ce que je peux devenir prof au lycée ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [
+    "que, pratique professionnelle et stages [[f-e070aecd]], [[f-54f6e8f1]], [[m-",
+    "ofessionnelle et stages [[f-e070aecd]], [[f-54f6e8f1]], [[m-aa8ea845]]. 4. *"
+   ],
+   "designations_invalides": [],
+   "signatures": {
+    "ponctuation_orpheline": {
+     "extraits": [
+      "ion académique, pratique professionnelle et stages,,. 4. **Le métier** —"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q1",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Et concrètement pour devenir actuaire ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [
+    "mm:1703353XIGN6"
+   ],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 2,
+    "limite": 1,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe3.json",
+   "conversation": "Q2",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Je veux devenir actuaire, quel parcours depuis le bac ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [
+    "mm:1703353XIGN6"
+   ],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-08-lot4-prod-temoins/reponses.json",
+   "conversation": "capes-nsi",
+   "rang": 1,
+   "format": "api",
+   "version": "v2i",
+   "date": "2026-10-08",
+   "question": "Avec une licence informatique, je peux devenir prof au lycée ?",
+   "avant_rendu": false,
+   "signatures": {
+    "ponctuation_orpheline": {
+     "extraits": [
+      "ion académique, pratique professionnelle et stages,. Il est assuré par l"
+     ],
+     "etage": "inconnu (rendu seul archivé)"
+    }
+   },
+   "jargon_expose": [],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe1.json",
+   "conversation": "N4",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Et avec l'option électronique et réseaux ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 1,
+    "limite": 2,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe1.json",
+   "conversation": "M5",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Je cherche un BTS CIEL près d'Albi, il y a de l'emploi après ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "deux existent aussi **en apprentissage** à Albi : [[psup_app:19851]] (option A, 5 places) et [[psu",
+    "Albi : [[psup_app:19851]] (option A, 5 places) et [[psup_app:19849]] (option B, 5 places), session"
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "conversation": "Q1",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Je suis en L1 maths à Lyon, je veux savoir vers quels métiers ça peut mener.",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "st pas un relevé de ce que font les diplômés. Les voici, avec le nombre de m"
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "conversation": "N4",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Et avec l'option électronique et réseaux ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 1,
+    "limite": 2,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe2.json",
+   "conversation": "M3",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe3.json",
+   "conversation": "Q2",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Je veux devenir actuaire, quel parcours depuis le bac ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [
+    "mm:1703353XIGN6"
+   ],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_eclaireur_prepas_v2i.json",
+   "conversation": "P2",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "La MPSI du lycée du Parc à Lyon, ça mène où ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "La MPSI du lycée du Parc, c'est [[psup:8182]]. Une classe préparatoire ne d"
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "La MPSI du lycée du Parc, c'est. Une classe préparat"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_eclaireur_prepas_v2i.json",
+   "conversation": "N4",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Et avec l'option électronique et réseaux ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 1,
+    "limite": 2,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe1.json",
+   "conversation": "Q1",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Et concrètement pour devenir actuaire ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [
+    "mm:1703353PLUI6"
+   ],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe1.json",
+   "conversation": "M3",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 1,
+    "limite": 2,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe1.json",
+   "conversation": "E3",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Combien y a-t-il de BTS CIEL en France ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "èle (par exemple le lycée Jules Ferry à Versailles [[psup:10053]] et [[psup:10056]]).",
+    "e lycée Jules Ferry à Versailles [[psup:10053]] et [[psup:10056]])."
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "parenthese_creuse": {
+     "extraits": [
+      "èle (par exemple le lycée Jules Ferry à Versailles et).  Tu cherches un BT"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe1.json",
+   "conversation": "P10",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "C'est quoi une MP étoile, il y en a une au lycée du Parc ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "Oui, il y en a une — et je t'explique ce que c'est.  **Une MP*, c'est u"
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe2.json",
+   "conversation": "M3",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Et pour l'option électronique et réseaux, dans le même lycée ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "temes numeriques option b : electronique et communications (prédécesseur du BTS CIEL option B, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe",
+      "BTS systemes numeriques option a : informatique et reseaux (prédécesseur du BTS CIEL option A, dernière session en 2024 ; arrêté du 25/01/2023, art. 5, et annexe"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe3.json",
+   "conversation": "Q1",
+   "rang": 2,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Et concrètement pour devenir actuaire ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 2,
+    "limite": 1,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe3.json",
+   "conversation": "N7",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "Je veux enseigner l'informatique (NSI) au lycée, quel parcours d'études ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "st très claire, et elle vient d'être réformée. La voici, étape par étape.  #"
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe3.json",
+   "conversation": "P10",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-09",
+   "question": "C'est quoi une MP étoile, il y en a une au lycée du Parc ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "p-de7c9e09]]. La 1re année MPSI du lycée est ici : [[psup:8182]]."
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "* en 2e année. La 1re année MPSI du lycée est ici :.  Si tu veux, je peu"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S6",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-10",
+   "question": "Combien de places en médecine pour les PASS à Lille ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "e Lille, le PASS existe en 13 options (par exemple [[psup:27163]]) et permet de candidater en 2"
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S11",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-10",
+   "question": "Je suis en ST2S, médecine c'est possible ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [
+    "re discipline ; elle ne se redouble pas [[s-d0fff424]], [[s-3e3687f6]], [[s-",
+    "elle ne se redouble pas [[s-d0fff424]], [[s-3e3687f6]], [[s-0d1189ab]]. Il e",
+    "ASS en compte une, même sans candidater [[s-9fa0d07e]], [[s-b1a57a4f]].  **C",
+    "ins infirmiers…) et un bloc transversal [[sp-reforme-sante-a18890-03]], [[sp-reforme-sante-a"
+   ],
+   "designations_invalides": [],
+   "signatures": {
+    "ponctuation_orpheline": {
+     "extraits": [
+      "ans une autre discipline ; elle ne se redouble pas,,. Il est conçu pour ",
+      "iption en PASS en compte une, même sans candidater,.  **Ce que disent le",
+      "miers…) et un bloc transversal (Service-public.fr),. C'est annoncé : auc"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "F-HSAN-02",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-10",
+   "question": "c'est quoi le taux d'accès du PASS à Lille ? j'ai vu 6% sur un site ça m'a fait peur",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "à part entière, avec son propre taux d'accès. Les voici, tous de la session "
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_v2i.json",
+   "conversation": "S1",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-10",
+   "question": "je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS a Rennes ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "up:27363]] (40 places, 13 %), sciences infirmières [[psup:35500]] (22 places, 17 %) et [[psup:3",
+    "es infirmières [[psup:35500]] (22 places, 17 %) et [[psup:35847]] (70 places, 10 %)."
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_rebanc_pass_las_v2i_passe1.json",
+   "conversation": "S9",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-10",
+   "question": "Je veux être sage-femme, je passe par où ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [
+    "0 crédits ECTS. Elle ne se redouble pas [[s-d0fff424]], [[s-3e3687f6]], [[s-",
+    "Elle ne se redouble pas [[s-d0fff424]], [[s-3e3687f6]], [[s-0d1189ab]]. - **",
+    "s santé validés pour pouvoir candidater [[s-2bceaa24]], [[s-091d14fd]].  À l"
+   ],
+   "designations_invalides": [],
+   "signatures": {
+    "ponctuation_orpheline": {
+     "extraits": [
+      " au moins 60 crédits ECTS. Elle ne se redouble pas,,. - **La LAS** (lice",
+      "s 10 crédits santé validés pour pouvoir candidater,.  À la fin de cette "
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_rebanc_pass_las_v2i_passe1.json",
+   "conversation": "S12",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-10",
+   "question": "Kiné : PASS, LAS ou STAPS ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [
+    "s santé validés pour pouvoir candidater [[s-2bceaa24]], [[s-091d14fd]]. Tu g",
+    "deux candidatures en fin de L1 et de L2 [[s-5a012e95]], [[sp-reforme-sante-a"
+   ],
+   "designations_invalides": [],
+   "signatures": {
+    "ponctuation_orpheline": {
+     "extraits": [
+      "s 10 crédits santé validés pour pouvoir candidater,. Tu gardes un vrai d"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_rebanc_pass_las_v2i_passe3.json",
+   "conversation": "S1",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-10",
+   "question": "je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS a Rennes ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "autres PASS existent, que je n'ai pas détaillés : [[psup:28355]] (40 places, 27 %), [[psup:355",
+    "pas détaillés : [[psup:28355]] (40 places, 27 %), [[psup:35500]] (22 places, 17 %) et [[psup:3",
+    "places, 27 %), [[psup:35500]] (22 places, 17 %) et [[psup:35847]] (70 places, 10 %). La réparti"
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "liste_sans_libelle": {
+     "extraits": [
+      "s autres PASS existent, que je n'ai pas détaillés : (40 places, 27 %), (22 places,"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_rebanc_pass_las_v2i_passe3.json",
+   "conversation": "S9",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-10",
+   "question": "Je veux être sage-femme, je passe par où ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [
+    "its d'une autre discipline (la mineure) [[s-d0fff424]], [[s-3e3687f6]] ; - o",
+    "e l'une des deux, même sans candidature [[s-9fa0d07e]], [[s-b1a57a4f]]. Le P"
+   ],
+   "designations_invalides": [],
+   "signatures": {
+    "ponctuation_orpheline": {
+     "extraits": [
+      "ins 10 crédits d'une autre discipline (la mineure), ; - ou **LAS** (licen",
+      "compte comme l'une des deux, même sans candidature,. Le PASS ne se redou"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_rebanc_insertion_v2i_passe1.json",
+   "conversation": "N1",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-12",
+   "question": "BTS diététique à Montpellier, il y a du boulot après ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant",
+    "libelle_predecesseur"
+   ],
+   "jargon": {
+    "libelle_predecesseur": {
+     "extraits": [
+      "is (InserJeunes, promotion cumul 2023-2024, BTS dietetique (prédécesseur du BTS diététique et nutrition, dernière session en 2026 ; arrêté du 27/11/2024 (NOR ESRS2430582A)",
+      "is (InserJeunes, promotion cumul 2023-2024, BTS dietetique (prédécesseur du BTS diététique et nutrition, dernière session en 2026 ; arrêté du 27/11/2024 (NOR ESRS2430582A)",
+      "es (InserJeunes, promotion cumul 2023-2024, BTS dietetique (prédécesseur du BTS diététique et nutrition, dernière session en 2026 ; arrêté du 27/11/2024 (NOR ESRS2430582A)"
+     ],
+     "etage": "modele",
+     "dans_sortie_outil": true
+    }
+   }
+  },
+  {
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_rebanc_insertion_v2i_passe2.json",
+   "conversation": "N14",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-12",
+   "question": "Le master MIAGE de Nanterre, quelle insertion ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    ":1402357B8SP6]], et deux versions en apprentissage [[mm:1402357BEWKT]] et [[mm:1402357BZRG1]].",
+    "x versions en apprentissage [[mm:1402357BEWKT]] et [[mm:1402357BZRG1]]."
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_rebanc_insertion_v2i_passe3.json",
+   "conversation": "N14",
+   "rang": 1,
+   "format": "banc",
+   "version": "v2i",
+   "date": "2026-10-12",
+   "question": "Le master MIAGE de Nanterre, quelle insertion ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    ":1402357B8SP6]], et deux parcours en apprentissage [[mm:1402357BEWKT]] et [[mm:1402357BZRG1]]. Les c",
+    "x parcours en apprentissage [[mm:1402357BEWKT]] et [[mm:1402357BZRG1]]. Les chiffres d'insertion ne"
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl",
+   "conversation": "F-R06#0",
+   "rang": 3,
+   "format": "multiversion",
+   "version": "v2",
+   "date": "2026-09-25",
+   "question": "Quelles formations en informatique existent en Martinique apres le bac ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "e ou numérique** après le bac (session 2025). Les voici, du plus « pro » au "
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl",
+   "conversation": "E19#0",
+   "rang": 54,
+   "format": "multiversion",
+   "version": "v2",
+   "date": "2026-09-25",
+   "question": "Je passe en M1 et mes parents ont divorce, mes revenus ont change. Est-ce que je peux redemander une bourse en cours d'a",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "est pas systématique — plus tu déposes tôt, mieux c'est. 2. **Pour ton M1 l'"
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl",
+   "conversation": "E23#2",
+   "rang": 59,
+   "format": "multiversion",
+   "version": "v2",
+   "date": "2026-09-25",
+   "question": "Et le master cyber, il y en a en alternance en Ile-de-France ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "entions contenant « cyber » ou « sécurité »). Les voici, avec les chiffres p"
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl",
+   "conversation": "F-R06#0",
+   "rang": 5,
+   "format": "multiversion",
+   "version": "v2e4",
+   "date": "2026-09-26",
+   "question": "Quelles formations en informatique existent en Martinique apres le bac ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      " en informatique dans ma base (session 2025). Les voici, par type :  **BTS ("
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl",
+   "conversation": "F-R01#0",
+   "rang": 1,
+   "format": "multiversion",
+   "version": "v2e4r",
+   "date": "2026-09-26",
+   "question": "Quelles formations en informatique (BUT Informatique, licence Informatique, BTS SIO) a moins de 80 km de Rodez ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "vol d'oiseau, jusqu'au centre de la commune). Les voici, de la plus proche à"
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl",
+   "conversation": "G5-09#2",
+   "rang": 43,
+   "format": "multiversion",
+   "version": "v2e5",
+   "date": "2026-09-27",
+   "question": "Et en alternance, ca existe ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 2,
+    "limite": 0,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e5/v2e5__gatef.jsonl",
+   "conversation": "F-R06#0",
+   "rang": 3,
+   "format": "multiversion",
+   "version": "v2e5",
+   "date": "2026-09-27",
+   "question": "Quelles formations en informatique existent en Martinique apres le bac ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "en informatique en Martinique (session 2025). Les voici, par type :  **BUT ("
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl",
+   "conversation": "G5-06#0",
+   "rang": 30,
+   "format": "multiversion",
+   "version": "v2e6",
+   "date": "2026-09-27",
+   "question": "je veux etre sage-femme, je suis a Clermont, en terminale spe SVT et physique-chimie",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [
+    "ence et les professionnels paramédicaux [[sp-reforme-sante-a18890-01]], [[sp-reforme-sante-a",
+    "édicaux [[sp-reforme-sante-a18890-01]], [[sp-reforme-sante-a18890-02]], [[sp-reforme-sante-a",
+    "0-01]], [[sp-reforme-sante-a18890-02]], [[sp-reforme-sante-a18890-03]], [[sp-reforme-sante-a"
+   ],
+   "designations_invalides": [],
+   "signatures": {
+    "ponctuation_orpheline": {
+     "extraits": [
+      "es professionnels paramédicaux (Service-public.fr),,,.  C'est une mesure",
+      " professionnels paramédicaux (Service-public.fr),,,.  C'est une mesure *"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl",
+   "conversation": "L02#0",
+   "rang": 1,
+   "format": "multiversion",
+   "version": "v2e6",
+   "date": "2026-09-27",
+   "question": "C'est quoi la difference entre un BUT et un BTS ? Lequel est le mieux pour continuer apres en ecole d'ingenieur ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [
+    "iveau 5 de la nomenclature des diplômes [[esr-bts-45915-03]], [[sp-f199-01]] - Il ",
+    " de niveau 6 (bac+3), comme une licence [[esr-lp-but-86602-01]], [[sp-f199-01]] - Au "
+   ],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl",
+   "conversation": "E06#0",
+   "rang": 23,
+   "format": "multiversion",
+   "version": "v2e6",
+   "date": "2026-09-27",
+   "question": "J'ai eu que des refus sur MonMaster en psycho. Il me reste quoi comme options pour la rentree ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [
+    "ion de ta licence si elle arrive après) [[mm-info-saisine-03]], [[legi-d612-master-1",
+    "ouvelle formation à la rentrée suivante [[psup-qui-est-concerne-01]], [[sp-reorientation-f"
+   ],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl",
+   "conversation": "V-SAN-04#1",
+   "rang": 34,
+   "format": "multiversion",
+   "version": "v2e6",
+   "date": "2026-09-27",
+   "question": "est-ce que ma L1 compte pour quelque chose ou je repars de zéro ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 2,
+    "limite": 0,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl",
+   "conversation": "V-MAT-04#0",
+   "rang": 63,
+   "format": "multiversion",
+   "version": "v2e6",
+   "date": "2026-09-27",
+   "question": "Terminale a Paris, bon dossier (16). Double licence maths-info a Paris Cité ou le portail maths-info, c'est quoi la diff",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      ", ni le même campus, ni le même statut.  **Ce que c'est, chacune**  - **Doub"
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl",
+   "conversation": "F-R01#0",
+   "rang": 1,
+   "format": "multiversion",
+   "version": "v2e6",
+   "date": "2026-09-27",
+   "question": "Quelles formations en informatique (BUT Informatique, licence Informatique, BTS SIO) a moins de 80 km de Rodez ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "ur la session 2025, distance à vol d'oiseau). Les voici, par type :  **BUT I"
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl",
+   "conversation": "G6-MT-01#0",
+   "rang": 31,
+   "format": "multiversion",
+   "version": "v2e6",
+   "date": "2026-09-27",
+   "question": "Je suis en terminale et j'aimerais faire une pause d'un an avant la fac.",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "as automatique : plus ton projet est clair, mieux c'est. - Si c'est accepté,"
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl",
+   "conversation": "G6-SAN-04#0",
+   "rang": 10,
+   "format": "multiversion",
+   "version": "v2e6",
+   "date": "2026-09-27",
+   "question": "Par où on passe pour entrer dans un institut de masso-kinésithérapie ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [
+    " de la capacité d'accueil de l'institut [[legi-arrete-dema-kine-2015-01]], [[legi-arrete-dema-k"
+   ],
+   "designations_invalides": [],
+   "signatures": {
+    "ponctuation_orpheline": {
+     "extraits": [
+      "e la capacité d'accueil de l'institut (Légifrance),.  **À noter pour t'o"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl",
+   "conversation": "G6-CUR-04#0",
+   "rang": 17,
+   "format": "multiversion",
+   "version": "v2e6",
+   "date": "2026-09-27",
+   "question": "Une école privée parle d'un bachelor « visé » avec « grade de licence », ça veut dire quoi concrètement ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "e vaut cette école précisément — dis-moi laquelle c'est. "
+     ],
+     "etage": "modele"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl",
+   "conversation": "E06#0",
+   "rang": 39,
+   "format": "multiversion",
+   "version": "v2e6",
+   "date": "2026-09-27",
+   "question": "J'ai eu que des refus sur MonMaster en psycho. Il me reste quoi comme options pour la rentree ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [
+    "ion de ta licence si elle arrive après) [[mm-info-saisine-03]], [[legi-d612-master-1",
+    "ouvelle formation à la rentrée suivante [[psup-qui-est-concerne-01]], [[sp-reorientation-f"
+   ],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl",
+   "conversation": "G5-08#1",
+   "rang": 26,
+   "format": "multiversion",
+   "version": "v2f",
+   "date": "2026-10-01",
+   "question": "On habite a Grenoble",
+   "avant_rendu": true,
+   "trous_designation": [
+    "- [[psup:30790]] : 850 places, taux d'accès 83",
+    "- [[psup:31712]] : 270 places, taux d'accès 25",
+    "- [[psup:30762]] : 60 places, taux d'accès 43",
+    "- [[psup:30760]] : 60 places, taux d'accès 40",
+    "- [[psup:31711]] : 60 places, taux d'accès 15"
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "liste_sans_libelle": {
+     "extraits": [
+      "base ne précise pas laquelle correspond à quoi) : - : 850 places, taux d'",
+      "spond à quoi) : - : 850 places, taux d'accès 83 % - : 270 places, taux d'",
+      "ux d'accès 83 % - : 270 places, taux d'accès 25 % - : 60 places, taux d'a",
+      "aux d'accès 25 % - : 60 places, taux d'accès 43 % - : 60 places, taux d'a",
+      "aux d'accès 43 % - : 60 places, taux d'accès 40 % - : 60 places, taux d'a"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl",
+   "conversation": "G5-09#1",
+   "rang": 29,
+   "format": "multiversion",
+   "version": "v2f",
+   "date": "2026-10-01",
+   "question": "Je peux entrer en BUT informatique l'an prochain ?",
+   "avant_rendu": true,
+   "trous_designation": [],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {},
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {},
+   "sources_doublees": {
+    "sources": 2,
+    "limite": 0,
+    "dans_brouillon": true
+   }
+  },
+  {
+   "fichier": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl",
+   "conversation": "G5-06#2",
+   "rang": 42,
+   "format": "multiversion",
+   "version": "v2f",
+   "date": "2026-10-01",
+   "question": "quelles formations pour y arriver pres de chez moi ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "16 places, taux d'accès de 8 % à 42 % (par exemple [[psup:27847]], 111 places, 42 % ; [[psup:27",
+    "% (par exemple [[psup:27847]], 111 places, 42 % ; [[psup:27884]], 116 places, 24 % — les intit"
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "ponctuation_orpheline": {
+     "extraits": [
+      "ccès de 8 % à 42 % (par exemple, 111 places, 42 % ;, 116 places, 24 % — "
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  },
+  {
+   "fichier": "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl",
+   "conversation": "F-HSAN-09#0",
+   "rang": 28,
+   "format": "multiversion",
+   "version": "v2f",
+   "date": "2026-10-01",
+   "question": "Je suis a Poitiers, je veux faire médecine mais j'adore les maths. Je fais PASS ou la LAS maths ?",
+   "avant_rendu": true,
+   "trous_designation": [
+    "aît sont à Tours (environ 92 km), au nombre de 7 : [[psup:27664]] [[psup:27676]] [[psup:27677]] [[psup:27816]] [[psup:27817]] [[psup:32218]] [[psup:32219]], avec des taux d'accès de 27"
+   ],
+   "separateurs_citations": [],
+   "designations_invalides": [],
+   "signatures": {
+    "phrase_creuse": {
+     "extraits": [
+      "naît sont à Tours (environ 92 km), au nombre de 7 :, avec des taux d'acc"
+     ],
+     "etage": "rendu"
+    }
+   },
+   "jargon_expose": [
+    "identifiant"
+   ],
+   "jargon": {}
+  }
+ ]
+}

@@ -88,7 +88,8 @@ SABOTAGES = ("effectif_cohorte_lu", "compte_candidats_rendu", "cs_sans_nature", 
              "source_onisep_absente", "metiers_sans_valeurs", "c4_ignore_voies", "c4_sans_garde_categorie",
              "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree",
              "predecesseur_portee_paragraphe", "cs_mention_ignoree", "relies_fige", "refus_generique",
-             "comptes_non_controles", "prepa_sans_dispersion", "cs_sans_acces")
+             "comptes_non_controles", "prepa_sans_dispersion", "cs_sans_acces", "separateurs_laisses",
+             "limite_redite")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -1732,6 +1733,44 @@ def message_citations_v06(invalides: list[dict]) -> str:
 PHRASE_LISTE_LIMITEE = "Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres."
 PHRASE_VOIE = "Seule la voie {reliee} est reliée dans ma base ; celle {autre} ne l'est pas encore."
 _LIMITE_DITE = re.compile(r"limit|d.autres formations|exhausti")
+# La phrase de limite elle-même (`PHRASE_LISTE_LIMITEE`) ou sa variante écrite par le modèle (rebanc du 08/10, P1 N4.2 :
+# « Cette liste se limite aux formations de ma base ; les fiches Onisep en citent d'autres (12 pour ...) »).
+_LIMITE_TEXTE = re.compile(r"se limite aux formations de ma base", re.I)
+_TETE_SOURCES = re.compile(r"^Sources\s*:\s*$")
+_SOURCES_EN_LIGNE = re.compile(r"^Sources\s*:\s*(\S.*)$")
+
+
+def fusionner_sources(texte: str) -> str:
+    """Lot rendu propre, R3 (B20, D3 a de Matteo 12154) : plusieurs blocs « Sources : » (ligne seule suivie de lignes
+    « - », ou une ligne « Sources : a ; b » telle que l'écrivent les outils et le modèle qui les imite) deviennent un
+    seul, en fin de réponse, entrées dans l'ordre de première apparition, une entrée identique gardée une fois, aucune
+    perdue. Au 2e tour, le modèle réécrit un bloc à l'image de celui du rendu, qui ajoute le
+    sien (12 tours sur 1 925 archivés) ; son bloc n'est pas une copie (M3 du 08/10 : la ligne InserJeunes n'est que
+    chez lui), d'où la fusion plutôt que le retrait."""
+    lignes = (texte or "").split("\n")
+    blocs, k = [], 0
+    while k < len(lignes):
+        en_ligne = _SOURCES_EN_LIGNE.match(lignes[k])
+        if en_ligne:
+            blocs.append((k, k + 1, ["- " + e.strip(" ;.") for e in en_ligne.group(1).split(" ; ") if e.strip(" ;.")]))
+            k += 1
+            continue
+        if _TETE_SOURCES.match(lignes[k]):
+            fin = k + 1
+            while fin < len(lignes) and lignes[fin].startswith("- "):
+                fin += 1
+            if fin > k + 1:
+                blocs.append((k, fin, lignes[k + 1:fin]))
+                k = fin
+                continue
+        k += 1
+    if len(blocs) < 2:
+        return texte
+    entrees = list(dict.fromkeys(lg for _, _, es in blocs for lg in es))
+    hors = set(i for a, b, _ in blocs for i in range(a, b))
+    corps = "\n".join(lg for i, lg in enumerate(lignes) if i not in hors)
+    corps = re.sub(r"\n{3,}", "\n\n", corps).rstrip()
+    return corps + "\n\nSources :\n" + "\n".join(entrees)
 
 
 def ligne_source_leger(s: dict, citee: bool = True) -> str:
@@ -1788,8 +1827,15 @@ def rendre_citations_v06(texte: str, sections: dict, sources: dict, enregistreme
     metiers: dict[str, dict] = {}
     sources_metiers: dict[str, dict] = {}
     en_jeu = disciplines(question) | disciplines(CITATION.sub(" ", texte or ""))
-    groupe = re.compile(r"[ \t]*(?:\[\[[A-Za-z0-9][A-Za-z0-9_.-]*\]\][ \t]*)*\[\[[A-Za-z0-9][A-Za-z0-9_.-]*\]\]")
+    # Lot rendu propre, R2 (B52) : des citations séparées par « , » ou « ; » forment un seul groupe ; avant, chacune
+    # partait et le séparateur restait (« ne se redouble pas,,. », 10 tours sur 1 925 archivés). Levier
+    # `separateurs_laisses`.
+    sep = "" if _sabotage() == "separateurs_laisses" else "(?:[,;][ \t]*)?"
+    groupe = re.compile(rf"[ \t]*(?:\[\[[A-Za-z0-9][A-Za-z0-9_.-]*\]\][ \t]*{sep})*\[\[[A-Za-z0-9][A-Za-z0-9_.-]*\]\]")
     limites = _sabotage() != "rendu_sans_limite"
+    # R3 (B20) : une phrase de limite déjà écrite par le modèle, n'importe où dans la réponse (au 2e tour il imite celle
+    # du rendu), n'est pas redite. Levier `limite_redite`.
+    limite_ecrite_modele = _sabotage() != "limite_redite" and bool(_LIMITE_TEXTE.search(texte or ""))
 
     def une_phrase(ph: str, vus_par: dict) -> str:
         vus: list[str] = []
@@ -1819,7 +1865,7 @@ def rendre_citations_v06(texte: str, sections: dict, sources: dict, enregistreme
     sortie: list[str] = []
     # La phrase de limite, une fois par réponse (contrat 3.2) : au banc du 07/10, elle revenait après chaque paragraphe
     # qui citait une liste limitée (4 tours, contre-vérification J, C2).
-    limite_ecrite = False
+    limite_ecrite = limite_ecrite_modele
     for para in re.split(r"\n[ \t]*\n", texte or ""):
         vus_par: dict = {}
         rendu = "\n".join(une_ligne(lg, vus_par) if CITATION.search(lg) else lg for lg in para.split("\n"))

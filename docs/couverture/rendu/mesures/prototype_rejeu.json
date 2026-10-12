@@ -1,0 +1,233 @@
+{
+ "tours_lus": 1925,
+ "P1": {
+  "changes": 16,
+  "trous": 16,
+  "changes_hors_trous": [],
+  "trous_non_changes": []
+ },
+ "P2": {
+  "changes": 10,
+  "separateurs": 10,
+  "changes_hors_separateurs": [],
+  "separateurs_non_changes": []
+ },
+ "avant_apres_P1": [
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe1.json",
+   "conversation": "M5",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "- Les deux options existent aussi en apprentissage : (5 places) et (5 places)",
+     "apres": "- Les deux options existent aussi en apprentissage : BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) (5 places) et BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) (5 places)"
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b16b17_v2i_passe3.json",
+   "conversation": "M2",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "- deux lycées proposent les deux formules : Haubourdin (voie scolaire et apprentissage) et Cannes ( et).",
+     "apres": "- deux lycées proposent les deux formules : Haubourdin (voie scolaire et apprentissage) et Cannes (Certificat de Spécialisation - Services numériques aux organisations et Certificat de Spécialisation - Services numériques aux organisations - en apprentissage)."
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b16-b17-rebanc/reponses_rebanc_b17corr_v2i_passe1.json",
+   "conversation": "M5",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "- En apprentissage :, 12 places.",
+     "apres": "- En apprentissage : BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux), 12 places."
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json",
+   "conversation": "M2",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "Non, ce n'est pas un BTS. Le « CS Services numériques aux organisations » est un **certificat de spécialisation** (CS) : un diplôme national distinct du BTS, avec un niveau de sortie bac + 1. Dans ma base, sa durée est renseignée pour 33 formations : **1 an** pour 32 d'entre elles, 2 ans pour une seule (donnée Onisep, Idéo-Actions, lue sur la fiche de).",
+     "apres": "Non, ce n'est pas un BTS. Le « CS Services numériques aux organisations » est un **certificat de spécialisation** (CS) : un diplôme national distinct du BTS, avec un niveau de sortie bac + 1. Dans ma base, sa durée est renseignée pour 33 formations : **1 an** pour 32 d'entre elles, 2 ans pour une seule (donnée Onisep, Idéo-Actions, lue sur la fiche de Certificat de Spécialisation - Services numériques aux organisations)."
+    },
+    {
+     "avant": "J'en trouve 39 dans ma base (liste tronquée aux 20 premières), presque toutes en lycées professionnels. Pour te donner un exemple : au lycée Champlain à Chennevières-sur-Marne — public, formation sélective, 24 places et un taux d'accès de 19 % (session 2025). Sur cette fiche, 80 % des admis de 2025 venaient d'un bac professionnel : ce type de CS semble plutôt visé comme une spécialisation après un bac pro.",
+     "apres": "J'en trouve 39 dans ma base (liste tronquée aux 20 premières), presque toutes en lycées professionnels. Pour te donner un exemple : Certificat de Spécialisation - Services numériques aux organisations au lycée Champlain à Chennevières-sur-Marne — public, formation sélective, 24 places et un taux d'accès de 19 % (session 2025). Sur cette fiche, 80 % des admis de 2025 venaient d'un bac professionnel : ce type de CS semble plutôt visé comme une spécialisation après un bac pro."
+    },
+    {
+     "avant": "Attention aussi à ne pas confondre avec le **BTS SIO** (« Services informatiques aux organisations »), qui lui est bien un BTS, donc 2 ans — j'en compte 32 dans ma base, par exemple à Bressuire.",
+     "apres": "Attention aussi à ne pas confondre avec le **BTS SIO** (« Services informatiques aux organisations »), qui lui est bien un BTS, donc 2 ans — j'en compte 32 dans ma base, par exemple BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) à Bressuire."
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-menage-eclaireur/reponses_rebanc_menage_v2i_passe1.json",
+   "conversation": "M5",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "- Les deux existent aussi **en apprentissage** à Albi : (option A, 5 places) et (option B, 5 places), session 2025.",
+     "apres": "- Les deux existent aussi **en apprentissage** à Albi : BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) (option A, 5 places) et BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) (option B, 5 places), session 2025."
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_eclaireur_prepas_v2i.json",
+   "conversation": "P2",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "La MPSI du lycée du Parc, c'est. Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.",
+     "apres": "La MPSI du lycée du Parc, c'est CPGE - MPSI (voie MPSI (mathématiques, physique et sciences de l'ingénieur)). Une classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles."
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe1.json",
+   "conversation": "E3",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "Beaucoup de lycées proposent les deux options en parallèle (par exemple le lycée Jules Ferry à Versailles et).",
+     "apres": "Beaucoup de lycées proposent les deux options en parallèle (par exemple le lycée Jules Ferry à Versailles BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) et BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux))."
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-09-prepas-eclaireur/reponses_rebanc_prepas_v2i_passe3.json",
+   "conversation": "P10",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "**Au Lycée du Parc, oui** : en 2025-2026, il y a MP, MP\\*, MPI, MPI\\*, PSI et PSI\\* en 2e année [[p-de7c9e09]]. La 1re année MPSI du lycée est ici :.",
+     "apres": "**Au Lycée du Parc, oui** : en 2025-2026, il y a MP, MP\\*, MPI, MPI\\*, PSI et PSI\\* en 2e année [[p-de7c9e09]]. La 1re année MPSI du lycée est ici : CPGE - MPSI (voie MPSI (mathématiques, physique et sciences de l'ingénieur))."
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+   "conversation": "S6",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "À l'Université de Lille, le PASS existe en 13 options (par exemple) et permet de candidater en 2e année de médecine, parmi d'autres filières de santé (maïeutique, odontologie, pharmacie, kinésithérapie).",
+     "apres": "À l'Université de Lille, le PASS existe en 13 options (par exemple Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences du médicament)) et permet de candidater en 2e année de médecine, parmi d'autres filières de santé (maïeutique, odontologie, pharmacie, kinésithérapie)."
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_v2i.json",
+   "conversation": "S1",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "Les autres options : mathématiques (40 places, taux d'accès 26 %), informatique (40 places, 56 %), économie et gestion (40 places, 27 %), psychologie (40 places, 13 %), sciences infirmières (22 places, 17 %) et (70 places, 10 %).",
+     "apres": "Les autres options : mathématiques (40 places, taux d'accès 26 %), informatique (40 places, 56 %), économie et gestion (40 places, 27 %), psychologie (40 places, 13 %), sciences infirmières Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières) (22 places, 17 %) et Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières) (70 places, 10 %)."
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_rebanc_pass_las_v2i_passe3.json",
+   "conversation": "S1",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "Le taux d'accès est la part des candidats qui ont reçu une proposition : ce n'est pas une probabilité d'être admis. Trois autres PASS existent, que je n'ai pas détaillés : (40 places, 27 %), (22 places, 17 %) et (70 places, 10 %). La répartition des places en 2e année de santé à Rennes est publiée par l'université sur acces-sante.univ-rennes.fr.",
+     "apres": "Le taux d'accès est la part des candidats qui ont reçu une proposition : ce n'est pas une probabilité d'être admis. Trois autres PASS existent, que je n'ai pas détaillés : Licence - Parcours d'Accès Spécifique Santé (PASS) (option Economie et gestion) (40 places, 27 %), Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières) (22 places, 17 %) et Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences infirmières) (70 places, 10 %). La répartition des places en 2e année de santé à Rennes est publiée par l'université sur acces-sante.univ-rennes.fr."
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_rebanc_insertion_v2i_passe2.json",
+   "conversation": "N14",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "Le master MIAGE de Nanterre existe en trois parcours dans ma base : « Systèmes d'Information fiables et intelligence des données » en formation initiale, et deux versions en apprentissage et.",
+     "apres": "Le master MIAGE de Nanterre existe en trois parcours dans ma base : « Systèmes d'Information fiables et intelligence des données » en formation initiale, et deux versions en apprentissage METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Systèmes d’Information fiables et intelligence des données _  Alternance - Apprentissage et METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Systèmes d’Information fiables et intelligence des données."
+    }
+   ]
+  },
+  {
+   "fichier": "results/demo/2026-10-12-insertion-eclaireur/reponses_rebanc_insertion_v2i_passe3.json",
+   "conversation": "N14",
+   "rang": 1,
+   "version": "v2i",
+   "lignes": [
+    {
+     "avant": "Le master MIAGE de Nanterre existe en 3 parcours à l'Université Paris Nanterre : le parcours initial, et deux parcours en apprentissage et. Les chiffres d'insertion ne sont pas publiés parcours par parcours : ils couvrent l'ensemble des diplômés du master MIAGE de l'université, toutes spécialités confondues.",
+     "apres": "Le master MIAGE de Nanterre existe en 3 parcours à l'Université Paris Nanterre : le parcours initial, et deux parcours en apprentissage METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Systèmes d’Information fiables et intelligence des données _  Alternance - Apprentissage et METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Systèmes d’Information fiables et intelligence des données. Les chiffres d'insertion ne sont pas publiés parcours par parcours : ils couvrent l'ensemble des diplômés du master MIAGE de l'université, toutes spécialités confondues."
+    }
+   ]
+  },
+  {
+   "fichier": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl",
+   "conversation": "G5-08#1",
+   "rang": 26,
+   "version": "v2f",
+   "lignes": [
+    {
+     "avant": "- : 850 places, taux d'accès 83 %",
+     "apres": "- Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences) : 850 places, taux d'accès 83 %"
+    },
+    {
+     "avant": "- : 270 places, taux d'accès 25 %",
+     "apres": "- Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences pour la santé) : 270 places, taux d'accès 25 %"
+    },
+    {
+     "avant": "- : 60 places, taux d'accès 43 %",
+     "apres": "- Licence - Parcours d'Accès Spécifique Santé (PASS) (option Economie et gestion) : 60 places, taux d'accès 43 %"
+    },
+    {
+     "avant": "- : 60 places, taux d'accès 40 %",
+     "apres": "- Licence - Parcours d'Accès Spécifique Santé (PASS) (option Droit) : 60 places, taux d'accès 40 %"
+    },
+    {
+     "avant": "- : 60 places, taux d'accès 15 %",
+     "apres": "- Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences et Techniques des Activités Physiques et Sportives) : 60 places, taux d'accès 15 %"
+    }
+   ]
+  },
+  {
+   "fichier": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl",
+   "conversation": "G5-06#2",
+   "rang": 42,
+   "version": "v2f",
+   "lignes": [
+    {
+     "avant": "- **Saint-Étienne (103 km), Université Jean Monnet** : 8 PASS, de 32 à 116 places, taux d'accès de 8 % à 42 % (par exemple, 111 places, 42 % ;, 116 places, 24 % — les intitulés de ma base ne précisent pas l'option de chaque PASS). Ma base y classe aussi des portails licence accès santé, dont Sciences de la vie (54 places, 37 %) et Sciences pour la santé (120 places, 37 %).",
+     "apres": "- **Saint-Étienne (103 km), Université Jean Monnet** : 8 PASS, de 32 à 116 places, taux d'accès de 8 % à 42 % (par exemple Licence - Parcours d'Accès Spécifique Santé (PASS) (option Physique-Chimie), 111 places, 42 % ; Licence - Parcours d'Accès Spécifique Santé (PASS) (option Droit), 116 places, 24 % — les intitulés de ma base ne précisent pas l'option de chaque PASS). Ma base y classe aussi des portails licence accès santé, dont Sciences de la vie (54 places, 37 %) et Sciences pour la santé (120 places, 37 %)."
+    }
+   ]
+  },
+  {
+   "fichier": "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl",
+   "conversation": "F-HSAN-09#0",
+   "rang": 28,
+   "version": "v2f",
+   "lignes": [
+    {
+     "avant": "- Côté PASS : dans ma base, une recherche sur le département de la Vienne ne donne aucun résultat, et dans un rayon de 100 km autour de Poitiers, les seuls PASS que ma base connaît sont à Tours (environ 92 km), au nombre de 7 :, avec des taux d'accès de 27 % à 61 % en session 2025. Attention : une absence dans ma base n'est pas une preuve — je n'ai pas vérifié directement sur Parcoursup, et je n'ai pas lu le détail de ces fiches, donc je ne peux pas te dire si une mineure maths y existe.",
+     "apres": "- Côté PASS : dans ma base, une recherche sur le département de la Vienne ne donne aucun résultat, et dans un rayon de 100 km autour de Poitiers, les seuls PASS que ma base connaît sont à Tours (environ 92 km), au nombre de 7 : Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences de la Vie), Licence - Parcours d'Accès Spécifique Santé (PASS) (option Economie), Licence - Parcours d'Accès Spécifique Santé (PASS) (option Chimie), Licence - Parcours d'Accès Spécifique Santé (PASS) (option Physique), Licence - Parcours d'Accès Spécifique Santé (PASS) (option Mathématiques), Licence - Parcours d'Accès Spécifique Santé (PASS) (option Droit) et Licence - Parcours d'Accès Spécifique Santé (PASS) (option Sciences et Techniques des Activités Physiques et Sportives), avec des taux d'accès de 27 % à 61 % en session 2025. Attention : une absence dans ma base n'est pas une preuve — je n'ai pas vérifié directement sur Parcoursup, et je n'ai pas lu le détail de ces fiches, donc je ne peux pas te dire si une mineure maths y existe."
+    }
+   ]
+  }
+ ]
+}

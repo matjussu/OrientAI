@@ -70,7 +70,7 @@ SECOURS_TETE = "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai 
 SECOURS_RIEN = "Je n'ai pas pu terminer ma réponse à temps."
 SECOURS_FIN = "Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
 SECOURS_MAX_FORMATIONS = 8
-SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace")
+SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "etiquette_compte", "sources_doublees")
 
 
 def _sabotage() -> str | None:
@@ -258,6 +258,14 @@ def _pluriel(n: int, mot: str, verbe: str) -> str:
     return f"{n} {mot}{'s' if n > 1 else ''} {verbe}{'s' if n > 1 else ''}"
 
 
+def _chaine_servie(res, branche: str) -> bool:
+    """Lot rendu propre, R4 (B57, D4 de Matteo 12154) : l'outil a servi une chaîne (santé, prépa) avec des
+    enregistrements citables mais un compte nul ; l'étiquette dit ce qui a été servi, pas « aucun ». Rejeu du 12/10 sur
+    121 appels archivés : 3 cas (sage-femme, kiné, un CUPGE). Levier `etiquette_compte`."""
+    m = res.meta or {}
+    return _sabotage() != "etiquette_compte" and bool(m.get(branche)) and bool(m.get("enregistrements"))
+
+
 def phrase_resultat(nom: str, res, n: int | None) -> str:
     """Phrase de fin d'étape (contrat 4.2). Une erreur est dite comme une erreur, jamais comme « aucune trouvée »."""
     if res.erreur:
@@ -274,12 +282,16 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
         return ("aucune page officielle ne couvre la question" if n == 0
                 else _pluriel(n, "extrait", "trouvé") + " dans les pages officielles")
     if nom == "suites":
+        if n == 0 and _chaine_servie(res, "prepa"):
+            return "suite déclarée par l'établissement"
         return "aucune suite connue dans ma base" if n == 0 else f"{n} mention{'s' if n > 1 else ''} de master"
     if nom == "metiers":
         # v0.5 (contrat 17, audit C m3) : un nom porté par plusieurs fiches, ou proche de noms reliés, n'est pas
         # « aucun métier relié » ; l'outil rend des fiches à préciser.
         if n == 0 and (res.meta or {}).get("candidats"):
             return "nom de métier à préciser"
+        if n == 0 and _chaine_servie(res, "sante"):
+            return "voie d'accès au métier trouvée"
         return "aucun métier relié dans ma base" if n == 0 else _pluriel(n, "métier", "trouvé")
     return ""
 
@@ -739,6 +751,8 @@ class Pipeline:
             trace["garantie_metiers"] = not any(vfin[k] for k in vf.F06_REECRIT)
             trace["metiers_nommes"] = [x["metier"] for x in vf.metiers_nommes(reponse, self.outils.lexique_metiers)]
             reponse = self._source_onisep(reponse, trace)
+            if _sabotage() != "sources_doublees":
+                reponse = vf.fusionner_sources(reponse)
         elif self.metiers:
             vfin.update(self._c5(reponse, etat))
             # v0.5 (contrat 14.2) : la garantie couvre tous les relevés de C5, couples, niveaux et temps compris.
@@ -789,7 +803,9 @@ class Pipeline:
         trace["tableaux_designes"] = des.tableaux_designes(reponse, trace["designees"])
         garde = set(trace["designees"])
         trace["valeurs_designees"] = [v for v in etat.valeurs if v.get("id") in garde]
-        return des.retirer(reponse)
+        # R1 (lot rendu propre, D1 b) : un marqueur valide à la place d'un nom devient le nom de sa carte.
+        par_id = getattr(self.outils, "par_id", None) or {}
+        return des.retirer(reponse, {i: des.nom_carte(par_id[i]) for i in trace["designees"] if i in par_id})
 
 
 def _chiffres_du_secours(valeurs: list[dict]) -> list[str]:

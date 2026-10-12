@@ -1,0 +1,95 @@
+{
+ "src_v2_sha": {
+  "main": "395490e8e6d1",
+  "branche": "3a3fc50237e5"
+ },
+ "entrees_sha256": {
+  "b57_OrientIA-wt-rendu.json": "ed4a9a69f95c",
+  "b57_main.json": "0ebabfb4ee8e",
+  "compare.json": "8e46d695d356",
+  "rejeu_branche.json": "0d0a574494cc",
+  "rejeu_lev_limite_redite.json": "1f6d7e08633b",
+  "rejeu_lev_nom_efface.json": "b2068ec399a1",
+  "rejeu_lev_separateurs_laisses.json": "f42f328863a6",
+  "rejeu_lev_sources_doublees.json": "d87535bc7e0b",
+  "rejeu_main.json": "4d6e6e054dac"
+ },
+ "portee": {
+  "attendus": {
+   "R1": 16,
+   "R2": 10,
+   "R3": 15
+  },
+  "attendus_union": 40,
+  "changes": 40,
+  "changes_hors_attendus": [],
+  "attendus_non_changes": [],
+  "r3_phase1_rendu_archive": 12,
+  "r3_rejeu_main_hors_phase1": [
+   "results/demo/2026-10-06-metiers-v05/reponses_final_passe2.json|Q10|2",
+   "results/demo/2026-10-06-metiers-v06/reponses_reference_v2h.json|Q1|2",
+   "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl|G5-08#1|26"
+  ],
+  "signatures_avant": 45,
+  "signatures_apres": 14
+ },
+ "signatures_apres_types": [
+  "phrase_creuse"
+ ],
+ "leviers": {
+  "nom_efface": {
+   "correctif": "R1",
+   "tours_changes_par_le_levier": 16,
+   "identiques_a_main": 15,
+   "hors_tours_attendus": []
+  },
+  "separateurs_laisses": {
+   "correctif": "R2",
+   "tours_changes_par_le_levier": 10,
+   "identiques_a_main": 10,
+   "hors_tours_attendus": []
+  },
+  "sources_doublees": {
+   "correctif": "R3",
+   "tours_changes_par_le_levier": 11,
+   "identiques_a_main": 9,
+   "hors_tours_attendus": []
+  },
+  "limite_redite": {
+   "correctif": "R3",
+   "tours_changes_par_le_levier": 5,
+   "identiques_a_main": 4,
+   "hors_tours_attendus": []
+  }
+ },
+ "etiquettes_r4": {
+  "appels": 121,
+  "changees": [
+   {
+    "outil": "suites",
+    "arguments": {
+     "id": "psup:8340"
+    },
+    "avant": "aucune suite connue dans ma base",
+    "apres": "suite déclarée par l'établissement"
+   },
+   {
+    "outil": "metiers",
+    "arguments": {
+     "metier": "sage-femme"
+    },
+    "avant": "aucun métier relié dans ma base",
+    "apres": "voie d'accès au métier trouvée"
+   },
+   {
+    "outil": "metiers",
+    "arguments": {
+     "metier": "kinésithérapeute"
+    },
+    "avant": "aucun métier relié dans ma base",
+    "apres": "voie d'accès au métier trouvée"
+   }
+  ],
+  "identiques": 118
+ }
+}
