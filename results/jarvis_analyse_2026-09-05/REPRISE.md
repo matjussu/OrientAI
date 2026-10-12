@@ -16,6 +16,22 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 12/10/2026, fin de matinée : rebanc PASS/LAS joué, correctifs du rebanc commités, AUCUN geste de prod
+
+**Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`). Branche `feat/lot-pass-las` ; `src_v2_sha` du lot
+**1f5a81990e68** (git archive de a54ed096 ; d3d02d57d1fa au rebanc), base **3b0cd297de49**, prompt et corpus inchangés.
+- Rebanc unique (go de Matteo 12065, option A) : 75 tours sur 75, **2,637578 USD** (plafond 4,20), rapport
+  `results/demo/2026-10-10-pass-las-eclaireur/RAPPORT-rebanc.md` (67093969) : K0 à K4, K6, K7 tenus sur 3 passes, K5
+  2 sur 3, 0 régression prépas (K6 rejoué, chercher_connaissance compris).
+- Correctifs (go de Matteo 12069), un commit chacun : B47 dans l'extracteur du vérificateur (4b44ff80), S6 places de
+  l'autre voie et passerelles (b670f26d), F-HSAN-02 définition citée de L612-3, IV dans lire_fiche (1c6af795, 863
+  fiches non sélectives sur 1 004, au-delà de PASS/LAS).
+- Vérifié (`docs/couverture/pass_las/mesures/`, lanceur `lancer_preuves_correctifs_rebanc.sh`) : suite complète 4 576
+  verts ; vérificateur sur les 75 tours 5/3/3 -> 0/0/0 ; 251 appels, 28 changent, 0 AUTRE ; archives hors lot 0 phrase
+  changée ; revérifié par Jarvis (empreinte, suite ciblée, leviers, rejeu du vérificateur).
+- BACKLOG : B47 corrigé, B49 à B55 ouverts. Suite : procédure de prod (base neuve, dossier neuf + variable), exécutée
+  par une session neuve sur go de Matteo.
+
 ## 12/10/2026, matin : correctifs D-1 à D-3 de l'éclaireur PASS/LAS commités (reprise après le crash WSL du 10/10), AUCUN appel payant
 
 **Prod inchangée** (v2i, `edd5e5192553`, base `943d7a1d9d2d`). Branche `feat/lot-pass-las` du worktree

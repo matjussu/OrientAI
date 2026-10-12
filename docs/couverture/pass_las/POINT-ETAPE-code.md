@@ -63,14 +63,29 @@ kiné seulement si la question nomme la kiné ; années écartées de la déclar
 | 3511506d | BACKLOG B47 (année lue comme effectif : 3 brouillons sur 13 réécrits au code final, 0 sur 3 698 réponses archivées) et B48 | |
 | e91c1213 | prévision du rebanc (`prevision_rebanc.json`) | |
 
+## Rebanc et correctifs du rebanc (12/10/2026)
+
+Rebanc unique (go de Matteo 12065) : 75 tours, 2,637578 USD, `RAPPORT-rebanc.md` du dossier de l'éclaireur. Correctifs
+sur go de Matteo 12069, chacun testé sur son propre `git archive` :
+
+| Commit | Contenu | Suite |
+|---|---|---|
+| dee9ce1e, 67093969 | réponses brutes et rapport du rebanc | |
+| 4b44ff80 | B47 : l'extracteur ne lit plus une année de cohorte ni la base « pour 100 » comme un effectif ; mécanique de B1 retirée ; levier `effectif_cohorte_lu` | ciblée 220 verts |
+| b670f26d | S6 : les places en 2e année disent l'autre voie et les passerelles ; levier `sante_places_voie_seule` | ciblée 120 verts |
+| 1c6af795 | F-HSAN-02 : définition citée de L612-3, IV dans lire_fiche (non sélective, taux d'accès sous 100 %) ; levier `non_selective_sans_definition` | complète, seuls les 5 tests d'empreinte rouges |
+| a54ed096 | empreintes : `src_v2_sha` **1f5a81990e68** (témoin d3d02d57d1fa sur 8f2b3dd8) | complète 4 576 verts |
+| d8e66a31, 7bd31718 | preuves : vérificateur 5/3/3 -> 0/0/0 sur 75 tours ; 251 appels, 28 changent, 0 AUTRE ; archives hors lot 0 phrase changée | |
+| fca7bdfd | BACKLOG : B47 corrigé, B49 à B55 | |
+
 ## Ce qui attend
 
 - **Go de l'éclaireur** (plafond 0,70 USD, 14 tours) : `results/demo/2026-10-10-pass-las-eclaireur/jouer.py`, plan
   `pass_las_e`. La base du lot doit être celle du worktree (`ORIENTIA_BASE_C_PATH=data/processed/base_etape_c.sqlite`,
   fichier 3b0cd297de49).
 - (Fait le 10/10 : éclaireur, 0,907182 USD sous 1,20 ; correctifs le 12/10, section ci-dessus.)
-- Puis le rebanc unique, sur go budget de Matteo : la prévision mesurée (3 passes 3,50 USD prévus, 4,18 au maximum par
-  question) dépasse l'option B de la conception (2,60), puis la procédure de prod : **base neuve** (dossier neuf sur le volume,
+- (Fait le 12/10 : rebanc, 2,637578 USD sous 4,20 ; correctifs du rebanc, section ci-dessus.)
+- Puis la procédure de prod : **base neuve** (dossier neuf sur le volume,
   variable `ORIENTIA_BASE_C_PATH`), à écrire avant le go de prod.
 - Limites connues : D4 a seulement (9 universités chiffrées, lien pour les autres) ; « pass culture » et formes proches
   exclues à la main de la lecture « PASS ».
