@@ -67,7 +67,8 @@ class ConstructeurEtapeB1:
             cout=CalculCout(lire_csv(chemin_verifie("onisep_ideo_actions_es")), ref),
             alternance=Alternance(lire_csv(chemin_verifie("parcoursup_apprentissage_2025")), communes, ref),
             insertion=CalculInsertion(
-                lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), paysage, ref
+                lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), paysage, ref,
+                inserjeunes_cfa=lire_csv(chemin_verifie("inserjeunes_cfa_bts")),
             ),
             regles=charger_table(),
         )

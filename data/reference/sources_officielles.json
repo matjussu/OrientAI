@@ -99,6 +99,16 @@
     "octets": 6631951,
     "lignes": 35679
   },
+  "inserjeunes_cfa_bts": {
+    "chemin": "data/raw/inserjeunes_cfa_bts.csv",
+    "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-cfa-formation_fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22",
+    "producteur": "DEPP-DARES, jeu fr-en-inserjeunes-cfa-formation_fine, BTS en apprentissage",
+    "licence": "Licence Ouverte v2.0",
+    "telecharge_le": "2026-10-12",
+    "sha256": "a768410bf8d662de94401eb1cc83fde9968667e198e52bfac4fa1c42938a431f",
+    "octets": 4472421,
+    "lignes": 25629
+  },
   "sies_nf_2025_31": {
     "chemin": "data/raw/sante/nf-sies-2025-31.pdf",
     "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2025-11/nf-sies-2025-31-38644.pdf",

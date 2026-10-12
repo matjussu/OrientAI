@@ -197,10 +197,15 @@ def test_i_175_ciel_en_voie_scolaire_avec_un_taux_du_sn():
     rows = con.execute("SELECT f.id, f.filiere, f.apprentissage, i.diplome, i.taux_emploi_6m, i.taux_emploi_12m, "
                        "i.taux_poursuite_etudes FROM insertion_lue i JOIN formation f ON f.id = i.id "
                        "WHERE f.filiere LIKE ?", (CIEL_FILIERE + "%",)).fetchall()
-    fiches = {r[0] for r in rows if any(v is not None for v in r[4:])}
-    par = {o: sum(1 for r in rows if r[0] in fiches and f"Option {o}" in r[1]) for o in "AB"}
-    assert len(fiches) == 175 and par == {"A": 119, "B": 56} and not any(r[2] for r in rows)
-    assert all("systemes numeriques" in r[3] and "prédécesseur du BTS CIEL" in r[3] for r in rows)
+    # Lot insertion : les CIEL en apprentissage ont désormais leur ligne CFA ; les comptes de B17 sont ceux de la voie
+    # scolaire, inchangés (175, A 119, B 56).
+    scolaires = [r for r in rows if not r[2]]
+    fiches = {r[0] for r in scolaires if any(v is not None for v in r[4:])}
+    par = {o: sum(1 for r in scolaires if r[0] in fiches and f"Option {o}" in r[1]) for o in "AB"}
+    assert len(fiches) == 175 and par == {"A": 119, "B": 56}
+    assert all("systemes numeriques" in r[3] and "prédécesseur du BTS CIEL" in r[3] for r in scolaires)
+    apprentis = {r[0] for r in rows if r[2] and any(v is not None for v in r[4:])}
+    assert len(apprentis) == 10 and all("(en apprentissage, apprentis de ce CFA)" in r[3] for r in rows if r[2])
 
 
 @SANS_BASE

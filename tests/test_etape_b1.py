@@ -32,7 +32,8 @@ SOURCES = json.loads((ICI / "sources.json").read_text(encoding="utf-8"))
 FICHES = SOURCES["fiches"]
 VERROU = {
     nom: {"telecharge_le": "2026-09-23"}
-    for nom in ("onisep_ideo_actions_es", "parcoursup_apprentissage_2025", "insersup", "inserjeunes_bts")
+    for nom in ("onisep_ideo_actions_es", "parcoursup_apprentissage_2025", "insersup", "inserjeunes_bts",
+                "inserjeunes_cfa_bts")
 }
 
 
@@ -47,7 +48,7 @@ def constructeur(ref):
     return ConstructeurEtapeB1(
         cout=CalculCout(SOURCES["onisep"], ref),
         alternance=Alternance(SOURCES["apprentissage"], communes, ref),
-        insertion=CalculInsertion(SOURCES["insersup"], SOURCES["inserjeunes"], SOURCES["paysage"], ref),
+        insertion=CalculInsertion(SOURCES["insersup"], SOURCES["inserjeunes"], SOURCES["paysage"], ref, inserjeunes_cfa=[]),
         regles=charger_table(),
     )
 
@@ -292,7 +293,7 @@ def test_cycle_a_diplome_unique_garde_son_lien(par_code):
 def test_niveau_sabote_rougit(monkeypatch, ref):
     """Falsification (règle 9) : le levier rebranche l'ancienne règle ; la garantie doit tomber sur la fiche fautive."""
     monkeypatch.setenv("ORIENTIA_SABOTAGE_INSERTION", "niveau_ignore")
-    calcul = CalculInsertion(SOURCES["insersup"], SOURCES["inserjeunes"], SOURCES["paysage"], ref)
+    calcul = CalculInsertion(SOURCES["insersup"], SOURCES["inserjeunes"], SOURCES["paysage"], ref, inserjeunes_cfa=[])
     fiche = dict(FICHES["39030"])
     fiche["insertion"] = calcul.calculer(fiche)
     assert fiche["insertion"]["statut"] == "disponible"
@@ -301,7 +302,7 @@ def test_niveau_sabote_rougit(monkeypatch, ref):
 
 def test_levier_inconnu_refuse(monkeypatch, ref):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_INSERTION", "niveau_ignorer")
-    calcul = CalculInsertion(SOURCES["insersup"], SOURCES["inserjeunes"], SOURCES["paysage"], ref)
+    calcul = CalculInsertion(SOURCES["insersup"], SOURCES["inserjeunes"], SOURCES["paysage"], ref, inserjeunes_cfa=[])
     with pytest.raises(ValueError):
         calcul.calculer(dict(FICHES["39030"]))
 

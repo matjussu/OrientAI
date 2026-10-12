@@ -179,7 +179,10 @@ def verifier(texte: str, valeurs: list[dict], eleve: list[tuple[float, str]] | N
 _NATIONAL = re.compile(r"\bnationa(?:l|le|ux|les)\b", re.IGNORECASE)
 # B17 : un taux du BTS SN rendu pour un CIEL se dit du SN. Nommé : « systèmes numériques », le sigle SN (en capitales),
 # « prédécesseur », ou le verbe de l'arrêté (« remplace », « remplacé »).
-_PREDECESSEUR = re.compile(r"syst[eè]mes? num[eé]riques|pr[ée]d[ée]cesseur|\bremplac|\bancien(?:ne)? BTS\b",
+# Lot insertion (go de Matteo 12106) : même règle pour les deux BTS de santé renommés (arrêtés du 27/11/2024) ; l'ancien
+# BTS est nommé par son nom, « analyses de biologie médicale » ou « BTS diététique » (pas « diététique et nutrition »).
+_PREDECESSEUR = re.compile(r"syst[eè]mes? num[eé]riques|pr[ée]d[ée]cesseur|\bremplac|\bancien(?:ne)? BTS\b"
+                           r"|analyses? de biologie m[eé]dicale|\bBTS di[eé]t[eé]tique\b(?! et nutrition)",
                            re.IGNORECASE)
 _SIGLE_SN = re.compile(r"\bSN\b")
 _PAR_AN = re.compile(r"par an\b|/\s?an\b|\bannuel", re.IGNORECASE)
@@ -253,6 +256,9 @@ def _faute_de_libelle(porteur: dict, contexte: str, large: str | None = None) ->
     vu = large if large is not None else contexte
     if (porteur.get("portee") == "predecesseur" and not (_PREDECESSEUR.search(vu) or _SIGLE_SN.search(vu))
             and _sabotage() != "predecesseur_laisse_passer"):
+        ancien = porteur.get("predecesseur_nom")
+        if ancien:  # lot insertion : biologie médicale, diététique et nutrition
+            return f"chiffre de l'ancien {ancien}, le prédécesseur de ce BTS : nomme l'ancien BTS, ce n'est pas un chiffre du nouveau"
         return ("chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un "
                 "chiffre du CIEL")
     if "du cycle" in lib and _PAR_AN.search(contexte):

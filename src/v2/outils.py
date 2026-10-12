@@ -49,12 +49,16 @@ ESSENTIEL = frozenset({
     "repartition_admis_bac_pro", "candidats_ont_postule",
     "passage_mmopk_1_ou_2_ans_national", "passage_pass_las_ensemble_national", "sante.reforme_2027",
     "insertion",
+    # Lot insertion (D4, D7) : le chiffre national de la mention sort avec l'insertion de la fiche, dit national.
+    "insertion_nationale_emploi_salarie_fr", "insertion_nationale_sortants", "insertion_nationale_poursuivants",
 })
 # Notions comparées par défaut par `comparer` : les chiffres de l'essentiel.
 COMPARER_DEFAUT = ("taux_acces", "places", "capacite_accueil", "repartition_admis_bac_general",
                    "repartition_admis_bac_techno", "repartition_admis_bac_pro", "candidats_ont_postule")
 UNITE_VERIF = {"%": "pct", "EUR": "eur", "places": "places", "candidats": "effectif", "candidatures": "effectif",
-               "propositions": "effectif", "admis": "effectif", "vœux": "effectif", "étudiants": "effectif"}
+               "propositions": "effectif", "admis": "effectif", "vœux": "effectif", "étudiants": "effectif",
+               # Lot insertion : effectifs nationaux d'une mention (sortants, poursuivants), nombres déclarés au vérificateur.
+               "diplômés": "effectif"}
 INSERTION_UNITE = {"%": "pct", "euros": "eur", "diplômés": "effectif"}   # unités de `format_d.INSERTION_RENDUE`
 AUTRES_MAX = 12
 # trouver_formation, filtre commune : dans la commune ou à moins de ce rayon de son centre. Mesure du palier 1 (25/09) :
@@ -1167,8 +1171,12 @@ class Outils:
                 # Aucun ne dit « du cycle », « par an » ni « annuel » : le vérificateur de libellé n'en est pas changé.
                 # B17 : un taux du BTS SN, prédécesseur d'un CIEL, porte sa portée (le vérificateur exige que la
                 # phrase nomme le SN, comme il exige « national » pour un chiffre national).
-                pred = "predecesseur" if json.loads(lg.get("perimetre_json") or "{}").get("predecesseur") else None
+                relation = json.loads(lg.get("perimetre_json") or "{}").get("predecesseur")
+                pred = "predecesseur" if relation else None
+                # Lot insertion : le nom de l'ancien BTS quand ce n'est pas le SN (message de réécriture juste).
+                ancien = _ancien_bts(relation, lg.get("diplome"))
                 valeurs += [{"valeur": float(lg[col]), "unite": INSERTION_UNITE[u], "portee": pred,
+                             **({"predecesseur_nom": ancien} if ancien else {}),
                              "id": fiche["formation"]["id"], "cle": f"insertion.{col}", "source_id": lg["source_id"],
                              "libelle": "" if sabotage() == "libelles_absents" else
                              f"Insertion, {lib} ({lg['dispositif']}, promotion {lg['promotion']}, {lg['diplome']})"}
@@ -1579,6 +1587,14 @@ def _option(f: dict) -> str:
 
 def _fr(v) -> str:
     return str(int(v)) if float(v).is_integer() else f"{v}".replace(".", ",")
+
+
+def _ancien_bts(relation: str | None, diplome: str | None) -> str | None:
+    """Lot insertion : le nom de l'ancien BTS d'une ligne de prédécesseur (le diplôme mesuré, avant sa relation entre
+    parenthèses), sauf pour le SN d'un CIEL, dont le message de réécriture est inchangé (B17)."""
+    if not relation or "BTS CIEL" in relation or not diplome:
+        return None
+    return diplome.split(" (", 1)[0]
 
 
 def _chiffres_insertion(lg: dict) -> list[str]:

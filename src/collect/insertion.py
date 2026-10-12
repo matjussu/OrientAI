@@ -20,8 +20,10 @@ d'ingénieurs, que ses diplômes d'ingénieur. Seule une fiche de cycle d'ingén
 une insertion étaient toutes des bachelors portant le taux du diplôme d'ingénieur de leur école
 (`docs/debouches/mesures/contrat.json`, C13).
 
-Levier de falsification (jamais en usage normal) : `ORIENTIA_SABOTAGE_INSERTION=niveau_ignore` rebranche l'ancienne
-règle (aucun contrôle de niveau).
+Leviers de falsification (jamais en usage normal), `ORIENTIA_SABOTAGE_INSERTION=` : `niveau_ignore` rebranche l'ancienne
+règle (aucun contrôle de niveau) ; `predecesseurs_coupes` (lot insertion) ne garde que le prédécesseur du CIEL (K0-1 doit
+rougir : 0 des 62 fiches santé) ; `voie_scolaire_en_apprentissage` (lot insertion) cherche un BTS en apprentissage dans
+la voie scolaire (la construction doit être refusée par T-APPRENTISSAGE).
 """
 from __future__ import annotations
 
@@ -54,7 +56,7 @@ TYPES_INSERSUP = {
 # Liste blanche : une filière détaillée inconnue n'est jamais tenue pour un cycle d'ingénieur.
 NIVEAU_INGENIEUR = frozenset({"Formation d'ingénieur Bac + 5"})
 NIVEAU_LIBELLE = {"Formation Bac + 3": "d'un bachelor (bac + 3)", "Formation Bac + 4": "d'une formation en bac + 4"}
-SABOTAGES = ("niveau_ignore",)
+SABOTAGES = ("niveau_ignore", "predecesseurs_coupes", "voie_scolaire_en_apprentissage")
 
 # B17 (ordre 2026-10-08-1350, conception docs/couverture/b16_b17/CONCEPTION-b16-b17.md, section 2, go de Matteo 11869) :
 # le BTS CIEL remplace le BTS « systèmes numériques » (arrêté du 25/01/2023, art. 5 : 1re session du CIEL en 2025,
@@ -68,6 +70,33 @@ PREDECESSEUR_CIEL = {"specialite": "SYSTEMES NUMERIQUES", "nom": "BTS systèmes 
                      "derniere_session": "2024",
                      "texte": "arrêté du 25/01/2023, art. 5, et annexe VI pour l'option"}
 RATTACHEMENT_PREDECESSEUR = "uai_specialite_predecesseur"
+
+# Lot insertion (ordre 2026-10-12-1120, conception docs/couverture/insertion/CONCEPTION-lot-insertion.md, go de Matteo
+# 12097 puis 12106) : deux BTS de santé renommés suivent la même règle que le CIEL. Arrêtés du 27/11/2024, art. 5 de
+# chacun (extraits archivés : data/reference/metiers/sources/jorf_2024-12-17_t21_ESRS2430544A_*.txt et _t22_ESRS2430582A_*.txt) :
+# première session du nouveau BTS en 2027, dernière de l'ancien en 2026, pas d'option. Mesuré le 12/10 sur la base
+# 3b0cd297de49 (mesures/match_bts.json) : 34 fiches Biologie médicale et 28 Diététique et nutrition trouvent, dans leur
+# lycée, la ligne de l'ancien BTS avec un taux.
+# Clé : spécialité normée du nouveau BTS. « nouveau » : le nom court dans la relation ; « option » : l'annexe fait
+# correspondre les options (CIEL seulement).
+PREDECESSEURS = {
+    CIEL: {**PREDECESSEUR_CIEL, "nouveau": "CIEL", "premiere_session": "2025", "option": True},
+    "BIOLOGIE MEDICALE": {"specialite": "ANALYSES DE BIOLOGIE MEDICALE", "nom": "BTS analyses de biologie médicale",
+                          "derniere_session": "2026", "texte": "arrêté du 27/11/2024 (NOR ESRS2430544A), art. 5",
+                          "nouveau": "biologie médicale", "premiere_session": "2027", "option": False},
+    "DIETETIQUE ET NUTRITION": {"specialite": "DIETETIQUE", "nom": "BTS diététique",
+                                "derniere_session": "2026", "texte": "arrêté du 27/11/2024 (NOR ESRS2430582A), art. 5",
+                                "nouveau": "diététique et nutrition", "premiere_session": "2027", "option": False},
+}
+
+# Lot insertion : BTS en apprentissage, jeu InserJeunes des CFA (fr-en-inserjeunes-cfa-formation_fine). Clé UAI + spécialité,
+# comme la voie scolaire. Mesure du 12/10 (mesures/pont_catalogue.json) : pour les 36 fiches retrouvées dans le catalogue
+# des formations en apprentissage, l'UAI de Parcoursup est celui du formateur, sous lequel InserJeunes range ses lignes.
+# Jamais la ligne de la voie scolaire du même UAI (elle décrit des élèves, pas des apprentis ; critère K0-3).
+INSERJEUNES_CFA = "inserjeunes_cfa_bts"
+RATTACHEMENT_CFA = "uai_specialite_apprentissage"
+RATTACHEMENT_CFA_PREDECESSEUR = "uai_specialite_apprentissage_predecesseur"
+SUFFIXE_APPRENTISSAGE = re.compile(r"\s+EN APPRENTISSAGE$")
 
 
 def _sabotage() -> str | None:
@@ -134,6 +163,7 @@ class CalculInsertion:
         inserjeunes: list[dict],
         paysage_par_formation: dict[str, str],
         referentiel: Referentiel,
+        inserjeunes_cfa: list[dict] | None = None,
     ) -> None:
         self.ref = referentiel
         self.paysage = paysage_par_formation
@@ -162,6 +192,17 @@ class CalculInsertion:
                 continue
             specialite = re.sub(r"\s+OPTION\s+.*$", "", norme_libelle(ligne.get("libelle_formation")))
             self.inserjeunes[(ligne.get("uai"), specialite)].append(ligne)
+        # InserJeunes CFA : même clé. None = jeu non fourni : une fiche BTS en apprentissage lève (jamais de repli muet).
+        self.cfa: dict[tuple[str, str], list[dict]] | None = None
+        self.cfa_uai: set[str] = set()
+        if inserjeunes_cfa is not None:
+            self.cfa = defaultdict(list)
+            for ligne in inserjeunes_cfa:
+                if ligne.get("annee") != INSERJEUNES_ANNEE:
+                    continue
+                specialite = re.sub(r"\s+OPTION\s+.*$", "", norme_libelle(ligne.get("libelle_formation")))
+                self.cfa[(ligne.get("uai"), specialite)].append(ligne)
+                self.cfa_uai.add(ligne.get("uai"))
 
     # ── InserSup ──────────────────────────────────────────────────────────────────────────
     @staticmethod
@@ -253,23 +294,36 @@ class CalculInsertion:
         m = re.search(r"\bOPTION ([A-Z])\b", norme_libelle(libelle))
         return m.group(1) if m else None
 
-    def _ciel(self, fiche: dict) -> dict:
-        """B17 : la ligne CIEL de ce lycée et de cette option si elle porte un taux ; sinon celle du SN, prédécesseur."""
+    @staticmethod
+    def _specialite(fiche: dict) -> str:
+        """Spécialité normée de la fiche, option et suffixe « en apprentissage » retirés."""
+        cle = SUFFIXE_APPRENTISSAGE.sub("", norme_libelle(fiche.get("filiere_detaillee")))
+        return re.sub(r"\s+OPTION\s+.*$", "", cle)
+
+    def _predecesseur(self, fiche: dict, index: dict, pred: dict, rattachements: tuple[str, str], regime: str) -> dict:
+        """B17, étendu par le lot insertion : la ligne de ce BTS dans cet établissement (et de cette option si l'annexe
+        les fait correspondre) si elle porte un taux ; sinon celle de l'ancien BTS, nommée comme prédécesseur."""
         uai, option = fiche.get("cod_uai"), self._option(fiche.get("filiere_detaillee"))
-        propres = [x for x in self.inserjeunes.get((uai, CIEL), []) if self._option(x.get("libelle_formation")) == option]
+        meme = (lambda x: self._option(x.get("libelle_formation")) == option) if pred["option"] else (lambda x: True)
+        propres = [x for x in index.get((uai, self._specialite(fiche)), []) if meme(x)]
         if propres and any(_a_un_taux(x) for x in self._lignes(propres)):
-            return self._publiees(propres, "uai_specialite")
-        sn = [x for x in self.inserjeunes.get((uai, PREDECESSEUR_CIEL["specialite"]), [])
-              if self._option(x.get("libelle_formation")) == option]
-        relation = (f"prédécesseur du BTS CIEL option {option}, dernière session en "
-                    f"{PREDECESSEUR_CIEL['derniere_session']} ; {PREDECESSEUR_CIEL['texte']}")
-        if not sn:
+            return self._publiees(propres, rattachements[0], regime=regime)
+        anciennes = [x for x in index.get((uai, pred["specialite"]), []) if meme(x)]
+        de_option = f" option {option}" if pred["option"] else ""
+        relation = (f"prédécesseur du BTS {pred['nouveau']}{de_option}, dernière session en "
+                    f"{pred['derniere_session']} ; {pred['texte']}")
+        if not anciennes:
             return self.ref.non_disponible(
-                "InserJeunes ne publie pas encore ce BTS (première session en 2025), ni le "
-                f"{PREDECESSEUR_CIEL['nom']}, son prédécesseur, de la même option dans ce lycée",
-                INSERJEUNES, INSERJEUNES_ANNEE, RATTACHEMENT_PREDECESSEUR,
+                f"InserJeunes ne publie pas encore ce BTS (première session en {pred['premiere_session']}), ni le "
+                f"{pred['nom']}, son prédécesseur{', de la même option' if pred['option'] else ''} dans "
+                + ("ce lycée" if regime == "voie scolaire" else "ce CFA, en apprentissage"),
+                *self._source(regime), INSERJEUNES_ANNEE, rattachements[1],
             )
-        return self._publiees(sn, RATTACHEMENT_PREDECESSEUR, predecesseur=relation)
+        return self._publiees(anciennes, rattachements[1], predecesseur=relation, pred=pred, regime=regime)
+
+    @staticmethod
+    def _source(regime: str) -> tuple[str]:
+        return (INSERJEUNES,) if regime == "voie scolaire" else (INSERJEUNES_CFA,)
 
     def _lignes(self, lignes: list[dict], predecesseur: str | None = None) -> list[dict]:
         sortie = []
@@ -283,8 +337,14 @@ class CalculInsertion:
                 "etablissement": ligne.get("libelle"),
                 "diplome": f"BTS {ligne.get('libelle_formation')}",
                 "granularite": GRANULARITE,
-                "code_formation_mefstat11": ligne.get("code_formation_mefstat11"),
             }
+            # Voie scolaire : MEFSTAT11 ; apprentissage : code de formation du CFA (le jeu CFA n'a pas de MEFSTAT11).
+            if "code_formation_apprentissage" in ligne:
+                perimetre["code_formation_apprentissage"] = ligne.get("code_formation_apprentissage")
+                # K2 : la voie est dans le libellé que lit le modèle (lire_fiche et le vérificateur).
+                perimetre["diplome"] += " (en apprentissage, apprentis de ce CFA)"
+            else:
+                perimetre["code_formation_mefstat11"] = ligne.get("code_formation_mefstat11")
             if predecesseur:
                 # B17 : le diplôme mesuré est nommé, avec sa relation à la fiche (lue par lire_fiche et le vérificateur).
                 perimetre["diplome"] += f" ({predecesseur})"
@@ -297,24 +357,27 @@ class CalculInsertion:
             })
         return sortie
 
-    def _publiees(self, lignes: list[dict], rattachement: str, predecesseur: str | None = None) -> dict:
+    def _publiees(self, lignes: list[dict], rattachement: str, predecesseur: str | None = None, pred: dict | None = None,
+                  regime: str = "voie scolaire") -> dict:
         sortie = self._lignes(lignes, predecesseur)
         if not any(_a_un_taux(x) for x in sortie):
+            ou = "ce lycée" if regime == "voie scolaire" else "ce CFA, en apprentissage"
             return self.ref.non_disponible(
-                "InserJeunes ne diffuse aucun taux pour ce BTS dans ce lycée (effectif trop faible)" if not predecesseur
-                else "InserJeunes ne publie pas encore ce BTS (première session en 2025), et ne diffuse aucun taux "
-                     f"pour le {PREDECESSEUR_CIEL['nom']}, son prédécesseur, de la même option dans ce lycée "
-                     "(effectif trop faible)",
-                INSERJEUNES, INSERJEUNES_ANNEE, rattachement,
+                f"InserJeunes ne diffuse aucun taux pour ce BTS dans {ou} (effectif trop faible)" if not predecesseur
+                else f"InserJeunes ne publie pas encore ce BTS (première session en {pred['premiere_session']}), et ne "
+                     f"diffuse aucun taux pour le {pred['nom']}, son prédécesseur"
+                     f"{', de la même option' if pred['option'] else ''} dans {ou} (effectif trop faible)",
+                *self._source(regime), INSERJEUNES_ANNEE, rattachement,
             )
-        valeur = {"dispositif": "InserJeunes", "promotion": INSERJEUNES_ANNEE, "regime": "voie scolaire",
-                  "lignes": sortie}
-        return self.ref.disponible(valeur, INSERJEUNES, INSERJEUNES_ANNEE, rattachement)
+        valeur = {"dispositif": "InserJeunes", "promotion": INSERJEUNES_ANNEE, "regime": regime, "lignes": sortie}
+        return self.ref.disponible(valeur, *self._source(regime), INSERJEUNES_ANNEE, rattachement)
 
     def _inserjeunes(self, fiche: dict) -> dict:
+        specialite = self._specialite(fiche)
+        if specialite in PREDECESSEURS and (specialite == CIEL or _sabotage() != "predecesseurs_coupes"):
+            return self._predecesseur(fiche, self.inserjeunes, PREDECESSEURS[specialite],
+                                      ("uai_specialite", RATTACHEMENT_PREDECESSEUR), "voie scolaire")
         cle = (fiche.get("cod_uai"), norme_libelle(fiche.get("filiere_detaillee")))
-        if re.sub(r"\s+OPTION\s+.*$", "", cle[1]) == CIEL:
-            return self._ciel(fiche)
         lignes = self.inserjeunes.get(cle, [])
         if not lignes:
             return self.ref.non_disponible(
@@ -324,9 +387,33 @@ class CalculInsertion:
             )
         return self._publiees(lignes, "uai_specialite")
 
+    def _cfa(self, fiche: dict) -> dict:
+        """Lot insertion : un BTS en apprentissage, jeu InserJeunes des CFA ; jamais la voie scolaire (K0-3). Raisons du
+        manque selon la cause mesurée (D10, mesures/pont_catalogue.json) : ligne sans taux, CFA publié sans ce BTS,
+        aucune ligne pour cet UAI."""
+        if self.cfa is None:
+            raise ValueError("jeu InserJeunes CFA non fourni à CalculInsertion : une fiche BTS en apprentissage ne peut "
+                             "pas être calculée")
+        specialite = self._specialite(fiche)
+        index = self.inserjeunes if _sabotage() == "voie_scolaire_en_apprentissage" else self.cfa
+        if specialite in PREDECESSEURS:
+            return self._predecesseur(fiche, index, PREDECESSEURS[specialite],
+                                      (RATTACHEMENT_CFA, RATTACHEMENT_CFA_PREDECESSEUR), "apprentissage")
+        uai = fiche.get("cod_uai")
+        lignes = index.get((uai, specialite), [])
+        if not lignes:
+            return self.ref.non_disponible(
+                "InserJeunes publie ce CFA en apprentissage, mais pas ce BTS" if uai in self.cfa_uai
+                else "InserJeunes n'a aucune ligne d'apprentissage sous l'identifiant (UAI) de cet établissement",
+                INSERJEUNES_CFA, INSERJEUNES_ANNEE, RATTACHEMENT_CFA,
+            )
+        return self._publiees(lignes, RATTACHEMENT_CFA, regime="apprentissage")
+
     def calculer(self, fiche: dict) -> dict:
         fili = fiche.get("fili_code")
         if fiche.get("source") == "parcoursup_apprentissage":
+            if fili == "BTS":
+                return self._cfa(fiche)
             return self.ref.non_disponible(
                 "l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés "
                 "(InserJeunes lycée ne couvre que la voie scolaire)"
