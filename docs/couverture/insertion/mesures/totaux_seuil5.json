@@ -1,0 +1,40 @@
+{
+ "seuil_etablissements": 5,
+ "par_categorie": {
+  "info | BTS | GAGNE taux propre": 40,
+  "info | BTS | rien": 415,
+  "info | BTS | taux propre déjà": 259,
+  "info | BUT | GAGNE national seul": 76,
+  "info | BUT | taux propre déjà + national": 25,
+  "info | licence | GAGNE national seul": 45,
+  "info | licence | rien": 22,
+  "info | licence | taux propre déjà + national": 15,
+  "info | master | GAGNE national seul": 22,
+  "info | master | rien": 13,
+  "info | master | taux propre déjà": 3,
+  "info | master | taux propre déjà + national": 281,
+  "info | école | rien": 2,
+  "maths | BUT | GAGNE national seul": 15,
+  "maths | licence | GAGNE national seul": 118,
+  "maths | licence | rien": 45,
+  "maths | licence | taux propre déjà + national": 2,
+  "maths | master | GAGNE national seul": 34,
+  "maths | master | rien": 9,
+  "maths | master | taux propre déjà": 2,
+  "maths | master | taux propre déjà + national": 135,
+  "sante | BTS | GAGNE taux propre": 62,
+  "sante | BTS | rien": 22,
+  "sante | BTS | taux propre déjà": 27
+ },
+ "total": {
+  "GAGNE national seul": 310,
+  "taux propre déjà + national": 458,
+  "taux propre déjà": 291,
+  "rien": 528,
+  "GAGNE taux propre": 102
+ },
+ "exclus_par_le_seuil": {
+  "CALCUL HAUTE PERFORMANCE SIMULATION": 6,
+  "SCIENCE DES DONNEES": 12
+ }
+}

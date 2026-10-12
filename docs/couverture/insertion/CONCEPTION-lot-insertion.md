@@ -208,3 +208,133 @@ Coût par tour **mesuré** au lot PASS/LAS : éclaireur 0,0698 USD (13 tours, 0,
   seule ; (B) tout ce qu'InserSup publie (6, 18 mois, emploi stable). **Reco : A** : sur 77 à 472 sortants, les autres
   indicateurs bougent trop d'une promotion à l'autre (MIASHS 29,23 -> 41,56 % ; emploi stable maths 28,21 -> 48,1).
 - **D6, plafonds** : éclaireur 0,85, rebanc 1,80, témoins 0,40 (total 3,05). **Reco : oui**, chaque banc sur go séparé.
+
+## 9. Élargissement (amendement de l'ordre, Matteo 12100 et 12103, 12/10)
+
+D1 à D6 validées (A). Matteo trouve 102 fiches trop peu : phase 1 élargie, toujours en lecture seule, puis un seul go
+pour coder le tout et un seul banc. Règle inchangée : une fiche qui n'a que le chiffre national n'est pas « complète »,
+la réponse dit qu'on n'a pas le taux de la formation ; le national est dit national, mêmes indicateurs que D5. **Cette
+section remplace les totaux de la section 2 et les plafonds de la section 7.**
+
+### 9.1 Chiffre national InserSup des BUT et des masters
+
+`mesures/nationaux.py` -> `nationaux.json`. Clé **exacte** : pour un BUT, la spécialité de la fiche (sans parcours,
+normée comme `norme_libelle` de prod) ; pour une licence ou un master, le nom de son unique nœud de mention. Ligne
+`uo_lib = "National"`, promotion 2024, servie seulement si le taux d'emploi salarié à 12 mois est diffusé.
+
+**Témoin positif** : sur les fiches qui ont déjà une ligne d'établissement, la clé dérivée égale le libellé de cette
+ligne dans **463 cas sur 463** (master 421, BUT 25, licence 17), 0 écart.
+
+**Pièges mesurés** :
+- 3 doubles licences n'ont qu'un nœud de mention (maths) et trouveraient le national de la licence de maths : exclues
+  par leur type (`double_licence`), comme les 66 autres (critère K0-7).
+- Une ligne « nationale » peut être faite de très peu d'établissements (`composition_nationale.py`) : master SCIENCE
+  DES DONNÉES 23 sortants, **3 établissements** (Centrale Lille, Lille, Bretagne Sud), alors que 5 des 12 fiches qui la
+  recevraient sont à Rouen ; CALCUL HAUTE PERFORMANCE SIMULATION 23 sortants, 3 établissements. Toutes les autres
+  lignes servies réunissent de 7 à 66 établissements. Voir D8.
+- 4 masters CYBERSÉCURITÉ, 1 licence MPCI, et des doubles licences n'ont pas de ligne nationale : rien.
+
+Lignes nationales servies (promotion 2024, sortants à 12 mois, part en emploi salarié en France à 12 mois) : BUT
+INFORMATIQUE 676, 58,73 % ; BUT RÉSEAUX ET TÉLÉCOMMUNICATIONS 266, 62,03 % ; BUT SCIENCE DES DONNÉES 65, 52,31 % ;
+master INFORMATIQUE 3 202, 64,3 % ; MATHÉMATIQUES ET APPLICATIONS 1 014, 56,61 % ; MATHÉMATIQUES APPLIQUÉES, STATISTIQUE
+425, 70,35 % ; MIAGE 949, 65,12 % ; MATHÉMATIQUES 67, 47,76 % ; plus actuariat, MIASHS, audiovisuel et jeux, réseaux et
+télécommunication, traitement du signal (détail dans `composition_nationale.json`). Les 7 BUT en apprentissage
+recevraient la ligne nationale « ensemble » (toutes voies, apprentis compris), dite comme telle.
+
+### 9.2 Les 345 BTS en apprentissage sans ligne : la cause
+
+Le jeu Parcoursup apprentissage ne porte qu'un identifiant (`cod_uai`), sans SIRET ni gestionnaire ; la cartographie
+Parcoursup non plus. Le pont a été cherché dans le **catalogue des formations en apprentissage** (API publique
+`catalogue-apprentissage.intercariforef.org`, 3 840 formations SIO, CIEL et SN, dont 1 169 publiées, sha 64b11cd29d75,
+téléchargé le 12/10, hors dépôt : `bruts_hors_depot.sha256`), qui donne pour chaque formation l'UAI du lieu, du
+formateur et du gestionnaire. `mesures/pont_catalogue.py` -> `pont_catalogue.json`.
+
+**Témoin positif** (les 40 fiches déjà rapprochées en direct) : 36 sont retrouvées dans le catalogue et, pour les 36,
+l'UAI du formateur est celui de Parcoursup ; 4 n'y sont pas. InserJeunes CFA est donc indexé par le formateur, et
+Parcoursup donne déjà le formateur. Mon premier passage cherchait seulement l'UAI du **lieu** et ratait 18 témoins sur
+40 (l'UAI du lieu est vide pour 536 formations publiées sur 1 169) : corrigé avant toute lecture des 345.
+
+| Cause mesurée | Fiches |
+|---|---:|
+| Ligne CFA publiée pour ce BTS, aucun taux diffusé (effectif trop faible) | 88 |
+| CFA présent dans InserJeunes, mais pas pour ce BTS | 17 |
+| Aucun UAI connu de ce CFA (Parcoursup ni catalogue) dans InserJeunes | 132 |
+| Identifiant introuvable dans le catalogue publié : cause non établie | 77 |
+| Ligne sous l'UAI d'un **formateur** différent de celui de Parcoursup (pont possible) | 4 |
+| Ligne sous l'UAI du **gestionnaire** seulement | 27 |
+
+Le chemin par le gestionnaire est un **piège** du genre de K0-3 : le témoin montre que les lignes sont rangées sous le
+formateur, la ligne d'un gestionnaire décrit donc un autre site (17 des 27 gestionnaires servent plusieurs lieux).
+Rejeté. Le chemin par le formateur ajouterait 4 fiches (2 dont le formateur sert plusieurs lieux). Voir D9.
+
+### 9.3 Un chiffre national publié par spécialité de BTS ?
+
+**Non, dans les données ouvertes lues.** Les 96 jeux « insertion / emploi / InserJeunes » des deux portails (relevé du
+09/10, `insertion-sources-2026-10-09/catalogue_jeux.txt`) sont tous par établissement, sauf deux jeux nationaux de la voie
+professionnelle (`fr-en-taux-de-pression-et-demploi`, `fr-en-carto-pro-insertion`) qui ne couvrent que le CAP et le bac
+pro, 2016 à 2019 (relu le 12/10 par regroupement sur le type de diplôme). Les jeux InserJeunes lycée et CFA ne
+contiennent aucune ligne d'agrégat (35 679 et 25 629 lignes, toutes avec un UAI d'établissement conforme). Contrôle
+positif de la recherche : la même lecture trouve les lignes nationales d'InserSup là où elles existent. **Non vérifié** :
+les notes d'information de la DEPP en PDF (tableaux nationaux par groupe de spécialité, pas par BTS, à ma connaissance,
+non relu). Aucune moyenne calculée par nous (interdit par l'ordre).
+
+### 9.4 Totaux révisés (règle D8 à 5 établissements)
+
+`mesures/totaux.py` -> `totaux_seuil5.json` (et `totaux_seuil1.json` pour comparer). Fiches principales maths / info /
+santé des types dont l'insertion est exigée.
+
+| Catégorie | Gagne un taux propre | Gagne le national seul | Reste sans rien |
+|---|---:|---:|---:|
+| BTS santé | 62 | 0 | 22 |
+| BTS info (scolaire + apprentissage) | 40 | 0 | 415 (70 scolaires, 345 en apprentissage) |
+| BUT (maths + info) | 0 | 91 | 0 |
+| Licences | 0 | 163 | 67 (66 doubles, 1 MPCI) |
+| Masters | 0 | 56 | 22 (18 par D8, 4 cybersécurité) |
+| Écoles | 0 | 0 | 2 |
+| **Total** | **102** | **310** | **528** |
+
+Avec D7 (A), 458 fiches qui ont déjà un taux propre reçoivent aussi le national (masters 416, BUT 25, licences 17). Sans
+le seuil D8 : 328 national seul, 510 sans rien.
+
+### 9.5 Critères et questions ajoutés
+
+- **K0-7** les doubles licences ne reçoivent aucun national (y compris les 3 à un seul nœud de mention) ; les 18 masters
+  exclus par D8 non plus.
+- **K0-8** chaque fiche BUT / master qui reçoit le national a la clé exacte de `nationaux.json` ; levier de
+  falsification : clé approchée (préfixe) -> des fiches reçoivent un national étranger, K0-8 rougit.
+- **K3** étendu aux BUT et masters : « chiffre national, toutes les formations de cette mention » ; jamais celui de
+  l'établissement.
+
+| Id | Question | Vise |
+|---|---|---|
+| N13 | BUT informatique à Calais, les diplômés trouvent du travail ? | BUT sans taux, national |
+| N14 | Le master MIAGE de Nanterre, quelle insertion ? | master avec taux propre + national (D7) |
+| N15 | Master maths et applications à Rouen, ça débouche sur quoi en emploi ? | master sans taux, national |
+
+Fiches visées relues dans `nationaux.json` : BUT informatique de l'IUT du Littoral à Calais (sans taux), MIAGE de
+Paris Nanterre (taux propre), maths et applications de Rouen (sans taux), science des données de Rouen (sans taux, 5
+fiches). Le premier jet de N15 visait Rennes, qui a un taux propre : corrigé avant le commit.
+| N16 | Master science des données à Rouen, taux d'emploi ? | exclu par D8 : dire qu'on n'a pas le chiffre |
+
+Plafonds révisés (mêmes coûts par tour mesurés qu'en section 7) : éclaireur 16 tours, 0,56 / 1,12 -> **1,10** ; rebanc
+16 x 3 = 48 tours, 1,69 / 3,36 -> **2,40** ; témoins de prod **0,40** ; total **3,90** (contre 3,05).
+
+### 9.6 Décisions nouvelles
+
+- **D7, national sur les fiches qui ont déjà un taux propre (BUT et masters)** : (A) oui, comme D4 pour les licences
+  (458 fiches au total) ; (B) non. **Reco : A**, même règle partout ; coût : une surface de rejeu plus large (les masters
+  sont très présents dans les archives), mesurée par K0-6.
+- **D8, ligne nationale faite de trop peu d'établissements** : (A) ne la servir que si elle réunit au moins 5
+  établissements (18 masters de moins : science des données 12, calcul haute performance 6) ; (B) la servir dès qu'elle
+  est diffusée, en disant de combien d'établissements elle est faite. **Reco : A** : un « national » de 3 universités
+  qui ne sont pas celle de l'élève induit en erreur, même annoncé.
+- **D9, pont par le catalogue des formations en apprentissage** : (A) l'ajouter pour le chemin formateur (4 fiches,
+  témoin 36 sur 36), jamais pour le gestionnaire ; (B) ne pas l'ajouter : 4 fiches, licence de réutilisation du
+  catalogue **non établie** (pas relue), et une source de plus à maintenir. **Reco : B**, le catalogue reste l'instrument
+  qui établit la cause des 345.
+- **D10, raisons des 345** : écrire la cause mesurée avec le seul jeu CFA, sans le catalogue : « aucun taux diffusé pour
+  ce BTS dans ce CFA (effectif trop faible) » (88) ; « InserJeunes publie ce CFA, pas ce BTS » (17) ; « InserJeunes n'a
+  aucune ligne pour cet établissement » (les autres, sans dire pourquoi). **Reco : oui.**
+- **D11, BTS sans chiffre national** : aucun chiffre national publié par spécialité ; rien n'est servi, la réponse dit
+  qu'on n'a pas le taux de cette formation. **Reco : oui** (et relire les notes DEPP au BACKLOG).
+- **D12, plafonds** : éclaireur 1,10, rebanc 2,40, témoins 0,40, total 3,90. **Reco : oui.**

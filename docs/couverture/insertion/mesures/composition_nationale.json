@@ -1,0 +1,2708 @@
+{
+ "Licence générale|INFORMATIQUE": {
+  "national": {
+   "nb_sortants_12": "472",
+   "nb_poursuivants_12": "3855",
+   "tx_sortants_en_emploi_sal_fr_12": "37.92"
+  },
+  "etablissements": 57,
+  "sortants_lignes_etab": 806,
+  "lignes": [
+   [
+    "Aix-Marseille Université",
+    "2024",
+    "21",
+    "28.57"
+   ],
+   [
+    "Avignon Université",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "CY Cergy Paris Université",
+    "2023,2024",
+    "33",
+    "27.27"
+   ],
+   [
+    "Institut catholique de Lille",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Institut national universitaire Jean-François Champollion",
+    "2023,2024",
+    "12",
+    "nd"
+   ],
+   [
+    "La Rochelle Université",
+    "2023,2024",
+    "25",
+    "52.0"
+   ],
+   [
+    "Le Mans Université",
+    "2023,2024",
+    "16",
+    "nd"
+   ],
+   [
+    "Nantes Université",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Sorbonne Université",
+    "2024",
+    "21",
+    "47.62"
+   ],
+   [
+    "Université Bretagne Sud",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université Claude Bernard - Lyon 1",
+    "2023,2024",
+    "41",
+    "34.15"
+   ],
+   [
+    "Université Clermont Auvergne",
+    "2023,2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Université Côte d'Azur",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université Grenoble Alpes",
+    "2023,2024",
+    "28",
+    "32.14"
+   ],
+   [
+    "Université Gustave Eiffel",
+    "2023,2024",
+    "15",
+    "nd"
+   ],
+   [
+    "Université Jean Monnet",
+    "2023,2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Université Le Havre Normandie",
+    "2023,2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Université Lumière - Lyon 2",
+    "2023,2024",
+    "7",
+    "nd"
+   ],
+   [
+    "Université Paris 8",
+    "2023,2024",
+    "23",
+    "34.78"
+   ],
+   [
+    "Université Paris Cité",
+    "2023,2024",
+    "22",
+    "27.27"
+   ],
+   [
+    "Université Paris-Est Créteil",
+    "2023,2024",
+    "17",
+    "nd"
+   ],
+   [
+    "Université Paris-Saclay",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Université Polytechnique Hauts-de-France",
+    "2023,2024",
+    "24",
+    "54.17"
+   ],
+   [
+    "Université Savoie Mont Blanc",
+    "2023,2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Université Sorbonne Paris Nord",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université Toulouse III - Paul Sabatier",
+    "2023,2024",
+    "21",
+    "47.62"
+   ],
+   [
+    "Université d'Angers",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université d'Artois",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université d'Orléans",
+    "2023,2024",
+    "24",
+    "54.17"
+   ],
+   [
+    "Université de Bordeaux",
+    "2023,2024",
+    "14",
+    "nd"
+   ],
+   [
+    "Université de Bourgogne",
+    "2023,2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université de Bretagne Occidentale",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université de Caen Normandie",
+    "2023,2024",
+    "21",
+    "52.38"
+   ],
+   [
+    "Université de Franche-Comté",
+    "2023,2024",
+    "24",
+    "37.5"
+   ],
+   [
+    "Université de Guyane",
+    "2023,2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Université de Haute-Alsace",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université de La Réunion",
+    "2023,2024",
+    "11",
+    "nd"
+   ],
+   [
+    "Université de Lille",
+    "2023,2024",
+    "13",
+    "nd"
+   ],
+   [
+    "Université de Limoges",
+    "2023,2024",
+    "13",
+    "nd"
+   ],
+   [
+    "Université de Lorraine",
+    "2023,2024",
+    "15",
+    "nd"
+   ],
+   [
+    "Université de Montpellier",
+    "2023,2024",
+    "13",
+    "nd"
+   ],
+   [
+    "Université de Pau et des Pays de l'Adour",
+    "2023,2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Université de Perpignan Via Domitia",
+    "2023,2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université de Picardie Jules Verne",
+    "2023,2024",
+    "19",
+    "nd"
+   ],
+   [
+    "Université de Poitiers",
+    "2023,2024",
+    "18",
+    "nd"
+   ],
+   [
+    "Université de Reims Champagne-Ardenne",
+    "2023,2024",
+    "19",
+    "nd"
+   ],
+   [
+    "Université de Rennes",
+    "2023,2024",
+    "17",
+    "nd"
+   ],
+   [
+    "Université de Rouen Normandie",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université de Strasbourg",
+    "2024",
+    "27",
+    "33.33"
+   ],
+   [
+    "Université de Toulon",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université de Tours",
+    "2023,2024",
+    "25",
+    "52.0"
+   ],
+   [
+    "Université de Versailles Saint-Quentin-en-Yvelines",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Université de la Nouvelle-Calédonie",
+    "2023,2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Université de la Polynésie Française",
+    "2023,2024",
+    "13",
+    "nd"
+   ],
+   [
+    "Université des Antilles",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université du Littoral Côte d'Opale",
+    "2023,2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université Évry Paris-Saclay",
+    "2023,2024",
+    "10",
+    "nd"
+   ]
+  ]
+ },
+ "Licence générale|MATHEMATIQUES": {
+  "national": {
+   "nb_sortants_12": "193",
+   "nb_poursuivants_12": "2688",
+   "tx_sortants_en_emploi_sal_fr_12": "40.93"
+  },
+  "etablissements": 57,
+  "sortants_lignes_etab": 277,
+  "lignes": [
+   [
+    "Aix-Marseille Université",
+    "2023,2024",
+    "11",
+    "nd"
+   ],
+   [
+    "Avignon Université",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "CY Cergy Paris Université",
+    "2023,2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Institut catholique de Vendée",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Institut national universitaire Jean-François Champollion",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "La Rochelle Université",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Le Mans Université",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Nantes Université",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Sorbonne Université",
+    "2024",
+    "20",
+    "15.0"
+   ],
+   [
+    "Université Bretagne Sud",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université Claude Bernard - Lyon 1",
+    "2023,2024",
+    "7",
+    "nd"
+   ],
+   [
+    "Université Clermont Auvergne",
+    "2023,2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université Côte d'Azur",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Université Grenoble Alpes",
+    "2023,2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université Gustave Eiffel",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université Jean Monnet",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université Le Havre Normandie",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université Paris 8",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université Paris Cité",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université Paris-Est Créteil",
+    "2023,2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université Paris-Saclay",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Université Polytechnique Hauts-de-France",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université Savoie Mont Blanc",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université Sorbonne Paris Nord",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université Toulouse III - Paul Sabatier",
+    "2023,2024",
+    "11",
+    "nd"
+   ],
+   [
+    "Université d'Angers",
+    "2023,2024",
+    "11",
+    "nd"
+   ],
+   [
+    "Université d'Artois",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université d'Orléans",
+    "2023,2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université de Bordeaux",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université de Bourgogne",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université de Bretagne Occidentale",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université de Caen Normandie",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université de Franche-Comté",
+    "2023,2024",
+    "13",
+    "nd"
+   ],
+   [
+    "Université de Guyane",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université de La Réunion",
+    "2023,2024",
+    "0",
+    "nd"
+   ],
+   [
+    "Université de Lille",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université de Limoges",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université de Lorraine",
+    "2023,2024",
+    "7",
+    "nd"
+   ],
+   [
+    "Université de Mayotte",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université de Montpellier",
+    "2023,2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université de Nîmes",
+    "2023,2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Université de Pau et des Pays de l'Adour",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université de Perpignan Via Domitia",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université de Picardie Jules Verne",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université de Poitiers",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université de Reims Champagne-Ardenne",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université de Rennes",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Université de Rouen Normandie",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université de Strasbourg",
+    "2023,2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université de Toulon",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université de Tours",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université de Versailles Saint-Quentin-en-Yvelines",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université de la Nouvelle-Calédonie",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université de la Polynésie Française",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université des Antilles",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université du Littoral Côte d'Opale",
+    "2023,2024",
+    "0",
+    "nd"
+   ],
+   [
+    "Université Évry Paris-Saclay",
+    "2023,2024",
+    "3",
+    "nd"
+   ]
+  ]
+ },
+ "Licence générale|MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES": {
+  "national": {
+   "nb_sortants_12": "77",
+   "nb_poursuivants_12": "1156",
+   "tx_sortants_en_emploi_sal_fr_12": "41.56"
+  },
+  "etablissements": 24,
+  "sortants_lignes_etab": 142,
+  "lignes": [
+   [
+    "Aix-Marseille Université",
+    "2023,2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Facultés libres de l'Ouest",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université Clermont Auvergne",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université Côte d'Azur",
+    "2023,2024",
+    "7",
+    "nd"
+   ],
+   [
+    "Université Grenoble Alpes",
+    "2023,2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université Gustave Eiffel",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université Lumière - Lyon 2",
+    "2023,2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université Paris 1 - Panthéon Sorbonne",
+    "2023,2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Université Paris Cité",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Université Paris Nanterre",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université Paul-Valéry - Montpellier 3",
+    "2023,2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université Rennes 2",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université Toulouse - Jean Jaurès",
+    "2023,2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Université Toulouse Capitole",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université Toulouse III - Paul Sabatier",
+    "2023,2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Université de Bordeaux",
+    "2023,2024",
+    "7",
+    "nd"
+   ],
+   [
+    "Université de Bretagne Occidentale",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université de Caen Normandie",
+    "2023,2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université de La Réunion",
+    "2024",
+    "0",
+    "nd"
+   ],
+   [
+    "Université de Lille",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université de Lorraine",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Université de Pau et des Pays de l'Adour",
+    "2023,2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Université de Rennes",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université de Versailles Saint-Quentin-en-Yvelines",
+    "2023,2024",
+    "8",
+    "nd"
+   ]
+  ]
+ },
+ "Master LMD|ACTUARIAT": {
+  "national": {
+   "nb_sortants_12": "249",
+   "nb_poursuivants_12": "77",
+   "tx_sortants_en_emploi_sal_fr_12": "75.9"
+  },
+  "etablissements": 8,
+  "sortants_lignes_etab": 264,
+  "lignes": [
+   [
+    "Le Mans Université",
+    "2024",
+    "36",
+    "77.78"
+   ],
+   [
+    "Sorbonne Université",
+    "2024",
+    "60",
+    "71.67"
+   ],
+   [
+    "Université Claude Bernard - Lyon 1",
+    "2024",
+    "58",
+    "79.31"
+   ],
+   [
+    "Université Gustave Eiffel",
+    "2023,2024",
+    "28",
+    "92.86"
+   ],
+   [
+    "Université de Bretagne Occidentale",
+    "2024",
+    "37",
+    "83.78"
+   ],
+   [
+    "Université de Poitiers",
+    "2024",
+    "21",
+    "85.71"
+   ],
+   [
+    "Université de Rouen Normandie",
+    "2024",
+    "24",
+    "45.83"
+   ],
+   [
+    "Université de Strasbourg",
+    "2023,2024",
+    "0",
+    "nd"
+   ]
+  ]
+ },
+ "Master LMD|AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX": {
+  "national": {
+   "nb_sortants_12": "113",
+   "nb_poursuivants_12": "15",
+   "tx_sortants_en_emploi_sal_fr_12": "55.75"
+  },
+  "etablissements": 7,
+  "sortants_lignes_etab": 175,
+  "lignes": [
+   [
+    "Conservatoire national des arts et métiers",
+    "2024",
+    "25",
+    "52.0"
+   ],
+   [
+    "Institut national des sciences appliquées Hauts-de-France",
+    "2024",
+    "26",
+    "61.54"
+   ],
+   [
+    "Institut national universitaire Jean-François Champollion",
+    "2023,2024",
+    "25",
+    "60.0"
+   ],
+   [
+    "La Rochelle Université",
+    "2023,2024",
+    "17",
+    "nd"
+   ],
+   [
+    "Université Jean Moulin - Lyon 3",
+    "2023,2024",
+    "32",
+    "59.38"
+   ],
+   [
+    "Université Polytechnique Hauts-de-France",
+    "2024",
+    "26",
+    "61.54"
+   ],
+   [
+    "Université de Lorraine",
+    "2024",
+    "24",
+    "54.17"
+   ]
+  ]
+ },
+ "Master LMD|CALCUL HAUTE PERFORMANCE SIMULATION": {
+  "national": {
+   "nb_sortants_12": "23",
+   "nb_poursuivants_12": "3",
+   "tx_sortants_en_emploi_sal_fr_12": "82.61"
+  },
+  "etablissements": 3,
+  "sortants_lignes_etab": 53,
+  "lignes": [
+   [
+    "Université Paris-Saclay",
+    "2023,2024",
+    "32",
+    "78.12"
+   ],
+   [
+    "Université de Perpignan Via Domitia",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université de Reims Champagne-Ardenne",
+    "2023,2024",
+    "13",
+    "nd"
+   ]
+  ]
+ },
+ "Master LMD|INFORMATIQUE": {
+  "national": {
+   "nb_sortants_12": "3202",
+   "nb_poursuivants_12": "674",
+   "tx_sortants_en_emploi_sal_fr_12": "64.3"
+  },
+  "etablissements": 66,
+  "sortants_lignes_etab": 3517,
+  "lignes": [
+   [
+    "Aix-Marseille Université",
+    "2024",
+    "86",
+    "73.26"
+   ],
+   [
+    "Avignon Université",
+    "2024",
+    "56",
+    "78.57"
+   ],
+   [
+    "Centrale Lyon",
+    "2023,2024",
+    "29",
+    "62.07"
+   ],
+   [
+    "Centrale Méditerranée",
+    "2023,2024",
+    "21",
+    "80.95"
+   ],
+   [
+    "CentraleSupélec",
+    "2023,2024",
+    "14",
+    "nd"
+   ],
+   [
+    "EURECOM",
+    "2024",
+    "32",
+    "46.88"
+   ],
+   [
+    "Facultés libres de l'Ouest",
+    "2023,2024",
+    "30",
+    "56.67"
+   ],
+   [
+    "Institut Mines-Télécom",
+    "2023,2024",
+    "15",
+    "nd"
+   ],
+   [
+    "Institut catholique de Lille",
+    "2024",
+    "47",
+    "51.06"
+   ],
+   [
+    "Institut national des sciences appliquées Hauts-de-France",
+    "2024",
+    "61",
+    "57.38"
+   ],
+   [
+    "Institut polytechnique de Grenoble",
+    "2024",
+    "67",
+    "70.15"
+   ],
+   [
+    "Institut polytechnique de Paris",
+    "2024",
+    "41",
+    "63.41"
+   ],
+   [
+    "La Rochelle Université",
+    "2024",
+    "35",
+    "74.29"
+   ],
+   [
+    "Le Mans Université",
+    "2024",
+    "31",
+    "90.32"
+   ],
+   [
+    "Nantes Université",
+    "2024",
+    "57",
+    "50.88"
+   ],
+   [
+    "Sorbonne Université",
+    "2024",
+    "238",
+    "63.45"
+   ],
+   [
+    "Université Bretagne Sud",
+    "2024",
+    "26",
+    "57.69"
+   ],
+   [
+    "Université Claude Bernard - Lyon 1",
+    "2024",
+    "105",
+    "67.62"
+   ],
+   [
+    "Université Clermont Auvergne",
+    "2024",
+    "61",
+    "72.13"
+   ],
+   [
+    "Université Côte d'Azur",
+    "2024",
+    "46",
+    "36.96"
+   ],
+   [
+    "Université Grenoble Alpes",
+    "2024",
+    "76",
+    "68.42"
+   ],
+   [
+    "Université Gustave Eiffel",
+    "2024",
+    "87",
+    "59.77"
+   ],
+   [
+    "Université Jean Monnet",
+    "2024",
+    "28",
+    "57.14"
+   ],
+   [
+    "Université Le Havre Normandie",
+    "2024",
+    "29",
+    "72.41"
+   ],
+   [
+    "Université Lumière - Lyon 2",
+    "2024",
+    "97",
+    "65.98"
+   ],
+   [
+    "Université Paris 8",
+    "2024",
+    "64",
+    "64.06"
+   ],
+   [
+    "Université Paris Cité",
+    "2024",
+    "157",
+    "57.96"
+   ],
+   [
+    "Université Paris Dauphine - PSL",
+    "2024",
+    "167",
+    "61.08"
+   ],
+   [
+    "Université Paris-Est Créteil",
+    "2024",
+    "26",
+    "76.92"
+   ],
+   [
+    "Université Paris-Saclay",
+    "2024",
+    "132",
+    "56.06"
+   ],
+   [
+    "Université Polytechnique Hauts-de-France",
+    "2024",
+    "61",
+    "57.38"
+   ],
+   [
+    "Université Savoie Mont Blanc",
+    "2024",
+    "24",
+    "50.0"
+   ],
+   [
+    "Université Sorbonne Paris Nord",
+    "2024",
+    "57",
+    "63.16"
+   ],
+   [
+    "Université Toulouse III - Paul Sabatier",
+    "2024",
+    "109",
+    "63.3"
+   ],
+   [
+    "Université d'Angers",
+    "2024",
+    "22",
+    "72.73"
+   ],
+   [
+    "Université d'Artois",
+    "2024",
+    "37",
+    "70.27"
+   ],
+   [
+    "Université d'Orléans",
+    "2024",
+    "43",
+    "67.44"
+   ],
+   [
+    "Université de Bordeaux",
+    "2024",
+    "97",
+    "62.89"
+   ],
+   [
+    "Université de Bourgogne",
+    "2024",
+    "63",
+    "66.67"
+   ],
+   [
+    "Université de Bretagne Occidentale",
+    "2024",
+    "98",
+    "66.33"
+   ],
+   [
+    "Université de Caen Normandie",
+    "2024",
+    "33",
+    "54.55"
+   ],
+   [
+    "Université de Corse Pasquale Paoli",
+    "2023,2024",
+    "31",
+    "74.19"
+   ],
+   [
+    "Université de Franche-Comté",
+    "2024",
+    "51",
+    "66.67"
+   ],
+   [
+    "Université de Haute-Alsace",
+    "2024",
+    "20",
+    "50.0"
+   ],
+   [
+    "Université de La Réunion",
+    "2023,2024",
+    "14",
+    "nd"
+   ],
+   [
+    "Université de Lille",
+    "2024",
+    "61",
+    "68.85"
+   ],
+   [
+    "Université de Limoges",
+    "2024",
+    "35",
+    "57.14"
+   ],
+   [
+    "Université de Lorraine",
+    "2024",
+    "109",
+    "40.37"
+   ],
+   [
+    "Université de Montpellier",
+    "2024",
+    "92",
+    "63.04"
+   ],
+   [
+    "Université de Pau et des Pays de l'Adour",
+    "2024",
+    "30",
+    "73.33"
+   ],
+   [
+    "Université de Picardie Jules Verne",
+    "2024",
+    "29",
+    "72.41"
+   ],
+   [
+    "Université de Poitiers",
+    "2024",
+    "32",
+    "78.12"
+   ],
+   [
+    "Université de Reims Champagne-Ardenne",
+    "2023,2024",
+    "37",
+    "54.05"
+   ],
+   [
+    "Université de Rennes",
+    "2024",
+    "100",
+    "82.0"
+   ],
+   [
+    "Université de Rouen Normandie",
+    "2024",
+    "25",
+    "80.0"
+   ],
+   [
+    "Université de Strasbourg",
+    "2024",
+    "87",
+    "67.82"
+   ],
+   [
+    "Université de Toulon",
+    "2023,2024",
+    "20",
+    "80.0"
+   ],
+   [
+    "Université de Tours",
+    "2023,2024",
+    "36",
+    "80.56"
+   ],
+   [
+    "Université de technologie de Belfort-Montbéliard",
+    "2023,2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université des Antilles",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université du Littoral Côte d'Opale",
+    "2024",
+    "27",
+    "81.48"
+   ],
+   [
+    "École nationale d'ingénieurs de Brest",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "École nationale de l'aviation civile de Toulouse",
+    "2023,2024",
+    "21",
+    "47.62"
+   ],
+   [
+    "École normale supérieure PSL",
+    "2023,2024",
+    "6",
+    "nd"
+   ],
+   [
+    "École normale supérieure de Lyon",
+    "2023,2024",
+    "22",
+    "72.73"
+   ],
+   [
+    "École normale supérieure de Rennes",
+    "2023,2024",
+    "0",
+    "nd"
+   ]
+  ]
+ },
+ "Master LMD|MATHEMATIQUES": {
+  "national": {
+   "nb_sortants_12": "67",
+   "nb_poursuivants_12": "136",
+   "tx_sortants_en_emploi_sal_fr_12": "47.76"
+  },
+  "etablissements": 11,
+  "sortants_lignes_etab": 130,
+  "lignes": [
+   [
+    "CY Cergy Paris Université",
+    "2023,2024",
+    "33",
+    "63.64"
+   ],
+   [
+    "Université Clermont Auvergne",
+    "2023,2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université Sorbonne Paris Nord",
+    "2023,2024",
+    "15",
+    "nd"
+   ],
+   [
+    "Université d'Orléans",
+    "2023,2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université de Caen Normandie",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université de Franche-Comté",
+    "2023,2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université de La Réunion",
+    "2023,2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université de Lille",
+    "2023,2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université de Montpellier",
+    "2023,2024",
+    "31",
+    "54.84"
+   ],
+   [
+    "Université de Picardie Jules Verne",
+    "2023,2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université de Tours",
+    "2023,2024",
+    "11",
+    "nd"
+   ]
+  ]
+ },
+ "Master LMD|MATHEMATIQUES APPLIQUEES STATISTIQUE": {
+  "national": {
+   "nb_sortants_12": "425",
+   "nb_poursuivants_12": "152",
+   "tx_sortants_en_emploi_sal_fr_12": "70.35"
+  },
+  "etablissements": 17,
+  "sortants_lignes_etab": 495,
+  "lignes": [
+   [
+    "Aix-Marseille Université",
+    "2024",
+    "29",
+    "72.41"
+   ],
+   [
+    "Centrale Lyon",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Centrale Méditerranée",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Groupe ENSAE-ENSAI",
+    "2024",
+    "42",
+    "95.24"
+   ],
+   [
+    "Institut Mines-Télécom",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Institut national d'enseignement supérieur pour l'agriculture, l'alimentation et l'environnement",
+    "2023,2024",
+    "17",
+    "nd"
+   ],
+   [
+    "Institut national d'enseignement supérieur pour l'agriculture, l'alimentation et l'environnement",
+    "2024",
+    "7",
+    "nd"
+   ],
+   [
+    "Institut polytechnique de Paris",
+    "2024",
+    "108",
+    "64.81"
+   ],
+   [
+    "Université Bretagne Sud",
+    "2024",
+    "22",
+    "59.09"
+   ],
+   [
+    "Université Claude Bernard - Lyon 1",
+    "2024",
+    "36",
+    "69.44"
+   ],
+   [
+    "Université Clermont Auvergne",
+    "2024",
+    "22",
+    "63.64"
+   ],
+   [
+    "Université Jean Monnet",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université Rennes 2",
+    "2024",
+    "26",
+    "88.46"
+   ],
+   [
+    "Université d'Orléans",
+    "2023,2024",
+    "22",
+    "68.18"
+   ],
+   [
+    "Université de Bordeaux",
+    "2024",
+    "71",
+    "70.42"
+   ],
+   [
+    "Université de Caen Normandie",
+    "2023,2024",
+    "36",
+    "61.11"
+   ],
+   [
+    "Université de Franche-Comté",
+    "2023,2024",
+    "18",
+    "nd"
+   ],
+   [
+    "Université de Rennes",
+    "2024",
+    "29",
+    "72.41"
+   ]
+  ]
+ },
+ "Master LMD|MATHEMATIQUES ET APPLICATIONS": {
+  "national": {
+   "nb_sortants_12": "1014",
+   "nb_poursuivants_12": "1066",
+   "tx_sortants_en_emploi_sal_fr_12": "56.61"
+  },
+  "etablissements": 41,
+  "sortants_lignes_etab": 1235,
+  "lignes": [
+   [
+    "Aix-Marseille Université",
+    "2023,2024",
+    "19",
+    "nd"
+   ],
+   [
+    "Centrale Méditerranée",
+    "2024",
+    "0",
+    "nd"
+   ],
+   [
+    "Groupe ENSAE-ENSAI",
+    "2023,2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Institut national des sciences appliquées de Rennes",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Institut national des sciences appliquées de Rouen Normandie",
+    "2023,2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Institut polytechnique de Grenoble",
+    "2023,2024",
+    "35",
+    "68.57"
+   ],
+   [
+    "Institut polytechnique de Paris",
+    "2024",
+    "32",
+    "65.62"
+   ],
+   [
+    "La Rochelle Université",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Nantes Université",
+    "2023,2024",
+    "35",
+    "57.14"
+   ],
+   [
+    "Sorbonne Université",
+    "2024",
+    "75",
+    "49.33"
+   ],
+   [
+    "Université Claude Bernard - Lyon 1",
+    "2023,2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Université Côte d'Azur",
+    "2024",
+    "38",
+    "63.16"
+   ],
+   [
+    "Université Grenoble Alpes",
+    "2024",
+    "25",
+    "40.0"
+   ],
+   [
+    "Université Gustave Eiffel",
+    "2024",
+    "21",
+    "33.33"
+   ],
+   [
+    "Université Le Havre Normandie",
+    "2023,2024",
+    "14",
+    "nd"
+   ],
+   [
+    "Université Paris 1 - Panthéon Sorbonne",
+    "2024",
+    "52",
+    "46.15"
+   ],
+   [
+    "Université Paris 8",
+    "2024",
+    "21",
+    "52.38"
+   ],
+   [
+    "Université Paris Cité",
+    "2024",
+    "85",
+    "55.29"
+   ],
+   [
+    "Université Paris Dauphine - PSL",
+    "2024",
+    "103",
+    "57.28"
+   ],
+   [
+    "Université Paris-Est Créteil",
+    "2023,2024",
+    "17",
+    "nd"
+   ],
+   [
+    "Université Paris-Saclay",
+    "2024",
+    "201",
+    "59.7"
+   ],
+   [
+    "Université Savoie Mont Blanc",
+    "2023,2024",
+    "14",
+    "nd"
+   ],
+   [
+    "Université Toulouse III - Paul Sabatier",
+    "2024",
+    "45",
+    "66.67"
+   ],
+   [
+    "Université d'Angers",
+    "2023,2024",
+    "26",
+    "61.54"
+   ],
+   [
+    "Université de Bordeaux",
+    "2023,2024",
+    "28",
+    "39.29"
+   ],
+   [
+    "Université de Bourgogne",
+    "2023,2024",
+    "19",
+    "nd"
+   ],
+   [
+    "Université de Bretagne Occidentale",
+    "2023,2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université de Haute-Alsace",
+    "2023,2024",
+    "17",
+    "nd"
+   ],
+   [
+    "Université de Lille",
+    "2024",
+    "29",
+    "65.52"
+   ],
+   [
+    "Université de Limoges",
+    "2023,2024",
+    "26",
+    "46.15"
+   ],
+   [
+    "Université de Lorraine",
+    "2024",
+    "29",
+    "44.83"
+   ],
+   [
+    "Université de Pau et des Pays de l'Adour",
+    "2023,2024",
+    "37",
+    "56.76"
+   ],
+   [
+    "Université de Poitiers",
+    "2023,2024",
+    "36",
+    "69.44"
+   ],
+   [
+    "Université de Reims Champagne-Ardenne",
+    "2024",
+    "21",
+    "47.62"
+   ],
+   [
+    "Université de Rennes",
+    "2024",
+    "26",
+    "53.85"
+   ],
+   [
+    "Université de Rouen Normandie",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université de Strasbourg",
+    "2024",
+    "20",
+    "70.0"
+   ],
+   [
+    "Université de Toulon",
+    "2023,2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université des Antilles",
+    "2023,2024",
+    "5",
+    "nd"
+   ],
+   [
+    "École nationale des ponts et chaussées",
+    "2024",
+    "29",
+    "75.86"
+   ],
+   [
+    "École normale supérieure de Lyon",
+    "2023,2024",
+    "20",
+    "65.0"
+   ]
+  ]
+ },
+ "Master LMD|MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES MIASHS": {
+  "national": {
+   "nb_sortants_12": "169",
+   "nb_poursuivants_12": "31",
+   "tx_sortants_en_emploi_sal_fr_12": "69.23"
+  },
+  "etablissements": 8,
+  "sortants_lignes_etab": 204,
+  "lignes": [
+   [
+    "Facultés libres de l'Ouest",
+    "2024",
+    "25",
+    "80.0"
+   ],
+   [
+    "Université Grenoble Alpes",
+    "2024",
+    "46",
+    "71.74"
+   ],
+   [
+    "Université Lumière - Lyon 2",
+    "2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Université Paris 8",
+    "2023,2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Université Paul-Valéry - Montpellier 3",
+    "2024",
+    "20",
+    "70.0"
+   ],
+   [
+    "Université Toulouse - Jean Jaurès",
+    "2024",
+    "38",
+    "68.42"
+   ],
+   [
+    "Université d'Angers",
+    "2024",
+    "25",
+    "80.0"
+   ],
+   [
+    "Université de Lille",
+    "2024",
+    "26",
+    "65.38"
+   ]
+  ]
+ },
+ "Master LMD|METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES MIAGE": {
+  "national": {
+   "nb_sortants_12": "949",
+   "nb_poursuivants_12": "82",
+   "tx_sortants_en_emploi_sal_fr_12": "65.12"
+  },
+  "etablissements": 19,
+  "sortants_lignes_etab": 985,
+  "lignes": [
+   [
+    "Aix-Marseille Université",
+    "2024",
+    "52",
+    "75.0"
+   ],
+   [
+    "Nantes Université",
+    "2024",
+    "28",
+    "82.14"
+   ],
+   [
+    "Université Claude Bernard - Lyon 1",
+    "2024",
+    "20",
+    "65.0"
+   ],
+   [
+    "Université Côte d'Azur",
+    "2024",
+    "152",
+    "58.55"
+   ],
+   [
+    "Université Grenoble Alpes",
+    "2024",
+    "28",
+    "75.0"
+   ],
+   [
+    "Université Paris 1 - Panthéon Sorbonne",
+    "2024",
+    "39",
+    "64.1"
+   ],
+   [
+    "Université Paris Cité",
+    "2024",
+    "34",
+    "64.71"
+   ],
+   [
+    "Université Paris Nanterre",
+    "2024",
+    "31",
+    "70.97"
+   ],
+   [
+    "Université Paris-Saclay",
+    "2024",
+    "88",
+    "67.05"
+   ],
+   [
+    "Université Toulouse Capitole",
+    "2024",
+    "107",
+    "47.66"
+   ],
+   [
+    "Université Toulouse III - Paul Sabatier",
+    "2024",
+    "49",
+    "79.59"
+   ],
+   [
+    "Université d'Orléans",
+    "2024",
+    "50",
+    "62.0"
+   ],
+   [
+    "Université de Bordeaux",
+    "2024",
+    "51",
+    "66.67"
+   ],
+   [
+    "Université de Haute-Alsace",
+    "2023,2024",
+    "39",
+    "84.62"
+   ],
+   [
+    "Université de Lille",
+    "2024",
+    "38",
+    "84.21"
+   ],
+   [
+    "Université de Lorraine",
+    "2024",
+    "51",
+    "66.67"
+   ],
+   [
+    "Université de Picardie Jules Verne",
+    "2024",
+    "63",
+    "66.67"
+   ],
+   [
+    "Université de Rennes",
+    "2024",
+    "50",
+    "56.0"
+   ],
+   [
+    "Université des Antilles",
+    "2023,2024",
+    "15",
+    "nd"
+   ]
+  ]
+ },
+ "Master LMD|RESEAUX ET TELECOMMUNICATION": {
+  "national": {
+   "nb_sortants_12": "207",
+   "nb_poursuivants_12": "18",
+   "tx_sortants_en_emploi_sal_fr_12": "72.46"
+  },
+  "etablissements": 11,
+  "sortants_lignes_etab": 281,
+  "lignes": [
+   [
+    "Aix-Marseille Université",
+    "2024",
+    "29",
+    "68.97"
+   ],
+   [
+    "EURECOM",
+    "2023,2024",
+    "28",
+    "42.86"
+   ],
+   [
+    "Institut national des sciences appliquées Hauts-de-France",
+    "2024",
+    "32",
+    "71.88"
+   ],
+   [
+    "Institut national des sciences appliquées de Toulouse",
+    "2023,2024",
+    "26",
+    "69.23"
+   ],
+   [
+    "Université Polytechnique Hauts-de-France",
+    "2024",
+    "32",
+    "71.88"
+   ],
+   [
+    "Université Savoie Mont Blanc",
+    "2024",
+    "25",
+    "64.0"
+   ],
+   [
+    "Université Toulouse III - Paul Sabatier",
+    "2024",
+    "36",
+    "72.22"
+   ],
+   [
+    "Université de Bretagne Occidentale",
+    "2023,2024",
+    "18",
+    "nd"
+   ],
+   [
+    "Université de Lille",
+    "2024",
+    "22",
+    "68.18"
+   ],
+   [
+    "Université de Reims Champagne-Ardenne",
+    "2024",
+    "25",
+    "80.0"
+   ],
+   [
+    "École nationale de l'aviation civile de Toulouse",
+    "2024",
+    "8",
+    "nd"
+   ]
+  ]
+ },
+ "Master LMD|SCIENCE DES DONNEES": {
+  "national": {
+   "nb_sortants_12": "23",
+   "nb_poursuivants_12": "4",
+   "tx_sortants_en_emploi_sal_fr_12": "39.13"
+  },
+  "etablissements": 3,
+  "sortants_lignes_etab": 47,
+  "lignes": [
+   [
+    "Centrale Lille Institut",
+    "2023,2024",
+    "14",
+    "nd"
+   ],
+   [
+    "Université Bretagne Sud",
+    "2023,2024",
+    "25",
+    "36.0"
+   ],
+   [
+    "Université de Lille",
+    "2023,2024",
+    "8",
+    "nd"
+   ]
+  ]
+ },
+ "Master LMD|TRAITEMENT DU SIGNAL ET DES IMAGES": {
+  "national": {
+   "nb_sortants_12": "117",
+   "nb_poursuivants_12": "60",
+   "tx_sortants_en_emploi_sal_fr_12": "52.99"
+  },
+  "etablissements": 7,
+  "sortants_lignes_etab": 175,
+  "lignes": [
+   [
+    "Aix-Marseille Université",
+    "2023,2024",
+    "39",
+    "51.28"
+   ],
+   [
+    "Centrale Méditerranée",
+    "2023,2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Institut polytechnique de Grenoble",
+    "2023,2024",
+    "17",
+    "nd"
+   ],
+   [
+    "Université Clermont Auvergne",
+    "2023,2024",
+    "22",
+    "59.09"
+   ],
+   [
+    "Université de Bourgogne",
+    "2024",
+    "38",
+    "21.05"
+   ],
+   [
+    "Université de Poitiers",
+    "2023,2024",
+    "23",
+    "73.91"
+   ],
+   [
+    "Université du Littoral Côte d'Opale",
+    "2024",
+    "24",
+    "79.17"
+   ]
+  ]
+ },
+ "but|INFORMATIQUE": {
+  "national": {
+   "nb_sortants_12": "676",
+   "nb_poursuivants_12": "1735",
+   "tx_sortants_en_emploi_sal_fr_12": "58.73"
+  },
+  "etablissements": 37,
+  "sortants_lignes_etab": 676,
+  "lignes": [
+   [
+    "Aix-Marseille Université",
+    "2024",
+    "23",
+    "56.52"
+   ],
+   [
+    "La Rochelle Université",
+    "2024",
+    "15",
+    "nd"
+   ],
+   [
+    "Le Mans Université",
+    "2024",
+    "7",
+    "nd"
+   ],
+   [
+    "Nantes Université",
+    "2024",
+    "14",
+    "nd"
+   ],
+   [
+    "Université Bretagne Sud",
+    "2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Université Claude Bernard - Lyon 1",
+    "2024",
+    "44",
+    "59.09"
+   ],
+   [
+    "Université Clermont Auvergne",
+    "2024",
+    "34",
+    "70.59"
+   ],
+   [
+    "Université Côte d'Azur",
+    "2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université Grenoble Alpes",
+    "2024",
+    "41",
+    "58.54"
+   ],
+   [
+    "Université Gustave Eiffel",
+    "2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université Le Havre Normandie",
+    "2024",
+    "19",
+    "nd"
+   ],
+   [
+    "Université Paris 8",
+    "2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université Paris Cité",
+    "2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université Paris-Est Créteil",
+    "2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université Paris-Saclay",
+    "2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Université Polytechnique Hauts-de-France",
+    "2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université Savoie Mont Blanc",
+    "2024",
+    "17",
+    "nd"
+   ],
+   [
+    "Université Sorbonne Paris Nord",
+    "2024",
+    "13",
+    "nd"
+   ],
+   [
+    "Université Toulouse - Jean Jaurès",
+    "2024",
+    "21",
+    "33.33"
+   ],
+   [
+    "Université Toulouse Capitole",
+    "2024",
+    "7",
+    "nd"
+   ],
+   [
+    "Université Toulouse III - Paul Sabatier",
+    "2024",
+    "21",
+    "57.14"
+   ],
+   [
+    "Université d'Artois",
+    "2024",
+    "14",
+    "nd"
+   ],
+   [
+    "Université d'Orléans",
+    "2024",
+    "17",
+    "nd"
+   ],
+   [
+    "Université de Bordeaux",
+    "2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Université de Bourgogne",
+    "2024",
+    "27",
+    "77.78"
+   ],
+   [
+    "Université de Caen Normandie",
+    "2024",
+    "16",
+    "nd"
+   ],
+   [
+    "Université de Franche-Comté",
+    "2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Université de Lille",
+    "2024",
+    "37",
+    "75.68"
+   ],
+   [
+    "Université de Limoges",
+    "2024",
+    "15",
+    "nd"
+   ],
+   [
+    "Université de Lorraine",
+    "2024",
+    "70",
+    "45.71"
+   ],
+   [
+    "Université de Montpellier",
+    "2024",
+    "22",
+    "63.64"
+   ],
+   [
+    "Université de Pau et des Pays de l'Adour",
+    "2024",
+    "15",
+    "nd"
+   ],
+   [
+    "Université de Picardie Jules Verne",
+    "2024",
+    "14",
+    "nd"
+   ],
+   [
+    "Université de Reims Champagne-Ardenne",
+    "2024",
+    "26",
+    "80.77"
+   ],
+   [
+    "Université de Rennes",
+    "2024",
+    "21",
+    "47.62"
+   ],
+   [
+    "Université de Strasbourg",
+    "2024",
+    "14",
+    "nd"
+   ],
+   [
+    "Université du Littoral Côte d'Opale",
+    "2024",
+    "12",
+    "nd"
+   ]
+  ]
+ },
+ "but|RESEAUX ET TELECOMMUNICATIONS": {
+  "national": {
+   "nb_sortants_12": "266",
+   "nb_poursuivants_12": "656",
+   "tx_sortants_en_emploi_sal_fr_12": "62.03"
+  },
+  "etablissements": 27,
+  "sortants_lignes_etab": 266,
+  "lignes": [
+   [
+    "Aix-Marseille Université",
+    "2024",
+    "2",
+    "nd"
+   ],
+   [
+    "La Rochelle Université",
+    "2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Nantes Université",
+    "2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université Clermont Auvergne",
+    "2024",
+    "7",
+    "nd"
+   ],
+   [
+    "Université Côte d'Azur",
+    "2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université Grenoble Alpes",
+    "2024",
+    "29",
+    "44.83"
+   ],
+   [
+    "Université Jean Monnet",
+    "2024",
+    "16",
+    "nd"
+   ],
+   [
+    "Université Paris-Est Créteil",
+    "2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université Savoie Mont Blanc",
+    "2024",
+    "11",
+    "nd"
+   ],
+   [
+    "Université Sorbonne Paris Nord",
+    "2024",
+    "14",
+    "nd"
+   ],
+   [
+    "Université Toulouse - Jean Jaurès",
+    "2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université d'Artois",
+    "2024",
+    "7",
+    "nd"
+   ],
+   [
+    "Université de Bourgogne",
+    "2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université de Caen Normandie",
+    "2024",
+    "11",
+    "nd"
+   ],
+   [
+    "Université de Franche-Comté",
+    "2024",
+    "12",
+    "nd"
+   ],
+   [
+    "Université de Guyane",
+    "2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université de Haute-Alsace",
+    "2024",
+    "21",
+    "61.9"
+   ],
+   [
+    "Université de La Réunion",
+    "2024",
+    "7",
+    "nd"
+   ],
+   [
+    "Université de Lorraine",
+    "2024",
+    "16",
+    "nd"
+   ],
+   [
+    "Université de Montpellier",
+    "2024",
+    "2",
+    "nd"
+   ],
+   [
+    "Université de Pau et des Pays de l'Adour",
+    "2024",
+    "17",
+    "nd"
+   ],
+   [
+    "Université de Poitiers",
+    "2024",
+    "5",
+    "nd"
+   ],
+   [
+    "Université de Reims Champagne-Ardenne",
+    "2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Université de Rennes",
+    "2024",
+    "27",
+    "81.48"
+   ],
+   [
+    "Université de Rouen Normandie",
+    "2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université de Tours",
+    "2024",
+    "8",
+    "nd"
+   ],
+   [
+    "Université de Versailles Saint-Quentin-en-Yvelines",
+    "2024",
+    "2",
+    "nd"
+   ]
+  ]
+ },
+ "but|SCIENCE DES DONNEES": {
+  "national": {
+   "nb_sortants_12": "65",
+   "nb_poursuivants_12": "405",
+   "tx_sortants_en_emploi_sal_fr_12": "52.31"
+  },
+  "etablissements": 14,
+  "sortants_lignes_etab": 65,
+  "lignes": [
+   [
+    "Avignon Université",
+    "2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université Bretagne Sud",
+    "2024",
+    "9",
+    "nd"
+   ],
+   [
+    "Université Clermont Auvergne",
+    "2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université Côte d'Azur",
+    "2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université Grenoble Alpes",
+    "2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université Lumière - Lyon 2",
+    "2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Université Paris Cité",
+    "2024",
+    "3",
+    "nd"
+   ],
+   [
+    "Université Sorbonne Paris Nord",
+    "2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université de Caen Normandie",
+    "2024",
+    "1",
+    "nd"
+   ],
+   [
+    "Université de Lille",
+    "2024",
+    "6",
+    "nd"
+   ],
+   [
+    "Université de Lorraine",
+    "2024",
+    "10",
+    "nd"
+   ],
+   [
+    "Université de Pau et des Pays de l'Adour",
+    "2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université de Perpignan Via Domitia",
+    "2024",
+    "4",
+    "nd"
+   ],
+   [
+    "Université de Poitiers",
+    "2024",
+    "5",
+    "nd"
+   ]
+  ]
+ }
+}
