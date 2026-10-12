@@ -16,6 +16,20 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 12/10/2026, fin d'après-midi : lot insertion, éclaireur et rebanc joués, procédure de prod écrite, rien en prod
+
+Ordre 2026-10-12-1120. Branche `feat/lot-insertion`, worktree `~/projets/OrientIA-wt-insertion`.
+- Éclaireur (go 12106) : 17 tours, 0,4679 USD, K1 à K5 tenus ; 5 défauts, dont D-1 (raison périmée « insertion des
+  masters non collectée » sur 27 masters) et D-4 (libellé national brut) corrigés à la source sur go 12124.
+- Base candidate : **9b47dad5f5e5 / 5b35c7eeebe1** (après D-1 et D-4), `src_v2_sha` 395490e8e6d1 ; fichier de
+  référence dans `_orientai-ref/insertion-2026-10-12/phase2/build_d1/c/` (le sha du fichier ne se reproduit pas).
+- Rebanc unique (go 12124) : 51 tours, 1,655 USD, K1 à K5 tenus sur 3 passes, 0 erreur ; national servi 18 fois sur 21
+  (3 réponses sans `lire_fiche`) ; défauts rares au BACKLOG B62 à B69.
+- Procédure : `docs/couverture/PROCEDURE-prod-insertion.md` (témoin d'image pas encore joué) ; témoins réels prêts et
+  testés à sec, `results/demo/2026-10-12-insertion-prod-temoins/`. Aucun geste de prod sans go de Matteo relayé.
+- Disque : une suite complète fait grossir le disque virtuel de WSL d'environ 4 Go sur C:, même avec
+  `-o tmp_path_retention_policy=none` (mesuré le 12/10) ; seuil d'arrêt 15 Go libres.
+
 ## 12/10/2026, après-midi : lot insertion, phase 2 codée et mesurée, en attente de la vérification de Jarvis
 
 Ordre 2026-10-12-1120, go de Matteo 12106 (D1 à D12). Branche `feat/lot-insertion`, worktree
