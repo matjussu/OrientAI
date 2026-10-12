@@ -1,0 +1,334 @@
+{
+ "sources": [
+  "reponses_eclaireur_pass_las_v2i.json",
+  "reponses_eclaireur_pass_las_suite_v2i.json",
+  "reponses_rebanc_prepas_v2i_passe1.json",
+  "reponses_rebanc_prepas_v2i_passe2.json",
+  "reponses_rebanc_prepas_v2i_passe3.json"
+ ],
+ "tours": [
+  {
+   "fichier": "reponses_eclaireur_pass_las_v2i.json",
+   "passe": 1,
+   "tour": "S1.1",
+   "cout_facture_usd": 0.164514,
+   "latence_s": 80.18
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "S2.1",
+   "cout_facture_usd": 0.026337,
+   "latence_s": 8.78
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "S3.1",
+   "cout_facture_usd": 0.078474,
+   "latence_s": 46.43
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "S4.1",
+   "cout_facture_usd": 0.058454,
+   "latence_s": 30.22
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "S5.1",
+   "cout_facture_usd": 0.109859,
+   "latence_s": 77.14
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "S6.1",
+   "cout_facture_usd": 0.041026,
+   "latence_s": 15.74
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "S7.1",
+   "cout_facture_usd": 0.065959,
+   "latence_s": 32.81
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "S8.1",
+   "cout_facture_usd": 0.0364,
+   "latence_s": 12.52
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "S9.1",
+   "cout_facture_usd": 0.048332,
+   "latence_s": 13.56
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "S10.1",
+   "cout_facture_usd": 0.038696,
+   "latence_s": 19.46
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "S11.1",
+   "cout_facture_usd": 0.051519,
+   "latence_s": 25.22
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "S12.1",
+   "cout_facture_usd": 0.134463,
+   "latence_s": 76.33
+  },
+  {
+   "fichier": "reponses_eclaireur_pass_las_suite_v2i.json",
+   "passe": 1,
+   "tour": "F-HSAN-02.1",
+   "cout_facture_usd": 0.053149,
+   "latence_s": 17.69
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe1.json",
+   "passe": 1,
+   "tour": "P1.1",
+   "cout_facture_usd": 0.032313,
+   "latence_s": 13.56
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe1.json",
+   "passe": 1,
+   "tour": "P2.1",
+   "cout_facture_usd": 0.018476,
+   "latence_s": 11.03
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe1.json",
+   "passe": 1,
+   "tour": "P3.1",
+   "cout_facture_usd": 0.017544,
+   "latence_s": 15.25
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe1.json",
+   "passe": 1,
+   "tour": "P4.1",
+   "cout_facture_usd": 0.023655,
+   "latence_s": 19.16
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe1.json",
+   "passe": 1,
+   "tour": "P5.1",
+   "cout_facture_usd": 0.040912,
+   "latence_s": 53.7
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe1.json",
+   "passe": 1,
+   "tour": "P6.1",
+   "cout_facture_usd": 0.018052,
+   "latence_s": 7.97
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe1.json",
+   "passe": 1,
+   "tour": "P7.1",
+   "cout_facture_usd": 0.013397,
+   "latence_s": 6.39
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe1.json",
+   "passe": 1,
+   "tour": "P8.1",
+   "cout_facture_usd": 0.023551,
+   "latence_s": 15.33
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe1.json",
+   "passe": 1,
+   "tour": "P9.1",
+   "cout_facture_usd": 0.01841,
+   "latence_s": 7.57
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe1.json",
+   "passe": 1,
+   "tour": "P10.1",
+   "cout_facture_usd": 0.032155,
+   "latence_s": 17.68
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe1.json",
+   "passe": 1,
+   "tour": "P11.1",
+   "cout_facture_usd": 0.010636,
+   "latence_s": 8.99
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe2.json",
+   "passe": 2,
+   "tour": "P1.1",
+   "cout_facture_usd": 0.053275,
+   "latence_s": 86.12
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe2.json",
+   "passe": 2,
+   "tour": "P2.1",
+   "cout_facture_usd": 0.025045,
+   "latence_s": 12.27
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe2.json",
+   "passe": 2,
+   "tour": "P3.1",
+   "cout_facture_usd": 0.024942,
+   "latence_s": 27.8
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe2.json",
+   "passe": 2,
+   "tour": "P4.1",
+   "cout_facture_usd": 0.019639,
+   "latence_s": 9.32
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe2.json",
+   "passe": 2,
+   "tour": "P5.1",
+   "cout_facture_usd": 0.019044,
+   "latence_s": 13.62
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe2.json",
+   "passe": 2,
+   "tour": "P6.1",
+   "cout_facture_usd": 0.015436,
+   "latence_s": 5.32
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe2.json",
+   "passe": 2,
+   "tour": "P7.1",
+   "cout_facture_usd": 0.044391,
+   "latence_s": 33.35
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe2.json",
+   "passe": 2,
+   "tour": "P8.1",
+   "cout_facture_usd": 0.022589,
+   "latence_s": 14.73
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe2.json",
+   "passe": 2,
+   "tour": "P9.1",
+   "cout_facture_usd": 0.015367,
+   "latence_s": 8.54
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe2.json",
+   "passe": 2,
+   "tour": "P10.1",
+   "cout_facture_usd": 0.023137,
+   "latence_s": 10.82
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe2.json",
+   "passe": 2,
+   "tour": "P11.1",
+   "cout_facture_usd": 0.007381,
+   "latence_s": 3.34
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe3.json",
+   "passe": 3,
+   "tour": "P1.1",
+   "cout_facture_usd": 0.028506,
+   "latence_s": 19.96
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe3.json",
+   "passe": 3,
+   "tour": "P2.1",
+   "cout_facture_usd": 0.016202,
+   "latence_s": 10.48
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe3.json",
+   "passe": 3,
+   "tour": "P3.1",
+   "cout_facture_usd": 0.018063,
+   "latence_s": 15.01
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe3.json",
+   "passe": 3,
+   "tour": "P4.1",
+   "cout_facture_usd": 0.023169,
+   "latence_s": 15.47
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe3.json",
+   "passe": 3,
+   "tour": "P5.1",
+   "cout_facture_usd": 0.021731,
+   "latence_s": 12.38
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe3.json",
+   "passe": 3,
+   "tour": "P6.1",
+   "cout_facture_usd": 0.017558,
+   "latence_s": 6.83
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe3.json",
+   "passe": 3,
+   "tour": "P7.1",
+   "cout_facture_usd": 0.019665,
+   "latence_s": 16.03
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe3.json",
+   "passe": 3,
+   "tour": "P8.1",
+   "cout_facture_usd": 0.021522,
+   "latence_s": 14.94
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe3.json",
+   "passe": 3,
+   "tour": "P9.1",
+   "cout_facture_usd": 0.023461,
+   "latence_s": 17.45
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe3.json",
+   "passe": 3,
+   "tour": "P10.1",
+   "cout_facture_usd": 0.021786,
+   "latence_s": 9.88
+  },
+  {
+   "fichier": "reponses_rebanc_prepas_v2i_passe3.json",
+   "passe": 3,
+   "tour": "P11.1",
+   "cout_facture_usd": 0.007411,
+   "latence_s": 4.8
+  }
+ ],
+ "max_facture_usd": 0.164514
+}

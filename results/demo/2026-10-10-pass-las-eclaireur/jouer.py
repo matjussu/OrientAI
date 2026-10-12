@@ -31,6 +31,16 @@ J.ICI = ICI
 # Base NEUVE du lot (fichier 3b0cd297de49, canonique 38c6f29d2d17) : le lanceur commun refusait toute autre base que
 # 943d7a1d9d2d (lot B16/B17). À lancer depuis le worktree (chemins relatifs de la commande ci-dessus).
 J.BASE_ATTENDUE = "3b0cd297de49"
+# Garde de plafond (condition 3 de Jarvis, 10/10) : le lanceur commun réserve MARGE_TOUR_USD = 0,06 avant chaque tour,
+# alors que S1.1 de l'éclaireur a coûté 0,1645 facturés ; une marge plus petite que le tour le plus cher ne tient pas
+# le plafond. Ici, la marge est le plus cher des tours mesurés des questions du plan (`couts_tours_mesures.json`, tiré
+# des JSON par `couts_mesures.py`). Levier `ORIENTIA_SABOTAGE_LANCEUR=marge_figee` : la marge commune reste, le test
+# `tests/test_pass_las_lanceur.py` rougit.
+_COUTS = __import__("json").loads((ICI / "couts_tours_mesures.json").read_text(encoding="utf-8"))
+if not _COUTS["tours"]:
+    raise SystemExit("couts_tours_mesures.json : aucun tour mesuré, marge non établie")
+if __import__("os").environ.get("ORIENTIA_SABOTAGE_LANCEUR") != "marge_figee":
+    J.MARGE_TOUR_USD = max(J.MARGE_TOUR_USD, max(t["cout_facture_usd"] for t in _COUTS["tours"]))
 # Questions neuves du lot, écrites avant le banc (CONCEPTION-lot-pass-las.md, section 8).
 NEUVES = [
     ("S1", ["je suis en terminale a Rennes spé SVT physique chimie, 15 de moyenne, je veux faire médecine. PASS ou LAS "
