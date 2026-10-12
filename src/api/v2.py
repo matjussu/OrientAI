@@ -111,9 +111,11 @@ ATTENDU_V2F = {
 # 4e234cb2 le 10/10 (avant 39eec1ef1647 au point d'étape, maillon « pour qui » remis au conditionnel ; edd5e5192553 en
 # prod) ; base NEUVE 3b0cd297de49, empreinte canonique 38c6f29d2d17
 # (avant 943d7a1d9d2d / f6caa8588d94 : bloc « Accès santé », B31, C1, entrée en 2e année). À merger avec l'envoi de la
-# base sur le volume et la variable ORIENTIA_BASE_C_PATH, jamais avant.
+# base sur le volume et la variable ORIENTIA_BASE_C_PATH, jamais avant. Correctifs D-1 à D-3 de l'éclaireur et garde du
+# lanceur : src_v2_sha d3d02d57d1fa, relevé sur `git archive` de 1eec2feb le 12/10 (avant a76e834fce8c, le code de
+# l'éclaireur) ; base, prompt et corpus inchangés.
 ATTENDU = {
-    "src_v2_sha": "a76e834fce8c",
+    "src_v2_sha": "d3d02d57d1fa",
     "prompt_fichier_sha": "733f41e451a5",
     "base_sha256": "3b0cd297de49fe04fcdf95a26395f4f3c8f367a383bda60fa8c324a41a4f7e11",
     "corpus_sha": "fd3d2ac321f1",
