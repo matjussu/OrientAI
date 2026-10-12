@@ -16,6 +16,23 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 12/10/2026, 15h09 Paris : lot insertion EN PROD
+
+Ordre 2026-10-12-1120, go de Matteo 12129 relayé par Jarvis. Procédure : `docs/couverture/PROCEDURE-prod-insertion.md`
+(sections 1 à 6 jouées, relevés en tête du fichier).
+- Merge de #256 **`43ed85d0`** (13:08:56 UTC), déploiement Railway **`6eafe1fe`** SUCCESS (6c5787eb retiré).
+  `src_v2_sha` 395490e8e6d1, base **9b47dad5f5e5 / 5b35c7eeebe1** dans `data/embeddings/base_c_20261012_insertion/`,
+  prompt 733f41e451a5, corpus fd3d2ac321f1 : `/health` 0 écart sur 9 clés ; canary vert (run 38254140539).
+- Témoins réels : 4 sur 4 verts (K1, K2, K3/K4, D-1), 0,232971 USD sur 0,40 ; `lire_fiche` appelé les 4 fois.
+  Réponses brutes : `results/demo/2026-10-12-insertion-prod-temoins/reponses.json`.
+- Retour arrière : section 7 de la procédure (revert de `43ed85d0` ET variable remise sur `base_c_20261012_passlas/`,
+  en un déploiement) ; `base_c_20261012_passlas/` est intact sur le volume.
+- Blocage rencontré : l'upload sur le volume a d'abord été refusé par le garde-fou du mode auto (autorisation relayée
+  par un peer) ; prod mise en attente, puis reprise avec chaque commande validée par Matteo depuis son téléphone.
+  Pour une prochaine prod : prévoir que toute la chaîne (upload, variable, merge) demande une validation directe.
+- Défauts connus partis en prod : BACKLOG B62 à B69 (R-3 vu au témoin 2 : poursuites types non sourcées, dites hors
+  base par la réponse elle-même).
+
 ## 12/10/2026, fin d'après-midi : lot insertion, éclaireur et rebanc joués, procédure de prod écrite, rien en prod
 
 Ordre 2026-10-12-1120. Branche `feat/lot-insertion`, worktree `~/projets/OrientIA-wt-insertion`.
