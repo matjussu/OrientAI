@@ -1,0 +1,39 @@
+{
+ "fiches_du_lot": 1282,
+ "par_outil": {
+  "chercher_formations": {
+   "appels": 995,
+   "changes": 0
+  },
+  "trouver_formation": {
+   "appels": 228,
+   "changes": 0
+  },
+  "lister_valeurs": {
+   "appels": 15,
+   "changes": 0
+  },
+  "lire_fiche": {
+   "appels": 430,
+   "changes": 189,
+   "ATTENDU": 189
+  },
+  "comparer": {
+   "appels": 31,
+   "changes": 0
+  },
+  "metiers": {
+   "appels": 103,
+   "changes": 0
+  },
+  "suites": {
+   "appels": 30,
+   "changes": 0
+  }
+ },
+ "inattendus": [],
+ "temoin_lire_fiche_hors_lot": {
+  "appels": 241,
+  "changes": 0
+ }
+}

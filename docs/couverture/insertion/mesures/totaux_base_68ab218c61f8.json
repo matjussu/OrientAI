@@ -1,0 +1,23 @@
+{
+ "par_type": {
+  "bts | psup | GAGNE taux propre": 62,
+  "bts | psup_app | GAGNE taux propre": 42,
+  "but | psup | GAGNE national seul": 75,
+  "but | psup | taux propre déjà + national": 49,
+  "but | psup_app | GAGNE national seul": 7,
+  "licence | psup | GAGNE national seul": 163,
+  "licence | psup | taux propre déjà + national": 17,
+  "master | mm | GAGNE national seul": 55,
+  "master | mm | taux propre déjà + national": 409
+ },
+ "hors_perimetre_mesure_en_phase_1": {
+  "bts | informatique | GAGNE taux propre": 2,
+  "but | sante | GAGNE national seul": 6,
+  "but | sante | taux propre déjà + national": 24
+ },
+ "total": {
+  "taux propre déjà + national": 475,
+  "GAGNE national seul": 300,
+  "GAGNE taux propre": 104
+ }
+}
