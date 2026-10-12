@@ -78,7 +78,7 @@ import re
 
 from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
 
-SABOTAGES = ("compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_passer", "predecesseur_contexte_ligne", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
+SABOTAGES = ("effectif_cohorte_lu", "compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_passer", "predecesseur_contexte_ligne", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
              "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer",
              "metier_laisse_passer", "noms_libelles_seuls",
              "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
@@ -113,6 +113,23 @@ _EFFECTIF = re.compile(r"(?<![\d.,])(\d{1,3}(?:[  ]\d{3})+|\d+)(?:[.,](\d+))?[  
 _LIBELLE_EFFECTIF = re.compile(r"candidat|v(?:oe|œ)ux|proposition|admis|inscrit|diplômé", re.IGNORECASE)
 
 
+# B47 (BACKLOG) : « bacheliers 2022 inscrits » est une cohorte, pas un effectif de 2022, et « pour 100 inscrits » la base
+# d'un pourcentage, pas un compte. Ces deux lectures sont écartées ; tout autre « N inscrits » reste un effectif. Mesures du
+# 12/10 (docs/couverture/pass_las/mesures/b2_*) : au rebanc PASS/LAS, 5 brouillons et 3 phrases justes bloqués par elles ;
+# sur 3 659 réponses archivées hors du lot (27 305 phrases, dont 610 avec un effectif), 0 phrase ne change de lecture.
+# Levier `effectif_cohorte_lu` : elles redeviennent des effectifs, comme avant.
+_COHORTE = re.compile(r"\bbacheli(?:er|ère)s?[  ]+$", re.IGNORECASE)
+_BASE_CENT = re.compile(r"\b(?:pour|sur)[  ]+$", re.IGNORECASE)
+
+
+def _pas_un_effectif(ligne: str, m: re.Match, valeur: float) -> bool:
+    if _sabotage() == "effectif_cohorte_lu":
+        return False
+    avant = ligne[:m.start()]
+    return ((1900 <= valeur <= 2100 and float(valeur).is_integer() and bool(_COHORTE.search(avant)))
+            or (valeur == 100 and bool(_BASE_CENT.search(avant))))
+
+
 def _unite_effectif(libelle: str) -> str | None:
     return "effectif" if _LIBELLE_EFFECTIF.search(libelle) else None
 
@@ -121,7 +138,10 @@ def chiffres(texte: str) -> list[NumberClaim]:
     """Chiffres contrôlés : ceux de `numbers.py` (pct, eur, places, tableaux compris), plus les effectifs."""
     out = list(extract_claims(texte))
     for ligne in (texte or "").splitlines():
-        out += [NumberClaim(_to_float(m.group(1), m.group(2)), "effectif", ligne.strip()) for m in _EFFECTIF.finditer(ligne)]
+        for m in _EFFECTIF.finditer(ligne):
+            v = _to_float(m.group(1), m.group(2))
+            if not _pas_un_effectif(ligne, m, v):
+                out.append(NumberClaim(v, "effectif", ligne.strip()))
     out += [NumberClaim(v, u, ligne) for v, u, ligne in table_numbers(texte, _unite_effectif) if u == "effectif"
             and not any(c.unit == "effectif" and c.line == ligne and c.value == v for c in out)]
     return out

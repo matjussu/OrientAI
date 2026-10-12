@@ -27,7 +27,7 @@ DONNEES = json.loads((DOSSIER / "sante_chaine.json").read_text(encoding="utf-8")
 LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "sante_sans_regles",
            "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore", "sante_valeurs_partielles",
            "sante_kine_sans_exception", "sante_kine_sans_condition", "sante_regles_connaissance_absentes",
-           "sante_annees_declarees", "sante_kine_jointe_partout")
+           "sante_kine_jointe_partout")
 
 
 def sabotage() -> str | None:
@@ -135,14 +135,10 @@ def _val(valeurs: list, valeur: float, unite: str, id_: str, cle: str, libelle: 
 
 def _val_citation(valeurs: list, citation: str, id_: str, prefixe: str, portee: str) -> None:
     """Les nombres d'une citation verbatim du SIES (« 22 % des étudiants de L.AS... ») : ceux que le vérificateur y lit
-    (son propre extracteur), déclarés tels quels. Rien n'est tapé ici. Sauf les années : l'extracteur lit « bacheliers
-    2022 inscrits » comme un effectif de 2022 (mesuré le 12/10, BACKLOG B47) ; déclaré, ce 2022 adosserait n'importe quel
-    « 2022 » effectif d'une réponse. Levier `sante_annees_declarees` : l'année est déclarée, comme avant."""
+    (son propre extracteur), déclarés tels quels. Rien n'est tapé ici. L'année de cohorte (« bacheliers 2022 inscrits »)
+    n'en fait plus partie depuis B47 : l'extracteur ne la lit plus comme un effectif."""
     from src.v2 import verificateur as vf
     for k, c in enumerate(vf.chiffres(citation)):
-        if (c.unit == "effectif" and float(c.value).is_integer() and 1900 <= c.value <= 2100
-                and sabotage() != "sante_annees_declarees"):
-            continue
         _val(valeurs, c.value, c.unit, id_, f"{prefixe}.{k}", f"nombre de la citation SIES ({portee}) : « {citation} »")
 
 

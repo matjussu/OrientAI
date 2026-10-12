@@ -362,13 +362,6 @@ def _sorties_chaine(v2i) -> dict[str, tuple[str, list]]:
     return out
 
 
-def _b47(x: dict) -> bool:
-    """La seule exception de D-1 (arbitrage de Jarvis du 12/10, B1) : l'extracteur du vérificateur lit « bacheliers 2022
-    inscrits », dans la citation verbatim du SIES, comme un effectif de 2022 (BACKLOG B47). L'année n'est pas déclarée
-    (elle adosserait tout « 2022 » effectif) ; ce chiffre-là reste donc non adossé, et lui seul."""
-    return x["unite"] == "effectif" and x["valeur"] == 2022 and "Pour 100 bacheliers 2022 inscrits" in x["ligne"]
-
-
 @base_du_lot
 def test_d1_chaque_chiffre_affiche_par_la_chaine_est_declare(v2i):
     """D-1 : le vérificateur retirait 7 phrases justes (par filière, places, profil), faute de valeur déclarée. Chaque
@@ -384,7 +377,7 @@ def test_d1_chaque_chiffre_affiche_par_la_chaine_est_declare(v2i):
         n = len(vf.chiffres(corps))
         assert n >= 8, (nom, n)
         total += n
-        assert [x for x in vf.verifier(corps, valeurs)["non_adosses"] if not _b47(x)] == [], nom
+        assert vf.verifier(corps, valeurs)["non_adosses"] == [], nom
     places = [v for _, vs in sorties.values() for v in vs if v["unite"] == "places"]
     assert {v["valeur"] for v in places} >= {276.0, 560.0}, "places de Lille (médecine, PASS) non déclarées"
     assert total >= 100
@@ -408,21 +401,14 @@ def test_d1_les_phrases_retirees_a_l_eclaireur_passent(v2i):
 
 @base_du_lot
 def test_d1_aucune_annee_declaree(v2i):
-    """B1 (12/10) : une année n'est jamais déclarée comme valeur ; sinon un « 2022 inscrits » de la réponse serait adossé
-    par la citation SIES. Une sortie sans valeur déclarée ne prouverait rien."""
+    """Une année n'est jamais déclarée comme valeur ; sinon un « 2022 inscrits » de la réponse serait adossé par la
+    citation SIES. Tenu par l'extracteur depuis B47 (levier `effectif_cohorte_lu` du vérificateur : ce test rougit).
+    Une sortie sans valeur déclarée ne prouverait rien."""
     from src.v2 import verificateur as vf
     valeurs = [v for _, vs in _sorties_chaine(v2i).values() for v in vs]
     assert len(valeurs) >= 100
     assert [v for v in valeurs if v["unite"] == "effectif" and 1900 <= v["valeur"] <= 2100] == []
     assert vf.verifier("Ils étaient 2022 inscrits.", valeurs)["non_adosses"]
-
-
-@base_du_lot
-def test_d1_levier_annees_declarees_rougit(v2i, levier):
-    from src.v2 import verificateur as vf
-    levier("sante_annees_declarees")
-    valeurs = [v for _, vs in _sorties_chaine(v2i).values() for v in vs]
-    assert vf.verifier("Ils étaient 2022 inscrits.", valeurs)["non_adosses"] == []
 
 
 @base_du_lot
