@@ -85,15 +85,30 @@ tout code, banc éclaireur avant le grand banc. Texte : `METHODE.md`.
 
 Recopiés de `~/projets/_orientai-ref/couverture-2026-10-07/LOTS-et-definition.md` (Jarvis, 07/10, base de prod
 `c44cb994d85e`, mesures de départ dans `c5_out.txt` du même dossier), avec les précisions de Jarvis du 07/10 au soir.
+**État remis à jour le 12/10** (ordre 2026-10-12-1726) : prod relevée à main b7e623a8, base 9b47dad5f5e5 ; chiffres
+mesurés sur cette base par l'instrument du 09/10 rebranché sur le code de main (`MESURE-2026-10-12.md`, dossier
+`~/projets/_orientai-ref/couverture-2026-10-12/`, témoin : 3 403 fiches sur 3 403 identiques au 09/10).
 
-| Lot | Périmètre et mesure de départ | Effort (Jarvis) | État |
+| Lot | Périmètre et mesure de départ | Effort (Jarvis) | État au 12/10 (mesuré sur 9b47dad5f5e5) |
 |---|---|---|---|
-| 3 | Masters info, mention existante + métiers par FOR : 300 fiches, ~50 métiers (42 à créer) | moyenne | **fait dans ce lot** (inclus sur décision de Jarvis) : 319 masters info avec un métier une fois relus ; alias MIAGE à relire |
-| 4 | BUT et BTS info + BUT SD : 615 fiches (BTS SIO 416, 83 CIEL et autres, BUT 101), métiers Onisep 4 à 17 par type ; parcours absent des fiches | moyenne | **fait dans la branche `feat/b15-capes-nsi-lot4`, hors prod** (08/10) : 977 fiches sur 977 avec un métier une fois relues (SIO 417, BUT 101, CIEL 459) ; table relue en 11824, liens en 11821, CIEL A rangé aussi info (11815, 11817) ; rebanc du 08/10 joué (B1 non tenu, B18) ; correctif 2 fait (options et parcours nommés) ; procédure de prod : `PROCEDURE-prod-lot4.md`. Les 83 « autres » sont 82 certificats de spécialisation (B16) et 1 SIO |
-| 5 | Insertion : 163 licences maths, 305 masters et 76 BUT info sans taux ; 244 BTS info en apprentissage (InserJeunes CFA absent de la base) | moyenne | à faire ; les 281 masters info rattachés ici attendent la relecture (B3) |
-| 6 | PASS/LAS : étape MMOPK -> DE -> DES -> métiers, rattachée à « licence avec bloc santé » (réforme 2027) ; 800 fiches, ~30 à 57 métiers | forte | à faire |
-| 7 | CPGE/CUPGE : étape école d'ingénieurs ; 178 fiches principales (+41 MP2I en secondaire) ; aucune liste officielle de destinations ; source candidate SCEI stat2025 (intégrés par école) | forte | **fait dans la branche `feat/lot-prepas`** (ordre 2026-10-09-1335) : MPSI, MP2I et CUPGE, chaîne jusqu'aux banques et écoles (SCEI cité, décision 11998) ; rebanc du 09/10 joué, go de prod de Matteo 12016 ; procédure `PROCEDURE-prod-prepas.md`. Autres voies de prépa : chaîne générique (« pas encore relue ») |
-| 8 | Écoles, bachelors, « autre », titres pro : 127 fiches ; jointure Idéo-Actions par UAI bruitée, FOR des titres pro | forte | à faire |
+| 3 | Masters info, mention existante + métiers par FOR : 300 fiches, ~50 métiers (42 à créer) | moyenne | **en prod** (lots 1 et 2, PR #240 mergée le 07/10) : 319 masters info sur 319 avec un métier |
+| 4 | BUT et BTS info + BUT SD : 615 fiches (BTS SIO 416, 83 CIEL et autres, BUT 101), métiers Onisep 4 à 17 par type ; parcours absent des fiches | moyenne | **en prod** (PR #243 mergée le 08/10 ; CS par B16/B17, PR #245) : BUT 101 sur 101 et BTS info 714 sur 714 avec un métier, CS 82 sur 82 complets |
+| 5 | Insertion : 163 licences maths, 305 masters et 76 BUT info sans taux ; 244 BTS info en apprentissage (InserJeunes CFA absent de la base) | moyenne | **en prod, réduit** (PR #256 mergée le 12/10 à 15h08) : taux propres gagnés sur 102 BTS (62 santé, 40 info par le jeu CFA ; 69 des 102 par la ligne du prédécesseur) ; chiffre national InserSup sur 310 fiches sans taux propre (licences, BUT, masters ; jamais les doubles licences, 11277). Restent sans taux, I strict : maths 221, info 595, santé 22 ; avec le national : maths 54, info 452 (dont 415 BTS : 345 apprentissage, 70 scolaire), santé 22 |
+| 6 | PASS/LAS : étape MMOPK -> DE -> DES -> métiers, rattachée à « licence avec bloc santé » (réforme 2027) ; 800 fiches, ~30 à 57 métiers | forte | **en prod** (PR #254 mergée le 12/10 à 10h03) : chaîne de la voie, métier au bout seulement (K1 révisé, 12012) ; 800 sur 800 avec un métier au bout de la chaîne, 720 sur 800 avec leurs filières candidatables ; 80 sans bloc « Accès santé » sur leur fiche Parcoursup (PASS 16, LAS 64) |
+| 7 | CPGE/CUPGE : étape école d'ingénieurs ; 178 fiches principales (+41 MP2I en secondaire) ; aucune liste officielle de destinations ; source candidate SCEI stat2025 (intégrés par école) | forte | **en prod** (PR #251 mergée le 09/10 à 19h37) : 185 fiches principales sur 187 avec leur suite (2e années ou poursuite déclarée), maths 183/184, info 2/3 ; manque psup:6330 (CUPGE, page Parcoursup vide). Aucun métier par décision (conception §4.5, K1 révisé 12012) : 0 sur 187, donc incomplètes si M reste exigé (écart E2 de la mesure du 12/10, à trancher) |
+| 8 | Écoles, bachelors, « autre », titres pro : 127 fiches ; jointure Idéo-Actions par UAI bruitée, FOR des titres pro | forte | à faire : 123 fiches principales sans métier (maths 15, info 108) |
+
+Fiches complètes au 12/10 (base 9b47dad5f5e5), quatre lectures, aucune choisie (exigences du 07/10 ou M non exigé pour
+les prépas ; I strict ou chiffre national accepté) :
+
+| Domaine | Fiches | 07/10, I strict | 07/10, national | Lots, I strict | Lots, national | Estimé 09/10 |
+|---|---|---|---|---|---|---|
+| maths | 559 | 24,9 % | 54,7 % | 57,6 % | 87,5 % | 96,8 % |
+| info | 1 409 | 50,0 % | 60,2 % | 50,2 % | 60,3 % | 92,2 % |
+| santé | 1 440 | 92,9 % | 92,9 % | 92,9 % | 92,9 % | 100 % |
+
+Le 09/10 (base 943d7a1d9d2d) : 25,1 / 47,3 / 38,6 %. Manques restants par catégorie et premier critère, dans et hors
+périmètre : `MESURE-2026-10-12.md`, section 5.
 
 Écart de départ (même fichier) : info 9 / 1 112 complètes (0,8 %), santé 0 / 1 440 ; après ce lot, état relu simulé :
 info 26,9 % complètes et 36,0 % avec un métier, santé 38,6 % et 44,4 % (`ETAT-lots-1-2.md`).
