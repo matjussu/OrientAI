@@ -21,9 +21,11 @@ une insertion étaient toutes des bachelors portant le taux du diplôme d'ingén
 (`docs/debouches/mesures/contrat.json`, C13).
 
 Leviers de falsification (jamais en usage normal), `ORIENTIA_SABOTAGE_INSERTION=` : `niveau_ignore` rebranche l'ancienne
-règle (aucun contrôle de niveau) ; `predecesseurs_coupes` (lot insertion) ne garde que le prédécesseur du CIEL (K0-1 doit
-rougir : 0 des 62 fiches santé) ; `voie_scolaire_en_apprentissage` (lot insertion) cherche un BTS en apprentissage dans
-la voie scolaire (la construction doit être refusée par T-APPRENTISSAGE).
+règle (aucun contrôle de niveau) ; `predecesseurs_coupes` (lot insertion) ne garde que le prédécesseur du CIEL (K0-1
+rougit : 0 des 62 fiches santé, mesuré le 12/10 sur 84659551). La garantie « jamais la voie scolaire pour un BTS en
+apprentissage » (K0-3) se falsifie sur la base construite (`graphe_debouches.saboter`, `apprentissage_vers_voie_scolaire`,
+T-APPRENTISSAGE) : un levier ici, mesuré le 12/10, arrêtait la construction sur un nœud créé deux fois, avant le contrôle,
+et ne prouvait donc pas T-APPRENTISSAGE.
 """
 from __future__ import annotations
 
@@ -56,7 +58,7 @@ TYPES_INSERSUP = {
 # Liste blanche : une filière détaillée inconnue n'est jamais tenue pour un cycle d'ingénieur.
 NIVEAU_INGENIEUR = frozenset({"Formation d'ingénieur Bac + 5"})
 NIVEAU_LIBELLE = {"Formation Bac + 3": "d'un bachelor (bac + 3)", "Formation Bac + 4": "d'une formation en bac + 4"}
-SABOTAGES = ("niveau_ignore", "predecesseurs_coupes", "voie_scolaire_en_apprentissage")
+SABOTAGES = ("niveau_ignore", "predecesseurs_coupes")
 
 # B17 (ordre 2026-10-08-1350, conception docs/couverture/b16_b17/CONCEPTION-b16-b17.md, section 2, go de Matteo 11869) :
 # le BTS CIEL remplace le BTS « systèmes numériques » (arrêté du 25/01/2023, art. 5 : 1re session du CIEL en 2025,
@@ -395,7 +397,7 @@ class CalculInsertion:
             raise ValueError("jeu InserJeunes CFA non fourni à CalculInsertion : une fiche BTS en apprentissage ne peut "
                              "pas être calculée")
         specialite = self._specialite(fiche)
-        index = self.inserjeunes if _sabotage() == "voie_scolaire_en_apprentissage" else self.cfa
+        index = self.cfa
         if specialite in PREDECESSEURS:
             return self._predecesseur(fiche, index, PREDECESSEURS[specialite],
                                       (RATTACHEMENT_CFA, RATTACHEMENT_CFA_PREDECESSEUR), "apprentissage")

@@ -675,6 +675,26 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
                       "n.libelle LIKE 'BTS systemes numeriques option a %' ORDER BY l.de", RATTACHEMENT_PREDECESSEUR)
         b = un("SELECT noeud_id FROM noeud WHERE libelle LIKE 'BTS systemes numeriques option b %' ORDER BY noeud_id")[0]
         con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers = ?", (b, de, vers))
+    elif nom == "apprentissage_vers_voie_scolaire":
+        # Lot insertion (K0-3) : la première fiche en apprentissage reliée au jeu CFA pointe une ligne de la voie scolaire.
+        de, vers = un("SELECT de, vers FROM lien WHERE regle_id = ? ORDER BY de", RATTACHEMENT_CFA)
+        scolaire = un("SELECT noeud_id FROM noeud WHERE noeud_id LIKE 'de:inserjeunes:%' ORDER BY noeud_id")[0]
+        con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers = ?", (scolaire, de, vers))
+    elif nom == "predecesseur_sante_croise":
+        # Lot insertion (K0-1) : une fiche Biologie médicale reliée à son ancien BTS pointe une ligne de l'ancien BTS
+        # Diététique (autre relation de l'arrêté du 27/11/2024).
+        de, vers = un("SELECT l.de, l.vers FROM lien l JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = "
+                      "'libelle_officiel_norme' AND b.valeur = 'ANALYSES DE BIOLOGIE MEDICALE' WHERE l.regle_id = ? "
+                      "ORDER BY l.de", RATTACHEMENT_PREDECESSEUR)
+        autre = un("SELECT noeud_id FROM identifiant WHERE systeme = 'libelle_officiel_norme' AND valeur = 'DIETETIQUE' "
+                   "AND noeud_id LIKE 'de:inserjeunes:%' ORDER BY noeud_id")[0]
+        con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers = ?", (autre, de, vers))
+    elif nom == "national_mention_etrangere":
+        # Lot insertion (K0-8) : une licence d'informatique reliée au national d'une autre mention.
+        de, vers = un("SELECT de, vers FROM lien WHERE regle_id = 'insersup_national_mention' AND vers = "
+                      "'nat:insersup:Licence générale:INFORMATIQUE' ORDER BY de")
+        con.execute("UPDATE lien SET vers = 'nat:insersup:Licence générale:MATHEMATIQUES' WHERE de = ? AND vers = ?",
+                    (de, vers))
     elif nom == "matrice":
         master = un("SELECT id FROM formation WHERE type = 'master' AND intitule LIKE '%nformatique%' ORDER BY id")[0]
         con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version) "
