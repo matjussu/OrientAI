@@ -174,3 +174,38 @@ moyen facturé de l'éclaireur insertion du 12/10 (0,4679 USD pour 17 tours).
 - B21 : voir D6.
 - Les intitulés Parcoursup longs : ce sont les noms officiels, ceux des cartes ; les raccourcir serait écrire un nom
   que la source ne porte pas.
+
+## 8. Phase 2 : code et preuve (go de Matteo 12154, D1 b, D2, D3 a, D4, D5 b, D6 a)
+
+Commit du code `2550cb50` ; `src_v2_sha` **3a3fc50237e5**, relevé sur `git archive` du commit (témoin : la même fonction
+redonne 395490e8e6d1 sur `git archive origin/main` 3882b0fd) ; base 9b47dad5f5e5, prompt 733f41e451a5 et corpus
+fd3d2ac321f1 inchangés, aucune variable. Inscrit dans `src/api/v2.py` (ATTENDU) et `docs/prod/empreintes_attendues.json`.
+
+| Correctif | Code | Levier |
+|---|---|---|
+| R1 (D1 b) | `designation.retirer(texte, noms)`, `en_position_de_nom`, `nom_carte` ; `pipeline._designer` passe les noms des seules fiches désignées | `nom_efface` |
+| R2 (D2) | groupe à séparateurs `,` `;` dans `designation.GROUPE` et `verificateur.rendre_citations_v06` | `separateurs_laisses` |
+| R3 (D3 a) | `verificateur.fusionner_sources` (blocs en liste et « Sources : a ; b ») appelé par `pipeline._fin` ; limite non redite si le texte dit déjà « se limite aux formations de ma base » | `sources_doublees`, `limite_redite` |
+| R4 (D4) | `pipeline._chaine_servie` dans `phrase_resultat` | `etiquette_compte` |
+
+**Rejeu à l'octet** (`mesures/rejeu_rendu.py`, `compare_rejeu.py`, bilan `mesures/bilan_phase2.json`) : les 1 925 tours
+archivés avec leur texte d'avant rendu passent par `Pipeline._fin` (la chaîne servie), outils rejoués sur la base de
+prod, une fois avec le code de `main` (copie `git archive`, hors de l'arbre de travail), une fois avec la branche.
+- **40 tours changent, exactement les attendus, 0 autre** : R1 16, R2 10, R3 15. Pour R3, l'attendu est lu sur le rendu
+  du code de `main` : il contient les 12 tours de la phase 1 et 3 de plus, des archives v2f et v2h dont le rendu
+  archivé, plus ancien, n'ajoutait pas son bloc et que la chaîne actuelle double.
+- Signatures de défaut sur le texte affiché : 45 tours avant, 14 après ; les 14 restants sont exactement les 14 faux
+  positifs « phrase creuse » de la phase 1, attribués au modèle et lus un par un (français correct).
+- **Leviers sur toutes les archives** : chacun change exactement les tours de sa famille et aucun autre (`nom_efface`
+  16, `separateurs_laisses` 10, `sources_doublees` 11, `limite_redite` 5), qui redeviennent identiques au rendu de
+  `main` (sauf ceux qu'un autre correctif touche aussi).
+- **R4** : les 121 appels distincts `metiers` et `suites` rejoués sur les deux arbres : 3 étiquettes changent
+  (sage-femme, kiné : « voie d'accès au métier trouvée » ; CUPGE psup:8340 : « suite déclarée par l'établissement »),
+  118 identiques.
+
+**Tests** : `tests/test_rendu_propre.py`, 38 tests ; 33 sans base (les tours réels des archives, levier par levier), 5
+avec la base de prod (la chaîne `_fin` entière sur un tour rejoué), sautés sans elle. Suite complète réseau coupé
+(`unshare -rn`, `lo` levé, rétention none, base 9b47dad5f5e5 dans le worktree) : 4 543 réussis, 72 ignorés, 63 échecs,
+tous `FileNotFoundError` sur des données brutes absentes du worktree neuf (zip Onisep et ROME, cartographie Parcoursup,
+`formations_etape_b2.json`) ; ces fichiers copiés (sans lien) depuis le worktree insertion, les 63 rejoués : 63 réussis.
+Soit 4 606 réussis, 0 échec dû au code.

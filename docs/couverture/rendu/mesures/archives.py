@@ -64,7 +64,8 @@ def _tour(fichier: Path, conv: str, rang: int, t: dict, version: str | None) -> 
         return {**base, "format": "multiversion", "version": t.get("version") or version, "rendu": t["answer"],
                 "etapes_fin": [], "brouillons": tr.get("brouillons") or [], "brute": tr.get("reponse_citee"),
                 "designee": tr.get("reponse_designee"), "outils": _outils(tr.get("outils")),
-                "designations_invalides": tr.get("designations_invalides")}
+                "designations_invalides": tr.get("designations_invalides"),
+                "ids_rendus_conversation": tr.get("ids_rendus_conversation")}
     rendu = t.get("reponse_rendue") or t.get("reponse")
     if not rendu:
         return None

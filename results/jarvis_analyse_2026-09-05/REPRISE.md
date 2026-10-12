@@ -16,6 +16,15 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 12/10/2026, soir : lot « rendu propre », phase 2 codée et prouvée par rejeu, rien en prod
+
+Go de Matteo 12154 (D1 b, D2, D3 a, D4, D5 b, D6 a). Code `2550cb50`, `src_v2_sha` 3a3fc50237e5 (git archive), base,
+prompt, corpus inchangés, aucune variable. Rejeu à l'octet de 1 925 tours (main contre branche, chaîne `_fin`) : 40
+tours changés, exactement les attendus (R1 16, R2 10, R3 15), 0 autre ; leviers vérifiés sur toutes les archives ;
+R4 : 3 étiquettes sur 121. 38 tests ; suite complète 4 606 réussis, 0 échec dû au code (63 échecs de données brutes
+absentes du worktree neuf, levés en copiant les fichiers). Détail : `docs/couverture/rendu/CONCEPTION-lot-rendu.md`,
+section 8. Reste : vérification de Jarvis, puis PR, procédure de prod (un merge seul), témoin d'image, prod sur go.
+
 ## 12/10/2026, soir : lot « rendu propre », phase 1 (mesure, causes, conception), rien en prod
 
 Ordre 2026-10-12-1535, go de Matteo 12151. Branche `feat/rendu-propre`, worktree `~/projets/OrientIA-wt-rendu`
