@@ -1,0 +1,176 @@
+{
+ "code": "/tmp/claude-1000/-home-matteo-linux-projets/c23a7211-6da7-439a-a41a-8d7f4672fd5c/scratchpad/rejeu_full/avant/src/v2/verificateur.py",
+ "sabotage": null,
+ "tours": [
+  {
+   "tour": "S1.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "S2.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "S3.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     22.0,
+     "pct"
+    ],
+    [
+     12.0,
+     "pct"
+    ],
+    [
+     100.0,
+     "effectif"
+    ]
+   ]
+  },
+  {
+   "tour": "S4.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     24.3,
+     "pct"
+    ]
+   ]
+  },
+  {
+   "tour": "S5.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     12.0,
+     "pct"
+    ],
+    [
+     22.0,
+     "pct"
+    ],
+    [
+     2022.0,
+     "effectif"
+    ]
+   ]
+  },
+  {
+   "tour": "S6.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     276.0,
+     "places"
+    ],
+    [
+     29.4,
+     "pct"
+    ]
+   ]
+  },
+  {
+   "tour": "S7.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     14.1,
+     "pct"
+    ],
+    [
+     2022.0,
+     "effectif"
+    ]
+   ]
+  },
+  {
+   "tour": "S8.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     29.4,
+     "pct"
+    ],
+    [
+     7.9,
+     "pct"
+    ],
+    [
+     4.2,
+     "pct"
+    ],
+    [
+     3.6,
+     "pct"
+    ],
+    [
+     2.4,
+     "pct"
+    ]
+   ]
+  },
+  {
+   "tour": "S9.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     2.4,
+     "pct"
+    ],
+    [
+     1.2,
+     "pct"
+    ]
+   ]
+  },
+  {
+   "tour": "S10.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "S11.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     6.0,
+     "pct"
+    ],
+    [
+     3.9,
+     "pct"
+    ],
+    [
+     48.4,
+     "pct"
+    ],
+    [
+     28.0,
+     "pct"
+    ]
+   ]
+  },
+  {
+   "tour": "S12.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     4.2,
+     "pct"
+    ],
+    [
+     4.4,
+     "pct"
+    ]
+   ]
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  }
+ ]
+}

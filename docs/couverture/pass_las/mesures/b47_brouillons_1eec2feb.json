@@ -1,0 +1,86 @@
+{
+ "code": "/tmp/claude-1000/-home-matteo-linux-projets/c23a7211-6da7-439a-a41a-8d7f4672fd5c/scratchpad/rejeu_full/apres/src/v2/verificateur.py",
+ "sabotage": null,
+ "tours": [
+  {
+   "tour": "S1.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "S2.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "S3.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     100.0,
+     "effectif"
+    ]
+   ]
+  },
+  {
+   "tour": "S4.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "S5.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     2022.0,
+     "effectif"
+    ]
+   ]
+  },
+  {
+   "tour": "S6.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "S7.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": [
+    [
+     2022.0,
+     "effectif"
+    ]
+   ]
+  },
+  {
+   "tour": "S8.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "S9.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "S10.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "S11.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "S12.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "texte_verifie": "brouillon",
+   "non_adosses": []
+  }
+ ]
+}
