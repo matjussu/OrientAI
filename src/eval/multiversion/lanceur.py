@@ -11,6 +11,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import statistics
 import threading
 import time
@@ -80,9 +81,14 @@ def charger_banc(nom: str) -> tuple[list[dict], str]:
 
 
 class Budget:
-    def __init__(self, dossier: Path, plafonds: dict[str, float] = PLAFONDS_USD):
+    def __init__(self, dossier: Path, plafonds: dict[str, float] = PLAFONDS_USD,
+                 reserves: dict[str, float] | None = None):
+        """`reserves` : réserve minimale par conversation et par fournisseur (banc de recette du 12/10, garde par
+        conversation à 0,26 USD au moins, la plus chère du vertical au 26/09) ; le garde réserve le maximum de cette
+        réserve et de la conversation la plus chère déjà vue."""
         self.chemin = dossier / "budget.json"
         self.plafonds = plafonds
+        self.reserves = dict(reserves or {})
         self.verrou = threading.Lock()
         self.etat = (json.loads(self.chemin.read_text()) if self.chemin.exists()
                      else {"plafonds_usd": plafonds, "depense_usd": {}, "max_conversation_usd": {},
@@ -92,9 +98,13 @@ class Budget:
         self.chemin.parent.mkdir(parents=True, exist_ok=True)
         self.chemin.write_text(json.dumps(self.etat, ensure_ascii=False, indent=1) + "\n")
 
+    def _reserve(self, f: str) -> float:
+        return max(self.etat["max_conversation_usd"].get(f, 0.0), self.reserves.get(f, 0.0))
+
     def cout_connu(self, fournisseurs: set[str]) -> bool:
         with self.verrou:
-            return all(f in self.etat["max_conversation_usd"] for f in fournisseurs if f in self.plafonds)
+            return all(f in self.etat["max_conversation_usd"] or f in self.reserves
+                       for f in fournisseurs if f in self.plafonds)
 
     def peut_jouer(self, fournisseurs: set[str], en_vol: int = 0) -> str | None:
         """None si la conversation suivante tient sous chaque plafond, les `en_vol` conversations déjà lancées
@@ -105,11 +115,10 @@ class Budget:
             for f in fournisseurs:
                 if f not in self.plafonds:
                     continue
-                prevu = (self.etat["depense_usd"].get(f, 0.0)
-                         + (en_vol + 1) * self.etat["max_conversation_usd"].get(f, 0.0))
+                prevu = self.etat["depense_usd"].get(f, 0.0) + (en_vol + 1) * self._reserve(f)
                 if prevu > self.plafonds[f]:
                     return (f"{f} : dépensé {self.etat['depense_usd'].get(f, 0.0):.3f} + conversation max "
-                            f"{self.etat['max_conversation_usd'].get(f, 0.0):.3f} > plafond {self.plafonds[f]}")
+                            f"{self._reserve(f):.3f} > plafond {self.plafonds[f]}")
         return None
 
     def ajouter_conversation(self, par_fournisseur: dict[str, float], non_mesures: int) -> None:
@@ -159,7 +168,8 @@ def _jouer_conversation(version, item: dict, banc: str) -> list[dict]:
                 raise vide
         except Exception as e:  # noqa: BLE001 - une panne n'arrête pas le banc, elle est gardée et comptée
             r = {"reponse": "", "sources": [], "source_positions": [], "usage": getattr(e, "usage", {}) or {},
-                 "trace": getattr(e, "trace", {}) or {}, "appels": getattr(e, "appels", None)}
+                 "trace": getattr(e, "trace", {}) or {}, "appels": getattr(e, "appels", None),
+                 "cout_facture_usd": getattr(e, "cout_facture_usd", None)}
             erreur = f"{type(e).__name__}: {e}\n{traceback.format_exc()[-800:]}"
         c, nm = cout(r.get("usage") or {})
         tours.append({"id": item["id"], "turn": turn, "persona": item["persona"], "domaine": item.get("domaine"),
@@ -168,16 +178,39 @@ def _jouer_conversation(version, item: dict, banc: str) -> list[dict]:
                       "banc": banc, "answer": r.get("reponse") or "", "sources": r.get("sources") or [],
                       "source_positions": r.get("source_positions") or [], "usage": r.get("usage") or {},
                       "appels": r.get("appels"), "cout_usd": round(c, 6), "non_mesures": nm,
+                      "cout_facture_usd": r.get("cout_facture_usd"),
                       "trace": r.get("trace") or {}, "model": r.get("modele")})
         history = history + [{"role": "user", "content": question},
                              {"role": "assistant", "content": r.get("reponse") or "(erreur)"}]
     return tours
 
 
+def _par_fournisseur(version, rec: dict) -> tuple[dict[str, float], int]:
+    """(coût du tour par fournisseur, appels non mesurés) pour le garde. Une version `GARDE_FACTUREE` (v2i, banc de recette
+    du 12/10) est gardée sur le coût facturé du tour (`comptage.cout_facture`, cache compté), un seul fournisseur par
+    construction ; un tour sans coût facturé compte « non mesuré », ce qui arrête le lanceur. Les autres versions : prix
+    publié, comme avant. Levier `ORIENTIA_SABOTAGE_LANCEUR=garde_tarif_plein` : le garde ignore le facturé (test)."""
+    nm = rec["non_mesures"]
+    if getattr(version, "GARDE_FACTUREE", False) and os.environ.get("ORIENTIA_SABOTAGE_LANCEUR") != "garde_tarif_plein":
+        fs = {fournisseur(m) for m in version.modeles}
+        if len(fs) != 1:
+            raise SystemExit(f"{version.nom} : garde facturé sur plusieurs fournisseurs ({sorted(fs)})")
+        if rec.get("cout_facture_usd") is None:
+            return {}, nm + 1
+        return {fs.pop(): rec["cout_facture_usd"]}, nm
+    par_f: dict[str, float] = {}
+    for modele, u in rec["usage"].items():
+        pin, pout = PRICES[modele]
+        f = fournisseur(modele)
+        par_f[f] = par_f.get(f, 0.0) + (u.get("entree", 0) * pin + u.get("sortie", 0) * pout) / 1e6
+    return par_f, nm
+
+
 def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=print,
           empreinte_attendue: dict | None = None, plafonds: dict[str, float] = PLAFONDS_USD,
-          budget_tag: str | None = None) -> dict:
-    """`budget_tag` : registre de budget d'un autre tag (l'essai à blanc compte dans le budget de la référence)."""
+          budget_tag: str | None = None, reserves: dict[str, float] | None = None) -> dict:
+    """`budget_tag` : registre de budget d'un autre tag (l'essai à blanc compte dans le budget de la référence).
+    `reserves` : réserve minimale par conversation (`Budget`)."""
     items, sha = charger_banc(banc)
     dossier = RESULTATS / tag
     dossier.mkdir(parents=True, exist_ok=True)
@@ -185,7 +218,7 @@ def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=pri
     empreinte = version.empreinte()
     if empreinte_attendue is not None and empreinte != empreinte_attendue:
         raise SystemExit(f"empreinte de {version.nom} différente de l'attendue :\n{empreinte}\n{empreinte_attendue}")
-    budget = Budget(RESULTATS / (budget_tag or tag), plafonds)
+    budget = Budget(RESULTATS / (budget_tag or tag), plafonds, reserves)
     if hasattr(version, "chauffer") and getattr(version, "chauffe", None) is None:
         budget.ajouter_hors_tours(f"chauffe {version.nom}", version.chauffer())
 
@@ -201,7 +234,7 @@ def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=pri
     fournisseurs = {fournisseur(m) for m in version.modeles}
     log(f"[{version.nom} x {banc}] {len(todo)} conversations à jouer ({len(faites)} déjà faites)")
 
-    arret, joues, erreurs, cout_run = None, 0, 0, 0.0
+    arret, joues, erreurs, cout_run, facture_run = None, 0, 0, 0.0, 0.0
     run_tours: list[dict] = []
     t0 = time.time()
     verrou = threading.Lock()
@@ -229,20 +262,22 @@ def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=pri
             en_cours.discard(fait)
             tours = fait.result()
             par_f: dict[str, float] = {}
+            non_mesures = 0
             for rec in tours:
                 fh.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
-                for modele, u in rec["usage"].items():
-                    pin, pout = PRICES[modele]
-                    f = fournisseur(modele)
-                    par_f[f] = par_f.get(f, 0.0) + (u.get("entree", 0) * pin + u.get("sortie", 0) * pout) / 1e6
+                pf, nm = _par_fournisseur(version, rec)
+                non_mesures += nm
+                for f, v in pf.items():
+                    par_f[f] = par_f.get(f, 0.0) + v
                 with verrou:
                     joues += 1
                     erreurs += bool(rec["error"])
                     cout_run += rec["cout_usd"]
+                    facture_run += rec.get("cout_facture_usd") or 0.0
                 log(f"  {'ERR' if rec['error'] else 'ok '} {rec['id']}.{rec['turn']} {rec['latency_s']}s "
                     f"{len(rec['answer'])}c fiches={len(rec['sources'])} {rec['cout_usd']:.4f}$")
             fh.flush()
-            budget.ajouter_conversation(par_f, sum(r["non_mesures"] for r in tours))
+            budget.ajouter_conversation(par_f, non_mesures)
             run_tours.extend(tours)
             # Arrêt propre à une version (v2 : pannes, garantie rouge ; CONTRAT-etape3 section 9).
             if arret is None and hasattr(version, "arret"):
@@ -252,6 +287,8 @@ def jouer(version, banc: str, tag: str, limite: list[str] | None = None, log=pri
     stats = {"at": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "version": version.nom,
              "banc": banc, "banc_sha256": sha, **code, "empreinte": empreinte, "tours_joues": joues,
              "erreurs": erreurs, "cout_usd": round(cout_run, 4), "secondes": round(time.time() - t0),
+             **({"cout_facture_usd": round(facture_run, 6), "garde": "facture"}
+                if getattr(version, "GARDE_FACTUREE", False) else {}),
              "arret": arret, "restantes": len(file) if arret else 0, "fichier": sortie.name}
     if est_v2(version.nom):
         # Amendement v1.1 du CONTRAT-etape4 : latence brute du run et vitesse de l'API, publiées ensemble.
