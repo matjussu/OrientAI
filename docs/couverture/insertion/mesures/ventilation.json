@@ -1,0 +1,713 @@
+{
+ "empreintes": {
+  "base": "3b0cd297de49",
+  "lycee": "54543bde79c2",
+  "cfa": "a768410bf8d6",
+  "insersup": "4845bf468226"
+ },
+ "prod_fiches_inserjeunes": {
+  "info|emploi": 90,
+  "info|poursuite seule": 169,
+  "sante|emploi": 10,
+  "sante|poursuite seule": 17
+ },
+ "sante_62": {
+  "ANALYSES DE BIOLOGIE MEDICALE|emploi": 31,
+  "DIETETIQUE|emploi": 22,
+  "DIETETIQUE|poursuite seule": 6,
+  "ANALYSES DE BIOLOGIE MEDICALE|poursuite seule": 3
+ },
+ "app_40": {
+  "emploi (+ poursuite)": 10,
+  "poursuite seule": 30
+ },
+ "app_40_detail": {
+  "psup_app:12467": [
+   "emploi (+ poursuite)",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "44.0",
+     "56.0",
+     "55.0"
+    ],
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ]
+   ]
+  ],
+  "psup_app:16504": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "29.0"
+    ]
+   ]
+  ],
+  "psup_app:16649": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "64.0"
+    ],
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ]
+   ]
+  ],
+  "psup_app:18864": [
+   "emploi (+ poursuite)",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "45.0",
+     "57.0",
+     "57.0"
+    ]
+   ]
+  ],
+  "psup_app:19359": [
+   "poursuite seule",
+   "A",
+   [
+    [
+     "systemes numeriques option a : informatique et reseaux",
+     "",
+     "",
+     "54.0"
+    ]
+   ]
+  ],
+  "psup_app:20062": [
+   "emploi (+ poursuite)",
+   "A",
+   [
+    [
+     "systemes numeriques option a : informatique et reseaux",
+     "72.0",
+     "60.0",
+     "31.0"
+    ]
+   ]
+  ],
+  "psup_app:20714": [
+   "poursuite seule",
+   "A",
+   [
+    [
+     "systemes numeriques option a : informatique et reseaux",
+     "",
+     "",
+     "64.0"
+    ]
+   ]
+  ],
+  "psup_app:22006": [
+   "poursuite seule",
+   "A",
+   [
+    [
+     "systemes numeriques option a : informatique et reseaux",
+     "",
+     "",
+     "52.0"
+    ]
+   ]
+  ],
+  "psup_app:23331": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "48.0"
+    ]
+   ]
+  ],
+  "psup_app:25741": [
+   "poursuite seule",
+   "A",
+   [
+    [
+     "systemes numeriques option a : informatique et reseaux",
+     "",
+     "",
+     "48.0"
+    ]
+   ]
+  ],
+  "psup_app:27407": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "72.0"
+    ]
+   ]
+  ],
+  "psup_app:28164": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ],
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "72.0"
+    ]
+   ]
+  ],
+  "psup_app:29486": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "67.0"
+    ],
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ]
+   ]
+  ],
+  "psup_app:29862": [
+   "emploi (+ poursuite)",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "80.0",
+     "60.0",
+     "50.0"
+    ]
+   ]
+  ],
+  "psup_app:29939": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ],
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "60.0"
+    ]
+   ]
+  ],
+  "psup_app:30035": [
+   "emploi (+ poursuite)",
+   null,
+   [
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "59.0",
+     "55.0",
+     "58.0"
+    ],
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "73.0"
+    ]
+   ]
+  ],
+  "psup_app:30122": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "54.0"
+    ],
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ]
+   ]
+  ],
+  "psup_app:30151": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "56.0"
+    ]
+   ]
+  ],
+  "psup_app:30340": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ],
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "43.0"
+    ]
+   ]
+  ],
+  "psup_app:30347": [
+   "poursuite seule",
+   "A",
+   [
+    [
+     "systemes numeriques option a : informatique et reseaux",
+     "",
+     "",
+     "57.0"
+    ]
+   ]
+  ],
+  "psup_app:31916": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "67.0"
+    ]
+   ]
+  ],
+  "psup_app:33179": [
+   "emploi (+ poursuite)",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "71.0",
+     "75.0",
+     "55.0"
+    ],
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ]
+   ]
+  ],
+  "psup_app:33434": [
+   "emploi (+ poursuite)",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "46.0",
+     "55.0",
+     "51.0"
+    ]
+   ]
+  ],
+  "psup_app:33570": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "60.0"
+    ]
+   ]
+  ],
+  "psup_app:33981": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "63.0"
+    ]
+   ]
+  ],
+  "psup_app:34019": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "65.0"
+    ],
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ]
+   ]
+  ],
+  "psup_app:34054": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "73.0"
+    ],
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ]
+   ]
+  ],
+  "psup_app:34119": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     "71.0"
+    ]
+   ]
+  ],
+  "psup_app:34744": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "64.0"
+    ],
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ]
+   ]
+  ],
+  "psup_app:35030": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "56.0"
+    ]
+   ]
+  ],
+  "psup_app:36612": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ],
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "73.0"
+    ]
+   ]
+  ],
+  "psup_app:36617": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "69.0"
+    ],
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ]
+   ]
+  ],
+  "psup_app:36725": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "44.0"
+    ]
+   ]
+  ],
+  "psup_app:40153": [
+   "emploi (+ poursuite)",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "39.0",
+     "61.0",
+     "48.0"
+    ]
+   ]
+  ],
+  "psup_app:40375": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     ""
+    ],
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "62.0"
+    ]
+   ]
+  ],
+  "psup_app:4202": [
+   "poursuite seule",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "",
+     "",
+     "54.0"
+    ]
+   ]
+  ],
+  "psup_app:43796": [
+   "poursuite seule",
+   "A",
+   [
+    [
+     "cybersecurite, informatique et reseaux, electronique, option a informatique et reseaux",
+     "",
+     "",
+     "52.0"
+    ]
+   ]
+  ],
+  "psup_app:9532": [
+   "emploi (+ poursuite)",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "71.0",
+     "67.0",
+     "77.0"
+    ],
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     "71.0"
+    ]
+   ]
+  ],
+  "psup_app:9941": [
+   "poursuite seule",
+   "A",
+   [
+    [
+     "systemes numeriques option a : informatique et reseaux",
+     "",
+     "",
+     "70.0"
+    ]
+   ]
+  ],
+  "psup_app:9948": [
+   "emploi (+ poursuite)",
+   null,
+   [
+    [
+     "services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux",
+     "46.0",
+     "62.0",
+     "64.0"
+    ],
+    [
+     "services informatiques aux organisations option b solutions logicielles et applications metiers",
+     "",
+     "",
+     "59.0"
+    ]
+   ]
+  ]
+ },
+ "licences": {
+  "maths|licence|dn:licence:MATHEMATIQUES|sans": 88,
+  "maths|licence_MIASHS|dn:licence:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES|sans": 30,
+  "info|double_licence|dn:licence:INFORMATIQUE|dn:licence:MATHEMATIQUES|sans": 13,
+  "maths|licence|dn:licence:MATHEMATIQUES PHYSIQUE CHIMIE INFORMATIQUE|sans": 1,
+  "maths|double_licence|dn:licence:MATHEMATIQUES|dn:licence:PHYSIQUE|sans": 7,
+  "maths|double_licence|dn:licence:ECONOMIE ET GESTION|dn:licence:MATHEMATIQUES|sans": 2,
+  "maths|double_licence|dn:licence:ECONOMIE|dn:licence:MATHEMATIQUES|sans": 5,
+  "maths|double_licence|dn:licence:MATHEMATIQUES|dn:licence:SCIENCES DE LA VIE|sans": 2,
+  "maths|double_licence|dn:licence:ECONOMIE ET GESTION|dn:licence:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES|sans": 3,
+  "maths|double_licence|dn:licence:MATHEMATIQUES|dn:licence:PHYSIQUE CHIMIE|sans": 1,
+  "maths|double_licence|dn:licence:ECONOMIE MATHEMATIQUES|sans": 1,
+  "maths|double_licence|dn:licence:MATHEMATIQUES SCIENCES DE LA VIE|sans": 1,
+  "maths|double_licence|dn:licence:MATHEMATIQUES PHYSIQUE ET SCIENCES POUR L INGENIEUR|sans": 2,
+  "info|double_licence|dn:licence:INFORMATIQUE MATHEMATIQUES|sans": 1,
+  "maths|double_licence|dn:licence:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES|sans": 1,
+  "maths|double_licence|dn:licence:MATHEMATIQUES|sans": 2,
+  "maths|double_licence|dn:licence:GESTION|dn:licence:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES|sans": 1,
+  "maths|double_licence|dn:licence:ECONOMIE|dn:licence:MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES|sans": 1,
+  "maths|double_licence|dn:licence:MATHEMATIQUES|dn:licence:SCIENCES BIOMEDICALES|sans": 1,
+  "maths|licence|dn:licence:MATHEMATIQUES|I": 2,
+  "info|licence|dn:licence:INFORMATIQUE|sans": 45,
+  "info|licence|dn:licence:INFORMATIQUE|I": 15,
+  "info|double_licence|dn:licence:INFORMATIQUE|dn:licence:SCIENCES DE LA VIE|sans": 1,
+  "info|double_licence||sans": 1,
+  "info|double_licence|dn:licence:INFORMATIQUE|dn:licence:LETTRES|sans": 1,
+  "info|double_licence|dn:licence:INFORMATIQUE SCIENCES DE LA VIE|sans": 2,
+  "info|double_licence|dn:licence:DROIT INFORMATIQUE|sans": 1,
+  "info|double_licence|dn:licence:ECONOMIE|dn:licence:INFORMATIQUE|sans": 1,
+  "info|double_licence|dn:licence:DROIT|dn:licence:INFORMATIQUE|sans": 1
+ },
+ "insersup_national_licence": {
+  "MATHEMATIQUES|2024": {
+   "nb_sortants_12": "193",
+   "nb_poursuivants_12": "2688",
+   "tx_sortants_en_emploi_sal_fr_6": "38.54",
+   "tx_sortants_en_emploi_sal_fr_12": "40.93",
+   "tx_sortants_en_emploi_sal_fr_18": "31.09",
+   "tx_sortants_en_emploi_stable_12": "48.1",
+   "salaire_q2_12": "nd"
+  },
+  "INFORMATIQUE|2024": {
+   "nb_sortants_12": "472",
+   "nb_poursuivants_12": "3855",
+   "tx_sortants_en_emploi_sal_fr_6": "28.6",
+   "tx_sortants_en_emploi_sal_fr_12": "37.92",
+   "tx_sortants_en_emploi_sal_fr_18": "33.47",
+   "tx_sortants_en_emploi_stable_12": "58.1",
+   "salaire_q2_12": "nd"
+  },
+  "Toute licence générale|2023": {
+   "nb_sortants_12": "23341",
+   "nb_poursuivants_12": "125036",
+   "tx_sortants_en_emploi_sal_fr_6": "49.58",
+   "tx_sortants_en_emploi_sal_fr_12": "53.37",
+   "tx_sortants_en_emploi_sal_fr_18": "49.39",
+   "tx_sortants_en_emploi_stable_12": "46.06",
+   "salaire_q2_12": "nd"
+  },
+  "INFORMATIQUE|2023": {
+   "nb_sortants_12": "387",
+   "nb_poursuivants_12": "3950",
+   "tx_sortants_en_emploi_sal_fr_6": "34.64",
+   "tx_sortants_en_emploi_sal_fr_12": "39.53",
+   "tx_sortants_en_emploi_sal_fr_18": "39.53",
+   "tx_sortants_en_emploi_stable_12": "61.44",
+   "salaire_q2_12": "nd"
+  },
+  "MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES|2023": {
+   "nb_sortants_12": "65",
+   "nb_poursuivants_12": "1297",
+   "tx_sortants_en_emploi_sal_fr_6": "23.08",
+   "tx_sortants_en_emploi_sal_fr_12": "29.23",
+   "tx_sortants_en_emploi_sal_fr_18": "29.23",
+   "tx_sortants_en_emploi_stable_12": "42.11",
+   "salaire_q2_12": "nd"
+  },
+  "Toute licence générale|2024": {
+   "nb_sortants_12": "24446",
+   "nb_poursuivants_12": "119476",
+   "tx_sortants_en_emploi_sal_fr_6": "48.81",
+   "tx_sortants_en_emploi_sal_fr_12": "53.2",
+   "tx_sortants_en_emploi_sal_fr_18": "48.75",
+   "tx_sortants_en_emploi_stable_12": "47.32",
+   "salaire_q2_12": "nd"
+  },
+  "MATHEMATIQUES|2023": {
+   "nb_sortants_12": "96",
+   "nb_poursuivants_12": "2767",
+   "tx_sortants_en_emploi_sal_fr_6": "38.95",
+   "tx_sortants_en_emploi_sal_fr_12": "40.62",
+   "tx_sortants_en_emploi_sal_fr_18": "38.54",
+   "tx_sortants_en_emploi_stable_12": "28.21",
+   "salaire_q2_12": "nd"
+  },
+  "MATHEMATIQUES ET INFORMATIQUE APPLIQUEES AUX SCIENCES HUMAINES ET SOCIALES|2024": {
+   "nb_sortants_12": "77",
+   "nb_poursuivants_12": "1156",
+   "tx_sortants_en_emploi_sal_fr_6": "38.96",
+   "tx_sortants_en_emploi_sal_fr_12": "41.56",
+   "tx_sortants_en_emploi_sal_fr_18": "27.27",
+   "tx_sortants_en_emploi_stable_12": "53.12",
+   "salaire_q2_12": "nd"
+  }
+ }
+}

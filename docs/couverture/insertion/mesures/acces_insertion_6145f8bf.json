@@ -1,0 +1,899 @@
+{
+ "code": "<git archive>/src/v2/outils.py",
+ "base": "bases/base_prod_3b0cd297de49.sqlite",
+ "cas": [
+  {
+   "type": "BM",
+   "formulation": "nom actuel",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "biologie médicale"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 14,
+    "DN28": 0,
+    "BM_tous": 14,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 20,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"intitule_contient\": \"biologie médicale\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n55 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:10062] BTS - Services - Biologie médicale | Lycée Marie Curie | Versailles : Places : 60 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 32 % (session 2025, S2)\n- [psup:10132] BTS - Services - Biologie médicale | Lycée de la Venise Verte | Niort : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 71 % (session 2025, S2)\n- [psup:10358] BUT - Génie biologique parcours biologie médicale et biotechnologie | I.U.T de Toulon | La Garde : Places : 55 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 29 % (session 2025, S2)\n- [psup:10401] BTS - Services - Biologie médicale | Lycée Costebelle | Hyères : Places : 28 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 39 % (session 2025, S2)\n- [psup:10684] BTS - Services - Biologie médicale | Lycée Raoul Dautry | Limoges : Places : 28 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 39 % (session 2025, S2)\n- [psup:11194] BTS - Services - Biologie médicale | Lycée Paul Eluard | Saint-Denis : Places : 45 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 22 % (session 2025, S2)\n- [psup:11428] BTS - Services - Biologie médicale | Lycée polyvalent de Cachan | Cachan : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 25 % (session 2025, S2)\n- [psup:11512] BUT - Génie biologique parcours biologie médicale et biotechnologie | I.U.T. de Créteil-Vitry - Site de Créteil- UPEC | Créteil : Places : 52 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 19 % (session 2025, S2)\n- [psup:11614] BTS - Services - Biologie médicale | Lycée Jean Monnet | Franconville : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 30 % (session 2025, S2)\n- [psup:11621] BUT - Génie biologique parcours biologie médicale et biotechnologie | I.U.T de Cergy-Pontoise - Site de Pontoise | Pontoise : Places : 54 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 14 % (session 2025, S2)\n- [psup:11789] BTS - Services - Biologie médicale | Lycée Bellevue | Fort-de-France : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 25 % (session 2025, S2)\n- [psup:11890] BTS - Services - Biologie médicale | Lycée Roland Garros | Le Tampon : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 25 % (session 2025, S2)\n- [psup:19856] BTS - Services - Biologie médicale | Lycée Emile Littré | Avranches : Places : 15 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 52 % (session 2025, S2)\n- [psup:2198] BTS - Services - Biologie médicale | Lycée Jules Ferry | Cannes : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 38 % (session 2025, S2)\n- [psup:24404] BUT - Génie biologique parcours biologie médicale et biotechnologie | I.U.T. de Bobigny - Université Sorbonne Paris Nord, Paris XIII (93) | Bobigny : Places : 28 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 9 % (session 2025, S2)\n- [psup:2456] BTS - Services - Biologie médicale | Lycée Docteur Lacroix | Narbonne : Places : 45 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 41 % (session 2025, S2)\n- [psup:2586] BTS - Services - Biologie médicale | Lycée Marie Curie | Marseille : Places : 48 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 31 % (session 2025, S2)\n- [psup:2662] BTS - Services - Biologie médicale | Lycée technologique privé Chimie et Biologie La Forbine | Marseille : Places : 75 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 65 % (session 2025, S2)\n- [psup:2855] BUT - Génie biologique parcours biologie médicale et biotechnologie | IUT GRAND OUEST NORMANDIE - Pôle de Caen - Site de Caen | Caen : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 37 % (session 2025, S2)\n- [psup:3056] BUT - Génie biologique parcours biologie médicale et biotechnologie | I.U.T. La Rochelle | La Rochelle : Places : 58 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 20 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  },
+  {
+   "type": "BM",
+   "formulation": "ancien nom",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "analyses de biologie médicale"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 0,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": true,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"intitule_contient\": \"analyses de biologie médicale\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n0 formation(s) trouvée(s)\n0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le numérique, la santé et les maths, et l'apprentissage seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas »."
+  },
+  {
+   "type": "BM",
+   "formulation": "sigle ancien « ABM »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BTS ABM"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 2,
+    "DN28": 0,
+    "BM_tous": 2,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 10,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10053] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Jules Ferry | Versailles (score 0.5)\n- [psup:10056] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Jules Ferry | Versailles (score 0.5)\n- [psup:10062] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée Marie Curie | Versailles (score 0.5)\n- [psup:10118] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée Saint Joseph | Bressuire (score 0.5)\n- [psup:10132] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée de la Venise Verte | Niort (score 0.5)\n- [psup:10135] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée de la Venise Verte | Niort (score 0.5)\n- [psup:10139] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Institut Catholique Supérieur Saint André | Niort (score 0.5)\n- [psup:10167] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée des Métiers Édouard Gand | Amiens (score 0.5)\n- [psup:10191] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Edouard Branly | Amiens (score 0.5)\n- [psup:10192] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Edouard Branly | Amiens (score 0.5)\n987 candidats ont le même score que le 10e, dont 977 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "type": "BM",
+   "formulation": "« BTS analyses de biologie médicale à Lyon »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BTS analyses de biologie médicale",
+    "commune": "Lyon"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 1,
+    "DN28": 0,
+    "BM_tous": 1,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 10,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:8217] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée La Martinière Duchère | Lyon (score 0.75)\n- [psup:8278] BUT - Génie biologique parcours biologie médicale et biotechnologie (spécialité Génie biologique parcours biologie médicale et biotechnologie) | IUT Lyon1 Site de Villeurbanne Doua | Villeurbanne (4,8 km) (score 0.5)\n- [psup:16136] BTS - Services - Prothésiste dentaire (spécialité Prothésiste dentaire) | Lycée Hector Guimard | Lyon (score 0.25)\n- [psup:19420] D.E manipulateur/trice en électroradiologie médicale | INSTITUT FORM CARRIERES SANTE HCL SECTEUR EST - MANIPULATEUR D'ELECTRORADIOLOGIE MEDICALE | Lyon (score 0.25)\n- [psup:22934] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux - Parcours Armée de Terre (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux) | Lycée Edouard Branly | Lyon (score 0.25)\n- [psup:26304] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée ORT | Lyon (score 0.25)\n- [psup:26525] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | CRESPA -SCIENCES U | Lyon (score 0.25)\n- [psup:27793] Licence - Portail Sciences de la vie - Majeure Biologie Mineure Humanités (majeure Sciences de la vie - Majeure Biologie Mineure Humanités) | Institut Catholique de Lyon | Lyon (score 0.25)\n- [psup:8184] CPGE - BCPST (voie BCPST (biologie, chimie, physique et sciences de la Terre)) | Lycée du Parc | Lyon (score 0.25)\n- [psup:8213] CPGE - TB (voie TB (technologie et biologie)) | Lycée La Martinière Duchère | Lyon (score 0.25)\n40 candidats ont le même score que le 10e, dont 32 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "type": "BM",
+   "formulation": "« BTS biologie médicale »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BTS biologie médicale"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 10,
+    "DN28": 0,
+    "BM_tous": 10,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 10,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10062] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée Marie Curie | Versailles (score 1.0)\n- [psup:10132] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée de la Venise Verte | Niort (score 1.0)\n- [psup:10401] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée Costebelle | Hyères (score 1.0)\n- [psup:10684] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée Raoul Dautry | Limoges (score 1.0)\n- [psup:11194] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée Paul Eluard | Saint-Denis (score 1.0)\n- [psup:11428] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée polyvalent de Cachan | Cachan (score 1.0)\n- [psup:11614] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée Jean Monnet | Franconville (score 1.0)\n- [psup:11789] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée Bellevue | Fort-de-France (score 1.0)\n- [psup:11890] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée Roland Garros | Le Tampon (score 1.0)\n- [psup:19856] BTS - Services - Biologie médicale (spécialité Biologie médicale) | Lycée Emile Littré | Avranches (score 1.0)\n36 candidats ont le même score que le 10e, dont 26 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "type": "BM",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS Biologie médicale"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 0,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Métiers de BTS biologie médicale : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS biologie médicale :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-2b380859]] technicien/ne biologiste (niveau d'accès au métier : bac + 2 ; sa fiche en cite 11)\n- [[m-1e0b8889]] technicien/ne d'analyses biomédicales (niveau d'accès au métier : bac + 2 ; sa fiche en cite 8)\n- [[m-62dd869d]] technicien/ne de recherche en biologie (niveau d'accès au métier : bac + 2 ; sa fiche en cite 14)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "type": "BM",
+   "formulation": "« ça mène où » (ancien nom)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS Analyses de biologie médicale"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 0,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['BTS biologie médicale', 'DTS Imagerie médicale et radiologie thérapeutique', \"diplôme d'État de manipulateur d'électroradiologie médicale\"]"
+  },
+  {
+   "type": "BM",
+   "formulation": "« technicien de laboratoire » (métier)",
+   "outil": "metiers",
+   "arguments": {
+    "metier": "technicien de laboratoire d'analyses médicales"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 0,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "« technicien de laboratoire d'analyses médicales » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après relecture : des licences, des masters, des doctorats, des BUT, des BTS, des certificats de spécialisation et des diplômes de santé). Métiers proches que je connais : [\"technicien/ne d'analyses biomédicales\"]."
+  },
+  {
+   "type": "BM",
+   "formulation": "« c'est quoi » fiche Marie Curie",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:10062",
+    "detail": true
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 1,
+    "DN28": 0,
+    "BM_tous": 1,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 1,
+   "dit_insertion": true,
+   "dit_manque": true,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "[fiche psup:10062] BTS - Services - Biologie médicale | spécialité Biologie médicale | Lycée Marie Curie | Versailles (Yvelines) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10062&typeBac=0&originePc=0\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Candidats classés par la formation : 806 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites\n- Candidats ayant choisi d'intégrer la formation : 60 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)\n- Candidats ayant postulé : 1821 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Candidats ayant pu recevoir une proposition d'admission : 579 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis\n- Droits d'inscription annuels : 0 euros (2026-2027, S3). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)\n- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Insertion professionnelle : non disponible (cumul 2023-2024, InserJeunes ne publie pas ce BTS pour ce lycée (effectif trop faible ou lycée hors dispositif)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Accès des terminales (general) : 31 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (pro) : 16 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (techno) : 52 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des admis dès l'ouverture de la phase principale : 2 % (session 2025, S5). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale\n- Part de boursiers : 26 % (session 2025, S5) ; 33 % (session 2024, S6) ; 38 % (session 2023, S7). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)\n- Part de filles : 68 % (session 2025, S5) ; 76 % (session 2024, S6) ; 75 % (session 2023, S7). Définition : Part des femmes parmi les admis\n- Part d'admis de la même académie : 91 % (session 2025, S5). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies\n- Part mention assez bien : 40 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention bien : 14 % (session 2025, S5) ; 9 % (session 2024, S6) ; 7 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part sans mention : 47 % (session 2025, S5). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien : 0 % (session 2025, S5) ; 0 % (session 2024, S6) ; 2 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien avec félicitations : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part de néo-bacheliers : 73 % (session 2025, S5). Définition : Libellé officiel : % d'admis néo bacheliers\n- Places : 60 places (session 2025, page relevée le 2026-09-25, S2) ; 60 places (session 2024, S6) ; 60 places (session 2023, S7). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac général : 33 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 8 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 59 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 32 % (session 2025, S5) ; 45 % (session 2024, S6) ; 44 % (session 2023, S7). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Candidats en phase principale : 1475 candidats (session 2024, S6) ; 1755 candidats (session 2023, S7). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 DEPP-DARES, jeu fr-en-inserjeunes-lycee_pro-formation-fine, BTS ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023"
+  },
+  {
+   "type": "DN",
+   "formulation": "nom actuel",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "diététique et nutrition"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 12,
+    "BM_tous": 0,
+    "DN_tous": 17,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 20,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"intitule_contient\": \"diététique et nutrition\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n49 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:10356] BUT - Génie biologique Parcours diététique et nutrition | I.U.T de Toulon | La Garde : Places : 26 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 36 % (session 2025, S2)\n- [psup:10658] BTS - Services - Diététique et nutrition | Lycée professionnel KYOTO | Poitiers : Places : 16 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 18 % (session 2025, S2)\n- [psup:10817] BTS - Services - Diététique et nutrition | Lycée Notre Dame Des Anges | Belfort : Places : 32 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 80 % (session 2025, S2)\n- [psup:11135] BTS - Services - Diététique et nutrition | Lycée Auffray | Clichy : Places : 38 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 33 % (session 2025, S2)\n- [psup:11510] BUT - Génie biologique Parcours diététique et nutrition | I.U.T. de Créteil-Vitry - Site de Créteil- UPEC | Créteil : Places : 26 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 24 % (session 2025, S2)\n- [psup:14703] BTS - Services - Diététique et nutrition | Lycée NEOSUP Ecole Maso | Perpignan : Places : 22 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:15945] BTS - Services - Diététique et nutrition | Lycée Jean Jaurès | Saint-Clément-de-Rivière : Places : 28 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 25 % (session 2025, S2)\n- [psup:17796] BTS - Services - Diététique et nutrition | Lycée des Métiers Édouard Gand | Amiens : Places : 18 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 28 % (session 2025, S2)\n- [psup:17892] BTS - Services - Diététique et nutrition | Lycée Marie Curie | Saint-Benoît : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 28 % (session 2025, S2)\n- [psup:18904] BTS - Services - Diététique et nutrition | Lycée Passy-Saint-Honoré | Paris : Places : 28 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:19740] BTS - Services - Diététique et nutrition | Lycée ATLANTIQUE | Luçon : Places : 18 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 38 % (session 2025, S2)\n- [psup:19826] BTS - Services - Diététique et nutrition | Lycée Jean Chaptal | Quimper : Places : 14 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 42 % (session 2025, S2)\n- [psup:20049] BTS - Services - Diététique et nutrition | Lycée des Métiers de l'Hôtellerie Guillaume TIREL | Paris : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 12 % (session 2025, S2)\n- [psup:20772] BTS - Services - Diététique et nutrition - Entièrement en distanciel | CNED | Grenoble : Places : 3400 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:2156] BTS - Services - Diététique et nutrition | Lycée Valery Larbaud | Cusset : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 31 % (session 2025, S2)\n- [psup:2242] BTS - Services - Diététique et nutrition | Lycée Sasserno | Nice : Places : 36 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 68 % (session 2025, S2)\n- [psup:23937] BTS - Services - Diététique et nutrition | Pôle de formations Pasteur | Bétheny : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 89 % (session 2025, S2)\n- [psup:24301] BTS - Services - Diététique et nutrition | Ecole technique privée EPSECO | Valence : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 86 % (session 2025, S2)\n- [psup:25279] BTS - Services - Diététique et nutrition | Lycée Sévigné | Tourcoing : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 36 % (session 2025, S2)\n- [psup:25433] BUT - Génie biologique Parcours diététique et nutrition | I.U.T de Sénart/Fontainebleau - Site Sénart - UPEC | Lieusaint : Places : 26 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 15 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  },
+  {
+   "type": "DN",
+   "formulation": "ancien nom",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "diététique"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 12,
+    "BM_tous": 0,
+    "DN_tous": 17,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 20,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": true,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"intitule_contient\": \"diététique\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n49 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup:10356] BUT - Génie biologique Parcours diététique et nutrition | I.U.T de Toulon | La Garde : Places : 26 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 36 % (session 2025, S2)\n- [psup:10658] BTS - Services - Diététique et nutrition | Lycée professionnel KYOTO | Poitiers : Places : 16 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 18 % (session 2025, S2)\n- [psup:10817] BTS - Services - Diététique et nutrition | Lycée Notre Dame Des Anges | Belfort : Places : 32 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 80 % (session 2025, S2)\n- [psup:11135] BTS - Services - Diététique et nutrition | Lycée Auffray | Clichy : Places : 38 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 33 % (session 2025, S2)\n- [psup:11510] BUT - Génie biologique Parcours diététique et nutrition | I.U.T. de Créteil-Vitry - Site de Créteil- UPEC | Créteil : Places : 26 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 24 % (session 2025, S2)\n- [psup:14703] BTS - Services - Diététique et nutrition | Lycée NEOSUP Ecole Maso | Perpignan : Places : 22 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:15945] BTS - Services - Diététique et nutrition | Lycée Jean Jaurès | Saint-Clément-de-Rivière : Places : 28 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 25 % (session 2025, S2)\n- [psup:17796] BTS - Services - Diététique et nutrition | Lycée des Métiers Édouard Gand | Amiens : Places : 18 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 28 % (session 2025, S2)\n- [psup:17892] BTS - Services - Diététique et nutrition | Lycée Marie Curie | Saint-Benoît : Places : 12 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 28 % (session 2025, S2)\n- [psup:18904] BTS - Services - Diététique et nutrition | Lycée Passy-Saint-Honoré | Paris : Places : 28 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 72 % (session 2025, S2)\n- [psup:19740] BTS - Services - Diététique et nutrition | Lycée ATLANTIQUE | Luçon : Places : 18 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 38 % (session 2025, S2)\n- [psup:19826] BTS - Services - Diététique et nutrition | Lycée Jean Chaptal | Quimper : Places : 14 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 42 % (session 2025, S2)\n- [psup:20049] BTS - Services - Diététique et nutrition | Lycée des Métiers de l'Hôtellerie Guillaume TIREL | Paris : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 12 % (session 2025, S2)\n- [psup:20772] BTS - Services - Diététique et nutrition - Entièrement en distanciel | CNED | Grenoble : Places : 3400 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 100 % (session 2025, S2)\n- [psup:2156] BTS - Services - Diététique et nutrition | Lycée Valery Larbaud | Cusset : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 31 % (session 2025, S2)\n- [psup:2242] BTS - Services - Diététique et nutrition | Lycée Sasserno | Nice : Places : 36 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 68 % (session 2025, S2)\n- [psup:23937] BTS - Services - Diététique et nutrition | Pôle de formations Pasteur | Bétheny : Places : 30 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 89 % (session 2025, S2)\n- [psup:24301] BTS - Services - Diététique et nutrition | Ecole technique privée EPSECO | Valence : Places : 40 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 86 % (session 2025, S2)\n- [psup:25279] BTS - Services - Diététique et nutrition | Lycée Sévigné | Tourcoing : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 36 % (session 2025, S2)\n- [psup:25433] BUT - Génie biologique Parcours diététique et nutrition | I.U.T de Sénart/Fontainebleau - Site Sénart - UPEC | Lieusaint : Places : 26 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 15 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  },
+  {
+   "type": "DN",
+   "formulation": "« BTS diététique Montpellier »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BTS diététique",
+    "commune": "Montpellier"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 1,
+    "BM_tous": 0,
+    "DN_tous": 1,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 10,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:15945] BTS - Services - Diététique et nutrition (spécialité Diététique et nutrition) | Lycée Jean Jaurès | Saint-Clément-de-Rivière (11,7 km) (score 1.0)\n- [psup:14233] BTS - Services - Prothésiste dentaire (spécialité Prothésiste dentaire) | Lycée Jean Mermoz | Montpellier (score 0.5)\n- [psup:37511] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | EPSI, Ecole privée en sciences informatiques | Montpellier (score 0.5)\n- [psup:4499] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Lycée Jean Mermoz | Montpellier (score 0.5)\n- [psup:4507] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée Jean Mermoz | Montpellier (score 0.5)\n- [psup:4526] BUT - Génie biologique Parcours diététique et nutrition (spécialité Génie biologique Parcours diététique et nutrition) | I.U.T de Montpellier-Sète - site de Montpellier - campus Occitanie | Montpellier (score 0.5)\n- [psup:45804] BTS - Services - Opticien-Lunetier (spécialité Opticien-Lunetier) | Lycée Jean Mermoz | Montpellier (score 0.5)\n- [psup_app:34519] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | CFA ICFA - Campus St François | Montpellier (score 0.5)\n- [psup_app:42518] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Diderot Education Montpellier (Cours Diderot - EDNH - EGPN) | Montpellier (score 0.5)\n- [psup_app:48200] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage (spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux) | Montpellier Ynov Campus | Montpellier (score 0.5)\n18 candidats ont le même score que le 10e, dont 9 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "type": "DN",
+   "formulation": "« BTS diététique et nutrition »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BTS diététique et nutrition"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 8,
+    "BM_tous": 0,
+    "DN_tous": 10,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 10,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:10658] BTS - Services - Diététique et nutrition (spécialité Diététique et nutrition) | Lycée professionnel KYOTO | Poitiers (score 1.0)\n- [psup:10817] BTS - Services - Diététique et nutrition (spécialité Diététique et nutrition) | Lycée Notre Dame Des Anges | Belfort (score 1.0)\n- [psup:11135] BTS - Services - Diététique et nutrition (spécialité Diététique et nutrition) | Lycée Auffray | Clichy (score 1.0)\n- [psup:14703] BTS - Services - Diététique et nutrition (spécialité Diététique et nutrition) | Lycée NEOSUP Ecole Maso | Perpignan (score 1.0)\n- [psup:15945] BTS - Services - Diététique et nutrition (spécialité Diététique et nutrition) | Lycée Jean Jaurès | Saint-Clément-de-Rivière (score 1.0)\n- [psup:17796] BTS - Services - Diététique et nutrition (spécialité Diététique et nutrition) | Lycée des Métiers Édouard Gand | Amiens (score 1.0)\n- [psup:17892] BTS - Services - Diététique et nutrition (spécialité Diététique et nutrition) | Lycée Marie Curie | Saint-Benoît (score 1.0)\n- [psup:18904] BTS - Services - Diététique et nutrition (spécialité Diététique et nutrition) | Lycée Passy-Saint-Honoré | Paris (score 1.0)\n- [psup:19740] BTS - Services - Diététique et nutrition (spécialité Diététique et nutrition) | Lycée ATLANTIQUE | Luçon (score 1.0)\n- [psup:19826] BTS - Services - Diététique et nutrition (spécialité Diététique et nutrition) | Lycée Jean Chaptal | Quimper (score 1.0)\n38 candidats ont le même score que le 10e, dont 28 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "type": "DN",
+   "formulation": "« ça mène où » (mention)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS Diététique et nutrition"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 0,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Métiers de BTS diététique et nutrition : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nBTS diététique et nutrition :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-79d0d201]] diététicien/ne (niveau d'accès au métier : bac + 2 ; sa fiche en cite 2)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "type": "DN",
+   "formulation": "« ça mène où » (ancien nom)",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "BTS Diététique"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 0,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "erreur : précise le niveau et la mention, ex. « master Actuariat » ou « licence Mathématiques », ou le diplôme de santé, ex. « BTS diététique et nutrition » ; diplômes proches dans ma base : ['BTS diététique et nutrition']"
+  },
+  {
+   "type": "DN",
+   "formulation": "« diététicien » (métier)",
+   "outil": "metiers",
+   "arguments": {
+    "metier": "diététicien"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 0,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Métier : diététicien/ne.\n[[f-b6895352]] niveau d'accès au métier (fiche Onisep) : bac + 2 (niveau d'études pour exercer, pas pour entrer en formation).\nFormation minimale (Onisep) : la fiche Onisep cite 2 formations minimales, dont 1 dans ma base ; liste limitée :\n- [[m-79d0d201]] « BTS diététique et nutrition » (38 formations de ce diplôme dans ma base)\n[[f-53d0b503]] voie d'accès (texte de la fiche Onisep) : « Après le bac Pour exercer ce métier, il faut être titulaire du BTS diététique et nutrition ou du BUT génie biologique, parcours diététique et nutrition. Ces deux diplômes se préparent après un bac général avec spécialités scientifiques, ou un bac ST2S (sciences et technologies de la santé et du social). Après le BTS, il est possible de poursuivre ses études en licence professionnelle ou en 3e année de BUT. Niveau bac + 2 BTS diététique et nutrition Niveau bac + 3 BUT génie biologique, parcours diététique et nutrition »\nSalaire : je n'ai pas de chiffre officiel de salaire pour ce métier."
+  },
+  {
+   "type": "DN",
+   "formulation": "« c'est quoi » fiche Jean Jaurès",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:15945",
+    "detail": true
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 1,
+    "BM_tous": 0,
+    "DN_tous": 1,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 1,
+   "dit_insertion": true,
+   "dit_manque": true,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "[fiche psup:15945] BTS - Services - Diététique et nutrition | spécialité Diététique et nutrition | Lycée Jean Jaurès | Saint-Clément-de-Rivière (Hérault) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=15945&typeBac=0&originePc=0\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Candidats classés par la formation : 673 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites\n- Candidats ayant choisi d'intégrer la formation : 28 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)\n- Candidats ayant postulé : 850 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Candidats ayant pu recevoir une proposition d'admission : 215 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis\n- Droits d'inscription annuels : 0 euros (2026-2027, S3). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)\n- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Insertion professionnelle : non disponible (cumul 2023-2024, InserJeunes ne publie pas ce BTS pour ce lycée (effectif trop faible ou lycée hors dispositif)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Accès des terminales (general) : 27 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (pro) : 34 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (techno) : 39 % (session 2025, S5). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des admis dès l'ouverture de la phase principale : 24 % (session 2025, S5). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale\n- Part de boursiers : 22 % (session 2025, S5) ; 31 % (session 2024, S6) ; 17 % (session 2023, S7). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)\n- Part de filles : 69 % (session 2025, S5) ; 79 % (session 2024, S6) ; 88 % (session 2023, S7). Définition : Part des femmes parmi les admis\n- Part d'admis de la même académie : 89 % (session 2025, S5). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies\n- Part mention assez bien : 33 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention bien : 17 % (session 2025, S5) ; 8 % (session 2024, S6) ; 28 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part sans mention : 50 % (session 2025, S5). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien : 0 % (session 2025, S5) ; 8 % (session 2024, S6) ; 6 % (session 2023, S7). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien avec félicitations : 0 % (session 2025, S5). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part de néo-bacheliers : 62 % (session 2025, S5). Définition : Libellé officiel : % d'admis néo bacheliers\n- Places : 28 places (session 2025, page relevée le 2026-09-25, S2) ; 28 places (session 2024, S6) ; 28 places (session 2023, S7). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac général : 53 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 4 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 43 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 25 % (session 2025, S5) ; 39 % (session 2024, S6) ; 26 % (session 2023, S7). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Candidats en phase principale : 732 candidats (session 2024, S6) ; 1087 candidats (session 2023, S7). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 DEPP-DARES, jeu fr-en-inserjeunes-lycee_pro-formation-fine, BTS ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S6 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023"
+  },
+  {
+   "type": "APP",
+   "formulation": "« BTS SIO en alternance »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "services informatiques aux organisations",
+    "apprentissage": true
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 3,
+    "lic163": 0
+   },
+   "fiches_rendues": 20,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"apprentissage\": true, \"intitule_contient\": \"services informatiques aux organisations\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n245 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup_app:10580] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Guy Chauvet | Loudun : Places : 18 places (session 2025, S1)\n- [psup_app:10789] BTS - Services - Services informatiques aux organisations - en apprentissage | Pôle Formation 58-89 (CFA industrie Auxerre) | Auxerre : Places : 20 places (session 2025, S1)\n- [psup_app:10806] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Condorcet | Belfort : Places : 18 places (session 2025, S1)\n- [psup_app:10888] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Parc de Vilgenis | Massy : Places : 12 places (session 2025, S1)\n- [psup_app:12467] BTS - Services - Services informatiques aux organisations - en apprentissage | POLE FORMATION UIMM OCCITANIE (CFAI) | Baillargues : Places : 24 places (session 2025, S1)\n- [psup_app:13208] BTS - Services - Services informatiques aux organisations - en apprentissage | Ecole Pratique- Antenne du CFA Interconsulaire Méditerranée | Marseille : Places : 20 places (session 2025, S1)\n- [psup_app:14313] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée professionnel Jacques Prevert | Combs-la-Ville : Places : 15 places (session 2025, S1)\n- [psup_app:14365] BTS - Services - Services informatiques aux organisations - en apprentissage | CFA FACULTE DES METIERS de l'Essonne | Massy : Places : 40 places (session 2025, S1)\n- [psup_app:14950] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée professionnel Paul Bert | Maisons-Alfort : Places : 16 places (session 2025, S1)\n- [psup_app:15570] BTS - Services - Services informatiques aux organisations - en apprentissage | PROMEO CFAI Picardie - Site de Compiègne | Venette : Places : 20 places (session 2025, S1)\n- [psup_app:16504] BTS - Services - Services informatiques aux organisations - en apprentissage | CFA - Société d'enseignement professionnel du rhône (SEPR) | Lyon : Places : 20 places (session 2025, S1)\n- [psup_app:16649] BTS - Services - Services informatiques aux organisations - en apprentissage | CFAI Loire-Drôme-Ardèche - Site de Saint-Etienne | Saint-Étienne : Places : 32 places (session 2025, S1)\n- [psup_app:16775] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Notre-Dame De Grace | Maubeuge : Places : 12 places (session 2025, S1)\n- [psup_app:17020] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Eugène JAMOT | Aubusson : Places : 3 places (session 2025, S1)\n- [psup_app:17269] BTS - Services - Services informatiques aux organisations - en apprentissage | LPO LYCEE DES METIERS ALGOUD - LAFFEMAS | Valence : Places : 14 places (session 2025, S1)\n- [psup_app:17282] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Auffray | Clichy : Places : 15 places (session 2025, S1)\n- [psup_app:17310] BTS - Services - Services informatiques aux organisations - en apprentissage | UTEC Avon- Fontainebleau | Avon : Places : 30 places (session 2025, S1)\n- [psup_app:17524] BTS - Services - Services informatiques aux organisations - en apprentissage | IFA - CFA DE LA CCI ALSACE | Strasbourg : Places : 23 places (session 2025, S1)\n- [psup_app:17651] BTS - Services - Services informatiques aux organisations - en apprentissage | CFSA CAMPUS CENTRE CCI INDRE | Châteauroux : Places : 20 places (session 2025, S1)\n- [psup_app:18482] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Marie Curie | Tarbes : Places : 4 places (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025"
+  },
+  {
+   "type": "APP",
+   "formulation": "« BTS SIO en alternance à Paris »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "services informatiques",
+    "apprentissage": true,
+    "communes": [
+     "Paris"
+    ]
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 6,
+    "lic163": 0
+   },
+   "fiches_rendues": 20,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": true,
+   "dit_ancien_nom": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"apprentissage\": true, \"communes\": [\"75056\"], \"intitule_contient\": \"services informatiques\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n27 formation(s) trouvée(s), liste tronquée aux 20 premières\n- [psup_app:18864] BTS - Services - Services informatiques aux organisations - en apprentissage | INSTA | Paris : Places : 120 places (session 2025, S1)\n- [psup_app:25866] BTS - Services - Services informatiques aux organisations - en apprentissage | Lycée Fenelon Sup La Plaine Monceau | Paris : Places : 30 places (session 2025, S1)\n- [psup_app:29939] BTS - Services - Services informatiques aux organisations - en apprentissage | INSTA | Paris : Places : 120 places (session 2025, S1)\n- [psup_app:31916] BTS - Services - Services informatiques aux organisations - en apprentissage | OF-CFA Schola Nova | Paris : Places : 20 places (session 2025, S1)\n- [psup_app:35030] BTS - Services - Services informatiques aux organisations - en apprentissage | OF-CFA APEP SUP | Paris : Places : 30 places (session 2025, S1)\n- [psup_app:36725] BTS - Services - Services informatiques aux organisations - en apprentissage | Ingetis Ecole d'Ingénierie Informatique | Paris : Places : 100 places (session 2025, S1)\n- [psup_app:37354] BTS - Services - Services informatiques aux organisations - en apprentissage | Of-Cfa Institut du Marais Charlemagne Polles | Paris : Places : 12 places (session 2025, S1)\n- [psup_app:38783] BTS - Services - Services informatiques aux organisations - en apprentissage | EC SUP DE COMMERCE ET GESTION | Paris : Places : 60 places (session 2025, S1)\n- [psup_app:38914] BTS - Services - Services informatiques aux organisations - en apprentissage | AURLOM BTS+ | Paris : Places : 60 places (session 2025, S1)\n- [psup_app:39520] BTS - Services - Services informatiques aux organisations - en apprentissage | ESTIAM | Paris : Places : 56 places (session 2025, S1)\n- [psup_app:39535] BTS - Services - Services informatiques aux organisations - en apprentissage | PSTB-Paris School of Technology and Business | Paris : Places : 30 places (session 2025, S1)\n- [psup_app:40153] BTS - Services - Services informatiques aux organisations - en apprentissage | ITIC Paris | Paris : Places : 25 places (session 2025, S1)\n- [psup_app:40604] BTS - Services - Services informatiques aux organisations - en apprentissage | Of-Cfa Elysées Apprentissage | Paris : Places : 45 places (session 2025, S1)\n- [psup_app:42497] BTS - Services - Services informatiques aux organisations - en apprentissage | Diderot Education Paris (Cours Diderot - EDNH - EGPN) | Paris : Places : 20 places (session 2025, S1)\n- [psup_app:43828] BTS - Services - Services informatiques aux organisations - en apprentissage | ORGANISME FORMATION-CFA DORANCO ESPACE MULTIMEDIA | Paris : Places : 24 places (session 2025, S1)\n- [psup_app:44153] BTS - Services - Services informatiques aux organisations - en apprentissage | Ecole Européenne des Métiers de l'Internet | Paris : Places : 30 places (session 2025, S1)\n- [psup_app:44158] BTS - Services - Services informatiques aux organisations - en apprentissage | Of-Cfa Elysées Apprentissage | Paris : Places : 45 places (session 2025, S1)\n- [psup_app:44802] BTS - Services - Services informatiques aux organisations - en apprentissage | Of-Cfa International Business Software Global Services | Paris : Places : 100 places (session 2025, S1)\n- [psup_app:44916] BTS - Services - Services informatiques aux organisations - en apprentissage | First Avenir | Paris : Places : 40 places (session 2025, S1)\n- [psup_app:45438] BTS - Services - Services informatiques aux organisations - en apprentissage | Ecole IRIS - Institut des Ressources Informatiques Supérieur | Paris : Places : 30 places (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025"
+  },
+  {
+   "type": "APP",
+   "formulation": "« BTS CIEL en apprentissage à Rennes »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "cybersécurité",
+    "apprentissage": true,
+    "communes": [
+     "Rennes"
+    ]
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 1,
+    "lic163": 0
+   },
+   "fiches_rendues": 2,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"apprentissage\": true, \"communes\": [\"35238\"], \"intitule_contient\": \"cybersécurité\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n2 formation(s) trouvée(s)\n- [psup_app:43796] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage | CFA du Groupe AFTEC - Rennes | Rennes : Places : 3 places (session 2025, S1)\n- [psup_app:49281] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage | Ynov Campus - Rennes | Rennes : Places : 20 places (session 2025, S1)\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025"
+  },
+  {
+   "type": "APP",
+   "formulation": "« BTS SIO alternance Lyon »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BTS SIO en alternance",
+    "commune": "Lyon"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 3,
+    "lic163": 0
+   },
+   "fiches_rendues": 17,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "les 17 candidats les plus proches, tous à égalité au meilleur score, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:26304] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée ORT | Lyon (score 0.67)\n- [psup:26525] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | CRESPA -SCIENCES U | Lyon (score 0.67)\n- [psup:8223] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée La Martinière Duchère | Lyon (score 0.67)\n- [psup:8310] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Institution des Chartreux | Lyon (score 0.67)\n- [psup:8318] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | ICOF - Campus Lyon Saint Irénée | Lyon (score 0.67)\n- [psup_app:16504] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | CFA - Société d'enseignement professionnel du rhône (SEPR) | Lyon (score 0.67)\n- [psup_app:29486] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | SCIENCES-U LYON | Lyon (score 0.67)\n- [psup_app:33453] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Isitech - Isicom | Lyon (score 0.67)\n- [psup_app:42521] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Diderot Education Lyon (Cours Diderot - EDNH - EGPN) | Lyon (score 0.67)\n- [psup_app:43779] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Doranco Espace Multimedia Lyon | Lyon (score 0.67)\n- [psup_app:48714] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Y-NOV LYON | Lyon (score 0.67)\n- [psup_app:49872] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Ecole technique supérieure privée My Digital School | Lyon (score 0.67)\n- [psup_app:30035] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | CFA AFIP | Villeurbanne (4,2 km) (score 0.67)\n- [psup:25406] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée LES CHASSAGNES | Oullins-Pierre-Bénite (4,4 km) (score 0.67)\n- [psup_app:49988] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | SOLEMN | Oullins-Pierre-Bénite (5,0 km) (score 0.67)\n- [psup:8545] BTS - Services - Services informatiques aux organisations (spécialité Services informatiques aux organisations) | Lycée Jacques Brel | Vénissieux (7,9 km) (score 0.67)\n- [psup_app:49392] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Ecole technique supérieure privée Sup'Etixs | Décines-Charpieu (11,4 km) (score 0.67)"
+  },
+  {
+   "type": "APP",
+   "formulation": "« BTS SIO apprentissage CERFAL »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "BTS SIO apprentissage Cerfal"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 2,
+    "lic163": 0
+   },
+   "fiches_rendues": 10,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup_app:9532] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | CERFAL-UFA Campus Montsouris | Paris (score 1.0)\n- [psup_app:10580] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Lycée Guy Chauvet | Loudun (score 0.75)\n- [psup_app:10789] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Pôle Formation 58-89 (CFA industrie Auxerre) | Auxerre (score 0.75)\n- [psup_app:10806] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Lycée Condorcet | Belfort (score 0.75)\n- [psup_app:10888] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Lycée Parc de Vilgenis | Massy (score 0.75)\n- [psup_app:12467] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | POLE FORMATION UIMM OCCITANIE (CFAI) | Baillargues (score 0.75)\n- [psup_app:13208] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Ecole Pratique- Antenne du CFA Interconsulaire Méditerranée | Marseille (score 0.75)\n- [psup_app:14313] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Lycée professionnel Jacques Prevert | Combs-la-Ville (score 0.75)\n- [psup_app:14365] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | CFA FACULTE DES METIERS de l'Essonne | Massy (score 0.75)\n- [psup_app:14950] BTS - Services - Services informatiques aux organisations - en apprentissage (spécialité Services informatiques aux organisations) | Lycée professionnel Paul Bert | Maisons-Alfort (score 0.75)\n244 candidats ont le même score que le 10e, dont 235 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "type": "APP",
+   "formulation": "« ça mène où » fiche CERFAL",
+   "outil": "metiers",
+   "arguments": {
+    "id": "psup_app:9532"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 1,
+    "lic163": 0
+   },
+   "fiches_rendues": 1,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Métiers de [psup_app:9532] BTS - Services - Services informatiques aux organisations - en apprentissage : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nLa fiche Parcoursup ne précise pas l'option : métiers de chaque option du diplôme.\nBTS services informatiques aux organisations option A solutions d'infrastructure, systèmes et réseaux :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-88171515]] administrateur/trice de réseaux (niveau d'accès au métier : bac + 2 ; sa fiche en cite 29)\n- [[m-baa6855f]] hotliner/euse (téléassistant/e en informatique) (niveau d'accès au métier : bac + 2 ; sa fiche en cite 8)\n- [[m-6f34be26]] technicien/ne de maintenance en informatique (niveau d'accès au métier : bac ou équivalent ; sa fiche en cite 18)\n- [[m-4e793d93]] technicien/ne télécoms et réseaux (niveau d'accès au métier : bac + 2 ; sa fiche en cite 15)\nBTS services informatiques aux organisations option B solutions logicielles et applications métiers :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-dc01573f]] développeur/euse informatique (niveau d'accès au métier : bac + 2 ; sa fiche en cite 26)\n- [[m-3e0c7753]] intégrateur/trice web (niveau d'accès au métier : bac + 2 ; sa fiche en cite 8)\n- [[m-0e8864c4]] testeur/euse en informatique (niveau d'accès au métier : bac + 2 ; sa fiche en cite 14)\n- [[m-26c1a141]] webmestre (administrateur/trice de site) (niveau d'accès au métier : bac + 2 ; sa fiche en cite 16)\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "type": "APP",
+   "formulation": "fiche CERFAL (taux d'emploi CFA)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup_app:9532",
+    "detail": true
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 1,
+    "lic163": 0
+   },
+   "fiches_rendues": 1,
+   "dit_insertion": true,
+   "dit_manque": true,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "[fiche psup_app:9532] BTS - Services - Services informatiques aux organisations - en apprentissage | spécialité Services informatiques aux organisations | CERFAL-UFA Campus Montsouris | Paris (Paris) | Privé | formation sélective | en apprentissage | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9532&typeBac=0&originePc=0\n- Gratuit pour l'apprenti : oui (version en vigueur depuis le 3 août 2023, S1). Définition : Gratuit pour l'apprenti (détail du coût, présent seulement quand la source le publie)\n- Texte publié par la source : La formation est gratuite pour l'apprenti et pour son représentant légal. (version en vigueur depuis le 3 août 2023, S1). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)\n- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Insertion professionnelle : non disponible (l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Places : 20 places (session 2025, S3). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Propositions d'admission : 3 propositions (session 2025, S3). Définition : Nombre total de propositions d'admission faites par la formation. Ne dit pas : Le nombre d'admis : une proposition peut être refusée\n- Refus après examen du dossier : 69 candidats (session 2025, S3). Définition : Refus après examen du dossier (jeu Parcoursup apprentissage, session 2025)\n- Refus faute de place : 0 candidats (session 2025, S3). Définition : Refus faute de place (jeu Parcoursup apprentissage, session 2025)\n- Candidats en recherche de contrat : 220 candidats (session 2025, S3). Définition : Candidats en recherche de contrat (jeu Parcoursup apprentissage, session 2025)\n- Candidats (vœux) : 292 candidats (session 2025, S3). Définition : Libellé officiel : effectif total des candidats pour une formation. Ne dit pas : L'intérêt réel : un candidat fait jusqu'à 10 vœux\nSources : S1 Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025"
+  },
+  {
+   "type": "APP",
+   "formulation": "fiche Sciences-U (poursuite seule CFA)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup_app:29486",
+    "detail": true
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 1,
+    "lic163": 0
+   },
+   "fiches_rendues": 1,
+   "dit_insertion": true,
+   "dit_manque": true,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "[fiche psup_app:29486] BTS - Services - Services informatiques aux organisations - en apprentissage | spécialité Services informatiques aux organisations | SCIENCES-U LYON | Lyon (Rhône) | Privé | formation sélective | en apprentissage | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=29486&typeBac=0&originePc=0\n- Gratuit pour l'apprenti : oui (version en vigueur depuis le 3 août 2023, S1). Définition : Gratuit pour l'apprenti (détail du coût, présent seulement quand la source le publie)\n- Texte publié par la source : La formation est gratuite pour l'apprenti et pour son représentant légal. (version en vigueur depuis le 3 août 2023, S1). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)\n- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Insertion professionnelle : non disponible (l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Places : 30 places (session 2025, S3). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Propositions d'admission : 1 propositions (session 2025, S3). Définition : Nombre total de propositions d'admission faites par la formation. Ne dit pas : Le nombre d'admis : une proposition peut être refusée\n- Refus après examen du dossier : 52 candidats (session 2025, S3). Définition : Refus après examen du dossier (jeu Parcoursup apprentissage, session 2025)\n- Refus faute de place : 0 candidats (session 2025, S3). Définition : Refus faute de place (jeu Parcoursup apprentissage, session 2025)\n- Candidats en recherche de contrat : 136 candidats (session 2025, S3). Définition : Candidats en recherche de contrat (jeu Parcoursup apprentissage, session 2025)\n- Candidats (vœux) : 189 candidats (session 2025, S3). Définition : Libellé officiel : effectif total des candidats pour une formation. Ne dit pas : L'intérêt réel : un candidat fait jusqu'à 10 vœux\nSources : S1 Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025"
+  },
+  {
+   "type": "APP",
+   "formulation": "fiche CIEL UIMM (SN prédécesseur CFA)",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup_app:20062",
+    "detail": true
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 1,
+    "lic163": 0
+   },
+   "fiches_rendues": 1,
+   "dit_insertion": true,
+   "dit_manque": true,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "[fiche psup_app:20062] BTS - Production - Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux - en apprentissage | spécialité Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux | POLE FORMATION UIMM OCCITANIE (CFAI) | Baillargues (Hérault) | Privé | formation sélective | en apprentissage | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=20062&typeBac=0&originePc=0\n- Gratuit pour l'apprenti : oui (version en vigueur depuis le 3 août 2023, S1). Définition : Gratuit pour l'apprenti (détail du coût, présent seulement quand la source le publie)\n- Texte publié par la source : La formation est gratuite pour l'apprenti et pour son représentant légal. (version en vigueur depuis le 3 août 2023, S1). Définition : Texte publié par la source (détail du coût, présent seulement quand la source le publie)\n- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Insertion professionnelle : non disponible (l'insertion des formations en apprentissage n'est pas dans les jeux ouverts utilisés (InserJeunes lycée ne couvre que la voie scolaire)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Places : 14 places (session 2025, S3). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Propositions d'admission : 1 propositions (session 2025, S3). Définition : Nombre total de propositions d'admission faites par la formation. Ne dit pas : Le nombre d'admis : une proposition peut être refusée\n- Refus après examen du dossier : 0 candidats (session 2025, S3). Définition : Refus après examen du dossier (jeu Parcoursup apprentissage, session 2025)\n- Refus faute de place : 0 candidats (session 2025, S3). Définition : Refus faute de place (jeu Parcoursup apprentissage, session 2025)\n- Candidats en recherche de contrat : 173 candidats (session 2025, S3). Définition : Candidats en recherche de contrat (jeu Parcoursup apprentissage, session 2025)\n- Candidats (vœux) : 174 candidats (session 2025, S3). Définition : Libellé officiel : effectif total des candidats pour une formation. Ne dit pas : L'intérêt réel : un candidat fait jusqu'à 10 vœux\nSources : S1 Code du travail, article L6211-1 (version en vigueur depuis le 3 août 2023), Légifrance ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025"
+  },
+  {
+   "type": "LIC",
+   "formulation": "« licence maths Rennes »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "types": [
+     "licence"
+    ],
+    "domaines": [
+     "maths"
+    ],
+    "communes": [
+     "Rennes"
+    ]
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 3
+   },
+   "fiches_rendues": 4,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"domaines\": [\"maths\"], \"communes\": [\"35238\"]}\n3 formation(s) trouvée(s)\nPar type : licence 3\n- [psup:19164] Licence - Mathématiques - Parcours DEFI Mathématiques | Université de Rennes (EPE) | Rennes : Places : 48 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 62 % (session 2025, S2)\n- [psup:19305] Licence - Portail Portail Mathématiques et applications | Université de Rennes (EPE) | Rennes : Places : 175 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 98 % (session 2025, S2)\n- [psup:4755] Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales | Université de Rennes 2 | Rennes : Places : 130 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 99 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025\nLAS (licences avec accès santé) rangées en maths en domaine SECONDAIRE (la licence est de cette discipline, l'accès santé en plus), non comptées ci-dessus : 1.\n- [psup:28719] Licence - Portail Portail Mathématiques et applications (majeure Portail Mathématiques et applications) | Université de Rennes (EPE) | Rennes"
+  },
+  {
+   "type": "LIC",
+   "formulation": "« licence info Créteil »",
+   "outil": "trouver_formation",
+   "arguments": {
+    "texte": "licence informatique",
+    "commune": "Créteil"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 2
+   },
+   "fiches_rendues": 10,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:11477] Double licence - Mathématiques / Informatique - Mathématiques et Informatique (mention Mathématiques) | Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12) | Créteil (score 1.0)\n- [psup:14513] Licence - Double diplôme - Licence Economie et gestion - Double diplôme Licence Informatique et management et Diplôme universitaire Innovation et cybersécurité (mention Economie et gestion) | Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12) | Créteil (score 1.0)\n- [psup:23855] Licence - Informatique (mention Informatique) | Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12) | Créteil (score 1.0)\n- [psup:32602] Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales (majeure Mathématiques et informatique appliquées aux sciences humaines et sociales) | Université Paris Cité | Paris (7,0 km) (score 1.0)\n- [psup:9347] Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales (mention Mathématiques et informatique appliquées aux sciences humaines et sociales) | Université Paris Cité | Paris (7,0 km) (score 1.0)\n- [psup:24026] Double licence - Langues, littératures et civilisations étrangères et régionales / Informatique - Double licence Informatique-Japonais - Campus Grands Moulins (mention Langues, littératures et civilisations étrangères et régionales) | Université Paris Cité | Paris (7,1 km) (score 1.0)\n- [psup:23564] Double licence - Informatique / Sciences de la vie - Double licence Informatique - Biologie - Campus Grands Moulins (mention Informatique) | Université Paris Cité | Paris (7,2 km) (score 1.0)\n- [psup:47242] Double licence - Informatique / Mathématiques - Mathématiques et informatique fondamentales - Campus Grands Moulins (mention Informatique) | Université Paris Cité | Paris (7,2 km) (score 1.0)\n- [psup:47254] Licence - Informatique - Parcours Informatique fondamentale - Campus Grands Moulins (mention Informatique) | Université Paris Cité | Paris (7,2 km) (score 1.0)\n- [psup:24139] Licence - Sciences du langage - Parcours Sciences du langage mineures au choix (Lettres ou Didactique du français langue étrangère et secondes ou Langues ou Informatique ou Renforcée ou Langues régionales) (mention Sciences du langage) | Université Sorbonne Nouvelle Paris 3 | Paris (7,9 km) (score 1.0)\n29 candidats ont le même score que le 10e, dont 19 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé)."
+  },
+  {
+   "type": "LIC",
+   "formulation": "« licence MIASHS »",
+   "outil": "chercher_formations",
+   "arguments": {
+    "intitule_contient": "MIASHS"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 5
+   },
+   "fiches_rendues": 10,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Filtres appliqués : {\"session\": \"2025\", \"intitule_contient\": \"MIASHS\", \"intitule_regle\": \"chaque mot du motif commence un mot de l'intitulé ; sigles dépliés\"}\n10 formation(s) trouvée(s)\n- [psup:15196] Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS | Université Paul Valery - Montpellier 3 | Montpellier : Places : 110 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 75 % (session 2025, S2)\n- [psup:24465] Double licence - Economie et gestion / Mathématiques et informatique appliquées aux sciences humaines et sociales - Double Licence mention Economie et gestion [Economie] - mention MIASHS [Mathématiques] | Université Paris Nanterre | Nanterre : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 35 % (session 2025, S2)\n- [psup:27233] Double licence - Economie et gestion / Mathématiques et informatique appliquées aux sciences humaines et sociales - Double Licence mention Economie et gestion [Gestion] - mention MIASHS [Informatique] | Université Paris Nanterre | Nanterre : Places : 35 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 10 % (session 2025, S2)\n- [psup:28894] Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS | Université Paul Valery - Montpellier 3 | Montpellier : Places : 10 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 62 % (session 2025, S2)\n- [psup:32005] Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS) | Université Grenoble Alpes | Saint-Martin-d'Hères : Places : 90 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 98 % (session 2025, S2)\n- [psup:32007] Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS) | Université Grenoble Alpes | Saint-Martin-d'Hères : Places : 10 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 58 % (session 2025, S2)\n- [psup:39127] Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales - Parcours MIASHS | Nantes Université | Nantes : Places : 36 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 89 % (session 2025, S2)\n- [psup:4139] Double licence - Economie / Mathématiques et informatique appliquées aux sciences humaines et sociales - parcours double diplômant en Economie et en Mathématiques et Informatique Appliquées aux SHS (MIASHS) | École d'économie et de sciences sociales quantitatives - Toulouse School of Economics (TSE) | Toulouse : Places : 90 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 38 % (session 2025, S2)\n- [psup:9217] Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales - Parcours MIASHS | Université Paris 1 Panthéon Sorbonne | Paris : Places : 187 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 31 % (session 2025, S2)\n- [psup:9988] Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales - Parcours Mathématiques et informatique Appliquées aux Sciences Humaines Sociales MIASHS | Unité de Formation et de Recherche de Sciences de l' Université de Versailles Saint Quentin en Yvelines | Versailles : Places : 50 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 60 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025"
+  },
+  {
+   "type": "LIC",
+   "formulation": "« licence maths ça mène où »",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "licence Mathématiques"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 0,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Métiers de licence Mathématiques : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nLicence Mathématiques :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-99deedbe]] médiateur/trice scientifique (niveau d'accès au métier : bac + 3 ; sa fiche en cite 17)\n- [[m-4dad1eaa]] statisticien/ne (niveau d'accès au métier : bac + 3 ; sa fiche en cite 12)\nMasters compatibles avec cette licence (MESR, arrêté du 29/06/2026) : 25 dans ma base ; les 8 ci-dessous sont la formation minimale (Onisep) de métiers reliés, avec ces métiers ; les 25 sont dans l'outil suites :\n- [[c-59e2efbf]] master « Actuariat » : [[m-00af357c]] actuaire ; [[m-0a889533]] gestionnaire actif/passif ; [[m-609196cd]] souscripteur/trice\n- [[c-840652d6]] master « Cybersécurité » : [[m-d9f6e3dd]] analyste SOC ; [[m-a674ddea]] architecte en cybersécurité ; [[m-7f2141aa]] cryptologue ; [[m-b124ebc6]] délégué/ée à la protection des données (data protection officer) ; [[m-d155afde]] expert/e en sécurité informatique ; [[m-1bce95e6]] gestionnaire de crise cyber\n- [[c-4878fca2]] master « Informatique » : [[m-07ca0abd]] administrateur/trice de logiciels de laboratoire ; [[m-5f0f3e7d]] architecte big data (mégadonnées) ; [[m-92c8a91f]] architecte des systèmes d'information ; [[m-cb2a0df1]] architecte produit industriel ; [[m-0acc45fc]] architecte web ; [[m-c18bbf6c]] chargé/e des méthodes outils et qualité en informatique ; [[m-89333247]] chef/fe de produit technique en informatique ; [[m-50e4fc6c]] chef/fe de projet informatique ; [[m-18c7ba9d]] chef/fe de projet web-mobile ; [[m-c44e2ed4]] consultant/e SaaS (logiciel à la demande) ; [[m-004fbab0]] consultant/e informatique ; [[m-64b4783e]] développeur/euse informatique ; [[m-e6323c11]] expert/e en sécurité informatique ; [[m-dfa62fd8]] formateur/trice en informatique ; [[m-e8b43956]] gestionnaire de parc informatique ; [[m-074fc45e]] informaticien/ne industriel/le ; [[m-610bf4f7]] ingénieur/e financier/ère ; [[m-8ba8e8e2]] ingénieur/e logiciel ; [[m-d144ea3a]] ingénieur/e machine learning (apprentissage automatique) ; [[m-4fc8e4a7]] ingénieur/e réalité virtuelle ; [[m-b2f60382]] ingénieur/e support ; [[m-7c1e4498]] ingénieur/e système ; [[m-956f53dc]] ingénieur/e systèmes embarqués ; [[m-31f83304]] ingénieur/e technico-commercial/e ; [[m-2c64024b]] ingénieur/e traitement de l'image ; [[m-dc30c22a]] ingénieur/e télécoms et réseaux ; [[m-755fb102]] ingénieur/e études et développement en logiciels de simulation ; [[m-1c463521]] product owner (responsable de produit numérique) ; [[m-74d4f85b]] spécialiste de l'accessibilité numérique ; [[m-ced07439]] testeur/euse en informatique ; [[m-9bbd6b56]] webmestre (administrateur/trice de site)\n- [[c-4a3709a1]] master « Mathématiques » : [[m-3e4e706f]] architecte produit industriel ; [[m-ef360f26]] biostatisticien/ne ; [[m-d8cd9c60]] data scientist (experte en mégadonnées) ; [[m-f039d8fa]] ingénieur/e traitement de l'image ; [[m-f4ee11f7]] médiateur/trice scientifique ; [[m-c12f7e66]] responsable biométrie ; [[m-cf3b2f38]] statisticien/ne en analyse sensorielle\n- [[c-e7c4fdac]] master « Mathématiques appliquées, statistique » : [[m-ac5090d8]] actuaire ; [[m-65e03a10]] architecte big data (mégadonnées) ; [[m-039a9a23]] biostatisticien/ne ; [[m-c96fe1c8]] chargé/e d'études média ; [[m-2676b3d1]] consultant/e web analytique ; [[m-2c3d0c6e]] data manager (gestionnaire des données) ; [[m-8960ffbb]] data scientist (experte en mégadonnées) ; [[m-47a98437]] ingénieur/e financier/ère ; [[m-6b5f2601]] responsable des produits structurés actions ; [[m-fe931367]] statisticien/ne ; [[m-edd4ef43]] statisticien/ne en analyse sensorielle ; [[m-fb8e318c]] statisticien/ne industriel/le ; [[m-9fa0cd47]] économètre statisticien/ne\n- [[c-d2984fdd]] master « Mathématiques et applications » : [[m-0e5c6a41]] cryptologue ; [[m-342b491c]] data scientist (experte en mégadonnées) ; [[m-138c904d]] gestionnaire actif/passif ; [[m-cdabf6d8]] gestionnaire de crise cyber ; [[m-f96272e3]] ingénieur/e financier/ère ; [[m-82b9e826]] ingénieur/e traitement de l'image ; [[m-47a5cf47]] médiateur/trice scientifique ; [[m-a3d3cf49]] responsable biométrie ; [[m-1dcec4f6]] responsable des produits structurés actions ; [[m-803d8451]] statisticien/ne ; [[m-a62ca7ab]] statisticien/ne en analyse sensorielle ; [[m-fe05b35e]] statisticien/ne en géomarketing ; [[m-26862647]] statisticien/ne industriel/le ; [[m-7d92b6e1]] économètre statisticien/ne\n- [[c-ef143d34]] master « Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS » : [[m-95556f00]] chargé/e d'études économiques ; [[m-0d8c61d8]] data manager (gestionnaire des données) ; [[m-7f0e00b5]] data scientist (experte en mégadonnées) ; [[m-9409db94]] démographe ; [[m-99f78336]] ingénieur/e financier/ère ; [[m-79ca6b44]] économètre statisticien/ne\n- [[c-2cf20ffa]] master « Science des données » : [[m-35d6cb60]] data analyst (analyste de données) ; [[m-dfe5ffba]] data manager (gestionnaire des données) ; [[m-64505320]] data scientist (experte en mégadonnées) ; [[m-00f362b6]] ingénieur/e machine learning (apprentissage automatique)\nAccès par étapes (dans l'ordre) :\n[[e-1a6a6414]] Concours externe du CAPES, section mathématiques ; puis [[e-82f7f157]] Master M2E, mention Professeur du second degré ; puis [[m-2f8b77a7]] métier : professeur/e de maths ou de physique-chimie (voie reliée : celle des mathématiques seulement ; celle de la physique-chimie n'est pas reliée).\nLe concours demande une licence (bac+3) ; la section mathématiques évalue les mathématiques.\nConditions et extraits officiels de ces étapes : appelle metiers avec le métier.\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "type": "LIC",
+   "formulation": "« licence info ça mène où »",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "licence Informatique"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 0,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Métiers de licence Informatique : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nLicence Informatique :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-0bde4363]] développeur/euse informatique (niveau d'accès au métier : bac + 2 ; sa fiche en cite 26)\n- [[m-54bd80d4]] médiateur/trice scientifique (niveau d'accès au métier : bac + 3 ; sa fiche en cite 17)\nMasters compatibles avec cette licence (MESR, arrêté du 29/06/2026) : 41 dans ma base ; les 10 ci-dessous sont la formation minimale (Onisep) de métiers reliés, avec ces métiers ; les 41 sont dans l'outil suites :\n- [[c-aa1944f8]] master « Audiovisuel, médias interactifs numériques, jeux » : [[m-83bb7e8b]] animateur/trice 2D et 3D ; [[m-f6c81e55]] chef/fe de projet multimédia ; [[m-f06c16ac]] concepteur/trice de jeux vidéo ; [[m-4182e8c1]] concepteur/trice de niveaux de jeu Web ; [[m-4c03b19f]] concepteur/trice multimédia ; [[m-771bd84d]] designer/euse sonore\n- [[c-8accf46a]] master « Calcul haute performance, simulation » : [[m-b12bbaf9]] ingénieur/e calcul\n- [[c-46818085]] master « Cybersécurité » : [[m-d9f6e3dd]] analyste SOC ; [[m-a674ddea]] architecte en cybersécurité ; [[m-7f2141aa]] cryptologue ; [[m-b124ebc6]] délégué/ée à la protection des données (data protection officer) ; [[m-d155afde]] expert/e en sécurité informatique ; [[m-1bce95e6]] gestionnaire de crise cyber\n- [[c-39365e1d]] master « Informatique » : [[m-07ca0abd]] administrateur/trice de logiciels de laboratoire ; [[m-5f0f3e7d]] architecte big data (mégadonnées) ; [[m-92c8a91f]] architecte des systèmes d'information ; [[m-cb2a0df1]] architecte produit industriel ; [[m-0acc45fc]] architecte web ; [[m-c18bbf6c]] chargé/e des méthodes outils et qualité en informatique ; [[m-89333247]] chef/fe de produit technique en informatique ; [[m-50e4fc6c]] chef/fe de projet informatique ; [[m-18c7ba9d]] chef/fe de projet web-mobile ; [[m-c44e2ed4]] consultant/e SaaS (logiciel à la demande) ; [[m-004fbab0]] consultant/e informatique ; [[m-64b4783e]] développeur/euse informatique ; [[m-e6323c11]] expert/e en sécurité informatique ; [[m-dfa62fd8]] formateur/trice en informatique ; [[m-e8b43956]] gestionnaire de parc informatique ; [[m-074fc45e]] informaticien/ne industriel/le ; [[m-610bf4f7]] ingénieur/e financier/ère ; [[m-8ba8e8e2]] ingénieur/e logiciel ; [[m-d144ea3a]] ingénieur/e machine learning (apprentissage automatique) ; [[m-4fc8e4a7]] ingénieur/e réalité virtuelle ; [[m-b2f60382]] ingénieur/e support ; [[m-7c1e4498]] ingénieur/e système ; [[m-956f53dc]] ingénieur/e systèmes embarqués ; [[m-31f83304]] ingénieur/e technico-commercial/e ; [[m-2c64024b]] ingénieur/e traitement de l'image ; [[m-dc30c22a]] ingénieur/e télécoms et réseaux ; [[m-755fb102]] ingénieur/e études et développement en logiciels de simulation ; [[m-1c463521]] product owner (responsable de produit numérique) ; [[m-74d4f85b]] spécialiste de l'accessibilité numérique ; [[m-ced07439]] testeur/euse en informatique ; [[m-9bbd6b56]] webmestre (administrateur/trice de site)\n- [[c-7eb167c5]] master « Mathématiques et applications » : [[m-0e5c6a41]] cryptologue ; [[m-342b491c]] data scientist (experte en mégadonnées) ; [[m-138c904d]] gestionnaire actif/passif ; [[m-cdabf6d8]] gestionnaire de crise cyber ; [[m-f96272e3]] ingénieur/e financier/ère ; [[m-82b9e826]] ingénieur/e traitement de l'image ; [[m-47a5cf47]] médiateur/trice scientifique ; [[m-a3d3cf49]] responsable biométrie ; [[m-1dcec4f6]] responsable des produits structurés actions ; [[m-803d8451]] statisticien/ne ; [[m-a62ca7ab]] statisticien/ne en analyse sensorielle ; [[m-fe05b35e]] statisticien/ne en géomarketing ; [[m-26862647]] statisticien/ne industriel/le ; [[m-7d92b6e1]] économètre statisticien/ne\n- [[c-c5a06679]] master « Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS » : [[m-95556f00]] chargé/e d'études économiques ; [[m-0d8c61d8]] data manager (gestionnaire des données) ; [[m-7f0e00b5]] data scientist (experte en mégadonnées) ; [[m-9409db94]] démographe ; [[m-99f78336]] ingénieur/e financier/ère ; [[m-79ca6b44]] économètre statisticien/ne\n- [[c-aa9d43a8]] master « Méthodes informatiques appliquées à la gestion des entreprises-MIAGE » : [[m-2950ba64]] administrateur/trice de base de données ; [[m-91c8eefb]] administrateur/trice de logiciels de laboratoire ; [[m-0d020af8]] administrateur/trice de réseaux ; [[m-203f15d9]] architecte des systèmes d'information ; [[m-1ea29b5e]] chargé/e des méthodes outils et qualité en informatique ; [[m-d066e5ae]] chef/fe de projet informatique ; [[m-cc1ca51b]] consultant/e en informatique décisionnelle ; [[m-407cd75c]] consultant/e informatique ; [[m-474c4cb3]] gestionnaire de contrats informatiques ; [[m-65055096]] ingénieur/e logiciel ; [[m-f9816a95]] ingénieur/e technico-commercial/e en informatique ; [[m-d93705ae]] spécialiste de l'accessibilité numérique\n- [[c-c10401f0]] master « Réseaux et télécommunication » : [[m-c2ba3ddc]] administrateur/trice de réseaux ; [[m-527f727d]] architecte des systèmes d'information ; [[m-d5ec4540]] architecte produit industriel ; [[m-e7bc9a22]] architecte réseaux ; [[m-59fa6b0b]] architecte web ; [[m-86301e41]] gestionnaire de parc informatique ; [[m-d24aebc4]] ingénieur/e intégration satellite ; [[m-7d00689f]] ingénieur/e support ; [[m-5327709b]] ingénieur/e système ; [[m-e3c2ebcb]] ingénieur/e systèmes embarqués ; [[m-421e226c]] ingénieur/e technico-commercial/e ; [[m-1ede24c9]] ingénieur/e télécoms et réseaux ; [[m-6283f5e2]] responsable du soutien logistique intégré ; [[m-d78ad946]] spécialiste de l'accessibilité numérique\n- [[c-24c7d79c]] master « Science des données » : [[m-35d6cb60]] data analyst (analyste de données) ; [[m-dfe5ffba]] data manager (gestionnaire des données) ; [[m-64505320]] data scientist (experte en mégadonnées) ; [[m-00f362b6]] ingénieur/e machine learning (apprentissage automatique)\n- [[c-7f463262]] master « Traitement du signal et des images » : [[m-e79e90a8]] ingénieur/e traitement de l'image\nAccès par étapes (dans l'ordre) :\n[[e-0f355a8a]] Concours externe du CAPES, section numérique et sciences informatiques ; puis [[e-fe07c622]] Master M2E, mention Professeur du second degré ; puis [[m-aa8ea845]] métier : professeur/e de collège et de lycée (voie reliée : celle du numérique et des sciences informatiques seulement ; les autres sections du concours ne sont pas reliées).\nLe concours demande une licence (bac+3) ; la section numérique et sciences informatiques évalue cette discipline.\nAccès par étapes (dans l'ordre) :\n[[e-de2ce0c7]] Concours externe du CAPES, section mathématiques ; puis [[e-82f7f157]] Master M2E, mention Professeur du second degré ; puis [[m-2f8b77a7]] métier : professeur/e de maths ou de physique-chimie (voie reliée : celle des mathématiques seulement ; celle de la physique-chimie n'est pas reliée).\nLe concours demande une licence (bac+3) ; la section mathématiques évalue les mathématiques. Une licence Informatique n'y prépare pas à elle seule.\nConditions et extraits officiels de ces étapes : appelle metiers avec le métier.\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "type": "LIC",
+   "formulation": "« licence MIASHS ça mène où »",
+   "outil": "metiers",
+   "arguments": {
+    "mention": "licence MIASHS"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 0,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Métiers de licence Mathématiques et informatique appliquées aux sciences humaines et sociales : conditions d'accès selon des sources officielles, pas le devenir des diplômés.\nLicence Mathématiques et informatique appliquées aux sciences humaines et sociales :\nFormation minimale (Onisep) pour ces métiers :\n- [[m-ce678f3d]] data manager (gestionnaire des données) (niveau d'accès au métier : bac + 3 ; sa fiche en cite 9)\n- [[m-4d519844]] statisticien/ne (niveau d'accès au métier : bac + 3 ; sa fiche en cite 12)\nMasters compatibles avec cette licence (MESR, arrêté du 29/06/2026) : 21 dans ma base ; les 5 ci-dessous sont la formation minimale (Onisep) de métiers reliés, avec ces métiers ; les 21 sont dans l'outil suites :\n- [[c-7ef3bb60]] master « Informatique » : [[m-07ca0abd]] administrateur/trice de logiciels de laboratoire ; [[m-5f0f3e7d]] architecte big data (mégadonnées) ; [[m-92c8a91f]] architecte des systèmes d'information ; [[m-cb2a0df1]] architecte produit industriel ; [[m-0acc45fc]] architecte web ; [[m-c18bbf6c]] chargé/e des méthodes outils et qualité en informatique ; [[m-89333247]] chef/fe de produit technique en informatique ; [[m-50e4fc6c]] chef/fe de projet informatique ; [[m-18c7ba9d]] chef/fe de projet web-mobile ; [[m-c44e2ed4]] consultant/e SaaS (logiciel à la demande) ; [[m-004fbab0]] consultant/e informatique ; [[m-64b4783e]] développeur/euse informatique ; [[m-e6323c11]] expert/e en sécurité informatique ; [[m-dfa62fd8]] formateur/trice en informatique ; [[m-e8b43956]] gestionnaire de parc informatique ; [[m-074fc45e]] informaticien/ne industriel/le ; [[m-610bf4f7]] ingénieur/e financier/ère ; [[m-8ba8e8e2]] ingénieur/e logiciel ; [[m-d144ea3a]] ingénieur/e machine learning (apprentissage automatique) ; [[m-4fc8e4a7]] ingénieur/e réalité virtuelle ; [[m-b2f60382]] ingénieur/e support ; [[m-7c1e4498]] ingénieur/e système ; [[m-956f53dc]] ingénieur/e systèmes embarqués ; [[m-31f83304]] ingénieur/e technico-commercial/e ; [[m-2c64024b]] ingénieur/e traitement de l'image ; [[m-dc30c22a]] ingénieur/e télécoms et réseaux ; [[m-755fb102]] ingénieur/e études et développement en logiciels de simulation ; [[m-1c463521]] product owner (responsable de produit numérique) ; [[m-74d4f85b]] spécialiste de l'accessibilité numérique ; [[m-ced07439]] testeur/euse en informatique ; [[m-9bbd6b56]] webmestre (administrateur/trice de site)\n- [[c-2ad9395d]] master « Mathématiques appliquées, statistique » : [[m-ac5090d8]] actuaire ; [[m-65e03a10]] architecte big data (mégadonnées) ; [[m-039a9a23]] biostatisticien/ne ; [[m-c96fe1c8]] chargé/e d'études média ; [[m-2676b3d1]] consultant/e web analytique ; [[m-2c3d0c6e]] data manager (gestionnaire des données) ; [[m-8960ffbb]] data scientist (experte en mégadonnées) ; [[m-47a98437]] ingénieur/e financier/ère ; [[m-6b5f2601]] responsable des produits structurés actions ; [[m-fe931367]] statisticien/ne ; [[m-edd4ef43]] statisticien/ne en analyse sensorielle ; [[m-fb8e318c]] statisticien/ne industriel/le ; [[m-9fa0cd47]] économètre statisticien/ne\n- [[c-647d90bb]] master « Mathématiques et applications » : [[m-0e5c6a41]] cryptologue ; [[m-342b491c]] data scientist (experte en mégadonnées) ; [[m-138c904d]] gestionnaire actif/passif ; [[m-cdabf6d8]] gestionnaire de crise cyber ; [[m-f96272e3]] ingénieur/e financier/ère ; [[m-82b9e826]] ingénieur/e traitement de l'image ; [[m-47a5cf47]] médiateur/trice scientifique ; [[m-a3d3cf49]] responsable biométrie ; [[m-1dcec4f6]] responsable des produits structurés actions ; [[m-803d8451]] statisticien/ne ; [[m-a62ca7ab]] statisticien/ne en analyse sensorielle ; [[m-fe05b35e]] statisticien/ne en géomarketing ; [[m-26862647]] statisticien/ne industriel/le ; [[m-7d92b6e1]] économètre statisticien/ne\n- [[c-ac5222a1]] master « Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS » : [[m-95556f00]] chargé/e d'études économiques ; [[m-0d8c61d8]] data manager (gestionnaire des données) ; [[m-7f0e00b5]] data scientist (experte en mégadonnées) ; [[m-9409db94]] démographe ; [[m-99f78336]] ingénieur/e financier/ère ; [[m-79ca6b44]] économètre statisticien/ne\n- [[c-9a2f7a8d]] master « Science des données » : [[m-35d6cb60]] data analyst (analyste de données) ; [[m-dfe5ffba]] data manager (gestionnaire des données) ; [[m-64505320]] data scientist (experte en mégadonnées) ; [[m-00f362b6]] ingénieur/e machine learning (apprentissage automatique)\nAccès par étapes (dans l'ordre) :\n[[e-be2435ac]] Concours externe du CAPES, section mathématiques ; puis [[e-82f7f157]] Master M2E, mention Professeur du second degré ; puis [[m-2f8b77a7]] métier : professeur/e de maths ou de physique-chimie (voie reliée : celle des mathématiques seulement ; celle de la physique-chimie n'est pas reliée).\nLe concours demande une licence (bac+3) ; la section mathématiques évalue les mathématiques.\nAccès par étapes (dans l'ordre) :\n[[e-538c651d]] Concours externe du CAPES, section numérique et sciences informatiques ; puis [[e-fe07c622]] Master M2E, mention Professeur du second degré ; puis [[m-aa8ea845]] métier : professeur/e de collège et de lycée (voie reliée : celle du numérique et des sciences informatiques seulement ; les autres sections du concours ne sont pas reliées).\nLe concours demande une licence (bac+3) ; la section numérique et sciences informatiques évalue cette discipline.\nConditions et extraits officiels de ces étapes : appelle metiers avec le métier.\nSalaire : je n'ai pas de chiffre officiel de salaire pour ces métiers."
+  },
+  {
+   "type": "LIC",
+   "formulation": "« et après la licence maths » (suites)",
+   "outil": "suites",
+   "arguments": {
+    "mention": "Mathématiques"
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 0
+   },
+   "fiches_rendues": 0,
+   "dit_insertion": false,
+   "dit_manque": false,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "Suites officielles de licence Mathématiques.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministère juge compatibles avec le master [mention de master] (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. »\nLicence Mathématiques : 25 mentions de master compatibles.\n- Informatique : 220 masters de cette mention dans ma base\n- Mathématiques et applications : 95 masters de cette mention dans ma base\n- Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base\n- Mathématiques : 16 masters de cette mention dans ma base\n- Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS : 16 masters de cette mention dans ma base\n- Actuariat : 9 masters de cette mention dans ma base\n- Science des données : 7 masters de cette mention dans ma base\n- Cybersécurité : 4 masters de cette mention dans ma base\n- Approches interdisciplinaires de la recherche et de l'enseignement-AIRE : aucun master de cette mention dans ma base\n- Didactique des sciences : aucun master de cette mention dans ma base\n- Enseignement et éducation Conseiller principal d'éducation : aucun master de cette mention dans ma base\n- Enseignement et éducation Professorat du second degré : aucun master de cette mention dans ma base\n- Histoire et philosophie des sciences : aucun master de cette mention dans ma base\n- Informatique et ingénierie des systèmes complexes : aucun master de cette mention dans ma base\n- Informatique fondamentale et appliquée : aucun master de cette mention dans ma base\n- Ingénierie des systèmes complexes : aucun master de cette mention dans ma base\n- Mathématique physique : aucun master de cette mention dans ma base\n- Mathématiques, données et apprentissage : aucun master de cette mention dans ma base\n- Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation : aucun master de cette mention dans ma base\n- Science de la durabilité : aucun master de cette mention dans ma base\n- Sciences cognitives : aucun master de cette mention dans ma base\n- Sciences du numérique et sport : aucun master de cette mention dans ma base\n- Statistique et économie du risque : aucun master de cette mention dans ma base\n- Systèmes de calculs embarqués : aucun master de cette mention dans ma base\n- Sécurité défense : aucun master de cette mention dans ma base\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master, https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf"
+  },
+  {
+   "type": "LIC",
+   "formulation": "fiche maths Rennes",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:19305",
+    "detail": true
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 1
+   },
+   "fiches_rendues": 1,
+   "dit_insertion": true,
+   "dit_manque": true,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "[fiche psup:19305] Licence - Portail Portail Mathématiques et applications | mention Mathématiques | Université de Rennes (EPE) | Rennes (Ille-et-Vilaine) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=19305&typeBac=0&originePc=0\n- Définition, formation non sélective avec un taux d'accès inférieur à 100 % : quand les candidatures dépassent les places, l'établissement prononce les inscriptions, dans la limite des places, au regard de la cohérence entre le projet de formation, les acquis de la formation antérieure et les compétences du candidat, d'une part, et les caractéristiques de la formation, d'autre part. Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi n° 2025-1249 du 22/12/2025) : « IV.-Pour l'accès aux formations autres que celles prévues au VI, lorsque le nombre de candidatures excède les capacités d'accueil d'une formation, les inscriptions sont prononcées par le président ou le directeur de l'établissement dans la limite des capacités d'accueil, au regard de la cohérence entre, d'une part, le projet de formation du candidat, les acquis de sa formation antérieure et ses compétences et, d'autre part, les caractéristiques de la formation. » Source : Légifrance (copie codes.droit.org, à jour au 01/10/2026), fichier code-education-codes-droit-org-lastup-2026-10-01.xml, sha256 822d91cd210e.\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Candidats classés par la formation : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites\n- Candidats ayant choisi d'intégrer la formation : 101 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)\n- Candidats ayant postulé : 1849 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Candidats ayant pu recevoir une proposition d'admission : 1817 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis\n- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)\n- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)\n- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (10 sortants, effectif trop faible)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Accès des terminales (general) : 97 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (pro) : 0 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (techno) : 2 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des admis dès l'ouverture de la phase principale : 39 % (session 2025, S6). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale\n- Part de boursiers : 13 % (session 2025, S6) ; 12 % (session 2024, S7) ; 21 % (session 2023, S8). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)\n- Part de filles : 34 % (session 2025, S6) ; 31 % (session 2024, S7) ; 29 % (session 2023, S8). Définition : Part des femmes parmi les admis\n- Part d'admis de la même académie : 69 % (session 2025, S6). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies\n- Part mention assez bien : 34 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention bien : 25 % (session 2025, S6) ; 18 % (session 2024, S7) ; 26 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part sans mention : 33 % (session 2025, S6). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien : 7 % (session 2025, S6) ; 7 % (session 2024, S7) ; 11 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien avec félicitations : 0 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part de néo-bacheliers : 53 % (session 2025, S6). Définition : Libellé officiel : % d'admis néo bacheliers\n- Places : 175 places (session 2025, page relevée le 2026-09-25, S2) ; 175 places (session 2024, S7) ; 175 places (session 2023, S8). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, autres diplômes : 1 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac général : 93 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 3 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 3 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 98 % (session 2025, S6) ; 98 % (session 2024, S7) ; 100 % (session 2023, S8). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Candidats en phase principale : 1831 candidats (session 2024, S7) ; 1740 candidats (session 2023, S8). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023"
+  },
+  {
+   "type": "LIC",
+   "formulation": "fiche info UPEC",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:23855",
+    "detail": true
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 1
+   },
+   "fiches_rendues": 1,
+   "dit_insertion": true,
+   "dit_manque": true,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "[fiche psup:23855] Licence - Informatique | mention Informatique | Université Paris- Est-Créteil Val de Marne - UPEC (Paris 12) | Créteil (Val-de-Marne) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23855&typeBac=0&originePc=0\n- Définition, formation non sélective avec un taux d'accès inférieur à 100 % : quand les candidatures dépassent les places, l'établissement prononce les inscriptions, dans la limite des places, au regard de la cohérence entre le projet de formation, les acquis de la formation antérieure et les compétences du candidat, d'une part, et les caractéristiques de la formation, d'autre part. Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi n° 2025-1249 du 22/12/2025) : « IV.-Pour l'accès aux formations autres que celles prévues au VI, lorsque le nombre de candidatures excède les capacités d'accueil d'une formation, les inscriptions sont prononcées par le président ou le directeur de l'établissement dans la limite des capacités d'accueil, au regard de la cohérence entre, d'une part, le projet de formation du candidat, les acquis de sa formation antérieure et ses compétences et, d'autre part, les caractéristiques de la formation. » Source : Légifrance (copie codes.droit.org, à jour au 01/10/2026), fichier code-education-codes-droit-org-lastup-2026-10-01.xml, sha256 822d91cd210e.\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Candidats classés par la formation : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites\n- Candidats ayant choisi d'intégrer la formation : 56 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)\n- Candidats ayant postulé : 4091 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Candidats ayant pu recevoir une proposition d'admission : 480 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis\n- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)\n- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)\n- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (17 sortants, effectif trop faible)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Accès des terminales (general) : 100 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (pro) : 0 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (techno) : 0 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des admis dès l'ouverture de la phase principale : 2 % (session 2025, S6). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale\n- Part de boursiers : 17 % (session 2025, S6) ; 24 % (session 2024, S7) ; 22 % (session 2023, S8). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)\n- Part de filles : 3 % (session 2025, S6) ; 5 % (session 2024, S7) ; 5 % (session 2023, S8). Définition : Part des femmes parmi les admis\n- Part d'admis de la même académie : 90 % (session 2025, S6). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies\n- Part mention assez bien : 55 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention bien : 7 % (session 2025, S6) ; 9 % (session 2024, S7) ; 7 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part sans mention : 38 % (session 2025, S6). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien : 0 % (session 2025, S6) ; 0 % (session 2024, S7) ; 0 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien avec félicitations : 0 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part de néo-bacheliers : 100 % (session 2025, S6). Définition : Libellé officiel : % d'admis néo bacheliers\n- Places : 58 places (session 2025, page relevée le 2026-09-25, S2) ; 58 places (session 2024, S7) ; 58 places (session 2023, S8). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 12 % (session 2025, S6) ; 20 % (session 2024, S7) ; 21 % (session 2023, S8). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Candidats en phase principale : 2543 candidats (session 2024, S7) ; 2497 candidats (session 2023, S8). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023"
+  },
+  {
+   "type": "LIC",
+   "formulation": "fiche MIASHS Grenoble",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:32005",
+    "detail": true
+   },
+   "erreur": null,
+   "fiches": {
+    "BM34": 0,
+    "DN28": 0,
+    "BM_tous": 0,
+    "DN_tous": 0,
+    "app40": 0,
+    "lic163": 1
+   },
+   "fiches_rendues": 1,
+   "dit_insertion": true,
+   "dit_manque": true,
+   "dit_pct": false,
+   "dit_national": false,
+   "dit_ancien_nom": false,
+   "texte": "[fiche psup:32005] Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS) | mention Mathématiques et informatique appliquées aux sciences humaines et sociales | Université Grenoble Alpes | Saint-Martin-d'Hères (Isère) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32005&typeBac=0&originePc=0\n- Définition, formation non sélective avec un taux d'accès inférieur à 100 % : quand les candidatures dépassent les places, l'établissement prononce les inscriptions, dans la limite des places, au regard de la cohérence entre le projet de formation, les acquis de la formation antérieure et les compétences du candidat, d'une part, et les caractéristiques de la formation, d'autre part. Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi n° 2025-1249 du 22/12/2025) : « IV.-Pour l'accès aux formations autres que celles prévues au VI, lorsque le nombre de candidatures excède les capacités d'accueil d'une formation, les inscriptions sont prononcées par le président ou le directeur de l'établissement dans la limite des capacités d'accueil, au regard de la cohérence entre, d'une part, le projet de formation du candidat, les acquis de sa formation antérieure et ses compétences et, d'autre part, les caractéristiques de la formation. » Source : Légifrance (copie codes.droit.org, à jour au 01/10/2026), fichier code-education-codes-droit-org-lastup-2026-10-01.xml, sha256 822d91cd210e.\n- Existe en alternance : non (session 2025, S1). Définition : Pour une formation Parcoursup : la même formation existe aussi en apprentissage (liste dans le détail). Ne dit pas : Qu'un employeur est garanti\n- Candidats classés par la formation : non disponible (session 2025, page relevée le 2026-09-25, la page publique n'affiche pas ce chiffre pour cette formation). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions faites\n- Candidats ayant choisi d'intégrer la formation : 83 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre d'admis au bilan final (fin de procédure)\n- Candidats ayant postulé : 731 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Candidats ayant pu recevoir une proposition d'admission : 714 candidats (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Le nombre de propositions envoyées ; le nombre d'admis\n- CVEC : 105 euros (2026-2027, S3). Définition : CVEC (détail du coût, présent seulement quand la source le publie)\n- Droits d'inscription annuels : 178 euros (2026-2027, S4). Définition : Droits d'inscription annuels (détail du coût, présent seulement quand la source le publie)\n- Fiche publique de la session en cours : présente (relevé du 2026-09-25, S2). Définition : « présente » si la formation a une fiche publique de la session en cours (Parcoursup 2026, MonMaster 2026), « absente » sinon : ses chiffres sont alors ceux de la session 2025, jamais actuels\n- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (9 sortants, effectif trop faible)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Accès des terminales (general) : 94 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (pro) : 1 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Accès des terminales (techno) : 5 % (session 2025, S6). Définition : Parmi les candidats de terminale qui étaient en position de recevoir une proposition en phase principale, part de ceux de cette série. Ne dit pas : La chance d'un élève de cette série d'avoir une proposition, ni la répartition des admis\n- Part des admis dès l'ouverture de la phase principale : 31 % (session 2025, S6). Définition : Part des admis qui ont accepté la proposition dès le début de la phase principale\n- Part de boursiers : 9 % (session 2025, S6) ; 9 % (session 2024, S7) ; 20 % (session 2023, S8). Définition : Part de boursiers du secondaire parmi les admis néo-bacheliers (qui viennent d'avoir leur bac)\n- Part de filles : 30 % (session 2025, S6) ; 38 % (session 2024, S7) ; 38 % (session 2023, S8). Définition : Part des femmes parmi les admis\n- Part d'admis de la même académie : 72 % (session 2025, S6). Définition : Part des admis néo-bacheliers issus de la même académie (Paris, Créteil et Versailles réunies). Ne dit pas : Que la formation refuse les autres académies\n- Part mention assez bien : 38 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention assez bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention bien : 22 % (session 2025, S6) ; 19 % (session 2024, S7) ; 25 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part sans mention : 28 % (session 2025, S6). Définition : Part des admis ayant eu leur bac sans mention, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien : 12 % (session 2025, S6) ; 3 % (session 2024, S7) ; 2 % (session 2023, S8). Définition : Part des admis ayant eu leur bac mention très bien, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part mention très bien avec félicitations : 0 % (session 2025, S6). Définition : Part des admis ayant eu leur bac mention très bien avec félicitations, parmi les admis néo-bacheliers (qui viennent d'avoir leur bac). Ne dit pas : Le niveau réel en maths\n- Part de néo-bacheliers : 39 % (session 2025, S6). Définition : Libellé officiel : % d'admis néo bacheliers\n- Places : 90 places (session 2025, page relevée le 2026-09-25, S2) ; 90 places (session 2024, S7) ; 90 places (session 2023, S8). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, autres diplômes : 0 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac général : 90 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 4 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 6 % (session 2025, page relevée le 2026-09-25, S2). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 98 % (session 2025, S6) ; 95 % (session 2024, S7) ; 99 % (session 2023, S8). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- Candidats en phase principale : 734 candidats (session 2024, S7) ; 607 candidats (session 2023, S8). Définition : Libellé officiel : effectif total des candidats en phase principale. Ne dit pas : Les candidats de la phase complémentaire\nSources : S1 MESR (SIES), jeu fr-esr-parcoursup-apprentissage, session 2025 ; S2 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S3 Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019 ; S4 Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...) ; S5 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S6 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S7 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S8 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023"
+  }
+ ]
+}
