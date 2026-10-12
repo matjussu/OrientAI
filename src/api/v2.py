@@ -125,8 +125,11 @@ ATTENDU_V2F = {
 # Correctifs D-1 et D-4 de l'éclaireur (go de Matteo 12124) : base NEUVE 9b47dad5f5e5, empreinte canonique 5b35c7eeebe1,
 # construite depuis l'arbre propre de 5fb78c6b (avant 77eb9bed44c5 / 68ab218c61f8 : cause mesurée du manque d'insertion
 # de 27 masters, libellés des champs nationaux) ; src/v2 inchangé, src_v2_sha 395490e8e6d1.
+# Lot rendu propre (ordre 2026-10-12-1535, go de Matteo 12154 ; docs/couverture/rendu/) : src_v2_sha 3a3fc50237e5
+# (avant 395490e8e6d1 en prod, témoin : la même fonction le redonne sur `git archive origin/main` 3882b0fd) ; code seul
+# (R1 à R4 du rendu), base, prompt et corpus inchangés, aucune variable.
 ATTENDU = {
-    "src_v2_sha": "395490e8e6d1",
+    "src_v2_sha": "3a3fc50237e5",
     "prompt_fichier_sha": "733f41e451a5",
     "base_sha256": "9b47dad5f5e5bd40c4913815ab6b6557e92363eab0fa5bdf614df3a929da276f",
     "corpus_sha": "fd3d2ac321f1",
