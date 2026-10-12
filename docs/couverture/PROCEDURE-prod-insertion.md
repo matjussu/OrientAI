@@ -1,4 +1,23 @@
-# Mise en prod du lot insertion : procédure (À EXÉCUTER, rien n'est fait)
+# Mise en prod du lot insertion : procédure (JOUÉE le 12/10/2026, lot en prod)
+
+> **Jouée le 12/10/2026 sur go de Matteo 12129 relayé par Jarvis** ; chaque commande Railway et `gh` validée par Matteo
+> depuis son téléphone (la première tentative d'upload, sous autorisation relayée seule, a été refusée par le garde-fou
+> du mode auto : arrêt sans effet, reprise après validation directe).
+> - §1 (14h45) : prod conforme. Écart non expliqué, non bloquant : `railway volume list` disait « 1478MB/5000MB », le
+>   même chiffre qu'avant l'ajout du lot PASS/LAS (67 Mo).
+> - §2 : PR #256, tête `7d9c2532e2e163eff4342d9723aa3d5b406725a3`, MERGEABLE, pytest vert. **Correction** : le check
+>   Railway « orientia-api » n'apparaît pas du tout sur la PR (il ne dit pas « No deployment needed ») ; témoin
+>   positif : la PR #254 en portait un, qui avait créé l'environnement `orientia-api-orientai-pr-254` ; le 12/10,
+>   `railway environment list` ne montre que `production`. Cohérent avec les environnements de PR désactivés.
+> - §3 : relevés dans la section 3.
+> - §4 (15h07-15h08) : sha 9b47dad5f5e5 / 808dc9d7c688 sur les chemins absolus ; volume : 67 760 128 et 63 320 octets
+>   (13:08 UTC) ; `base_c_20261012_passlas/` intact (67 014 656 / 54 495, modifiés à 08:03 UTC).
+> - §5 (15h08) : variable relue, aucun déploiement ; merge **`43ed85d00ed4abead167f2823b3ca5a3eb6aa95d`** (13:08:56
+>   UTC), passé sans refus ; déploiement **`6eafe1fe`** SUCCESS à 15h12 (6c5787eb en REMOVING).
+> - §6 : `/health` 0 écart sur 9 clés avec `empreintes_attendues.json` de `main`, `mistral_cle` actif 200 ; canary vert
+>   (run 38254140539, sur 43ed85d0) ; témoins réels 4 sur 4 verts, 0,232971 USD, `lire_fiche` appelé les 4 fois,
+>   `/health` avant et après 0 écart (`results/demo/2026-10-12-insertion-prod-temoins/reponses.json`). Témoin 2 : le
+>   défaut connu R-3 apparaît (poursuites types non sourcées), la réponse le dit hors base.
 
 Ordre 2026-10-12-1120. Écrite le 12/10/2026 par Claudette, sans aucun geste de prod, sur la demande de Jarvis après le
 rebanc (go de Matteo 12124). Forme reprise de `PROCEDURE-prod-pass-las.md`, le dernier lot qui a changé de base.
@@ -166,10 +185,10 @@ ensemble. Commandes `railway` depuis `~/projets/OrientIA`.
 
 ## 8. Ce qui n'est pas établi
 
-- Que l'upload d'une base de 67,8 Mo passe en une fois : 67,0 Mo est passée le 12/10 (PASS/LAS).
-- La place du volume après l'upload : à relever en section 1.
-- Que le modèle appelle `lire_fiche` au témoin 3 : 3 réponses sur 21 ne l'ont pas fait au rebanc (R-1) ; sans cet
-  appel le témoin est non mesuré.
+- Que l'upload d'une base de 67,8 Mo passe en une fois : passé le 12/10 (section 4, relevé en tête).
+- La place du volume : le chiffre de `railway volume list` n'a pas bougé après l'ajout PASS/LAS (relevé en tête).
+- Que le modèle appelle `lire_fiche` au témoin 3 : il l'a fait en prod le 12/10 (une fois) ; 3 réponses sur 21 ne
+  l'ont pas fait au rebanc (R-1), le défaut reste au BACKLOG.
 - Les défauts connus qui partent en prod : BACKLOG B62 à B69 (R-1 à R-6 du rebanc : national non servi sans
   `lire_fiche`, équivalence ancien / nouveau BTS affirmée sans source, exemples de poursuites non sourcés, libellés bruts
   des lignes de prédécesseur).

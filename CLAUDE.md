@@ -4,9 +4,16 @@ Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable 
 FastAPI sur Railway, modèles Mistral (point d'accès UE). Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (12/10/2026)
+## 1. Statut (12/10/2026, 15h12)
 
-- **Prod : lot PASS/LAS depuis le 12/10 à 10h08 Paris** (`docs/couverture/PROCEDURE-prod-pass-las.md`, ordre
+- **Prod : lot insertion depuis le 12/10 à 15h12 Paris** (`docs/couverture/PROCEDURE-prod-insertion.md`, ordre
+  2026-10-12-1120, go de Matteo 12129 ; merge de #256 `43ed85d0`, déploiement Railway `6eafe1fe`, `src_v2_sha
+  395490e8e6d1`, base NEUVE `9b47dad5f5e5` / `5b35c7eeebe1` dans `data/embeddings/base_c_20261012_insertion/`, prompt
+  v6 ; `docs/couverture/insertion/`) : insertion des BTS santé par l'ancien BTS (prédécesseur), des BTS en apprentissage
+  par InserJeunes CFA, chiffre national InserSup de la mention (licences, BUT, masters), raison mesurée du manque des
+  masters (D-1). Toujours la v2i. Retour arrière : revert de `43ed85d0` ET variable `ORIENTIA_BASE_C_PATH` remise sur
+  `base_c_20261012_passlas/`, d'un bloc (section 7 de la procédure).
+- **Lot PASS/LAS, du 12/10 à 10h08 au 12/10 à 15h12 Paris** (`docs/couverture/PROCEDURE-prod-pass-las.md`, ordre
   2026-10-10-0815, go de Matteo 12076 ; merge de #254 `9b375eea`, déploiement Railway `6c5787eb`, `src_v2_sha
   1f5a81990e68`, base NEUVE `3b0cd297de49` / `38c6f29d2d17` dans `data/embeddings/base_c_20261012_passlas/`, prompt
   v6 ; `docs/couverture/pass_las/`) : chaîne d'une voie santé (PASS, LAS, kiné ; règles d'accès, places en 2e année,

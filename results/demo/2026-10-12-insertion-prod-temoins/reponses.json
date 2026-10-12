@@ -1,0 +1,2027 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-12T13:13:30Z",
+ "plafond_usd": 0.4,
+ "marge_usd": 0.145593,
+ "tours": [
+  {
+   "temoin": "bts-sante-predecesseur",
+   "question": "Le BTS analyses de biologie médicale au lycée Marie Curie de Versailles, ça débouche sur un emploi ?",
+   "statut": 200,
+   "latence_s": 9.48,
+   "cout_usd": 0.057531,
+   "outils": [
+    "trouver_formation",
+    "lire_fiche",
+    "metiers"
+   ],
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « BTS analyses de biologie médicale »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche BTS - Services - Biologie médicale, Lycée Marie Curie",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers de cette formation",
+     "n": 3,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 métiers trouvés"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:10062",
+       "nom": "BTS - Services - Biologie médicale",
+       "etablissement": "Lycée Marie Curie",
+       "ville": "Versailles",
+       "sources_ids": [
+        "parcoursup_2023",
+        "inserjeunes_bts",
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne biologiste »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.288"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne d'analyses biomédicales »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.771"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de recherche en biologie »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.8064"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:10062",
+         "espace": "psup",
+         "nom": "BTS - Services - Biologie médicale",
+         "specialite": "spécialité Biologie médicale",
+         "etablissement": "Lycée Marie Curie",
+         "commune": "Versailles",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10062&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 32,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 60,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10062&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1821,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10062&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 33,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10062&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 59,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10062&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 8,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10062&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "part_acces_general",
+           "libelle": "Accès des terminales (general)",
+           "session": "2025",
+           "valeur": 31,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_pro",
+           "libelle": "Accès des terminales (pro)",
+           "session": "2025",
+           "valeur": 16,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_techno",
+           "libelle": "Accès des terminales (techno)",
+           "session": "2025",
+           "valeur": 52,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "candidats_ont_choisi_d_integrer",
+           "libelle": "Candidats ayant choisi d'intégrer la formation",
+           "session": "2025",
+           "valeur": 60,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10062&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_pu_recevoir_une_proposition",
+           "libelle": "Candidats ayant pu recevoir une proposition d'admission",
+           "session": "2025",
+           "valeur": 579,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10062&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_classes",
+           "libelle": "Candidats classés par la formation",
+           "session": "2025",
+           "valeur": 806,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10062&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "voeux_phase_principale",
+           "libelle": "Candidats en phase principale",
+           "session": "2024",
+           "valeur": 1475,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2024",
+            "libelle": "Parcoursup 2024 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup_2024/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 0,
+           "unite": "eur",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          },
+          {
+           "champ": "insertion.taux_poursuite_etudes",
+           "libelle": "Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS analyses de biologie medicale (prédécesseur du BTS biologie médicale, dernière session en 2026 ; arrêté du 27/11/2024 (NOR ESRS2430544A), art. 5))",
+           "session": null,
+           "valeur": 31,
+           "unite": "pct",
+           "source": {
+            "id": "inserjeunes_bts",
+            "libelle": "InserJeunes",
+            "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_12m",
+           "libelle": "Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS analyses de biologie medicale (prédécesseur du BTS biologie médicale, dernière session en 2026 ; arrêté du 27/11/2024 (NOR ESRS2430544A), art. 5))",
+           "session": null,
+           "valeur": 79,
+           "unite": "pct",
+           "source": {
+            "id": "inserjeunes_bts",
+            "libelle": "InserJeunes",
+            "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+           }
+          },
+          {
+           "champ": "insertion.taux_emploi_6m",
+           "libelle": "Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS analyses de biologie medicale (prédécesseur du BTS biologie médicale, dernière session en 2026 ; arrêté du 27/11/2024 (NOR ESRS2430544A), art. 5))",
+           "session": null,
+           "valeur": 75,
+           "unite": "pct",
+           "source": {
+            "id": "inserjeunes_bts",
+            "libelle": "InserJeunes",
+            "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+           }
+          },
+          {
+           "champ": "part_meme_academie",
+           "libelle": "Part d'admis de la même académie",
+           "session": "2025",
+           "valeur": 91,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_boursiers",
+           "libelle": "Part de boursiers",
+           "session": "2025",
+           "valeur": 26,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_femmes",
+           "libelle": "Part de filles",
+           "session": "2025",
+           "valeur": 68,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_neobacheliers",
+           "libelle": "Part de néo-bacheliers",
+           "session": "2025",
+           "valeur": 73,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_admis_debut_pp",
+           "libelle": "Part des admis dès l'ouverture de la phase principale",
+           "session": "2025",
+           "valeur": 2,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_ab",
+           "libelle": "Part mention assez bien",
+           "session": "2025",
+           "valeur": 40,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_b",
+           "libelle": "Part mention bien",
+           "session": "2025",
+           "valeur": 14,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tb",
+           "libelle": "Part mention très bien",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tbf",
+           "libelle": "Part mention très bien avec félicitations",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_sans_mention",
+           "libelle": "Part sans mention",
+           "session": "2025",
+           "valeur": 47,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "repartition_admis_autres",
+           "libelle": "Répartition des admis, autres diplômes",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10062&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, les chiffres publiés pour ce BTS au lycée Marie Curie de Versailles sont plutôt rassurants côté emploi.\n\n**L'insertion après ce BTS** (InserJeunes, promotions cumulées 2023-2024, BTS analyses de biologie médicale au lycée Marie Curie — ce diplôme a été remplacé par le BTS biologie médicale, dont c'est la dernière session en 2026) :\n- taux d'emploi à 6 mois : **75 %**\n- taux d'emploi à 12 mois : **79 %**\n- poursuite d'études : **31 %**\n\nAutrement dit : environ un tiers des diplômés continuent leurs études plutôt que de chercher un emploi tout de suite, et parmi ceux qui entrent dans la vie active, la grande majorité sont en emploi dans l'année qui suit le diplôme.\n\n**Les métiers auxquels ça donne accès** : le BTS biologie médicale est la formation minimale requise selon l'Onisep pour exercer comme technicien biologiste, technicien d'analyses biomédicales ou technicien de recherche en biologie — trois métiers accessibles dès le niveau bac+2. Attention, « formation minimale » veut dire que le diplôme est nécessaire pour exercer ces métiers, pas que chaque diplômé y accède automatiquement. Je n'ai pas de chiffre officiel de salaire pour ces métiers.\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nDeux précisions sur la formation elle-même : elle est publique et sélective (60 places, taux d'accès de 32 % à la session 2025), et elle n'existe pas en apprentissage (session 2025).\n\nTu veux que je regarde ce que ça donne dans d'autres lycées de la région, ou les poursuites d'études possibles après ce BTS ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 9635.9,
+     "conversation_id": "prod-insertion-bts-sante-predecesseur-a731cff0",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BTS analyses de biologie médicale »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche BTS - Services - Biologie médicale, Lycée Marie Curie",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       },
+       {
+        "n": 3,
+        "outil": "metiers",
+        "texte": "je cherche les métiers de cette formation",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 métiers trouvés"
+       }
+      ],
+      "chiffres_verifies": 5,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.057531,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Versailles",
+         "texte": "BTS analyses de biologie médicale",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "psup:10062"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "id": "psup:10062"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "technicien/ne biologiste",
+       "technicien/ne d'analyses biomédicales",
+       "technicien/ne de recherche en biologie"
+      ],
+      "metiers_rendus": [
+       "technicien/ne biologiste",
+       "technicien/ne d'analyses biomédicales",
+       "technicien/ne de recherche en biologie"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "id": "psup:10062"
+        },
+        "nb": 3,
+        "candidats": null,
+        "caracteres": 610,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "bts-sio-cfa",
+   "question": "BTS SIO en apprentissage à Sciences-U Lyon, ils deviennent quoi après ?",
+   "statut": 200,
+   "latence_s": 12.46,
+   "cout_usd": 0.067996,
+   "outils": [
+    "trouver_formation",
+    "lire_fiche",
+    "metiers"
+   ],
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « BTS SIO Sciences-U »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche BTS - Services - Services informatiques aux organisations - en apprentissage, SCIENCES-U LYON",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers de cette formation",
+     "n": 3,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 8,
+     "erreur": null,
+     "texte": "8 métiers trouvés"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "inserjeunes_cfa_bts",
+       "id": "psup_app:29486",
+       "nom": "BTS - Services - Services informatiques aux organisations - en apprentissage",
+       "etablissement": "SCIENCES-U LYON",
+       "ville": "Lyon",
+       "sources_ids": [
+        "inserjeunes_cfa_bts",
+        "parcoursup_apprentissage_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « administrateur/trice de réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.665"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne de maintenance en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.554"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « technicien/ne télécoms et réseaux »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.470"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « hotliner/euse (téléassistant/e en informatique) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.799"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « développeur/euse informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.12"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « intégrateur/trice web »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.789"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « testeur/euse en informatique »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.84"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « webmestre (administrateur/trice de site) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.422"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup_app:29486",
+         "espace": "psup_app",
+         "nom": "BTS - Services - Services informatiques aux organisations - en apprentissage",
+         "specialite": "spécialité Services informatiques aux organisations",
+         "etablissement": "SCIENCES-U LYON",
+         "commune": "Lyon",
+         "apprentissage": true,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=29486&typeBac=0&originePc=0",
+         "type": "bts",
+         "type_libelle": "BTS (brevet de technicien supérieur)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 30,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "voeux_toutes_phases_bilan_final",
+           "libelle": "Candidats (vœux)",
+           "session": "2025",
+           "valeur": 189,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "voeux_recherche_contrat",
+           "libelle": "Candidats en recherche de contrat",
+           "session": "2025",
+           "valeur": 136,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "insertion.taux_poursuite_etudes",
+           "libelle": "Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS services informatiques aux organisations option a solutions d'infrastructure, systemes et reseaux (en apprentissage, apprentis de ce CFA))",
+           "session": null,
+           "valeur": 67,
+           "unite": "pct",
+           "source": {
+            "id": "inserjeunes_cfa_bts",
+            "libelle": "DEPP-DARES, jeu fr-en-inserjeunes-cfa-formation_fine, BTS en apprentissage",
+            "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-cfa-formation_fine/exports/csv?delimiter=%3B&where=type_diplome%3D%22BTS%22"
+           }
+          },
+          {
+           "champ": "propositions_envoyees_bilan_final",
+           "libelle": "Propositions d'admission",
+           "session": "2025",
+           "valeur": 1,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "refus_apres_examen",
+           "libelle": "Refus après examen du dossier",
+           "session": "2025",
+           "valeur": 52,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "refus_faute_de_place",
+           "libelle": "Refus faute de place",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_apprentissage_2025",
+            "libelle": "Parcoursup apprentissage 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup-apprentissage/exports/csv?delimiter=%3B&where=session%3D%222025%22"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Le BTS SIO en apprentissage de Sciences-U Lyon : ma base ne dit pas, métier par métier, ce que deviennent ses diplômés. Mais voilà ce que je peux te dire de vérifié.\n\n**Ce qu'en disent les chiffres d'insertion**\nPour ce CFA (données InserJeunes, promotion cumulée 2023-2024, pour l'option « solutions d'infrastructure, systèmes et réseaux » en apprentissage) : **67 % des diplômés poursuivent leurs études** après le BTS. Autrement dit, la majorité continue plutôt que d'entrer directement sur le marché du travail — souvent vers une licence pro, un BUT en année spéciale ou une école d'ingénieurs (ça, c'est le parcours classique, pas un chiffre de ma base).\n\n**Les métiers auxquels le diplôme donne accès**\nSelon l'Onisep, le BTS SIO est la formation minimale requise pour ces métiers. La fiche Parcoursup ne précise pas l'option, donc je te donne les deux :\n\n- **Option A — solutions d'infrastructure, systèmes et réseaux** : administrateur de réseaux, technicien de maintenance en informatique, technicien télécoms et réseaux, hotliner\n- **Option B — solutions logicielles et applications métiers** : développeur informatique, intégrateur web, testeur en informatique, webmestre\n\nCette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.\n\nAttention : « formation minimale » veut dire que le BTS permet d'accéder à ces métiers, pas que tous les diplômés les exercent.\n\n**En bref sur la formation elle-même** : 30 places (session 2025), établissement privé, formation sélective, gratuite pour l'apprenti.\n\nTu hésites entre entrer directement dans la vie active ou continuer après ce BTS ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 13746.4,
+     "conversation_id": "prod-insertion-bts-sio-cfa-3fb03298",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BTS SIO Sciences-U »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche BTS - Services - Services informatiques aux organisations - en apprentissage, SCIENCES-U LYON",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       },
+       {
+        "n": 3,
+        "outil": "metiers",
+        "texte": "je cherche les métiers de cette formation",
+        "trouve": 8,
+        "erreur": null,
+        "texte_fin": "8 métiers trouvés"
+       }
+      ],
+      "chiffres_verifies": 2,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.067996,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Lyon",
+         "texte": "BTS SIO Sciences-U",
+         "types": [
+          "bts"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "psup_app:29486"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "id": "psup_app:29486"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "administrateur/trice de réseaux",
+       "technicien/ne de maintenance en informatique",
+       "technicien/ne télécoms et réseaux",
+       "hotliner/euse (téléassistant/e en informatique)",
+       "développeur/euse informatique",
+       "intégrateur/trice web",
+       "testeur/euse en informatique",
+       "webmestre (administrateur/trice de site)"
+      ],
+      "metiers_rendus": [
+       "administrateur/trice de réseaux",
+       "hotliner/euse (téléassistant/e en informatique)",
+       "technicien/ne de maintenance en informatique",
+       "technicien/ne télécoms et réseaux",
+       "développeur/euse informatique",
+       "intégrateur/trice web",
+       "testeur/euse en informatique",
+       "webmestre (administrateur/trice de site)"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "id": "psup_app:29486"
+        },
+        "nb": 8,
+        "candidats": null,
+        "caracteres": 1536,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "but-calais-national",
+   "question": "BUT informatique à Calais, les diplômés trouvent du travail ?",
+   "statut": 200,
+   "latence_s": 6.22,
+   "cout_usd": 0.052299,
+   "outils": [
+    "trouver_formation",
+    "mettre_a_jour_profil",
+    "lire_fiche"
+   ],
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « BUT informatique »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 formation proche"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 2,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche BUT - Informatique, I.U.T LITTORAL (CALAIS)",
+     "n": 3,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:7467",
+       "nom": "BUT - Informatique",
+       "etablissement": "I.U.T LITTORAL (CALAIS)",
+       "ville": "Calais",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "page_publique_parcoursup",
+        "insersup"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "fiche",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:7467",
+         "espace": "psup",
+         "nom": "BUT - Informatique",
+         "specialite": "spécialité Informatique",
+         "etablissement": "I.U.T LITTORAL (CALAIS)",
+         "commune": "Calais",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7467&typeBac=0&originePc=0",
+         "type": "but",
+         "type_libelle": "BUT (bachelor universitaire de technologie)",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 53,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 66,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7467&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 637,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7467&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_general",
+           "libelle": "Répartition des admis, bac général",
+           "session": "2025",
+           "valeur": 71,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7467&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_techno",
+           "libelle": "Répartition des admis, bac technologique",
+           "session": "2025",
+           "valeur": 29,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7467&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "repartition_admis_bac_pro",
+           "libelle": "Répartition des admis, bac professionnel",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7467&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "part_acces_general",
+           "libelle": "Accès des terminales (general)",
+           "session": "2025",
+           "valeur": 69,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_pro",
+           "libelle": "Accès des terminales (pro)",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_acces_techno",
+           "libelle": "Accès des terminales (techno)",
+           "session": "2025",
+           "valeur": 31,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "eur",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          },
+          {
+           "champ": "candidats_ont_choisi_d_integrer",
+           "libelle": "Candidats ayant choisi d'intégrer la formation",
+           "session": "2025",
+           "valeur": 72,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7467&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_pu_recevoir_une_proposition",
+           "libelle": "Candidats ayant pu recevoir une proposition d'admission",
+           "session": "2025",
+           "valeur": 336,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7467&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_classes",
+           "libelle": "Candidats classés par la formation",
+           "session": "2025",
+           "valeur": 511,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7467&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "voeux_phase_principale",
+           "libelle": "Candidats en phase principale",
+           "session": "2024",
+           "valeur": 767,
+           "unite": "effectif",
+           "source": {
+            "id": "parcoursup_2024",
+            "libelle": "Parcoursup 2024 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup_2024/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "eur",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "part_meme_academie",
+           "libelle": "Part d'admis de la même académie",
+           "session": "2025",
+           "valeur": 93,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_boursiers",
+           "libelle": "Part de boursiers",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_femmes",
+           "libelle": "Part de filles",
+           "session": "2025",
+           "valeur": 17,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_neobacheliers",
+           "libelle": "Part de néo-bacheliers",
+           "session": "2025",
+           "valeur": 83,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_admis_debut_pp",
+           "libelle": "Part des admis dès l'ouverture de la phase principale",
+           "session": "2025",
+           "valeur": 81,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_ab",
+           "libelle": "Part mention assez bien",
+           "session": "2025",
+           "valeur": 42,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_b",
+           "libelle": "Part mention bien",
+           "session": "2025",
+           "valeur": 27,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tb",
+           "libelle": "Part mention très bien",
+           "session": "2025",
+           "valeur": 10,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_tbf",
+           "libelle": "Part mention très bien avec félicitations",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "part_mention_sans_mention",
+           "libelle": "Part sans mention",
+           "session": "2025",
+           "valeur": 22,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "repartition_admis_autres",
+           "libelle": "Répartition des admis, autres diplômes",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7467&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Le BUT Informatique de l'IUT Littoral à Calais est une formation publique sélective (66 places, session 2025). Sur ta question de l'emploi, voici ce que disent les données :\n\n**Pour cette formation précise : pas de chiffre publié.** Le taux d'emploi des diplômés n'est pas disponible pour ce diplôme dans cet établissement : InserSup ne le diffuse pas car la promotion 2024 ne comptait que 12 sortants, un effectif jugé trop faible. Ce n'est pas un zéro, c'est simplement une donnée non publiée.\n\n**Au niveau national, pour tous les BUT Informatique de France (promotion 2024) :**\n- Emploi salarié en France à 12 mois, chiffre national : 58,73 % des diplômés sortis des études étaient en emploi salarié en France 12 mois après le diplôme. Attention, ce chiffre ne compte que ceux qui ont arrêté leurs études après le BUT — il ne dit rien du taux de cette formation-ci à Calais.\n- Diplômés qui poursuivent leurs études : 1735, contre 676 sortis des études. Autrement dit, la majorité des diplômés de cette mention en France continuent leurs études (licence pro, école d'ingénieurs, master...) plutôt que d'entrer directement sur le marché du travail.\n\nDonc pour résumer : je ne peux pas te dire ce que deviennent les diplômés du BUT info de Calais en particulier, faute de données publiées. Au niveau national, une majorité poursuit ses études, et parmi ceux qui arrêtent, un peu plus de la moitié sont en emploi salarié en France 12 mois après le diplôme.\n\nSi tu veux, je peux te chercher les suites d'études possibles après ce BUT, ou comparer Calais avec d'autres BUT informatique de la région qui publient leurs chiffres d'insertion."
+    },
+    {
+     "type": "done",
+     "latency_ms": 6190.7,
+     "conversation_id": "prod-insertion-but-calais-national-f2c59bf3",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « BUT informatique »",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 formation proche"
+       },
+       {
+        "n": 2,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 3,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche BUT - Informatique, I.U.T LITTORAL (CALAIS)",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       }
+      ],
+      "chiffres_verifies": 2,
+      "fiches": 1,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.052299,
+     "profil_champs": [
+      "formations_citees",
+      "interets",
+      "zone_visee"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Calais",
+         "texte": "BUT informatique",
+         "types": [
+          "but"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "informatique"
+         ],
+         "zone_visee": [
+          "Calais"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "id": "psup:7467"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "master-rouen-raison",
+   "question": "Master science des données à Rouen, taux d'emploi ?",
+   "statut": 200,
+   "latence_s": 10.25,
+   "cout_usd": 0.055145,
+   "outils": [
+    "chercher_masters",
+    "lire_fiche"
+   ],
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters science des données",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 5 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1702076H8SKV",
+       "nom": "SCIENCE DES DONNEES - Apprentissage Automatique pour l'Intelligence Artificielle",
+       "etablissement": "Université de Rouen Normandie",
+       "ville": "Saint-Étienne-du-Rouvray",
+       "sources_ids": [
+        "page_publique_monmaster"
+       ]
+      },
+      {
+       "source": "monmaster_2025",
+       "id": "mm:1702076HHR5P",
+       "nom": "SCIENCE DES DONNEES - Apprentissage Automatique pour l'Intelligence Artificielle",
+       "etablissement": "Université de Rouen Normandie",
+       "ville": "Saint-Étienne-du-Rouvray",
+       "sources_ids": [
+        "monmaster_2025"
+       ]
+      },
+      {
+       "source": "monmaster_2025",
+       "id": "mm:1702076HNIP5",
+       "nom": "SCIENCE DES DONNEES - Systèmes Intelligents Mobiles et Embarqués",
+       "etablissement": "Université de Rouen Normandie",
+       "ville": "Saint-Étienne-du-Rouvray",
+       "sources_ids": [
+        "monmaster_2025"
+       ]
+      },
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1702076HJAYS",
+       "nom": "SCIENCE DES DONNEES - Mathématiques et Science de l’information en Normandie",
+       "etablissement": "Université de Rouen Normandie",
+       "ville": "Saint-Étienne-du-Rouvray",
+       "sources_ids": [
+        "page_publique_monmaster"
+       ]
+      },
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1702076HXJ81",
+       "nom": "SCIENCE DES DONNEES - Systèmes Intelligents Mobiles et Embarqués",
+       "etablissement": "Université de Rouen Normandie",
+       "ville": "Saint-Étienne-du-Rouvray",
+       "sources_ids": [
+        "page_publique_monmaster"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:1702076H8SKV",
+         "espace": "mm",
+         "nom": "SCIENCE DES DONNEES - Apprentissage Automatique pour l'Intelligence Artificielle",
+         "specialite": "Apprentissage Automatique pour l'Intelligence Artificielle",
+         "etablissement": "Université de Rouen Normandie",
+         "commune": "Saint-Étienne-du-Rouvray",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0761904G/1702076H8SKV/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           },
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 14,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0761904G/1702076H8SKV/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 26,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0761904G/1702076H8SKV/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 388,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0761904G/1702076H8SKV/detail"
+           }
+          }
+         ]
+        },
+        {
+         "id": "mm:1702076HHR5P",
+         "espace": "mm",
+         "nom": "SCIENCE DES DONNEES - Apprentissage Automatique pour l'Intelligence Artificielle",
+         "specialite": "Apprentissage Automatique pour l'Intelligence Artificielle",
+         "etablissement": "Université de Rouen Normandie",
+         "commune": "Saint-Étienne-du-Rouvray",
+         "apprentissage": true,
+         "lien": "https://monmaster.gouv.fr/formation/0761904G/1702076HHR5P/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           },
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2025",
+           "valeur": 8,
+           "unite": "places",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 411,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          }
+         ]
+        },
+        {
+         "id": "mm:1702076HJAYS",
+         "espace": "mm",
+         "nom": "SCIENCE DES DONNEES - Mathématiques et Science de l’information en Normandie",
+         "specialite": "Mathématiques et Science de l’information en Normandie",
+         "etablissement": "Université de Rouen Normandie",
+         "commune": "Saint-Étienne-du-Rouvray",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0761904G/1702076HJAYS/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           },
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 0,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0761904G/1702076HJAYS/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 6,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0761904G/1702076HJAYS/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 59,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0761904G/1702076HJAYS/detail"
+           }
+          }
+         ]
+        },
+        {
+         "id": "mm:1702076HXJ81",
+         "espace": "mm",
+         "nom": "SCIENCE DES DONNEES - Systèmes Intelligents Mobiles et Embarqués",
+         "specialite": "Systèmes Intelligents Mobiles et Embarqués",
+         "etablissement": "Université de Rouen Normandie",
+         "commune": "Saint-Étienne-du-Rouvray",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0761904G/1702076HXJ81/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           },
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 18,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0761904G/1702076HXJ81/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 18,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0761904G/1702076HXJ81/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 215,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0761904G/1702076HXJ81/detail"
+           }
+          }
+         ]
+        },
+        {
+         "id": "mm:1702076HNIP5",
+         "espace": "mm",
+         "nom": "SCIENCE DES DONNEES - Systèmes Intelligents Mobiles et Embarqués",
+         "specialite": "Systèmes Intelligents Mobiles et Embarqués",
+         "etablissement": "Université de Rouen Normandie",
+         "commune": "Saint-Étienne-du-Rouvray",
+         "apprentissage": true,
+         "lien": "https://monmaster.gouv.fr/formation/0761904G/1702076HNIP5/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           },
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2025",
+           "valeur": 8,
+           "unite": "places",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 158,
+           "unite": "effectif",
+           "source": {
+            "id": "monmaster_2025",
+            "libelle": "MonMaster 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/json?where=session%3D%222025%22"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "J'ai trouvé 5 masters « Science des données » à l'Université de Rouen Normandie (à Saint-Étienne-du-Rouvray, 6,4 km de Rouen), mais pour aucun d'eux le taux d'emploi n'est publié : InserSup ne publie pas cette mention de master pour cet établissement. Je ne peux donc pas te donner de chiffre d'insertion vérifié — ce n'est pas un zéro, c'est une donnée absente de ma base.\n\nVoici les 5 formations, avec les chiffres que j'ai :\n\n- **Science des données – Apprentissage automatique pour l'intelligence artificielle** : taux d'accès 14 % (campagne précédente), capacité d'accueil 26 places (campagne en cours), 388 candidatures lors de la campagne précédente.\n- **Le même parcours, en apprentissage** : 8 places (session 2025, master absent de MonMaster 2026) ; taux d'accès non affiché pour un master en alternance.\n- **Science des données – Mathématiques et science de l'information en Normandie** : taux d'accès 0 % (campagne précédente), capacité 6 places (campagne en cours), 59 candidatures.\n- **Science des données – Systèmes intelligents mobiles et embarqués** : taux d'accès 18 % (campagne précédente), capacité 18 places (campagne en cours), 215 candidatures.\n- **Le même parcours, en apprentissage** : 8 places (session 2025, master absent de MonMaster 2026) ; taux d'accès non affiché pour un master en alternance.\n\nAttention : le taux d'accès, c'est la part des candidats qui ont reçu une proposition — ce n'est pas ta probabilité d'être admis.\n\nPour l'insertion, deux pistes : regarde la fiche MonMaster de chaque parcours (l'établissement y décrit parfois les débouchés et l'enquête d'insertion propre à l'université), ou contacte directement l'université, qui mène souvent ses propres enquêtes auprès des diplômés. Veux-tu que je te détaille l'une de ces 5 formations (admis, profils recrutés, alternance) ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 10220.0,
+     "conversation_id": "prod-insertion-master-rouen-raison-43df0d2c",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters science des données",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 8,
+      "fiches": 5,
+      "pages_procedure": 0,
+      "ouvrir": false
+     },
+     "cout_usd": 0.055145,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Science des données"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "mention_contient": "science des données",
+         "pres_de": "{\"commune\": \"Rouen\", \"departement\": \"76\", \"rayon_km\": 30}"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "mm:1702076H8SKV",
+          "mm:1702076HHR5P",
+          "mm:1702076HJAYS",
+          "mm:1702076HNIP5",
+          "mm:1702076HXJ81"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_avant": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "395490e8e6d1",
+  "base_sha_fichier": "9b47dad5f5e5",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "5b35c7eeebe1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "395490e8e6d1",
+  "base_sha_fichier": "9b47dad5f5e5",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "5b35c7eeebe1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 4,
+  "instances_attendues": 1
+ },
+ "cout_total_usd": 0.232971,
+ "fin": "2026-10-12T13:14:12Z"
+}
