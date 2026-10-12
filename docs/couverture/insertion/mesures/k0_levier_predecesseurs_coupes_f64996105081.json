@@ -1,0 +1,62 @@
+{
+ "base_lot": "83a28a52eac3",
+ "base_prod": "3b0cd297de49",
+ "K0-1": {
+  "avec_taux_et_predecesseur": 0,
+  "attendu": 62
+ },
+ "K0-2": {
+  "avec_ligne_CFA_taux": 40,
+  "dont_emploi": 10,
+  "attendu": [
+   40,
+   10
+  ]
+ },
+ "K0-3": {
+  "apprentissage_avec_ligne_scolaire": 0,
+  "apprentissage_avec_une_ligne": 42,
+  "attendu": [
+   0,
+   40
+  ]
+ },
+ "K0-4": {
+  "licences_simples_avec_national": 180,
+  "portees": {
+   "nationale": 540
+  },
+  "licences_163_toujours_sans_taux": 163,
+  "attendu": [
+   180,
+   163
+  ]
+ },
+ "K0-7": {
+  "doubles_avec_national": 0,
+  "doubles": 58,
+  "d8_avec_national": 0,
+  "d8": 11,
+  "attendu": [
+   0,
+   0
+  ]
+ },
+ "neutralite": {
+  "fiches_dont_I_change": 42,
+  "hors_liste": [
+   "psup_app:31917",
+   "psup_app:33619"
+  ],
+  "I_perdu": []
+ },
+ "national_par_type": {
+  "master": 464,
+  "but": 131,
+  "licence": 180
+ },
+ "fiches_avant_apres": [
+  3945,
+  3945
+ ]
+}

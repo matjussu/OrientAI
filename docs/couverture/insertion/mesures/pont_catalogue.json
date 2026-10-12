@@ -1,0 +1,5113 @@
+{
+"empreintes": {
+"base": "3b0cd297de49",
+"cfa": "a768410bf8d6",
+"catalogue": "64b11cd29d75"
+},
+"voies": {
+"? | lieu absent du catalogue": 2,
+"CIEL | CFA dans InserJeunes, pas ce BTS": 11,
+"CIEL | aucun UAI du catalogue dans InserJeunes": 41,
+"CIEL | direct": 8,
+"CIEL | lieu absent du catalogue": 33,
+"CIEL | ligne CFA sans taux (non diffusée)": 43,
+"CIEL | par le formateur": 1,
+"CIEL | par le gestionnaire": 2,
+"SIO | CFA dans InserJeunes, pas ce BTS": 6,
+"SIO | aucun UAI du catalogue dans InserJeunes": 91,
+"SIO | direct": 32,
+"SIO | lieu absent du catalogue": 42,
+"SIO | ligne CFA sans taux (non diffusée)": 45,
+"SIO | par le formateur": 3,
+"SIO | par le gestionnaire": 25
+},
+"temoin_40_direct": {
+"catalogue trouve le lieu | formateur = UAI Parcoursup | direct": 36,
+"lieu absent du catalogue | formateur différent | direct": 4
+},
+"piege_lieux_multiples": {
+"par le gestionnaire | plusieurs lieux": 17,
+"par le gestionnaire | un seul lieu": 10,
+"par le formateur | un seul lieu": 2,
+"par le formateur | plusieurs lieux": 2
+},
+"detail": {
+"psup_app:10057": {
+"uai": "0782565P",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:10580": {
+"uai": "0860021F",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0860021F"
+],
+"gestionnaires": [
+"0861419A"
+]
+},
+"psup_app:10651": {
+"uai": "0861223M",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0861223M"
+],
+"gestionnaires": [
+"0861419A"
+]
+},
+"psup_app:10789": {
+"uai": "0891185E",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0891185E"
+],
+"gestionnaires": [
+"0891185E"
+]
+},
+"psup_app:10806": {
+"uai": "0900002N",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0900002N"
+],
+"gestionnaires": [
+"0251780Z"
+]
+},
+"psup_app:10880": {
+"uai": "0910727W",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:10888": {
+"uai": "0910727W",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:11385": {
+"uai": "0940118T",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:12467": {
+"uai": "0341919B",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0341919B"
+],
+"gestionnaires": [
+"0341919B"
+]
+},
+"psup_app:13208": {
+"uai": "0133836Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0133836Z"
+],
+"gestionnaires": [
+"0133527N"
+]
+},
+"psup_app:14313": {
+"uai": "0771997C",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:14365": {
+"uai": "0912263R",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0912263R"
+],
+"gestionnaires": [
+"0912263R"
+]
+},
+"psup_app:14950": {
+"uai": "0941355M",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:15279": {
+"uai": "0510062R",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0510062R",
+"0512171H"
+],
+"gestionnaires": [
+"0512171H"
+]
+},
+"psup_app:15500": {
+"uai": "0391172M",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0391172M"
+],
+"gestionnaires": [
+"0251750S"
+]
+},
+"psup_app:15570": {
+"uai": "0602008G",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0602008G"
+],
+"gestionnaires": [
+"0601500E"
+]
+},
+"psup_app:15572": {
+"uai": "0602008G",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0602008G"
+],
+"gestionnaires": [
+"0601500E"
+]
+},
+"psup_app:16504": {
+"uai": "0692514H",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:16617": {
+"uai": "0590065A",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0590065A"
+],
+"gestionnaires": [
+"0596792M"
+]
+},
+"psup_app:16649": {
+"uai": "0421975U",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0421975U"
+],
+"gestionnaires": [
+"0421975U"
+]
+},
+"psup_app:16775": {
+"uai": "0592916Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:17020": {
+"uai": "0230002C",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0230002C"
+],
+"gestionnaires": [
+"0875084D"
+]
+},
+"psup_app:17040": {
+"uai": "0690128P",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0690128P"
+],
+"gestionnaires": [
+"0692210C",
+"0692998J"
+]
+},
+"psup_app:17264": {
+"uai": "0631968X",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0631968X"
+],
+"gestionnaires": [
+"0031030D"
+]
+},
+"psup_app:17269": {
+"uai": "0261505V",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le formateur",
+"formateurs": [
+"0261155P",
+"0261505V"
+],
+"gestionnaires": [
+"0261155P"
+]
+},
+"psup_app:17282": {
+"uai": "0922149L",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0922149L"
+],
+"gestionnaires": [
+"0783544D"
+]
+},
+"psup_app:17310": {
+"uai": "0771914M",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:17524": {
+"uai": "0672736K",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:17651": {
+"uai": "0360777Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0360777Z"
+],
+"gestionnaires": [
+"0360777Z"
+]
+},
+"psup_app:18417": {
+"uai": "0680034T",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0680034T"
+],
+"gestionnaires": [
+"0673147G"
+]
+},
+"psup_app:18466": {
+"uai": "0312093G",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0312093G"
+],
+"gestionnaires": [
+"0312912X"
+]
+},
+"psup_app:18482": {
+"uai": "0650026A",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0650026A"
+],
+"gestionnaires": [
+"0312912X"
+]
+},
+"psup_app:18750": {
+"uai": "0710012C",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0710012C"
+],
+"gestionnaires": [
+"0212171W"
+]
+},
+"psup_app:18864": {
+"uai": "0755432X",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0755432X"
+],
+"gestionnaires": [
+"0755432X"
+]
+},
+"psup_app:18950": {
+"uai": "0590258K",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:19190": {
+"uai": "0130003H",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0130003H"
+],
+"gestionnaires": [
+"0132976P"
+]
+},
+"psup_app:19359": {
+"uai": "0332814E",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "direct",
+"formateurs": [
+"0332814E"
+],
+"gestionnaires": [
+"0332814E"
+]
+},
+"psup_app:19681": {
+"uai": "0160010Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0160010Z"
+],
+"gestionnaires": [
+"0861419A"
+]
+},
+"psup_app:19851": {
+"uai": "0810004P",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0810004P"
+],
+"gestionnaires": [
+"0312912X"
+]
+},
+"psup_app:20062": {
+"uai": "0341919B",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "direct",
+"formateurs": [
+"0341919B"
+],
+"gestionnaires": [
+"0341919B"
+]
+},
+"psup_app:20213": {
+"uai": "0010856A",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0010856A"
+],
+"gestionnaires": [
+"0010856A"
+]
+},
+"psup_app:20714": {
+"uai": "0442349P",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "direct",
+"formateurs": [
+"0442349P"
+],
+"gestionnaires": [
+"0442349P"
+]
+},
+"psup_app:22006": {
+"uai": "0422256Z",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "direct",
+"formateurs": [
+"0422256Z"
+],
+"gestionnaires": [
+"0422256Z"
+]
+},
+"psup_app:22088": {
+"uai": "0590221V",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:22173": {
+"uai": "0820021C",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0820021C"
+],
+"gestionnaires": [
+"0312912X"
+]
+},
+"psup_app:22207": {
+"uai": "0071126L",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0071126L"
+],
+"gestionnaires": [
+"0693764S"
+]
+},
+"psup_app:23331": {
+"uai": "0383232G",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0383232G"
+],
+"gestionnaires": [
+"0383232G"
+]
+},
+"psup_app:24223": {
+"uai": "0280944Z",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0280944Z"
+],
+"gestionnaires": [
+"0281204G"
+]
+},
+"psup_app:25076": {
+"uai": "0831243A",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0831243A"
+],
+"gestionnaires": [
+"0062176H"
+]
+},
+"psup_app:25351": {
+"uai": "0941934S",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:25527": {
+"uai": "0060033D",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0060033D"
+],
+"gestionnaires": [
+"0062176H"
+]
+},
+"psup_app:25559": {
+"uai": "0593335E",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0593335E"
+],
+"gestionnaires": [
+"0594576D"
+]
+},
+"psup_app:25575": {
+"uai": "0540042C",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0540042C"
+],
+"gestionnaires": [
+"0542035U"
+]
+},
+"psup_app:25741": {
+"uai": "0641409J",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "direct",
+"formateurs": [
+"0641409J"
+],
+"gestionnaires": [
+"0641409J"
+]
+},
+"psup_app:25866": {
+"uai": "0754037F",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:25867": {
+"uai": "0754037F",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:26278": {
+"uai": "0922653J",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:26298": {
+"uai": "0430055B",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0430055B"
+],
+"gestionnaires": [
+"0693764S"
+]
+},
+"psup_app:26707": {
+"uai": "0492303M",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0492303M"
+],
+"gestionnaires": [
+"0492303M"
+]
+},
+"psup_app:27407": {
+"uai": "0440096R",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0440096R"
+],
+"gestionnaires": [
+"0440096R"
+]
+},
+"psup_app:28036": {
+"uai": "0100059K",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:28094": {
+"uai": "0850130E",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:28164": {
+"uai": "0383474V",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0383474V"
+],
+"gestionnaires": [
+"0383474V"
+]
+},
+"psup_app:28427": {
+"uai": "0741710G",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0741710G"
+],
+"gestionnaires": [
+"0383139F"
+]
+},
+"psup_app:28531": {
+"uai": "0420974F",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0420974F"
+],
+"gestionnaires": [
+"0693764S"
+]
+},
+"psup_app:28776": {
+"uai": "0330028B",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0330028B"
+],
+"gestionnaires": [
+"0332820L"
+]
+},
+"psup_app:28785": {
+"uai": "0420992A",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:29108": {
+"uai": "0931796X",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0931796X"
+],
+"gestionnaires": [
+"0931796X"
+]
+},
+"psup_app:29258": {
+"uai": "0170100S",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0170100S"
+],
+"gestionnaires": [
+"0861360L"
+]
+},
+"psup_app:29267": {
+"uai": "0630021F",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0630021F"
+],
+"gestionnaires": [
+"0631977G"
+]
+},
+"psup_app:29334": {
+"uai": "0740082M",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0740082M"
+],
+"gestionnaires": [
+"0693764S"
+]
+},
+"psup_app:29486": {
+"uai": "0694070Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:29735": {
+"uai": "0331556M",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:29749": {
+"uai": "0131391S",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0131391S"
+],
+"gestionnaires": [
+"0133339J"
+]
+},
+"psup_app:29862": {
+"uai": "0350998V",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0350998V"
+],
+"gestionnaires": [
+"0350998V"
+]
+},
+"psup_app:29916": {
+"uai": "0631852W",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0631852W"
+],
+"gestionnaires": [
+"0631852W"
+]
+},
+"psup_app:29939": {
+"uai": "0755931P",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0755931P"
+],
+"gestionnaires": [
+"0755931P"
+]
+},
+"psup_app:30035": {
+"uai": "0694089V",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0694089V"
+],
+"gestionnaires": [
+"0694089V"
+]
+},
+"psup_app:30079": {
+"uai": "0511884W",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0511884W",
+"0512171H"
+],
+"gestionnaires": [
+"0512171H"
+]
+},
+"psup_app:30122": {
+"uai": "0171438W",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0171438W"
+],
+"gestionnaires": [
+"0171438W"
+]
+},
+"psup_app:30151": {
+"uai": "0861253V",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0861253V"
+],
+"gestionnaires": [
+"0861253V"
+]
+},
+"psup_app:30247": {
+"uai": "0573727S",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0573727S"
+],
+"gestionnaires": [
+"0573727S"
+]
+},
+"psup_app:30317": {
+"uai": "0932760V",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0932760V"
+],
+"gestionnaires": [
+"0932760V"
+]
+},
+"psup_app:30318": {
+"uai": "0932760V",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0932760V"
+],
+"gestionnaires": [
+"0932760V"
+]
+},
+"psup_app:30330": {
+"uai": "0741622L",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0741622L"
+],
+"gestionnaires": [
+"0730805D"
+]
+},
+"psup_app:30340": {
+"uai": "0730805D",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0730805D"
+],
+"gestionnaires": [
+"0730805D"
+]
+},
+"psup_app:30347": {
+"uai": "0311716X",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "direct",
+"formateurs": [
+"0311716X"
+],
+"gestionnaires": [
+"0311716X"
+]
+},
+"psup_app:30474": {
+"uai": "0310047H",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0310047H"
+],
+"gestionnaires": [
+"0312912X"
+]
+},
+"psup_app:30529": {
+"uai": "0801742J",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:30969": {
+"uai": "0130049H",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0130049H"
+],
+"gestionnaires": [
+"0131782S",
+"0134088Y"
+]
+},
+"psup_app:31152": {
+"uai": "0590121L",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:31204": {
+"uai": "9741046U",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:31916": {
+"uai": "0756002S",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0756002S"
+],
+"gestionnaires": [
+"0756002S"
+]
+},
+"psup_app:31950": {
+"uai": "0250010A",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0250010A"
+],
+"gestionnaires": [
+"0251780Z"
+]
+},
+"psup_app:32094": {
+"uai": "0371495Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0371495Z"
+],
+"gestionnaires": [
+"0371495Z"
+]
+},
+"psup_app:32237": {
+"uai": "0180036S",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0180036S"
+],
+"gestionnaires": [
+"0451708M"
+]
+},
+"psup_app:32357": {
+"uai": "0650065T",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0650065T"
+],
+"gestionnaires": [
+"0312738H"
+]
+},
+"psup_app:32749": {
+"uai": "0572698Y",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:32796": {
+"uai": "9711071M",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"9711071M"
+],
+"gestionnaires": [
+"9711071M"
+]
+},
+"psup_app:32940": {
+"uai": "0721528V",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0721528V"
+],
+"gestionnaires": [
+"0440096R"
+]
+},
+"psup_app:33179": {
+"uai": "0451481R",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0451481R"
+],
+"gestionnaires": [
+"0451481R"
+]
+},
+"psup_app:33199": {
+"uai": "0100025Y",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0100025Y",
+"0512171H"
+],
+"gestionnaires": [
+"0512171H"
+]
+},
+"psup_app:33229": {
+"uai": "0710010A",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0710010A"
+],
+"gestionnaires": [
+"0212171W"
+]
+},
+"psup_app:33266": {
+"uai": "0542408Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0542408Z"
+],
+"gestionnaires": [
+"0542408Z"
+]
+},
+"psup_app:33288": {
+"uai": "0781984H",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0782093B"
+],
+"gestionnaires": [
+"0782093B"
+]
+},
+"psup_app:33434": {
+"uai": "0942169X",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0942169X"
+],
+"gestionnaires": [
+"0942169X"
+]
+},
+"psup_app:33453": {
+"uai": "0694215G",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:33570": {
+"uai": "0342189V",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0342189V"
+],
+"gestionnaires": [
+"0342189V"
+]
+},
+"psup_app:33616": {
+"uai": "0831664H",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0831664H"
+],
+"gestionnaires": [
+"0831664H"
+]
+},
+"psup_app:33981": {
+"uai": "0781858W",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0781858W"
+],
+"gestionnaires": [
+"0781858W"
+]
+},
+"psup_app:34012": {
+"uai": "0830662U",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0830662U"
+],
+"gestionnaires": [
+"0690670D",
+"0923291C"
+]
+},
+"psup_app:34019": {
+"uai": "0062201K",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0062201K"
+],
+"gestionnaires": [
+"0062201K"
+]
+},
+"psup_app:34054": {
+"uai": "0353005B",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0353005B"
+],
+"gestionnaires": [
+"0353005B"
+]
+},
+"psup_app:34108": {
+"uai": "0595728F",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0595728F"
+],
+"gestionnaires": [
+"0595728F",
+"0690670D"
+]
+},
+"psup_app:34119": {
+"uai": "0772893B",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0772893B"
+],
+"gestionnaires": [
+"0772893B"
+]
+},
+"psup_app:34244": {
+"uai": "0422296T",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0422296T"
+],
+"gestionnaires": [
+"0422296T"
+]
+},
+"psup_app:34319": {
+"uai": "0090013R",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0090013R"
+],
+"gestionnaires": [
+"0312912X"
+]
+},
+"psup_app:34424": {
+"uai": "0672959C",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0672959C"
+],
+"gestionnaires": [
+"0672959C"
+]
+},
+"psup_app:34506": {
+"uai": "0261505V",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0261155P",
+"0261505V"
+],
+"gestionnaires": [
+"0261155P"
+]
+},
+"psup_app:34519": {
+"uai": "0342456K",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0342456K"
+],
+"gestionnaires": [
+"0342456K"
+]
+},
+"psup_app:34623": {
+"uai": "0040579H",
+"famille": [
+"SIO",
+null
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0040579H"
+],
+"gestionnaires": [
+"0040579H"
+]
+},
+"psup_app:34722": {
+"uai": "0212251H",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0212251H"
+],
+"gestionnaires": [
+"0212251H"
+]
+},
+"psup_app:34735": {
+"uai": "0110004V",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0110004V"
+],
+"gestionnaires": [
+"0660682H"
+]
+},
+"psup_app:34744": {
+"uai": "0312723S",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0312723S"
+],
+"gestionnaires": [
+"0312723S"
+]
+},
+"psup_app:35030": {
+"uai": "0756248J",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0756248J"
+],
+"gestionnaires": [
+"0756248J"
+]
+},
+"psup_app:36435": {
+"uai": "0511949S",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0511949S"
+],
+"gestionnaires": [
+"0511949S"
+]
+},
+"psup_app:36612": {
+"uai": "0911864G",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0911864G"
+],
+"gestionnaires": [
+"0911864G"
+]
+},
+"psup_app:36617": {
+"uai": "0922863M",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0922863M"
+],
+"gestionnaires": [
+"0922863M"
+]
+},
+"psup_app:36635": {
+"uai": "0141178E",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:36701": {
+"uai": "0352275H",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0352275H"
+],
+"gestionnaires": [
+"0352275H"
+]
+},
+"psup_app:36725": {
+"uai": "0755934T",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0755934T"
+],
+"gestionnaires": [
+"0755934T"
+]
+},
+"psup_app:36850": {
+"uai": "0912289U",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0912289U"
+],
+"gestionnaires": [
+"0912289U"
+]
+},
+"psup_app:36937": {
+"uai": "0010099C",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0010099C"
+],
+"gestionnaires": [
+"0693764S"
+]
+},
+"psup_app:36971": {
+"uai": "0731586C",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0731586C"
+],
+"gestionnaires": [
+"0731586C"
+]
+},
+"psup_app:36974": {
+"uai": "0870019Y",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0870019Y"
+],
+"gestionnaires": [
+"0875084D"
+]
+},
+"psup_app:37051": {
+"uai": "0755934T",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0755934T"
+],
+"gestionnaires": [
+"0755934T"
+]
+},
+"psup_app:37121": {
+"uai": "0060777M",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0060777M"
+],
+"gestionnaires": [
+"0060777M"
+]
+},
+"psup_app:37156": {
+"uai": "0134343A",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0134343A"
+],
+"gestionnaires": [
+"0134343A"
+]
+},
+"psup_app:37195": {
+"uai": "0861294P",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0861294P"
+],
+"gestionnaires": [
+"0861294P"
+]
+},
+"psup_app:37207": {
+"uai": "0470821M",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0470821M"
+],
+"gestionnaires": [
+"0333199Y"
+]
+},
+"psup_app:37224": {
+"uai": "0292404F",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0292404F"
+],
+"gestionnaires": [
+"0292404F"
+]
+},
+"psup_app:37229": {
+"uai": "0292404F",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0292404F"
+],
+"gestionnaires": [
+"0292404F"
+]
+},
+"psup_app:37253": {
+"uai": "0660077A",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0660077A"
+],
+"gestionnaires": [
+"0341919B"
+]
+},
+"psup_app:37332": {
+"uai": "0301881G",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le formateur",
+"formateurs": [
+"0342189V"
+],
+"gestionnaires": [
+"0342189V"
+]
+},
+"psup_app:37354": {
+"uai": "0756241B",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0756241B"
+],
+"gestionnaires": [
+"0756241B"
+]
+},
+"psup_app:37373": {
+"uai": "0134337U",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0134337U"
+],
+"gestionnaires": [
+"0134337U"
+]
+},
+"psup_app:37374": {
+"uai": "0790080H",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0790080H"
+],
+"gestionnaires": [
+"0861360L"
+]
+},
+"psup_app:37441": {
+"uai": "9720947X",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"9720947X"
+],
+"gestionnaires": [
+"9720947X"
+]
+},
+"psup_app:37505": {
+"uai": "0260072M",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0260072M"
+],
+"gestionnaires": [
+"0260072M"
+]
+},
+"psup_app:37527": {
+"uai": "0352503F",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0352503F"
+],
+"gestionnaires": [
+"0221835A"
+]
+},
+"psup_app:37528": {
+"uai": "0772919E",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0772919E"
+],
+"gestionnaires": [
+"0772320D"
+]
+},
+"psup_app:37670": {
+"uai": "0320002D",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0320002D"
+],
+"gestionnaires": [
+"0312912X"
+]
+},
+"psup_app:37760": {
+"uai": "0211033J",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0211033J"
+],
+"gestionnaires": [
+"0212171W"
+]
+},
+"psup_app:37853": {
+"uai": "0311716X",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0311716X"
+],
+"gestionnaires": [
+"0311716X"
+]
+},
+"psup_app:37874": {
+"uai": "0562047W",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0562047W"
+],
+"gestionnaires": [
+"0562047W"
+]
+},
+"psup_app:38029": {
+"uai": "0550002D",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:38033": {
+"uai": "0550002D",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:38096": {
+"uai": "0801558J",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0801558J"
+],
+"gestionnaires": [
+"0801558J"
+]
+},
+"psup_app:38100": {
+"uai": "0922946C",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0922946C"
+],
+"gestionnaires": [
+"0922946C"
+]
+},
+"psup_app:38101": {
+"uai": "0681948Y",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:38132": {
+"uai": "0490983C",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0490983C"
+],
+"gestionnaires": [
+"0490985E"
+]
+},
+"psup_app:38187": {
+"uai": "0442963G",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:38189": {
+"uai": "0611061X",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:38341": {
+"uai": "0620042J",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:38392": {
+"uai": "0313089P",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le formateur",
+"formateurs": [
+"0342189V"
+],
+"gestionnaires": [
+"0342189V"
+]
+},
+"psup_app:38783": {
+"uai": "0751909T",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0751909T"
+],
+"gestionnaires": [
+"0751909T"
+]
+},
+"psup_app:38810": {
+"uai": "0590258K",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:38914": {
+"uai": "0755701P",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0755701P"
+],
+"gestionnaires": [
+"0755701P"
+]
+},
+"psup_app:39463": {
+"uai": "0383072H",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0383072H"
+],
+"gestionnaires": [
+"0383316Y"
+]
+},
+"psup_app:39520": {
+"uai": "0756180K",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756180K"
+],
+"gestionnaires": [
+"0756180K"
+]
+},
+"psup_app:39535": {
+"uai": "0756298N",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756298N"
+],
+"gestionnaires": [
+"0756298N"
+]
+},
+"psup_app:39813": {
+"uai": "0390094R",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0390094R"
+],
+"gestionnaires": [
+"0251934S"
+]
+},
+"psup_app:40104": {
+"uai": "0080027L",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0080027L",
+"0512171H"
+],
+"gestionnaires": [
+"0512171H"
+]
+},
+"psup_app:40153": {
+"uai": "0754440U",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0754440U"
+],
+"gestionnaires": [
+"0754440U"
+]
+},
+"psup_app:40193": {
+"uai": "0590149S",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:40196": {
+"uai": "0620256S",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0620256S"
+],
+"gestionnaires": [
+"0596792M"
+]
+},
+"psup_app:40206": {
+"uai": "0411088K",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0411088K"
+],
+"gestionnaires": [
+"0360777Z"
+]
+},
+"psup_app:40226": {
+"uai": "0573746M",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0573746M"
+],
+"gestionnaires": [
+"0573746M"
+]
+},
+"psup_app:40341": {
+"uai": "0942355Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:40375": {
+"uai": "0133810W",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0133810W"
+],
+"gestionnaires": [
+"0841173U"
+]
+},
+"psup_app:40522": {
+"uai": "0492451Y",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:40558": {
+"uai": "0142468G",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0142468G"
+],
+"gestionnaires": [
+"0142468G"
+]
+},
+"psup_app:40585": {
+"uai": "0353021U",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:40604": {
+"uai": "0756074V",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:40648": {
+"uai": "0142248T",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0142248T"
+],
+"gestionnaires": [
+"0142248T"
+]
+},
+"psup_app:40666": {
+"uai": "0851592U",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0851592U"
+],
+"gestionnaires": [
+"0440096R"
+]
+},
+"psup_app:40679": {
+"uai": "0922907K",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0922907K"
+],
+"gestionnaires": [
+"0922907K"
+]
+},
+"psup_app:40727": {
+"uai": "0573778X",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0573778X"
+],
+"gestionnaires": [
+"0573778X"
+]
+},
+"psup_app:40777": {
+"uai": "0841173U",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0841173U"
+],
+"gestionnaires": [
+"0841173U"
+]
+},
+"psup_app:40984": {
+"uai": "0353021U",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:40985": {
+"uai": "0492451Y",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:40986": {
+"uai": "0594278E",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:40987": {
+"uai": "0142468G",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0142468G"
+],
+"gestionnaires": [
+"0142468G"
+]
+},
+"psup_app:40989": {
+"uai": "0421976V",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0421976V"
+],
+"gestionnaires": [
+"0421831M"
+]
+},
+"psup_app:40990": {
+"uai": "0212109D",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0212109D"
+],
+"gestionnaires": [
+"0212109D"
+]
+},
+"psup_app:41267": {
+"uai": "0782549X",
+"famille": [
+"SIO",
+null
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0782093B"
+],
+"gestionnaires": [
+"0782093B"
+]
+},
+"psup_app:41334": {
+"uai": "0620052V",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:41474": {
+"uai": "0420991Z",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0420991Z"
+],
+"gestionnaires": [
+"0693764S"
+]
+},
+"psup_app:41539": {
+"uai": "0841131Y",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0841131Y"
+],
+"gestionnaires": [
+"0840709P"
+]
+},
+"psup_app:4202": {
+"uai": "0311717Y",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0311717Y"
+],
+"gestionnaires": [
+"0311717Y"
+]
+},
+"psup_app:42101": {
+"uai": "0932862F",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0932862F"
+],
+"gestionnaires": [
+"0932862F"
+]
+},
+"psup_app:42339": {
+"uai": "0442960D",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0442960D"
+],
+"gestionnaires": [
+"0342092P"
+]
+},
+"psup_app:42365": {
+"uai": "9711272F",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"9711272F"
+],
+"gestionnaires": [
+"9711272F"
+]
+},
+"psup_app:42427": {
+"uai": "0597049S",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:42443": {
+"uai": "9711071M",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"9711071M"
+],
+"gestionnaires": [
+"9711071M"
+]
+},
+"psup_app:42445": {
+"uai": "0831563Y",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0831563Y"
+],
+"gestionnaires": [
+"0062176H"
+]
+},
+"psup_app:42480": {
+"uai": "0312863U",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:42497": {
+"uai": "0755559K",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0755559K"
+],
+"gestionnaires": [
+"0342092P"
+]
+},
+"psup_app:42518": {
+"uai": "0342092P",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0342092P"
+],
+"gestionnaires": [
+"0342092P"
+]
+},
+"psup_app:42521": {
+"uai": "0694118B",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0694118B"
+],
+"gestionnaires": [
+"0342092P"
+]
+},
+"psup_app:42526": {
+"uai": "0133878V",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0133878V"
+],
+"gestionnaires": [
+"0342092P"
+]
+},
+"psup_app:42540": {
+"uai": "0333489N",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0333489N"
+],
+"gestionnaires": [
+"0342092P"
+]
+},
+"psup_app:42705": {
+"uai": "9711247D",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"9711247D"
+],
+"gestionnaires": [
+"9711247D"
+]
+},
+"psup_app:43599": {
+"uai": "0411024R",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0411024R"
+],
+"gestionnaires": [
+"0411024R"
+]
+},
+"psup_app:43779": {
+"uai": "0694606G",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:43796": {
+"uai": "0353005B",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "direct",
+"formateurs": [
+"0353005B"
+],
+"gestionnaires": [
+"0353005B"
+]
+},
+"psup_app:43819": {
+"uai": "0492406Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0492406Z"
+],
+"gestionnaires": [
+"0492489P"
+]
+},
+"psup_app:43828": {
+"uai": "0756524J",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756524J"
+],
+"gestionnaires": [
+"0756524J"
+]
+},
+"psup_app:43868": {
+"uai": "0442291B",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0442291B"
+],
+"gestionnaires": [
+"0442291B"
+]
+},
+"psup_app:43869": {
+"uai": "0811175M",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:44153": {
+"uai": "0755641Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:44158": {
+"uai": "0756522G",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756522G"
+],
+"gestionnaires": [
+"0756522G"
+]
+},
+"psup_app:44242": {
+"uai": "0442349P",
+"famille": [
+"SIO",
+null
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0442349P"
+],
+"gestionnaires": [
+"0442349P"
+]
+},
+"psup_app:44367": {
+"uai": "0292258X",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:44394": {
+"uai": "0592969G",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:44490": {
+"uai": "0911864G",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0911864G"
+],
+"gestionnaires": [
+"0911864G"
+]
+},
+"psup_app:44501": {
+"uai": "0755701P",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0755701P"
+],
+"gestionnaires": [
+"0755701P"
+]
+},
+"psup_app:44647": {
+"uai": "0221909F",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0221909F"
+],
+"gestionnaires": [
+"0352715L"
+]
+},
+"psup_app:44707": {
+"uai": "0360043B",
+"famille": [
+"SIO",
+null
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0360043B"
+],
+"gestionnaires": [
+"0451708M"
+]
+},
+"psup_app:44802": {
+"uai": "0756393S",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756393S"
+],
+"gestionnaires": [
+"0756393S"
+]
+},
+"psup_app:44807": {
+"uai": "0150006A",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0150006A"
+],
+"gestionnaires": [
+"0631977G"
+]
+},
+"psup_app:44858": {
+"uai": "0101158E",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:44916": {
+"uai": "0755978R",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0755978R"
+],
+"gestionnaires": [
+"0755978R"
+]
+},
+"psup_app:44922": {
+"uai": "0870056N",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0870056N"
+],
+"gestionnaires": [
+"0875084D"
+]
+},
+"psup_app:44965": {
+"uai": "0840709P",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0840709P"
+],
+"gestionnaires": [
+"0840709P"
+]
+},
+"psup_app:45103": {
+"uai": "0542408Z",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0542408Z"
+],
+"gestionnaires": [
+"0542408Z"
+]
+},
+"psup_app:45132": {
+"uai": "0694602C",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:45251": {
+"uai": "0382170C",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0382170C"
+],
+"gestionnaires": [
+"0383545X"
+]
+},
+"psup_app:45253": {
+"uai": "0313156M",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0313156M"
+],
+"gestionnaires": [
+"0313156M"
+]
+},
+"psup_app:45301": {
+"uai": "0441993C",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0441993C"
+],
+"gestionnaires": [
+"0441975H"
+]
+},
+"psup_app:45398": {
+"uai": "0342539A",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0342539A"
+],
+"gestionnaires": [
+"0342539A"
+]
+},
+"psup_app:45425": {
+"uai": "0931797Y",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:45438": {
+"uai": "0755748R",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:45460": {
+"uai": "0756492Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756492Z"
+],
+"gestionnaires": [
+"0756492Z"
+]
+},
+"psup_app:45476": {
+"uai": "0923054V",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0923054V"
+],
+"gestionnaires": [
+"0923054V"
+]
+},
+"psup_app:45554": {
+"uai": "0061610T",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0061610T"
+],
+"gestionnaires": [
+"0922795N"
+]
+},
+"psup_app:45640": {
+"uai": "0772962B",
+"famille": [
+"?",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:45643": {
+"uai": "0062201K",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0062201K"
+],
+"gestionnaires": [
+"0062201K"
+]
+},
+"psup_app:45649": {
+"uai": "0756492Z",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756492Z"
+],
+"gestionnaires": [
+"0756492Z"
+]
+},
+"psup_app:45728": {
+"uai": "0512221M",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0512221M"
+],
+"gestionnaires": [
+"0511649R"
+]
+},
+"psup_app:45764": {
+"uai": "0771204R",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0771204R"
+],
+"gestionnaires": [
+"0771204R"
+]
+},
+"psup_app:45827": {
+"uai": "0782822U",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:45875": {
+"uai": "0281021H",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0281021H"
+],
+"gestionnaires": [
+"0451708M"
+]
+},
+"psup_app:45918": {
+"uai": "0772962B",
+"famille": [
+"?",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:45920": {
+"uai": "0134299C",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0134299C"
+],
+"gestionnaires": [
+"0134299C"
+]
+},
+"psup_app:46041": {
+"uai": "0922946C",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0922946C"
+],
+"gestionnaires": [
+"0922946C"
+]
+},
+"psup_app:46072": {
+"uai": "0922907K",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0922907K"
+],
+"gestionnaires": [
+"0922907K"
+]
+},
+"psup_app:46172": {
+"uai": "0020050U",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:46324": {
+"uai": "0521117G",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0521117G"
+],
+"gestionnaires": [
+"0511649R"
+]
+},
+"psup_app:46382": {
+"uai": "0755432X",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0755432X"
+],
+"gestionnaires": [
+"0755432X"
+]
+},
+"psup_app:46387": {
+"uai": "0313083H",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0313083H"
+],
+"gestionnaires": [
+"0312912X"
+]
+},
+"psup_app:46444": {
+"uai": "0772949M",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0772949M"
+],
+"gestionnaires": [
+"0772949M"
+]
+},
+"psup_app:46517": {
+"uai": "0851642Y",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:46583": {
+"uai": "0673190D",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0673190D"
+],
+"gestionnaires": [
+"0673190D"
+]
+},
+"psup_app:46644": {
+"uai": "0101035W",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0101035W"
+],
+"gestionnaires": [
+"0511649R"
+]
+},
+"psup_app:46646": {
+"uai": "0672772Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0672772Z"
+],
+"gestionnaires": [
+"0672772Z"
+]
+},
+"psup_app:46766": {
+"uai": "0492064C",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0492064C"
+],
+"gestionnaires": [
+"0492064C"
+]
+},
+"psup_app:46845": {
+"uai": "0353110R",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0353110R"
+],
+"gestionnaires": [
+"0923207L",
+"0923247E"
+]
+},
+"psup_app:46935": {
+"uai": "9720826R",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"9720826R"
+],
+"gestionnaires": [
+"9720826R"
+]
+},
+"psup_app:46998": {
+"uai": "0150006A",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0150006A"
+],
+"gestionnaires": [
+"0631977G"
+]
+},
+"psup_app:47091": {
+"uai": "0641934E",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0641934E"
+],
+"gestionnaires": [
+"0641934E"
+]
+},
+"psup_app:47102": {
+"uai": "0942542C",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0942542C"
+],
+"gestionnaires": [
+"0942542C"
+]
+},
+"psup_app:47164": {
+"uai": "0597155G",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0597155G"
+],
+"gestionnaires": [
+"0597155G"
+]
+},
+"psup_app:47463": {
+"uai": "0333440K",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:47519": {
+"uai": "0142466E",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0142466E"
+],
+"gestionnaires": [
+"0353005B"
+]
+},
+"psup_app:47661": {
+"uai": "0597345N",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:47692": {
+"uai": "0923084C",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0923084C"
+],
+"gestionnaires": [
+"0923084C"
+]
+},
+"psup_app:47794": {
+"uai": "0333389E",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0333389E"
+],
+"gestionnaires": [
+"0333389E"
+]
+},
+"psup_app:47837": {
+"uai": "0062329Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0062329Z"
+],
+"gestionnaires": [
+"0841204C"
+]
+},
+"psup_app:47842": {
+"uai": "0682093F",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0682093F"
+],
+"gestionnaires": [
+"0682093F"
+]
+},
+"psup_app:47876": {
+"uai": "0781663J",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0781663J"
+],
+"gestionnaires": [
+"0781663J"
+]
+},
+"psup_app:47883": {
+"uai": "0597284X",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0597284X"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:47884": {
+"uai": "0597284X",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0597284X"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:47951": {
+"uai": "0333389E",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0333389E"
+],
+"gestionnaires": [
+"0333389E"
+]
+},
+"psup_app:47960": {
+"uai": "0312956V",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0312956V"
+],
+"gestionnaires": [
+"0312956V"
+]
+},
+"psup_app:47961": {
+"uai": "0312956V",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0312956V"
+],
+"gestionnaires": [
+"0312956V"
+]
+},
+"psup_app:47965": {
+"uai": "0241242V",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0241242V"
+],
+"gestionnaires": [
+"0241242V"
+]
+},
+"psup_app:47975": {
+"uai": "0756637G",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756637G"
+],
+"gestionnaires": [
+"0756637G"
+]
+},
+"psup_app:47976": {
+"uai": "0756637G",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756637G"
+],
+"gestionnaires": [
+"0756637G"
+]
+},
+"psup_app:47989": {
+"uai": "0340011C",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:48107": {
+"uai": "0333460G",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0333460G"
+],
+"gestionnaires": [
+"0333460G"
+]
+},
+"psup_app:48119": {
+"uai": "0211090W",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:48124": {
+"uai": "0450042B",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0450042B"
+],
+"gestionnaires": [
+"0451708M"
+]
+},
+"psup_app:48200": {
+"uai": "0342519D",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0342519D"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:48294": {
+"uai": "0841251D",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0841251D"
+],
+"gestionnaires": [
+"0841251D"
+]
+},
+"psup_app:48310": {
+"uai": "0942594J",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0942594J"
+],
+"gestionnaires": [
+"0942594J"
+]
+},
+"psup_app:48317": {
+"uai": "0492469T",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0492469T"
+],
+"gestionnaires": [
+"0492064C"
+]
+},
+"psup_app:48320": {
+"uai": "0311192C",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0311192C"
+],
+"gestionnaires": [
+"0311192C"
+]
+},
+"psup_app:48401": {
+"uai": "0811377G",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0811377G"
+],
+"gestionnaires": [
+"0342318K"
+]
+},
+"psup_app:48411": {
+"uai": "0542556K",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:48476": {
+"uai": "0353003Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:48560": {
+"uai": "0622196A",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:48648": {
+"uai": "0440029T",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0440029T"
+],
+"gestionnaires": [
+"0441975H"
+]
+},
+"psup_app:48670": {
+"uai": "0831770Y",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0831770Y"
+],
+"gestionnaires": [
+"0831770Y"
+]
+},
+"psup_app:48714": {
+"uai": "0694251W",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0694251W"
+],
+"gestionnaires": [
+"0694251W"
+]
+},
+"psup_app:48715": {
+"uai": "0694251W",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0694251W"
+],
+"gestionnaires": [
+"0694251W"
+]
+},
+"psup_app:48735": {
+"uai": "0134428T",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0134428T"
+],
+"gestionnaires": [
+"0841204C"
+]
+},
+"psup_app:48738": {
+"uai": "0841204C",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0841204C"
+],
+"gestionnaires": [
+"0841204C"
+]
+},
+"psup_app:48749": {
+"uai": "0400007R",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0400007R"
+],
+"gestionnaires": [
+"0332820L"
+]
+},
+"psup_app:48750": {
+"uai": "0062209U",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0062209U"
+],
+"gestionnaires": [
+"0062209U"
+]
+},
+"psup_app:48796": {
+"uai": "0342519D",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0342519D"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:48813": {
+"uai": "0756079A",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756079A"
+],
+"gestionnaires": [
+"0756079A"
+]
+},
+"psup_app:48823": {
+"uai": "0020034B",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0802084F"
+],
+"gestionnaires": [
+"0802084F"
+]
+},
+"psup_app:48918": {
+"uai": "0062311E",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0062311E"
+],
+"gestionnaires": [
+"0062311E"
+]
+},
+"psup_app:48922": {
+"uai": "0062311E",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0062311E"
+],
+"gestionnaires": [
+"0062311E"
+]
+},
+"psup_app:48923": {
+"uai": "0512232Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0512232Z"
+],
+"gestionnaires": [
+"0511649R"
+]
+},
+"psup_app:48924": {
+"uai": "0081177L",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0081177L"
+],
+"gestionnaires": [
+"0511649R"
+]
+},
+"psup_app:48936": {
+"uai": "0923067J",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0923067J"
+],
+"gestionnaires": [
+"0923067J"
+]
+},
+"psup_app:48946": {
+"uai": "0121423G",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0121423G"
+],
+"gestionnaires": [
+"0312738H"
+]
+},
+"psup_app:48976": {
+"uai": "0942169X",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0942169X"
+],
+"gestionnaires": [
+"0942169X"
+]
+},
+"psup_app:48986": {
+"uai": "0942461P",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0942461P"
+],
+"gestionnaires": [
+"0942461P"
+]
+},
+"psup_app:49010": {
+"uai": "0442814V",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0442814V"
+],
+"gestionnaires": [
+"0442814V"
+]
+},
+"psup_app:49011": {
+"uai": "0442814V",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0442814V"
+],
+"gestionnaires": [
+"0442814V"
+]
+},
+"psup_app:49015": {
+"uai": "0693448Y",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0693448Y"
+],
+"gestionnaires": [
+"0693448Y"
+]
+},
+"psup_app:49050": {
+"uai": "0922816L",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0922816L"
+],
+"gestionnaires": [
+"0922816L"
+]
+},
+"psup_app:49051": {
+"uai": "0922816L",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0922816L"
+],
+"gestionnaires": [
+"0922816L"
+]
+},
+"psup_app:49078": {
+"uai": "0694524T",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0694524T"
+],
+"gestionnaires": [
+"0694524T"
+]
+},
+"psup_app:49086": {
+"uai": "0134333P",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0134333P"
+],
+"gestionnaires": [
+"0134333P"
+]
+},
+"psup_app:49087": {
+"uai": "0451483T",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0451483T"
+],
+"gestionnaires": [
+"0451708M"
+]
+},
+"psup_app:49133": {
+"uai": "0062412P",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0062412P"
+],
+"gestionnaires": [
+"0755701P"
+]
+},
+"psup_app:49144": {
+"uai": "0134349G",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0134349G"
+],
+"gestionnaires": [
+"0134349G"
+]
+},
+"psup_app:49167": {
+"uai": "0923173Z",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:49183": {
+"uai": "0791062A",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0791062A"
+],
+"gestionnaires": [
+"0861419A"
+]
+},
+"psup_app:49188": {
+"uai": "0332818J",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0332818J"
+],
+"gestionnaires": [
+"0332818J"
+]
+},
+"psup_app:49194": {
+"uai": "0861327A",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0861327A"
+],
+"gestionnaires": [
+"0861327A"
+]
+},
+"psup_app:49215": {
+"uai": "0672602P",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:49219": {
+"uai": "0756243D",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756243D"
+],
+"gestionnaires": [
+"0756243D"
+]
+},
+"psup_app:49236": {
+"uai": "0383585R",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0383585R"
+],
+"gestionnaires": [
+"0383585R"
+]
+},
+"psup_app:49263": {
+"uai": "0756413N",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0597385G"
+],
+"gestionnaires": [
+"0597385G"
+]
+},
+"psup_app:49265": {
+"uai": "0682079R",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:49266": {
+"uai": "0682079R",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:49281": {
+"uai": "0353075C",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0353075C"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:49282": {
+"uai": "0353075C",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0353075C"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:49286": {
+"uai": "0756413N",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0597385G"
+],
+"gestionnaires": [
+"0597385G"
+]
+},
+"psup_app:49392": {
+"uai": "0694602C",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0694602C"
+],
+"gestionnaires": [
+"0693452C"
+]
+},
+"psup_app:49409": {
+"uai": "0755758B",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0755758B"
+],
+"gestionnaires": [
+"0755758B"
+]
+},
+"psup_app:49417": {
+"uai": "9711342G",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"9711342G"
+],
+"gestionnaires": [
+"9711342G"
+]
+},
+"psup_app:49432": {
+"uai": "0741822D",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:49459": {
+"uai": "0141275K",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0141275K"
+],
+"gestionnaires": [
+"0763465D"
+]
+},
+"psup_app:49518": {
+"uai": "0942568F",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756411L",
+"0942568F"
+],
+"gestionnaires": [
+"0756411L"
+]
+},
+"psup_app:49614": {
+"uai": "0134025E",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0134025E"
+],
+"gestionnaires": [
+"0134025E"
+]
+},
+"psup_app:49615": {
+"uai": "0134025E",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0134025E"
+],
+"gestionnaires": [
+"0134025E"
+]
+},
+"psup_app:49666": {
+"uai": "0756029W",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:49677": {
+"uai": "0952302L",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:49706": {
+"uai": "0313058F",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0313058F"
+],
+"gestionnaires": [
+"0313058F"
+]
+},
+"psup_app:49748": {
+"uai": "0134546W",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0134546W"
+],
+"gestionnaires": [
+"0134546W"
+]
+},
+"psup_app:49872": {
+"uai": "0694424J",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0694424J"
+],
+"gestionnaires": [
+"0694424J"
+]
+},
+"psup_app:49924": {
+"uai": "0763599Z",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0333568Z",
+"0763599Z"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:49925": {
+"uai": "0763599Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0333568Z"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:49956": {
+"uai": "0756689N",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:49985": {
+"uai": "0912516R",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:49988": {
+"uai": "0694652G",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0694652G"
+],
+"gestionnaires": [
+"0694652G"
+]
+},
+"psup_app:50057": {
+"uai": "0673018S",
+"famille": [
+"SIO",
+null
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0673018S"
+],
+"gestionnaires": [
+"0681832X"
+]
+},
+"psup_app:50059": {
+"uai": "0773006Z",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0773006Z"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:50060": {
+"uai": "0773006Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0773006Z"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:50075": {
+"uai": "0673252W",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0673252W"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:50076": {
+"uai": "0673252W",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0673252W"
+],
+"gestionnaires": [
+"0333568Z"
+]
+},
+"psup_app:50102": {
+"uai": "0342460P",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0342460P"
+],
+"gestionnaires": [
+"0341821V",
+"0342460P"
+]
+},
+"psup_app:50106": {
+"uai": "0841131Y",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0841131Y"
+],
+"gestionnaires": [
+"0840709P"
+]
+},
+"psup_app:50303": {
+"uai": "0923131D",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:50316": {
+"uai": "0061542U",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0061542U"
+],
+"gestionnaires": [
+"0061542U"
+]
+},
+"psup_app:50343": {
+"uai": "9711261U",
+"famille": [
+"SIO",
+null
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"9711261U"
+],
+"gestionnaires": [
+"9711261U"
+]
+},
+"psup_app:50434": {
+"uai": "0750785W",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "aucun UAI du catalogue dans InserJeunes",
+"formateurs": [
+"0756250L"
+],
+"gestionnaires": [
+"0756250L"
+]
+},
+"psup_app:5120": {
+"uai": "0382863F",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "par le formateur",
+"formateurs": [
+"0382863F",
+"0383091D"
+],
+"gestionnaires": [
+"0383057S"
+]
+},
+"psup_app:5192": {
+"uai": "0391146J",
+"famille": [
+"SIO",
+null
+],
+"voie": "CFA dans InserJeunes, pas ce BTS",
+"formateurs": [
+"0391146J"
+],
+"gestionnaires": [
+"0251934S"
+]
+},
+"psup_app:6237": {
+"uai": "0530931Z",
+"famille": [
+"SIO",
+null
+],
+"voie": "par le gestionnaire",
+"formateurs": [
+"0530931Z"
+],
+"gestionnaires": [
+"0531054H"
+]
+},
+"psup_app:6641": {
+"uai": "0570057C",
+"famille": [
+"SIO",
+null
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:6756": {
+"uai": "0590072H",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:6813": {
+"uai": "0590184E",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:8715": {
+"uai": "0721684P",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0721684P"
+],
+"gestionnaires": [
+"0721554Y"
+]
+},
+"psup_app:9034": {
+"uai": "0750676C",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "lieu absent du catalogue",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:9466": {
+"uai": "0753815P",
+"famille": [
+"SIO",
+null
+],
+"voie": "ligne CFA sans taux (non diffusée)",
+"formateurs": [
+"0754679D"
+],
+"gestionnaires": [
+"0754679D"
+]
+},
+"psup_app:9532": {
+"uai": "0754458N",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [
+"0754458N"
+],
+"gestionnaires": [
+"0754458N"
+]
+},
+"psup_app:9941": {
+"uai": "0772742M",
+"famille": [
+"CIEL",
+"A"
+],
+"voie": "direct",
+"formateurs": [],
+"gestionnaires": []
+},
+"psup_app:9948": {
+"uai": "0772742M",
+"famille": [
+"SIO",
+null
+],
+"voie": "direct",
+"formateurs": [],
+"gestionnaires": []
+}
+}
+}

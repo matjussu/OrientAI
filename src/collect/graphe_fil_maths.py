@@ -53,6 +53,21 @@ CLE_AFFICHAGE = "dom:aff:maths"
 CLES_PERIMETRE = (CLE_AFFICHAGE, "dom:aff:info")
 CLES_VUE_PERIMETRE = ("maths", "info")
 EXPOSES = ("exact_code", "valide")
+# Raison posée à la construction sur l'insertion de tout master (base_etape_c), d'avant le graphe. Fausse depuis que
+# l'insertion des masters passe par ce module (453 des 480 masters ont une ligne, mesure du 12/10 sur 68ab218c61f8).
+# Lot insertion, défaut D-1 de l'éclaireur (go de Matteo 12124) : `resumes` la remplace par la cause MESURÉE du manque,
+# et T-FIL-RAISON-MASTER refuse une base où elle reste. Causes mesurées le 12/10 sur les 27 masters qui la portaient
+# (docs/couverture/insertion/mesures/masters_sans_ligne_68ab218c61f8.json) : 23 mention absente pour l'établissement,
+# 4 établissement absent ; témoin, les 453 masters qui ont une ligne trouvent tous leur clé.
+RAISON_MASTER_B1 = "insertion des masters non collectée (l'étape B-1 couvre le post-bac)"
+RAISONS_MASTER = {
+    "sans_paysage": "MonMaster ne donne pas l'identifiant Paysage de cet établissement : aucun rapprochement possible "
+                    "avec InserSup",
+    "etablissement_absent": "InserSup ne publie aucune ligne de master sous l'identifiant (Paysage) de cet établissement",
+    "mention_absente": "InserSup ne publie pas cette mention de master pour cet établissement",
+    "plusieurs_lignes": "plusieurs lignes InserSup possibles pour cette mention dans cet établissement : aucune n'est "
+                        "choisie",
+}
 # Règles dont le statut vient d'une ligne de référence relue (validation par règle, contrat 16.5 et 17).
 REGLES_RELUES = ("seconde_mention_double_licence", "paysage_mention_master")
 REGLES_EXACTES = ("mention_licence_annexe_2026", "mention_master_annexe_2026", "compat_annexe_2026")
@@ -183,6 +198,8 @@ class FilMaths:
         self.alarmes: list[str] = []
         self.comptes: dict[str, int] = defaultdict(int)
         self.perimetre: list[str] = []
+        # Lot insertion (D-1) : cause du manque d'insertion de chaque master du périmètre sans ligne (clé de RAISONS_MASTER).
+        self.cause_insertion: dict[str, str] = {}
         self.insersup: dict[tuple, list[dict]] = defaultdict(list)
         for r in insersup:
             if r["type_diplome_long"] == "Master LMD" and not r["libelle_diplome"].startswith("Tout") \
@@ -294,6 +311,7 @@ class FilMaths:
             m = self.monmaster.get(str(self.formations[fid]["identifiant_source"]))
             if not m or not m.get("id_paysage_actuel"):
                 self.comptes["insertion_sans_paysage"] += 1
+                self.cause_insertion[fid] = "sans_paysage"
                 continue
             mention = norme_libelle(m.get("mention"))
             # Clés de T-COHERENCE (masters au grain de la mention, contrat 6.2 v1.5) : mention normée et Paysage actuel.
@@ -302,6 +320,8 @@ class FilMaths:
             lignes = self.insersup.get((m["id_paysage_actuel"], mention), [])
             if not lignes:
                 self.comptes["insertion_aucune_ligne"] += 1
+                connu = any(k[0] == m["id_paysage_actuel"] for k in self.insersup)
+                self.cause_insertion[fid] = "mention_absente" if connu else "etablissement_absent"
                 continue
             promo = next(p for p in ORDRE_PROMOS if any(r["promo"] == p for r in lignes))
             candidates = [r for r in lignes if r["promo"] == promo]
@@ -310,6 +330,7 @@ class FilMaths:
                 self.alarmes.append(f"master refusé, {len(candidates)} lignes InserSup promo {promo} : {fid} "
                                     f"({', '.join(r['id'] for r in candidates)})")
                 self.comptes["insertion_refus_plusieurs_lignes"] += 1
+                self.cause_insertion[fid] = "plusieurs_lignes"
                 continue
             r = candidates[0]
             publiee = CalculInsertion.ligne_insersup(r)
@@ -368,10 +389,12 @@ class FilMaths:
     def resumes(self, valeurs: list[dict]) -> list[dict]:
         """Le champ `insertion` d'un master suit ses liens rendus (exact_code ou valide). Tant que la règle
         paysage_mention_master est `propose`, aucun n'est rendu et la valeur reste celle d'avant, à l'octet."""
+        from src.collect.graphe_debouches import RAISON_A_RELIRE
         rendus: dict[str, list[dict]] = defaultdict(list)
+        a_relire: set[str] = set()
         for (de, vers, nat), li in self.g.lien.items():
-            if li["regle_id"] == "paysage_mention_master" and li["statut"] in EXPOSES:
-                rendus[de].append(li)
+            if li["regle_id"] == "paysage_mention_master":
+                (rendus[de].append(li) if li["statut"] in EXPOSES else a_relire.add(de))
         if not rendus:
             return valeurs
         promos = {}
@@ -384,6 +407,12 @@ class FilMaths:
                 v = {**v, "statut": "disponible", "raison": None, "valeur_num": len(li), "unite": "lignes",
                      "valeur_texte": "InserSup", "source_id": "insersup",
                      "millesime": f"promotion {promos[li[0]['vers']]}", "rattachement": "paysage_mention_master"}
+            elif v["champ"] == "insertion" and v.get("raison") == RAISON_MASTER_B1:
+                # Lot insertion (D-1) : la cause mesurée ; une fiche sans cause garde l'ancienne, et T-FIL-RAISON-MASTER
+                # refuse alors la base (jamais de raison générique posée au jugé).
+                cause = RAISON_A_RELIRE if v["id"] in a_relire else RAISONS_MASTER.get(self.cause_insertion.get(v["id"]))
+                if cause:
+                    v = {**v, "raison": cause}
             out.append(v)
         return out
 
@@ -493,6 +522,8 @@ def controler(con: sqlite3.Connection, refs: ReferencesFil | None = None) -> dic
             "SELECT 1 FROM lien WHERE de = ? AND vers = ? AND regle_id = ?", *k)][:5],
         # Le périmètre recalculé en mémoire (écrit dans meta par la construction) doit être celui de la vue.
         "T-FIL-PERIMETRE": perimetre_ecarts(con),
+        # Lot insertion (D-1) : plus aucune fiche ne porte la raison d'avant le graphe.
+        "T-FIL-RAISON-MASTER": q("SELECT id, champ FROM valeur WHERE raison = ? LIMIT 5", RAISON_MASTER_B1),
     }
     return {k: v for k, v in fautes.items() if v}
 
@@ -557,6 +588,11 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
                     "WHERE regle_id = 'paysage_mention_master' AND de IN (SELECT id FROM rangement_lu WHERE role = "
                     "'principal' AND cle = 'info') AND de NOT IN (SELECT id FROM rangement_lu WHERE role = 'principal' "
                     "AND cle = 'maths'))", (r["statut"], r["relu_par"], r["relu_le"]))
+    elif nom == "fil_raison_master_perimee":
+        # Lot insertion (D-1) : la raison d'avant le graphe revient sur le premier master sans ligne.
+        con.execute("UPDATE valeur SET raison = ? WHERE rowid = (SELECT min(v.rowid) FROM valeur v JOIN formation f "
+                    "ON f.id = v.id WHERE f.type = 'master' AND v.champ = 'insertion' AND v.statut = 'non_disponible')",
+                    (RAISON_MASTER_B1,))
     elif nom == "fil_niveau":
         # Un master relié à une mention de LICENCE.
         de = con.execute("SELECT de FROM lien WHERE regle_id = 'mention_master_annexe_2026' ORDER BY de").fetchone()[0]

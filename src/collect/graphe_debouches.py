@@ -34,7 +34,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from src.base_c import CLES_GRAPHE, SCHEMA_GRAPHE  # noqa: F401 - réexportés pour la construction
-from src.collect.insertion import CIEL, PREDECESSEUR_CIEL, RATTACHEMENT_PREDECESSEUR, norme_libelle
+from src.collect.insertion import (CIEL, INSERJEUNES_CFA, PREDECESSEURS, RATTACHEMENT_CFA,
+                                   RATTACHEMENT_CFA_PREDECESSEUR, RATTACHEMENT_PREDECESSEUR, SUFFIXE_APPRENTISSAGE,
+                                   norme_libelle)
 
 RACINE = Path(__file__).resolve().parents[2]
 REFERENCES = RACINE / "data/reference/debouches"
@@ -48,7 +50,7 @@ FRAICHEUR_MAX_ANS = 8
 RAISON_A_RELIRE = "rattachement de cette formation à la ligne de la source en cours de relecture"
 # Prédicat des doubles diplômes, repris de la mesure C11 (docs/debouches/mesures/contrat.py).
 MOTS_DOUBLE = ("double", "bi-licence", "bidisciplinaire")
-SYSTEMES_SUPPOSES = ("nsf_mefstat11_supposee",)
+SYSTEMES_SUPPOSES = ("nsf_mefstat11_supposee", "nsf_cfd_suppose")
 # Amendement P1 bis (contrat v1.2, socle du 02/10/2026, A3 tranché par Jarvis, à valider par Matteo avant toute prod) :
 # un fait au grain de la mention ou de la spécialité accréditée (InserSup « Licence générale » et « but », plus tard
 # les masters) a pour domaine celui de la mention, fixé par l'accréditation de l'établissement et publié par la seule
@@ -272,7 +274,7 @@ class ConstructeurGraphe:
 
     def __init__(self, formations: list[dict], valeurs: list[dict], insertion_lignes: list[dict], corpus: list[dict],
                  insersup: list[dict], inserjeunes: list[dict], refs: References,
-                 paysage_par_formation: dict[str, str] | None = None) -> None:
+                 paysage_par_formation: dict[str, str] | None = None, inserjeunes_cfa: list[dict] | None = None) -> None:
         self.formations = {f["id"]: f for f in formations}
         # Paysage de chaque fiche Parcoursup (cartographie, même table que B-1) : contrôle « même établissement ».
         self.paysage = paysage_par_formation or {}
@@ -294,6 +296,10 @@ class ConstructeurGraphe:
         self.inserjeunes: dict[tuple, list[dict]] = defaultdict(list)
         for r in inserjeunes:
             self.inserjeunes[(r["uai"], r["code_formation_mefstat11"], r["annee"])].append(r)
+        # Lot insertion : jeu InserJeunes des CFA (BTS en apprentissage), clé (UAI, code de formation, période).
+        self.inserjeunes_cfa: dict[tuple, list[dict]] = defaultdict(list)
+        for r in inserjeunes_cfa or []:
+            self.inserjeunes_cfa[(r["uai"], r["code_formation_apprentissage"], r["annee"])].append(r)
 
     def version(self, regle: str) -> str:
         if regle not in self.refs.regles:
@@ -365,6 +371,28 @@ class ConstructeurGraphe:
                            "methode_code": "insersup_appariement", "origine": f"insersup:id={r['id']}",
                            "domaine_portee": f"insersup_sectdis:{r['sectdis_lib']}"}
                 effectifs = {h: ("sortants", _nombre(r.get(f"nb_sortants_{h}"))) for h in (6, 12, 18)}
+            elif ligne["dispositif"] == "InserJeunes" and "code_formation_apprentissage" in per:
+                # Lot insertion : apprentissage, jeu des CFA ; noeud distinct de la voie scolaire du même UAI.
+                uai = self.formations[fid]["uai"]
+                cfd = per["code_formation_apprentissage"]
+                m = self.inserjeunes_cfa.get((uai, cfd, ligne["promotion"]), [])
+                if len(m) != 1:
+                    raise ValueError(f"{fid} : {len(m)} lignes InserJeunes CFA brutes pour {(uai, cfd, ligne['promotion'])}")
+                r = m[0]
+                noeud = f"de:inserjeunes_cfa:{uai}:{cfd}"
+                self.g.ajouter_noeud(noeud, "diplome_etablissement", f"BTS {r['libelle_formation']} ({r['libelle']}, apprentissage)",
+                                     regle, type_formation=r["type_diplome"], attributs=attributs)
+                for sys_, val in (("uai", uai), ("code_formation_apprentissage", cfd),
+                                  ("libelle_officiel_norme",
+                                   re.sub(r"\s+OPTION\s+.*$", "", norme_libelle(r["libelle_formation"])))):
+                    self.g.ajouter_identifiant(noeud, sys_, val, INSERJEUNES_CFA)
+                communs = {"millesime": ligne["promotion"], "source_id": ligne["source_id"],
+                           "population": "apprentis sortants du CFA",
+                           "methode_code": "inserjeunes_cfa_appariement",
+                           "origine": f"inserjeunes_cfa:uai={uai};code_formation_apprentissage={cfd};annee={r['annee']}",
+                           # Position du groupe NSF dans le code de formation (CFD) : SUPPOSÉE, alarme seulement.
+                           "domaine_portee": f"nsf_cfd_suppose:{cfd[3:6]}"}
+                effectifs = {}
             elif ligne["dispositif"] == "InserJeunes":
                 uai = self.formations[fid]["uai"]
                 mef = per["code_formation_mefstat11"]
@@ -647,6 +675,26 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
                       "n.libelle LIKE 'BTS systemes numeriques option a %' ORDER BY l.de", RATTACHEMENT_PREDECESSEUR)
         b = un("SELECT noeud_id FROM noeud WHERE libelle LIKE 'BTS systemes numeriques option b %' ORDER BY noeud_id")[0]
         con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers = ?", (b, de, vers))
+    elif nom == "apprentissage_vers_voie_scolaire":
+        # Lot insertion (K0-3) : la première fiche en apprentissage reliée au jeu CFA pointe une ligne de la voie scolaire.
+        de, vers = un("SELECT de, vers FROM lien WHERE regle_id = ? ORDER BY de", RATTACHEMENT_CFA)
+        scolaire = un("SELECT noeud_id FROM noeud WHERE noeud_id LIKE 'de:inserjeunes:%' ORDER BY noeud_id")[0]
+        con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers = ?", (scolaire, de, vers))
+    elif nom == "predecesseur_sante_croise":
+        # Lot insertion (K0-1) : une fiche Biologie médicale reliée à son ancien BTS pointe une ligne de l'ancien BTS
+        # Diététique (autre relation de l'arrêté du 27/11/2024).
+        de, vers = un("SELECT l.de, l.vers FROM lien l JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = "
+                      "'libelle_officiel_norme' AND b.valeur = 'ANALYSES DE BIOLOGIE MEDICALE' WHERE l.regle_id = ? "
+                      "ORDER BY l.de", RATTACHEMENT_PREDECESSEUR)
+        autre = un("SELECT noeud_id FROM identifiant WHERE systeme = 'libelle_officiel_norme' AND valeur = 'DIETETIQUE' "
+                   "AND noeud_id LIKE 'de:inserjeunes:%' ORDER BY noeud_id")[0]
+        con.execute("UPDATE lien SET vers = ? WHERE de = ? AND vers = ?", (autre, de, vers))
+    elif nom == "national_mention_etrangere":
+        # Lot insertion (K0-8) : une licence d'informatique reliée au national d'une autre mention.
+        de, vers = un("SELECT de, vers FROM lien WHERE regle_id = 'insersup_national_mention' AND vers = "
+                      "'nat:insersup:Licence générale:INFORMATIQUE' ORDER BY de")
+        con.execute("UPDATE lien SET vers = 'nat:insersup:Licence générale:MATHEMATIQUES' WHERE de = ? AND vers = ?",
+                    (de, vers))
     elif nom == "matrice":
         master = un("SELECT id FROM formation WHERE type = 'master' AND intitule LIKE '%nformatique%' ORDER BY id")[0]
         con.execute("INSERT INTO lien (de, vers, nature, statut, regle_id, regle_version) "
@@ -731,23 +779,61 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
 
 
 # ── Contrôles bloquants (contrat 7.4) et alarmes ───────────────────────────────────────────
+def _cle_fiche(cle_fine: str | None, specialite: str | None) -> str:
+    """Spécialité normée d'une fiche BTS : la clé fine (voie scolaire), sinon la spécialité de la fiche (apprentissage,
+    sans clé fine), « spécialité » et « en apprentissage » retirés."""
+    if cle_fine:
+        return cle_fine
+    return SUFFIXE_APPRENTISSAGE.sub("", norme_libelle(re.sub(r"^spécialité\s+", "", specialite or "", flags=re.I)))
+
+
+def _option_de(texte: str | None) -> str | None:
+    m = re.search(r"\bOPTION ([AB])\b", (texte or "").upper())
+    return m.group(1) if m else None
+
+
 def controle_predecesseur(con: sqlite3.Connection) -> list[tuple]:
-    """B17 : ce que T-COHERENCE vérifie pour tout autre lien d'insertion, vérifié ici pour la règle du prédécesseur
-    (qui en sort) : une fiche BTS CIEL (clé fine), reliée à une ligne InserJeunes du BTS SN (libellé officiel normé), du
-    MÊME lycée (UAI), de la MÊME option (arrêté du 25/01/2023, annexe VI). Lu sur la base construite, pas sur le code."""
+    """B17, étendu par le lot insertion (3 prédécesseurs, voie scolaire et apprentissage) : ce que T-COHERENCE vérifie pour
+    tout autre lien d'insertion, vérifié ici pour la règle du prédécesseur (qui en sort) : une fiche du nouveau BTS (clé),
+    reliée à une ligne InserJeunes de l'ANCIEN BTS (libellé officiel normé), du MÊME établissement (UAI), de la MÊME option
+    quand l'arrêté fait correspondre les options (CIEL), sous le jeu de sa voie. Lu sur la base construite, pas sur le code."""
     fautes = []
-    for de, vers, filiere, cle, lib_norme, lib, meme_uai in con.execute(
-            "SELECT l.de, l.vers, f.filiere, a.valeur, b.valeur, n.libelle, EXISTS (SELECT 1 FROM identifiant x JOIN "
-            "identifiant y ON y.noeud_id = l.vers AND y.systeme = 'uai' AND y.valeur = x.valeur WHERE x.noeud_id = l.de "
-            "AND x.systeme = 'uai') FROM lien l JOIN formation f ON f.id = l.de JOIN noeud n ON n.noeud_id = l.vers "
-            "LEFT JOIN identifiant a ON a.noeud_id = l.de AND a.systeme = 'cle_fine' "
+    for de, vers, regle, espace, cle, spec, lib_norme, lib, meme_uai in con.execute(
+            "SELECT l.de, l.vers, l.regle_id, f.espace, a.valeur, f.specialite, b.valeur, n.libelle, EXISTS (SELECT 1 FROM "
+            "identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = 'uai' AND y.valeur = x.valeur WHERE "
+            "x.noeud_id = l.de AND x.systeme = 'uai') FROM lien l JOIN formation f ON f.id = l.de JOIN noeud n ON "
+            "n.noeud_id = l.vers LEFT JOIN identifiant a ON a.noeud_id = l.de AND a.systeme = 'cle_fine' "
             "LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme' "
-            "WHERE l.nature = 'releve_de' AND l.regle_id = ?", (RATTACHEMENT_PREDECESSEUR,)):
-        a = re.search(r"Option ([AB]) :", filiere or "")
-        b = re.search(r"^BTS systemes numeriques option ([ab]) ", lib or "")
-        if not (a and b and a.group(1) == b.group(1).upper() and meme_uai and (cle or "").startswith(CIEL)
-                and lib_norme == PREDECESSEUR_CIEL["specialite"]):
-            fautes.append((de, vers, filiere, lib))
+            "WHERE l.nature = 'releve_de' AND l.regle_id IN (?, ?)", (RATTACHEMENT_PREDECESSEUR, RATTACHEMENT_CFA_PREDECESSEUR)):
+        fiche = _cle_fiche(cle, spec)
+        pred = PREDECESSEURS.get(re.sub(r"\s+OPTION\s+.*$", "", fiche))
+        voie_ok = (vers.startswith("de:inserjeunes_cfa:") and espace == "psup_app") if regle == RATTACHEMENT_CFA_PREDECESSEUR \
+            else (vers.startswith("de:inserjeunes:") and espace == "psup")
+        option_ok = pred is not None and (not pred["option"] or (_option_de(fiche) is not None
+                                                                 and _option_de(fiche) == _option_de(lib)))
+        if not (pred and meme_uai and voie_ok and option_ok and lib_norme == pred["specialite"]):
+            fautes.append((de, vers, fiche, lib))
+    return fautes[:5]
+
+
+def controle_apprentissage(con: sqlite3.Connection) -> list[tuple]:
+    """Lot insertion (K0-3) : une fiche en apprentissage n'est JAMAIS reliée à une ligne de la voie scolaire (elle décrit
+    des élèves, pas des apprentis) ; un lien du jeu CFA part d'une fiche en apprentissage, vers une ligne CFA du même
+    UAI et de la même spécialité. Lu sur la base construite."""
+    fautes = [tuple(r) for r in con.execute(
+        "SELECT l.de, l.vers, 'apprentissage relié à la voie scolaire', NULL FROM lien l JOIN formation f ON f.id = l.de "
+        "WHERE l.nature = 'releve_de' AND f.espace = 'psup_app' AND l.vers LIKE 'de:inserjeunes:%' LIMIT 5")]
+    fautes += [tuple(r) for r in con.execute(
+        "SELECT l.de, l.vers, 'règle CFA hors apprentissage', f.espace FROM lien l JOIN formation f ON f.id = l.de "
+        "WHERE l.nature = 'releve_de' AND l.regle_id IN (?, ?) AND (f.espace <> 'psup_app' "
+        "OR l.vers NOT LIKE 'de:inserjeunes_cfa:%') LIMIT 5", (RATTACHEMENT_CFA, RATTACHEMENT_CFA_PREDECESSEUR))]
+    for de, vers, spec, lib_norme, meme_uai in con.execute(
+            "SELECT l.de, l.vers, f.specialite, b.valeur, EXISTS (SELECT 1 FROM identifiant x JOIN identifiant y ON "
+            "y.noeud_id = l.vers AND y.systeme = 'uai' AND y.valeur = x.valeur WHERE x.noeud_id = l.de AND x.systeme = 'uai') "
+            "FROM lien l JOIN formation f ON f.id = l.de LEFT JOIN identifiant b ON b.noeud_id = l.vers "
+            "AND b.systeme = 'libelle_officiel_norme' WHERE l.nature = 'releve_de' AND l.regle_id = ?", (RATTACHEMENT_CFA,)):
+        if not (meme_uai and lib_norme == re.sub(r"\s+OPTION\s+.*$", "", _cle_fiche(None, spec))):
+            fautes.append((de, vers, spec, lib_norme))
     return fautes[:5]
 
 
@@ -770,17 +856,21 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             AND c.type_formation = fo.type_formation AND c.espace = fm.espace) LIMIT 5"""),
         "T-DOMAINE": q(f"""SELECT l.de, fm.domaine, f.domaine_portee {paires}
             AND v.type_formation NOT IN ({mentions})
+            -- Lot insertion : un nœud national InserSup (secteur « Tous secteurs disciplinaires ») n'est atteint que par
+            -- la clé EXACTE de la mention de la fiche (T-NATIONAL) ; comme pour les mentions, le domaine vient d'elle.
+            AND v.noeud_id NOT LIKE 'nat:insersup:%'
             AND substr(f.domaine_portee, 1, instr(f.domaine_portee, ':') - 1) NOT IN ({supposes})
             AND NOT EXISTS (SELECT 1 FROM compatibilite_domaine d WHERE d.systeme || ':' || d.discipline = f.domaine_portee
             AND d.domaine = fm.domaine) LIMIT 5"""),
         # B17 : la règle du prédécesseur relie par construction un AUTRE diplôme (le SN pour un CIEL) ; elle sort de
-        # T-COHERENCE et passe sous T-B17-OPTION, qui vérifie pour elle même lycée, CIEL, SN et même option.
+        # T-COHERENCE et passe sous T-B17-OPTION, qui vérifie pour elle même lycée, CIEL, SN et même option. Lot insertion :
+        # les deux règles du jeu CFA (fiches sans clé fine) en sortent aussi et passent sous T-APPRENTISSAGE et T-B17-OPTION.
         "T-COHERENCE": q(f"""SELECT l.de, l.vers, a.valeur, b.valeur FROM lien l
             JOIN noeud v ON v.noeud_id = l.vers AND v.type_noeud = 'diplome_etablissement'
             LEFT JOIN identifiant a ON a.noeud_id = l.de AND a.systeme = 'cle_fine'
             LEFT JOIN identifiant b ON b.noeud_id = l.vers AND b.systeme = 'libelle_officiel_norme'
             WHERE (l.statut = 'exact_code' OR (l.statut = 'valide' AND v.type_formation IN ({coherence})))
-            AND l.regle_id <> '{RATTACHEMENT_PREDECESSEUR}'
+            AND l.regle_id NOT IN ('{RATTACHEMENT_PREDECESSEUR}', '{RATTACHEMENT_CFA}', '{RATTACHEMENT_CFA_PREDECESSEUR}')
             AND (a.valeur IS NULL OR b.valeur IS NULL OR a.valeur <> b.valeur OR NOT EXISTS (
                 SELECT 1 FROM identifiant x JOIN identifiant y ON y.noeud_id = l.vers AND y.systeme = x.systeme
                 AND y.valeur = x.valeur WHERE x.noeud_id = l.de
@@ -813,12 +903,15 @@ def controler(con: sqlite3.Connection, refs: References) -> tuple[dict[str, list
             HAVING count(*) > 1 LIMIT 5"""),
         "T-DERIVE": controle_derive(con, refs),
         "T-B17-OPTION": controle_predecesseur(con),
+        "T-APPRENTISSAGE": controle_apprentissage(con),
     }
     from src.collect import graphe_domaines, graphe_fil_maths
     fautes.update(graphe_domaines.controler(con))
     fautes.update(graphe_fil_maths.controler(con))
     from src.collect import graphe_metiers
     fautes.update(graphe_metiers.controler(con))
+    from src.collect import graphe_insertion_nationale
+    fautes.update(graphe_insertion_nationale.controler(con))
     fautes = {k: v for k, v in fautes.items() if v}
     alarmes = [f"source au statut de licence SUPPOSÉ : {sid} ({st}) : {motif}" for sid, st, motif in q(
         "SELECT source_id, licence_statut, licence_motif FROM source WHERE licence_etablie = 0 ORDER BY source_id")]

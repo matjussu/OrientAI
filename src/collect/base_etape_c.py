@@ -33,7 +33,7 @@ from zoneinfo import ZoneInfo
 from src.base_c import (
     ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
 )
-from src.collect import graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_metiers
+from src.collect import graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_insertion_nationale, graphe_metiers
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.valeur_sourcee import SOURCES_LUES
@@ -819,7 +819,7 @@ class Constructeur:
                                         millesime="session 2025", identifiant=f"{ident};champ={officiel}"))
             self.page_master(id_, m)
             for groupe, raison in (("cout", "coût des masters non collecté (l'étape B-1 couvre le post-bac)"),
-                                   ("insertion", "insertion des masters non collectée (l'étape B-1 couvre le post-bac)")):
+                                   ("insertion", graphe_fil_maths.RAISON_MASTER_B1)):
                 self.l.valeur.append(_v(id_, groupe, SANS_SESSION, statut="non_disponible", raison=raison))
 
     _LIEU_MASTER = re.compile(r"^(?P<lib>.*) - (?P<commune>[^()]+?) \((?P<dep>[0-9AB]{2,3})\)$")
@@ -1143,7 +1143,8 @@ def main(argv: list[str] | None = None) -> int:
         lignes.formation, lignes.valeur, lignes.insertion_ligne, corpus,
         lire_csv(chemin_verifie("insersup")), lire_csv(chemin_verifie("inserjeunes_bts")), refs,
         {l["gta"]: l["etablissement_id_paysage"] for l in lire_csv(chemin_verifie("cartographie_parcoursup_2025"))
-         if l.get("etablissement_id_paysage")})
+         if l.get("etablissement_id_paysage")},
+        inserjeunes_cfa=lire_csv(chemin_verifie("inserjeunes_cfa_bts")))
     graphe, lignes.valeur = constructeur_graphe.construire()
     # Domaines (ordre 2026-10-03-1255, M1) : ajoutés au graphe, lus par rien.
     refs_domaines = graphe_domaines.ReferencesDomaines.charger()
@@ -1161,6 +1162,10 @@ def main(argv: list[str] | None = None) -> int:
                                     lire_csv(chemin_verifie("insersup")), refs_fil)
     fil.construire()
     lignes.valeur = fil.resumes(lignes.valeur)
+    # Lot insertion (ordre 2026-10-12-1120) : chiffre national InserSup de la mention, après les liens de mention.
+    nationale = graphe_insertion_nationale.InsertionNationale(constructeur_graphe, lignes.formation,
+                                                              lire_csv(chemin_verifie("insersup")))
+    nationale.construire()
     # Métiers (ordre 2026-10-05-1505, phase B) : noeuds métier, liens propose, étapes génériques, lus par rien.
     refs_metiers = graphe_metiers.ReferencesMetiers.charger()
     metiers = graphe_metiers.Metiers(constructeur_graphe, fil, graphe_metiers.Sources.charger(), refs_metiers)
@@ -1177,7 +1182,8 @@ def main(argv: list[str] | None = None) -> int:
         "table_champs": {"sha256": sha256_fichier(TABLE_CHAMPS)},
         "bruts": {k: c.verrou[k]["sha256"] for k in ("parcoursup_2025", "parcoursup_apprentissage_2025",
                                                      "monmaster_2025", "geo_api_communes", "insee_cog_communes_2025",
-                                                     "insersup", "inserjeunes_bts", "cartographie_parcoursup_2025")},
+                                                     "insersup", "inserjeunes_bts", "inserjeunes_cfa_bts",
+                                                     "cartographie_parcoursup_2025")},
         "references_debouches": {p.name: sha256_fichier(p) for p in refs.fichiers()},
         "references_domaines": {p.name: sha256_fichier(p) for p in refs_domaines.fichiers()},
         "references_fil_maths": {p.name: sha256_fichier(p) for p in refs_fil.fichiers()},
@@ -1191,7 +1197,7 @@ def main(argv: list[str] | None = None) -> int:
     meta = {"commande": "python -m src.collect.base_etape_c", "contrat": "results/donnee_etape_c/CONTRACT.md v1.2",
             "sabotage": sabotage, "entrees": entrees, "comptes_construction": dict(sorted(lignes.comptes.items())),
             "exclusions": list(EXCLUSIONS), "fil_maths": fil.meta(),
-            "metiers": metiers.meta()}
+            "metiers": metiers.meta(), "insertion_nationale": nationale.meta()}
     # Construction dans un fichier provisoire : une base refusée par un contrôle bloquant ne prend jamais la place
     # de la base attendue (contrat 1 : « rejeté par construction », la construction s'arrête).
     provisoire = base.with_name(base.name + ".en_construction")

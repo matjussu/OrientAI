@@ -1,0 +1,478 @@
+{
+ "base": "base_etape_c.sqlite",
+ "temoin_masters_avec_ligne": {
+  "ligne_existe": 453
+ },
+ "vieille_raison": 27,
+ "causes": {
+  "mention_absente_pour_cet_etablissement": 23,
+  "etablissement_absent_insersup": 4
+ },
+ "raisons_B1_par_type_tous_champs": {
+  "master": 507
+ },
+ "detail": {
+  "mm:1604791H5THR": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "hlX1r",
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX"
+   ],
+   "intitule": "AUDIOVISUEL, MEDIAS INTERACTIFS NUMERIQUES, JEUX - Management du Jeu et des Pratiques Ludiques",
+   "etablissement": "Université de Poitiers",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "ACTUARIAT",
+    "ADMINISTRATION PUBLIQUE",
+    "ANTHROPOLOGIE",
+    "ARTS",
+    "ARTS LETTRES ET CIVILISATIONS",
+    "BIODIVERSITE ECOLOGIE ET EVOLUTION",
+    "BIOLOGIE SANTE",
+    "CHIMIE"
+   ]
+  },
+  "mm:1604794M1WFQ": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "XR16q",
+    "INFORMATIQUE"
+   ],
+   "intitule": "INFORMATIQUE - Traitement de l'information et exploitation des données",
+   "etablissement": "Conservatoire national des arts et métiers",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX",
+    "GEOGRAPHIE AMENAGEMENT ENVIRONNEMENT ET DEVELOPPEMENT"
+   ]
+  },
+  "mm:1604794MCK5P": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "XR16q",
+    "INFORMATIQUE"
+   ],
+   "intitule": "INFORMATIQUE - Réseaux et objets connectés",
+   "etablissement": "Conservatoire national des arts et métiers",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX",
+    "GEOGRAPHIE AMENAGEMENT ENVIRONNEMENT ET DEVELOPPEMENT"
+   ]
+  },
+  "mm:1604794MI7HS": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "XR16q",
+    "INFORMATIQUE"
+   ],
+   "intitule": "INFORMATIQUE - Réseaux et objets connectés",
+   "etablissement": "Conservatoire national des arts et métiers",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX",
+    "GEOGRAPHIE AMENAGEMENT ENVIRONNEMENT ET DEVELOPPEMENT"
+   ]
+  },
+  "mm:1604794MI84A": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "XR16q",
+    "INFORMATIQUE"
+   ],
+   "intitule": "INFORMATIQUE - Sécurité informatique, cybersécurité et cyber menaces",
+   "etablissement": "Conservatoire national des arts et métiers",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX",
+    "GEOGRAPHIE AMENAGEMENT ENVIRONNEMENT ET DEVELOPPEMENT"
+   ]
+  },
+  "mm:1604794MJ14I": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "XR16q",
+    "INFORMATIQUE"
+   ],
+   "intitule": "INFORMATIQUE - Sécurité informatique, cybersécurité et cyber menaces",
+   "etablissement": "Conservatoire national des arts et métiers",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX",
+    "GEOGRAPHIE AMENAGEMENT ENVIRONNEMENT ET DEVELOPPEMENT"
+   ]
+  },
+  "mm:1604794MTHDB": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "XR16q",
+    "INFORMATIQUE"
+   ],
+   "intitule": "INFORMATIQUE - Réseaux et objets connectés",
+   "etablissement": "Conservatoire national des arts et métiers",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX",
+    "GEOGRAPHIE AMENAGEMENT ENVIRONNEMENT ET DEVELOPPEMENT"
+   ]
+  },
+  "mm:1604794MY5FW": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "XR16q",
+    "INFORMATIQUE"
+   ],
+   "intitule": "INFORMATIQUE - Sécurité informatique, cybersécurité et cyber menaces",
+   "etablissement": "Conservatoire national des arts et métiers",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX",
+    "GEOGRAPHIE AMENAGEMENT ENVIRONNEMENT ET DEVELOPPEMENT"
+   ]
+  },
+  "mm:1702076H8SKV": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "G4572",
+    "SCIENCE DES DONNEES"
+   ],
+   "intitule": "SCIENCE DES DONNEES - Apprentissage Automatique pour l'Intelligence Artificielle",
+   "etablissement": "Université de Rouen Normandie",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "ACTUARIAT",
+    "BIO INFORMATIQUE",
+    "BIOLOGIE AGROSCIENCES",
+    "BIOLOGIE SANTE",
+    "CHIMIE",
+    "COMPTABILITE CONTROLE AUDIT",
+    "DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS",
+    "DROIT DES AFFAIRES"
+   ]
+  },
+  "mm:1702076HHR5P": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "G4572",
+    "SCIENCE DES DONNEES"
+   ],
+   "intitule": "SCIENCE DES DONNEES - Apprentissage Automatique pour l'Intelligence Artificielle",
+   "etablissement": "Université de Rouen Normandie",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "ACTUARIAT",
+    "BIO INFORMATIQUE",
+    "BIOLOGIE AGROSCIENCES",
+    "BIOLOGIE SANTE",
+    "CHIMIE",
+    "COMPTABILITE CONTROLE AUDIT",
+    "DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS",
+    "DROIT DES AFFAIRES"
+   ]
+  },
+  "mm:1702076HJAYS": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "G4572",
+    "SCIENCE DES DONNEES"
+   ],
+   "intitule": "SCIENCE DES DONNEES - Mathématiques et Science de l’information en Normandie",
+   "etablissement": "Université de Rouen Normandie",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "ACTUARIAT",
+    "BIO INFORMATIQUE",
+    "BIOLOGIE AGROSCIENCES",
+    "BIOLOGIE SANTE",
+    "CHIMIE",
+    "COMPTABILITE CONTROLE AUDIT",
+    "DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS",
+    "DROIT DES AFFAIRES"
+   ]
+  },
+  "mm:1702076HNIP5": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "G4572",
+    "SCIENCE DES DONNEES"
+   ],
+   "intitule": "SCIENCE DES DONNEES - Systèmes Intelligents Mobiles et Embarqués",
+   "etablissement": "Université de Rouen Normandie",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "ACTUARIAT",
+    "BIO INFORMATIQUE",
+    "BIOLOGIE AGROSCIENCES",
+    "BIOLOGIE SANTE",
+    "CHIMIE",
+    "COMPTABILITE CONTROLE AUDIT",
+    "DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS",
+    "DROIT DES AFFAIRES"
+   ]
+  },
+  "mm:1702076HXJ81": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "G4572",
+    "SCIENCE DES DONNEES"
+   ],
+   "intitule": "SCIENCE DES DONNEES - Systèmes Intelligents Mobiles et Embarqués",
+   "etablissement": "Université de Rouen Normandie",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "ACTUARIAT",
+    "BIO INFORMATIQUE",
+    "BIOLOGIE AGROSCIENCES",
+    "BIOLOGIE SANTE",
+    "CHIMIE",
+    "COMPTABILITE CONTROLE AUDIT",
+    "DIRECTION DE PROJETS OU ETABLISSEMENTS CULTURELS",
+    "DROIT DES AFFAIRES"
+   ]
+  },
+  "mm:1900115AGA82": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "cqyN7",
+    "MATHEMATIQUES ET APPLICATIONS"
+   ],
+   "intitule": "MATHEMATIQUES ET APPLICATIONS",
+   "etablissement": "Université Sorbonne Paris Nord",
+   "domaine": "sciences_fondamentales",
+   "mentions_insersup_de_cet_etablissement": [
+    "ANALYSE ET POLITIQUE ECONOMIQUE",
+    "ARTS LETTRES ET CIVILISATIONS",
+    "BIOLOGIE SANTE",
+    "COMMUNICATION DES ORGANISATIONS",
+    "COMPTABILITE CONTROLE AUDIT",
+    "CONTROLE DE GESTION ET AUDIT ORGANISATIONNEL",
+    "CREATION NUMERIQUE",
+    "DROIT"
+   ]
+  },
+  "mm:1900199SKANG": {
+   "cause": "etablissement_absent_insersup",
+   "cle": [
+    "PpsCQ",
+    "MATHEMATIQUES ET APPLICATIONS"
+   ],
+   "intitule": "MATHEMATIQUES ET APPLICATIONS - Mathématiques appliquées (M1)",
+   "etablissement": "Université Paris sciences et lettres",
+   "domaine": "sciences_fondamentales",
+   "mentions_insersup_de_cet_etablissement": []
+  },
+  "mm:2000271VVXIQ": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "J3Mu2",
+    "MATHEMATIQUES ET APPLICATIONS"
+   ],
+   "intitule": "MATHEMATIQUES ET APPLICATIONS - CALCUL SCIENTIFIQUE - STATISTIQUE - ANALYSE DES DONNEES (CASSAD)",
+   "etablissement": "Institut national des sciences appliquées Hauts-de-France",
+   "domaine": "sciences_fondamentales",
+   "mentions_insersup_de_cet_etablissement": [
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX",
+    "ENERGIE",
+    "GENIE CIVIL",
+    "GESTION DE PRODUCTION LOGISTIQUE ACHATS",
+    "INFORMATIQUE",
+    "QUALITE HYGIENE SECURITE",
+    "RESEAUX ET TELECOMMUNICATION",
+    "SCIENCES ET GENIE DES MATERIAUX"
+   ]
+  },
+  "mm:2400219PH8TI": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "p25Q3",
+    "CYBERSECURITE"
+   ],
+   "intitule": "CYBERSECURITE",
+   "etablissement": "Université de Caen Normandie",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "AGROSCIENCES ENVIRONNEMENT TERRITOIRES PAYSAGE FORET",
+    "ARTS LETTRES ET CIVILISATIONS",
+    "BIOLOGIE AGROSCIENCES",
+    "BIOLOGIE INTEGRATIVE ET PHYSIOLOGIE",
+    "BIOLOGIE SANTE",
+    "CHIMIE",
+    "COMPTABILITE CONTROLE AUDIT",
+    "CONTROLE DE GESTION ET AUDIT ORGANISATIONNEL"
+   ]
+  },
+  "mm:2400219PL5IU": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "p25Q3",
+    "CYBERSECURITE"
+   ],
+   "intitule": "CYBERSECURITE",
+   "etablissement": "Université de Caen Normandie",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "AGROSCIENCES ENVIRONNEMENT TERRITOIRES PAYSAGE FORET",
+    "ARTS LETTRES ET CIVILISATIONS",
+    "BIOLOGIE AGROSCIENCES",
+    "BIOLOGIE INTEGRATIVE ET PHYSIOLOGIE",
+    "BIOLOGIE SANTE",
+    "CHIMIE",
+    "COMPTABILITE CONTROLE AUDIT",
+    "CONTROLE DE GESTION ET AUDIT ORGANISATIONNEL"
+   ]
+  },
+  "mm:2500011NR64D": {
+   "cause": "etablissement_absent_insersup",
+   "cle": [
+    "PpsCQ",
+    "INFORMATIQUE"
+   ],
+   "intitule": "INFORMATIQUE - Informatique, Décision, Données / IDD (M1)",
+   "etablissement": "Université Paris sciences et lettres",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": []
+  },
+  "mm:2500012P38ZU": {
+   "cause": "etablissement_absent_insersup",
+   "cle": [
+    "PpsCQ",
+    "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES MIAGE"
+   ],
+   "intitule": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+   "etablissement": "Université Paris sciences et lettres",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": []
+  },
+  "mm:2500012PIR1C": {
+   "cause": "etablissement_absent_insersup",
+   "cle": [
+    "PpsCQ",
+    "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES MIAGE"
+   ],
+   "intitule": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Méthodes informatiques appliquées à la gestion des entreprises - MIAGE (M1)",
+   "etablissement": "Université Paris sciences et lettres",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": []
+  },
+  "mm:2500094CICKQ": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "RS4WF",
+    "INFORMATIQUE"
+   ],
+   "intitule": "INFORMATIQUE - Systèmes intelligents et communicants (M1 ouvrant sur M2 mention Informatique et sur M2 mention Ingénierie des systèmes complexes)",
+   "etablissement": "CY Cergy Paris Université",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "BIOLOGIE SANTE",
+    "CHIMIE",
+    "DROIT DE LA SANTE",
+    "DROIT DES AFFAIRES",
+    "DROIT INTERNATIONAL",
+    "DROIT PRIVE",
+    "DROIT PUBLIC",
+    "DROIT SOCIAL"
+   ]
+  },
+  "mm:2500103NGP4C": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "91D9w",
+    "CYBERSECURITE"
+   ],
+   "intitule": "CYBERSECURITE - M1 Responsable de la sécurité des systèmes d'information (RSSI)",
+   "etablissement": "Université de Rennes",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "ADMINISTRATION DE LA SANTE",
+    "BIO GEOSCIENCES",
+    "BIO INFORMATIQUE",
+    "BIODIVERSITE ECOLOGIE ET EVOLUTION",
+    "BIOLOGIE MOLECULAIRE ET CELLULAIRE",
+    "BIOLOGIE SANTE",
+    "CHIMIE",
+    "COMPTABILITE CONTROLE AUDIT"
+   ]
+  },
+  "mm:2500103NSXTU": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "91D9w",
+    "CYBERSECURITE"
+   ],
+   "intitule": "CYBERSECURITE - M1 Sécurité logicielle et matérielle",
+   "etablissement": "Université de Rennes",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "ADMINISTRATION DE LA SANTE",
+    "BIO GEOSCIENCES",
+    "BIO INFORMATIQUE",
+    "BIODIVERSITE ECOLOGIE ET EVOLUTION",
+    "BIOLOGIE MOLECULAIRE ET CELLULAIRE",
+    "BIOLOGIE SANTE",
+    "CHIMIE",
+    "COMPTABILITE CONTROLE AUDIT"
+   ]
+  },
+  "mm:2500115AHAK8": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "Y7ch7",
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX"
+   ],
+   "intitule": "AUDIOVISUEL, MEDIAS INTERACTIFS NUMERIQUES, JEUX - M1 - Direction de projets numériques",
+   "etablissement": "Université Grenoble Alpes",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "ARTS LETTRES ET CIVILISATIONS",
+    "BIODIVERSITE ECOLOGIE ET EVOLUTION",
+    "BIOLOGIE",
+    "BIOLOGIE VEGETALE",
+    "CHIMIE",
+    "CREATION ARTISTIQUE",
+    "DIDACTIQUE DES LANGUES",
+    "DROIT"
+   ]
+  },
+  "mm:2500115ATDKZ": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "Y7ch7",
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX"
+   ],
+   "intitule": "AUDIOVISUEL, MEDIAS INTERACTIFS NUMERIQUES, JEUX - M1 - Direction de projets audiovisuels",
+   "etablissement": "Université Grenoble Alpes",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "ARTS LETTRES ET CIVILISATIONS",
+    "BIODIVERSITE ECOLOGIE ET EVOLUTION",
+    "BIOLOGIE",
+    "BIOLOGIE VEGETALE",
+    "CHIMIE",
+    "CREATION ARTISTIQUE",
+    "DIDACTIQUE DES LANGUES",
+    "DROIT"
+   ]
+  },
+  "mm:2500115AYCED": {
+   "cause": "mention_absente_pour_cet_etablissement",
+   "cle": [
+    "Y7ch7",
+    "AUDIOVISUEL MEDIAS INTERACTIFS NUMERIQUES JEUX"
+   ],
+   "intitule": "AUDIOVISUEL, MEDIAS INTERACTIFS NUMERIQUES, JEUX - M1 - Direction de projets vidéoludiques",
+   "etablissement": "Université Grenoble Alpes",
+   "domaine": "informatique",
+   "mentions_insersup_de_cet_etablissement": [
+    "ARTS LETTRES ET CIVILISATIONS",
+    "BIODIVERSITE ECOLOGIE ET EVOLUTION",
+    "BIOLOGIE",
+    "BIOLOGIE VEGETALE",
+    "CHIMIE",
+    "CREATION ARTISTIQUE",
+    "DIDACTIQUE DES LANGUES",
+    "DROIT"
+   ]
+  }
+ }
+}

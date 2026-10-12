@@ -157,13 +157,15 @@ def test_lire_fiche_rend_l_essentiel_par_defaut(outils):
         assert _essentiel_tenu(outils, id_), id_
     r = outils.executer("lire_fiche", {"id": "psup:7596"})
     assert "autres chiffres sur cette fiche (lire_fiche avec detail=true)" in r.texte
-    assert r.meta["valeurs_rendues"] == 11
+    # Lot insertion : 11 + les 3 chiffres nationaux de la mention (BUT informatique), à l'essentiel (D4, D7).
+    assert r.meta["valeurs_rendues"] == 14
+    assert sum(notion(v["cle"]).startswith("insertion_nationale_") for v in r.valeurs) == 3
 
 
 @base_requise
 def test_lire_fiche_detail_rend_tout(outils):
     r = outils.executer("lire_fiche", {"id": "psup:7596", "detail": True})
-    assert r.meta["valeurs_rendues"] == r.meta["valeurs_fiche"] == 43
+    assert r.meta["valeurs_rendues"] == r.meta["valeurs_fiche"] == 46   # lot insertion : 43 + 3 nationaux
 
 
 @base_requise

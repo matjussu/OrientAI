@@ -1,0 +1,442 @@
+===== N1.1 (0.033242 USD facturés)
+Q : BTS diététique à Montpellier, il y a du boulot après ?
+outils : trouver_formation {"commune": "Montpellier", "texte": "BTS diététique", "types": ["bts"]}; metiers {"metier": "diététicien"}; lire_fiche {"id": "psup:15945"}; chercher_formations {"filieres": ["Diététique et nutrition"], "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}", "types": ["bts"]}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Oui, il y a de la sortie — et je te donne les chiffres que j'ai vérifiés.
+
+**La formation près de Montpellier**
+
+Dans un rayon de 50 km autour de Montpellier, je ne trouve qu'une seule formation : le BTS Diététique et nutrition au lycée Jean Jaurès, à Saint-Clément-de-Rivière (11,7 km de Montpellier), public et sélectif.
+
+Pour situer la sélection (session 2025) : 850 candidats ont postulé pour 28 places, et le taux d'accès est de 25 % — c'est-à-dire que 25 % des candidats ont reçu une proposition, jusqu'au rang du dernier appelé. Parmi les admis : 53 % de bacs généraux, 43 % de bacs technologiques, 4 % de bacs pro.
+
+**Et après, l'emploi ?**
+
+Pour ce lycée, les données d'insertion publiées concernent l'ancien BTS dietetique, le prédécesseur du BTS diététique et nutrition (dernière session de l'ancien en 2026). Insertion, taux d'emploi à 6 mois (InserJeunes, promotion cumul 2023-2024, BTS dietetique (prédécesseur du BTS diététique et nutrition, dernière session en 2026 ; arrêté du 27/11/2024 (NOR ESRS2430582A), art. 5)) : 63 %. Insertion, taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS dietetique (prédécesseur du BTS diététique et nutrition, dernière session en 2026 ; arrêté du 27/11/2024 (NOR ESRS2430582A), art. 5)) : 80 %. Insertion, poursuite d'études (InserJeunes, promotion cumul 2023-2024, BTS dietetique (prédécesseur du BTS diététique et nutrition, dernière session en 2026 ; arrêté du 27/11/2024 (NOR ESRS2430582A), art. 5)) : 29 %.
+
+Donc oui : sur les promotions de l'ancien BTS dietetique de ce lycée, la majorité décrochait un emploi dans l'année (80 % à 12 mois), et près d'un tiers poursuivait ses études. C'est un indicateur sur l'ancien diplôme, pas encore sur le nouveau BTS diététique et nutrition.
+
+**Le métier visé**
+
+C'est la voie classique vers le métier de diététicien/ne, dont le niveau d'accès est bac + 2. La fiche Onisep cite 2 formations minimales : le BTS diététique et nutrition (le seul dans ma base) et le BUT génie biologique, parcours diététique et nutrition ; après le BTS, il est possible de poursuivre en licence professionnelle ou en 3e année de BUT.
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+Tu es en quel bac ? Ça change pas mal la stratégie de candidature vu le profil des admis.
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+===== N2.1 (0.060767 USD facturés)
+Q : Le BTS analyses de biologie médicale au lycée Marie Curie de Versailles, ça débouche sur un emploi ?
+outils : trouver_formation {"texte": "BTS analyses de biologie médicale"}; lire_fiche {"detail": true, "id": "psup:10062"}; metiers {"id": "psup:10062"}; chercher_formations {"communes": ["Versailles"], "intitule_contient": "biologie", "limite": 50, "types": ["bts"]}; chercher_formations {"apprentissage": true, "filieres": ["Biologie médicale"], "limite": 50, "types": ["bts"]}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Oui, plutôt bien : ce BTS débouche directement sur l'emploi, et les chiffres de ce lycée précis sont bons.
+
+**L'insertion au lycée Marie Curie de Versailles** (données InserJeunes, promotions 2023-2024 cumulées, pour le BTS analyses de biologie médicale, qui a été remplacé par le BTS biologie médicale) :
+- **taux d'emploi à 6 mois : 75 %**
+- **taux d'emploi à 12 mois : 79 %**
+- **poursuite d'études : 31 %**
+
+Autrement dit, la majorité des diplômés trouvent un emploi dans l'année qui suit, et environ un tiers choisit de continuer les études plutôt que d'entrer directement dans la vie active.
+
+**Les métiers visés** : le BTS biologie médicale est la formation minimale requise pour exercer comme technicien biologiste, technicien d'analyses biomédicales ou technicien de recherche en biologie — trois métiers accessibles dès le niveau bac + 2. Ce sont des postes en laboratoire d'analyses médicales, laboratoire de recherche ou industrie pharmaceutique.
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+**Sur l'alternance**, voici exactement ce que j'ai vérifié :
+- la fiche de la formation indique « existe en alternance : non » (session 2025) ;
+- dans ma base, Versailles n'a qu'un seul BTS lié à la biologie, celui de Marie Curie — pas de version en apprentissage au même lycée ;
+- en revanche, ma base ne couvre l'apprentissage que partiellement : je n'y trouve aucun BTS biologie médicale en apprentissage, mais je ne peux pas exclure qu'il en existe ailleurs. Si l'alternance t'intéresse, vérifie sur Parcoursup ou auprès des lycées.
+
+**La sélectivité** : la formation est sélective — 60 places pour 1821 candidats ayant postulé en session 2025, avec un taux d'accès de 32 % (la part des candidats qui ont reçu une proposition).
+
+Tu veux que je regarde d'autres lycées pour comparer, ou les poursuites d'études possibles après ce BTS ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+===== N3.1 (0.045912 USD facturés)
+Q : BTS biologie médicale ou BTS diététique et nutrition, lequel insère le mieux ?
+outils : chercher_formations {"intitule_contient": "biologie médicale", "limite": 5, "types": ["bts"]}; chercher_formations {"intitule_contient": "diététique", "limite": 5, "types": ["bts"]}; lire_fiche {"ids": ["psup:10062", "psup:10132", "psup:10401", "psup:10658", "psup:10817"]}; lire_fiche {"ids": ["psup:11135", "psup:14703", "psup:15945"]}; lire_fiche {"ids": ["psup:10684", "psup:11194"]}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Bonne question — et j'ai de quoi y répondre avec les données InserJeunes. D'abord, un point important : ces deux BTS sont **nouveaux** (le BTS biologie médicale remplace le BTS analyses de biologie médicale, et le BTS diététique et nutrition remplace le BTS diététique ; les anciennes versions ont leur dernière session en 2026). Les chiffres d'insertion publiés portent donc sur les BTS prédécesseurs, promotion cumul 2023-2024.
+
+J'ai lu 10 fiches (5 de chaque, sur 36 formations biologie médicale et 38 diététique et nutrition au total). Voici ce qu'elles disent :
+
+**BTS biologie médicale — taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS analyses de biologie médicale) :**
+- Lycée de la Venise Verte, Niort : 97 % (79 % à 6 mois, poursuite d'études 19 %)
+- Lycée Paul Eluard, Saint-Denis : 82 % (71 % à 6 mois, poursuite 29 %)
+- Lycée Costebelle, Hyères : 80 % (70 % à 6 mois, poursuite 39 %)
+- Lycée Marie Curie, Versailles : 79 % (75 % à 6 mois, poursuite 31 %)
+- Lycée Raoul Dautry, Limoges : 73 % (73 % à 6 mois, poursuite 34 %)
+
+**BTS diététique et nutrition — taux d'emploi à 12 mois (InserJeunes, promotion cumul 2023-2024, BTS diététique) :**
+- Lycée Jean Jaurès, Saint-Clément-de-Rivière : 80 % (63 % à 6 mois, poursuite 29 %)
+- NEOSUP École Maso, Perpignan : 62 % (50 % à 6 mois, poursuite 33 %)
+- Lycée Notre Dame des Anges, Belfort : 57 % (63 % à 6 mois, poursuite 30 %)
+- Lycée Auffray, Clichy : taux d'emploi non publié, poursuite d'études 39 %
+- Lycée Kyoto, Poitiers : non disponible — InserJeunes ne publie pas encore ce BTS ni son prédécesseur dans ce lycée
+
+**Ce que j'en tire :** sur cet échantillon, le BTS biologie médicale s'insère mieux : 73 à 97 % d'emploi à 12 mois, contre 57 à 80 % pour le BTS diététique. Trois réserves honnêtes :
+
+1. Ce sont des chiffres **par établissement**, pas une moyenne nationale du diplôme : l'écart entre deux lycées du même BTS va de 57 % à 97 %, donc le choix de l'établissement compte autant que celui du BTS.
+2. Je n'ai lu que 10 fiches sur 74 : c'est une tendance, pas un verdict sur toutes les formations.
+3. La poursuite d'études est élevée dans les deux cas (19 à 39 %) : beaucoup de diplômés continuent plutôt que d'entrer directement sur le marché du travail.
+
+Dernier point de bon sens : ces deux BTS ne mènent pas aux mêmes métiers (laboratoire d'analyses d'un côté, nutrition et diététique de l'autre). L'insertion ne devrait pas être le seul critère — tu dois vouloir faire ce métier-là pendant des années.
+
+Si tu me dis dans quelle ville ou région tu veux étudier, je peux te lister les formations près de chez toi avec leurs chiffres d'insertion précis.
+
+===== N4.1 (0.035126 USD facturés)
+Q : C'est un nouveau diplôme le BTS diététique et nutrition ? Les chiffres d'insertion valent quoi alors ?
+outils : chercher_formations {"intitule_contient": "diététique", "types": ["bts"]}; chercher_connaissance {"question": "Le BTS diététique et nutrition est-il un nouveau diplôme ? Réforme du BTS diététique", "theme": "T5"}; lire_fiche {"detail": true, "ids": ["psup:10658", "psup:2242"]}; chercher_connaissance {"question": "BTS diététique et nutrition : nouveau référentiel, remplacement du BTS diététique, date d'entrée en vigueur", "theme": "T5"}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Oui, c'est un diplôme récent, et ça explique exactement pourquoi les chiffres d'insertion sont rares. Voici ce que disent mes données.
+
+**Un diplôme qui remplace le BTS diététique**
+
+Le BTS « Diététique et nutrition » succède au BTS « Diététique » : d'après les annotations InserJeunes rattachées aux fiches, l'ancien BTS diététique a sa dernière session en 2026 (arrêté du 27/11/2024), et le nouveau BTS a sa première session en 2027. Autrement dit, les premières promotions diplômées du nouveau diplôme ne sortent qu'en 2027.
+
+**Ce que valent les chiffres d'insertion**
+
+- **Pour le BTS Diététique et nutrition lui-même : aucun chiffre n'existe encore.** InserJeunes ne le publie pas, précisément parce que sa première session est en 2027. Exemple au lycée Kyoto de Poitiers : l'insertion est « non disponible » pour ce motif, et ce lycée ne publie même pas les chiffres de l'ancien BTS diététique.
+- **Ce qui existe, ce sont les chiffres de l'ancien BTS diététique**, établissement par établissement. Exemple au lycée Sasserno de Nice : taux d'emploi à 6 mois de 48 %, taux d'emploi à 12 mois de 64 %, poursuite d'études de 22 % (InserJeunes, promotion cumul 2023-2024, pour l'ancien BTS diététique dans ce lycée).
+
+Donc si tu vois des chiffres d'insertion aujourd'hui, ils concernent l'ancien diplôme, dans un lycée donné — pas le nouveau BTS, et pas une moyenne nationale. Ils donnent un ordre de grandeur, mais le référentiel a changé : il faudra attendre les premières promotions (session 2027) pour connaître l'insertion réelle du nouveau diplôme.
+
+**Le cadre général, lui, ne change pas** : le BTS est un diplôme national de niveau 5, en deux ans en principe, conçu pour une insertion professionnelle immédiate (Ministère de l'Enseignement supérieur), et il donne 120 crédits européens, ce qui ouvre des passerelles notamment vers les BUT et licences professionnelles.
+
+Pour les détails du nouveau référentiel (programme, stages, modalités), je n'ai rien de vérifié dans ma base de procédures : vérifie la fiche officielle du diplôme sur le site du ministère ou la fiche Parcoursup de l'établissement.
+
+Dans ma base, je trouve 38 formations de ce BTS en France (liste tronquée aux 20 premières). Tu veux que je regarde celles près de chez toi ?
+
+Sources :
+- Ministère de l'Enseignement supérieur : « Brevet de technicien supérieur (BTS) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/brevet-de-technicien-superieur-bts-45915 (relevé le 2026-09-27)
+
+===== N5.1 (0.02459 USD facturés)
+Q : Je veux un BTS SIO en alternance à Paris, ça embauche après ?
+outils : chercher_formations {"apprentissage": true, "communes": ["Paris"], "filieres": ["Services informatiques aux organisations"], "limite": 20, "types": ["bts"]}; metiers {"mention": "BTS Services informatiques aux organisations"}; mettre_a_jour_profil {"alternance": "souhaitee", "interets": ["informatique"], "zone_visee": ["Paris"]}; lire_fiche {"ids": ["psup_app:18864", "psup_app:36725", "psup_app:39520", "psup_app:40153", "psup_app:45438"]}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Oui, il y a de quoi choisir : **27 BTS SIO en apprentissage à Paris** (session 2025), ma liste étant tronquée aux 20 premières. Celles que j'ai lues en détail sont privées, sélectives, et l'apprentissage y est gratuit pour l'apprenti.
+
+**Est-ce que ça embauche après ?** Je ne peux pas te le dire en général, mais voici les chiffres publiés établissement par établissement (InserJeunes, promotions cumulées 2023-2024, BTS SIO option A solutions d'infrastructure, systèmes et réseaux, en apprentissage) :
+
+- **INSTA** (120 places) : taux d'emploi à 6 mois 45 %, à 12 mois 57 % ; poursuite d'études 57 %
+- **ITIC Paris** (25 places) : taux d'emploi à 6 mois 39 %, à 12 mois 61 % ; poursuite d'études 48 %
+- **Ingetis** (100 places) : poursuite d'études 44 %
+- **ESTIAM** et **École IRIS** : insertion non publiée (InserJeunes n'a aucune ligne d'apprentissage sous leur identifiant)
+
+Le point important : à peu près **un diplômé sur deux poursuit ses études** plutôt que d'entrer directement dans la vie active. Le BTS SIO débouche souvent sur une poursuite d'études, pas seulement sur un emploi immédiat.
+
+**Côté métiers**, le BTS SIO est la formation minimale requise selon l'Onisep pour :
+- l'option A (réseaux, systèmes) : administrateur de réseaux, technicien télécoms et réseaux, hotliner, technicien de maintenance informatique
+- l'option B (développement) : développeur informatique, intégrateur web, testeur en informatique, webmestre
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+Attention, « formation minimale » veut dire que le diplôme est nécessaire pour accéder à ces métiers, pas que l'embauche est garantie. Je n'ai pas de chiffre officiel de salaire pour ces métiers.
+
+Tu vises plutôt l'option réseaux (A) ou développement (B) ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+===== N6.1 (0.025778 USD facturés)
+Q : BTS SIO en apprentissage à Sciences-U Lyon, ils deviennent quoi après ?
+outils : trouver_formation {"commune": "Lyon", "texte": "BTS SIO Sciences-U Lyon", "types": ["bts"]}; lire_fiche {"detail": true, "ids": ["psup_app:29486", "psup:26525"]}; metiers {"id": "psup_app:29486"}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Voici ce que je peux te dire sur le BTS SIO en apprentissage à Sciences-U Lyon.
+
+**Ce qu'ils font après (chiffres officiels)**
+
+- **Poursuite d'études : 67 %** des diplômés (InserJeunes, promotions cumulées 2023-2024, BTS SIO option A « solutions d'infrastructure, systèmes et réseaux », apprentis de ce CFA). Autrement dit, la majorité continue vers un diplôme de niveau supérieur plutôt que d'entrer directement dans la vie active. Le taux d'emploi des autres n'est pas publié sur cette fiche.
+- Deux précisions : la fiche Parcoursup ne précise pas l'option du BTS, et ce chiffre d'insertion porte sur l'option A (réseaux/systèmes).
+- Pour la version hors apprentissage du même établissement (CRESPA - Sciences U), InserJeunes ne publie pas l'insertion (effectif trop faible ou lycée hors dispositif).
+
+**Les métiers auxquels ce BTS donne accès**
+
+Ma base ne trace pas les diplômés métier par métier, mais selon l'Onisep, le BTS SIO est la formation minimale requise pour ces métiers :
+
+- **Option A — solutions d'infrastructure, systèmes et réseaux** : administrateur de réseaux, technicien télécoms et réseaux, technicien de maintenance en informatique, hotliner
+- **Option B — solutions logicielles et applications métiers** : développeur informatique, intégrateur web, testeur en informatique, webmestre
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+« Formation minimale » veut dire que le BTS est le niveau d'entrée pour ces métiers : il y donne accès, sans garantir l'embauche.
+
+Vu que deux diplômés sur trois poursuivent leurs études, tu veux que je regarde les formations bac+3 en informatique autour de Lyon qui recrutent après un BTS ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+===== N7.1 (0.020567 USD facturés)
+Q : BTS CIEL en alternance près de Montpellier, c'est quoi l'insertion ?
+outils : chercher_formations {"apprentissage": true, "filieres": ["Cybersécurité, informatique et réseaux, électronique"], "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}", "types": ["bts"]}; mettre_a_jour_profil {"alternance": "souhaitee", "commune": "Montpellier", "interets": ["informatique", "électronique", "cybersécurité"]}; chercher_formations {"apprentissage": true, "filieres": ["Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux", "Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"], "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}", "types": ["bts"]}; lire_fiche {"ids": ["psup_app:48200", "psup_app:45398", "psup_app:37954", "psup_app:12190", "psup_app:20062"]}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+J'ai cherché les BTS CIEL en apprentissage dans un rayon de 50 km autour de Montpellier : j'en trouve 5, toutes privées et sélectives, avec leurs places de la session 2025 :
+
+- BTS CIEL option A « Informatique et réseaux », Ynov Campus, Montpellier — 20 places
+- BTS CIEL option A, Avama Formations (EPSYL), Mauguio — 25 places
+- BTS CIEL option B « Électronique et réseaux », Lycée St Joseph Pierre Rouge, Montferrier-sur-Lez — 5 places
+- BTS CIEL option B, Pôle Formation UIMM Occitanie (CFAI), Baillargues — 14 places
+- BTS CIEL option A, Pôle Formation UIMM Occitanie (CFAI), Baillargues — 14 places
+
+**Sur l'insertion, il faut être honnête : le BTS CIEL est tout récent (première session en 2025), donc InserJeunes ne publie pas encore son taux d'emploi.** C'est le cas pour 4 de ces 5 formations : le chiffre est « non disponible », pas nul.
+
+Une seule fiche donne des chiffres, et c'est pour le **BTS Systèmes numériques option A, son prédécesseur** (dernière session en 2024), chez les apprentis du CFAI de Baillargues, promotion cumul 2023-2024 :
+- taux d'emploi à 6 mois : 72 %
+- taux d'emploi à 12 mois : 60 %
+- poursuite d'études : 31 %
+
+Ce ne sont donc pas les chiffres du CIEL lui-même, mais c'est le meilleur indicateur disponible aujourd'hui, et il vient du même CFA. La poursuite d'études à 31 % montre aussi qu'une partie des diplômés continue (vers une licence pro ou un bachelor, par exemple) plutôt que d'entrer directement dans la vie active.
+
+Tu veux que je compare ces 5 formations sur d'autres critères (candidatures, taux d'accès), ou que je regarde ce qu'on peut faire après un BTS CIEL ?
+
+===== N8.1 (0.018917 USD facturés)
+Q : BTS SIO en alternance à Rennes, quel taux d'emploi ?
+outils : chercher_formations {"apprentissage": true, "communes": ["Rennes"], "filieres": ["Services informatiques aux organisations"], "types": ["bts"]}; mettre_a_jour_profil {"alternance": "souhaitee", "interets": ["informatique"], "zone_visee": ["Rennes"]}; lire_fiche {"ids": ["psup_app:34054", "psup_app:46845", "psup_app:48476", "psup_app:49282"]}; lire_fiche {"detail": true, "id": "psup_app:34054"}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+J'ai trouvé 4 BTS SIO en apprentissage à Rennes, tous privés et sélectifs :
+
+- BTS SIO en apprentissage – CFA du Groupe AFTEC : 5 places, 56 candidats (vœux) en session 2025
+- BTS SIO en apprentissage – Campus Eductive : 20 places
+- BTS SIO en apprentissage – My Digital School (Groupe AFTEC) : 5 places
+- BTS SIO en apprentissage – Ynov Campus : 20 places
+
+**Sur le taux d'emploi : il n'est pas publié pour ces 4 formations.** InserJeunes n'a aucune ligne d'apprentissage sous l'identifiant de ces établissements (cumul des promotions 2023-2024), sauf pour le CFA AFTEC, où seul un chiffre ressort : **73 % de poursuite d'études** après le BTS SIO (option solutions d'infrastructure, systèmes et réseaux, apprentis de ce CFA, promotions cumulées 2023-2024) — et pas de taux d'emploi sur cette ligne non plus.
+
+Ce que je peux te dire sans inventer : ce n'est pas un zéro, c'est juste que la donnée n'existe pas dans la base pour ces établissements. Deux pistes pour aller plus loin :
+
+1. **Élargir la zone** : je peux chercher les BTS SIO en apprentissage autour de Rennes (Saint-Malo, Vitré, ou plus loin en Bretagne) pour voir si d'autres CFA publient leur insertion.
+2. **Regarder le BTS SIO en formation initiale à Rennes** (en lycée public notamment) : les taux d'insertion y sont souvent publiés, et tu peux ensuite viser l'alternance en BUT ou en licence pro.
+
+Tu veux que je creuse l'une des deux ?
+
+===== N9.1 (0.055588 USD facturés)
+Q : Licence de maths à Rennes, on trouve du travail après ?
+outils : trouver_formation {"commune": "Rennes", "texte": "licence mathématiques", "types": ["licence"]}; metiers {"mention": "licence Mathématiques"}; suites {"mention": "Mathématiques"}; lire_fiche {"ids": ["psup:19164", "psup:19305"]}; mettre_a_jour_profil {"interets": ["mathématiques"], "zone_visee": ["Rennes"]}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Oui, on en trouve — mais le plus souvent après un master : la licence de maths seule débouche rarement directement sur un emploi, la grande majorité des diplômés poursuivent leurs études.
+
+**Ce que disent les chiffres (nationaux, mention Mathématiques, promotion 2024, InserSup)**
+- Diplômés qui poursuivent leurs études : 2688, contre 193 sortis des études (chiffres nationaux, toutes les formations de cette mention en France).
+- Emploi salarié en France à 12 mois, chiffre national : 40,93 % — c'est la part des diplômés **sortis des études** en emploi salarié en France 12 mois après le diplôme ; ça ne compte pas ceux qui poursuivent, et ce n'est pas le taux de la formation de Rennes.
+
+Pour les formations de Rennes elles-mêmes, l'insertion n'est pas publiée : InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (10 sortants, effectif trop faible). Je n'ai donc pas de chiffre propre à Rennes.
+
+**Les débouchés**
+- Directement avec la licence (bac+3), l'Onisep la cite comme formation minimale pour deux métiers : statisticien/ne et médiateur/trice scientifique.
+- Surtout, elle ouvre 25 mentions de master compatibles (liste officielle 2026). Parmi les masters reliés à des métiers : Actuariat (actuaire), Mathématiques appliquées, statistique (data scientist, statisticien/ne, ingénieur/e financier/ère), Informatique (développeur/euse informatique, chef/fe de projet informatique), Science des données (data analyst, ingénieur/e machine learning), Cybersécurité (cryptologue).
+- La voie de l'enseignement aussi : concours externe du CAPES section mathématiques, puis master M2E mention Professeur du second degré, vers professeur/e de maths ou de physique-chimie — la voie reliée à la licence de maths est celle des mathématiques seulement, celle de la physique-chimie ne l'est pas.
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+**Les licences de maths à Rennes**
+- Licence Mathématiques, parcours DEFI Mathématiques à l'Université de Rennes : sélective, 48 places, taux d'accès 62 % (session 2025).
+- Portail Mathématiques et applications à l'Université de Rennes : non sélective, 175 places, taux d'accès 98 % (session 2025). Il existe aussi un second portail et une licence MIASHS à Rennes 2.
+
+Petit rappel : le taux d'accès, c'est la part des candidats qui ont reçu une proposition — ce n'est pas ta probabilité d'être pris.
+
+En résumé : la licence de maths à Rennes, c'est surtout une porte d'entrée vers des masters très recherchés (data, finance, informatique, actuariat). Tu veux que je regarde les masters de maths ou de data disponibles à Rennes pour voir la suite du parcours ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- Ministère de l'Éducation nationale, devenirenseignant.gouv.fr : CAPES et master M2E (3 pages, relevé du 05/10/2026)
+
+===== N10.1 (0.096806 USD facturés)
+Q : Licence info ou BUT info pour trouver un job vite ?
+outils : chercher_formations {"filieres": ["Informatique"], "limite": 3, "types": ["but"]}; chercher_formations {"filieres": ["Informatique"], "limite": 3, "types": ["licence"]}; metiers {"mention": "BUT Informatique"}; metiers {"mention": "licence Informatique"}; lire_fiche {"ids": ["psup:10175", "psup:10203"]}; mettre_a_jour_profil {"interets": ["informatique", "travailler vite après le diplôme"]}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+**Pour travailler vite, le BUT informatique est la voie la plus directe des deux.** Voici pourquoi, avec les chiffres officiels.
+
+**L'emploi après le diplôme**
+
+- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 58,73 % pour les diplômés de BUT informatique (promotion 2024).
+- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 37,92 % pour les diplômés de licence informatique (promotion 2024).
+
+Ces deux taux ne comptent que les diplômés sortis des études : ils ne comptent pas ceux qui poursuivent. Et c'est là que tout se joue :
+
+- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 3855 en licence informatique, contre 472 diplômés sortis des études (promotion 2024). En licence, la poursuite d'études domine très largement : c'est d'abord l'étape vers un master.
+- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 1735 en BUT informatique, contre 676 diplômés sortis des études (promotion 2024). Beaucoup poursuivent aussi, mais la formation est conçue pour l'emploi immédiat.
+
+**Les métiers visés**
+
+- Le BUT info mène directement aux métiers du développement et des réseaux : développeur/euse informatique, administrateur/trice de réseaux, testeur/euse en informatique, intégrateur/trice web.
+- La licence info permet aussi de viser développeur/euse informatique, dont la formation minimale selon l'Onisep est bac+2 ; sa vraie force, c'est l'accès aux masters : 41 masters compatibles dans ma base, dont Informatique, Cybersécurité, Science des données, MIAGE ou Réseaux et télécommunication. « Compatible » veut dire que la licence permet d'y candidater, pas que l'admission est garantie.
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+**L'admission**
+
+- Le BUT est sélectif, la licence ne l'est pas (mais si les candidatures dépassent les places, l'université inscrit au regard de la cohérence de ton projet). Exemple à Amiens : BUT info, taux d'accès 61 % (session 2025) — c'est la part des candidats qui ont reçu une proposition, pas tes chances ; licence info, taux d'accès 77 % (session 2025).
+- Pour ces deux formations précises, l'insertion professionnelle n'est pas publiée : InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement, l'effectif est trop faible (14 sortants au BUT, 19 en licence).
+
+**En résumé**
+
+- Objectif « un job à bac+3 » : le BUT info est fait pour ça, et son emploi salarié en France à 12 mois, chiffre national, est nettement meilleur.
+- Objectif « aller plus loin » (ingénieur, data, cybersécurité) : licence + master reste la voie classique, mais c'est 5 ans, pas 3.
+- Rien n'est figé : après un BUT, beaucoup poursuivent aussi leurs études.
+
+Deux questions pour affiner : tu passes quel bac (général, techno ou pro) ? Et dans quelle ville ou zone cherches-tu ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master
+
+===== N11.1 (0.02909 USD facturés)
+Q : La licence MIASHS, c'est quoi le taux d'insertion ?
+outils : chercher_formations {"intitule_contient": "MIASHS", "limite": 50, "types": ["licence"]}; lire_fiche {"ids": ["psup:15196", "psup:24465", "psup:27233", "psup:28894", "psup:32005"]}; lire_fiche {"ids": ["psup:32007", "psup:39127", "psup:4139", "psup:9217", "psup:9988"]}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Bonne question, et la réponse demande un peu de nuance : il n'y a pas « un » taux d'insertion MIASHS, car cette licence existe dans plusieurs universités. J'en trouve 10 dans ma base (Montpellier 3, Paris Nanterre, Grenoble Alpes, Nantes, TSE à Toulouse, Paris 1, Versailles-SQY), et pour aucune d'elles InserSup ne publie de taux d'emploi propre à la formation : soit les effectifs de sortants sont trop faibles (par exemple 12 sortants à Paris 1, 9 à Grenoble et Montpellier), soit c'est un double diplôme sans chiffre publié, soit c'est une LAS (dont l'insertion n'est pas mesurée en tant que telle).
+
+Ce qui existe, c'est un chiffre national pour toute la mention :
+
+- **Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 41,56 %** (promotion 2024). C'est la part des diplômés sortis des études, en emploi salarié en France 12 mois après le diplôme.
+
+Mais attention à l'interprétation : ce chiffre ne concerne que ceux qui ont arrêté leurs études après la licence. Or, sur la promotion 2024, à l'échelle nationale, **1156 diplômés MIASHS poursuivent leurs études** contre seulement **77 sortis des études** (suivis à 12 mois). Autrement dit, l'immense majorité continue (master le plus souvent), et le taux de 41,56 % se calcule sur ce petit groupe de sortants — ce n'est pas « le devenir de la licence » dans son ensemble.
+
+Si tu vises une université précise, dis-moi laquelle et je te montre sa fiche complète (taux d'accès, places, répartition des admis). Et si tu veux, je peux aussi te chercher les masters accessibles après une licence MIASHS.
+
+===== N12.1 (0.039165 USD facturés)
+Q : Double licence maths-info, ça insère bien ?
+outils : chercher_formations {"domaines": ["maths", "info"], "intitule_contient": "double licence", "limite": 20}; chercher_formations {"intitule_contient": "mathématiques-informatique", "limite": 20, "types": ["licence"]}; lire_fiche {"ids": ["psup:11477", "psup:18405", "psup:22026"]}; metiers {"id": "psup:11477"}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Bonne question, et la réponse honnête est en deux temps.
+
+**Sur l'insertion de la double licence elle-même : je n'ai pas de taux publié.** Pour les trois doubles licences maths-info que j'ai repérées dans ma base, InserSup ne diffuse aucun taux d'emploi pour ce diplôme, parce que les promotions sortantes sont trop petites (4 sortants à Créteil, 8 à Nice et à Villetaneuse, promotions 2023 et 2024). Ce n'est pas un mauvais signe : c'est juste un effectif trop faible pour publier une statistique fiable.
+
+**Ce que je peux te dire, c'est les portes que ça ouvre.** Une double licence maths-info, ce sont deux licences en 3 ans, et donc l'accès à un très large éventail de masters : 25 mentions de master compatibles côté maths et 41 côté informatique dans ma base, dont Informatique, Cybersécurité, Science des données, MIAGE, Réseaux et télécommunication, Actuariat ou Mathématiques appliquées, statistique. Ces masters sont la formation minimale que l'Onisep indique pour des métiers comme data scientist, ingénieur logiciel, cryptologue, actuaire ou statisticien. En sortie directe de licence (bac+3), la liste est plus courte : développeur informatique ou statisticien, par exemple. En pratique, la voie passe le plus souvent par un master après la licence.
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+**Les formations elles-mêmes sont sélectives.** Parmi celles que j'ai vues :
+- Double licence Mathématiques / Informatique, UPEC, Créteil : 24 places, taux d'accès 34 % (session 2025), 100 % d'admis en bac général
+- Double licence Mathématiques-Informatique, Université Côte d'Azur, Nice : 35 places, taux d'accès 46 % (session 2025), 100 % d'admis en bac général
+- Double Licence Informatique/Mathématiques, Sorbonne Paris Nord, Villetaneuse : 45 places, taux d'accès 42 % (session 2025)
+
+Ma liste était tronquée : il peut exister d'autres doubles licences maths-info que celles-ci. Tu vises une ville ou une région en particulier, pour que je cherche ce qui existe près de chez toi ?
+
+Sources :
+- MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+
+===== N13.1 (0.019026 USD facturés)
+Q : BUT informatique à Calais, les diplômés trouvent du travail ?
+outils : trouver_formation {"commune": "Calais", "texte": "BUT informatique", "types": ["but"]}; lire_fiche {"id": "psup:7467"}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Pour le **BUT Informatique de l'IUT Littoral à Calais**, je dois être honnête : l'insertion professionnelle propre à cette formation n'est pas disponible. InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement, car la promotion 2024 ne comptait que 12 sortants — un effectif trop faible pour être publié.
+
+En revanche, il existe des chiffres nationaux pour cette mention (toutes les formations de BUT Informatique en France, promotion 2024) :
+
+- **Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France)** : 58,73 %. Attention, ce chiffre ne dit pas le taux de cette formation-ci, ni celui de son établissement, ni la qualité de l'emploi, ni son lien avec le diplôme.
+- **Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France)** : 1735 diplômés, contre **676 diplômés sortis des études** (chiffre national, toutes les formations de cette mention en France). Autrement dit, beaucoup de diplômés de BUT Informatique poursuivent leurs études (école d'ingénieurs, master…), et le taux d'emploi ne porte que sur ceux qui sont sortis des études.
+
+Pour situer la formation elle-même : elle est sélective, avec 66 places (session 2025) et un taux d'accès de 53 % (session 2025) — la part des candidats qui ont reçu une proposition, pas tes chances personnelles.
+
+Tu veux que je regarde plus en détail cette formation (alternance, coût, profils admis), ou que je la compare avec d'autres BUT Informatique de la région ?
+
+===== N14.1 (0.02107 USD facturés)
+Q : Le master MIAGE de Nanterre, quelle insertion ?
+outils : chercher_masters {"departements": ["92"], "mention_contient": "MIAGE"}; chercher_masters {"mention_contient": "MIAGE"}; lire_fiche {"ids": ["mm:1402357B8SP6", "mm:1402357BEWKT", "mm:1402357BZRG1"]}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Le MIAGE de Nanterre existe en trois fiches à Paris Nanterre, toutes rattachées au même master « Systèmes d'Information fiables et intelligence des données » : la voie initiale et deux voies en apprentissage.
+
+**L'insertion** (InserSup, promotion 2024, pour l'ensemble du master MIAGE de Paris Nanterre, toutes spécialités confondues) :
+- taux d'emploi salarié en France à 6 mois : **61,29 %**
+- taux d'emploi salarié en France à 12 mois : **70,97 %**
+- taux d'emploi salarié en France à 18 mois : **64,52 %**
+- ces taux portent sur **31 diplômés sortis des études** ; 1 autre diplômé a poursuivi ses études et ne compte pas dans ce taux.
+
+**Pour situer** : le chiffre national de la mention MIAGE (toutes les formations de cette mention en France, promotion 2024) est de **65,12 %** d'emploi salarié en France à 12 mois, sur 949 diplômés sortis des études. Nanterre fait donc un peu mieux que la moyenne nationale de la mention à 12 mois.
+
+Deux précisions honnêtes :
+- le chiffre d'insertion de Nanterre couvre tout le master MIAGE de l'université, pas un parcours précis ;
+- l'effectif suivi (31 diplômés) est petit, donc le taux peut varier sensiblement d'une promotion à l'autre.
+
+Si tu veux, je peux te donner les chiffres d'admission de ces trois fiches (candidatures, capacité, taux d'accès) ou comparer ce MIAGE avec d'autres MIAGE de la région parisienne.
+
+===== N15.1 (0.041232 USD facturés)
+Q : Master maths et applications à Rouen, ça débouche sur quoi en emploi ?
+outils : chercher_masters {"departements": ["76"], "mention_contient": "Mathématiques et applications"}; metiers {"mention": "master Mathématiques et applications"}; lire_fiche {"ids": ["mm:1703067KAGLI", "mm:1703067KT2KM"]}
+phrases retirées : ["**Mathématiques appliquées et modélisation** [[mm:1703067KAGLI]] : capacité d'accueil de 30 places (campagne en cours), taux d'accès de 29 % à la campagne précédente (la part des candidats qui ont reçu une proposition — ce n'est pas une probabilité d'être admis pour toi) ;", '**finance** : ingénieur/e financier/ère [[m-f96272e3]], gestionnaire actif/passif [[m-138c904d]], responsable des produits structurés actions [[m-1dcec4f6]], économètre statisticien/ne [[m-7d92b6e1]] ;'] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+À Rouen, l'Université de Rouen Normandie propose deux masters « Mathématiques et applications », sur le site de Saint-Étienne-du-Rouvray :
+
+- **Mathématiques et sciences de l'information en Normandie** : capacité d'accueil de 7 places (campagne en cours), taux d'accès de 8 % à la campagne précédente.
+
+(Il existe aussi un master Mathématiques et applications au Havre, si tu envisages la Normandie au sens large.)
+
+**Sur quoi ça débouche**
+
+D'après les conditions d'accès officielles, ce master est la formation minimale (selon l'Onisep) pour toute une famille de métiers. Parmi eux :
+
+- **données et numérique** : data scientist, cryptologue, ingénieur/e traitement de l'image, gestionnaire de crise cyber, responsable biométrie ;
+- **statistiques** : statisticien/ne, statisticien/ne industriel/le, statisticien/ne en géomarketing, statisticien/ne en analyse sensorielle ;
+- et médiateur/trice scientifique.
+
+Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres.
+
+Deux précisions importantes : « formation minimale » veut dire le diplôme minimum pour exercer — nécessaire, pas forcément suffisant, certaines fiches demandent en plus une expérience, un concours ou une spécialisation. Et ce sont les accès possibles au sens officiel, pas un relevé de ce que deviennent réellement les diplômés de Rouen.
+
+Une autre suite possible : le doctorat en mathématiques, qui ouvre la voie d'enseignant/e-chercheur/euse.
+
+**Les chiffres d'emploi dont je dispose**
+
+- Chiffre national, toutes les formations de cette mention en France : 56,61 % des diplômés sortis des études étaient en emploi salarié en France 12 mois après le diplôme (promotion 2024). C'est un chiffre national, pas celui de Rouen.
+- Toujours au niveau national (promotion 2024) : 1066 diplômés de cette mention poursuivaient leurs études, contre 1014 sortis des études — la poursuite d'études, souvent en doctorat, est donc très fréquente.
+- Pour l'université de Rouen précisément, pas de taux disponible : la source suit 5 diplômés sortis des études à 12 mois (promotions 2023 et 2024, toutes spécialités du master Mathématiques et applications de l'établissement confondues), et le taux n'est pas diffusé par la source.
+
+Je n'ai pas de chiffre officiel de salaire pour ces métiers.
+
+Tu es en licence de maths en ce moment, ou tu prépares ta candidature pour plus tard ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+- Arrêté du 25 mai 2016 fixant le cadre national de la formation doctorale, article 11 (Légifrance, version en vigueur depuis le 01/09/2022)
+
+===== N16.1 (0.019073 USD facturés)
+Q : Master science des données à Rouen, taux d'emploi ?
+outils : chercher_masters {"mention_contient": "science des données", "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 30}"}; chercher_masters {"mention_contient": "données", "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 30}"}; lire_fiche {"ids": ["mm:1702076H8SKV", "mm:1702076HHR5P", "mm:1702076HJAYS", "mm:1702076HNIP5", "mm:1702076HXJ81"]}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Le taux d'emploi n'est pas publié pour ces masters : InserSup (InserJeunes) ne publie pas cette mention de master pour l'Université de Rouen Normandie. Je n'ai donc pas de chiffre d'insertion à te donner, et ce n'est pas un zéro — c'est simplement une donnée absente de la base officielle.
+
+Voici ce que je trouve autour de Rouen pour la mention « Science des données » — tout est à l'Université de Rouen Normandie, à Saint-Étienne-du-Rouvray (6,4 km de Rouen) :
+
+**Apprentissage Automatique pour l'Intelligence Artificielle**
+- Capacité d'accueil : 26 places (campagne en cours)
+- Taux d'accès : 14 % (campagne précédente) — c'est la part des candidats qui ont reçu une proposition
+- 388 candidatures lors de la campagne précédente
+- Existe aussi en apprentissage (8 places, session 2025 ; taux d'accès non affiché pour un master en alternance)
+
+**Systèmes Intelligents Mobiles et Embarqués**
+- Capacité d'accueil : 18 places (campagne en cours)
+- Taux d'accès : 18 % (campagne précédente)
+- 215 candidatures lors de la campagne précédente
+- Existe aussi en apprentissage (8 places, session 2025)
+
+**Mathématiques et Science de l'information en Normandie**
+- Capacité d'accueil : 6 places (campagne en cours)
+- Taux d'accès : 0 % (campagne précédente) — aucun candidat n'a reçu de proposition lors de cette campagne
+- 59 candidatures lors de la campagne précédente
+
+Pour le taux d'emploi, deux pistes : l'enquête d'insertion propre de l'université (souvent publiée sur son site, avec le devenir des diplômés 18 ou 30 mois après), et les fiches MonMaster qui donnent parfois des éléments qualitatifs sur les débouchés. Si tu veux, je peux te chercher d'autres masters data en Normandie ou ailleurs pour comparer.
+
+===== N17.1 (0.026202 USD facturés)
+Q : Le BUT génie biologique diététique à Périgueux, on trouve du travail après ?
+outils : trouver_formation {"commune": "Périgueux", "texte": "BUT génie biologique diététique", "types": ["but"]}; metiers {"metier": "diététicien"}; lire_fiche {"detail": true, "id": "psup:3443"}; mettre_a_jour_profil {"interets": ["diététique", "nutrition"]}
+phrases retirées : [] | garanties : {'garantie_adosses': True, 'garantie_citations': True, 'garantie_suites': True, 'garantie_metiers': True}
+Bonne nouvelle : le BUT génie biologique parcours diététique et nutrition de l'IUT de Bordeaux – site de Périgueux mène directement au métier de diététicien/ne. La fiche Onisep du métier donne un niveau d'accès de bac + 2 et cite comme formations minimales le BTS diététique et nutrition ou le BUT génie biologique, parcours diététique et nutrition.
+
+Sur l'emploi, voilà ce que je peux te dire avec les chiffres officiels :
+
+- **Pour cette formation précise, aucun taux n'est publié** : InserSup ne diffuse aucun taux d'insertion pour ce diplôme dans cet établissement, car la promotion 2024 ne comptait que 19 sortants, un effectif trop faible. Je ne peux donc pas te donner le taux de Périgueux.
+- **Au niveau national** (toutes les formations de cette mention en France, promotion 2024) : 78,97 % des diplômés sortis des études sont en emploi salarié en France 12 mois après le diplôme.
+- À noter : beaucoup de diplômés de cette mention ne sortent pas des études tout de suite — au niveau national, 1448 diplômés poursuivent leurs études contre 837 sortis des études (promotion 2024).
+
+Deux précisions utiles sur la formation elle-même : elle est publique et sélective, avec 25 places et un taux d'accès de 33 % à la session 2025 (la part des candidats qui ont reçu une proposition, pas tes chances personnelles). Elle n'existe pas en alternance à Périgueux (session 2025).
+
+En résumé : oui, c'est une vraie voie professionnelle vers la diététique, avec un taux d'emploi national solide, mais je n'ai pas de chiffre propre au site de Périgueux. Tu veux que je regarde d'autres BUT diététique pour comparer ?
+
+Sources :
+- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)
+

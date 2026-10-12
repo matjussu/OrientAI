@@ -126,6 +126,13 @@ SOURCES: dict[str, Source] = {
             "?delimiter=%3B&where=type_diplome%3D%22BTS%22",
             "DEPP-DARES, jeu fr-en-inserjeunes-lycee_pro-formation-fine, BTS", "Licence Ouverte v2.0",
         ),
+        # Lot insertion (ordre 2026-10-12-1120) : BTS en apprentissage, par CFA (jeu modifié le 20/07/2026).
+        Source(
+            "inserjeunes_cfa_bts", "data/raw/inserjeunes_cfa_bts.csv",
+            f"{_DEPP}/fr-en-inserjeunes-cfa-formation_fine/exports/csv"
+            "?delimiter=%3B&where=type_diplome%3D%22BTS%22",
+            "DEPP-DARES, jeu fr-en-inserjeunes-cfa-formation_fine, BTS en apprentissage", "Licence Ouverte v2.0",
+        ),
         # ── étape B-2 : santé (documents lus, chiffres recopiés dans src.collect.sante*) ──
         Source(
             "sies_nf_2025_31", "data/raw/sante/nf-sies-2025-31.pdf",

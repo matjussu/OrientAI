@@ -116,10 +116,19 @@ ATTENDU_V2F = {
 # l'éclaireur) ; base, prompt et corpus inchangés. Correctifs du rebanc (B47 dans le vérificateur, S6 places, F-HSAN-02
 # définition L612-3, IV ; go de Matteo 12069) : src_v2_sha 1f5a81990e68, relevé sur `git archive` de 1c6af795 le 12/10
 # (témoin : la même fonction redonne d3d02d57d1fa sur 8f2b3dd8, le code du rebanc).
+# Lot insertion (ordre 2026-10-12-1120, go de Matteo 12106) : src_v2_sha 395490e8e6d1, relevé sur `git archive` de
+# 8c133d20 le 12/10 (témoin : la même fonction redonne 1f5a81990e68 sur 6145f8bf, le code en prod) ; base NEUVE
+# 77eb9bed44c5, empreinte canonique 68ab218c61f8, construite depuis l'arbre propre de 84659551 (avant 3b0cd297de49 /
+# 38c6f29d2d17 : prédécesseurs des BTS de santé, jeu CFA, chiffre national InserSup). Le sha du fichier change d'une
+# construction à l'autre, pas le canonique (deux constructions du 12/10 : 77eb9bed44c5 et f4717a92e9d0, même canonique) :
+# c'est CE fichier qui part sur le volume. À merger avec l'envoi de la base et la variable ORIENTIA_BASE_C_PATH, jamais avant.
+# Correctifs D-1 et D-4 de l'éclaireur (go de Matteo 12124) : base NEUVE 9b47dad5f5e5, empreinte canonique 5b35c7eeebe1,
+# construite depuis l'arbre propre de 5fb78c6b (avant 77eb9bed44c5 / 68ab218c61f8 : cause mesurée du manque d'insertion
+# de 27 masters, libellés des champs nationaux) ; src/v2 inchangé, src_v2_sha 395490e8e6d1.
 ATTENDU = {
-    "src_v2_sha": "1f5a81990e68",
+    "src_v2_sha": "395490e8e6d1",
     "prompt_fichier_sha": "733f41e451a5",
-    "base_sha256": "3b0cd297de49fe04fcdf95a26395f4f3c8f367a383bda60fa8c324a41a4f7e11",
+    "base_sha256": "9b47dad5f5e5bd40c4913815ab6b6557e92363eab0fa5bdf614df3a929da276f",
     "corpus_sha": "fd3d2ac321f1",
 }
 ATTENDU_V2I = ATTENDU   # nom des bancs et des tests de la v2i, même objet
