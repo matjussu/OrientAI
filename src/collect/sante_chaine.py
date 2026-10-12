@@ -160,6 +160,16 @@ def regles() -> list[dict]:
         ("kine_pass_50", "Kinésithérapie : au plus la moitié des places pour les PASS", "arrete_ifmk", "art. 2",
          _passage(ifmk, "Le nombre total d'étudiants admis au titre du I-2° de l'article 1er",
                   "du nombre de places autorisé par institut de formation.", "arrêté IFMK, art. 2")),
+        # D-2 (éclaireur du 10/10, S12) : la réponse disait qu'une licence STAPS ne permet pas la kiné ; le I-1° dit que
+        # les 10 crédits santé n'y sont pas exigés en STS ou en STAPS, et le II que l'université publie les parcours.
+        ("kine_sans_credits", "Kinésithérapie : 10 crédits santé non exigés après une 1re année STS ou STAPS",
+         "arrete_ifmk", "art. 1, I-1°",
+         _passage(ifmk, "1° Les étudiants ayant validé une première année universitaire",
+                  "définis au I de l'article R. 631-1-1 du code de l'éducation ;", "arrêté IFMK, art. 1, I-1°")),
+        ("kine_parcours_publies", "Kinésithérapie : l'université publie les parcours d'accès", "arrete_ifmk",
+         "art. 1, II",
+         _passage(ifmk, "II. - Dans le cadre de la procédure nationale de préinscription",
+                  "en vue de l'obtention du diplôme d'Etat de masseur-kinésithérapeute.", "arrêté IFMK, art. 1, II")),
     ]
     return [{"cle": c, "titre": t, "source": s, "article": a, "citation": x} for c, t, s, a, x in out]
 

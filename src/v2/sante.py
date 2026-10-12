@@ -26,7 +26,7 @@ DONNEES = json.loads((DOSSIER / "sante_chaine.json").read_text(encoding="utf-8")
 
 LEVIERS = ("sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "sante_sans_regles",
            "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore", "sante_valeurs_partielles",
-           "sante_annees_declarees")
+           "sante_annees_declarees", "sante_kine_sans_exception", "sante_kine_sans_condition")
 
 
 def sabotage() -> str | None:
@@ -220,6 +220,41 @@ def _places(con, fid: str, voie: str, enrs: dict, valeurs: list) -> list[str]:
     return out
 
 
+def _regle(enrs: dict, cle: str) -> str:
+    r = {x["cle"]: x for x in DONNEES["regles"]}[cle]
+    return _enr(enrs, f"regle|{cle}", "regle_acces", r["source"], f"{r['article']} : {r['citation']}")
+
+
+def ligne_kine(enrs: dict) -> str:
+    """D-2 (éclaireur du 10/10, S12 : « une licence STAPS ordinaire ne permet pas de candidater en kiné ») : en kiné, les
+    10 crédits santé ne sont pas exigés après une 1re année de licence STS ou STAPS (arrêté du 17/01/2020, art. 1, I-1°),
+    ET les parcours d'accès sont ceux que l'université publie (art. 1, II). Les deux moitiés, jamais l'une sans l'autre
+    (condition de Jarvis) ; leviers `sante_kine_sans_exception` et `sante_kine_sans_condition`."""
+    moities = []
+    if sabotage() != "sante_kine_sans_exception":
+        moities.append("après une 1re année validée d'une licence (formation du 1° de R631-1) du domaine « sciences, "
+                       "technologies, santé » ou de la mention STAPS, les 10 crédits santé ne sont pas exigés pour "
+                       f"candidater en kinésithérapie [[{_regle(enrs, 'kine_sans_credits')}]]")
+    if sabotage() != "sante_kine_sans_condition":
+        moities.append("encore faut-il que cette licence soit un parcours d'accès à la kinésithérapie : chaque "
+                       "université indique ces parcours sur Parcoursup et sur son site "
+                       f"[[{_regle(enrs, 'kine_parcours_publies')}]]")
+    return "   Kinésithérapie, cas particulier (arrêté du 17/01/2020, art. 1) : " + " ; ".join(moities) + "."
+
+
+def regles_acces(enrs: dict, voies: list[str], kine: bool) -> list[str]:
+    """Maillon 3 : règles d'accès, et l'exception kiné quand une LAS peut viser la kiné."""
+    ids = {c: _regle(enrs, c) for c in ("deux_candidatures", "pass_epuise", "credits", "une_universite", "derogation")}
+    out = [f"3. Règles d'accès (en vigueur pour PASS et LAS) : deux candidatures en tout, la seconde avec 60 crédits de "
+           f"plus [[{ids['deux_candidatures']}]] ; l'inscription en PASS compte comme une des deux, même sans "
+           f"candidature [[{ids['pass_epuise']}]] ; au moins 10 crédits santé validés [[{ids['credits']}]] ; une même "
+           f"filière dans une seule université par an [[{ids['une_universite']}]] ; une troisième seulement par "
+           f"dérogation exceptionnelle [[{ids['derogation']}]]."]
+    if kine and "LAS" in voies:
+        out.append(ligne_kine(enrs))
+    return out
+
+
 def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None = None, con=None,
            niveau: str | None = None, profil: bool = False) -> tuple[str, dict, list[dict]]:
     """(texte, meta, valeurs) : la chaîne d'une fiche PASS ou LAS (`fid`, `fiche`, `con`) ou d'une voie (« PASS »,
@@ -235,11 +270,8 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
     lignes = [f"Suite d'études : {quoi}.", PHRASE_VOIE]
     if sabotage() != "sante_sans_pour_qui":
         lignes.append(pour_qui(niveau, enrs))
-    R = {r["cle"]: r for r in DONNEES["regles"]}
-
     def regle(cle: str) -> str:
-        r = R[cle]
-        return _enr(enrs, f"regle|{cle}", "regle_acces", r["source"], f"{r['article']} : {r['citation']}")
+        return _regle(enrs, cle)
 
     # 1. la voie
     for v in voies:
@@ -258,6 +290,7 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
         if fiche.get("specialite"):
             lignes.append(f"   Pour cette fiche, {nom} : {fiche['specialite']}.")
     # 2. ce que cette fiche ouvre
+    filieres = None
     if fiche and con is not None:
         filieres, lien, raison = _filieres_fiche(con, fid)
         if filieres:
@@ -278,13 +311,8 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
                       "avec l'identifiant de la fiche.")
     # 3. règles
     if sabotage() != "sante_sans_regles":
-        ids = {c: regle(c) for c in ("deux_candidatures", "pass_epuise", "credits", "une_universite", "derogation")}
-        lignes.append(f"3. Règles d'accès (en vigueur pour PASS et LAS) : deux candidatures en tout, la seconde avec 60 "
-                      f"crédits de plus [[{ids['deux_candidatures']}]] ; l'inscription en PASS compte comme une des deux, "
-                      f"même sans candidature [[{ids['pass_epuise']}]] ; au moins 10 crédits santé validés "
-                      f"[[{ids['credits']}]] ; une même filière dans une seule université par an "
-                      f"[[{ids['une_universite']}]] ; une troisième seulement par dérogation exceptionnelle "
-                      f"[[{ids['derogation']}]].")
+        kine = not fiche or any("kine" in _norme(f) for f in (filieres or []))
+        lignes += regles_acces(enrs, voies, kine)
     # 4. places en 2e année
     if fiche and con is not None:
         places = _places(con, fid, voies[0], enrs, valeurs)
@@ -379,6 +407,8 @@ def vers_voie(metier: dict, niveau: str | None) -> tuple[str, dict, list[dict]]:
               f"Accès à cette 2e année : par un PASS, par une LAS (une licence avec au moins 10 crédits santé) [[{j}]], ou "
               "par une passerelle ; le nombre de places est limité. La chaîne détaillée : suites avec « PASS » ou "
               "« LAS », ou l'identifiant d'une fiche."]
+    if metier["filiere"] == "kinesitherapie":
+        lignes.append(ligne_kine(enrs).strip())
     if sabotage() != "sante_sans_pour_qui":
         lignes.append(pour_qui(niveau, enrs))
     lignes.append("Sources : " + " ; ".join(sorted({e["source"]["libelle"] for e in enrs.values()})))

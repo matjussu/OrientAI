@@ -25,8 +25,9 @@ TABLEUR = RACINE / "data/raw/pass_las/donnees/nf-sies-2025-31-tableaux-et-graphi
 MESURE_BLOC = RACINE / "docs/couverture/pass_las/mesures/bloc_acces_sante.json"
 PASS_LILLE_MATHS, PASS_CLERMONT, LAS_POITIERS_MATHS, LAS_INALCO, LAS_STRASBOURG = (
     "psup:29183", "psup:26626", "psup:28736", "psup:29588", "psup:29215")
-# Professions MMOPK (code de la santé publique) ; « Etat de masseur-kinésithérapeute » est le nom du diplôme.
-PROFESSIONS = re.compile(r"(?<!Etat de )\b(médecins?|pharmaciens?|chirurgiens?-dentistes?|sages?-femmes?|"
+# Professions MMOPK (code de la santé publique) ; « Etat de masseur-kinésithérapeute » est le nom du diplôme (« État »
+# dans le titre de l'arrêté kiné, cité depuis D-2).
+PROFESSIONS = re.compile(r"(?<!Etat de )(?<!État de )\b(médecins?|pharmaciens?|chirurgiens?-dentistes?|sages?-femmes?|"
                          r"masseurs?-kinésithérapeutes?)\b")
 MENE_A = re.compile(r"\b(mène à|débouche sur|permet d'intégrer)\b", re.I)
 
@@ -430,3 +431,30 @@ def test_d1_levier_valeurs_partielles_rougit(v2i, levier):
     levier("sante_valeurs_partielles")
     texte, valeurs = _sorties_chaine(v2i)["PASS Lille"]
     assert vf.verifier(texte, valeurs)["non_adosses"]
+
+
+KINE_EXCEPTION = "les 10 crédits santé ne sont pas exigés pour candidater en kinésithérapie"
+KINE_CONDITION = "chaque université indique ces parcours sur Parcoursup et sur son site"
+
+
+def _kine(v2i) -> list[str]:
+    return [_t(v2i, "metiers", metier="kinésithérapeute"), _t(v2i, "suites", mention="LAS")]
+
+
+@base_du_lot
+def test_d2_kine_les_deux_moities_ensemble(v2i):
+    """D-2 (condition de Jarvis) : l'exception des 10 crédits (arrêté du 17/01/2020, art. 1, I-1°) n'est jamais servie
+    sans la condition du parcours publié par l'université (art. 1, II), et aucune phrase ne dit qu'une STAPS permet la
+    kiné tout court."""
+    for t in _kine(v2i):
+        assert KINE_EXCEPTION in t and "mention STAPS" in t and KINE_CONDITION in t
+        assert not re.search(r"(une|la) (licence )?STAPS (permet|donne accès|ouvre)", t)
+    assert KINE_EXCEPTION not in _t(v2i, "suites", mention="PASS")       # le I-1° vise une licence, pas le PASS
+
+
+@base_du_lot
+@pytest.mark.parametrize("nom,absent", [("sante_kine_sans_exception", KINE_EXCEPTION),
+                                        ("sante_kine_sans_condition", KINE_CONDITION)])
+def test_d2_levier_une_moitie_manque_rougit(v2i, levier, nom, absent):
+    levier(nom)
+    assert all(absent not in t for t in _kine(v2i))

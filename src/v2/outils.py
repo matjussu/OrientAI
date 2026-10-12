@@ -70,7 +70,8 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              "sante_metiers", "sante_filiere_en_trop", "sante_sans_pour_qui", "sante_sans_regles",
              "sante_deux_ans_redoublement", "sante_national_altere", "sante_acces_ignore",
              # Correctifs de l'éclaireur (RAPPORT.md du 10/10, D-1 à D-3).
-             "sante_valeurs_partielles", "sante_annees_declarees")
+             "sante_valeurs_partielles", "sante_annees_declarees", "sante_kine_sans_exception",
+             "sante_kine_sans_condition")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
