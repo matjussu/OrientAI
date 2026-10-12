@@ -412,3 +412,13 @@ sur ceux du lot (de0392a2, 77eb9bed44c5). Seul `lire_fiche` change : **189 appel
 lot, et seulement des lignes d'insertion ou une renumérotation des sources), **0 inattendu**. Témoin : les 241 appels de
 `lire_fiche` qui ne lisent aucune fiche du lot ne changent pas. Le classement rougit sur deux défauts injectés (une valeur
 de places changée, une source retirée).
+
+### 10.5 Question ajoutée pour l'éclaireur (décision A de Matteo sur les BUT Génie biologique, 12/10)
+
+| Id | Question | Vise |
+|---|---|---|
+| N17 | Le BUT génie biologique diététique à Périgueux, on trouve du travail après ? | BUT santé sans taux propre (psup:3443, 19 sortants), national « BUT GENIE BIOLOGIQUE », K3 K4 |
+
+Éclaireur : N1 à N17, 17 tours, plafond dur 1,10 USD (arrêt propre si atteint, questions non jouées rapportées). Lanceur
+`results/demo/2026-10-12-insertion-eclaireur/jouer.py` ; marge par tour 0,164514, le plus cher des tours mesurés au lot
+PASS/LAS (aucun tour de ce lot n'est encore mesuré).
