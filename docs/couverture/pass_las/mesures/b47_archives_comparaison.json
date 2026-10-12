@@ -1,0 +1,97 @@
+{
+ "code_avant": "/tmp/claude-1000/-home-matteo-linux-projets/c23a7211-6da7-439a-a41a-8d7f4672fd5c/scratchpad/preuves/avant/src/v2/verificateur.py",
+ "code_apres": "/tmp/claude-1000/-home-matteo-linux-projets/c23a7211-6da7-439a-a41a-8d7f4672fd5c/scratchpad/preuves/apres/src/v2/verificateur.py",
+ "fichiers": 4783,
+ "reponses": {
+  "hors_lot": 3659,
+  "lot": 264
+ },
+ "hors_lot": {
+  "phrases": 27305,
+  "avec_effectif_avant": 610,
+  "changent": []
+ },
+ "lot": {
+  "phrases": 2356,
+  "avec_effectif_avant": 60,
+  "changent": [
+   {
+    "phrase": "**Pour situer (chiffre national, pas une promesse).** Parmi les néo-bacheliers 2022 inscrits en 1re année de santé, 47,5 % ont été admis en 2e année en un ou deux ans, dont 13,8 % à la deuxième candidature (session 2024) [[s-d2e9d851]].",
+    "avant": [
+     2022.0
+    ],
+    "apres": []
+   },
+   {
+    "phrase": "**Pour situer** : au niveau national (pas celui de Clermont), parmi les néo-bacheliers 2022 inscrits en PASS, 47,5 % ont été admis en 2e année d'une filière de santé en un ou deux ans (33,8 % en un an) [[s-d2e9d851]].",
+    "avant": [
+     2022.0
+    ],
+    "apres": []
+   },
+   {
+    "phrase": "- Au niveau national, 47,5 % des néo-bacheliers 2022 inscrits en PASS ont été admis en 2e année de santé en un ou deux ans (session 2024) [[s-d2e9d851]] — c'est un taux national, pas celui de Clermont.",
+    "avant": [
+     2022.0
+    ],
+    "apres": []
+   },
+   {
+    "phrase": "- Pour situer (chiffre national observé, pas une prédiction pour toi) : sur 100 néo-bacheliers 2022 inscrits en PASS ou LAS, 29 ont été admis en un an ; parmi les 71 non admis, 18 ont poursuivi en LAS et 8 ont été admis l'année suivante [[s-d2e9d851]].",
+    "avant": [
+     2022.0
+    ],
+    "apres": []
+   },
+   {
+    "phrase": "Au niveau national, 47,5 % des néo-bacheliers 2022 inscrits en PASS ont été admis en 2e année de santé en un ou deux ans (session 2024) [[s-d2e9d851]] — c'est un taux national, pas celui de Clermont.",
+    "avant": [
+     2022.0
+    ],
+    "apres": []
+   },
+   {
+    "phrase": "Concrètement, pour 100 bacheliers 2022 inscrits en PASS ou LAS, 29 ont été admis en un an ; parmi les 71 restants, 18 ont poursuivi en LAS et 8 ont été admis l'année suivante [[s-d2e9d851]].",
+    "avant": [
+     2022.0
+    ],
+    "apres": []
+   },
+   {
+    "phrase": "Le SIES le décrit ainsi : « Pour 100 bacheliers 2022 inscrits en PASS ou en LAS, 29 ont été admis en un an.",
+    "avant": [
+     2022.0
+    ],
+    "apres": []
+   },
+   {
+    "phrase": "Pour 100 inscrits en PASS ou LAS, 29 ont été admis en un an ; parmi les 71 non admis, 18 ont poursuivi en LAS et pouvaient se représenter, et 8 ont été admis l'année suivante [[s-d2e9d851]].",
+    "avant": [
+     100.0
+    ],
+    "apres": []
+   },
+   {
+    "phrase": "Pour situer, sans que ce soit une prédiction pour toi : au niveau national (néo-bacheliers 2022 inscrits en LAS, session 2024), 14,1 % ont été admis en 2e année de médecine [[s-d2e9d851]].",
+    "avant": [
+     2022.0
+    ],
+    "apres": []
+   },
+   {
+    "phrase": "Pour situer, un chiffre national (une moyenne observée, pas une probabilité pour toi) : parmi les néo-bacheliers 2022 inscrits en 1re année de santé (session 2024), 14,1 % des étudiants en LAS ont été admis en 2e année de médecine [[s-d2e9d851]].",
+    "avant": [
+     2022.0
+    ],
+    "apres": []
+   }
+  ]
+ },
+ "temoin": {
+  "phrase": "Le SIES le décrit ainsi : « Pour 100 bacheliers 2022 inscrits en PASS ou en LAS, 29 ont été admis en un an.",
+  "avant": [
+   2022.0
+  ],
+  "apres": []
+ }
+}

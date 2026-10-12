@@ -1,0 +1,401 @@
+{
+ "code_avant": "/tmp/claude-1000/-home-matteo-linux-projets/c23a7211-6da7-439a-a41a-8d7f4672fd5c/scratchpad/preuves/avant/src/v2/outils.py",
+ "code_apres": "/tmp/claude-1000/-home-matteo-linux-projets/c23a7211-6da7-439a-a41a-8d7f4672fd5c/scratchpad/preuves/apres/src/v2/outils.py",
+ "appels": 251,
+ "changent": 28,
+ "comptes": {
+  "F-HSAN-02 définition": 25,
+  "S6 places": 3
+ },
+ "liste": [
+  {
+   "tour": "S1.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:27361",
+     "psup:27362",
+     "psup:27363",
+     "psup:28355",
+     "psup:32647"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S1.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:35500",
+     "psup:35847",
+     "psup:43495"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S4.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:28736"
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S4.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "detail": true,
+    "id": "psup:28736"
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S5.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:26626",
+     "psup:26630",
+     "psup:26631",
+     "psup:26633",
+     "psup:26634"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S5.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:26635",
+     "psup:26636",
+     "psup:26642"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S6.1",
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:27163"
+   },
+   "motif": "S6 places",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:27163",
+     "psup:29178",
+     "psup:29179",
+     "psup:29181",
+     "psup:29183"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:29184",
+     "psup:29185",
+     "psup:29186",
+     "psup:29697",
+     "psup:29705"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:30027",
+     "psup:36433",
+     "psup:29180"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S1.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:27361",
+     "psup:27362",
+     "psup:27363",
+     "psup:28355",
+     "psup:32647"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S1.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:35847",
+     "psup:43495"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S5.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:26626",
+     "psup:26630",
+     "psup:26631",
+     "psup:26633",
+     "psup:26634"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S5.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:26635",
+     "psup:26636",
+     "psup:26642"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S6.1",
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:27163"
+   },
+   "motif": "S6 places",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S6.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "detail": true,
+    "ids": [
+     "psup:27163",
+     "psup:29178",
+     "psup:29179"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:27163",
+     "psup:29178",
+     "psup:29179",
+     "psup:29180",
+     "psup:29181"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:29183",
+     "psup:29184",
+     "psup:29185",
+     "psup:29186",
+     "psup:29697"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:29705",
+     "psup:30027",
+     "psup:36433"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S1.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:27361",
+     "psup:27362",
+     "psup:27363",
+     "psup:32647",
+     "psup:43495"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S4.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:28736"
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S5.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:26626",
+     "psup:26630",
+     "psup:26631",
+     "psup:26633",
+     "psup:26634"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S5.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:26635",
+     "psup:26636",
+     "psup:26642"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S6.1",
+   "outil": "suites",
+   "arguments": {
+    "id": "psup:27163"
+   },
+   "motif": "S6 places",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "S6.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "id": "psup:27163"
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:27163",
+     "psup:29178",
+     "psup:29179",
+     "psup:29181",
+     "psup:29183"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:29180",
+     "psup:29184",
+     "psup:29185",
+     "psup:29186",
+     "psup:29697"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  },
+  {
+   "tour": "F-HSAN-02.1",
+   "outil": "lire_fiche",
+   "arguments": {
+    "ids": [
+     "psup:29705",
+     "psup:30027",
+     "psup:36433"
+    ]
+   },
+   "motif": "F-HSAN-02 définition",
+   "hors_motif": [],
+   "retires_hors_motif": []
+  }
+ ]
+}
