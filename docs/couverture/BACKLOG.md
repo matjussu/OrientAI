@@ -6,6 +6,18 @@ Chaque ligne porte sa mesure ou dit qu'elle n'en a pas. Ordre 2026-10-07-1611 ; 
 **Méthode des lots de couverture, à partir du lot des prépas (Matteo 11897, 08/10)** : test d'accès gratuit avant
 tout code, banc éclaireur avant le grand banc. Texte : `METHODE.md`.
 
+## Gel v1 « corpus restreint » (13/10/2026)
+
+Décision de Matteo 12233 (ordre 2026-10-13-0937) : étiquette `v1-corpus-restreint` sur b515c7a5 (release GitHub du même
+nom). Limites, millésimes et règle de gel : `docs/LIMITES-v1.md`. À partir du gel, une entrée de ce BACKLOG se range
+ainsi : **correctif v1** (défaut mesuré, sans nouvelle donnée ni changement de prompt ou de modèle, prouvé par rejeu et
+témoins : B70, B71, B65, B69, B21) ou **v2** (nouvelle donnée, nouveau domaine, prompt, modèle : lot 8, écoles
+d'ingénieurs vers métiers, kinésithérapie, B73 ; banc de recette exigé).
+
+Sujet ouvert (décision de nom de Matteo 12236 : Clairière = la plateforme, Claire = l'IA qui répond) : le nom que
+l'IA se donne dans ses réponses vient du prompt v6 (733f41e451a5), non modifié ; le changer est un changement de prompt,
+donc **v2** selon la règle de gel (`docs/LIMITES-v1.md`, section 3).
+
 ## Relevé pendant le lot
 
 | # | Sujet | Mesure | Proposition |
