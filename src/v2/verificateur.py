@@ -748,6 +748,14 @@ def message_citations(invalides: list[dict], nombres: list[dict]) -> str:
     return " ".join(morceaux)
 
 
+def ligne_source_procedure(x: dict, decoder=lambda u: u) -> str:
+    """Ligne du bloc « Sources » pour une page de procédure. Lot v2 : un document de Clairière n'a pas de page publique
+    (url vide) ; il se dit sans lien, avec sa date de relecture."""
+    if not x.get("url"):
+        return f"- {x['organisme']} : « {x['titre_page']} » (relu le {x['date_releve'][:10]})"
+    return f"- {x['organisme']} : « {x['titre_page']} », {decoder(x['url'])} (relevé le {x['date_releve'][:10]})"
+
+
 def rendre_citations(texte: str, sections: dict, sources: dict) -> tuple[str, list[dict]]:
     """E6-4 = a (Matteo 10878) : chaque `[[id]]` devient le nom de l'organisme entre parenthèses (une fois par phrase),
     et une liste « Sources » (titre de la page, lien, date de relevé) est ajoutée en fin de réponse. Une référence
@@ -786,8 +794,7 @@ def rendre_citations(texte: str, sections: dict, sources: dict) -> tuple[str, li
     liste = [sources[s] for s in citees]
     # URL décodées (amendement v1.4, 6 ter.9, 4) : « compl%C3%A9mentaire » faisait lire « 3 % » au recompte de G8.
     decoder = unquote if _sabotage() != "url_encodee" else (lambda u: u)
-    bloc = "\n".join(f"- {x['organisme']} : « {x['titre_page']} », {decoder(x['url'])} "
-                      f"(relevé le {x['date_releve'][:10]})" for x in liste)
+    bloc = "\n".join(ligne_source_procedure(x, decoder) for x in liste)
     return corps.rstrip() + "\n\nSources :\n" + bloc, [{"source_id": x["source_id"], "url": x["url"]} for x in liste]
 
 
@@ -2019,8 +2026,7 @@ def rendre_citations_v06(texte: str, sections: dict, sources: dict, enregistreme
             sortie += voies[:1]
     corps = "\n\n".join(sortie)
     from urllib.parse import unquote
-    lignes = [f"- {sources[s]['organisme']} : « {sources[s]['titre_page']} », {unquote(sources[s]['url'])} "
-              f"(relevé le {sources[s]['date_releve'][:10]})" for s in citees]
+    lignes = [ligne_source_procedure(sources[s], unquote) for s in citees]
     lignes += [ligne_source_leger(s) for s in sources_metiers.values()]
     if lignes:
         corps = corps.rstrip() + "\n\nSources :\n" + "\n".join(lignes)

@@ -56,7 +56,19 @@ CANDIDATS_SEMANTIQUES = 30
 # (`docs/cerveau/etape6/mesures/rappel_mixte_page.json`). None ferait refuser le mode mixte.
 SEUIL_COSINUS: float | None = 0.82
 LICENCES = ("Licence Ouverte", "texte officiel")      # section 2.1 : Etalab 2.0 ou équivalente ; Légifrance, JO, BO
-THEMES = {"T1": "calendrier et règles de Parcoursup", "T2": "MonMaster et droit à la poursuite d'études",
+# Lot v2 (Matteo 12275, routeur 3 : « une fiche consultée comme une source ») : nos propres documents, relus par Matteo,
+# sont une troisième origine admise. Ils ne portent aucun chiffre public : seulement ce que Clairière dit d'elle-même
+# et des renvois vers les pages officielles.
+LICENCES = (*LICENCES, "document Clairière, relu par Matteo")
+# Une section peut porter un gate (`"gate": "<nom>"`) : elle reste au corpus (l'index sémantique ne change pas) mais
+# n'est jamais rendue tant que son nom n'est pas dans ORIENTIA_GATES_LEVES (liste séparée par des virgules). Seul gate :
+# `mistral_reglage`, la phrase sur la conservation chez Mistral, fausse tant que Matteo n'a pas confirmé le réglage de
+# son compte (ordre 2026-10-13-1305, GATE PROD).
+
+
+def gates_leves() -> set[str]:
+    return {g.strip() for g in os.environ.get("ORIENTIA_GATES_LEVES", "").split(",") if g.strip()}
+THEMES = {"T0": "Claire et Clairière : fonctionnement, données, sources", "T1": "calendrier et règles de Parcoursup", "T2": "MonMaster et droit à la poursuite d'études",
           "T3": "admission et examen des candidatures", "T4": "accès aux études de santé et formations paramédicales",
           "T5": "diplômes, cursus et concours", "T6": "réorientation, passerelles, dispenses",
           "T7": "bourses et aides", "T8": "césure", "T9": "handicap, apprentissage, mobilité internationale"}
@@ -127,6 +139,7 @@ class Corpus:
         brut = (self.dossier / "sections.jsonl").read_bytes()
         self.sections = [json.loads(x) for x in brut.decode("utf-8").splitlines() if x.strip()]
         self.par_id = {s["id"]: s for s in self.sections}
+        self.masquees = {s["id"] for s in self.sections if s.get("gate") and s["gate"] not in gates_leves()}
         self._norm = {s["id"]: normaliser(s["titre"] + " " + s["texte"]) for s in self.sections}
         self.empreinte = hashlib.sha256(brut).hexdigest()
         self.con = sqlite3.connect(":memory:", check_same_thread=False)
@@ -203,7 +216,7 @@ class Corpus:
             candidats = sorted(fusion, key=lambda i: (-fusion[i], self.par_id[i]["theme"] != theme, i))
             # Amendement v1.2 (6 ter.2) : en mixte, le cosinus seul décide de la pertinence ; le lexical classe.
             ordre = [i for i in candidats if seuil_ignore or cos_par[i] >= SEUIL_COSINUS]
-        rendues = [self.par_id[i] for i in ordre[:MAX_SECTIONS]]
+        rendues = [self.par_id[i] for i in ordre if i not in self.masquees][:MAX_SECTIONS]
         jour = aujourdhui or dt.date.today()
         perimees = [s["id"] for s in rendues if _perimee(s, jour)]
         return Trouvees(question, termes, rendues, perimees, not rendues, mode,
@@ -245,6 +258,31 @@ class Corpus:
 
 def _perimee(section: dict, jour: dt.date) -> bool:
     return dt.date.fromisoformat(section["date_reverification"]) < jour
+
+
+DOMAINES_FICHE = ("maths", "info", "sante")
+FICHE_COMPTE = "clairiere-fonctionnement-02"
+_COMPTE_FICHE = re.compile(r"Je connais (\d[\d\s\u00a0\u202f]*) formations")
+
+
+def compte_base(con: sqlite3.Connection) -> int:
+    """Fiches DISTINCTES rangées en principal dans les trois domaines servis. Mesure du 13/10 sur la base 9b47dad5f5e5 :
+    3 345 ; les 3 408 de `docs/LIMITES-v1.md` (2.1) additionnent les domaines (559 + 1 409 + 1 440), et 63 masters rangés
+    en principal à la fois en maths et en info y comptent deux fois (`docs/v2/mesures/compte_fiche.txt`)."""
+    marques = ",".join("?" * len(DOMAINES_FICHE))
+    return con.execute(f"SELECT count(DISTINCT id) FROM rangement_lu WHERE role = 'principal' AND cle IN ({marques})",
+                       DOMAINES_FICHE).fetchone()[0]
+
+
+def ecart_compte_fiche(corpus: Corpus, con: sqlite3.Connection) -> str | None:
+    """Matteo 12283 : le nombre de formations que Claire cite dans sa fiche doit être celui de la base servie. Rend la
+    phrase de l'écart, ou None."""
+    m = _COMPTE_FICHE.search(corpus.par_id[FICHE_COMPTE]["texte"])
+    if not m:
+        return "la fiche ne cite plus de nombre de formations"
+    cite = int(re.sub(r"\D", "", m.group(1)))
+    reel = compte_base(con)
+    return None if cite == reel else f"la fiche cite {cite} formations, la base en range {reel}"
 
 
 def perimees(corpus: Corpus, aujourdhui: dt.date) -> list[str]:

@@ -1240,5 +1240,31 @@
   "licence": "Licence Ouverte Etalab 2.0 (pied de page : « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 »), https://www.service-public.gouv.fr/",
   "copie": "data/procedures/copies/sp-reorientation-f31063.txt",
   "sha256_copie": "b6ce637b7fd31e1848b266e9f555429f53e2db86c411740cf4288aacc75c9830"
+ },
+ {
+  "source_id": "clairiere-fonctionnement",
+  "organisme": "Clairière",
+  "titre_page": "Comment je fonctionne",
+  "url": "",
+  "date_publication": "2026-10-13",
+  "date_mise_a_jour": "2026-10-13",
+  "date_releve": "2026-10-13T12:00Z",
+  "releve_par": "Claudette",
+  "licence": "document Clairière, relu par Matteo (Matteo 12275 (routeur 3) et 12283 (texte relu))",
+  "copie": "data/procedures/copies/clairiere-fonctionnement.txt",
+  "sha256_copie": "b682cc3700c64aad8188b0f389ca13e138a04579148151209d32ca9f9b211f63"
+ },
+ {
+  "source_id": "clairiere-reperes",
+  "organisme": "Clairière",
+  "titre_page": "Repères et renvois",
+  "url": "",
+  "date_publication": "2026-10-13",
+  "date_mise_a_jour": "2026-10-13",
+  "date_releve": "2026-10-13T12:00Z",
+  "releve_par": "Claudette",
+  "licence": "document Clairière, relu par Matteo (Matteo 12275 (renvois) ; texte à relire)",
+  "copie": "data/procedures/copies/clairiere-reperes.txt",
+  "sha256_copie": "d28325f4150562671b12fb5f36af9f7597a07f2551e34cc58bfdaadedb8ae865"
  }
 ]
