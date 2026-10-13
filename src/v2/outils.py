@@ -251,7 +251,7 @@ class Comparer(_Outil):
     champs: list[str] | None = Field(None, max_length=15, description="notions à comparer ; défaut : l'essentiel")
 
 
-ThemeProcedure = Literal["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]
+ThemeProcedure = Literal["T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]
 
 
 class ChercherConnaissance(_Outil):

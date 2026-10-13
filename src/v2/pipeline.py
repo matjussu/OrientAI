@@ -77,7 +77,23 @@ SECOURS_RIEN = "Je n'ai pas pu terminer ma réponse à temps."
 SECOURS_FIN = "Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
 SECOURS_MAX_FORMATIONS = 8
 SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "etiquette_compte", "sources_doublees",
-             "plafond_compte_tout")
+             "plafond_compte_tout", "lecture_office_absente")
+# v2j, M5 (B78 ; DIAGNOSTIC des fiches non trouvées, M5 : 6 tours sur 13, dont 3 où des fiches trouvées et désignées
+# n'ont jamais été lues) : après le premier brouillon, le code lit lui-même, en détail, les formations que le brouillon
+# désigne sans les avoir lues (au plus LECTURE_OFFICE_MAX), et les donne au modèle dans la réécriture. Base locale,
+# aucun appel de plus si une réécriture était déjà due ; sinon, un appel au modèle de plus. Le plafond des recherches du
+# modèle n'est pas touché. Levier `lecture_office_absente`.
+LECTURE_OFFICE_MAX = 3
+# Déclencheur (mesure du 13/10, docs/v2/mesures/m5_lecture_office.txt, recette v2i de 79 tours) : « désignée et jamais
+# lue » seul déclenchait 32 fois (une fiche listée par chercher_formations arrive avec ses chiffres) ; retenu : désignée,
+# jamais lue, ET sans aucun chiffre rendu pour elle, OU l'élève a parlé dans la conversation de ce que seule la fiche en
+# détail donne (coût, budget, alternance). 10 tours sur 79, dont 3 avaient déjà une réécriture ; couvre V-MAT-10.0,
+# V-SAN-08.0 et V-SAN-20.1 du DIAGNOSTIC M5 (pas les 3 tours sans aucune recherche, laissés à la consigne v7).
+DETAIL_DEMANDE = re.compile(r"co[uû]t|frais|prix|cher\b|payant|gratuit|budget|alternance|apprentissage|par an|€|euros?",
+                            re.IGNORECASE)
+MESSAGE_LECTURE_OFFICE = ("Tu as désigné des formations sans avoir lu leur fiche : je les ai lues pour toi, les voici. "
+                          "Appuie ta réponse sur elles pour ce que l'élève demande (coût, places, taux d'accès, "
+                          "alternance, insertion), sans ajouter de chiffre qu'elles ne donnent pas.\n\n{texte}")
 
 
 def _sabotage() -> str | None:
@@ -107,6 +123,8 @@ class EtatConversation:
     # v2i (contrat Métiers v0.6) : enregistrements citables rendus par metiers, et textes de tous les outils (F2).
     metiers_enregistrements: dict = field(default_factory=dict)
     textes_outils: list = field(default_factory=list)
+    # v2j (M5, B78) : fiches lues par lire_fiche ou comparer, tous tours (la lecture d'office lit les autres).
+    ids_lus: list = field(default_factory=list)
 
 
 def noter_resultat(nom: str, res, etat: EtatConversation, fil: bool, metiers: bool) -> None:
@@ -117,6 +135,8 @@ def noter_resultat(nom: str, res, etat: EtatConversation, fil: bool, metiers: bo
     etat.ids_rendus += [i for i in res.ids if i not in etat.ids_rendus]
     if res.erreur:
         return
+    if nom in ("lire_fiche", "comparer"):
+        etat.ids_lus += [i for i in res.ids if i not in etat.ids_lus]
     etat.textes_outils.append(res.texte)
     etat.metiers_enregistrements.update(res.meta.get("enregistrements") or {})
     if metiers and nom == "metiers":
@@ -308,13 +328,15 @@ class Pipeline:
                  sommeil: Callable[[float], None] = time.sleep, prompt: str = "v1",
                  reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
-                 fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False):
+                 fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False,
+                 lecture_office: bool = False):
         from src.rag.scope_classifier import ScopeClassifier
         from src.v2.routeur import RouteurV2j
         self.client = client
         self.outils = outils or Outils()
         # v2j (lot v2, Matteo 12275 et 12305) : routeur à trois niveaux de détresse, aide ajoutée par le code.
         self.routeur_v2j = routeur_v2j
+        self.lecture_office = lecture_office     # v2j, M5
         self.classifieur = classifieur or (RouteurV2j(client=client, model=MODELE_FILTRE) if routeur_v2j
                                            else ScopeClassifier(client=client, model=MODELE_FILTRE))
         self.modele = modele
@@ -624,6 +646,8 @@ class Pipeline:
                                        v["exhaustivite"], v["temps_eleve"])]))
             procedure = " ".join(filter(None, [procedure, c5]))
             trace["c5_declenche"] = bool(c5)
+        office = self._lecture_office(brouillon, etat, trace)
+        procedure = " ".join(filter(None, [procedure, office]))
         if v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure:
             msgs += [{"role": "assistant", "content": brouillon},
                      {"role": "user", "content": message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"],
@@ -637,6 +661,28 @@ class Pipeline:
             # retirer aurait déclenché la réécriture) et y ajoute la source et le sens omis.
             final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
         return final
+
+    def _lecture_office(self, brouillon: str, etat: EtatConversation, trace: dict) -> str:
+        """M5 : les formations désignées par le brouillon, rendues par un outil mais jamais lues, lues par le code. Rend
+        le message à joindre à la réécriture, ou une chaîne vide."""
+        if not self.lecture_office or _sabotage() == "lecture_office_absente":
+            return ""
+        chiffres = {v.get("id") for v in etat.valeurs}
+        detail = bool(DETAIL_DEMANDE.search(" ".join(etat.messages_eleve)))
+        ids = [i for i in dict.fromkeys(des.ecrits(brouillon)) if i in etat.ids_rendus and i not in etat.ids_lus
+               and (detail or i not in chiffres)]
+        ids = ids[:LECTURE_OFFICE_MAX]
+        if not ids:
+            return ""
+        t0 = time.time()
+        args = {"ids": ids, "detail": True}
+        res = self.outils.executer("lire_fiche", json.dumps(args), etat)
+        noter_resultat("lire_fiche", res, etat, self.fil, self.metiers)
+        trace["outils"].append({"nom": "lire_fiche", "arguments": args, "execute": True, "par_le_code": True,
+                                "ids_rendus": res.ids, "valeurs": res.valeurs, "meta": res.meta, "texte": res.texte,
+                                "erreur": res.erreur, "secondes": round(time.time() - t0, 3)})
+        trace["lecture_office"] = ids
+        return "" if res.erreur else MESSAGE_LECTURE_OFFICE.format(texte=res.texte)
 
     def _substituer_r2(self, texte: str, etat: EtatConversation, trace: dict) -> str:
         """Table fermée de substitutions R2 (contrat Métiers 17, validée par Jarvis le 06/10), AVANT les contrôles : les
