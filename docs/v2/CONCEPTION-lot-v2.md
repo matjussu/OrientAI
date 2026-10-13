@@ -48,6 +48,33 @@ Proposition, un mécanisme et pas une phrase forcée :
 - Coût estimé : recette v2i = 4,18 USD pour 79 tours (0,053 par tour). ~103 tours -> **~5,5 USD**, plafond proposé
   **8,00 USD**. Juge : abonnement, 0 USD facturé.
 
+## 4 bis. Retours de Jarvis (13/10) et mesures faites depuis
+
+- **Encart** (point 2) : accepté. En texte à la fin de la réponse ET en champ `aide` ; aucune ressource retirée tant que
+  le front ne l'affiche pas.
+- **Droits d'inscription** (point 3) : **fermé**. Les mentions légales d'etudiant.gouv.fr (`/fr/mentions-legales-70`,
+  lues le 13/10) n'autorisent que la réutilisation non commerciale, définie comme tout service mis à disposition de
+  tiers « à titre gratuit ou onéreux » : écarté. Mêmes montants sur service-public.gouv.fr (Licence Ouverte, « Vérifié le
+  20 août 2026 »), source **déjà au corpus** (`sp-inscription-cas-general-f36520-2`, copie du 27/09 qui contient le
+  tableau ; seule la section CVEC en était extraite). Le repère = une section de plus, tirée de cette copie.
+- **Salaires** (point 4) : cause **établie**, `mesures/salaires_217.py` et `.txt`. Le brut du dépôt (promos 2023-2024 et
+  cumuls) n'a aucune valeur de salaire chiffrée (20 166 lignes x 15 colonnes : 241 248 « nd », 61 242 vides). API
+  InserSup, médiane à 12 mois chiffrée : promo 2019 0, 2020 29 793, 2021 33 188, 2022 38 878, 2023 0 lignes (toutes
+  ventilations). Avec la promo 2022 : 75 des 217 faits auraient une valeur (71 masters, 4 licences), maille diplôme x
+  établissement, aucune ligne nationale. Rien chargé (attente du retour de Jarvis).
+- **Voix A contre le vérificateur** (constat nouveau, `mesures/verif_voix_a.py` et `.txt`) : rejeu hors ligne sur les 4
+  réponses A avec les valeurs d'outils archivées. Les 4 « orig » passent ; 3 des 4 réponses A ont un défaut : fractions
+  orales non adossées (« 1 candidat sur 2 », « 9 diplômés sur 10 », « 7 diplômés sur 10 ») et un chiffre mal nommé quand
+  la notion est dite une fois en tête de liste (« MIAGE, toute la France : 65 % »). Proposé : (i) une fraction « N sur D »
+  (D de 2 à 5 ou 10) est adossée si un pourcentage rendu est à moins de 2,5 points de N/D ; (ii) le nom d'un chiffre se
+  lit aussi dans la ligne qui ouvre une liste (phrase finie par « : »). Preuve : rejeu des archives, levier vu rouge, et
+  test qu'une fraction sans pourcentage voisin reste non adossée.
+- **M5 (a)** (point 5) : accepté sur le principe ; coût en latence et en USD par tour déclenché, et nombre de tours du
+  banc concernés, à chiffrer par rejeu avant le go du banc.
+- **v7** (point 6) : relue en entier par Jarvis ; résumé d'une demi-page pour Matteo avec 2 exemples avant/après tirés
+  des archives.
+- **R06 / R07** (point 1) : soumis à Matteo par Jarvis, avec la proposition ci-dessous comme recommandation.
+
 ## 4. À trancher avant le code (points de Jarvis ou de Matteo)
 
 1. **R06 et R07 des archives** (`data/recits_seed.json`, étiquetés « escalade 100 % non négociable », origine du filet

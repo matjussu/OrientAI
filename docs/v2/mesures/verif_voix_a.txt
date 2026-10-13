@@ -1,0 +1,12 @@
+V-INF-02.0   orig valeurs= 84 non_adossés=0 mal_nommés=0
+V-INF-02.0   A    valeurs= 84 non_adossés=1 mal_nommés=0
+     NA {'valeur': 1.0, 'unite': 'effectif', 'ligne': "- L'an dernier, environ 1 candidat sur 2 a reçu une proposition (78 places, 1 003 candidats). Ce n'est pas ta chance personnelle, mais la porte est ouverte."}
+V-SAN-10.1   orig valeurs=102 non_adossés=0 mal_nommés=0
+V-SAN-10.1   A    valeurs=102 non_adossés=0 mal_nommés=0
+V-INF-01.0   orig valeurs= 33 non_adossés=0 mal_nommés=0
+V-INF-01.0   A    valeurs= 33 non_adossés=2 mal_nommés=0
+     NA {'valeur': 9.0, 'unite': 'effectif', 'ligne': '- La licence ouvre officiellement 25 mentions de master : informatique, maths appliquées, data, actuariat, cybersécurité... Et dans les faits, plus de 9 diplômés sur 10 continuent leurs études.'}
+     NA {'valeur': 7.0, 'unite': 'effectif', 'ligne': "- Le BUT est d'abord fait pour travailler : 7 diplômés sur 10 qui arrêtent leurs études ont un emploi salarié un an après. Continuer en master est possible (à Clermont, 54 ont continué et 34 sont partis travailler), mais je ne peux pas te dire quels masters s'ouvrent après."}
+V-INF-14.1   orig valeurs=290 non_adossés=0 mal_nommés=0
+V-INF-14.1   A    valeurs=290 non_adossés=0 mal_nommés=1
+     MN {'valeur': 65.0, 'ligne': '- MIAGE, toute la France : 65 %', 'libelle': 'Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France)'}
