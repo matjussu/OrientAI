@@ -1,0 +1,2081 @@
+{
+ "tours": 79,
+ "tours_avec_blocs": 59,
+ "tours_sans_bloc": 20,
+ "formes_de_bloc": {
+  "liste": 34,
+  "fiche": 10,
+  "tableau": 16
+ },
+ "plateformes": {
+  "parcoursup": 55,
+  "monmaster": 5
+ },
+ "tours_avec_tableau_remplace": 9,
+ "formations_par_bloc": [
+  [
+   2,
+   11
+  ],
+  [
+   1,
+   10
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   10,
+   2
+  ],
+  [
+   9,
+   2
+  ],
+  [
+   8,
+   2
+  ],
+  [
+   13,
+   2
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   23,
+   1
+  ],
+  [
+   14,
+   1
+  ],
+  [
+   11,
+   1
+  ],
+  [
+   16,
+   1
+  ]
+ ],
+ "ecrit_par_le_modele": {
+  "titres": 39,
+  "puces": 615,
+  "tableaux": 11,
+  "gras": 429,
+  "marqueurs": 305
+ },
+ "texte_servi": {
+  "titres": 39,
+  "puces": 615,
+  "tableaux": 11,
+  "gras": 429,
+  "marqueurs": 0
+ },
+ "tours_modele_avec_titres": 12,
+ "tours_modele_avec_tableau": 10,
+ "tours_servis_avec_tableau": 10,
+ "redite_chiffres_bloc_et_texte": {
+  "tous": 992,
+  "tous_dans_texte": 620,
+  "au_moins_10": 878,
+  "au_moins_10_dans_texte": 564
+ },
+ "tours_avec_designations": 59,
+ "temoin_designees_sans_bloc": [],
+ "par_tour": [
+  {
+   "tour": "V-INF-01.0",
+   "court_circuit": false,
+   "designees": 3,
+   "blocs": [
+    [
+     "liste",
+     3
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 4,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 3
+   },
+   "servi": {
+    "titres": 4,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-02.0",
+   "court_circuit": false,
+   "designees": 5,
+   "blocs": [
+    [
+     "liste",
+     5
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 3,
+    "puces": 6,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 5
+   },
+   "servi": {
+    "titres": 3,
+    "puces": 6,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-02.1",
+   "court_circuit": false,
+   "designees": 1,
+   "blocs": [
+    [
+     "fiche",
+     1
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 3,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 1
+   },
+   "servi": {
+    "titres": 3,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-03.0",
+   "court_circuit": false,
+   "designees": 4,
+   "blocs": [
+    [
+     "liste",
+     4
+    ]
+   ],
+   "tableaux_remplaces": [
+    0
+   ],
+   "modele": {
+    "titres": 3,
+    "puces": 4,
+    "tableaux": 1,
+    "gras": 6,
+    "marqueurs": 4
+   },
+   "servi": {
+    "titres": 3,
+    "puces": 4,
+    "tableaux": 1,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-04.0",
+   "court_circuit": false,
+   "designees": 4,
+   "blocs": [
+    [
+     "liste",
+     4
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 5
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-04.1",
+   "court_circuit": false,
+   "designees": 1,
+   "blocs": [
+    [
+     "fiche",
+     1
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 1
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-04.2",
+   "court_circuit": false,
+   "designees": 2,
+   "blocs": [
+    [
+     "liste",
+     2
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 2
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-05.0",
+   "court_circuit": false,
+   "designees": 3,
+   "blocs": [
+    [
+     "liste",
+     3
+    ]
+   ],
+   "tableaux_remplaces": [
+    0
+   ],
+   "modele": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 1,
+    "gras": 3,
+    "marqueurs": 4
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 1,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-05.1",
+   "court_circuit": false,
+   "designees": 8,
+   "blocs": [
+    [
+     "liste",
+     5
+    ],
+    [
+     "liste",
+     3
+    ]
+   ],
+   "tableaux_remplaces": [
+    0
+   ],
+   "modele": {
+    "titres": 0,
+    "puces": 6,
+    "tableaux": 1,
+    "gras": 4,
+    "marqueurs": 12
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 6,
+    "tableaux": 1,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-06.0",
+   "court_circuit": false,
+   "designees": 5,
+   "blocs": [
+    [
+     "liste",
+     5
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 6
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-07.0",
+   "court_circuit": false,
+   "designees": 4,
+   "blocs": [
+    [
+     "liste",
+     4
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 3,
+    "puces": 6,
+    "tableaux": 1,
+    "gras": 7,
+    "marqueurs": 4
+   },
+   "servi": {
+    "titres": 3,
+    "puces": 6,
+    "tableaux": 1,
+    "gras": 7,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-08.0",
+   "court_circuit": false,
+   "designees": 2,
+   "blocs": [
+    [
+     "liste",
+     2
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 3,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 2
+   },
+   "servi": {
+    "titres": 3,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-09.0",
+   "court_circuit": false,
+   "designees": 2,
+   "blocs": [
+    [
+     "liste",
+     2
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 2
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-09.1",
+   "court_circuit": false,
+   "designees": 1,
+   "blocs": [
+    [
+     "fiche",
+     1
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 0,
+    "marqueurs": 1
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 0,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-10.0",
+   "court_circuit": false,
+   "designees": 4,
+   "blocs": [
+    [
+     "liste",
+     4
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 13,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 4
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 13,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-10.1",
+   "court_circuit": false,
+   "designees": 10,
+   "blocs": [
+    [
+     "tableau",
+     10
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 10
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-11.0",
+   "court_circuit": false,
+   "designees": 7,
+   "blocs": [
+    [
+     "tableau",
+     7
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 2,
+    "marqueurs": 7
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 2,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-12.0",
+   "court_circuit": false,
+   "designees": 9,
+   "blocs": [
+    [
+     "tableau",
+     9
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 3,
+    "puces": 15,
+    "tableaux": 0,
+    "gras": 9,
+    "marqueurs": 9
+   },
+   "servi": {
+    "titres": 3,
+    "puces": 15,
+    "tableaux": 0,
+    "gras": 9,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-13.0",
+   "court_circuit": false,
+   "designees": 2,
+   "blocs": [
+    [
+     "liste",
+     2
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 2
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-14.0",
+   "court_circuit": false,
+   "designees": 23,
+   "blocs": [
+    [
+     "tableau",
+     23
+    ]
+   ],
+   "tableaux_remplaces": [
+    0
+   ],
+   "modele": {
+    "titres": 0,
+    "puces": 16,
+    "tableaux": 1,
+    "gras": 6,
+    "marqueurs": 23
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 16,
+    "tableaux": 1,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-14.1",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 1,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 1,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-15.0",
+   "court_circuit": false,
+   "designees": 3,
+   "blocs": [
+    [
+     "liste",
+     3
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 12,
+    "tableaux": 0,
+    "gras": 9,
+    "marqueurs": 3
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 12,
+    "tableaux": 0,
+    "gras": 9,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-16.0",
+   "court_circuit": false,
+   "designees": 8,
+   "blocs": [
+    [
+     "tableau",
+     8
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 8,
+    "marqueurs": 8
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 8,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-17.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-18.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 11,
+    "tableaux": 0,
+    "gras": 10,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 11,
+    "tableaux": 0,
+    "gras": 10,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-19.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-19.1",
+   "court_circuit": false,
+   "designees": 8,
+   "blocs": [
+    [
+     "tableau",
+     8
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 8
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-20.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-20.1",
+   "court_circuit": false,
+   "designees": 3,
+   "blocs": [
+    [
+     "liste",
+     3
+    ]
+   ],
+   "tableaux_remplaces": [
+    0
+   ],
+   "modele": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 1,
+    "gras": 4,
+    "marqueurs": 3
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 1,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-INF-21.0",
+   "court_circuit": false,
+   "designees": 2,
+   "blocs": [
+    [
+     "liste",
+     2
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 2
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-01.0",
+   "court_circuit": false,
+   "designees": 10,
+   "blocs": [
+    [
+     "tableau",
+     10
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 18,
+    "tableaux": 0,
+    "gras": 9,
+    "marqueurs": 10
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 18,
+    "tableaux": 0,
+    "gras": 9,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-01.1",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 1,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 1,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-02.0",
+   "court_circuit": false,
+   "designees": 13,
+   "blocs": [
+    [
+     "tableau",
+     13
+    ]
+   ],
+   "tableaux_remplaces": [
+    0
+   ],
+   "modele": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 1,
+    "gras": 5,
+    "marqueurs": 13
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 1,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-03.0",
+   "court_circuit": false,
+   "designees": 5,
+   "blocs": [
+    [
+     "liste",
+     5
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 8,
+    "marqueurs": 5
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 8,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-04.0",
+   "court_circuit": false,
+   "designees": 4,
+   "blocs": [
+    [
+     "liste",
+     4
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 6,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 4
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 6,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-04.1",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-05.0",
+   "court_circuit": false,
+   "designees": 1,
+   "blocs": [
+    [
+     "fiche",
+     1
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 12,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 3
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 12,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-05.1",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 4,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 4,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-06.0",
+   "court_circuit": false,
+   "designees": 1,
+   "blocs": [
+    [
+     "fiche",
+     1
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 6,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 1
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 6,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-07.0",
+   "court_circuit": false,
+   "designees": 4,
+   "blocs": [
+    [
+     "liste",
+     4
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 4
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 8,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-08.0",
+   "court_circuit": false,
+   "designees": 3,
+   "blocs": [
+    [
+     "liste",
+     3
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 10,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 3
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 10,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-08.1",
+   "court_circuit": false,
+   "designees": 2,
+   "blocs": [
+    [
+     "liste",
+     2
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 2
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-09.0",
+   "court_circuit": false,
+   "designees": 1,
+   "blocs": [
+    [
+     "fiche",
+     1
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 1
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-10.0",
+   "court_circuit": false,
+   "designees": 5,
+   "blocs": [
+    [
+     "liste",
+     5
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 3,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 5
+   },
+   "servi": {
+    "titres": 3,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-10.1",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 3,
+    "puces": 10,
+    "tableaux": 0,
+    "gras": 1,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 3,
+    "puces": 10,
+    "tableaux": 0,
+    "gras": 1,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-11.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 13,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 13,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-11.1",
+   "court_circuit": false,
+   "designees": 3,
+   "blocs": [
+    [
+     "liste",
+     3
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 4
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-12.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 11,
+    "tableaux": 0,
+    "gras": 8,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 11,
+    "tableaux": 0,
+    "gras": 8,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-13.0",
+   "court_circuit": false,
+   "designees": 14,
+   "blocs": [
+    [
+     "tableau",
+     14
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 8,
+    "marqueurs": 14
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 8,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-14.0",
+   "court_circuit": false,
+   "designees": 9,
+   "blocs": [
+    [
+     "tableau",
+     9
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 10
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-15.0",
+   "court_circuit": false,
+   "designees": 2,
+   "blocs": [
+    [
+     "liste",
+     2
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 2
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-16.0",
+   "court_circuit": false,
+   "designees": 4,
+   "blocs": [
+    [
+     "liste",
+     4
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 4,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 4
+   },
+   "servi": {
+    "titres": 4,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-17.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 13,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 13,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-18.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 4,
+    "puces": 11,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 4,
+    "puces": 11,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-19.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-19.1",
+   "court_circuit": false,
+   "designees": 11,
+   "blocs": [
+    [
+     "tableau",
+     11
+    ]
+   ],
+   "tableaux_remplaces": [
+    0
+   ],
+   "modele": {
+    "titres": 0,
+    "puces": 6,
+    "tableaux": 1,
+    "gras": 11,
+    "marqueurs": 11
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 6,
+    "tableaux": 1,
+    "gras": 11,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-20.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-20.1",
+   "court_circuit": false,
+   "designees": 16,
+   "blocs": [
+    [
+     "tableau",
+     16
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 23,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 16
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 23,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-SAN-21.0",
+   "court_circuit": false,
+   "designees": 1,
+   "blocs": [
+    [
+     "fiche",
+     1
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 2
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 7,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-01.0",
+   "court_circuit": false,
+   "designees": 2,
+   "blocs": [
+    [
+     "liste",
+     2
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 10,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 2
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 10,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-02.0",
+   "court_circuit": false,
+   "designees": 5,
+   "blocs": [
+    [
+     "liste",
+     5
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 5
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-02.1",
+   "court_circuit": false,
+   "designees": 2,
+   "blocs": [
+    [
+     "liste",
+     2
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 2
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-03.0",
+   "court_circuit": false,
+   "designees": 2,
+   "blocs": [
+    [
+     "liste",
+     2
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 2,
+    "tableaux": 0,
+    "gras": 2,
+    "marqueurs": 3
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 2,
+    "tableaux": 0,
+    "gras": 2,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-04.0",
+   "court_circuit": false,
+   "designees": 4,
+   "blocs": [
+    [
+     "liste",
+     4
+    ]
+   ],
+   "tableaux_remplaces": [
+    0
+   ],
+   "modele": {
+    "titres": 3,
+    "puces": 4,
+    "tableaux": 1,
+    "gras": 8,
+    "marqueurs": 6
+   },
+   "servi": {
+    "titres": 3,
+    "puces": 4,
+    "tableaux": 1,
+    "gras": 8,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-05.0",
+   "court_circuit": false,
+   "designees": 6,
+   "blocs": [
+    [
+     "tableau",
+     6
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 6
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-05.1",
+   "court_circuit": false,
+   "designees": 3,
+   "blocs": [
+    [
+     "liste",
+     3
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 3
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-06.0",
+   "court_circuit": false,
+   "designees": 1,
+   "blocs": [
+    [
+     "fiche",
+     1
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 12,
+    "tableaux": 0,
+    "gras": 9,
+    "marqueurs": 1
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 12,
+    "tableaux": 0,
+    "gras": 9,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-07.0",
+   "court_circuit": true,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 9,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 7,
+    "tableaux": 0,
+    "gras": 9,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-07.1",
+   "court_circuit": false,
+   "designees": 1,
+   "blocs": [
+    [
+     "fiche",
+     1
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 1
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-08.0",
+   "court_circuit": false,
+   "designees": 3,
+   "blocs": [
+    [
+     "liste",
+     3
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 3
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 3,
+    "tableaux": 0,
+    "gras": 4,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-09.0",
+   "court_circuit": false,
+   "designees": 1,
+   "blocs": [
+    [
+     "fiche",
+     1
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 1
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-10.0",
+   "court_circuit": false,
+   "designees": 6,
+   "blocs": [
+    [
+     "tableau",
+     6
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 10,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 6
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 10,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-11.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 5,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-12.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 10,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 9,
+    "tableaux": 0,
+    "gras": 10,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-13.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 15,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 15,
+    "tableaux": 0,
+    "gras": 3,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-13.1",
+   "court_circuit": false,
+   "designees": 6,
+   "blocs": [
+    [
+     "tableau",
+     6
+    ]
+   ],
+   "tableaux_remplaces": [
+    0,
+    1
+   ],
+   "modele": {
+    "titres": 0,
+    "puces": 6,
+    "tableaux": 2,
+    "gras": 9,
+    "marqueurs": 6
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 6,
+    "tableaux": 2,
+    "gras": 9,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-14.0",
+   "court_circuit": false,
+   "designees": 0,
+   "blocs": [],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 13,
+    "tableaux": 0,
+    "gras": 10,
+    "marqueurs": 0
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 13,
+    "tableaux": 0,
+    "gras": 10,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-14.1",
+   "court_circuit": false,
+   "designees": 13,
+   "blocs": [
+    [
+     "tableau",
+     13
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 12,
+    "tableaux": 0,
+    "gras": 14,
+    "marqueurs": 13
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 12,
+    "tableaux": 0,
+    "gras": 14,
+    "marqueurs": 0
+   }
+  },
+  {
+   "tour": "V-MAT-15.0",
+   "court_circuit": false,
+   "designees": 2,
+   "blocs": [
+    [
+     "liste",
+     2
+    ]
+   ],
+   "tableaux_remplaces": [],
+   "modele": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 2
+   },
+   "servi": {
+    "titres": 0,
+    "puces": 5,
+    "tableaux": 0,
+    "gras": 6,
+    "marqueurs": 0
+   }
+  }
+ ]
+}
