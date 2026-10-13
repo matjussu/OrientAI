@@ -16,6 +16,19 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 13/10/2026, matin : B72 codé et prouvé, mise en prod en cours (checkpoint)
+
+Ordre 2026-10-13-0836 (Jarvis), go de Matteo 12224 (code et prod), 12227 (licence Formacode : mots internes, jamais
+affichés à l'élève, source citée), 12230 (pas de /clear, Claudette enchaîne la prod). Cause de B72 mesurée : lexicale
+(« orthophonie » ne relie pas « orthophoniste » ; `docs/couverture/b72/MESURE-B72.md`). Correctif : mots de discipline
+des diplômes de santé tirés de nos sources (Formacode du RNCP par Idéo-Actions, liste blanche de 6 codes ; filière
+IFSI), lus par la recherche par intitulé, littéral d'abord (`PHASE1-enrichissement.md`, `RESULTAT-phase2.md`). PR #264,
+`src_v2_sha` **027528e40667** (code a0f8bc2c, empreintes 4aa9796c ; vérifié par Jarvis), base, prompt, corpus
+inchangés. Rejeu des 435 appels archivés : 407 identiques à l'octet, 28 changés, les 28 attendus. Procédure :
+`docs/couverture/b72/PROCEDURE-prod-b72.md` (§1 relevé le 13/10 à 09h06 : prod conforme à 3a3fc50237e5). Même
+matinée : #260, #261, #262, #263 mergées (#261 déployée, edfb35c2, `src_v2_sha` inchangé) ; banc de recette v2i
+gelable (G1 1/59, G2 4,21). Retour arrière de B72 une fois en prod : revert du merge, rien d'autre.
+
 ## 12/10/2026, 16h43 Paris : lot « rendu propre » EN PROD
 
 Ordre 2026-10-12-1535, go de Matteo 12157, « merge » de Jarvis après sa vérification. Procédure :

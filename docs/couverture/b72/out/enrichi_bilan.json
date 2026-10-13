@@ -1,0 +1,1464 @@
+{
+ "A": [
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "Orthophonie",
+     "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 300}"
+    }
+   ],
+   "gagnees": [
+    "psup:26393",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28709",
+    "psup:28710"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 7,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "Orthophonie"
+    }
+   ],
+   "gagnees": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710"
+   ],
+   "perdues": [
+    "psup:4591"
+   ],
+   "nb_avant": 1,
+   "nb_apres": 23,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": [
+    "Licence - Humanités - Parcours Etude et pratique du français (préparation à l'entrée aux écoles d'orthophonie)"
+   ]
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "psychomotricité"
+    }
+   ],
+   "gagnees": [
+    "psup:26071",
+    "psup:26280"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 2,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "ISRP psychomotricité"
+    }
+   ],
+   "gagnees": [
+    "psup:26071",
+    "psup:26280"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 2,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "Sorbonne psychomotricité"
+    }
+   ],
+   "gagnees": [
+    "psup:26280"
+   ],
+   "perdues": [
+    "mm:1900276AFXT8"
+   ],
+   "nb_avant": 78,
+   "nb_apres": 79,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": [
+    "INFORMATIQUE - Cryptologie, Calcul Haute-Performance et Algorithmique (CCA)"
+   ]
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "limite": 30,
+     "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+    }
+   ],
+   "gagnees": [
+    "psup:25943",
+    "psup:25952",
+    "psup:26013",
+    "psup:26033",
+    "psup:26037",
+    "psup:26068",
+    "psup:26094",
+    "psup:26258",
+    "psup:26457"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 9,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Alençon",
+     "texte": "ergothérapie"
+    }
+   ],
+   "gagnees": [
+    "psup:26258"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 1,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Alençon",
+     "texte": "Institut de formation en ergothérapie"
+    }
+   ],
+   "gagnees": [
+    "psup:26258"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 2,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "orthophonie",
+     "limite": 50
+    }
+   ],
+   "gagnees": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710",
+    "psup:36301",
+    "psup:39388"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 23,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "texte": "orthophonie"
+    }
+   ],
+   "gagnees": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710",
+    "psup:36301",
+    "psup:39388"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 23,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "psychomotricité Sorbonne"
+    }
+   ],
+   "gagnees": [
+    "psup:26280"
+   ],
+   "perdues": [
+    "mm:1900276AFXT8"
+   ],
+   "nb_avant": 78,
+   "nb_apres": 79,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": [
+    "INFORMATIQUE - Cryptologie, Calcul Haute-Performance et Algorithmique (CCA)"
+   ]
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "texte": "ISRP psychomotricité"
+    }
+   ],
+   "gagnees": [
+    "psup:26071",
+    "psup:26072",
+    "psup:26091",
+    "psup:26092",
+    "psup:26257",
+    "psup:26280",
+    "psup:26287",
+    "psup:26324",
+    "psup:26396"
+   ],
+   "perdues": [
+    "psup:26458",
+    "psup:33272",
+    "psup:38962"
+   ],
+   "nb_avant": 4,
+   "nb_apres": 21,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": [
+    "D.E Psychomotricien"
+   ]
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+    }
+   ],
+   "gagnees": [
+    "psup:25943",
+    "psup:25952",
+    "psup:26013",
+    "psup:26033",
+    "psup:26037",
+    "psup:26068",
+    "psup:26094",
+    "psup:26258",
+    "psup:26457"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 9,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "limite": 50,
+     "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+     "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+    }
+   ],
+   "gagnees": [
+    "psup:25986",
+    "psup:26039",
+    "psup:27756",
+    "psup:35528",
+    "psup:36255"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 5,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "orthophonie"
+    }
+   ],
+   "gagnees": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710"
+   ],
+   "perdues": [
+    "psup:4591"
+   ],
+   "nb_avant": 1,
+   "nb_apres": 23,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": [
+    "Licence - Humanités - Parcours Etude et pratique du français (préparation à l'entrée aux écoles d'orthophonie)"
+   ]
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}",
+     "types": [
+      "diplome_sante"
+     ]
+    }
+   ],
+   "gagnees": [
+    "psup:25943",
+    "psup:25952",
+    "psup:26013",
+    "psup:26033",
+    "psup:26037",
+    "psup:26068",
+    "psup:26094",
+    "psup:26258",
+    "psup:26457"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 9,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+     "types": [
+      "diplome_sante"
+     ]
+    }
+   ],
+   "gagnees": [
+    "psup:36255"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 1,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}"
+    }
+   ],
+   "gagnees": [
+    "psup:25986",
+    "psup:26039",
+    "psup:27756",
+    "psup:35528",
+    "psup:36255"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 5,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "limite": 50
+    }
+   ],
+   "gagnees": [
+    "psup:25943",
+    "psup:25952",
+    "psup:25957",
+    "psup:25986",
+    "psup:26013",
+    "psup:26024",
+    "psup:26028",
+    "psup:26031",
+    "psup:26033",
+    "psup:26034",
+    "psup:26037",
+    "psup:26039",
+    "psup:26041",
+    "psup:26068",
+    "psup:26094",
+    "psup:26258",
+    "psup:26286",
+    "psup:26457",
+    "psup:26909",
+    "psup:27756",
+    "psup:29146",
+    "psup:30832",
+    "psup:30891",
+    "psup:33271",
+    "psup:35360",
+    "psup:35528",
+    "psup:36255",
+    "psup:40499",
+    "psup_app:45841"
+   ],
+   "perdues": [],
+   "nb_avant": 4,
+   "nb_apres": 33,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute",
+    "D.E Ergothérapeute - en apprentissage"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "orthophonie",
+     "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 150}"
+    }
+   ],
+   "gagnees": [
+    "psup:28053",
+    "psup:28054"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 3,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "psychomotricité Sorbonne",
+     "types": [
+      "diplome_sante"
+     ]
+    }
+   ],
+   "gagnees": [
+    "psup:26071"
+   ],
+   "perdues": [],
+   "nb_avant": 4,
+   "nb_apres": 5,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "ISRP psychomotricité",
+     "types": [
+      "diplome_sante"
+     ]
+    }
+   ],
+   "gagnees": [
+    "psup:26071",
+    "psup:26280"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 2,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 100}"
+    }
+   ],
+   "gagnees": [
+    "psup:25943",
+    "psup:26037",
+    "psup:26094",
+    "psup:26457"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 4,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Rouen",
+     "texte": "ergothérapie"
+    }
+   ],
+   "gagnees": [
+    "psup:26037"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 1,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Rouen",
+     "texte": "Institut de formation en ergothérapie"
+    }
+   ],
+   "gagnees": [
+    "psup:26037"
+   ],
+   "perdues": [],
+   "nb_avant": 8,
+   "nb_apres": 9,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"
+    }
+   ],
+   "gagnees": [
+    "psup:36255"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 1,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Montpellier",
+     "texte": "orthophonie"
+    }
+   ],
+   "gagnees": [
+    "psup:28053"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 2,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "texte": "psychomotricité Sorbonne"
+    }
+   ],
+   "gagnees": [
+    "psup:26280"
+   ],
+   "perdues": [
+    "mm:1900276A534L"
+   ],
+   "nb_avant": 82,
+   "nb_apres": 99,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": [
+    "INFORMATIQUE - Image, vision par ordinateur, informatique graphique (IMA)"
+   ]
+  }
+ ],
+ "B": [
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "Orthophonie",
+     "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 300}"
+    }
+   ],
+   "gagnees": [
+    "psup:26393",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28709",
+    "psup:28710"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 7,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "Orthophonie"
+    }
+   ],
+   "gagnees": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710"
+   ],
+   "perdues": [
+    "psup:4591"
+   ],
+   "nb_avant": 1,
+   "nb_apres": 23,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": [
+    "Licence - Humanités - Parcours Etude et pratique du français (préparation à l'entrée aux écoles d'orthophonie)"
+   ]
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "psychomotricité"
+    }
+   ],
+   "gagnees": [
+    "psup:26071",
+    "psup:26280"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 2,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "ISRP psychomotricité"
+    }
+   ],
+   "gagnees": [
+    "psup:26071",
+    "psup:26280"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 2,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "Sorbonne psychomotricité"
+    }
+   ],
+   "gagnees": [
+    "psup:26280"
+   ],
+   "perdues": [
+    "mm:1900276AFXT8"
+   ],
+   "nb_avant": 78,
+   "nb_apres": 79,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": [
+    "INFORMATIQUE - Cryptologie, Calcul Haute-Performance et Algorithmique (CCA)"
+   ]
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "limite": 30,
+     "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+    }
+   ],
+   "gagnees": [
+    "psup:25943",
+    "psup:25952",
+    "psup:26013",
+    "psup:26033",
+    "psup:26037",
+    "psup:26068",
+    "psup:26094",
+    "psup:26258",
+    "psup:26457"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 9,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Alençon",
+     "texte": "ergothérapie"
+    }
+   ],
+   "gagnees": [
+    "psup:26258"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 1,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Alençon",
+     "texte": "Institut de formation en ergothérapie"
+    }
+   ],
+   "gagnees": [
+    "psup:26258"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 2,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "orthophonie",
+     "limite": 50
+    }
+   ],
+   "gagnees": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710",
+    "psup:36301",
+    "psup:39388"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 23,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "texte": "orthophonie"
+    }
+   ],
+   "gagnees": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710",
+    "psup:36301",
+    "psup:39388"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 23,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "psychomotricité Sorbonne"
+    }
+   ],
+   "gagnees": [
+    "psup:26280"
+   ],
+   "perdues": [
+    "mm:1900276AFXT8"
+   ],
+   "nb_avant": 78,
+   "nb_apres": 79,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": [
+    "INFORMATIQUE - Cryptologie, Calcul Haute-Performance et Algorithmique (CCA)"
+   ]
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "texte": "ISRP psychomotricité"
+    }
+   ],
+   "gagnees": [
+    "psup:26071",
+    "psup:26072",
+    "psup:26091",
+    "psup:26092",
+    "psup:26257",
+    "psup:26280",
+    "psup:26287",
+    "psup:26324",
+    "psup:26396"
+   ],
+   "perdues": [
+    "psup:26458",
+    "psup:33272",
+    "psup:38962"
+   ],
+   "nb_avant": 4,
+   "nb_apres": 21,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": [
+    "D.E Psychomotricien"
+   ]
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+    }
+   ],
+   "gagnees": [
+    "psup:25943",
+    "psup:25952",
+    "psup:26013",
+    "psup:26033",
+    "psup:26037",
+    "psup:26068",
+    "psup:26094",
+    "psup:26258",
+    "psup:26457"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 9,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "limite": 50,
+     "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+     "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+    }
+   ],
+   "gagnees": [
+    "psup:25986",
+    "psup:26039",
+    "psup:27756",
+    "psup:35528",
+    "psup:36255"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 5,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "orthophonie"
+    }
+   ],
+   "gagnees": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710"
+   ],
+   "perdues": [
+    "psup:4591"
+   ],
+   "nb_avant": 1,
+   "nb_apres": 23,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": [
+    "Licence - Humanités - Parcours Etude et pratique du français (préparation à l'entrée aux écoles d'orthophonie)"
+   ]
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}",
+     "types": [
+      "diplome_sante"
+     ]
+    }
+   ],
+   "gagnees": [
+    "psup:25943",
+    "psup:25952",
+    "psup:26013",
+    "psup:26033",
+    "psup:26037",
+    "psup:26068",
+    "psup:26094",
+    "psup:26258",
+    "psup:26457"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 9,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+     "types": [
+      "diplome_sante"
+     ]
+    }
+   ],
+   "gagnees": [
+    "psup:36255"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 1,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}"
+    }
+   ],
+   "gagnees": [
+    "psup:25986",
+    "psup:26039",
+    "psup:27756",
+    "psup:35528",
+    "psup:36255"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 5,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "limite": 50
+    }
+   ],
+   "gagnees": [
+    "psup:25943",
+    "psup:25952",
+    "psup:25957",
+    "psup:25986",
+    "psup:26013",
+    "psup:26024",
+    "psup:26028",
+    "psup:26031",
+    "psup:26033",
+    "psup:26034",
+    "psup:26037",
+    "psup:26039",
+    "psup:26041",
+    "psup:26068",
+    "psup:26094",
+    "psup:26258",
+    "psup:26286",
+    "psup:26457",
+    "psup:26909",
+    "psup:27756",
+    "psup:29146",
+    "psup:30832",
+    "psup:30891",
+    "psup:33271",
+    "psup:35360",
+    "psup:35528",
+    "psup:36255",
+    "psup:40499",
+    "psup_app:45841"
+   ],
+   "perdues": [],
+   "nb_avant": 4,
+   "nb_apres": 33,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute",
+    "D.E Ergothérapeute - en apprentissage"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "orthophonie",
+     "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 150}"
+    }
+   ],
+   "gagnees": [
+    "psup:28053",
+    "psup:28054"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 3,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "psychomotricité Sorbonne",
+     "types": [
+      "diplome_sante"
+     ]
+    }
+   ],
+   "gagnees": [
+    "psup:26071"
+   ],
+   "perdues": [],
+   "nb_avant": 4,
+   "nb_apres": 5,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Paris",
+     "texte": "ISRP psychomotricité",
+     "types": [
+      "diplome_sante"
+     ]
+    }
+   ],
+   "gagnees": [
+    "psup:26071",
+    "psup:26280"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 2,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 100}"
+    }
+   ],
+   "gagnees": [
+    "psup:25943",
+    "psup:26037",
+    "psup:26094",
+    "psup:26457"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 4,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Rouen",
+     "texte": "ergothérapie"
+    }
+   ],
+   "gagnees": [
+    "psup:26037"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 1,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Rouen",
+     "texte": "Institut de formation en ergothérapie"
+    }
+   ],
+   "gagnees": [
+    "psup:26037"
+   ],
+   "perdues": [],
+   "nb_avant": 8,
+   "nb_apres": 9,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "chercher_formations",
+    {
+     "intitule_contient": "ergothérapie",
+     "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"
+    }
+   ],
+   "gagnees": [
+    "psup:36255"
+   ],
+   "perdues": [],
+   "nb_avant": 0,
+   "nb_apres": 1,
+   "intitules_gagnes": [
+    "D.E Ergothérapeute"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "commune": "Montpellier",
+     "texte": "orthophonie"
+    }
+   ],
+   "gagnees": [
+    "psup:28053"
+   ],
+   "perdues": [],
+   "nb_avant": 1,
+   "nb_apres": 2,
+   "intitules_gagnes": [
+    "Certificat de capacité d'Orthophoniste"
+   ],
+   "intitules_perdus": []
+  },
+  {
+   "appel": [
+    "trouver_formation",
+    {
+     "texte": "psychomotricité Sorbonne"
+    }
+   ],
+   "gagnees": [
+    "psup:26280"
+   ],
+   "perdues": [
+    "mm:1900276A534L"
+   ],
+   "nb_avant": 82,
+   "nb_apres": 99,
+   "intitules_gagnes": [
+    "D.E Psychomotricien"
+   ],
+   "intitules_perdus": [
+    "INFORMATIQUE - Image, vision par ordinateur, informatique graphique (IMA)"
+   ]
+  }
+ ]
+}
