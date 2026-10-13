@@ -1,0 +1,93 @@
+"""Ordre 2026-10-13-1117, étape 2 : correctifs v1 des fiches non trouvées (docs/couverture/fiches_non_trouvees/).
+
+M1 (B74) : le plafond de 6 ne compte que les recherches exécutées sans erreur ; `mettre_a_jour_profil` et les appels en
+erreur sont gratuits, au plus GRATUITS_MAX par message (au-delà ils recomptent, comme avant). Chaque garantie a son
+levier de falsification (règle 9). Le modèle et le filtre sont des doublures ; aucun appel d'API.
+"""
+from __future__ import annotations
+
+import json
+from types import SimpleNamespace
+
+import pytest
+
+from src.v2.outils import Resultat
+from src.v2.pipeline import GRATUITS_MAX, MESSAGE_PLAFOND, PLAFOND_OUTILS, EtatConversation, Pipeline
+
+VALEURS = [{"id": "psup:7596", "cle": "taux_acces@2025", "valeur": 34, "unite": "%", "libelle": "taux d'accès",
+            "session": "2025", "source_id": "parcoursup_2025"}]
+
+
+def _msg(texte="", appels=()):
+    calls = [SimpleNamespace(id=f"c{i}", function=SimpleNamespace(name=n, arguments=json.dumps(a)))
+             for i, (n, a) in enumerate(appels)]
+    return SimpleNamespace(model="zai-glm-5-3", choices=[SimpleNamespace(
+        message=SimpleNamespace(content=texte, tool_calls=calls or None), finish_reason="stop")])
+
+
+class ModeleFaux:
+    def __init__(self, reponses):
+        self.reponses, self.recus = list(reponses), []
+        self.chat = self
+
+    def complete(self, **kw):
+        self.recus.append(kw)
+        return self.reponses.pop(0)
+
+
+class OutilsFaux:
+    """`chercher_formations` rend une erreur de filtre ; le reste rend une fiche."""
+    index: list = []
+
+    def __init__(self):
+        self.executes = []
+
+    def executer(self, nom, arguments, etat=None):
+        self.executes.append(nom)
+        if nom == "chercher_formations":
+            return Resultat(texte="erreur : filiere 'Ergothérapie' inconnu", erreur="filtre_invalide")
+        if nom == "mettre_a_jour_profil":
+            return Resultat(texte="profil mis à jour")
+        return Resultat(texte="[psup:7596] taux d'accès 34 %", ids=["psup:7596"], valeurs=list(VALEURS))
+
+
+class FiltreFaux:
+    def classify(self, message, history=None):
+        return SimpleNamespace(label="in_scope", via="faux", reason="test", pre_written_response=None)
+
+
+def _jouer(appels):
+    # réponses finales en réserve : une erreur d'outil peut déclencher la réécriture du vérificateur (un appel de plus)
+    modele, outils = ModeleFaux([_msg(appels=appels)] + [_msg("Le taux d'accès est de 34 %.")] * 3), OutilsFaux()
+    p = Pipeline(modele, outils=outils, classifieur=FiltreFaux(), sommeil=lambda s: None)
+    r = p.repondre("question", EtatConversation())
+    refus = [m for m in modele.recus[1]["messages"] if m["role"] == "tool" and m["content"] == MESSAGE_PLAFOND]
+    return outils.executes, len(refus), r
+
+
+PROFIL = ("mettre_a_jour_profil", {"commune": "Lyon"})
+ERREUR = ("chercher_formations", {"filieres": ["Ergothérapie"]})
+LIRE = [("lire_fiche", {"id": f"psup:{i}"}) for i in range(7)]
+
+
+def test_m1_profil_et_erreur_ne_comptent_pas():
+    """V-INF-06.0 : un profil et une erreur avant six lectures ; la 6e lecture passe, la 7e est refusée."""
+    executes, refus, r = _jouer([PROFIL, ERREUR, *LIRE])
+    assert executes.count("lire_fiche") == PLAFOND_OUTILS == 6
+    assert executes[:2] == ["mettre_a_jour_profil", "chercher_formations"]
+    assert refus == 1 and r["trace"]["plafond_atteint"]
+
+
+def test_m1_garde_fou_au_dela_des_gratuits():
+    """Au-delà de GRATUITS_MAX appels gratuits, un profil ou une erreur recompte : jamais plus de 6 + GRATUITS_MAX."""
+    executes, refus, _ = _jouer([PROFIL] * (GRATUITS_MAX + 2) + LIRE)
+    assert len(executes) == PLAFOND_OUTILS + GRATUITS_MAX
+    assert executes.count("lire_fiche") == PLAFOND_OUTILS - 2
+    assert refus == len(LIRE) - (PLAFOND_OUTILS - 2)
+
+
+def test_m1_falsification_rend_l_ancien_compte(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "plafond_compte_tout")
+    executes, refus, _ = _jouer([PROFIL, ERREUR, *LIRE])
+    assert len(executes) == PLAFOND_OUTILS and executes.count("lire_fiche") == 4
+    assert refus == 3
