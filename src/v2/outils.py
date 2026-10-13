@@ -950,8 +950,9 @@ class Outils:
             gardes, sources_en_plus, ecartees_en_plus = enrichies
             sources = {**sources, **sources_en_plus}
             ecartees += ecartees_en_plus
-            regle += (" ; ou un mot de discipline du diplôme (Formacode du RNCP, filière IFSI), rangé après les "
-                      "correspondances littérales")
+            # Décision de Matteo 12227 : les mots de discipline sont internes, jamais affichés à l'élève ; la règle ne
+            # nomme donc pas leur source (elle reste dans enrichissement_recherche.json).
+            regle += " ; ou le nom de la discipline du diplôme, rangé après les correspondances littérales"
         elif len(terme) > 1:   # plusieurs appels : on rétablit l'ordre de la base
             if kw.get("pres_de"):
                 gardes.sort(key=lambda x: (x.get("distance_km") is None, x.get("distance_km") or 0, x["id"]))

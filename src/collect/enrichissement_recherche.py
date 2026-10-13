@@ -40,8 +40,9 @@ SOURCES = {
                         "champ": "FOR URL référentiel (numéro RNCP)"},
     "rncp_export": {"libelle": "France compétences, export des fiches RNCP en CSV du 04/10/2026, fichier Formacode",
                     "licence": "Licence Ouverte",
-                    "a_verifier": "référentiel Formacode du Centre Inffo : droit de réutiliser ses libellés non établi "
-                                  "(question posée à Matteo, BACKLOG B72)"},
+                    "decision": "Matteo 12227 (13/10/2026) : usage accepté des libellés Formacode (référentiel du "
+                                "Centre Inffo) comme 6 mots de recherche internes, jamais affichés à l'élève, source "
+                                "citée (code Formacode et numéro RNCP, export France compétences en Licence Ouverte)"},
     "parcoursup_filiere_ifsi": {"libelle": "Parcoursup, filière « IFSI » (type ifsi de la base) et noms d'établissement",
                                 "licence": "Licence Ouverte"},
 }
