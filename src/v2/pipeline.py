@@ -822,7 +822,8 @@ class Pipeline:
             # ne voit (contrat 4.3).
             trace["garantie_metiers"] = not any(vfin[k] for k in vf.F06_REECRIT)
             trace["metiers_nommes"] = [x["metier"] for x in vf.metiers_nommes(reponse, self.outils.lexique_metiers)]
-            reponse = self._source_onisep(reponse, trace)
+            if not court_circuit:   # un texte figé (crise, hors sujet) ne reçoit pas de source (banc v2j du 13/10)
+                reponse = self._source_onisep(reponse, trace)
             if _sabotage() != "sources_doublees":
                 reponse = vf.fusionner_sources(reponse)
         elif self.metiers:
