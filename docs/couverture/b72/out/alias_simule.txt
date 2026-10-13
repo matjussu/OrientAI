@@ -1,0 +1,51 @@
+== code de main
+  orthophonie        ( 22) chercher    1 trouvées dont  0 du diplôme ; trouver  0 du diplôme
+  ergothérapie       ( 29) chercher    4 trouvées dont  0 du diplôme ; trouver 15 du diplôme
+  psychomotricité    ( 21) chercher    0 trouvées dont  0 du diplôme ; trouver  3 du diplôme
+  orthoptie          ( 21) chercher    4 trouvées dont  0 du diplôme ; trouver  0 du diplôme
+  podologie          ( 14) chercher    0 trouvées dont  0 du diplôme ; trouver  8 du diplôme
+  audioprothèse      ( 11) chercher    0 trouvées dont  0 du diplôme ; trouver  0 du diplôme
+  radiologie         ( 28) chercher   36 trouvées dont  0 du diplôme ; trouver  0 du diplôme
+  soins infirmiers   (344) chercher    0 trouvées dont  0 du diplôme ; trouver 10 du diplôme
+  infirmiers         (344) chercher    0 trouvées dont  0 du diplôme ; trouver 10 du diplôme
+  V-SAN-06.0 rejeu exact : ['psup:4591']
+== alias simulés en mémoire
+  orthophonie        ( 22) chercher   23 trouvées dont 20 du diplôme ; trouver 22 du diplôme
+  ergothérapie       ( 29) chercher   33 trouvées dont 20 du diplôme ; trouver 10 du diplôme
+  psychomotricité    ( 21) chercher   21 trouvées dont 20 du diplôme ; trouver 21 du diplôme
+  orthoptie          ( 21) chercher   25 trouvées dont 16 du diplôme ; trouver 21 du diplôme
+  podologie          ( 14) chercher   14 trouvées dont 14 du diplôme ; trouver 14 du diplôme
+  audioprothèse      ( 11) chercher   11 trouvées dont 11 du diplôme ; trouver 11 du diplôme
+  radiologie         ( 28) chercher   64 trouvées dont 13 du diplôme ; trouver  3 du diplôme
+  soins infirmiers   (344) chercher    0 trouvées dont  0 du diplôme ; trouver 10 du diplôme
+  infirmiers         (344) chercher  344 trouvées dont 20 du diplôme ; trouver 10 du diplôme
+  V-SAN-06.0 rejeu exact : ['psup:4591', 'psup:28053', 'psup:28054']
+appels archivés dont le résultat change : 28 sur 435
+   chercher_formations {"intitule_contient": "Orthophonie", "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 300}"} | perdus 0 gagnés 6
+   chercher_formations {"intitule_contient": "Orthophonie"} | perdus 1 gagnés 20
+   trouver_formation {"commune": "Paris", "texte": "psychomotricité"} | perdus 0 gagnés 2
+   trouver_formation {"commune": "Paris", "texte": "ISRP psychomotricité"} | perdus 0 gagnés 2
+   trouver_formation {"commune": "Paris", "texte": "Sorbonne psychomotricité"} | perdus 1 gagnés 1
+   chercher_formations {"intitule_contient": "ergothérapie", "limite": 30, "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"} | perdus 0 gagnés 9
+   trouver_formation {"commune": "Alençon", "texte": "ergothérapie"} | perdus 0 gagnés 1
+   trouver_formation {"commune": "Alençon", "texte": "Institut de formation en ergothérapie"} | perdus 0 gagnés 1
+   chercher_formations {"intitule_contient": "orthophonie", "limite": 50} | perdus 0 gagnés 22
+   trouver_formation {"texte": "orthophonie"} | perdus 0 gagnés 22
+   trouver_formation {"commune": "Paris", "texte": "psychomotricité Sorbonne"} | perdus 1 gagnés 1
+   trouver_formation {"texte": "ISRP psychomotricité"} | perdus 3 gagnés 9
+   chercher_formations {"intitule_contient": "ergothérapie", "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"} | perdus 0 gagnés 9
+   chercher_formations {"intitule_contient": "ergothérapie", "limite": 50, "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300} | perdus 0 gagnés 5
+   chercher_formations {"intitule_contient": "orthophonie"} | perdus 1 gagnés 20
+   chercher_formations {"intitule_contient": "ergothérapie", "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}", "types": ["dip | perdus 0 gagnés 9
+   chercher_formations {"intitule_contient": "ergothérapie", "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}", "types": [" | perdus 0 gagnés 1
+   chercher_formations {"intitule_contient": "ergothérapie", "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}"} | perdus 0 gagnés 5
+   chercher_formations {"intitule_contient": "ergothérapie", "limite": 50} | perdus 0 gagnés 29
+   chercher_formations {"intitule_contient": "orthophonie", "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 150}"} | perdus 0 gagnés 2
+   trouver_formation {"commune": "Paris", "texte": "psychomotricité Sorbonne", "types": ["diplome_sante"]} | perdus 0 gagnés 1
+   trouver_formation {"commune": "Paris", "texte": "ISRP psychomotricité", "types": ["diplome_sante"]} | perdus 0 gagnés 2
+   chercher_formations {"intitule_contient": "ergothérapie", "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 100}"} | perdus 0 gagnés 4
+   trouver_formation {"commune": "Rouen", "texte": "ergothérapie"} | perdus 0 gagnés 1
+   trouver_formation {"commune": "Rouen", "texte": "Institut de formation en ergothérapie"} | perdus 0 gagnés 1
+   chercher_formations {"intitule_contient": "ergothérapie", "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"} | perdus 0 gagnés 1
+   trouver_formation {"commune": "Montpellier", "texte": "orthophonie"} | perdus 0 gagnés 1
+   trouver_formation {"texte": "psychomotricité Sorbonne"} | perdus 1 gagnés 1

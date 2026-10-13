@@ -1,0 +1,4768 @@
+[
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Aubière",
+   "texte": "BUT informatique",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 25,
+  "exemple": "results/multiversion/2026-09-25_v2/palier0/v2__gatef.jsonl:F-NINF-01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Clermont-Ferrand",
+   "texte": "licence mathématiques informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 19,
+  "exemple": "results/multiversion/2026-09-25_v2/palier0/v2__gatef.jsonl:F-NINF-01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "manipulateur",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-R12.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "imagerie",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-R12.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "MP2I Clemenceau",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-07.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Nantes",
+   "texte": "licence informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 12,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-07.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Nantes",
+   "texte": "BUT informatique",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 10,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-07.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Villetaneuse",
+   "texte": "BUT informatique",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 20,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-13.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Montreuil",
+   "texte": "BUT informatique",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 16,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-13.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MPSI Parc",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 9,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NMAT-01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MP2I Parc",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 9,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NMAT-01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Montpellier"
+   ],
+   "intitule_contient": "double licence",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "licence informatique mathématiques appliquées accès santé",
+   "types": [
+    "las",
+    "licence"
+   ]
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-21.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "informatique mathématiques"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-21.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "accès santé"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Grenoble"
+   ],
+   "intitule_contient": "math",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-21.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "double licence mathématiques informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 12,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NMAT-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "portail mathématiques informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 13,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NMAT-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "PASS",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 14,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NSAN-10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "informatique",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 100}",
+   "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-MINF-19.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "MP2I",
+   "limite": 10,
+   "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 150}",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-MINF-19.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lille",
+   "texte": "PASS",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 13,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-HSAN-02.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "PASS Limoges",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 7,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-HSAN-21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "departements": [
+    "972"
+   ],
+   "intitule_contient": "numérique",
+   "limite": 50
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-R06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Nantes",
+   "texte": "MP2I Clemenceau",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 19,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NINF-07.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MPSI lycée du Parc",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NMAT-01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MP2I lycée du Parc",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NMAT-01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "mathématiques",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 30}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NINF-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "licence informatique maths appliquées accès santé",
+   "commune": "Grenoble"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NINF-21.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "double licence maths informatique",
+   "commune": "Paris",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NMAT-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "portail maths informatique",
+   "commune": "Paris",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NMAT-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Poitiers",
+   "texte": "PASS",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-HSAN-09.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "PASS santé",
+   "commune": "Lille",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-HSAN-02.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Limoges",
+   "texte": "PASS physique génie civil",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 7,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-HSAN-21.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Bordeaux",
+   "texte": "PASS santé Université de Bordeaux",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L03.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "informatique",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "INSA Lyon"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "électro",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "électric",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L07.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "MPSI Louis-le-Grand",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "INSA Lyon",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Institut National des Sciences Appliquées Lyon",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "INSA",
+   "types": [
+    "ecole_ingenieur"
+   ],
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "Sciences Appliquées",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "psychologie",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L09.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "psychologie",
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Paris\", \"rayon_km\": 30}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L09.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "économie et gestion Dauphine",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Dauphine"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "économie et gestion"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "vétérinaire",
+   "limite": 30
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L18.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "architecture",
+   "limite": 20
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L20.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "aéronautique",
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L23.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "aero",
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L23.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "aéro",
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L23.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "spatial",
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L23.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "chimie",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L28.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Rennes",
+   "texte": "ECG économique et commerciale",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L25.2"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Rennes",
+   "texte": "MIASHS"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L25.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Rennes"
+   ],
+   "intitule_contient": "ECG",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L25.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Rennes"
+   ],
+   "intitule_contient": "MIASHS"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L25.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "UX",
+   "types": [
+    "titre_pro"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:E20.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "STAPS",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:E24.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapie",
+   "limite": 20
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:E24.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "licence psychologie",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:E26.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "licence informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:E26.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "CIEL",
+   "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-03.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "CIEL",
+   "regions": [
+    "Bretagne"
+   ],
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-03.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "CIEL",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-03.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lens",
+   "texte": "BUT informatique Lens",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-02.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "licence informatique Artois",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-02.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Villeurbanne",
+   "texte": "BUT informatique Doua",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Villeurbanne",
+   "texte": "licence informatique Lyon 1",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Villeurbanne"
+   ],
+   "filieres": [
+    "Informatique"
+   ],
+   "intitule_contient": "Mathématiques / Informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Villeurbanne"
+   ],
+   "intitule_contient": "Mathématiques / Informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "EPITA"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-05.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Efrei"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "informatique",
+   "pres_de": "{\"commune\": \"Roubaix\", \"rayon_km\": 50}",
+   "types": [
+    "titre_pro"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-09.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Bordeaux",
+   "texte": "bachelor cyber EFREI"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "CIEL",
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-10.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "licence informatique Paul Sabatier",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "BUT informatique",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 11,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "INSA Toulouse",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "INSA"
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "INSA Rennes"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "Institut National des Sciences Appliquées",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "Licence Informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "IMA accès santé informatique",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "Orthophonie",
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 300}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "Orthophonie"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "électroradiologie",
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "imagerie médicale",
+   "limite": 50
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-07.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "psychomotricité",
+   "commune": "Paris"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "ISRP"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "ISRP psychomotricité"
+  },
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "Sorbonne psychomotricité"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "psychomotric"
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "Institut supérieur de rééducation psychomotrice"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "D.E Psychomotricien Sorbonne"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Poitiers",
+   "texte": "LAS maths",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-09.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kiné",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "masso",
+   "limite": 10,
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapie",
+   "limite": 50,
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-05.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "maïeutique",
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 300}",
+   "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-12.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "sage-femme",
+   "limite": 50
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-12.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "diététique",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 100}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-15.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergothérapie",
+   "limite": 30,
+   "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-14.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Alençon",
+   "texte": "ergothérapie"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-14.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Alençon",
+   "texte": "Institut de formation en ergothérapie"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-14.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergo",
+   "limite": 30,
+   "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-14.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "masso-kinésithérapie",
+   "commune": "Bordeaux"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "portail maths info",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-04.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "departements": [
+    "59"
+   ],
+   "intitule_contient": "MIASHS"
+  },
+  "occurrences": 7,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-03.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "MIASHS",
+   "limite": 50
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-03.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "departements": [
+    "59"
+   ],
+   "intitule_contient": "sciences humaines et sociales",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-03.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lille",
+   "texte": "mathématiques sciences humaines et sociales",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-03.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Angers",
+   "texte": "licence mathématiques PPPE"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lille",
+   "texte": "La Salle prépa MPSI",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-05.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "double licence mathématiques informatique"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-07.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Leconte de Lisle",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-10.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Saint-Denis de La Réunion",
+   "texte": "licence mathématiques",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-10.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Saint-Denis (974)",
+   "texte": "licence mathématiques",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-10.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Saint-Denis",
+   "texte": "licence mathématiques",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-10.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Saint-Étienne",
+   "texte": "portail maths accès santé",
+   "types": [
+    "pass",
+    "las"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Clermont-Ferrand",
+   "texte": "licence maths-info",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier0/v2c__gatef.jsonl:F-NINF-01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "departements": [
+    "972"
+   ],
+   "intitule_contient": "informat",
+   "limite": 50
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "departements": [
+    "972"
+   ],
+   "intitule_contient": "numéri",
+   "limite": 50
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "departements": [
+    "972"
+   ],
+   "intitule_contient": "développeur",
+   "limite": 50
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "CIEL",
+   "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 30}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R03.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "manipulateur",
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R12.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "imagerie",
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R12.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "électroradiologie",
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+  },
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R12.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "PASS santé",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NSAN-10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Montpellier"
+   ],
+   "intitule_contient": "mathématiques et informatique"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NINF-15.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "Double licence",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NMAT-04.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "Portail",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NMAT-04.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "Portail Math",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NMAT-04.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Nantes"
+   ],
+   "intitule_contient": "Informatique",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NINF-07.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "IMA accès santé"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NINF-21.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Limoges",
+   "texte": "PASS",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-HSAN-21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "informatique",
+   "limite": 15,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "informatique",
+   "limite": 15,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "INSA Lyon",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Villeurbanne",
+    "Lyon"
+   ],
+   "intitule_contient": "INSA",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "électr",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 20}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "électrotechnique",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "électrotechnique",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L07.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Gobelins"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "DNMADE",
+   "limite": 10
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "arts plastiques",
+   "limite": 10,
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "psychologie",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L03.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "STAPS",
+   "limite": 20
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L11.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "sport",
+   "limite": 20
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L11.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "sport",
+   "limite": 20,
+   "types": [
+    "but",
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L11.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "animation",
+   "limite": 20,
+   "types": [
+    "but",
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L11.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "EFREI",
+   "limite": 50
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L12.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "EFREI",
+   "limite": 50
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L12.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "vétérinaire",
+   "limite": 20
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L18.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "licence éco-gestion Dauphine",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "Dauphine éco-gestion"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "GEA",
+   "limite": 10,
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "économie et gestion",
+   "limite": 20,
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "sciences des organisations",
+   "limite": 10,
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "Sciences Po"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L17.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "SLAM",
+   "limite": 20,
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "aéronautique",
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L23.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Nantes"
+   ],
+   "intitule_contient": "architecture",
+   "limite": 20
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L20.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Nantes",
+   "texte": "architecture"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L20.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "ENSA"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L20.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "école nationale supérieure d'architecture"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L20.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "archi",
+   "limite": 20
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L20.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "INSA Rennes",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L25.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "MIASHS",
+   "limite": 10
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L25.2"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "La Fémis"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L26.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "audiovisuel",
+   "limite": 10,
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L26.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "cinéma",
+   "limite": 5,
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L26.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "marketing digital",
+   "types": [
+    "titre_pro"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L29.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "gestion des entreprises",
+   "limite": 10,
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L29.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "DCG",
+   "limite": 20
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E15.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "Psychologie",
+   "limite": 20,
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E26.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "masso-kinésithérapie",
+   "limite": 20,
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E24.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapie",
+   "limite": 20,
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E24.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Villetaneuse",
+   "texte": "BUT informatique"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E23.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "informatique",
+   "limite": 5,
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E27.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lens",
+   "texte": "BUT informatique",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 10,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-02.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lens",
+   "texte": "licence informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-02.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "BUT informatique Doua IUT Lyon 1",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "licence informatique Lyon 1",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Villeurbanne"
+   ],
+   "intitule_contient": "Informatique",
+   "limite": 20,
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "BUT informatique"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "licence informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 10,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "INSA",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "INSA Toulouse",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Toulouse"
+   ],
+   "intitule_contient": "INSA",
+   "limite": 20
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Toulouse"
+   ],
+   "intitule_contient": "ingénieur INSA",
+   "limite": 20,
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "EPITA",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-05.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Efrei",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Nantes"
+   ],
+   "intitule_contient": "informatique",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "math",
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Bordeaux",
+   "texte": "EFREI bachelor cyber"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "CIEL",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 60}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-10.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "CIEL",
+   "limite": 1,
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-10.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "licence informatique mathématiques appliquées accès santé",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Grenoble"
+   ],
+   "intitule_contient": "accès santé",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "orthophonie",
+   "limite": 50
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "orthophonie"
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kiné",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Toulouse"
+   ],
+   "intitule_contient": "STAPS",
+   "limite": 20,
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapie",
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-05.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kiné",
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-05.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapeute"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-05.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "psychomotricité Sorbonne"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "ISRP psychomotricité"
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "psychomotric",
+   "pres_de": "{\"commune\": \"Paris\", \"rayon_km\": 50}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "électroradiologie",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "imagerie médicale",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergothérapie",
+   "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-14.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "maïeutique"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-12.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "maïeutique sage-femme"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-12.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "diététique",
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 8,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-15.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "2e année",
+   "pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 60}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-11.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Nancy"
+   ],
+   "intitule_contient": "math",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-11.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapie",
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+   "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergothérapie",
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+   "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "masseur",
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+   "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergothérapeute",
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}",
+   "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "MIASHS",
+   "regions": [
+    "Hauts-de-France"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-03.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "sciences humaines",
+   "regions": [
+    "Hauts-de-France"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-03.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "licence maths PPPE Angers",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "Portail Mathématiques",
+   "limite": 50,
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lille",
+   "texte": "MPSI La Salle",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-05.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "portail maths accès santé Saint-Étienne",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "INSA",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "INSA Toulouse"
+  },
+  "occurrences": 8,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Villeurbanne",
+   "texte": "BUT informatique",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "licence informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Montpellier"
+   ],
+   "intitule_contient": "math",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Bordeaux"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-10.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "EFREI"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "cyber",
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 60}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "CIEL",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-10.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "CIEL",
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 60}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-20.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "orthophonie"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kiné",
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "STAPS",
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 30}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapie",
+   "limite": 50
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "masso",
+   "limite": 50
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "IFMK masso-kinésithérapie"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kiné",
+   "communes": [
+    "Toulouse"
+   ],
+   "limite": 20
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "maïeutique",
+   "limite": 50
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-12.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergothérapie",
+   "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}",
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-14.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "diététique",
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MPSI",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MP2I",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapie",
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergothérapie",
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 100}",
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapie",
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergothérapie",
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 300}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergothérapie",
+   "limite": 50
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "MIASHS"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-03.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lille",
+   "texte": "MIASHS"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-03.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "departements": [
+    "59",
+    "62"
+   ],
+   "intitule_contient": "économie",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-03.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Angers",
+   "texte": "licence maths PPPE",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lille",
+   "texte": "La Salle",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-05.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "double licence mathématiques informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-07.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "TSI",
+   "limite": 20,
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-08.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Saint-Étienne",
+   "texte": "portail maths accès santé",
+   "types": [
+    "las",
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lille",
+   "texte": "licence mathématiques",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-14.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "manipulateur",
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl:F-R12.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "imagerie",
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl:F-R12.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MPSI Le Parc",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl:F-NMAT-01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MP2I Le Parc",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl:F-NMAT-01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "IMA accès santé informatique mathématiques appliquées",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl:F-NINF-21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "departements": [
+    "972"
+   ],
+   "intitule_contient": "informatique",
+   "limite": 50
+  },
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-R06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "imagerie",
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-R12.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "licence mathématiques informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NINF-01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Clermont-Ferrand",
+   "texte": "mathématiques informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NINF-01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "mathématiques",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NINF-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "accès santé informatique mathématiques appliquées",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NINF-21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Saint-Martin-d'Hères",
+    "Grenoble"
+   ],
+   "intitule_contient": "Accès Santé",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NINF-21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "Portail Mathématiques",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NMAT-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Poitiers",
+   "texte": "PASS"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-HSAN-09.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Poitiers",
+   "texte": "Parcours d'accès santé"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-HSAN-09.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "électr",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "électr",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "électr",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 100}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Lyon"
+   ],
+   "intitule_contient": "INSA",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "INSA",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "DNMADE"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Toulouse"
+   ],
+   "intitule_contient": "informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L13.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Sciences Po Paris"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L17.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Dauphine",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Paris-Dauphine",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Université Paris-Dauphine"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "Gestion des entreprises et des administrations",
+   "limite": 10,
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Nantes"
+   ],
+   "intitule_contient": "architecture"
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L20.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "architecture",
+   "limite": 50
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L20.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "architecture"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L20.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "audiovisuel",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L26.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "cinéma",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L26.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "marketing",
+   "limite": 20,
+   "types": [
+    "titre_pro"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L29.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "données",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 150}",
+   "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L25.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "MIASHS",
+   "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L25.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ECG",
+   "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L25.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "comptabilité",
+   "limite": 30
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E15.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "paysage"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E25.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "paysagiste"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E25.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "STAPS",
+   "limite": 10,
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E24.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapie",
+   "limite": 15
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E24.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "orthophon",
+   "limite": 10
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E30.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "professionnelle",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E29.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "licence professionnelle"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E29.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "cyber",
+   "limite": 20
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "CIEL",
+   "limite": 20,
+   "tri": "{\"champ\": \"part_bac_pro\", \"sens\": \"desc\"}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-05.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "CIEL",
+   "limite": 20,
+   "tri": "{\"champ\": \"part_bac_pro_neobacheliers_bilan_final\", \"sens\": \"desc\"}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-05.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Béziers"
+   ],
+   "intitule_contient": "math",
+   "limite": 50
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-07.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "Mathématiques",
+   "pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 15}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-08.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "maïeutique",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 200}",
+   "tri": "{\"champ\": \"distance\", \"sens\": \"asc\"}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-06.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "informatique",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-12.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Montpellier"
+   ],
+   "intitule_contient": "double licence",
+   "session": "2025"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__gatef.jsonl:F-NINF-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "licence informatique maths appliquées IMA accès santé",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__gatef.jsonl:F-NINF-21.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "LAS licence accès santé",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__gatef.jsonl:F-NSAN-10.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Aubière",
+   "texte": "BUT informatique Aubière",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__vertical.jsonl:V-INF-01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Clermont-Ferrand",
+   "texte": "licence mathématiques informatique UCA",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__vertical.jsonl:V-INF-01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Montpellier"
+   ],
+   "intitule_contient": "math"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-07.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Beziers"
+   ],
+   "intitule_contient": "math"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-07.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "cybersécurité",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-05.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Bordeaux",
+   "texte": "BUT informatique",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-09.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Grenoble"
+   ],
+   "intitule_contient": "BCPST",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-08.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "informatique",
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 30}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-12.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "électrotechnique",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 50}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:L07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "maintenance systèmes",
+   "pres_de": "{\"commune\": \"Lille\", \"rayon_km\": 30}",
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:L07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "audiovisuel",
+   "limite": 5,
+   "types": [
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:L26.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "comptabilité",
+   "limite": 10
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:E15.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "DCG",
+   "limite": 10
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:E15.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "comptable",
+   "limite": 10
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:E15.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "paysag",
+   "limite": 20
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:E25.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Clermont-Ferrand",
+   "texte": "licence mathématiques et informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "EFREI",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Toulouse"
+   ],
+   "intitule_contient": "INSA",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Bordeaux",
+   "texte": "EFREI bachelor cybersécurité"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "mathématiques",
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-15.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "cybersécurité",
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-20.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "licence accès santé informatique mathématiques appliquées",
+   "commune": "Grenoble",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "orthophonie",
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 150}"
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "orthophoniste"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "orthophoniste"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "imagerie médicale",
+   "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-07.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "psychomotricité Sorbonne",
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "ISRP psychomotricité",
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "Institut supérieur de rééducation psychomotrice",
+   "types": [
+    "diplome_sante"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "psychomotric",
+   "limite": 20
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-08.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kiné",
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "STAPS",
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapie",
+   "limite": 10
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-05.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergothérapie",
+   "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 100}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-14.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Rouen",
+   "texte": "ergothérapie"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-14.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergothérapeute",
+   "pres_de": "{\"commune\": \"Rouen\", \"rayon_km\": 150}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-14.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Rouen",
+   "texte": "Institut de formation en ergothérapie"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-14.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "kinésithérapie",
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ergothérapie",
+   "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-20.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Angers",
+   "texte": "licence maths PPPE"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Angers"
+   ],
+   "intitule_contient": "professorat des écoles",
+   "limite": 20
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "departements": [
+    "59",
+    "62"
+   ],
+   "intitule_contient": "MIASHS"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-03.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "departements": [
+    "59",
+    "62"
+   ],
+   "intitule_contient": "sciences humaines",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-03.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lille",
+   "texte": "La Salle"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-05.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Saint-Étienne",
+   "texte": "portail maths accès santé",
+   "types": [
+    "las"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Leconte de Lisle prépa",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "journalisme",
+   "limite": 20
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier0/v2e6__g6.jsonl:G6-HOR-01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "presse",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier0/v2e6__g6.jsonl:G6-HOR-01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "média",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier0/v2e6__g6.jsonl:G6-HOR-01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "departements": [
+    "59"
+   ],
+   "intitule_contient": "informatique",
+   "limite": 50
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl:F-R04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "double licence mathématiques informatique Paris Cité",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl:F-NMAT-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Paris",
+   "texte": "portail mathématiques informatique Paris Cité",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl:F-NMAT-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "informatique mathématiques appliquées accès santé IMA",
+   "types": [
+    "las",
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl:F-NINF-21.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Limoges",
+   "texte": "PASS Limoges",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl:F-HSAN-21.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "TSI",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-CUR-02.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "électroradiologie",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-SAN-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "imagerie médicale",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-SAN-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "pilote",
+   "limite": 20
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-HOR-02.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "théâtre",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-HOR-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "art dramatique",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-HOR-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "spectacle",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-HOR-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "dramatique",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-HOR-05.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "électroradiologie",
+   "limite": 50
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-SAN-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "aéronautique",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-02.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "aviation",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-02.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ENAC",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-02.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "musique",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-04.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "conservatoire",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-04.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "journalisme"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Institut National des Sciences Appliquées Lyon"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "psych",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L09.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "DNMADE",
+   "limite": 20
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "arts plastiques",
+   "limite": 20,
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "Langues étrangères appliquées",
+   "limite": 5,
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L19.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Dauphine éco-gestion",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "Dauphine",
+   "limite": 20,
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L16.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "aéronautique",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L23.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "aero",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L23.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "ENSAI",
+   "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 50}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L25.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "MIASHS",
+   "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L25.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "économique et commerciale",
+   "pres_de": "{\"commune\": \"Rennes\", \"rayon_km\": 100}",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L25.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "math",
+   "pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/palier0/v2f__g5.jsonl:G5-08.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "biolog",
+   "pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 10}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/palier0/v2f__g5.jsonl:G5-08.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "informatique",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Dijon\", \"rayon_km\": 100}",
+   "types": [
+    "licence",
+    "cupge",
+    "cpge",
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl:G5-04.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Montpellier"
+   ],
+   "intitule_contient": "math",
+   "limite": 50
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl:G5-07.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "mathématiques",
+   "limite": 50,
+   "pres_de": "{\"commune\": \"Grenoble\", \"rayon_km\": 30}",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl:G5-08.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "maïeutique",
+   "limite": 20,
+   "pres_de": "{\"commune\": \"Clermont-Ferrand\", \"rayon_km\": 150}"
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl:G5-06.2"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "sage",
+   "limite": 50
+  },
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl:G5-06.2"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Nantes",
+   "texte": "licence informatique Nantes",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl:F-NINF-07.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Nantes",
+   "texte": "BUT informatique Nantes",
+   "types": [
+    "but"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl:F-NINF-07.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "mathématiques et informatique",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl:F-NINF-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Poitiers",
+   "texte": "PASS santé",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl:F-HSAN-09.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "Institut national des sciences appliquées",
+   "types": [
+    "ecole_ingenieur"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-04.1"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "licence informatique Lyon 1",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "bachelor cybersécurité EFREI Bordeaux"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "cyber",
+   "regions": [
+    "Nouvelle-Aquitaine"
+   ],
+   "types": [
+    "but",
+    "bts"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-10.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Montpellier"
+   ],
+   "intitule_contient": "double",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Grenoble",
+   "texte": "licence informatique mathématiques appliquées accès santé",
+   "types": [
+    "licence",
+    "las"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-21.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "PASS Lille",
+   "types": [
+    "pass"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-02.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Montpellier",
+   "texte": "orthophonie"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-06.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "psychomotricité Sorbonne"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-08.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "texte": "Institut supérieur de rééducation psychomotrice"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-08.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "psychomotric",
+   "limite": 50
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-08.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "apprentissage": true,
+   "intitule_contient": "psychomotric",
+   "limite": 50
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-08.1"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "filieres": [
+    "Génie biologique"
+   ],
+   "intitule_contient": "diététique",
+   "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 50}"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-15.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MPSI au Parc",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-01.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Lyon",
+   "texte": "MP2I au Parc",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-01.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Paris"
+   ],
+   "intitule_contient": "Double licence - Informatique / Mathématiques",
+   "types": [
+    "licence"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-04.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Angers"
+   ],
+   "intitule_contient": "professorat"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-06.0"
+ },
+ {
+  "nom": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "TSI",
+   "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 100}",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-08.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Saint-Denis de La Réunion",
+   "texte": "Leconte de Lisle",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-10.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Saint-Denis",
+   "texte": "Leconte de Lisle",
+   "types": [
+    "cpge"
+   ]
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-10.0"
+ },
+ {
+  "nom": "trouver_formation",
+  "arguments": {
+   "commune": "Saint-Étienne",
+   "texte": "portail maths accès santé"
+  },
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-15.0"
+ }
+]
