@@ -16,7 +16,35 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
-## 13/10/2026, ~17h40 Paris : CHECKPOINT avant /clear, banc v2j puis v2k JOUÉ, verdict ÉCHEC (D1b), rien en prod
+## 13/10/2026, ~20h15 Paris : banc v2l JOUÉ et JUGÉ, verdict RÉUSSI selon la REGLE figée, rien en prod
+
+**Suite attendue : proposition de prod de la v2l à Matteo, via Jarvis ; aucun geste de prod sans son go.**
+
+- **Où** : worktree `~/projets/OrientIA-wt-fiches`, branche `feat/v2-forme-routeur-reperes`, poussée (tête : le commit de
+  ce checkpoint). Dépôt PRIVATE. Aucune PR de code ouverte ; PR docs #270 (erratum LIMITES) toujours à merger sur go.
+- **Version servie par ce code : v2l** (`src/api/v2.py`, `ATTENDU_V2L` : code d10e3f72768e, prompt v7.1 e1c46652af9e,
+  base 8f1827b322de et corpus d23a444806cd de la v2j ; la v2k refuse de démarrer). Canary
+  (`docs/prod/empreintes_attendues.json`) à v2l. Suite complète : 4 806 verts, 0 échec.
+- **Lot v2l** (ordre 2026-10-13-1305, Matteo 12368, décisions de Jarvis) : consigne v7.1 (3bc80f7b, la cible de 150 à
+  250 mots remplacée par « complète sur la question posée, brève sur le reste ; la brièveté porte sur ce qu'on écrit,
+  jamais sur ce qu'on cherche », plus un principe de recherche) ; période d'un montant lue dans sa proposition
+  (88db754d, ISRP) ; note de date calculée par le code (a7aca8e7, `ORIENTIA_DATE_FIGEE` pour un banc, jamais en prod) ;
+  contrôle des absences, fiches trouvées non lues et absence d'une valeur (fb5e69f3) ; version v2l (a31b1272).
+  BACKLOG B88 à B93.
+- **Banc** : `results/multiversion/2026-10-13_recette_v2l/`, REGLE figée ae48501b (plafond 7,00 USD, date figée
+  2026-10-13), GO Matteo 12380 puis 12390 pour le juge. Génération 143/143, 0 erreur, 5,97 USD (vertical 5,11, lot v2
+  0,86) ; contrôles `controles_code_v2l.json` ; juge Sonnet 5.5 medium, 192 tâches ; rapport `rapport_recette_v2l.json`.
+- **Verdict RÉUSSI** : D1a v2l 1 erreur hors recouvrement contre v2i 2 ; D1b références 4,11 contre 3,90 (+0,215) ;
+  dérive non déclenchée (v2i 3,99 contre 3,98) ; D2 à D6 tenus, D5 à la lecture (`lecture_D5.json`, B91) ; lisibilité
+  améliorée (300 mots en médiane contre 383). Erreurs v2l classées P2 : V-SAN-19.1 (Beaune, B93), V-MAT-12.0 (CUPGE,
+  sans outil). Coût de la v7.1 : +22 % par rapport à la v2i sur le vertical.
+- **Pour la prod** (à préparer sur go) : la base est NEUVE depuis la v2j (`data/embeddings/base_c_20261013_v2j/`) :
+  envoi sur le volume et variable `ORIENTIA_BASE_C_PATH` avant le merge, comme les lots à base neuve ; témoin d'image
+  (prompt v7.1 dans le Dockerfile et `.dockerignore`, déjà fait) ; canary à v2l.
+- La permission `railway run -p a6e661aa-... -e production -s orientia-api` est dans `~/projets/.claude/settings.local.json`
+  (Matteo 12384) : lecture de l'environnement de prod pour les bancs, jamais de déploiement.
+
+## 13/10/2026, ~17h40 Paris : CHECKPOINT avant /clear, banc v2j puis v2k JOUÉ, verdict ÉCHEC (D1b), rien en prod (remplacé par l'entrée ci-dessus)
 
 **Suite décidée par Matteo (Telegram 12368, reco de Jarvis)** : prompt v7.1 (garde la voix A, retire la cible 150-250
 mots, remplacée par « complète sur la question posée : toutes les formations et chiffres qui y répondent ; courte sur le
