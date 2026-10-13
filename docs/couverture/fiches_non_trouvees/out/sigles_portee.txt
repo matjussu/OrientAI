@@ -1,0 +1,58 @@
+sigles tirés de la base : 50 ; absents de sigles.json : 49
+  AIDN     applications interactives donnees numeriques                           fiches    1, introuvables par le sigle    0
+  APAS     activites physiques adaptees sante                                     fiches    1, introuvables par le sigle    0
+  ARIAS    applications reparties intelligence artificielle securite              fiches    1, introuvables par le sigle    0
+  ATAL     apprentissage traitement automatique langue                            fiches    1, introuvables par le sigle    0
+  BCST     biologie chimie sciences terre                                         fiches   57, introuvables par le sigle   55
+  BIM      bio informatique modelisation                                          fiches    1, introuvables par le sigle    0
+  BOE      biologie organismes environnement                                      fiches    2, introuvables par le sigle    1
+  CDL      conception dispositifs ludiques                                        fiches    1, introuvables par le sigle    0
+  CMI      cursus master ingenierie                                               fiches   12, introuvables par le sigle    0
+  CPN      creation projets numeriques                                            fiches    1, introuvables par le sigle    0
+  CSV      chimie sciences vie                                                    fiches    8, introuvables par le sigle    7
+  DSC      donnees sytemes connectes                                              fiches    1, introuvables par le sigle    0
+  DSMS     data science modelisation statistique                                  fiches    1, introuvables par le sigle    0
+  FSI      fiabilite securite informatique                                        fiches    1, introuvables par le sigle    0
+  GIG      geometrie informatique graphique                                       fiches    1, introuvables par le sigle    0
+  IAAA     intelligence artificielle apprentissage automatique                    fiches    3, introuvables par le sigle    2
+  IAN      ingenierie affaires numeriques                                         fiches    1, introuvables par le sigle    0
+  IDL      ingenierie developpement logiciel                                      fiches    1, introuvables par le sigle    0
+  IDP      ingenierie donnees protection                                          fiches    1, introuvables par le sigle    0
+  IHM      interactions homme machine                                             fiches    2, introuvables par le sigle    0
+  IMA      informatique mathematiques application                                 fiches    7, introuvables par le sigle    3
+  IMD      informatique mathematiques discretes                                   fiches    1, introuvables par le sigle    0
+  IMSA     ingenierie mathematique sciences actuarielles                          fiches    2, introuvables par le sigle    0
+  ISADS    ingenierie statistique actuariat data science                          fiches    1, introuvables par le sigle    0
+  ISI      ingenierie statistique informatique                                    fiches    3, introuvables par le sigle    2
+  ITN      ingenierie transformation numerique                                    fiches    1, introuvables par le sigle    0
+  MAEF     mathematiques appliquees economie finance                              fiches    3, introuvables par le sigle    2
+  MASS     mathematiques appliquees sciences sociales                             fiches   62, introuvables par le sigle   61
+  MFA      mathematiques fondamentales appliquees                                 fiches    6, introuvables par le sigle    5
+  MIAGE    methodes informatiques appliquees gestion entreprises                  fiches   41, introuvables par le sigle    2
+  MIASHS   mathematiques informatique appliquees sciences humaines sociales       fiches   61, introuvables par le sigle   35
+  MIDL     mathematiques informatique double licence                              fiches    6, introuvables par le sigle    5
+  MMS      mathematiques modelisation simulation                                  fiches    3, introuvables par le sigle    2
+  MPC      mathematiques physique chimie                                          fiches   20, introuvables par le sigle   11
+  ORO      optimisation recherche operationnelle                                  fiches    4, introuvables par le sigle    3
+  PCAV     prepa concours agro veto                                               fiches    1, introuvables par le sigle    0
+  PCMM     physique chimie mecanique mathematiques                                fiches    4, introuvables par le sigle    0
+  PCST     physique chimie sciences terre                                         fiches    3, introuvables par le sigle    1
+  PCSTM    physique chimie sciences terre mecanique                               fiches    1, introuvables par le sigle    0
+  PPPE     parcours preparatoire professorat ecoles                               fiches   11, introuvables par le sigle    0
+  RSSI     responsable securite systemes information                              fiches    1, introuvables par le sigle    0
+  SAR      systemes applications repartis                                         fiches    1, introuvables par le sigle    0
+  SESI     systemes electroniques systemes informatiques                          fiches    1, introuvables par le sigle    0
+  SID      sciences ingenierie donnees                                            fiches    5, introuvables par le sigle    2
+  SSD      statistique science donnees                                            fiches    5, introuvables par le sigle    4
+  SSIR     securite systemes information reseaux                                  fiches    1, introuvables par le sigle    0
+  STAPS    sciences techniques activites physiques sportives                      fiches   68, introuvables par le sigle   50
+  STL      science technologie logiciel                                           fiches    1, introuvables par le sigle    0
+  STRI     services telecoms reseaux infrastructures                              fiches    1, introuvables par le sigle    0
+
+appels archivés (uniques) portant un sigle absent de la table, rejoués sur main :
+  MIASHS   appels  11, occurrences  26, sans fiche en toutes lettres  11, gagnent des fiches par la forme longue  11 (84 fiches)
+  STAPS    appels   6, occurrences  13, sans fiche en toutes lettres   6, gagnent des fiches par la forme longue   6 (36 fiches)
+  PPPE     appels   4, occurrences   9, sans fiche en toutes lettres   4, gagnent des fiches par la forme longue   3 (10 fiches)
+  IMA      appels   5, occurrences   7, sans fiche en toutes lettres   5, gagnent des fiches par la forme longue   2 (4 fiches)
+
+témoin V-MAT-03.0 (MIASHS, 59, doit rater psup:7044 et 7089) : VERT
