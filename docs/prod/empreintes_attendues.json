@@ -3,11 +3,11 @@
   "url": "https://orientia-api-production.up.railway.app",
   "v2": {
     "ok": true,
-    "version": "v2j",
+    "version": "v2k",
     "modele": "zai-glm-5-3",
     "serveur": "https://api.eu.mistral.ai",
     "prompt_fichier_sha": "2bd4e134727d",
-    "src_v2_sha": "20043fb9764f",
+    "src_v2_sha": "d590950cd67d",
     "base_sha_fichier": "8f1827b322de",
     "base_empreinte": "8b2cd7faadd4",
     "corpus_sha": "d23a444806cd"

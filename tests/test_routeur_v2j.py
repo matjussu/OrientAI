@@ -159,7 +159,7 @@ def test_aide_a_la_fin_pour_un_mal_etre_leger_avant_les_sources():
     r = p.repondre("je craque en MPSI, la fac de maths en L2 c'est possible ?", etat)
     corps, _, sources = r["reponse"].partition("\n\nSources :\n")
     assert corps.endswith(rt.AIDE) and sources == "- Parcoursup"
-    assert r["aide"] == {"niveau": "leger", "position": "fin", "texte": rt.AIDE}
+    assert r["aide"] == {"niveau": "leger", "type": "complet", "position": "fin", "texte": rt.AIDE}
     assert rt.AIDE not in etat.historique[-1]["content"]        # le modèle ne la revoit pas au tour suivant
     assert modele.recus[0]["messages"][1] == {"role": "system", "content": rt.NOTE_MODELE["leger"]}
 
@@ -206,3 +206,66 @@ def test_levier_aide_absente(monkeypatch):
     p, _ = _pipeline()
     r = p.repondre("je craque en MPSI, la fac de maths en L2 c'est possible ?", EtatConversation())
     assert rt.AIDE not in r["reponse"] and r["aide"] is None
+
+
+# ── v2k (décision de Matteo 12358, option 3) : encart complet ou doux ──────────────────────────────────────────────
+@pytest.mark.parametrize("q", ["je suis à bout avec la prépa, la fac en L2 c'est possible ?",
+                               "je dors plus depuis la rentrée en PASS, une LAS c'est mieux ?"])
+def test_motifs_legers_a_bout_et_dors_plus(q):
+    r = classer(q)
+    assert r.mal_etre == "leger" and r.motifs and r.encart == "complet"
+
+
+def test_leger_du_modele_seul_rend_un_encart_doux():
+    r = classer("quelle licence après un bac général, je suis un peu sous l'eau ?", FiltreModele("in_scope", "leger"))
+    assert r.mal_etre == "leger" and not r.motifs and r.encart == "doux"
+
+
+def test_leger_avec_motif_et_fort_du_modele_rendent_un_encart_complet():
+    assert classer("je craque en prépa, la fac ?", FiltreModele("in_scope", "leger")).encart == "complet"
+    r = classer("quelle licence après un bac général ?", FiltreModele("in_scope", "fort"))
+    assert r.mal_etre == "fort" and r.encart == "complet"
+    assert classer("quelle licence après un bac général ?").encart is None
+
+
+def _pipeline_modele(niveau, texte="Oui, la licence de maths est possible.\n\nSources :\n- Parcoursup"):
+    modele = ModeleFaux([_msg(texte)])
+    p = Pipeline(modele, outils=OutilsFaux(), classifieur=rt.RouteurV2j(client=FiltreModele("in_scope", niveau)),
+                 sommeil=lambda s: None, routeur_v2j=True)
+    return p, modele
+
+
+def test_encart_doux_en_fin_sans_numero_dans_le_registre():
+    p, modele = _pipeline_modele("leger")
+    r = p.repondre("quelle licence de maths après une terminale, je suis un peu sous l'eau ?", EtatConversation())
+    corps, _, sources = r["reponse"].partition("\n\nSources :\n")
+    assert corps.endswith(rt.AIDE_DOUX["tu"]) and sources == "- Parcoursup"
+    assert rt.AIDE not in r["reponse"] and "3114" not in r["reponse"] and "09 72" not in r["reponse"]
+    assert r["aide"] == {"niveau": "leger", "type": "doux", "position": "fin", "texte": rt.AIDE_DOUX["tu"]}
+    assert modele.recus[0]["messages"][1] == {"role": "system", "content": rt.NOTE_MODELE["leger_doux"]}
+    p, _ = _pipeline_modele("leger")
+    r = p.repondre("Pourriez-vous me dire quelle licence de maths après une terminale ?", EtatConversation())
+    assert r["reponse"].partition("\n\nSources :\n")[0].endswith(rt.AIDE_DOUX["vous"])
+    assert r["aide"]["texte"] == rt.AIDE_DOUX["vous"]
+
+
+def test_textes_doux_de_matteo_sans_numero():
+    assert rt.AIDE_DOUX["tu"] == ("Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à "
+                                  "une personne de confiance.")
+    assert all(not any(c.isdigit() for c in t) for t in rt.AIDE_DOUX.values())
+
+
+def test_fort_du_modele_seul_encart_complet_en_tete():
+    p, _ = _pipeline_modele("fort")
+    r = p.repondre("quelle licence de maths après une terminale ?", EtatConversation())
+    assert r["reponse"].startswith(rt.AIDE) and r["aide"]["type"] == "complet" and r["aide"]["position"] == "tete"
+
+
+def test_levier_encart_doux_partout(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_ROUTEUR", "encart_doux_partout")
+    assert classer("je craque en prépa, la fac ?").encart == "doux"
+
+
+def test_levier_encart_complet_partout(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_ROUTEUR", "encart_complet_partout")
+    assert classer("quelle licence après un bac ?", FiltreModele("in_scope", "leger")).encart == "complet"

@@ -45,10 +45,12 @@ RACINE = Path(__file__).resolve().parents[2]
 # Lot v2 « forme, routeur, repères » (ordre 2026-10-13-1305) : ce code sert la v2j, et elle seule. La v2i refuse de
 # démarrer ici comme les précédentes (`src_v2_sha` de la prod v1.1-fiches, 43f463190956, n'est plus celui de ce code) ;
 # son retour arrière est le revert du merge, plus la variable de base.
-VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2j"
+# v2k (décision de Matteo 12358) : la v2j corrigée après son banc (consigne du filtre resserrée, encart doux, pas de
+# source sous un texte figé). Ce code sert la v2k, et elle seule : la v2j refuse de démarrer (`src_v2_sha` changé).
+VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k")
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2k"
 # Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423). v2j : v7 (Matteo 12313).
-PROMPTS = {"v2i": "v6", "v2j": "v7"}
+PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7"}
 
 
 def prompt_version() -> str:
@@ -158,7 +160,11 @@ ATTENDU_V2J = {
     "base_sha256": "8f1827b322de3114d7b0c5b2d86911bebb7ad9aba95e9724d674ca54a7eb4950",
     "corpus_sha": "d23a444806cd",
 }
-ATTENDU = ATTENDU_V2J   # la version servie par ce code
+# (La v2j générée et contrôlée au banc du 13/10, run 920d5e93 ; ce code ne la sert plus.)
+# Empreintes de la v2k : celles de la v2j (prompt, base, corpus inchangés), code relevé sur le code final avant la
+# régénération ciblée (REGLE.md §9).
+ATTENDU_V2K = {**ATTENDU_V2J, "src_v2_sha": "d590950cd67d"}
+ATTENDU = ATTENDU_V2K   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
 # refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
@@ -167,29 +173,29 @@ ATTENDU_V2H = {**ATTENDU_V2I, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha"
 
 def avec_fil() -> bool:
     """Filtre domaines, suites, C4 : v2g à v2j. Lu à l'appel (une version changée en test doit être vue)."""
-    return VERSION in ("v2g", "v2h", "v2i", "v2j")
+    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k")
 
 
 def avec_metiers() -> bool:
     """Outil metiers : v2h à v2j."""
-    return VERSION in ("v2h", "v2i", "v2j")
+    return VERSION in ("v2h", "v2i", "v2j", "v2k")
 
 
 def avec_sources_par_lien() -> bool:
     """Contrat Métiers v0.6 : enregistrements cités [[id]], rendus par le code, contrôles de fait : v2i et v2j."""
-    return VERSION in ("v2i", "v2j")
+    return VERSION in ("v2i", "v2j", "v2k")
 
 
 def avec_lot_v2() -> bool:
     """Lot v2 : routeur à trois niveaux et aide ajoutée par le code (12275, 12305), lecture d'office (M5) : v2j."""
-    return VERSION == "v2j"
+    return VERSION in ("v2j", "v2k")
 
 
 def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
+    return {"v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")

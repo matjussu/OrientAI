@@ -593,6 +593,7 @@ class Pipeline:
         if self.routeur_v2j:
             trace["filtre"]["mal_etre"] = getattr(scope, "mal_etre", "aucun")
             trace["filtre"]["motifs"] = list(getattr(scope, "motifs", ()))
+            trace["filtre"]["encart"] = getattr(scope, "encart", None)      # v2k (12358) : complet ou doux
         trace["latence_s"]["filtre"] = round(time.time() - t0, 2)
         if scope.label != "in_scope":
             return self._fin(message, scope.pre_written_response, etat, trace, t0, court_circuit=True)
@@ -617,7 +618,8 @@ class Pipeline:
         niveau = (trace.get("filtre") or {}).get("mal_etre", "aucun") if self.routeur_v2j else "aucun"
         if niveau != "aucun":
             from src.v2.routeur import NOTE_MODELE
-            msgs.insert(1, {"role": "system", "content": NOTE_MODELE[niveau]})
+            doux = (trace.get("filtre") or {}).get("encart") == "doux"
+            msgs.insert(1, {"role": "system", "content": NOTE_MODELE["leger_doux" if doux else niveau]})
         compteur = {"outils": 0}
         brouillon = self._substituer_r2(self._boucle(msgs, etat, trace, compteur, on_etape), etat, trace)
         trace["brouillons"].append(brouillon)
@@ -836,9 +838,10 @@ class Pipeline:
         if self.routeur_v2j and not court_circuit:
             # Après toute vérification et tout rendu : l'aide n'est ni vérifiée ni réécrite, et l'historique rejoué au
             # modèle ne la contient pas (il ne la recopierait pas au tour suivant).
-            from src.v2.routeur import champ_aide, placer_aide
+            from src.v2.routeur import champ_aide, placer_aide, registre
             niveau = (trace.get("filtre") or {}).get("mal_etre", "aucun")
-            affichee, aide = placer_aide(reponse, niveau), champ_aide(niveau)
+            type_encart, reg = (trace.get("filtre") or {}).get("encart") or "complet", registre(message)
+            affichee, aide = placer_aide(reponse, niveau, type_encart, reg), champ_aide(niveau, type_encart, reg)
             trace["aide"] = aide
         trace["court_circuit"] = court_circuit
         trace["profil_apres"] = etat.profil.pour_le_modele()

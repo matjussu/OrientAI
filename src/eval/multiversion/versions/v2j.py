@@ -15,6 +15,7 @@ PART_ERREURS_MAX = 0.10
 
 class V2J(V2I):
     nom = "v2j"
+    version_exigee = "v2j"
 
     def __init__(self):
         import threading
@@ -22,8 +23,9 @@ class V2J(V2I):
         from src.api import v2 as sv2
         from src.v2 import connaissance as kn
         from src.v2.pipeline import MODELE, MODELE_FILTRE
-        if sv2.VERSION != "v2j":
-            raise SystemExit(f"ORIENTIA_V2_VERSION={sv2.VERSION!r} : la version v2j du lanceur ne joue que la v2j")
+        if sv2.VERSION != self.version_exigee:
+            raise SystemExit(f"ORIENTIA_V2_VERSION={sv2.VERSION!r} : la version {self.nom} du lanceur ne joue que la "
+                             f"{self.version_exigee}")
         self.service = sv2.demarrer()      # V2Indisponible si une empreinte diffère d'ATTENDU_V2J
         self.modele = MODELE
         self.modeles = [MODELE, MODELE_FILTRE, kn.MODELE_EMBED]

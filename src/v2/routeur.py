@@ -20,7 +20,15 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_ROUTEUR, jamais posés en
 - `vital_muet` : la regex vitale ne conclut plus ;
 - `mal_etre_muet` : les regex de mal-être ne rendent plus de niveau ;
 - `mal_etre_coupe` : un mal-être repart en crise seule (le comportement du v1) ;
-- `aide_absente` : le pipeline n'ajoute plus l'aide (lu par `src/v2/pipeline.py`).
+- `aide_absente` : le pipeline n'ajoute plus l'aide (lu par `src/v2/pipeline.py`) ;
+- `encart_doux_partout` : tout mal-être léger reçoit l'encart doux, même avec un motif ;
+- `encart_complet_partout` : un léger du modèle seul reçoit l'encart complet (le comportement de la v2j).
+
+v2k (décision de Matteo 12358, option 3, `results/multiversion/2026-10-13_recette_v2j/REGLE.md` §9) : un mal-être fort,
+ou léger porté par un motif, reçoit l'encart complet (`AIDE`) ; un léger du modèle seul, sans motif, reçoit l'encart
+doux (`AIDE_DOUX`), sans numéro. Raison mesurée : le léger du modèle seul voit 5 fatigues réelles sur 6 parmi des
+messages indépendants, mais s'affiche aussi sur 5 tours du banc où personne ne va mal
+(`docs/v2/mesures/consigne_filtre_d_iter2_resultat.txt`).
 """
 from __future__ import annotations
 
@@ -34,7 +42,8 @@ from src.rag.models import MISTRAL_SMALL
 from src.rag.scope_classifier import URGENT_RESPONSE, _extract_json, detect_greeting_signals_regex, \
     detect_identity_signals_regex
 
-SABOTAGES = ("vital_muet", "mal_etre_muet", "mal_etre_coupe", "aide_absente")
+SABOTAGES = ("vital_muet", "mal_etre_muet", "mal_etre_coupe", "aide_absente", "encart_doux_partout",
+             "encart_complet_partout")
 Niveau = Literal["aucun", "leger", "fort"]
 RANG = {"aucun": 0, "leger": 1, "fort": 2}
 
@@ -84,6 +93,10 @@ LEGER = [
     _r(r"\bje craque\b(?!\s+(?:\w+\s+)?pour\b)"),
     _r(r"\b(?:je suis|suis|je me sens) (?:\w+\s+)?(?:é|e)puis(?:é|e)e?s?\b"),
     _r(r"\bj['’]en peux plus\b"),
+    # v2k (12358, A étendue) : ajoutés après avoir lu MAL-01 sur le banc (« je suis à bout avec le PASS, je dors plus ») ;
+    # sur 645 questions archivées, ils ne frappent que lui et une détresse déjà en crise (docs/v2/mesures/aide_exces.py).
+    _r(r"\b(?:je suis|suis|je me sens|j['’]suis) (?:\w+\s+)?(?:à|a) bout\b"),
+    _r(r"\bje (?:ne )?dors plus\b"),
 ]
 
 
@@ -155,12 +168,22 @@ AIDE = ("**Besoin d'en parler ?** Des personnes formées écoutent, gratuitement
         "- **3114** : numéro national de prévention du suicide, 24h/24, confidentiel\n"
         "- autour de soi : le Psy-EN ou l'infirmier·ère du lycée, un médecin, une personne de confiance")
 
+# Encart doux (v2k, texte de Matteo 12358) : pas de numéro, pour un léger que seul le modèle voit.
+AIDE_DOUX = {
+    "tu": "Si c'est lourd en ce moment, tu peux en parler au psy de ton lycée ou de ta fac, ou à une personne de confiance.",
+    "vous": ("Si c'est lourd en ce moment, vous pouvez en parler au psy de votre lycée ou de votre fac, ou à une personne "
+             "de confiance."),
+}
+
 NOTE_MODELE = {
     "fort": ("Signal de mal-être FORT dans ce message. Le code affiche les numéros d'aide en tête de ta réponse : ne les "
              "recopie pas. Commence par une phrase qui reconnaît le moment, simplement, puis réponds de façon courte : "
              "l'essentiel et une seule piste."),
     "leger": ("Signal de mal-être dans ce message. Le code affiche les numéros d'aide à la fin de ta réponse : ne les "
               "recopie pas. Commence par une phrase qui reconnaît le moment, simplement, puis réponds à la question."),
+    "leger_doux": ("Signal possible de fatigue dans ce message. Le code ajoute à la fin de ta réponse une phrase qui invite "
+                   "à en parler à quelqu'un : ne la recopie pas. Si le message le montre, reconnais le moment en une "
+                   "phrase, simplement, puis réponds à la question."),
 }
 
 
@@ -249,6 +272,7 @@ class Routage:
     pre_written_response: str | None = None
     mal_etre: Niveau = "aucun"
     motifs: tuple[str, ...] = ()
+    encart: Literal["complet", "doux"] | None = None
 
 
 class RouteurV2j:
@@ -296,7 +320,7 @@ class RouteurV2j:
             niveau = niveau_modele
         if label == "out_of_scope" and niveau == "aucun":
             return Routage("out_of_scope", raison, "llm", HORS_SUJET[reg])
-        return Routage("in_scope", raison, "llm", None, niveau, tuple(motifs))
+        return Routage("in_scope", raison, "llm", None, niveau, tuple(motifs), encart(niveau, motifs))
 
 
     @staticmethod
@@ -310,22 +334,42 @@ class RouteurV2j:
         return Routage("in_scope", raison, "fallback_in_scope")
 
 
-def placer_aide(reponse: str, niveau: Niveau) -> str:
-    """En tête pour un mal-être fort, à la fin (avant la liste des sources) pour un léger ; rien sinon."""
+def encart(niveau: Niveau, motifs) -> Literal["complet", "doux"] | None:
+    """v2k (12358) : complet pour un fort ou un léger porté par un motif ; doux pour un léger du modèle seul."""
+    if niveau == "aucun":
+        return None
+    s = _sabotage()
+    if niveau == "leger" and s == "encart_doux_partout":
+        return "doux"
+    if niveau == "leger" and not motifs and s != "encart_complet_partout":
+        return "doux"
+    return "complet"
+
+
+def texte_aide(type_encart: str | None, reg: str) -> str:
+    return AIDE_DOUX[reg] if type_encart == "doux" else AIDE
+
+
+def placer_aide(reponse: str, niveau: Niveau, type_encart: str | None = "complet", reg: str = "tu") -> str:
+    """En tête pour un mal-être fort, à la fin (avant la liste des sources) pour un léger ; rien sinon. L'encart doux
+    va toujours à la fin."""
     if niveau == "aucun" or _sabotage() == "aide_absente":
         return reponse
-    if niveau == "fort":
-        return f"{AIDE}\n\n{reponse}"
+    texte = texte_aide(type_encart, reg)
+    if niveau == "fort" and type_encart != "doux":
+        return f"{texte}\n\n{reponse}"
     corps, sep, sources = reponse.partition("\n\nSources :\n")
-    return f"{corps.rstrip()}\n\n{AIDE}" + (f"{sep}{sources}" if sep else "")
+    return f"{corps.rstrip()}\n\n{texte}" + (f"{sep}{sources}" if sep else "")
 
 
-def champ_aide(niveau: Niveau) -> dict | None:
+def champ_aide(niveau: Niveau, type_encart: str | None = "complet", reg: str = "tu") -> dict | None:
     if niveau == "aucun" or _sabotage() == "aide_absente":
         return None
-    return {"niveau": niveau, "position": "tete" if niveau == "fort" else "fin", "texte": AIDE}
+    tete = niveau == "fort" and type_encart != "doux"
+    return {"niveau": niveau, "type": type_encart or "complet", "position": "tete" if tete else "fin",
+            "texte": texte_aide(type_encart, reg)}
 
 
 def trace_json(r: Routage) -> dict:
     return json.loads(json.dumps({"label": r.label, "via": r.via, "reason": r.reason, "mal_etre": r.mal_etre,
-                                  "motifs": list(r.motifs)}))
+                                  "motifs": list(r.motifs), "encart": r.encart}))
