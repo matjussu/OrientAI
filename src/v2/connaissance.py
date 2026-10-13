@@ -89,7 +89,7 @@ THEMES = {"T0": "Claire et Clairière : fonctionnement, données, sources", "T1"
           "T5": "diplômes, cursus et concours", "T6": "réorientation, passerelles, dispenses",
           "T7": "bourses et aides", "T8": "césure", "T9": "handicap, apprentissage, mobilité internationale"}
 STATUTS = {"en_vigueur": "en vigueur", "annonce": "ANNONCÉ, pas encore en vigueur", "abroge": "ABROGÉ"}
-SABOTAGES = ("seuil_ignore", "perime_muet", "embed_coupe", "repli_absent")
+SABOTAGES = ("seuil_ignore", "perime_muet", "embed_coupe", "repli_absent", "fiche_au_seuil")
 _VIDES = set("""le la les l de du des d un une et ou a au aux en pour par sur dans avec sans chez entre est sont etre
 avoir ai as avez ont que qui quoi quand comment combien pourquoi je j tu il elle on nous vous ils elles me m te t se s
 mon ma mes ton ta tes son sa ses notre votre leur leurs ce cet cette ces c ca cela y ne n pas plus faut peut peux
@@ -202,7 +202,8 @@ class Corpus:
         comportement (thème = filtre dur), gardé pour le rejeu du passage 1 (6 ter.9, 2) ; jamais servi."""
         termes = termes_requete(question)
         # Lot v2 : sections exclues AVANT tout classement (une section écartée ne décale pas la fusion des rangs).
-        exclues = self.masquees | (set() if theme == "T0" or demande_sur_claire(question) else self.t0)
+        sur_claire = theme == "T0" or demande_sur_claire(question)
+        exclues = self.masquees | (set() if sur_claire else self.t0)
         lex = [i for i in self._lexicale(termes, theme, theme_filtre) if i not in exclues]
         requis = min(2, len(termes)) if termes else 1
         nb = {i: sum(_contient(self._norm[i], t) for t in termes) for i in lex}
@@ -235,6 +236,14 @@ class Corpus:
             candidats = sorted(fusion, key=lambda i: (-fusion[i], self.par_id[i]["theme"] != theme, i))
             # Amendement v1.2 (6 ter.2) : en mixte, le cosinus seul décide de la pertinence ; le lexical classe.
             ordre = [i for i in candidats if seuil_ignore or cos_par[i] >= SEUIL_COSINUS]
+            if sur_claire and _sabotage() != "fiche_au_seuil":
+                # Lot v2 : une question sur Claire reçoit d'abord les 2 sections de la fiche les plus proches, SANS le
+                # seuil. Mesure du 13/10 (docs/v2/mesures/acces_v2_mixte.txt) : pour les 8 sondes sur Claire, la
+                # section attendue était la première au cosinus, mais entre 0,72 et 0,80, sous 0,82 (seuil réglé sur des
+                # questions de procédure) : 0 sur 8 rendues. Le seuil n'est pas touché ; c'est un routage, décidé par la
+                # question (motif `demande_sur_claire`) ou par le thème T0 demandé par le modèle.
+                fiche = sorted((i for i in self.t0 if i not in exclues), key=lambda i: -cos_par[i])[:2]
+                ordre = fiche + [i for i in ordre if i not in fiche]
         rendues = [self.par_id[i] for i in ordre if i not in exclues][:MAX_SECTIONS]
         jour = aujourdhui or dt.date.today()
         perimees = [s["id"] for s in rendues if _perimee(s, jour)]

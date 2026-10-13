@@ -96,3 +96,31 @@ def test_fiche_absente_d_une_question_de_procedure(corpus):
     for q in ("Comment demander une césure ?", "Par où on passe pour entrer en kiné ?", "Quand ouvre Parcoursup ?"):
         assert not any(s["id"].startswith("clairiere-fonctionnement") for s in corpus.chercher(q).sections), q
     assert corpus.chercher("Comment demander une césure ?", theme="T0").mode == "lexicale"   # T0 demandé : admise
+
+
+# ── mode servi (mixte) : une question sur Claire reçoit la fiche sans le seuil ─────────────────
+import numpy as np  # noqa: E402
+
+SONDES = Path("docs/v2/mesures/acces_v2_sondes.npz")
+
+
+def _vecteur(q):
+    z = np.load(SONDES)
+    return dict(zip(map(str, z["questions"]), z["vecteurs"]))[q]
+
+
+@pytest.mark.skipif(not SONDES.exists(), reason="vecteurs des sondes absents")
+def test_question_sur_claire_recoit_la_fiche_en_mode_mixte(monkeypatch):
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_V2", raising=False)
+    c = cn.Corpus(config_index="page")
+    q = "quelles données as-tu sur moi ?"
+    ids = [s["id"] for s in c.chercher(q, vecteur=_vecteur(q)).sections]
+    assert ids[:2] and all(i.startswith("clairiere-fonctionnement") for i in ids[:2])
+
+
+@pytest.mark.skipif(not SONDES.exists(), reason="vecteurs des sondes absents")
+def test_levier_fiche_au_seuil(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "fiche_au_seuil")
+    c = cn.Corpus(config_index="page")
+    q = "quelles données as-tu sur moi ?"
+    assert not c.chercher(q, vecteur=_vecteur(q)).sections       # sous 0,82 : rien, comme avant le routage

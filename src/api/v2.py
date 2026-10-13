@@ -42,10 +42,13 @@ RACINE = Path(__file__).resolve().parents[2]
 #   modifié depuis (B1, contre-vérification J du 07/10 : la v0.5 NON PRÊTE serait partie en prod sous le nom v2h) ;
 # - `v2g` et `v2f` refusent de même. Le retour arrière vers la v2h est le revert du merge (image de 97413b24), plus
 #   aucun repli par la seule variable. Toute autre valeur refuse de démarrer.
-VERSIONS = ("v2f", "v2g", "v2h", "v2i")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2i"
-# Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423).
-PROMPTS = {"v2i": "v6"}
+# Lot v2 « forme, routeur, repères » (ordre 2026-10-13-1305) : ce code sert la v2j, et elle seule. La v2i refuse de
+# démarrer ici comme les précédentes (`src_v2_sha` de la prod v1.1-fiches, 43f463190956, n'est plus celui de ce code) ;
+# son retour arrière est le revert du merge, plus la variable de base.
+VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j")
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2j"
+# Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423). v2j : v7 (Matteo 12313).
+PROMPTS = {"v2i": "v6", "v2j": "v7"}
 
 
 def prompt_version() -> str:
@@ -144,6 +147,16 @@ ATTENDU = {
     "corpus_sha": "fd3d2ac321f1",
 }
 ATTENDU_V2I = ATTENDU   # nom des bancs et des tests de la v2i, même objet
+# Empreintes de la v2j (lot v2, ordre 2026-10-13-1305) : prompt v7 validé par Matteo (12313), base NEUVE (salaires
+# InserSup de la promo 2022, canonique 8b2cd7faadd4, data/embeddings/base_c_20261013_v2j/ : contre 9b47, uniquement
+# des ajouts, docs/v2/mesures/diff_bases_9b47_v2j.txt), corpus avec la fiche et les repères. `src_v2_sha` et
+# `corpus_sha` sont relevés sur le code et le corpus finals du lot (tests/api/test_v2_route.py), avant le banc.
+ATTENDU_V2J = {
+    "src_v2_sha": "a-relever",
+    "prompt_fichier_sha": "2bd4e134727d",
+    "base_sha256": "8f1827b322de3114d7b0c5b2d86911bebb7ad9aba95e9724d674ca54a7eb4950",
+    "corpus_sha": "a-relever",
+}
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
 # refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
@@ -151,25 +164,30 @@ ATTENDU_V2H = {**ATTENDU, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha": "3
 
 
 def avec_fil() -> bool:
-    """Filtre domaines, suites, C4 : v2g, v2h et v2i. Lu à l'appel (une version changée en test doit être vue)."""
-    return VERSION in ("v2g", "v2h", "v2i")
+    """Filtre domaines, suites, C4 : v2g à v2j. Lu à l'appel (une version changée en test doit être vue)."""
+    return VERSION in ("v2g", "v2h", "v2i", "v2j")
 
 
 def avec_metiers() -> bool:
-    """Outil metiers : v2h et v2i."""
-    return VERSION in ("v2h", "v2i")
+    """Outil metiers : v2h à v2j."""
+    return VERSION in ("v2h", "v2i", "v2j")
 
 
 def avec_sources_par_lien() -> bool:
-    """Contrat Métiers v0.6 : enregistrements cités [[id]], rendus par le code, contrôles de fait : v2i seulement."""
-    return VERSION == "v2i"
+    """Contrat Métiers v0.6 : enregistrements cités [[id]], rendus par le code, contrôles de fait : v2i et v2j."""
+    return VERSION in ("v2i", "v2j")
+
+
+def avec_lot_v2() -> bool:
+    """Lot v2 : routeur à trois niveaux et aide ajoutée par le code (12275, 12305), lecture d'office (M5) : v2j."""
+    return VERSION == "v2j"
 
 
 def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
+    return {"v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -220,6 +238,8 @@ def verifier_empreintes(base: Path) -> dict:
     """Contrôle tout ce que le v2 lit avant de le servir. Lève `V2Indisponible` à la première différence."""
     if os.environ.get("ORIENTIA_SABOTAGE_V2"):
         raise V2Indisponible("ORIENTIA_SABOTAGE_V2 est posée : un levier de test ne doit jamais tourner en prod")
+    if os.environ.get("ORIENTIA_SABOTAGE_ROUTEUR"):
+        raise V2Indisponible("ORIENTIA_SABOTAGE_ROUTEUR est posée : un levier de test ne doit jamais tourner en prod")
     from src.v2 import connaissance as kn
     from src.v2 import prompt as prompts
     mesure = {"src_v2_sha": sha_src_v2(), "prompt_fichier_sha": prompts.SHAS_FICHIER[prompt_version()][:12]}
@@ -232,6 +252,13 @@ def verifier_empreintes(base: Path) -> dict:
     if erreurs:
         raise V2Indisponible(f"corpus de procédures en défaut : {erreurs[:3]}")
     mesure["corpus_sha"] = hashlib.sha256((kn.CORPUS_DEFAUT / "sections.jsonl").read_bytes()).hexdigest()[:12]
+    if avec_lot_v2():
+        # Matteo 12283 : le nombre de formations que cite la fiche « Comment je fonctionne » est celui de la base servie.
+        import sqlite3
+        with sqlite3.connect(f"file:{base}?mode=ro", uri=True) as con:
+            ecart = kn.ecart_compte_fiche(kn.Corpus(), con)
+        if ecart:
+            raise V2Indisponible(f"fiche « Comment je fonctionne » : {ecart}")
     ecarts = [f"{k} = {mesure[k][:12]} au lieu de {v[:12]}" for k, v in attendu().items() if mesure.get(k) != v]
     if ecarts and _sabotage() != "empreinte_ignoree":
         raise V2Indisponible("ce n'est pas le cerveau mesuré : " + " ; ".join(ecarts))
@@ -254,7 +281,8 @@ def fabrique_mistral(outils) -> Callable[[], tuple[Any, Any]]:
         client = ClientCompte(Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS))
         return client, Pipeline(client, outils=outils, prompt=prompt_version(), echeance_s=ECHEANCE_S, connaissance=True,
                                 conversation=True, fil=avec_fil(), metiers=avec_metiers(),
-                                sources_par_lien=avec_sources_par_lien())
+                                sources_par_lien=avec_sources_par_lien(), routeur_v2j=avec_lot_v2(),
+                                lecture_office=avec_lot_v2())
     return fabriquer
 
 
@@ -454,6 +482,9 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
         fin_tour = {"type": "done", "latency_ms": round((time.perf_counter() - t0) * 1000, 1), "conversation_id": cid,
                     "version": VERSION, "secours": trace.get("secours") or "aucun",
                     "court_circuit": bool(trace.get("court_circuit")), "verification": forme.verification(trace, texte)}
+        if avec_lot_v2():
+            # 12275, 12305 : l'aide ajoutée par le code (déjà dans le texte), aussi en champ pour le front (14/10).
+            fin_tour["aide"] = r.get("aide")
         if mesure_cout:
             # Fumée plafonnée (CONTRAT-prod, section 8) : le coût du tour, seulement pour qui le demande avec la clé.
             fin_tour["cout_usd"] = cout_usd(usage)
