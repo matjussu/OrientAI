@@ -154,3 +154,8 @@ qu'enregistré au run 920d5e93) :
 
 Si les critères ne tiennent pas : au plus 2 itérations de la consigne, puis repli sur A étendue (§7, conception), sans
 autre essai. Garde de coût de ces mesures : 0,10 USD facturés.
+
+Précisions du 13/10, avant l'itération 2 (Jarvis) : la garde de 0,10 USD vaut par itération. Le filtre n'est pas
+stable d'un tirage à l'autre malgré la température 0 : le témoin (consigne v2j rejouée) a redonné 14 des 16 excès, pas
+16 (`docs/v2/mesures/consigne_filtre_d_temoin_v2j.txt`). Le verdict D2 et D2bis de la recette est donc celui du tirage
+du run réel de régénération, pas celui de ces mesures sur le filtre seul.
