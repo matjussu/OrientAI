@@ -44,16 +44,24 @@ ramenées dans `src/v2` (commit 9006c735) pour que l'empreinte lue par `/health`
 - **Empreinte** : `src_v2_sha` **43f463190956**, relevé sur `git archive` de 9006c735 ; témoin : la même fonction
   redonne 027528e40667 sur `git archive` de main 62e3d0f6. `src/api/v2.py` (`ATTENDU`) et
   `docs/prod/empreintes_attendues.json` à jour ; base, prompt et corpus inchangés, aucune variable.
-- **Témoin d'image : non fait.** C: avait 5,5 Go libres au moment du build (seuil de la procédure : 15 Go) ; arrêt et
-  signalement à Jarvis. Le script est prêt (`temoin_image.py`, section 3).
-- **Témoins réels : non joués**, chiffrés et soumis à Jarvis (section 3).
+- **Témoin d'image : non fait.** C: avait 5,5 Go libres (seuil de la procédure : 15 Go), puis 12 Go après le retrait de
+  quatre worktrees fusionnés (fichiers ignorés sans copie ailleurs déplacés dans `~/sauvegardes/orientia-worktrees-2026-10-13/`).
+  Le script est prêt et vert hors conteneur (`temoin_image.py` : 6 cas verts, les 4 leviers rougissent).
+- **Témoins réels** (accord de Jarvis, garde 0,30 USD ; `results/multiversion/2026-10-13_temoins_fiches/`, code
+  3e3edbd2, `src_v2_sha` 43f463190956, base 9b47) : 2 tours, 0 erreur, **0,180 USD facturés**.
+  - V-INF-06.0 (M1) : 7 outils exécutés (le profil et 6 recherches), plafond non atteint ; le 7e appel
+    (`chercher_formations` à Villeurbanne) aurait été refusé sous l'ancien compte. Non discriminant sur le défaut
+    d'origine : cette fois le modèle a lu psup:8343 dès le 5e appel, ce qui serait passé avant aussi.
+  - V-SAN-12.0 (M3) : le modèle a pris de lui-même « Clermont » pour Clermont-Ferrand, sans appeler `trouver_commune` ;
+    PASS et LAS de l'UCA trouvés. **Le chemin de M3 n'est pas exercé par ce tour** : M3 reste prouvé par les tests et
+    le rejeu, pas par ce témoin.
+  - L'en-tête du run porte `base_empreinte` 367e5dd24c7e : le manifeste du worktree était une copie périmée (la base
+    lue est bien 9b47, `base_sha_fichier`) ; remplacé depuis par celui de la sauvegarde v1 avant le témoin d'image.
 
 ## 3. Reste avant la prod
 
 1. Témoin d'image, quand C: le permet : build sur `git archive` de la tête, `/health` à 0 écart sur 9 clés
    (43f463190956), les cas M1 à M4 verts dans l'image, et le négatif (outils de main montés par-dessus : refus qui
    nomme `src_v2_sha`).
-2. Témoins réels, sur accord de Jarvis : proposition V-INF-06.0 (M1, 0,19 USD au banc de recette) et V-SAN-12.0 (M3,
-   0,07 USD), environ 0,26 USD, garde de budget du lanceur à 0,30 USD. M2 et M4 sont des sorties d'outil déterministes,
-   prouvées par le rejeu à l'octet.
+2. Témoins réels : joués (section 2).
 3. PR, puis prod sur go de Matteo ; étiquette `v1.1-fiches` au merge. Retour arrière : revert du merge, rien d'autre.
