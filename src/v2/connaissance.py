@@ -66,6 +66,22 @@ LICENCES = (*LICENCES, "document Clairière, relu par Matteo")
 # son compte (ordre 2026-10-13-1305, GATE PROD).
 
 
+# La fiche « Comment je fonctionne » (thème T0) ne concourt que pour une question sur Claire, ses données ou son
+# fonctionnement, ou quand l'outil demande le thème T0. Mesure du 13/10 (docs/v2/mesures/rappel_g6_corpus_v2.txt) : sans
+# ce filtre, « Qui je suis » (mots génériques : orienter, bac, maths, santé) remontait dans le classement lexical de
+# questions de procédure et faisait perdre G6-CES-01 au rappel servi (18/25 -> 17/25) sans même être rendue.
+_SUR_CLAIRE = re.compile(
+    r"\bclaire\b|clairi[eè]re|\btu es\b|\bt['’]es\b|qui es[- ]tu|es[- ]tu une?|\btoi\b|\bton fonctionnement|comment tu (?:fonctionne|marche)"
+    r"|d['’]o[uù] viennent tes|\btes (?:chiffres|sources|donn[ée]es)|\bmes donn[ée]es|donn[ée]es (?:sur|de) moi|sur moi\b"
+    r"|tu (?:gardes|retiens|conserves|enregistres|stockes|sais sur moi|te souviens|effaces|oublies)|souviens|m[ée]moire"
+    r"|confidentiel|vie priv[ée]e|qui (?:voit|lit) (?:mes|nos) messages|mistral|intelligence artificielle|\bune ia\b"
+    r"|\bun robot\b|qui t['’]a cr[ée]{1,2}", re.IGNORECASE)
+
+
+def demande_sur_claire(question: str) -> bool:
+    return bool(_SUR_CLAIRE.search(question or ""))
+
+
 def gates_leves() -> set[str]:
     return {g.strip() for g in os.environ.get("ORIENTIA_GATES_LEVES", "").split(",") if g.strip()}
 THEMES = {"T0": "Claire et Clairière : fonctionnement, données, sources", "T1": "calendrier et règles de Parcoursup", "T2": "MonMaster et droit à la poursuite d'études",
@@ -140,6 +156,7 @@ class Corpus:
         self.sections = [json.loads(x) for x in brut.decode("utf-8").splitlines() if x.strip()]
         self.par_id = {s["id"]: s for s in self.sections}
         self.masquees = {s["id"] for s in self.sections if s.get("gate") and s["gate"] not in gates_leves()}
+        self.t0 = {s["id"] for s in self.sections if s["theme"] == "T0"}
         self._norm = {s["id"]: normaliser(s["titre"] + " " + s["texte"]) for s in self.sections}
         self.empreinte = hashlib.sha256(brut).hexdigest()
         self.con = sqlite3.connect(":memory:", check_same_thread=False)
@@ -184,7 +201,9 @@ class Corpus:
         """`vecteur` (embedding de la question) : mode mixte ; None : mode lexical. `theme_filtre` : ancien
         comportement (thème = filtre dur), gardé pour le rejeu du passage 1 (6 ter.9, 2) ; jamais servi."""
         termes = termes_requete(question)
-        lex = self._lexicale(termes, theme, theme_filtre)
+        # Lot v2 : sections exclues AVANT tout classement (une section écartée ne décale pas la fusion des rangs).
+        exclues = self.masquees | (set() if theme == "T0" or demande_sur_claire(question) else self.t0)
+        lex = [i for i in self._lexicale(termes, theme, theme_filtre) if i not in exclues]
         requis = min(2, len(termes)) if termes else 1
         nb = {i: sum(_contient(self._norm[i], t) for t in termes) for i in lex}
         scores: dict[str, dict] = {i: {"lexical": r + 1, "termes": nb[i]} for r, i in enumerate(lex)}
@@ -201,7 +220,7 @@ class Corpus:
             v = np.asarray(vecteur, dtype="float32")
             cos = m @ (v / np.linalg.norm(v))
             sem = [ids[k] for k in np.argsort(-cos)
-                   if not (theme_filtre and theme) or self.par_id[ids[k]]["theme"] == theme]
+                   if (not (theme_filtre and theme) or self.par_id[ids[k]]["theme"] == theme) and ids[k] not in exclues]
             sem = sem[:CANDIDATS_SEMANTIQUES]
             cos_par = {ids[k]: float(cos[k]) for k in range(len(ids))}
             fusion: dict[str, float] = {}
@@ -216,7 +235,7 @@ class Corpus:
             candidats = sorted(fusion, key=lambda i: (-fusion[i], self.par_id[i]["theme"] != theme, i))
             # Amendement v1.2 (6 ter.2) : en mixte, le cosinus seul décide de la pertinence ; le lexical classe.
             ordre = [i for i in candidats if seuil_ignore or cos_par[i] >= SEUIL_COSINUS]
-        rendues = [self.par_id[i] for i in ordre if i not in self.masquees][:MAX_SECTIONS]
+        rendues = [self.par_id[i] for i in ordre if i not in exclues][:MAX_SECTIONS]
         jour = aujourdhui or dt.date.today()
         perimees = [s["id"] for s in rendues if _perimee(s, jour)]
         return Trouvees(question, termes, rendues, perimees, not rendues, mode,

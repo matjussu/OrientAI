@@ -138,7 +138,12 @@ def test_sabotage_perime_muet_fait_rougir(corpus, monkeypatch):
 
 def test_rappel_lexical_rejoue_la_mesure_publiee():
     r = gate_g6.rappel_lexicale()
-    assert [r["variantes"][v]["rappel_4"] for v in ("v1", "v2", "v3")] == ["14/25", "15/25", "16/25"]
+    # Lot v2 (corpus 92a040443ced, 13/10) : la variante v3, jamais servie, perd G6-CUR-01, devancée par la section repère
+    # « Alternance en BUT » (clairiere-reperes-02), pertinente pour la question. v1 et v2 (le repli lexical servi) ne
+    # bougent pas ; le rappel servi (mixte, page) reste 18/25 (docs/v2/mesures/rappel_g6_corpus_v2.txt). Sur le corpus
+    # fd3d2ac321f1 d'avant : 14/25, 15/25, 16/25.
+    assert [r["variantes"][v]["rappel_4"] for v in ("v1", "v2", "v3")] == ["14/25", "15/25", "15/25"]
+    assert "G6-CUR-01" in r["variantes"]["v3"]["rates"]
 
 
 def test_seuil_selon_la_regle_est_strictement_au_dessus():

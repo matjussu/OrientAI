@@ -42,6 +42,7 @@ RACINE = Path(__file__).resolve().parents[2]
 REFERENCES = RACINE / "data/reference/debouches"
 DOMAINES = RACINE / "data/reference/domaines"
 SOURCE_ANNEXE = "annexe_compat_licence_master_2026"
+SOURCE_SALAIRES_2022 = "insersup_salaires_2022"
 PAIRES = REFERENCES / "sources/compat_licence_master_2026.csv"
 PDF = REFERENCES / "sources/bo_esr_2026_29_annexe_compat_licence_master.pdf"
 LIENS_DECIDES = REFERENCES / "liens_fil_decides.csv"
@@ -159,6 +160,13 @@ def source_annexe() -> dict:
             "sha256": hashlib.sha256(PDF.read_bytes()).hexdigest(), "lignes": len(lire_csv(PAIRES))}
 
 
+def source_salaires_2022(verrou: dict) -> dict:
+    """Ligne de la table `source` des salaires de la promo 2022 (le statut de licence vient de sources_statut.csv)."""
+    v = verrou[SOURCE_SALAIRES_2022]
+    return {"source_id": SOURCE_SALAIRES_2022, "libelle": v["producteur"], "url": v["url"], "licence": v["licence"],
+            "collecte": v["telecharge_le"], "sha256": v["sha256"], "lignes": v.get("lignes")}
+
+
 def perimetre(g, cle_affichage: str = CLE_AFFICHAGE) -> set[str]:
     """Fiches dont un rangement principal s'affiche `cle_affichage`, avec la règle de la vue `rangement_lu`
     (src.collect.graphe_domaines.VUE_RANGEMENT) : rangement et rattachement d'affichage exact_code ou valide, libellé
@@ -189,7 +197,7 @@ class FilMaths:
     """Ajoute au graphe (`graphe_debouches.Graphe`, partagé) les liens du fil des maths."""
 
     def __init__(self, constructeur, formations: list[dict], monmaster: list[dict], insersup: list[dict],
-                 refs: ReferencesFil) -> None:
+                 refs: ReferencesFil, insersup_2022: list[dict] | None = None) -> None:
         self.c = constructeur                     # graphe_debouches.ConstructeurGraphe (graphe, version, faits)
         self.g = constructeur.g
         self.formations = {f["id"]: f for f in formations}
@@ -205,6 +213,12 @@ class FilMaths:
             if r["type_diplome_long"] == "Master LMD" and not r["libelle_diplome"].startswith("Tout") \
                     and r["promo"] in ORDRE_PROMOS:
                 self.insersup[(r["id_paysage_actuel"], norme_libelle(r["libelle_diplome"]))].append(r)
+        # Lot v2 : promo 2022, lue pour la médiane de salaire seule (SOURCE_SALAIRES_2022).
+        self.insersup_2022: dict[tuple, list[dict]] = defaultdict(list)
+        for r in insersup_2022 or []:
+            if r["type_diplome_long"] == "Master LMD" and not r["libelle_diplome"].startswith("Tout") \
+                    and r["promo"] == "2022":
+                self.insersup_2022[(r["id_paysage_actuel"], norme_libelle(r["libelle_diplome"]))].append(r)
 
     def _lien(self, de: str, vers: str, nature: str, regle: str, *, statut: str = "exact_code", relu_par=None,
               relu_le=None, preuve=None, motif=None, source_id=None, ordre=None) -> None:
@@ -361,8 +375,49 @@ class FilMaths:
             self._lien(fid, noeud, "releve_de", "paysage_mention_master", ordre=1, preuve=communs["origine"],
                        motif=motif, **relue)
             self.comptes["insertion_rattaches"] += 1
+            if publiee["indicateurs"].get("salaire_median_net_12m_eur") is None:
+                self._salaire_2022(fid, m, mention, r, motif, relue)
             if any(v is not None for v in publiee["indicateurs"].values()):
                 self.comptes["insertion_avec_taux"] += 1
+
+    def _salaire_2022(self, fid: str, m: dict, mention: str, r_courant: dict, motif: str, relue: dict) -> None:
+        """Lot v2 (« salaires là où ils existent », Matteo 12275 ; GO de Jarvis du 13/10) : la promo courante d'un master
+        ne publie pas de salaire ; si la promo 2022 en publie un, pour la même mention au même établissement (une seule
+        ligne, même code SISE), il est posé sur un noeud À PART, « promotion 2022 », avec ce seul fait. La vue
+        `insertion_lue` en fait une ligne à elle, qui dit sa promotion : jamais un salaire 2022 sous une étiquette 2024.
+        Mesure avant code (docs/v2/mesures/salaires_217.txt) : 75 des 217 faits gagnent une valeur, dont 71 masters."""
+        lignes = [x for x in self.insersup_2022.get((m["id_paysage_actuel"], mention), [])
+                  if x["diplome"] == r_courant["diplome"]]
+        if len(lignes) != 1:
+            self.comptes["salaire_2022_sans_ligne_unique"] += 1
+            return
+        r = lignes[0]
+        publiee = CalculInsertion.ligne_insersup(r)
+        salaire = publiee["indicateurs"].get("salaire_median_net_12m_eur")
+        if salaire is None:
+            self.comptes["salaire_2022_non_diffuse"] += 1
+            return
+        per = publiee["perimetre"]
+        noeud = f"de:insersup:{r['id_paysage_actuel']}:{r['diplome']}:promo2022"
+        attributs = {"dispositif": "InserSup", "regime": "ensemble", "granularite": per["granularite"],
+                     "etablissement": per["etablissement"], "diplome": per["diplome"],
+                     "perimetre_json": json.dumps(per, ensure_ascii=False, sort_keys=True)}
+        self.g.ajouter_noeud(noeud, "diplome_etablissement", f"{r['libelle_diplome']} ({r['uo_lib']}), promotion 2022",
+                             "paysage_mention_master", type_formation=r["type_diplome"], attributs=attributs)
+        # Mêmes identifiants que le noeud de la promo courante : T-COHERENCE compare la fiche à ces clés.
+        for sys_, val in (("paysage", r["id_paysage"]), ("paysage", r["id_paysage_actuel"]),
+                          ("uai", r["etablissement"]), ("sise_diplome", r["diplome"]),
+                          ("libelle_officiel_norme", norme_libelle(r["libelle_diplome"]))):
+            self.g.ajouter_identifiant(noeud, sys_, val, "insersup")
+        ligne = {p["colonne"]: None for p in self.c.proj_insertion}
+        ligne.update({"id": fid, "salaire_median_net_12m_eur": salaire, "non_diffuse": "[]"})
+        communs = {"millesime": "2022", "source_id": SOURCE_SALAIRES_2022, "population": POPULATION,
+                   "methode_code": "insersup_appariement", "origine": f"insersup:id={r['id']}",
+                   "domaine_portee": f"insersup_sectdis:{r['sectdis_lib']}"}
+        self.c._faits_ligne(noeud, ligne, communs, {12: ("sortants", _nombre(r.get("nb_sortants_12")))})
+        self._lien(fid, noeud, "releve_de", "paysage_mention_master", ordre=2, preuve=communs["origine"],
+                   motif=motif + " ; salaire de la promotion 2022 (la promotion courante n'en publie pas)", **relue)
+        self.comptes["salaire_2022_rattache"] += 1
 
     def construire(self) -> None:
         self.par_cle = {c: perimetre(self.g, aff) for c, aff in zip(CLES_VUE_PERIMETRE, CLES_PERIMETRE)}

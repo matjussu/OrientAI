@@ -39,6 +39,11 @@ _INSERSUP_FILTRE = (
     'regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20'
     '(promo%3D%222024%22%20or%20promo%3D%222023%22)'
 )
+_INSERSUP_FILTRE_2022 = (
+    'genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20'
+    'regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20'
+    'promo%3D%222022%22%20and%20type_diplome_long%3D%22Master%20LMD%22'
+)
 
 
 @dataclass(frozen=True)
@@ -118,6 +123,16 @@ SOURCES: dict[str, Source] = {
             "insersup", "data/raw/insersup_diplomes_ensemble_2023_2024.csv",
             f"{_ESR}/fr-esr-insersup/exports/csv?delimiter=%3B&where={_INSERSUP_FILTRE}",
             "MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024",
+            "Licence Ouverte v2.0",
+        ),
+        # Lot v2 (ordre 2026-10-13-1305, GO de Jarvis sur décision de Matteo 12275, « salaires là où ils existent ») :
+        # InserSup ne publie aucun salaire pour les promos 2023 et 2024 (0 valeur sur 302 490 cellules du brut
+        # ci-dessus) ; la promo 2022 en publie (docs/v2/mesures/salaires_217.txt). Masters seulement, même filtre
+        # « ensemble » : lu pour la médiane de salaire seule, jamais pour les taux.
+        Source(
+            "insersup_salaires_2022", "data/raw/insersup_masters_ensemble_2022.csv",
+            f"{_ESR}/fr-esr-insersup/exports/csv?delimiter=%3B&where={_INSERSUP_FILTRE_2022}",
+            "MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), masters diplômés, promo 2022 (salaires)",
             "Licence Ouverte v2.0",
         ),
         Source(

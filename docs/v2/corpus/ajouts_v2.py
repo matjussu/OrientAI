@@ -23,16 +23,26 @@ LICENCE_CLAIRIERE = "document Clairière, relu par Matteo"
 
 CLAIRIERE = {
     "clairiere-fonctionnement": {
-        "titre_page": "Comment je fonctionne", "decision": "Matteo 12275 (routeur 3) et 12283 (texte relu)",
-        "sections": [("Qui je suis", "T0", None), ("D'où viennent mes chiffres", "T0", None),
-                     ("Ce que je retiens pendant notre conversation", "T0", None),
-                     ("Ce que garde ton navigateur", "T0", None),
-                     ("Qui d'autre voit tes messages", "T0", "mistral_reglage"), ("Mes limites", "T0", None)]},
+        "titre_page": "Comment je fonctionne", "decision": "Matteo 12275 (routeur 3), 12283 (texte relu), 12324 (salaires 2022)",
+        # (intertitre de la copie, titre de la section, thème, gate). Le titre dit les mots de l'élève : mesure du 13/10,
+        # en recherche lexicale, « quelles données as-tu sur moi » et « comment tu fonctionnes » ne trouvaient pas la
+        # fiche (docs/v2/mesures/acces_fiche.txt). Le texte, validé par Matteo, ne change pas.
+        "sections": [("Qui je suis", "Qui je suis et comment je fonctionne : Claire, l'IA de Clairière", "T0", None),
+                     ("D'où viennent mes chiffres", "D'où viennent mes chiffres : mes sources et mes données", "T0", None),
+                     ("Ce que je retiens pendant notre conversation",
+                      "Ce que je retiens pendant notre conversation : tes données, ton profil, ma mémoire", "T0", None),
+                     ("Ce que garde ton navigateur",
+                      "Ce que garde ton navigateur : historique et données sur ton appareil", "T0", None),
+                     ("Qui d'autre voit tes messages",
+                      "Qui d'autre voit tes messages : Mistral, confidentialité", "T0", "mistral_reglage"),
+                     ("Mes limites", "Mes limites : erreurs possibles, vérifier les chiffres", "T0", None)]},
     "clairiere-reperes": {
-        "titre_page": "Repères et renvois", "decision": "Matteo 12275 (renvois) ; texte à relire",
-        "sections": [("Calendrier de Parcoursup 2027", "T1", None), ("Alternance en BUT", "T9", None),
-                     ("Bourses des formations sanitaires et sociales", "T7", None),
-                     ("Salaires des diplômés", "T5", None)]},
+        "titre_page": "Repères et renvois", "decision": "Matteo 12275 (renvois), textes validés en 12324",
+        "sections": [("Calendrier de Parcoursup 2027", "Calendrier de Parcoursup 2027", "T1", None),
+                     ("Alternance en BUT", "Alternance en BUT", "T9", None),
+                     ("Bourses des formations sanitaires et sociales", "Bourses des formations sanitaires et sociales",
+                      "T7", None),
+                     ("Salaires des diplômés", "Salaires des diplômés", "T5", None)]},
 }
 # Sections tirées de la copie F36520 (cas général) : (titre, premier mot à garder, dernier mot à garder, thème).
 F36520 = "sp-inscription-cas-general-f36520-2"
@@ -71,8 +81,8 @@ def main() -> int:
         sources = [s for s in sources if s["source_id"] != sid] + [src]
         b = blocs(texte)
         sections = [s for s in sections if s["source_id"] != sid]
-        for k, (titre, theme, gate) in enumerate(spec["sections"], 1):
-            corps = b[titre]
+        for k, (tete, titre, theme, gate) in enumerate(spec["sections"], 1):
+            corps = b[tete]
             assert corps in texte
             sec = {"id": f"{sid}-{k:02d}", "source_id": sid, "theme": theme, "titre": titre, "texte": corps,
                    "campagne": "Clairière, version v2", "statut": "en_vigueur", "texte_reglementaire": None,

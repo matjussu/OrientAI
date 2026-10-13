@@ -84,3 +84,15 @@ def test_source_sans_url_rendue_sans_lien(corpus):
     ligne = vf.ligne_source_procedure(corpus.sources["clairiere-fonctionnement"])
     assert ligne == "- Clairière : « Comment je fonctionne » (relu le 2026-10-13)"
     assert ", (relevé" not in ligne
+
+
+# ── la fiche ne concourt que pour une question sur Claire (rappel G6 servi gardé à 18/25) ──────
+def test_fiche_trouvee_pour_une_question_sur_claire(corpus):
+    for q in ("quelles données as-tu sur moi ?", "tu gardes mes conversations ?", "d'où viennent tes chiffres ?"):
+        assert any(s["id"].startswith("clairiere-fonctionnement") for s in corpus.chercher(q).sections), q
+
+
+def test_fiche_absente_d_une_question_de_procedure(corpus):
+    for q in ("Comment demander une césure ?", "Par où on passe pour entrer en kiné ?", "Quand ouvre Parcoursup ?"):
+        assert not any(s["id"].startswith("clairiere-fonctionnement") for s in corpus.chercher(q).sections), q
+    assert corpus.chercher("Comment demander une césure ?", theme="T0").mode == "lexicale"   # T0 demandé : admise

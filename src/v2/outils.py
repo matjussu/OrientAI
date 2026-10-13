@@ -1773,7 +1773,9 @@ def _portee_insertion_master(lg: dict) -> str:
     portee = (f". Ce chiffre concerne l'ensemble des diplômés du master {lg['diplome']} de {lg['etablissement']}, "
               "toutes spécialités confondues")
     if not any(lg.get(col) is not None for col, _, u in INSERTION_RENDUE if u == "%"):
-        portee += " ; taux non diffusé par la source"
+        # Lot v2 : une ligne de la promotion 2022 ne porte que le salaire (les taux sont ceux de la promotion courante).
+        portee += (" ; seul le salaire est repris de cette promotion" if lg.get("salaire_median_net_12m_eur") is not None
+                   else " ; taux non diffusé par la source")
     return portee
 
 
