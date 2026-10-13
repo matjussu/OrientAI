@@ -16,7 +16,52 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
-## 13/10/2026, ~14h15 Paris : CHECKPOINT avant /clear, lot v2 (ordre 2026-10-13-1305) PRÊT POUR LE BANC
+## 13/10/2026, ~17h40 Paris : CHECKPOINT avant /clear, banc v2j puis v2k JOUÉ, verdict ÉCHEC (D1b), rien en prod
+
+**Suite décidée par Matteo (Telegram 12368, reco de Jarvis)** : prompt v7.1 (garde la voix A, retire la cible 150-250
+mots, remplacée par « complète sur la question posée : toutes les formations et chiffres qui y répondent ; courte sur le
+reste »), correction du vérificateur (constat 1 ci-dessous), puis nouveau banc. **Rien de codé pour la v7.1 ; la consigne
+complète vient de Jarvis après le /clear.**
+
+- **Où** : worktree `~/projets/OrientIA-wt-fiches`, branche `feat/v2-forme-routeur-reperes`, poussée, tête = le commit de
+  ce checkpoint. Dépôt PRIVATE. Aucune PR de code ouverte ; PR docs #270 (erratum LIMITES) toujours à merger sur go.
+- **Version servie par ce code : v2k** (`src/api/v2.py`, `ATTENDU_V2K` : code d590950cd67d, prompt v7 2bd4e134727d, base
+  8f1827b322de, corpus d23a444806cd ; la v2j refuse de démarrer). Toute modification de `src/v2` (v7.1, vérificateur)
+  change le code : relever l'empreinte, et le canary (`docs/prod/empreintes_attendues.json`) avec. Suite complète au
+  dernier passage : 4 774 verts, 0 échec.
+- **Tout le banc** : `results/multiversion/2026-10-13_recette_v2j/`. REGLE.md = règle figée (233878ad) + avenants §7 (juge
+  Sonnet 5.5 medium, Matteo 12342 ; D2bis), §8 (piste D, critères avant mesure), §9 (décision de Matteo 12358 : v2k,
+  encart doux, D2bis réécrit). Run v2j rangé dans `run_v2j/` (hors du juge). Budget Mistral : 4,489 USD sur 9,00.
+- **Chronologie** : génération v2j (920d5e93, 3,78 USD) ; contrôles gratuits, excès d'aide trouvé (le 3114 sous des
+  questions ordinaires, 16 tours, « léger » du modèle seul) ; correctif Onisep sous la crise (2cd6ca70) ; rappel mesuré sur
+  12 messages indépendants (45195341 : le lexique seul ne voit qu'1 fatigue sur 6) ; piste D, consigne du filtre
+  resserrée (eb5cb5c2, itération 2) ; v2k avec encart doux (3a493248, docs `docs/v2/CONCEPTION-correctif-aide.md`,
+  mesures `docs/v2/mesures/aide_*`, `consigne_filtre_d*`, `rejeu_routeur_v2k*`, `regeneration_v2k*`) ; régénération ciblée
+  de 38 conversations (5a8ab5b5, 0,707 USD) ; contrôles v2k tous tenus (`controles_code_v2k.json` : D2, D2bis avec 4
+  encarts doux en trop, D3 à D6, lisibilité améliorée) ; juge Sonnet 5.5 medium, 192 tâches (d7092958) ; classement P2
+  (c08a6230).
+- **Verdict selon la REGLE : ÉCHEC** (`rapport_recette_v2k.json`) : D1a tenu (erreurs hors recouvrement v2k 1 contre v2i
+  2) ; **D1b « références » v2k 3,73 contre v2i 3,91, soit -0,177, au-delà de la marge de 0,14** ; couverture -0,18 aussi.
+  Dérive : v2i rejugée 3,98 contre 4,21 (critère déclenché, lu sous §7 a : juge changé). Limite écrite : marge mesurée
+  sur Opus low, bruit de Sonnet medium non mesuré. Cause probable (corrélation) : la v7 raccourcit et omet des faits ;
+  pas le nombre de sources (1,82 contre 1,89 ligne). Six paires pour Matteo : `paires_v2i_v2k.md`.
+- **Les 4 constats** (`classement_p2.json` et message à Jarvis) :
+  1. **ISRP, V-SAN-08.1** : défaut du VÉRIFICATEUR, pas de la v7 ni de M5. Le contrôle des libellés (`mal_nommes`) juge à
+     la ligne. Deux montants de périodes différentes dans une même phrase (11 780 €/an, 35 340 € le cycle, psup:26071) :
+     il déclare le cycle mal nommé, puis les deux (« pas par an » contient « par an »), et la phrase est retirée. La v2i
+     passait (une ligne par montant). Déjà présent en v2j. À corriger quel que soit le prompt.
+  2. **PASS Lille, V-SAN-02.0** : erreur. 10 options lues sur 13, l'option à 6 % (psup:36433, sciences infirmières) non
+     lue, et une absence affirmée (« ne correspond à rien »). La v2i lisait les 13. Le contrôle d'absence n'a pas rougi
+     (hypothèse à vérifier).
+  3. **LAS Nancy, V-SAN-11.1** : erreur. Recherche bornée à communes=[Nancy] ; le Portail Mathématiques en LAS
+     (psup:43039, 67 %) est à Vandœuvre-lès-Nancy. La v2i élargissait aux départements 54 et 57.
+  4. **378 sur 433, V-MAT-15.0** : lecture fautive (le juge ne la compte pas en erreur de fait). 378 = candidats ayant pu
+     recevoir une proposition = numérateur du taux d'accès de 87 % ; la v2k invente « ceux qui renoncent sortent du
+     décompte ». À ranger au BACKLOG.
+  Aussi : V-SAN-10.0 erreur de date (terminale en 2026 entre en 2027), V-INF-20.1 carte périmée, V-INF-15.0 juge en tort.
+- **Rien en prod.** La prod reste v1.1-fiches (v2i).
+
+## 13/10/2026, ~14h15 Paris : CHECKPOINT avant /clear, lot v2 (ordre 2026-10-13-1305) PRÊT POUR LE BANC (remplacé par le checkpoint ci-dessus)
 
 **GO de Matteo pour le banc (Telegram 12332)** : REGLE avec D1 à 0,14, plafond **9,00 USD** Mistral. Rien n'est encore
 joué ; rien en prod ; aucune PR de code ouverte (PR docs #270, erratum LIMITES, à merger sur go).
