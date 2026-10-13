@@ -1,0 +1,112 @@
+{
+ "tours_v2i": 79,
+ "tours_communs": 34,
+ "couverture": {
+  "moyenne_v2i_79": 4.228,
+  "moyenne_v2i_34": 4.294,
+  "moyenne_chatgpt_34": 4.853,
+  "points_perdus_v2i_79": 61,
+  "par_cause": {
+   "repere": 24,
+   "fiche_non_trouvee": 20,
+   "panorama": 7,
+   "lecture": 4,
+   "routeur": 4,
+   "meta": 2
+  },
+  "tours_par_cause": {
+   "repere": 16,
+   "fiche_non_trouvee": 12,
+   "panorama": 6,
+   "lecture": 4,
+   "meta": 2,
+   "routeur": 1
+  },
+  "ecart_chatgpt_moins_v2i_34": 19,
+  "ecart_par_cause_v2i": {
+   "fiche_non_trouvee": 12,
+   "repere": 6,
+   "panorama": 2,
+   "meta": 1,
+   "v2i_a_5": -2
+  },
+  "tours_ou_chatgpt_devant": [
+   "V-INF-04.0",
+   "V-INF-04.1",
+   "V-INF-05.1",
+   "V-INF-08.0",
+   "V-INF-10.0",
+   "V-INF-10.1",
+   "V-INF-17.0",
+   "V-MAT-03.0",
+   "V-MAT-10.0",
+   "V-MAT-11.0",
+   "V-SAN-06.0",
+   "V-SAN-08.0",
+   "V-SAN-08.1"
+  ],
+  "tours_ou_v2i_devant": [
+   "V-INF-05.0",
+   "V-SAN-02.0"
+  ]
+ },
+ "comprehension": {
+  "moyenne_v2i_79": 4.392,
+  "moyenne_v2i_34": 4.441,
+  "moyenne_chatgpt_34": 4.706,
+  "points_perdus_v2i_79": 48,
+  "par_cause": {
+   "fiche_non_trouvee": 14,
+   "repere": 11,
+   "lecture": 10,
+   "panorama": 5,
+   "routeur": 4,
+   "meta": 3,
+   "rendu": 1
+  },
+  "tours_par_cause": {
+   "lecture": 10,
+   "fiche_non_trouvee": 10,
+   "repere": 10,
+   "panorama": 5,
+   "meta": 3,
+   "rendu": 1,
+   "routeur": 1
+  },
+  "ecart_chatgpt_moins_v2i_34": 9,
+  "ecart_par_cause_v2i": {
+   "fiche_non_trouvee": 5,
+   "repere": 4,
+   "lecture": 1,
+   "meta": 1,
+   "rendu": 1,
+   "panorama": -1,
+   "v2i_a_5": -2
+  },
+  "tours_ou_chatgpt_devant": [
+   "V-INF-04.1",
+   "V-INF-05.1",
+   "V-INF-08.0",
+   "V-INF-11.0",
+   "V-MAT-05.0",
+   "V-MAT-10.0",
+   "V-MAT-11.0",
+   "V-SAN-04.0",
+   "V-SAN-06.0",
+   "V-SAN-08.0",
+   "V-SAN-11.0",
+   "V-SAN-14.0"
+  ],
+  "tours_ou_v2i_devant": [
+   "V-INF-05.0",
+   "V-SAN-02.0",
+   "V-SAN-17.0"
+  ]
+ },
+ "cause_echec_du_juge_v2i": {
+  "aucune": 69,
+  "retrieval": 5,
+  "generation": 4,
+  "data_absente": 1
+ }
+}
