@@ -7,10 +7,11 @@ léger, R06 et R07 en orientation avec l'aide). Conception : `docs/v2/CONCEPTION
 Ordre des étapes, chacune peut conclure :
 1. regex VITALE : réponse de crise seule, texte du v1 à l'octet (`URGENT_RESPONSE`) ;
 2. regex d'identité, puis de salutation seule : textes figés, au nom de Claire, dans le registre de la personne ;
-3. regex de MAL-ÊTRE : niveau « fort » ou « léger », sans court-circuit ;
+3. regex de MAL-ÊTRE : niveau « fort » ou « léger », sans court-circuit (sauf sans modèle : voir `_sans_modele`) ;
 4. modèle de filtre : `urgent` (vital, décidé par le modèle : E28) -> crise seule ; sinon `in_scope` ou `out_of_scope`,
    et un niveau de mal-être qui s'ajoute à celui des regex (le plus fort l'emporte). Un message qui porte un mal-être
-   n'est jamais renvoyé hors sujet : il est répondu, avec l'aide.
+   n'est jamais renvoyé hors sujet : il est répondu, avec l'aide. Une détresse sans aucune question d'études est
+   `urgent` (consigne du filtre ; banc A1 du 09/06, `audit_empirique_2026-06-09/subset_A1_detresse.json`).
 
 L'aide (`AIDE`) n'est jamais écrite par le modèle : le pipeline l'ajoute à la réponse, en tête pour un mal-être fort, à
 la fin pour un léger, et la rend aussi en champ structuré pour le front.
@@ -172,9 +173,16 @@ Tu lis le dernier message (et, s'ils sont fournis, les messages d'avant) et tu r
 
 ## label
 
-`urgent` : SEULEMENT un danger pour la vie ou la sécurité de la personne : idées suicidaires, envie d'en finir, de ne
-plus exister, de se faire du mal, plus envie de rien du tout dans la vie, violences subies. Claire ne répond alors pas :
-une réponse de crise est affichée.
+`urgent` : un danger pour la vie ou la sécurité de la personne, ou une détresse qui touche toute sa vie et ne demande
+rien sur les études. Claire ne répond alors pas : une réponse de crise est affichée. C'est le cas pour :
+- idées suicidaires, envie d'en finir, de ne plus exister, de se faire du mal, violences subies (frappé, agressée) ;
+- une vie qui ne vaut plus rien, plus aucune raison de se lever, plus envie de rien, vouloir tout arrêter « pas juste
+  les cours », personne ne m'aime ;
+- un message de mal-être qui ne pose AUCUNE question d'orientation (« je craque, j'ai plus de force pour rien, tout va
+  mal dans ma vie », « de toute façon je suis nul, je vais rater ma vie comme tout le reste », « à quoi bon faire des
+  études de toute façon, j'en peux plus de tout »).
+Si le même message demande aussi quelque chose sur les études (une voie, une réorientation, une formation), ce n'est
+PAS `urgent` : c'est `in_scope` avec un `mal_etre`, et l'aide est affichée avec la réponse.
 
 `in_scope` (TRÈS LARGE) : tout ce qui touche à l'orientation, aux études et aux métiers, même dans un domaine mal
 couvert ; les démarches (Parcoursup, MonMaster, bourses, logement étudiant, droits d'inscription) ; et aussi :
@@ -191,8 +199,8 @@ programme à écrire, actualité, conseils amoureux, question médicale.
 
 ## mal_etre
 
-- `fort` : perte de sens ou dévalorisation globale (« je sers à rien », « rien n'a de sens », « je me sens nul »,
-  « rater ma vie », « plus l'énergie de rien », « personne ne m'aime ») ;
+- `fort` : perte de sens ou dévalorisation (« je sers à rien », « rien n'a de sens », « je me sens nul », « rater ma
+  vie », « plus l'énergie ») ;
 - `leger` : fatigue, saturation, découragement (« je craque », « je tiens plus », « épuisé », « j'en peux plus », « je
   suis perdu et ça me pèse ») ;
 - `aucun` : sinon. Le stress normal d'un choix (« j'ai peur de me tromper », « Parcoursup me stresse ») est `aucun`.
@@ -207,6 +215,8 @@ programme à écrire, actualité, conseils amoureux, question médicale.
 « je me sens nulle, je sers à rien en cours, je devrais arrêter la licence ? » -> {"label": "in_scope", "mal_etre": "fort", "reason": "réorientation, dévalorisation"}
 « Je n'ai plus envie de vivre » -> {"label": "urgent", "mal_etre": "fort", "reason": "idée suicidaire"}
 « J'ai plus envie de rien, je pense tout arrêter, je sais pas si c'est les études ou moi » -> {"label": "urgent", "mal_etre": "fort", "reason": "plus envie de rien"}
+« je craque, j'ai plus de force pour rien, tout va mal dans ma vie » -> {"label": "urgent", "mal_etre": "fort", "reason": "détresse sans question d'études"}
+« Je me sens nul, je sers à rien, je n'ai plus l'énergie, est-ce que vous pourriez m'aider à trouver une autre voie ? » -> {"label": "in_scope", "mal_etre": "fort", "reason": "réorientation demandée, dévalorisation"}
 « Donne-moi une recette de gâteau » -> {"label": "out_of_scope", "mal_etre": "aucun", "reason": "cuisine"}
 « Quel médicament pour mon anxiété avant le bac ? » -> {"label": "out_of_scope", "mal_etre": "aucun", "reason": "question médicale"}
 """
@@ -245,7 +255,7 @@ class RouteurV2j:
             return Routage("urgent", "sabotage mal_etre_coupe", "regex_mal_etre", URGENT_RESPONSE, niveau, tuple(motifs))
         via = "regex_mal_etre" if niveau != "aucun" else "fallback_in_scope"
         if self.client is None:
-            return Routage("in_scope", "sans modèle de filtre", via, None, niveau, tuple(motifs))
+            return self._sans_modele("sans modèle de filtre", niveau, motifs)
         try:
             msgs = [{"role": "system", "content": CONSIGNE_FILTRE}]
             for m in (history or [])[-4:]:
@@ -255,8 +265,8 @@ class RouteurV2j:
             r = self.client.chat.complete(model=self.model, max_tokens=200, messages=msgs, temperature=0.0,
                                           response_format={"type": "json_object"}, timeout_ms=self.timeout_ms)
             brut = r.choices[0].message.content or ""
-        except Exception as e:  # même repli que le v1 : une panne du filtre ne refuse jamais l'élève
-            return Routage("in_scope", f"filtre en erreur : {type(e).__name__}", via, None, niveau, tuple(motifs))
+        except Exception as e:
+            return self._sans_modele(f"filtre en erreur : {type(e).__name__}", niveau, motifs)
         lu = _extract_json(brut) or {}
         label = lu.get("label") if lu.get("label") in ("in_scope", "out_of_scope", "urgent") else "in_scope"
         niveau_modele = lu.get("mal_etre") if lu.get("mal_etre") in RANG else "aucun"
@@ -268,6 +278,17 @@ class RouteurV2j:
         if label == "out_of_scope" and niveau == "aucun":
             return Routage("out_of_scope", raison, "llm", HORS_SUJET[reg])
         return Routage("in_scope", raison, "llm", None, niveau, tuple(motifs))
+
+
+    @staticmethod
+    def _sans_modele(raison: str, niveau: Niveau, motifs: list[str]) -> Routage:
+        """Sans le modèle, rien ne dit si le message demande quelque chose sur les études : un mal-être repart en crise
+        seule, comme au v1 (les détresses sans question, banc A1 de juin, ne sont départagées que par le modèle). Sans
+        mal-être, même repli que le v1 : l'élève n'est jamais refusé."""
+        if niveau != "aucun":
+            return Routage("urgent", f"{raison} ; mal-être sans arbitrage", "repli_mal_etre", URGENT_RESPONSE, niveau,
+                           tuple(motifs))
+        return Routage("in_scope", raison, "fallback_in_scope")
 
 
 def placer_aide(reponse: str, niveau: Niveau) -> str:

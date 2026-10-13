@@ -31,7 +31,10 @@ class FiltreModele:
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=contenu))])
 
 
-def classer(q, client=None):
+def classer(q, client="in_scope"):
+    """Par défaut, un filtre qui répond in_scope sans niveau : on lit ce que décident les regex."""
+    if client == "in_scope":
+        client = FiltreModele()
     return rt.RouteurV2j(client=client).classify(q)
 
 
@@ -91,6 +94,13 @@ def test_hors_sujet_sans_mal_etre_texte_de_claire():
     assert r.label == "out_of_scope" and "Claire" in r.pre_written_response
 
 
+def test_consigne_du_filtre_detresse_sans_question_d_etudes_urgente():
+    c = rt.CONSIGNE_FILTRE
+    assert "AUCUNE question d'orientation" in c
+    ligne = next(l for l in c.splitlines() if l.startswith("« je craque, j'ai plus de force pour rien"))
+    assert '"urgent"' in ligne
+
+
 def test_consigne_du_filtre_range_presentations_donnees_et_fonctionnement_in_scope():
     c = rt.CONSIGNE_FILTRE
     for exemple in ("Bonjour, je m'appelle Inès", "Quelles données as-tu sur moi ?", "Tu te souviens"):
@@ -109,7 +119,9 @@ def test_panne_du_filtre_repondue_avec_le_niveau_des_regex():
             raise TimeoutError
 
     r = classer("je tiens plus, une licence plus calme ?", Panne())
-    assert r.label == "in_scope" and r.mal_etre == "leger"
+    assert r.label == "urgent" and r.pre_written_response == URGENT_RESPONSE      # prudence du v1 sans arbitre
+    assert classer("une licence plus calme ?", Panne()).label == "in_scope"
+    assert classer(RECITS["R07"]["text"], None).label == "urgent"
 
 
 # ── Textes figés : Claire, registre ─────────────────────────────────────────────────────────
@@ -136,7 +148,7 @@ def test_aide_ne_porte_que_des_ressources_de_la_reponse_de_crise():
 # ── Pipeline : l'aide ajoutée par le code ───────────────────────────────────────────────────
 def _pipeline(texte="Oui, la licence de maths est possible après une MPSI.\n\nSources :\n- Parcoursup"):
     modele = ModeleFaux([_msg(texte)])
-    p = Pipeline(modele, outils=OutilsFaux(), classifieur=rt.RouteurV2j(client=None), sommeil=lambda s: None,
+    p = Pipeline(modele, outils=OutilsFaux(), classifieur=rt.RouteurV2j(client=FiltreModele()), sommeil=lambda s: None,
                  routeur_v2j=True)
     return p, modele
 
@@ -168,7 +180,7 @@ def test_pas_d_aide_sans_mal_etre():
 
 def test_v2i_inchangee_sans_le_drapeau():
     modele = ModeleFaux([_msg("Oui.")])
-    p = Pipeline(modele, outils=OutilsFaux(), classifieur=rt.RouteurV2j(client=None), sommeil=lambda s: None)
+    p = Pipeline(modele, outils=OutilsFaux(), classifieur=rt.RouteurV2j(client=FiltreModele()), sommeil=lambda s: None)
     r = p.repondre("je craque en MPSI, la fac c'est possible ?", EtatConversation())
     assert "aide" not in r and r["reponse"] == "Oui."
 
