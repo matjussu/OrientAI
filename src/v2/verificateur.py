@@ -76,7 +76,7 @@ from __future__ import annotations
 import os
 import re
 
-from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
+from src.eval.battery.numbers import _CLAIM, _TOLERANCE, NumberClaim, _to_float, _unit, extract_claims, table_numbers
 
 SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", "effectif_cohorte_lu", "compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_passer", "predecesseur_contexte_ligne", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
              "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer",
@@ -89,7 +89,7 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree",
              "predecesseur_portee_paragraphe", "cs_mention_ignoree", "relies_fige", "refus_generique",
              "comptes_non_controles", "prepa_sans_dispersion", "cs_sans_acces", "separateurs_laisses",
-             "limite_redite")
+             "limite_redite", "periode_a_la_ligne")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -379,9 +379,49 @@ def _contexte_predecesseur(ligne: str, texte: str) -> str:
     return "\n".join([*lignes[s:i], *morceaux])
 
 
-def _faute_de_libelle(porteur: dict, contexte: str, large: str | None = None) -> str | None:
+# Fin d'une proposition : « ; », parenthèse, tiret, ou « , » et « . » hors d'un nombre (« 12,50 € » ne coupe pas).
+_COUPE = re.compile(r"[;()—–]|(?<!\d)[.,]|[.,](?!\d)")
+
+
+def _periode_du_montant(ligne: str, valeur: float) -> str | None:
+    """Lot v2l (constat 1 du banc v2k, V-SAN-08.1) : sur une ligne qui porte plusieurs montants, ce qui nomme la période
+    de celui-ci. Chaque mention de période (« par an », « du cycle »...) va au montant de sa proposition (le plus proche
+    s'il y en a plusieurs) ; sans montant dans sa proposition, au montant le plus proche, ou, placée avant le premier
+    montant, aux montants qui n'en ont pas d'autre. Un montant écrit deux fois prend les mentions de ses deux places.
+    None (lecture de toute la ligne, comme avant) : ligne de tableau, ou un seul montant. Mesure : le brouillon juste
+    « 11 780 € par an, soit 35 340 € pour le cycle complet » était relevé (35 340 € « pas par an »), réécrit, puis
+    retiré. Levier `periode_a_la_ligne`."""
+    if _sabotage() == "periode_a_la_ligne" or ligne.strip().startswith("|"):
+        return None
+    montants = [m for m in _CLAIM.finditer(ligne) if _unit(m.group(3)) == "eur"]
+    if len(montants) < 2:
+        return None
+    k = [i for i, m in enumerate(montants) if abs(_to_float(m.group(1), m.group(2)) - valeur) <= TOLERANCE["eur"]]
+    if not k:
+        return None
+    coupes = [c.start() for c in _COUPE.finditer(ligne)]
+
+    def proposition(pos: int) -> int:
+        return sum(c < pos for c in coupes)
+
+    tete, propres = [], []
+    for p in [*_PAR_AN.finditer(ligne), *_CYCLE.finditer(ligne)]:
+        voisins = [i for i, m in enumerate(montants) if proposition(m.start()) == proposition(p.start())]
+        if not voisins and p.end() <= montants[0].start():
+            tete.append(p.group(0))
+            continue
+        ecarts = {i: p.start() - m.end() if p.start() >= m.end() else m.start() - p.end()
+                  for i, m in enumerate(montants) if i in voisins or not voisins}
+        if min(ecarts, key=ecarts.get) in k:
+            propres.append(p.group(0))
+    return " ; ".join(propres or tete)
+
+
+def _faute_de_libelle(porteur: dict, contexte: str, large: str | None = None,
+                      periode: str | None = None) -> str | None:
     """Ce que la phrase contredit dans le libellé ou la portée du porteur, ou None. `large` : le contexte de la règle du
-    prédécesseur (`_contexte_predecesseur`), les autres portées lisent `contexte`."""
+    prédécesseur (`_contexte_predecesseur`), les autres portées lisent `contexte`. `periode` : ce qui nomme la période
+    du montant (`_periode_du_montant`), à la place de `contexte` pour la période seule."""
     lib = (porteur.get("libelle") or "").lower()
     if porteur.get("portee") == "nationale" and not _NATIONAL.search(contexte):
         return "chiffre national, dis-le national"
@@ -393,9 +433,10 @@ def _faute_de_libelle(porteur: dict, contexte: str, large: str | None = None) ->
             return f"chiffre de l'ancien {ancien}, le prédécesseur de ce BTS : nomme l'ancien BTS, ce n'est pas un chiffre du nouveau"
         return ("chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un "
                 "chiffre du CIEL")
-    if "du cycle" in lib and _PAR_AN.search(contexte):
+    duree = contexte if periode is None else periode
+    if "du cycle" in lib and _PAR_AN.search(duree):
         return "montant pour tout le cycle, pas par an"
-    if ("par an" in lib or "annuel" in lib) and _CYCLE.search(contexte):
+    if ("par an" in lib or "annuel" in lib) and _CYCLE.search(duree):
         return "montant par an, pas pour tout le cycle"
     return None
 
@@ -412,7 +453,10 @@ def mal_nommes(texte: str, adosses: list[dict], valeurs: list[dict]) -> list[dic
         ctx = _contexte(c["ligne"], texte)
         large = _contexte_predecesseur(c["ligne"], texte) if any(p.get("portee") == "predecesseur" for p in porteurs) \
             else None
-        fautes = [_faute_de_libelle(p, ctx, large) for p in porteurs]
+        periode = _periode_du_montant(c["ligne"], c["valeur"]) if c["unite"] == "eur" else None
+        if periode is not None and (intro := _intro_de_liste(c["ligne"], texte)):
+            periode = f"{intro}\n{periode}"
+        fautes = [_faute_de_libelle(p, ctx, large, periode) for p in porteurs]
         if porteurs and all(fautes):
             p = porteurs[0]
             out.append({"valeur": c["valeur"], "unite": c["unite"], "ligne": c["ligne"], "faute": fautes[0],
