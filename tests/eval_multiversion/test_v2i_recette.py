@@ -55,14 +55,38 @@ def test_v2i_refuse_une_autre_version_servie(v2i_env, monkeypatch):
 
 
 @pytest.mark.skipif(not BASE.exists(), reason="base C absente (hors git)")
-def test_empreintes_de_la_v2i_egales_a_attendu(v2i_env):
-    """Sur la vraie base : la version démarre et ses empreintes sont celles d'ATTENDU, une par une."""
-    e = _construire().empreinte()
-    assert e["version"] == "v2i"
-    assert e["src_v2_sha"] == sv2.ATTENDU["src_v2_sha"]
-    assert e["prompt_fichier_sha"] == sv2.ATTENDU["prompt_fichier_sha"]
-    assert e["base_sha_fichier"] == sv2.ATTENDU["base_sha256"][:12]
-    assert e["corpus_sha"] == sv2.ATTENDU["corpus_sha"]
+def test_la_v2i_ne_demarre_plus_sur_ce_code(v2i_env):
+    """Lot v2 (ordre 2026-10-13-1305) : ce code sert la v2j ; la v2i exige le code de la prod v1.1-fiches (43f463190956)
+    et refuse de démarrer au lieu de servir sous son nom un code modifié depuis (B1)."""
+    with pytest.raises(sv2.V2Indisponible, match="43f463190956"):
+        _construire()
+
+
+@pytest.mark.skipif(not BASE.exists(), reason="base C absente (hors git)")
+def test_empreintes_de_la_v2l_egales_a_attendu(monkeypatch):
+    """Sur la vraie base : la version v2l du lanceur démarre et ses empreintes sont celles d'ATTENDU_V2L, une par une ;
+    la v2k, dont le code et le prompt ont changé après son banc (12368), refuse de démarrer."""
+    monkeypatch.setattr(sv2, "VERSION", "v2l")
+    for k in ("ORIENTIA_SABOTAGE_PROD", "ORIENTIA_SABOTAGE_V2", "ORIENTIA_BASE_C_PATH", "ORIENTIA_SABOTAGE_ROUTEUR"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("MISTRAL_API_KEY", "cle-factice-jamais-appelee")
+    from src.eval.multiversion.versions.v2k import V2K
+    from src.eval.multiversion.versions.v2l import V2L
+    e = V2L().empreinte()
+    assert e["version"] == "v2l" and e["prompt"] == "v7.1"
+    for k in ("src_v2_sha", "prompt_fichier_sha", "corpus_sha"):
+        assert e[k] == sv2.ATTENDU_V2L[k], k
+    assert e["base_sha_fichier"] == sv2.ATTENDU_V2L["base_sha256"][:12]
+    monkeypatch.setattr(sv2, "VERSION", "v2k")
+    with pytest.raises(sv2.V2Indisponible, match="d590950cd67d"):
+        V2K()
+
+
+def test_v2j_refuse_une_autre_version_servie(monkeypatch):
+    monkeypatch.setattr(sv2, "VERSION", "v2i")
+    from src.eval.multiversion.versions.v2j import V2J
+    with pytest.raises(SystemExit, match="v2j"):
+        V2J()
 
 
 def test_arret_p6_au_dela_de_10_pour_cent_d_erreurs():

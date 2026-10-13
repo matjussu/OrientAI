@@ -66,7 +66,9 @@ def _termes_v1(question: str) -> list[str]:
 
 def _lexicale_variante(c: K.Corpus, question: str, variante: str) -> list[str]:
     termes = _termes_v1(question) if variante == "v1" else K.termes_requete(question)
-    ids = c._lexicale(termes, None)
+    # Lot v2 : mêmes exclusions que `Corpus.chercher` (gate, fiche T0 hors question sur Claire), avant le seuil.
+    exclues = c.masquees | (set() if K.demande_sur_claire(question) else c.t0)
+    ids = [i for i in c._lexicale(termes, None) if i not in exclues]
     requis = min(2, len(termes)) if termes else 1
     titres = {s["id"]: K.normaliser(s["titre"]) for s in c.sections}
     out = []

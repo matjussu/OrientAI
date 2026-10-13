@@ -278,5 +278,15 @@
     "sha256": "1cb8def696584e4cf2ace1c83cc3fc85d8935fd0f5564a40794d39f2310f2f21",
     "octets": 9641656,
     "lignes": 0
+  },
+  "insersup_salaires_2022": {
+    "chemin": "data/raw/insersup_masters_ensemble_2022.csv",
+    "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?delimiter=%3B&where=genre%3D%22ensemble%22%20and%20nationalite%3D%22ensemble%22%20and%20regime_inscription%3D%22ensemble%22%20and%20obtention_diplome%3D%22dipl%C3%B4m%C3%A9%22%20and%20promo%3D%222022%22%20and%20type_diplome_long%3D%22Master%20LMD%22",
+    "producteur": "MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), masters diplômés, promo 2022 (salaires)",
+    "licence": "Licence Ouverte v2.0",
+    "telecharge_le": "2026-10-13",
+    "sha256": "b4cc0544cce8d941067e6757a4e4729359e454bc0b44887ef111a8b150feb37d",
+    "octets": 3682932,
+    "lignes": 5110
   }
 }

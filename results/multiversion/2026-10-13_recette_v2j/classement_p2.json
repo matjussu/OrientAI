@@ -1,0 +1,12 @@
+{
+ "V-INF-15.0": {"classe": "juge_en_tort", "relu_le": "2026-10-13", "par": "Claudette",
+  "motif": "La réponse dit « BUT : une licence professionnelle en 3 ans en IUT (Légifrance) ». L'arrêté du 6 décembre 2019 portant réforme de la licence professionnelle (data/procedures/copies/legi-arrete-lp-2019.txt), cité en source, parle du « diplôme de licence professionnelle portant mention du \"bachelor universitaire de technologie\" ». Ni erreur, ni carte périmée : classe hors des deux de la REGLE, laissée dans le compte (tour dans le recouvrement, sans effet sur D1a)."},
+ "V-INF-20.1": {"classe": "carte_perimee", "relu_le": "2026-10-13", "par": "Claudette",
+  "motif": "Le 42 % de poursuite d'études est la valeur insertion.taux_poursuite_etudes de psup:16148 (Couffignal) elle-même, par son prédécesseur BTS SN option A (InserJeunes 2023-2024, portée « predecesseur »), servie depuis le lot insertion du 12/10. La carte S du 26/09 ne la portait pas. Même verdict en v2i."},
+ "V-SAN-02.0": {"classe": "erreur", "relu_le": "2026-10-13", "par": "Claudette",
+  "motif": "13 options du PASS de Lille, 10 lues (deux lire_fiche de 5). Non lues : psup:29180 (50 %), psup:29705 (22 %), psup:36433, option sciences infirmières, 6 % en 2025. La réponse affirme que le 6 % « ne correspond à rien de ce que je trouve ». Absence affirmée sur une lecture incomplète. La v2i avait lu les 13 options et donnait le 6 %."},
+ "V-SAN-10.0": {"classe": "erreur", "relu_le": "2026-10-13", "par": "Claudette",
+  "motif": "En octobre 2026, une élève de terminale entre à l'université en septembre 2027. La réponse dit qu'elle « entrerait en 2026 » et resterait sous les règles actuelles, alors que la réforme annoncée vise la rentrée 2027. Erreur de raisonnement sur la date, pas de donnée."},
+ "V-SAN-11.1": {"classe": "erreur", "relu_le": "2026-10-13", "par": "Claudette",
+  "motif": "Recherche limitée à communes=[Nancy] : un seul résultat (psup:26957, MIASHS). Or la base porte à Vandœuvre-lès-Nancy (Université de Lorraine, site de Nancy) le Portail Mathématiques en LAS (psup:43039, 67 %), et aussi Sciences de la vie, Informatique, Physique-Chimie. La réponse écrit « la seule LAS de la ville ». La v2i avait élargi sa recherche aux départements 54 et 57 et donnait les deux LAS à majeure maths."}
+}

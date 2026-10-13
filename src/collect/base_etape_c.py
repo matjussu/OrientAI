@@ -1137,7 +1137,8 @@ def main(argv: list[str] | None = None) -> int:
     c = Constructeur(corpus, sabotage=sabotage)
     lignes = c.construire()
     refs = graphe_debouches.References.charger()
-    sources = graphe_debouches.colonnes_source(c.table_sources() + [graphe_fil_maths.source_annexe()]
+    sources = graphe_debouches.colonnes_source(c.table_sources() + [graphe_fil_maths.source_annexe(),
+                                                                     graphe_fil_maths.source_salaires_2022(c.verrou)]
                                                + graphe_metiers.sources_table(), refs)
     constructeur_graphe = graphe_debouches.ConstructeurGraphe(
         lignes.formation, lignes.valeur, lignes.insertion_ligne, corpus,
@@ -1159,7 +1160,8 @@ def main(argv: list[str] | None = None) -> int:
     refs_fil = graphe_fil_maths.ReferencesFil.charger()
     fil = graphe_fil_maths.FilMaths(constructeur_graphe, lignes.formation,
                                     json.loads(chemin_verifie("monmaster_2025").read_text(encoding="utf-8")),
-                                    lire_csv(chemin_verifie("insersup")), refs_fil)
+                                    lire_csv(chemin_verifie("insersup")), refs_fil,
+                                    insersup_2022=lire_csv(chemin_verifie("insersup_salaires_2022")))
     fil.construire()
     lignes.valeur = fil.resumes(lignes.valeur)
     # Lot insertion (ordre 2026-10-12-1120) : chiffre national InserSup de la mention, après les liens de mention.
@@ -1182,7 +1184,8 @@ def main(argv: list[str] | None = None) -> int:
         "table_champs": {"sha256": sha256_fichier(TABLE_CHAMPS)},
         "bruts": {k: c.verrou[k]["sha256"] for k in ("parcoursup_2025", "parcoursup_apprentissage_2025",
                                                      "monmaster_2025", "geo_api_communes", "insee_cog_communes_2025",
-                                                     "insersup", "inserjeunes_bts", "inserjeunes_cfa_bts",
+                                                     "insersup", "insersup_salaires_2022", "inserjeunes_bts",
+                                                     "inserjeunes_cfa_bts",
                                                      "cartographie_parcoursup_2025")},
         "references_debouches": {p.name: sha256_fichier(p) for p in refs.fichiers()},
         "references_domaines": {p.name: sha256_fichier(p) for p in refs_domaines.fichiers()},

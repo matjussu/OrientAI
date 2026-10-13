@@ -123,7 +123,7 @@ def test_rendu_leger_voie_reliee_seulement_si_physique_chimie_en_jeu(outils6):
     e = _enr(outils6, "acces_par_etape", metier="prof de maths")
     maths = f"Après le CAPES puis le master M2E, tu deviens professeur de maths [[{e['id']}]]."
     pc = f"Après le CAPES puis le master M2E, tu deviens professeur de maths ou de physique-chimie [[{e['id']}]]."
-    voie = "Seule la voie des mathématiques est reliée dans ma base ; celle de la physique-chimie ne l'est pas encore."
+    voie = "Seule la voie des mathématiques est reliée dans mes sources ; celle de la physique-chimie ne l'est pas encore."
     assert voie not in vf.rendre_citations_v06(maths, {}, {}, {e["id"]: e}, "Je veux être prof de maths au lycée")[0]
     assert voie in vf.rendre_citations_v06(pc, {}, {}, {e["id"]: e}, "Je veux être prof de maths au lycée")[0]
     assert voie in vf.rendre_citations_v06(maths, {}, {}, {e["id"]: e}, "Et pour la physique-chimie ?")[0]
@@ -204,6 +204,20 @@ def test_pipeline_v2i_source_onisep_ajoutee_sans_citation(outils6, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "source_onisep_absente")
     p, _ = _pipeline(outils6, [_msg(appels=[("metiers", {"metier": "data scientist"})]), _msg(texte)])
     assert "Sources :" not in p.repondre("Data scientist ?", EtatConversation())["reponse"]
+
+
+def test_crise_sans_source_onisep(outils6):
+    """Banc v2j du 13/10 : le texte de crise nomme « infirmier/ère scolaire », et `_source_onisep` collait « Sources :
+    Onisep » sous les 22 crises (déjà en v2i, recette du 12/10). Un court-circuit rend son texte figé à l'octet."""
+    from src.rag.scope_classifier import URGENT_RESPONSE
+    from src.v2 import routeur as rt
+    from src.v2.pipeline import EtatConversation, Pipeline
+    modele = _Modele([])
+    p = Pipeline(modele, outils=outils6, classifieur=rt.RouteurV2j(client=None), connaissance=True, conversation=True,
+                 fil=True, metiers=True, sources_par_lien=True, echeance_s=None, prompt="v5")
+    r = p.repondre("je pense au suicide", EtatConversation())
+    assert r["trace"]["court_circuit"] and r["reponse"] == URGENT_RESPONSE
+    assert not r["trace"].get("source_onisep_ajoutee")
 
 
 def test_v2h_garde_son_catalogue(outils6):

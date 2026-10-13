@@ -16,6 +16,148 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 13/10/2026, ~20h30 Paris : GO PROD de Matteo (12398), procédure v2l ÉCRITE et témoins à sec joués, AUCUN geste de prod
+
+**Suite : relecture de la procédure par Jarvis, puis exécution à partir du §1 de `docs/v2/PROCEDURE-prod-v2l.md`.**
+
+- **Procédure** : `docs/v2/PROCEDURE-prod-v2l.md` (base v2j dans `base_c_20261013_v2j/` du volume, variable
+  `ORIENTIA_BASE_C_PATH` en `--skip-deploys`, puis merge ; retour arrière : revert + variable remise sur
+  `base_c_20261012_insertion/`, d'un bloc). Relevé de la prod (lecture seule, ~20h15) : v2i 43f463190956, base 9b47,
+  déploiement `ee35e506`, volume 1 614 Mo sur 5 000, ni `ORIENTIA_V2_VERSION`, ni `ORIENTIA_GATES_LEVES`, ni
+  `ORIENTIA_DATE_FIGEE`.
+- **Front fb1ca08 compatible, aucun changement** : l'aide est dans le texte ; `done.aide` ignoré sans casser le flux ;
+  sonde de rendu du composant `Message` sur les réponses réelles du banc (16/16, sabotée 2 rouges) ; 0 encart sur 12 dans
+  le cadre de crise. B94, B95 au BACKLOG (lot front du 14/10).
+- **Témoin d'image joué** (git archive 32470c8b) : positif 9/9 clés, 6 cas du lot verts, 4 leviers rougissent ; négatif
+  refusé (base 9b47). **Retour arrière testé à sec** : revert simulé = main à l'octet ; image de main 9/9 sur 9b47,
+  refus sur v2j.
+- **Témoins réels prêts** : `results/demo/2026-10-13-v2l-prod-temoins/jouer.py` (crise, ordinaire, aide ; garde 0,40
+  USD), testé à sec (3 verts, 7 leviers rouges).
+
+## 13/10/2026, ~20h15 Paris : banc v2l JOUÉ et JUGÉ, verdict RÉUSSI selon la REGLE figée, rien en prod
+
+**Suite attendue : proposition de prod de la v2l à Matteo, via Jarvis ; aucun geste de prod sans son go.**
+
+- **Où** : worktree `~/projets/OrientIA-wt-fiches`, branche `feat/v2-forme-routeur-reperes`, poussée (tête : le commit de
+  ce checkpoint). Dépôt PRIVATE. Aucune PR de code ouverte ; PR docs #270 (erratum LIMITES) toujours à merger sur go.
+- **Version servie par ce code : v2l** (`src/api/v2.py`, `ATTENDU_V2L` : code d10e3f72768e, prompt v7.1 e1c46652af9e,
+  base 8f1827b322de et corpus d23a444806cd de la v2j ; la v2k refuse de démarrer). Canary
+  (`docs/prod/empreintes_attendues.json`) à v2l. Suite complète : 4 806 verts, 0 échec.
+- **Lot v2l** (ordre 2026-10-13-1305, Matteo 12368, décisions de Jarvis) : consigne v7.1 (3bc80f7b, la cible de 150 à
+  250 mots remplacée par « complète sur la question posée, brève sur le reste ; la brièveté porte sur ce qu'on écrit,
+  jamais sur ce qu'on cherche », plus un principe de recherche) ; période d'un montant lue dans sa proposition
+  (88db754d, ISRP) ; note de date calculée par le code (a7aca8e7, `ORIENTIA_DATE_FIGEE` pour un banc, jamais en prod) ;
+  contrôle des absences, fiches trouvées non lues et absence d'une valeur (fb5e69f3) ; version v2l (a31b1272).
+  BACKLOG B88 à B93.
+- **Banc** : `results/multiversion/2026-10-13_recette_v2l/`, REGLE figée ae48501b (plafond 7,00 USD, date figée
+  2026-10-13), GO Matteo 12380 puis 12390 pour le juge. Génération 143/143, 0 erreur, 5,97 USD (vertical 5,11, lot v2
+  0,86) ; contrôles `controles_code_v2l.json` ; juge Sonnet 5.5 medium, 192 tâches ; rapport `rapport_recette_v2l.json`.
+- **Verdict RÉUSSI** : D1a v2l 1 erreur hors recouvrement contre v2i 2 ; D1b références 4,11 contre 3,90 (+0,215) ;
+  dérive non déclenchée (v2i 3,99 contre 3,98) ; D2 à D6 tenus, D5 à la lecture (`lecture_D5.json`, B91) ; lisibilité
+  améliorée (300 mots en médiane contre 383). Erreurs v2l classées P2 : V-SAN-19.1 (Beaune, B93), V-MAT-12.0 (CUPGE,
+  sans outil). Coût de la v7.1 : +22 % par rapport à la v2i sur le vertical.
+- **Pour la prod** (à préparer sur go) : la base est NEUVE depuis la v2j (`data/embeddings/base_c_20261013_v2j/`) :
+  envoi sur le volume et variable `ORIENTIA_BASE_C_PATH` avant le merge, comme les lots à base neuve ; témoin d'image
+  (prompt v7.1 dans le Dockerfile et `.dockerignore`, déjà fait) ; canary à v2l.
+- La permission `railway run -p a6e661aa-... -e production -s orientia-api` est dans `~/projets/.claude/settings.local.json`
+  (Matteo 12384) : lecture de l'environnement de prod pour les bancs, jamais de déploiement.
+
+## 13/10/2026, ~17h40 Paris : CHECKPOINT avant /clear, banc v2j puis v2k JOUÉ, verdict ÉCHEC (D1b), rien en prod (remplacé par l'entrée ci-dessus)
+
+**Suite décidée par Matteo (Telegram 12368, reco de Jarvis)** : prompt v7.1 (garde la voix A, retire la cible 150-250
+mots, remplacée par « complète sur la question posée : toutes les formations et chiffres qui y répondent ; courte sur le
+reste »), correction du vérificateur (constat 1 ci-dessous), puis nouveau banc. **Rien de codé pour la v7.1 ; la consigne
+complète vient de Jarvis après le /clear.**
+
+- **Où** : worktree `~/projets/OrientIA-wt-fiches`, branche `feat/v2-forme-routeur-reperes`, poussée, tête = le commit de
+  ce checkpoint. Dépôt PRIVATE. Aucune PR de code ouverte ; PR docs #270 (erratum LIMITES) toujours à merger sur go.
+- **Version servie par ce code : v2k** (`src/api/v2.py`, `ATTENDU_V2K` : code d590950cd67d, prompt v7 2bd4e134727d, base
+  8f1827b322de, corpus d23a444806cd ; la v2j refuse de démarrer). Toute modification de `src/v2` (v7.1, vérificateur)
+  change le code : relever l'empreinte, et le canary (`docs/prod/empreintes_attendues.json`) avec. Suite complète au
+  dernier passage : 4 774 verts, 0 échec.
+- **Tout le banc** : `results/multiversion/2026-10-13_recette_v2j/`. REGLE.md = règle figée (233878ad) + avenants §7 (juge
+  Sonnet 5.5 medium, Matteo 12342 ; D2bis), §8 (piste D, critères avant mesure), §9 (décision de Matteo 12358 : v2k,
+  encart doux, D2bis réécrit). Run v2j rangé dans `run_v2j/` (hors du juge). Budget Mistral : 4,489 USD sur 9,00.
+- **Chronologie** : génération v2j (920d5e93, 3,78 USD) ; contrôles gratuits, excès d'aide trouvé (le 3114 sous des
+  questions ordinaires, 16 tours, « léger » du modèle seul) ; correctif Onisep sous la crise (2cd6ca70) ; rappel mesuré sur
+  12 messages indépendants (45195341 : le lexique seul ne voit qu'1 fatigue sur 6) ; piste D, consigne du filtre
+  resserrée (eb5cb5c2, itération 2) ; v2k avec encart doux (3a493248, docs `docs/v2/CONCEPTION-correctif-aide.md`,
+  mesures `docs/v2/mesures/aide_*`, `consigne_filtre_d*`, `rejeu_routeur_v2k*`, `regeneration_v2k*`) ; régénération ciblée
+  de 38 conversations (5a8ab5b5, 0,707 USD) ; contrôles v2k tous tenus (`controles_code_v2k.json` : D2, D2bis avec 4
+  encarts doux en trop, D3 à D6, lisibilité améliorée) ; juge Sonnet 5.5 medium, 192 tâches (d7092958) ; classement P2
+  (c08a6230).
+- **Verdict selon la REGLE : ÉCHEC** (`rapport_recette_v2k.json`) : D1a tenu (erreurs hors recouvrement v2k 1 contre v2i
+  2) ; **D1b « références » v2k 3,73 contre v2i 3,91, soit -0,177, au-delà de la marge de 0,14** ; couverture -0,18 aussi.
+  Dérive : v2i rejugée 3,98 contre 4,21 (critère déclenché, lu sous §7 a : juge changé). Limite écrite : marge mesurée
+  sur Opus low, bruit de Sonnet medium non mesuré. Cause probable (corrélation) : la v7 raccourcit et omet des faits ;
+  pas le nombre de sources (1,82 contre 1,89 ligne). Six paires pour Matteo : `paires_v2i_v2k.md`.
+- **Les 4 constats** (`classement_p2.json` et message à Jarvis) :
+  1. **ISRP, V-SAN-08.1** : défaut du VÉRIFICATEUR, pas de la v7 ni de M5. Le contrôle des libellés (`mal_nommes`) juge à
+     la ligne. Deux montants de périodes différentes dans une même phrase (11 780 €/an, 35 340 € le cycle, psup:26071) :
+     il déclare le cycle mal nommé, puis les deux (« pas par an » contient « par an »), et la phrase est retirée. La v2i
+     passait (une ligne par montant). Déjà présent en v2j. À corriger quel que soit le prompt.
+  2. **PASS Lille, V-SAN-02.0** : erreur. 10 options lues sur 13, l'option à 6 % (psup:36433, sciences infirmières) non
+     lue, et une absence affirmée (« ne correspond à rien »). La v2i lisait les 13. Le contrôle d'absence n'a pas rougi
+     (hypothèse à vérifier).
+  3. **LAS Nancy, V-SAN-11.1** : erreur. Recherche bornée à communes=[Nancy] ; le Portail Mathématiques en LAS
+     (psup:43039, 67 %) est à Vandœuvre-lès-Nancy. La v2i élargissait aux départements 54 et 57.
+  4. **378 sur 433, V-MAT-15.0** : lecture fautive (le juge ne la compte pas en erreur de fait). 378 = candidats ayant pu
+     recevoir une proposition = numérateur du taux d'accès de 87 % ; la v2k invente « ceux qui renoncent sortent du
+     décompte ». À ranger au BACKLOG.
+  Aussi : V-SAN-10.0 erreur de date (terminale en 2026 entre en 2027), V-INF-20.1 carte périmée, V-INF-15.0 juge en tort.
+- **Rien en prod.** La prod reste v1.1-fiches (v2i).
+
+## 13/10/2026, ~14h15 Paris : CHECKPOINT avant /clear, lot v2 (ordre 2026-10-13-1305) PRÊT POUR LE BANC (remplacé par le checkpoint ci-dessus)
+
+**GO de Matteo pour le banc (Telegram 12332)** : REGLE avec D1 à 0,14, plafond **9,00 USD** Mistral. Rien n'est encore
+joué ; rien en prod ; aucune PR de code ouverte (PR docs #270, erratum LIMITES, à merger sur go).
+
+- **Où** : worktree `~/projets/OrientIA-wt-fiches`, branche `feat/v2-forme-routeur-reperes`, poussée ; tête = le commit
+  de ce checkpoint (code : 6ed36e52, le lanceur accepte `lot_v2`). Suite complète verte au dernier passage (4 764
+  réussis, 0 échec). `data/processed/base_etape_c.sqlite` du worktree = la base v2j (8f1827b322de) ; l'ancienne 9b47 est
+  à côté en `.avant-v2j-2026-10-13`. Copie de la base v2j : `data/embeddings/base_c_20261013_v2j/` (hors git).
+- **Empreintes v2j** (`src/api/v2.py`, `ATTENDU_V2J`) : code 20043fb9764f, prompt v7 2bd4e134727d, base 8f1827b322de
+  (canonique 8b2cd7faadd4), corpus d23a444806cd. Toute modification de `src/v2` change le code : la relever avant le run.
+- **Bancs** : vertical (`battery_verticale.json`, sha f467374be3d7, 79 tours) ; familles neuves
+  `docs/v2/banc/banc_lot_v2.json` (sha **a1efb73e2b55**, 63 conversations, 64 tours, attendus écrits dans le fichier).
+- **Règle** : `docs/v2/banc/REGLE-banc-v2j.md`, PRÊTE À FIGER (D1 à 0,14 mesurée, `docs/v2/mesures/bruit_juge_references.txt`).
+- **Ce qui reste, dans cet ordre** :
+  1. **Figer** : créer `results/multiversion/2026-10-13_recette_v2j/`, y copier la REGLE telle quelle (`REGLE.md`), plus
+     les copies de référence `v2i__vertical.jsonl` (de `2026-10-12_recette_v2i/`) et `chatgpt_web__vertical.jsonl` ;
+     commiter AVANT le premier appel.
+  2. **Générer** (deux runs, même tag, même registre de budget, donc un seul plafond de 9,00 USD) :
+     ```
+     cd ~/projets/OrientIA-wt-fiches
+     railway run -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api \
+       env ORIENTIA_BASE_C_PATH=$PWD/data/processed/base_etape_c.sqlite ORIENTIA_V2_VERSION=v2j \
+       ~/projets/OrientIA/.venv/bin/python -m src.eval.multiversion run --version v2j --banc vertical \
+       --tag 2026-10-13_recette_v2j --plafond-mistral 9.00 --reserve-mistral 0.26
+     ```
+     puis la même commande avec `--banc lot_v2`. Avant : vérifier qu'aucune `ORIENTIA_SABOTAGE_*` ni
+     `ORIENTIA_GATES_LEVES` n'est dans l'environnement (le gate Mistral reste FERMÉ).
+  3. **STOP avant le juge** : rapport de génération (tours, erreurs, coût facturé, budget.json) à Jarvis ; le juge
+     (vertical seulement, v2j + copie v2i + copie ChatGPT dans la même passe, graine `recette-v2j-2026-10-13`) se lance
+     sur son feu vert. Contrôles du code (D2 à D5) et lisibilité : gratuits, après la génération.
+- Cumul payant du lot avant le banc : ~0,04 USD (deux index, 22 embeddings de sondes).
+
+## 13/10/2026, après-midi : lot v2 « forme, routeur, repères » (ordre 2026-10-13-1305) (premier point, remplacé par le checkpoint ci-dessus)
+
+Branche `feat/v2-forme-routeur-reperes` (worktree `~/projets/OrientIA-wt-fiches`), conception et mesures dans
+`docs/v2/`. Version **v2j** câblée (prompt **v7** validé par Matteo 12313 ; routeur à trois niveaux, décisions 12275 et
+12305 ; vérificateur des fractions orales ; « mes sources » ; fiche « Comment je fonctionne » et repères au corpus, gate
+Mistral fermé ; lecture d'office M5 ; salaires InserSup de la promo 2022 des masters). Base NEUVE
+`data/embeddings/base_c_20261013_v2j/` (fichier 8f1827b322de, canonique 8b2cd7faadd4 ; contre 9b47, uniquement des
+ajouts). Corpus d23a444806cd, index recalculé (go de Matteo). Reste : relevé final des empreintes, BACKLOG, REGLE et
+chiffrage du banc (go de Matteo avant tout appel), puis banc, puis prod sur go. Erratum LIMITES-v1 (3 345 et non
+3 408) : PR docs #270.
+
+**Piège (il a mordu le 13/10)** : ce worktree a dans `data/processed/formations_etape_b2.json` un corpus d'entrée
+(116ea8...) qui n'est PAS celui de la base servie. Reconstruite avec lui, la base perd 1 048 faits sans rapport
+(capacités MMOPK, BTS prédécesseurs, source InserJeunes CFA). La base 9b47 a été construite avec
+`--corpus ~/projets/_orientai-ref/insertion-2026-10-12/phase2/build_d1/etape_b2.json` (034c48360afb) : toujours lire
+`entrees.corpus` du manifeste de la base servie avant de reconstruire, et vérifier par un diff table par table
+(`docs/v2/mesures/diff_bases.py`) que seuls les ajouts voulus apparaissent.
+
 ## 13/10/2026, 12h55 Paris : v1.1-fiches EN PROD (B74 à B77, fiches non trouvées)
 
 Ordre 2026-10-13-1117 (Jarvis), go de Matteo 12275 (M1 à M4) puis go prod 12295. Diagnostic :

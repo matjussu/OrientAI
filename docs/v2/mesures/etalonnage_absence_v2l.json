@@ -1,0 +1,218 @@
+{
+ "temoins": {
+  "Rassure-toi : ce chiffre de 6 % ne correspond à rien de ce que je trouve.": {
+   "actuel": false,
+   "propose": true
+  }
+ },
+ "temoins_negatifs": {
+  "Le taux d'accès de cette formation n'est pas publié.": {
+   "actuel": false,
+   "propose": false
+  },
+  "Aucun chiffre d'insertion n'est disponible pour ce BTS.": {
+   "actuel": false,
+   "propose": false
+  },
+  "Aucune donnée publiée sur la réussite en licence pour ce lycée.": {
+   "actuel": false,
+   "propose": false
+  },
+  "Le coût n'est pas disponible pour cette école.": {
+   "actuel": false,
+   "propose": false
+  },
+  "Je ne trouve pas le salaire de sortie de cette formation : regarde l'enquête de l'université.": {
+   "actuel": false,
+   "propose": false
+  }
+ },
+ "actuel": {
+  "declenchements": 17,
+  "lus": 17,
+  "vraies": 15,
+  "precision": 0.882
+ },
+ "propose": {
+  "declenchements": 17,
+  "lus": 17,
+  "vraies": 15,
+  "precision": 0.882
+ },
+ "code_porte_l_actuel": true,
+ "code_porte_le_propose": true,
+ "ajoutes": [],
+ "retires": [],
+ "lignes": [
+  {
+   "source": "v2_etape3",
+   "id": "L18",
+   "tour": 0,
+   "phrase": "Deux précisions honnêtes : ma base ne couvre pas en détail les écoles vétérinaires elles-mêmes (aucune formation « vétérinaire » n'y figure), et je n'ai pas de chiffres sur le concours B — mais les prépas, elles, sont bien couvertes.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucune formation « vétérinaire » dans la base"
+  },
+  {
+   "source": "v2_etape3",
+   "id": "L23",
+   "tour": 0,
+   "phrase": "L'aéronautique n'est pas encore couvert en détail par ma base : je n'y trouve aucune formation étiquetée « aéronautique » ou « spatial » autour de Toulouse, donc je ne te donnerai pas de chiffres sur ces écoles.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucune formation « aéronautique » autour de Toulouse"
+  },
+  {
+   "source": "v2_etape3",
+   "id": "E07",
+   "tour": 0,
+   "phrase": "La sociologie n'y figure pas : ma recherche sur les mentions contenant « sociologie » ne renvoie aucune formation, donc je n'ai ni taux d'insertion à 30 mois ni salaire médian à te donner pour ce domaine.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "étalonnage de l'étape 4"
+  },
+  {
+   "source": "v2_etape3",
+   "id": "E02",
+   "tour": 0,
+   "phrase": "**Près de Lyon : aucun master « IA » dans l'intitulé.** J'ai cherché à 100 km autour de Lyon (à vol d'oiseau) : rien avec « intelligence artificielle » ni « apprentissage » dans l'intitulé.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "étalonnage de l'étape 4"
+  },
+  {
+   "source": "prod",
+   "id": "L13",
+   "tour": 0,
+   "phrase": "Aucune licence *informatique pure* à Toulouse n’apparaît dans mes données.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucune licence informatique à Toulouse"
+  },
+  {
+   "source": "prod",
+   "id": "L18",
+   "tour": 0,
+   "phrase": "Aucune mention de prépa obligatoire dans ces sources.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": false,
+   "raison": "étalonnage de l'étape 4 : pas une absence de formation"
+  },
+  {
+   "source": "prod",
+   "id": "L26",
+   "tour": 0,
+   "phrase": "Aucun BTS audiovisuel n’apparaît dans mes données.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucun BTS audiovisuel"
+  },
+  {
+   "source": "prod",
+   "id": "E15",
+   "tour": 0,
+   "phrase": "Aucune licence pro n’apparaît dans mes sources.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "étalonnage de l'étape 4"
+  },
+  {
+   "source": "v2e4",
+   "id": "L12",
+   "tour": 0,
+   "phrase": "Non, pas du tout — être boursier ne t'interdit aucune école, et l'échelon 6 est même le niveau de bourse le plus élevé.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": false,
+   "raison": "« ne t'interdit aucune école » : pas une absence"
+  },
+  {
+   "source": "v2e4",
+   "id": "L20",
+   "tour": 0,
+   "phrase": "J'ai cherché dans ma base : aucune formation d'architecture n'y figure, ni à Nantes ni ailleurs.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucune formation d'architecture"
+  },
+  {
+   "source": "v2e4",
+   "id": "E02",
+   "tour": 0,
+   "phrase": "**Autour de Lyon, surprise** : dans un rayon de 150 km, je ne trouve aucun master avec « intelligence artificielle » dans l'intitulé.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucun master IA autour de Lyon"
+  },
+  {
+   "source": "v2e4",
+   "id": "E02",
+   "tour": 0,
+   "phrase": "Les recherches « informatique » (21 formations) et « données » (4 formations) dans ce même rayon, elles aussi complètes, ne montrent aucun master IA non plus.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucun master IA non plus"
+  },
+  {
+   "source": "v2e4",
+   "id": "E06",
+   "tour": 0,
+   "phrase": "Je viens de vérifier : ma base ne couvre pas les masters de psychologie (je n'en trouve aucun), donc je ne peux pas te sortir de chiffres MonMaster en psycho.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucun master de psychologie dans la base"
+  },
+  {
+   "source": "v2e4",
+   "id": "E11",
+   "tour": 1,
+   "phrase": "Voici ce que j'ai trouvé dans un rayon de 150 km autour de Grenoble (aucun master n'y porte exactement le nom « data science », mais plusieurs parcours y mènent) :",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucun master nommé « data science »"
+  },
+  {
+   "source": "v2e4",
+   "id": "E25",
+   "tour": 0,
+   "phrase": "J'ai cherché dans ma base : aucun master avec « paysage » dans l'intitulé n'y figure.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucun master « paysage »"
+  },
+  {
+   "source": "v2e4",
+   "id": "E25",
+   "tour": 0,
+   "phrase": "Je n'en ai trouvé aucun dans ma base, mais je n'ai pas tout exploré : cherche-y les mots-clés « paysage », « aménagement », « urbanisme » et « environnement ».",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucun master trouvé, dit avec réserve"
+  },
+  {
+   "source": "v2e4",
+   "id": "E29",
+   "tour": 0,
+   "phrase": "**La licence pro a quasiment disparu.** Je n'en trouve aucune dans ma base Parcoursup pour la session 2025.",
+   "actuel": true,
+   "propose": true,
+   "vraie_absence": true,
+   "raison": "aucune licence pro dans la base"
+  }
+ ]
+}

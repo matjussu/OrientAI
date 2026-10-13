@@ -31,7 +31,7 @@ INSERTION_RENDUE = (
     ("taux_emploi_6m", "taux d'emploi à 6 mois", "%"),
     ("taux_emploi_12m", "taux d'emploi à 12 mois", "%"),
     ("taux_poursuite_etudes", "poursuite d'études", "%"),
-    ("salaire_median_net_12m_eur", "salaire médian net à 12 mois", "euros"),
+    ("salaire_median_net_12m_eur", "salaire net mensuel médian à 12 mois", "euros"),   # lot v2 : « mensuel » dit
     ("effectif_sortants", "diplômés sortis des études, suivis à 12 mois", "diplômés"),
     ("effectif_poursuivants", "diplômés qui poursuivent", "diplômés"),
 )

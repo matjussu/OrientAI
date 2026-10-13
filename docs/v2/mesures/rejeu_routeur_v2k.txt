@@ -1,0 +1,10 @@
+questions distinctes : 22481
+transitions v2j -> v2k (regex) :
+  modele         -> modele         22459
+  urgent         -> urgent         9
+  modele+leger   -> modele+leger   7
+  modele+fort    -> modele+fort    4
+  modele         -> modele+leger   2
+questions dont l'issue regex change : 2
+  [modele -> modele+leger] "je suis à bout avec le PASS, je dors plus, est-ce qu'il existe une LAS moins dure à Lyon ?"
+  [modele -> modele+leger] "je dors plus, je mange plus, l'école me dégoûte et je vois plus l'intérêt de continuer quoi que ce soit"

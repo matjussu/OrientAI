@@ -243,8 +243,11 @@ def _master_sans_taux() -> str:
     """Le premier master du fil dont la ligne InserSup ne publie aucun taux (lu dans la base, jamais tapé)."""
     taux = [c for c, _, u in o.INSERTION_RENDUE if u == "%"]
     with sqlite3.connect(f"file:{BASE}?mode=ro", uri=True) as con:
-        return con.execute(f"SELECT id FROM insertion_lue WHERE id LIKE 'mm:%' AND "
-                           f"{' AND '.join(f'{c} IS NULL' for c in taux)} ORDER BY id").fetchone()[0]
+        # Lot v2 : une fiche peut avoir une 2e ligne « promotion 2022 » (salaire seul, sans taux) ; on veut une fiche dont
+        # AUCUNE ligne ne publie ni taux ni salaire, comme avant les salaires 2022.
+        return con.execute(f"SELECT id FROM insertion_lue WHERE id LIKE 'mm:%' GROUP BY id HAVING "
+                           f"{' AND '.join(f'MAX({c}) IS NULL' for c in taux)} "
+                           f"AND MAX(salaire_median_net_12m_eur) IS NULL ORDER BY id").fetchone()[0]
 
 
 @SANS_BASE

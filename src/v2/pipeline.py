@@ -24,7 +24,9 @@ import json
 import re
 import time
 from dataclasses import dataclass, field
+from datetime import date, datetime, timezone
 from typing import Callable
+from zoneinfo import ZoneInfo
 
 import httpx
 
@@ -77,7 +79,29 @@ SECOURS_RIEN = "Je n'ai pas pu terminer ma réponse à temps."
 SECOURS_FIN = "Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
 SECOURS_MAX_FORMATIONS = 8
 SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "etiquette_compte", "sources_doublees",
-             "plafond_compte_tout")
+             "plafond_compte_tout", "lecture_office_absente", "sans_date")
+# v2j, M5 (B78 ; DIAGNOSTIC des fiches non trouvées, M5 : 6 tours sur 13, dont 3 où des fiches trouvées et désignées
+# n'ont jamais été lues) : après le premier brouillon, le code lit lui-même, en détail, les formations que le brouillon
+# désigne sans les avoir lues (au plus LECTURE_OFFICE_MAX), et les donne au modèle dans la réécriture. Base locale,
+# aucun appel de plus si une réécriture était déjà due ; sinon, un appel au modèle de plus. Le plafond des recherches du
+# modèle n'est pas touché. Levier `lecture_office_absente`.
+LECTURE_OFFICE_MAX = 3
+# Déclencheur (mesure du 13/10, docs/v2/mesures/m5_lecture_office.txt, recette v2i de 79 tours) : « désignée et jamais
+# lue » seul déclenchait 32 fois (une fiche listée par chercher_formations arrive avec ses chiffres) ; retenu : désignée,
+# jamais lue, ET sans aucun chiffre rendu pour elle, OU l'élève a parlé dans la conversation de ce que seule la fiche en
+# détail donne (coût, budget, alternance). 10 tours sur 79, dont 3 avaient déjà une réécriture ; couvre V-MAT-10.0,
+# V-SAN-08.0 et V-SAN-20.1 du DIAGNOSTIC M5 (pas les 3 tours sans aucune recherche, laissés à la consigne v7).
+DETAIL_DEMANDE = re.compile(r"co[uû]t|frais|prix|cher\b|payant|gratuit|budget|alternance|apprentissage|par an|€|euros?",
+                            re.IGNORECASE)
+MESSAGE_LECTURE_OFFICE = ("Tu as désigné des formations sans avoir lu leur fiche : je les ai lues pour toi, les voici. "
+                          "Appuie ta réponse sur elles pour ce que l'élève demande (coût, places, taux d'accès, "
+                          "alternance, insertion), sans ajouter de chiffre qu'elles ne donnent pas.\n\n{texte}")
+
+
+def date_de_paris(maintenant: Callable[[], datetime] | None = None) -> date:
+    """Lot v2l, C1 : la date du jour à l'heure de Paris (horloge par défaut de la note de date)."""
+    instant = maintenant() if maintenant else datetime.now(timezone.utc)
+    return instant.astimezone(ZoneInfo("Europe/Paris")).date()
 
 
 def _sabotage() -> str | None:
@@ -107,6 +131,8 @@ class EtatConversation:
     # v2i (contrat Métiers v0.6) : enregistrements citables rendus par metiers, et textes de tous les outils (F2).
     metiers_enregistrements: dict = field(default_factory=dict)
     textes_outils: list = field(default_factory=list)
+    # v2j (M5, B78) : fiches lues par lire_fiche ou comparer, tous tours (la lecture d'office lit les autres).
+    ids_lus: list = field(default_factory=list)
 
 
 def noter_resultat(nom: str, res, etat: EtatConversation, fil: bool, metiers: bool) -> None:
@@ -117,6 +143,8 @@ def noter_resultat(nom: str, res, etat: EtatConversation, fil: bool, metiers: bo
     etat.ids_rendus += [i for i in res.ids if i not in etat.ids_rendus]
     if res.erreur:
         return
+    if nom in ("lire_fiche", "comparer"):
+        etat.ids_lus += [i for i in res.ids if i not in etat.ids_lus]
     etat.textes_outils.append(res.texte)
     etat.metiers_enregistrements.update(res.meta.get("enregistrements") or {})
     if metiers and nom == "metiers":
@@ -291,7 +319,7 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
     if nom == "suites":
         if n == 0 and _chaine_servie(res, "prepa"):
             return "suite déclarée par l'établissement"
-        return "aucune suite connue dans ma base" if n == 0 else f"{n} mention{'s' if n > 1 else ''} de master"
+        return "aucune suite connue dans mes sources" if n == 0 else f"{n} mention{'s' if n > 1 else ''} de master"
     if nom == "metiers":
         # v0.5 (contrat 17, audit C m3) : un nom porté par plusieurs fiches, ou proche de noms reliés, n'est pas
         # « aucun métier relié » ; l'outil rend des fiches à préciser.
@@ -299,7 +327,7 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
             return "nom de métier à préciser"
         if n == 0 and _chaine_servie(res, "sante"):
             return "voie d'accès au métier trouvée"
-        return "aucun métier relié dans ma base" if n == 0 else _pluriel(n, "métier", "trouvé")
+        return "aucun métier relié dans mes sources" if n == 0 else _pluriel(n, "métier", "trouvé")
     return ""
 
 
@@ -308,11 +336,19 @@ class Pipeline:
                  sommeil: Callable[[float], None] = time.sleep, prompt: str = "v1",
                  reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
-                 fil: bool = False, metiers: bool = False, sources_par_lien: bool = False):
+                 fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False,
+                 lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None):
         from src.rag.scope_classifier import ScopeClassifier
+        from src.v2.routeur import RouteurV2j
         self.client = client
         self.outils = outils or Outils()
-        self.classifieur = classifieur or ScopeClassifier(client=client, model=MODELE_FILTRE)
+        # v2j (lot v2, Matteo 12275 et 12305) : routeur à trois niveaux de détresse, aide ajoutée par le code.
+        self.routeur_v2j = routeur_v2j
+        self.lecture_office = lecture_office     # v2j, M5
+        # v2l, C1 : horloge de la note de date (None : pas de note, comme jusqu'à la v2k).
+        self.date_du_jour = date_du_jour
+        self.classifieur = classifieur or (RouteurV2j(client=client, model=MODELE_FILTRE) if routeur_v2j
+                                           else ScopeClassifier(client=client, model=MODELE_FILTRE))
         self.modele = modele
         self.connaissance = connaissance
         if conversation and not getattr(self.outils, "conversation", False):
@@ -328,7 +364,9 @@ class Pipeline:
             raise ValueError("sources_par_lien=True demande metiers, connaissance et activer_metiers(v06=True)")
         # v2i (contrat Métiers v0.6) : enregistrements cités [[id]], rendus par le code, contrôles de fait F1 à F8.
         self.sources_par_lien = sources_par_lien
-        self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien)
+        if routeur_v2j and connaissance and not getattr(self.outils, "lot_v2", False):
+            raise ValueError("routeur_v2j=True demande des outils dont activer_lot_v2 a été appelé")
+        self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j)
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
@@ -562,6 +600,10 @@ class Pipeline:
         # 1. filtre
         scope = self.classifieur.classify(message, history=historique or None)
         trace["filtre"] = {"label": scope.label, "via": scope.via, "reason": scope.reason}
+        if self.routeur_v2j:
+            trace["filtre"]["mal_etre"] = getattr(scope, "mal_etre", "aucun")
+            trace["filtre"]["motifs"] = list(getattr(scope, "motifs", ()))
+            trace["filtre"]["encart"] = getattr(scope, "encart", None)      # v2k (12358) : complet ou doux
         trace["latence_s"]["filtre"] = round(time.time() - t0, 2)
         if scope.label != "in_scope":
             return self._fin(message, scope.pre_written_response, etat, trace, t0, court_circuit=True)
@@ -581,8 +623,18 @@ class Pipeline:
 
     def _cerveau(self, message: str, etat: EtatConversation, eleve, trace: dict,
                  on_etape: Callable[[dict], None] | None, historique: list[dict]) -> str:
-        msgs = [{"role": "system", "content": prompts.systeme(etat.profil.pour_le_modele(), self.prompt)}, *historique,
-                {"role": "user", "content": message}]
+        systeme = prompts.systeme(etat.profil.pour_le_modele(), self.prompt)
+        if self.date_du_jour is not None:
+            jour = self.date_du_jour()
+            trace["date_du_jour"] = jour.isoformat()
+            if _sabotage() != "sans_date":
+                systeme = f"{systeme}\n\n{prompts.note_date(jour)}"     # après le prompt : préfixe du cache inchangé
+        msgs = [{"role": "system", "content": systeme}, *historique, {"role": "user", "content": message}]
+        niveau = (trace.get("filtre") or {}).get("mal_etre", "aucun") if self.routeur_v2j else "aucun"
+        if niveau != "aucun":
+            from src.v2.routeur import NOTE_MODELE
+            doux = (trace.get("filtre") or {}).get("encart") == "doux"
+            msgs.insert(1, {"role": "system", "content": NOTE_MODELE["leger_doux" if doux else niveau]})
         compteur = {"outils": 0}
         brouillon = self._substituer_r2(self._boucle(msgs, etat, trace, compteur, on_etape), etat, trace)
         trace["brouillons"].append(brouillon)
@@ -613,6 +665,8 @@ class Pipeline:
                                        v["exhaustivite"], v["temps_eleve"])]))
             procedure = " ".join(filter(None, [procedure, c5]))
             trace["c5_declenche"] = bool(c5)
+        office = self._lecture_office(brouillon, etat, trace)
+        procedure = " ".join(filter(None, [procedure, office]))
         if v["non_adosses"] or v["mal_nommes"] or v["absences"] or procedure:
             msgs += [{"role": "assistant", "content": brouillon},
                      {"role": "user", "content": message_reecriture(v["non_adosses"], v["mal_nommes"], v["absences"],
@@ -626,6 +680,28 @@ class Pipeline:
             # retirer aurait déclenché la réécriture) et y ajoute la source et le sens omis.
             final = self._nettoyer(brouillon, v, etat, eleve, trace, absences=False)
         return final
+
+    def _lecture_office(self, brouillon: str, etat: EtatConversation, trace: dict) -> str:
+        """M5 : les formations désignées par le brouillon, rendues par un outil mais jamais lues, lues par le code. Rend
+        le message à joindre à la réécriture, ou une chaîne vide."""
+        if not self.lecture_office or _sabotage() == "lecture_office_absente":
+            return ""
+        chiffres = {v.get("id") for v in etat.valeurs}
+        detail = bool(DETAIL_DEMANDE.search(" ".join(etat.messages_eleve)))
+        ids = [i for i in dict.fromkeys(des.ecrits(brouillon)) if i in etat.ids_rendus and i not in etat.ids_lus
+               and (detail or i not in chiffres)]
+        ids = ids[:LECTURE_OFFICE_MAX]
+        if not ids:
+            return ""
+        t0 = time.time()
+        args = {"ids": ids, "detail": True}
+        res = self.outils.executer("lire_fiche", json.dumps(args), etat)
+        noter_resultat("lire_fiche", res, etat, self.fil, self.metiers)
+        trace["outils"].append({"nom": "lire_fiche", "arguments": args, "execute": True, "par_le_code": True,
+                                "ids_rendus": res.ids, "valeurs": res.valeurs, "meta": res.meta, "texte": res.texte,
+                                "erreur": res.erreur, "secondes": round(time.time() - t0, 3)})
+        trace["lecture_office"] = ids
+        return "" if res.erreur else MESSAGE_LECTURE_OFFICE.format(texte=res.texte)
 
     def _substituer_r2(self, texte: str, etat: EtatConversation, trace: dict) -> str:
         """Table fermée de substitutions R2 (contrat Métiers 17, validée par Jarvis le 06/10), AVANT les contrôles : les
@@ -763,7 +839,8 @@ class Pipeline:
             # ne voit (contrat 4.3).
             trace["garantie_metiers"] = not any(vfin[k] for k in vf.F06_REECRIT)
             trace["metiers_nommes"] = [x["metier"] for x in vf.metiers_nommes(reponse, self.outils.lexique_metiers)]
-            reponse = self._source_onisep(reponse, trace)
+            if not court_circuit:   # un texte figé (crise, hors sujet) ne reçoit pas de source (banc v2j du 13/10)
+                reponse = self._source_onisep(reponse, trace)
             if _sabotage() != "sources_doublees":
                 reponse = vf.fusionner_sources(reponse)
         elif self.metiers:
@@ -772,6 +849,15 @@ class Pipeline:
             trace["garantie_metiers"] = not any(vfin[k] for k in (*RETIRES_C5, "sans_attribution", "sans_sens"))
             trace["metiers_nommes"] = [x["metier"] for x in vf.metiers_nommes(reponse, self.outils.lexique_metiers)]
         reponse = self._designer(reponse, etat, trace)
+        affichee, aide = reponse, None
+        if self.routeur_v2j and not court_circuit:
+            # Après toute vérification et tout rendu : l'aide n'est ni vérifiée ni réécrite, et l'historique rejoué au
+            # modèle ne la contient pas (il ne la recopierait pas au tour suivant).
+            from src.v2.routeur import champ_aide, placer_aide, registre
+            niveau = (trace.get("filtre") or {}).get("mal_etre", "aucun")
+            type_encart, reg = (trace.get("filtre") or {}).get("encart") or "complet", registre(message)
+            affichee, aide = placer_aide(reponse, niveau, type_encart, reg), champ_aide(niveau, type_encart, reg)
+            trace["aide"] = aide
         trace["court_circuit"] = court_circuit
         trace["profil_apres"] = etat.profil.pour_le_modele()
         trace["ids_rendus_conversation"] = list(etat.ids_rendus)
@@ -781,7 +867,10 @@ class Pipeline:
         for c in vfin["adosses"]:
             for p in c["porteurs"]:
                 sources.setdefault((p["id"], p["source_id"]), {"id": p["id"], "source_id": p["source_id"]})
-        return {"reponse": reponse, "sources": list(sources.values()), "trace": trace}
+        out = {"reponse": affichee, "sources": list(sources.values()), "trace": trace}
+        if self.routeur_v2j:
+            out["aide"] = aide
+        return out
 
 
     def _source_onisep(self, reponse: str, trace: dict) -> str:

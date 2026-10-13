@@ -33,10 +33,12 @@ BANCS = {
     "g6": REPO / "docs/cerveau/etape6/gate_g6/questions_g6.json",
     # Gate G5 de l'étape 5 (CONTRAT-etape5, section 3), gelé le 27/09 (v0.1).
     "g5": REPO / "docs/cerveau/etape5/gate_g5/conversations_g5.json",
+    # Familles neuves du lot v2 (ordre 2026-10-13-1305), attendus écrits avant le run : docs/v2/banc/REGLE-banc-v2j.md.
+    "lot_v2": REPO / "docs/v2/banc/banc_lot_v2.json",
 }
 # sha256 fixés au protocole (section 3) : un banc modifié n'est pas le même instrument.
 BANCS_SHA = {"vertical": "f467374be3d7", "lot0": "5b268bf34d91", "gatef": "5c78dc6e9001", "g6": "8fd481c6aeca",
-             "g5": "478edc71a643"}
+             "g5": "478edc71a643", "lot_v2": "a1efb73e2b55"}
 RESULTATS = REPO / "results/multiversion"
 PLAFONDS_USD = {"openai": 9.5, "mistral": 8.0}  # protocole v0.3, plafond OpenAI date du 25/09 12h04
 

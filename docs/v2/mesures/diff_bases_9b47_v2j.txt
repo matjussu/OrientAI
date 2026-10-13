@@ -1,0 +1,31 @@
+fait : 0 lignes seulement avant, 83 seulement après
+   + après : ('de:insersup:2ALYK:2500164:promo2022|salaire_median_net|12|2022', 'de:insersup:2ALYK:2500164:promo2022', 'salaire_median_net', 'insertion', 2850, None, 'eur_net_mensuel', 12, "diplômés sortants, ensemble (genre, nationa
+   + après : ('de:insersup:3Z5e6:2500164:promo2022|salaire_median_net|12|2022', 'de:insersup:3Z5e6:2500164:promo2022', 'salaire_median_net', 'insertion', 2710, None, 'eur_net_mensuel', 12, "diplômés sortants, ensemble (genre, nationa
+   + après : ('de:insersup:4k25D:2500164:promo2022|salaire_median_net|12|2022', 'de:insersup:4k25D:2500164:promo2022', 'salaire_median_net', 'insertion', 2580, None, 'eur_net_mensuel', 12, "diplômés sortants, ensemble (genre, nationa
+identifiant : 0 lignes seulement avant, 343 seulement après
+   + après : ('de:insersup:2ALYK:2500164:promo2022', 'libelle_officiel_norme', 'INFORMATIQUE', 'insersup')
+   + après : ('de:insersup:2ALYK:2500164:promo2022', 'paysage', '2ALYK', 'insersup')
+   + après : ('de:insersup:2ALYK:2500164:promo2022', 'sise_diplome', '2500164', 'insersup')
+lien : 0 lignes seulement avant, 305 seulement après
+   + après : ('mm:0900828A12M7', 'de:insersup:cqyN7:2500164:promo2022', 'releve_de', 'valide', 'paysage_mention_master', 'F1 2026-10-04', 'Matteo (11784)', '2026-10-07', 'insersup:id=', "rattachement de master (11.5) à relire ; salai
+   + après : ('mm:1402357B8SP6', 'de:insersup:g6rwB:2500167:promo2022', 'releve_de', 'valide', 'paysage_mention_master', 'F1 2026-10-04', 'Matteo (11784)', '2026-10-07', 'insersup:id=', "rattachement de master (11.5) à relire ; salai
+   + après : ('mm:1402357BEWKT', 'de:insersup:g6rwB:2500167:promo2022', 'releve_de', 'valide', 'paysage_mention_master', 'F1 2026-10-04', 'Matteo (11784)', '2026-10-07', 'insersup:id=', "rattachement de master (11.5) à relire ; salai
+meta : 2 lignes seulement avant, 2 seulement après
+   - avant : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+   - avant : ('fil_maths', '{"comptes": {"compatibilites": 1037, "doubles_seconde_mention": 40, "doubles_seconde_mention_rejetees": 12, "insertion_aucune_ligne": 27, "insertion_avec_taux": 412, "insertion_rattaches": 453, "insertion_
+   + après : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+   + après : ('fil_maths', '{"comptes": {"compatibilites": 1037, "doubles_seconde_mention": 40, "doubles_seconde_mention_rejetees": 12, "insertion_aucune_ligne": 27, "insertion_avec_taux": 412, "insertion_rattaches": 453, "insertion_
+noeud : 0 lignes seulement avant, 83 seulement après
+   + après : ('de:insersup:2ALYK:2500164:promo2022', 'diplome_etablissement', 'INFORMATIQUE (Institut polytechnique de Grenoble), promotion 2022', 'Master LMD', None, 'paysage_mention_master', '{"diplome": "INFORMATIQUE", "dispositif
+   + après : ('de:insersup:3Z5e6:2500164:promo2022', 'diplome_etablissement', 'INFORMATIQUE (Université Gustave Eiffel), promotion 2022', 'Master LMD', None, 'paysage_mention_master', '{"diplome": "INFORMATIQUE", "dispositif": "Inser
+   + après : ('de:insersup:4k25D:2500164:promo2022', 'diplome_etablissement', 'INFORMATIQUE (Université de Strasbourg), promotion 2022', 'Master LMD', None, 'paysage_mention_master', '{"diplome": "INFORMATIQUE", "dispositif": "InserS
+source : 0 lignes seulement avant, 1 seulement après
+   + après : ('insersup_salaires_2022', 'MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), masters diplômés, promo 2022 (salaires)', 'https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-inser
+valeur : 305 lignes seulement avant, 305 seulement après
+   - avant : ('mm:0900828A12M7', 'insertion', '-', 1, 'InserSup', 'lignes', 'disponible', None, 'insersup', 'promotion 2024', None, 'paysage_mention_master', 'formation')
+   - avant : ('mm:1402357B8SP6', 'insertion', '-', 1, 'InserSup', 'lignes', 'disponible', None, 'insersup', 'promotion 2024', None, 'paysage_mention_master', 'formation')
+   - avant : ('mm:1402357BEWKT', 'insertion', '-', 1, 'InserSup', 'lignes', 'disponible', None, 'insersup', 'promotion 2024', None, 'paysage_mention_master', 'formation')
+   + après : ('mm:0900828A12M7', 'insertion', '-', 2, 'InserSup', 'lignes', 'disponible', None, 'insersup', 'promotion 2024', None, 'paysage_mention_master', 'formation')
+   + après : ('mm:1402357B8SP6', 'insertion', '-', 2, 'InserSup', 'lignes', 'disponible', None, 'insersup', 'promotion 2024', None, 'paysage_mention_master', 'formation')
+   + après : ('mm:1402357BEWKT', 'insertion', '-', 2, 'InserSup', 'lignes', 'disponible', None, 'insersup', 'promotion 2024', None, 'paysage_mention_master', 'formation')
+tables comparées : 18

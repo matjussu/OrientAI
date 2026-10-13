@@ -17,6 +17,13 @@
   changent : l.3 sans « session 2025 », l.17 l'année propre à chaque chiffre, l.51 une liste n'est complète que si
   l'outil le dit), écrit par `docs/cerveau/metiers/v6_depuis_v5.py` depuis les textes validés mot pour mot par Matteo
   le 07/10 (Telegram 11746, relayés par Jarvis).
+- v7 : lot v2 « forme, routeur, repères » (`docs/cerveau/v2/prompt_conseiller_v7.txt`, réécrit d'un bloc depuis la v6 :
+  Claire, voix A, registre de la personne, sans jargon interne ; table `docs/cerveau/v2/TABLE-v6-v7.md`), relu par Jarvis
+  et validé par Matteo le 13/10 (Telegram 12313, ordre 2026-10-13-1305).
+- v7.1 : suite du banc v2k (`docs/cerveau/v2/prompt_conseiller_v7_1.txt`, écrit par `docs/cerveau/v2/v71_depuis_v7.py`
+  depuis la v7 à l'octet : la cible de 150 à 250 mots remplacée par « complète sur la question posée, brève sur le
+  reste », et un principe de recherche en tête de « Tes recherches ») ; décidée par Matteo le 13/10 (Telegram 12368),
+  diff relu et validé par Jarvis avec une retouche.
 """
 from __future__ import annotations
 
@@ -28,14 +35,17 @@ DOSSIER = Path(__file__).resolve().parents[2] / "docs/cerveau"
 CHEMINS = {"v0": DOSSIER / "etape3/prompt_conseiller_v0.txt", "v1": DOSSIER / "etape4/prompt_conseiller_v1.txt",
            "v2": DOSSIER / "etape6/prompt_conseiller_v2.txt", "v3": DOSSIER / "etape5/prompt_conseiller_v3.txt",
            "v4": DOSSIER / "forme/prompt_conseiller_v4.txt", "v5": DOSSIER / "metiers/prompt_conseiller_v5.txt",
-           "v6": DOSSIER / "metiers/prompt_conseiller_v6.txt"}
+           "v6": DOSSIER / "metiers/prompt_conseiller_v6.txt", "v7": DOSSIER / "v2/prompt_conseiller_v7.txt",
+           "v7.1": DOSSIER / "v2/prompt_conseiller_v7_1.txt"}
 # sha256 du FICHIER validé (octets), celui que Jarvis a comparé à la pièce jointe reçue par Matteo (cmp identique).
 VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e02352",
            "v2": "7df9873cc206db5eac610608993a4759947f9e3edf1a414a351caf4c83a7fde6",
            "v3": "b891c4ecff1bb243c9386481572ddaa0d16d420d03853df331ac4d71a5d5f2ce",
            "v4": "380505e5c9ffe5095c73cac53df92c71dd3aa95f6620f14b955c08eb2992916c",
            "v5": "7c410e00efb76001ba97960146ac7a9732432ef9214cb0cf4d954eee4482cfd4",
-           "v6": "733f41e451a5731cc85f48812f5a9cb190d2febdfed3f1986042190e80183443"}
+           "v6": "733f41e451a5731cc85f48812f5a9cb190d2febdfed3f1986042190e80183443",
+           "v7": "2bd4e134727df984d8d586eca1f06e9cf43ff7115f8ec5f0ddef778495b65f43",
+           "v7.1": "e1c46652af9e684381b79b3e5e96169114701045a2925ff6f4a76df9d6ae65f1"}
 
 
 class PromptModifie(RuntimeError):
@@ -55,6 +65,21 @@ SHAS = {v: hashlib.sha256(t.encode("utf-8")).hexdigest() for v, t in TEXTES.item
 SHAS_FICHIER = {v: hashlib.sha256(c.read_bytes()).hexdigest() for v, c in CHEMINS.items()}
 # Compatibilité avec l'étape 3 (empreinte de la version `v2` du lanceur).
 TEXTE, SHA = TEXTES["v0"], SHAS["v0"]
+
+
+MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
+        "décembre")
+
+
+def note_date(jour) -> str:
+    """Lot v2l, C1 (V-SAN-10.0 du banc v2k : le modèle ne recevait aucune date et plaçait la rentrée d'une élève de
+    terminale en 2026 au lieu de 2027). L'année scolaire commence le 1er septembre ; de janvier à août, la terminale de
+    l'année en cours entre dans le supérieur à la rentrée de la même année civile."""
+    rentree = jour.year + 1 if jour.month >= 9 else jour.year
+    quantieme = "1er" if jour.day == 1 else str(jour.day)
+    return (f"Repère de date (donné par le système) : nous sommes le {quantieme} {MOIS[jour.month - 1]} {jour.year}, "
+            f"année scolaire {rentree - 1}-{rentree}. Un élève en terminale cette année entre dans le supérieur à la "
+            f"rentrée {rentree}.")
 
 
 def systeme(profil: dict, version: str = "v1") -> str:

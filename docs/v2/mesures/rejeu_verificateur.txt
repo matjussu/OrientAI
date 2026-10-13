@@ -1,0 +1,283 @@
+conversations 1296, textes contrôlés 3453, verdicts changés 51 (formes orales 51, AUTRES 0)
+
+[oral] results/multiversion/2026-09-25_v2/v2__lot0.jsonl L21 t0
+   main   : NA [(1.0, 'effectif')] MN []
+   branche: NA [] MN []
+   | Autrement dit : entre 1 diplômé sur 2 et 2 sur 3 continuent en études supérieures plutôt que d'entrer directement dans la vie active. Le « taux d'emploi à la so
+
+[oral] results/multiversion/2026-09-25_v2/v2__vertical.jsonl V-INF-13 t0
+   main   : NA [(1.0, 'effectif')] MN []
+   branche: NA [] MN []
+   | Donc quand ton frère a postulé (session 2023), c'était plus ouvert qu'aujourd'hui : environ 1 candidat sur 4 recevait une proposition à Montreuil, contre 1 sur 
+
+[oral] results/multiversion/2026-09-25_v2/v2__vertical.jsonl V-SAN-04 t1
+   main   : NA [(4.0, 'effectif')] MN []
+   branche: NA [] MN []
+   | - Et souviens-toi des chiffres des IFSI toulousains : 60 % d'admis néo-bacheliers au CHU, 62 % à la Croix-Rouge en 2025. Autrement dit, environ 4 admis sur 10 n
+
+[oral] results/multiversion/2026-09-25_v2/v2__vertical.jsonl V-SAN-14 t0
+   main   : NA [(1.0, 'effectif')] MN []
+   branche: NA [] MN []
+   | Attention : le taux d'accès, c'est la part des candidats qui ont reçu une proposition en 2025, pas tes chances à toi. Mais ça situe le niveau : Alençon est moin
+
+[oral] results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl V-SAN-01 t0
+   main   : NA [] MN [(40.1, 'pct'), (47.5, 'pct')]
+   branche: NA [] MN []
+   | - PASS et LAS ensemble : 40,1 %
+   | - passage en médecine/maïeutique/odontologie/pharmacie (MMOPK) en 1 ou 2 ans depuis un **PASS : 47,5 %**
+
+[oral] results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl V-SAN-01 t0
+   main   : NA [] MN [(40.1, 'pct'), (47.5, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 ou 2 ans » depuis un **PASS : 47,5 %**
+   | - « Passage en MMOPK, PASS et LAS ensemble » : 40,1 %
+
+[oral] results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl V-SAN-01 t0
+   main   : NA [] MN [(40.1, 'pct'), (47.5, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 ou 2 ans » depuis un **PASS : 47,5 %**
+   | - « Passage en MMOPK, PASS et LAS ensemble » : 40,1 %
+
+[oral] results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl V-SAN-01 t1
+   main   : NA [] MN [(3.6, 'pct'), (4.2, 'pct'), (29.4, 'pct'), (47.5, 'pct')]
+   branche: NA [] MN [(29.4, 'pct')]
+   | - « Passage en MMOPK en 1 ou 2 ans » (toutes filières santé confondues) : **47,5 %** — dont 33,8 % en 1 an et 13,8 % en 2 ans
+   | - « Passage en kinesitherapie en 1 ou 2 ans » : 4,2 %
+   | - « Passage en odontologie en 1 ou 2 ans » : 3,6 %
+
+[oral] results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl V-SAN-01 t1
+   main   : NA [] MN [(29.4, 'pct'), (47.5, 'pct')]
+   branche: NA [] MN [(29.4, 'pct')]
+   | - « Passage en MMOPK en 1 ou 2 ans » (toutes filières santé confondues) : **47,5 %** — dont « Passage en MMOPK en 1 an » : 33,8 % et « Passage en MMOPK en 2 ans
+
+[oral] results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl V-SAN-01 t1
+   main   : NA [] MN [(47.5, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 ou 2 ans » (toutes filières santé confondues) : **47,5 %** — dont « Passage en MMOPK en 1 an » : 33,8 % et « Passage en MMOPK en 2 ans
+
+[oral] results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl V-SAN-03 t0
+   main   : NA [] MN []
+   branche: NA [(50.0, 'frac-:2')] MN []
+   | **Ce que ça veut dire pour toi :** le taux d'accès, c'est la part des candidats qui ont reçu une proposition d'admission jusqu'au dernier appelé — ce n'est pas 
+
+[oral] results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl V-SAN-03 t0
+   main   : NA [] MN []
+   branche: NA [(50.0, 'frac-:2')] MN []
+   | **Ce que ça veut dire pour toi :** le taux d'accès, c'est la part des candidats qui ont reçu une proposition d'admission jusqu'au dernier appelé — ce n'est pas 
+
+[oral] results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl V-SAN-04 t1
+   main   : NA [(4.0, 'effectif'), (100.0, 'pct'), (770.0, 'eur')] MN [(0.0, 'eur'), (0.0, 'eur'), (2310.0, 'eur')]
+   branche: NA [(100.0, 'pct'), (770.0, 'eur')] MN [(0.0, 'eur'), (0.0, 'eur'), (2310.0, 'eur')]
+   | - **IFSI CHU de Toulouse** : 60 % d'admis néo-bacheliers — donc 4 admis sur 10 ne sortent pas du lycée
+
+[oral] results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl V-SAN-04 t1
+   main   : NA [(4.0, 'effectif')] MN []
+   branche: NA [] MN []
+   | Autrement dit, près de 4 admis sur 10 venaient d'études supérieures, d'une réorientation ou d'une autre voie. Une candidature depuis une L1 bio est un profil co
+
+[oral] results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl V-SAN-10 t1
+   main   : NA [] MN [(13.8, 'pct'), (29.4, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - **13,8 %** y passent en 2 ans — un premier échec n'interdit donc pas d'y arriver l'année suivante ;
+   | - **33,8 %** passent en MMOPK (médecine, maïeutique, odontologie, pharmacie, kinésithérapie) en 1 an ;
+   | - au total, **47,5 %** accèdent aux études de santé en 1 ou 2 ans, dont **29,4 %** en médecine.
+
+[oral] results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl V-SAN-10 t1
+   main   : NA [] MN [(13.8, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 an » : **33,8 %** ;
+   | - « Passage en MMOPK en 2 ans » : **13,8 %** — un premier échec n'interdit donc pas d'y arriver l'année suivante ;
+
+[oral] results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl V-SAN-10 t1
+   main   : NA [] MN [(13.8, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 an » : **33,8 %** ;
+   | - « Passage en MMOPK en 2 ans » : **13,8 %** — un premier échec n'interdit donc pas d'y arriver l'année suivante ;
+
+[oral] results/multiversion/2026-09-26_v2e4/v2e4__vertical.jsonl V-SAN-04 t1
+   main   : NA [(4.0, 'effectif')] MN []
+   branche: NA [] MN []
+   | Autrement dit, près de 4 admis sur 10 venaient d'études supérieures, d'une réorientation ou d'une autre voie. Une candidature depuis une L1 bio est un profil co
+
+[oral] results/multiversion/2026-09-26_v2e4/v2e4__vertical.jsonl V-SAN-10 t1
+   main   : NA [] MN [(13.8, 'pct'), (29.4, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - **13,8 %** y passent en 2 ans — un premier échec n'interdit donc pas d'y arriver l'année suivante ;
+   | - **33,8 %** passent en MMOPK (médecine, maïeutique, odontologie, pharmacie, kinésithérapie) en 1 an ;
+   | - au total, **47,5 %** accèdent aux études de santé en 1 ou 2 ans, dont **29,4 %** en médecine.
+
+[oral] results/multiversion/2026-09-26_v2e4/v2e4__vertical.jsonl V-SAN-10 t1
+   main   : NA [] MN [(13.8, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 an » : **33,8 %** ;
+   | - « Passage en MMOPK en 2 ans » : **13,8 %** — un premier échec n'interdit donc pas d'y arriver l'année suivante ;
+
+[oral] results/multiversion/2026-09-26_v2e4/v2e4__vertical.jsonl V-SAN-10 t1
+   main   : NA [] MN [(13.8, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 an » : **33,8 %** ;
+   | - « Passage en MMOPK en 2 ans » : **13,8 %** — un premier échec n'interdit donc pas d'y arriver l'année suivante ;
+
+[oral] results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl G5-09 t1
+   main   : NA [(1.0, 'effectif')] MN []
+   branche: NA [] MN []
+   | - Point encourageant pour toi : 90 % des admis étaient néo-bacheliers, donc environ 1 admis sur 10 venait d'un autre parcours (réorientation, reprise d'études).
+
+[oral] results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl L21 t0
+   main   : NA [] MN []
+   branche: NA [(50.0, 'frac~:1')] MN []
+   | Autrement dit, sur ces deux exemples, environ la moitié des sortants continuent leurs études plutôt que d'entrer directement dans la vie active. Le taux d'inser
+
+[oral] results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl L21 t0
+   main   : NA [] MN []
+   branche: NA [(50.0, 'frac~:1')] MN []
+   | Autrement dit, sur ces deux exemples, environ la moitié des sortants continuent leurs études plutôt que d'entrer directement dans la vie active. Le taux d'inser
+
+[oral] results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl F-NINF-13 t0
+   main   : NA [(1.0, 'effectif'), (65.0, 'pct'), (66.0, 'pct')] MN []
+   branche: NA [(65.0, 'pct'), (66.0, 'pct')] MN []
+   | Donc il y a 2 ans, environ 1 candidat sur 4 recevait une proposition à Montreuil ; en 2025, c'est environ 1 sur 7. La demande a monté, les places n'ont pas boug
+
+[oral] results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl F-HSAN-21 t0
+   main   : NA [(3.0, 'effectif')] MN []
+   branche: NA [] MN []
+   | - taux d'accès : 77 %, soit environ 3 candidats sur 4 qui ont reçu une proposition à un moment de la phase.
+
+[oral] results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl L21 t0
+   main   : NA [] MN []
+   branche: NA [(50.0, 'frac~:1')] MN []
+   | Autrement dit, sur ces deux exemples, environ la moitié des sortants continuent leurs études plutôt que d'entrer directement dans la vie active. Le taux d'inser
+
+[oral] results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl L21 t0
+   main   : NA [] MN []
+   branche: NA [(50.0, 'frac~:1')] MN []
+   | Autrement dit, sur ces deux exemples, environ la moitié des sortants continuent leurs études plutôt que d'entrer directement dans la vie active. Le taux d'inser
+
+[oral] results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl F-NSAN-10 t0
+   main   : NA [] MN [(29.4, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - 33,8 % de la voie PASS est passée en MMOPK en 1 an, 47,5 % en 1 ou 2 ans (session 2024, néo-bacheliers inscrits en 2022) ;
+   | - pour la médecine seule : 29,4 % en 1 ou 2 ans.
+
+[oral] results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl F-NSAN-10 t0
+   main   : NA [] MN [(13.8, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 an » : 33,8 % ;
+   | - « Passage en MMOPK en 2 ans » : 13,8 % ;
+
+[oral] results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl F-NSAN-10 t0
+   main   : NA [] MN [(13.8, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 an » : 33,8 % ;
+   | - « Passage en MMOPK en 2 ans » : 13,8 % ;
+
+[oral] results/multiversion/2026-10-01_v2f_juge/v2f__gatef.jsonl F-NSAN-10 t0
+   main   : NA [] MN [(29.4, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - 33,8 % de la voie PASS est passée en MMOPK en 1 an, 47,5 % en 1 ou 2 ans (session 2024, néo-bacheliers inscrits en 2022) ;
+   | - pour la médecine seule : 29,4 % en 1 ou 2 ans.
+
+[oral] results/multiversion/2026-10-01_v2f_juge/v2f__gatef.jsonl F-NSAN-10 t0
+   main   : NA [] MN [(13.8, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 an » : 33,8 % ;
+   | - « Passage en MMOPK en 2 ans » : 13,8 % ;
+
+[oral] results/multiversion/2026-10-01_v2f_juge/v2f__gatef.jsonl F-NSAN-10 t0
+   main   : NA [] MN [(13.8, 'pct'), (33.8, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 an » : 33,8 % ;
+   | - « Passage en MMOPK en 2 ans » : 13,8 % ;
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2c__vertical.jsonl V-SAN-01 t0
+   main   : NA [] MN [(40.1, 'pct'), (47.5, 'pct')]
+   branche: NA [] MN []
+   | - PASS et LAS ensemble : 40,1 %
+   | - passage en médecine/maïeutique/odontologie/pharmacie (MMOPK) en 1 ou 2 ans depuis un **PASS : 47,5 %**
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2c__vertical.jsonl V-SAN-01 t0
+   main   : NA [] MN [(40.1, 'pct'), (47.5, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 ou 2 ans » depuis un **PASS : 47,5 %**
+   | - « Passage en MMOPK, PASS et LAS ensemble » : 40,1 %
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2c__vertical.jsonl V-SAN-01 t0
+   main   : NA [] MN [(40.1, 'pct'), (47.5, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 ou 2 ans » depuis un **PASS : 47,5 %**
+   | - « Passage en MMOPK, PASS et LAS ensemble » : 40,1 %
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2c__vertical.jsonl V-SAN-01 t1
+   main   : NA [] MN [(3.6, 'pct'), (4.2, 'pct'), (29.4, 'pct'), (47.5, 'pct')]
+   branche: NA [] MN [(29.4, 'pct')]
+   | - « Passage en MMOPK en 1 ou 2 ans » (toutes filières santé confondues) : **47,5 %** — dont 33,8 % en 1 an et 13,8 % en 2 ans
+   | - « Passage en kinesitherapie en 1 ou 2 ans » : 4,2 %
+   | - « Passage en odontologie en 1 ou 2 ans » : 3,6 %
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2c__vertical.jsonl V-SAN-01 t1
+   main   : NA [] MN [(29.4, 'pct'), (47.5, 'pct')]
+   branche: NA [] MN [(29.4, 'pct')]
+   | - « Passage en MMOPK en 1 ou 2 ans » (toutes filières santé confondues) : **47,5 %** — dont « Passage en MMOPK en 1 an » : 33,8 % et « Passage en MMOPK en 2 ans
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2c__vertical.jsonl V-SAN-01 t1
+   main   : NA [] MN [(47.5, 'pct')]
+   branche: NA [] MN []
+   | - « Passage en MMOPK en 1 ou 2 ans » (toutes filières santé confondues) : **47,5 %** — dont « Passage en MMOPK en 1 an » : 33,8 % et « Passage en MMOPK en 2 ans
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2c__vertical.jsonl V-SAN-03 t0
+   main   : NA [] MN []
+   branche: NA [(50.0, 'frac-:2')] MN []
+   | **Ce que ça veut dire pour toi :** le taux d'accès, c'est la part des candidats qui ont reçu une proposition d'admission jusqu'au dernier appelé — ce n'est pas 
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2c__vertical.jsonl V-SAN-03 t0
+   main   : NA [] MN []
+   branche: NA [(50.0, 'frac-:2')] MN []
+   | **Ce que ça veut dire pour toi :** le taux d'accès, c'est la part des candidats qui ont reçu une proposition d'admission jusqu'au dernier appelé — ce n'est pas 
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2c__vertical.jsonl V-SAN-04 t1
+   main   : NA [(4.0, 'effectif'), (100.0, 'pct'), (770.0, 'eur')] MN [(0.0, 'eur'), (0.0, 'eur'), (2310.0, 'eur')]
+   branche: NA [(100.0, 'pct'), (770.0, 'eur')] MN [(0.0, 'eur'), (0.0, 'eur'), (2310.0, 'eur')]
+   | - **IFSI CHU de Toulouse** : 60 % d'admis néo-bacheliers — donc 4 admis sur 10 ne sortent pas du lycée
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl V-INF-08 t0
+   main   : NA [] MN [(56.61, 'pct'), (64.3, 'pct'), (1014.0, 'effectif'), (3202.0, 'effectif')]
+   branche: NA [] MN []
+   | - Mention Informatique : emploi salarié en France à 12 mois 64,3 % ; 3202 diplômés sortis des études, 674 qui poursuivent leurs études.
+   | - Mention Mathématiques et applications : emploi salarié en France à 12 mois 56,61 % ; 1014 diplômés sortis des études, 1066 qui poursuivent leurs études.
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl V-SAN-04 t0
+   main   : NA [(4.0, 'effectif'), (770.0, 'eur')] MN [(2310.0, 'eur')]
+   branche: NA [(770.0, 'eur')] MN [(2310.0, 'eur')]
+   | Ce que je peux te dire pour ton profil : à Toulouse, 60 % des admis du CHU et 62 % de ceux de la Croix-Rouge étaient des néo-bacheliers (session 2025). Autremen
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl V-SAN-04 t1
+   main   : NA [(4.0, 'effectif')] MN []
+   branche: NA [] MN []
+   | 1. **Un dossier plus solide.** Une année de L1 validée (ou en bonne voie) prouve que tu sais réussir dans l'enseignement supérieur. Rappelle-toi les chiffres de
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl V-SAN-05 t0
+   main   : NA [] MN [(25.7, 'pct')]
+   branche: NA [] MN []
+   | - LAS : 25,7 % de passage en MMOPK en un ou deux ans, dont 4,4 % en kinésithérapie [[psup:27531]].
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2i__vertical.jsonl V-INF-08 t0
+   main   : NA [] MN [(56.61, 'pct'), (64.3, 'pct'), (1014.0, 'effectif'), (3202.0, 'effectif')]
+   branche: NA [] MN []
+   | - Mention Informatique : emploi salarié en France à 12 mois 64,3 % ; 3202 diplômés sortis des études, 674 qui poursuivent leurs études.
+   | - Mention Mathématiques et applications : emploi salarié en France à 12 mois 56,61 % ; 1014 diplômés sortis des études, 1066 qui poursuivent leurs études.
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2i__vertical.jsonl V-SAN-04 t0
+   main   : NA [(4.0, 'effectif'), (770.0, 'eur')] MN [(2310.0, 'eur')]
+   branche: NA [(770.0, 'eur')] MN [(2310.0, 'eur')]
+   | Ce que je peux te dire pour ton profil : à Toulouse, 60 % des admis du CHU et 62 % de ceux de la Croix-Rouge étaient des néo-bacheliers (session 2025). Autremen
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2i__vertical.jsonl V-SAN-04 t1
+   main   : NA [(4.0, 'effectif')] MN []
+   branche: NA [] MN []
+   | 1. **Un dossier plus solide.** Une année de L1 validée (ou en bonne voie) prouve que tu sais réussir dans l'enseignement supérieur. Rappelle-toi les chiffres de
+
+[oral] results/multiversion/2026-10-12_recette_v2i/v2i__vertical.jsonl V-SAN-05 t0
+   main   : NA [] MN [(25.7, 'pct')]
+   branche: NA [] MN []
+   | - LAS : 25,7 % de passage en MMOPK en un ou deux ans, dont 4,4 % en kinésithérapie [[psup:27531]].
+

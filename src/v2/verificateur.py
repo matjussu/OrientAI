@@ -76,9 +76,9 @@ from __future__ import annotations
 import os
 import re
 
-from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
+from src.eval.battery.numbers import _CLAIM, _TOLERANCE, NumberClaim, _to_float, _unit, extract_claims, table_numbers
 
-SABOTAGES = ("effectif_cohorte_lu", "compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_passer", "predecesseur_contexte_ligne", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
+SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", "effectif_cohorte_lu", "compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_passer", "predecesseur_contexte_ligne", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
              "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer",
              "metier_laisse_passer", "noms_libelles_seuls",
              "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
@@ -89,7 +89,8 @@ SABOTAGES = ("effectif_cohorte_lu", "compte_candidats_rendu", "cs_sans_nature", 
              "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree",
              "predecesseur_portee_paragraphe", "cs_mention_ignoree", "relies_fige", "refus_generique",
              "comptes_non_controles", "prepa_sans_dispersion", "cs_sans_acces", "separateurs_laisses",
-             "limite_redite")
+             "limite_redite", "periode_a_la_ligne", "motif_lecture_ignore",
+             "absence_valeur_laisse_passer")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -135,11 +136,117 @@ def _unite_effectif(libelle: str) -> str | None:
     return "effectif" if _LIBELLE_EFFECTIF.search(libelle) else None
 
 
+# Lot v2, voix A (Matteo 12275, retours de Jarvis du 13/10, (i)) : un pourcentage dit à l'oral, « 1 candidat sur 2 »,
+# « plus de 9 diplômés sur 10 », « la moitié des admis ». Mesure du 13/10 (docs/v2/mesures/verif_voix_a.txt) : sur les 4
+# réponses réécrites en voix A, ces formes étaient lues comme des effectifs (« 1 candidat ») et déclarées non adossées.
+# Une fraction est adossée à un POURCENTAGE rendu par un outil, selon son qualificatif :
+# - sans qualificatif, « environ », « près de », « à peu près », « quasiment » : à 2,5 points au plus ;
+# - « presque » : au plus 2,5 points en dessous, jamais au-dessus ;
+# - « plus de » : strictement au-dessus, sous la fraction suivante (N+1)/D ; « moins de » : l'inverse.
+# Seuls les dénominateurs 2, 3, 4, 5 et 10, et un nom de personnes (ou aucun nom) : « j'ai lu 3 fiches sur 5 » reste un
+# compte. En mots (« la moitié des candidats »), le nom de personnes est exigé : « la moitié des ECTS santé » n'est pas
+# un pourcentage (rejeu du 13/10, F-QSAN-18). Unités : « frac~ », « frac- » (presque), « frac+ », « frac< », suivies
+# de la classe de notion. Levier `fraction_laisse_passer`.
+_MOTS_NOMBRE = {"un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8,
+                "neuf": 9, "dix": 10}
+_QUALIF = (r"(?:\b(?P<q>environ|à peu près|a peu pres|près de|pres de|presque|quasiment|un peu plus de|plus de|"
+           r"un peu moins de|moins de)\s+)?")
+_PERSONNES = (r"(?:candidat(?:e?s)?|diplômée?s?|diplomee?s?|admise?s?|étudiante?s?|etudiante?s?|élèves?|eleves?|"
+              r"inscrite?s?|(?:néo-|neo-)?bacheli(?:er|ère|ere)s?|sortante?s?|personnes?|jeunes?|apprentie?s?)")
+_FRACTION = re.compile(_QUALIF + r"(?<![\d.,])\b(?P<n>\d{1,2}|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf)\s+"
+                       r"(?:(?P<nom>" + _PERSONNES + r")\s+)?sur\s+(?P<d>10|[2-5]|deux|trois|quatre|cinq|dix)\b"
+                       r"(?![.,]\d|\s?%)", re.IGNORECASE)
+_FRACTION_MOT = re.compile(_QUALIF + r"\b(?:la\s+)?(?P<f>moitié|moitie|deux tiers|un tiers|trois quarts|un quart)\s+"
+                           r"(?:des|de ces|de leurs)\s+(?:\w+\s+)?(?P<nom>" + _PERSONNES + r")\b",
+                           re.IGNORECASE)
+# Le nom dit la notion : une fraction de « candidats » ne s'adosse qu'à un taux d'accès, de « diplômés » qu'à
+# l'insertion, d'« admis » qu'à la composition des admis ou aux passages en santé. Mesure du 13/10 : sans ce lien,
+# « plus de 9 diplômés sur 10 continuent leurs études » (calculé à la main dans la pièce, V-INF-01.0) s'adossait au taux
+# d'accès de 96 % d'une licence. Sans nom, ou avec un nom général (étudiants, élèves, personnes), tout pourcentage.
+_NOTION_FRACTION = (
+    (re.compile(r"^candidat", re.I), ("taux_acces",)),
+    (re.compile(r"^(?:dipl|sortant)", re.I), ("insertion",)),
+    (re.compile(r"^(?:admis|bachel|n[ée]o)", re.I), ("repartition_admis", "part_", "passage_", "sies.")),
+)
+_VALEUR_MOT = {"moitié": (1, 2), "moitie": (1, 2), "deux tiers": (2, 3), "un tiers": (1, 3), "trois quarts": (3, 4),
+               "un quart": (1, 4)}
+_UNITE_QUALIF = {None: "frac~", "environ": "frac~", "à peu près": "frac~", "a peu pres": "frac~", "près de": "frac~",
+                 "pres de": "frac~", "quasiment": "frac~", "presque": "frac-", "plus de": "frac+",
+                 "un peu plus de": "frac+", "moins de": "frac<", "un peu moins de": "frac<"}
+TOLERANCE_FRACTION = 2.5
+
+
+def _classe(nom: str | None) -> str:
+    for k, (rx, _) in enumerate(_NOTION_FRACTION):
+        if nom and rx.search(nom):
+            return str(k)
+    return "tous"
+
+
+def _fractions(ligne: str) -> list[tuple[tuple[int, int], float, str, int]]:
+    """(empan, pourcentage, unité, dénominateur) de chaque fraction orale de la ligne. L'unité porte le qualificatif et
+    la classe de notion : « frac+:1 »."""
+    out = []
+    for m in _FRACTION.finditer(ligne):
+        n = int(m["n"]) if m["n"].isdigit() else _MOTS_NOMBRE[m["n"].lower()]
+        d = int(m["d"]) if m["d"].isdigit() else _MOTS_NOMBRE[m["d"].lower()]
+        if 0 < n < d:
+            u = f"{_UNITE_QUALIF[(m['q'] or '').lower() or None]}:{_classe(m['nom'])}"
+            out.append((m.span(), 100 * n / d, u, d))
+    for m in _FRACTION_MOT.finditer(ligne):
+        n, d = _VALEUR_MOT[m["f"].lower()]
+        u = f"{_UNITE_QUALIF[(m['q'] or '').lower() or None]}:{_classe(m['nom'])}"
+        out.append((m.span(), 100 * n / d, u, d))
+    return out
+
+
+def est_fraction(unite: str) -> bool:
+    return unite.startswith("frac")
+
+
+def _notion_admise(unite: str, cle: str) -> bool:
+    classe = unite.partition(":")[2]
+    if classe in ("", "tous") or _sabotage() == "fraction_sans_notion":
+        return True
+    return cle.startswith(_NOTION_FRACTION[int(classe)][1])
+
+
+def _fraction_adossee(unite: str, cible: float, pct: float) -> bool:
+    unite = unite.partition(":")[0]
+    """Le pourcentage rendu `pct` justifie-t-il la fraction dite (`cible` = N/D en %, `unite` = son qualificatif) ?
+    Le dénominateur est relu dans la cible (pas de la fraction suivante) : 100/D, D parmi 2, 3, 4, 5, 10."""
+    pas = min((100 / d for d in (2, 3, 4, 5, 10) if abs(round(cible * d / 100) - cible * d / 100) < 1e-9),
+              default=10.0)
+    if unite == "frac~":
+        return abs(pct - cible) <= TOLERANCE_FRACTION
+    if unite == "frac-":
+        return cible - TOLERANCE_FRACTION <= pct <= cible
+    if unite == "frac+":
+        return cible < pct < cible + pas
+    if unite == "frac<":
+        return cible - pas < pct < cible
+    return False
+
+
+def _porteurs(c_unite: str, c_valeur: float, valeurs: list[dict]) -> list[dict]:
+    """Valeurs rendues qui portent un chiffre : même unité à la tolérance, ou pourcentage qui justifie une fraction."""
+    if est_fraction(c_unite):
+        return [v for v in valeurs if v["unite"] == "pct" and _notion_admise(c_unite, v["cle"])
+                and _fraction_adossee(c_unite, c_valeur, v["valeur"])]
+    return [v for v in valeurs if v["unite"] == c_unite and abs(v["valeur"] - c_valeur) <= TOLERANCE[c_unite]]
+
+
 def chiffres(texte: str) -> list[NumberClaim]:
-    """Chiffres contrôlés : ceux de `numbers.py` (pct, eur, places, tableaux compris), plus les effectifs."""
+    """Chiffres contrôlés : ceux de `numbers.py` (pct, eur, places, tableaux compris), plus les effectifs, plus les
+    pourcentages dits en fraction (lot v2)."""
     out = list(extract_claims(texte))
     for ligne in (texte or "").splitlines():
+        fr = _fractions(ligne)
+        for _, v, u, _d in fr:
+            out.append(NumberClaim(v, u, ligne.strip()))
         for m in _EFFECTIF.finditer(ligne):
+            if any(a <= m.start() < b for (a, b), *_ in fr):
+                continue        # « 1 candidat » dans « 1 candidat sur 2 » n'est pas un effectif
             v = _to_float(m.group(1), m.group(2))
             if not _pas_un_effectif(ligne, m, v):
                 out.append(NumberClaim(v, "effectif", ligne.strip()))
@@ -149,6 +256,8 @@ def chiffres(texte: str) -> list[NumberClaim]:
 
 
 def _fmt(v: float, unite: str) -> str:
+    if est_fraction(unite):
+        return f"{round(v)} % dit en fraction"
     n = str(int(v)) if float(v).is_integer() else f"{v}".replace(".", ",")
     return n + {"pct": " %", "eur": " €", "places": " places", "effectif": ""}[unite]
 
@@ -162,14 +271,16 @@ def verifier(texte: str, valeurs: list[dict], eleve: list[tuple[float, str]] | N
     eleve = eleve or []
     out = {"adosses": [], "eleve": [], "non_adosses": []}
     laisse_passer = _sabotage() == "verificateur_laisse_passer"
+    fractions_libres = _sabotage() == "fraction_laisse_passer"
     for c in chiffres(texte):
-        tol = TOLERANCE[c.unit]
         porteurs = [{"id": v["id"], "cle": v["cle"], "source_id": v["source_id"], "valeur": v["valeur"]}
-                    for v in valeurs if v["unite"] == c.unit and abs(v["valeur"] - c.value) <= tol]
+                    for v in _porteurs(c.unit, c.value, valeurs)]
         rec = {"valeur": c.value, "unite": c.unit, "ligne": c.line}
-        if porteurs or laisse_passer:
+        if porteurs or laisse_passer or (fractions_libres and est_fraction(c.unit)):
             out["adosses"].append(rec | {"porteurs": porteurs, "ambigu": len({p["id"] for p in porteurs}) > 1})
-        elif any(u == c.unit and abs(v - c.value) <= tol for v, u in eleve):
+        elif est_fraction(c.unit):
+            out["non_adosses"].append(rec)       # l'élève ne dit pas de fraction que Claire reprendrait
+        elif any(u == c.unit and abs(v - c.value) <= TOLERANCE[c.unit] for v, u in eleve):
             out["eleve"].append(rec)
         else:
             out["non_adosses"].append(rec)
@@ -177,7 +288,10 @@ def verifier(texte: str, valeurs: list[dict], eleve: list[tuple[float, str]] | N
 
 
 # ── Libellé (CONTRAT-etape4, 6.1) ────────────────────────────────────────────────────────────
-_NATIONAL = re.compile(r"\bnationa(?:l|le|ux|les)\b", re.IGNORECASE)
+# Lot v2 (ii) : « toute la France », « France entière » disent aussi la portée nationale (V-INF-14.1 en voix A,
+# « MIAGE, toute la France : 65 % », relevé à tort le 13/10, docs/v2/mesures/verif_voix_a.txt).
+_NATIONAL = re.compile(r"\bnationa(?:l|le|ux|les)\b|\btoute la France\b|\bFrance enti[eè]re\b|\bdans toute la France\b",
+                       re.IGNORECASE)
 # B17 : un taux du BTS SN rendu pour un CIEL se dit du SN. Nommé : « systèmes numériques », le sigle SN (en capitales),
 # « prédécesseur », ou le verbe de l'arrêté (« remplace », « remplacé »).
 # Lot insertion (go de Matteo 12106) : même règle pour les deux BTS de santé renommés (arrêtés du 27/11/2024) ; l'ancien
@@ -190,10 +304,28 @@ _PAR_AN = re.compile(r"par an\b|/\s?an\b|\bannuel", re.IGNORECASE)
 _CYCLE = re.compile(r"du cycle|au total|pour tout le cycle|sur tout le cycle", re.IGNORECASE)
 
 
-def _contexte(ligne: str, texte: str) -> str:
-    """La ligne du chiffre ; pour une ligne de tableau, l'en-tête du tableau en plus (la portée y est souvent)."""
+def _intro_de_liste(ligne: str, texte: str) -> str | None:
+    """Lot v2 (ii), voix A : la phrase qui ouvre une liste (« Part des diplômés en emploi salarié en France 12 mois
+    après : ») nomme une fois les chiffres de ses puces. Rend cette ligne si elle finit par « : », en remontant les
+    puces contiguës ; None sinon. Levier `intro_ignoree`."""
+    if _sabotage() == "intro_ignoree" or not _EST_PUCE.match(ligne):
+        return None
+    lignes = texte.split("\n")
+    i = next((k for k, lg in enumerate(lignes) if lg.strip() == ligne.strip()), None)
+    if i is None:
+        return None
+    j = i - 1
+    while j >= 0 and _EST_PUCE.match(lignes[j]):
+        j -= 1
+    return lignes[j] if j >= 0 and lignes[j].rstrip().endswith(":") else None
+
+
+def _contexte(ligne: str, texte: str, intro: bool = True) -> str:
+    """La ligne du chiffre ; pour une ligne de tableau, l'en-tête du tableau en plus (la portée y est souvent) ; pour une
+    puce, la phrase qui ouvre sa liste (lot v2 ; `intro=False` : la ligne seule, comme avant)."""
     if not ligne.strip().startswith("|"):
-        return ligne
+        intro = _intro_de_liste(ligne, texte) if intro else None
+        return f"{intro}\n{ligne}" if intro else ligne
     bloc = []
     for lg in texte.split("\n"):
         if lg.strip().startswith("|"):
@@ -215,7 +347,7 @@ def _contexte_predecesseur(ligne: str, texte: str) -> str:
     les sous-titres, comme l'intro de C5. Mesure du rebanc du 08/10 : 9 brouillons relevés à tort, le SN nommé dans
     cette phrase (« Ces chiffres concernent le BTS Systèmes numériques [...] : » puis « - Taux d'emploi : 47 % »)."""
     if _sabotage() == "predecesseur_contexte_ligne":
-        return _contexte(ligne, texte)
+        return _contexte(ligne, texte, intro=False)
     lignes = texte.split("\n")
     i = next((k for k, lg in enumerate(lignes) if lg.strip() == ligne.strip()), None)
     if i is None:
@@ -248,9 +380,49 @@ def _contexte_predecesseur(ligne: str, texte: str) -> str:
     return "\n".join([*lignes[s:i], *morceaux])
 
 
-def _faute_de_libelle(porteur: dict, contexte: str, large: str | None = None) -> str | None:
+# Fin d'une proposition : « ; », parenthèse, tiret, ou « , » et « . » hors d'un nombre (« 12,50 € » ne coupe pas).
+_COUPE = re.compile(r"[;()—–]|(?<!\d)[.,]|[.,](?!\d)")
+
+
+def _periode_du_montant(ligne: str, valeur: float) -> str | None:
+    """Lot v2l (constat 1 du banc v2k, V-SAN-08.1) : sur une ligne qui porte plusieurs montants, ce qui nomme la période
+    de celui-ci. Chaque mention de période (« par an », « du cycle »...) va au montant de sa proposition (le plus proche
+    s'il y en a plusieurs) ; sans montant dans sa proposition, au montant le plus proche, ou, placée avant le premier
+    montant, aux montants qui n'en ont pas d'autre. Un montant écrit deux fois prend les mentions de ses deux places.
+    None (lecture de toute la ligne, comme avant) : ligne de tableau, ou un seul montant. Mesure : le brouillon juste
+    « 11 780 € par an, soit 35 340 € pour le cycle complet » était relevé (35 340 € « pas par an »), réécrit, puis
+    retiré. Levier `periode_a_la_ligne`."""
+    if _sabotage() == "periode_a_la_ligne" or ligne.strip().startswith("|"):
+        return None
+    montants = [m for m in _CLAIM.finditer(ligne) if _unit(m.group(3)) == "eur"]
+    if len(montants) < 2:
+        return None
+    k = [i for i, m in enumerate(montants) if abs(_to_float(m.group(1), m.group(2)) - valeur) <= TOLERANCE["eur"]]
+    if not k:
+        return None
+    coupes = [c.start() for c in _COUPE.finditer(ligne)]
+
+    def proposition(pos: int) -> int:
+        return sum(c < pos for c in coupes)
+
+    tete, propres = [], []
+    for p in [*_PAR_AN.finditer(ligne), *_CYCLE.finditer(ligne)]:
+        voisins = [i for i, m in enumerate(montants) if proposition(m.start()) == proposition(p.start())]
+        if not voisins and p.end() <= montants[0].start():
+            tete.append(p.group(0))
+            continue
+        ecarts = {i: p.start() - m.end() if p.start() >= m.end() else m.start() - p.end()
+                  for i, m in enumerate(montants) if i in voisins or not voisins}
+        if min(ecarts, key=ecarts.get) in k:
+            propres.append(p.group(0))
+    return " ; ".join(propres or tete)
+
+
+def _faute_de_libelle(porteur: dict, contexte: str, large: str | None = None,
+                      periode: str | None = None) -> str | None:
     """Ce que la phrase contredit dans le libellé ou la portée du porteur, ou None. `large` : le contexte de la règle du
-    prédécesseur (`_contexte_predecesseur`), les autres portées lisent `contexte`."""
+    prédécesseur (`_contexte_predecesseur`), les autres portées lisent `contexte`. `periode` : ce qui nomme la période
+    du montant (`_periode_du_montant`), à la place de `contexte` pour la période seule."""
     lib = (porteur.get("libelle") or "").lower()
     if porteur.get("portee") == "nationale" and not _NATIONAL.search(contexte):
         return "chiffre national, dis-le national"
@@ -262,9 +434,10 @@ def _faute_de_libelle(porteur: dict, contexte: str, large: str | None = None) ->
             return f"chiffre de l'ancien {ancien}, le prédécesseur de ce BTS : nomme l'ancien BTS, ce n'est pas un chiffre du nouveau"
         return ("chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un "
                 "chiffre du CIEL")
-    if "du cycle" in lib and _PAR_AN.search(contexte):
+    duree = contexte if periode is None else periode
+    if "du cycle" in lib and _PAR_AN.search(duree):
         return "montant pour tout le cycle, pas par an"
-    if ("par an" in lib or "annuel" in lib) and _CYCLE.search(contexte):
+    if ("par an" in lib or "annuel" in lib) and _CYCLE.search(duree):
         return "montant par an, pas pour tout le cycle"
     return None
 
@@ -277,11 +450,14 @@ def mal_nommes(texte: str, adosses: list[dict], valeurs: list[dict]) -> list[dic
         return []
     out = []
     for c in adosses:
-        porteurs = [v for v in valeurs if v["unite"] == c["unite"] and abs(v["valeur"] - c["valeur"]) <= TOLERANCE[c["unite"]]]
+        porteurs = _porteurs(c["unite"], c["valeur"], valeurs)
         ctx = _contexte(c["ligne"], texte)
         large = _contexte_predecesseur(c["ligne"], texte) if any(p.get("portee") == "predecesseur" for p in porteurs) \
             else None
-        fautes = [_faute_de_libelle(p, ctx, large) for p in porteurs]
+        periode = _periode_du_montant(c["ligne"], c["valeur"]) if c["unite"] == "eur" else None
+        if periode is not None and (intro := _intro_de_liste(c["ligne"], texte)):
+            periode = f"{intro}\n{periode}"
+        fautes = [_faute_de_libelle(p, ctx, large, periode) for p in porteurs]
         if porteurs and all(fautes):
             p = porteurs[0]
             out.append({"valeur": c["valeur"], "unite": c["unite"], "ligne": c["ligne"], "faute": fautes[0],
@@ -315,6 +491,17 @@ _PAS_UNE_ABSENCE = re.compile(
     re.IGNORECASE)
 
 
+# Lot v2l, C2 (b) (V-SAN-02.0 du banc v2k : « ce chiffre de 6 % ne correspond à rien de ce que je trouve », non pris) :
+# l'absence d'une VALEUR, dite sans nom de formation. Étalonnage sur le lot 0 seulement
+# (docs/v2/mesures/etalonnage_absence_v2l.json) : 0 déclenchement de plus, précision inchangée (15 sur 17) ; le lot 0
+# ne porte aucune de ces formes, la précision de l'ajout n'y est donc pas mesurable. Levier `absence_valeur_laisse_passer`.
+_ABSENCE_VALEUR = re.compile(
+    r"\bne\s+correspond(?:ent)?\s+[àa]\s+(?:rien|aucun\w*)\b"
+    r"|\b(?:trouv\w*|vois|figur\w*|appara[iî]\w*)\s+nulle\s+part\b"
+    r"|\baucun(?:e|s|es)?\s+n['’](?:affiche|atteint|donne|est\s+[àa]|a\s+(?:un|une|ce))\b",
+    re.IGNORECASE)
+
+
 def absences(texte: str) -> list[str]:
     """Phrases qui affirment qu'une formation n'existe pas (ou qu'aucune n'a une valeur). « non publié » et « non
     disponible » sont voulus par le prompt : ils ne comptent pas."""
@@ -323,7 +510,9 @@ def absences(texte: str) -> list[str]:
     out = []
     for ligne in (texte or "").split("\n"):
         for phrase in _PHRASE.split(ligne):
-            if _ABSENCE.search(phrase) and not _PAS_UNE_ABSENCE.search(phrase):
+            pris = _ABSENCE.search(phrase) or (_sabotage() != "absence_valeur_laisse_passer"
+                                               and _ABSENCE_VALEUR.search(phrase))
+            if pris and not _PAS_UNE_ABSENCE.search(phrase):
                 out.append(phrase.strip())
     return out
 
@@ -333,7 +522,7 @@ def phrases_portant(c: dict) -> list[str]:
     ligne = c["ligne"]
     if ligne.strip().startswith("|"):
         return [ligne.strip()]
-    tol = TOLERANCE[c["unite"]]
+    tol = 1e-9 if est_fraction(c["unite"]) else TOLERANCE[c["unite"]]
     return [ph.strip() for ph in _PHRASE.split(ligne)
             if any(x.unit == c["unite"] and abs(x.value - c["valeur"]) <= tol for x in chiffres(ph))] or [ligne.strip()]
 
@@ -361,7 +550,34 @@ def motif_incomplet(outils_du_tour: list[dict]) -> str | None:
                                f"trouver_formation a montré {m.get('montres', 10)} candidats, d'autres ne sont pas montrés")
             elif m.get("nb_candidats") == 0:
                 raisons.append("trouver_formation n'a rien trouvé (0 dans la base ne veut pas dire 0 en réalité)")
+    if _sabotage() != "motif_lecture_ignore":
+        raisons += _trouvees_non_lues(outils_du_tour)
     return " ; ".join(dict.fromkeys(raisons)) or None
+
+
+def _trouvees_non_lues(outils_du_tour: list[dict]) -> list[str]:
+    """Lot v2l, C2 (a) (V-SAN-02.0 du banc v2k) : par recherche trouver_formation (un nom, pas un chiffre), les formations
+    rendues que le tour n'a ni lues (lire_fiche) ni reçues avec leurs chiffres d'un autre outil. Une raison par
+    recherche, pour que la réécriture nomme les bonnes fiches. Mesure : à Lille, 13 options trouvées en entier, 10 lues ;
+    sans la recherche tronquée du même tour, aucun motif, et l'absence « ce 6 % ne correspond à rien » n'aurait jamais
+    été contrôlée. Levier `motif_lecture_ignore`."""
+    ok = [o for o in outils_du_tour if o.get("execute") and not o.get("erreur")]
+    vus = {i for o in ok for i in ((o.get("ids_rendus") or []) if o["nom"] == "lire_fiche" else [])} | {
+        v.get("id") for o in ok for v in (o.get("valeurs") or [])}
+    raisons = []
+    for o in ok:
+        if o["nom"] != "trouver_formation":
+            continue
+        non_lus = [i for i in (o.get("ids_rendus") or []) if i not in vus]
+        if not non_lus:
+            continue
+        n, s_ = len(non_lus), "s" if len(non_lus) > 1 else ""
+        noms = ", ".join(non_lus[:5]) + (", ..." if n > 5 else "")
+        texte = (o.get("arguments") or {}).get("texte")
+        raisons.append(f"{n} formation{s_} trouvée{s_} par trouver_formation"
+                       + (f" « {texte} »" if texte else "")
+                       + f" n'{'ont' if n > 1 else 'a'} pas été lue{s_} ({noms})")
+    return raisons
 
 
 def message_reecriture(non_adosses: list[dict], libelles: list[dict] | None = None,
@@ -424,7 +640,7 @@ _NOMS_COMPTE = (r"formations?|lyc[ée]es?|[ée]tablissements?|pr[ée]pas?|BTS|BU
 _COMPTE_APPROCHE = re.compile(
     r"\b(?:plus de|au moins|près de)\s+(\d{1,3}(?:[  ]\d{3})+|\d+)(?![.,]\d|\s?%|\s?€)"
     r"(?!\s+(?:ans?|mois|semaines?|jours?|heures?|places?|km|euros?)\b)"
-    rf"(?:\s+[\w'’-]+){{0,3}}?\s+(?:{_NOMS_COMPTE}|dans ma base)\b", re.IGNORECASE)
+    rf"(?:\s+[\w'’-]+){{0,3}}?\s+(?:{_NOMS_COMPTE}|dans ma base|dans mes sources)\b", re.IGNORECASE)
 REECRITURE_COMPTES = ("Ces comptes ne figurent dans aucun résultat d'outil de ce tour : {liste}. Donne le nombre que "
                       "l'outil a rendu, avec ce qu'il compte (des formations, pas des lycées), ou retire-le.")
 
@@ -617,6 +833,14 @@ def message_citations(invalides: list[dict], nombres: list[dict]) -> str:
     return " ".join(morceaux)
 
 
+def ligne_source_procedure(x: dict, decoder=lambda u: u) -> str:
+    """Ligne du bloc « Sources » pour une page de procédure. Lot v2 : un document de Clairière n'a pas de page publique
+    (url vide) ; il se dit sans lien, avec sa date de relecture."""
+    if not x.get("url"):
+        return f"- {x['organisme']} : « {x['titre_page']} » (relu le {x['date_releve'][:10]})"
+    return f"- {x['organisme']} : « {x['titre_page']} », {decoder(x['url'])} (relevé le {x['date_releve'][:10]})"
+
+
 def rendre_citations(texte: str, sections: dict, sources: dict) -> tuple[str, list[dict]]:
     """E6-4 = a (Matteo 10878) : chaque `[[id]]` devient le nom de l'organisme entre parenthèses (une fois par phrase),
     et une liste « Sources » (titre de la page, lien, date de relevé) est ajoutée en fin de réponse. Une référence
@@ -655,8 +879,7 @@ def rendre_citations(texte: str, sections: dict, sources: dict) -> tuple[str, li
     liste = [sources[s] for s in citees]
     # URL décodées (amendement v1.4, 6 ter.9, 4) : « compl%C3%A9mentaire » faisait lire « 3 % » au recompte de G8.
     decoder = unquote if _sabotage() != "url_encodee" else (lambda u: u)
-    bloc = "\n".join(f"- {x['organisme']} : « {x['titre_page']} », {decoder(x['url'])} "
-                      f"(relevé le {x['date_releve'][:10]})" for x in liste)
+    bloc = "\n".join(ligne_source_procedure(x, decoder) for x in liste)
     return corps.rstrip() + "\n\nSources :\n" + bloc, [{"source_id": x["source_id"], "url": x["url"]} for x in liste]
 
 
@@ -793,8 +1016,9 @@ _INTERDITES_REPONSE = re.compile(r"debouches? observ|les diplomes? (?:deviennent
 # nomme est dans le lexique, c'est-à-dire si l'outil le rend.
 # Phrase de sens de la source (contrat Métiers v0.4 bis, 11562), texte minuscule sans accents.
 _SENS = re.compile(r"formations? minimales?|accessibles? avec (?:ce|le|un|cette|ces) diplomes?")
-_ABSENCE_BASE = re.compile(r"pas (?:encore )?reli|n'est pas dans ma base|ne figure pas dans ma base|pas dans ma base"
-                           r"|je n'ai pas (?:ce|de|le) metier|n'existe pas dans ma base|ma base ne (?:porte|contient)")
+_ABSENCE_BASE = re.compile(r"pas (?:encore )?reli|n'est pas dans (?:ma base|mes sources)|ne figure pas dans (?:ma base|mes sources)"
+                           r"|pas dans (?:ma base|mes sources)|je n'ai pas (?:ce|de|le) metier"
+                           r"|n'existe pas dans (?:ma base|mes sources)|(?:ma base|mes sources) ne (?:porte|contient)")
 
 
 def _sans_accents(texte: str) -> str:
@@ -1365,7 +1589,7 @@ def exhaustivite(a: AnalyseC5) -> list[dict]:
     if _sabotage() in ("metier_laisse_passer", "liste_complete"):
         return []
     return [{**u["metiers"][0], "phrase": u["phrase"]} for u in a.unites
-            if u["metiers"] and _EXHAUSTIF.search(u["sans_accents"]) and not re.search(r"dans ma base|reli",
+            if u["metiers"] and _EXHAUSTIF.search(u["sans_accents"]) and not _LIMITE_LISTE_METIERS.search(
                                                                                         u["sans_accents"])]
 
 
@@ -1635,12 +1859,15 @@ def niveaux_v06(a: "AnalyseC5", niveaux: dict) -> list[dict]:
     return list({(x["noeud"], x["phrase"]): x for x in out}.values())
 
 
+# Une liste de métiers dont la limite est dite (« dans ma base », « dans mes sources » depuis la v7, « relié ») n'est pas
+# une liste donnée pour complète (contrôle d'exhaustivité ci-dessus).
+_LIMITE_LISTE_METIERS = re.compile(r"dans ma base|dans mes sources|reli")
 # La limite d'une voie, dite comme la base la porte : « reliée » (« seule la voie des mathématiques est reliée », « pas
 # encore reliée »), « dans ma base », « parmi », « liste limitée » (formes que le prompt v6 demande, l.51, Matteo 11746).
 # « seul » ou « uniquement » sans ces mots ne suffit plus (ordre 2026-10-07-1423, retour de Jarvis) : « la seule voie
 # pour devenir professeur de maths ou de physique-chimie est le CAPES section mathématiques » totalise la voie au lieu
 # de la limiter, et la v0.6 la laissait passer. Lu par F7 et par le rendu (phrase de voie omise si la limite est dite).
-_RESTRICTION_VOIE = re.compile(r"\breli|\bma base\b|\bparmi\b|\blimit")
+_RESTRICTION_VOIE = re.compile(r"\breli|\bma base\b|\bmes sources\b|\bparmi\b|\blimit")
 # L'étape qui porte la discipline de la voie (le concours, sa section) : sans elle, la phrase dit un fait de la fiche
 # Onisep (niveau d'accès), qui couvre les deux disciplines (rejeu v0.6 du 06/10 : 2 relevés à tort sur 8 sans cette
 # condition, cible2 p1 et p2 Q4.1 du 05/10).
@@ -1730,12 +1957,13 @@ def message_citations_v06(invalides: list[dict]) -> str:
 # source se lit dans un seul bloc « Sources » (une ligne par source) ; les liens fiche par fiche vont à la trame du front.
 # La limite de liste : une phrase après la liste ; la voie reliée : seulement si une autre discipline est en jeu dans la
 # question ou la réponse. Les sections de procédure gardent leur parenthèse (E6-4, Matteo 10878 ; confirmé par Jarvis).
-PHRASE_LISTE_LIMITEE = "Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres."
-PHRASE_VOIE = "Seule la voie {reliee} est reliée dans ma base ; celle {autre} ne l'est pas encore."
+# Lot v2 (v7, jargon interne retiré, Matteo 12313) : « mes sources » côté élève ; les motifs lisent les deux formes.
+PHRASE_LISTE_LIMITEE = "Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres."
+PHRASE_VOIE = "Seule la voie {reliee} est reliée dans mes sources ; celle {autre} ne l'est pas encore."
 _LIMITE_DITE = re.compile(r"limit|d.autres formations|exhausti")
 # La phrase de limite elle-même (`PHRASE_LISTE_LIMITEE`) ou sa variante écrite par le modèle (rebanc du 08/10, P1 N4.2 :
 # « Cette liste se limite aux formations de ma base ; les fiches Onisep en citent d'autres (12 pour ...) »).
-_LIMITE_TEXTE = re.compile(r"se limite aux formations de ma base", re.I)
+_LIMITE_TEXTE = re.compile(r"se limite aux formations de (?:ma base|mes sources)", re.I)
 _TETE_SOURCES = re.compile(r"^Sources\s*:\s*$")
 _SOURCES_EN_LIGNE = re.compile(r"^Sources\s*:\s*(\S.*)$")
 
@@ -1883,8 +2111,7 @@ def rendre_citations_v06(texte: str, sections: dict, sources: dict, enregistreme
             sortie += voies[:1]
     corps = "\n\n".join(sortie)
     from urllib.parse import unquote
-    lignes = [f"- {sources[s]['organisme']} : « {sources[s]['titre_page']} », {unquote(sources[s]['url'])} "
-              f"(relevé le {sources[s]['date_releve'][:10]})" for s in citees]
+    lignes = [ligne_source_procedure(sources[s], unquote) for s in citees]
     lignes += [ligne_source_leger(s) for s in sources_metiers.values()]
     if lignes:
         corps = corps.rstrip() + "\n\nSources :\n" + "\n".join(lignes)

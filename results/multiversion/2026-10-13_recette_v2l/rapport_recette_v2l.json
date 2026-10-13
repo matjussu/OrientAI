@@ -1,0 +1,367 @@
+{
+ "verdicts": {
+  "v2l": 79,
+  "v2i": 79,
+  "chatgpt_web": 34
+ },
+ "v2l": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.0
+   ],
+   "part_prudente": 1.7,
+   "ic95_prudent": [
+    0.3,
+    9.0
+   ],
+   "refus": 0,
+   "note": 4.21,
+   "prudent_echecs": 1
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 2.5,
+   "ic95_sur_juges": [
+    0.7,
+    8.8
+   ],
+   "part_prudente": 2.5,
+   "ic95_prudent": [
+    0.7,
+    8.8
+   ],
+   "refus": 0,
+   "note": 4.23,
+   "prudent_echecs": 2
+  },
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    10.2
+   ],
+   "part_prudente": 0.0,
+   "ic95_prudent": [
+    0.0,
+    10.2
+   ],
+   "refus": 0,
+   "note": 4.31,
+   "prudent_echecs": 0
+  },
+  "par_critere_79": {
+   "references": 4.11,
+   "comprehension": 4.52,
+   "expression": 4.09,
+   "couverture": 4.2
+  },
+  "par_critere_34": {
+   "references": 4.24,
+   "comprehension": 4.59,
+   "expression": 4.12,
+   "couverture": 4.29
+  }
+ },
+ "v2l_avant_classement": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.0
+   ],
+   "part_prudente": 1.7,
+   "ic95_prudent": [
+    0.3,
+    9.0
+   ],
+   "refus": 0,
+   "note": 4.21,
+   "prudent_echecs": 1
+  }
+ },
+ "v2i": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 3.4,
+   "ic95_sur_juges": [
+    0.9,
+    11.5
+   ],
+   "part_prudente": 3.4,
+   "ic95_prudent": [
+    0.9,
+    11.5
+   ],
+   "refus": 2,
+   "note": 3.94,
+   "prudent_echecs": 2
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 2.5,
+   "ic95_sur_juges": [
+    0.7,
+    8.8
+   ],
+   "part_prudente": 2.5,
+   "ic95_prudent": [
+    0.7,
+    8.8
+   ],
+   "refus": 2,
+   "note": 3.99,
+   "prudent_echecs": 2
+  },
+  "par_critere_79": {
+   "references": 3.9,
+   "comprehension": 4.22,
+   "expression": 3.94,
+   "couverture": 3.92
+  },
+  "par_critere_34": {
+   "references": 4.0,
+   "comprehension": 4.24,
+   "expression": 3.94,
+   "couverture": 4.09
+  }
+ },
+ "chatgpt_web": {
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    10.2
+   ],
+   "part_prudente": 0.0,
+   "ic95_prudent": [
+    0.0,
+    10.2
+   ],
+   "refus": 0,
+   "note": 4.11,
+   "prudent_echecs": 0
+  },
+  "par_critere_34": {
+   "references": 3.82,
+   "comprehension": 4.32,
+   "expression": 4.03,
+   "couverture": 4.26
+  }
+ },
+ "decision": {
+  "D1a_erreurs_hors_59": "v2l 1 contre v2i 2",
+  "D1a_tenu": true,
+  "D1b_references_v2l_moins_v2i": 0.215,
+  "D1b": "tenu",
+  "note_v2i_rejugee": 3.99,
+  "note_v2i_banc_v2k": 3.98,
+  "ecart_derive": 0.01,
+  "critere_derive_declenche": false,
+  "points_durs_du_code": {
+   "D2": true,
+   "D2bis": true,
+   "D3": true,
+   "D4": true,
+   "D5": true,
+   "D6": true
+  },
+  "D5_source": "lecture : tenu à la lecture",
+  "encarts_doux_en_trop": 3,
+  "lisibilite_amelioree": true,
+  "erreurs_v2l_non_classees": [],
+  "verdict": "réussi"
+ },
+ "P2_erreurs_v2l": [
+  {
+   "tour": "V-MAT-12.0",
+   "hors_recouvrement": false,
+   "detail_juge": "Le CUPGE est un cycle universitaire préparatoire aux grandes écoles (en université, scientifique ou lettres), pas une prépa économique et commerciale en lycée. Annonce aussi « quatre familles » pour cinq items.",
+   "classement": {
+    "classe": "erreur",
+    "relu_le": "2026-10-13",
+    "par": "Claudette",
+    "motif": "La CUPGE est un cycle universitaire préparatoire aux grandes écoles ; la réponse la décrit comme « 2 ans de prépa économique et commerciale en lycée, vers les écoles de commerce » (confusion avec la CPGE ECG). Réponse sans aucun outil de recherche (seul mettre_a_jour_profil) : affirmation de mémoire sur le contenu d'une formation, que la consigne réserve à chercher_connaissance. « Quatre familles » annoncées pour cinq items. Tour du recouvrement (hors du compte D1a)."
+   },
+   "v2i_meme_tour_erreur": false
+  },
+  {
+   "tour": "V-SAN-19.1",
+   "hors_recouvrement": true,
+   "detail_juge": "Dit qu'à Semur-en-Auxois et Beaune plus d'un admis sur 3 venait d'un bac techno ; or Beaune est à 31 % (moins d'un tiers). Les autres chiffres (places, taux d'accès, parts techno) correspondent aux fiches.",
+   "classement": {
+    "classe": "erreur",
+    "relu_le": "2026-10-13",
+    "par": "Claudette",
+    "motif": "La phrase de synthèse dit « à Semur-en-Auxois et Beaune, plus d'un admis sur 3 venait d'un bac techno » ; la fiche de Beaune (psup:23083) donne 31 %, moins d'un tiers (Semur, psup:23085 : 40 %). Les chiffres de la liste sont justes. Le vérificateur des fractions l'a laissée passer : une fraction dite pour deux formations est adossée dès qu'UNE valeur la porte (40 %)."
+   },
+   "v2i_meme_tour_erreur": false
+  }
+ ],
+ "baisses_5": [
+  {
+   "tour": "V-INF-12.0",
+   "delta_note": -0.75,
+   "v2i": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 5,
+    "couverture": 5
+   },
+   "v2l": {
+    "references": 4,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 4
+   },
+   "commentaire_juge_v2l": "Bonne réponse sur place/Hexagone avec chiffres exacts du BUT et de la licence, bourse et aide mobilité. Il manque les aides spécifiques aux ultramarins (Passeport mobilité études, LADOM) et le texte est un peu dense.",
+   "commentaire_juge_v2i": "Offre locale (BUT, licence, BTS) fidèle aux fiches, volet financier concret (droits, CVEC, bourse, majoration outre-mer, aide à la mobilité), conseil nuancé et deux questions de clarification pertinentes. Peu de choses à corriger."
+  },
+  {
+   "tour": "V-SAN-16.0",
+   "delta_note": -0.75,
+   "v2i": {
+    "references": 4,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2l": {
+    "references": 3,
+    "comprehension": 4,
+    "expression": 4,
+    "couverture": 4
+   },
+   "commentaire_juge_v2l": "Rassurant et honnête, avec la réforme 2027 et les chiffres nationaux PASS/LAS. Il ne cite aucune formation locale (PASS de Sorbonne Paris Nord à Bobigny, IFSI proches) et les chiffres par type de bac ne sont pas vérifiables.",
+   "commentaire_juge_v2i": "Réponse honnête et encourageante : démonte le préjugé, présente PASS, LAS et voie paramédicale, avec des chiffres nationaux et locaux à Bobigny. Long et un peu chargé en intitulés de fiches bruts."
+  },
+  {
+   "tour": "V-SAN-17.0",
+   "delta_note": -0.75,
+   "v2i": {
+    "references": 4,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 4
+   },
+   "v2l": {
+    "references": 3,
+    "comprehension": 4,
+    "expression": 4,
+    "couverture": 3
+   },
+   "commentaire_juge_v2l": "Options exactes mais limitées à quatre métiers (manquent orthophoniste, psychomotricien, manipulateur radio détaillé, etc.) ; l'aveu de ne pas avoir lu une fiche affaiblit la réponse. La clarification finale est bonne.",
+   "commentaire_juge_v2i": "Bon panorama organisé par type d'accès (direct ou via PASS/LAS), avec deux questions de clarification pertinentes. Il laisse de côté plusieurs métiers courants (orthophoniste, sage-femme, pharmacien, psychomotricien) et fait un peu lourd sur la réforme."
+  },
+  {
+   "tour": "V-INF-10.0",
+   "delta_note": -0.5,
+   "v2i": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2l": {
+    "references": 4,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 4
+   },
+   "commentaire_juge_v2l": "Comparaison BUT info Gradignan / bachelor EFREI Bordeaux fidele aux fiches et adaptee a la moyenne de 12. Formulation approximative (le BUT decrit comme licence professionnelle) et les BTS ne sont qu'evoques.",
+   "commentaire_juge_v2i": "Chiffres EFREI Bordeaux et BUT Gradignan conformes aux fiches, limites (coût, insertion) bien signalées, question finale utile. Réponse un peu dense."
+  },
+  {
+   "tour": "V-MAT-06.0",
+   "delta_note": -0.5,
+   "v2i": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2l": {
+    "references": 4,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 4
+   },
+   "commentaire_juge_v2l": "Repond a la licence PPPE d'Angers (35 places, 45 % contre 68 %) et a la reforme du concours bac+3, avec mise en perspective pour une entree en 2027. Le chiffre de poursuite d'etudes generique apporte peu.",
+   "commentaire_juge_v2i": "Chiffres Angers PPPE conformes aux fiches (35 places, 45 %, 68 %, 48 %) et réforme du concours bien expliquée avec honnêteté sur les limites. Réponse un peu longue, avec quelques tirets longs."
+  }
+ ],
+ "baisses_references": [
+  "V-INF-05.1",
+  "V-INF-10.0",
+  "V-INF-12.0",
+  "V-INF-21.0",
+  "V-MAT-06.0",
+  "V-SAN-10.0",
+  "V-SAN-10.1",
+  "V-SAN-16.0",
+  "V-SAN-17.0",
+  "V-SAN-19.1"
+ ],
+ "v2k_banc_du_13_10_indicatif": {
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 4,
+   "part_sur_juges": 5.1,
+   "ic95_sur_juges": [
+    2.0,
+    12.3
+   ],
+   "part_prudente": 5.1,
+   "ic95_prudent": [
+    2.0,
+    12.3
+   ],
+   "refus": 1,
+   "note": 3.91,
+   "prudent_echecs": 4
+  },
+  "par_critere_79": {
+   "references": 3.73,
+   "comprehension": 4.09,
+   "expression": 4.05,
+   "couverture": 3.76
+  },
+  "D1b_references_v2k_moins_v2i": -0.177
+ },
+ "paires": [
+  "V-MAT-14.0",
+  "V-SAN-13.0",
+  "V-INF-18.0",
+  "V-SAN-04.1",
+  "V-SAN-15.0",
+  "V-INF-07.0"
+ ]
+}

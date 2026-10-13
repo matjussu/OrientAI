@@ -1,0 +1,11 @@
+Accès lexical à la fiche « Comment je fonctionne » (mode de repli ; le mode servi, mixte, demande un index recalculé)
+  OK  'quelles données as-tu sur moi ?' -> ['clairiere-fonctionnement-04', 'clairiere-fonctionnement-02']
+  RIEN "qu'est-ce que tu sais sur moi ?" -> []
+  OK  'tu gardes mes conversations ?' -> ['clairiere-fonctionnement-04', 'clairiere-fonctionnement-03']
+  RIEN "tu peux effacer ce que je t'ai dit ?" -> []
+  OK  "d'où viennent tes chiffres ?" -> ['clairiere-fonctionnement-02']
+  OK  'comment tu fonctionnes ?' -> ['clairiere-fonctionnement-01']
+  RIEN 'qui es-tu exactement ?' -> []
+  OK  'tu retiens ce que je te dis ?' -> ['clairiere-fonctionnement-03']
+  RIEN 'qui voit mes messages ?' -> []
+  RIEN 'tu peux te tromper ?' -> []

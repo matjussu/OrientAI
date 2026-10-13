@@ -1,0 +1,13 @@
+tours 79 ; déclenchements 10 (sans appel de plus 3, avec un appel 7)
+tours M5 du DIAGNOSTIC couverts : ['V-MAT-10.0', 'V-SAN-08.0', 'V-SAN-20.1'] sur ['V-MAT-10.0', 'V-SAN-05.1', 'V-SAN-08.0', 'V-SAN-11.0', 'V-SAN-12.0', 'V-SAN-20.1']
+un appel de plus : ~0.0169 USD (moyenne sur 18 tours réécrits), ~8 s (médiane du dernier appel) ; sur ce banc : ~0.118 USD et 7 tours plus lents
+  V-INF-04.0   appel de plus  ['psup:4197']
+  V-INF-04.2   appel de plus  ['psup:39937', 'psup:4198']
+  V-INF-05.1   déjà réécrit  ['mm:2000016TD6QR', 'mm:2000016TDAMH', 'mm:1405787RHG1L']
+  V-INF-06.0   appel de plus  ['psup:8343', 'psup:8576', 'psup:35318']
+  V-INF-14.0   appel de plus  ['mm:1703389KEB7S', 'mm:1501481VSRAI', 'mm:1501481VA2R1']
+  V-INF-19.1   déjà réécrit  ['psup:39126', 'psup_app:44242', 'psup_app:20714']
+  V-SAN-08.0   appel de plus [M5] ['psup:26458']
+  V-SAN-20.1   déjà réécrit [M5] ['psup:36255', 'psup:26839', 'psup:26841']
+  V-MAT-04.0   appel de plus  ['psup:47331']
+  V-MAT-10.0   appel de plus [M5] ['psup:11879', 'psup:36001', 'psup:11880']

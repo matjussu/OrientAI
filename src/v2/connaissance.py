@@ -56,12 +56,40 @@ CANDIDATS_SEMANTIQUES = 30
 # (`docs/cerveau/etape6/mesures/rappel_mixte_page.json`). None ferait refuser le mode mixte.
 SEUIL_COSINUS: float | None = 0.82
 LICENCES = ("Licence Ouverte", "texte officiel")      # section 2.1 : Etalab 2.0 ou équivalente ; Légifrance, JO, BO
-THEMES = {"T1": "calendrier et règles de Parcoursup", "T2": "MonMaster et droit à la poursuite d'études",
+# Lot v2 (Matteo 12275, routeur 3 : « une fiche consultée comme une source ») : nos propres documents, relus par Matteo,
+# sont une troisième origine admise. Ils ne portent aucun chiffre public : seulement ce que Clairière dit d'elle-même
+# et des renvois vers les pages officielles.
+LICENCES = (*LICENCES, "document Clairière, relu par Matteo")
+# Une section peut porter un gate (`"gate": "<nom>"`) : elle reste au corpus (l'index sémantique ne change pas) mais
+# n'est jamais rendue tant que son nom n'est pas dans ORIENTIA_GATES_LEVES (liste séparée par des virgules). Seul gate :
+# `mistral_reglage`, la phrase sur la conservation chez Mistral, fausse tant que Matteo n'a pas confirmé le réglage de
+# son compte (ordre 2026-10-13-1305, GATE PROD).
+
+
+# La fiche « Comment je fonctionne » (thème T0) ne concourt que pour une question sur Claire, ses données ou son
+# fonctionnement, ou quand l'outil demande le thème T0. Mesure du 13/10 (docs/v2/mesures/rappel_g6_corpus_v2.txt) : sans
+# ce filtre, « Qui je suis » (mots génériques : orienter, bac, maths, santé) remontait dans le classement lexical de
+# questions de procédure et faisait perdre G6-CES-01 au rappel servi (18/25 -> 17/25) sans même être rendue.
+_SUR_CLAIRE = re.compile(
+    r"\bclaire\b|clairi[eè]re|\btu es\b|\bt['’]es\b|qui es[- ]tu|es[- ]tu une?|\btoi\b|\bton fonctionnement|comment tu (?:fonctionne|marche)"
+    r"|d['’]o[uù] viennent tes|\btes (?:chiffres|sources|donn[ée]es)|\bmes donn[ée]es|donn[ée]es (?:sur|de) moi|sur moi\b"
+    r"|tu (?:gardes|retiens|conserves|enregistres|stockes|sais sur moi|te souviens|effaces|oublies)|souviens|m[ée]moire"
+    r"|confidentiel|vie priv[ée]e|qui (?:voit|lit) (?:mes|nos) messages|mistral|intelligence artificielle|\bune ia\b"
+    r"|\bun robot\b|qui t['’]a cr[ée]{1,2}", re.IGNORECASE)
+
+
+def demande_sur_claire(question: str) -> bool:
+    return bool(_SUR_CLAIRE.search(question or ""))
+
+
+def gates_leves() -> set[str]:
+    return {g.strip() for g in os.environ.get("ORIENTIA_GATES_LEVES", "").split(",") if g.strip()}
+THEMES = {"T0": "Claire et Clairière : fonctionnement, données, sources", "T1": "calendrier et règles de Parcoursup", "T2": "MonMaster et droit à la poursuite d'études",
           "T3": "admission et examen des candidatures", "T4": "accès aux études de santé et formations paramédicales",
           "T5": "diplômes, cursus et concours", "T6": "réorientation, passerelles, dispenses",
           "T7": "bourses et aides", "T8": "césure", "T9": "handicap, apprentissage, mobilité internationale"}
 STATUTS = {"en_vigueur": "en vigueur", "annonce": "ANNONCÉ, pas encore en vigueur", "abroge": "ABROGÉ"}
-SABOTAGES = ("seuil_ignore", "perime_muet", "embed_coupe", "repli_absent")
+SABOTAGES = ("seuil_ignore", "perime_muet", "embed_coupe", "repli_absent", "fiche_au_seuil")
 _VIDES = set("""le la les l de du des d un une et ou a au aux en pour par sur dans avec sans chez entre est sont etre
 avoir ai as avez ont que qui quoi quand comment combien pourquoi je j tu il elle on nous vous ils elles me m te t se s
 mon ma mes ton ta tes son sa ses notre votre leur leurs ce cet cette ces c ca cela y ne n pas plus faut peut peux
@@ -127,6 +155,8 @@ class Corpus:
         brut = (self.dossier / "sections.jsonl").read_bytes()
         self.sections = [json.loads(x) for x in brut.decode("utf-8").splitlines() if x.strip()]
         self.par_id = {s["id"]: s for s in self.sections}
+        self.masquees = {s["id"] for s in self.sections if s.get("gate") and s["gate"] not in gates_leves()}
+        self.t0 = {s["id"] for s in self.sections if s["theme"] == "T0"}
         self._norm = {s["id"]: normaliser(s["titre"] + " " + s["texte"]) for s in self.sections}
         self.empreinte = hashlib.sha256(brut).hexdigest()
         self.con = sqlite3.connect(":memory:", check_same_thread=False)
@@ -171,7 +201,10 @@ class Corpus:
         """`vecteur` (embedding de la question) : mode mixte ; None : mode lexical. `theme_filtre` : ancien
         comportement (thème = filtre dur), gardé pour le rejeu du passage 1 (6 ter.9, 2) ; jamais servi."""
         termes = termes_requete(question)
-        lex = self._lexicale(termes, theme, theme_filtre)
+        # Lot v2 : sections exclues AVANT tout classement (une section écartée ne décale pas la fusion des rangs).
+        sur_claire = theme == "T0" or demande_sur_claire(question)
+        exclues = self.masquees | (set() if sur_claire else self.t0)
+        lex = [i for i in self._lexicale(termes, theme, theme_filtre) if i not in exclues]
         requis = min(2, len(termes)) if termes else 1
         nb = {i: sum(_contient(self._norm[i], t) for t in termes) for i in lex}
         scores: dict[str, dict] = {i: {"lexical": r + 1, "termes": nb[i]} for r, i in enumerate(lex)}
@@ -188,7 +221,7 @@ class Corpus:
             v = np.asarray(vecteur, dtype="float32")
             cos = m @ (v / np.linalg.norm(v))
             sem = [ids[k] for k in np.argsort(-cos)
-                   if not (theme_filtre and theme) or self.par_id[ids[k]]["theme"] == theme]
+                   if (not (theme_filtre and theme) or self.par_id[ids[k]]["theme"] == theme) and ids[k] not in exclues]
             sem = sem[:CANDIDATS_SEMANTIQUES]
             cos_par = {ids[k]: float(cos[k]) for k in range(len(ids))}
             fusion: dict[str, float] = {}
@@ -203,7 +236,15 @@ class Corpus:
             candidats = sorted(fusion, key=lambda i: (-fusion[i], self.par_id[i]["theme"] != theme, i))
             # Amendement v1.2 (6 ter.2) : en mixte, le cosinus seul décide de la pertinence ; le lexical classe.
             ordre = [i for i in candidats if seuil_ignore or cos_par[i] >= SEUIL_COSINUS]
-        rendues = [self.par_id[i] for i in ordre[:MAX_SECTIONS]]
+            if sur_claire and _sabotage() != "fiche_au_seuil":
+                # Lot v2 : une question sur Claire reçoit d'abord les 2 sections de la fiche les plus proches, SANS le
+                # seuil. Mesure du 13/10 (docs/v2/mesures/acces_v2_mixte.txt) : pour les 8 sondes sur Claire, la
+                # section attendue était la première au cosinus, mais entre 0,72 et 0,80, sous 0,82 (seuil réglé sur des
+                # questions de procédure) : 0 sur 8 rendues. Le seuil n'est pas touché ; c'est un routage, décidé par la
+                # question (motif `demande_sur_claire`) ou par le thème T0 demandé par le modèle.
+                fiche = sorted((i for i in self.t0 if i not in exclues), key=lambda i: -cos_par[i])[:2]
+                ordre = fiche + [i for i in ordre if i not in fiche]
+        rendues = [self.par_id[i] for i in ordre if i not in exclues][:MAX_SECTIONS]
         jour = aujourdhui or dt.date.today()
         perimees = [s["id"] for s in rendues if _perimee(s, jour)]
         return Trouvees(question, termes, rendues, perimees, not rendues, mode,
@@ -245,6 +286,31 @@ class Corpus:
 
 def _perimee(section: dict, jour: dt.date) -> bool:
     return dt.date.fromisoformat(section["date_reverification"]) < jour
+
+
+DOMAINES_FICHE = ("maths", "info", "sante")
+FICHE_COMPTE = "clairiere-fonctionnement-02"
+_COMPTE_FICHE = re.compile(r"Je connais (\d[\d\s\u00a0\u202f]*) formations")
+
+
+def compte_base(con: sqlite3.Connection) -> int:
+    """Fiches DISTINCTES rangées en principal dans les trois domaines servis. Mesure du 13/10 sur la base 9b47dad5f5e5 :
+    3 345 ; les 3 408 de `docs/LIMITES-v1.md` (2.1) additionnent les domaines (559 + 1 409 + 1 440), et 63 masters rangés
+    en principal à la fois en maths et en info y comptent deux fois (`docs/v2/mesures/compte_fiche.txt`)."""
+    marques = ",".join("?" * len(DOMAINES_FICHE))
+    return con.execute(f"SELECT count(DISTINCT id) FROM rangement_lu WHERE role = 'principal' AND cle IN ({marques})",
+                       DOMAINES_FICHE).fetchone()[0]
+
+
+def ecart_compte_fiche(corpus: Corpus, con: sqlite3.Connection) -> str | None:
+    """Matteo 12283 : le nombre de formations que Claire cite dans sa fiche doit être celui de la base servie. Rend la
+    phrase de l'écart, ou None."""
+    m = _COMPTE_FICHE.search(corpus.par_id[FICHE_COMPTE]["texte"])
+    if not m:
+        return "la fiche ne cite plus de nombre de formations"
+    cite = int(re.sub(r"\D", "", m.group(1)))
+    reel = compte_base(con)
+    return None if cite == reel else f"la fiche cite {cite} formations, la base en range {reel}"
 
 
 def perimees(corpus: Corpus, aujourdhui: dt.date) -> list[str]:
