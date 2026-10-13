@@ -308,11 +308,15 @@ class Pipeline:
                  sommeil: Callable[[float], None] = time.sleep, prompt: str = "v1",
                  reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
-                 fil: bool = False, metiers: bool = False, sources_par_lien: bool = False):
+                 fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False):
         from src.rag.scope_classifier import ScopeClassifier
+        from src.v2.routeur import RouteurV2j
         self.client = client
         self.outils = outils or Outils()
-        self.classifieur = classifieur or ScopeClassifier(client=client, model=MODELE_FILTRE)
+        # v2j (lot v2, Matteo 12275 et 12305) : routeur à trois niveaux de détresse, aide ajoutée par le code.
+        self.routeur_v2j = routeur_v2j
+        self.classifieur = classifieur or (RouteurV2j(client=client, model=MODELE_FILTRE) if routeur_v2j
+                                           else ScopeClassifier(client=client, model=MODELE_FILTRE))
         self.modele = modele
         self.connaissance = connaissance
         if conversation and not getattr(self.outils, "conversation", False):
@@ -562,6 +566,9 @@ class Pipeline:
         # 1. filtre
         scope = self.classifieur.classify(message, history=historique or None)
         trace["filtre"] = {"label": scope.label, "via": scope.via, "reason": scope.reason}
+        if self.routeur_v2j:
+            trace["filtre"]["mal_etre"] = getattr(scope, "mal_etre", "aucun")
+            trace["filtre"]["motifs"] = list(getattr(scope, "motifs", ()))
         trace["latence_s"]["filtre"] = round(time.time() - t0, 2)
         if scope.label != "in_scope":
             return self._fin(message, scope.pre_written_response, etat, trace, t0, court_circuit=True)
@@ -583,6 +590,10 @@ class Pipeline:
                  on_etape: Callable[[dict], None] | None, historique: list[dict]) -> str:
         msgs = [{"role": "system", "content": prompts.systeme(etat.profil.pour_le_modele(), self.prompt)}, *historique,
                 {"role": "user", "content": message}]
+        niveau = (trace.get("filtre") or {}).get("mal_etre", "aucun") if self.routeur_v2j else "aucun"
+        if niveau != "aucun":
+            from src.v2.routeur import NOTE_MODELE
+            msgs.insert(1, {"role": "system", "content": NOTE_MODELE[niveau]})
         compteur = {"outils": 0}
         brouillon = self._substituer_r2(self._boucle(msgs, etat, trace, compteur, on_etape), etat, trace)
         trace["brouillons"].append(brouillon)
@@ -772,6 +783,14 @@ class Pipeline:
             trace["garantie_metiers"] = not any(vfin[k] for k in (*RETIRES_C5, "sans_attribution", "sans_sens"))
             trace["metiers_nommes"] = [x["metier"] for x in vf.metiers_nommes(reponse, self.outils.lexique_metiers)]
         reponse = self._designer(reponse, etat, trace)
+        affichee, aide = reponse, None
+        if self.routeur_v2j and not court_circuit:
+            # Après toute vérification et tout rendu : l'aide n'est ni vérifiée ni réécrite, et l'historique rejoué au
+            # modèle ne la contient pas (il ne la recopierait pas au tour suivant).
+            from src.v2.routeur import champ_aide, placer_aide
+            niveau = (trace.get("filtre") or {}).get("mal_etre", "aucun")
+            affichee, aide = placer_aide(reponse, niveau), champ_aide(niveau)
+            trace["aide"] = aide
         trace["court_circuit"] = court_circuit
         trace["profil_apres"] = etat.profil.pour_le_modele()
         trace["ids_rendus_conversation"] = list(etat.ids_rendus)
@@ -781,7 +800,10 @@ class Pipeline:
         for c in vfin["adosses"]:
             for p in c["porteurs"]:
                 sources.setdefault((p["id"], p["source_id"]), {"id": p["id"], "source_id": p["source_id"]})
-        return {"reponse": reponse, "sources": list(sources.values()), "trace": trace}
+        out = {"reponse": affichee, "sources": list(sources.values()), "trace": trace}
+        if self.routeur_v2j:
+            out["aide"] = aide
+        return out
 
 
     def _source_onisep(self, reponse: str, trace: dict) -> str:
