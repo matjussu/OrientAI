@@ -35,6 +35,7 @@ from typing import Literal, get_args
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from src.base_c import outils as bc
+from src.collect.communes import cle_nom
 from src.collect.insertion import norme_libelle
 from src.eval.format_d import INSERTION_RENDUE, Formats
 from src.v2.profil import MettreAJourProfil, MettreAJourProfilE5
@@ -440,6 +441,47 @@ _VIDES = {"le", "la", "les", "de", "du", "des", "d", "l", "un", "une", "a", "au"
           "sur", "dans", "the", "of", "site", "campus"}
 
 
+# B76 : dans src/v2 et non dans src/base_c, pour rester sous src_v2_sha (l'empreinte que /health et le canary lisent).
+def communes_composees(base: bc.Base, nom: str, departement: str | None = None) -> list[dict]:
+    """B76 (ordre 2026-10-13-1117) : communes au nom composé qui commencent par `nom` (« Clermont » -> Clermont-Ferrand)
+    et accueillent au moins une formation de la base. Des propositions, jamais un choix : mesure du 13/10 sur la base
+    9b47dad5f5e5, 13 communes « Clermont-... », une seule accueille des formations."""
+    sql = ("SELECT code_insee, nom, code_departement, region FROM commune c WHERE c.cle LIKE ? "
+           "AND EXISTS (SELECT 1 FROM lieu l WHERE l.code_insee = c.code_insee)")
+    args: list = [cle_nom(nom) + " %"]
+    if departement:
+        sql += " AND code_departement = ?"
+        args.append(departement)
+    return [dict(r) for r in base.con.execute(sql + " ORDER BY code_insee", args)]
+
+
+_ARTICLES = re.compile(r"^(?:DE|DES|DU|EN|LA|LE|LES|L)\s+")
+
+
+def _sans_articles(cle: str) -> str:
+    while True:
+        court = _ARTICLES.sub("", cle)
+        if court == cle:
+            return cle
+        cle = court
+
+
+def commune_par_complement(base: bc.Base, nom: str) -> dict | None:
+    """B76 : « Saint-Denis de La Réunion » -> la commune « Saint-Denis » dont la région (ou le numéro de département) est le
+    complément écrit par l'élève, si elle est seule à l'être ; sinon None (rien n'est choisi)."""
+    mots = cle_nom(nom).split()
+    for k in range(len(mots) - 1, 0, -1):
+        queue = _sans_articles(" ".join(mots[k:]))
+        if not queue:
+            continue
+        cands = bc.trouver_commune(base, " ".join(mots[:k]))
+        retenues = [c for c in cands if _sans_articles(cle_nom(c["region"] or "")) == queue
+                    or c["code_departement"] == queue]
+        if len(retenues) == 1:
+            return retenues[0]
+    return None
+
+
 def normaliser(texte: str) -> str:
     s = (texte or "").replace("œ", "oe").replace("Œ", "OE").lower()
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
@@ -638,14 +680,14 @@ class Outils:
             return cands[0]["code_insee"]
         strict = sabotage() == "commune_stricte"
         if not cands:
-            c = None if strict or departement else bc.commune_par_complement(self.base, nom)
+            c = None if strict or departement else commune_par_complement(self.base, nom)
             if c:                                   # B76 : le complément écrit par l'élève désigne une commune seule
                 return c["code_insee"]
             cles = [r[0] for r in self.base.con.execute("SELECT DISTINCT nom FROM commune")]
             proches = difflib.get_close_matches(nom, cles, n=5, cutoff=0.7)
             raise bc.FiltreInvalide(f"commune {nom!r} introuvable ; communes proches : {proches}")
         liste = ", ".join(f"{c['nom']} ({c['code_departement']}, {c['code_insee']})" for c in cands)
-        composees = [] if strict else bc.communes_composees(self.base, nom, departement)
+        composees = [] if strict else communes_composees(self.base, nom, departement)
         autres = (" ; communes au nom composé qui accueillent des formations : "
                   + ", ".join(f"{c['nom']} ({c['code_departement']}, {c['code_insee']})" for c in composees)
                   if composees else "")
@@ -1195,7 +1237,7 @@ class Outils:
         # B76 : à côté des homonymes exacts, les communes au nom composé qui accueillent des formations, proposées.
         exactes = {x["code_insee"] for x in c}
         composees = [] if sabotage() == "commune_stricte" else [
-            x for x in bc.communes_composees(self.base, p.nom, p.departement) if x["code_insee"] not in exactes]
+            x for x in communes_composees(self.base, p.nom, p.departement) if x["code_insee"] not in exactes]
         if not c and not composees:
             return Resultat(texte=f"aucune commune nommée {p.nom!r}", meta={"nb": 0})
         ligne = lambda x: f"- {x['nom']} : code INSEE {x['code_insee']}, département {x['code_departement']}, {x['region']}"  # noqa: E731

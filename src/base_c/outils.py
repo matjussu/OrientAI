@@ -13,7 +13,6 @@ Bornes, fixées une fois pour toutes :
 from __future__ import annotations
 
 import difflib
-import re
 import sqlite3
 from collections import Counter
 from dataclasses import dataclass, field
@@ -75,46 +74,6 @@ def trouver_commune(base: Base, nom: str, departement: str | None = None) -> lis
         sql += " AND code_departement = ?"
         args.append(departement)
     return [dict(r) for r in base.con.execute(sql + " ORDER BY code_insee", args)]
-
-
-def communes_composees(base: Base, nom: str, departement: str | None = None) -> list[dict]:
-    """B76 (ordre 2026-10-13-1117) : communes au nom composé qui commencent par `nom` (« Clermont » -> Clermont-Ferrand)
-    et accueillent au moins une formation de la base. Des propositions, jamais un choix : mesure du 13/10 sur la base
-    9b47dad5f5e5, 13 communes « Clermont-... », une seule accueille des formations."""
-    sql = ("SELECT code_insee, nom, code_departement, region FROM commune c WHERE c.cle LIKE ? "
-           "AND EXISTS (SELECT 1 FROM lieu l WHERE l.code_insee = c.code_insee)")
-    args: list = [cle_nom(nom) + " %"]
-    if departement:
-        sql += " AND code_departement = ?"
-        args.append(departement)
-    return [dict(r) for r in base.con.execute(sql + " ORDER BY code_insee", args)]
-
-
-_ARTICLES = re.compile(r"^(?:DE|DES|DU|EN|LA|LE|LES|L)\s+")
-
-
-def _sans_articles(cle: str) -> str:
-    while True:
-        court = _ARTICLES.sub("", cle)
-        if court == cle:
-            return cle
-        cle = court
-
-
-def commune_par_complement(base: Base, nom: str) -> dict | None:
-    """B76 : « Saint-Denis de La Réunion » -> la commune « Saint-Denis » dont la région (ou le numéro de département) est le
-    complément écrit par l'élève, si elle est seule à l'être ; sinon None (rien n'est choisi)."""
-    mots = cle_nom(nom).split()
-    for k in range(len(mots) - 1, 0, -1):
-        queue = _sans_articles(" ".join(mots[k:]))
-        if not queue:
-            continue
-        cands = trouver_commune(base, " ".join(mots[:k]))
-        retenues = [c for c in cands if _sans_articles(cle_nom(c["region"] or "")) == queue
-                    or c["code_departement"] == queue]
-        if len(retenues) == 1:
-            return retenues[0]
-    return None
 
 
 def lister_valeurs(base: Base, champ: str, types: list[str] | None = None) -> list[tuple[str, int]]:
