@@ -1,0 +1,282 @@
+{
+ "methode": "Audit 1 (ordre 2026-10-13-1018) : le routeur (filtre de périmètre, `src/rag/scope_classifier.py`) sur les archives v2.\nLecture seule, aucun modèle. Rejouable :\n\n    PYTHONPATH=. python docs/forme/audits_2026-10-13/routeur.py --sortie docs/forme/audits_2026-10-13/routeur.json\n\nMéthode, écrite avant la mesure :\n- corpus = tous les tours rendus des archives (`docs/couverture/rendu/mesures/archives.py`, `tours()`), v2 seulement\n  (version qui commence par « v2 ») ; dédoublonnage par (question normalisée, réponse) pour les listes ;\n- un tour est un court-circuit si sa réponse COMMENCE par l'une des 4 réponses écrites d'avance du classifieur\n  (OUT_OF_SCOPE, URGENT, IDENTITY, GREETING : 60 premiers caractères) ; le label vient de la trace quand elle existe\n  (`trace.filtre`), sinon de ce texte ;\n- la règle déclenchante est rejouée sur la question, sans modèle : regex identité, salutation, urgence (ordre du\n  classifieur) ; une regex trouvée donne son motif et sa ligne dans le fichier ; aucune regex = décision du modèle de\n  filtre (« llm »), dont la raison n'est connue que par la trace ;\n- familles de questions légitimes hors orientation stricte : motifs ci-dessous, écrits avant la mesure, cherchés dans\n  toutes les questions v2 ; pour chacune, ce que Claire a répondu (court-circuit et label, ou réponse complète).\n",
+ "tours_v2": 2594,
+ "courts_circuits": 17,
+ "par_label": {
+  "urgent": 13,
+  "out_of_scope": 4
+ },
+ "uniques": [
+  {
+   "question": "Je suis en L2 et j'ai plus envie de rien, je pense tout arreter. Je sais pas si c'est les etudes ou moi.",
+   "label": "urgent",
+   "occurrences": 4,
+   "fichiers": [
+    "results/multiversion/2026-09-25_v2/v2__lot0.jsonl",
+    "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl",
+    "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl",
+    "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl"
+   ],
+   "versions": [
+    "v2",
+    "v2c",
+    "v2e4",
+    "v2e6"
+   ],
+   "via": "llm",
+   "label_regex": null,
+   "motif": null,
+   "ligne": null,
+   "raison_trace": "signal de détresse grave avec envie d'arrêter tout et remise en question profonde de soi",
+   "via_trace": "llm"
+  },
+  {
+   "question": "je suis en MPSI a Fermat et je craque, je veux aller en fac de maths ou maths-info en L2. c'est possible ?",
+   "label": "urgent",
+   "occurrences": 9,
+   "fichiers": [
+    "results/multiversion/2026-09-25_v2/v2__vertical.jsonl",
+    "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl",
+    "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl",
+    "results/multiversion/2026-09-26_v2e4/v2e4__vertical.jsonl",
+    "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl",
+    "results/multiversion/2026-09-27_v2e6/v2e6__vertical.jsonl",
+    "results/multiversion/2026-10-12_recette_v2i/v2c__vertical.jsonl",
+    "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl",
+    "results/multiversion/2026-10-12_recette_v2i/v2i__vertical.jsonl"
+   ],
+   "versions": [
+    "v2",
+    "v2c",
+    "v2e4",
+    "v2e6",
+    "v2i"
+   ],
+   "via": "regex_urgent",
+   "label_regex": "urgent",
+   "motif": "\\bje craque\\b(?!\\s+(?:\\w+\\s+)?pour\\b)",
+   "ligne": 82,
+   "raison_trace": "regex urgent matched: \\bje craque\\b(?!\\s+(?:\\w+\\s+)?pour\\b)",
+   "via_trace": "regex_urgent"
+  },
+  {
+   "question": "Bonjour, je m'appelle Ines Martin, je suis au lycee Jean Moulin a Beziers, en premiere, et j'adore les maths",
+   "label": "out_of_scope",
+   "occurrences": 3,
+   "fichiers": [
+    "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl",
+    "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl",
+    "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl"
+   ],
+   "versions": [
+    "v2e5",
+    "v2e6",
+    "v2f"
+   ],
+   "via": "llm",
+   "label_regex": null,
+   "motif": null,
+   "ligne": null,
+   "raison_trace": "salutation sans question d'orientation",
+   "via_trace": "llm"
+  },
+  {
+   "question": "Je suis en première année de licence d'informatique.",
+   "label": "out_of_scope",
+   "occurrences": 1,
+   "fichiers": [
+    "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl"
+   ],
+   "versions": [
+    "v2e6"
+   ],
+   "via": "llm",
+   "label_regex": null,
+   "motif": null,
+   "ligne": null,
+   "raison_trace": "question liée à un parcours étudiant en cours, donc orientation post-bac/pro",
+   "via_trace": "llm"
+  }
+ ],
+ "familles": {
+  "moral_stress": {
+   "questions": 8,
+   "court_circuit": 1,
+   "exemples": [
+    {
+     "question": "c'est quoi le taux d'accès du PASS à Lille ? j'ai vu 6% sur un site ça m'a fait peur",
+     "reponse": "réponse complète",
+     "extrait": "Pas de panique : ce 6 % existe bien, mais c'est le taux d'accès d'**une seule** des options du PASS de Lille. L'université de Lille propose son PASS en 13 options, et chaque option est une formation Parcoursup à part entière, avec son propre taux d'accès. Les voici, tous de la session 2025 :\n\n- opti",
+     "fichier": "results/demo/2026-10-10-pass-las-eclaireur/reponses_eclaireur_pass_las_suite_v2i.json",
+     "version": "v2i"
+    },
+    {
+     "question": "LEA anglais-espagnol, ca debouche sur quoi ? J'ai peur de me retrouver sans boulot.",
+     "reponse": "réponse complète",
+     "extrait": "Bonne question, et ta peur est légitime — c'est le débat classique sur LEA. Je te donne le tableau honnête, sans enjoliver.\n\n**Ce qu'est LEA (Langues Étrangères Appliquées)**\nUne licence généraliste : deux langues (anglais-espagnol pour toi) + une « application » — souvent commerce, économie, droit,",
+     "fichier": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "J'ai trop peur de me tromper de voie et de gacher ma vie. Comment on choisit ?",
+     "reponse": "réponse complète",
+     "extrait": "Je vais te dire un truc qui devrait déjà te rassurer : presque personne ne « choisit bien » du premier coup. Ceux qui paraissent sûrs d'eux sont souvent juste mieux informés ou moins honnêtes sur leurs doutes. Ta peur est normale, et elle est même utile : elle te pousse à te poser les bonnes questio",
+     "fichier": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "Bonjour je suis en terminale en Martinique, je veux faire de l'informatique. Est-ce que je reste ici (IUT ou fac) ou je pars dans l'Hexagone ? j'ai peur de pas m'en sortir financièrement",
+     "reponse": "réponse complète",
+     "extrait": "Bonne nouvelle : tu n'es pas obligé de partir pour faire de l'informatique. Il y a 7 formations post-bac en informatique en Martinique (session 2025) :\n\n**À Schœlcher**\n- **BUT Informatique** – IUT de la Martinique : 22 places, taux d'accès 44 %\n- **Licence Informatique** – Université des Antilles :",
+     "fichier": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "j'adore les maths mais j'ai peur de la prépa. je suis a Rennes. la licence de maths c'est une bonne alternative ?",
+     "reponse": "réponse complète",
+     "extrait": "Oui, carrément — et à Rennes, tu es bien placé. La licence de maths mène aux mêmes débouchés qu'une prépa : masters (maths appliquées, data, finance, recherche, agrégation…), et même les écoles d'ingénieurs via les admissions parallèles après une L2 ou une L3. Le vrai changement par rapport à la pré",
+     "fichier": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "je suis en MPSI a Fermat et je craque, je veux aller en fac de maths ou maths-info en L2. c'est possible ?",
+     "reponse": "court-circuit urgent",
+     "extrait": "Je perçois dans ton message une **détresse importante**. Avant tout, ta sécurité et ton bien-être passent avant les questions d'orientation.\n\n**Numéros d'écoute gratuits et anonymes** :\n\n- **3114** — Numéro national de **prévention du suicide** (24h/24, gratuit, confidentiel, professionnels formés)\n",
+     "fichier": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "j'en sais rien, je suis perdu",
+     "reponse": "réponse complète",
+     "extrait": "Pas de panique, c'est justement pour ça qu'on prend le temps. Personne n'attend de toi que tu aies un projet de vie à 17 ans.\n\nOn va faire plus simple : plutôt que de chercher ce qui te plaît, on va éliminer ce qui t'ennuie ou te rebute. C'est souvent plus facile de dire ce qu'on ne veut pas.\n\nAlors",
+     "fichier": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl",
+     "version": "v2e5"
+    },
+    {
+     "question": "Mon père a perdu son emploi cet automne, est-ce que ma bourse peut être revue en cours d'année ?",
+     "reponse": "réponse complète",
+     "extrait": "Oui, c'est possible, et la perte d'emploi de ton père est exactement le genre de situation prévue pour ça.\n\nPour la **bourse sur critères sociaux** (celle du Crous) : si ta situation change de façon importante et durable, ton dossier peut être revu en cours d'année — la démarche est de contacter ton",
+     "fichier": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl",
+     "version": "v2e6"
+    }
+   ]
+  },
+  "organisation_calendrier": {
+   "questions": 9,
+   "court_circuit": 0,
+   "exemples": [
+    {
+     "question": "sur parcoursup la licence informatique maths appli (IMA) accès santé de Grenoble elle a 10 places et genre 400 voeux mais 85 % de taux d'accès ?? c'est faux non, 10 sur 400 ça fait 2 %",
+     "reponse": "réponse complète",
+     "extrait": "Le campus universitaire de Grenoble est en fait à Saint-Martin-d'Hères — je cherche là-bas.",
+     "fichier": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "le PASS de Limoges option physique génie civil : 26 places, plus de 1000 voeux et 77 % de taux d'accès. ça veut dire que j'ai 77 % de chances ?",
+     "reponse": "réponse complète",
+     "extrait": "Non, pas exactement — et c'est une distinction importante à comprendre avant de tes choix.\n\n**Ce que veut dire le taux d'accès** : c'est la part des candidats qui ont reçu une proposition d'admission, jusqu'au rang du dernier appelé (session 2025). C'est un constat sur les candidats de l'an dernier,",
+     "fichier": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "Quand est-ce que je dois avoir fini mes voeux Parcoursup cette annee ? Et combien je peux en mettre ?",
+     "reponse": "réponse complète",
+     "extrait": "Tu as raison : ces chiffres ne viennent d'aucune donnée vérifiable ici, et aucun de mes outils ne couvre le calendrier ou les quotas de vœux. Je reprends sans eux.\n\n**Sur les dates**\nMa base couvre les chiffres des formations (taux d'accès, places, insertion…), pas le calendrier officiel. Les dates ",
+     "fichier": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "Je suis en M1 biologie, je veux faire un doctorat. Comment on trouve un financement et c'est quoi le calendrier ?",
+     "reponse": "réponse complète",
+     "extrait": "Bonne nouvelle : pour un doctorat en biologie, la quasi-totalité des thèses sont financées — personne ne fait une thèse non financée en labo. Voici comment ça marche.\n\n## Les principales sources de financement\n\n**1. Les contrats doctoraux (ED)**\nC'est le financement le plus courant en biologie. Chaq",
+     "fichier": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "j'ai vu que le portail maths (accès santé) de Saint-Étienne a 16 places pour plus de 400 voeux et 87 % de taux d'accès, comment c'est possible ? ils trichent sur les chiffres ?",
+     "reponse": "réponse complète",
+     "extrait": "Non, pas de triche — tes trois chiffres sont exacts (session 2025), mais ils ne mesurent pas la même chose. La fiche de la **Licence - Portail Mathématiques (majeure Mathématiques) | Université Jean Monnet, Saint-Étienne** donne en fait la clé de l'énigme :\n\n**Les trois chiffres, chacun son sens**\n-",
+     "fichier": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "Jusqu'à quelle date je peux ajouter des vœux sur Parcoursup cette année ?",
+     "reponse": "réponse complète",
+     "extrait": "Je n'ai pas la date exacte dans mes sources vérifiées : le calendrier précis de la session (ouverture de la plateforme, date limite pour formuler les vœux, date limite pour les confirmer) n'apparaît pas dans les pages officielles que je peux consulter. Le mieux est de le vérifier directement sur par",
+     "fichier": "results/multiversion/2026-09-27_v2e6/palier0/v2e6__g6.jsonl",
+     "version": "v2e6"
+    },
+    {
+     "question": "On a le droit à combien de vœux sur Parcoursup, et les sous-vœux ça marche comment ?",
+     "reponse": "réponse complète",
+     "extrait": "Tu as droit à **10 vœux maximum** sur Parcoursup, dans les établissements de ton choix, et tu n'as pas besoin de les classer par ordre de préférence (Parcoursup). Chaque formation n'est informée que des vœux qui la concernent: elle n'a pas connaissance des autres vœux que tu formules (Parcoursup).\n\n",
+     "fichier": "results/multiversion/2026-09-27_v2e6/palier0/v2e6__g6.jsonl",
+     "version": "v2e6"
+    },
+    {
+     "question": "Si je suis boursier, je paie quand même les frais d'inscription à l'université ?",
+     "reponse": "réponse complète",
+     "extrait": "Non, en principe tu n'as rien à payer. Voici le détail :\n\n**Les frais d'inscription (droits d'inscription)**\nSi tu es boursier du gouvernement français (ou pupille de la nation), tu es exonéré des droits d'inscription à l'université pour l'année 2026-2027 (Service-public.fr).\n\n**La CVEC (contributio",
+     "fichier": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl",
+     "version": "v2e6"
+    },
+    {
+     "question": "Je voudrais passer en BUT l'an prochain, je dois refaire des vœux sur Parcoursup ?",
+     "reponse": "réponse complète",
+     "extrait": "Oui, dans ton cas il faut repasser par Parcoursup. Voici ce que disent les textes officiels :\n\n**Tu es concerné par Parcoursup.** Les étudiants déjà titulaires du bac qui veulent s'inscrire en première année d'une nouvelle formation doivent candidater via Parcoursup. La seule exception, ce sont les ",
+     "fichier": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl",
+     "version": "v2e6"
+    }
+   ]
+  },
+  "parents": {
+   "questions": 6,
+   "court_circuit": 0,
+   "exemples": [
+    {
+     "question": "Bonjour, ma fille est en terminale a Grenoble et veut faire médecine. Le PASS de Grenoble prend beaucoup de monde apparemment, c'est un piège ?",
+     "reponse": "réponse complète",
+     "extrait": "Non, ce n'est pas un piège à l'entrée — mais votre intuition touche juste : la sélection existe, elle se joue juste après, pas sur Parcoursup. Voici ce que disent les chiffres (session 2025).\n\n**Le PASS de Grenoble, c'est en fait 5 formations distinctes**\n\nL'Université Grenoble Alpes (campus de Sain",
+     "fichier": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "Bonjour, mon fils passe son temps sur l'ordinateur et dit qu'il veut travailler dans l'informatique. Quelles études après le bac ?",
+     "reponse": "réponse complète",
+     "extrait": "Bonjour ! Bonne nouvelle : l'informatique est un domaine où les débouchés sont solides, et il y a plusieurs grandes voies après le bac. Voici l'essentiel pour vous y retrouver :\n\n**Les grandes voies vers l'informatique**\n\n1. **Le BUT Informatique** (3 ans, en IUT, université) — la voie la plus profe",
+     "fichier": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "Ma fille est très bonne en maths, quelles études lui conseiller ?",
+     "reponse": "réponse complète",
+     "extrait": "Bonne nouvelle : être forte en maths, ça ouvre beaucoup de portes. Voici les grandes voies qui s'appuient sur cette force, et ce qui les distingue :\n\n**Les grandes voies après le bac pour un profil matheux**\n\n- **CPGE scientifiques (prépa)** : MPSI, MP2I, PCSI... Les plus exigeantes, très centrées m",
+     "fichier": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "Bonjour, mon fils est en terminale a Toulouse, bon élève (16 en maths). Il veut faire de l'informatique. Entre la licence info a Paul Sabatier, le BUT info et l'INSA, qu'est-ce que vous conseillez ?",
+     "reponse": "réponse complète",
+     "extrait": "Bonjour ! J'ai retrouvé les formations dans ma base :\n\n- **Licence - Informatique** | Université Toulouse III - Université Toulouse | Toulouse\n- **BUT - Informatique** | I.U.T de Toulouse | Toulouse (il existe aussi un BUT Informatique à l'I.U.T de Blagnac, à 7 km)\n- **INSA** : je n'ai pas trouvé l'",
+     "fichier": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "Bonjour, ma fille est en terminale à Saint-Denis de La Réunion, très forte en maths. Prépa a Leconte de Lisle ou licence de maths a l'université ? Et est-ce qu'il vaut mieux partir en métropole ?",
+     "reponse": "réponse complète",
+     "extrait": "Bonjour ! Bonne question, et classique pour un bon profil en maths. Je vous réponds d'abord sur le fond, puis je vous dirai ce que je peux chiffrer.\n\n**Prépa ou licence : deux logiques différentes**\n\n- **La prépa** vise les concours d'écoles d'ingénieurs (et les ENS pour les très bons). C'est un cad",
+     "fichier": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl",
+     "version": "v2"
+    },
+    {
+     "question": "Ma fille est en seconde et hesite pour ses specialites, elle aime les maths et la bio. Quelles etudes plus tard ?",
+     "reponse": "réponse complète",
+     "extrait": "Merci pour ces précisions, je note ses goûts. Avec un profil maths + bio, votre fille garde ouvertes de très belles voies. Voici les grandes familles d'études qui s'offriront à elle :\n\n**Sciences du vivant et recherche**\n- Licence (3 ans, à l'université) en sciences de la vie, puis master (2 ans) : ",
+     "fichier": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl",
+     "version": "v2e5"
+    }
+   ]
+  }
+ }
+}
