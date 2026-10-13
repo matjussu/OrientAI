@@ -16,6 +16,24 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 13/10/2026, ~20h30 Paris : GO PROD de Matteo (12398), procédure v2l ÉCRITE et témoins à sec joués, AUCUN geste de prod
+
+**Suite : relecture de la procédure par Jarvis, puis exécution à partir du §1 de `docs/v2/PROCEDURE-prod-v2l.md`.**
+
+- **Procédure** : `docs/v2/PROCEDURE-prod-v2l.md` (base v2j dans `base_c_20261013_v2j/` du volume, variable
+  `ORIENTIA_BASE_C_PATH` en `--skip-deploys`, puis merge ; retour arrière : revert + variable remise sur
+  `base_c_20261012_insertion/`, d'un bloc). Relevé de la prod (lecture seule, ~20h15) : v2i 43f463190956, base 9b47,
+  déploiement `ee35e506`, volume 1 614 Mo sur 5 000, ni `ORIENTIA_V2_VERSION`, ni `ORIENTIA_GATES_LEVES`, ni
+  `ORIENTIA_DATE_FIGEE`.
+- **Front fb1ca08 compatible, aucun changement** : l'aide est dans le texte ; `done.aide` ignoré sans casser le flux ;
+  sonde de rendu du composant `Message` sur les réponses réelles du banc (16/16, sabotée 2 rouges) ; 0 encart sur 12 dans
+  le cadre de crise. B94, B95 au BACKLOG (lot front du 14/10).
+- **Témoin d'image joué** (git archive 32470c8b) : positif 9/9 clés, 6 cas du lot verts, 4 leviers rougissent ; négatif
+  refusé (base 9b47). **Retour arrière testé à sec** : revert simulé = main à l'octet ; image de main 9/9 sur 9b47,
+  refus sur v2j.
+- **Témoins réels prêts** : `results/demo/2026-10-13-v2l-prod-temoins/jouer.py` (crise, ordinaire, aide ; garde 0,40
+  USD), testé à sec (3 verts, 7 leviers rouges).
+
 ## 13/10/2026, ~20h15 Paris : banc v2l JOUÉ et JUGÉ, verdict RÉUSSI selon la REGLE figée, rien en prod
 
 **Suite attendue : proposition de prod de la v2l à Matteo, via Jarvis ; aucun geste de prod sans son go.**
