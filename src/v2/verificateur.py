@@ -319,11 +319,11 @@ def _intro_de_liste(ligne: str, texte: str) -> str | None:
     return lignes[j] if j >= 0 and lignes[j].rstrip().endswith(":") else None
 
 
-def _contexte(ligne: str, texte: str) -> str:
+def _contexte(ligne: str, texte: str, intro: bool = True) -> str:
     """La ligne du chiffre ; pour une ligne de tableau, l'en-tête du tableau en plus (la portée y est souvent) ; pour une
-    puce, la phrase qui ouvre sa liste (lot v2)."""
+    puce, la phrase qui ouvre sa liste (lot v2 ; `intro=False` : la ligne seule, comme avant)."""
     if not ligne.strip().startswith("|"):
-        intro = _intro_de_liste(ligne, texte)
+        intro = _intro_de_liste(ligne, texte) if intro else None
         return f"{intro}\n{ligne}" if intro else ligne
     bloc = []
     for lg in texte.split("\n"):
@@ -346,7 +346,7 @@ def _contexte_predecesseur(ligne: str, texte: str) -> str:
     les sous-titres, comme l'intro de C5. Mesure du rebanc du 08/10 : 9 brouillons relevés à tort, le SN nommé dans
     cette phrase (« Ces chiffres concernent le BTS Systèmes numériques [...] : » puis « - Taux d'emploi : 47 % »)."""
     if _sabotage() == "predecesseur_contexte_ligne":
-        return _contexte(ligne, texte)
+        return _contexte(ligne, texte, intro=False)
     lignes = texte.split("\n")
     i = next((k for k, lg in enumerate(lignes) if lg.strip() == ligne.strip()), None)
     if i is None:

@@ -354,7 +354,9 @@ class Pipeline:
             raise ValueError("sources_par_lien=True demande metiers, connaissance et activer_metiers(v06=True)")
         # v2i (contrat Métiers v0.6) : enregistrements cités [[id]], rendus par le code, contrôles de fait F1 à F8.
         self.sources_par_lien = sources_par_lien
-        self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien)
+        if routeur_v2j and connaissance and not getattr(self.outils, "lot_v2", False):
+            raise ValueError("routeur_v2j=True demande des outils dont activer_lot_v2 a été appelé")
+        self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j)
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.

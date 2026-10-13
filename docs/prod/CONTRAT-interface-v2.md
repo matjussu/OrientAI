@@ -87,6 +87,7 @@ etape*  ->  error
 | `sources` | `sources: Source[]`, chaque source `{source, id, nom?, etablissement?, ville?, provenance?}` ; `source` = identifiant de la donnée officielle, `id` = identifiant de la fiche ; les sources de procédure portent `provenance` (URL officielle) | une fois, juste avant `token` ; liste vide permise |
 | `token` | `content: string`, **jamais vide** | **une seule fois**, la réponse entière déjà vérifiée |
 | `done` | `latency_ms`, `conversation_id`, `version: "v2e5"`, `secours: "aucun"\|"brouillon"\|"fiches"\|"vide"`, `court_circuit: bool` | fin normale |
+| `done.aide` (v2j) | `null`, ou `{"niveau": "leger"\|"fort", "position": "fin"\|"tete", "texte": "..."}` | lot v2 (Matteo 12275, 12305) : un message de mal-être est répondu, et le code ajoute un encart d'aide (numéros d'écoute). Il est DÉJÀ dans le texte du `token` (en tête si fort, à la fin si léger) ; le champ permet au front de l'afficher autrement (séance du 14/10) sans jamais le retirer. Une détresse vitale reste un court-circuit (`court_circuit: true`), sans ce champ rempli. |
 | `error` | `error`, `code`, `request_id` | fin anormale, voir section 4 |
 
 Pourquoi un seul `token` : le v2 n'émet sa réponse qu'une fois vérifiée (contrat du cerveau, étage 4). Découper en faux

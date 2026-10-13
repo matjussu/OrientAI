@@ -251,7 +251,7 @@ class Comparer(_Outil):
     champs: list[str] | None = Field(None, max_length=15, description="notions à comparer ; défaut : l'essentiel")
 
 
-ThemeProcedure = Literal["T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]
+ThemeProcedure = Literal["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]
 
 
 class ChercherConnaissance(_Outil):
@@ -263,6 +263,26 @@ class ChercherConnaissance(_Outil):
     theme: ThemeProcedure | None = Field(None, description="optionnel : T1 Parcoursup ; T2 MonMaster ; T3 admission ; "
                                          "T4 santé et paramédical ; T5 diplômes, cursus, concours ; T6 réorientation ; "
                                          "T7 bourses et aides ; T8 césure ; T9 handicap, apprentissage, mobilité")
+
+
+# Lot v2 (v2j seulement) : le thème T0, la fiche « Comment je fonctionne » de Claire (Matteo 12275, routeur 3). Les
+# catalogues des versions antérieures restent identiques à l'octet (tests de catalogue).
+ThemeProcedureV2j = Literal["T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]
+
+
+class ChercherConnaissanceV2j(ChercherConnaissance):
+    """Procédures officielles : calendrier et règles de Parcoursup et de MonMaster, admission, accès aux études de santé
+    et formations paramédicales, diplômes, cursus et concours, réorientation, bourses et aides, césure, handicap,
+    apprentissage, mobilité ; et Claire elle-même : qui elle est, d'où viennent ses chiffres, ce qu'elle retient et ce
+    que garde le navigateur, ses limites (thème T0). Rend jusqu'à 4 extraits, chacun avec sa référence [[id]], sa source,
+    sa date de relevé et son statut (en vigueur ou annoncé), ou « aucune section » si le corpus ne couvre pas la question."""
+    theme: ThemeProcedureV2j | None = Field(None, description="optionnel : T0 Claire et Clairière (fonctionnement, "
+                                            "données, sources) ; T1 Parcoursup ; T2 MonMaster ; T3 admission ; "
+                                            "T4 santé et paramédical ; T5 diplômes, cursus, concours ; T6 réorientation ; "
+                                            "T7 bourses et aides ; T8 césure ; T9 handicap, apprentissage, mobilité")
+
+
+SCHEMAS_LOT_V2: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherConnaissanceV2j}
 
 
 # ── Fil des maths, marche F2 (version v2g seulement) ───────────────────────────────────────
@@ -390,7 +410,7 @@ TOUS_SCHEMAS = {**SCHEMAS, **SCHEMAS_ETAPE6}
 
 
 def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False,
-              metiers: bool = False, metiers_v06: bool = False) -> list[dict]:
+              metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
     `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
     `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
@@ -404,6 +424,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
         schemas.update(SCHEMAS_METIERS_V06 if metiers_v06 else SCHEMAS_METIERS)
         if metiers_v06:     # v2i, B26 : « cs » dans les types, chaque outil à sa place
             schemas.update(SCHEMAS_CS)
+    if lot_v2 and connaissance:     # v2j : thème T0, à sa place dans le catalogue
+        schemas.update(SCHEMAS_LOT_V2)
     return [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                               "parameters": m.model_json_schema()}}
             for nom, m in schemas.items()]
@@ -575,6 +597,10 @@ class Outils:
             b.fermer()
         self.fil = True
 
+    def activer_lot_v2(self) -> None:
+        """v2j : chercher_connaissance accepte le thème T0 (fiche de Claire)."""
+        self.lot_v2 = True
+
     def activer_metiers(self, v06: bool = False) -> None:
         """v2h : outil metiers et contrôle C5, sur la v2g. La base doit porter les vues métiers ; une base sans elles est
         refusée au démarrage. `v06` (v2i, contrat Métiers v0.6) : sortie en enregistrements cités [[id]], et refus de
@@ -649,6 +675,8 @@ class Outils:
             connus = {**connus, **SCHEMAS_METIERS}
         if self.metiers_v06 and sabotage() != "cs_non_filtrable":
             connus = {**connus, **SCHEMAS_CS}
+        if getattr(self, "lot_v2", False):
+            connus = {**connus, **SCHEMAS_LOT_V2}
         if nom not in connus:
             proches = difflib.get_close_matches(nom, list(connus), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")

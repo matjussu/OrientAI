@@ -340,6 +340,8 @@ def demarrer() -> ServiceV2:
     outils = Outils(chemin_base=base, conversation=True, fil=avec_fil())
     if avec_metiers():
         outils.activer_metiers(v06=avec_sources_par_lien())
+    if avec_lot_v2():
+        outils.activer_lot_v2()
     outils.corpus.index_semantique()          # refuse un index d'une autre version du corpus (comme v2e6)
     empreinte = {"modele": MODELE, "modele_filtre": MODELE_FILTRE, "serveur": SERVEUR, "prompt": prompt_version(),
                  "prompt_fichier_sha": mesure["prompt_fichier_sha"], "src_v2_sha": mesure["src_v2_sha"],
