@@ -16,6 +16,16 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 13/10/2026 : GEL v1 « corpus restreint » (maths, info, santé)
+
+Décision de Matteo 12233, ordre 2026-10-13-0937. Étiquette annotée **`v1-corpus-restreint`** sur **b515c7a5** (le
+commit servi, déploiement `3864cfd6`), poussée, release GitHub du même nom (dépôt privé). Empreintes : v2i, `src_v2_sha`
+027528e40667, base 9b47dad5f5e5 / 5b35c7eeebe1, prompt 733f41e451a5, corpus fd3d2ac321f1. Base copiée hors dépôt et
+vérifiée (sha256 complet) dans `~/sauvegardes/clairiere-v1-2026-10-13/` ; prompt et corpus sont dans git. Volume au
+13/10 : 1 613,7 Mo sur 5 000, 11 dossiers `base_c_*`, rien supprimé. Limites, millésimes, règle de gel :
+`docs/LIMITES-v1.md`. Désormais : correctif v1 (défaut mesuré, rejeu, témoins, go) ou v2 (nouvelle donnée, domaine,
+prompt ou modèle ; banc de recette).
+
 ## 13/10/2026, 09h12 Paris : B72 EN PROD
 
 Ordre 2026-10-13-0836, go de Matteo 12224, 12227, 12230. Procédure : `docs/couverture/b72/PROCEDURE-prod-b72.md`
