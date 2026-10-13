@@ -60,6 +60,10 @@ ESSENTIEL = frozenset({
 # Notions comparées par défaut par `comparer` : les chiffres de l'essentiel.
 COMPARER_DEFAUT = ("taux_acces", "places", "capacite_accueil", "repartition_admis_bac_general",
                    "repartition_admis_bac_techno", "repartition_admis_bac_pro", "candidats_ont_postule")
+# B77 (ordre 2026-10-13-1117, décision de contenu de Matteo 12275 : le coût est une question constante des parents).
+# Mesure du 13/10 : V-SAN-08.0, l'ISRP Paris porte 11 780 € par an en base et `comparer` ne le rendait pas. Une ligne
+# n'est écrite que si l'une des fiches comparées porte la notion : une comparaison sans coût en base est inchangée.
+COMPARER_COUT = ("cout.droits_inscription_eur", "cout.scolarite_annuel_eur", "cout.scolarite_total_eur")
 UNITE_VERIF = {"%": "pct", "EUR": "eur", "places": "places", "candidats": "effectif", "candidatures": "effectif",
                "propositions": "effectif", "admis": "effectif", "vœux": "effectif", "étudiants": "effectif",
                # Lot insertion : effectifs nationaux d'une mention (sortants, poursuivants), nombres déclarés au vérificateur.
@@ -87,7 +91,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # B75 (ordre 2026-10-13-1117) : la table des sigles tirée de la base est ignorée.
              "sigles_base_ignores",
              # B76 (ordre 2026-10-13-1117) : commune par son nom exact seulement, ni complément ni nom composé proposé.
-             "commune_stricte")
+             "commune_stricte",
+             # B77 (ordre 2026-10-13-1117) : comparer sans le coût par défaut (l'ancien défaut).
+             "comparer_sans_cout")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -1478,7 +1484,8 @@ class Outils:
         ids = [i.strip().strip("[]") for i in p.ids]
         if len(set(ids)) != len(ids):
             raise bc.FiltreInvalide("identifiants en double")
-        champs = list(p.champs or COMPARER_DEFAUT)
+        champs = list(p.champs or (COMPARER_DEFAUT if sabotage() == "comparer_sans_cout"
+                                   else COMPARER_DEFAUT + COMPARER_COUT))
         for c in champs:
             if c not in self.notions_base:
                 proches = difflib.get_close_matches(c, sorted(self.notions_base), n=5, cutoff=0.5)

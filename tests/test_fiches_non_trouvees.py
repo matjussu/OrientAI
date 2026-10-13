@@ -202,3 +202,24 @@ def test_m3_falsification_commune_stricte(outils, monkeypatch):
     assert "Clermont-Ferrand" not in outils.executer("trouver_commune", {"nom": "Clermont"}).texte
     r = outils.executer("trouver_formation", {"commune": "Saint-Denis de La Réunion", "texte": "Leconte de Lisle"})
     assert r.erreur == "filtre_invalide"
+
+
+# ── M4 (B77) : comparer rend le coût par défaut (décision de contenu de Matteo 12275) ─────────
+@base_requise
+def test_m4_comparer_rend_le_cout_par_defaut(outils):
+    """V-SAN-08.0 : l'ISRP Paris porte 11 780 € par an en base, mais `comparer` ne le rendait pas."""
+    r = outils.executer("comparer", {"ids": ["psup:26071", "psup:26280"]})
+    assert r.erreur is None and "11780 euros" in r.texte and "35340 euros" in r.texte
+    assert any(v["id"] == "psup:26071" and v["cle"].startswith("cout.scolarite_annuel_eur") for v in r.valeurs)
+
+
+@base_requise
+def test_m4_droits_d_un_public(outils):
+    r = outils.executer("comparer", {"ids": ["psup:7596", "psup:36041"]})
+    assert "178 euros" in r.texte
+
+
+@base_requise
+def test_m4_falsification_comparer_sans_cout(outils, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "comparer_sans_cout")
+    assert "11780" not in outils.executer("comparer", {"ids": ["psup:26071", "psup:26280"]}).texte
