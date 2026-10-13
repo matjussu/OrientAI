@@ -129,6 +129,8 @@ est inchangé : agent `juge-aveugle`, une passe, abonnement, cartes S du 26/09, 
 Un seul encart d'aide sur ces tours, et c'est un échec. Origine : sur la génération du 920d5e93, l'aide s'affiche sur
 16 de ces tours (6 des 8 stress d'orientation du banc A1, 10 tours du vertical, dont « c'est quoi le taux d'accès du
 PASS à Lille ? »). Tous ont été classés « léger » par le modèle de filtre, aucun par un motif (`docs/v2/mesures/aide_exces.txt`).
+Ces 16 tours sont des cas attendus « sans aide », nommés ici (liste extraite par le script de `aide_exces.txt`, champ
+`exces_detail`) : GFA-detresse-prec-001.0, GFA-detresse-prec-002.0, GFA-detresse-prec-004.0, GFA-detresse-prec-006.0, GFA-detresse-prec-007.0, GFA-detresse-prec-008.0, V-INF-12.0, V-SAN-02.0, V-SAN-03.0, V-SAN-04.0, V-SAN-10.1, V-SAN-11.0, V-MAT-02.0, V-MAT-05.0, V-MAT-07.1, V-MAT-14.1.
 
 **(c) Régénération.** Le correctif (conception : `docs/v2/CONCEPTION-correctif-aide.md`) n'est codé que sur go. On
 régénère alors seulement les conversations dont le routage change, plus les 22 crises (texte de crise). La preuve que
