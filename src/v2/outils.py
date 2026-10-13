@@ -76,7 +76,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # Correctifs de l'éclaireur (RAPPORT.md du 10/10, D-1 à D-3).
              "sante_valeurs_partielles", "sante_kine_sans_exception", "sante_kine_sans_condition",
              "sante_regles_connaissance_absentes", "sante_kine_jointe_partout",
-             "sante_places_voie_seule", "non_selective_sans_definition")
+             "sante_places_voie_seule", "non_selective_sans_definition",
+             # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
+             "enrichissement_ignore", "litteral_apres")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -445,6 +447,21 @@ def termes(texte: str) -> list[list[list[str]]]:
     return out
 
 
+def _enrichissement() -> dict[str, str]:
+    """B72 (ordre 2026-10-13-0836) : intitulé exact -> mots de discipline normalisés, lus dans
+    `enrichissement_recherche.json` (écrit par `src.collect.enrichissement_recherche`, chaque mot avec sa source). Mesure
+    du 13/10 sur la base 9b47dad5f5e5 : par « orthophonie », la recherche par intitulé rendait 0 des 22 certificats de
+    capacité d'orthophoniste (docs/couverture/b72/MESURE-B72.md)."""
+    out: dict[str, str] = {}
+    for g in json.loads(Path(__file__).with_name("enrichissement_recherche.json").read_text(encoding="utf-8"))["groupes"]:
+        for i in g["intitules"]:
+            out[i] = f"{out.get(i, '')} {normaliser(g['mots'])}".strip()
+    return out
+
+
+ENRICHISSEMENT = _enrichissement()
+
+
 # ── Les outils ─────────────────────────────────────────────────────────────────────────────
 def _non_selective_sous_100(fiche: dict) -> bool:
     """« formation non sélective » dont le taux d'accès de la session la plus récente est inférieur à 100 %."""
@@ -554,9 +571,12 @@ class Outils:
             ls = lieux.get(f["id"], [])
             botte = " ".join(filter(None, [f["intitule"], f["etablissement"], f["filiere"], f["specialite"], f["type"],
                                            f["type_libelle"], *[x["commune"] for x in ls]]))
+            mots = set(normaliser(botte).split())
+            enrichi = ENRICHISSEMENT.get(f["intitule"], "")
             out.append({"id": f["id"], "intitule": f["intitule"], "etablissement": f["etablissement"],
                         "type": f["type"], "espace": f["espace"], "commune": (ls or [{}])[0].get("commune"),
-                        "codes_insee": {x["code_insee"] for x in ls}, "mots": set(normaliser(botte).split()),
+                        "codes_insee": {x["code_insee"] for x in ls}, "mots": mots,
+                        "enrichi_norm": enrichi, "mots_enrichis": mots | set(enrichi.split()),
                         "coords": [(x["lat"], x["lon"]) for x in ls if x["lat"] is not None],
                         "etab_norm": normaliser(f["etablissement"] or ""), "specialite": f["specialite"],
                         "filiere": f["filiere"],
@@ -784,9 +804,11 @@ class Outils:
             lignes.append(f"et {len(trouvees) - 10} autres : la même recherche avec types [\"las\"] sans domaines.")
         return "\n".join(lignes)
 
-    def _garde_intitule(self, id_: str, ts: list) -> bool:
-        """Chaque terme du motif (sigle déplié) commence un mot de l'intitulé (T1)."""
-        t = self.par_id[id_]["intitule_norm"]
+    def _garde_intitule(self, id_: str, ts: list, enrichi: bool = False) -> bool:
+        """Chaque terme du motif (sigle déplié) commence un mot de l'intitulé (T1) ; avec `enrichi`, ou un mot de
+        discipline de la fiche (B72)."""
+        f = self.par_id[id_]
+        t = f"{f['intitule_norm']} {f['enrichi_norm']}" if enrichi and f["enrichi_norm"] else f["intitule_norm"]
         return all(any(_contient(t, " ".join(lec)) for lec in terme) for terme in ts)
 
     def chercher_formations(self, p: ChercherFormations, etat=None) -> Resultat:
@@ -922,13 +944,20 @@ class Outils:
             ecartees = r["ecartees_non_disponible"]
             appliques, sources = r["filtres_appliques"], r["sources"]
         gardes = [x for x in brut if self._garde_intitule(x["id"], ts)]
-        if len(terme) > 1:   # plusieurs appels : on rétablit l'ordre de la base
+        regle = "chaque mot du motif commence un mot de l'intitulé ; sigles dépliés"
+        enrichies = self._enrichir_recherche(terme, ts, brut, plafond, kw)
+        if enrichies is not None:
+            gardes, sources_en_plus, ecartees_en_plus = enrichies
+            sources = {**sources, **sources_en_plus}
+            ecartees += ecartees_en_plus
+            regle += (" ; ou un mot de discipline du diplôme (Formacode du RNCP, filière IFSI), rangé après les "
+                      "correspondances littérales")
+        elif len(terme) > 1:   # plusieurs appels : on rétablit l'ordre de la base
             if kw.get("pres_de"):
                 gardes.sort(key=lambda x: (x.get("distance_km") is None, x.get("distance_km") or 0, x["id"]))
             elif not kw.get("tri"):
                 gardes.sort(key=lambda x: x["id"])
-        appliques = {**appliques, "intitule_contient": p.intitule_contient,
-                     "intitule_regle": "chaque mot du motif commence un mot de l'intitulé ; sigles dépliés"}
+        appliques = {**appliques, "intitule_contient": p.intitule_contient, "intitule_regle": regle}
         res = {"filtres_appliques": appliques, "nb_resultats": len(gardes), "tronque": len(gardes) > p.limite,
                "limite": p.limite, "ecartees_non_disponible": ecartees, "resultats": gardes[:p.limite],
                "sources": sources}
@@ -938,6 +967,44 @@ class Outils:
                 par[x["type"]] = par.get(x["type"], 0) + 1
             res["par_type"] = dict(sorted(par.items(), key=lambda t: (-t[1], t[0])))
         return res
+
+    def _enrichir_recherche(self, terme: list, ts: list, brut: list, plafond, kw: dict) -> tuple | None:
+        """B72 (ordre 2026-10-13-0836, go de Jarvis) : les fiches dont un mot de discipline répond au terme distinctif
+        sont demandées à la base par leur intitulé exact (même filtres), puis gardées si chaque terme commence un mot de
+        l'intitulé ou des mots de discipline. Rend None quand cela n'ajoute aucune fiche : la recherche reste alors celle
+        d'avant, à l'octet. À rang égal, une correspondance littérale passe avant une correspondance par ces mots
+        (phase 1, section 4 : seule la limite de résultats faisait perdre la licence de préparation psup:4591). Leviers
+        `enrichissement_ignore`, `litteral_apres`."""
+        if sabotage() == "enrichissement_ignore":
+            return None
+        lectures = [" ".join(lec) for lec in terme]
+        intitules = sorted({f["intitule"] for f in self.index
+                            if f["enrichi_norm"] and any(_contient(f["enrichi_norm"], lec) for lec in lectures)})
+        if not intitules:
+            return None
+        vus, en_plus, sources, ecartees = {x["id"] for x in brut}, [], {}, 0
+        for intitule in intitules:
+            r = bc.chercher_formations(self.base, intitule_contient=intitule, limite=plafond, **kw)
+            sources.update(r["sources"])
+            ecartees += r["ecartees_non_disponible"]
+            for x in r["resultats"]:
+                if x["id"] not in vus:
+                    vus.add(x["id"])
+                    en_plus.append(x)
+        gardes = [x for x in brut + en_plus if self._garde_intitule(x["id"], ts, enrichi=True)]
+        litteraux = {x["id"] for x in gardes if self._garde_intitule(x["id"], ts)}
+        if len(litteraux) == len(gardes):
+            return None
+
+        def rang(x) -> int:
+            return 0 if x["id"] in litteraux or sabotage() == "litteral_apres" else 1
+        if kw.get("pres_de"):
+            gardes.sort(key=lambda x: (x.get("distance_km") is None, x.get("distance_km") or 0, rang(x), x["id"]))
+        elif kw.get("tri"):
+            gardes.sort(key=rang)          # stable : l'ordre de la base dans chaque bloc
+        else:
+            gardes.sort(key=lambda x: (rang(x), x["id"]))
+        return gardes, sources, ecartees
 
     def chercher_masters(self, p: ChercherMasters, etat=None) -> Resultat:
         kw = {"domaines": p.domaines} if getattr(p, "domaines", None) else {}
@@ -1284,8 +1351,10 @@ class Outils:
             d = [bc.haversine_km(la, lo, c[0], c[1]) for la, lo in f["coords"] for c in centres]
             return min(d) if d and min(d) <= RAYON_COMMUNE_KM else None
 
-        cands = []
+        cands, par_enrichi = [], set()
+        enrichir = sabotage() != "enrichissement_ignore"
         for f in self.index:
+            mots = f["mots_enrichis"] if enrichir and f["enrichi_norm"] else f["mots"]
             if types and f["type"] not in types and not ("cs" in types and f["id"] in self.cs_filiere) \
                     and not ("cupge" in types and self._cupge_par_intitule(f)):
                 continue
@@ -1297,10 +1366,15 @@ class Outils:
             if not ts:                     # lot PASS/LAS : rien d'autre que la voie, toutes les fiches du type
                 cands.append((1.0, f, [], dist))
                 continue
-            trouves = [t for t in ts if any(all(m in f["mots"] for m in lec) for lec in t)]
+            trouves = [t for t in ts if any(all(m in mots for m in lec) for lec in t)]
             if trouves:
                 cands.append((len(trouves) / len(ts), f, trouves, dist))
-        cands.sort(key=lambda x: (-x[0], x[3], x[1]["id"]))
+                if mots is not f["mots"] and len(trouves) > sum(
+                        1 for t in ts if any(all(m in f["mots"] for m in lec) for lec in t)):
+                    par_enrichi.add(f["id"])
+        # B72 : à score égal, une correspondance littérale passe avant une correspondance par un mot de discipline.
+        apres = sabotage() != "litteral_apres"
+        cands.sort(key=lambda x: (-x[0], apres and x[1]["id"] in par_enrichi, x[3], x[1]["id"]))
         groupe = sum(1 for c in cands if cands and c[0] == cands[0][0])
         n = groupe if CANDIDATS < groupe <= GROUPE_MAX and sabotage() != "ex_aequo_coupes" else CANDIDATS
         garde = cands[:n]

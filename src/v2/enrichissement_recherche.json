@@ -1,0 +1,150 @@
+{
+ "_regle": "Mots de discipline ajoutés à l'index des outils pour les fiches dont l'intitulé est listé ; consultés par la recherche par intitulé (chercher_formations, trouver_formation). Une correspondance littérale passe avant une correspondance par ces mots, à score égal.",
+ "sources": {
+  "ideo_actions_es": {
+   "libelle": "Onisep, Idéo-Actions de formation initiale, enseignement supérieur",
+   "licence": "ODbL",
+   "champ": "FOR URL référentiel (numéro RNCP)"
+  },
+  "rncp_export": {
+   "libelle": "France compétences, export des fiches RNCP en CSV du 04/10/2026, fichier Formacode",
+   "licence": "Licence Ouverte",
+   "a_verifier": "référentiel Formacode du Centre Inffo : droit de réutiliser ses libellés non établi (question posée à Matteo, BACKLOG B72)"
+  },
+  "parcoursup_filiere_ifsi": {
+   "libelle": "Parcoursup, filière « IFSI » (type ifsi de la base) et noms d'établissement",
+   "licence": "Licence Ouverte"
+  }
+ },
+ "empreintes": {
+  "ideo_actions_es": "8be533eb71b0",
+  "rncp_export": "1cb8def69658",
+  "base": "9b47dad5f5e5"
+ },
+ "liste_blanche_formacode": [
+  "43405",
+  "43470",
+  "43480",
+  "43491",
+  "43493",
+  "43495"
+ ],
+ "groupes": [
+  {
+   "mots": "Orthoptie",
+   "intitules": {
+    "Certificat de capacité d'Orthoptiste": 21
+   },
+   "source": {
+    "type": "formacode",
+    "formacode": "43405",
+    "libelle": "Orthoptie",
+    "rncp": [
+     "RNCP38987"
+    ],
+    "diplome_national": [
+     "certificat de capacité d'orthoptiste"
+    ]
+   }
+  },
+  {
+   "mots": "Psychomotricité",
+   "intitules": {
+    "D.E Psychomotricien": 21
+   },
+   "source": {
+    "type": "formacode",
+    "formacode": "43470",
+    "libelle": "Psychomotricité",
+    "rncp": [
+     "RNCP39924"
+    ],
+    "diplome_national": [
+     "diplôme d'état de psychomotricien"
+    ]
+   }
+  },
+  {
+   "mots": "Orthophonie",
+   "intitules": {
+    "Certificat de capacité d'Orthophoniste": 22
+   },
+   "source": {
+    "type": "formacode",
+    "formacode": "43480",
+    "libelle": "Orthophonie",
+    "rncp": [
+     "RNCP38986"
+    ],
+    "diplome_national": [
+     "certificat de capacité d'orthophoniste"
+    ]
+   }
+  },
+  {
+   "mots": "Ergothérapie",
+   "intitules": {
+    "D.E Ergothérapeute": 28,
+    "D.E Ergothérapeute - en apprentissage": 1
+   },
+   "source": {
+    "type": "formacode",
+    "formacode": "43491",
+    "libelle": "Ergothérapie",
+    "rncp": [
+     "RNCP40047"
+    ],
+    "diplome_national": [
+     "diplôme d'état d'ergothérapeute"
+    ]
+   }
+  },
+  {
+   "mots": "Podologie pédicurie",
+   "intitules": {
+    "D.E Pédicure-Podologue": 14
+   },
+   "source": {
+    "type": "formacode",
+    "formacode": "43493",
+    "libelle": "Podologie pédicurie",
+    "rncp": [
+     "RNCP39710"
+    ],
+    "diplome_national": [
+     "diplôme d'état de pédicure-podologue"
+    ]
+   }
+  },
+  {
+   "mots": "Audioprothèse",
+   "intitules": {
+    "D.E Audioprothésiste": 11
+   },
+   "source": {
+    "type": "formacode",
+    "formacode": "43495",
+    "libelle": "Audioprothèse",
+    "rncp": [
+     "RNCP36110"
+    ],
+    "diplome_national": [
+     "diplôme d'état d'audioprothésiste"
+    ]
+   }
+  },
+  {
+   "mots": "soins infirmiers",
+   "intitules": {
+    "D.E Infirmier": 341,
+    "D.E Infirmier - Réservé aux personnes en situation de handicap": 3
+   },
+   "source": {
+    "type": "filiere_parcoursup",
+    "filiere": "IFSI",
+    "etablissements_portant_l_expression": 18,
+    "fiches_ifsi": 344
+   }
+  }
+ ]
+}
