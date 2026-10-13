@@ -16,6 +16,24 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 13/10/2026, après-midi : lot v2 « forme, routeur, repères » (ordre 2026-10-13-1305) EN COURS, rien en prod
+
+Branche `feat/v2-forme-routeur-reperes` (worktree `~/projets/OrientIA-wt-fiches`), conception et mesures dans
+`docs/v2/`. Version **v2j** câblée (prompt **v7** validé par Matteo 12313 ; routeur à trois niveaux, décisions 12275 et
+12305 ; vérificateur des fractions orales ; « mes sources » ; fiche « Comment je fonctionne » et repères au corpus, gate
+Mistral fermé ; lecture d'office M5 ; salaires InserSup de la promo 2022 des masters). Base NEUVE
+`data/embeddings/base_c_20261013_v2j/` (fichier 8f1827b322de, canonique 8b2cd7faadd4 ; contre 9b47, uniquement des
+ajouts). Corpus d23a444806cd, index recalculé (go de Matteo). Reste : relevé final des empreintes, BACKLOG, REGLE et
+chiffrage du banc (go de Matteo avant tout appel), puis banc, puis prod sur go. Erratum LIMITES-v1 (3 345 et non
+3 408) : PR docs #270.
+
+**Piège (il a mordu le 13/10)** : ce worktree a dans `data/processed/formations_etape_b2.json` un corpus d'entrée
+(116ea8...) qui n'est PAS celui de la base servie. Reconstruite avec lui, la base perd 1 048 faits sans rapport
+(capacités MMOPK, BTS prédécesseurs, source InserJeunes CFA). La base 9b47 a été construite avec
+`--corpus ~/projets/_orientai-ref/insertion-2026-10-12/phase2/build_d1/etape_b2.json` (034c48360afb) : toujours lire
+`entrees.corpus` du manifeste de la base servie avant de reconstruire, et vérifier par un diff table par table
+(`docs/v2/mesures/diff_bases.py`) que seuls les ajouts voulus apparaissent.
+
 ## 13/10/2026, 12h55 Paris : v1.1-fiches EN PROD (B74 à B77, fiches non trouvées)
 
 Ordre 2026-10-13-1117 (Jarvis), go de Matteo 12275 (M1 à M4) puis go prod 12295. Diagnostic :

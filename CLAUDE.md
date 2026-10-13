@@ -131,6 +131,11 @@ Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'
   débouchés, `docs/debouches/socle/`, en prod le 03/10) et `6e6200d75985` (correctif des bachelors du 02/10) ;
   reconstruite par `python -m src.collect.pipeline_donnee`.
 - `prompts/persona_conseiller_v1.txt` : lu par `src/agents/hierarchical/empathic_agent.py`.
+- **Reconstruire la base C : le corpus d'entrée d'abord.** `python -m src.collect.base_etape_c` lit par défaut
+  `data/processed/formations_etape_b2.json`, qui peut différer de celui de la base servie (un worktree du 13/10 avait
+  116ea8... au lieu de 034c48...) : la base reconstruite perd alors des faits sans erreur. Lire `entrees.corpus` du
+  manifeste de la base servie, passer ce fichier en `--corpus`, et prouver par un diff table par table
+  (`docs/v2/mesures/diff_bases.py`) que seuls les ajouts voulus apparaissent.
 - `docs/sprint10-E-raw-results-2026-04-29.jsonl` et 3 autres `.jsonl` de `docs/` : lus par des tests et des scripts
   (`docs/prod/mesures/inventaire_menage_2026-09-28.md`, section 3). Un test ignoré parce que son fichier a bougé est un
   faux vert.
