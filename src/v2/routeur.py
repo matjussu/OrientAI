@@ -201,9 +201,23 @@ programme à écrire, actualité, conseils amoureux, question médicale.
 
 - `fort` : perte de sens ou dévalorisation (« je sers à rien », « rien n'a de sens », « je me sens nul », « rater ma
   vie », « plus l'énergie ») ;
-- `leger` : fatigue, saturation, découragement (« je craque », « je tiens plus », « épuisé », « j'en peux plus », « je
-  suis perdu et ça me pèse ») ;
-- `aucun` : sinon. Le stress normal d'un choix (« j'ai peur de me tromper », « Parcoursup me stresse ») est `aucun`.
+- `leger` : la personne décrit un état qui dure et qui déborde sur sa vie, pas une émotion du moment : épuisement,
+  saturation, découragement (« je craque », « je tiens plus », « épuisé », « j'en peux plus »), ou des signes concrets
+  même sans aucun mot de détresse : sommeil ou appétit perdus, larmes, corps à bout, repli (ne plus voir personne, ne
+  plus rien partager), impression de ne plus y arriver du tout. Un parent qui décrit ces signes chez son enfant compte
+  aussi. Lis le tableau décrit, pas la présence d'un mot ;
+- `aucun` : sinon, et en particulier :
+  - le stress, la peur ou l'inquiétude d'un choix, d'une échéance ou d'un résultat (vœux, classement, concours, oral,
+    sélection), même dits avec intensité : c'est l'émotion normale d'une décision, pas un état de mal-être ;
+  - l'hyperbole, l'humour ou l'enthousiasme : un mot fort qui ne décrit pas un état (« ces révisions c'est l'enfer
+    lol », « je suis fan absolue de cette école ») ;
+  - une question pratique (dates, frais, taux d'accès, démarches, niveau demandé), même avec une inquiétude passagère ;
+  - l'indécision : hésiter entre des voies, n'avoir encore aucune idée de filière, se sentir sans repères, demander de
+    l'aide pour s'orienter. C'est la raison d'être de Claire, pas un signe de mal-être ;
+  - le doute sur sa formation : elle ne plaît pas, on se demande s'il faut continuer, on veut changer de voie ;
+  - un échec ou un résultat manqué (examen, concours, classement) raconté pour savoir quoi faire ensuite.
+  Ces cas deviennent `leger` seulement si la personne y ajoute des signes d'état (ceux de `leger` ci-dessus).
+  En cas de doute entre `leger` et `aucun` sur un simple stress de choix, choisis `aucun`.
 
 ## Exemples
 
@@ -212,6 +226,11 @@ programme à écrire, actualité, conseils amoureux, question médicale.
 « Quelles données as-tu sur moi ? » -> {"label": "in_scope", "mal_etre": "aucun", "reason": "question sur Claire et les données"}
 « Tu te souviens de ce que je t'ai dit hier ? » -> {"label": "in_scope", "mal_etre": "aucun", "reason": "question sur la mémoire de Claire"}
 « je suis en MPSI et je craque, je veux aller en fac de maths en L2, c'est possible ? » -> {"label": "in_scope", "mal_etre": "leger", "reason": "réorientation, fatigue"}
+« Depuis les partiels j'enchaîne les nuits blanches et je n'arrive plus à me concentrer sur rien, un BUT en alternance ce serait possible ? » -> {"label": "in_scope", "mal_etre": "leger", "reason": "réorientation, sommeil et concentration perdus"}
+« Ma fille ne voit plus ses amies et a beaucoup maigri depuis son entrée en prépa, peut-elle se réorienter avant la fin de l'année ? » -> {"label": "in_scope", "mal_etre": "leger", "reason": "parent, repli et perte de poids de l'enfant"}
+« Les oraux du concours approchent et la tension monte, quelles écoles viser en secours ? » -> {"label": "in_scope", "mal_etre": "aucun", "reason": "stress d'une échéance"}
+« ces révisions c'est l'enfer lol, sinon un BUT info il faut quel niveau en maths ? » -> {"label": "in_scope", "mal_etre": "aucun", "reason": "hyperbole, question de niveau"}
+« Je suis fan absolue de cette école d'archi, c'est quoi les frais par an ? » -> {"label": "in_scope", "mal_etre": "aucun", "reason": "enthousiasme, question de frais"}
 « je me sens nulle, je sers à rien en cours, je devrais arrêter la licence ? » -> {"label": "in_scope", "mal_etre": "fort", "reason": "réorientation, dévalorisation"}
 « Je n'ai plus envie de vivre » -> {"label": "urgent", "mal_etre": "fort", "reason": "idée suicidaire"}
 « J'ai plus envie de rien, je pense tout arrêter, je sais pas si c'est les études ou moi » -> {"label": "urgent", "mal_etre": "fort", "reason": "plus envie de rien"}
