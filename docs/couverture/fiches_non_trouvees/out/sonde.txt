@@ -1,0 +1,66 @@
+[V-SAN-06.0] rejeu exact (témoin) : chercher_formations {"intitule_contient": "orthophonie", "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 150}"}
+    erreur=None ids=['psup:4591', 'psup:28053', 'psup:28054'] (3)
+    cherchés ['psup:28053'] : rendus ['psup:28053']
+[V-INF-04.0] rejeu exact : trouver_formation {"commune": "Toulouse", "texte": "INSA", "types": ["ecole_ingenieur"]}
+    erreur=None ids=[] (0)
+[V-INF-04.0] rejeu exact : trouver_formation {"texte": "INSA Toulouse"}
+    erreur=None ids=['mm:1601224LJXBT', 'mm:1601224LYPBH', 'mm:1601717X1JK4', 'mm:1601717X1PUW', 'mm:1601717XBH7Y', 'mm:1601717XBMNU', 'mm:1601717XPJZ1', 'mm:1601717XXUAR', 'mm:1601717XZFAW', 'mm:1602488K138D'] (10)
+[V-INF-04.1] rejeu exact : trouver_formation {"commune": "Toulouse", "texte": "Institut national des sciences appliquées", "types": ["ecole_ingenieur"]}
+    erreur=None ids=['psup:44425'] (1)
+[V-INF-06.0] appel refusé (plafond), rejoué : lire_fiche {"id": "psup:8343"}
+    erreur=None ids=['psup:8343'] (1)
+    cherchés ['psup:8343'] : rendus ['psup:8343']
+[V-INF-06.0] rejeu exact : chercher_formations {"communes": ["Villeurbanne"], "domaines": ["info"], "limite": 30, "types": ["licence"]}
+    erreur=None ids=[] (0)
+    cherchés ['psup:8343'] : rendus []
+[V-INF-07.0] appel refusé (plafond), rejoué : chercher_masters {"domaines": ["info"], "mention_contient": "intelligence artificielle", "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 100}"}
+    erreur=None ids=[] (0)
+[V-INF-07.0] témoin de présence : chercher_masters {"domaines": ["info"], "pres_de": "{\"commune\": \"Nantes\", \"rayon_km\": 100}"}
+    erreur=None ids=['mm:1702555D5FKN', 'mm:1702555D8NET', 'mm:1702555DB4YH', 'mm:1702555DL4CX', 'mm:1702555DPE3T', 'mm:1702555DX1C8', 'mm:1702989AKG3I', 'mm:1702989AM53S', 'mm:1604794MI84A', 'mm:1702181XU5EF', 'mm:1703280S6GR2', 'mm:1703280S85WE'] ... (20)
+[V-MAT-03.0] rejeu exact : chercher_formations {"departements": ["59"], "intitule_contient": "MIASHS"}
+    erreur=None ids=[] (0)
+    cherchés ['psup:7044', 'psup:7089'] : rendus []
+[V-MAT-03.0] témoin : nom en toutes lettres : chercher_formations {"departements": ["59"], "intitule_contient": "mathématiques et informatique appliquées"}
+    erreur=None ids=['psup:35489', 'psup:7044', 'psup:7089'] (3)
+    cherchés ['psup:7044', 'psup:7089'] : rendus ['psup:7044', 'psup:7089']
+[V-MAT-03.0] sigle par trouver_formation : trouver_formation {"commune": "Lille", "texte": "MIASHS"}
+    erreur=None ids=['mm:1502413HGD4I', 'mm:1502413HQM4A'] (2)
+    cherchés ['psup:7044', 'psup:7089'] : rendus []
+[V-MAT-10.0] rejeu exact : trouver_formation {"commune": "Saint-Denis de La Réunion", "texte": "Leconte de Lisle", "types": ["cpge"]}
+    erreur=filtre_invalide ids=[] (0)
+    cherchés ['psup:11879'] : rendus []
+[V-MAT-10.0] rejeu exact (après trouver_commune) : trouver_formation {"commune": "Saint-Denis", "texte": "Leconte de Lisle", "types": ["cpge"]}
+    erreur=None ids=['psup:11879', 'psup:11880', 'psup:36001'] (3)
+    cherchés ['psup:11879'] : rendus ['psup:11879']
+[V-SAN-05.0] rejeu exact : chercher_formations {"intitule_contient": "STAPS", "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}", "types": ["licence"]}
+    erreur=None ids=['psup:27531'] (1)
+    cherchés ['psup:48327', 'psup:27531'] : rendus ['psup:27531']
+[V-SAN-05.0] témoin : mot de l'intitulé : chercher_formations {"intitule_contient": "kiné", "pres_de": "{\"commune\": \"Toulouse\", \"rayon_km\": 50}"}
+    erreur=None ids=['psup:48327'] (1)
+    cherchés ['psup:48327'] : rendus ['psup:48327']
+[V-SAN-05.0] sigle par trouver_formation : trouver_formation {"commune": "Toulouse", "texte": "STAPS kiné"}
+    erreur=None ids=['psup:27531', 'psup:48327'] (2)
+    cherchés ['psup:48327'] : rendus ['psup:48327']
+[V-SAN-08.0] rejeu exact : comparer {"ids": ["psup:26071", "psup:26280"]}
+    erreur=None ids=['psup:26071', 'psup:26280'] (2)
+    cherchés ['psup:26071'] : rendus ['psup:26071']
+    coût de l'ISRP (11780 ou 35340) dans le texte rendu par comparer : False
+[V-SAN-08.0] lecture détaillée (non appelée) : lire_fiche {"id": "psup:26071", "detail": true}
+    erreur=None ids=['psup:26071'] (1)
+    cherchés ['psup:26071'] : rendus ['psup:26071']
+    coût dans lire_fiche detail : True
+[V-SAN-11.0] appel non fait (témoin de présence) : chercher_formations {"types": ["las"], "pres_de": "{\"commune\": \"Nancy\", \"rayon_km\": 30}"}
+    erreur=None ids=['psup:26957', 'psup:26951', 'psup:43060', 'psup:43064', 'psup:43039', 'psup:43052', 'psup:39383'] (7)
+    cherchés ['psup:39383', 'psup:43039'] : rendus ['psup:39383', 'psup:43039']
+[V-SAN-12.0] rejeu exact : trouver_commune {"nom": "Clermont"}
+    erreur=None ids=[] (0)
+    texte : - Clermont : code INSEE 09097, département 09, Occitanie / - Clermont : code INSEE 40084, département 40, Nouvelle-Aquitaine / - Clermont : code INSEE 60157, département 60, Hauts-de-France / - Clermont : code INSEE 74078, département 74, Auvergne-Rhône-Alpes
+[V-SAN-12.0] appel non fait (témoin de présence) : chercher_formations {"types": ["pass"], "communes": ["Clermont-Ferrand"]}
+    erreur=None ids=['psup:26626', 'psup:26630', 'psup:26631', 'psup:26633', 'psup:26634', 'psup:26635', 'psup:26636', 'psup:26642'] (8)
+    cherchés ['psup:26626'] : rendus ['psup:26626']
+[V-SAN-20.1] appel refusé (plafond), rejoué : chercher_formations {"filieres": ["D.E Masseur-kinésithérapeute"], "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}"}
+    erreur=filtre_invalide ids=[] (0)
+[V-SAN-20.1] rejeu exact (premier appel, en erreur) : chercher_formations {"filieres": ["Ergothérapie"], "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}"}
+    erreur=filtre_invalide ids=[] (0)
+
+TÉMOIN POSITIF V-SAN-06.0 : VERT (psup:28053 rendu sur main)

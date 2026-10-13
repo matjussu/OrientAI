@@ -42,6 +42,12 @@ MODELE = "zai-glm-5-3"          # banc E, PR #186 ; identifiant exact, jamais l'
 MODELE_FILTRE = MISTRAL_SMALL   # « mistral-small-2603 », passé en paramètre au ScopeClassifier (non modifié)
 SERVEUR = "https://api.eu.mistral.ai"
 PLAFOND_OUTILS = 6              # choix Q5 du parent
+# B74 (ordre 2026-10-13-1117, go de Matteo 12275) : le plafond ne compte que les recherches exécutées sans erreur ;
+# `mettre_a_jour_profil` et les appels en erreur sont gratuits, au plus GRATUITS_MAX par message, puis recomptent.
+# Mesure du 13/10 (docs/couverture/fiches_non_trouvees/DIAGNOSTIC.md, M1) : sur 1 170 tours v2 archivés, au plus 3
+# appels de profil ou en erreur dans 1 169 tours, 5 dans 1 ; au plus 8 appels au modèle par tour. Avec 4, un message
+# exécute au plus 10 outils, sous la borne MAX_APPELS_MODELE (14) même appel par appel.
+GRATUITS_MAX = 4
 # Timeout par appel au modèle, pour le client qui sert ce pipeline (lanceur et, plus tard, route d'API). Amendement
 # v1.1 du CONTRAT-etape4 (Jarvis, 26/09) : 60 s -> 120 s. Mesure du 26/09, 16h40 : F-NINF-01 est tombé en panne après
 # 3 appels de plus de 60 s, l'API rendant alors 11 à 21 s par millier de jetons de sortie (4,4 à l'étape 3) ; rejoué,
@@ -70,7 +76,8 @@ SECOURS_TETE = "Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai 
 SECOURS_RIEN = "Je n'ai pas pu terminer ma réponse à temps."
 SECOURS_FIN = "Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
 SECOURS_MAX_FORMATIONS = 8
-SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "etiquette_compte", "sources_doublees")
+SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "etiquette_compte", "sources_doublees",
+             "plafond_compte_tout")
 
 
 def _sabotage() -> str | None:
@@ -385,7 +392,7 @@ class Pipeline:
         while True:
             if len(trace["appels_modele"]) >= MAX_APPELS_MODELE:
                 raise PanneModele(f"plus de {MAX_APPELS_MODELE} appels au modèle pour un message")
-            permis = compteur["outils"] < PLAFOND_OUTILS
+            permis = compteur.get("recherches", 0) < PLAFOND_OUTILS
             if not permis and not compteur.get("fin_annoncee") and _sabotage() != "fin_non_annoncee":
                 msgs.append({"role": "user", "content": MESSAGE_FIN})
                 compteur["fin_annoncee"] = True
@@ -404,7 +411,7 @@ class Pipeline:
             msgs.append({"role": "assistant", "content": texte, "tool_calls": m.tool_calls})
             for tc in m.tool_calls:
                 nom, brut = tc.function.name, tc.function.arguments
-                if compteur["outils"] >= PLAFOND_OUTILS:
+                if compteur.get("recherches", 0) >= PLAFOND_OUTILS:
                     trace["plafond_atteint"] = True
                     trace["outils"].append({"nom": nom, "arguments": brut, "execute": False, "erreur": "plafond"})
                     msgs.append({"role": "tool", "name": nom, "tool_call_id": tc.id, "content": MESSAGE_PLAFOND})
@@ -428,6 +435,12 @@ class Pipeline:
                 else:
                     res = self.outils.executer(nom, brut, etat)
                 noter_resultat(nom, res, etat, self.fil, self.metiers)
+                # B74 : seules les recherches exécutées sans erreur comptent ; le profil et les erreurs sont gratuits,
+                # au plus GRATUITS_MAX par message (levier `plafond_compte_tout` : l'ancien compte, tout appel compte).
+                gratuit = ((nom == "mettre_a_jour_profil" or bool(res.erreur))
+                           and compteur.get("gratuits", 0) < GRATUITS_MAX and _sabotage() != "plafond_compte_tout")
+                cle = "gratuits" if gratuit else "recherches"
+                compteur[cle] = compteur.get(cle, 0) + 1
                 if nom in IDS_CITES and not res.erreur:
                     etat.profil.citer(res.ids)
                 trace["outils"].append({"nom": nom, "arguments": args if args else brut, "execute": True,

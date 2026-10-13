@@ -1,0 +1,394 @@
+{
+ "portee": {
+  "AIDN": {
+   "forme_longue": "applications interactives donnees numeriques",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "APAS": {
+   "forme_longue": "activites physiques adaptees sante",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "ARIAS": {
+   "forme_longue": "applications reparties intelligence artificielle securite",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "ATAL": {
+   "forme_longue": "apprentissage traitement automatique langue",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "BCST": {
+   "forme_longue": "biologie chimie sciences terre",
+   "fiches": 57,
+   "sans_le_sigle": 55,
+   "exemples": [
+    "psup:10045",
+    "psup:10074",
+    "psup:10153"
+   ]
+  },
+  "BIM": {
+   "forme_longue": "bio informatique modelisation",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "BOE": {
+   "forme_longue": "biologie organismes environnement",
+   "fiches": 2,
+   "sans_le_sigle": 1,
+   "exemples": [
+    "psup:30085"
+   ]
+  },
+  "CDL": {
+   "forme_longue": "conception dispositifs ludiques",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "CMI": {
+   "forme_longue": "cursus master ingenierie",
+   "fiches": 12,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "CPN": {
+   "forme_longue": "creation projets numeriques",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "CSV": {
+   "forme_longue": "chimie sciences vie",
+   "fiches": 8,
+   "sans_le_sigle": 7,
+   "exemples": [
+    "psup:27337",
+    "psup:28530",
+    "psup:30085"
+   ]
+  },
+  "DSC": {
+   "forme_longue": "donnees sytemes connectes",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "DSMS": {
+   "forme_longue": "data science modelisation statistique",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "FSI": {
+   "forme_longue": "fiabilite securite informatique",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "GIG": {
+   "forme_longue": "geometrie informatique graphique",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "IAAA": {
+   "forme_longue": "intelligence artificielle apprentissage automatique",
+   "fiches": 3,
+   "sans_le_sigle": 2,
+   "exemples": [
+    "mm:1702076H8SKV",
+    "mm:1702076HHR5P"
+   ]
+  },
+  "IAN": {
+   "forme_longue": "ingenierie affaires numeriques",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "IDL": {
+   "forme_longue": "ingenierie developpement logiciel",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "IDP": {
+   "forme_longue": "ingenierie donnees protection",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "IHM": {
+   "forme_longue": "interactions homme machine",
+   "fiches": 2,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "IMA": {
+   "forme_longue": "informatique mathematiques application",
+   "fiches": 7,
+   "sans_le_sigle": 3,
+   "exemples": [
+    "mm:2500048C35XH",
+    "mm:2500048CHZXD",
+    "mm:2500052GDG72"
+   ]
+  },
+  "IMD": {
+   "forme_longue": "informatique mathematiques discretes",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "IMSA": {
+   "forme_longue": "ingenierie mathematique sciences actuarielles",
+   "fiches": 2,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "ISADS": {
+   "forme_longue": "ingenierie statistique actuariat data science",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "ISI": {
+   "forme_longue": "ingenierie statistique informatique",
+   "fiches": 3,
+   "sans_le_sigle": 2,
+   "exemples": [
+    "mm:2500052G1RM7",
+    "mm:2500052GSWFJ"
+   ]
+  },
+  "ITN": {
+   "forme_longue": "ingenierie transformation numerique",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "MAEF": {
+   "forme_longue": "mathematiques appliquees economie finance",
+   "fiches": 3,
+   "sans_le_sigle": 2,
+   "exemples": [
+    "psup:35489",
+    "psup:7044"
+   ]
+  },
+  "MASS": {
+   "forme_longue": "mathematiques appliquees sciences sociales",
+   "fiches": 62,
+   "sans_le_sigle": 61,
+   "exemples": [
+    "mm:1501284FV8F1",
+    "mm:1502413HGD4I",
+    "mm:1502413HQM4A"
+   ]
+  },
+  "MFA": {
+   "forme_longue": "mathematiques fondamentales appliquees",
+   "fiches": 6,
+   "sans_le_sigle": 5,
+   "exemples": [
+    "mm:2500052G768L",
+    "mm:2500052GXEUD",
+    "psup:47262"
+   ]
+  },
+  "MIAGE": {
+   "forme_longue": "methodes informatiques appliquees gestion entreprises",
+   "fiches": 41,
+   "sans_le_sigle": 2,
+   "exemples": [
+    "psup:19626",
+    "psup:36238"
+   ]
+  },
+  "MIASHS": {
+   "forme_longue": "mathematiques informatique appliquees sciences humaines sociales",
+   "fiches": 61,
+   "sans_le_sigle": 35,
+   "exemples": [
+    "psup:11108",
+    "psup:12610",
+    "psup:12758"
+   ]
+  },
+  "MIDL": {
+   "forme_longue": "mathematiques informatique double licence",
+   "fiches": 6,
+   "sans_le_sigle": 5,
+   "exemples": [
+    "psup:24465",
+    "psup:27233",
+    "psup:31726"
+   ]
+  },
+  "MMS": {
+   "forme_longue": "mathematiques modelisation simulation",
+   "fiches": 3,
+   "sans_le_sigle": 2,
+   "exemples": [
+    "mm:1501354G2Q5J",
+    "mm:1602453XYIP5"
+   ]
+  },
+  "MPC": {
+   "forme_longue": "mathematiques physique chimie",
+   "fiches": 20,
+   "sans_le_sigle": 11,
+   "exemples": [
+    "psup:12611",
+    "psup:13003",
+    "psup:27091"
+   ]
+  },
+  "ORO": {
+   "forme_longue": "optimisation recherche operationnelle",
+   "fiches": 4,
+   "sans_le_sigle": 3,
+   "exemples": [
+    "mm:1601717X1PUW",
+    "mm:1602453XCRQE",
+    "mm:1602488K138D"
+   ]
+  },
+  "PCAV": {
+   "forme_longue": "prepa concours agro veto",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "PCMM": {
+   "forme_longue": "physique chimie mecanique mathematiques",
+   "fiches": 4,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "PCST": {
+   "forme_longue": "physique chimie sciences terre",
+   "fiches": 3,
+   "sans_le_sigle": 1,
+   "exemples": [
+    "psup:26778"
+   ]
+  },
+  "PCSTM": {
+   "forme_longue": "physique chimie sciences terre mecanique",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "PPPE": {
+   "forme_longue": "parcours preparatoire professorat ecoles",
+   "fiches": 11,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "RSSI": {
+   "forme_longue": "responsable securite systemes information",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "SAR": {
+   "forme_longue": "systemes applications repartis",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "SESI": {
+   "forme_longue": "systemes electroniques systemes informatiques",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "SID": {
+   "forme_longue": "sciences ingenierie donnees",
+   "fiches": 5,
+   "sans_le_sigle": 2,
+   "exemples": [
+    "mm:1603013FAWDQ",
+    "mm:1603013FHNUM"
+   ]
+  },
+  "SSD": {
+   "forme_longue": "statistique science donnees",
+   "fiches": 5,
+   "sans_le_sigle": 4,
+   "exemples": [
+    "mm:1601750HSLQN",
+    "mm:1701347RNS1D",
+    "mm:1701347RPDIK"
+   ]
+  },
+  "SSIR": {
+   "forme_longue": "securite systemes information reseaux",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "STAPS": {
+   "forme_longue": "sciences techniques activites physiques sportives",
+   "fiches": 68,
+   "sans_le_sigle": 50,
+   "exemples": [
+    "psup:14592",
+    "psup:17171",
+    "psup:22697"
+   ]
+  },
+  "STL": {
+   "forme_longue": "science technologie logiciel",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  },
+  "STRI": {
+   "forme_longue": "services telecoms reseaux infrastructures",
+   "fiches": 1,
+   "sans_le_sigle": 0,
+   "exemples": []
+  }
+ },
+ "appels": {
+  "MIASHS": {
+   "appels": 11,
+   "occurrences": 26,
+   "ratent": 11,
+   "gagnent": 11,
+   "fiches_gagnees": 84
+  },
+  "STAPS": {
+   "appels": 6,
+   "occurrences": 13,
+   "ratent": 6,
+   "gagnent": 6,
+   "fiches_gagnees": 36
+  },
+  "PPPE": {
+   "appels": 4,
+   "occurrences": 9,
+   "ratent": 4,
+   "gagnent": 3,
+   "fiches_gagnees": 10
+  },
+  "IMA": {
+   "appels": 5,
+   "occurrences": 7,
+   "ratent": 5,
+   "gagnent": 2,
+   "fiches_gagnees": 4
+  }
+ }
+}

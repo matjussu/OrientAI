@@ -1,0 +1,568 @@
+{
+ "_regle": "Chaque lecture s'extrait de la base, jamais à la main : un intitulé ou une spécialité qui écrit « forme longue (SIGLE) » donne le sigle et sa lecture, la plus courte fin de la forme longue dont les initiales des mots pleins (hors mots vides) forment le sigle. Une lecture n'est gardée que si elle est écrite d'un seul tenant dans l'intitulé ou la spécialité d'au moins une fiche (la règle de `sigles.json`). Un sigle déjà dans `sigles.json` (table relue à la main) est laissé à elle. Un sigle écrit seul (hors de sa parenthèse) dans plus d'intitulés que sa forme longue désigne d'abord autre chose : il est écarté et tracé (mesure du 13/10 sur la base 9b47dad5f5e5 : « PCSI » seul dans 139 intitulés de CPGE, sa forme longue dans 8 licences ; ajouté, il aurait fait sortir ces licences pour un élève qui demande la prépa).",
+ "_base": "9b47dad5f5e5",
+ "_ecartes": {
+  "isi": {
+   "seul": 2,
+   "forme_longue": 1
+  },
+  "pcsi": {
+   "seul": 139,
+   "forme_longue": 8
+  }
+ },
+ "sigles": {
+  "aidn": {
+   "lectures": [
+    "applications interactives et donnees numeriques"
+   ],
+   "vu_dans": {
+    "applications interactives et donnees numeriques": [
+     "mm:1702631LIRBE"
+    ]
+   }
+  },
+  "apas": {
+   "lectures": [
+    "activites physiques adaptees et sante"
+   ],
+   "vu_dans": {
+    "activites physiques adaptees et sante": [
+     "psup:36152"
+    ]
+   }
+  },
+  "arias": {
+   "lectures": [
+    "applications reparties intelligence artificielle et securite"
+   ],
+   "vu_dans": {
+    "applications reparties intelligence artificielle et securite": [
+     "mm:1800495PE4T3"
+    ]
+   }
+  },
+  "atal": {
+   "lectures": [
+    "apprentissage et traitement automatique de la langue"
+   ],
+   "vu_dans": {
+    "apprentissage et traitement automatique de la langue": [
+     "mm:1702555DX1C8"
+    ]
+   }
+  },
+  "bcst": {
+   "lectures": [
+    "biologie chimie sciences de la terre"
+   ],
+   "vu_dans": {
+    "biologie chimie sciences de la terre": [
+     "psup:28474",
+     "psup:39183"
+    ]
+   }
+  },
+  "bim": {
+   "lectures": [
+    "bio informatique et modelisation"
+   ],
+   "vu_dans": {
+    "bio informatique et modelisation": [
+     "mm:1900276A3F74"
+    ]
+   }
+  },
+  "boe": {
+   "lectures": [
+    "biologie des organismes et de l environnement"
+   ],
+   "vu_dans": {
+    "biologie des organismes et de l environnement": [
+     "psup:36148"
+    ]
+   }
+  },
+  "bss": {
+   "lectures": [
+    "bsa sciences de la sante"
+   ],
+   "vu_dans": {
+    "bsa sciences de la sante": [
+     "psup:27414"
+    ]
+   }
+  },
+  "cdl": {
+   "lectures": [
+    "conception de dispositifs ludiques"
+   ],
+   "vu_dans": {
+    "conception de dispositifs ludiques": [
+     "mm:1800147K5RBF"
+    ]
+   }
+  },
+  "cmi": {
+   "lectures": [
+    "cursus master en ingenierie"
+   ],
+   "vu_dans": {
+    "cursus master en ingenierie": [
+     "psup:15051",
+     "psup:18369",
+     "psup:19443"
+    ]
+   }
+  },
+  "cpn": {
+   "lectures": [
+    "creation de projets numeriques"
+   ],
+   "vu_dans": {
+    "creation de projets numeriques": [
+     "mm:1800147KU1MA"
+    ]
+   }
+  },
+  "csv": {
+   "lectures": [
+    "chimie sciences de la vie"
+   ],
+   "vu_dans": {
+    "chimie sciences de la vie": [
+     "psup:27025"
+    ]
+   }
+  },
+  "dsc": {
+   "lectures": [
+    "donnees et sytemes connectes"
+   ],
+   "vu_dans": {
+    "donnees et sytemes connectes": [
+     "mm:1601916NEJ7U"
+    ]
+   }
+  },
+  "dsms": {
+   "lectures": [
+    "data science et modelisation statistique"
+   ],
+   "vu_dans": {
+    "data science et modelisation statistique": [
+     "mm:1702182YNXVI"
+    ]
+   }
+  },
+  "fsi": {
+   "lectures": [
+    "fiabilite et securite informatique"
+   ],
+   "vu_dans": {
+    "fiabilite et securite informatique": [
+     "mm:1800865R846R"
+    ]
+   }
+  },
+  "gig": {
+   "lectures": [
+    "geometrie et informatique graphique"
+   ],
+   "vu_dans": {
+    "geometrie et informatique graphique": [
+     "mm:1800865R47AQ"
+    ]
+   }
+  },
+  "iaaa": {
+   "lectures": [
+    "intelligence artificielle et apprentissage automatique"
+   ],
+   "vu_dans": {
+    "intelligence artificielle et apprentissage automatique": [
+     "mm:1800865RKNGL"
+    ]
+   }
+  },
+  "iafa": {
+   "lectures": [
+    "intelligence artificielle fondements et applications"
+   ],
+   "vu_dans": {
+    "intelligence artificielle fondements et applications": [
+     "mm:1602488KGHN4",
+     "mm:1602488KYPRC"
+    ]
+   }
+  },
+  "ian": {
+   "lectures": [
+    "ingenierie d affaires numeriques"
+   ],
+   "vu_dans": {
+    "ingenierie d affaires numeriques": [
+     "mm:1602749UAIG8"
+    ]
+   }
+  },
+  "idl": {
+   "lectures": [
+    "ingenierie du developpement logiciel"
+   ],
+   "vu_dans": {
+    "ingenierie du developpement logiciel": [
+     "mm:1800865R2ZGJ"
+    ]
+   }
+  },
+  "idp": {
+   "lectures": [
+    "ingenierie des donnees et protection"
+   ],
+   "vu_dans": {
+    "ingenierie des donnees et protection": [
+     "mm:1602749UI1XD"
+    ]
+   }
+  },
+  "ihm": {
+   "lectures": [
+    "interactions homme machine"
+   ],
+   "vu_dans": {
+    "interactions homme machine": [
+     "mm:1602488KCNQ2",
+     "mm:1602488KQKHT"
+    ]
+   }
+  },
+  "ima": {
+   "lectures": [
+    "informatique mathematiques et application",
+    "informatique mathematiques et applications"
+   ],
+   "vu_dans": {
+    "informatique mathematiques et application": [
+     "psup:31939",
+     "psup:31941"
+    ],
+    "informatique mathematiques et applications": [
+     "psup:35777",
+     "psup:35779"
+    ]
+   }
+  },
+  "imd": {
+   "lectures": [
+    "informatique et mathematiques discretes"
+   ],
+   "vu_dans": {
+    "informatique et mathematiques discretes": [
+     "mm:1800865RYIFD"
+    ]
+   }
+  },
+  "imsa": {
+   "lectures": [
+    "ingenierie mathematique et sciences actuarielles"
+   ],
+   "vu_dans": {
+    "ingenierie mathematique et sciences actuarielles": [
+     "mm:1800803Y5LPB",
+     "mm:1800803YK1VY"
+    ]
+   }
+  },
+  "isads": {
+   "lectures": [
+    "ingenierie statistique actuariat et data science"
+   ],
+   "vu_dans": {
+    "ingenierie statistique actuariat et data science": [
+     "mm:1501354GXU15"
+    ]
+   }
+  },
+  "itn": {
+   "lectures": [
+    "ingenierie de la transformation numerique"
+   ],
+   "vu_dans": {
+    "ingenierie de la transformation numerique": [
+     "mm:1602749UXARB"
+    ]
+   }
+  },
+  "maef": {
+   "lectures": [
+    "mathematiques appliquees a l economie et a la finance"
+   ],
+   "vu_dans": {
+    "mathematiques appliquees a l economie et a la finance": [
+     "mm:1604352FHSG6"
+    ]
+   }
+  },
+  "mass": {
+   "lectures": [
+    "mathematiques appliquees et sciences sociales"
+   ],
+   "vu_dans": {
+    "mathematiques appliquees et sciences sociales": [
+     "psup:9927"
+    ]
+   }
+  },
+  "mfa": {
+   "lectures": [
+    "mathematiques fondamentales et appliquees"
+   ],
+   "vu_dans": {
+    "mathematiques fondamentales et appliquees": [
+     "mm:1800531CWU34"
+    ]
+   }
+  },
+  "miage": {
+   "lectures": [
+    "methodes informatiques appliquees a la gestion des entreprises"
+   ],
+   "vu_dans": {
+    "methodes informatiques appliquees a la gestion des entreprises": [
+     "mm:1800603F6K28",
+     "mm:1800603FM13G"
+    ]
+   }
+  },
+  "miashs": {
+   "lectures": [
+    "mathematiques et informatique appliquees aux sciences humaines et sociales"
+   ],
+   "vu_dans": {
+    "mathematiques et informatique appliquees aux sciences humaines et sociales": [
+     "psup:32005",
+     "psup:32007"
+    ]
+   }
+  },
+  "midl": {
+   "lectures": [
+    "mathematiques informatique en double licence"
+   ],
+   "vu_dans": {
+    "mathematiques informatique en double licence": [
+     "psup:31831"
+    ]
+   }
+  },
+  "mms": {
+   "lectures": [
+    "mathematiques modelisation et simulation"
+   ],
+   "vu_dans": {
+    "mathematiques modelisation et simulation": [
+     "mm:1601754MUVQY"
+    ]
+   }
+  },
+  "mpc": {
+   "lectures": [
+    "mathematiques physique chimie"
+   ],
+   "vu_dans": {
+    "mathematiques physique chimie": [
+     "psup:32596",
+     "psup:32599",
+     "psup:32680"
+    ]
+   }
+  },
+  "oro": {
+   "lectures": [
+    "optimisation en recherche operationnelle"
+   ],
+   "vu_dans": {
+    "optimisation en recherche operationnelle": [
+     "mm:1702555DB4YH"
+    ]
+   }
+  },
+  "pcav": {
+   "lectures": [
+    "prepa concours agro veto"
+   ],
+   "vu_dans": {
+    "prepa concours agro veto": [
+     "psup:48673"
+    ]
+   }
+  },
+  "pcmm": {
+   "lectures": [
+    "physique chimie mecanique mathematiques"
+   ],
+   "vu_dans": {
+    "physique chimie mecanique mathematiques": [
+     "psup:31928",
+     "psup:31930",
+     "psup:35786"
+    ]
+   }
+  },
+  "pcst": {
+   "lectures": [
+    "physique chimie sciences de la terre"
+   ],
+   "vu_dans": {
+    "physique chimie sciences de la terre": [
+     "psup:27922",
+     "psup:39184"
+    ]
+   }
+  },
+  "pcstm": {
+   "lectures": [
+    "physique chimie sciences de la terre et mecanique"
+   ],
+   "vu_dans": {
+    "physique chimie sciences de la terre et mecanique": [
+     "psup:26778"
+    ]
+   }
+  },
+  "pppe": {
+   "lectures": [
+    "parcours preparatoire au professorat des ecoles"
+   ],
+   "vu_dans": {
+    "parcours preparatoire au professorat des ecoles": [
+     "psup:32417",
+     "psup:32675",
+     "psup:32734"
+    ]
+   }
+  },
+  "rssi": {
+   "lectures": [
+    "responsable de la securite des systemes d information"
+   ],
+   "vu_dans": {
+    "responsable de la securite des systemes d information": [
+     "mm:2500103NGP4C"
+    ]
+   }
+  },
+  "sar": {
+   "lectures": [
+    "systemes et applications repartis"
+   ],
+   "vu_dans": {
+    "systemes et applications repartis": [
+     "mm:1900276ARKTG"
+    ]
+   }
+  },
+  "secil": {
+   "lectures": [
+    "systemes embarques connectes infrastructures et logiciels"
+   ],
+   "vu_dans": {
+    "systemes embarques connectes infrastructures et logiciels": [
+     "mm:1602488KIZGW",
+     "mm:1602488KXNL1"
+    ]
+   }
+  },
+  "sesi": {
+   "lectures": [
+    "systemes electroniques systemes informatiques"
+   ],
+   "vu_dans": {
+    "systemes electroniques systemes informatiques": [
+     "mm:1900276AXW7E"
+    ]
+   }
+  },
+  "sid": {
+   "lectures": [
+    "science et ingenierie des donnees",
+    "sciences et ingenierie des donnees"
+   ],
+   "vu_dans": {
+    "science et ingenierie des donnees": [
+     "mm:1800865RP752"
+    ],
+    "sciences et ingenierie des donnees": [
+     "mm:1601717XBMNU",
+     "mm:1601717XPJZ1",
+     "mm:1602488KCQ1J"
+    ]
+   }
+  },
+  "ssd": {
+   "lectures": [
+    "statistique et science des donnees"
+   ],
+   "vu_dans": {
+    "statistique et science des donnees": [
+     "mm:1502237SWMAB"
+    ]
+   }
+  },
+  "ssir": {
+   "lectures": [
+    "securite des systemes d information et des reseaux"
+   ],
+   "vu_dans": {
+    "securite des systemes d information et des reseaux": [
+     "mm:1601224LYPBH"
+    ]
+   }
+  },
+  "staps": {
+   "lectures": [
+    "sciences et techniques des activites physiques et sportives"
+   ],
+   "vu_dans": {
+    "sciences et techniques des activites physiques et sportives": [
+     "psup:27531",
+     "psup:28411",
+     "psup:31004"
+    ]
+   }
+  },
+  "stl": {
+   "lectures": [
+    "science et technologie du logiciel"
+   ],
+   "vu_dans": {
+    "science et technologie du logiciel": [
+     "mm:1900276AVT8D"
+    ]
+   }
+  },
+  "stri": {
+   "lectures": [
+    "services de telecoms reseaux et infrastructures"
+   ],
+   "vu_dans": {
+    "services de telecoms reseaux et infrastructures": [
+     "mm:1601224LJXBT"
+    ]
+   }
+  },
+  "svse": {
+   "lectures": [
+    "sciences de la vie sciences de l environnement"
+   ],
+   "vu_dans": {
+    "sciences de la vie sciences de l environnement": [
+     "psup:31265",
+     "psup:32430",
+     "psup:48673"
+    ]
+   }
+  }
+ }
+}
