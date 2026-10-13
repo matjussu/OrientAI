@@ -91,3 +91,74 @@ def test_m1_falsification_rend_l_ancien_compte(monkeypatch):
     executes, refus, _ = _jouer([PROFIL, ERREUR, *LIRE])
     assert len(executes) == PLAFOND_OUTILS and executes.count("lire_fiche") == 4
     assert refus == 3
+
+
+# ── M2 (B75) : sigles de diplôme tirés de la base ───────────────────────────────────────────
+from pathlib import Path  # noqa: E402
+
+from src.base_c import outils as bc  # noqa: E402
+
+VRAIE_BASE = Path(bc.BASE_DEFAUT)
+base_requise = pytest.mark.skipif(not VRAIE_BASE.exists(), reason="base de l'étape C non construite")
+
+
+@pytest.fixture(scope="module")
+def outils():
+    if not VRAIE_BASE.exists():
+        pytest.skip("base de l'étape C non construite")
+    from src.v2.outils import Outils
+    o = Outils(conversation=True, fil=True)
+    o.activer_metiers(v06=True)
+    return o
+
+
+def _ids(outils, nom, args):
+    r = outils.executer(nom, args)
+    assert r.erreur is None, r.texte
+    return set(r.ids or [])
+
+
+@base_requise
+def test_m2_miashs_par_sigle_dans_le_nord(outils):
+    """V-MAT-03.0 : « MIASHS » en département 59 rendait 0 ; les licences de Lille l'écrivent en toutes lettres."""
+    assert {"psup:7044", "psup:7089"} <= _ids(outils, "chercher_formations", {"departements": ["59"], "intitule_contient": "MIASHS"})
+
+
+@base_requise
+def test_m2_staps_rend_le_parcours_acces_kine_et_garde_le_sigle_ecrit(outils):
+    """V-SAN-05.0 : « STAPS » près de Toulouse rendait psup:27531 seul (qui écrit « (STAPS) ») ; 48327 l'écrit en
+    toutes lettres. Les deux doivent sortir : la forme longue s'ajoute, le sigle reste une lecture."""
+    pres = json.dumps({"commune": "Toulouse", "rayon_km": 50})
+    ids = _ids(outils, "chercher_formations", {"intitule_contient": "STAPS", "pres_de": pres, "types": ["licence"]})
+    assert {"psup:48327", "psup:27531"} <= ids
+
+
+@base_requise
+def test_m2_chaque_lecture_tiree_rencontre_une_fiche():
+    """La règle de sigles.json, pour la table tirée : chaque lecture est écrite d'un seul tenant dans l'intitulé ou la
+    spécialité d'au moins une fiche (sinon elle ne servirait à rien à `chercher_formations`)."""
+    import sqlite3
+
+    from src.v2.outils import SIGLES, SIGLES_BASE, normaliser
+    con = sqlite3.connect(f"file:{VRAIE_BASE}?mode=ro", uri=True)
+    textes = [f" {normaliser(a)} " for i, s in con.execute("SELECT intitule, coalesce(specialite, '') FROM formation")
+              for a in (i, s)]
+    assert SIGLES_BASE, "table tirée vide : une preuve sur zéro élément ne prouve rien"
+    for sigle, lectures in SIGLES_BASE.items():
+        assert sigle not in SIGLES, sigle          # la table écrite à la main garde la main
+        for lec in lectures:
+            assert any(f" {lec} " in t for t in textes), (sigle, lec)
+
+
+@base_requise
+def test_m2_table_reproductible_depuis_la_base():
+    """La table versionnée est exactement ce que la construction tire de la base : jamais une liste tapée."""
+    from src.collect.sigles_base import construire
+    fichier = json.loads((Path("src/v2/sigles_base.json")).read_text(encoding="utf-8"))
+    assert construire(str(VRAIE_BASE))["sigles"] == fichier["sigles"]
+
+
+@base_requise
+def test_m2_falsification_sigles_ignores(outils, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "sigles_base_ignores")
+    assert not {"psup:7044", "psup:7089"} & _ids(outils, "chercher_formations", {"departements": ["59"], "intitule_contient": "MIASHS"})

@@ -41,6 +41,11 @@ from src.v2.profil import MettreAJourProfil, MettreAJourProfilE5
 
 SIGLES = {k: v for k, v in json.loads((Path(__file__).with_name("sigles.json")).read_text(encoding="utf-8")).items()
           if not k.startswith("_")}
+# B75 (ordre 2026-10-13-1117) : sigles de diplôme tirés de la base par `python -m src.collect.sigles_base src/v2` ; la
+# table relue à la main (SIGLES) garde la main. Mesure du 13/10 (docs/couverture/fiches_non_trouvees/DIAGNOSTIC.md, M2) :
+# « MIASHS » en département 59 rendait 0 des licences de Lille, « STAPS » près de Toulouse ratait psup:48327.
+SIGLES_BASE = {k: v["lectures"] for k, v in json.loads(
+    (Path(__file__).with_name("sigles_base.json")).read_text(encoding="utf-8"))["sigles"].items() if k not in SIGLES}
 
 # Essentiel de `lire_fiche` (CONTRAT-etape3 section 4, choix C1 et C2 de Matteo du 25/09, Telegram 10783). Mesure :
 # `python -m src.eval.essentiel_fiche`, qui importe cette constante.
@@ -78,7 +83,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              "sante_regles_connaissance_absentes", "sante_kine_jointe_partout",
              "sante_places_voie_seule", "non_selective_sans_definition",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
-             "enrichissement_ignore", "litteral_apres")
+             "enrichissement_ignore", "litteral_apres",
+             # B75 (ordre 2026-10-13-1117) : la table des sigles tirée de la base est ignorée.
+             "sigles_base_ignores")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -443,6 +450,8 @@ def termes(texte: str) -> list[list[list[str]]]:
         lectures = [lec.split() for lec in SIGLES.get(mot, [])] or [[mot]]
         if [mot] not in lectures and mot not in SIGLES:
             lectures.append([mot])
+        if mot in SIGLES_BASE and sabotage() != "sigles_base_ignores":
+            lectures += [lec.split() for lec in SIGLES_BASE[mot]]   # le sigle lui-même reste une lecture
         out.append(lectures)
     return out
 
