@@ -1,4 +1,11 @@
-# Mise en prod de la v2l : procédure (écrite le 13/10/2026, AUCUN geste de prod)
+# Mise en prod de la v2l : procédure (écrite le 13/10/2026, EXÉCUTÉE le 13/10 à 22h36-22h45)
+
+> **Exécutée** (order-unblock de Jarvis, OK de Matteo 12404, 4 règles exactes posées) : §4 upload 22:33, témoin conforme
+> (68 034 560 / 63 559 octets, `base_c_20261012_insertion/` intact, aucun déploiement) ; §5 variable 22:36 puis merge
+> de #271 `4f632b4f69047294a05518e424cd16c5cd127c44` (20:36:17Z) ; déploiement `1cc32b76` SUCCESS 22:40 ; §6 : /health
+> 9 clés sur 9 contre l'attendu de `main`, `mistral_cle` actif ; canary run 38464728662 vert sur 4f632b4f ; 3 tours
+> réels verts (crise 0 USD, ordinaire 0,055762, aide 0,039813 ; total 0,095575 ; `reponses.json`), /health après : 0
+> écart. Aucun retour arrière.
 
 Ordre 2026-10-13-1305 (lot v2 « forme, routeur, repères »), go prod de Matteo (Telegram 12398) relayé par Jarvis
 (session-resume du 13/10, ~20h15). Écrite par Claudette, sans aucun geste de prod ; relue par Jarvis avant exécution.

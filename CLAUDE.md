@@ -4,9 +4,17 @@ Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable 
 FastAPI sur Railway, modèles Mistral (point d'accès UE). Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (13/10/2026, 12h55)
+## 1. Statut (13/10/2026, 22h40)
 
-- **Prod : v1.1-fiches depuis le 13/10 à 12h55 Paris** (`docs/couverture/fiches_non_trouvees/`, ordre 2026-10-13-1117,
+- **Prod : v2l depuis le 13/10 à 22h40 Paris** (`docs/v2/PROCEDURE-prod-v2l.md`, ordre 2026-10-13-1305, go prod de
+  Matteo 12398 puis 12404 ; merge de #271 `4f632b4f`, déploiement Railway `1cc32b76`, `src_v2_sha d10e3f72768e`, prompt
+  v7.1 `e1c46652af9e`, base NEUVE `8f1827b322de` / `8b2cd7faadd4` dans `data/embeddings/base_c_20261013_v2j/`, corpus
+  `d23a444806cd`) : routeur à trois niveaux (crise seule sur une phrase vitale ; encart d'aide complet ou doux ajouté
+  par le code, aussi en `done.aide`), prompt v7.1, fiche « Comment je fonctionne » (gate Mistral FERMÉ, aucune
+  `ORIENTIA_GATES_LEVES`), date calculée par le code. Témoins : /health 9/9, canary vert, 3 tours réels verts
+  (`results/demo/2026-10-13-v2l-prod-temoins/`). Retour arrière : revert de `4f632b4f` ET variable
+  `ORIENTIA_BASE_C_PATH` remise sur `base_c_20261012_insertion/`, d'un bloc (section 7 de la procédure).
+- **v1.1-fiches, du 13/10 à 12h55 au 13/10 à 22h40 Paris** (`docs/couverture/fiches_non_trouvees/`, ordre 2026-10-13-1117,
   go de Matteo 12275 puis go prod 12295 ; merge de #268 `28390b1a`, déploiement Railway `ee35e506`, étiquette
   `v1.1-fiches`, `src_v2_sha 43f463190956`, base `9b47dad5f5e5` / `5b35c7eeebe1`, prompt et corpus inchangés) : le plafond
   de 6 ne compte que les recherches (B74), sigles de diplôme tirés de la base (B75), commune tolérante qui propose

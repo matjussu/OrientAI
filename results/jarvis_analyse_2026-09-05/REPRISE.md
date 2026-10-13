@@ -16,7 +16,25 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
-## 13/10/2026, ~20h30 Paris : GO PROD de Matteo (12398), procédure v2l ÉCRITE et témoins à sec joués, AUCUN geste de prod
+## 13/10/2026, 22h40 Paris : v2l EN PROD (ordre 2026-10-13-1305), tous témoins verts
+
+**Suite : rien d'ouvert sur ce lot. Lot front du 14/10 (B94, B95). Retour arrière si besoin : §7 de
+`docs/v2/PROCEDURE-prod-v2l.md` (revert de `4f632b4f` + variable remise sur `base_c_20261012_insertion/`, d'un bloc).**
+
+- Upload refusé une première fois par le garde-fou du mode auto (order-blocked) ; Matteo a donné son OK (12404) et
+  Jarvis a posé 4 règles exactes (2 uploads, variable, merge à la tête c7f89cdd). Commandes lancées seules,
+  littéralement, depuis `~/projets/OrientIA`.
+- §4 : base `8f1827b322de` et manifeste `92e07de8aade` dans `base_c_20261013_v2j/` (22:33) ; témoin conforme.
+- §5 : variable `ORIENTIA_BASE_C_PATH` en `--skip-deploys` (22:36) puis merge de #271 `4f632b4f` ; déploiement
+  `1cc32b76` SUCCESS à 22:40. `ee35e506` sera retiré par Railway.
+- §6 : /health 9/9 contre `docs/prod/empreintes_attendues.json` de main (v2l, d10e3f72768e, e1c46652af9e,
+  8f1827b322de / 8b2cd7faadd4, d23a444806cd), `mistral_cle` actif ; canary run 38464728662 vert ; 3 tours réels
+  (`results/demo/2026-10-13-v2l-prod-temoins/reponses.json`) : crise court-circuitée, texte du v1, 0 USD ; ordinaire
+  sans encart, 0,055762 USD ; aide (MAL-02) avec encart complet en fin et `done.aide` léger/complet/fin, 0,039813 USD.
+  Total 0,095575 USD sur 0,40. /health après : 0 écart.
+- Gate Mistral fermé : `ORIENTIA_GATES_LEVES` non posée.
+
+## 13/10/2026, ~20h30 Paris : GO PROD de Matteo (12398), procédure v2l ÉCRITE et témoins à sec joués, AUCUN geste de prod (remplacé par l'entrée ci-dessus)
 
 **Suite : relecture de la procédure par Jarvis, puis exécution à partir du §1 de `docs/v2/PROCEDURE-prod-v2l.md`.**
 
