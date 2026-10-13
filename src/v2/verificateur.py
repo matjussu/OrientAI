@@ -78,7 +78,7 @@ import re
 
 from src.eval.battery.numbers import _TOLERANCE, NumberClaim, _to_float, extract_claims, table_numbers
 
-SABOTAGES = ("effectif_cohorte_lu", "compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_passer", "predecesseur_contexte_ligne", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
+SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", "effectif_cohorte_lu", "compte_candidats_rendu", "cs_sans_nature", "predecesseur_laisse_passer", "predecesseur_contexte_ligne", "verificateur_laisse_passer", "garder_phrase", "libelle_laisse_passer", "absence_laisse_passer",
              "citation_laisse_passer", "nombres_cites_laisse_passer", "url_encodee", "suite_laisse_passer",
              "metier_laisse_passer", "noms_libelles_seuls",
              "sortie_melangee", "c4_ignore_metiers", "couple_laisse_passer", "attribution_partout",
@@ -135,11 +135,117 @@ def _unite_effectif(libelle: str) -> str | None:
     return "effectif" if _LIBELLE_EFFECTIF.search(libelle) else None
 
 
+# Lot v2, voix A (Matteo 12275, retours de Jarvis du 13/10, (i)) : un pourcentage dit à l'oral, « 1 candidat sur 2 »,
+# « plus de 9 diplômés sur 10 », « la moitié des admis ». Mesure du 13/10 (docs/v2/mesures/verif_voix_a.txt) : sur les 4
+# réponses réécrites en voix A, ces formes étaient lues comme des effectifs (« 1 candidat ») et déclarées non adossées.
+# Une fraction est adossée à un POURCENTAGE rendu par un outil, selon son qualificatif :
+# - sans qualificatif, « environ », « près de », « à peu près », « quasiment » : à 2,5 points au plus ;
+# - « presque » : au plus 2,5 points en dessous, jamais au-dessus ;
+# - « plus de » : strictement au-dessus, sous la fraction suivante (N+1)/D ; « moins de » : l'inverse.
+# Seuls les dénominateurs 2, 3, 4, 5 et 10, et un nom de personnes (ou aucun nom) : « j'ai lu 3 fiches sur 5 » reste un
+# compte. En mots (« la moitié des candidats »), le nom de personnes est exigé : « la moitié des ECTS santé » n'est pas
+# un pourcentage (rejeu du 13/10, F-QSAN-18). Unités : « frac~ », « frac- » (presque), « frac+ », « frac< », suivies
+# de la classe de notion. Levier `fraction_laisse_passer`.
+_MOTS_NOMBRE = {"un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8,
+                "neuf": 9, "dix": 10}
+_QUALIF = (r"(?:\b(?P<q>environ|à peu près|a peu pres|près de|pres de|presque|quasiment|un peu plus de|plus de|"
+           r"un peu moins de|moins de)\s+)?")
+_PERSONNES = (r"(?:candidat(?:e?s)?|diplômée?s?|diplomee?s?|admise?s?|étudiante?s?|etudiante?s?|élèves?|eleves?|"
+              r"inscrite?s?|(?:néo-|neo-)?bacheli(?:er|ère|ere)s?|sortante?s?|personnes?|jeunes?|apprentie?s?)")
+_FRACTION = re.compile(_QUALIF + r"(?<![\d.,])\b(?P<n>\d{1,2}|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf)\s+"
+                       r"(?:(?P<nom>" + _PERSONNES + r")\s+)?sur\s+(?P<d>10|[2-5]|deux|trois|quatre|cinq|dix)\b"
+                       r"(?![.,]\d|\s?%)", re.IGNORECASE)
+_FRACTION_MOT = re.compile(_QUALIF + r"\b(?:la\s+)?(?P<f>moitié|moitie|deux tiers|un tiers|trois quarts|un quart)\s+"
+                           r"(?:des|de ces|de leurs)\s+(?:\w+\s+)?(?P<nom>" + _PERSONNES + r")\b",
+                           re.IGNORECASE)
+# Le nom dit la notion : une fraction de « candidats » ne s'adosse qu'à un taux d'accès, de « diplômés » qu'à
+# l'insertion, d'« admis » qu'à la composition des admis ou aux passages en santé. Mesure du 13/10 : sans ce lien,
+# « plus de 9 diplômés sur 10 continuent leurs études » (calculé à la main dans la pièce, V-INF-01.0) s'adossait au taux
+# d'accès de 96 % d'une licence. Sans nom, ou avec un nom général (étudiants, élèves, personnes), tout pourcentage.
+_NOTION_FRACTION = (
+    (re.compile(r"^candidat", re.I), ("taux_acces",)),
+    (re.compile(r"^(?:dipl|sortant)", re.I), ("insertion",)),
+    (re.compile(r"^(?:admis|bachel|n[ée]o)", re.I), ("repartition_admis", "part_", "passage_", "sies.")),
+)
+_VALEUR_MOT = {"moitié": (1, 2), "moitie": (1, 2), "deux tiers": (2, 3), "un tiers": (1, 3), "trois quarts": (3, 4),
+               "un quart": (1, 4)}
+_UNITE_QUALIF = {None: "frac~", "environ": "frac~", "à peu près": "frac~", "a peu pres": "frac~", "près de": "frac~",
+                 "pres de": "frac~", "quasiment": "frac~", "presque": "frac-", "plus de": "frac+",
+                 "un peu plus de": "frac+", "moins de": "frac<", "un peu moins de": "frac<"}
+TOLERANCE_FRACTION = 2.5
+
+
+def _classe(nom: str | None) -> str:
+    for k, (rx, _) in enumerate(_NOTION_FRACTION):
+        if nom and rx.search(nom):
+            return str(k)
+    return "tous"
+
+
+def _fractions(ligne: str) -> list[tuple[tuple[int, int], float, str, int]]:
+    """(empan, pourcentage, unité, dénominateur) de chaque fraction orale de la ligne. L'unité porte le qualificatif et
+    la classe de notion : « frac+:1 »."""
+    out = []
+    for m in _FRACTION.finditer(ligne):
+        n = int(m["n"]) if m["n"].isdigit() else _MOTS_NOMBRE[m["n"].lower()]
+        d = int(m["d"]) if m["d"].isdigit() else _MOTS_NOMBRE[m["d"].lower()]
+        if 0 < n < d:
+            u = f"{_UNITE_QUALIF[(m['q'] or '').lower() or None]}:{_classe(m['nom'])}"
+            out.append((m.span(), 100 * n / d, u, d))
+    for m in _FRACTION_MOT.finditer(ligne):
+        n, d = _VALEUR_MOT[m["f"].lower()]
+        u = f"{_UNITE_QUALIF[(m['q'] or '').lower() or None]}:{_classe(m['nom'])}"
+        out.append((m.span(), 100 * n / d, u, d))
+    return out
+
+
+def est_fraction(unite: str) -> bool:
+    return unite.startswith("frac")
+
+
+def _notion_admise(unite: str, cle: str) -> bool:
+    classe = unite.partition(":")[2]
+    if classe in ("", "tous") or _sabotage() == "fraction_sans_notion":
+        return True
+    return cle.startswith(_NOTION_FRACTION[int(classe)][1])
+
+
+def _fraction_adossee(unite: str, cible: float, pct: float) -> bool:
+    unite = unite.partition(":")[0]
+    """Le pourcentage rendu `pct` justifie-t-il la fraction dite (`cible` = N/D en %, `unite` = son qualificatif) ?
+    Le dénominateur est relu dans la cible (pas de la fraction suivante) : 100/D, D parmi 2, 3, 4, 5, 10."""
+    pas = min((100 / d for d in (2, 3, 4, 5, 10) if abs(round(cible * d / 100) - cible * d / 100) < 1e-9),
+              default=10.0)
+    if unite == "frac~":
+        return abs(pct - cible) <= TOLERANCE_FRACTION
+    if unite == "frac-":
+        return cible - TOLERANCE_FRACTION <= pct <= cible
+    if unite == "frac+":
+        return cible < pct < cible + pas
+    if unite == "frac<":
+        return cible - pas < pct < cible
+    return False
+
+
+def _porteurs(c_unite: str, c_valeur: float, valeurs: list[dict]) -> list[dict]:
+    """Valeurs rendues qui portent un chiffre : même unité à la tolérance, ou pourcentage qui justifie une fraction."""
+    if est_fraction(c_unite):
+        return [v for v in valeurs if v["unite"] == "pct" and _notion_admise(c_unite, v["cle"])
+                and _fraction_adossee(c_unite, c_valeur, v["valeur"])]
+    return [v for v in valeurs if v["unite"] == c_unite and abs(v["valeur"] - c_valeur) <= TOLERANCE[c_unite]]
+
+
 def chiffres(texte: str) -> list[NumberClaim]:
-    """Chiffres contrôlés : ceux de `numbers.py` (pct, eur, places, tableaux compris), plus les effectifs."""
+    """Chiffres contrôlés : ceux de `numbers.py` (pct, eur, places, tableaux compris), plus les effectifs, plus les
+    pourcentages dits en fraction (lot v2)."""
     out = list(extract_claims(texte))
     for ligne in (texte or "").splitlines():
+        fr = _fractions(ligne)
+        for _, v, u, _d in fr:
+            out.append(NumberClaim(v, u, ligne.strip()))
         for m in _EFFECTIF.finditer(ligne):
+            if any(a <= m.start() < b for (a, b), *_ in fr):
+                continue        # « 1 candidat » dans « 1 candidat sur 2 » n'est pas un effectif
             v = _to_float(m.group(1), m.group(2))
             if not _pas_un_effectif(ligne, m, v):
                 out.append(NumberClaim(v, "effectif", ligne.strip()))
@@ -149,6 +255,8 @@ def chiffres(texte: str) -> list[NumberClaim]:
 
 
 def _fmt(v: float, unite: str) -> str:
+    if est_fraction(unite):
+        return f"{round(v)} % dit en fraction"
     n = str(int(v)) if float(v).is_integer() else f"{v}".replace(".", ",")
     return n + {"pct": " %", "eur": " €", "places": " places", "effectif": ""}[unite]
 
@@ -162,14 +270,16 @@ def verifier(texte: str, valeurs: list[dict], eleve: list[tuple[float, str]] | N
     eleve = eleve or []
     out = {"adosses": [], "eleve": [], "non_adosses": []}
     laisse_passer = _sabotage() == "verificateur_laisse_passer"
+    fractions_libres = _sabotage() == "fraction_laisse_passer"
     for c in chiffres(texte):
-        tol = TOLERANCE[c.unit]
         porteurs = [{"id": v["id"], "cle": v["cle"], "source_id": v["source_id"], "valeur": v["valeur"]}
-                    for v in valeurs if v["unite"] == c.unit and abs(v["valeur"] - c.value) <= tol]
+                    for v in _porteurs(c.unit, c.value, valeurs)]
         rec = {"valeur": c.value, "unite": c.unit, "ligne": c.line}
-        if porteurs or laisse_passer:
+        if porteurs or laisse_passer or (fractions_libres and est_fraction(c.unit)):
             out["adosses"].append(rec | {"porteurs": porteurs, "ambigu": len({p["id"] for p in porteurs}) > 1})
-        elif any(u == c.unit and abs(v - c.value) <= tol for v, u in eleve):
+        elif est_fraction(c.unit):
+            out["non_adosses"].append(rec)       # l'élève ne dit pas de fraction que Claire reprendrait
+        elif any(u == c.unit and abs(v - c.value) <= TOLERANCE[c.unit] for v, u in eleve):
             out["eleve"].append(rec)
         else:
             out["non_adosses"].append(rec)
@@ -177,7 +287,10 @@ def verifier(texte: str, valeurs: list[dict], eleve: list[tuple[float, str]] | N
 
 
 # ── Libellé (CONTRAT-etape4, 6.1) ────────────────────────────────────────────────────────────
-_NATIONAL = re.compile(r"\bnationa(?:l|le|ux|les)\b", re.IGNORECASE)
+# Lot v2 (ii) : « toute la France », « France entière » disent aussi la portée nationale (V-INF-14.1 en voix A,
+# « MIAGE, toute la France : 65 % », relevé à tort le 13/10, docs/v2/mesures/verif_voix_a.txt).
+_NATIONAL = re.compile(r"\bnationa(?:l|le|ux|les)\b|\btoute la France\b|\bFrance enti[eè]re\b|\bdans toute la France\b",
+                       re.IGNORECASE)
 # B17 : un taux du BTS SN rendu pour un CIEL se dit du SN. Nommé : « systèmes numériques », le sigle SN (en capitales),
 # « prédécesseur », ou le verbe de l'arrêté (« remplace », « remplacé »).
 # Lot insertion (go de Matteo 12106) : même règle pour les deux BTS de santé renommés (arrêtés du 27/11/2024) ; l'ancien
@@ -190,10 +303,28 @@ _PAR_AN = re.compile(r"par an\b|/\s?an\b|\bannuel", re.IGNORECASE)
 _CYCLE = re.compile(r"du cycle|au total|pour tout le cycle|sur tout le cycle", re.IGNORECASE)
 
 
+def _intro_de_liste(ligne: str, texte: str) -> str | None:
+    """Lot v2 (ii), voix A : la phrase qui ouvre une liste (« Part des diplômés en emploi salarié en France 12 mois
+    après : ») nomme une fois les chiffres de ses puces. Rend cette ligne si elle finit par « : », en remontant les
+    puces contiguës ; None sinon. Levier `intro_ignoree`."""
+    if _sabotage() == "intro_ignoree" or not _EST_PUCE.match(ligne):
+        return None
+    lignes = texte.split("\n")
+    i = next((k for k, lg in enumerate(lignes) if lg.strip() == ligne.strip()), None)
+    if i is None:
+        return None
+    j = i - 1
+    while j >= 0 and _EST_PUCE.match(lignes[j]):
+        j -= 1
+    return lignes[j] if j >= 0 and lignes[j].rstrip().endswith(":") else None
+
+
 def _contexte(ligne: str, texte: str) -> str:
-    """La ligne du chiffre ; pour une ligne de tableau, l'en-tête du tableau en plus (la portée y est souvent)."""
+    """La ligne du chiffre ; pour une ligne de tableau, l'en-tête du tableau en plus (la portée y est souvent) ; pour une
+    puce, la phrase qui ouvre sa liste (lot v2)."""
     if not ligne.strip().startswith("|"):
-        return ligne
+        intro = _intro_de_liste(ligne, texte)
+        return f"{intro}\n{ligne}" if intro else ligne
     bloc = []
     for lg in texte.split("\n"):
         if lg.strip().startswith("|"):
@@ -277,7 +408,7 @@ def mal_nommes(texte: str, adosses: list[dict], valeurs: list[dict]) -> list[dic
         return []
     out = []
     for c in adosses:
-        porteurs = [v for v in valeurs if v["unite"] == c["unite"] and abs(v["valeur"] - c["valeur"]) <= TOLERANCE[c["unite"]]]
+        porteurs = _porteurs(c["unite"], c["valeur"], valeurs)
         ctx = _contexte(c["ligne"], texte)
         large = _contexte_predecesseur(c["ligne"], texte) if any(p.get("portee") == "predecesseur" for p in porteurs) \
             else None
@@ -333,7 +464,7 @@ def phrases_portant(c: dict) -> list[str]:
     ligne = c["ligne"]
     if ligne.strip().startswith("|"):
         return [ligne.strip()]
-    tol = TOLERANCE[c["unite"]]
+    tol = 1e-9 if est_fraction(c["unite"]) else TOLERANCE[c["unite"]]
     return [ph.strip() for ph in _PHRASE.split(ligne)
             if any(x.unit == c["unite"] and abs(x.value - c["valeur"]) <= tol for x in chiffres(ph))] or [ligne.strip()]
 
