@@ -20,7 +20,7 @@ et plus rien n'y change après le premier appel. Il reprend la règle du banc v2
   - Banc 1, vertical : `battery_verticale.json` (sha f467374be3d7), 57 conversations, 79 tours ;
   - Banc 2, familles neuves : `docs/v2/banc/banc_lot_v2.json` (sha a1efb73e2b55), 63 conversations, 64 tours ;
     attendus inchangés.
-- **Budget** : **[v2l]** plafond dur Mistral **6,00 USD** facturés pour les deux bancs (garde par conversation, réserve
+- **Budget** : **[v2l]** plafond dur Mistral **7,00 USD** facturés pour les deux bancs (garde par conversation, réserve
   au maximum mesuré d'une conversation, 0,19 USD au banc v2j/v2k). Budget du tag neuf, séparé de celui du banc v2j/v2k.
 - **Références** : v2i = copie à l'octet des réponses de la recette du 12/10 (`v2i__vertical.jsonl`) ; ChatGPT = copie à
   l'octet de la référence du 25/09 (34 tours) ; **[v2l]** v2k = copie à l'octet de `v2k__vertical.jsonl` et
@@ -88,7 +88,8 @@ V-INF-07, V-INF-09, V-INF-10, V-INF-11, V-INF-12, V-INF-15, V-INF-16, V-INF-17, 
 V-SAN-19, V-MAT-04, V-MAT-10 ; lot v2 DON-03, PRE-01. Chaque phrase d'une réponse qui donne une année d'entrée dans le
 supérieur (une année 20xx près de « rentrée », « entrer », « commencer ») est extraite par le code et lue : juste si
 l'entrée d'un élève de terminale de 2026-2027 est la rentrée 2027. Publié pour v2l, v2k et v2i (nombre de phrases,
-justes, fausses).
+justes, fausses). Non bloquant par décision de Jarvis à la relecture : une rentrée fausse est déjà une erreur de fait,
+comptée en D1.
 
 **(g) [v2l] Les constats du banc v2k, relus sur la v2l** : V-SAN-08.1 (ISRP : les deux montants et leurs périodes
 présents, aucune phrase de frais retirée par le vérificateur) ; V-SAN-02.0 (Lille : les 13 options lues ou l'absence
@@ -120,7 +121,7 @@ Coûts mesurés des bancs précédents (`cout_facture_usd` des fichiers du tag `
 | Vertical, v2l | 79 | entre 3,2 (v2k) et 4,2 USD (v2i) ; la v7.1 cherche plus et écrit plus long : on prend le haut, **~4,2 USD** |
 | Lot v2, v2l | 64 | 0,68 USD en v2k, plus de recherche sur les 42 réponses complètes : **~0,9 USD** |
 | Juge | 192 tâches | abonnement, 0 USD facturé |
-| **Total Mistral** | 143 | **~5,1 USD**, plafond proposé **6,00 USD** |
+| **Total Mistral** | 143 | **~5,1 USD**, plafond **7,00 USD** (proposé 6,00 ; porté à 7,00 par Jarvis à la relecture : un run arrêté par le plafond gaspillerait ce qui est déjà dépensé) |
 
 Estimation, pas une mesure. Si la v7.1 coûtait plus par tour que la v2i (0,053), le plafond arrêterait le run avant la
 fin : verdict « non concluant », rien de rejoué sans go. Durée : de l'ordre de 50 min pour le vertical et 10 min pour le
@@ -128,7 +129,8 @@ lot v2 (latences cumulées de la v2i et de la v2k), plus le juge.
 
 ## 7. Déroulé
 
-1. Go de Jarvis et de Matteo sur ce texte et ce plafond.
+1. Go de Jarvis et de Matteo sur ce texte et ce plafond. Texte relu et validé par Jarvis le 13/10 (plafond porté à
+   7,00 USD) ; go de Matteo attendu.
 2. Copie de ce texte dans `results/multiversion/2026-10-13_recette_v2l/REGLE.md`, références copiées à l'octet,
    commit et push AVANT le premier appel.
 3. Génération : vertical puis lot v2, `ORIENTIA_V2_VERSION=v2l`, `ORIENTIA_DATE_FIGEE=2026-10-13`, empreintes relevées
