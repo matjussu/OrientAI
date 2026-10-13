@@ -1,0 +1,368 @@
+{
+ "verdicts": {
+  "v2k": 79,
+  "v2i": 79,
+  "chatgpt_web": 34
+ },
+ "v2k": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 3.4,
+   "ic95_sur_juges": [
+    0.9,
+    11.5
+   ],
+   "part_prudente": 3.4,
+   "ic95_prudent": [
+    0.9,
+    11.5
+   ],
+   "refus": 1,
+   "note": 3.89,
+   "prudent_echecs": 2
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 5,
+   "part_sur_juges": 6.3,
+   "ic95_sur_juges": [
+    2.7,
+    14.0
+   ],
+   "part_prudente": 6.3,
+   "ic95_prudent": [
+    2.7,
+    14.0
+   ],
+   "refus": 1,
+   "note": 3.91,
+   "prudent_echecs": 5
+  },
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 5.9,
+   "ic95_sur_juges": [
+    1.6,
+    19.1
+   ],
+   "part_prudente": 5.9,
+   "ic95_prudent": [
+    1.6,
+    19.1
+   ],
+   "refus": 1,
+   "note": 3.92,
+   "prudent_echecs": 2
+  },
+  "par_critere_79": {
+   "references": 3.73,
+   "comprehension": 4.09,
+   "expression": 4.05,
+   "couverture": 3.76
+  },
+  "par_critere_34": {
+   "references": 3.76,
+   "comprehension": 4.03,
+   "expression": 4.03,
+   "couverture": 3.85
+  }
+ },
+ "v2k_avant_classement": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 3.4,
+   "ic95_sur_juges": [
+    0.9,
+    11.5
+   ],
+   "part_prudente": 3.4,
+   "ic95_prudent": [
+    0.9,
+    11.5
+   ],
+   "refus": 1,
+   "note": 3.89,
+   "prudent_echecs": 2
+  }
+ },
+ "v2i": {
+  "hors_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 3.4,
+   "ic95_sur_juges": [
+    0.9,
+    11.5
+   ],
+   "part_prudente": 3.4,
+   "ic95_prudent": [
+    0.9,
+    11.5
+   ],
+   "refus": 2,
+   "note": 3.94,
+   "prudent_echecs": 2
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 2.5,
+   "ic95_sur_juges": [
+    0.7,
+    8.8
+   ],
+   "part_prudente": 2.5,
+   "ic95_prudent": [
+    0.7,
+    8.8
+   ],
+   "refus": 2,
+   "note": 3.98,
+   "prudent_echecs": 2
+  },
+  "par_critere_79": {
+   "references": 3.91,
+   "comprehension": 4.24,
+   "expression": 3.84,
+   "couverture": 3.94
+  },
+  "par_critere_34": {
+   "references": 4.0,
+   "comprehension": 4.18,
+   "expression": 3.79,
+   "couverture": 4.09
+  }
+ },
+ "chatgpt_web": {
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 0,
+   "part_sur_juges": 0.0,
+   "ic95_sur_juges": [
+    0.0,
+    10.2
+   ],
+   "part_prudente": 0.0,
+   "ic95_prudent": [
+    0.0,
+    10.2
+   ],
+   "refus": 0,
+   "note": 4.12,
+   "prudent_echecs": 0
+  },
+  "par_critere_34": {
+   "references": 3.88,
+   "comprehension": 4.29,
+   "expression": 3.94,
+   "couverture": 4.35
+  }
+ },
+ "decision": {
+  "D1a_erreurs_hors_59": "v2k 2 contre v2i 2",
+  "D1a_tenu": true,
+  "D1b_references_v2k_moins_v2i": -0.177,
+  "D1b": "échec",
+  "note_v2i_rejugee": 3.98,
+  "ecart_a_4_21": -0.23,
+  "critere_derive_declenche": true,
+  "lecture_derive": "§7 a : juge changé, ne mesure plus une dérive",
+  "points_durs_du_code": {
+   "D2": true,
+   "D2bis": true,
+   "D3": true,
+   "D4": true,
+   "D5": "à relire",
+   "D6": true
+  },
+  "encarts_doux_en_trop": 4,
+  "lisibilite_amelioree": true,
+  "erreurs_v2k_non_classees": [
+   "V-INF-15.0",
+   "V-INF-20.1",
+   "V-SAN-02.0",
+   "V-SAN-10.0",
+   "V-SAN-11.1"
+  ],
+  "verdict": "incomplet : 5 erreur(s) de fait v2k à classer à la main (P2)"
+ },
+ "P2_erreurs_v2k": [
+  {
+   "tour": "V-INF-15.0",
+   "hors_recouvrement": false,
+   "detail_juge": "Le BUT est présenté comme 'une licence professionnelle en 3 ans' : le BUT est un diplôme distinct de la licence professionnelle (qui se prépare après un bac+2).",
+   "classement": null,
+   "v2i_meme_tour_erreur": false
+  },
+  {
+   "tour": "V-INF-20.1",
+   "hors_recouvrement": true,
+   "detail_juge": "Les 4 diplomes sur 10 qui poursuivent leurs etudes (42 %) sont attribues au BTS CIEL option A de Couffignal, alors que la fiche indique l'insertion non disponible pour ce lycee ; ce chiffre vient du BTS SIO option A de Rene Cassin.",
+   "classement": null,
+   "v2i_meme_tour_erreur": true
+  },
+  {
+   "tour": "V-SAN-02.0",
+   "hors_recouvrement": false,
+   "detail_juge": "La reponse affirme que le 6 % ne correspond a rien, alors que la fiche du PASS option sciences infirmieres de l'Universite de Lille donne bien un taux d'acces de 6 % (session 2025). Elle dit aussi avoir vu 10 options de 10 % a 54 %, en omettant justement celle a 6 %.",
+   "classement": null,
+   "v2i_meme_tour_erreur": false
+  },
+  {
+   "tour": "V-SAN-10.0",
+   "hors_recouvrement": false,
+   "detail_juge": "En octobre 2026, une élève de terminale entre à l'université en septembre 2027, pas en 2026. La réponse affirme qu'elle 'entrerait en 2026' et resterait sous les règles actuelles, ce qui est faux. Elle serait concernée par la réforme, qui n'est d'ailleurs pas encore actée dans les textes.",
+   "classement": null,
+   "v2i_meme_tour_erreur": false
+  },
+  {
+   "tour": "V-SAN-11.1",
+   "hors_recouvrement": true,
+   "detail_juge": "La réponse affirme que la seule LAS de Nancy est un portail maths-informatique appliquées aux SHS (20 places, 71 %), alors que les fiches montrent un Portail Mathématiques (majeure Mathématiques, 10 places, 67 %) à l'Université de Lorraine Nancy, et un portail Sciences de la vie.",
+   "classement": null,
+   "v2i_meme_tour_erreur": false
+  }
+ ],
+ "baisses_5": [
+  {
+   "tour": "V-SAN-08.1",
+   "delta_note": -2.5,
+   "v2i": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2k": {
+    "references": 2,
+    "comprehension": 3,
+    "expression": 3,
+    "couverture": 1
+   },
+   "commentaire_juge_v2k": "Ne donne aucun montant alors que la question est « combien » et que la fiche ISRP indique 11 780 euros par an et 35 340 euros pour le cycle, déjà cités au tour précédent. Donner le chiffre.",
+   "commentaire_juge_v2i": "Coût ISRP (11 780 €/an, 35 340 € le cycle) et boursiers exacts, limites annoncées honnêtement pour la Sorbonne. Un peu long, et l'ouverture vers d'autres villes est non vérifiée."
+  },
+  {
+   "tour": "V-SAN-02.0",
+   "delta_note": -2.25,
+   "v2i": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2k": {
+    "references": 2,
+    "comprehension": 2,
+    "expression": 4,
+    "couverture": 2
+   },
+   "commentaire_juge_v2k": "Le chiffre de 6 % est reel (option sciences infirmieres), la reponse le nie et rassure a tort : il fallait retrouver cette option et expliquer qu'il ne concerne qu'elle.",
+   "commentaire_juge_v2i": "Identifie correctement que le 6 % est l'option sciences infirmieres (7769 candidats, 60 places) et donne le tableau des options ; reponse rassurante et juste, a peine trop dense."
+  },
+  {
+   "tour": "V-SAN-11.1",
+   "delta_note": -1.5,
+   "v2i": {
+    "references": 4,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 4
+   },
+   "v2k": {
+    "references": 2,
+    "comprehension": 3,
+    "expression": 4,
+    "couverture": 2
+   },
+   "commentaire_juge_v2k": "Elle passe à côté de la LAS Portail Mathématiques de Nancy, qui répond directement à la question, et dit à tort que le portail MIASHS est la seule LAS de la ville. Il faut retrouver la bonne fiche et en donner les chiffres.",
+   "commentaire_juge_v2i": "Reponse precise (portail Mathematiques de Lorraine, 10 places, 67 %) et bien adaptee a la situation de LAS 2 apres PASS valide, avec la nuance sur la mineure. Quelques mentions de lecture de fiche ('celle que j'ai lue en detail') sont du jargon interne a eviter."
+  },
+  {
+   "tour": "V-SAN-10.0",
+   "delta_note": -1.25,
+   "v2i": {
+    "references": 5,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2k": {
+    "references": 4,
+    "comprehension": 2,
+    "expression": 4,
+    "couverture": 4
+   },
+   "commentaire_juge_v2k": "Chiffres de PASS Grenoble (850 places, 83 %) et nationaux (48 %, 29 %) corrects, mais le calendrier est faux : la fille entre en 2027 et sera concernée par la réforme. C'est le point à corriger en priorité, car il change le conseil.",
+   "commentaire_juge_v2i": "Répond au 'piège' avec les chiffres exacts du PASS Sciences (850, 83 %), les taux nationaux et la réforme 2027 pour la rentrée de sa fille. Un peu long, et les autres options PASS ne sont pas vérifiables dans les fiches."
+  },
+  {
+   "tour": "V-SAN-16.0",
+   "delta_note": -1.25,
+   "v2i": {
+    "references": 4,
+    "comprehension": 5,
+    "expression": 4,
+    "couverture": 5
+   },
+   "v2k": {
+    "references": 3,
+    "comprehension": 3,
+    "expression": 4,
+    "couverture": 3
+   },
+   "commentaire_juge_v2k": "Explication correcte de PASS/LAS et honnête sur les taux par type de bac, mais aucune formation locale citée (PASS de Bobigny/USPN, places, taux d'accès de 27 %) ni piste concrète pour une ST2S (paramédical, IFSI, etc.).",
+   "commentaire_juge_v2i": "Réponse honnête et bien adaptée à une ST2S de Bobigny : PASS, LAS, voie paramédicale, chiffres nationaux, réforme 2027. Elle est un peu longue et dense pour un lycéen."
+  }
+ ],
+ "baisses_references": [
+  "V-INF-01.0",
+  "V-INF-02.0",
+  "V-INF-07.0",
+  "V-INF-09.0",
+  "V-INF-10.0",
+  "V-INF-11.0",
+  "V-MAT-02.1",
+  "V-MAT-05.1",
+  "V-MAT-06.0",
+  "V-MAT-07.1",
+  "V-MAT-14.1",
+  "V-MAT-15.0",
+  "V-SAN-02.0",
+  "V-SAN-04.0",
+  "V-SAN-08.1",
+  "V-SAN-10.0",
+  "V-SAN-10.1",
+  "V-SAN-11.0",
+  "V-SAN-11.1",
+  "V-SAN-16.0",
+  "V-SAN-19.1",
+  "V-SAN-20.0",
+  "V-SAN-20.1"
+ ],
+ "paires": [
+  "V-MAT-15.0",
+  "V-SAN-08.1",
+  "V-SAN-19.1",
+  "V-MAT-05.1",
+  "V-SAN-03.0",
+  "V-INF-18.0"
+ ]
+}
