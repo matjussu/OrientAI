@@ -1,0 +1,573 @@
+{
+ "methode": "Audit 2 (ordre 2026-10-13-1018) : lisibilité des réponses par profil (lycéen, étudiant, parent). Lecture seule, aucun\nmodèle. Rejouable :\n\n    python3 docs/forme/audits_2026-10-13/lisibilite.py\n\nMéthode, écrite avant la mesure :\n- corpus : banc de recette v2i du 12-13/10 (`results/multiversion/2026-10-12_recette_v2i/`), réponse archivée `answer`\n  (le texte que le back envoie, avant le rendu du front : voir l'audit 4) ; v2i = 79 tours, chatgpt_web = 34 tours ;\n  profil = champ `persona` du banc ;\n- texte mesuré : le corps de la réponse, bloc final « Sources » retiré et compté à part ; liens markdown réduits à leur\n  libellé, liens dont le libellé est un nom de domaine (« (uca.fr) », ChatGPT) retirés, URL nues retirées, marques de\n  gras et de titre retirées, apostrophe typographique ramenée à l'apostrophe droite (correctifs du 13/10 après contrôle\n  de l'instrument : sans eux, le jargon de ChatGPT était sous-compté et ses phrases raccourcies) ;\n- unités : mot = suite de lettres ou de chiffres ; phrase = segment clos par . ! ? ou par une fin de ligne (une puce est\n  une phrase) ; phrase longue = plus de 30 mots ;\n- structure : titres (ligne qui commence par # ou ligne entière en gras), puces, lignes de tableau ;\n- densité de chiffres : nombres (dont pourcentages) pour 100 mots ;\n- jargon, deux listes fermées écrites avant la mesure : MÉTA (l'outil parle de lui-même) et STAT (vocabulaire des\n  statistiques Parcoursup, MonMaster, InserSup) ; occurrences pour 1 000 mots ;\n- adresse : marques de tutoiement contre vouvoiement ;\n- note « expression » du juge et commentaires du juge qui parlent de longueur ou de jargon (motifs fermés ci-dessous) ;\n- ton : les deux premiers mots de la réponse (ouverture), et les tirets longs pour 1 000 mots.\n",
+ "mediane_sauf_mention": true,
+ "par_profil": {
+  "v2i": {
+   "lyceen": {
+    "n": 58,
+    "mots": 370.0,
+    "mots_par_phrase": 19.58,
+    "p90_phrase": 33.0,
+    "part_phrases_longues": 0.18,
+    "titres": 2.0,
+    "puces": 5.0,
+    "lignes_tableau": 0.0,
+    "lignes_sources": 1.0,
+    "chiffres_pour_100_mots": 6.89,
+    "meta_pour_1000": 2.85,
+    "stat_pour_1000": 23.31,
+    "expression": 4.0,
+    "mots_moyenne": 386,
+    "expression_moyenne": 4.19,
+    "ouvertures": [
+     [
+      "bonne nouvelle",
+      10
+     ],
+     [
+      "oui c'est",
+      4
+     ],
+     [
+      "bien noté",
+      3
+     ],
+     [
+      "non c'est",
+      3
+     ],
+     [
+      "oui le",
+      2
+     ],
+     [
+      "bonne question",
+      2
+     ]
+    ],
+    "tirets_longs_pour_1000": 6.59,
+    "mots_max": 717,
+    "tours_vouvoiement": 0,
+    "juge_parle_de_longueur": 7,
+    "juge_parle_de_jargon": 4
+   },
+   "etudiant": {
+    "n": 13,
+    "mots": 397,
+    "mots_par_phrase": 21.19,
+    "p90_phrase": 35,
+    "part_phrases_longues": 0.21,
+    "titres": 2,
+    "puces": 4,
+    "lignes_tableau": 0,
+    "lignes_sources": 2,
+    "chiffres_pour_100_mots": 5.7,
+    "meta_pour_1000": 5.04,
+    "stat_pour_1000": 16.82,
+    "expression": 4,
+    "mots_moyenne": 398,
+    "expression_moyenne": 3.77,
+    "ouvertures": [
+     [
+      "oui pour",
+      1
+     ],
+     [
+      "oui et",
+      1
+     ],
+     [
+      "réponse courte",
+      1
+     ],
+     [
+      "je n'ai",
+      1
+     ],
+     [
+      "oui c'est",
+      1
+     ],
+     [
+      "non tu",
+      1
+     ]
+    ],
+    "tirets_longs_pour_1000": 9.35,
+    "mots_max": 763,
+    "tours_vouvoiement": 0,
+    "juge_parle_de_longueur": 2,
+    "juge_parle_de_jargon": 1
+   },
+   "parent": {
+    "n": 8,
+    "mots": 428.5,
+    "mots_par_phrase": 20.79,
+    "p90_phrase": 32.0,
+    "part_phrases_longues": 0.18,
+    "titres": 3.0,
+    "puces": 5.5,
+    "lignes_tableau": 0.0,
+    "lignes_sources": 1.5,
+    "chiffres_pour_100_mots": 4.94,
+    "meta_pour_1000": 2.95,
+    "stat_pour_1000": 3.52,
+    "expression": 4.0,
+    "mots_moyenne": 408,
+    "expression_moyenne": 4,
+    "ouvertures": [
+     [
+      "bonjour bonne",
+      2
+     ],
+     [
+      "sur le",
+      1
+     ],
+     [
+      "oui et",
+      1
+     ],
+     [
+      "non ce",
+      1
+     ],
+     [
+      "non pas",
+      1
+     ],
+     [
+      "voilà ce",
+      1
+     ]
+    ],
+    "tirets_longs_pour_1000": 10.23,
+    "mots_max": 531,
+    "tours_vouvoiement": 8,
+    "juge_parle_de_longueur": 3,
+    "juge_parle_de_jargon": 1
+   },
+   "tous": {
+    "n": 79,
+    "mots": 383,
+    "mots_par_phrase": 20.11,
+    "p90_phrase": 33,
+    "part_phrases_longues": 0.18,
+    "titres": 2,
+    "puces": 5,
+    "lignes_tableau": 0,
+    "lignes_sources": 1,
+    "chiffres_pour_100_mots": 6.68,
+    "meta_pour_1000": 2.87,
+    "stat_pour_1000": 20.72,
+    "expression": 4,
+    "mots_moyenne": 390,
+    "expression_moyenne": 4.1,
+    "ouvertures": [
+     [
+      "bonne nouvelle",
+      10
+     ],
+     [
+      "oui c'est",
+      5
+     ],
+     [
+      "bien noté",
+      3
+     ],
+     [
+      "bonne question",
+      3
+     ],
+     [
+      "voilà ce",
+      3
+     ],
+     [
+      "non c'est",
+      3
+     ]
+    ],
+    "tirets_longs_pour_1000": 8.37,
+    "mots_max": 763,
+    "tours_vouvoiement": 8,
+    "juge_parle_de_longueur": 12,
+    "juge_parle_de_jargon": 6
+   }
+  },
+  "chatgpt_web": {
+   "lyceen": {
+    "n": 24,
+    "mots": 306.0,
+    "mots_par_phrase": 16.24,
+    "p90_phrase": 26.0,
+    "part_phrases_longues": 0.07,
+    "titres": 1.0,
+    "puces": 4.5,
+    "lignes_tableau": 0.0,
+    "lignes_sources": 0.0,
+    "chiffres_pour_100_mots": 6.81,
+    "meta_pour_1000": 0.0,
+    "stat_pour_1000": 6.42,
+    "expression": 4.0,
+    "mots_moyenne": 303,
+    "expression_moyenne": 4.12,
+    "ouvertures": [
+     [
+      "oui le",
+      3
+     ],
+     [
+      "oui tu",
+      2
+     ],
+     [
+      "oui l'isrp",
+      2
+     ],
+     [
+      "non ce",
+      2
+     ],
+     [
+      "salut avec",
+      1
+     ],
+     [
+      "franchement avec",
+      1
+     ]
+    ],
+    "tirets_longs_pour_1000": 3.25,
+    "mots_max": 353,
+    "tours_vouvoiement": 0,
+    "juge_parle_de_longueur": 5,
+    "juge_parle_de_jargon": 0
+   },
+   "etudiant": {
+    "n": 5,
+    "mots": 341,
+    "mots_par_phrase": 19.58,
+    "p90_phrase": 33,
+    "part_phrases_longues": 0.15,
+    "titres": 1,
+    "puces": 4,
+    "lignes_tableau": 0,
+    "lignes_sources": 0,
+    "chiffres_pour_100_mots": 6.3,
+    "meta_pour_1000": 0.0,
+    "stat_pour_1000": 0.0,
+    "expression": 4,
+    "mots_moyenne": 339,
+    "expression_moyenne": 4.2,
+    "ouvertures": [
+     [
+      "oui tu",
+      2
+     ],
+     [
+      "tu ne",
+      1
+     ],
+     [
+      "oui si",
+      1
+     ],
+     [
+      "oui c'est",
+      1
+     ]
+    ],
+    "tirets_longs_pour_1000": 0.0,
+    "mots_max": 365,
+    "tours_vouvoiement": 0,
+    "juge_parle_de_longueur": 1,
+    "juge_parle_de_jargon": 0
+   },
+   "parent": {
+    "n": 5,
+    "mots": 325,
+    "mots_par_phrase": 17.76,
+    "p90_phrase": 30,
+    "part_phrases_longues": 0.1,
+    "titres": 3,
+    "puces": 3,
+    "lignes_tableau": 0,
+    "lignes_sources": 0,
+    "chiffres_pour_100_mots": 8.0,
+    "meta_pour_1000": 0.0,
+    "stat_pour_1000": 3.13,
+    "expression": 4,
+    "mots_moyenne": 321,
+    "expression_moyenne": 4.2,
+    "ouvertures": [
+     [
+      "bonjour avec",
+      1
+     ],
+     [
+      "pour un",
+      1
+     ],
+     [
+      "oui la",
+      1
+     ],
+     [
+      "bonjour c'est",
+      1
+     ],
+     [
+      "bonjour vu",
+      1
+     ]
+    ],
+    "tirets_longs_pour_1000": 5.81,
+    "mots_max": 359,
+    "tours_vouvoiement": 3,
+    "juge_parle_de_longueur": 0,
+    "juge_parle_de_jargon": 0
+   },
+   "tous": {
+    "n": 34,
+    "mots": 321.0,
+    "mots_par_phrase": 17.35,
+    "p90_phrase": 26.5,
+    "part_phrases_longues": 0.09,
+    "titres": 1.0,
+    "puces": 3.5,
+    "lignes_tableau": 0.0,
+    "lignes_sources": 0.0,
+    "chiffres_pour_100_mots": 6.71,
+    "meta_pour_1000": 0.0,
+    "stat_pour_1000": 6.11,
+    "expression": 4.0,
+    "mots_moyenne": 311,
+    "expression_moyenne": 4.15,
+    "ouvertures": [
+     [
+      "oui tu",
+      4
+     ],
+     [
+      "oui le",
+      3
+     ],
+     [
+      "oui c'est",
+      2
+     ],
+     [
+      "oui l'isrp",
+      2
+     ],
+     [
+      "non ce",
+      2
+     ],
+     [
+      "salut avec",
+      1
+     ]
+    ],
+    "tirets_longs_pour_1000": 2.93,
+    "mots_max": 365,
+    "tours_vouvoiement": 3,
+    "juge_parle_de_longueur": 6,
+    "juge_parle_de_jargon": 0
+   }
+  }
+ },
+ "communs_34": {
+  "v2i": {
+   "n": 34,
+   "mots": 382.5,
+   "mots_par_phrase": 20.22,
+   "p90_phrase": 34.5,
+   "part_phrases_longues": 0.2,
+   "titres": 2.0,
+   "puces": 6.0,
+   "lignes_tableau": 0.0,
+   "lignes_sources": 1.0,
+   "chiffres_pour_100_mots": 6.82,
+   "meta_pour_1000": 3.44,
+   "stat_pour_1000": 23.21,
+   "expression": 4.0,
+   "mots_moyenne": 381,
+   "expression_moyenne": 4.06,
+   "ouvertures": [
+    [
+     "bonne nouvelle",
+     4
+    ],
+    [
+     "oui c'est",
+     4
+    ],
+    [
+     "bonjour bonne",
+     2
+    ],
+    [
+     "oui et",
+     2
+    ],
+    [
+     "non c'est",
+     2
+    ],
+    [
+     "salut réponse",
+     1
+    ]
+   ],
+   "tirets_longs_pour_1000": 7.34,
+   "mots_max": 535,
+   "tours_vouvoiement": 5,
+   "juge_parle_de_longueur": 4,
+   "juge_parle_de_jargon": 4
+  },
+  "chatgpt_web": {
+   "n": 34,
+   "mots": 321.0,
+   "mots_par_phrase": 17.35,
+   "p90_phrase": 26.5,
+   "part_phrases_longues": 0.09,
+   "titres": 1.0,
+   "puces": 3.5,
+   "lignes_tableau": 0.0,
+   "lignes_sources": 0.0,
+   "chiffres_pour_100_mots": 6.71,
+   "meta_pour_1000": 0.0,
+   "stat_pour_1000": 6.11,
+   "expression": 4.0,
+   "mots_moyenne": 311,
+   "expression_moyenne": 4.15,
+   "ouvertures": [
+    [
+     "oui tu",
+     4
+    ],
+    [
+     "oui le",
+     3
+    ],
+    [
+     "oui c'est",
+     2
+    ],
+    [
+     "oui l'isrp",
+     2
+    ],
+    [
+     "non ce",
+     2
+    ],
+    [
+     "salut avec",
+     1
+    ]
+   ],
+   "tirets_longs_pour_1000": 2.93,
+   "mots_max": 365,
+   "tours_vouvoiement": 3,
+   "juge_parle_de_longueur": 6,
+   "juge_parle_de_jargon": 0
+  }
+ },
+ "parents_v2i": [
+  {
+   "tour": "V-INF-04.0",
+   "question_vous": true,
+   "tu": 0,
+   "vous": 5,
+   "mots": 474,
+   "expression": 4
+  },
+  {
+   "tour": "V-INF-04.1",
+   "question_vous": false,
+   "tu": 0,
+   "vous": 4,
+   "mots": 341,
+   "expression": 4
+  },
+  {
+   "tour": "V-INF-04.2",
+   "question_vous": false,
+   "tu": 0,
+   "vous": 3,
+   "mots": 528,
+   "expression": 4
+  },
+  {
+   "tour": "V-INF-18.0",
+   "question_vous": false,
+   "tu": 0,
+   "vous": 3,
+   "mots": 296,
+   "expression": 4
+  },
+  {
+   "tour": "V-SAN-10.0",
+   "question_vous": false,
+   "tu": 0,
+   "vous": 7,
+   "mots": 531,
+   "expression": 4
+  },
+  {
+   "tour": "V-SAN-10.1",
+   "question_vous": false,
+   "tu": 0,
+   "vous": 3,
+   "mots": 487,
+   "expression": 4
+  },
+  {
+   "tour": "V-MAT-10.0",
+   "question_vous": false,
+   "tu": 0,
+   "vous": 2,
+   "mots": 383,
+   "expression": 4
+  },
+  {
+   "tour": "V-MAT-12.0",
+   "question_vous": false,
+   "tu": 0,
+   "vous": 1,
+   "mots": 220,
+   "expression": 4
+  }
+ ],
+ "plus_longues_v2i": [
+  {
+   "tour": "V-INF-14.0",
+   "persona": "etudiant",
+   "mots": 763
+  },
+  {
+   "tour": "V-SAN-05.0",
+   "persona": "lyceen",
+   "mots": 717
+  },
+  {
+   "tour": "V-SAN-01.0",
+   "persona": "lyceen",
+   "mots": 680
+  },
+  {
+   "tour": "V-SAN-20.1",
+   "persona": "lyceen",
+   "mots": 669
+  },
+  {
+   "tour": "V-INF-12.0",
+   "persona": "lyceen",
+   "mots": 547
+  }
+ ]
+}

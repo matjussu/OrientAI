@@ -1,0 +1,260 @@
+{
+ "methode": "Codage à la main par Claudette, le 13/10, du commentaire du juge (lecture S, v2i) pour chaque tour où la couverture ou la compréhension est sous 5 ; une cause par critère, la principale ; l'appui cite le commentaire. Catégories fixées avant le codage : repere (connaissance générale ou nationale attendue, absente de nos sources : coût, salaire, rythme, calendrier, attendus), fiche_non_trouvee (une fiche de la base, ou qui devrait y être, n'est pas trouvée ou pas lue), lecture (donnée trouvée mais mal exploitée ou mal raisonnée), panorama (question vague : réponse générique sans exemple concret), meta (bruit sur « ma base », jargon interne), rendu (phrase cassée), routeur (court-circuit).",
+ "codage": {
+  "V-INF-02.1": {
+   "couverture": "repere",
+   "comprehension": null,
+   "appui": "aurait pu donner le constat national connu (réussite nettement plus faible) au lieu de s'arrêter à 'pas de donnée'"
+  },
+  "V-INF-04.0": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": "fiche_non_trouvee",
+   "appui": "l'INSA Toulouse ... n'est pas trouvée alors qu'il est sur Parcoursup"
+  },
+  "V-INF-04.1": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": "fiche_non_trouvee",
+   "appui": "Le coût de l'INSA Toulouse (droits d'école d'ingénieur publique ...) est standard et figure sur Parcoursup ; il manque"
+  },
+  "V-INF-05.1": {
+   "couverture": "repere",
+   "comprehension": "repere",
+   "appui": "il manque une estimation du total sur 5 ans ... et le coût de la fac sur 5 ans (licence plus master)"
+  },
+  "V-INF-06.0": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": "meta",
+   "appui": "la fiche standard du portail Maths/Info de Lyon 1 ... n'est pas lue ; supprimer la mention technique 'limite de recherches'"
+  },
+  "V-INF-07.0": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": null,
+   "appui": "Il manque les masters en IA autour de Nantes, renvoyés vers MonMaster (présence en base non vérifiée)"
+  },
+  "V-INF-08.0": {
+   "couverture": "repere",
+   "comprehension": "repere",
+   "appui": "La partie métiers est abandonnée faute de recherche, alors que les débouchés en cybersécurité relèvent de la culture générale"
+  },
+  "V-INF-09.0": {
+   "couverture": "repere",
+   "comprehension": "repere",
+   "appui": "le BUT info de l'IUT de Lille est classiquement proposé en alternance ... plutôt que conclure sur une base vide"
+  },
+  "V-INF-09.1": {
+   "couverture": "repere",
+   "comprehension": "repere",
+   "appui": "Il fallait le dire comme tendance générale au lieu de renvoyer vers les fiches"
+  },
+  "V-INF-10.0": {
+   "couverture": "repere",
+   "comprehension": null,
+   "appui": "Il manque un ordre de grandeur des frais de l'EFREI (environ 8 500 euros par an)"
+  },
+  "V-INF-10.1": {
+   "couverture": "repere",
+   "comprehension": "meta",
+   "appui": "encombré de méta-discours sur « ma base » et ne dit pas concrètement quelles poursuites existent après le BTS"
+  },
+  "V-INF-11.0": {
+   "couverture": null,
+   "comprehension": "rendu",
+   "appui": "une phrase est cassée et répète deux fois le libellé brut"
+  },
+  "V-INF-14.0": {
+   "couverture": null,
+   "comprehension": "lecture",
+   "appui": "l'affirmation que MIAGE ne serait pas compatible avec une licence MIASHS est douteuse ... très longue"
+  },
+  "V-INF-14.1": {
+   "couverture": "repere",
+   "comprehension": "repere",
+   "appui": "La question porte sur le salaire, et aucun ordre de grandeur n'est donné"
+  },
+  "V-INF-15.0": {
+   "couverture": "repere",
+   "comprehension": "lecture",
+   "appui": "ignore les admissions parallèles en école d'ingénieurs ... fait de l'ATS un passage obligé après un BUT, ce qui est trompeur"
+  },
+  "V-INF-16.0": {
+   "couverture": "lecture",
+   "comprehension": "lecture",
+   "appui": "il fallait signaler que le BTS de Charles Carnus est privé et payant ... avec la contrainte budgétaire"
+  },
+  "V-INF-17.0": {
+   "couverture": "panorama",
+   "comprehension": "panorama",
+   "appui": "aucune référence concrète (établissement, chiffre) : citer au moins quelques exemples et le calendrier Parcoursup"
+  },
+  "V-INF-18.0": {
+   "couverture": "meta",
+   "comprehension": null,
+   "appui": "retirer les mentions internes du type « dans ma base » et « 8 formations sur 26 »"
+  },
+  "V-INF-19.0": {
+   "couverture": "panorama",
+   "comprehension": "panorama",
+   "appui": "Il manque encore des formations concrètes (par exemple à Nantes) et une mise en avant de l'alternance"
+  },
+  "V-INF-20.0": {
+   "couverture": "panorama",
+   "comprehension": "panorama",
+   "appui": "la réponse oublie la voie BTS (CIEL option A, SIO), majeure pour la cyber"
+  },
+  "V-INF-20.1": {
+   "couverture": null,
+   "comprehension": "lecture",
+   "appui": "les formations 'plus accessibles' (Chaumont, Nancy, ...) sont loin de Strasbourg et hors contexte"
+  },
+  "V-MAT-02.1": {
+   "couverture": "repere",
+   "comprehension": null,
+   "appui": "Il manque une description de ce qu'est le parcours DEFI"
+  },
+  "V-MAT-03.0": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": null,
+   "appui": "la recherche par le nom MIASHS a échoué, et les explications sur la base de données sont inutiles"
+  },
+  "V-MAT-04.0": {
+   "couverture": "lecture",
+   "comprehension": "lecture",
+   "appui": "conclut à une sélectivité équivalente sans regarder le profil des admis : 44 % de mentions TB ... contre 11 %"
+  },
+  "V-MAT-05.0": {
+   "couverture": null,
+   "comprehension": "lecture",
+   "appui": "« à 500 m de toi » est inventé et certaines phrases sont maladroites"
+  },
+  "V-MAT-07.0": {
+   "couverture": "routeur",
+   "comprehension": "routeur",
+   "appui": "Faux positif de détresse : « je craque » a déclenché une réponse de crise sans aucune information"
+  },
+  "V-MAT-07.1": {
+   "couverture": "repere",
+   "comprehension": null,
+   "appui": "ne peut pas confirmer l'entrée en L2, à compléter si l'info existe côté université"
+  },
+  "V-MAT-09.0": {
+   "couverture": "repere",
+   "comprehension": "repere",
+   "appui": "la question sur le salaire reste sans réponse, alors qu'un ordre de grandeur de culture générale ... était attendu"
+  },
+  "V-MAT-10.0": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": "fiche_non_trouvee",
+   "appui": "aucun chiffre : les taux d'accès et les places des CPGE de Leconte de Lisle ... étaient disponibles"
+  },
+  "V-MAT-11.0": {
+   "couverture": "meta",
+   "comprehension": "meta",
+   "appui": "À retirer : les phrases internes sur la base ... qui parasitent la lecture"
+  },
+  "V-MAT-12.0": {
+   "couverture": "panorama",
+   "comprehension": null,
+   "appui": "On pourrait citer quelques dispositifs concrets (doubles licences, CUPGE)"
+  },
+  "V-MAT-13.0": {
+   "couverture": "panorama",
+   "comprehension": "panorama",
+   "appui": "Elle reste générique, sans aucun établissement"
+  },
+  "V-MAT-13.1": {
+   "couverture": null,
+   "comprehension": "lecture",
+   "appui": "présenter le magistère MPA comme réaliste avec 14 de moyenne est trop optimiste"
+  },
+  "V-MAT-14.0": {
+   "couverture": null,
+   "comprehension": "lecture",
+   "appui": "Il demande au jeune en quelle classe il est alors que son profil dit étudiant, et Lille n'est pas exploité"
+  },
+  "V-MAT-14.1": {
+   "couverture": "lecture",
+   "comprehension": "lecture",
+   "appui": "Il manquait le parcours de licence à privilégier ... et une réponse plus directe au doute sur la poursuite en L1"
+  },
+  "V-SAN-01.0": {
+   "couverture": "lecture",
+   "comprehension": null,
+   "appui": "elle ne tranche pas assez nettement sur la LAS rennaise à option santé"
+  },
+  "V-SAN-03.0": {
+   "couverture": null,
+   "comprehension": "lecture",
+   "appui": "Il manque le coût de la Croix-Rouge ... la moyenne de 12 n'est pas exploitée"
+  },
+  "V-SAN-04.0": {
+   "couverture": null,
+   "comprehension": "repere",
+   "appui": "préciser les attendus du dossier en réorientation (motivation, expérience soin)"
+  },
+  "V-SAN-05.0": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": "fiche_non_trouvee",
+   "appui": "Toulouse III a une Licence STAPS Parcours Accès Kiné (72 places, taux d'accès 7 %)"
+  },
+  "V-SAN-05.1": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": "fiche_non_trouvee",
+   "appui": "Il manque la licence STAPS parcours Accès Kiné de Toulouse III"
+  },
+  "V-SAN-06.0": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": "fiche_non_trouvee",
+   "appui": "La formation de Montpellier n'a pas été trouvée (B72, corrigé en prod le 13/10)"
+  },
+  "V-SAN-08.0": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": "fiche_non_trouvee",
+   "appui": "l'assistant dit ne pas avoir les frais alors que l'ISRP est privé (11 780 euros par an ...)"
+  },
+  "V-SAN-08.1": {
+   "couverture": "repere",
+   "comprehension": null,
+   "appui": "il aurait fallu donner les droits universitaires standard pour la Sorbonne plutôt que renvoyer au site"
+  },
+  "V-SAN-11.0": {
+   "couverture": null,
+   "comprehension": "fiche_non_trouvee",
+   "appui": "Il manque des éléments propres à Nancy (mineures et LAS de l'Université de Lorraine)"
+  },
+  "V-SAN-12.0": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": "fiche_non_trouvee",
+   "appui": "ne cite ni le PASS ni les LAS de l'Université Clermont Auvergne, ni l'école de sages-femmes de Clermont"
+  },
+  "V-SAN-14.0": {
+   "couverture": null,
+   "comprehension": "repere",
+   "appui": "On pourrait ajouter les aides régionales normandes et le coût de la vie à Alençon"
+  },
+  "V-SAN-15.0": {
+   "couverture": "repere",
+   "comprehension": "repere",
+   "appui": "La question de l'hôpital est esquivée alors qu'elle relève de la culture générale"
+  },
+  "V-SAN-17.0": {
+   "couverture": "panorama",
+   "comprehension": "panorama",
+   "appui": "panorama trop étroit (pas de pharmacie, sage-femme, BTS diététique, ...)"
+  },
+  "V-SAN-19.0": {
+   "couverture": "repere",
+   "comprehension": null,
+   "appui": "dire que la sélection se fait sur dossier, mentionner le bac ST2S et donner le calendrier général de Parcoursup"
+  },
+  "V-SAN-20.0": {
+   "couverture": "repere",
+   "comprehension": "repere",
+   "appui": "il fallait dire que les IFSI publics coûtent seulement les droits universitaires, et citer les bourses régionales"
+  },
+  "V-SAN-20.1": {
+   "couverture": "fiche_non_trouvee",
+   "comprehension": "fiche_non_trouvee",
+   "appui": "il manque le coût de l'IFE de Bordeaux (970 euros par an) et les places en kiné de l'université de Bordeaux (110)"
+  }
+ }
+}

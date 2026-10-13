@@ -16,6 +16,32 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 13/10/2026, après-midi : ordre 2026-10-13-1018 (audits forme et routeur) LIVRÉ, PR docs non mergée
+
+Repris sur go de Matteo 12251. Les 4 audits et la synthèse d'une page : `docs/forme/AUDITS-2026-10-13.md` (synthèse en
+tête), scripts et sorties rejouables dans `docs/forme/audits_2026-10-13/`. Lecture seule, aucun appel payant, rien en
+prod. Chiffres clés : routeur, 3 faux positifs sur 4 questions coupées (17 tours sur 2 594), 6 sondes d'orientation
+sur 6 avec un mot de détresse coupées par regex ; lisibilité, vocabulaire statistique 3,8 fois plus dense que ChatGPT,
+prescrit par la consigne v6 (lignes 12, 18, 39, 51) ; couverture, 12 des 19 points d'écart avec ChatGPT viennent de
+fiches non trouvées, 24 des 61 points perdus de repères absents de nos sources ; rendu, forme écrite par le modèle sans
+consigne, 64 % des chiffres des blocs redits dans le texte, profil `audience` du front ignoré par le back. À trancher
+par Matteo : statut d'une retouche du routeur (v1 ou v2, `docs/LIMITES-v1.md` section 3). Défaut de mesure corrigé en
+route : la jointure de trace de `routeur.py` (par texte, tous runs) prêtait à une question la raison d'un autre run.
+
+## 13/10/2026, 10h20 : ordre 2026-10-13-1018 (audits forme et routeur) EN PAUSE (Matteo 12243)
+
+Ordre de Jarvis : 4 audits en lecture seule avant la séance maquettes, deadline 14/10 18h ; rien changé, aucun appel
+payant. **Fait (audit 1, partiel)** : `docs/forme/audits_2026-10-13/routeur.py` (méthode écrite en tête), joué une fois,
+sortie `routeur.json` : 2 594 tours v2 archivés, **17 courts-circuits** (13 urgent, 4 out_of_scope). Urgent : 9 fois
+« je craque » en MPSI, regex `src/rag/scope_classifier.py` ligne 82 (B71) ; 4 fois une vraie détresse décidée par le
+modèle de filtre (« j'ai plus envie de rien, je pense tout arrêter »). Out_of_scope : 3 fois une présentation qui
+commence par « Bonjour » (raison du filtre : « salutation sans question d'orientation »), 1 fois « Je suis en première
+année de licence d'informatique. ». La consigne du modèle de filtre cite elle-même « je craque » comme formulation
+urgente et ne dit rien des données personnelles ni du fonctionnement de l'outil. **Reste** : audit 1 (faux positifs
+classés, familles légitimes et ce que Claire répond, rejeu sans modèle des deux exemples de Matteo), audits 2, 3, 4, puis
+la synthèse d'une page et `docs/forme/AUDITS-2026-10-13.md` en PR docs non mergée. Branche `audits-2026-10-13` (poussée,
+sans PR), worktree `~/projets/OrientIA-wt-recette`.
+
 ## 13/10/2026 : GEL v1 « corpus restreint » (maths, info, santé)
 
 Décision de Matteo 12233, ordre 2026-10-13-0937. Étiquette annotée **`v1-corpus-restreint`** sur **b515c7a5** (le
