@@ -130,7 +130,7 @@ lot v2 (latences cumulées de la v2i et de la v2k), plus le juge.
 ## 7. Déroulé
 
 1. Go de Jarvis et de Matteo sur ce texte et ce plafond. Texte relu et validé par Jarvis le 13/10 (plafond porté à
-   7,00 USD) ; go de Matteo attendu.
+   7,00 USD) ; GO de Matteo (Telegram 12380) et de Jarvis le 13/10 à 18h10, date figée au 2026-10-13.
 2. Copie de ce texte dans `results/multiversion/2026-10-13_recette_v2l/REGLE.md`, références copiées à l'octet,
    commit et push AVANT le premier appel.
 3. Génération : vertical puis lot v2, `ORIENTIA_V2_VERSION=v2l`, `ORIENTIA_DATE_FIGEE=2026-10-13`, empreintes relevées
