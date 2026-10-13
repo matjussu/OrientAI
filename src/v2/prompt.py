@@ -67,6 +67,21 @@ SHAS_FICHIER = {v: hashlib.sha256(c.read_bytes()).hexdigest() for v, c in CHEMIN
 TEXTE, SHA = TEXTES["v0"], SHAS["v0"]
 
 
+MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
+        "décembre")
+
+
+def note_date(jour) -> str:
+    """Lot v2l, C1 (V-SAN-10.0 du banc v2k : le modèle ne recevait aucune date et plaçait la rentrée d'une élève de
+    terminale en 2026 au lieu de 2027). L'année scolaire commence le 1er septembre ; de janvier à août, la terminale de
+    l'année en cours entre dans le supérieur à la rentrée de la même année civile."""
+    rentree = jour.year + 1 if jour.month >= 9 else jour.year
+    quantieme = "1er" if jour.day == 1 else str(jour.day)
+    return (f"Repère de date (donné par le système) : nous sommes le {quantieme} {MOIS[jour.month - 1]} {jour.year}, "
+            f"année scolaire {rentree - 1}-{rentree}. Un élève en terminale cette année entre dans le supérieur à la "
+            f"rentrée {rentree}.")
+
+
 def systeme(profil: dict, version: str = "v1") -> str:
     bloc = json.dumps(profil, ensure_ascii=False) if profil else "(vide : l'élève n'a encore rien dit de lui)"
     return f"{TEXTES[version]}\n\nProfil de l'élève, tel qu'enregistré dans cette conversation : {bloc}"

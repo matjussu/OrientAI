@@ -24,7 +24,9 @@ import json
 import re
 import time
 from dataclasses import dataclass, field
+from datetime import date, datetime, timezone
 from typing import Callable
+from zoneinfo import ZoneInfo
 
 import httpx
 
@@ -77,7 +79,7 @@ SECOURS_RIEN = "Je n'ai pas pu terminer ma réponse à temps."
 SECOURS_FIN = "Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
 SECOURS_MAX_FORMATIONS = 8
 SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "etiquette_compte", "sources_doublees",
-             "plafond_compte_tout", "lecture_office_absente")
+             "plafond_compte_tout", "lecture_office_absente", "sans_date")
 # v2j, M5 (B78 ; DIAGNOSTIC des fiches non trouvées, M5 : 6 tours sur 13, dont 3 où des fiches trouvées et désignées
 # n'ont jamais été lues) : après le premier brouillon, le code lit lui-même, en détail, les formations que le brouillon
 # désigne sans les avoir lues (au plus LECTURE_OFFICE_MAX), et les donne au modèle dans la réécriture. Base locale,
@@ -94,6 +96,12 @@ DETAIL_DEMANDE = re.compile(r"co[uû]t|frais|prix|cher\b|payant|gratuit|budget|a
 MESSAGE_LECTURE_OFFICE = ("Tu as désigné des formations sans avoir lu leur fiche : je les ai lues pour toi, les voici. "
                           "Appuie ta réponse sur elles pour ce que l'élève demande (coût, places, taux d'accès, "
                           "alternance, insertion), sans ajouter de chiffre qu'elles ne donnent pas.\n\n{texte}")
+
+
+def date_de_paris(maintenant: Callable[[], datetime] | None = None) -> date:
+    """Lot v2l, C1 : la date du jour à l'heure de Paris (horloge par défaut de la note de date)."""
+    instant = maintenant() if maintenant else datetime.now(timezone.utc)
+    return instant.astimezone(ZoneInfo("Europe/Paris")).date()
 
 
 def _sabotage() -> str | None:
@@ -329,7 +337,7 @@ class Pipeline:
                  reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
                  fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False,
-                 lecture_office: bool = False):
+                 lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None):
         from src.rag.scope_classifier import ScopeClassifier
         from src.v2.routeur import RouteurV2j
         self.client = client
@@ -337,6 +345,8 @@ class Pipeline:
         # v2j (lot v2, Matteo 12275 et 12305) : routeur à trois niveaux de détresse, aide ajoutée par le code.
         self.routeur_v2j = routeur_v2j
         self.lecture_office = lecture_office     # v2j, M5
+        # v2l, C1 : horloge de la note de date (None : pas de note, comme jusqu'à la v2k).
+        self.date_du_jour = date_du_jour
         self.classifieur = classifieur or (RouteurV2j(client=client, model=MODELE_FILTRE) if routeur_v2j
                                            else ScopeClassifier(client=client, model=MODELE_FILTRE))
         self.modele = modele
@@ -613,8 +623,13 @@ class Pipeline:
 
     def _cerveau(self, message: str, etat: EtatConversation, eleve, trace: dict,
                  on_etape: Callable[[dict], None] | None, historique: list[dict]) -> str:
-        msgs = [{"role": "system", "content": prompts.systeme(etat.profil.pour_le_modele(), self.prompt)}, *historique,
-                {"role": "user", "content": message}]
+        systeme = prompts.systeme(etat.profil.pour_le_modele(), self.prompt)
+        if self.date_du_jour is not None:
+            jour = self.date_du_jour()
+            trace["date_du_jour"] = jour.isoformat()
+            if _sabotage() != "sans_date":
+                systeme = f"{systeme}\n\n{prompts.note_date(jour)}"     # après le prompt : préfixe du cache inchangé
+        msgs = [{"role": "system", "content": systeme}, *historique, {"role": "user", "content": message}]
         niveau = (trace.get("filtre") or {}).get("mal_etre", "aucun") if self.routeur_v2j else "aucun"
         if niveau != "aucun":
             from src.v2.routeur import NOTE_MODELE
