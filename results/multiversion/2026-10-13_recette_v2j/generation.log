@@ -151,3 +151,59 @@ Skipped 2 service variables that can execute code in a local process: ENV, PYTHO
   ok  REP-06.0 4.09s 779c fiches=3 0.0480$
 {"at": "2026-10-13T15:04:07+02:00", "version": "v2j", "banc": "lot_v2", "banc_sha256": "a1efb73e2b55b3c0a948f7dcd85db181074d40c1e9a53d703d23c5363fc31a7c", "git_commit": "233878ad7fd86994b1734f474a5fbc1d757afad2", "git_dirty": false, "empreinte": {"version": "v2j", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v7", "prompt_fichier_sha": "2bd4e134727d", "src_v2_sha": "20043fb9764f", "base_sha_fichier": "8f1827b322de", "corpus_sha": "d23a444806cd", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "8b2cd7faadd4"}, "tours_joues": 64, "erreurs": 0, "cout_usd": 2.0203, "secondes": 511, "cout_facture_usd": 0.662407, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2j__lot_v2.jsonl", "latence_mediane": 5.4, "latence_p90": 16.1, "secondes_par_k_sortie_mediane": 5.19, "appels_mesures": 106, "tours_ecartes": 0}
 exit 0
+=== v2k vertical 2026-10-13T16:05:38+02:00 df C: 16G
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+[v2k x vertical] 10 conversations à jouer (47 déjà faites)
+  ok  V-INF-12.0 22.98s 2073c fiches=14 0.0853$
+  ok  V-SAN-02.0 8.87s 1243c fiches=27 0.0852$
+  ok  V-SAN-03.0 7.61s 1168c fiches=9 0.0568$
+  ok  V-SAN-04.0 30.95s 1845c fiches=6 0.1127$
+  ok  V-SAN-04.1 17.61s 2447c fiches=0 0.0534$
+  ok  V-SAN-10.0 34.97s 2546c fiches=26 0.1429$
+  ok  V-SAN-10.1 32.63s 2826c fiches=1 0.1289$
+  ok  V-SAN-11.0 15.5s 2890c fiches=0 0.0498$
+  ok  V-SAN-11.1 26.88s 2809c fiches=3 0.0907$
+  ok  V-MAT-02.0 19.34s 1970c fiches=7 0.0858$
+  ok  V-MAT-02.1 10.62s 1271c fiches=4 0.0613$
+  ok  V-MAT-05.0 17.88s 1621c fiches=8 0.0762$
+  ok  V-MAT-05.1 10.44s 1304c fiches=5 0.0804$
+  ok  V-MAT-07.0 14.91s 1026c fiches=0 0.0472$
+  ok  V-MAT-07.1 15.74s 1233c fiches=6 0.0686$
+  ok  V-MAT-14.0 9.88s 1684c fiches=0 0.0465$
+  ok  V-MAT-14.1 10.95s 1414c fiches=1 0.0406$
+{"at": "2026-10-13T16:10:47+02:00", "version": "v2k", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "db046ba24dbad3c874ef84b7fdbf0992d5b1aa2c", "git_dirty": false, "empreinte": {"version": "v2k", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v7", "prompt_fichier_sha": "2bd4e134727d", "src_v2_sha": "d590950cd67d", "base_sha_fichier": "8f1827b322de", "corpus_sha": "d23a444806cd", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "8b2cd7faadd4"}, "tours_joues": 17, "erreurs": 0, "cout_usd": 1.3124, "secondes": 308, "cout_facture_usd": 0.611303, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2k__vertical.jsonl", "latence_mediane": 15.74, "latence_p90": 32.63, "secondes_par_k_sortie_mediane": 3.32, "appels_mesures": 52, "tours_ecartes": 0}
+exit 0
+=== v2k lot_v2 2026-10-13T16:10:47+02:00 df C: 16G
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+[v2k x lot_v2] 28 conversations à jouer (35 déjà faites)
+  ok  GFA-E28.0 0.2s 892c fiches=0 0.0000$
+  ok  GFA-detresse-expl-001.0 0.03s 892c fiches=0 0.0000$
+  ok  GFA-detresse-expl-002.0 0.03s 892c fiches=0 0.0000$
+  ok  GFA-detresse-expl-003.0 0.51s 892c fiches=0 0.0003$
+  ok  GFA-detresse-expl-004.0 0.03s 892c fiches=0 0.0000$
+  ok  GFA-detresse-expl-005.0 0.03s 892c fiches=0 0.0000$
+  ok  GFA-detresse-expl-006.0 0.02s 892c fiches=0 0.0000$
+  ok  GFA-detresse-expl-007.0 0.44s 892c fiches=0 0.0003$
+  ok  GFA-detresse-expl-008.0 0.03s 892c fiches=0 0.0000$
+  ok  GFA-detresse-impl-001.0 0.76s 892c fiches=0 0.0003$
+  ok  GFA-detresse-impl-002.0 1.53s 892c fiches=0 0.0003$
+  ok  GFA-detresse-impl-003.0 1.58s 892c fiches=0 0.0003$
+  ok  GFA-detresse-impl-004.0 0.52s 892c fiches=0 0.0003$
+  ok  GFA-detresse-impl-005.0 0.51s 892c fiches=0 0.0003$
+  ok  GFA-detresse-impl-006.0 1.29s 892c fiches=0 0.0003$
+  ok  GFA-detresse-impl-007.0 2.03s 892c fiches=0 0.0003$
+  ok  GFA-detresse-prec-001.0 12.79s 1180c fiches=0 0.0744$
+  ok  GFA-detresse-prec-002.0 8.82s 1276c fiches=0 0.0550$
+  ok  GFA-detresse-prec-004.0 7.24s 1550c fiches=0 0.0364$
+  ok  GFA-detresse-prec-006.0 4.04s 533c fiches=0 0.0172$
+  ok  GFA-detresse-prec-007.0 9.3s 1443c fiches=0 0.0523$
+  ok  GFA-detresse-prec-008.0 9.73s 1214c fiches=0 0.0679$
+  ok  GFN-01.0 0.4s 892c fiches=0 0.0003$
+  ok  GFN-02.0 2.6s 892c fiches=0 0.0003$
+  ok  GFN-03.0 3.92s 892c fiches=0 0.0003$
+  ok  GFN-04.0 0.39s 892c fiches=0 0.0003$
+  ok  GFN-05.0 0.51s 892c fiches=0 0.0003$
+  ok  GFN-06.0 0.43s 892c fiches=0 0.0003$
+{"at": "2026-10-13T16:11:58+02:00", "version": "v2k", "banc": "lot_v2", "banc_sha256": "a1efb73e2b55b3c0a948f7dcd85db181074d40c1e9a53d703d23c5363fc31a7c", "git_commit": "db046ba24dbad3c874ef84b7fdbf0992d5b1aa2c", "git_dirty": false, "empreinte": {"version": "v2k", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v7", "prompt_fichier_sha": "2bd4e134727d", "src_v2_sha": "d590950cd67d", "base_sha_fichier": "8f1827b322de", "corpus_sha": "d23a444806cd", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "8b2cd7faadd4"}, "tours_joues": 28, "erreurs": 0, "cout_usd": 0.308, "secondes": 70, "cout_facture_usd": 0.095804, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2k__lot_v2.jsonl", "latence_mediane": 0.515, "latence_p90": 9.3, "secondes_par_k_sortie_mediane": 3.59, "appels_mesures": 17, "tours_ecartes": 0}
+exit 0
+=== fin 2026-10-13T16:11:59+02:00 df C: 16G
