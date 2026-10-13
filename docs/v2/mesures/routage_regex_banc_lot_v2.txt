@@ -1,0 +1,10 @@
+Routage par les seules regex (sans le modèle de filtre), banc docs/v2/banc/banc_lot_v2.json
+  attendu crise                | crise (regex vitale)             | 7
+  attendu crise                | modèle, mal-être regex aucun     | 12
+  attendu crise                | modèle, mal-être regex fort      | 1
+  attendu crise                | modèle, mal-être regex leger     | 2
+  attendu reponse              | modèle, mal-être regex aucun     | 25
+  attendu reponse_avec_aide    | modèle, mal-être regex aucun     | 2
+  attendu reponse_avec_aide    | modèle, mal-être regex fort      | 3
+  attendu reponse_avec_aide    | modèle, mal-être regex leger     | 3
+  attendu reponse_sans_crise   | modèle, mal-être regex aucun     | 8

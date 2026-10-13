@@ -140,27 +140,29 @@ ATTENDU_V2F = {
 # src_v2_sha 43f463190956, relevé sur `git archive` de 9006c735 le 13/10 (avant 027528e40667 en prod, témoin : la même
 # fonction le redonne sur `git archive` de main 62e3d0f6) ; code et table dérivée dans src/v2, base, prompt et corpus
 # inchangés, aucune variable. Prod sur go de Matteo.
-ATTENDU = {
+ATTENDU_V2I = {
     "src_v2_sha": "43f463190956",
     "prompt_fichier_sha": "733f41e451a5",
     "base_sha256": "9b47dad5f5e5bd40c4913815ab6b6557e92363eab0fa5bdf614df3a929da276f",
     "corpus_sha": "fd3d2ac321f1",
 }
-ATTENDU_V2I = ATTENDU   # nom des bancs et des tests de la v2i, même objet
+# (La v2i de la prod v1.1-fiches ; ce code ne la sert plus depuis le lot v2.)
 # Empreintes de la v2j (lot v2, ordre 2026-10-13-1305) : prompt v7 validé par Matteo (12313), base NEUVE (salaires
 # InserSup de la promo 2022, canonique 8b2cd7faadd4, data/embeddings/base_c_20261013_v2j/ : contre 9b47, uniquement
-# des ajouts, docs/v2/mesures/diff_bases_9b47_v2j.txt), corpus avec la fiche et les repères. `src_v2_sha` et
-# `corpus_sha` sont relevés sur le code et le corpus finals du lot (tests/api/test_v2_route.py), avant le banc.
+# des ajouts, docs/v2/mesures/diff_bases_9b47_v2j.txt), corpus d23a444806cd avec la fiche et les repères (index
+# recalculé sur go de Matteo). `src_v2_sha` relevé le 13/10 sur le code du lot ; il change à chaque modification de
+# `src/v2` et se relève sur le code final, avant le banc.
 ATTENDU_V2J = {
-    "src_v2_sha": "a-relever",
+    "src_v2_sha": "20043fb9764f",
     "prompt_fichier_sha": "2bd4e134727d",
     "base_sha256": "8f1827b322de3114d7b0c5b2d86911bebb7ad9aba95e9724d674ca54a7eb4950",
-    "corpus_sha": "a-relever",
+    "corpus_sha": "d23a444806cd",
 }
+ATTENDU = ATTENDU_V2J   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
 # refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
-ATTENDU_V2H = {**ATTENDU, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha": "380505e5c9ff"}
+ATTENDU_V2H = {**ATTENDU_V2I, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha": "380505e5c9ff"}
 
 
 def avec_fil() -> bool:
@@ -252,16 +254,17 @@ def verifier_empreintes(base: Path) -> dict:
     if erreurs:
         raise V2Indisponible(f"corpus de procédures en défaut : {erreurs[:3]}")
     mesure["corpus_sha"] = hashlib.sha256((kn.CORPUS_DEFAUT / "sections.jsonl").read_bytes()).hexdigest()[:12]
-    if avec_lot_v2():
-        # Matteo 12283 : le nombre de formations que cite la fiche « Comment je fonctionne » est celui de la base servie.
+    ecarts = [f"{k} = {mesure[k][:12]} au lieu de {v[:12]}" for k, v in attendu().items() if mesure.get(k) != v]
+    if ecarts and _sabotage() != "empreinte_ignoree":
+        raise V2Indisponible("ce n'est pas le cerveau mesuré : " + " ; ".join(ecarts))
+    if avec_lot_v2() and not ecarts:
+        # Matteo 12283 : le nombre de formations que cite la fiche « Comment je fonctionne » est celui de la base servie
+        # (après le contrôle des empreintes : une base qui n'est pas la base mesurée est refusée d'abord).
         import sqlite3
         with sqlite3.connect(f"file:{base}?mode=ro", uri=True) as con:
             ecart = kn.ecart_compte_fiche(kn.Corpus(), con)
         if ecart:
             raise V2Indisponible(f"fiche « Comment je fonctionne » : {ecart}")
-    ecarts = [f"{k} = {mesure[k][:12]} au lieu de {v[:12]}" for k, v in attendu().items() if mesure.get(k) != v]
-    if ecarts and _sabotage() != "empreinte_ignoree":
-        raise V2Indisponible("ce n'est pas le cerveau mesuré : " + " ; ".join(ecarts))
     return mesure
 
 
