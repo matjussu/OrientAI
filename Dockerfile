@@ -47,6 +47,7 @@ COPY docs/cerveau/forme/prompt_conseiller_v4.txt ./docs/cerveau/forme/
 COPY docs/cerveau/metiers/prompt_conseiller_v5.txt ./docs/cerveau/metiers/
 COPY docs/cerveau/metiers/prompt_conseiller_v6.txt ./docs/cerveau/metiers/
 COPY docs/cerveau/v2/prompt_conseiller_v7.txt ./docs/cerveau/v2/
+COPY docs/cerveau/v2/prompt_conseiller_v7_1.txt ./docs/cerveau/v2/
 
 # Railway injecte $PORT automatiquement
 ENV PYTHONPATH=/app \
