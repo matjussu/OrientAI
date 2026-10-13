@@ -14,6 +14,10 @@ ainsi : **correctif v1** (défaut mesuré, sans nouvelle donnée ni changement d
 témoins : B70, B71, B65, B69, B21) ou **v2** (nouvelle donnée, nouveau domaine, prompt, modèle : lot 8, écoles
 d'ingénieurs vers métiers, kinésithérapie, B73 ; banc de recette exigé).
 
+Sujet ouvert (décision de nom de Matteo 12236 : Clairière = la plateforme, Claire = l'IA qui répond) : le nom que
+l'IA se donne dans ses réponses vient du prompt v6 (733f41e451a5), non modifié ; le changer est un changement de prompt,
+donc **v2** selon la règle de gel (`docs/LIMITES-v1.md`, section 3).
+
 ## Relevé pendant le lot
 
 | # | Sujet | Mesure | Proposition |

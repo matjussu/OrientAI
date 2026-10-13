@@ -1,5 +1,7 @@
 # OrientAI v1 « corpus restreint » : ce qu'elle couvre, ce qu'elle ne couvre pas, règle de gel
 
+Noms (décision de Matteo 12236, 13/10) : Clairière = la plateforme ; Claire = l'IA qui répond.
+
 Gel décidé par Matteo (12233), ordre 2026-10-13-0937. Écrit le 13/10/2026 par Claudette. Étiquette git
 **`v1-corpus-restreint`**, posée sur **b515c7a5** (merge de #264), le commit que sert la prod (déploiement Railway
 `3864cfd6`, SUCCESS le 13/10 à 09h12 ; les merges qui suivent ne touchent pas `src/` et n'ont rien redéployé).
@@ -10,16 +12,16 @@ prod 9b47dad5f5e5, PR #260) ; **RECETTE** = `results/multiversion/2026-10-12_rec
 
 ## 1. Version courte (pour un lycéen ou un jury)
 
-1. Cette première version de l'assistant aide à s'orienter dans trois domaines : les maths, l'informatique et la santé.
+1. Claire, l'IA de la plateforme Clairière, aide à s'orienter dans trois domaines : les maths, l'informatique et la santé.
 2. Elle connaît 3 408 formations de ces domaines, tirées de Parcoursup et de MonMaster, avec leurs chiffres publics (places, taux d'accès, insertion), surtout de 2023 à 2025.
 3. Ses chiffres viennent de sources officielles, qu'elle cite ; elle est conçue pour dire quand une donnée manque plutôt que de l'inventer, mais il lui arrive encore de généraliser sans appui.
 4. Pour une formation, elle cherche la suite d'études, au moins un métier et un chiffre d'insertion quand il en existe un : c'est réuni pour 88 % des formations de maths, 60 % en informatique et 93 % en santé.
 5. Les manques viennent surtout de données publiques absentes : aucun chiffre d'insertion publié pour 415 BTS d'informatique, pas d'information « accès santé » sur 80 fiches PASS et LAS.
 6. Les bachelors et certaines écoles sont peu renseignés, les formations hors de ces trois domaines ne sont pas couvertes, la kinésithérapie manque, et le lien entre écoles d'ingénieurs et métiers n'est pas encore fait.
-7. La réforme de l'accès aux études de santé annoncée pour 2027 n'avait pas de texte officiel à notre dernière lecture : l'assistant présente PASS et LAS, en signalant que cela doit changer.
-8. Qualité mesurée sur 79 questions de lycéens, d'étudiants et de parents : 1 erreur de fait sur 59 tours comptés, note moyenne 4,2 sur 5 ; sur 34 questions communes, 1 erreur et 4,2 pour l'assistant, 2 erreurs et 4,5 pour ChatGPT avec recherche web.
+7. La réforme de l'accès aux études de santé annoncée pour 2027 n'avait pas de texte officiel à notre dernière lecture : Claire présente PASS et LAS, en signalant que cela doit changer.
+8. Qualité mesurée sur 79 questions de lycéens, d'étudiants et de parents : 1 erreur de fait sur 59 tours comptés, note moyenne 4,2 sur 5 ; sur 34 questions communes, 1 erreur et 4,2 pour Claire, 2 erreurs et 4,5 pour ChatGPT avec recherche web.
 9. Ce test a ses limites : un seul passage, un correcteur automatique, des questions écrites par l'équipe.
-10. L'assistant aide à trouver et à comparer des formations ; il ne remplace pas un conseiller, et le choix reste le tien.
+10. Claire aide à trouver et à comparer des formations ; elle ne remplace pas un conseiller, et le choix reste le tien.
 
 ## 2. Version complète
 
@@ -36,7 +38,7 @@ prod 9b47dad5f5e5, PR #260) ; **RECETTE** = `results/multiversion/2026-10-12_rec
   comme insertion).
 - **Fiches complètes** dans cette lecture : maths 489 / 559 (**87,5 %**), info 850 / 1 409 (**60,3 %**), santé
   1 338 / 1 440 (**92,9 %**). Lecture la plus stricte, publiée à côté : 24,9 / 50,0 / 92,9 % (MESURE, section 3).
-- **Ce que l'assistant fait d'une fiche** : chiffres d'admission (places, candidats, taux d'accès, profil des admis),
+- **Ce que Claire fait d'une fiche** : chiffres d'admission (places, candidats, taux d'accès, profil des admis),
   insertion, coût quand il est publié, suites, métiers, chacun avec sa source ; recherche par intitulé, par lieu et
   rayon, par type ; procédures officielles (corpus `data/procedures`, 95 fichiers dans git).
 
