@@ -1,4 +1,27 @@
-# Mise en prod de B72 (mots de discipline dans la recherche par intitulé) : procédure
+# Mise en prod de B72 (mots de discipline dans la recherche par intitulé) : procédure (JOUÉE le 13/10/2026, B72 en prod)
+
+> **Jouée le 13/10/2026 par Claudette (Matteo 12224, 12227, 12230 ; points d'étape à Jarvis avant le merge et après les
+> témoins).**
+> - §1 (09h06) : prod conforme à main (3a3fc50237e5, 0 écart sur 9 clés), `mistral_cle` 200, variable inchangée,
+>   `ORIENTIA_SABOTAGE_V2` absente, `edfb35c2` actif, main 0b4bc436, PRIVATE, C: 17 Go.
+> - §2 : image de `git archive` 54cf32fb, build réussi (sonde C: minimum 16 Go). Positif : `/health` 0 écart sur 9 clés
+>   (027528e40667), 7 cas verts. Négatif (`outils.py` de main monté) : « ce n'est pas le cerveau mesuré : src_v2_sha =
+>   98b5e471c37c au lieu de 027528e40667 ». Image, conteneurs et dossier jetable supprimés.
+> - §4 : merge **`b515c7a51883d388aca8bee7f04691498ce1b9b9`** (07:10:09 UTC, 09h10 Paris), tête 54cf32fb, CI verte ;
+>   déploiement **`3864cfd6`** SUCCESS à 09h12:52 (`edfb35c2` retiré).
+> - §5 : `/health` 0 écart sur 9 clés avec `empreintes_attendues.json` de `main` (v2i, 027528e40667, 9b47dad5f5e5 /
+>   5b35c7eeebe1, 733f41e451a5, fd3d2ac321f1), `mistral_cle` 200 ; canary vert (run 38361279854, sur b515c7a5) ;
+>   tours réels (`results/demo/2026-10-13-b72-prod-temoins/reponses.json`, relus à la main) : orthophonie près de
+>   Montpellier VERT, **discriminant** (la question de V-SAN-06.0 désigne psup:28053, « 38 places, 4 % », là où
+>   l'archive niait toute école à moins de 150 km), 0,149949 USD ; ergothérapie près de Lyon VERT (psup:26024,
+>   psup:26041), 0,070237 USD ; **2 tours non joués, arrêt par la garde, couverts par le témoin d'image** (soins
+>   infirmiers 344 et sondes de faux voisins égales, §2) : 0,2202 + 0,145593 > 0,30. Total 0,220186 USD, aucun rouge.
+>   Décision de Jarvis : arrêt, plafond tenu.
+> - **Leçon** : la marge de garde (0,145593, « le tour le plus cher du rebanc insertion ») a été dépassée par le premier
+>   tour (0,149949). Une marge prise sur un autre jeu de questions n'est pas un maximum pour celles-ci : la garde a
+>   arrêté à temps parce qu'elle compte le coût réel après chaque tour, pas parce que la marge était juste. Pour un
+>   prochain lot, prendre la marge sur les tours d'archive des MÊMES questions quand il y en a, et le dire sinon.
+
 
 Ordre 2026-10-13-0836. Écrite le 13/10/2026 par Claudette, sans aucun geste de prod, après la vérification de la phase 2
 par Jarvis (empreinte recalculée de son côté : 027528e40667). Forme reprise de `../PROCEDURE-prod-rendu.md`, dernier lot
