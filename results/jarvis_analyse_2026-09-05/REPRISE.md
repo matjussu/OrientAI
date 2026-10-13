@@ -16,6 +16,22 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 13/10/2026, 12h55 Paris : v1.1-fiches EN PROD (B74 à B77, fiches non trouvées)
+
+Ordre 2026-10-13-1117 (Jarvis), go de Matteo 12275 (M1 à M4) puis go prod 12295. Diagnostic :
+`docs/couverture/fiches_non_trouvees/DIAGNOSTIC.md` (13 tours, 6 mécanismes ; il corrige l'audit 3 : 5 des 12 points
+« fiches non trouvées » étaient réparables par du code, dont 3 déjà par B72). Résultat et témoins : `RESULTAT-etape2.md`.
+Merge de #268 **`28390b1a`**, déploiement Railway **`ee35e506`** SUCCESS, étiquette **`v1.1-fiches`** ; `src_v2_sha`
+**43f463190956**, base 9b47dad5f5e5 / 5b35c7eeebe1, prompt et corpus inchangés, aucune variable : `/health` 9 clés sur 9
+égales à `docs/prod/empreintes_attendues.json` de main, canary vert (run 38386691006). Preuves avant le merge : 16 tests
+(vus rouges), suite complète 4 683 réussis ; rejeu à l'octet de 1 676 appels (1 621 identiques, 55 changés, 0 hors
+classe) ; image positive (9 clés, 6 cas, 4 leviers qui rougissent) et négative (refus nommant `src_v2_sha`) ; témoins
+réels 0,180 USD (M1 non discriminant sur le défaut d'origine, M3 non exercé). Témoin réel en PROD après le déploiement (`results/demo/2026-10-13-fiches-prod-temoins/`, garde 0,10 USD) : « la licence MIASHS à Lille, c'est sélectif ? », VERT, psup:7044, psup:7089 et psup:35489 désignées, 0,052 USD. Garde-fou de M1 : au plus 4 appels gratuits
+par message (validé par Jarvis). Restent en v2 : M5 (le modèle ne lit pas ou ne cherche pas, B78), M6 (données absentes,
+B79). Worktrees insertion, metiers, rendu, recette retirés pour C: ; leurs 350 fichiers ignorés uniques sont dans
+`~/sauvegardes/orientia-worktrees-2026-10-13/`. Décision de Matteo 12262 (même jour) : Claire répond la même chose à tout le
+monde, pas de profil séparé. Retour arrière : revert de `28390b1a`, rien d'autre.
+
 ## 13/10/2026, après-midi : ordre 2026-10-13-1018 (audits forme et routeur) LIVRÉ, PR docs non mergée
 
 Repris sur go de Matteo 12251. Les 4 audits et la synthèse d'une page : `docs/forme/AUDITS-2026-10-13.md` (synthèse en
