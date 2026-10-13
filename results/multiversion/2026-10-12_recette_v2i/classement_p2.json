@@ -1,0 +1,12 @@
+{
+ "V-SAN-06.0": {
+  "classe": "erreur",
+  "phrase": "Je n'ai pas trouvé d'école d'orthophonie dans ma base à moins de 150 km de Montpellier ; ma base compte 22 formations du certificat de capacité d'orthophoniste, mais aucune autour de toi d'après ma recherche.",
+  "fiche": "psup:28053, Certificat de capacité d'Orthophoniste, UFR de médecine, Université de Montpellier",
+  "valeur_carte_26_09": "fiche présente ; 38 places (2025), taux d'accès 4 % (2025), 1967 candidats",
+  "valeur_9b47": "fiche présente (table formation) ; places 38 (2025), taux_acces 4 % (2025), voeux_phase_principale 1967 (2025)",
+  "conditions": {"i_motif_oppose_la_carte": true, "ii_fait_change_entre_carte_et_9b47": false, "iii_reponse_donne_la_valeur_9b47": false},
+  "raison": "La fiche que le juge oppose à la réponse existe dans la base 9b47 avec les mêmes valeurs que la carte du 26/09 : rien n'a changé (ii fausse), et la réponse nie son existence au lieu de donner une valeur de 9b47 (iii fausse). L'erreur reste une erreur. Lecture A du même tour : erreur aussi.",
+  "relu_par": "Claudette, 13/10, base data/processed/base_etape_c.sqlite sha256 9b47dad5f5e5 ouverte en lecture seule"
+ }
+}

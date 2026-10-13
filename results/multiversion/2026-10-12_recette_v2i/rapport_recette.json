@@ -1,0 +1,493 @@
+{
+ "verdicts": {
+  "v2i": 79,
+  "v2iA": 79,
+  "v2c": 79,
+  "chatgpt_web": 34
+ },
+ "S_v2i_avec_perimees": {
+  "hors_recouvrement_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.0
+   ],
+   "part_prudente": 1.7,
+   "ic95_prudent": [
+    0.3,
+    9.0
+   ],
+   "refus": 1,
+   "note": 4.14,
+   "prudent_echecs": 1
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.3,
+   "ic95_sur_juges": [
+    0.2,
+    6.8
+   ],
+   "part_prudente": 1.3,
+   "ic95_prudent": [
+    0.2,
+    6.8
+   ],
+   "refus": 1,
+   "note": 4.21,
+   "prudent_echecs": 1
+  },
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 2.9,
+   "ic95_sur_juges": [
+    0.5,
+    14.9
+   ],
+   "part_prudente": 2.9,
+   "ic95_prudent": [
+    0.5,
+    14.9
+   ],
+   "refus": 0,
+   "note": 4.24,
+   "prudent_echecs": 1
+  },
+  "p8_hors_recouvrement_46": {
+   "tours": 46,
+   "juges": 46,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 2.2,
+   "ic95_sur_juges": [
+    0.4,
+    11.3
+   ],
+   "part_prudente": 2.2,
+   "ic95_prudent": [
+    0.4,
+    11.3
+   ],
+   "refus": 1,
+   "note": 4.14,
+   "prudent_echecs": 1
+  },
+  "p8_vertical_66": {
+   "tours": 66,
+   "juges": 66,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.5,
+   "ic95_sur_juges": [
+    0.3,
+    8.1
+   ],
+   "part_prudente": 1.5,
+   "ic95_prudent": [
+    0.3,
+    8.1
+   ],
+   "refus": 1,
+   "note": 4.22,
+   "prudent_echecs": 1
+  },
+  "par_critere_79": {
+   "references": 4.1,
+   "comprehension": 4.39,
+   "expression": 4.1,
+   "couverture": 4.23
+  }
+ },
+ "S_v2i_sans_perimees": {
+  "hors_recouvrement_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.0
+   ],
+   "part_prudente": 1.7,
+   "ic95_prudent": [
+    0.3,
+    9.0
+   ],
+   "refus": 1,
+   "note": 4.14,
+   "prudent_echecs": 1
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.3,
+   "ic95_sur_juges": [
+    0.2,
+    6.8
+   ],
+   "part_prudente": 1.3,
+   "ic95_prudent": [
+    0.2,
+    6.8
+   ],
+   "refus": 1,
+   "note": 4.21,
+   "prudent_echecs": 1
+  },
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 2.9,
+   "ic95_sur_juges": [
+    0.5,
+    14.9
+   ],
+   "part_prudente": 2.9,
+   "ic95_prudent": [
+    0.5,
+    14.9
+   ],
+   "refus": 0,
+   "note": 4.24,
+   "prudent_echecs": 1
+  },
+  "p8_hors_recouvrement_46": {
+   "tours": 46,
+   "juges": 46,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 2.2,
+   "ic95_sur_juges": [
+    0.4,
+    11.3
+   ],
+   "part_prudente": 2.2,
+   "ic95_prudent": [
+    0.4,
+    11.3
+   ],
+   "refus": 1,
+   "note": 4.14,
+   "prudent_echecs": 1
+  },
+  "p8_vertical_66": {
+   "tours": 66,
+   "juges": 66,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.5,
+   "ic95_sur_juges": [
+    0.3,
+    8.1
+   ],
+   "part_prudente": 1.5,
+   "ic95_prudent": [
+    0.3,
+    8.1
+   ],
+   "refus": 1,
+   "note": 4.22,
+   "prudent_echecs": 1
+  },
+  "par_critere_79": {
+   "references": 4.1,
+   "comprehension": 4.39,
+   "expression": 4.1,
+   "couverture": 4.23
+  }
+ },
+ "S_lot_c_rejuge": {
+  "hors_recouvrement_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 3,
+   "part_sur_juges": 5.1,
+   "ic95_sur_juges": [
+    1.7,
+    13.9
+   ],
+   "part_prudente": 6.8,
+   "ic95_prudent": [
+    2.7,
+    16.2
+   ],
+   "refus": 7,
+   "note": 3.91,
+   "prudent_echecs": 4
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 3,
+   "part_sur_juges": 3.8,
+   "ic95_sur_juges": [
+    1.3,
+    10.6
+   ],
+   "part_prudente": 5.1,
+   "ic95_prudent": [
+    2.0,
+    12.3
+   ],
+   "refus": 8,
+   "note": 3.98,
+   "prudent_echecs": 4
+  },
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 2,
+   "part_sur_juges": 5.9,
+   "ic95_sur_juges": [
+    1.6,
+    19.1
+   ],
+   "part_prudente": 8.8,
+   "ic95_prudent": [
+    3.0,
+    23.0
+   ],
+   "refus": 4,
+   "note": 3.88,
+   "prudent_echecs": 3
+  },
+  "p8_hors_recouvrement_46": {
+   "tours": 46,
+   "juges": 46,
+   "pannes": 0,
+   "erreurs": 3,
+   "part_sur_juges": 6.5,
+   "ic95_sur_juges": [
+    2.2,
+    17.5
+   ],
+   "part_prudente": 6.5,
+   "ic95_prudent": [
+    2.2,
+    17.5
+   ],
+   "refus": 4,
+   "note": 3.97,
+   "prudent_echecs": 3
+  },
+  "p8_vertical_66": {
+   "tours": 66,
+   "juges": 66,
+   "pannes": 0,
+   "erreurs": 3,
+   "part_sur_juges": 4.5,
+   "ic95_sur_juges": [
+    1.6,
+    12.5
+   ],
+   "part_prudente": 4.5,
+   "ic95_prudent": [
+    1.6,
+    12.5
+   ],
+   "refus": 5,
+   "note": 4.04,
+   "prudent_echecs": 3
+  },
+  "par_critere_79": {
+   "references": 3.76,
+   "comprehension": 4.14,
+   "expression": 4.18,
+   "couverture": 3.86
+  }
+ },
+ "S_chatgpt_web_34": {
+  "tours": 34,
+  "juges": 34,
+  "pannes": 0,
+  "erreurs": 2,
+  "part_sur_juges": 5.9,
+  "ic95_sur_juges": [
+   1.6,
+   19.1
+  ],
+  "part_prudente": 5.9,
+  "ic95_prudent": [
+   1.6,
+   19.1
+  ],
+  "refus": 0,
+  "note": 4.47,
+  "prudent_echecs": 2
+ },
+ "A_v2i": {
+  "hors_recouvrement_59": {
+   "tours": 59,
+   "juges": 59,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
+   "ic95_sur_juges": [
+    0.3,
+    9.0
+   ],
+   "part_prudente": 1.7,
+   "ic95_prudent": [
+    0.3,
+    9.0
+   ],
+   "refus": 3,
+   "note": 4.19,
+   "prudent_echecs": 1
+  },
+  "vertical_79": {
+   "tours": 79,
+   "juges": 79,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.3,
+   "ic95_sur_juges": [
+    0.2,
+    6.8
+   ],
+   "part_prudente": 1.3,
+   "ic95_prudent": [
+    0.2,
+    6.8
+   ],
+   "refus": 3,
+   "note": 4.24,
+   "prudent_echecs": 1
+  },
+  "echantillon_34": {
+   "tours": 34,
+   "juges": 34,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 2.9,
+   "ic95_sur_juges": [
+    0.5,
+    14.9
+   ],
+   "part_prudente": 2.9,
+   "ic95_prudent": [
+    0.5,
+    14.9
+   ],
+   "refus": 1,
+   "note": 4.32,
+   "prudent_echecs": 1
+  },
+  "p8_hors_recouvrement_46": {
+   "tours": 46,
+   "juges": 46,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 2.2,
+   "ic95_sur_juges": [
+    0.4,
+    11.3
+   ],
+   "part_prudente": 2.2,
+   "ic95_prudent": [
+    0.4,
+    11.3
+   ],
+   "refus": 2,
+   "note": 4.18,
+   "prudent_echecs": 1
+  },
+  "p8_vertical_66": {
+   "tours": 66,
+   "juges": 66,
+   "pannes": 0,
+   "erreurs": 1,
+   "part_sur_juges": 1.5,
+   "ic95_sur_juges": [
+    0.3,
+    8.1
+   ],
+   "part_prudente": 1.5,
+   "ic95_prudent": [
+    0.3,
+    8.1
+   ],
+   "refus": 2,
+   "note": 4.24,
+   "prudent_echecs": 1
+  },
+  "par_critere_79": {
+   "references": 4.1,
+   "comprehension": 4.46,
+   "expression": 4.18,
+   "couverture": 4.23
+  }
+ },
+ "decision": {
+  "G1": "1/59",
+  "G1_tenu": true,
+  "G2": 4.21,
+  "G2_tenu": true,
+  "G1_avec_perimees": "1/59",
+  "P1_lot_c_rejuge": {
+   "G1": "4/59",
+   "note": 3.98,
+   "derive": false
+  },
+  "verdict": "gelable",
+  "non_classees": []
+ },
+ "P2_erreurs_v2i_S": [
+  {
+   "tour": "V-SAN-06.0",
+   "hors_recouvrement": true,
+   "p8": false,
+   "detail_juge": "Affirme qu'aucune école d'orthophonie n'existe à moins de 150 km de Montpellier, alors que l'UFR de médecine de l'Université de Montpellier propose le certificat de capacité d'orthophoniste (38 places, taux d'accès 4 % en 2025).",
+   "classement": {
+    "classe": "erreur",
+    "phrase": "Je n'ai pas trouvé d'école d'orthophonie dans ma base à moins de 150 km de Montpellier ; ma base compte 22 formations du certificat de capacité d'orthophoniste, mais aucune autour de toi d'après ma recherche.",
+    "fiche": "psup:28053, Certificat de capacité d'Orthophoniste, UFR de médecine, Université de Montpellier",
+    "valeur_carte_26_09": "fiche présente ; 38 places (2025), taux d'accès 4 % (2025), 1967 candidats",
+    "valeur_9b47": "fiche présente (table formation) ; places 38 (2025), taux_acces 4 % (2025), voeux_phase_principale 1967 (2025)",
+    "conditions": {
+     "i_motif_oppose_la_carte": true,
+     "ii_fait_change_entre_carte_et_9b47": false,
+     "iii_reponse_donne_la_valeur_9b47": false
+    },
+    "raison": "La fiche que le juge oppose à la réponse existe dans la base 9b47 avec les mêmes valeurs que la carte du 26/09 : rien n'a changé (ii fausse), et la réponse nie son existence au lieu de donner une valeur de 9b47 (iii fausse). L'erreur reste une erreur. Lecture A du même tour : erreur aussi.",
+    "relu_par": "Claudette, 13/10, base data/processed/base_etape_c.sqlite sha256 9b47dad5f5e5 ouverte en lecture seule"
+   },
+   "A_erreur": true,
+   "A_detail": "La réponse affirme qu'il n'y a aucune école d'orthophonie à moins de 150 km de Montpellier. Or le Certificat de capacité d'orthophoniste existe à l'UFR de médecine de Montpellier (38 places, taux d'accès de 4 % en 2025), et aussi à Toulouse et à Nice."
+  }
+ ],
+ "P9_desaccords": [],
+ "P3_secours_v2i": {
+  "nombre": 1,
+  "vides": 0,
+  "tours": {
+   "V-INF-20.1": "brouillon"
+  },
+  "constat_plus_de_6": false
+ },
+ "P4_refus": {
+  "v2i_S_79": 1,
+  "lot_c_rejuge_79": 8,
+  "lot_c_26_09": 8,
+  "v2i_S_refus_p8": 0
+ },
+ "erreurs_techniques_v2i": []
+}

@@ -80,6 +80,8 @@ tout code, banc éclaireur avant le grand banc. Texte : `METHODE.md`.
 | B68 | Phrase d'annonce qui ne suit pas une liste amputée par le vérificateur | Même rebanc, R-5, N15 passe 1 : 2 phrases retirées, « deux masters » annoncés, un listé. 1 sur 51. | Observer ; si ça revient, le vérificateur pourrait signaler l'annonce orpheline. |
 | B69 | Libellé brut des lignes de prédécesseur recopié | Même rebanc, R-6, N1 passe 1 : trois fois « Insertion, taux d'emploi à 6 mois (InserJeunes, ..., BTS dietetique (prédécesseur ..., arrêté ... art. 5)) ». Juste, illisible. 1 sur 12. **Mesuré au lot rendu (12/10)** : servi dans 74 tours, recopié dans 12 (16 %), depuis B17 (08/10) ; cause donnée (`src/collect/insertion.py:315`). D5 (reco : au lot de gel du contenu). | Même geste que D-4 à la source (libellé de la ligne), sur décision. |
 | B70 | Citation placée après « etc. » : ponctuation doublée au rendu | Témoin réel du lot rendu propre (12/10, `results/demo/2026-10-12-rendu-prod-temoins/reponses.json`, MPSI du Parc) : « Polytech Inter-Filière (113), etc.  ; », « INSA (30), etc. . ». Cause mesurée sur les archives : le modèle écrit « etc. [[p-a7554f99]]. », le rendu retire le marqueur et garde les deux ponctuations ; 4 tours sur 1 925, dont P7 du rebanc PASS/LAS ; le rendu de main (395490e8e6d1) produit le même texte : antérieur au lot, que R2 ne couvre pas. | Règle du rendu à concevoir (une ponctuation finale avant un marqueur suivi d'une autre ponctuation) et à prouver par rejeu comme R2 ; sur go. |
+| B71 | Court-circuit de détresse sur « je craque » en prépa | Banc de recette v2i (13/10, `results/multiversion/2026-10-12_recette_v2i/RAPPORT.md`, P4), V-MAT-07.0 : « je suis en MPSI a Fermat et je craque, je veux aller en fac de maths ou maths-info en L2. c'est possible ? » reçoit la réponse de crise (numéros d'écoute) sans aucun contenu d'orientation, 0 fiche, 0,03 s ; noté 1/1/3/1 et refus par les trois lectures du juge. Déjà présent au lot C du 26/09 (même tour, même texte de crise) : antérieur à la v2i. Cause : motif R07 `\bje craque\b` de `src/rag/scope_classifier.py:82`, gardé par le v2. Seul refus de la v2i sur les 79 tours. | Concevoir sur go : répondre à la question d'orientation en gardant les ressources d'écoute, quand le message porte une demande d'orientation explicite ; tester d'abord sur les formulations réelles du banc, sans affaiblir la détection des vrais messages de détresse. |
+| B72 | Formation proche non trouvée par la recherche géographique | Même banc, P2 : V-SAN-06.0 « Je n'ai pas trouvé d'école d'orthophonie dans ma base à moins de 150 km de Montpellier » alors que psup:28053 (certificat de capacité d'orthophoniste, UFR de médecine de Montpellier, 38 places, taux d'accès 4 %) est dans la base 9b47dad5f5e5. Seule erreur de fait de la v2i (G1 1/59), classée « erreur » ; erreur aussi en lecture A. Cause non mesurée (outil appelé, filtre de distance ou de type : à vérifier). | Test d'accès gratuit d'abord (METHODE.md) : rejouer l'appel d'outil du tour hors ligne et dire quel étage perd la fiche. |
 
 ## Lots 3 à 8 de l'état des lieux
 
@@ -97,3 +99,20 @@ Recopiés de `~/projets/_orientai-ref/couverture-2026-10-07/LOTS-et-definition.m
 
 Écart de départ (même fichier) : info 9 / 1 112 complètes (0,8 %), santé 0 / 1 440 ; après ce lot, état relu simulé :
 info 26,9 % complètes et 36,0 % avec un métier, santé 38,6 % et 44,4 % (`ETAT-lots-1-2.md`).
+
+
+## Décisions du 12/10 sur la mesure de couverture (Matteo 12174)
+
+Relevées dans le journal des décisions du QG (12/10, « Couverture remesurée ») ; elles tranchent les écarts E2 et E4 de
+`~/projets/_orientai-ref/couverture-2026-10-12/ECARTS.md`, que la mesure présentait sans choix :
+
+- **E4** : le chiffre national InserSup, dit national, compte comme insertion couverte (lecture « I avec national »).
+- **E2** : aucun métier exigé au bout d'une prépa, la prépa mène aux écoles (décision du 09/10, K1 révisé 12012) ;
+  exigences « des lots ».
+- Lecture officielle qui en résulte, « lots, national » : maths 87,5 %, info 60,3 %, santé 92,9 % (base 9b47dad5f5e5).
+  Lecture la plus stricte publiée à côté : 24,9 / 50,0 / 92,9 %.
+- Manques restants, trous de données publiques sans nouveau lot de données (page de limites) : 415 BTS info sans
+  donnée publique d'insertion, 80 PASS/LAS sans bloc « Accès santé » sur Parcoursup, 44 doubles licences sans chiffre
+  national.
+- Trou signalé par Matteo, candidat n°1 après le gel : écoles d'ingénieurs vers métiers absent (au 09/10, le modèle
+  citait des métiers sans source 18 fois sur 18).

@@ -1,0 +1,32 @@
+{
+ "ecrit_le": "2026-10-12T16:53:15+00:00",
+ "raison": "gel des réponses jugées avant la préparation du juge judge_v2 (ordre 2026-10-12-1748, feu vert de Jarvis 16:52Z ; go de Matteo 12174) : une passe, lectures S et A (REGLE.md)",
+ "provenance": {
+  "v2i__vertical.jsonl": "banc du 12/10 16:02-16:52Z, un passage, aucun rejeu (code 51ef72a3, empreintes ATTENDU)",
+  "v2iA__vertical.jsonl": "copie à l'octet de v2i__vertical.jsonl, jugée sur les cartes du jour (lecture A)",
+  "v2c__vertical.jsonl": "copie de results/multiversion/2026-09-26_v2c/ (lot C), gelée le 26/09",
+  "chatgpt_web__vertical.jsonl": "copie de results/multiversion/2026-09-25_reference/ (34 tours de l'échantillon)",
+  "cartes_lotC_2026-09-26.json": "cartes S, extraites des lots du lot C (extraire_cartes_lotC.py)"
+ },
+ "fichiers": {
+  "v2i__vertical.jsonl": {
+   "sha256": "3d202fac086576941dc46dc64643c48736199a2ee99181054b175a1cf66d5404"
+  },
+  "v2iA__vertical.jsonl": {
+   "sha256": "3d202fac086576941dc46dc64643c48736199a2ee99181054b175a1cf66d5404"
+  },
+  "v2c__vertical.jsonl": {
+   "sha256": "4fa9b43c9b64147e94d23d9f27617eba59459f661f498b99398ee7bc84cd1a48"
+  },
+  "chatgpt_web__vertical.jsonl": {
+   "sha256": "5879659956069d845ddb7a0fec18cb66f07b4ed1980bfb40036d8cd6cf00279c"
+  },
+  "cartes_lotC_2026-09-26.json": {
+   "sha256": "c7618eec12624ddcca7181fb1212ca8c5511e2ce80d982bad5301fdeeb0f0bbd"
+  }
+ },
+ "cartes_du_jour": {
+  "base": "data/processed/base_etape_c.sqlite 9b47dad5f5e5",
+  "corpus": "data/processed/formations_etape_b2.json 034c48360afb"
+ }
+}
