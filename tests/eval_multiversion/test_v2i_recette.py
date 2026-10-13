@@ -161,6 +161,11 @@ def test_preparer_cartes_figees_et_cartes_du_jour_par_version(tmp_path, monkeypa
     from src.eval.multiversion import juge
     monkeypatch.setattr(juge, "RESULTATS", tmp_path)
     monkeypatch.setattr(juge, "_cartes_vertical", lambda: {"V-INF-01": ["DUJOUR V-INF-01"]})
+    # Le banc vertical vit hors dépôt (lanceur.BANCS) : absent du runner, il faisait échouer la CI de #261 (run
+    # 38274403586, FileNotFoundError). Le test ne lit que l'item V-INF-01 : un banc factice suffit, les autres sont lus.
+    vrai = lanceur.charger_banc
+    monkeypatch.setattr(lanceur, "charger_banc", lambda b: ([{"id": "V-INF-01", "persona": "p", "tags": []}], "f")
+                        if b == "vertical" else vrai(b))
     tag = tmp_path / "t"
     tag.mkdir()
     rec = {"id": "V-INF-01", "turn": 0, "question": "q", "history": [], "answer": "réponse", "error": None}
