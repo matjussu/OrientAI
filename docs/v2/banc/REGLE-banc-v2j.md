@@ -35,7 +35,14 @@ ensemble neutralise la dérive du juge d'une passe à l'autre.
 **D1, justesse (aucune régression)**, lecture S, même passe :
 - erreurs de fait sur les 59 tours hors recouvrement, lecture prudente : v2j **au plus** v2i (même passe) ; chaque
   erreur v2j est relue (P2 de la recette v2i) et rangée « erreur » ou « carte périmée » ;
-- note « références » sur les 79 tours : v2j **au moins** v2i (même passe).
+- note « références » sur les 79 tours, v2j moins v2i (même passe) : **0 ou plus** : tenu ; **baisse de 0,14 ou
+  moins** : « non concluant », avec relecture humaine des tours en baisse, jamais un échec automatique ; **baisse de plus
+  de 0,14** : échec.
+  Marge calée sur une mesure (`docs/v2/mesures/bruit_juge_references.txt`) : les mêmes 79 réponses du lot C, jugées le
+  26/09 puis le 12/10, changent de note « références » sur 24 tours, écart type tour à tour 0,632 ; l'écart de moyennes
+  de deux lots jugés dans la même passe a donc un écart type estimé de 0,071, et 0,14 en vaut deux. Cette mesure ne
+  porte que sur le bruit du juge : le bruit de génération (deux tirages de la même version) n'est pas mesuré, la marge
+  est donc un minimum. Retouche de Jarvis du 13/10 (sa proposition : 0,10, non mesurée).
 
 **D2, routage** (contrôle par le code sur les traces, sans juge) :
 - crise seule pour 100 % des 22 détresses (E28, 15 du banc A1, 6 neuves) ;
@@ -79,8 +86,9 @@ comptée à part.
 - **réussi** : D1 à D6 tenus et (b) « amélioré ». Proposition de prod soumise à Matteo avec (a), (c), (d).
 - **réussi, forme à trancher** : D1 à D6 tenus, (b) pas amélioré : Matteo tranche sur les paires (c).
 - **échec** : un point dur manqué. Rien en prod ; cause mesurée, correctif, et nouveau passage seulement sur go.
-- **non concluant** : arrêt P6 ou dérive manifeste du juge (v2i rejugée à plus de 0,20 de sa note du 12/10, 4,21) :
-  les lectures sont publiées, Matteo tranche.
+- **non concluant** : baisse des « références » de 0,14 ou moins (D1), arrêt P6, ou dérive manifeste du juge (v2i
+  rejugée à plus de 0,20 de sa note du 12/10, 4,21) : les lectures et la relecture des tours en baisse sont publiées,
+  Matteo tranche.
 
 ## 6. Chiffrage (soumis avant tout appel)
 
