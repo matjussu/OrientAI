@@ -1,0 +1,4964 @@
+[
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique",
+  "lieu": true,
+  "occurrences": 25,
+  "exemple": "results/multiversion/2026-09-25_v2/palier0/v2__gatef.jsonl:F-NINF-01.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence mathématiques informatique",
+  "lieu": true,
+  "occurrences": 19,
+  "exemple": "results/multiversion/2026-09-25_v2/palier0/v2__gatef.jsonl:F-NINF-01.0",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:26671",
+    "psup:26678"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "manipulateur",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-R12.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "imagerie",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-R12.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MP2I Clemenceau",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-07.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique",
+  "lieu": true,
+  "occurrences": 12,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-07.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:32043",
+    "psup:32045",
+    "psup:32046",
+    "psup:32048"
+   ],
+   "informatique -> information": [
+    "psup:32043",
+    "psup:32045",
+    "psup:32046",
+    "psup:32048"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique",
+  "lieu": true,
+  "occurrences": 10,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-07.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique",
+  "lieu": true,
+  "occurrences": 20,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-13.0",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique",
+  "lieu": true,
+  "occurrences": 16,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-13.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:11237",
+    "psup:24848",
+    "psup:9516",
+    "psup:9994",
+    "psup_app:9995"
+   ],
+   "informatique -> information": [
+    "psup:11237",
+    "psup:24848",
+    "psup:9516",
+    "psup:9994",
+    "psup_app:9995"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MPSI Parc",
+  "lieu": true,
+  "occurrences": 9,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NMAT-01.0",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MP2I Parc",
+  "lieu": true,
+  "occurrences": 9,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NMAT-01.0",
+  "rendus": 6,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "double licence",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-15.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique mathématiques appliquées accès santé",
+  "lieu": true,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-21.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:35497",
+    "psup:31045",
+    "psup:31048"
+   ],
+   "informatique -> information": [
+    "psup:35497",
+    "psup:31045",
+    "psup:31048"
+   ],
+   "mathematiques -> mathematique": [
+    "psup:35497",
+    "psup:31045",
+    "psup:31048"
+   ],
+   "appliquees -> appliquee": [
+    "psup:35497"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "informatique mathématiques",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-21.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:4920",
+    "mm:1602282LENTP",
+    "mm:1602282LGJWS",
+    "mm:1602282LNJVQ",
+    "mm:1602282LT1W7",
+    "mm:1602521W4U67",
+    "mm:1602521WTX5W",
+    "psup:31928",
+    "psup:31930",
+    "psup:4961"
+   ],
+   "informatique -> information": [
+    "psup:4920",
+    "mm:1602282LENTP",
+    "mm:1602282LGJWS",
+    "mm:1602282LNJVQ",
+    "mm:1602282LT1W7",
+    "psup:31928",
+    "psup:31930",
+    "psup:4961"
+   ],
+   "mathematiques -> mathematique": [
+    "psup:20780",
+    "psup:4979",
+    "psup:49931",
+    "psup:4996",
+    "psup_app:26314",
+    "psup_app:45251",
+    "mm:1602521W2DJH",
+    "mm:1602521W4U67",
+    "mm:1602521W53AL",
+    "mm:1602521WTX5W",
+    "psup:5119",
+    "psup_app:5120",
+    "psup:4954",
+    "psup_app:22081"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "accès santé",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-21.0",
+  "rendus": 19,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "math",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NINF-21.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "double licence mathématiques informatique",
+  "lieu": true,
+  "occurrences": 12,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NMAT-04.0",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:47244",
+    "psup:14513",
+    "psup:28852"
+   ],
+   "informatique -> informatics": [
+    "psup:32563",
+    "psup:35853",
+    "psup:47245",
+    "psup:12860",
+    "psup:41045",
+    "psup:27091"
+   ],
+   "informatique -> information": [
+    "psup:32563",
+    "psup:35853",
+    "psup:47245",
+    "psup:12860",
+    "psup:41045",
+    "psup:27091"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "portail mathématiques informatique",
+  "lieu": true,
+  "occurrences": 13,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NMAT-04.0",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:47328",
+    "psup:47330",
+    "psup:27118",
+    "psup:9984"
+   ],
+   "informatique -> informatics": [
+    "psup:47262",
+    "psup:47264",
+    "psup:47334",
+    "psup:47336",
+    "psup:32596",
+    "psup:32599"
+   ],
+   "informatique -> information": [
+    "psup:47262",
+    "psup:47264",
+    "psup:47334",
+    "psup:47336",
+    "psup:32596",
+    "psup:32599"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS",
+  "lieu": true,
+  "occurrences": 14,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-NSAN-10.0",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-MINF-19.1",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "MP2I",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-MINF-19.1",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS",
+  "lieu": true,
+  "occurrences": 13,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-HSAN-02.0",
+  "rendus": 13,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS Limoges",
+  "lieu": false,
+  "occurrences": 7,
+  "exemple": "results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl:F-HSAN-21.0",
+  "rendus": 11,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "numérique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-R06.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MP2I Clemenceau",
+  "lieu": true,
+  "occurrences": 19,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NINF-07.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MPSI lycée du Parc",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NMAT-01.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MP2I lycée du Parc",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NMAT-01.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "mathématiques",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NINF-15.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique maths appliquées accès santé",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NINF-21.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:31725"
+   ],
+   "informatique -> information": [
+    "psup:31725"
+   ],
+   "appliquees -> appliquee": [
+    "psup:31725"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "double licence maths informatique",
+  "lieu": true,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NMAT-04.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:32563",
+    "psup:35853",
+    "psup:47245",
+    "psup:12860",
+    "psup:41045",
+    "psup:27091"
+   ],
+   "informatique -> information": [
+    "psup:32563",
+    "psup:35853",
+    "psup:47245",
+    "psup:12860",
+    "psup:41045",
+    "psup:27091"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "portail maths informatique",
+  "lieu": true,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-NMAT-04.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:47262",
+    "psup:47264",
+    "psup:47334",
+    "psup:47336",
+    "psup:32596",
+    "psup:32599"
+   ],
+   "informatique -> information": [
+    "psup:47262",
+    "psup:47264",
+    "psup:47334",
+    "psup:47336",
+    "psup:32596",
+    "psup:32599"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-HSAN-09.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS santé",
+  "lieu": true,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-HSAN-02.0",
+  "rendus": 13,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS physique génie civil",
+  "lieu": true,
+  "occurrences": 7,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__gatef.jsonl:F-HSAN-21.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS santé Université de Bordeaux",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L03.0",
+  "rendus": 8,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L01.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> information": [
+    "psup:35324"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "INSA Lyon",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L01.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électro",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L07.0",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électric",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L07.0",
+  "rendus": 0,
+  "gains": {
+   "electric -> electronique": [
+    "psup_app:47884",
+    "psup_app:31152",
+    "psup_app:6813",
+    "psup_app:16617",
+    "psup_app:20262"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MPSI Louis-le-Grand",
+  "lieu": false,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L06.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "INSA Lyon",
+  "lieu": false,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L06.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Institut National des Sciences Appliquées Lyon",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L06.0",
+  "rendus": 8,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "INSA",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L06.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Sciences Appliquées",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L06.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "psychologie",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L09.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "psychologie",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L09.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "économie et gestion Dauphine",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L16.0",
+  "rendus": 10,
+  "gains": {
+   "economie -> econometrie": [
+    "psup:19626"
+   ],
+   "economie -> economic": [
+    "psup:19626"
+   ],
+   "economie -> economics": [
+    "psup:19626"
+   ],
+   "economie -> economique": [
+    "psup:28490",
+    "psup:28492",
+    "psup:28828",
+    "psup:10451",
+    "psup:19626"
+   ],
+   "economie -> economiques": [
+    "psup:19626"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Dauphine",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L16.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "économie et gestion",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L16.0",
+  "rendus": 12,
+  "gains": {
+   "economie -> econometrie": [
+    "mm:1405787RHG1L",
+    "mm:1405787RSRVC",
+    "mm:1604353GAP2Q",
+    "mm:1604353GEZ42",
+    "mm:2500012P38ZU",
+    "mm:2500012PIR1C",
+    "psup_app:38783",
+    "mm:1402357B8SP6",
+    "mm:1402357BEWKT",
+    "mm:1402357BZRG1",
+    "mm:1501637PV5CJ"
+   ],
+   "economie -> economic": [
+    "mm:1405787RHG1L",
+    "mm:1405787RSRVC",
+    "mm:1604353GAP2Q",
+    "mm:1604353GEZ42",
+    "mm:2500012P38ZU",
+    "mm:2500012PIR1C",
+    "psup_app:38783",
+    "mm:1402357B8SP6",
+    "mm:1402357BEWKT",
+    "mm:1402357BZRG1",
+    "mm:1501637PV5CJ"
+   ],
+   "economie -> economics": [
+    "mm:1405787RHG1L",
+    "mm:1405787RSRVC",
+    "mm:1604352FY3FB",
+    "mm:1604353GAP2Q",
+    "mm:1604353GEZ42",
+    "mm:2500012P38ZU",
+    "mm:2500012PIR1C",
+    "psup_app:38783",
+    "mm:1402357B8SP6",
+    "mm:1402357BEWKT",
+    "mm:1402357BZRG1",
+    "mm:1501637PV5CJ"
+   ],
+   "economie -> economique": [
+    "mm:1405787RHG1L",
+    "mm:1405787RSRVC",
+    "mm:1604353GAP2Q",
+    "mm:1604353GEZ42",
+    "mm:2500012P38ZU",
+    "mm:2500012PIR1C",
+    "psup_app:38783",
+    "mm:1402357B8SP6",
+    "mm:1402357BEWKT",
+    "mm:1402357BZRG1",
+    "mm:1501637PV5CJ"
+   ],
+   "economie -> economiques": [
+    "mm:1405787RHG1L",
+    "mm:1405787RSRVC",
+    "mm:1604353GAP2Q",
+    "mm:1604353GEZ42",
+    "mm:2500012P38ZU",
+    "mm:2500012PIR1C",
+    "psup:32337",
+    "psup_app:38783",
+    "mm:1402357B8SP6",
+    "mm:1402357BEWKT",
+    "mm:1402357BZRG1",
+    "mm:1501637PV5CJ"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "vétérinaire",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L18.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "architecture",
+  "lieu": false,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L20.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "aéronautique",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L23.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "aero",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L23.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "aéro",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L23.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "spatial",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L23.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "chimie",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L28.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "ECG économique et commerciale",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L25.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MIASHS",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L25.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ECG",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L25.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "MIASHS",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:L25.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "UX",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:E20.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "STAPS",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:E24.0",
+  "rendus": 16,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapie",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:E24.0",
+  "rendus": 15,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence psychologie",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:E26.0",
+  "rendus": 23,
+  "gains": {
+   "psychologie -> psychologiques": [
+    "psup:10203",
+    "psup:10204",
+    "psup:10310",
+    "psup:10311",
+    "psup:10372",
+    "psup:10451",
+    "psup:10456",
+    "psup:10458"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__lot0.jsonl:E26.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:10204",
+    "psup:10311",
+    "psup:10372",
+    "psup:10451",
+    "psup:10458",
+    "psup:10706",
+    "psup:10916"
+   ],
+   "informatique -> information": [
+    "psup:26843",
+    "psup:29713",
+    "psup:35324",
+    "psup:10204",
+    "psup:10311",
+    "psup:10372",
+    "psup:10451"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "CIEL",
+  "lieu": true,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-03.0",
+  "rendus": 8,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "CIEL",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-03.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "CIEL",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-03.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique Lens",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-02.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique Artois",
+  "lieu": false,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-02.1",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:27781",
+    "psup:27783",
+    "psup:7484",
+    "psup:7488",
+    "psup:10204",
+    "psup:10311",
+    "psup:10372"
+   ],
+   "informatique -> information": [
+    "psup:26843",
+    "psup:27781",
+    "psup:27783",
+    "psup:29713",
+    "psup:35324",
+    "psup:7484",
+    "psup:7488",
+    "psup:10204"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique Doua",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-06.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique Lyon 1",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-06.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:28564"
+   ],
+   "informatique -> information": [
+    "psup:35324"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Mathématiques / Informatique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-06.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Mathématiques / Informatique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-06.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "EPITA",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-05.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Efrei",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-05.0",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-09.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "bachelor cyber EFREI",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-10.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "CIEL",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-10.1",
+  "rendus": 12,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique Paul Sabatier",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:27527",
+    "psup:27529",
+    "psup:27531",
+    "psup:27932",
+    "psup:28420",
+    "psup:35875",
+    "psup:35913",
+    "psup:39377",
+    "psup:4189",
+    "psup:48327"
+   ],
+   "informatique -> information": [
+    "psup:27527",
+    "psup:27529",
+    "psup:27531",
+    "psup:27932",
+    "psup:28420",
+    "psup:35875",
+    "psup:35913",
+    "psup:39377",
+    "psup:4189",
+    "psup:48327"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique",
+  "lieu": true,
+  "occurrences": 11,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "INSA Toulouse",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "INSA",
+  "lieu": true,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "INSA Rennes",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Institut National des Sciences Appliquées",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.1",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Licence Informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-04.1",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:27527",
+    "psup:27529",
+    "psup:27531",
+    "psup:27932",
+    "psup:28420",
+    "psup:35875",
+    "psup:35913",
+    "psup:39377",
+    "psup:4189",
+    "psup:48327"
+   ],
+   "informatique -> information": [
+    "psup:27527",
+    "psup:27529",
+    "psup:27531",
+    "psup:27932",
+    "psup:28420",
+    "psup:35875",
+    "psup:35913",
+    "psup:39377",
+    "psup:4189",
+    "psup:48327"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "IMA accès santé informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-INF-21.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Orthophonie",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-06.0",
+  "rendus": 1,
+  "gains": {
+   "orthophonie -> orthophoniste": [
+    "psup:28053",
+    "psup:28054",
+    "psup:26393",
+    "psup:28710",
+    "psup:28709",
+    "psup:28055"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Orthophonie",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-06.0",
+  "rendus": 1,
+  "gains": {
+   "orthophonie -> orthophoniste": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électroradiologie",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-07.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "imagerie médicale",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-07.0",
+  "rendus": 36,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "psychomotricité",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.0",
+  "rendus": 0,
+  "gains": {
+   "psychomotricite -> psychomotricien": [
+    "psup:26071",
+    "psup:26280"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "ISRP",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "ISRP psychomotricité",
+  "lieu": true,
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.0",
+  "rendus": 0,
+  "gains": {
+   "psychomotricite -> psychomotricien": [
+    "psup:26071",
+    "psup:26280"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Sorbonne psychomotricité",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.0",
+  "rendus": 10,
+  "gains": {
+   "psychomotricite -> psychomotricien": [
+    "psup:26280"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "psychomotric",
+  "lieu": false,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Institut supérieur de rééducation psychomotrice",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.1",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "D.E Psychomotricien Sorbonne",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-08.1",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "LAS maths",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-09.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kiné",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-05.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "masso",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-05.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapie",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-05.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "maïeutique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-12.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "sage-femme",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-12.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "diététique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-15.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergothérapie",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-14.0",
+  "rendus": 0,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:26037",
+    "psup:26094",
+    "psup:26457",
+    "psup:25943",
+    "psup:26068",
+    "psup:25952",
+    "psup:26033",
+    "psup:26013",
+    "psup:26258"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "ergothérapie",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-14.0",
+  "rendus": 0,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:26258"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Institut de formation en ergothérapie",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-14.0",
+  "rendus": 1,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:26258"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergo",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-14.0",
+  "rendus": 9,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "masso-kinésithérapie",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-SAN-20.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "portail maths info",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-04.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "MIASHS",
+  "lieu": false,
+  "occurrences": 7,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-03.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "MIASHS",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-03.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "sciences humaines et sociales",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-03.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "mathématiques sciences humaines et sociales",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-03.0",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:28854",
+    "psup:28998",
+    "psup:29051",
+    "psup:29713",
+    "psup:35756"
+   ],
+   "sciences -> science": [
+    "psup:39387"
+   ],
+   "sociales -> social": [
+    "psup:46353"
+   ],
+   "sociales -> sociale": [
+    "psup:28854"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence mathématiques PPPE",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-06.0",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:26806",
+    "psup:26953",
+    "psup:26985",
+    "psup:27313",
+    "psup:27327",
+    "psup:27329",
+    "psup:27331",
+    "psup:27333"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "La Salle prépa MPSI",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-05.1",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "double licence mathématiques informatique",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-07.1",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:4188",
+    "mm:1602488K138D",
+    "mm:1602488KCNQ2"
+   ],
+   "informatique -> informatics": [
+    "psup:27525",
+    "psup:30942",
+    "psup:4189"
+   ],
+   "informatique -> information": [
+    "psup:27525",
+    "psup:30942",
+    "psup:4189"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Leconte de Lisle",
+  "lieu": false,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-10.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence mathématiques",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-10.0",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:15418",
+    "psup:26386",
+    "psup:27543",
+    "psup:27556",
+    "psup:27558",
+    "psup:27560",
+    "psup:28309"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "portail maths accès santé",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-25_v2/v2__vertical.jsonl:V-MAT-15.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence maths-info",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier0/v2c__gatef.jsonl:F-NINF-01.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informat",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R06.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "numéri",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R06.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "développeur",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R06.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "CIEL",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R03.0",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "manipulateur",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R12.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "imagerie",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R12.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électroradiologie",
+  "lieu": true,
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-R12.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS santé",
+  "lieu": true,
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NSAN-10.0",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "mathématiques et informatique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NINF-15.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Double licence",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NMAT-04.0",
+  "rendus": 12,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Portail",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NMAT-04.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Portail Math",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NMAT-04.0",
+  "rendus": 9,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Informatique",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NINF-07.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "IMA accès santé",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-NINF-21.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS",
+  "lieu": true,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-26_v2c/palier1/v2c__gatef.jsonl:F-HSAN-21.0",
+  "rendus": 11,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L01.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> information": [
+    "psup:35324"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L01.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "INSA Lyon",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L06.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "INSA",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L06.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électr",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L07.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électrotechnique",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L07.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électrotechnique",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L07.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Gobelins",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L10.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "DNMADE",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L10.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "arts plastiques",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L10.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "psychologie",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L03.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "STAPS",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L11.0",
+  "rendus": 18,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "sport",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L11.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "sport",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L11.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "animation",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L11.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "EFREI",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L12.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "EFREI",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L12.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "vétérinaire",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L18.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence éco-gestion Dauphine",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L16.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Dauphine éco-gestion",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L16.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "GEA",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L16.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "économie et gestion",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L16.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "sciences des organisations",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L16.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Sciences Po",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L17.0",
+  "rendus": 10,
+  "gains": {
+   "sciences -> science": [
+    "mm:1900276AVT8D",
+    "mm:2500048CPBIJ",
+    "mm:2500048CUY1E",
+    "mm:2500052GECF4",
+    "psup:9516",
+    "psup:24848",
+    "psup:27089",
+    "mm:1501354GXU15",
+    "mm:2000156VDUGW"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "SLAM",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L21.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "aéronautique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L23.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "architecture",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L20.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "architecture",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L20.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "ENSA",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L20.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "école nationale supérieure d'architecture",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L20.0",
+  "rendus": 10,
+  "gains": {
+   "superieure -> superieur": [
+    "psup:14703",
+    "psup:16158",
+    "psup:19449",
+    "psup:19593",
+    "psup:22030",
+    "psup:24301",
+    "psup:24737"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "archi",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L20.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "INSA Rennes",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L25.1",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "MIASHS",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L25.2",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "La Fémis",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L26.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "audiovisuel",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L26.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "cinéma",
+  "lieu": false,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L26.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "marketing digital",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L29.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "gestion des entreprises",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:L29.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "DCG",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E15.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Psychologie",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E26.0",
+  "rendus": 20,
+  "gains": {
+   "psychologie -> psychologiques": [
+    "psup:47247"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "masso-kinésithérapie",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E24.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapie",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E24.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E23.1",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:24404",
+    "mm:1604353GAP2Q",
+    "mm:1604353GEZ42",
+    "psup:9516"
+   ],
+   "informatique -> information": [
+    "psup:24404",
+    "mm:1900276AS5I4",
+    "mm:2500048CJCPX",
+    "psup:9516"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl:E27.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique",
+  "lieu": true,
+  "occurrences": 10,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-02.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-02.1",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique Doua IUT Lyon 1",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-06.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:4970",
+    "psup:4974",
+    "psup:8576",
+    "psup:10137",
+    "psup:10356"
+   ],
+   "informatique -> information": [
+    "psup:4970",
+    "psup:4974",
+    "psup:8576",
+    "psup:10137",
+    "psup:10356"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique Lyon 1",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-06.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:35991",
+    "psup:36114",
+    "psup:43353",
+    "psup:26922"
+   ],
+   "informatique -> information": [
+    "psup:35324",
+    "psup:35991",
+    "psup:36114",
+    "psup:43353"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Informatique",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-06.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:4198"
+   ],
+   "informatique -> information": [
+    "mm:1601224LYPBH",
+    "mm:1604794M1WFQ",
+    "psup:4198"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique",
+  "lieu": true,
+  "occurrences": 10,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:27527",
+    "psup:27529",
+    "psup:27531",
+    "psup:27932",
+    "psup:28420",
+    "psup:35875",
+    "psup:35913",
+    "psup:39377",
+    "psup:4189",
+    "psup:48327"
+   ],
+   "informatique -> information": [
+    "psup:27527",
+    "psup:27529",
+    "psup:27531",
+    "psup:27932",
+    "psup:28420",
+    "psup:35875",
+    "psup:35913",
+    "psup:39377",
+    "psup:4189",
+    "psup:48327"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "INSA",
+  "lieu": false,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "INSA Toulouse",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.1",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "INSA",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ingénieur INSA",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-04.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "EPITA",
+  "lieu": false,
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-05.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Efrei",
+  "lieu": false,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-05.0",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": false,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-07.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "math",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-15.0",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "EFREI bachelor cyber",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-10.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "CIEL",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-10.1",
+  "rendus": 11,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "CIEL",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-10.1",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique mathématiques appliquées accès santé",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-21.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "accès santé",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-INF-21.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "orthophonie",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-06.0",
+  "rendus": 1,
+  "gains": {
+   "orthophonie -> orthophoniste": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710",
+    "psup:36301",
+    "psup:39388"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "orthophonie",
+  "lieu": false,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-06.0",
+  "rendus": 1,
+  "gains": {
+   "orthophonie -> orthophoniste": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710",
+    "psup:36301",
+    "psup:39388"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kiné",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-05.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "STAPS",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-05.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-05.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kiné",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-05.1",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapeute",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-05.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "psychomotricité Sorbonne",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-08.0",
+  "rendus": 10,
+  "gains": {
+   "psychomotricite -> psychomotricien": [
+    "psup:26280"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "ISRP psychomotricité",
+  "lieu": false,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-08.0",
+  "rendus": 4,
+  "gains": {
+   "psychomotricite -> psychomotricien": [
+    "psup:26071",
+    "psup:26072",
+    "psup:26091",
+    "psup:26092",
+    "psup:26257",
+    "psup:26280",
+    "psup:26287",
+    "psup:26324",
+    "psup:26396"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "psychomotric",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-08.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électroradiologie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-07.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "imagerie médicale",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-07.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergothérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-14.0",
+  "rendus": 0,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:26037",
+    "psup:26094",
+    "psup:26457",
+    "psup:25943",
+    "psup:26068",
+    "psup:25952",
+    "psup:26033",
+    "psup:26013",
+    "psup:26258"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "maïeutique",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-12.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "maïeutique sage-femme",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-12.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "diététique",
+  "lieu": true,
+  "occurrences": 8,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-15.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "2e année",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-11.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "math",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-11.1",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-20.1",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergothérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-20.1",
+  "rendus": 0,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:36255",
+    "psup:35528",
+    "psup:25986",
+    "psup:27756",
+    "psup:26039"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "masseur",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-20.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergothérapeute",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-SAN-20.1",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "MIASHS",
+  "lieu": false,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-03.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "sciences humaines",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-03.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence maths PPPE Angers",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-06.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Portail Mathématiques",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-04.0",
+  "rendus": 9,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MPSI La Salle",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-05.1",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "portail maths accès santé Saint-Étienne",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2c/v2c__vertical.jsonl:V-MAT-15.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "INSA",
+  "lieu": true,
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-04.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "INSA Toulouse",
+  "lieu": false,
+  "occurrences": 8,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-04.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-06.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-06.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:27793",
+    "psup:28564",
+    "psup:35342",
+    "psup:27053",
+    "psup:27057",
+    "psup:27059",
+    "psup:32196",
+    "psup:35991",
+    "psup:36114",
+    "psup:43353",
+    "psup:35324"
+   ],
+   "informatique -> information": [
+    "psup:35324",
+    "psup:27793",
+    "psup:28564",
+    "psup:35342",
+    "psup:27053",
+    "psup:27057",
+    "psup:27059",
+    "psup:32196",
+    "psup:35991"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "math",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-15.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "EFREI",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-10.0",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "cyber",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-10.0",
+  "rendus": 13,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "CIEL",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-10.1",
+  "rendus": 11,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "CIEL",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-INF-20.1",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "orthophonie",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-06.0",
+  "rendus": 1,
+  "gains": {
+   "orthophonie -> orthophoniste": [
+    "psup:26345",
+    "psup:26393",
+    "psup:26460",
+    "psup:26461",
+    "psup:26462",
+    "psup:27967",
+    "psup:28043",
+    "psup:28046",
+    "psup:28047",
+    "psup:28048",
+    "psup:28049",
+    "psup:28050",
+    "psup:28053",
+    "psup:28054",
+    "psup:28055",
+    "psup:28220",
+    "psup:28221",
+    "psup:28223",
+    "psup:28709",
+    "psup:28710"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kiné",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "STAPS",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapie",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.1",
+  "rendus": 15,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "masso",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.1",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "IFMK masso-kinésithérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kiné",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-05.1",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "maïeutique",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-12.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergothérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-14.0",
+  "rendus": 0,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:26037",
+    "psup:26094",
+    "psup:26457",
+    "psup:25943",
+    "psup:26068",
+    "psup:25952",
+    "psup:26033",
+    "psup:26013",
+    "psup:26258"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "diététique",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-15.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MPSI",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-01.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MP2I",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-01.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-20.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergothérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-20.1",
+  "rendus": 0,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:36255"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-20.1",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergothérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-20.1",
+  "rendus": 0,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:36255",
+    "psup:35528",
+    "psup:25986",
+    "psup:27756",
+    "psup:26039"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergothérapie",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-SAN-20.1",
+  "rendus": 4,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:25943",
+    "psup:25952",
+    "psup:25957",
+    "psup:25986",
+    "psup:26013",
+    "psup:26024",
+    "psup:26028",
+    "psup:26031",
+    "psup:26033",
+    "psup:26034",
+    "psup:26037",
+    "psup:26039",
+    "psup:26041",
+    "psup:26068",
+    "psup:26094",
+    "psup:26258",
+    "psup:26286",
+    "psup:26457",
+    "psup:26909",
+    "psup:27756",
+    "psup:29146",
+    "psup:30832",
+    "psup:30891",
+    "psup:33271",
+    "psup:35360",
+    "psup:35528",
+    "psup:36255",
+    "psup:40499",
+    "psup_app:45841"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "MIASHS",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-03.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MIASHS",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-03.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "économie",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-03.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence maths PPPE",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-06.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "La Salle",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-05.1",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "double licence mathématiques informatique",
+  "lieu": true,
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-07.1",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:27512",
+    "psup:27514"
+   ],
+   "informatique -> informatics": [
+    "psup:27512"
+   ],
+   "informatique -> information": [
+    "psup:27512"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "TSI",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-08.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "portail maths accès santé",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-15.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence mathématiques",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/bancs_passage1/v2e4__vertical.jsonl:V-MAT-14.1",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:12543",
+    "psup:28854",
+    "psup:28998",
+    "psup:29049",
+    "psup:29051",
+    "psup:29068",
+    "psup:29707",
+    "psup:29709",
+    "psup:29711",
+    "psup:29713",
+    "psup:35756",
+    "psup:43331",
+    "psup:44310",
+    "psup:46353"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "manipulateur",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl:F-R12.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "imagerie",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl:F-R12.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MPSI Le Parc",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl:F-NMAT-01.0",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MP2I Le Parc",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl:F-NMAT-01.0",
+  "rendus": 6,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "IMA accès santé informatique mathématiques appliquées",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl:F-NINF-21.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": false,
+  "occurrences": 5,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-R06.0",
+  "rendus": 9,
+  "gains": {
+   "informatique -> information": [
+    "psup:26843"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "imagerie",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-R12.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence mathématiques informatique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NINF-01.0",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:10203",
+    "psup:10310",
+    "psup:10456",
+    "psup:11251",
+    "psup:12013",
+    "psup:12446",
+    "psup:12543"
+   ],
+   "informatique -> informatics": [
+    "psup:10204",
+    "psup:10311",
+    "psup:10372",
+    "psup:10458",
+    "psup:10706",
+    "psup:10916",
+    "psup:11248"
+   ],
+   "informatique -> information": [
+    "psup:10204",
+    "psup:10311",
+    "psup:10372",
+    "psup:10458",
+    "psup:10706",
+    "psup:10916",
+    "psup:11248"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "mathématiques informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NINF-01.0",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "mathématiques",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NINF-15.0",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "accès santé informatique mathématiques appliquées",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NINF-21.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Accès Santé",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NINF-21.0",
+  "rendus": 14,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Portail Mathématiques",
+  "lieu": false,
+  "occurrences": 6,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-NMAT-04.0",
+  "rendus": 9,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-HSAN-09.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Parcours d'accès santé",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/palier1b/v2e4r__gatef.jsonl:F-HSAN-09.0",
+  "rendus": 13,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électr",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L07.0",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électr",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L07.0",
+  "rendus": 15,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électr",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L07.0",
+  "rendus": 13,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "INSA",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L06.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "INSA",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L06.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "DNMADE",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L10.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L13.0",
+  "rendus": 6,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Sciences Po Paris",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L17.0",
+  "rendus": 10,
+  "gains": {
+   "sciences -> science": [
+    "mm:1501354GXU15",
+    "mm:1501637PCXLA",
+    "mm:1501637PDTH3",
+    "mm:1501637PV6GQ",
+    "mm:1900276AVT8D",
+    "mm:2000156VDUGW",
+    "mm:2500048CPBIJ",
+    "mm:2500048CUY1E",
+    "mm:2500052GECF4",
+    "psup:24848",
+    "psup:27089",
+    "psup:9516"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Dauphine",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L16.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Paris-Dauphine",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L16.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Université Paris-Dauphine",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L16.0",
+  "rendus": 10,
+  "gains": {
+   "universite -> universitaire": [
+    "psup:10902",
+    "psup:10916",
+    "psup:10924",
+    "psup:11236",
+    "psup:11237",
+    "psup:14513",
+    "psup:24404",
+    "psup:24848"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Gestion des entreprises et des administrations",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L16.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "architecture",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L20.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "architecture",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L20.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "architecture",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L20.0",
+  "rendus": 0,
+  "gains": {
+   "architecture -> architecte": [
+    "mm:1502382ZC1XP",
+    "mm:1502382ZPYUH"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "audiovisuel",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L26.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "cinéma",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L26.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "marketing",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L29.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "données",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L25.1",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "MIASHS",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L25.2",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ECG",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:L25.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "comptabilité",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E15.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "paysage",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E25.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "paysagiste",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E25.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "STAPS",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E24.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapie",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E24.0",
+  "rendus": 15,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "orthophon",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E30.0",
+  "rendus": 10,
+  "gains": {
+   "orthophon -> orthoptie": [
+    "psup:36392",
+    "psup:36393",
+    "psup:36394",
+    "psup:36436"
+   ],
+   "orthophon -> orthoptiste": [
+    "psup:26394",
+    "psup:28068",
+    "psup:28077",
+    "psup:28081",
+    "psup:28083",
+    "psup:28084",
+    "psup:28085",
+    "psup:28086",
+    "psup:28087",
+    "psup:28088"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "professionnelle",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E29.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "licence professionnelle",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-26_v2e4/v2e4__lot0.jsonl:E29.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "cyber",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-05.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "CIEL",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-05.2",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "math",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-07.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Mathématiques",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-08.2",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "maïeutique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-06.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__g5.jsonl:G5-12.1",
+  "rendus": 12,
+  "gains": {
+   "informatique -> information": [
+    "psup:35324"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "double licence",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__gatef.jsonl:F-NINF-15.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique maths appliquées IMA accès santé",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__gatef.jsonl:F-NINF-21.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "LAS licence accès santé",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__gatef.jsonl:F-NSAN-10.0",
+  "rendus": 14,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique Aubière",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__vertical.jsonl:V-INF-01.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence mathématiques informatique UCA",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e5__vertical.jsonl:V-INF-01.0",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:26671",
+    "psup:26678"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "math",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-07.1",
+  "rendus": 6,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "math",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-07.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "cybersécurité",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-05.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-09.1",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "BCPST",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-08.1",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e5/v2e6__g5.jsonl:G5-12.1",
+  "rendus": 10,
+  "gains": {
+   "informatique -> information": [
+    "psup:35324"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électrotechnique",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:L07.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "maintenance systèmes",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:L07.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "audiovisuel",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:L26.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "comptabilité",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:E15.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "DCG",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:E15.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "comptable",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:E15.0",
+  "rendus": 0,
+  "gains": {
+   "comptable -> comptabilite": [
+    "psup:26728",
+    "psup:40000"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "paysag",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__lot0.jsonl:E25.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence mathématiques et informatique",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-01.0",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:26671",
+    "psup:26678"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "EFREI",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-05.0",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "INSA",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-04.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "EFREI bachelor cybersécurité",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-10.0",
+  "rendus": 10,
+  "gains": {
+   "cybersecurite -> cybersecurity": [
+    "psup:4345"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "mathématiques",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-15.0",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "cybersécurité",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-20.1",
+  "rendus": 6,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence accès santé informatique mathématiques appliquées",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-INF-21.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "orthophonie",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-06.0",
+  "rendus": 1,
+  "gains": {
+   "orthophonie -> orthophoniste": [
+    "psup:28053",
+    "psup:28054"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "orthophoniste",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-06.0",
+  "rendus": 22,
+  "gains": {
+   "orthophoniste -> orthophonie": [
+    "psup:4591"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "orthophoniste",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-06.0",
+  "rendus": 20,
+  "gains": {
+   "orthophoniste -> orthophonie": [
+    "psup:4591"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "imagerie médicale",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-07.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "psychomotricité Sorbonne",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-08.0",
+  "rendus": 4,
+  "gains": {
+   "psychomotricite -> psychomotricien": [
+    "psup:26071"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "ISRP psychomotricité",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-08.0",
+  "rendus": 0,
+  "gains": {
+   "psychomotricite -> psychomotricien": [
+    "psup:26071",
+    "psup:26280"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Institut supérieur de rééducation psychomotrice",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-08.0",
+  "rendus": 6,
+  "gains": {
+   "psychomotrice -> psychomotricien": [
+    "psup:26280"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "psychomotric",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-08.1",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kiné",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-05.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "STAPS",
+  "lieu": true,
+  "occurrences": 4,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-05.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapie",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-05.1",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergothérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-14.0",
+  "rendus": 0,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:26037",
+    "psup:26094",
+    "psup:26457",
+    "psup:25943"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "ergothérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-14.0",
+  "rendus": 0,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:26037"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergothérapeute",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-14.0",
+  "rendus": 9,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Institut de formation en ergothérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-14.0",
+  "rendus": 8,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:26037"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "kinésithérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-20.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ergothérapie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-SAN-20.1",
+  "rendus": 0,
+  "gains": {
+   "ergotherapie -> ergotherapeute": [
+    "psup:36255"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence maths PPPE",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-06.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "professorat des écoles",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-06.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "MIASHS",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-03.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "sciences humaines",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-03.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "La Salle",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-05.1",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "portail maths accès santé",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-15.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Leconte de Lisle prépa",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/juge/v2e6__vertical.jsonl:V-MAT-10.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "journalisme",
+  "lieu": false,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier0/v2e6__g6.jsonl:G6-HOR-01.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "presse",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier0/v2e6__g6.jsonl:G6-HOR-01.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "média",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier0/v2e6__g6.jsonl:G6-HOR-01.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl:F-R04.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "double licence mathématiques informatique Paris Cité",
+  "lieu": true,
+  "occurrences": 3,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl:F-NMAT-04.0",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:28456",
+    "psup:47246"
+   ],
+   "informatique -> informatics": [
+    "psup:32563",
+    "psup:47246"
+   ],
+   "informatique -> information": [
+    "psup:32563",
+    "psup:47246"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "portail mathématiques informatique Paris Cité",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl:F-NMAT-04.0",
+  "rendus": 10,
+  "gains": {
+   "mathematiques -> mathematique": [
+    "psup:26784",
+    "psup:26810",
+    "psup:28109",
+    "psup:28557",
+    "psup:28708"
+   ],
+   "informatique -> informatics": [
+    "psup:26784",
+    "psup:26810",
+    "psup:28109",
+    "psup:28557",
+    "psup:28708"
+   ],
+   "informatique -> information": [
+    "psup:26784",
+    "psup:26810",
+    "psup:28109",
+    "psup:28557",
+    "psup:28708"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "informatique mathématiques appliquées accès santé IMA",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl:F-NINF-21.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:35497",
+    "psup:31045"
+   ],
+   "informatique -> information": [
+    "psup:35497",
+    "psup:31045"
+   ],
+   "mathematiques -> mathematique": [
+    "psup:35497",
+    "psup:31045"
+   ],
+   "appliquees -> appliquee": [
+    "psup:35497"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS Limoges",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/palier1bis/v2e6__gatef.jsonl:F-HSAN-21.0",
+  "rendus": 11,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "TSI",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-CUR-02.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électroradiologie",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-SAN-06.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "imagerie médicale",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-SAN-06.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "pilote",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-HOR-02.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "théâtre",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-HOR-05.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "art dramatique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-HOR-05.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "spectacle",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-HOR-05.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "dramatique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage1/v2e6__g6.jsonl:G6-HOR-05.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "électroradiologie",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-SAN-06.0",
+  "rendus": 28,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "aéronautique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-02.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "aviation",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-02.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ENAC",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-02.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "musique",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-04.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "conservatoire",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-04.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "journalisme",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/passage2/v2e6__g6.jsonl:G6-HOR-01.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Institut National des Sciences Appliquées Lyon",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L06.0",
+  "rendus": 10,
+  "gains": {
+   "sciences -> science": [
+    "psup:39960"
+   ],
+   "appliquees -> appliquee": [
+    "psup:2519",
+    "psup:26024",
+    "psup:26324",
+    "psup:27793",
+    "psup:28064",
+    "psup:28087",
+    "psup:28195",
+    "psup:28709",
+    "psup:29688",
+    "psup:30890",
+    "psup:43211"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "psych",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L09.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "DNMADE",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L10.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "arts plastiques",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L10.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Langues étrangères appliquées",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L19.0",
+  "rendus": 5,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Dauphine éco-gestion",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L16.0",
+  "rendus": 10,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Dauphine",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L16.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "aéronautique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L23.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "aero",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L23.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "ENSAI",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L25.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "MIASHS",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L25.2",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "économique et commerciale",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-09-27_v2e6/v2e6__lot0.jsonl:L25.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "math",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/palier0/v2f__g5.jsonl:G5-08.2",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "biolog",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/palier0/v2f__g5.jsonl:G5-08.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "informatique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl:G5-04.0",
+  "rendus": 4,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "math",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl:G5-07.1",
+  "rendus": 6,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "mathématiques",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl:G5-08.2",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "maïeutique",
+  "lieu": true,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl:G5-06.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "sage",
+  "lieu": false,
+  "occurrences": 1,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__g5.jsonl:G5-06.2",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique Nantes",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl:F-NINF-07.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:32043",
+    "psup:32045",
+    "psup:32046",
+    "psup:32048"
+   ],
+   "informatique -> information": [
+    "psup:32043",
+    "psup:32045",
+    "psup:32046",
+    "psup:32048"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "BUT informatique Nantes",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl:F-NINF-07.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "mathématiques et informatique",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl:F-NINF-15.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS santé",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl:F-HSAN-09.0",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Institut national des sciences appliquées",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-04.1",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique Lyon 1",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-06.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:27793"
+   ],
+   "informatique -> information": [
+    "psup:35324"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "bachelor cybersécurité EFREI Bordeaux",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-10.0",
+  "rendus": 10,
+  "gains": {
+   "cybersecurite -> cybersecurity": [
+    "mm:1506012K2HRC",
+    "mm:1506012KFCHS"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "cyber",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-10.0",
+  "rendus": 20,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "double",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-15.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "licence informatique mathématiques appliquées accès santé",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-INF-21.0",
+  "rendus": 10,
+  "gains": {
+   "informatique -> informatics": [
+    "psup:35497",
+    "psup:31045",
+    "psup:31048"
+   ],
+   "informatique -> information": [
+    "psup:35497",
+    "psup:31045",
+    "psup:31048"
+   ],
+   "mathematiques -> mathematique": [
+    "psup:35497",
+    "psup:31045",
+    "psup:31048"
+   ],
+   "appliquees -> appliquee": [
+    "psup:35497"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "PASS Lille",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-02.0",
+  "rendus": 13,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "orthophonie",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-06.0",
+  "rendus": 1,
+  "gains": {
+   "orthophonie -> orthophoniste": [
+    "psup:28053"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "psychomotricité Sorbonne",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-08.0",
+  "rendus": 10,
+  "gains": {
+   "psychomotricite -> psychomotricien": [
+    "psup:26280"
+   ]
+  }
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Institut supérieur de rééducation psychomotrice",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-08.1",
+  "rendus": 10,
+  "gains": {
+   "psychomotrice -> psychomotricien": [
+    "psup:33272",
+    "psup:26072",
+    "psup:26287"
+   ]
+  }
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "psychomotric",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-08.1",
+  "rendus": 21,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "psychomotric",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-SAN-08.1",
+  "rendus": 0,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MPSI au Parc",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-01.0",
+  "rendus": 7,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "MP2I au Parc",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-01.0",
+  "rendus": 6,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "Double licence - Informatique / Mathématiques",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-04.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "professorat",
+  "lieu": false,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-06.0",
+  "rendus": 1,
+  "gains": {}
+ },
+ {
+  "nom": "chercher_formations",
+  "motif": "TSI",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-08.0",
+  "rendus": 2,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "Leconte de Lisle",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-10.0",
+  "rendus": 3,
+  "gains": {}
+ },
+ {
+  "nom": "trouver_formation",
+  "motif": "portail maths accès santé",
+  "lieu": true,
+  "occurrences": 2,
+  "exemple": "results/multiversion/2026-10-12_recette_v2i/v2iA__vertical.jsonl:V-MAT-15.0",
+  "rendus": 10,
+  "gains": {}
+ }
+]

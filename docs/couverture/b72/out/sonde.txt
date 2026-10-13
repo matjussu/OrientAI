@@ -1,0 +1,13 @@
+== chercher_formations {"intitule_contient": "orthophonie", "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 150}"}
+   ids : ['psup:4591']
+== trouver_formation {"commune": "Montpellier", "texte": "orthophonie"}
+   ids : ['psup:4591']
+== chercher_formations {"intitule_contient": "orthophoniste", "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 150}"}
+   ids : ['psup:28053', 'psup:28054']
+== trouver_formation {"commune": "Montpellier", "texte": "orthophoniste"}
+   ids : ['psup:28053']
+== chercher_formations {"intitule_contient": "orthophoniste"}
+   ids : ['psup:26345', 'psup:26393', 'psup:26460', 'psup:26461', 'psup:26462', 'psup:27967', 'psup:28043', 'psup:28046', 'psup:28047', 'psup:28048', 'psup:28049', 'psup:28050', 'psup:28053', 'psup:28054', 'psup:28055', 'psup:28220', 'psup:28221', 'psup:28223', 'psup:28709', 'psup:28710']
+== chercher_formations {"intitule_contient": "orthophonie"}
+   ids : ['psup:4591']
+intitule_norm de psup:28053 : certificat de capacite d orthophoniste
