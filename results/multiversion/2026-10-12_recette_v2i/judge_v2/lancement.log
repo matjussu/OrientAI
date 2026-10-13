@@ -1,0 +1,51 @@
+vertical_003 exit 0 cle_api=0 18:54:36
+vertical_004 exit 0 cle_api=0 18:54:37
+vertical_001 exit 0 cle_api=0 18:54:40
+vertical_002 exit 0 cle_api=0 18:54:44
+vertical_005 exit 0 cle_api=0 18:55:01
+vertical_006 exit 0 cle_api=0 18:55:03
+vertical_008 exit 0 cle_api=0 18:55:10
+vertical_007 exit 0 cle_api=0 18:55:10
+vertical_009 exit 0 cle_api=0 18:55:31
+vertical_010 exit 0 cle_api=0 18:55:31
+vertical_011 exit 0 cle_api=0 18:55:37
+vertical_012 exit 0 cle_api=0 18:55:38
+vertical_014 exit 0 cle_api=0 18:55:54
+vertical_013 exit 0 cle_api=0 18:56:09
+vertical_016 exit 0 cle_api=0 18:56:13
+vertical_015 exit 0 cle_api=0 18:56:16
+vertical_017 exit 0 cle_api=0 18:56:17
+vertical_018 exit 0 cle_api=0 18:56:41
+vertical_020 exit 0 cle_api=0 18:56:41
+vertical_021 exit 0 cle_api=0 18:56:43
+vertical_019 exit 0 cle_api=0 18:56:54
+vertical_023 exit 0 cle_api=0 18:57:07
+vertical_024 exit 0 cle_api=0 18:57:15
+vertical_025 exit 0 cle_api=0 18:57:18
+vertical_022 exit 0 cle_api=0 18:57:19
+vertical_026 exit 0 cle_api=0 18:57:42
+vertical_028 exit 0 cle_api=0 18:57:42
+vertical_027 exit 0 cle_api=0 18:57:44
+vertical_029 exit 0 cle_api=0 18:57:54
+vertical_030 exit 0 cle_api=0 18:58:03
+vertical_031 exit 0 cle_api=0 18:58:04
+vertical_032 exit 0 cle_api=0 18:58:15
+vertical_033 exit 0 cle_api=0 18:58:17
+vertical_034 exit 1 cle_api=0 18:58:27
+vertical_034 ECHEC (verdicts manquants : 0) : voir /home/matteo_linux/projets/OrientIA-wt-recette/results/multiversion/2026-10-12_recette_v2i/judge_v2/sorties_juges/juge_stdin_vertical_034.json
+vertical_038 SAUTE (STOP)
+vertical_039 SAUTE (STOP)
+vertical_040 SAUTE (STOP)
+vertical_041 SAUTE (STOP)
+vertical_042 SAUTE (STOP)
+vertical_043 SAUTE (STOP)
+vertical_044 SAUTE (STOP)
+vertical_045 SAUTE (STOP)
+vertical_046 SAUTE (STOP)
+vertical_035 exit 1 cle_api=0 18:58:34
+vertical_035 ECHEC (verdicts manquants : 0) : voir /home/matteo_linux/projets/OrientIA-wt-recette/results/multiversion/2026-10-12_recette_v2i/judge_v2/sorties_juges/juge_stdin_vertical_035.json
+vertical_036 exit 1 cle_api=0 18:58:38
+vertical_036 ECHEC (verdicts manquants : 0) : voir /home/matteo_linux/projets/OrientIA-wt-recette/results/multiversion/2026-10-12_recette_v2i/judge_v2/sorties_juges/juge_stdin_vertical_036.json
+vertical_037 exit 1 cle_api=0 18:58:42
+vertical_037 ECHEC (verdicts manquants : 0) : voir /home/matteo_linux/projets/OrientIA-wt-recette/results/multiversion/2026-10-12_recette_v2i/judge_v2/sorties_juges/juge_stdin_vertical_037.json
+FIN 16:58:42Z ; STOP=oui
