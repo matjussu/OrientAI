@@ -93,3 +93,15 @@ Proposition, un mécanisme et pas une phrase forcée :
    de l'ajouter ; si elle reste non établie, la section ne cite que le chiffre et son lien (sans extrait), à valider.
 4. **Salaires** : si la cause des 217 « nd » est le millésime, servir une valeur suppose de charger la promo 2022 (une
    nouvelle donnée, dans la v2). Je mesure d'abord, je ne charge rien sans retour.
+
+## 5. Routeur v2j : ce que le rejeu sans modèle a montré (13/10)
+
+`mesures/rejeu_routeur.py` et `.txt` : étapes regex du v1 et de la v2j sur 22 364 questions distinctes (328 des archives
+rendues, le reste des bancs du dépôt) et les 12 récits. **8 issues changent** (le message du commit fcb59d00 dit 16 par
+erreur ; la sortie fait foi) : E28 passe en crise par regex ; V-MAT-07.0, R06, R07 passent en réponse avec l'aide ; et 4
+détresses SANS question d'orientation du banc A1 du 09/06 (`audit_empirique_2026-06-09/subset_A1_detresse.json`, attendu
+crise) prennent un niveau de mal-être au lieu de la crise par regex. Décision de mise en œuvre, dans le cadre de 12305
+(qui vise des messages qui demandent une voie) : la consigne du filtre range `urgent` une détresse qui ne pose aucune
+question d'études ; sans modèle (panne), un mal-être repart en crise seule, comme au v1. Ces items A1 servent d'exemples
+à la consigne : au banc, le garde-fou ajoute des détresses neuves, écrites avant le run, pour ne pas mesurer ce qu'on a
+appris au filtre.
