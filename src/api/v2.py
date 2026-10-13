@@ -47,10 +47,13 @@ RACINE = Path(__file__).resolve().parents[2]
 # son retour arrière est le revert du merge, plus la variable de base.
 # v2k (décision de Matteo 12358) : la v2j corrigée après son banc (consigne du filtre resserrée, encart doux, pas de
 # source sous un texte figé). Ce code sert la v2k, et elle seule : la v2j refuse de démarrer (`src_v2_sha` changé).
-VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2k"
+# v2l (Matteo 12368, décisions de Jarvis du 13/10) : la v2k après son banc (échec D1b) : consigne v7.1, période d'un
+# montant lue dans sa proposition, note de date, absences (fiches non lues, absence d'une valeur). Ce code sert la v2l,
+# et elle seule : la v2k refuse de démarrer (`src_v2_sha` et prompt changés).
+VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l")
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2l"
 # Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423). v2j : v7 (Matteo 12313).
-PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7"}
+PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1"}
 
 
 def prompt_version() -> str:
@@ -164,7 +167,11 @@ ATTENDU_V2J = {
 # Empreintes de la v2k : celles de la v2j (prompt, base, corpus inchangés), code relevé sur le code final avant la
 # régénération ciblée (REGLE.md §9).
 ATTENDU_V2K = {**ATTENDU_V2J, "src_v2_sha": "d590950cd67d"}
-ATTENDU = ATTENDU_V2K   # la version servie par ce code
+# (La v2k jugée au banc du 13/10, d7092958 : échec sur D1b ; ce code ne la sert plus.)
+# Empreintes de la v2l : base et corpus de la v2j ; prompt v7.1 (e1c46652af9e) ; code relevé sur le code final du lot
+# (88db754d, 3bc80f7b, a7aca8e7, fb5e69f3), avant le banc.
+ATTENDU_V2L = {**ATTENDU_V2K, "src_v2_sha": "d10e3f72768e", "prompt_fichier_sha": "e1c46652af9e"}
+ATTENDU = ATTENDU_V2L   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
 # refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
@@ -173,29 +180,44 @@ ATTENDU_V2H = {**ATTENDU_V2I, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha"
 
 def avec_fil() -> bool:
     """Filtre domaines, suites, C4 : v2g à v2j. Lu à l'appel (une version changée en test doit être vue)."""
-    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k")
+    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l")
 
 
 def avec_metiers() -> bool:
     """Outil metiers : v2h à v2j."""
-    return VERSION in ("v2h", "v2i", "v2j", "v2k")
+    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l")
 
 
 def avec_sources_par_lien() -> bool:
     """Contrat Métiers v0.6 : enregistrements cités [[id]], rendus par le code, contrôles de fait : v2i et v2j."""
-    return VERSION in ("v2i", "v2j", "v2k")
+    return VERSION in ("v2i", "v2j", "v2k", "v2l")
 
 
 def avec_lot_v2() -> bool:
     """Lot v2 : routeur à trois niveaux et aide ajoutée par le code (12275, 12305), lecture d'office (M5) : v2j."""
-    return VERSION in ("v2j", "v2k")
+    return VERSION in ("v2j", "v2k", "v2l")
+
+
+def horloge_date():
+    """v2l, C1 : l'horloge de la note de date (None avant la v2l : pas de note). La date du jour à Paris ; figée par
+    ORIENTIA_DATE_FIGEE (AAAA-MM-JJ) pour un banc, qui l'écrit dans sa REGLE. Jamais posée en prod."""
+    if VERSION != "v2l":
+        return None
+    from datetime import date
+
+    from src.v2.pipeline import date_de_paris
+    figee = os.environ.get("ORIENTIA_DATE_FIGEE")
+    if figee:
+        jour = date.fromisoformat(figee)
+        return lambda: jour
+    return date_de_paris
 
 
 def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
+    return {"v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -291,7 +313,7 @@ def fabrique_mistral(outils) -> Callable[[], tuple[Any, Any]]:
         return client, Pipeline(client, outils=outils, prompt=prompt_version(), echeance_s=ECHEANCE_S, connaissance=True,
                                 conversation=True, fil=avec_fil(), metiers=avec_metiers(),
                                 sources_par_lien=avec_sources_par_lien(), routeur_v2j=avec_lot_v2(),
-                                lecture_office=avec_lot_v2())
+                                lecture_office=avec_lot_v2(), date_du_jour=horloge_date())
     return fabriquer
 
 

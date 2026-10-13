@@ -71,3 +71,20 @@ def test_horloge_par_defaut_heure_de_paris():
     # 31/12 à 23h30 UTC = 1er janvier à 00h30 à Paris.
     assert date_de_paris(lambda: datetime(2026, 12, 31, 23, 30, tzinfo=timezone.utc)) == date(2027, 1, 1)
     assert date_de_paris().isoformat() == datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+
+
+def test_la_fabrique_date_la_v2l_seulement_et_le_banc_fige_la_date(monkeypatch):
+    from src.api import v2 as sv2
+
+    class OutilsLot:
+        conversation = fil = metiers_actif = metiers_v06 = lot_v2 = True
+
+    monkeypatch.setenv("MISTRAL_API_KEY", "test")
+    monkeypatch.delenv("ORIENTIA_DATE_FIGEE", raising=False)
+    monkeypatch.setattr(sv2, "VERSION", "v2k")
+    assert sv2.fabrique_mistral(OutilsLot())()[1].date_du_jour is None
+    monkeypatch.setattr(sv2, "VERSION", "v2l")
+    from src.v2.pipeline import date_de_paris
+    assert sv2.fabrique_mistral(OutilsLot())()[1].date_du_jour is date_de_paris
+    monkeypatch.setenv("ORIENTIA_DATE_FIGEE", "2026-10-13")
+    assert sv2.fabrique_mistral(OutilsLot())()[1].date_du_jour() == date(2026, 10, 13)

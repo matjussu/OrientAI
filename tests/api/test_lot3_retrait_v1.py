@@ -135,7 +135,7 @@ def test_gc_health_suit_le_v2(monkeypatch):
     s, _ = service({"reponse": "ok"})
     monkeypatch.setattr(server, "_v2", s)
     h = TestClient(server.app).get("/health").json()
-    assert h["ok"] is True and h["version"] == h["v2"]["version"] == "v2k"
+    assert h["ok"] is True and h["version"] == h["v2"]["version"] == "v2l"
     assert h["pipeline_loaded"] is False and h["index_size"] is None and h["provenance"] is None
     monkeypatch.setattr(server, "_v2", None)
     monkeypatch.setattr(server, "_v2_raison", "base C absente : /x")

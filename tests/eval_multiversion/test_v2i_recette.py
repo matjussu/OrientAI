@@ -63,23 +63,23 @@ def test_la_v2i_ne_demarre_plus_sur_ce_code(v2i_env):
 
 
 @pytest.mark.skipif(not BASE.exists(), reason="base C absente (hors git)")
-def test_empreintes_de_la_v2k_egales_a_attendu(monkeypatch):
-    """Sur la vraie base : la version v2k du lanceur démarre et ses empreintes sont celles d'ATTENDU_V2K, une par une ;
-    la v2j, dont le code a changé après son banc (12358), refuse de démarrer."""
-    monkeypatch.setattr(sv2, "VERSION", "v2k")
+def test_empreintes_de_la_v2l_egales_a_attendu(monkeypatch):
+    """Sur la vraie base : la version v2l du lanceur démarre et ses empreintes sont celles d'ATTENDU_V2L, une par une ;
+    la v2k, dont le code et le prompt ont changé après son banc (12368), refuse de démarrer."""
+    monkeypatch.setattr(sv2, "VERSION", "v2l")
     for k in ("ORIENTIA_SABOTAGE_PROD", "ORIENTIA_SABOTAGE_V2", "ORIENTIA_BASE_C_PATH", "ORIENTIA_SABOTAGE_ROUTEUR"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("MISTRAL_API_KEY", "cle-factice-jamais-appelee")
-    from src.eval.multiversion.versions.v2j import V2J
     from src.eval.multiversion.versions.v2k import V2K
-    e = V2K().empreinte()
-    assert e["version"] == "v2k" and e["prompt"] == "v7"
+    from src.eval.multiversion.versions.v2l import V2L
+    e = V2L().empreinte()
+    assert e["version"] == "v2l" and e["prompt"] == "v7.1"
     for k in ("src_v2_sha", "prompt_fichier_sha", "corpus_sha"):
-        assert e[k] == sv2.ATTENDU_V2K[k], k
-    assert e["base_sha_fichier"] == sv2.ATTENDU_V2K["base_sha256"][:12]
-    monkeypatch.setattr(sv2, "VERSION", "v2j")
-    with pytest.raises(sv2.V2Indisponible, match="20043fb9764f"):
-        V2J()
+        assert e[k] == sv2.ATTENDU_V2L[k], k
+    assert e["base_sha_fichier"] == sv2.ATTENDU_V2L["base_sha256"][:12]
+    monkeypatch.setattr(sv2, "VERSION", "v2k")
+    with pytest.raises(sv2.V2Indisponible, match="d590950cd67d"):
+        V2K()
 
 
 def test_v2j_refuse_une_autre_version_servie(monkeypatch):
