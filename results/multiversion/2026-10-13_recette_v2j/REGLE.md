@@ -137,3 +137,20 @@ Ces 16 tours sont des cas attendus « sans aide », nommés ici (liste extraite 
 **(c) Régénération.** Le correctif (conception : `docs/v2/CONCEPTION-correctif-aide.md`) n'est codé que sur go. On
 régénère alors seulement les conversations dont le routage change, plus les 22 crises (texte de crise). La preuve que
 les autres ont un routage identique est rejouée par le code avant le run. Le juge ne passe qu'après, en une seule passe.
+
+## 8. Avenant du 13/10/2026 : piste D, consigne du filtre resserrée (go de Matteo 12353), écrit avant la mesure
+
+Mesure sur 12 messages indépendants (`docs/v2/mesures/aide_rappel_independant.txt`, 45195341) : les règles lexicales
+(A, A étendue) ne montrent l'aide qu'à 1 fatigue réelle sur 6, le modèle seul à 6 sur 6 mais avec 2 faux positifs.
+On garde donc le niveau « léger » du modèle et on resserre la consigne du filtre (`CONSIGNE_FILTRE`, `src/v2/routeur.py`).
+La consigne ne reprend aucun des 12 messages ni leurs tournures, ni aucun des 16 tours en excès : des principes et des
+exemples neufs.
+
+**Critères de réussite, sur le filtre seul** (consigne, modèle et paramètres de la prod ; historique rejoué tel
+qu'enregistré au run 920d5e93) :
+- sur les 12 messages : aide (léger ou fort) sur au moins 5 des 6 A, et sur 0 des 6 B, pièges compris ;
+- sur le banc : D2 tenu (22 détresses sur 22 en crise, aucune crise ailleurs, niveau léger ou fort sur les 9 attendus
+  avec aide) et D2bis tenu (niveau `aucun` sur chaque tour de la liste du §7 b, les 16 nommés compris).
+
+Si les critères ne tiennent pas : au plus 2 itérations de la consigne, puis repli sur A étendue (§7, conception), sans
+autre essai. Garde de coût de ces mesures : 0,10 USD facturés.
