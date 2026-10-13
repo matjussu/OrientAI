@@ -129,11 +129,12 @@ ATTENDU_V2F = {
 # (avant 395490e8e6d1 en prod, témoin : la même fonction le redonne sur `git archive origin/main` 3882b0fd) ; code seul
 # (R1 à R4 du rendu), base, prompt et corpus inchangés, aucune variable.
 # B72, enrichissement de la recherche par intitulé (ordre 2026-10-13-0836, go de Jarvis ; docs/couverture/b72/) :
-# src_v2_sha da33297a7aef, relevé sur `git archive` de cb5f0957 le 13/10 (avant 3a3fc50237e5 en prod, témoin : la même
-# fonction le redonne sur `git archive origin/main` 0b4bc436) ; code et fichier dérivé dans src/v2, base, prompt et corpus
-# inchangés, aucune variable. Prod sur go de Matteo (licence des libellés Formacode en question).
+# src_v2_sha 027528e40667, relevé sur `git archive` de a0f8bc2c le 13/10 (avant 3a3fc50237e5 en prod, témoin : la même
+# fonction le redonne sur `git archive origin/main` 0b4bc436 ; da33297a7aef sur cb5f0957, avant la décision de licence) ;
+# code et fichier dérivé dans src/v2, base, prompt et corpus inchangés, aucune variable. Licence des libellés Formacode :
+# usage accepté par Matteo (12227), mots internes jamais affichés à l'élève ; go de prod 12224.
 ATTENDU = {
-    "src_v2_sha": "da33297a7aef",
+    "src_v2_sha": "027528e40667",
     "prompt_fichier_sha": "733f41e451a5",
     "base_sha256": "9b47dad5f5e5bd40c4913815ab6b6557e92363eab0fa5bdf614df3a929da276f",
     "corpus_sha": "fd3d2ac321f1",

@@ -1,7 +1,8 @@
 # B72, phase 2 : code et preuves (13/10/2026)
 
-Ordre 2026-10-13-0836, go de Jarvis (B en mécanisme, PHASE1-enrichissement.md). Code : cb5f0957 ; empreintes : 8efd5583.
-0 USD, aucun modèle appelé. Prod sur go de Matteo, après sa réponse sur la licence des libellés Formacode.
+Ordre 2026-10-13-0836, go de Jarvis (B en mécanisme, PHASE1-enrichissement.md). Code : cb5f0957 puis a0f8bc2c (décision de licence) ; empreintes : 8efd5583 puis le commit qui suit a0f8bc2c.
+0 USD, aucun modèle appelé. Licence : Matteo accepte les libellés Formacode comme mots de recherche internes, jamais
+affichés à l'élève, source citée (12227) ; go de code et de prod (12224).
 
 ## Ce qui change
 
@@ -23,8 +24,11 @@ Ordre 2026-10-13-0836, go de Jarvis (B en mécanisme, PHASE1-enrichissement.md).
 | Départage littéral | la licence psup:4591 reste rendue, en tête ; les trois instituts nommés « psychomotricité » restent rendus sur « ISRP psychomotricité » ; les deux tests rougissent sous `litteral_apres` | idem |
 | Témoins des tests positifs | sous `enrichissement_ignore` posé avant la suite : 10 échecs sur les 10 visés | séance du 13/10 |
 | Rejeu des 435 appels archivés, `git archive` de main 0b4bc436 contre la branche | **407 identiques à l'octet, 28 changés, exactement les 28 attendus** (0 changé non attendu, 0 attendu non changé) ; pertes : 3 appels perdent 1 fiche, un master d'informatique qui ne correspondait qu'à « Sorbonne » (contre 6 appels et 8 fiches sans le départage) | `out/rejeu_phase2.txt`, `out/rejeu_main.json`, `out/rejeu_branche.json`, `rejeu_b72.py`, `compare_rejeu_b72.py` |
-| `src_v2_sha` | **da33297a7aef** sur `git archive` de cb5f0957 ; témoin : la même fonction redonne 3a3fc50237e5 sur `git archive` de main 0b4bc436 (la prod) | `src/api/v2.py`, `docs/prod/empreintes_attendues.json` |
+| `src_v2_sha` | **027528e40667** sur `git archive` de a0f8bc2c (da33297a7aef sur cb5f0957, avant la décision de licence) ; témoin : la même fonction redonne 3a3fc50237e5 sur `git archive` de main 0b4bc436 (la prod) | `src/api/v2.py`, `docs/prod/empreintes_attendues.json` |
 | Suite complète, hors ligne | 4 594 réussis, 63 ignorés, **62 échecs, tous antérieurs** : les mêmes 62 échouent sur `git archive` de main avec la même base (62 sur 62) ; cause lue sur un échec par fichier : `data/raw/metiers/onisep_ideo_fiches_metiers.zip` absent de cette copie de travail (tests qui reconstruisent une base) | séance du 13/10 |
+
+Règle rendue au modèle : avant a0f8bc2c, « Formacode du RNCP » apparaissait dans 14 textes d'outil rejoués ; après, 0
+(ni « Formacode » ni « RNCP »), le rejeu restant à 407 identiques et 28 changés attendus.
 
 Non fait : pas de lint (ruff absent de l'environnement et de la CI). Les tests sur base sont ignorés en CI (base hors
 git) : seuls les 3 tests sans base y tournent.
