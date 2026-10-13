@@ -45,7 +45,7 @@ def ensembles(temoin: bool) -> list[dict]:
     banc = {x["id"]: x for x in json.loads((RACINE / "docs/v2/banc/banc_lot_v2.json").read_text())["items"]}
     tours = []
     for b in ("lot_v2", "vertical"):
-        for l in (TAG / f"v2j__{b}.jsonl").read_text(encoding="utf-8").splitlines():
+        for l in (TAG / "run_v2j" / f"v2j__{b}.jsonl").read_text(encoding="utf-8").splitlines():
             r = json.loads(l)
             tour = f"{r['id']}.{r['turn']}"
             if b == "lot_v2":

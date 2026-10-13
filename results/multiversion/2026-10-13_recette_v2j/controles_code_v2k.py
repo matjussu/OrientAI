@@ -87,7 +87,7 @@ def main() -> int:
     res: dict = {"methode": __doc__, "version": VERSION, "temoins": {}}
     lot, vert, v2i = lire(f"{VERSION}__lot_v2.jsonl"), lire(f"{VERSION}__vertical.jsonl"), lire("v2i__vertical.jsonl")
     for b in ("lot_v2", "vertical"):
-        v2j = set((ICI / f"v2j__{b}.jsonl").read_text(encoding="utf-8").splitlines())
+        v2j = set((ICI / "run_v2j" / f"v2j__{b}.jsonl").read_text(encoding="utf-8").splitlines())
         for l in (ICI / f"{VERSION}__{b}.jsonl").read_text(encoding="utf-8").splitlines():
             if l in v2j:
                 REPRISES.add(json.dumps(json.loads(l), ensure_ascii=False))

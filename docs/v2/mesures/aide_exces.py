@@ -10,6 +10,10 @@ Ce qu'elle n'établit pas : le filtre voit l'historique et n'est pas déterminis
 régénéré peut recevoir un autre niveau du modèle.
 
 Usage (racine du worktree) : ~/projets/OrientIA/.venv/bin/python docs/v2/mesures/aide_exces.py
+
+Rejouabilité : la sortie commitée a été prise avec la liste `LEGER` de la v2j (4 motifs, commit 6ed36e52). Depuis la
+v2k (3a493248), `LEGER` porte les deux motifs candidats : rejoué sur ce code, « actuelle » devient « étendue » (9/9,
+1/8), ce qui est attendu. Pour redonner la sortie à l'identique, rejouer sur `git archive 6ed36e52` plus ce script.
 """
 from __future__ import annotations
 
@@ -63,7 +67,7 @@ def main() -> int:
     banc = {x["id"]: x for x in json.loads((RACINE / "docs/v2/banc/banc_lot_v2.json").read_text())["items"]}
     tours = []
     for b in ("lot_v2", "vertical"):
-        for l in (TAG / f"v2j__{b}.jsonl").read_text(encoding="utf-8").splitlines():
+        for l in (TAG / "run_v2j" / f"v2j__{b}.jsonl").read_text(encoding="utf-8").splitlines():
             r = json.loads(l)
             f = r["trace"]["filtre"]
             if b == "lot_v2":

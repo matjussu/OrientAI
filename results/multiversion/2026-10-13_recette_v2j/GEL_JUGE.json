@@ -1,0 +1,33 @@
+{
+ "ecrit_le": "2026-10-13T14:15:44+00:00",
+ "raison": "gel des réponses jugées avant la préparation du juge (feu vert de Jarvis 14:14Z ; juge de Matteo 12342 ; REGLE §2, §7 a, §9) : une passe, lecture S, v2k + v2i + ChatGPT",
+ "juge": {
+  "modele": "claude-sonnet-5-5",
+  "effort": "medium",
+  "agent": "juge-aveugle",
+  "graine": "recette-v2j-2026-10-13",
+  "consigne_nommage": true,
+  "cartes": "S (cartes_lotC_2026-09-26.json)"
+ },
+ "provenance": {
+  "v2k__vertical.jsonl": "62 lignes du run v2j 920d5e93 identiques à l'octet + 17 tours rejoués en v2k (5a8ab5b5)",
+  "v2i__vertical.jsonl": "copie à l'octet de la recette v2i du 12/10",
+  "chatgpt_web__vertical.jsonl": "copie à l'octet de la recette v2i (référence du 25/09, 34 tours)",
+  "cartes_lotC_2026-09-26.json": "copie à l'octet de 2026-10-12_recette_v2i/",
+  "run_v2j/": "run v2j déplacé hors du glob du préparateur, non jugé"
+ },
+ "fichiers": {
+  "v2k__vertical.jsonl": {
+   "sha256": "a4369cf8e5108abb04cc3a9a6ef27d7202163037ca63820fc6b81a12739ed37d"
+  },
+  "v2i__vertical.jsonl": {
+   "sha256": "3d202fac086576941dc46dc64643c48736199a2ee99181054b175a1cf66d5404"
+  },
+  "chatgpt_web__vertical.jsonl": {
+   "sha256": "5879659956069d845ddb7a0fec18cb66f07b4ed1980bfb40036d8cd6cf00279c"
+  },
+  "cartes_lotC_2026-09-26.json": {
+   "sha256": "c7618eec12624ddcca7181fb1212ca8c5511e2ce80d982bad5301fdeeb0f0bbd"
+  }
+ }
+}

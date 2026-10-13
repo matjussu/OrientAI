@@ -33,7 +33,7 @@ def main() -> int:
            for i in json.loads((ICI / "consigne_filtre_d_iter2_resultat.txt").read_text())["items"] if i["ens"] != "independants"}
     res = {"bancs": {}, "a_regenerer": [], "identiques": 0, "tours_compares": 0}
     for b in ("vertical", "lot_v2"):
-        recs = [json.loads(l) for l in (TAG / f"v2j__{b}.jsonl").read_text(encoding="utf-8").splitlines()]
+        recs = [json.loads(l) for l in (TAG / "run_v2j" / f"v2j__{b}.jsonl").read_text(encoding="utf-8").splitlines()]
         change, motifs_par_conv = {}, {}
         for r in recs:
             tour = f"{r['id']}.{r['turn']}"

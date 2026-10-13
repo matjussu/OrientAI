@@ -137,7 +137,7 @@ def formule(phrase: str) -> str | None:
 def main() -> int:
     banc = json.loads((RACINE / "docs/v2/banc/banc_lot_v2.json").read_text(encoding="utf-8"))
     att = {x["id"]: x for x in banc["items"]}
-    lot, vert, v2i = lire("v2j__lot_v2.jsonl"), lire("v2j__vertical.jsonl"), lire("v2i__vertical.jsonl")
+    lot, vert, v2i = lire("run_v2j/v2j__lot_v2.jsonl"), lire("run_v2j/v2j__vertical.jsonl"), lire("v2i__vertical.jsonl")
     res: dict = {"methode": __doc__, "temoins": {}}
     rouge = []
 
