@@ -4,9 +4,16 @@ Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable 
 FastAPI sur Railway, modèles Mistral (point d'accès UE). Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (12/10/2026, 16h43)
+## 1. Statut (13/10/2026, 12h55)
 
-- **Prod : lot « rendu propre » depuis le 12/10 à 16h43 Paris** (`docs/couverture/PROCEDURE-prod-rendu.md`, ordre
+- **Prod : v1.1-fiches depuis le 13/10 à 12h55 Paris** (`docs/couverture/fiches_non_trouvees/`, ordre 2026-10-13-1117,
+  go de Matteo 12275 puis go prod 12295 ; merge de #268 `28390b1a`, déploiement Railway `ee35e506`, étiquette
+  `v1.1-fiches`, `src_v2_sha 43f463190956`, base `9b47dad5f5e5` / `5b35c7eeebe1`, prompt et corpus inchangés) : le plafond
+  de 6 ne compte que les recherches (B74), sigles de diplôme tirés de la base (B75), commune tolérante qui propose
+  (B76), coût dans `comparer` (B77). Code seul. Retour arrière : revert de `28390b1a`, rien d'autre. Avant, le même
+  13/10 : B72 en prod à 09h12 (`docs/couverture/b72/`) puis gel v1 « corpus restreint » (`docs/LIMITES-v1.md`) ; le
+  détail est dans REPRISE.
+- **Lot « rendu propre », du 12/10 à 16h43 au 13/10 à 09h12 Paris** (`docs/couverture/PROCEDURE-prod-rendu.md`, ordre
   2026-10-12-1535, go de Matteo 12157 ; merge de #258 `c37a315c`, déploiement Railway `721aed21`, `src_v2_sha
   3a3fc50237e5`, base, prompt et corpus inchangés ; `docs/couverture/rendu/`) : le rendu écrit le nom de la fiche au lieu
   d'un trou (B28, B40, B51), absorbe les séparateurs entre marqueurs (B52), fusionne les blocs « Sources » (B20),
