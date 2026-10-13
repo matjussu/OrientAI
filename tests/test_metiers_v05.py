@@ -490,7 +490,7 @@ def test_mineur_etape_d_un_nom_a_preciser(outils):
     r = outils.executer("metiers", {"metier": "chercheur"}, EtatConversation())
     assert phrase_resultat("metiers", r, trouve("metiers", r)) == "nom de métier à préciser"
     r = outils.executer("metiers", {"metier": "astronaute licorne"}, EtatConversation())
-    assert phrase_resultat("metiers", r, trouve("metiers", r)) == "aucun métier relié dans ma base"
+    assert phrase_resultat("metiers", r, trouve("metiers", r)) == "aucun métier relié dans mes sources"
 
 
 # ── Après la passe 1 du banc v0.5 (06/10) : défauts lus dans les réponses réelles, corrigés par mécanisme ───────────

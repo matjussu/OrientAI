@@ -291,7 +291,7 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
     if nom == "suites":
         if n == 0 and _chaine_servie(res, "prepa"):
             return "suite déclarée par l'établissement"
-        return "aucune suite connue dans ma base" if n == 0 else f"{n} mention{'s' if n > 1 else ''} de master"
+        return "aucune suite connue dans mes sources" if n == 0 else f"{n} mention{'s' if n > 1 else ''} de master"
     if nom == "metiers":
         # v0.5 (contrat 17, audit C m3) : un nom porté par plusieurs fiches, ou proche de noms reliés, n'est pas
         # « aucun métier relié » ; l'outil rend des fiches à préciser.
@@ -299,7 +299,7 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
             return "nom de métier à préciser"
         if n == 0 and _chaine_servie(res, "sante"):
             return "voie d'accès au métier trouvée"
-        return "aucun métier relié dans ma base" if n == 0 else _pluriel(n, "métier", "trouvé")
+        return "aucun métier relié dans mes sources" if n == 0 else _pluriel(n, "métier", "trouvé")
     return ""
 
 

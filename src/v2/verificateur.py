@@ -555,7 +555,7 @@ _NOMS_COMPTE = (r"formations?|lyc[ée]es?|[ée]tablissements?|pr[ée]pas?|BTS|BU
 _COMPTE_APPROCHE = re.compile(
     r"\b(?:plus de|au moins|près de)\s+(\d{1,3}(?:[  ]\d{3})+|\d+)(?![.,]\d|\s?%|\s?€)"
     r"(?!\s+(?:ans?|mois|semaines?|jours?|heures?|places?|km|euros?)\b)"
-    rf"(?:\s+[\w'’-]+){{0,3}}?\s+(?:{_NOMS_COMPTE}|dans ma base)\b", re.IGNORECASE)
+    rf"(?:\s+[\w'’-]+){{0,3}}?\s+(?:{_NOMS_COMPTE}|dans ma base|dans mes sources)\b", re.IGNORECASE)
 REECRITURE_COMPTES = ("Ces comptes ne figurent dans aucun résultat d'outil de ce tour : {liste}. Donne le nombre que "
                       "l'outil a rendu, avec ce qu'il compte (des formations, pas des lycées), ou retire-le.")
 
@@ -924,8 +924,9 @@ _INTERDITES_REPONSE = re.compile(r"debouches? observ|les diplomes? (?:deviennent
 # nomme est dans le lexique, c'est-à-dire si l'outil le rend.
 # Phrase de sens de la source (contrat Métiers v0.4 bis, 11562), texte minuscule sans accents.
 _SENS = re.compile(r"formations? minimales?|accessibles? avec (?:ce|le|un|cette|ces) diplomes?")
-_ABSENCE_BASE = re.compile(r"pas (?:encore )?reli|n'est pas dans ma base|ne figure pas dans ma base|pas dans ma base"
-                           r"|je n'ai pas (?:ce|de|le) metier|n'existe pas dans ma base|ma base ne (?:porte|contient)")
+_ABSENCE_BASE = re.compile(r"pas (?:encore )?reli|n'est pas dans (?:ma base|mes sources)|ne figure pas dans (?:ma base|mes sources)"
+                           r"|pas dans (?:ma base|mes sources)|je n'ai pas (?:ce|de|le) metier"
+                           r"|n'existe pas dans (?:ma base|mes sources)|(?:ma base|mes sources) ne (?:porte|contient)")
 
 
 def _sans_accents(texte: str) -> str:
@@ -1496,7 +1497,7 @@ def exhaustivite(a: AnalyseC5) -> list[dict]:
     if _sabotage() in ("metier_laisse_passer", "liste_complete"):
         return []
     return [{**u["metiers"][0], "phrase": u["phrase"]} for u in a.unites
-            if u["metiers"] and _EXHAUSTIF.search(u["sans_accents"]) and not re.search(r"dans ma base|reli",
+            if u["metiers"] and _EXHAUSTIF.search(u["sans_accents"]) and not _LIMITE_LISTE_METIERS.search(
                                                                                         u["sans_accents"])]
 
 
@@ -1766,12 +1767,15 @@ def niveaux_v06(a: "AnalyseC5", niveaux: dict) -> list[dict]:
     return list({(x["noeud"], x["phrase"]): x for x in out}.values())
 
 
+# Une liste de métiers dont la limite est dite (« dans ma base », « dans mes sources » depuis la v7, « relié ») n'est pas
+# une liste donnée pour complète (contrôle d'exhaustivité ci-dessus).
+_LIMITE_LISTE_METIERS = re.compile(r"dans ma base|dans mes sources|reli")
 # La limite d'une voie, dite comme la base la porte : « reliée » (« seule la voie des mathématiques est reliée », « pas
 # encore reliée »), « dans ma base », « parmi », « liste limitée » (formes que le prompt v6 demande, l.51, Matteo 11746).
 # « seul » ou « uniquement » sans ces mots ne suffit plus (ordre 2026-10-07-1423, retour de Jarvis) : « la seule voie
 # pour devenir professeur de maths ou de physique-chimie est le CAPES section mathématiques » totalise la voie au lieu
 # de la limiter, et la v0.6 la laissait passer. Lu par F7 et par le rendu (phrase de voie omise si la limite est dite).
-_RESTRICTION_VOIE = re.compile(r"\breli|\bma base\b|\bparmi\b|\blimit")
+_RESTRICTION_VOIE = re.compile(r"\breli|\bma base\b|\bmes sources\b|\bparmi\b|\blimit")
 # L'étape qui porte la discipline de la voie (le concours, sa section) : sans elle, la phrase dit un fait de la fiche
 # Onisep (niveau d'accès), qui couvre les deux disciplines (rejeu v0.6 du 06/10 : 2 relevés à tort sur 8 sans cette
 # condition, cible2 p1 et p2 Q4.1 du 05/10).
@@ -1861,12 +1865,13 @@ def message_citations_v06(invalides: list[dict]) -> str:
 # source se lit dans un seul bloc « Sources » (une ligne par source) ; les liens fiche par fiche vont à la trame du front.
 # La limite de liste : une phrase après la liste ; la voie reliée : seulement si une autre discipline est en jeu dans la
 # question ou la réponse. Les sections de procédure gardent leur parenthèse (E6-4, Matteo 10878 ; confirmé par Jarvis).
-PHRASE_LISTE_LIMITEE = "Cette liste se limite aux formations de ma base ; la fiche Onisep en cite d'autres."
-PHRASE_VOIE = "Seule la voie {reliee} est reliée dans ma base ; celle {autre} ne l'est pas encore."
+# Lot v2 (v7, jargon interne retiré, Matteo 12313) : « mes sources » côté élève ; les motifs lisent les deux formes.
+PHRASE_LISTE_LIMITEE = "Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres."
+PHRASE_VOIE = "Seule la voie {reliee} est reliée dans mes sources ; celle {autre} ne l'est pas encore."
 _LIMITE_DITE = re.compile(r"limit|d.autres formations|exhausti")
 # La phrase de limite elle-même (`PHRASE_LISTE_LIMITEE`) ou sa variante écrite par le modèle (rebanc du 08/10, P1 N4.2 :
 # « Cette liste se limite aux formations de ma base ; les fiches Onisep en citent d'autres (12 pour ...) »).
-_LIMITE_TEXTE = re.compile(r"se limite aux formations de ma base", re.I)
+_LIMITE_TEXTE = re.compile(r"se limite aux formations de (?:ma base|mes sources)", re.I)
 _TETE_SOURCES = re.compile(r"^Sources\s*:\s*$")
 _SOURCES_EN_LIGNE = re.compile(r"^Sources\s*:\s*(\S.*)$")
 

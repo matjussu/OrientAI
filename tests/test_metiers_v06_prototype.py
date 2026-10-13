@@ -123,7 +123,7 @@ def test_rendu_leger_voie_reliee_seulement_si_physique_chimie_en_jeu(outils6):
     e = _enr(outils6, "acces_par_etape", metier="prof de maths")
     maths = f"Après le CAPES puis le master M2E, tu deviens professeur de maths [[{e['id']}]]."
     pc = f"Après le CAPES puis le master M2E, tu deviens professeur de maths ou de physique-chimie [[{e['id']}]]."
-    voie = "Seule la voie des mathématiques est reliée dans ma base ; celle de la physique-chimie ne l'est pas encore."
+    voie = "Seule la voie des mathématiques est reliée dans mes sources ; celle de la physique-chimie ne l'est pas encore."
     assert voie not in vf.rendre_citations_v06(maths, {}, {}, {e["id"]: e}, "Je veux être prof de maths au lycée")[0]
     assert voie in vf.rendre_citations_v06(pc, {}, {}, {e["id"]: e}, "Je veux être prof de maths au lycée")[0]
     assert voie in vf.rendre_citations_v06(maths, {}, {}, {e["id"]: e}, "Et pour la physique-chimie ?")[0]
