@@ -16,7 +16,40 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
-## 13/10/2026, après-midi : lot v2 « forme, routeur, repères » (ordre 2026-10-13-1305) EN COURS, rien en prod
+## 13/10/2026, ~14h15 Paris : CHECKPOINT avant /clear, lot v2 (ordre 2026-10-13-1305) PRÊT POUR LE BANC
+
+**GO de Matteo pour le banc (Telegram 12332)** : REGLE avec D1 à 0,14, plafond **9,00 USD** Mistral. Rien n'est encore
+joué ; rien en prod ; aucune PR de code ouverte (PR docs #270, erratum LIMITES, à merger sur go).
+
+- **Où** : worktree `~/projets/OrientIA-wt-fiches`, branche `feat/v2-forme-routeur-reperes`, poussée ; tête = le commit
+  de ce checkpoint (code : 6ed36e52, le lanceur accepte `lot_v2`). Suite complète verte au dernier passage (4 764
+  réussis, 0 échec). `data/processed/base_etape_c.sqlite` du worktree = la base v2j (8f1827b322de) ; l'ancienne 9b47 est
+  à côté en `.avant-v2j-2026-10-13`. Copie de la base v2j : `data/embeddings/base_c_20261013_v2j/` (hors git).
+- **Empreintes v2j** (`src/api/v2.py`, `ATTENDU_V2J`) : code 20043fb9764f, prompt v7 2bd4e134727d, base 8f1827b322de
+  (canonique 8b2cd7faadd4), corpus d23a444806cd. Toute modification de `src/v2` change le code : la relever avant le run.
+- **Bancs** : vertical (`battery_verticale.json`, sha f467374be3d7, 79 tours) ; familles neuves
+  `docs/v2/banc/banc_lot_v2.json` (sha **a1efb73e2b55**, 63 conversations, 64 tours, attendus écrits dans le fichier).
+- **Règle** : `docs/v2/banc/REGLE-banc-v2j.md`, PRÊTE À FIGER (D1 à 0,14 mesurée, `docs/v2/mesures/bruit_juge_references.txt`).
+- **Ce qui reste, dans cet ordre** :
+  1. **Figer** : créer `results/multiversion/2026-10-13_recette_v2j/`, y copier la REGLE telle quelle (`REGLE.md`), plus
+     les copies de référence `v2i__vertical.jsonl` (de `2026-10-12_recette_v2i/`) et `chatgpt_web__vertical.jsonl` ;
+     commiter AVANT le premier appel.
+  2. **Générer** (deux runs, même tag, même registre de budget, donc un seul plafond de 9,00 USD) :
+     ```
+     cd ~/projets/OrientIA-wt-fiches
+     railway run -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api \
+       env ORIENTIA_BASE_C_PATH=$PWD/data/processed/base_etape_c.sqlite ORIENTIA_V2_VERSION=v2j \
+       ~/projets/OrientIA/.venv/bin/python -m src.eval.multiversion run --version v2j --banc vertical \
+       --tag 2026-10-13_recette_v2j --plafond-mistral 9.00 --reserve-mistral 0.26
+     ```
+     puis la même commande avec `--banc lot_v2`. Avant : vérifier qu'aucune `ORIENTIA_SABOTAGE_*` ni
+     `ORIENTIA_GATES_LEVES` n'est dans l'environnement (le gate Mistral reste FERMÉ).
+  3. **STOP avant le juge** : rapport de génération (tours, erreurs, coût facturé, budget.json) à Jarvis ; le juge
+     (vertical seulement, v2j + copie v2i + copie ChatGPT dans la même passe, graine `recette-v2j-2026-10-13`) se lance
+     sur son feu vert. Contrôles du code (D2 à D5) et lisibilité : gratuits, après la génération.
+- Cumul payant du lot avant le banc : ~0,04 USD (deux index, 22 embeddings de sondes).
+
+## 13/10/2026, après-midi : lot v2 « forme, routeur, repères » (ordre 2026-10-13-1305) (premier point, remplacé par le checkpoint ci-dessus)
 
 Branche `feat/v2-forme-routeur-reperes` (worktree `~/projets/OrientIA-wt-fiches`), conception et mesures dans
 `docs/v2/`. Version **v2j** câblée (prompt **v7** validé par Matteo 12313 ; routeur à trois niveaux, décisions 12275 et
