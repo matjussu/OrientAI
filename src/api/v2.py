@@ -133,8 +133,12 @@ ATTENDU_V2F = {
 # fonction le redonne sur `git archive origin/main` 0b4bc436 ; da33297a7aef sur cb5f0957, avant la décision de licence) ;
 # code et fichier dérivé dans src/v2, base, prompt et corpus inchangés, aucune variable. Licence des libellés Formacode :
 # usage accepté par Matteo (12227), mots internes jamais affichés à l'élève ; go de prod 12224.
+# Fiches non trouvées, B74 à B77 (ordre 2026-10-13-1117, go de Matteo 12275 ; docs/couverture/fiches_non_trouvees/) :
+# src_v2_sha 43f463190956, relevé sur `git archive` de 9006c735 le 13/10 (avant 027528e40667 en prod, témoin : la même
+# fonction le redonne sur `git archive` de main 62e3d0f6) ; code et table dérivée dans src/v2, base, prompt et corpus
+# inchangés, aucune variable. Prod sur go de Matteo.
 ATTENDU = {
-    "src_v2_sha": "027528e40667",
+    "src_v2_sha": "43f463190956",
     "prompt_fichier_sha": "733f41e451a5",
     "base_sha256": "9b47dad5f5e5bd40c4913815ab6b6557e92363eab0fa5bdf614df3a929da276f",
     "corpus_sha": "fd3d2ac321f1",
