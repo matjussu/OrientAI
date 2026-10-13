@@ -44,9 +44,17 @@ ramenées dans `src/v2` (commit 9006c735) pour que l'empreinte lue par `/health`
 - **Empreinte** : `src_v2_sha` **43f463190956**, relevé sur `git archive` de 9006c735 ; témoin : la même fonction
   redonne 027528e40667 sur `git archive` de main 62e3d0f6. `src/api/v2.py` (`ATTENDU`) et
   `docs/prod/empreintes_attendues.json` à jour ; base, prompt et corpus inchangés, aucune variable.
-- **Témoin d'image : non fait.** C: avait 5,5 Go libres (seuil de la procédure : 15 Go), puis 12 Go après le retrait de
-  quatre worktrees fusionnés (fichiers ignorés sans copie ailleurs déplacés dans `~/sauvegardes/orientia-worktrees-2026-10-13/`).
-  Le script est prêt et vert hors conteneur (`temoin_image.py` : 6 cas verts, les 4 leviers rougissent).
+- **Témoin d'image** (13/10, après libération de C: par Matteo 12291 : 23 Go libres, 23 Go encore après le build ; sonde
+  toutes les 10 s pendant le build) : image construite sur `git archive` de 5c167f81 ; conteneurs `--network none`, clé
+  factice, base 9b47 et son manifeste 808dc9d7c688 montés en lecture seule à
+  `data/embeddings/base_c_20261012_insertion/`, `docs/prod` de la branche en `/attendu`.
+  - **Positif** : `temoin_image.py health` : `/health` égal à l'attendu sur **9 clés sur 9** (`src_v2_sha` 43f463190956,
+    `ok` vrai) ; `temoin_image.py correctifs` : les 6 cas verts dans l'image (M1, M2 MIASHS et STAPS, M3 Clermont et
+    Saint-Denis de La Réunion, M4 coût de l'ISRP), et les 4 leviers rougissent.
+  - **Négatif** : même image, même base, `src/v2/outils.py` de main 62e3d0f6 monté par-dessus : `v2.ok` faux, « ce n'est
+    pas le cerveau mesuré : src_v2_sha = 3e5b9e804963 au lieu de 43f463190956 ». Un code autre que celui mesuré ne
+    démarre pas.
+  - Conteneurs et image retirés après le témoin.
 - **Témoins réels** (accord de Jarvis, garde 0,30 USD ; `results/multiversion/2026-10-13_temoins_fiches/`, code
   3e3edbd2, `src_v2_sha` 43f463190956, base 9b47) : 2 tours, 0 erreur, **0,180 USD facturés**.
   - V-INF-06.0 (M1) : 7 outils exécutés (le profil et 6 recherches), plafond non atteint ; le 7e appel
@@ -60,8 +68,6 @@ ramenées dans `src/v2` (commit 9006c735) pour que l'empreinte lue par `/health`
 
 ## 3. Reste avant la prod
 
-1. Témoin d'image, quand C: le permet : build sur `git archive` de la tête, `/health` à 0 écart sur 9 clés
-   (43f463190956), les cas M1 à M4 verts dans l'image, et le négatif (outils de main montés par-dessus : refus qui
-   nomme `src_v2_sha`).
+1. Témoin d'image : fait (section 2).
 2. Témoins réels : joués (section 2).
 3. PR, puis prod sur go de Matteo ; étiquette `v1.1-fiches` au merge. Retour arrière : revert du merge, rien d'autre.
