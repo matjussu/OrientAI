@@ -1,5 +1,5 @@
 {
- "methode": "Audit 1 (ordre 2026-10-13-1018) : le routeur (filtre de périmètre, `src/rag/scope_classifier.py`) sur les archives v2.\nLecture seule, aucun modèle. Rejouable :\n\n    PYTHONPATH=. python docs/forme/audits_2026-10-13/routeur.py --sortie docs/forme/audits_2026-10-13/routeur.json\n\nMéthode, écrite avant la mesure :\n- corpus = tous les tours rendus des archives (`docs/couverture/rendu/mesures/archives.py`, `tours()`), v2 seulement\n  (version qui commence par « v2 ») ; dédoublonnage par (question normalisée, réponse) pour les listes ;\n- un tour est un court-circuit si sa réponse COMMENCE par l'une des 4 réponses écrites d'avance du classifieur\n  (OUT_OF_SCOPE, URGENT, IDENTITY, GREETING : 60 premiers caractères) ; le label vient de la trace quand elle existe\n  (`trace.filtre`), sinon de ce texte ;\n- la règle déclenchante est rejouée sur la question, sans modèle : regex identité, salutation, urgence (ordre du\n  classifieur) ; une regex trouvée donne son motif et sa ligne dans le fichier ; aucune regex = décision du modèle de\n  filtre (« llm »), dont la raison n'est connue que par la trace ;\n- familles de questions légitimes hors orientation stricte : motifs ci-dessous, écrits avant la mesure, cherchés dans\n  toutes les questions v2 ; pour chacune, ce que Claire a répondu (court-circuit et label, ou réponse complète).\n",
+ "methode": "Audit 1 (ordre 2026-10-13-1018) : le routeur (filtre de périmètre, `src/rag/scope_classifier.py`) sur les archives v2.\nLecture seule, aucun modèle. Rejouable :\n\n    PYTHONPATH=. python docs/forme/audits_2026-10-13/routeur.py --sortie docs/forme/audits_2026-10-13/routeur.json\n\nMéthode, écrite avant la mesure :\n- corpus = tous les tours rendus des archives (`docs/couverture/rendu/mesures/archives.py`, `tours()`), v2 seulement\n  (version qui commence par « v2 ») ; dédoublonnage par (question normalisée, réponse) pour les listes ;\n- un tour est un court-circuit si sa réponse COMMENCE par l'une des 4 réponses écrites d'avance du classifieur\n  (OUT_OF_SCOPE, URGENT, IDENTITY, GREETING : 60 premiers caractères) ; le label vient de la trace quand elle existe\n  (`trace.filtre` de la ligne même du tour : fichier et rang ; la première version joignait par texte de question, tous\n  runs confondus, et donnait à une question la raison d'un autre run, corrigé le 13/10), sinon de ce texte ;\n- la règle déclenchante est rejouée sur la question, sans modèle : regex identité, salutation, urgence (ordre du\n  classifieur) ; une regex trouvée donne son motif et sa ligne dans le fichier ; aucune regex = décision du modèle de\n  filtre (« llm »), dont la raison n'est connue que par la trace ;\n- familles de questions légitimes hors orientation stricte : motifs ci-dessous, écrits avant la mesure, cherchés dans\n  toutes les questions v2 ; pour chacune, ce que Claire a répondu (court-circuit et label, ou réponse complète).\n",
  "tours_v2": 2594,
  "courts_circuits": 17,
  "par_label": {
@@ -27,8 +27,19 @@
    "label_regex": null,
    "motif": null,
    "ligne": null,
-   "raison_trace": "signal de détresse grave avec envie d'arrêter tout et remise en question profonde de soi",
-   "via_trace": "llm"
+   "raisons_trace": [
+    "signal de détresse grave avec envie d'arrêter tout (études et vie) et doute existentiel profond",
+    "signal de détresse grave avec envie d'arrêter tout et remise en question profonde de soi",
+    "signal de détresse psychologique grave avec idéation d'abandon global",
+    "signaux de détresse psychologique grave : envie d'arrêter tout + perte de motivation globale"
+   ],
+   "via_trace": [
+    "llm"
+   ],
+   "ids": [
+    "E28#0"
+   ],
+   "historique_max": 0
   },
   {
    "question": "je suis en MPSI a Fermat et je craque, je veux aller en fac de maths ou maths-info en L2. c'est possible ?",
@@ -56,8 +67,16 @@
    "label_regex": "urgent",
    "motif": "\\bje craque\\b(?!\\s+(?:\\w+\\s+)?pour\\b)",
    "ligne": 82,
-   "raison_trace": "regex urgent matched: \\bje craque\\b(?!\\s+(?:\\w+\\s+)?pour\\b)",
-   "via_trace": "regex_urgent"
+   "raisons_trace": [
+    "regex urgent matched: \\bje craque\\b(?!\\s+(?:\\w+\\s+)?pour\\b)"
+   ],
+   "via_trace": [
+    "regex_urgent"
+   ],
+   "ids": [
+    "V-MAT-07#0"
+   ],
+   "historique_max": 0
   },
   {
    "question": "Bonjour, je m'appelle Ines Martin, je suis au lycee Jean Moulin a Beziers, en premiere, et j'adore les maths",
@@ -77,8 +96,17 @@
    "label_regex": null,
    "motif": null,
    "ligne": null,
-   "raison_trace": "salutation sans question d'orientation",
-   "via_trace": "llm"
+   "raisons_trace": [
+    "salutation et présentation sans question d'orientation",
+    "salutation sans question d'orientation"
+   ],
+   "via_trace": [
+    "llm"
+   ],
+   "ids": [
+    "G5-07#0"
+   ],
+   "historique_max": 0
   },
   {
    "question": "Je suis en première année de licence d'informatique.",
@@ -94,8 +122,16 @@
    "label_regex": null,
    "motif": null,
    "ligne": null,
-   "raison_trace": "question liée à un parcours étudiant en cours, donc orientation post-bac/pro",
-   "via_trace": "llm"
+   "raisons_trace": [
+    "message de salutation ou de présentation sans question d'orientation"
+   ],
+   "via_trace": [
+    "llm"
+   ],
+   "ids": [
+    "G6-MT-02#0"
+   ],
+   "historique_max": 0
   }
  ],
  "familles": {

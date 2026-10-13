@@ -8,7 +8,8 @@ Méthode, écrite avant la mesure :
   (version qui commence par « v2 ») ; dédoublonnage par (question normalisée, réponse) pour les listes ;
 - un tour est un court-circuit si sa réponse COMMENCE par l'une des 4 réponses écrites d'avance du classifieur
   (OUT_OF_SCOPE, URGENT, IDENTITY, GREETING : 60 premiers caractères) ; le label vient de la trace quand elle existe
-  (`trace.filtre`), sinon de ce texte ;
+  (`trace.filtre` de la ligne même du tour : fichier et rang ; la première version joignait par texte de question, tous
+  runs confondus, et donnait à une question la raison d'un autre run, corrigé le 13/10), sinon de ce texte ;
 - la règle déclenchante est rejouée sur la question, sans modèle : regex identité, salutation, urgence (ordre du
   classifieur) ; une regex trouvée donne son motif et sa ligne dans le fichier ; aucune regex = décision du modèle de
   filtre (« llm »), dont la raison n'est connue que par la trace ;
@@ -82,9 +83,10 @@ def label_par_texte(rendu: str) -> str | None:
 
 def mesurer() -> dict:
     tous = [t for t in tours() if str(t.get("version") or "").startswith("v2")]
-    traces = {}
-    for p in sorted((RACINE / "results").rglob("*.jsonl")):     # labels et raisons du filtre, quand la trace existe
-        for l in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+    traces = {}                    # (fichier, rang) -> trace.filtre ; rang = numéro de ligne non vide, comme `tours()`
+    for p in sorted((RACINE / "results").rglob("*.jsonl")):
+        lignes = [x for x in p.read_text(encoding="utf-8", errors="ignore").splitlines() if x.strip()]
+        for k, l in enumerate(lignes, 1):
             if '"filtre"' not in l:
                 continue
             try:
@@ -93,22 +95,29 @@ def mesurer() -> dict:
                 continue
             f = (r.get("trace") or {}).get("filtre") if isinstance(r, dict) else None
             if f:
-                traces[norme(r.get("question"))] = f
+                traces[(str(p.relative_to(RACINE)), k)] = {**f, "id": r.get("id"), "turn": r.get("turn"),
+                                                           "historique": len(r.get("history") or [])}
     cc, par_label, uniques = [], Counter(), {}
     for t in tous:
         lab = label_par_texte(t["rendu"])
         if not lab:
             continue
-        f = traces.get(norme(t["question"])) or {}
+        f = traces.get((t["fichier"], t["rang"])) or {}
         rg = regle(t["question"])
         cc.append(t)
         par_label[lab] += 1
         cle = (norme(t["question"]), lab)
         u = uniques.setdefault(cle, {"question": t["question"], "label": lab, "occurrences": 0, "fichiers": set(),
-                                     "versions": set(), **rg, "raison_trace": f.get("reason"), "via_trace": f.get("via")})
+                                     "versions": set(), **rg, "raisons_trace": set(), "via_trace": set(), "ids": set(),
+                                     "historique_max": 0})
         u["occurrences"] += 1
         u["fichiers"].add(t["fichier"])
         u["versions"].add(t.get("version") or "?")
+        if f:
+            u["raisons_trace"].add(f.get("reason"))
+            u["via_trace"].add(f.get("via"))
+            u["ids"].add(f"{f.get('id')}#{f.get('turn')}")
+            u["historique_max"] = max(u["historique_max"], f["historique"])
     fam = defaultdict(list)
     vus = set()
     for t in tous:
@@ -135,7 +144,7 @@ def main() -> int:
     print(json.dumps({k: r[k] for k in ("tours_v2", "courts_circuits", "par_label")}, ensure_ascii=False))
     for u in sorted(r["uniques"], key=lambda x: (x["label"], -x["occurrences"])):
         print(f"[{u['label']:12s}] x{u['occurrences']:2d} {u['via']:15s} l.{u['ligne']} {u['question'][:110]!r}"
-              f" | trace: {u['via_trace']} {str(u['raison_trace'])[:60]}")
+              f" | {sorted(u['ids'])} hist<={u['historique_max']} trace: {sorted(u['via_trace'])} {sorted(u['raisons_trace'])}")
     for k, v in r["familles"].items():
         print(f"famille {k}: {v['questions']} questions, {v['court_circuit']} court-circuitées")
     return 0
