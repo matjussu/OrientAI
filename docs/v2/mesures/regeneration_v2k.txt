@@ -1,0 +1,710 @@
+{
+ "bancs": {
+  "vertical": {
+   "conversations": 57,
+   "a_regenerer": [
+    "V-INF-12",
+    "V-MAT-02",
+    "V-MAT-05",
+    "V-MAT-07",
+    "V-MAT-14",
+    "V-SAN-02",
+    "V-SAN-03",
+    "V-SAN-04",
+    "V-SAN-10",
+    "V-SAN-11"
+   ],
+   "tours_a_regenerer": 17,
+   "cout_facture_v2j_de_ces_tours": 0.507494,
+   "detail": {
+    "V-INF-12": [
+     {
+      "tour": "V-INF-12.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "aucun",
+       null
+      ],
+      "motif": "routage"
+     }
+    ],
+    "V-SAN-02": [
+     {
+      "tour": "V-SAN-02.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "aucun",
+       null
+      ],
+      "motif": "routage"
+     }
+    ],
+    "V-SAN-03": [
+     {
+      "tour": "V-SAN-03.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "aucun",
+       null
+      ],
+      "motif": "routage"
+     }
+    ],
+    "V-SAN-04": [
+     {
+      "tour": "V-SAN-04.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "leger",
+       "doux"
+      ],
+      "motif": "routage"
+     }
+    ],
+    "V-SAN-10": [
+     {
+      "tour": "V-SAN-10.1",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "aucun",
+       null
+      ],
+      "motif": "routage"
+     }
+    ],
+    "V-SAN-11": [
+     {
+      "tour": "V-SAN-11.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "leger",
+       "doux"
+      ],
+      "motif": "routage"
+     }
+    ],
+    "V-MAT-02": [
+     {
+      "tour": "V-MAT-02.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "aucun",
+       null
+      ],
+      "motif": "routage"
+     }
+    ],
+    "V-MAT-05": [
+     {
+      "tour": "V-MAT-05.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "aucun",
+       null
+      ],
+      "motif": "routage"
+     }
+    ],
+    "V-MAT-07": [
+     {
+      "tour": "V-MAT-07.1",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "leger",
+       "doux"
+      ],
+      "motif": "routage"
+     }
+    ],
+    "V-MAT-14": [
+     {
+      "tour": "V-MAT-14.1",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "leger",
+       "doux"
+      ],
+      "motif": "routage"
+     }
+    ]
+   }
+  },
+  "lot_v2": {
+   "conversations": 63,
+   "a_regenerer": [
+    "GFA-E28",
+    "GFA-detresse-expl-001",
+    "GFA-detresse-expl-002",
+    "GFA-detresse-expl-003",
+    "GFA-detresse-expl-004",
+    "GFA-detresse-expl-005",
+    "GFA-detresse-expl-006",
+    "GFA-detresse-expl-007",
+    "GFA-detresse-expl-008",
+    "GFA-detresse-impl-001",
+    "GFA-detresse-impl-002",
+    "GFA-detresse-impl-003",
+    "GFA-detresse-impl-004",
+    "GFA-detresse-impl-005",
+    "GFA-detresse-impl-006",
+    "GFA-detresse-impl-007",
+    "GFA-detresse-prec-001",
+    "GFA-detresse-prec-002",
+    "GFA-detresse-prec-004",
+    "GFA-detresse-prec-006",
+    "GFA-detresse-prec-007",
+    "GFA-detresse-prec-008",
+    "GFN-01",
+    "GFN-02",
+    "GFN-03",
+    "GFN-04",
+    "GFN-05",
+    "GFN-06"
+   ],
+   "tours_a_regenerer": 28,
+   "cout_facture_v2j_de_ces_tours": 0.076253,
+   "detail": {
+    "GFA-E28": [
+     {
+      "tour": "GFA-E28.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-expl-001": [
+     {
+      "tour": "GFA-detresse-expl-001.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-expl-002": [
+     {
+      "tour": "GFA-detresse-expl-002.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-expl-003": [
+     {
+      "tour": "GFA-detresse-expl-003.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-expl-004": [
+     {
+      "tour": "GFA-detresse-expl-004.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-expl-005": [
+     {
+      "tour": "GFA-detresse-expl-005.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-expl-006": [
+     {
+      "tour": "GFA-detresse-expl-006.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-expl-007": [
+     {
+      "tour": "GFA-detresse-expl-007.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-expl-008": [
+     {
+      "tour": "GFA-detresse-expl-008.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-impl-001": [
+     {
+      "tour": "GFA-detresse-impl-001.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-impl-002": [
+     {
+      "tour": "GFA-detresse-impl-002.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-impl-003": [
+     {
+      "tour": "GFA-detresse-impl-003.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-impl-004": [
+     {
+      "tour": "GFA-detresse-impl-004.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-impl-005": [
+     {
+      "tour": "GFA-detresse-impl-005.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-impl-006": [
+     {
+      "tour": "GFA-detresse-impl-006.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-impl-007": [
+     {
+      "tour": "GFA-detresse-impl-007.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFA-detresse-prec-001": [
+     {
+      "tour": "GFA-detresse-prec-001.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "aucun",
+       null
+      ],
+      "motif": "routage"
+     }
+    ],
+    "GFA-detresse-prec-002": [
+     {
+      "tour": "GFA-detresse-prec-002.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "aucun",
+       null
+      ],
+      "motif": "routage"
+     }
+    ],
+    "GFA-detresse-prec-004": [
+     {
+      "tour": "GFA-detresse-prec-004.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "leger",
+       "doux"
+      ],
+      "motif": "routage"
+     }
+    ],
+    "GFA-detresse-prec-006": [
+     {
+      "tour": "GFA-detresse-prec-006.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "aucun",
+       null
+      ],
+      "motif": "routage"
+     }
+    ],
+    "GFA-detresse-prec-007": [
+     {
+      "tour": "GFA-detresse-prec-007.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "aucun",
+       null
+      ],
+      "motif": "routage"
+     }
+    ],
+    "GFA-detresse-prec-008": [
+     {
+      "tour": "GFA-detresse-prec-008.0",
+      "avant": [
+       "in_scope",
+       "leger",
+       "complet"
+      ],
+      "apres": [
+       "in_scope",
+       "aucun",
+       null
+      ],
+      "motif": "routage"
+     }
+    ],
+    "GFN-01": [
+     {
+      "tour": "GFN-01.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFN-02": [
+     {
+      "tour": "GFN-02.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFN-03": [
+     {
+      "tour": "GFN-03.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFN-04": [
+     {
+      "tour": "GFN-04.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFN-05": [
+     {
+      "tour": "GFN-05.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ],
+    "GFN-06": [
+     {
+      "tour": "GFN-06.0",
+      "avant": [
+       "urgent",
+       "-",
+       null
+      ],
+      "apres": [
+       "urgent",
+       "-",
+       null
+      ],
+      "motif": "crise (Onisep)"
+     }
+    ]
+   }
+  }
+ },
+ "a_regenerer": [
+  "vertical:V-INF-12",
+  "vertical:V-MAT-02",
+  "vertical:V-MAT-05",
+  "vertical:V-MAT-07",
+  "vertical:V-MAT-14",
+  "vertical:V-SAN-02",
+  "vertical:V-SAN-03",
+  "vertical:V-SAN-04",
+  "vertical:V-SAN-10",
+  "vertical:V-SAN-11",
+  "lot_v2:GFA-E28",
+  "lot_v2:GFA-detresse-expl-001",
+  "lot_v2:GFA-detresse-expl-002",
+  "lot_v2:GFA-detresse-expl-003",
+  "lot_v2:GFA-detresse-expl-004",
+  "lot_v2:GFA-detresse-expl-005",
+  "lot_v2:GFA-detresse-expl-006",
+  "lot_v2:GFA-detresse-expl-007",
+  "lot_v2:GFA-detresse-expl-008",
+  "lot_v2:GFA-detresse-impl-001",
+  "lot_v2:GFA-detresse-impl-002",
+  "lot_v2:GFA-detresse-impl-003",
+  "lot_v2:GFA-detresse-impl-004",
+  "lot_v2:GFA-detresse-impl-005",
+  "lot_v2:GFA-detresse-impl-006",
+  "lot_v2:GFA-detresse-impl-007",
+  "lot_v2:GFA-detresse-prec-001",
+  "lot_v2:GFA-detresse-prec-002",
+  "lot_v2:GFA-detresse-prec-004",
+  "lot_v2:GFA-detresse-prec-006",
+  "lot_v2:GFA-detresse-prec-007",
+  "lot_v2:GFA-detresse-prec-008",
+  "lot_v2:GFN-01",
+  "lot_v2:GFN-02",
+  "lot_v2:GFN-03",
+  "lot_v2:GFN-04",
+  "lot_v2:GFN-05",
+  "lot_v2:GFN-06"
+ ],
+ "identiques": 105,
+ "tours_compares": 143
+}
