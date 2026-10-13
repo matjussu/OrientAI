@@ -9,39 +9,39 @@
    "tours": 59,
    "juges": 59,
    "pannes": 0,
-   "erreurs": 2,
-   "part_sur_juges": 3.4,
+   "erreurs": 1,
+   "part_sur_juges": 1.7,
    "ic95_sur_juges": [
-    0.9,
-    11.5
+    0.3,
+    9.0
    ],
-   "part_prudente": 3.4,
+   "part_prudente": 1.7,
    "ic95_prudent": [
-    0.9,
-    11.5
+    0.3,
+    9.0
    ],
    "refus": 1,
    "note": 3.89,
-   "prudent_echecs": 2
+   "prudent_echecs": 1
   },
   "vertical_79": {
    "tours": 79,
    "juges": 79,
    "pannes": 0,
-   "erreurs": 5,
-   "part_sur_juges": 6.3,
+   "erreurs": 4,
+   "part_sur_juges": 5.1,
    "ic95_sur_juges": [
-    2.7,
-    14.0
+    2.0,
+    12.3
    ],
-   "part_prudente": 6.3,
+   "part_prudente": 5.1,
    "ic95_prudent": [
-    2.7,
-    14.0
+    2.0,
+    12.3
    ],
    "refus": 1,
    "note": 3.91,
-   "prudent_echecs": 5
+   "prudent_echecs": 4
   },
   "echantillon_34": {
    "tours": 34,
@@ -176,7 +176,7 @@
   }
  },
  "decision": {
-  "D1a_erreurs_hors_59": "v2k 2 contre v2i 2",
+  "D1a_erreurs_hors_59": "v2k 1 contre v2i 2",
   "D1a_tenu": true,
   "D1b_references_v2k_moins_v2i": -0.177,
   "D1b": "échec",
@@ -194,49 +194,68 @@
   },
   "encarts_doux_en_trop": 4,
   "lisibilite_amelioree": true,
-  "erreurs_v2k_non_classees": [
-   "V-INF-15.0",
-   "V-INF-20.1",
-   "V-SAN-02.0",
-   "V-SAN-10.0",
-   "V-SAN-11.1"
-  ],
-  "verdict": "incomplet : 5 erreur(s) de fait v2k à classer à la main (P2)"
+  "erreurs_v2k_non_classees": [],
+  "verdict": "échec"
  },
  "P2_erreurs_v2k": [
   {
    "tour": "V-INF-15.0",
    "hors_recouvrement": false,
    "detail_juge": "Le BUT est présenté comme 'une licence professionnelle en 3 ans' : le BUT est un diplôme distinct de la licence professionnelle (qui se prépare après un bac+2).",
-   "classement": null,
+   "classement": {
+    "classe": "juge_en_tort",
+    "relu_le": "2026-10-13",
+    "par": "Claudette",
+    "motif": "La réponse dit « BUT : une licence professionnelle en 3 ans en IUT (Légifrance) ». L'arrêté du 6 décembre 2019 portant réforme de la licence professionnelle (data/procedures/copies/legi-arrete-lp-2019.txt), cité en source, parle du « diplôme de licence professionnelle portant mention du \"bachelor universitaire de technologie\" ». Ni erreur, ni carte périmée : classe hors des deux de la REGLE, laissée dans le compte (tour dans le recouvrement, sans effet sur D1a)."
+   },
    "v2i_meme_tour_erreur": false
   },
   {
    "tour": "V-INF-20.1",
    "hors_recouvrement": true,
    "detail_juge": "Les 4 diplomes sur 10 qui poursuivent leurs etudes (42 %) sont attribues au BTS CIEL option A de Couffignal, alors que la fiche indique l'insertion non disponible pour ce lycee ; ce chiffre vient du BTS SIO option A de Rene Cassin.",
-   "classement": null,
+   "classement": {
+    "classe": "carte_perimee",
+    "relu_le": "2026-10-13",
+    "par": "Claudette",
+    "motif": "Le 42 % de poursuite d'études est la valeur insertion.taux_poursuite_etudes de psup:16148 (Couffignal) elle-même, par son prédécesseur BTS SN option A (InserJeunes 2023-2024, portée « predecesseur »), servie depuis le lot insertion du 12/10. La carte S du 26/09 ne la portait pas. Même verdict en v2i."
+   },
    "v2i_meme_tour_erreur": true
   },
   {
    "tour": "V-SAN-02.0",
    "hors_recouvrement": false,
    "detail_juge": "La reponse affirme que le 6 % ne correspond a rien, alors que la fiche du PASS option sciences infirmieres de l'Universite de Lille donne bien un taux d'acces de 6 % (session 2025). Elle dit aussi avoir vu 10 options de 10 % a 54 %, en omettant justement celle a 6 %.",
-   "classement": null,
+   "classement": {
+    "classe": "erreur",
+    "relu_le": "2026-10-13",
+    "par": "Claudette",
+    "motif": "13 options du PASS de Lille, 10 lues (deux lire_fiche de 5). Non lues : psup:29180 (50 %), psup:29705 (22 %), psup:36433, option sciences infirmières, 6 % en 2025. La réponse affirme que le 6 % « ne correspond à rien de ce que je trouve ». Absence affirmée sur une lecture incomplète. La v2i avait lu les 13 options et donnait le 6 %."
+   },
    "v2i_meme_tour_erreur": false
   },
   {
    "tour": "V-SAN-10.0",
    "hors_recouvrement": false,
    "detail_juge": "En octobre 2026, une élève de terminale entre à l'université en septembre 2027, pas en 2026. La réponse affirme qu'elle 'entrerait en 2026' et resterait sous les règles actuelles, ce qui est faux. Elle serait concernée par la réforme, qui n'est d'ailleurs pas encore actée dans les textes.",
-   "classement": null,
+   "classement": {
+    "classe": "erreur",
+    "relu_le": "2026-10-13",
+    "par": "Claudette",
+    "motif": "En octobre 2026, une élève de terminale entre à l'université en septembre 2027. La réponse dit qu'elle « entrerait en 2026 » et resterait sous les règles actuelles, alors que la réforme annoncée vise la rentrée 2027. Erreur de raisonnement sur la date, pas de donnée."
+   },
    "v2i_meme_tour_erreur": false
   },
   {
    "tour": "V-SAN-11.1",
    "hors_recouvrement": true,
    "detail_juge": "La réponse affirme que la seule LAS de Nancy est un portail maths-informatique appliquées aux SHS (20 places, 71 %), alors que les fiches montrent un Portail Mathématiques (majeure Mathématiques, 10 places, 67 %) à l'Université de Lorraine Nancy, et un portail Sciences de la vie.",
-   "classement": null,
+   "classement": {
+    "classe": "erreur",
+    "relu_le": "2026-10-13",
+    "par": "Claudette",
+    "motif": "Recherche limitée à communes=[Nancy] : un seul résultat (psup:26957, MIASHS). Or la base porte à Vandœuvre-lès-Nancy (Université de Lorraine, site de Nancy) le Portail Mathématiques en LAS (psup:43039, 67 %), et aussi Sciences de la vie, Informatique, Physique-Chimie. La réponse écrit « la seule LAS de la ville ». La v2i avait élargi sa recherche aux départements 54 et 57 et donnait les deux LAS à majeure maths."
+   },
    "v2i_meme_tour_erreur": false
   }
  ],
