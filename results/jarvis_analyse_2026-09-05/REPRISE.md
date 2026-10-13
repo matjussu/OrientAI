@@ -16,6 +16,16 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 13/10/2026, 09h12 Paris : B72 EN PROD
+
+Ordre 2026-10-13-0836, go de Matteo 12224, 12227, 12230. Procédure : `docs/couverture/b72/PROCEDURE-prod-b72.md`
+(relevés en tête). Merge de #264 **`b515c7a5`**, déploiement Railway **`3864cfd6`** SUCCESS ; `src_v2_sha`
+027528e40667, base 9b47dad5f5e5 / 5b35c7eeebe1, prompt et corpus inchangés : `/health` 0 écart sur 9 clés, canary vert
+(run 38361279854). Témoins réels : 2 tours joués, 2 non joués (arrêt par la garde, couverts par le témoin d'image), 0,220186 USD, aucun
+rouge ; orthophonie près de Montpellier
+discriminant (le CCO de Montpellier désigné, là où le banc niait toute école). Retour arrière : revert de `b515c7a5`,
+rien d'autre. Reste hors champ : « radiologie » ; recherche hybride : B73.
+
 ## 13/10/2026, matin : B72 codé et prouvé, mise en prod en cours (checkpoint)
 
 Ordre 2026-10-13-0836 (Jarvis), go de Matteo 12224 (code et prod), 12227 (licence Formacode : mots internes, jamais

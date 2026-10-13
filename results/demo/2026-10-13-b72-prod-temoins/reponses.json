@@ -1,0 +1,942 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-13T07:13:34Z",
+ "plafond_usd": 0.3,
+ "marge_usd": 0.145593,
+ "tours": [
+  {
+   "temoin": "orthophonie-montpellier",
+   "question": "je veux faire orthophoniste, je suis a Montpellier. j'ai vu que c'était ultra sélectif, c'est vrai ? il faut quoi comme dossier ?",
+   "statut": 200,
+   "latence_s": 49.0,
+   "cout_usd": 0.149949,
+   "designees": [
+    "psup:28053",
+    "psup:4591"
+   ],
+   "verdict": "VERT",
+   "motifs": [],
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 1,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier orthophoniste",
+     "n": 2,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : les études de santé",
+     "n": 3,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations orthophonie",
+     "n": 4,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 5,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : les études de santé",
+     "n": 6,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 6,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:28053",
+       "nom": "Certificat de capacité d'Orthophoniste",
+       "etablissement": "Unité de formation et de recherche de médecine Université de Montpellier",
+       "ville": "Montpellier",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:4591",
+       "nom": "Licence - Humanités - Parcours Etude et pratique du français (préparation à l'entrée aux écoles d'orthophonie)",
+       "etablissement": "Université Paul Valery - Montpellier 3",
+       "ville": "Montpellier",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "psup-formuler-voeux",
+       "nom": "Parcoursup",
+       "titre": "Nos conseils pour formuler vos vœux | Parcoursup",
+       "provenance": "https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/nos-conseils-pour-formuler-vos-voeux-1628"
+      },
+      {
+       "source": "procedure",
+       "id": "legi-arrete-orthophonie-2026",
+       "nom": "Légifrance",
+       "titre": "Arrêté du 11 mars 2026 relatif au régime des études menant à la profession d'orthophoniste - Légifrance",
+       "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053653213"
+      },
+      {
+       "source": "procedure",
+       "id": "legi-d612-1-phase-principale",
+       "nom": "Légifrance",
+       "titre": "Section 2 : Phase principale de la procédure nationale de préinscription (Articles D612-1-10 à D612-1-16) - Légifrance",
+       "provenance": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000036928384"
+      },
+      {
+       "source": "procedure",
+       "id": "legi-code-educ-titre3-sante",
+       "nom": "Légifrance",
+       "titre": "Titre III : Les formations de santé (Articles R631-1 à D636-87) - Légifrance",
+       "provenance": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864769/"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « orthophoniste »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.765"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:28053",
+         "espace": "psup",
+         "nom": "Certificat de capacité d'Orthophoniste",
+         "specialite": null,
+         "etablissement": "Unité de formation et de recherche de médecine Université de Montpellier",
+         "commune": "Montpellier",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=28053&typeBac=0&originePc=0",
+         "type": "diplome_sante",
+         "type_libelle": "Certificat de capacité d'Orthophoniste",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 4,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 38,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=28053&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1967,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=28053&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:4591",
+         "espace": "psup",
+         "nom": "Licence - Humanités - Parcours Etude et pratique du français (préparation à l'entrée aux écoles d'orthophonie)",
+         "specialite": "mention Humanités",
+         "etablissement": "Université Paul Valery - Montpellier 3",
+         "commune": "Montpellier",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4591&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "lettres_com",
+            "libelle": "Lettres, langues et communication"
+           }
+          ],
+          "secondaires": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 45,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 45,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4591&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 475,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=4591&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Oui, c'est vrai : l'orthophonie est l'une des formations les plus sélectives de Parcoursup, et les chiffres de Montpellier le montrent bien.\n\n**Le certificat de capacité d'Orthophoniste de l'université de Montpellier** (public, formation sélective) :\n- Places : 38 places (session 2025)\n- Candidats ayant postulé : 1 967 candidats (session 2025)\n- Taux d'accès : 4 % (session 2025) — attention, c'est la part des candidats qui ont reçu une proposition, pas « tes chances » : ton dossier compte bien plus que cette moyenne\n- Répartition des admis : 95 % de bacs généraux, 5 % de bacs technologiques, 0 % de bacs professionnels (session 2025)\n\n**Comment on entre**\n- La candidature se fait via Parcoursup et comporte un dossier et un entretien, voire des épreuves écrites selon les centres.\n- Pour candidater, il faut justifier du baccalauréat, du diplôme d'accès aux études universitaires, d'un diplôme admis en équivalence, ou d'une qualification ou expérience jugées suffisantes (Légifrance).\n- Sur Parcoursup, tu peux formuler jusqu'à 10 vœux en phase principale, et un seul vœu pour une même formation (Légifrance). Pour l'orthophonie, le nombre total de vœux est limité à 5 par candidat, et plusieurs centres peuvent se regrouper en un même vœu multiple (Légifrance).\n- Dans chaque centre (ou regroupement), une commission d'examen des vœux examine les dossiers, établit une liste de candidats soumis à un entretien, puis ordonne les candidatures retenues et dresse la liste des admis (Légifrance).\n\n**La formation** : 10 semestres en deux cycles — 6 semestres validés par 180 crédits (niveau licence), puis 4 semestres validés par 120 crédits (grade master) (Légifrance), soit 5 ans. Le certificat de capacité d'orthophoniste est la formation minimale pour exercer ce métier, au niveau bac + 5.\n\n**Un plan B qui existe justement à Montpellier** : la licence Humanités – parcours « Etude et pratique du français (préparation à l'entrée aux écoles d'orthophonie) » à l'université Paul-Valéry Montpellier 3. 45 places et 475 candidats ayant postulé (session 2025), taux d'accès de 45 % (session 2025). Elle est non sélective : quand les candidatures dépassent les places, les inscriptions sont prononcées au regard de la cohérence entre ton projet, tes acquis et tes compétences. Comme son intitulé l'indique, elle prépare l'entrée aux écoles d'orthophonie, pour retenter avec un dossier plus solide.\n\nTu es en quelle classe ? Et quelles spécialités suis-tu ?\n\nSources :\n- Légifrance : « Arrêté du 11 mars 2026 relatif au régime des études menant à la profession d'orthophoniste - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000053653213 (relevé le 2026-09-27)\n- Légifrance : « Section 2 : Phase principale de la procédure nationale de préinscription (Articles D612-1-10 à D612-1-16) - Légifrance », https://www.legifrance.gouv.fr/codes/id/LEGISCTA000036928384 (relevé le 2026-09-27)\n- Légifrance : « Titre III : Les formations de santé (Articles R631-1 à D636-87) - Légifrance », https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071191/LEGISCTA000027864769/ (relevé le 2026-09-27)\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 47880.8,
+     "conversation_id": "prod-b72-orthophonie-montpellier-a0ca0f4b",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 2,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier orthophoniste",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       },
+       {
+        "n": 3,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : les études de santé",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 extraits trouvés dans les pages officielles"
+       },
+       {
+        "n": 4,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations orthophonie",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 formations trouvées"
+       },
+       {
+        "n": 5,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       },
+       {
+        "n": 6,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : les études de santé",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 extraits trouvés dans les pages officielles"
+       }
+      ],
+      "chiffres_verifies": 10,
+      "fiches": 2,
+      "pages_procedure": 3,
+      "ouvrir": false
+     },
+     "cout_usd": 0.149949,
+     "profil_champs": [
+      "code_insee",
+      "commune",
+      "formations_citees",
+      "interets"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [
+       "Vu la sélectivité, le conseil classique : candidate dans plusieurs centres d'orthophonie (jusqu'à 5 vœux) et prépare un vrai plan B dès maintenant."
+      ],
+      "appels": [
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "commune": "Montpellier",
+         "interets": [
+          "orthophoniste",
+          "orthophonie"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "orthophoniste"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "comment devenir orthophoniste : admission en formation d'orthophonie, concours, dossier, sélectivité",
+         "theme": "T4"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "intitule_contient": "orthophonie",
+         "pres_de": "{\"commune\": \"Montpellier\", \"rayon_km\": 100}"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:28053",
+          "psup:4591"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "nombre maximum de vœux d'orthophonie qu'un candidat peut formuler sur Parcoursup",
+         "theme": "T4"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": "{\"question\": \"durée des études pour obtenir le certificat de capacité d'orthophoniste\", \"theme\": \"T5\"}",
+        "erreur": "plafond"
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "orthophoniste",
+       "orthophoniste",
+       "orthophoniste"
+      ],
+      "metiers_rendus": [
+       "orthophoniste"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "metier": "orthophoniste"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 866,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "temoin": "ergotherapie-lyon",
+   "question": "Je voudrais faire des études d'ergothérapie près de Lyon, quelles formations existent ?",
+   "statut": 200,
+   "latence_s": 16.28,
+   "cout_usd": 0.070237,
+   "designees": [
+    "psup:26024",
+    "psup:26041"
+   ],
+   "verdict": "VERT",
+   "motifs": [],
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les formations Ergothérapie",
+     "n": 1,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": null,
+     "erreur": "filtre_invalide",
+     "texte": "recherche refusée, je la reformule"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : les études de santé",
+     "n": 2,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 4,
+     "erreur": null,
+     "texte": "4 extraits trouvés dans les pages officielles"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 3,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations D.E Ergothérapeute",
+     "n": 4,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 formation trouvée"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis la fiche D.E Ergothérapeute, INSTITUT DES SCIENCES ET TECHNIQUES DE LA READAPTATION UNIVERSITE LYON 1",
+     "n": 5,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 5,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 fiche lue"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les formations D.E Ergothérapeute",
+     "n": 6,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 6,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 formations trouvées"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:26024",
+       "nom": "D.E Ergothérapeute",
+       "etablissement": "INSTITUT DES SCIENCES ET TECHNIQUES DE LA READAPTATION UNIVERSITE LYON 1",
+       "ville": "Lyon",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:26041",
+       "nom": "D.E Ergothérapeute",
+       "etablissement": "OCELLIA Echirolles",
+       "ville": "Échirolles",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "psup-examen-candidatures",
+       "nom": "Parcoursup",
+       "titre": "Comment les formations examinent les candidatures ? | Parcoursup",
+       "provenance": "https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "Onisep, Idéo-Fiches métiers (XML du 15/09/2026), licence ODbL",
+       "provenance": "https://api.opendata.onisep.fr/downloads/5fe0808a2da6f/5fe0808a2da6f.zip"
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:26024",
+         "espace": "psup",
+         "nom": "D.E Ergothérapeute",
+         "specialite": null,
+         "etablissement": "INSTITUT DES SCIENCES ET TECHNIQUES DE LA READAPTATION UNIVERSITE LYON 1",
+         "commune": "Lyon",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26024&typeBac=0&originePc=0",
+         "type": "diplome_sante",
+         "type_libelle": "D.E Ergothérapeute",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 12,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 40,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26024&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1155,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26024&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:26041",
+         "espace": "psup",
+         "nom": "D.E Ergothérapeute",
+         "specialite": null,
+         "etablissement": "OCELLIA Echirolles",
+         "commune": "Échirolles",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26041&typeBac=0&originePc=0",
+         "type": "diplome_sante",
+         "type_libelle": "D.E Ergothérapeute",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 20,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 27,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26041&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Il existe une formation d'ergothérapie directement à Lyon, et une deuxième si tu élargis le rayon.\n\n**À moins de 50 km de Lyon : une seule formation**\n\n- **D.E Ergothérapeute** — Institut des sciences et techniques de la réadaptation (ISTR), Université Lyon 1, à Lyon (4 km du centre). Établissement public, formation sélective.\n  - Places : 40 places (session 2025)\n  - Candidats ayant postulé : 1155 candidats (session 2025)\n  - Taux d'accès : 12 % (session 2025) — c'est la part des candidats qui ont reçu une proposition, pas une probabilité d'être admis pour toi\n  - Répartition des admis : 77 % de bacs généraux, 23 % de bacs technologiques, 0 % de bacs professionnels (session 2025)\n\n**En élargissant à 100 km : une deuxième**\n\n- **D.E Ergothérapeute** — Ocellia, à Échirolles (agglomération de Grenoble), à 95,8 km de Lyon.\n  - Places : 27 places (session 2025)\n  - Taux d'accès : 20 % (session 2025)\n\nCe sont les deux seules que je trouve dans ma base à moins de 100 km de Lyon ; je n'ai pas vérifié au-delà. Dis-moi si tu veux les chiffres complets d'Ocellia (coût, alternance, détail des candidatures).\n\n**Comment ça se passe pour entrer** : c'est une formation sélective — un jury examine et classe les candidatures à partir de critères définis et affichés sur la fiche Parcoursup, et certaines formations ajoutent des épreuves écrites ou orales de sélection (Parcoursup). Côté débouchés, l'insertion professionnelle n'est pas publiée pour les instituts paramédicaux, donc je n'ai pas ce chiffre à te donner.\n\nUne question pour affiner : quel bac prépares-tu (général, technologique ou professionnel) ?\n\nSources :\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)\n- Onisep : fiches métiers (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 15895.3,
+     "conversation_id": "prod-b72-ergotherapie-lyon-620e6e85",
+     "version": "v2i",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations Ergothérapie",
+        "trouve": null,
+        "erreur": "filtre_invalide",
+        "texte_fin": "recherche refusée, je la reformule"
+       },
+       {
+        "n": 2,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : les études de santé",
+        "trouve": 4,
+        "erreur": null,
+        "texte_fin": "4 extraits trouvés dans les pages officielles"
+       },
+       {
+        "n": 3,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       },
+       {
+        "n": 4,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations D.E Ergothérapeute",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 formation trouvée"
+       },
+       {
+        "n": 5,
+        "outil": "lire_fiche",
+        "texte": "je lis la fiche D.E Ergothérapeute, INSTITUT DES SCIENCES ET TECHNIQUES DE LA READAPTATION UNIVERSITE LYON 1",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 fiche lue"
+       },
+       {
+        "n": 6,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations D.E Ergothérapeute",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 formations trouvées"
+       }
+      ],
+      "chiffres_verifies": 8,
+      "fiches": 2,
+      "pages_procedure": 1,
+      "ouvrir": false
+     },
+     "cout_usd": 0.070237,
+     "profil_champs": [
+      "formations_citees",
+      "interets",
+      "zone_visee"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "filieres": [
+          "Ergothérapie"
+         ],
+         "limite": 20,
+         "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+        },
+        "erreur": "filtre_invalide"
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Comment se déroule l'admission en formation d'ergothérapeute sur Parcoursup ?",
+         "theme": "T4"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "ergothérapie"
+         ],
+         "zone_visee": [
+          "Lyon"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "filieres": [
+          "D.E Ergothérapeute"
+         ],
+         "limite": 20,
+         "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 50}"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "id": "psup:26024"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "filieres": [
+          "D.E Ergothérapeute"
+         ],
+         "limite": 20,
+         "pres_de": "{\"commune\": \"Lyon\", \"rayon_km\": 100}"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "ergothérapeute",
+       "ergothérapeute"
+      ],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_avant": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "027528e40667",
+  "base_sha_fichier": "9b47dad5f5e5",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "5b35c7eeebe1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "arret": "garde avant soins-infirmiers-lille : 0.2202 + 0.145593 > 0.3 USD",
+ "health_apres": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "027528e40667",
+  "base_sha_fichier": "9b47dad5f5e5",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "5b35c7eeebe1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 2,
+  "instances_attendues": 1
+ },
+ "cout_total_usd": 0.220186,
+ "rouge": false,
+ "fin": "2026-10-13T07:14:38Z"
+}
