@@ -15,7 +15,7 @@ prod 9b47dad5f5e5, PR #260) ; **RECETTE** = `results/multiversion/2026-10-12_rec
 3. Ses chiffres viennent de sources officielles, qu'elle cite ; elle est conçue pour dire quand une donnée manque plutôt que de l'inventer, mais il lui arrive encore de généraliser sans appui.
 4. Pour une formation, elle cherche la suite d'études, au moins un métier et un chiffre d'insertion quand il en existe un : c'est réuni pour 88 % des formations de maths, 60 % en informatique et 93 % en santé.
 5. Les manques viennent surtout de données publiques absentes : aucun chiffre d'insertion publié pour 415 BTS d'informatique, pas d'information « accès santé » sur 80 fiches PASS et LAS.
-6. Les écoles privées, les bachelors et les formations hors de ces trois domaines ne sont pas couverts ; la kinésithérapie manque, et le lien entre écoles d'ingénieurs et métiers n'est pas encore fait.
+6. Les bachelors et certaines écoles sont peu renseignés, les formations hors de ces trois domaines ne sont pas couvertes, la kinésithérapie manque, et le lien entre écoles d'ingénieurs et métiers n'est pas encore fait.
 7. La réforme de l'accès aux études de santé annoncée pour 2027 n'avait pas de texte officiel à notre dernière lecture : l'assistant présente PASS et LAS, en signalant que cela doit changer.
 8. Qualité mesurée sur 79 questions de lycéens, d'étudiants et de parents : 1 erreur de fait sur 59 tours comptés, note moyenne 4,2 sur 5 ; sur 34 questions communes, 1 erreur et 4,2 pour l'assistant, 2 erreurs et 4,5 pour ChatGPT avec recherche web.
 9. Ce test a ses limites : un seul passage, un correcteur automatique, des questions écrites par l'équipe.
