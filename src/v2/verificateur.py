@@ -89,7 +89,8 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              "limite_par_paragraphe", "crochets_mal_formes_laisses", "lot4_option_ignoree",
              "predecesseur_portee_paragraphe", "cs_mention_ignoree", "relies_fige", "refus_generique",
              "comptes_non_controles", "prepa_sans_dispersion", "cs_sans_acces", "separateurs_laisses",
-             "limite_redite", "periode_a_la_ligne")
+             "limite_redite", "periode_a_la_ligne", "motif_lecture_ignore",
+             "absence_valeur_laisse_passer")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -490,6 +491,17 @@ _PAS_UNE_ABSENCE = re.compile(
     re.IGNORECASE)
 
 
+# Lot v2l, C2 (b) (V-SAN-02.0 du banc v2k : « ce chiffre de 6 % ne correspond à rien de ce que je trouve », non pris) :
+# l'absence d'une VALEUR, dite sans nom de formation. Étalonnage sur le lot 0 seulement
+# (docs/v2/mesures/etalonnage_absence_v2l.json) : 0 déclenchement de plus, précision inchangée (15 sur 17) ; le lot 0
+# ne porte aucune de ces formes, la précision de l'ajout n'y est donc pas mesurable. Levier `absence_valeur_laisse_passer`.
+_ABSENCE_VALEUR = re.compile(
+    r"\bne\s+correspond(?:ent)?\s+[àa]\s+(?:rien|aucun\w*)\b"
+    r"|\b(?:trouv\w*|vois|figur\w*|appara[iî]\w*)\s+nulle\s+part\b"
+    r"|\baucun(?:e|s|es)?\s+n['’](?:affiche|atteint|donne|est\s+[àa]|a\s+(?:un|une|ce))\b",
+    re.IGNORECASE)
+
+
 def absences(texte: str) -> list[str]:
     """Phrases qui affirment qu'une formation n'existe pas (ou qu'aucune n'a une valeur). « non publié » et « non
     disponible » sont voulus par le prompt : ils ne comptent pas."""
@@ -498,7 +510,9 @@ def absences(texte: str) -> list[str]:
     out = []
     for ligne in (texte or "").split("\n"):
         for phrase in _PHRASE.split(ligne):
-            if _ABSENCE.search(phrase) and not _PAS_UNE_ABSENCE.search(phrase):
+            pris = _ABSENCE.search(phrase) or (_sabotage() != "absence_valeur_laisse_passer"
+                                               and _ABSENCE_VALEUR.search(phrase))
+            if pris and not _PAS_UNE_ABSENCE.search(phrase):
                 out.append(phrase.strip())
     return out
 
@@ -536,7 +550,34 @@ def motif_incomplet(outils_du_tour: list[dict]) -> str | None:
                                f"trouver_formation a montré {m.get('montres', 10)} candidats, d'autres ne sont pas montrés")
             elif m.get("nb_candidats") == 0:
                 raisons.append("trouver_formation n'a rien trouvé (0 dans la base ne veut pas dire 0 en réalité)")
+    if _sabotage() != "motif_lecture_ignore":
+        raisons += _trouvees_non_lues(outils_du_tour)
     return " ; ".join(dict.fromkeys(raisons)) or None
+
+
+def _trouvees_non_lues(outils_du_tour: list[dict]) -> list[str]:
+    """Lot v2l, C2 (a) (V-SAN-02.0 du banc v2k) : par recherche trouver_formation (un nom, pas un chiffre), les formations
+    rendues que le tour n'a ni lues (lire_fiche) ni reçues avec leurs chiffres d'un autre outil. Une raison par
+    recherche, pour que la réécriture nomme les bonnes fiches. Mesure : à Lille, 13 options trouvées en entier, 10 lues ;
+    sans la recherche tronquée du même tour, aucun motif, et l'absence « ce 6 % ne correspond à rien » n'aurait jamais
+    été contrôlée. Levier `motif_lecture_ignore`."""
+    ok = [o for o in outils_du_tour if o.get("execute") and not o.get("erreur")]
+    vus = {i for o in ok for i in ((o.get("ids_rendus") or []) if o["nom"] == "lire_fiche" else [])} | {
+        v.get("id") for o in ok for v in (o.get("valeurs") or [])}
+    raisons = []
+    for o in ok:
+        if o["nom"] != "trouver_formation":
+            continue
+        non_lus = [i for i in (o.get("ids_rendus") or []) if i not in vus]
+        if not non_lus:
+            continue
+        n, s_ = len(non_lus), "s" if len(non_lus) > 1 else ""
+        noms = ", ".join(non_lus[:5]) + (", ..." if n > 5 else "")
+        texte = (o.get("arguments") or {}).get("texte")
+        raisons.append(f"{n} formation{s_} trouvée{s_} par trouver_formation"
+                       + (f" « {texte} »" if texte else "")
+                       + f" n'{'ont' if n > 1 else 'a'} pas été lue{s_} ({noms})")
+    return raisons
 
 
 def message_reecriture(non_adosses: list[dict], libelles: list[dict] | None = None,

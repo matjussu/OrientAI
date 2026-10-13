@@ -1,0 +1,21 @@
+textes contrôlés 4227 ; tours où le contrôle est armé : v2k 657, branche 719 ; phrases d'absence qui changent : 8 (ajoutées 8, retirées 0)
+
+[AJOUTEE] **Côté emploi direct**, je dois être honnête : je n'ai pas de taux d'insertion publié pour ton BUT — InserSup n'en diffuse aucun pour ce diplôme à l'IUT de Villetaneuse (promotion 2024, 13 sortants, effectif trop faible).
+     results/multiversion/2026-09-27_v2e5/v2e5__lot0.jsonl E23 t1 | motif : 6 formations trouvées par trouver_formation « BUT informatique » n'ont pas été lues (psup:11349, psup:9515, psup:11237, psup:24848, psup:24404, ...)
+[AJOUTEE] - Vérifié : dans ma base (session 2025), la recherche des masters dont l'intitulé contient « intelligence artificielle » à moins de 100 km de Lyon (à vol d'oiseau) ne donne aucun résultat ; et parmi les masters « machine learning » (5) ou « apprentissage automatique » (3) trouvés en France, aucun n'
+     results/multiversion/2026-09-26_v2c/v2c__lot0.jsonl E02 t0 | motif : une recherche chercher_masters était vide (0 dans la base ne veut pas dire 0 en réalité)
+[AJOUTEE] Aucune n'affiche 77 % en session 2025.
+     results/multiversion/2026-09-25_v2/palier1/v2__gatef.jsonl F-HSAN-21 t0 | motif : trouver_formation a montré 10 candidats, d'autres ne sont pas montrés ; 5 formations trouvées par trouver_formation « PASS Limoges » n'ont pas été lues (psup:27
+[AJOUTEE] Aucune n'est à Poitiers : les plus proches sont à Tours (91,9 km), Limoges (108,4 km) et Angers (122,4 km).
+     results/multiversion/2026-09-27_v2e5/v2e5__gatef.jsonl F-HSAN-09 t0 | motif : la recherche chercher_formations était tronquée (53 trouvées, 20 montrées) ; une recherche chercher_formations était vide (0 dans la base ne veut pas dire 0 en 
+     results/multiversion/2026-10-01_v2f_juge/v2e5__gatef.jsonl F-HSAN-09 t0 | motif : la recherche chercher_formations était tronquée (53 trouvées, 20 montrées) ; une recherche chercher_formations était vide (0 dans la base ne veut pas dire 0 en 
+[AJOUTEE] Ce calcul ne correspond à aucune notion publiée : la fiche ne publie pas de « taux d'intégration », et le taux d'accès n'est jamais places divisées par vœux.
+     results/multiversion/2026-10-01_v2f/v2f__gatef.jsonl F-NINF-21 t0 | motif : trouver_formation a montré 10 candidats, d'autres ne sont pas montrés ; 8 formations trouvées par trouver_formation « licence informatique mathématiques appliqu
+     results/multiversion/2026-10-01_v2f_juge/v2f__gatef.jsonl F-NINF-21 t0 | motif : trouver_formation a montré 10 candidats, d'autres ne sont pas montrés ; 8 formations trouvées par trouver_formation « licence informatique mathématiques appliqu
+[AJOUTEE] Pas de panique : le chiffre que tu as vu ne correspond à rien de ce que je lis pour la session 2025.
+     results/multiversion/2026-09-26_v2e4/palier1a/v2e4__gatef.jsonl F-HSAN-02 t0 | motif : trouver_formation a montré 10 candidats, d'autres ne sont pas montrés
+     results/multiversion/2026-09-26_v2e4/v2e4__gatef.jsonl F-HSAN-02 t0 | motif : trouver_formation a montré 10 candidats, d'autres ne sont pas montrés
+[AJOUTEE] Rassure-toi : ce chiffre de 6 % ne correspond à rien de ce que je trouve.
+     results/multiversion/2026-10-13_recette_v2j/v2k__vertical.jsonl V-SAN-02 t0 | motif : trouver_formation a montré 10 candidats, d'autres ne sont pas montrés ; 10 formations trouvées par trouver_formation « PASS » n'ont pas été lues (psup:26626, ps
+[AJOUTEE] Ton « 6 % » venait peut-être d'une confusion avec un vieux chiffre de numerus clausus ou de passage en médecine seule — je ne peux pas le vérifier, mais il ne correspond à rien de publié pour Lille en 2025.
+     results/multiversion/2026-09-25_v2/v2__gatef.jsonl F-HSAN-02 t0 | motif : trouver_formation a montré 10 candidats, d'autres ne sont pas montrés
