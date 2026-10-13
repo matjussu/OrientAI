@@ -1,0 +1,414 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-13T10:58:04Z",
+ "plafond_usd": 0.1,
+ "health_avant": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "43f463190956",
+  "base_sha_fichier": "9b47dad5f5e5",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "5b35c7eeebe1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 0,
+  "instances_attendues": 1
+ },
+ "tour": {
+  "question": "la licence MIASHS à Lille, c'est sélectif ?",
+  "statut": 200,
+  "latence_s": 7.6,
+  "cout_usd": 0.052002,
+  "designees": [
+   "psup:35489",
+   "psup:7044",
+   "psup:7089"
+  ],
+  "verdict": "VERT",
+  "motifs": [],
+  "evenements": [
+   {
+    "type": "etape",
+    "texte": "je retrouve « MIASHS »",
+    "n": 1,
+    "outil": "trouver_formation"
+   },
+   {
+    "type": "etape_fin",
+    "n": 1,
+    "trouve": 3,
+    "erreur": null,
+    "texte": "3 formations proches"
+   },
+   {
+    "type": "etape",
+    "texte": "je lis 3 fiches",
+    "n": 2,
+    "outil": "lire_fiche"
+   },
+   {
+    "type": "etape_fin",
+    "n": 2,
+    "trouve": 3,
+    "erreur": null,
+    "texte": "3 fiches lues"
+   },
+   {
+    "type": "sources",
+    "sources": [
+     {
+      "source": "parcoursup_2023",
+      "id": "psup:7089",
+      "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales - Parcours Sciences cognitives",
+      "etablissement": "Université de Lille",
+      "ville": "Lille",
+      "sources_ids": [
+       "parcoursup_2023",
+       "parcoursup_2025",
+       "parcoursup_2024",
+       "page_publique_parcoursup"
+      ]
+     },
+     {
+      "source": "parcoursup_2025",
+      "id": "psup:35489",
+      "nom": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+      "etablissement": "Université de Lille",
+      "ville": "Lille",
+      "sources_ids": [
+       "parcoursup_2025",
+       "parcoursup_2024"
+      ]
+     },
+     {
+      "source": "parcoursup_2024",
+      "id": "psup:7044",
+      "nom": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+      "etablissement": "Université de Lille",
+      "ville": "Lille",
+      "sources_ids": [
+       "parcoursup_2024",
+       "parcoursup_2025",
+       "page_publique_parcoursup"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "formations",
+    "blocs": [
+     {
+      "plateforme": "parcoursup",
+      "forme": "liste",
+      "groupe_par_etablissement": false,
+      "formations": [
+       {
+        "id": "psup:35489",
+        "espace": "psup",
+        "nom": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+        "specialite": "majeure Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+        "etablissement": "Université de Lille",
+        "commune": "Lille",
+        "apprentissage": false,
+        "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35489&typeBac=0&originePc=0",
+        "type": "las",
+        "type_libelle": "LAS (licence avec option accès santé)",
+        "domaine": "sante",
+        "domaines": {
+         "principaux": [
+          {
+           "cle": "sante",
+           "libelle": "Santé"
+          }
+         ],
+         "secondaires": [
+          {
+           "cle": "maths",
+           "libelle": "Maths"
+          },
+          {
+           "cle": "info",
+           "libelle": "Informatique"
+          }
+         ],
+         "double_diplome": false
+        },
+        "chiffres": [
+         {
+          "champ": "taux_acces",
+          "libelle": "Taux d'accès",
+          "session": "2025",
+          "valeur": 78,
+          "unite": "pct",
+          "source": {
+           "id": "parcoursup_2025",
+           "libelle": "Parcoursup 2025 (MESR)",
+           "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+          }
+         },
+         {
+          "champ": "places",
+          "libelle": "Places",
+          "session": "2025",
+          "valeur": 35,
+          "unite": "places",
+          "source": {
+           "id": "parcoursup_2025",
+           "libelle": "Parcoursup 2025 (MESR)",
+           "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+          }
+         }
+        ]
+       },
+       {
+        "id": "psup:7044",
+        "espace": "psup",
+        "nom": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+        "specialite": "mention Mathématiques et informatique appliquées aux sciences humaines et sociales",
+        "etablissement": "Université de Lille",
+        "commune": "Lille",
+        "apprentissage": false,
+        "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7044&typeBac=0&originePc=0",
+        "type": "licence",
+        "type_libelle": "Licence",
+        "domaine": "informatique",
+        "domaines": {
+         "principaux": [
+          {
+           "cle": "maths",
+           "libelle": "Maths"
+          }
+         ],
+         "secondaires": [
+          {
+           "cle": "info",
+           "libelle": "Informatique"
+          }
+         ],
+         "double_diplome": false
+        },
+        "chiffres": [
+         {
+          "champ": "taux_acces",
+          "libelle": "Taux d'accès",
+          "session": "2025",
+          "valeur": 82,
+          "unite": "pct",
+          "source": {
+           "id": "parcoursup_2025",
+           "libelle": "Parcoursup 2025 (MESR)",
+           "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+          }
+         },
+         {
+          "champ": "places",
+          "libelle": "Places",
+          "session": "2025",
+          "valeur": 140,
+          "unite": "places",
+          "source": {
+           "id": "page_publique_parcoursup",
+           "libelle": "fiche Parcoursup",
+           "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7044&typeBac=0&originePc=0"
+          }
+         },
+         {
+          "champ": "candidats_ont_postule",
+          "libelle": "Candidats ayant postulé",
+          "session": "2025",
+          "valeur": 1396,
+          "unite": "effectif",
+          "source": {
+           "id": "page_publique_parcoursup",
+           "libelle": "fiche Parcoursup",
+           "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7044&typeBac=0&originePc=0"
+          }
+         }
+        ]
+       },
+       {
+        "id": "psup:7089",
+        "espace": "psup",
+        "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales - Parcours Sciences cognitives",
+        "specialite": "mention Mathématiques et informatique appliquées aux sciences humaines et sociales",
+        "etablissement": "Université de Lille",
+        "commune": "Lille",
+        "apprentissage": false,
+        "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7089&typeBac=0&originePc=0",
+        "type": "licence",
+        "type_libelle": "Licence",
+        "domaine": "informatique",
+        "domaines": {
+         "principaux": [
+          {
+           "cle": "maths",
+           "libelle": "Maths"
+          }
+         ],
+         "secondaires": [
+          {
+           "cle": "info",
+           "libelle": "Informatique"
+          }
+         ],
+         "double_diplome": false
+        },
+        "chiffres": [
+         {
+          "champ": "taux_acces",
+          "libelle": "Taux d'accès",
+          "session": "2025",
+          "valeur": 91,
+          "unite": "pct",
+          "source": {
+           "id": "parcoursup_2025",
+           "libelle": "Parcoursup 2025 (MESR)",
+           "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+          }
+         },
+         {
+          "champ": "places",
+          "libelle": "Places",
+          "session": "2025",
+          "valeur": 65,
+          "unite": "places",
+          "source": {
+           "id": "page_publique_parcoursup",
+           "libelle": "fiche Parcoursup",
+           "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7089&typeBac=0&originePc=0"
+          }
+         },
+         {
+          "champ": "candidats_ont_postule",
+          "libelle": "Candidats ayant postulé",
+          "session": "2025",
+          "valeur": 387,
+          "unite": "effectif",
+          "source": {
+           "id": "page_publique_parcoursup",
+           "libelle": "fiche Parcoursup",
+           "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7089&typeBac=0&originePc=0"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "tableaux_remplaces": []
+   },
+   {
+    "type": "token",
+    "content": "Non, la licence MIASHS de l'Université de Lille est une **formation non sélective** — mais attention, il y en a en fait trois à Lille, et le taux d'accès n'est pas de 100 % :\n\n- **Portail MIASHS – Mathématiques, économie, finances (majeure)** : taux d'accès de 78 % en session 2025 (83 % en 2024), pour 35 places.\n- **Portail MIASHS – Mathématiques, économie, finances (mention)** : taux d'accès de 82 % en session 2025 (82 % en 2024), pour 140 places, avec 1 396 candidats ayant postulé.\n- **MIASHS – Parcours Sciences cognitives** : taux d'accès de 91 % en session 2025 (87 % en 2024), pour 65 places.\n\nCe que ça veut dire : « non sélective » ne veut pas dire « admission automatique ». Quand les candidatures dépassent les places, l'université prononce les inscriptions dans la limite de sa capacité, au regard de la cohérence entre ton projet, tes acquis et les caractéristiques de la formation. Le taux d'accès (la part des candidats qui ont reçu une proposition, jusqu'au rang du dernier appelé) montre donc que tout le monde ne reçoit pas de proposition — surtout sur le portail de 35 places.\n\nSi tu vises ce portail, soigne ta lettre de projet : c'est ce qui pèse quand les candidatures dépassent les places. Tu veux que je regarde plus en détail une de ces trois formations ?"
+   },
+   {
+    "type": "done",
+    "latency_ms": 7452.0,
+    "conversation_id": "prod-fiches-miashs-48ee8410",
+    "version": "v2i",
+    "secours": "aucun",
+    "court_circuit": false,
+    "verification": {
+     "etapes": [
+      {
+       "n": 1,
+       "outil": "trouver_formation",
+       "texte": "je retrouve « MIASHS »",
+       "trouve": 3,
+       "erreur": null,
+       "texte_fin": "3 formations proches"
+      },
+      {
+       "n": 2,
+       "outil": "lire_fiche",
+       "texte": "je lis 3 fiches",
+       "trouve": 3,
+       "erreur": null,
+       "texte_fin": "3 fiches lues"
+      }
+     ],
+     "chiffres_verifies": 12,
+     "fiches": 3,
+     "pages_procedure": 0,
+     "ouvrir": false
+    },
+    "cout_usd": 0.052002,
+    "profil_champs": [
+     "formations_citees"
+    ],
+    "garanties": {
+     "adosses": true,
+     "citations": true
+    },
+    "fil": {
+     "garantie_suites": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "suites_nommees": [],
+     "phrases_retirees": [],
+     "appels": [
+      {
+       "nom": "trouver_formation",
+       "arguments": {
+        "commune": "Lille",
+        "texte": "MIASHS",
+        "types": [
+         "licence"
+        ]
+       },
+       "erreur": null
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "ids": [
+         "psup:35489",
+         "psup:7044",
+         "psup:7089"
+        ]
+       },
+       "erreur": null
+      }
+     ]
+    },
+    "metiers": {
+     "garantie_metiers": true,
+     "c5_declenche": false,
+     "metiers_nommes": [],
+     "metiers_rendus": [],
+     "appels": [],
+     "f06_declenche": [],
+     "fausses_absences": [],
+     "attribution_ajoutee": false,
+     "sens_ajoute": false,
+     "attribution_fautive": []
+    }
+   }
+  ]
+ },
+ "health_apres": {
+  "ok": true,
+  "version": "v2i",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v6",
+  "prompt_fichier_sha": "733f41e451a5",
+  "src_v2_sha": "43f463190956",
+  "base_sha_fichier": "9b47dad5f5e5",
+  "corpus_sha": "fd3d2ac321f1",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "5b35c7eeebe1",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 1,
+  "instances_attendues": 1
+ },
+ "fin": "2026-10-13T10:58:12Z"
+}

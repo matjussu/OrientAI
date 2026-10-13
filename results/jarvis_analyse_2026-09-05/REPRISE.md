@@ -26,7 +26,7 @@ Merge de #268 **`28390b1a`**, déploiement Railway **`ee35e506`** SUCCESS, étiq
 égales à `docs/prod/empreintes_attendues.json` de main, canary vert (run 38386691006). Preuves avant le merge : 16 tests
 (vus rouges), suite complète 4 683 réussis ; rejeu à l'octet de 1 676 appels (1 621 identiques, 55 changés, 0 hors
 classe) ; image positive (9 clés, 6 cas, 4 leviers qui rougissent) et négative (refus nommant `src_v2_sha`) ; témoins
-réels 0,180 USD (M1 non discriminant sur le défaut d'origine, M3 non exercé). Garde-fou de M1 : au plus 4 appels gratuits
+réels 0,180 USD (M1 non discriminant sur le défaut d'origine, M3 non exercé). Témoin réel en PROD après le déploiement (`results/demo/2026-10-13-fiches-prod-temoins/`, garde 0,10 USD) : « la licence MIASHS à Lille, c'est sélectif ? », VERT, psup:7044, psup:7089 et psup:35489 désignées, 0,052 USD. Garde-fou de M1 : au plus 4 appels gratuits
 par message (validé par Jarvis). Restent en v2 : M5 (le modèle ne lit pas ou ne cherche pas, B78), M6 (données absentes,
 B79). Worktrees insertion, metiers, rendu, recette retirés pour C: ; leurs 350 fichiers ignorés uniques sont dans
 `~/sauvegardes/orientia-worktrees-2026-10-13/`. Décision de Matteo 12262 (même jour) : Claire répond la même chose à tout le
