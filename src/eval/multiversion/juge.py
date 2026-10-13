@@ -72,15 +72,33 @@ def _cartes_gatef() -> dict[str, list[str]]:
     return out
 
 
+def charger_cartes_figees(chemin: Path) -> dict[str, list[str]]:
+    """Cartes du vertical figées (banc de recette du 12/10, lecture S, décision de Jarvis) : {conversation: bloc des
+    cartes tel que le juge l'a lu}, extrait des lots d'un passage archivé. Une conversation dont `exposition.json`
+    expose des fiches et qui manque au fichier est refusée : jamais de tâche jugée sans ses cartes en silence."""
+    figees = json.loads(Path(chemin).read_text(encoding="utf-8"))["cartes"]
+    expo = json.loads(EXPOSITION.read_text(encoding="utf-8"))["conversations"]
+    manquent = sorted(cid for cid, c in expo.items() if c["exposees"] and cid not in figees)
+    if manquent:
+        raise SystemExit(f"cartes figées absentes pour {len(manquent)} conversation(s) à fiches : {manquent[:5]}")
+    return {cid: [bloc] for cid, bloc in figees.items()}
+
+
 def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), dossier_juge: str = "judge",
-             consigne: bool = False) -> dict:
-    """`bancs` : bancs jugés (décision du 25/09 : vertical seulement ; lot0 plus tard, sur les réponses stockées)."""
+             consigne: bool = False, cartes_figees: Path | None = None,
+             versions_cartes_du_jour: tuple[str, ...] = ()) -> dict:
+    """`bancs` : bancs jugés (décision du 25/09 : vertical seulement ; lot0 plus tard, sur les réponses stockées).
+    `cartes_figees` : cartes du vertical lues dans ce fichier (`charger_cartes_figees`) au lieu d'être rendues depuis la
+    base locale ; `versions_cartes_du_jour` : versions jugées malgré tout sur les cartes rendues aujourd'hui (lecture A
+    du banc de recette du 12/10, dans la même passe)."""
     dossier = RESULTATS / tag
     juge = dossier / dossier_juge
     if (juge / "label_mapping.json").exists():
         raise SystemExit(f"{juge}/label_mapping.json existe déjà : un seul passage, pas de nouvelle préparation")
     from src.eval.multiversion.lanceur import charger_banc
-    cartes = {"vertical": _cartes_vertical(), "gatef": _cartes_gatef() if "gatef" in bancs else {}}
+    du_jour = _cartes_vertical() if (cartes_figees is None or versions_cartes_du_jour) else {}
+    cartes = {"vertical": charger_cartes_figees(cartes_figees) if cartes_figees is not None else du_jour,
+              "gatef": _cartes_gatef() if "gatef" in bancs else {}}
     items = {b: {i["id"]: i for i in charger_banc(b)[0]} for b in BANCS}
     taches = {b: [] for b in BANCS}
     mapping, erreurs = {}, 0
@@ -95,7 +113,8 @@ def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), doss
             oid = jd.opaque(graine, f"{version}|{banc}", rec["id"], rec["turn"])
             mapping[oid] = {"version": version, "banc": banc, "id": rec["id"], "turn": rec["turn"]}
             item = items[banc][rec["id"]]
-            fiches = cartes[banc].get(rec["id"]) if banc in cartes else None
+            source = du_jour if (banc == "vertical" and version in versions_cartes_du_jour) else cartes.get(banc)
+            fiches = source.get(rec["id"]) if source is not None else None
             taches[banc].append({"oid": oid, "prompt": prompt_juge(rec, item, fiches or None, consigne)})
     (juge / "lots").mkdir(parents=True, exist_ok=True)
     n_lots = 0

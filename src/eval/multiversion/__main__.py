@@ -18,6 +18,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--budget-tag", default="", help="registre de budget d'un autre tag (essai à blanc)")
     r.add_argument("--plafond-mistral", type=float, default=None,
                    help="plafond Mistral cumulé du registre, en USD (paliers du v2 : CONTRAT-etape3 section 9)")
+    r.add_argument("--reserve-mistral", type=float, default=None,
+                   help="réserve minimale par conversation, en USD (banc de recette du 12/10 : 0,26)")
     j = sub.add_parser("juger", help="prépare ou collecte le juge")
     j.add_argument("etape", choices=["preparer", "collecter", "lanceur"])
     j.add_argument("--tag", required=True)
@@ -25,6 +27,8 @@ def main(argv: list[str] | None = None) -> int:
     j.add_argument("--bancs", default="vertical", help="bancs jugés, séparés par des virgules")
     j.add_argument("--dossier", default="judge", help="dossier du passage (judge_v2 pour un rejugement)")
     j.add_argument("--consigne-nommage", action="store_true", help="ajoute la consigne de nommage des chiffres (25/09)")
+    j.add_argument("--cartes-figees", default="", help="fichier des cartes du vertical figées (lecture S, 12/10)")
+    j.add_argument("--cartes-du-jour", default="", help="versions jugées sur les cartes rendues aujourd'hui (lecture A)")
     p = sub.add_parser("rapport", help="critère 1, adossés, juge, coûts + export explorateur")
     p.add_argument("--tag", required=True)
     p.add_argument("--juge", default="judge", help="passage du juge (judge_v2 : rejugement du 25/09)")
@@ -39,12 +43,16 @@ def main(argv: list[str] | None = None) -> int:
             attendue = json.load(urllib.request.urlopen(a.empreinte_prod, timeout=30))["provenance"]
         stats = jouer(charger(a.version), a.banc, a.tag, [x for x in a.limite.split(",") if x] or None,
                       empreinte_attendue=attendue, budget_tag=a.budget_tag or None,
+                      reserves={"mistral": a.reserve_mistral} if a.reserve_mistral is not None else None,
                       plafonds=({**PLAFONDS_USD, "mistral": a.plafond_mistral} if a.plafond_mistral is not None
                                 else PLAFONDS_USD))
         return 1 if stats["arret"] else 0
     if a.cmd == "juger":
         from src.eval.multiversion import juge
-        r = {"preparer": lambda: juge.preparer(a.tag, a.graine, tuple(a.bancs.split(",")), a.dossier, a.consigne_nommage),
+        from pathlib import Path
+        r = {"preparer": lambda: juge.preparer(a.tag, a.graine, tuple(a.bancs.split(",")), a.dossier, a.consigne_nommage,
+                                               Path(a.cartes_figees) if a.cartes_figees else None,
+                                               tuple(x for x in a.cartes_du_jour.split(",") if x)),
              "collecter": lambda: juge.collecter(a.tag, a.dossier),
              "lanceur": lambda: {"script": str(juge.lanceur_shell(a.tag, a.dossier))}}[a.etape]()
         print(json.dumps(r, ensure_ascii=False))
