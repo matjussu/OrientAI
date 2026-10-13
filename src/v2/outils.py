@@ -85,7 +85,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # B72 (ordre 2026-10-13-0836) : mots de discipline ignorés ; littéral non départagé avant l'enrichissement.
              "enrichissement_ignore", "litteral_apres",
              # B75 (ordre 2026-10-13-1117) : la table des sigles tirée de la base est ignorée.
-             "sigles_base_ignores")
+             "sigles_base_ignores",
+             # B76 (ordre 2026-10-13-1117) : commune par son nom exact seulement, ni complément ni nom composé proposé.
+             "commune_stricte")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -628,12 +630,20 @@ class Outils:
         cands = bc.trouver_commune(self.base, nom, departement)
         if len(cands) == 1:
             return cands[0]["code_insee"]
+        strict = sabotage() == "commune_stricte"
         if not cands:
+            c = None if strict or departement else bc.commune_par_complement(self.base, nom)
+            if c:                                   # B76 : le complément écrit par l'élève désigne une commune seule
+                return c["code_insee"]
             cles = [r[0] for r in self.base.con.execute("SELECT DISTINCT nom FROM commune")]
             proches = difflib.get_close_matches(nom, cles, n=5, cutoff=0.7)
             raise bc.FiltreInvalide(f"commune {nom!r} introuvable ; communes proches : {proches}")
         liste = ", ".join(f"{c['nom']} ({c['code_departement']}, {c['code_insee']})" for c in cands)
-        raise bc.FiltreInvalide(f"commune {nom!r} homonyme : {liste} ; préciser le département ou le code INSEE")
+        composees = [] if strict else bc.communes_composees(self.base, nom, departement)
+        autres = (" ; communes au nom composé qui accueillent des formations : "
+                  + ", ".join(f"{c['nom']} ({c['code_departement']}, {c['code_insee']})" for c in composees)
+                  if composees else "")
+        raise bc.FiltreInvalide(f"commune {nom!r} homonyme : {liste}{autres} ; préciser le département ou le code INSEE")
 
     def _rendu_recherche(self, res: dict) -> Resultat:
         f = self.formats
@@ -1176,10 +1186,18 @@ class Outils:
 
     def trouver_commune(self, p: TrouverCommune, etat=None) -> Resultat:
         c = bc.trouver_commune(self.base, p.nom, p.departement)
-        if not c:
+        # B76 : à côté des homonymes exacts, les communes au nom composé qui accueillent des formations, proposées.
+        exactes = {x["code_insee"] for x in c}
+        composees = [] if sabotage() == "commune_stricte" else [
+            x for x in bc.communes_composees(self.base, p.nom, p.departement) if x["code_insee"] not in exactes]
+        if not c and not composees:
             return Resultat(texte=f"aucune commune nommée {p.nom!r}", meta={"nb": 0})
-        return Resultat(texte="\n".join(f"- {x['nom']} : code INSEE {x['code_insee']}, département "
-                                        f"{x['code_departement']}, {x['region']}" for x in c), meta={"nb": len(c)})
+        ligne = lambda x: f"- {x['nom']} : code INSEE {x['code_insee']}, département {x['code_departement']}, {x['region']}"  # noqa: E731
+        texte = "\n".join(ligne(x) for x in c)
+        if composees:
+            texte += ("\n" if texte else "") + (f"Communes au nom composé qui commencent par {p.nom!r} et accueillent des "
+                                                 "formations :\n" + "\n".join(ligne(x) for x in composees))
+        return Resultat(texte=texte, meta={"nb": len(c) + len(composees)})
 
     def lister_valeurs(self, p: ListerValeurs, etat=None) -> Resultat:
         v = bc.lister_valeurs(self.base, p.champ, p.types)
@@ -1344,7 +1362,7 @@ class Outils:
         if p.commune:
             cands = bc.trouver_commune(self.base, p.commune)
             if not cands and not re.fullmatch(r"\d[\dAB]\d{3}", p.commune.strip()):
-                self._commune(p.commune)  # lève l'erreur avec les communes proches
+                cands = [{"code_insee": self._commune(p.commune)}]  # B76 : complément de lieu, ou l'erreur et ses proches
             codes = {c["code_insee"] for c in cands} or {p.commune.strip()}
             for c in codes:
                 try:

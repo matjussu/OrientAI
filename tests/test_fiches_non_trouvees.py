@@ -162,3 +162,43 @@ def test_m2_table_reproductible_depuis_la_base():
 def test_m2_falsification_sigles_ignores(outils, monkeypatch):
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "sigles_base_ignores")
     assert not {"psup:7044", "psup:7089"} & _ids(outils, "chercher_formations", {"departements": ["59"], "intitule_contient": "MIASHS"})
+
+
+# ── M3 (B76) : commune tolérante, qui propose et ne choisit pas en silence ──────────────────
+@base_requise
+def test_m3_clermont_propose_clermont_ferrand_avec_les_homonymes(outils):
+    """V-SAN-12.0 : « Clermont » rendait 4 homonymes sans Clermont-Ferrand ; le modèle demandait laquelle et ne cherchait
+    rien. Clermont-Ferrand est proposé à côté des homonymes (au nom composé, et qui accueille des formations)."""
+    r = outils.executer("trouver_commune", {"nom": "Clermont"})
+    assert "Clermont-Ferrand" in r.texte and "60157" in r.texte
+
+
+@base_requise
+def test_m3_clermont_en_filtre_reste_une_proposition(outils):
+    """Dans un filtre, rien n'est choisi : l'erreur d'homonymie nomme aussi Clermont-Ferrand."""
+    r = outils.executer("chercher_formations", {"communes": ["Clermont"], "types": ["pass"]})
+    assert r.erreur == "filtre_invalide" and "Clermont-Ferrand" in r.texte
+
+
+@base_requise
+def test_m3_complement_de_lieu_departage_les_homonymes(outils):
+    """V-MAT-10.0 : « Saint-Denis de La Réunion » était introuvable ; le complément écrit par l'élève désigne le 974."""
+    ids = _ids(outils, "trouver_formation", {"commune": "Saint-Denis de La Réunion", "texte": "Leconte de Lisle",
+                                             "types": ["cpge"]})
+    assert "psup:11879" in ids
+    ids = _ids(outils, "chercher_formations", {"communes": ["Saint-Denis de La Réunion"], "types": ["cpge"]})
+    assert "psup:11879" in ids
+
+
+@base_requise
+def test_m3_homonyme_sans_complement_reste_une_erreur(outils):
+    r = outils.executer("chercher_formations", {"communes": ["Saint-Denis"], "types": ["cpge"]})
+    assert r.erreur == "filtre_invalide" and "homonyme" in r.texte
+
+
+@base_requise
+def test_m3_falsification_commune_stricte(outils, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "commune_stricte")
+    assert "Clermont-Ferrand" not in outils.executer("trouver_commune", {"nom": "Clermont"}).texte
+    r = outils.executer("trouver_formation", {"commune": "Saint-Denis de La Réunion", "texte": "Leconte de Lisle"})
+    assert r.erreur == "filtre_invalide"
