@@ -130,7 +130,7 @@ def _connexion_base_du_banc():
 
     from src.api import v2 as sv2
     from src.eval.grille_d import BASE
-    if sv2._sha256_fichier(Path(BASE)) != sv2.ATTENDU_V2M["base_sha256"]:
+    if not Path(BASE).exists() or sv2._sha256_fichier(Path(BASE)) != sv2.ATTENDU_V2M["base_sha256"]:
         raise SystemExit("base locale différente de celle de la v2m : les cartes du juge seraient fausses")
     return sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
 
