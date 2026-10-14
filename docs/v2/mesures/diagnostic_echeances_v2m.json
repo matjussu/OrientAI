@@ -1,0 +1,2465 @@
+{
+ "runs": {
+  "v2l": {
+   "tours": 79,
+   "echeances": [
+    "V-INF-07.0",
+    "V-SAN-09.0"
+   ],
+   "secours": {
+    "V-INF-07.0": "brouillon",
+    "V-SAN-09.0": "brouillon"
+   },
+   "latence_mediane": 33.8,
+   "latence_p90": 88.4,
+   "tours_au_dessus_de_90s": 7,
+   "plafond_atteint": 9,
+   "appels_par_tour_median": 4,
+   "reecritures_tours": 24,
+   "calculer_appels": 0,
+   "calculer_refuses": 0,
+   "tours_avec_calculer": 0,
+   "par_appel": {
+    "recherche": {
+     "n": 191,
+     "s_median": 3.61,
+     "raisonnement_car_median": 2706,
+     "sortie_tokens_median": 787,
+     "s_par_k_sortie_median": 4.89
+    },
+    "ecriture": {
+     "n": 79,
+     "s_median": 9.91,
+     "raisonnement_car_median": 7670,
+     "sortie_tokens_median": 2568,
+     "s_par_k_sortie_median": 3.88
+    },
+    "reecriture": {
+     "n": 30,
+     "s_median": 42.95,
+     "raisonnement_car_median": 27836.0,
+     "sortie_tokens_median": 8667.5,
+     "s_par_k_sortie_median": 4.84
+    }
+   },
+   "s_par_k_sortie_median_tous_appels": 4.44,
+   "phases_s_somme": {
+    "recherche": 1192.0,
+    "ecriture": 983.0,
+    "reecriture": 1346.0,
+    "coupe": 78.0,
+    "outils": 30.0,
+    "reste": 8.0
+   },
+   "complements": {
+    "s_par_k_sortie": {
+     "p50": 4.38,
+     "p90": 6.54,
+     "lents_plus_de_8": 11
+    },
+    "raisonnement_recherche_car": {
+     "p50": 2706,
+     "p90": 10113,
+     "p99": 26543
+    },
+    "appels_recherche_plus_de_30s": 3,
+    "appel_termine_le_plus_long_s": 99.64,
+    "fiches_lues": 243,
+    "calculer": null,
+    "echeances_au_debit_du_matin": {
+     "V-INF-07.0": {
+      "secours": "brouillon",
+      "appels_termines_s": 86.9,
+      "au_debit_du_matin_s": 50.9,
+      "appel_coupe_apres_s": 32.5
+     },
+     "V-SAN-09.0": {
+      "secours": "brouillon",
+      "appels_termines_s": 74.0,
+      "au_debit_du_matin_s": 49.5,
+      "appel_coupe_apres_s": 45.5
+     }
+    }
+   }
+  },
+  "v2m_banc1": {
+   "tours": 79,
+   "echeances": [
+    "V-INF-04.1",
+    "V-INF-05.0",
+    "V-INF-15.0",
+    "V-INF-19.1",
+    "V-MAT-06.0",
+    "V-SAN-20.1"
+   ],
+   "secours": {
+    "V-INF-04.1": "vide",
+    "V-INF-05.0": "fiches",
+    "V-INF-15.0": "fiches",
+    "V-INF-19.1": "brouillon",
+    "V-SAN-20.1": "brouillon",
+    "V-MAT-06.0": "fiches"
+   },
+   "latence_mediane": 23.49,
+   "latence_p90": 105.0,
+   "tours_au_dessus_de_90s": 8,
+   "plafond_atteint": 2,
+   "appels_par_tour_median": 3,
+   "reecritures_tours": 11,
+   "calculer_appels": 18,
+   "calculer_refuses": 4,
+   "tours_avec_calculer": 8,
+   "par_appel": {
+    "recherche": {
+     "n": 175,
+     "s_median": 2.55,
+     "raisonnement_car_median": 2213,
+     "sortie_tokens_median": 650,
+     "s_par_k_sortie_median": 3.98
+    },
+    "ecriture": {
+     "n": 68,
+     "s_median": 9.41,
+     "raisonnement_car_median": 8257.5,
+     "sortie_tokens_median": 2437.5,
+     "s_par_k_sortie_median": 3.44
+    },
+    "reecriture": {
+     "n": 13,
+     "s_median": 39.04,
+     "raisonnement_car_median": 32909,
+     "sortie_tokens_median": 9975,
+     "s_par_k_sortie_median": 3.55
+    }
+   },
+   "s_par_k_sortie_median_tous_appels": 3.75,
+   "phases_s_somme": {
+    "recherche": 994.0,
+    "ecriture": 832.0,
+    "reecriture": 510.0,
+    "coupe": 503.0,
+    "outils": 21.0,
+    "reste": 4.0
+   },
+   "complements": {
+    "s_par_k_sortie": {
+     "p50": 3.62,
+     "p90": 5.31,
+     "lents_plus_de_8": 4
+    },
+    "raisonnement_recherche_car": {
+     "p50": 2213,
+     "p90": 12805,
+     "p99": 59815
+    },
+    "appels_recherche_plus_de_30s": 4,
+    "appel_termine_le_plus_long_s": 84.84,
+    "fiches_lues": 144,
+    "calculer": {
+     "latence_mediane_avec": 71.52,
+     "latence_mediane_sans": 20.51,
+     "max_raisonnement_recherche_median_avec": 19301.0,
+     "max_raisonnement_recherche_median_sans": 3679
+    },
+    "echeances_au_debit_du_matin": {
+     "V-INF-04.1": {
+      "secours": "vide",
+      "appels_termines_s": 7.3,
+      "au_debit_du_matin_s": 6.9,
+      "appel_coupe_apres_s": 115.6
+     },
+     "V-INF-05.0": {
+      "secours": "fiches",
+      "appels_termines_s": 90.5,
+      "au_debit_du_matin_s": 90.1,
+      "appel_coupe_apres_s": 29.8
+     },
+     "V-INF-15.0": {
+      "secours": "fiches",
+      "appels_termines_s": 7.8,
+      "au_debit_du_matin_s": 7.8,
+      "appel_coupe_apres_s": 113.8
+     },
+     "V-INF-19.1": {
+      "secours": "brouillon",
+      "appels_termines_s": 54.3,
+      "au_debit_du_matin_s": 35.5,
+      "appel_coupe_apres_s": 66.9
+     },
+     "V-SAN-20.1": {
+      "secours": "brouillon",
+      "appels_termines_s": 62.9,
+      "au_debit_du_matin_s": 53.5,
+      "appel_coupe_apres_s": 58.1
+     },
+     "V-MAT-06.0": {
+      "secours": "fiches",
+      "appels_termines_s": 4.0,
+      "au_debit_du_matin_s": 4.0,
+      "appel_coupe_apres_s": 119.1
+     }
+    }
+   }
+  },
+  "v2m2": {
+   "tours": 79,
+   "echeances": [
+    "V-INF-04.1",
+    "V-INF-05.0",
+    "V-INF-05.1",
+    "V-INF-14.0",
+    "V-SAN-05.1",
+    "V-SAN-11.1"
+   ],
+   "secours": {
+    "V-INF-04.1": "vide",
+    "V-INF-05.0": "fiches",
+    "V-INF-05.1": "fiches",
+    "V-INF-14.0": "fiches",
+    "V-SAN-05.1": "vide",
+    "V-SAN-11.1": "fiches"
+   },
+   "latence_mediane": 33.38,
+   "latence_p90": 108.3,
+   "tours_au_dessus_de_90s": 13,
+   "plafond_atteint": 5,
+   "appels_par_tour_median": 3,
+   "reecritures_tours": 13,
+   "calculer_appels": 9,
+   "calculer_refuses": 2,
+   "tours_avec_calculer": 6,
+   "par_appel": {
+    "recherche": {
+     "n": 186,
+     "s_median": 3.96,
+     "raisonnement_car_median": 2728.0,
+     "sortie_tokens_median": 757.5,
+     "s_par_k_sortie_median": 4.93
+    },
+    "ecriture": {
+     "n": 68,
+     "s_median": 11.7,
+     "raisonnement_car_median": 8562.0,
+     "sortie_tokens_median": 2590.0,
+     "s_par_k_sortie_median": 4.21
+    },
+    "reecriture": {
+     "n": 15,
+     "s_median": 42.68,
+     "raisonnement_car_median": 35222,
+     "sortie_tokens_median": 10082,
+     "s_par_k_sortie_median": 3.57
+    }
+   },
+   "s_par_k_sortie_median_tous_appels": 4.55,
+   "phases_s_somme": {
+    "recherche": 1591.0,
+    "ecriture": 1116.0,
+    "reecriture": 626.0,
+    "coupe": 271.0,
+    "outils": 27.0,
+    "reste": 5.0
+   },
+   "complements": {
+    "s_par_k_sortie": {
+     "p50": 4.3,
+     "p90": 8.87,
+     "lents_plus_de_8": 32
+    },
+    "raisonnement_recherche_car": {
+     "p50": 2732,
+     "p90": 17653,
+     "p99": 74371
+    },
+    "appels_recherche_plus_de_30s": 12,
+    "appel_termine_le_plus_long_s": 87.52,
+    "fiches_lues": 141,
+    "calculer": {
+     "latence_mediane_avec": 107.05,
+     "latence_mediane_sans": 28.3,
+     "max_raisonnement_recherche_median_avec": 29188.0,
+     "max_raisonnement_recherche_median_sans": 3731
+    },
+    "echeances_au_debit_du_matin": {
+     "V-INF-04.1": {
+      "secours": "vide",
+      "appels_termines_s": 118.5,
+      "au_debit_du_matin_s": 118.5,
+      "appel_coupe_apres_s": 0.8
+     },
+     "V-INF-05.0": {
+      "secours": "fiches",
+      "appels_termines_s": 4.3,
+      "au_debit_du_matin_s": 4.3,
+      "appel_coupe_apres_s": 120.0
+     },
+     "V-INF-05.1": {
+      "secours": "fiches",
+      "appels_termines_s": 77.3,
+      "au_debit_du_matin_s": 77.3,
+      "appel_coupe_apres_s": 43.0
+     },
+     "V-INF-14.0": {
+      "secours": "fiches",
+      "appels_termines_s": 100.4,
+      "au_debit_du_matin_s": 81.6,
+      "appel_coupe_apres_s": 18.6
+     },
+     "V-SAN-05.1": {
+      "secours": "vide",
+      "appels_termines_s": 46.7,
+      "au_debit_du_matin_s": 33.5,
+      "appel_coupe_apres_s": 74.1
+     },
+     "V-SAN-11.1": {
+      "secours": "fiches",
+      "appels_termines_s": 103.4,
+      "au_debit_du_matin_s": 27.5,
+      "appel_coupe_apres_s": 14.8
+     }
+    }
+   }
+  }
+ },
+ "tours_a_l_echeance_un_run_au_moins": [
+  "V-INF-04.1",
+  "V-INF-05.0",
+  "V-INF-05.1",
+  "V-INF-07.0",
+  "V-INF-14.0",
+  "V-INF-15.0",
+  "V-INF-19.1",
+  "V-MAT-06.0",
+  "V-SAN-05.1",
+  "V-SAN-09.0",
+  "V-SAN-11.1",
+  "V-SAN-20.1"
+ ],
+ "par_tour": {
+  "V-INF-04.1": {
+   "v2l": {
+    "latence": 97.76,
+    "secours": null,
+    "plafond_atteint": true,
+    "n_appels": 7,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 35.2,
+     "ecriture": 0,
+     "reecriture": 61.5,
+     "coupe": 0,
+     "outils": 0.4,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 67224,
+    "raisonnement_car_max": 33473,
+    "sortie_tokens_total": 18893,
+    "recherches": 7,
+    "lire_fiche": 0,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "trouver_formation",
+     "trouver_formation",
+     "chercher_formations",
+     "chercher_formations",
+     "chercher_connaissance",
+     "chercher_formations",
+     "chercher_connaissance"
+    ],
+    "appels": [
+     [
+      "recherche",
+      2.02,
+      458,
+      122
+     ],
+     [
+      "recherche",
+      0.74,
+      264,
+      72
+     ],
+     [
+      "recherche",
+      0.84,
+      257,
+      86
+     ],
+     [
+      "recherche",
+      0.86,
+      0,
+      36
+     ],
+     [
+      "recherche",
+      1.62,
+      1230,
+      349
+     ],
+     [
+      "recherche",
+      29.11,
+      33473,
+      9195
+     ],
+     [
+      "reecriture",
+      61.55,
+      31542,
+      9033
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 124.16,
+    "secours": "vide",
+    "plafond_atteint": false,
+    "n_appels": 6,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 7.3,
+     "ecriture": 0,
+     "reecriture": 0,
+     "coupe": 115.6,
+     "outils": 0.7,
+     "reste": -0.0
+    },
+    "raisonnement_car_total": 5098,
+    "raisonnement_car_max": 3724,
+    "sortie_tokens_total": 1375,
+    "recherches": 6,
+    "lire_fiche": 0,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "trouver_formation",
+     "chercher_formations",
+     "chercher_formations",
+     "chercher_formations",
+     "chercher_connaissance",
+     "trouver_formation"
+    ],
+    "appels": [
+     [
+      "recherche",
+      0.75,
+      367,
+      98
+     ],
+     [
+      "recherche",
+      0.67,
+      255,
+      86
+     ],
+     [
+      "recherche",
+      0.59,
+      250,
+      75
+     ],
+     [
+      "recherche",
+      0.9,
+      502,
+      139
+     ],
+     [
+      "recherche",
+      4.35,
+      3724,
+      977
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 120.05,
+    "secours": "vide",
+    "plafond_atteint": false,
+    "n_appels": 4,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 118.5,
+     "ecriture": 0,
+     "reecriture": 0,
+     "coupe": 0.8,
+     "outils": 0.3,
+     "reste": -0.0
+    },
+    "raisonnement_car_total": 129965,
+    "raisonnement_car_max": 92725,
+    "sortie_tokens_total": 36192,
+    "recherches": 3,
+    "lire_fiche": 0,
+    "calculer": 1,
+    "calculer_refuses": 0,
+    "outils": [
+     "trouver_formation",
+     "chercher_connaissance",
+     "chercher_formations",
+     "mettre_a_jour_profil",
+     "calculer"
+    ],
+    "appels": [
+     [
+      "recherche",
+      1.11,
+      692,
+      213
+     ],
+     [
+      "recherche",
+      29.88,
+      36548,
+      10121
+     ],
+     [
+      "recherche",
+      87.52,
+      92725,
+      25858
+     ]
+    ]
+   }
+  },
+  "V-INF-05.0": {
+   "v2l": {
+    "latence": 81.12,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 4,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 4.5,
+     "ecriture": 75.9,
+     "reecriture": 0,
+     "coupe": 0,
+     "outils": 0.0,
+     "reste": 0.2
+    },
+    "raisonnement_car_total": 42080,
+    "raisonnement_car_max": 26060,
+    "sortie_tokens_total": 14511,
+    "recherches": 3,
+    "lire_fiche": 2,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "trouver_formation",
+     "trouver_formation",
+     "chercher_formations",
+     "lire_fiche",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      1.88,
+      1477,
+      553
+     ],
+     [
+      "recherche",
+      2.65,
+      1545,
+      526
+     ],
+     [
+      "ecriture",
+      37.0,
+      26060,
+      8550
+     ],
+     [
+      "ecriture",
+      38.87,
+      12998,
+      4882
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 121.06,
+    "secours": "fiches",
+    "plafond_atteint": false,
+    "n_appels": 4,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 90.5,
+     "ecriture": 0,
+     "reecriture": 0,
+     "coupe": 29.8,
+     "outils": 0.0,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 97685,
+    "raisonnement_car_max": 94056,
+    "sortie_tokens_total": 29109,
+    "recherches": 3,
+    "lire_fiche": 1,
+    "calculer": 3,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "trouver_formation",
+     "trouver_formation",
+     "chercher_formations",
+     "lire_fiche",
+     "calculer",
+     "calculer",
+     "calculer"
+    ],
+    "appels": [
+     [
+      "recherche",
+      3.4,
+      2153,
+      704
+     ],
+     [
+      "recherche",
+      2.31,
+      1476,
+      464
+     ],
+     [
+      "recherche",
+      84.84,
+      94056,
+      27941
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 125.12,
+    "secours": "fiches",
+    "plafond_atteint": false,
+    "n_appels": 3,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 4.3,
+     "ecriture": 0,
+     "reecriture": 0,
+     "coupe": 120.0,
+     "outils": 0.1,
+     "reste": -0.0
+    },
+    "raisonnement_car_total": 3712,
+    "raisonnement_car_max": 2137,
+    "sortie_tokens_total": 1271,
+    "recherches": 3,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "trouver_formation",
+     "trouver_formation",
+     "chercher_formations",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      2.24,
+      2137,
+      756
+     ],
+     [
+      "recherche",
+      2.07,
+      1575,
+      515
+     ]
+    ]
+   }
+  },
+  "V-INF-05.1": {
+   "v2l": {
+    "latence": 83.87,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 3,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 5.9,
+     "ecriture": 75.8,
+     "reecriture": 0,
+     "coupe": 0,
+     "outils": 1.2,
+     "reste": 0.2
+    },
+    "raisonnement_car_total": 69169,
+    "raisonnement_car_max": 35328,
+    "sortie_tokens_total": 20546,
+    "recherches": 1,
+    "lire_fiche": 2,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "lire_fiche",
+     "lire_fiche",
+     "chercher_connaissance"
+    ],
+    "appels": [
+     [
+      "recherche",
+      5.9,
+      6624,
+      2011
+     ],
+     [
+      "ecriture",
+      49.71,
+      35328,
+      10441
+     ],
+     [
+      "ecriture",
+      26.1,
+      27217,
+      8094
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 110.28,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 6,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 46.5,
+     "ecriture": 62.1,
+     "reecriture": 0,
+     "coupe": 0,
+     "outils": 0.3,
+     "reste": 0.2
+    },
+    "raisonnement_car_total": 112582,
+    "raisonnement_car_max": 60143,
+    "sortie_tokens_total": 34034,
+    "recherches": 4,
+    "lire_fiche": 1,
+    "calculer": 4,
+    "calculer_refuses": 1,
+    "outils": [
+     "trouver_formation",
+     "trouver_formation",
+     "trouver_formation",
+     "chercher_connaissance",
+     "lire_fiche",
+     "calculer",
+     "calculer",
+     "calculer",
+     "calculer"
+    ],
+    "appels": [
+     [
+      "recherche",
+      15.98,
+      17378,
+      4762
+     ],
+     [
+      "recherche",
+      10.17,
+      11402,
+      3434
+     ],
+     [
+      "recherche",
+      18.42,
+      21503,
+      6601
+     ],
+     [
+      "recherche",
+      1.97,
+      185,
+      122
+     ],
+     [
+      "ecriture",
+      59.35,
+      60143,
+      18226
+     ],
+     [
+      "ecriture",
+      2.79,
+      1971,
+      889
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 121.24,
+    "secours": "fiches",
+    "plafond_atteint": false,
+    "n_appels": 4,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 77.3,
+     "ecriture": 0,
+     "reecriture": 0,
+     "coupe": 43.0,
+     "outils": 0.3,
+     "reste": -0.0
+    },
+    "raisonnement_car_total": 87356,
+    "raisonnement_car_max": 74371,
+    "sortie_tokens_total": 25375,
+    "recherches": 4,
+    "lire_fiche": 1,
+    "calculer": 2,
+    "calculer_refuses": 1,
+    "outils": [
+     "trouver_formation",
+     "trouver_formation",
+     "trouver_formation",
+     "lire_fiche",
+     "chercher_connaissance",
+     "calculer",
+     "calculer"
+    ],
+    "appels": [
+     [
+      "recherche",
+      10.03,
+      9994,
+      2996
+     ],
+     [
+      "recherche",
+      3.14,
+      2991,
+      892
+     ],
+     [
+      "recherche",
+      64.13,
+      74371,
+      21487
+     ]
+    ]
+   }
+  },
+  "V-INF-07.0": {
+   "v2l": {
+    "latence": 120.12,
+    "secours": "brouillon",
+    "plafond_atteint": true,
+    "n_appels": 4,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 6.5,
+     "ecriture": 0,
+     "reecriture": 80.4,
+     "coupe": 32.5,
+     "outils": 0.0,
+     "reste": 0.2
+    },
+    "raisonnement_car_total": 46366,
+    "raisonnement_car_max": 42603,
+    "sortie_tokens_total": 13648,
+    "recherches": 6,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "trouver_formation",
+     "trouver_formation",
+     "trouver_formation",
+     "lire_fiche",
+     "suites",
+     "suites",
+     "metiers"
+    ],
+    "appels": [
+     [
+      "recherche",
+      4.09,
+      2445,
+      787
+     ],
+     [
+      "recherche",
+      2.45,
+      1318,
+      431
+     ],
+     [
+      "reecriture",
+      80.4,
+      42603,
+      12430
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 40.79,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 3,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 3.8,
+     "ecriture": 0,
+     "reecriture": 36.4,
+     "coupe": 0,
+     "outils": 0.0,
+     "reste": 0.0
+    },
+    "raisonnement_car_total": 46563,
+    "raisonnement_car_max": 43080,
+    "sortie_tokens_total": 14187,
+    "recherches": 5,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "trouver_formation",
+     "trouver_formation",
+     "trouver_formation",
+     "lire_fiche",
+     "suites",
+     "chercher_masters"
+    ],
+    "appels": [
+     [
+      "recherche",
+      2.29,
+      2350,
+      736
+     ],
+     [
+      "recherche",
+      1.47,
+      1133,
+      387
+     ],
+     [
+      "reecriture",
+      36.41,
+      43080,
+      13064
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 89.51,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 3,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 5.7,
+     "ecriture": 0,
+     "reecriture": 83.2,
+     "coupe": 0,
+     "outils": 0.0,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 37111,
+    "raisonnement_car_max": 31873,
+    "sortie_tokens_total": 11074,
+    "recherches": 5,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "trouver_formation",
+     "trouver_formation",
+     "trouver_formation",
+     "lire_fiche",
+     "metiers",
+     "suites"
+    ],
+    "appels": [
+     [
+      "recherche",
+      1.78,
+      1507,
+      549
+     ],
+     [
+      "recherche",
+      3.93,
+      3731,
+      1011
+     ],
+     [
+      "reecriture",
+      83.24,
+      31873,
+      9514
+     ]
+    ]
+   }
+  },
+  "V-INF-14.0": {
+   "v2l": {
+    "latence": 72.61,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 5,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 24.8,
+     "ecriture": 46.3,
+     "reecriture": 0,
+     "coupe": 0,
+     "outils": 0.5,
+     "reste": 0.2
+    },
+    "raisonnement_car_total": 79980,
+    "raisonnement_car_max": 31367,
+    "sortie_tokens_total": 24769,
+    "recherches": 4,
+    "lire_fiche": 2,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_masters",
+     "suites",
+     "lire_fiche",
+     "suites",
+     "chercher_connaissance",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      4.95,
+      5622,
+      1587
+     ],
+     [
+      "recherche",
+      5.04,
+      6019,
+      1681
+     ],
+     [
+      "recherche",
+      14.77,
+      17423,
+      4615
+     ],
+     [
+      "ecriture",
+      27.75,
+      31367,
+      9966
+     ],
+     [
+      "ecriture",
+      18.53,
+      19549,
+      6920
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 60.1,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 5,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 37.8,
+     "ecriture": 21.4,
+     "reecriture": 0,
+     "coupe": 0,
+     "outils": 0.0,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 67960,
+    "raisonnement_car_max": 36640,
+    "sortie_tokens_total": 19273,
+    "recherches": 4,
+    "lire_fiche": 2,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_masters",
+     "chercher_masters",
+     "lire_fiche",
+     "suites",
+     "lire_fiche",
+     "suites"
+    ],
+    "appels": [
+     [
+      "recherche",
+      3.53,
+      1985,
+      614
+     ],
+     [
+      "recherche",
+      3.49,
+      4036,
+      1234
+     ],
+     [
+      "recherche",
+      29.55,
+      36640,
+      9918
+     ],
+     [
+      "recherche",
+      1.2,
+      495,
+      120
+     ],
+     [
+      "ecriture",
+      21.44,
+      24804,
+      7387
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 120.13,
+    "secours": "fiches",
+    "plafond_atteint": true,
+    "n_appels": 6,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 100.4,
+     "ecriture": 0,
+     "reecriture": 0,
+     "coupe": 18.6,
+     "outils": 0.3,
+     "reste": 0.0
+    },
+    "raisonnement_car_total": 81829,
+    "raisonnement_car_max": 42856,
+    "sortie_tokens_total": 22223,
+    "recherches": 7,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_masters",
+     "chercher_masters",
+     "lire_fiche",
+     "suites",
+     "suites",
+     "chercher_connaissance",
+     "chercher_masters",
+     "chercher_masters"
+    ],
+    "appels": [
+     [
+      "recherche",
+      2.34,
+      1653,
+      572
+     ],
+     [
+      "recherche",
+      6.6,
+      6940,
+      1992
+     ],
+     [
+      "recherche",
+      38.25,
+      30380,
+      8409
+     ],
+     [
+      "recherche",
+      0.82,
+      0,
+      27
+     ],
+     [
+      "recherche",
+      52.39,
+      42856,
+      11223
+     ]
+    ]
+   }
+  },
+  "V-INF-15.0": {
+   "v2l": {
+    "latence": 52.17,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 4,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 9.6,
+     "ecriture": 0,
+     "reecriture": 41.3,
+     "coupe": 0,
+     "outils": 0.7,
+     "reste": 0.0
+    },
+    "raisonnement_car_total": 40634,
+    "raisonnement_car_max": 31810,
+    "sortie_tokens_total": 11883,
+    "recherches": 5,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_formations",
+     "chercher_formations",
+     "chercher_connaissance",
+     "lire_fiche",
+     "chercher_connaissance",
+     "chercher_connaissance"
+    ],
+    "appels": [
+     [
+      "recherche",
+      4.48,
+      5254,
+      1533
+     ],
+     [
+      "recherche",
+      2.09,
+      1370,
+      422
+     ],
+     [
+      "recherche",
+      3.03,
+      2200,
+      531
+     ],
+     [
+      "reecriture",
+      41.28,
+      31810,
+      9397
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 122.78,
+    "secours": "fiches",
+    "plafond_atteint": false,
+    "n_appels": 3,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 7.8,
+     "ecriture": 0,
+     "reecriture": 0,
+     "coupe": 113.8,
+     "outils": 0.5,
+     "reste": -0.1
+    },
+    "raisonnement_car_total": 8583,
+    "raisonnement_car_max": 7594,
+    "sortie_tokens_total": 2307,
+    "recherches": 4,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_formations",
+     "chercher_formations",
+     "chercher_connaissance",
+     "lire_fiche",
+     "chercher_connaissance"
+    ],
+    "appels": [
+     [
+      "recherche",
+      6.41,
+      7594,
+      2000
+     ],
+     [
+      "recherche",
+      1.4,
+      989,
+      307
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 56.64,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 3,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 13.2,
+     "ecriture": 42.4,
+     "reecriture": 0,
+     "coupe": 0,
+     "outils": 0.4,
+     "reste": 0.0
+    },
+    "raisonnement_car_total": 32515,
+    "raisonnement_car_max": 20401,
+    "sortie_tokens_total": 8791,
+    "recherches": 4,
+    "lire_fiche": 0,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_formations",
+     "chercher_formations",
+     "chercher_connaissance",
+     "comparer"
+    ],
+    "appels": [
+     [
+      "recherche",
+      10.51,
+      10049,
+      2637
+     ],
+     [
+      "recherche",
+      2.7,
+      2065,
+      506
+     ],
+     [
+      "ecriture",
+      42.4,
+      20401,
+      5648
+     ]
+    ]
+   }
+  },
+  "V-INF-19.1": {
+   "v2l": {
+    "latence": 88.42,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 5,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 12.7,
+     "ecriture": 0,
+     "reecriture": 74.6,
+     "coupe": 0,
+     "outils": 0.1,
+     "reste": 0.2
+    },
+    "raisonnement_car_total": 68736,
+    "raisonnement_car_max": 30686,
+    "sortie_tokens_total": 22174,
+    "recherches": 3,
+    "lire_fiche": 4,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_formations",
+     "chercher_formations",
+     "lire_fiche",
+     "chercher_formations",
+     "lire_fiche",
+     "lire_fiche",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      5.72,
+      4522,
+      1384
+     ],
+     [
+      "recherche",
+      3.41,
+      2265,
+      642
+     ],
+     [
+      "recherche",
+      3.59,
+      3305,
+      1040
+     ],
+     [
+      "reecriture",
+      42.79,
+      27958,
+      8899
+     ],
+     [
+      "reecriture",
+      31.82,
+      30686,
+      10209
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 121.85,
+    "secours": "brouillon",
+    "plafond_atteint": false,
+    "n_appels": 5,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 9.8,
+     "ecriture": 0,
+     "reecriture": 44.5,
+     "coupe": 66.9,
+     "outils": 0.0,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 33075,
+    "raisonnement_car_max": 24114,
+    "sortie_tokens_total": 9548,
+    "recherches": 5,
+    "lire_fiche": 2,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_formations",
+     "chercher_formations",
+     "lire_fiche",
+     "chercher_formations",
+     "chercher_formations",
+     "chercher_formations",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      2.83,
+      2996,
+      839
+     ],
+     [
+      "recherche",
+      1.54,
+      1336,
+      396
+     ],
+     [
+      "recherche",
+      5.43,
+      4629,
+      1240
+     ],
+     [
+      "reecriture",
+      44.52,
+      24114,
+      7073
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 106.14,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 6,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 30.5,
+     "ecriture": 0,
+     "reecriture": 74.7,
+     "coupe": 0,
+     "outils": 0.1,
+     "reste": 0.0
+    },
+    "raisonnement_car_total": 107342,
+    "raisonnement_car_max": 55803,
+    "sortie_tokens_total": 30228,
+    "recherches": 5,
+    "lire_fiche": 2,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_formations",
+     "chercher_formations",
+     "chercher_formations",
+     "lire_fiche",
+     "chercher_formations",
+     "chercher_formations",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      8.01,
+      3474,
+      961
+     ],
+     [
+      "recherche",
+      15.01,
+      7749,
+      2088
+     ],
+     [
+      "recherche",
+      1.28,
+      694,
+      185
+     ],
+     [
+      "recherche",
+      6.22,
+      4400,
+      1233
+     ],
+     [
+      "reecriture",
+      28.8,
+      35222,
+      10082
+     ],
+     [
+      "reecriture",
+      45.88,
+      55803,
+      15679
+     ]
+    ]
+   }
+  },
+  "V-MAT-06.0": {
+   "v2l": {
+    "latence": 58.96,
+    "secours": null,
+    "plafond_atteint": true,
+    "n_appels": 4,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 24.1,
+     "ecriture": 0,
+     "reecriture": 33.4,
+     "coupe": 0,
+     "outils": 0.7,
+     "reste": 0.0
+    },
+    "raisonnement_car_total": 32629,
+    "raisonnement_car_max": 20345,
+    "sortie_tokens_total": 9314,
+    "recherches": 6,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "trouver_formation",
+     "chercher_connaissance",
+     "metiers",
+     "lire_fiche",
+     "chercher_formations",
+     "chercher_connaissance",
+     "suites",
+     "mettre_a_jour_profil"
+    ],
+    "appels": [
+     [
+      "recherche",
+      2.0,
+      928,
+      317
+     ],
+     [
+      "recherche",
+      7.57,
+      2147,
+      628
+     ],
+     [
+      "recherche",
+      14.55,
+      9209,
+      2469
+     ],
+     [
+      "reecriture",
+      33.38,
+      20345,
+      5900
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 124.04,
+    "secours": "fiches",
+    "plafond_atteint": false,
+    "n_appels": 3,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 4.0,
+     "ecriture": 0,
+     "reecriture": 0,
+     "coupe": 119.1,
+     "outils": 0.2,
+     "reste": 0.0
+    },
+    "raisonnement_car_total": 3724,
+    "raisonnement_car_max": 2982,
+    "sortie_tokens_total": 1065,
+    "recherches": 4,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "trouver_formation",
+     "chercher_connaissance",
+     "metiers",
+     "lire_fiche",
+     "chercher_formations"
+    ],
+    "appels": [
+     [
+      "recherche",
+      1.09,
+      742,
+      262
+     ],
+     [
+      "recherche",
+      2.96,
+      2982,
+      803
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 35.64,
+    "secours": null,
+    "plafond_atteint": true,
+    "n_appels": 4,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 14.2,
+     "ecriture": 0,
+     "reecriture": 20.5,
+     "coupe": 0,
+     "outils": 0.3,
+     "reste": 0.0
+    },
+    "raisonnement_car_total": 32917,
+    "raisonnement_car_max": 18107,
+    "sortie_tokens_total": 9439,
+    "recherches": 5,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "trouver_formation",
+     "chercher_connaissance",
+     "metiers",
+     "lire_fiche",
+     "trouver_formation",
+     "chercher_formations",
+     "mettre_a_jour_profil"
+    ],
+    "appels": [
+     [
+      "recherche",
+      1.46,
+      1254,
+      409
+     ],
+     [
+      "recherche",
+      2.49,
+      2724,
+      749
+     ],
+     [
+      "recherche",
+      10.24,
+      10832,
+      2917
+     ],
+     [
+      "reecriture",
+      20.54,
+      18107,
+      5364
+     ]
+    ]
+   }
+  },
+  "V-SAN-05.1": {
+   "v2l": {
+    "latence": 65.78,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 4,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 21.3,
+     "ecriture": 0,
+     "reecriture": 43.1,
+     "coupe": 0,
+     "outils": 0.3,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 60738,
+    "raisonnement_car_max": 37670,
+    "sortie_tokens_total": 16511,
+    "recherches": 5,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "chercher_formations",
+     "chercher_connaissance",
+     "chercher_formations",
+     "suites",
+     "chercher_formations",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      9.25,
+      8532,
+      2210
+     ],
+     [
+      "recherche",
+      1.92,
+      2023,
+      544
+     ],
+     [
+      "recherche",
+      10.15,
+      12513,
+      3287
+     ],
+     [
+      "reecriture",
+      43.11,
+      37670,
+      10470
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 53.93,
+    "secours": null,
+    "plafond_atteint": true,
+    "n_appels": 4,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 33.5,
+     "ecriture": 0,
+     "reecriture": 17.8,
+     "coupe": 0,
+     "outils": 1.2,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 52045,
+    "raisonnement_car_max": 20193,
+    "sortie_tokens_total": 14496,
+    "recherches": 8,
+    "lire_fiche": 0,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "chercher_connaissance",
+     "chercher_formations",
+     "chercher_connaissance",
+     "suites",
+     "chercher_formations",
+     "chercher_connaissance",
+     "suites",
+     "chercher_formations"
+    ],
+    "appels": [
+     [
+      "recherche",
+      13.17,
+      11537,
+      3030
+     ],
+     [
+      "recherche",
+      17.72,
+      18665,
+      4791
+     ],
+     [
+      "recherche",
+      2.62,
+      1650,
+      529
+     ],
+     [
+      "reecriture",
+      17.84,
+      20193,
+      6146
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 122.51,
+    "secours": "vide",
+    "plafond_atteint": false,
+    "n_appels": 5,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 46.7,
+     "ecriture": 0,
+     "reecriture": 0,
+     "coupe": 74.1,
+     "outils": 0.6,
+     "reste": -0.0
+    },
+    "raisonnement_car_total": 33881,
+    "raisonnement_car_max": 24692,
+    "sortie_tokens_total": 8917,
+    "recherches": 6,
+    "lire_fiche": 0,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "chercher_connaissance",
+     "chercher_formations",
+     "chercher_connaissance",
+     "chercher_formations",
+     "chercher_formations",
+     "chercher_formations"
+    ],
+    "appels": [
+     [
+      "recherche",
+      4.78,
+      5203,
+      1410
+     ],
+     [
+      "recherche",
+      4.47,
+      3608,
+      949
+     ],
+     [
+      "recherche",
+      36.35,
+      24692,
+      6449
+     ],
+     [
+      "recherche",
+      1.06,
+      378,
+      109
+     ]
+    ]
+   }
+  },
+  "V-SAN-09.0": {
+   "v2l": {
+    "latence": 120.12,
+    "secours": "brouillon",
+    "plafond_atteint": true,
+    "n_appels": 4,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 16.8,
+     "ecriture": 0,
+     "reecriture": 57.2,
+     "coupe": 45.5,
+     "outils": 0.0,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 45967,
+    "raisonnement_car_max": 33956,
+    "sortie_tokens_total": 13636,
+    "recherches": 6,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_formations",
+     "suites",
+     "suites",
+     "trouver_formation",
+     "lire_fiche",
+     "suites",
+     "chercher_formations"
+    ],
+    "appels": [
+     [
+      "recherche",
+      3.69,
+      4209,
+      1257
+     ],
+     [
+      "recherche",
+      13.11,
+      7802,
+      2052
+     ],
+     [
+      "reecriture",
+      57.17,
+      33956,
+      10327
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 51.65,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 3,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 26.3,
+     "ecriture": 24.8,
+     "reecriture": 0,
+     "coupe": 0,
+     "outils": 0.0,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 55659,
+    "raisonnement_car_max": 28666,
+    "sortie_tokens_total": 16166,
+    "recherches": 5,
+    "lire_fiche": 0,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_formations",
+     "suites",
+     "suites",
+     "suites",
+     "chercher_formations"
+    ],
+    "appels": [
+     [
+      "recherche",
+      4.63,
+      2265,
+      691
+     ],
+     [
+      "recherche",
+      21.65,
+      24728,
+      6618
+     ],
+     [
+      "ecriture",
+      24.81,
+      28666,
+      8857
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 44.23,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 2,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 17.6,
+     "ecriture": 25.4,
+     "reecriture": 0,
+     "coupe": 0,
+     "outils": 0.3,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 22728,
+    "raisonnement_car_max": 17249,
+    "sortie_tokens_total": 6778,
+    "recherches": 4,
+    "lire_fiche": 0,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_connaissance",
+     "chercher_formations",
+     "suites",
+     "suites"
+    ],
+    "appels": [
+     [
+      "recherche",
+      17.63,
+      5479,
+      1690
+     ],
+     [
+      "ecriture",
+      25.42,
+      17249,
+      5088
+     ]
+    ]
+   }
+  },
+  "V-SAN-11.1": {
+   "v2l": {
+    "latence": 26.22,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 3,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 7.4,
+     "ecriture": 17.8,
+     "reecriture": 0,
+     "coupe": 0,
+     "outils": 0.0,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 27508,
+    "raisonnement_car_max": 20837,
+    "sortie_tokens_total": 7426,
+    "recherches": 1,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "trouver_formation",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      4.97,
+      4578,
+      1136
+     ],
+     [
+      "recherche",
+      2.48,
+      2093,
+      533
+     ],
+     [
+      "ecriture",
+      17.78,
+      20837,
+      5757
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 17.17,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 3,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 8.9,
+     "ecriture": 7.6,
+     "reecriture": 0,
+     "coupe": 0,
+     "outils": 0.0,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 18679,
+    "raisonnement_car_max": 8313,
+    "sortie_tokens_total": 5046,
+    "recherches": 2,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "chercher_formations",
+     "chercher_formations",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      5.53,
+      6487,
+      1613
+     ],
+     [
+      "recherche",
+      3.41,
+      3879,
+      987
+     ],
+     [
+      "ecriture",
+      7.59,
+      8313,
+      2446
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 120.11,
+    "secours": "fiches",
+    "plafond_atteint": false,
+    "n_appels": 4,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 103.4,
+     "ecriture": 0,
+     "reecriture": 0,
+     "coupe": 14.8,
+     "outils": 0.0,
+     "reste": 0.0
+    },
+    "raisonnement_car_total": 27515,
+    "raisonnement_car_max": 20530,
+    "sortie_tokens_total": 7182,
+    "recherches": 2,
+    "lire_fiche": 2,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "chercher_formations",
+     "chercher_formations",
+     "lire_fiche",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      8.88,
+      2113,
+      508
+     ],
+     [
+      "recherche",
+      14.74,
+      4872,
+      1194
+     ],
+     [
+      "recherche",
+      79.81,
+      20530,
+      5480
+     ]
+    ]
+   }
+  },
+  "V-SAN-20.1": {
+   "v2l": {
+    "latence": 69.15,
+    "secours": null,
+    "plafond_atteint": false,
+    "n_appels": 3,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 11.0,
+     "ecriture": 0,
+     "reecriture": 57.1,
+     "coupe": 0,
+     "outils": 0.5,
+     "reste": -0.1
+    },
+    "raisonnement_car_total": 39501,
+    "raisonnement_car_max": 27714,
+    "sortie_tokens_total": 11676,
+    "recherches": 5,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "chercher_connaissance",
+     "chercher_connaissance",
+     "chercher_formations",
+     "chercher_formations",
+     "chercher_formations",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      6.84,
+      7193,
+      2180
+     ],
+     [
+      "recherche",
+      4.12,
+      4594,
+      1259
+     ],
+     [
+      "reecriture",
+      57.06,
+      27714,
+      8237
+     ]
+    ]
+   },
+   "v2m_banc1": {
+    "latence": 122.01,
+    "secours": "brouillon",
+    "plafond_atteint": true,
+    "n_appels": 5,
+    "n_coupes": 1,
+    "phases_s": {
+     "recherche": 9.2,
+     "ecriture": 0,
+     "reecriture": 53.6,
+     "coupe": 58.1,
+     "outils": 0.3,
+     "reste": 0.2
+    },
+    "raisonnement_car_total": 46382,
+    "raisonnement_car_max": 39075,
+    "sortie_tokens_total": 14369,
+    "recherches": 8,
+    "lire_fiche": 1,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "metiers",
+     "metiers",
+     "chercher_formations",
+     "chercher_connaissance",
+     "lister_valeurs",
+     "chercher_formations",
+     "chercher_formations",
+     "chercher_formations",
+     "suites",
+     "lire_fiche"
+    ],
+    "appels": [
+     [
+      "recherche",
+      5.54,
+      5055,
+      1511
+     ],
+     [
+      "recherche",
+      1.38,
+      664,
+      261
+     ],
+     [
+      "recherche",
+      2.33,
+      1588,
+      448
+     ],
+     [
+      "reecriture",
+      53.63,
+      39075,
+      12149
+     ]
+    ]
+   },
+   "v2m2": {
+    "latence": 68.18,
+    "secours": null,
+    "plafond_atteint": true,
+    "n_appels": 3,
+    "n_coupes": 0,
+    "phases_s": {
+     "recherche": 10.1,
+     "ecriture": 0,
+     "reecriture": 56.6,
+     "coupe": 0,
+     "outils": 0.7,
+     "reste": 0.1
+    },
+    "raisonnement_car_total": 79819,
+    "raisonnement_car_max": 70174,
+    "sortie_tokens_total": 22763,
+    "recherches": 7,
+    "lire_fiche": 0,
+    "calculer": 0,
+    "calculer_refuses": 0,
+    "outils": [
+     "mettre_a_jour_profil",
+     "metiers",
+     "metiers",
+     "chercher_connaissance",
+     "chercher_connaissance",
+     "chercher_formations",
+     "lister_valeurs",
+     "chercher_formations",
+     "chercher_formations"
+    ],
+    "appels": [
+     [
+      "recherche",
+      8.95,
+      8873,
+      2627
+     ],
+     [
+      "recherche",
+      1.19,
+      772,
+      307
+     ],
+     [
+      "reecriture",
+      56.57,
+      70174,
+      19829
+     ]
+    ]
+   }
+  }
+ },
+ "memes_tours": {
+  "latence_mediane": {
+   "v2l": 33.8,
+   "v2m_banc1": 23.49,
+   "v2m2": 33.38
+  },
+  "raisonnement_total_median": {
+   "v2l": 27462,
+   "v2m2": 22925
+  },
+  "sortie_totale_mediane": {
+   "v2l": 8283,
+   "v2m2": 6778
+  },
+  "tours_v2m2_plus_lents_que_v2l": 35,
+  "tours_v2m2_plus_lents_que_banc1": 56,
+  "plus_grands_ecarts_v2m2_moins_v2l": [
+   {
+    "tour": "V-SAN-11.1",
+    "v2l": 26.22,
+    "v2m_banc1": 17.17,
+    "v2m2": 120.11,
+    "raisonnement_v2l": 27508,
+    "raisonnement_v2m2": 27515,
+    "sortie_v2l": 7426,
+    "sortie_v2m2": 7182,
+    "calculer_v2m2": 0
+   },
+   {
+    "tour": "V-INF-21.0",
+    "v2l": 20.87,
+    "v2m_banc1": 37.12,
+    "v2m2": 113.26,
+    "raisonnement_v2l": 14026,
+    "raisonnement_v2m2": 112222,
+    "sortie_v2l": 4553,
+    "sortie_v2m2": 31086,
+    "calculer_v2m2": 2
+   },
+   {
+    "tour": "V-INF-20.1",
+    "v2l": 22.49,
+    "v2m_banc1": 32.56,
+    "v2m2": 98.18,
+    "raisonnement_v2l": 12797,
+    "raisonnement_v2m2": 53058,
+    "sortie_v2l": 4231,
+    "sortie_v2m2": 14855,
+    "calculer_v2m2": 0
+   },
+   {
+    "tour": "V-INF-10.0",
+    "v2l": 33.27,
+    "v2m_banc1": 88.85,
+    "v2m2": 100.83,
+    "raisonnement_v2l": 30323,
+    "raisonnement_v2m2": 91666,
+    "sortie_v2l": 9545,
+    "sortie_v2m2": 25470,
+    "calculer_v2m2": 1
+   },
+   {
+    "tour": "V-SAN-05.1",
+    "v2l": 65.78,
+    "v2m_banc1": 53.93,
+    "v2m2": 122.51,
+    "raisonnement_v2l": 60738,
+    "raisonnement_v2m2": 33881,
+    "sortie_v2l": 16511,
+    "sortie_v2m2": 8917,
+    "calculer_v2m2": 0
+   },
+   {
+    "tour": "V-MAT-15.0",
+    "v2l": 33.15,
+    "v2m_banc1": 44.28,
+    "v2m2": 84.98,
+    "raisonnement_v2l": 28839,
+    "raisonnement_v2m2": 77854,
+    "sortie_v2l": 8023,
+    "sortie_v2m2": 20633,
+    "calculer_v2m2": 0
+   },
+   {
+    "tour": "V-SAN-11.0",
+    "v2l": 50.92,
+    "v2m_banc1": 26.73,
+    "v2m2": 102.15,
+    "raisonnement_v2l": 51135,
+    "raisonnement_v2m2": 28616,
+    "sortie_v2l": 15004,
+    "sortie_v2m2": 8382,
+    "calculer_v2m2": 0
+   },
+   {
+    "tour": "V-INF-14.0",
+    "v2l": 72.61,
+    "v2m_banc1": 60.1,
+    "v2m2": 120.13,
+    "raisonnement_v2l": 79980,
+    "raisonnement_v2m2": 81829,
+    "sortie_v2l": 24769,
+    "sortie_v2m2": 22223,
+    "calculer_v2m2": 0
+   },
+   {
+    "tour": "V-INF-05.0",
+    "v2l": 81.12,
+    "v2m_banc1": 121.06,
+    "v2m2": 125.12,
+    "raisonnement_v2l": 42080,
+    "raisonnement_v2m2": 3712,
+    "sortie_v2l": 14511,
+    "sortie_v2m2": 1271,
+    "calculer_v2m2": 0
+   },
+   {
+    "tour": "V-SAN-20.0",
+    "v2l": 22.5,
+    "v2m_banc1": 8.5,
+    "v2m2": 65.2,
+    "raisonnement_v2l": 22676,
+    "raisonnement_v2m2": 66242,
+    "sortie_v2l": 6511,
+    "sortie_v2m2": 18606,
+    "calculer_v2m2": 0
+   }
+  ]
+ }
+}
