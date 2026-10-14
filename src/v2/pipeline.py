@@ -321,7 +321,7 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
     if nom == "suites":
         if n == 0 and _chaine_servie(res, "prepa"):
             return "suite déclarée par l'établissement"
-        return "aucune suite connue dans mes sources" if n == 0 else f"{n} mention{'s' if n > 1 else ''} de master"
+        return "aucune suite connue" if n == 0 else f"{n} mention{'s' if n > 1 else ''} de master"
     if nom == "metiers":
         # v0.5 (contrat 17, audit C m3) : un nom porté par plusieurs fiches, ou proche de noms reliés, n'est pas
         # « aucun métier relié » ; l'outil rend des fiches à préciser.
@@ -329,7 +329,7 @@ def phrase_resultat(nom: str, res, n: int | None) -> str:
             return "nom de métier à préciser"
         if n == 0 and _chaine_servie(res, "sante"):
             return "voie d'accès au métier trouvée"
-        return "aucun métier relié dans mes sources" if n == 0 else _pluriel(n, "métier", "trouvé")
+        return "aucun métier relié" if n == 0 else _pluriel(n, "métier", "trouvé")
     return ""
 
 
@@ -339,7 +339,8 @@ class Pipeline:
                  reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
                  fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False,
-                 lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None):
+                 lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None,
+                 tirets_normalises: bool = False):
         from src.rag.scope_classifier import ScopeClassifier
         from src.v2.routeur import RouteurV2j
         self.client = client
@@ -349,6 +350,9 @@ class Pipeline:
         self.lecture_office = lecture_office     # v2j, M5
         # v2l, C1 : horloge de la note de date (None : pas de note, comme jusqu'à la v2k).
         self.date_du_jour = date_du_jour
+        # v2m, ordre 2026-10-14-1310 (D7) : tirets longs du modèle normalisés par le code avant le rendu.
+        self.tirets_normalises = tirets_normalises
+        self._noms_tiret: tuple[str, ...] | None = None
         self.classifieur = classifieur or (RouteurV2j(client=client, model=MODELE_FILTRE) if routeur_v2j
                                            else ScopeClassifier(client=client, model=MODELE_FILTRE))
         self.modele = modele
@@ -852,6 +856,9 @@ class Pipeline:
             trace["garantie_metiers"] = not any(vfin[k] for k in (*RETIRES_C5, "sans_attribution", "sans_sens"))
             trace["metiers_nommes"] = [x["metier"] for x in vf.metiers_nommes(reponse, self.outils.lexique_metiers)]
         reponse = self._designer(reponse, etat, trace)
+        if self.tirets_normalises and not court_circuit:
+            # Après toute vérification et avant l'aide : l'historique rejoué au modèle reçoit aussi le texte normalisé.
+            reponse, trace["tirets_normalises"] = vf.normaliser_tirets(reponse, self._noms_a_tiret())
         affichee, aide = reponse, None
         if self.routeur_v2j and not court_circuit:
             # Après toute vérification et tout rendu : l'aide n'est ni vérifiée ni réécrite, et l'historique rejoué au
@@ -871,6 +878,13 @@ class Pipeline:
             out["aide"] = aide
         return out
 
+
+    def _noms_a_tiret(self) -> tuple[str, ...]:
+        """Noms officiels à tiret long, lus une fois dans la base servie (aucun sans base : outils de test)."""
+        if self._noms_tiret is None:
+            base = getattr(self.outils, "base", None)
+            self._noms_tiret = vf.noms_a_tiret(base.con) if getattr(base, "con", None) is not None else ()
+        return self._noms_tiret
 
     def _source_onisep(self, reponse: str, trace: dict) -> str:
         """Contrat v0.6, 3.3 : un métier nommé sans aucune citation de l'Onisep fait ajouter la ligne de l'Onisep à la

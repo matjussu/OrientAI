@@ -91,7 +91,7 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              "comptes_non_controles", "prepa_sans_dispersion", "cs_sans_acces", "separateurs_laisses",
              "limite_redite", "periode_a_la_ligne", "motif_lecture_ignore",
              "absence_valeur_laisse_passer", "clairiere_citee",
-             "annee_lue_comme_effectif", "sur_cent_lu_comme_effectif")
+             "annee_lue_comme_effectif", "sur_cent_lu_comme_effectif", "tirets_laisses")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -1917,7 +1917,7 @@ _LIMITE_LISTE_METIERS = re.compile(r"dans ma base|dans mes sources|reli")
 # « seul » ou « uniquement » sans ces mots ne suffit plus (ordre 2026-10-07-1423, retour de Jarvis) : « la seule voie
 # pour devenir professeur de maths ou de physique-chimie est le CAPES section mathématiques » totalise la voie au lieu
 # de la limiter, et la v0.6 la laissait passer. Lu par F7 et par le rendu (phrase de voie omise si la limite est dite).
-_RESTRICTION_VOIE = re.compile(r"\breli|\bma base\b|\bmes sources\b|\bparmi\b|\blimit")
+_RESTRICTION_VOIE = re.compile(r"\breli|\bma base\b|\bmes sources\b|\bparmi\b|\blimit|\bdetaillee ici\b")
 # L'étape qui porte la discipline de la voie (le concours, sa section) : sans elle, la phrase dit un fait de la fiche
 # Onisep (niveau d'accès), qui couvre les deux disciplines (rejeu v0.6 du 06/10 : 2 relevés à tort sur 8 sans cette
 # condition, cible2 p1 et p2 Q4.1 du 05/10).
@@ -2008,12 +2008,17 @@ def message_citations_v06(invalides: list[dict]) -> str:
 # La limite de liste : une phrase après la liste ; la voie reliée : seulement si une autre discipline est en jeu dans la
 # question ou la réponse. Les sections de procédure gardent leur parenthèse (E6-4, Matteo 10878 ; confirmé par Jarvis).
 # Lot v2 (v7, jargon interne retiré, Matteo 12313) : « mes sources » côté élève ; les motifs lisent les deux formes.
-PHRASE_LISTE_LIMITEE = "Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres."
-PHRASE_VOIE = "Seule la voie {reliee} est reliée dans mes sources ; celle {autre} ne l'est pas encore."
+# v2m, ordre 2026-10-14-1310 (D7, Matteo 12453) : plus de méta (« mes sources ») dans les phrases écrites par le code.
+# Mesure du banc v2m du 14/10 (`lecture_D7.json` du tag) : 4 des 13 réponses méta portaient l'ancienne phrase de limite,
+# écrite par ce rendu, pas par le modèle. Les motifs ci-dessous lisent encore l'ancienne forme (historique d'avant).
+PHRASE_LISTE_LIMITEE = "Cette liste n'est pas complète : l'Onisep cite d'autres formations."
+PHRASE_VOIE = "Seule la voie {reliee} est détaillée ici ; celle {autre} ne l'est pas encore."
 _LIMITE_DITE = re.compile(r"limit|d.autres formations|exhausti")
-# La phrase de limite elle-même (`PHRASE_LISTE_LIMITEE`) ou sa variante écrite par le modèle (rebanc du 08/10, P1 N4.2 :
-# « Cette liste se limite aux formations de ma base ; les fiches Onisep en citent d'autres (12 pour ...) »).
-_LIMITE_TEXTE = re.compile(r"se limite aux formations de (?:ma base|mes sources)", re.I)
+# La phrase de limite elle-même (`PHRASE_LISTE_LIMITEE`, nouvelle ou ancienne forme) ou sa variante écrite par le modèle
+# (rebanc du 08/10, P1 N4.2 : « Cette liste se limite aux formations de ma base ; les fiches Onisep en citent d'autres
+# (12 pour ...) »).
+_LIMITE_TEXTE = re.compile(r"se limite aux formations de (?:ma base|mes sources)"
+                           r"|n.est pas compl[eè]te\s*:\s*l.onisep cite d.autres formations", re.I)
 _TETE_SOURCES = re.compile(r"^Sources\s*:\s*$")
 _SOURCES_EN_LIGNE = re.compile(r"^Sources\s*:\s*(\S.*)$")
 
@@ -2254,3 +2259,99 @@ def ecoles_non_adossees(texte: str, ecoles: dict[str, str], textes_outils: list[
             if f" {f} " in n and f" {f} " not in rendu:
                 out.append({"phrase": ph, "ecole": lib})
     return list({(x["ecole"], x["phrase"]): x for x in out}.values())
+
+
+# ── v2m, ordre 2026-10-14-1310 (D7, Matteo 12453) : tirets longs du modèle normalisés par le code ──────────────────────
+# Banc v2m du 14/10 : 4 réponses sur 143 gardaient un tiret long du modèle malgré la consigne v8 (tolérance 3). Le code
+# les remplace après la vérification et avant le rendu (aide, front). Règles et leur mesure :
+# `docs/v2/mesures/tirets_v2m.py` (tous les tirets du modèle des bancs v2l et v2m du 13 et du 14/10, avant/après).
+# Jamais touchés : le bloc « Sources » (écrit par le code), les noms officiels de la base qui portent un tiret long
+# (`noms_a_tiret`, lus dans la base), et les textes du code ajoutés après (aide). Levier `tirets_laisses`.
+TIRET_LONG = "—–"
+_COLONNES_NOMS = ("intitule", "nom", "libelle", "specialite", "titre", "etablissement")
+# Après un tiret, ces mots ouvrent une proposition coordonnée : une virgule suffit (« pas à l'entrée, et sa rentrée »).
+_COORDINATION = re.compile(r"(?:\*\*)?(?:et|mais|ou|donc|car|sauf|sinon|puis|ni|or|même|surtout|voire|soit|alors|"
+                           r"pourtant|cependant|à condition|sans|d'autant|d’autant)\b", re.I)
+
+
+_PROPOSITION = re.compile(r"(?:c'est|c’est|ce sont|il|elle|ils|elles|je|j'|j’|tu|on|nous|vous|ça|cela)\b", re.I)
+
+
+def noms_a_tiret(con) -> tuple[str, ...]:
+    """Libellés de la base qui portent un tiret long (13 au 14/10, base 8f1827b322de), lus dans la base : le code les
+    écrit (cartes, secours) et le modèle les recopie. Même extraction que `src.eval.clarte.noms_a_tiret`."""
+    out: set[str] = set()
+    for (t,) in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall():
+        for col in [c[1] for c in con.execute(f'PRAGMA table_info("{t}")').fetchall()]:
+            if col in _COLONNES_NOMS:
+                out |= {v for (v,) in con.execute(f'SELECT DISTINCT "{col}" FROM "{t}" WHERE "{col}" LIKE \'%–%\' '
+                                                  f'OR "{col}" LIKE \'%—%\'').fetchall() if v}
+    return tuple(sorted(out, key=lambda x: (-len(x), x)))
+
+
+def _motifs_noms(noms: tuple[str, ...]) -> list[re.Pattern]:
+    """Le mot de part et d'autre de chaque tiret d'un nom officiel (le modèle recopie souvent une partie du nom)."""
+    vus = {}
+    for n in noms:
+        for m in re.finditer(r"(\S+)\s*[—–]\s*(\S+)", n):
+            a, b = m.group(1).rstrip(",;:"), m.group(2).rstrip(",;:")
+            vus.setdefault((a, b), re.compile(rf"{re.escape(a)}\s*[—–]\s*{re.escape(b)}"))
+    return list(vus.values())
+
+
+def _tiret_seul(avant: str, apres: str) -> str:
+    """Un tiret d'incise seul : virgule devant une coordination, deux-points sinon (explication, apposition), virgule
+    si la phrase porte déjà un deux-points avant le tiret."""
+    avant = avant.rstrip(" ,;:")
+    if not apres.strip():
+        return avant
+    phrase = re.split(r"[.!?]\s", avant)[-1] + " " + re.split(r"[.!?](?:\s|$)", apres)[0]
+    if _COORDINATION.match(apres.lstrip()):
+        return f"{avant}, {apres.lstrip()}"
+    if " : " in phrase:     # jamais deux deux-points dans une phrase : point-virgule devant une proposition, virgule sinon
+        return f"{avant}{' ;' if _PROPOSITION.match(apres.lstrip()) else ','} {apres.lstrip()}"
+    return f"{avant} : {apres.lstrip()}"
+
+
+def _ligne_sans_tirets(ligne: str) -> str:
+    if ligne.lstrip().startswith("|"):                     # cellule de tableau : séparateur « - »
+        return re.sub(r"\s*[—–]\s*", " - ", ligne)
+    # Tiret collé entre deux mots ou nombres (2024–2025, 9h–23h, Nord–Pas-de-Calais) : trait d'union.
+    ligne = re.sub(r"(?<=\w)[—–](?=\w)", "-", ligne)
+    # Demi-cadratin devant un nom propre (« IUT de Lille – Université de Lille », « Informatique – Cryptologie », la
+    # mention et son parcours) : trait d'union espacé, comme l'écrivent les sources.
+    ligne = re.sub(r"\s+–\s+(?=[A-ZÀ-Ý])", " - ", ligne)
+    # Incise encadrée par deux tirets du même signe, dans une même phrase : parenthèses si elle porte une virgule,
+    # virgules sinon.
+    def encadree(m):
+        dedans = m.group(2).strip()
+        return f" ({dedans}) " if "," in dedans else f", {dedans}, "
+    ligne = re.sub(r"\s+([—–])\s+([^—–.!?\n]{1,160}?)\s+\1\s+", encadree, ligne)
+    while True:
+        m = re.search(r"\s*[—–]\s*", ligne)
+        if not m:
+            return re.sub(r"[ \t]{2,}", " ", ligne)
+        avant, apres = ligne[:m.start()], ligne[m.end():]
+        if not avant.strip() or re.fullmatch(r"\s*(?:[-*•]|\d+[.)])", avant):   # tiret en tête de ligne ou de puce
+            ligne = (avant + " " if avant.strip() else avant) + apres.lstrip()
+        else:
+            ligne = _tiret_seul(avant, apres)
+
+
+def normaliser_tirets(texte: str, noms: tuple[str, ...] = ()) -> tuple[str, int]:
+    """Rend (texte, nombre de tirets longs remplacés). Hors bloc « Sources » et hors noms officiels."""
+    if _sabotage() == "tirets_laisses" or not texte or not re.search(r"[—–]", texte):
+        return texte, 0
+    corps, sep, sources = texte.partition("\n\nSources :")
+    gardes: list[str] = []
+
+    def garder(m):
+        gardes.append(m.group(0))
+        return f"\x00{len(gardes) - 1}\x00"
+    for motif in _motifs_noms(noms):
+        corps = motif.sub(garder, corps)
+    avant = len(re.findall(r"[—–]", corps))
+    corps = "\n".join(_ligne_sans_tirets(lg) if re.search(r"[—–]", lg) else lg for lg in corps.split("\n"))
+    n = avant - len(re.findall(r"[—–]", corps))
+    corps = re.sub(r"\x00(\d+)\x00", lambda m: gardes[int(m.group(1))], corps)
+    return corps + sep + sources, n

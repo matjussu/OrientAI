@@ -252,5 +252,5 @@ def test_rendu_ajoute_la_voie_apres_une_totalisation(outils6):
     ajoute = vf.rendre_citations_v06(f"La seule voie : {CAPES} [[{e['id']}]].", {}, {}, r.meta["enregistrements"])[0]
     dite = vf.rendre_citations_v06(f"Parmi les voies reliées dans ma base : {CAPES} [[{e['id']}]].", {}, {},
                                    r.meta["enregistrements"])[0]
-    assert "Seule la voie des mathématiques est reliée" in ajoute
-    assert "Seule la voie des mathématiques est reliée" not in dite
+    assert "Seule la voie des mathématiques est détaillée ici" in ajoute
+    assert "Seule la voie des mathématiques est détaillée ici" not in dite

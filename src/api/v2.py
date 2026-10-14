@@ -175,8 +175,11 @@ ATTENDU_V2L = {**ATTENDU_V2K, "src_v2_sha": "d10e3f72768e", "prompt_fichier_sha"
 # (La v2l servie en prod depuis le 13/10 22h40 ; ce code ne la sert plus : `src/v2` a changé, elle refuse de démarrer.)
 # Empreintes de la v2m (ordres 2026-10-14-1040 et 1125, branche feat/v2m-mecanismes-back) : base et corpus de la v2l ;
 # prompt v8 07f4e1f790a8 (Matteo 12443, corrigée le 14/10) ; code relevé sur le code final du lot (calculer, Clairière non citée, faux
-# relevés de l'année et du « sur 100 », prompt v8 enregistré), avant le banc.
-ATTENDU_V2M = {**ATTENDU_V2L, "src_v2_sha": "25f4a656efc1", "prompt_fichier_sha": "07f4e1f790a8"}
+# relevés de l'année et du « sur 100 », prompt v8 enregistré), avant le banc : 25f4a656efc1, le code joué au banc v2m
+# du 14/10. Puis correctifs D7 de l'ordre 2026-10-14-1310 (Matteo 12453, pas de nouveau banc) : phrases du code sans
+# « mes sources », tirets longs du modèle normalisés ; mesurés par rejeu sur les 143 sorties du banc
+# (`docs/v2/mesures/rejeu_d7_v2m.py`, `results/multiversion/2026-10-14_recette_v2m/post/`), pas par une génération.
+ATTENDU_V2M = {**ATTENDU_V2L, "src_v2_sha": "beaa03eb0c7c", "prompt_fichier_sha": "07f4e1f790a8"}
 ATTENDU = ATTENDU_V2M   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
@@ -207,6 +210,11 @@ def avec_lot_v2() -> bool:
 def avec_calculer() -> bool:
     """v2m : outil calculer (somme, produit, ratio, complément sur des valeurs déjà rendues). Absent du catalogue des
     versions antérieures, à l'octet."""
+    return VERSION == "v2m"
+
+
+def avec_tirets_normalises() -> bool:
+    """v2m, ordre 2026-10-14-1310 (D7) : tirets longs du modèle normalisés par le code avant le rendu."""
     return VERSION == "v2m"
 
 
@@ -325,7 +333,8 @@ def fabrique_mistral(outils) -> Callable[[], tuple[Any, Any]]:
         return client, Pipeline(client, outils=outils, prompt=prompt_version(), echeance_s=ECHEANCE_S, connaissance=True,
                                 conversation=True, fil=avec_fil(), metiers=avec_metiers(),
                                 sources_par_lien=avec_sources_par_lien(), routeur_v2j=avec_lot_v2(),
-                                lecture_office=avec_lot_v2(), date_du_jour=horloge_date())
+                                lecture_office=avec_lot_v2(), date_du_jour=horloge_date(),
+                                tirets_normalises=avec_tirets_normalises())
     return fabriquer
 
 

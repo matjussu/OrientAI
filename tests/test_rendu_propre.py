@@ -158,9 +158,9 @@ def test_r3_fusion(texte, attendu):
 
 # ── R4 : étiquette d'étape (B57) ────────────────────────────────────────────────────────────────────────────────────
 @pytest.mark.parametrize("nom, meta, sans, avec", [
-    ("metiers", {"nb": 0, "sante": ["metier"], "enregistrements": {"e": {}}}, "aucun métier relié dans mes sources",
+    ("metiers", {"nb": 0, "sante": ["metier"], "enregistrements": {"e": {}}}, "aucun métier relié",
      "voie d'accès au métier trouvée"),
-    ("suites", {"nb": 0, "prepa": "CUPGE", "enregistrements": {"e": {}}}, "aucune suite connue dans mes sources",
+    ("suites", {"nb": 0, "prepa": "CUPGE", "enregistrements": {"e": {}}}, "aucune suite connue",
      "suite déclarée par l'établissement"),
 ])
 def test_r4_etiquette_dit_ce_qui_est_servi(monkeypatch, nom, meta, sans, avec):
@@ -172,8 +172,8 @@ def test_r4_etiquette_dit_ce_qui_est_servi(monkeypatch, nom, meta, sans, avec):
 
 def test_r4_zero_sans_contenu_reste_zero():
     assert phrase_resultat("metiers", Resultat(texte="", meta={"nb": 0, "sante": ["x"], "enregistrements": {}}), 0) \
-        == "aucun métier relié dans mes sources"
-    assert phrase_resultat("suites", Resultat(texte="", meta={"nb": 0}), 0) == "aucune suite connue dans mes sources"
+        == "aucun métier relié"
+    assert phrase_resultat("suites", Resultat(texte="", meta={"nb": 0}), 0) == "aucune suite connue"
 
 
 # ── R1 dans le pipeline : texte affiché et historique ──────────────────────────────────────────────────────────────
@@ -251,7 +251,8 @@ def test_chaine_servie_tour_reel(rejeu, monkeypatch, fichier, conv, rang, troue,
     ("2026-10-08-b26-b30-eclaireur/reponses_rebanc_b26_v2i_passe1.json", "M3", 2, "sources_doublees",
      lambda t: t.count("\nSources :")),
     ("2026-10-08-couverture-lot4-rebanc/reponses_rebanc_v2i_passe1.json", "N4", 2, "limite_redite",
-     lambda t: len(re.findall(r"se limite aux formations de (?:ma base|mes sources)", t.lower()))),
+     # Ancienne et nouvelle forme de la phrase de limite (ordre 2026-10-14-1310) : le motif du rendu lui-même.
+     lambda t: len(vf._LIMITE_TEXTE.findall(t))),
 ])
 def test_chaine_servie_sources_et_limite(rejeu, monkeypatch, fichier, conv, rang, levier, compte):
     assert compte(_fin(rejeu, fichier, conv, rang)) == 1
