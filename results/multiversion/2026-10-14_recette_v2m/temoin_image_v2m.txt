@@ -13,3 +13,11 @@ lecture seule en `/app/data/embeddings/base_c_20261013_v2j/`, `ORIENTIA_BASE_C_P
 3. Négatif : `ORIENTIA_V2_VERSION=v2l` sur la même image : refus, « ce n'est pas le cerveau mesuré : src_v2_sha =
    f41ecfc894ec au lieu de d10e3f72768e ».
 Disque C: 16 Go libres avant, 15 Go après (l'image retirée).
+
+REJOUÉ le 14/10 vers 13h20 Paris sur `git archive 6f315b9a` (v8 corrigée 07f4e1f790a8, refus places/candidats ; le
+témoin ci-dessus portait sur e9866b39, avant ces corrections). Image sha256:94e1019bcd02, retirée après le témoin.
+- Positif : 9 clés sur 9 égales au canary de la branche (v2m, 25f4a656efc1, 07f4e1f790a8, 8f1827b322de / 8b2cd7faadd4,
+  d23a444806cd) ; /health : prompt v8 07f4e1f790a8 ; `calculer` en fin de catalogue du pipeline construit ; la ligne
+  « dans le tableau, pas d'identifiant » est dans la consigne de l'image.
+- Négatif : `ORIENTIA_V2_VERSION=v2l` refusée (« src_v2_sha = 25f4a656efc1 au lieu de d10e3f72768e »).
+- C: 19 Go libres après.

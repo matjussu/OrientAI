@@ -16,6 +16,68 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 14/10/2026, ~13h25 Paris : v2m PRÊTE, GO DU BANC de Matteo (12446), RIEN LANCÉ, /clear demandé (Matteo 12447)
+
+**Suite : après le /clear, attendre le session-resume de Jarvis avec « lance ». Puis la séquence ci-dessous, et STOP
+AVANT LE JUGE.** La prod sert toujours la v2l (déploiement `1cc32b76`), rien n'y a été touché.
+
+- **Où** : worktree `~/projets/OrientIA-wt-v2m`, branche `feat/v2m-mecanismes-back`, poussée. Tête = le commit de ce
+  point de reprise. **PR #274 NON mergée : merger, c'est mettre la v2m en prod** (la v2l refuse de démarrer sur ce code).
+  Dépôt PRIVATE. Le checkout principal `~/projets/OrientIA` n'a pas été touché (branche ancienne, signalée à Jarvis).
+- **Données du worktree** : copiées (pas liées) depuis `OrientIA-wt-fiches`, fichiers ignorés hors sauvegardes. Base
+  `data/processed/base_etape_c.sqlite` = 8f1827b322de, celle de la v2l et de la v2m.
+- **Empreintes attendues de la v2m** (`ATTENDU_V2M`, canary `docs/prod/empreintes_attendues.json`) : version v2m,
+  `src_v2_sha` **25f4a656efc1**, prompt v8 **07f4e1f790a8** (`docs/cerveau/v2/prompt_conseiller_v8.txt`, à l'octet du
+  brouillon corrigé de Jarvis), base 8f1827b322de / 8b2cd7faadd4, corpus d23a444806cd.
+  - Témoin d'image rejoué sur 6f315b9a (`results/multiversion/2026-10-14_recette_v2m/temoin_image_v2m.txt`) : 9 clés
+    sur 9, `calculer` servi, v2l refusée.
+- **Contenu du lot** (ordres 2026-10-14-1040 et 1125) :
+  - outil `calculer` (somme, produit, ratio, complément ; refus places/candidats ; pas de moyenne possible) ;
+  - documents de Clairière non cités ;
+  - deux faux relevés du vérificateur corrigés (année, « sur 100 ») ;
+  - `RUBRIC_V2M` avec les cartes vues par l'élève ;
+  - `src/eval/clarte.py` ;
+  - consigne v8.
+  - Suite complète : 4 864 réussis, 0 échec (avec la base).
+  - Mesures : `docs/v2/FAISABILITE-v2m-clarte.md`, `docs/v2/mesures/rejeu_calculer_v2l.*`,
+    `rejeu_faux_releves_v2m.*`. BACKLOG B96 à B117.
+- **Règle du banc** : `results/multiversion/2026-10-14_recette_v2m/REGLE.md`, tranchée le 14/10 :
+  - D1 à D8, avec D7 à 3 sur 143 pour la méta et les tirets, et Clairière à 0 ;
+  - cibles C1 à C5, dont C5 vu par l'élève ;
+  - 4 cibles sur 5 et la lecture de Matteo (10 paires, dans la REGLE §5) ;
+  - **plafond 8,00 USD**, réserve 0,27 ;
+  - **date figée 2026-10-13**.
+  - Références copiées à l'octet dans le tag : `v2l__vertical.jsonl`, `v2l__lot_v2.jsonl`,
+    `chatgpt_web__vertical.jsonl`, `cartes_lotC_2026-09-26.json`.
+- **Séquence, sur « lance » de Jarvis seulement** :
+  1. Vérifier la tête : empreintes ci-dessus (`python -c "import src.api.v2 as v; print(v.sha_src_v2())"` rend
+     25f4a656efc1), et aucune `ORIENTIA_SABOTAGE_*` ni `ORIENTIA_GATES_LEVES` dans l'environnement (gate Mistral FERMÉ).
+  2. Générer, même tag et même registre de budget, donc un seul plafond :
+     ```
+     cd ~/projets/OrientIA-wt-v2m
+     railway run -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api \
+       env ORIENTIA_BASE_C_PATH=$PWD/data/processed/base_etape_c.sqlite ORIENTIA_V2_VERSION=v2m ORIENTIA_DATE_FIGEE=2026-10-13 \
+       ~/projets/OrientIA/.venv/bin/python -m src.eval.multiversion run --version v2m --banc vertical \
+       --tag 2026-10-14_recette_v2m --plafond-mistral 8.00 --reserve-mistral 0.27
+     ```
+     puis la même commande avec `--banc lot_v2`.
+  3. Contrôles gratuits : `~/projets/OrientIA/.venv/bin/python results/multiversion/2026-10-14_recette_v2m/
+     controles_code_v2m.py`. Ils couvrent D2 à D8, C1 à C5 (C5 vu par l'élève, le texte publié à côté), les lectures
+     (latence, coût, plafond, appels à calculer) et le rejeu des 10 paires. Rapport à Jarvis : tours, erreurs, coût
+     facturé, `budget.json`, contrôles.
+  4. **STOP AVANT LE JUGE** : Matteo veut être prévenu avant ; le juge part sur le feu vert de Jarvis seulement. Le
+     moment venu : gel des réponses (`GEL_JUGE.json`), puis `python -m src.eval.multiversion juger preparer --tag
+     2026-10-14_recette_v2m --graine recette-v2m-2026-10-14 --rubrique v2m --cartes-figees
+     results/multiversion/2026-10-14_recette_v2m/cartes_lotC_2026-09-26.json`.
+- **P6** : coupure (quota, API, plafond) = arrêt propre, rien de relancé sans Jarvis. Un run arrêté au plafond rend
+  « non concluant » (REGLE §6).
+- Ouverts, hors banc :
+  - B108 : montants du texte de la source non structurés, 11 faits justes retirés ;
+  - B113 et B115 : chiffres désignés, étape 1 = mesure du vérificateur sur les archives ;
+  - B116 : cohabitation des tableaux et des cartes, sur maquettes ;
+  - B117 : tirets longs retirés par le code ;
+  - lot front B94 et B95.
+
 ## 13/10/2026, 22h40 Paris : v2l EN PROD (ordre 2026-10-13-1305), tous témoins verts
 
 **Suite : rien d'ouvert sur ce lot. Lot front du 14/10 (B94, B95). Retour arrière si besoin : §7 de
