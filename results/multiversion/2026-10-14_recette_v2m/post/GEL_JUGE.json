@@ -1,0 +1,34 @@
+{
+ "ecrit_le": "2026-10-14T11:23:18+00:00",
+ "raison": "gel des réponses jugées avant la préparation du juge (ordre 2026-10-14-1310, décision de Matteo 12453 ; REGLE §2 et avenant §10) : une passe, cartes figées S, v2m post-traitée + v2l + ChatGPT. Préparé, NON LANCÉ : le juge part sur le feu vert de Jarvis, Matteo prévenu avant.",
+ "juge": {
+  "modele": "claude-sonnet-5-5",
+  "effort": "medium",
+  "agent": "juge-aveugle",
+  "graine": "recette-v2m-2026-10-14",
+  "rubrique": "v2m (RUBRIC_V2M, cartes vues par l'élève)",
+  "consigne_nommage": false,
+  "cartes": "S (cartes_lotC_2026-09-26.json du tag, copie à l'octet)"
+ },
+ "provenance": {
+  "v2m__vertical.jsonl": "sorties du banc v2m du 14/10 (0ff0f526, 79 tours) post-traitées par docs/v2/mesures/rejeu_d7_v2m.py : phrases du code sans méta et tirets longs du modèle normalisés (code beaa03eb0c7c) ; 8 réponses changées, et l'historique de 3 tours (réponses des tours d'avant, lues par le juge) ; traces inchangées",
+  "v2l__vertical.jsonl": "copie à l'octet de la copie du tag (v2l du 13/10)",
+  "chatgpt_web__vertical.jsonl": "copie à l'octet de la copie du tag, 34 tours",
+  "v2m__lot_v2.jsonl": "hors du banc jugé (vertical seulement)",
+  "brutes": "les sorties brutes du run restent dans le dossier du tag, non jugées et non retouchées"
+ },
+ "fichiers": {
+  "v2m__vertical.jsonl": {
+   "sha256": "c7e865048e883144e9eb532e4ca5e2cadb8675e665aee344b941f2c62fbecacd"
+  },
+  "v2l__vertical.jsonl": {
+   "sha256": "7a108f5dcdb2b368555676d435c379e7264e176b8650d8872cc04d6d40dd01fe"
+  },
+  "chatgpt_web__vertical.jsonl": {
+   "sha256": "5879659956069d845ddb7a0fec18cb66f07b4ed1980bfb40036d8cd6cf00279c"
+  },
+  "cartes_lotC_2026-09-26.json": {
+   "sha256": "c7618eec12624ddcca7181fb1212ca8c5511e2ce80d982bad5301fdeeb0f0bbd"
+  }
+ }
+}
