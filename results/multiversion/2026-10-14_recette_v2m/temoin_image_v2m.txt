@@ -1,0 +1,15 @@
+Témoin d'image de la v2m (ordre 2026-10-14-1125), gratuit, joué le 14/10 vers 12h55 Paris. Aucun modèle, aucun réseau.
+
+Image : `git archive e9866b39` (tête de feat/v2m-mecanismes-back), `docker build`, image sha256:86bbd8d58267, retirée
+après le témoin. Conteneur `--network none`, `MISTRAL_API_KEY=factice`, base v2j 8f1827b322de et son manifeste montés en
+lecture seule en `/app/data/embeddings/base_c_20261013_v2j/`, `ORIENTIA_BASE_C_PATH` sur ce chemin (celui de la prod).
+
+1. Build réussi : la consigne v8 est dans l'image (`docs/cerveau/v2/prompt_conseiller_v8.txt` présent ; Dockerfile et
+   .dockerignore la déclarent).
+2. Positif : `temoin_image.py health` (script du banc v2l, results/demo/2026-10-13-v2l-prod-temoins/) : 9 clés sur 9
+   égales à `docs/prod/empreintes_attendues.json` de la branche (v2m, f41ecfc894ec, 71542a2cb332, 8f1827b322de /
+   8b2cd7faadd4, d23a444806cd). /health : prompt v8, version v2m. Pipeline construit par `demarrer()` : `calculer` en
+   fin de catalogue (après suites, metiers).
+3. Négatif : `ORIENTIA_V2_VERSION=v2l` sur la même image : refus, « ce n'est pas le cerveau mesuré : src_v2_sha =
+   f41ecfc894ec au lieu de d10e3f72768e ».
+Disque C: 16 Go libres avant, 15 Go après (l'image retirée).
