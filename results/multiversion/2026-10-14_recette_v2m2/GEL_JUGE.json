@@ -1,0 +1,35 @@
+{
+ "ecrit_le": "2026-10-14T13:30:27+00:00",
+ "raison": "gel des réponses jugées avant la préparation du juge (ordre 2026-10-14-1400, Matteo 12456 ; feu vert juge de Jarvis, Matteo prévenu Telegram 12461 ; REGLE §2 et §10) : une passe, cartes figées S, v2m + v2l + ChatGPT.",
+ "juge": {
+  "modele": "claude-sonnet-5-5",
+  "effort": "medium",
+  "agent": "juge-aveugle",
+  "graine": "recette-v2m2-2026-10-14",
+  "rubrique": "v2m (RUBRIC_V2M, cartes vues par l'élève)",
+  "consigne_nommage": false,
+  "cartes": "S (cartes_lotC_2026-09-26.json du tag, copie à l'octet)",
+  "parallelisme": "2 lots à la fois au plus (Jarvis, quota partagé)"
+ },
+ "provenance": {
+  "v2m__vertical.jsonl": "sorties brutes du run v2m2 du 14/10 (b45e3a60, 79 tours), sans post-traitement : les correctifs D7 sont dans le code joué (REGLE §10.2)",
+  "v2l__vertical.jsonl": "copie à l'octet de la copie du tag (v2l du 13/10)",
+  "chatgpt_web__vertical.jsonl": "copie à l'octet de la copie du tag, 34 tours",
+  "v2m__lot_v2.jsonl": "hors du banc jugé (vertical seulement)",
+  "ref_v2m_banc1/": "hors du glob du juge, non jugé"
+ },
+ "fichiers": {
+  "v2m__vertical.jsonl": {
+   "sha256": "090f86ea54110e60bd949a5f340bff193726c615b6ff8a737a3d5cdd82ef214a"
+  },
+  "v2l__vertical.jsonl": {
+   "sha256": "7a108f5dcdb2b368555676d435c379e7264e176b8650d8872cc04d6d40dd01fe"
+  },
+  "chatgpt_web__vertical.jsonl": {
+   "sha256": "5879659956069d845ddb7a0fec18cb66f07b4ed1980bfb40036d8cd6cf00279c"
+  },
+  "cartes_lotC_2026-09-26.json": {
+   "sha256": "c7618eec12624ddcca7181fb1212ca8c5511e2ce80d982bad5301fdeeb0f0bbd"
+  }
+ }
+}
