@@ -65,7 +65,7 @@ def test_la_v2i_ne_demarre_plus_sur_ce_code(v2i_env):
 @pytest.mark.skipif(not BASE.exists(), reason="base C absente (hors git)")
 def test_empreintes_de_la_v2m_egales_a_attendu(monkeypatch):
     """Sur la vraie base : la version v2m du lanceur démarre et ses empreintes sont celles d'ATTENDU_V2M, une par une ;
-    la v2l, dont le code a changé (ordre 2026-10-14-1040), refuse de démarrer. Prompt v7.1 en attendant la v8."""
+    la v2l, dont le code a changé (ordre 2026-10-14-1040), refuse de démarrer. Prompt v8 (Matteo 12443)."""
     monkeypatch.setattr(sv2, "VERSION", "v2m")
     for k in ("ORIENTIA_SABOTAGE_PROD", "ORIENTIA_SABOTAGE_V2", "ORIENTIA_BASE_C_PATH", "ORIENTIA_SABOTAGE_ROUTEUR"):
         monkeypatch.delenv(k, raising=False)
@@ -73,7 +73,7 @@ def test_empreintes_de_la_v2m_egales_a_attendu(monkeypatch):
     from src.eval.multiversion.versions.v2l import V2L
     from src.eval.multiversion.versions.v2m import V2M
     e = V2M().empreinte()
-    assert e["version"] == "v2m" and e["prompt"] == "v7.1"
+    assert e["version"] == "v2m" and e["prompt"] == "v8"
     for k in ("src_v2_sha", "prompt_fichier_sha", "corpus_sha"):
         assert e[k] == sv2.ATTENDU_V2M[k], k
     assert e["base_sha_fichier"] == sv2.ATTENDU_V2M["base_sha256"][:12]

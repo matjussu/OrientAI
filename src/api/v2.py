@@ -53,8 +53,8 @@ RACINE = Path(__file__).resolve().parents[2]
 VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2m")
 VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2m"
 # Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423). v2j : v7 (Matteo 12313).
-# v2m (ordre 2026-10-14-1040) : v7.1 EN ATTENDANT la consigne v8 de Jarvis ; à remplacer avant tout banc de la v2m.
-PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2m": "v7.1"}
+# v2m : v8 (ordre 2026-10-14-1125, go de Matteo 12443).
+PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2m": "v8"}
 
 
 def prompt_version() -> str:
@@ -173,11 +173,10 @@ ATTENDU_V2K = {**ATTENDU_V2J, "src_v2_sha": "d590950cd67d"}
 # (88db754d, 3bc80f7b, a7aca8e7, fb5e69f3), avant le banc.
 ATTENDU_V2L = {**ATTENDU_V2K, "src_v2_sha": "d10e3f72768e", "prompt_fichier_sha": "e1c46652af9e"}
 # (La v2l servie en prod depuis le 13/10 22h40 ; ce code ne la sert plus : `src/v2` a changé, elle refuse de démarrer.)
-# Empreintes de la v2m (ordre 2026-10-14-1040, branche feat/v2m-mecanismes-back) : base, corpus et prompt de la v2l
-# (prompt v7.1 en attendant la v8) ; code relevé sur le code du lot (calculer, Clairière non citée, faux relevés de
-# l'année et du « sur 100 »). Il change à chaque modification de `src/v2` et se relève sur le code final, avant le
-# banc, avec le prompt v8.
-ATTENDU_V2M = {**ATTENDU_V2L, "src_v2_sha": "18e08aa9a4ce"}
+# Empreintes de la v2m (ordres 2026-10-14-1040 et 1125, branche feat/v2m-mecanismes-back) : base et corpus de la v2l ;
+# prompt v8 71542a2cb332 (Matteo 12443) ; code relevé sur le code final du lot (calculer, Clairière non citée, faux
+# relevés de l'année et du « sur 100 », prompt v8 enregistré), avant le banc.
+ATTENDU_V2M = {**ATTENDU_V2L, "src_v2_sha": "f41ecfc894ec", "prompt_fichier_sha": "71542a2cb332"}
 ATTENDU = ATTENDU_V2M   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h

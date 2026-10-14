@@ -24,6 +24,10 @@
   depuis la v7 à l'octet : la cible de 150 à 250 mots remplacée par « complète sur la question posée, brève sur le
   reste », et un principe de recherche en tête de « Tes recherches ») ; décidée par Matteo le 13/10 (Telegram 12368),
   diff relu et validé par Jarvis avec une retouche.
+- v8 : lot v2m « clarté » (`docs/cerveau/v2/prompt_conseiller_v8.txt`, à l'octet du brouillon de Jarvis du 14/10,
+  `~/projets/_orientai-ref/clarte-2026-10-14/prompt_conseiller_v8_BROUILLON.txt`) : la v7.1 dont seules la section
+  « Comment tu réponds » et neuf lignes du fond changent (diff relevé le 14/10) ; go de Matteo le 14/10 (Telegram 12443,
+  ordre 2026-10-14-1125).
 """
 from __future__ import annotations
 
@@ -36,7 +40,7 @@ CHEMINS = {"v0": DOSSIER / "etape3/prompt_conseiller_v0.txt", "v1": DOSSIER / "e
            "v2": DOSSIER / "etape6/prompt_conseiller_v2.txt", "v3": DOSSIER / "etape5/prompt_conseiller_v3.txt",
            "v4": DOSSIER / "forme/prompt_conseiller_v4.txt", "v5": DOSSIER / "metiers/prompt_conseiller_v5.txt",
            "v6": DOSSIER / "metiers/prompt_conseiller_v6.txt", "v7": DOSSIER / "v2/prompt_conseiller_v7.txt",
-           "v7.1": DOSSIER / "v2/prompt_conseiller_v7_1.txt"}
+           "v7.1": DOSSIER / "v2/prompt_conseiller_v7_1.txt", "v8": DOSSIER / "v2/prompt_conseiller_v8.txt"}
 # sha256 du FICHIER validé (octets), celui que Jarvis a comparé à la pièce jointe reçue par Matteo (cmp identique).
 VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e02352",
            "v2": "7df9873cc206db5eac610608993a4759947f9e3edf1a414a351caf4c83a7fde6",
@@ -45,7 +49,8 @@ VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e023
            "v5": "7c410e00efb76001ba97960146ac7a9732432ef9214cb0cf4d954eee4482cfd4",
            "v6": "733f41e451a5731cc85f48812f5a9cb190d2febdfed3f1986042190e80183443",
            "v7": "2bd4e134727df984d8d586eca1f06e9cf43ff7115f8ec5f0ddef778495b65f43",
-           "v7.1": "e1c46652af9e684381b79b3e5e96169114701045a2925ff6f4a76df9d6ae65f1"}
+           "v7.1": "e1c46652af9e684381b79b3e5e96169114701045a2925ff6f4a76df9d6ae65f1",
+           "v8": "71542a2cb3328a82c5565cd86e221ba1091f8fe4c1b621d6f3165db3451a5837"}
 
 
 class PromptModifie(RuntimeError):
