@@ -16,6 +16,20 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 14/10/2026, ~16h30 Paris : juge v2m2 passé sur la MAUVAISE GRILLE, D1 manqué en lecture prudente, rien relancé
+
+- Feu vert de Jarvis (Matteo prévenu, 12461) : gel e2fe38a7, passe 15h31-15h39, 192 verdicts. Ils portent la grille
+  standard : `texte_lot` écrivait `RUBRIC` en dur dans le .txt lu par le juge. Corrigé en a8b4d175 (rubrique passée au
+  .txt, `juger preparer` refuse un lot sans la grille demandée, témoins rougis). Passe déplacée dans
+  `judge_grille_standard/` (29457919).
+- D1 lu sur cette passe (demande de Jarvis, `judge_grille_standard/d1_grille_standard.py`) : hors 59, v2m 4 brut (2
+  erreurs du juge + 2 secours vides V-INF-04.1, V-SAN-05.1), 3 après carte périmée (V-INF-20.1), 2 après juge en tort
+  (V-SAN-14.0), contre v2l 1 : **manqué dans les trois lectures**. P2 dans `classement_p2.json`.
+- v2m2 : 6 tours à l'échéance de 120 s (2 vides, 4 fiches, dont la paire imposée V-INF-05.1) ; D6 ne compte que
+  `error` et ne les voit pas. Latence médiane 33,4 s (23,5 au banc du matin).
+- **Suite : décision de Jarvis et de Matteo** (passe sur la grille standard retenue ou non, rejugement, cause des
+  échéances). Rien relancé.
+
 ## 14/10/2026, ~15h35 Paris : banc v2m2 JOUÉ, contrôles gratuits faits, JUGE NON LANCÉ (attend le feu vert de Jarvis)
 
 - Génération (tête 8e2f9494, empreintes attendues) : 143 tours, 0 erreur, 5,18 USD facturés sur 8,00 (vertical 4,57,
