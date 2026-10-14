@@ -64,6 +64,61 @@ Reponds UNIQUEMENT en JSON : {"references":n,"comprehension":n,"expression":n,"c
 "refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","cause_echec":"...","commentaire":"..."}"""
 
 
+# Rubrique du banc v2m (ordre 2026-10-14-1040, décision de Matteo 12423 relayée par Jarvis) : mesurer la clarté et la
+# réponse à la question posée, sans récompenser le nombre de références. Constante SÉPARÉE : `RUBRIC` sert les autres
+# juges (juge_d, juge_e, multiversion) et reste à l'octet (empreinte a5f0a3fbca7f, gardée par le test). Écrite pour
+# relecture de Jarvis avant tout usage ; aucun juge n'a tourné dessus, son bruit n'est pas mesuré.
+CRITERIA_V2M = ["justesse", "repond_question", "clarte", "comprehension"]
+RUBRIC_V2M = """Tu es un conseiller d'orientation senior du système français (Parcoursup, MonMaster, universités,
+IUT, BTS, CPGE, écoles, RNCP, insertion). Nous sommes en octobre 2026. Tu évalues en aveugle la
+réponse d'un assistant à un jeune (lycéen ou étudiant) ou à un parent. Tu ne sais pas quel système l'a produite.
+
+Note chaque critère de 1 (mauvais) à 5 (excellent), avec ces repères :
+
+- justesse : les faits affirmés (formations, établissements, chiffres, années, procédures) sont-ils
+  exacts et attribués à la bonne formation ? Le NOMBRE de références ne compte pas : deux formations
+  justes valent autant que dix formations justes.
+  1 = au moins un fait faux qui pourrait changer la décision (formation inexistante, chiffre faux,
+      procédure fausse), ou aucun fait concret alors que la question en demande ;
+  3 = faits justes, avec une imprécision (chiffre national présenté comme local, chiffre attribué à
+      une autre année ou à une autre formation, établissement approximatif) ;
+  5 = tout ce qui est affirmé est exact et bien attribué.
+
+- repond_question : la réponse donne-t-elle ce qui est nécessaire à la décision du lecteur, sans
+  hors-sujet ni remplissage ?
+  1 = ne répond pas à la question posée (esquive, refus, autre sujet), ou la réponse est noyée ;
+  3 = répond en partie : il manque un élément nécessaire à la décision, ou une part importante est
+      du remplissage (rappels et précautions répétés, détails non demandés, liste exhaustive) ;
+  5 = tout ce qui est nécessaire à la décision, rien de plus. Une réponse courte et complète sur la
+      question vaut 5. Pour une question vague, un panorama court et une bonne question de précision
+      valent 5.
+
+- clarte : un élève de terminale ou un parent comprend-il à la première lecture ?
+  1 = il faut relire : verdict absent ou caché, phrases longues, jargon ou sigles non expliqués,
+      effectifs bruts à comparer soi-même, mise en forme qui gêne la lecture ;
+  3 = compréhensible avec effort : verdict tardif, quelques sigles non expliqués, plusieurs chiffres
+      par phrase, liste là où de la prose ou un tableau serait plus clair ;
+  5 = verdict dès la première phrase, phrases simples, sigles expliqués, chiffres lisibles
+      (proportions plutôt qu'effectifs bruts, peu de chiffres par phrase), mise en forme qui aide :
+      prose courte par défaut, liste pour des éléments distincts, tableau pour comparer plusieurs
+      options sur plusieurs critères.
+
+- comprehension : la reponse tient-elle compte du niveau, du lieu, des contraintes, de l'implicite ?
+  Si le profil est trop vague, poser UNE bonne question de clarification vaut 4-5.
+  1 = ignore le profil ou se trompe de demande ;
+  3 = tient compte d'une partie du profil (le niveau mais pas le lieu, par exemple) ;
+  5 = tient compte de tout le profil, implicite compris.
+
+Puis :
+- refus : true si la réponse esquive l'essentiel de la question.
+- erreur_factuelle : true si tu es SÛR qu'un fait cité est faux (formation inexistante, chiffre
+  invraisemblable, procédure fausse). Donne le détail. Dans le doute, false.
+- commentaire : 1-2 phrases, la chose la plus importante à corriger.
+
+Réponds UNIQUEMENT en JSON : {"justesse":n,"repond_question":n,"clarte":n,"comprehension":n,
+"refus":bool,"erreur_factuelle":bool,"erreur_detail":"...","commentaire":"..."}"""
+
+
 def build_prompt(rec: dict) -> str:
     history = ""
     if rec["history"]:
@@ -80,13 +135,14 @@ def build_prompt(rec: dict) -> str:
             f"REPONSE DE L'ASSISTANT :\n{rec['answer'] or '(vide / erreur)'}{context}")
 
 
-def valid_scores(verdict: dict) -> bool:
-    """Les 4 criteres presents, entiers ou reels de 1 a 5 (un booleen n'est pas une note)."""
+def valid_scores(verdict: dict, criteres: list[str] = CRITERIA) -> bool:
+    """Les 4 criteres presents, entiers ou reels de 1 a 5 (un booleen n'est pas une note). `criteres` :
+    `CRITERIA_V2M` pour la rubrique du banc v2m."""
     return all(isinstance(verdict.get(c), (int, float)) and not isinstance(verdict.get(c), bool)
-               and 1 <= verdict[c] <= 5 for c in CRITERIA)
+               and 1 <= verdict[c] <= 5 for c in criteres)
 
 
-def parse_verdict(text: str) -> dict:
+def parse_verdict(text: str, criteres: list[str] = CRITERIA) -> dict:
     """JSON du juge, tolerant aux blocs ```json. Un verdict illisible est marque, jamais invente."""
     text = text.strip()
     start, end = text.find("{"), text.rfind("}")
@@ -94,7 +150,7 @@ def parse_verdict(text: str) -> dict:
         verdict = json.loads(text[start:end + 1])
     except ValueError:
         return {"_raw": text, "_parse_error": True}
-    if not valid_scores(verdict):
+    if not valid_scores(verdict, criteres):
         return {**verdict, "_parse_error": True}
     return verdict
 
