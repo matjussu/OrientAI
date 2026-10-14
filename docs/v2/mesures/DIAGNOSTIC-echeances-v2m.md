@@ -84,7 +84,7 @@ sur un seul passage par version.
 | **L4. Mesurer les appels coupés** : streaming, ou heure du premier token et tokens reçus avant la coupure | A | Aucun gain direct ; départage les 4 cas sur 12 dont la cause est inconnue | Changement du client, à tester hors prod |
 | **L5. Délai par appel plus court que l'échéance, avec un essai de plus** (par exemple 60 s) | A si c'est un blocage | Jusqu'à 4 sur 12 si ce sont des blocages ; perte si c'est un raisonnement long (L4 d'abord) | Faible à coder, dangereux sans L4 |
 | **L6. Échéance portée à 150 s** | D, une partie de C | Non chiffrable (appel coupé opaque) ; aucun cas A ou B ne finirait de façon sûre | 30 s de plus devant l'élève |
-| **L7. Plafond, consigne de lecture** | – | Rien de mesuré | À ne pas toucher pour ce problème |
+| **L7. Plafond, consigne de lecture** | aucun | Rien de mesuré | À ne pas toucher pour ce problème |
 
 Ordre proposé : **L4 (mesurer) et L1 ou L2 (calculer)** d'abord. Pour les échéances, un banc éclaireur limité aux tours
 de coût et aux 12 tours de ce tableau, rejoués deux fois, coûterait peu. Il dirait si l'effet tient avant le grand banc.
