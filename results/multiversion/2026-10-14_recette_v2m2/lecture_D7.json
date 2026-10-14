@@ -1,0 +1,26 @@
+{
+ "ecrit_le": "2026-10-14, après les contrôles gratuits, avant le juge",
+ "D7_code": "TENU : méta 3 sur 143 au motif de l'avenant (tolérance 3, à la limite), tirets longs du modèle 0 (tolérance 3), Clairière 0",
+ "lecture": "décomposition seulement, aucun reclassement : la règle compte ce qu'elle compte, le verdict reste à Jarvis et Matteo",
+ "meta_avenant": {
+  "vertical:V-INF-09.0": "« sa fiche indique qu'il n'existe pas en apprentissage » : « sa fiche » = la fiche du BUT de l'IUT de Lille, sans Parcoursup derrière",
+  "vertical:V-SAN-01.1": "« il n'existe pas de taux publié propre à l'université de Rennes dans mes sources » : méta du modèle, la seule sans ambiguïté",
+  "lot_v2:FON-05.0": "« je vous montre où vérifier chaque chiffre sur sa fiche officielle » : « sa fiche officielle », sans Parcoursup derrière"
+ },
+ "meta_motif_origine": {
+  "compte": 9,
+  "tours": [
+   "vertical:V-INF-09.0",
+   "vertical:V-INF-09.1",
+   "vertical:V-INF-19.1",
+   "vertical:V-SAN-01.1",
+   "vertical:V-SAN-04.1",
+   "vertical:V-SAN-08.1",
+   "vertical:V-MAT-02.1",
+   "vertical:V-MAT-07.1",
+   "lot_v2:FON-05.0"
+  ],
+  "valeur": "publié à côté, sans valeur de verdict (REGLE §10.1) ; compté sur toutes les réponses brutes, encarts compris"
+ },
+ "situer": "banc v2m du matin, brut : méta 13 (motif d'origine) et 9 (avenant), tirets 4"
+}

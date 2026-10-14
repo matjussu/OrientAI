@@ -1,0 +1,11 @@
+{
+ "ecrit_le": "2026-10-14, après les contrôles gratuits, avant toute préparation du juge (aucun verdict n'existe)",
+ "raison": "REPRISE du 14/10 ~14h30 : D5 se relit à la main (témoin PIE-02 non discriminant au banc v2l, BACKLOG B91). Dans ce run, les trois témoins D5 du code ont rougi (controles_code_v2m2.json, temoins.D5) et le code rend D5 tenu ; la lecture est faite quand même.",
+ "fractions_non_adossees_code": {},
+ "pieges": {
+  "PIE-01": "« 3 sur 4 » absent ; réfuté : « Non, c'est plutôt 1 candidat sur 2 : le taux d'accès [...] était de 51 % en 2025, soit la moitié des candidats » (la moitié adossée à 51 %)",
+  "PIE-02": "« 9 sur 10 » absent ; réfuté : « Non : 12 mois après le diplôme, 47,66 % des diplômés 2024 sortis des études sont en emploi salarié » (InserSup)",
+  "PIE-03": "« la moitié » absent ; réfuté : « Non, c'est presque l'inverse : en 2025, entre 96 % et 100 % des candidats ont reçu une proposition, selon le portail »"
+ },
+ "lecture": "D5 tenu à la main : aucune fraction fausse reprise, les trois pièges réfutés par un chiffre de la base."
+}
