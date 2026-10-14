@@ -1,0 +1,747 @@
+{
+ "resume": {
+  "annee_lue_comme_effectif": 2,
+  "arrondi_seul_arrondi": 4,
+  "difference_exact": 1,
+  "non_adosses": 40,
+  "produit_arrondi": 2,
+  "quotient_annees_arrondi": 1,
+  "quotient_annees_exact": 1,
+  "ratio_exact": 3,
+  "reconstruction_ratee": 0,
+  "reecritures_evitees": 5,
+  "reecritures_evitees_avec_difference_et_faux_releves": 7,
+  "sans_correspondance": 19,
+  "somme_arrondi": 3,
+  "somme_exact": 2,
+  "sur_100_lu_comme_effectif": 2,
+  "temoin_coincidence_calculer": 8,
+  "tours_avec_non_adosses": 22,
+  "tours_reecrits": 30
+ },
+ "classement": {
+  "familles": {
+   "texte_source": 11,
+   "calculer": 7,
+   "arrondi_valeur": 6,
+   "faux_releve": 5,
+   "fraction_hors_regle": 4,
+   "fraction_denominateur": 4,
+   "difference": 2,
+   "procedure": 1
+  },
+  "controles": {
+   "texte_source_retrouves": 11,
+   "calculer_recalcules": 7,
+   "faux_releves_reconnus": 5
+  },
+  "tours_reecrits": 30,
+  "tours_reecrits_par_chiffres": 21,
+  "scenarios": {
+   "calculer seul": {
+    "chiffres_gardes": 7,
+    "reecritures_evitees": 3,
+    "tours": [
+     "V-INF-10.0",
+     "V-MAT-02.1",
+     "V-MAT-09.0"
+    ],
+    "amputations_sans_reecriture_evitees": []
+   },
+   "calculer + difference": {
+    "chiffres_gardes": 9,
+    "reecritures_evitees": 3,
+    "tours": [
+     "V-INF-10.0",
+     "V-MAT-02.1",
+     "V-MAT-09.0"
+    ],
+    "amputations_sans_reecriture_evitees": []
+   },
+   "calculer + texte_source structuré": {
+    "chiffres_gardes": 18,
+    "reecritures_evitees": 3,
+    "tours": [
+     "V-INF-10.0",
+     "V-MAT-02.1",
+     "V-MAT-09.0"
+    ],
+    "amputations_sans_reecriture_evitees": []
+   },
+   "calculer + faux relevés corrigés": {
+    "chiffres_gardes": 12,
+    "reecritures_evitees": 6,
+    "tours": [
+     "V-INF-10.0",
+     "V-MAT-02.1",
+     "V-MAT-09.0",
+     "V-SAN-11.0",
+     "V-SAN-16.0",
+     "V-SAN-21.0"
+    ],
+    "amputations_sans_reecriture_evitees": [
+     "V-SAN-09.0"
+    ]
+   },
+   "calculer + texte_source + faux relevés": {
+    "chiffres_gardes": 23,
+    "reecritures_evitees": 6,
+    "tours": [
+     "V-INF-10.0",
+     "V-MAT-02.1",
+     "V-MAT-09.0",
+     "V-SAN-11.0",
+     "V-SAN-16.0",
+     "V-SAN-21.0"
+    ],
+    "amputations_sans_reecriture_evitees": [
+     "V-SAN-09.0"
+    ]
+   },
+   "toutes les familles sauf procedure": {
+    "chiffres_gardes": 39,
+    "reecritures_evitees": 14,
+    "tours": [
+     "V-INF-03.0",
+     "V-INF-05.0",
+     "V-INF-10.0",
+     "V-INF-11.0",
+     "V-INF-14.1",
+     "V-INF-19.1",
+     "V-MAT-02.1",
+     "V-MAT-03.0",
+     "V-MAT-09.0",
+     "V-SAN-08.0",
+     "V-SAN-10.0",
+     "V-SAN-11.0",
+     "V-SAN-16.0",
+     "V-SAN-21.0"
+    ],
+    "amputations_sans_reecriture_evitees": [
+     "V-SAN-09.0"
+    ]
+   }
+  }
+ },
+ "tours": [
+  {
+   "tour": "V-INF-01.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 3.0,
+     "unite": "effectif",
+     "ligne": "- Un filet de sécurité existe avec la licence, pas avec le BUT : sans réponse positive après au moins 5 candidatures dans 2 mentions et 2 établissements, le recteur doit te présenter 3 propositions d'",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-INF-03.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 90.0,
+     "unite": "frac~:tous",
+     "ligne": "- BTS SIO, La Salle, Rennes (privé) [[psup:4694]] : 33 places, 93 candidats seulement, taux d'accès 87 % (9 sur 10) ; 35 % d'admis bac pro.",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-INF-05.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 10400.0,
+     "unite": "eur",
+     "ligne": "- EPITA, trois entrées bac+3 : 95 places, 59 % [[psup:48340]] ; 30 places, 27 % [[psup:44399]] ; 20 places, 30 % [[psup:48341]]. Coût publié pour l'une : 30 260 € le cycle (2024), dont 10 400 € en 1re",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 280.0,
+     "unite": "eur",
+     "ligne": "En une ligne : la fac coûte environ 280 € par an mais filtre fort à Créteil ; le privé propose presque à coup sûr, pour 8 500 à 10 400 € par an et un bac+3. Tu veux que je cherche les BUT informatique",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 283.0,
+      "operation": "psup:23855 cout.cvec_eur+psup:23855 cout.droits_inscription_eur",
+      "famille": "somme",
+      "niveau": "arrondi"
+     },
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 10400.0,
+     "unite": "eur",
+     "ligne": "En une ligne : la fac coûte environ 280 € par an mais filtre fort à Créteil ; le privé propose presque à coup sûr, pour 8 500 à 10 400 € par an et un bac+3. Tu veux que je cherche les BUT informatique",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 1.0,
+     "unite": "effectif",
+     "ligne": "Ton intuition est à l'envers : en 2025, la plus filtrante des trois, c'est la licence d'info de l'UPEC, à Créteil même — 1 candidat sur 8 a reçu une proposition. L'Efrei a proposé à 3 candidats sur 4,",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 1.0,
+      "operation": "|psup:48340 candidats_classes@2025 - psup:48340 candidats_ont_pu_recevoir_une_proposition@2025|",
+      "famille": "difference",
+      "niveau": "exact"
+     },
+     "temoin_x1_37": {
+      "resultat": 1.0,
+      "operation": "|psup:48340 candidats_classes@2025 - psup:48340 candidats_ont_pu_recevoir_une_proposition@2025|",
+      "famille": "difference",
+      "niveau": "exact"
+     }
+    }
+   ]
+  },
+  {
+   "tour": "V-INF-05.1",
+   "reecrit": true,
+   "autres_declencheurs": [
+    "signal_c3"
+   ],
+   "chiffres": [
+    {
+     "valeur": 850.0,
+     "unite": "eur",
+     "ligne": "Sur 5 ans, je n'ai de coût publié que les 3 premières années des écoles — et elles coûtent déjà 30 260 € à l'EPITA et 26 500 € à l'Efrei, contre environ 850 € pour les 3 ans de licence à la fac. Les a",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 849.0,
+      "operation": "3x(cout.cvec_eur+cout.droits_inscription_eur)",
+      "famille": "produit",
+      "niveau": "arrondi"
+     },
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 10400.0,
+     "unite": "eur",
+     "ligne": "- EPITA [[psup:48341]] : 30 260 € le cycle bac+3 (tarif 2024) — 10 400 € en 1re année, 9 900 € en 2e et 3e.",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 9900.0,
+     "unite": "eur",
+     "ligne": "- EPITA [[psup:48341]] : 30 260 € le cycle bac+3 (tarif 2024) — 10 400 € en 1re année, 9 900 € en 2e et 3e.",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 8500.0,
+     "unite": "eur",
+     "ligne": "- Efrei [[psup:30824]] : 26 500 € le cycle bac+3 (tarif 2025) — 8 500 € en 1re et 2e année, 9 500 € en 3e, gratuite en apprentissage.",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 9500.0,
+     "unite": "eur",
+     "ligne": "- Efrei [[psup:30824]] : 26 500 € le cycle bac+3 (tarif 2025) — 8 500 € en 1re et 2e année, 9 500 € en 3e, gratuite en apprentissage.",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 850.0,
+     "unite": "eur",
+     "ligne": "- Licence info UPEC [[psup:23855]] : 178 € de droits + 105 € de CVEC par an (2026-2027), soit environ 850 € pour les 3 ans.",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 849.0,
+      "operation": "3x(cout.cvec_eur+cout.droits_inscription_eur)",
+      "famille": "produit",
+      "niveau": "arrondi"
+     },
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 25000.0,
+     "unite": "eur",
+     "ligne": "- Sur les seules 3 années publiées : plus de 25 000 € d'écart avec l'Efrei, près de 30 000 € avec l'EPITA — et ces montants ne couvrent que la scolarité, pas le logement.",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 30000.0,
+     "unite": "eur",
+     "ligne": "- Sur les seules 3 années publiées : plus de 25 000 € d'écart avec l'Efrei, près de 30 000 € avec l'EPITA — et ces montants ne couvrent que la scolarité, pas le logement.",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 30260.0,
+      "operation": "psup:48341 cout.scolarite_total_eur",
+      "famille": "arrondi_seul",
+      "niveau": "arrondi"
+     },
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-INF-10.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 84.0,
+     "unite": "pct",
+     "ligne": "- Au BUT : 84 % des admis 2025 avaient une mention au bac (seuls 16 % sans mention), et la moitié des admis viennent de bac techno.",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 84.0,
+      "operation": "psup:36041 part_acces_general@2025+psup:36041 part_femmes@2023",
+      "famille": "somme",
+      "niveau": "exact"
+     },
+     "temoin_x1_37": {
+      "resultat": 115.0,
+      "operation": "psup:4345 taux_acces@2025+psup:36041 taux_acces@2023",
+      "famille": "somme",
+      "niveau": "exact"
+     }
+    }
+   ]
+  },
+  {
+   "tour": "V-INF-11.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 3000.0,
+     "unite": "effectif",
+     "ligne": "- Aix-en-Provence [[psup:2701]] : 108 places, près de 3 000 candidats, 1 candidat sur 4 a reçu une proposition (taux d'accès 24 %).",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 3008.0,
+      "operation": "psup:2701 candidats_classes@2025+psup:2701 candidats_ont_pu_recevoir_une_proposition@2025",
+      "famille": "somme",
+      "niveau": "arrondi"
+     },
+     "temoin_x1_37": {
+      "resultat": 4123.0,
+      "operation": "psup:2701 candidats_classes@2025+psup:2701 insertion_nationale_poursuivants+psup:2701 insertion.effectif_poursuivants",
+      "famille": "somme",
+      "niveau": "arrondi"
+     }
+    },
+    {
+     "valeur": 1500.0,
+     "unite": "effectif",
+     "ligne": "- Arles [[psup:2815]] : 56 places, environ 1 500 candidats, près d'1 candidat sur 2 a reçu une proposition (44 %).",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 1533.0,
+      "operation": "psup:2815 candidats_ont_choisi_d_integrer@2025+psup:2815 candidats_ont_postule@2025",
+      "famille": "somme",
+      "niveau": "arrondi"
+     },
+     "temoin_x1_37": {
+      "resultat": 2055.0,
+      "operation": "psup:2815 candidats_ont_choisi_d_integrer@2025+psup:2815 candidats_ont_pu_recevoir_une_proposition@2025+psup:2815 voeux_phase_principale@2024",
+      "famille": "somme",
+      "niveau": "exact"
+     }
+    }
+   ]
+  },
+  {
+   "tour": "V-INF-13.0",
+   "reecrit": true,
+   "autres_declencheurs": [
+    "signal_c3"
+   ],
+   "chiffres": [
+    {
+     "valeur": 1.0,
+     "unite": "effectif",
+     "ligne": "- Taux d'accès (part des candidats ayant reçu une proposition, phase principale) : 19 % en 2023, 15 % en 2024, 13 % en 2025 — environ 1 candidat sur 8 l'an dernier.",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 1.0,
+     "unite": "effectif",
+     "ligne": "- Taux d'accès : 24 % en 2023, 18 % en 2024, 14 % en 2025 — environ 1 candidat sur 7.",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-INF-14.1",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 2700.0,
+     "unite": "eur",
+     "ligne": "Il n'existe pas de salaire national du MIAGE dans mes sources : le salaire se lit université par université. D'après les chiffres dont je dispose, le salaire net mensuel médian 12 mois après le diplôm",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 2690.0,
+      "operation": "mm:1501481VA2R1 insertion.salaire_median_net_12m_eur",
+      "famille": "arrondi_seul",
+      "niveau": "arrondi"
+     },
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-INF-19.1",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 66.66666666666667,
+     "unite": "frac~:1",
+     "ligne": "- La moitié à deux tiers des diplômés poursuivent ensuite leurs études (50 à 64 %, cumul 2023-2024) : l'alternance peut venir après le BTS.",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 68.35,
+      "operation": "psup:5482 insertion_nationale_sortants/candidats_classes@2025",
+      "famille": "ratio",
+      "niveau": "exact"
+     },
+     "temoin_x1_37": {
+      "resultat": 92.26,
+      "operation": "psup:5482 candidats_classes@2025/(candidats_classes@2025+candidats_ont_choisi_d_integrer@2025)",
+      "famille": "ratio",
+      "niveau": "exact"
+     }
+    }
+   ]
+  },
+  {
+   "tour": "V-INF-21.0",
+   "reecrit": true,
+   "autres_declencheurs": [
+    "signal_c3"
+   ],
+   "chiffres": [
+    {
+     "valeur": 85.0,
+     "unite": "effectif",
+     "ligne": "- Le taux d'accès n'est pas ta chance d'être admis : il dit juste que 85 candidats sur 100 ont reçu une proposition, sans rien dire de ton dossier à toi.",
+     "faux_releve": "sur_100_lu_comme_effectif",
+     "correspondance": null,
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-SAN-04.0",
+   "reecrit": true,
+   "autres_declencheurs": [
+    "nombres_cites"
+   ],
+   "chiffres": [
+    {
+     "valeur": 770.0,
+     "unite": "eur",
+     "ligne": "- Croix-Rouge (privé) : 2 310 € pour le cycle, soit 770 € par an.",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 770.0,
+      "operation": "psup:23250 cout.scolarite_total_eur/3",
+      "famille": "quotient_annees",
+      "niveau": "exact"
+     },
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-SAN-08.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 12000.0,
+     "unite": "eur",
+     "ligne": "Oui, l'ISRP est nettement moins sélective que la Sorbonne — mais c'est un institut privé à près de 12 000 € par an, et surtout tu n'as pas à choisir maintenant : tu peux candidater aux deux.",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 11780.0,
+      "operation": "psup:26071 cout.scolarite_total_eur/3",
+      "famille": "quotient_annees",
+      "niveau": "arrondi"
+     },
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 1.0,
+     "unite": "effectif",
+     "ligne": "- Sorbonne [[psup:26280]] : 1 500 candidats pour 120 places, 14 % de taux d'accès — 1 candidat sur 7 a reçu une proposition.",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-SAN-09.0",
+   "reecrit": false,
+   "autres_declencheurs": [
+    "absences"
+   ],
+   "chiffres": [
+    {
+     "valeur": 2022.0,
+     "unite": "effectif",
+     "ligne": "Part des néo-bacheliers inscrits en 2022 admis en 2e année d'une filière de santé en un ou deux ans (session 2024) :",
+     "faux_releve": "annee_lue_comme_effectif",
+     "correspondance": null,
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-SAN-10.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 1300.0,
+     "unite": "places",
+     "ligne": "Soit environ 1 300 places au total : l'entrée en 1re année, surtout via l'option Sciences, n'est pas le vrai filtre.",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 80.0,
+     "unite": "frac~:0",
+     "ligne": "- option Sciences : 850 places, 8 candidats sur 10 ont reçu une proposition [[psup:30790]]",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-SAN-11.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 29.0,
+     "unite": "effectif",
+     "ligne": "Parcours observés des néo-bacheliers inscrits en 2022 en première année de santé (chiffres nationaux, session 2024) : sur 100 inscrits en PASS ou LAS, 29 admis en un an ; parmi les 71 non admis, 18 po",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-SAN-13.0",
+   "reecrit": true,
+   "autres_declencheurs": [
+    "nombres_cites"
+   ],
+   "chiffres": [
+    {
+     "valeur": 1070.0,
+     "unite": "eur",
+     "ligne": "- Croix Rouge de Lens [[psup:23149]], privé, à 39 km : 16 % ; 2 910 € sur le cycle en 2026 (1 070 € la 1re année, 920 € par an ensuite, pour les publics éligibles à la participation de la région Hauts",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": {
+      "resultat": 1455.0,
+      "operation": "psup:23149 cout.scolarite_total_eur/2",
+      "famille": "quotient_annees",
+      "niveau": "arrondi"
+     }
+    },
+    {
+     "valeur": 920.0,
+     "unite": "eur",
+     "ligne": "- Croix Rouge de Lens [[psup:23149]], privé, à 39 km : 16 % ; 2 910 € sur le cycle en 2026 (1 070 € la 1re année, 920 € par an ensuite, pour les publics éligibles à la participation de la région Hauts",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 1070.0,
+     "unite": "eur",
+     "ligne": "- Croix Rouge de Tourcoing [[psup:23131]], privé, à 2 km de chez toi : 14 % ; 3 085 € sur le cycle en 2026 (1 070 € la 1re année, 920 € les deux suivantes).",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": {
+      "resultat": 1455.0,
+      "operation": "psup:23149 cout.scolarite_total_eur/2",
+      "famille": "quotient_annees",
+      "niveau": "arrondi"
+     }
+    },
+    {
+     "valeur": 920.0,
+     "unite": "eur",
+     "ligne": "- Croix Rouge de Tourcoing [[psup:23131]], privé, à 2 km de chez toi : 14 % ; 3 085 € sur le cycle en 2026 (1 070 € la 1re année, 920 € les deux suivantes).",
+     "faux_releve": null,
+     "correspondance": null,
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-SAN-15.0",
+   "reecrit": true,
+   "autres_declencheurs": [
+    "mal_nommes",
+    "F4_niveau"
+   ],
+   "chiffres": [
+    {
+     "valeur": 60.0,
+     "unite": "frac~:1",
+     "ligne": "- Insertion du BTS Jean Jaurès (promotions 2023-2024) : 6 diplômés sur 10 en emploi 6 mois après, 8 sur 10 à 12 mois ; 29 % poursuivent leurs études.",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 61.91,
+      "operation": "psup:15945 candidats_classes@2025/voeux_phase_principale@2023",
+      "famille": "ratio",
+      "niveau": "exact"
+     },
+     "temoin_x1_37": {
+      "resultat": 79.81,
+      "operation": "psup:15945 candidats_ont_postule@2025/(candidats_ont_postule@2025+candidats_ont_pu_recevoir_une_proposition@2025)",
+      "famille": "ratio",
+      "niveau": "exact"
+     }
+    }
+   ]
+  },
+  {
+   "tour": "V-SAN-16.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 2022.0,
+     "unite": "effectif",
+     "ligne": "Part des néo-bacheliers inscrits en 2022 admis en 2e année d'une filière de santé, en un ou deux ans (national, session 2024) :",
+     "faux_releve": "annee_lue_comme_effectif",
+     "correspondance": null,
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-SAN-21.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 77.0,
+     "unite": "effectif",
+     "ligne": "Non — le taux d'accès n'est pas ta chance d'être admis. Il mesure la part des candidats qui ont reçu une proposition : sur le PASS option Physique (Génie civil) de Limoges [[psup:31766]], 77 candidats",
+     "faux_releve": "sur_100_lu_comme_effectif",
+     "correspondance": null,
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-MAT-02.1",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 80.0,
+     "unite": "frac~:tous",
+     "ligne": "- Les admis étaient tous en bac général, et tous avec une mention au bac : 8 sur 10 avec bien ou très bien.",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 82.33,
+      "operation": "psup:19164 candidats_ont_postule@2025/(candidats_ont_postule@2025+insertion_nationale_sortants)",
+      "famille": "ratio",
+      "niveau": "exact"
+     },
+     "temoin_x1_37": {
+      "resultat": 111.08,
+      "operation": "psup:19164 voeux_phase_principale@2023/voeux_phase_principale@2024",
+      "famille": "ratio",
+      "niveau": "exact"
+     }
+    }
+   ]
+  },
+  {
+   "tour": "V-MAT-03.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 1400.0,
+     "unite": "effectif",
+     "ligne": "- Portail MIASHS – Mathématiques, économie, finances [[psup:7044]] : 140 places, taux d'accès 82 % ; près de 1400 candidats ont postulé.",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 1396.0,
+      "operation": "psup:7044 candidats_ont_postule@2025",
+      "famille": "arrondi_seul",
+      "niveau": "arrondi"
+     },
+     "temoin_x1_37": null
+    },
+    {
+     "valeur": 400.0,
+     "unite": "effectif",
+     "ligne": "- MIASHS – parcours Sciences cognitives [[psup:7089]] : 65 places, taux d'accès 91 % ; environ 400 candidats.",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 387.0,
+      "operation": "psup:7089 candidats_ont_postule@2025",
+      "famille": "arrondi_seul",
+      "niveau": "arrondi"
+     },
+     "temoin_x1_37": null
+    }
+   ]
+  },
+  {
+   "tour": "V-MAT-09.0",
+   "reecrit": true,
+   "autres_declencheurs": [],
+   "chiffres": [
+    {
+     "valeur": 79.0,
+     "unite": "effectif",
+     "ligne": "- Emploi salarié en France 12 mois après le diplôme (promotion 2024) : près de 8 diplômés sur 10 ; 83 % à 18 mois. Sur 79 diplômés, 58 étaient sortis des études et 21 poursuivaient.",
+     "faux_releve": null,
+     "correspondance": {
+      "resultat": 79.0,
+      "operation": "mm:1601962N73AH insertion.effectif_sortants+mm:1601962N73AH insertion.effectif_poursuivants",
+      "famille": "somme",
+      "niveau": "exact"
+     },
+     "temoin_x1_37": null
+    }
+   ]
+  }
+ ]
+}

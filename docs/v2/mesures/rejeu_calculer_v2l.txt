@@ -1,0 +1,164 @@
+{
+ "annee_lue_comme_effectif": 2,
+ "arrondi_seul_arrondi": 4,
+ "difference_exact": 1,
+ "non_adosses": 40,
+ "produit_arrondi": 2,
+ "quotient_annees_arrondi": 1,
+ "quotient_annees_exact": 1,
+ "ratio_exact": 3,
+ "reconstruction_ratee": 0,
+ "reecritures_evitees": 5,
+ "reecritures_evitees_avec_difference_et_faux_releves": 7,
+ "sans_correspondance": 19,
+ "somme_arrondi": 3,
+ "somme_exact": 2,
+ "sur_100_lu_comme_effectif": 2,
+ "temoin_coincidence_calculer": 8,
+ "tours_avec_non_adosses": 22,
+ "tours_reecrits": 30
+}
+{
+ "familles": {
+  "texte_source": 11,
+  "calculer": 7,
+  "arrondi_valeur": 6,
+  "faux_releve": 5,
+  "fraction_hors_regle": 4,
+  "fraction_denominateur": 4,
+  "difference": 2,
+  "procedure": 1
+ },
+ "controles": {
+  "texte_source_retrouves": 11,
+  "calculer_recalcules": 7,
+  "faux_releves_reconnus": 5
+ },
+ "tours_reecrits": 30,
+ "tours_reecrits_par_chiffres": 21,
+ "scenarios": {
+  "calculer seul": {
+   "chiffres_gardes": 7,
+   "reecritures_evitees": 3,
+   "tours": [
+    "V-INF-10.0",
+    "V-MAT-02.1",
+    "V-MAT-09.0"
+   ],
+   "amputations_sans_reecriture_evitees": []
+  },
+  "calculer + difference": {
+   "chiffres_gardes": 9,
+   "reecritures_evitees": 3,
+   "tours": [
+    "V-INF-10.0",
+    "V-MAT-02.1",
+    "V-MAT-09.0"
+   ],
+   "amputations_sans_reecriture_evitees": []
+  },
+  "calculer + texte_source structuré": {
+   "chiffres_gardes": 18,
+   "reecritures_evitees": 3,
+   "tours": [
+    "V-INF-10.0",
+    "V-MAT-02.1",
+    "V-MAT-09.0"
+   ],
+   "amputations_sans_reecriture_evitees": []
+  },
+  "calculer + faux relevés corrigés": {
+   "chiffres_gardes": 12,
+   "reecritures_evitees": 6,
+   "tours": [
+    "V-INF-10.0",
+    "V-MAT-02.1",
+    "V-MAT-09.0",
+    "V-SAN-11.0",
+    "V-SAN-16.0",
+    "V-SAN-21.0"
+   ],
+   "amputations_sans_reecriture_evitees": [
+    "V-SAN-09.0"
+   ]
+  },
+  "calculer + texte_source + faux relevés": {
+   "chiffres_gardes": 23,
+   "reecritures_evitees": 6,
+   "tours": [
+    "V-INF-10.0",
+    "V-MAT-02.1",
+    "V-MAT-09.0",
+    "V-SAN-11.0",
+    "V-SAN-16.0",
+    "V-SAN-21.0"
+   ],
+   "amputations_sans_reecriture_evitees": [
+    "V-SAN-09.0"
+   ]
+  },
+  "toutes les familles sauf procedure": {
+   "chiffres_gardes": 39,
+   "reecritures_evitees": 14,
+   "tours": [
+    "V-INF-03.0",
+    "V-INF-05.0",
+    "V-INF-10.0",
+    "V-INF-11.0",
+    "V-INF-14.1",
+    "V-INF-19.1",
+    "V-MAT-02.1",
+    "V-MAT-03.0",
+    "V-MAT-09.0",
+    "V-SAN-08.0",
+    "V-SAN-10.0",
+    "V-SAN-11.0",
+    "V-SAN-16.0",
+    "V-SAN-21.0"
+   ],
+   "amputations_sans_reecriture_evitees": [
+    "V-SAN-09.0"
+   ]
+  }
+ }
+}
+V-INF-01.0   R       3.0 effectif     aucune                                                                           | - Un filet de sécurité existe avec la licence, pas avec le BUT : sans réponse positive apr
+V-INF-03.0   R      90.0 frac~:tous   aucune                                                                           | - BTS SIO, La Salle, Rennes (privé) [[psup:4694]] : 33 places, 93 candidats seulement, tau
+V-INF-05.0   R   10400.0 eur          aucune                                                                           | - EPITA, trois entrées bac+3 : 95 places, 59 % [[psup:48340]] ; 30 places, 27 % [[psup:443
+V-INF-05.0   R     280.0 eur          somme/arrondi psup:23855 cout.cvec_eur+psup:23855 cout.droits_inscription_ = 283.0 | En une ligne : la fac coûte environ 280 € par an mais filtre fort à Créteil ; le privé pro
+V-INF-05.0   R   10400.0 eur          aucune                                                                           | En une ligne : la fac coûte environ 280 € par an mais filtre fort à Créteil ; le privé pro
+V-INF-05.0   R       1.0 effectif     difference/exact |psup:48340 candidats_classes@2025 - psup:48340 candidats_on = 1.0 | Ton intuition est à l'envers : en 2025, la plus filtrante des trois, c'est la licence d'in
+V-INF-05.1   R     850.0 eur          produit/arrondi 3x(cout.cvec_eur+cout.droits_inscription_eur) = 849.0            | Sur 5 ans, je n'ai de coût publié que les 3 premières années des écoles — et elles coûtent
+V-INF-05.1   R   10400.0 eur          aucune                                                                           | - EPITA [[psup:48341]] : 30 260 € le cycle bac+3 (tarif 2024) — 10 400 € en 1re année, 9 9
+V-INF-05.1   R    9900.0 eur          aucune                                                                           | - EPITA [[psup:48341]] : 30 260 € le cycle bac+3 (tarif 2024) — 10 400 € en 1re année, 9 9
+V-INF-05.1   R    8500.0 eur          aucune                                                                           | - Efrei [[psup:30824]] : 26 500 € le cycle bac+3 (tarif 2025) — 8 500 € en 1re et 2e année
+V-INF-05.1   R    9500.0 eur          aucune                                                                           | - Efrei [[psup:30824]] : 26 500 € le cycle bac+3 (tarif 2025) — 8 500 € en 1re et 2e année
+V-INF-05.1   R     850.0 eur          produit/arrondi 3x(cout.cvec_eur+cout.droits_inscription_eur) = 849.0            | - Licence info UPEC [[psup:23855]] : 178 € de droits + 105 € de CVEC par an (2026-2027), s
+V-INF-05.1   R   25000.0 eur          aucune                                                                           | - Sur les seules 3 années publiées : plus de 25 000 € d'écart avec l'Efrei, près de 30 000
+V-INF-05.1   R   30000.0 eur          arrondi_seul/arrondi psup:48341 cout.scolarite_total_eur = 30260.0               | - Sur les seules 3 années publiées : plus de 25 000 € d'écart avec l'Efrei, près de 30 000
+V-INF-10.0   R      84.0 pct          somme/exact psup:36041 part_acces_general@2025+psup:36041 part_femmes@20 = 84.0  | - Au BUT : 84 % des admis 2025 avaient une mention au bac (seuls 16 % sans mention), et la
+V-INF-11.0   R    3000.0 effectif     somme/arrondi psup:2701 candidats_classes@2025+psup:2701 candidats_ont_pu_ = 3008.0 | - Aix-en-Provence [[psup:2701]] : 108 places, près de 3 000 candidats, 1 candidat sur 4 a 
+V-INF-11.0   R    1500.0 effectif     somme/arrondi psup:2815 candidats_ont_choisi_d_integrer@2025+psup:2815 can = 1533.0 | - Arles [[psup:2815]] : 56 places, environ 1 500 candidats, près d'1 candidat sur 2 a reçu
+V-INF-13.0   R       1.0 effectif     aucune                                                                           | - Taux d'accès (part des candidats ayant reçu une proposition, phase principale) : 19 % en
+V-INF-13.0   R       1.0 effectif     aucune                                                                           | - Taux d'accès : 24 % en 2023, 18 % en 2024, 14 % en 2025 — environ 1 candidat sur 7.
+V-INF-14.1   R    2700.0 eur          arrondi_seul/arrondi mm:1501481VA2R1 insertion.salaire_median_net_12m_eur = 2690.0 | Il n'existe pas de salaire national du MIAGE dans mes sources : le salaire se lit universi
+V-INF-19.1   R 66.66666666666667 frac~:1      ratio/exact psup:5482 insertion_nationale_sortants/candidats_classes@202 = 68.35 | - La moitié à deux tiers des diplômés poursuivent ensuite leurs études (50 à 64 %, cumul 2
+V-INF-21.0   R      85.0 effectif     sur_100_lu_comme_effectif                                                        | - Le taux d'accès n'est pas ta chance d'être admis : il dit juste que 85 candidats sur 100
+V-SAN-04.0   R     770.0 eur          quotient_annees/exact psup:23250 cout.scolarite_total_eur/3 = 770.0              | - Croix-Rouge (privé) : 2 310 € pour le cycle, soit 770 € par an.
+V-SAN-08.0   R   12000.0 eur          quotient_annees/arrondi psup:26071 cout.scolarite_total_eur/3 = 11780.0          | Oui, l'ISRP est nettement moins sélective que la Sorbonne — mais c'est un institut privé à
+V-SAN-08.0   R       1.0 effectif     aucune                                                                           | - Sorbonne [[psup:26280]] : 1 500 candidats pour 120 places, 14 % de taux d'accès — 1 cand
+V-SAN-09.0   -    2022.0 effectif     annee_lue_comme_effectif                                                         | Part des néo-bacheliers inscrits en 2022 admis en 2e année d'une filière de santé en un ou
+V-SAN-10.0   R    1300.0 places       aucune                                                                           | Soit environ 1 300 places au total : l'entrée en 1re année, surtout via l'option Sciences,
+V-SAN-10.0   R      80.0 frac~:0      aucune                                                                           | - option Sciences : 850 places, 8 candidats sur 10 ont reçu une proposition [[psup:30790]]
+V-SAN-11.0   R      29.0 effectif     aucune                                                                           | Parcours observés des néo-bacheliers inscrits en 2022 en première année de santé (chiffres
+V-SAN-13.0   R    1070.0 eur          aucune                                                                           | - Croix Rouge de Lens [[psup:23149]], privé, à 39 km : 16 % ; 2 910 € sur le cycle en 2026
+V-SAN-13.0   R     920.0 eur          aucune                                                                           | - Croix Rouge de Lens [[psup:23149]], privé, à 39 km : 16 % ; 2 910 € sur le cycle en 2026
+V-SAN-13.0   R    1070.0 eur          aucune                                                                           | - Croix Rouge de Tourcoing [[psup:23131]], privé, à 2 km de chez toi : 14 % ; 3 085 € sur 
+V-SAN-13.0   R     920.0 eur          aucune                                                                           | - Croix Rouge de Tourcoing [[psup:23131]], privé, à 2 km de chez toi : 14 % ; 3 085 € sur 
+V-SAN-15.0   R      60.0 frac~:1      ratio/exact psup:15945 candidats_classes@2025/voeux_phase_principale@202 = 61.91 | - Insertion du BTS Jean Jaurès (promotions 2023-2024) : 6 diplômés sur 10 en emploi 6 mois
+V-SAN-16.0   R    2022.0 effectif     annee_lue_comme_effectif                                                         | Part des néo-bacheliers inscrits en 2022 admis en 2e année d'une filière de santé, en un o
+V-SAN-21.0   R      77.0 effectif     sur_100_lu_comme_effectif                                                        | Non — le taux d'accès n'est pas ta chance d'être admis. Il mesure la part des candidats qu
+V-MAT-02.1   R      80.0 frac~:tous   ratio/exact psup:19164 candidats_ont_postule@2025/(candidats_ont_postule = 82.33 | - Les admis étaient tous en bac général, et tous avec une mention au bac : 8 sur 10 avec b
+V-MAT-03.0   R    1400.0 effectif     arrondi_seul/arrondi psup:7044 candidats_ont_postule@2025 = 1396.0               | - Portail MIASHS – Mathématiques, économie, finances [[psup:7044]] : 140 places, taux d'ac
+V-MAT-03.0   R     400.0 effectif     arrondi_seul/arrondi psup:7089 candidats_ont_postule@2025 = 387.0                | - MIASHS – parcours Sciences cognitives [[psup:7089]] : 65 places, taux d'accès 91 % ; env
+V-MAT-09.0   R      79.0 effectif     somme/exact mm:1601962N73AH insertion.effectif_sortants+mm:1601962N73AH  = 79.0  | - Emploi salarié en France 12 mois après le diplôme (promotion 2024) : près de 8 diplômés 
