@@ -381,6 +381,11 @@
    "lot_v2:REP-03.0",
    "lot_v2:REP-04.0"
   ],
+  "tolerance": {
+   "meta": 3,
+   "tirets_longs_du_modele": 3,
+   "clairiere_citee": 0
+  },
   "tenu": false
  },
  "D8": {
@@ -438,7 +443,7 @@
     8,
     false
    ],
-   "C5_tableau_sur_comparaisons": [
+   "C5_tableau_vu_sur_comparaisons": [
     "0/29",
     false
    ]
@@ -446,7 +451,7 @@
   "atteintes": 0,
   "quatre_sur_cinq": false,
   "seuil_C3": 25,
-  "C5_comparaisons_ou_l_eleve_voit_un_tableau": "0/29",
+  "C5_texte_publie_a_cote": "0/29",
   "resume_candidat": {
    "n": 79,
    "robustes": {

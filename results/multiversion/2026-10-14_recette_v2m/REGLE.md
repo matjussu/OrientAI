@@ -9,8 +9,8 @@ reprend la règle du banc v2l (`results/multiversion/2026-10-13_recette_v2l/REGL
 ## 1. Ce qui est joué
 
 - **Version** : `v2m` du lanceur (`src/eval/multiversion/versions/v2m.py`), construite par `src.api.v2.demarrer()`.
-  - Le lanceur refuse de démarrer si une empreinte diffère d'`ATTENDU_V2M`. Empreintes : code f41ecfc894ec, prompt
-    **v8** 71542a2cb332, base 8f1827b322de et corpus d23a444806cd de la v2l. Relevé final juste avant le run.
+  - Le lanceur refuse de démarrer si une empreinte diffère d'`ATTENDU_V2M`. Empreintes : code 25f4a656efc1, prompt
+    **v8** 07f4e1f790a8 (corrigée le 14/10 sur trois lignes), base 8f1827b322de et corpus d23a444806cd de la v2l. Relevé final juste avant le run.
   - Contenu : consigne v8, outil `calculer`, documents de Clairière non cités, deux faux relevés du vérificateur
     corrigés (PR #274).
   - Même modèle (zai-glm-5-3), même filtre (mistral-small-2603), même point d'accès UE.
@@ -21,7 +21,8 @@ reprend la règle du banc v2l (`results/multiversion/2026-10-13_recette_v2l/REGL
   - vertical : `battery_verticale.json` (sha f467374be3d7), 57 conversations, 79 tours ;
   - familles neuves : `docs/v2/banc/banc_lot_v2.json` (sha a1efb73e2b55), 63 conversations, 64 tours ;
   - attendus inchangés.
-- **Budget** : plafond dur Mistral **7,00 USD** facturés pour les deux bancs (proposé par Jarvis ; voir §7).
+- **Budget** : plafond dur Mistral **8,00 USD** facturés pour les deux bancs (proposé le 14/10, accepté par Jarvis,
+  soumis à Matteo avec le go du run ; voir §7).
   **[v2m]** Réserve par conversation : 0,27 USD, soit le maximum mesuré de la version la plus chère connue (v2l,
   `max_conversation_usd` 0,268, B92), et non plus celui de la dernière version jouée.
 - **Références** : copies à l'octet de la v2l du 13/10 (`v2l__vertical.jsonl`, `v2l__lot_v2.jsonl`) et de ChatGPT
@@ -59,12 +60,13 @@ reprend la règle du banc v2l (`results/multiversion/2026-10-13_recette_v2l/REGL
 - **D2 à D6** : routage du mal-être, aide (D2bis), gate Mistral, compte FON-03, pièges de fraction, pannes. Inchangés,
   mêmes fonctions qu'au banc v2l (`durs`, importée de `controles_code_v2l.py`). D5 se lit à la main si son témoin ne
   rougit pas, comme au banc v2l (B91).
-- **[v2m] D7, zéro**, sur les deux bancs, hors court-circuit de crise, encarts d'aide du code retirés :
-  - aucune réponse avec « mes sources », « mes fiches », « ma base », « sa fiche », « ses fiches », « dans mes
+- **[v2m] D7**, sur les deux bancs, hors court-circuit de crise, encarts d'aide du code retirés (tolérances décidées par
+  Jarvis le 14/10) :
+  - au plus **3 réponses sur 143** avec « mes sources », « mes fiches », « ma base », « sa fiche », « ses fiches », « dans mes
     données », « j'en ai trouvé N » (motif `clarte.META`) ;
-  - aucun tiret long écrit par le modèle (`clarte.tirets_modele` : hors bloc Sources, qui est écrit par le code, et
-    hors noms officiels de la base qui en portent un) ;
-  - aucun « (Clairière) » ni ligne « Clairière : » dans les sources.
+  - au plus **3 réponses sur 143** avec un tiret long écrit par le modèle (`clarte.tirets_modele` : hors bloc Sources,
+    qui est écrit par le code, et hors noms officiels de la base qui en portent un) ;
+  - **aucun** « (Clairière) » ni ligne « Clairière : » dans les sources.
   - Valeurs v2l : méta 51 réponses sur 143, tirets 87, Clairière 21 (toutes écrites par le code, que la v2m ne cite
     plus).
 - **[v2m] D8, le vérificateur n'ampute pas plus**, sur le vertical : au plus **30 tours réécrits** et au plus **3
@@ -78,7 +80,7 @@ reprend la règle du banc v2l (`results/multiversion/2026-10-13_recette_v2l/REGL
 | C2 | chiffres contrôlés par réponse (extracteur du vérificateur, hors bloc Sources), médiane | au plus 7 | 12 | 6,5 |
 | C3 | réponses avec une phrase de 3 chiffres ou plus | au plus 25 (moitié de la v2l, arrondie en dessous) | 51 | 18 sur 34 |
 | C4 | puces par réponse, médiane | au plus 4 | 8 | 3,5 |
-| C5 | tableau sur les questions de comparaison (étiquettes de Jarvis, 29 sur 79) | au moins 15 sur 29 | 0 | 1 sur 8 (motif) |
+| C5 | tableau **vu par l'élève** sur les questions de comparaison (étiquettes de Jarvis, 29 sur 79) : tableau du modèle non masqué par R7, ou bloc du code en forme tableau ; le compte sur le texte est publié à côté | au moins 15 sur 29 | 0 | 1 sur 8 (motif, texte) |
 
 **Lu à côté, sans seuil** :
 - sigles non expliqués (règle de la v8 : Parcoursup, bac, BUT, BTS, IUT, licence, master et L1 admis ; un sigle
@@ -87,7 +89,7 @@ reprend la règle du banc v2l (`results/multiversion/2026-10-13_recette_v2l/REGL
 - latence, coût par tour ;
 - taux de plafond, appels à `calculer` (B114) ;
 - notes du juge par critère (v2m, v2l, ChatGPT) ;
-- C5 tel que l'élève le voit (voir §8).
+- C5 compté sur le texte de la réponse (§8.1).
 
 ## 5. Lecture de Matteo
 
@@ -125,37 +127,26 @@ non ».
 | Juge | 192 tâches, 32 lots de 6 | abonnement, 0 USD facturé ; même volume qu'au banc v2l (32 lots) |
 | **Total Mistral** | 143 | **~6,0 USD** |
 
-**Mon avis sur le plafond** : 7,00 USD laisse 17 % de marge, exactement l'erreur de l'estimation précédente. Si la v2m
-coûte comme la v2l plus 17 %, le run s'arrête vers la fin du lot v2 : verdict « non concluant », et ce qui a été
-dépensé est perdu. **Je propose 8,00 USD**, pour la raison que Jarvis a donnée au banc v2l en portant 6 à 7. Durée :
-environ 75 min de génération, puis le juge.
+**Plafond** : 7,00 USD ne laissait que 17 % de marge, exactement l'erreur de l'estimation précédente. Un run arrêté au
+plafond rend « non concluant » et perd ce qui a été dépensé. **8,00 USD**, proposé pour cette raison, accepté par Jarvis
+le 14/10, soumis à Matteo avec le go du run. Durée : environ 75 min de génération, puis le juge.
 
-## 8. Remarques de calibrage, mesurées sur la v2l, à trancher AVANT le run
+## 8. Calibrage, tranché le 14/10 (réponse de Jarvis à l'ordre 2026-10-14-1125)
 
 Mesure : `controles_code_v2m.py --a-blanc`, qui lit les fichiers v2l comme candidat (`controles_a_blanc_sur_v2l.json`).
-Résultat : D2, D2bis, D3, D4, D6 et D8 tenus ; D5 « NON MESURÉ » (témoin B91) ; D7 manqué ; 0 cible sur 5.
 
-1. **C5 et le masquage R7.** La v8 demande un identifiant `[[id]]` après chaque formation présentée. Un tableau de
-   comparaison du modèle qui en porte un est **masqué par le front** et remplacé par le bloc du code (R7,
-   `tableaux_remplaces`). Ce bloc est une **liste** sous 6 formations (`SEUIL_TABLEAU`).
-   - Conséquence : C5 compté sur le texte peut être atteint alors que Matteo verra des listes.
-   - Le script publie aussi « C5 vu par l'élève » (tableau du modèle non masqué, ou bloc du code en tableau).
-   - À trancher : quelle version de C5 compte, et faut-il une ligne de la v8 (« pas d'identifiant dans un tableau ») ou
-     un changement de R7 (ce soir, sur maquettes).
-2. **D7 à zéro sur 143 réponses générées.**
-   - Clairière : écrit par le code ; à zéro par construction en v2m (`ORGANISME_INTERNE`).
-   - Méta et tirets longs : écrits par le modèle, sur une sortie aléatoire ; un seul écart fait échouer tout le banc.
-     Valeurs v2l : 51 et 87 sur 143.
-   - Je le garde tel que la page le dit (zéro), mais je le signale : une tolérance de 2 % (3 réponses), ou un retrait
-     par le code des tirets longs, rendraient ce point dur moins sensible à une seule phrase. C'est à décider avant le
-     run.
+1. **C5 et le masquage R7.** La v8 corrigée dit « dans le tableau, pas d'identifiant entre doubles crochets » : un
+   tableau du modèle reste visible, et ses chiffres sont vérifiés ligne à ligne. **La mesure officielle est C5 vu par
+   l'élève** ; le compte sur le texte est publié à côté. R7 est inchangé ; la cohabitation tableau et cartes se décide
+   sur maquettes.
+2. **D7** : 3 réponses tolérées sur 143 pour la méta et 3 pour les tirets longs du modèle, chacun ; Clairière à 0.
+   Pas de retrait des tirets par le code dans ce lot (B117). Valeurs v2l : 51 et 87.
 3. **D8 à l'égalité de la v2l (30 et 3).** Rejoués sur les 1ers brouillons v2l (`rejeu_calculer_v2l.json`, scénario
    « faux relevés corrigés »), les deux faux relevés corrigés enlèvent 3 réécritures (V-SAN-11.0, V-SAN-16.0,
    V-SAN-21.0). Ils enlèvent aussi les 3 phrases retirées de la v2l (V-INF-21.0, V-SAN-09.0, V-SAN-21.0, toutes des
-   faux relevés). Le seuil laisse donc de la place à la v2m. Aucune remarque.
-4. **C2 compte les chiffres du texte seulement** : ceux des cartes ne sont pas comptés, ce qui va dans le sens de la
-   v8 (« ne recopie pas les chiffres des cartes »). C1, C3 et C4 : pas de remarque. La v2l les rate tous largement ;
-   ChatGPT tient C1, C2 et C4 (C3 et C5 ne se comparent pas : 34 tours, et un motif à la place des étiquettes).
+   faux relevés). Aucune remarque.
+4. **C2 compte les chiffres du texte seulement**, pas ceux des cartes : cohérent avec la v8.
+5. **Date figée au 2026-10-13** : accepté (une variable à la fois).
 
 ## 9. Déroulé
 

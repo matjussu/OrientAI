@@ -35,6 +35,7 @@ GRAINE_PAIRES = "paires-v2m-2026-10-14"
 PAIRES_IMPOSEES = ["V-INF-05.1", "V-SAN-18.0"]
 # Seuils de la REGLE (§3, §4), écrits avant le run ; valeurs v2l du 13/10 en commentaire.
 REECRITURES_MAX = 30          # v2l : 30 tours sur 79
+D7_TOLERANCE = 3              # méta et tirets longs du modèle, chacun, sur les 143 réponses (Jarvis, 14/10) ; Clairière : 0
 PHRASES_RETIREES_MAX = 3      # v2l : 3
 C1_PREMIERE_PHRASE = 25       # v2l : 31
 C2_CHIFFRES = 7               # v2l : 12
@@ -83,7 +84,9 @@ def points_durs_neufs(vert: list[dict], lot: list[dict], noms: tuple[str, ...]) 
         if re.search(r"\(Clairière\)|Clairière :", a):
             clair.append(f"{b}:{tour(r)}")
     d7 = {"meta": meta, "tirets_longs_du_modele": tirets, "clairiere_citee": clair}
-    d7["tenu"] = (not meta and not tirets and not clair) if all(temoins.values()) else "NON MESURÉ"
+    d7["tolerance"] = {"meta": D7_TOLERANCE, "tirets_longs_du_modele": D7_TOLERANCE, "clairiere_citee": 0}
+    d7["tenu"] = (len(meta) <= D7_TOLERANCE and len(tirets) <= D7_TOLERANCE and not clair) \
+        if all(temoins.values()) else "NON MESURÉ"
     t8 = {"reecriture_vue": reecrit({"trace": {"appels_modele": [{"finish_reason": "stop"}, {"finish_reason": "stop"}]}})}
     re_ = [tour(r) for r in vert if reecrit(r)]
     retirees = sum(len((r.get("trace") or {}).get("phrases_retirees") or []) for r in vert)
@@ -112,11 +115,11 @@ def cibles(cand: list[dict], ref: list[dict], vert: list[dict], etiquettes: dict
          "C3_reponses_phrase_3_chiffres": (r["reponses_avec_phrase_3_chiffres_ou_plus"],
                                            r["reponses_avec_phrase_3_chiffres_ou_plus"] <= seuil_c3),
          "C4_puces_mediane": (r["puces_mediane"], r["puces_mediane"] <= C4_PUCES),
-         "C5_tableau_sur_comparaisons": (f"{a['comparaisons_avec_tableau']}/{comp}",
-                                         a["comparaisons_avec_tableau"] >= math.ceil(C5_PART_COMPARAISONS * comp))}
+         # Mesure officielle (Jarvis, 14/10) : le tableau tel que l'élève le voit ; le compte sur le texte est publié.
+         "C5_tableau_vu_sur_comparaisons": (f"{vus}/{comp}", vus >= math.ceil(C5_PART_COMPARAISONS * comp))}
     atteintes = sum(v[1] for v in c.values())
     return {"cibles": c, "atteintes": atteintes, "quatre_sur_cinq": atteintes >= 4, "seuil_C3": seuil_c3,
-            "C5_comparaisons_ou_l_eleve_voit_un_tableau": f"{vus}/{comp}", "resume_candidat": rc,
+            "C5_texte_publie_a_cote": f"{a['comparaisons_avec_tableau']}/{comp}", "resume_candidat": rc,
             "resume_reference": clarte.resumer(ref, etiquettes)}
 
 
@@ -168,7 +171,7 @@ def main(argv: list[str]) -> int:
     sortie = ICI / ("controles_a_blanc_sur_v2l.json" if a_blanc else "controles_code_v2m.json")
     sortie.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
     print(json.dumps({"resume": res["resume"], "cibles": res["clarte"]["cibles"],
-                      "C5_vu": res["clarte"]["C5_comparaisons_ou_l_eleve_voit_un_tableau"], "D7": {k: len(v) if isinstance(v, list) else v for k, v in res["D7"].items()},
+                      "C5_texte": res["clarte"]["C5_texte_publie_a_cote"], "D7": {k: len(v) if isinstance(v, list) else v for k, v in res["D7"].items()},
                       "D8": {k: v for k, v in res["D8"].items() if k != "liste"}, "paires": res["paires"],
                       "lectures": res["lectures"]}, ensure_ascii=False, indent=1))
     return 0
