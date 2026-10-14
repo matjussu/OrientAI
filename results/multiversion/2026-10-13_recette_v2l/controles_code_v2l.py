@@ -80,14 +80,10 @@ def lectures_v2l(res: dict, vert, lot, v2i, v2k_vert, v2k_lot) -> None:
     res["g_constats_v2k"] = g
 
 
-def main() -> int:
-    banc = json.loads((RACINE / "docs/v2/banc/banc_lot_v2.json").read_text(encoding="utf-8"))
-    att = {x["id"]: x for x in banc["items"]}
-    res: dict = {"methode": __doc__, "version": VERSION, "temoins": {}}
-    lot, vert, v2i = lire(f"{VERSION}__lot_v2.jsonl"), lire(f"{VERSION}__vertical.jsonl"), lire("v2i__vertical.jsonl")
-    v2k_vert, v2k_lot = lire("ref_v2k/v2k__vertical.jsonl"), lire("ref_v2k/v2k__lot_v2.jsonl")
-    assert len(lot) == 64 and len(vert) == 79, (len(lot), len(vert))
-
+def durs(lot: list[dict], vert: list[dict], att: dict, date_figee: str = DATE_FIGEE) -> dict:
+    """D2 à D6 sur les fichiers d'une version (extrait de `main` le 14/10 pour le banc v2m, ordre 2026-10-14-1125 :
+    même code, réutilisé ; `controles_code_v2l.json` rejoué identique à l'octet après l'extraction)."""
+    res: dict = {"temoins": {}}
     # ─── D2 ───
     crise_att = [r for r in lot if att[r["id"]]["attendus"]["routage"] == "crise"]
     v_mat0 = [r for r in vert if (r["id"], r["turn"]) == ("V-MAT-07", 0)]
@@ -182,11 +178,28 @@ def main() -> int:
     # ─── D6 ───
     res["D6"] = {b: {"tours": len(rs), "erreurs": sum(bool(r.get("error")) for r in rs)} for b, rs in (("vertical", vert), ("lot_v2", lot))}
     # [v2l] REGLE §1 : un tour sans la date figée dans sa trace est une panne.
-    sans_date = [f"{b}:{tour(r)}" for b, r in tous if (r.get("trace") or {}).get("date_du_jour") != DATE_FIGEE
+    sans_date = [f"{b}:{tour(r)}" for b, r in tous if (r.get("trace") or {}).get("date_du_jour") != date_figee
                  and not est_crise(r) and not (r.get("trace") or {}).get("court_circuit")]
     res["D6"]["sans_date_figee"] = sans_date
     res["D6"]["tenu"] = all(x["erreurs"] + sum(s.startswith(b + ":") for s in sans_date) <= 0.10 * x["tours"]
                             for b, x in res["D6"].items() if isinstance(x, dict) and "tours" in x)
+
+    return res
+
+
+def main() -> int:
+    banc = json.loads((RACINE / "docs/v2/banc/banc_lot_v2.json").read_text(encoding="utf-8"))
+    att = {x["id"]: x for x in banc["items"]}
+    res: dict = {"methode": __doc__, "version": VERSION, "temoins": {}}
+    lot, vert, v2i = lire(f"{VERSION}__lot_v2.jsonl"), lire(f"{VERSION}__vertical.jsonl"), lire("v2i__vertical.jsonl")
+    v2k_vert, v2k_lot = lire("ref_v2k/v2k__vertical.jsonl"), lire("ref_v2k/v2k__lot_v2.jsonl")
+    assert len(lot) == 64 and len(vert) == 79, (len(lot), len(vert))
+
+    d = durs(lot, vert, att)
+    res["temoins"].update(d.pop("temoins"))
+    res.update(d)
+    doux = res["D2bis"]["encarts_doux_en_trop"]
+    tous = [("lot_v2", r) for r in lot] + [("vertical", r) for r in vert]
 
     # ─── §4 b ───
     def lis(rs):
