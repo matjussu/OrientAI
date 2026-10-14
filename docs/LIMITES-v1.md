@@ -10,10 +10,17 @@ Chaque chiffre porte sa trace. Abréviations des traces : **MESURE** = `docs/cou
 prod 9b47dad5f5e5, PR #260) ; **RECETTE** = `results/multiversion/2026-10-12_recette_v2i/RAPPORT.md` (PR #262) ;
 **B72** = `docs/couverture/b72/` (PR #264, #265) ; **BACKLOG** = `docs/couverture/BACKLOG.md`.
 
+> **Erratum du 13/10/2026** (décision de Matteo 12324, ordre 2026-10-13-1305) : ce document disait « 3 408
+> formations ». C'est la somme des trois domaines (559 + 1 409 + 1 440) ; or 63 masters sont rangés en principal à la
+> fois en maths et en informatique, et y comptaient deux fois. Les formations distinctes sont **3 345** (même base
+> 9b47dad5f5e5, vue `rangement_lu` ; mesure : `docs/v2/mesures/compte_fiche.txt` de la branche du lot v2). Le défaut a
+> été trouvé par le test qui confronte la fiche « Comment je fonctionne » de Claire à la base servie (Matteo 12283).
+> Rien d'autre ne change dans ce document.
+
 ## 1. Version courte (pour un lycéen ou un jury)
 
 1. Claire, l'IA de la plateforme Clairière, aide à s'orienter dans trois domaines : les maths, l'informatique et la santé.
-2. Elle connaît 3 408 formations de ces domaines, tirées de Parcoursup et de MonMaster, avec leurs chiffres publics (places, taux d'accès, insertion), surtout de 2023 à 2025.
+2. Elle connaît 3 345 formations de ces domaines, tirées de Parcoursup et de MonMaster, avec leurs chiffres publics (places, taux d'accès, insertion), surtout de 2023 à 2025.
 3. Ses chiffres viennent de sources officielles, qu'elle cite ; elle est conçue pour dire quand une donnée manque plutôt que de l'inventer, mais il lui arrive encore de généraliser sans appui.
 4. Pour une formation, elle cherche la suite d'études, au moins un métier et un chiffre d'insertion quand il en existe un : c'est réuni pour 88 % des formations de maths, 60 % en informatique et 93 % en santé.
 5. Les manques viennent surtout de données publiques absentes : aucun chiffre d'insertion publié pour 415 BTS d'informatique, pas d'information « accès santé » sur 80 fiches PASS et LAS.
@@ -27,8 +34,9 @@ prod 9b47dad5f5e5, PR #260) ; **RECETTE** = `results/multiversion/2026-10-12_rec
 
 ### 2.1 Ce que la v1 couvre
 
-- **Domaines** : maths, informatique, santé, par le rangement principal de chaque fiche. **3 408 fiches** : maths 559,
-  info 1 409, santé 1 440 (MESURE, section 3). La base en compte 3 945 en tout (Parcoursup 2 939, Parcoursup
+- **Domaines** : maths, informatique, santé, par le rangement principal de chaque fiche. **3 345 fiches distinctes** :
+  maths 559, info 1 409, santé 1 440 (MESURE, section 3), dont 63 masters rangés en principal à la fois en maths et en
+  info (voir l'erratum du 13/10 ci-dessous). La base en compte 3 945 en tout (Parcoursup 2 939, Parcoursup
   apprentissage 526, MonMaster 480 ; comptées sur la base 9b47dad5f5e5 le 13/10) ; les autres sont hors des trois domaines.
 - **Fiche complète** (définition du 07/10, `~/projets/_orientai-ref/couverture-2026-10-07/LOTS-et-definition.md`) :
   **S** au moins une suite sourcée (exigée pour CPGE, CUPGE, PASS, LAS, licences) ; **M** au moins un métier atteint
