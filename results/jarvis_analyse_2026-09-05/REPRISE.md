@@ -16,6 +16,48 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 14/10/2026, ~14h30 Paris : banc v2m2 PRÊT (ordre 2026-10-14-1400, Matteo 12456), RIEN LANCÉ, /clear attendu
+
+**Suite : après le /clear, attendre le session-resume de Jarvis avec « lance ». Puis la séquence ci-dessous, et STOP
+AVANT LE JUGE.** La prod sert toujours la v2l (déploiement `1cc32b76`), rien n'y a été touché.
+
+- **Ce qui s'est passé le 14/10** :
+  - banc v2m (tag `2026-10-14_recette_v2m`, 0ff0f526) : 143 tours, 4,51 USD, D7 manqué (méta 13, tirets 4) ;
+  - correctifs D7 (ordre 1310 : phrases du code sans méta, tirets normalisés par le code), rejoués sur ces sorties :
+    D7 toujours manqué, 5 méta du modèle (3 « ma base » dictés par les textes d'outils) ; juge préparé en 483c20de,
+    **abandonné, NE PAS LE LANCER** ;
+  - ordre 1400 : textes d'outils sans « ma base », consigne v8.1, banc rejoué une fois, juge une fois sur ce banc.
+- **Où** : worktree `~/projets/OrientIA-wt-v2m`, branche `feat/v2m-mecanismes-back`, poussée. **PR #274 NON mergée :
+  merger, c'est mettre la v2m en prod.** Dépôt PRIVATE.
+- **Empreintes attendues** (`ATTENDU_V2M`, canary `docs/prod/empreintes_attendues.json`) : version v2m, `src_v2_sha`
+  **bae969982e21**, prompt v8.1 **44fbc68928df** (`docs/cerveau/v2/prompt_conseiller_v8_1.txt`, à l'octet du brouillon
+  de Jarvis), base 8f1827b322de / 8b2cd7faadd4, corpus d23a444806cd. Témoin d'image (44750ead) :
+  `results/multiversion/2026-10-14_recette_v2m2/temoin_image_v2m2.txt`, 9 clés sur 9, `calculer` servi, tirets
+  normalisés, v2l refusée.
+- **Règle** : `results/multiversion/2026-10-14_recette_v2m2/REGLE.md` (celle du tag v2m, avenant §10 intégré dès le
+  départ, §0 = ce qui change) ; plafond 8,00 USD, **réserve 0,34**, date figée 2026-10-13, mêmes 10 paires, graine du
+  juge `recette-v2m2-2026-10-14`. Références copiées à l'octet ; sorties brutes du banc du matin dans `ref_v2m_banc1/`.
+- **Séquence, sur « lance » de Jarvis seulement** :
+  1. Vérifier la tête (`python -c "import src.api.v2 as v; print(v.sha_src_v2())"` rend bae969982e21), aucune
+     `ORIENTIA_SABOTAGE_*` ni `ORIENTIA_GATES_LEVES` dans l'environnement.
+  2. Générer, vertical puis lot v2, même tag :
+     ```
+     cd ~/projets/OrientIA-wt-v2m
+     railway run -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api \
+       env ORIENTIA_BASE_C_PATH=$PWD/data/processed/base_etape_c.sqlite ORIENTIA_V2_VERSION=v2m ORIENTIA_DATE_FIGEE=2026-10-13 \
+       ~/projets/OrientIA/.venv/bin/python -m src.eval.multiversion run --version v2m --banc vertical \
+       --tag 2026-10-14_recette_v2m2 --plafond-mistral 8.00 --reserve-mistral 0.34
+     ```
+     puis la même avec `--banc lot_v2` (script d'enchaînement du premier banc : arrêt au premier code non nul).
+  3. Contrôles gratuits : `~/projets/OrientIA/.venv/bin/python results/multiversion/2026-10-14_recette_v2m2/
+     controles_code_v2m2.py` ; D5 se relit à la main (témoin PIE-02 non discriminant, B91) ; publier aussi D7 au motif
+     d'origine. Rapport à Jarvis : tours, erreurs, coût facturé, `budget.json`, contrôles.
+  4. **STOP AVANT LE JUGE.** Au feu vert : gel (`GEL_JUGE.json`), puis `python -m src.eval.multiversion juger preparer
+     --tag 2026-10-14_recette_v2m2 --graine recette-v2m2-2026-10-14 --rubrique v2m --cartes-figees
+     results/multiversion/2026-10-14_recette_v2m2/cartes_lotC_2026-09-26.json` (192 tâches attendues).
+- **P6** : coupure (quota, API, plafond) = arrêt propre, rien de relancé sans Jarvis.
+- Ouverts, hors banc : B108, B113 et B115 (chiffres désignés), B116, lot front B94 et B95.
+
 ## 14/10/2026, ~13h25 Paris : v2m PRÊTE, GO DU BANC de Matteo (12446), RIEN LANCÉ, /clear demandé (Matteo 12447)
 
 **Suite : après le /clear, attendre le session-resume de Jarvis avec « lance ». Puis la séquence ci-dessous, et STOP

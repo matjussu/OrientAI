@@ -1,0 +1,15 @@
+Témoin d'image de la v2m2 (ordre 2026-10-14-1400), gratuit, joué le 14/10 vers 14h20 Paris. Aucun modèle, aucun réseau.
+
+Image : `git archive 44750ead` (code de l'ordre : textes d'outils sans « ma base », consigne v8.1), `docker build`, image
+sha256:142e55b56972, retirée après le témoin. Conteneur `--network none`, `MISTRAL_API_KEY=factice`, base v2j
+8f1827b322de et son manifeste montés en lecture seule en `/app/data/embeddings/base_c_20261013_v2j/`,
+`ORIENTIA_BASE_C_PATH` sur ce chemin (celui de la prod).
+
+1. Positif : `temoin_image.py health` (script du banc v2l, results/demo/2026-10-13-v2l-prod-temoins/) : 9 clés sur 9
+   égales à `docs/prod/empreintes_attendues.json` de la branche (v2m, prompt 44fbc68928df, src_v2_sha bae969982e21,
+   base 8f1827b322de / 8b2cd7faadd4, corpus d23a444806cd). /health : version v2m, prompt v8.1.
+2. Pipeline construit par `demarrer()` : catalogue terminé par suites, metiers, calculer ; `tirets_normalises` vrai ;
+   13 noms officiels à tiret lus dans la base montée. Consigne de l'image : la ligne « dis « sa fiche Parcoursup » (ou
+   MonMaster) » présente ; `outils.PERIMETRE_VIDE` sans « ma base ».
+3. Négatif : `ORIENTIA_V2_VERSION=v2l` sur la même image : refus, « ce n'est pas le cerveau mesuré : src_v2_sha =
+   bae969982e21 au lieu de d10e3f72768e ».
