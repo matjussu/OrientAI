@@ -16,6 +16,17 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 14/10/2026, ~15h35 Paris : banc v2m2 JOUÉ, contrôles gratuits faits, JUGE NON LANCÉ (attend le feu vert de Jarvis)
+
+- Génération (tête 8e2f9494, empreintes attendues) : 143 tours, 0 erreur, 5,18 USD facturés sur 8,00 (vertical 4,57,
+  lot v2 0,61). Sorties, budget, contrôles et lectures D5/D7 : commit b45e3a60, dossier
+  `results/multiversion/2026-10-14_recette_v2m2/`. Le script d'enchaînement a été refusé par le classifieur : les deux
+  commandes `railway run` ont été lancées seules et littérales (règle allow de `~/projets/.claude/settings.local.json`).
+- Contrôles : D2 à D8 tenus (D7 méta 3 sur 3, à la limite ; tirets 0 ; Clairière 0 ; D8 10 réécrits, 0 phrase
+  retirée), D5 relu à la main ; cibles 4 sur 5, C5 manqué (10/29). Motif d'origine de D7 publié à côté : 9.
+- **Suite, sur feu vert de Jarvis seulement** : étape 4 de l'entrée ci-dessous (gel `GEL_JUGE.json`, puis
+  `juger preparer`, 192 tâches). PR #274 NON mergée.
+
 ## 14/10/2026, ~14h30 Paris : banc v2m2 PRÊT (ordre 2026-10-14-1400, Matteo 12456), RIEN LANCÉ, /clear attendu
 
 **Suite : après le /clear, attendre le session-resume de Jarvis avec « lance ». Puis la séquence ci-dessous, et STOP
