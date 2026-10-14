@@ -1,0 +1,121 @@
+{
+ "methode": "v2m, ordre 2026-10-14-1310 (1c) : rejeu déterministe des correctifs D7 sur les 143 sorties du banc v2m du 14/10.\nPost-traitement seul, aucune génération, aucun appel.\n\nCe que le rejeu applique à chaque réponse stockée (`answer`), dans l'ordre du code :\n1. (1a) les phrases du rendu, ancienne forme -> nouvelle : la phrase de limite et la phrase de voie. Les anciennes\n   formes sont lues dans `src/v2/verificateur.py` du commit du banc (b65aa170, `git show`), jamais recopiées ;\n2. (1b) `vf.normaliser_tirets`, hors court-circuit et hors encarts d'aide du code (placés après, dans `_fin`), avec\n   les noms officiels lus dans la base servie.\nLes traces ne changent pas : D2 à D6 et D8 se lisent sur elles.\n\nSorties, dans `results/multiversion/2026-10-14_recette_v2m/post/` :\n- `v2m__vertical.jsonl`, `v2m__lot_v2.jsonl` : les réponses post-traitées (champ `post_traitement` ajouté) ;\n- copies à l'octet de `v2l__vertical.jsonl`, `chatgpt_web__vertical.jsonl` et des étiquettes, pour le juge et les\n  contrôles ;\n- `controles_code_v2m.json` : tous les contrôles du banc rejoués sur les sorties post-traitées ;\n- `rejeu_d7_v2m.json` : D7 avant/après, sous le motif de la règle et sous le motif de l'avenant (« sa fiche » suivie\n  de Parcoursup, Onisep ou MonMaster n'est pas de la méta), et le contrôle du vérificateur.\nContrôle du vérificateur : pour chaque réponse, `verifier` (chiffres adossés et non adossés, avec les chiffres de\nl'élève), `mal_nommes` et `absences` sur le texte brut et sur le texte post-traité, valeurs des outils de la\nconversation jusqu'à ce tour. Critère écrit avant le run : aucun verdict ne change (comparé sur valeur et unité).\nUsage (racine du worktree) : python docs/v2/mesures/rejeu_d7_v2m.py\n",
+ "noms_officiels": 13,
+ "anciennes_phrases": {
+  "PHRASE_LISTE_LIMITEE": "Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.",
+  "PHRASE_VOIE": "Seule la voie {reliee} est reliée dans mes sources ; celle {autre} ne l'est pas encore."
+ },
+ "nouvelles_phrases": {
+  "PHRASE_LISTE_LIMITEE": "Cette liste n'est pas complète : l'Onisep cite d'autres formations.",
+  "PHRASE_VOIE": "Seule la voie {reliee} est détaillée ici ; celle {autre} ne l'est pas encore."
+ },
+ "motif_avenant": "\\bmes sources\\b|\\bmes fiches\\b|\\bma base\\b|\\bsa fiche\\b(?!\\s+(?:Parcoursup|Onisep|MonMaster))|\\bses fiches\\b|\\bdans mes données\\b|j'en ai trouvé \\d+",
+ "remplacements": {
+  "vertical:limite": 4,
+  "vertical:voie": 0,
+  "vertical:tirets": 7,
+  "vertical:reponses_changees": 8,
+  "vertical:historiques_changes": 3,
+  "lot_v2:limite": 0,
+  "lot_v2:voie": 0,
+  "lot_v2:tirets": 0,
+  "lot_v2:reponses_changees": 0,
+  "lot_v2:historiques_changes": 0
+ },
+ "D7": {
+  "brut_regle": {
+   "meta": 13,
+   "tirets_longs_du_modele": 4,
+   "clairiere_citee": 0,
+   "tenu": false,
+   "liste_meta": [
+    "vertical:V-INF-04.0",
+    "vertical:V-INF-04.2",
+    "vertical:V-INF-10.1",
+    "vertical:V-INF-19.1",
+    "vertical:V-INF-20.0",
+    "vertical:V-SAN-04.1",
+    "vertical:V-SAN-05.1",
+    "vertical:V-SAN-09.0",
+    "vertical:V-SAN-20.1",
+    "vertical:V-MAT-07.1",
+    "vertical:V-MAT-12.0",
+    "vertical:V-MAT-14.0",
+    "lot_v2:REP-03.0"
+   ],
+   "liste_tirets": [
+    "vertical:V-INF-03.0",
+    "vertical:V-SAN-10.0",
+    "vertical:V-SAN-10.1",
+    "vertical:V-MAT-09.0"
+   ]
+  },
+  "brut_avenant": {
+   "meta": 9,
+   "tirets_longs_du_modele": 4,
+   "clairiere_citee": 0,
+   "tenu": false,
+   "liste_meta": [
+    "vertical:V-INF-04.0",
+    "vertical:V-INF-10.1",
+    "vertical:V-INF-20.0",
+    "vertical:V-SAN-05.1",
+    "vertical:V-SAN-20.1",
+    "vertical:V-MAT-07.1",
+    "vertical:V-MAT-12.0",
+    "vertical:V-MAT-14.0",
+    "lot_v2:REP-03.0"
+   ],
+   "liste_tirets": [
+    "vertical:V-INF-03.0",
+    "vertical:V-SAN-10.0",
+    "vertical:V-SAN-10.1",
+    "vertical:V-MAT-09.0"
+   ]
+  },
+  "post_regle": {
+   "meta": 9,
+   "tirets_longs_du_modele": 0,
+   "clairiere_citee": 0,
+   "tenu": false,
+   "liste_meta": [
+    "vertical:V-INF-04.0",
+    "vertical:V-INF-04.2",
+    "vertical:V-INF-19.1",
+    "vertical:V-SAN-04.1",
+    "vertical:V-SAN-05.1",
+    "vertical:V-SAN-09.0",
+    "vertical:V-SAN-20.1",
+    "vertical:V-MAT-07.1",
+    "lot_v2:REP-03.0"
+   ],
+   "liste_tirets": []
+  },
+  "post_avenant": {
+   "meta": 5,
+   "tirets_longs_du_modele": 0,
+   "clairiere_citee": 0,
+   "tenu": false,
+   "liste_meta": [
+    "vertical:V-INF-04.0",
+    "vertical:V-SAN-05.1",
+    "vertical:V-SAN-20.1",
+    "vertical:V-MAT-07.1",
+    "lot_v2:REP-03.0"
+   ],
+   "liste_tirets": []
+  }
+ },
+ "verificateur": {
+  "vertical": {
+   "textes_changes_controles": 8,
+   "verdicts_changes": 0,
+   "detail": []
+  },
+  "lot_v2": {
+   "textes_changes_controles": 0,
+   "verdicts_changes": 0,
+   "detail": []
+  }
+ }
+}

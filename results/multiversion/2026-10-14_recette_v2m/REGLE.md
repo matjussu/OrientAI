@@ -158,3 +158,37 @@ Mesure : `controles_code_v2m.py --a-blanc`, qui lit les fichiers v2l comme candi
 4. Contrôles gratuits : `controles_code_v2m.py` (D2 à D8, C1 à C5, lectures, paires).
 5. **STOP AVANT LE JUGE** : rapport des contrôles à Jarvis. Le juge (`juger preparer --rubrique v2m --cartes-figees
    ...`) ne passe que sur son feu vert.
+
+## 10. Avenant du 14/10/2026, écrit AVANT le juge et APRÈS lecture des résultats
+
+**Cet avenant est décidé après lecture des contrôles gratuits du banc** (D7 manqué : méta 13 réponses sur 143, tirets
+longs du modèle 4 ; commit 0ff0f526). Décision de Matteo (Telegram 12453), ordre de Jarvis 2026-10-14-1310. Pas de
+nouveau banc. Il ne change ni les seuils, ni les autres points durs, ni les cibles, ni les verdicts du §6.
+
+1. **Motif méta de D7.** « sa fiche » suivie de « Parcoursup », « Onisep » ou « MonMaster » désigne la page officielle
+   publique d'une formation, pas la base de l'assistant : ce n'est pas de la méta. Motif ajusté :
+   `\bsa fiche\b(?!\s+(?:Parcoursup|Onisep|MonMaster))`, les autres termes de `clarte.META` inchangés. Les deux comptes
+   sont publiés, celui de la règle (§3) et celui de l'avenant.
+2. **Correctifs D7 par le code**, rejoués sur les 143 sorties du banc (post-traitement seul, aucune génération) :
+   - phrases écrites par le code sans « mes sources » (phrase de limite, phrase de voie, présentation, fins d'étape) ;
+   - tirets longs du modèle normalisés après la vérification et avant l'aide, jamais dans le bloc Sources, les noms
+     officiels de la base ni l'aide.
+   Code : `src_v2_sha` beaa03eb0c7c (le banc a joué 25f4a656efc1). Rejeu : `docs/v2/mesures/rejeu_d7_v2m.py`, sorties
+   dans `post/` ; le vérificateur rejoué sur les textes post-traités ne change aucun verdict.
+3. **Le juge lit les sorties post-traitées** (`post/v2m__vertical.jsonl`), c'est-à-dire ce que la prod afficherait avec ce
+   code, historique compris (les réponses des tours d'avant, que le juge lit, sont post-traitées de même ; 3 tours
+   concernés), à côté des copies à l'octet de la v2l et de ChatGPT : 192 tâches, une passe, graine et grille du §2
+   inchangées. Limite : un tour d'après a été généré sur l'historique brut ; sans génération, ce n'est pas rejouable.
+   Les sorties brutes du dossier du tag restent la trace du run et ne sont pas retouchées.
+4. **D7 sous les quatre lectures** (`post/rejeu_d7_v2m.json`), tolérance 3 pour la méta et pour les tirets :
+
+   | Sorties | Motif | Méta | Tirets du modèle | Clairière | D7 |
+   |---|---|---|---|---|---|
+   | brutes | règle | 13 | 4 | 0 | manqué |
+   | brutes | avenant | 9 | 4 | 0 | manqué |
+   | post-traitées | règle | 9 | 0 | 0 | manqué |
+   | post-traitées | avenant | 5 | 0 | 0 | manqué |
+
+   Les 5 restantes (post-traitées, motif de l'avenant) sont écrites par le modèle : « ma base » (V-INF-04.0, V-SAN-05.1,
+   REP-03.0) et « sa fiche » sans nom de plateforme après (V-SAN-20.1 « sur sa fiche, », V-MAT-07.1 « sa fiche ne publie
+   que »). Le verdict sur D7 reste à Matteo.
