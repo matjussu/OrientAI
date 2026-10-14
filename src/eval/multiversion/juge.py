@@ -135,6 +135,16 @@ def _connexion_base_du_banc():
     return sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
 
 
+def controler_lot_texte(nom: str, txt: str, texte_rubrique: str, criteres) -> None:
+    """Refuse un lot dont le texte, celui que le juge lit (juge_stdin.sh), ne porte pas la grille demandée : la rubrique
+    entière et la clé JSON de chaque critère. Banc v2m2 du 14/10 : le .json portait RUBRIC_V2M, le .txt l'ancienne
+    grille, et le témoin d'avant le run regardait les cartes, pas la grille ; 192 tâches jugées sur la mauvaise."""
+    manque = [c for c in criteres if f'"{c}":' not in txt]
+    if texte_rubrique not in txt or manque:
+        raise SystemExit(f"lot {nom} : le texte lu par le juge ne porte pas la grille demandée "
+                         f"(rubrique entière : {texte_rubrique in txt}, clés absentes : {manque}) ; rien n'est écrit")
+
+
 def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), dossier_juge: str = "judge",
              consigne: bool = False, cartes_figees: Path | None = None,
              versions_cartes_du_jour: tuple[str, ...] = (), rubrique: str = "standard") -> dict:
@@ -147,7 +157,7 @@ def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), doss
     if (juge / "label_mapping.json").exists():
         raise SystemExit(f"{juge}/label_mapping.json existe déjà : un seul passage, pas de nouvelle préparation")
     from src.eval.multiversion.lanceur import charger_banc
-    texte_rubrique, _ = RUBRIQUES[rubrique]
+    texte_rubrique, criteres = RUBRIQUES[rubrique]
     con = _connexion_base_du_banc() if rubrique == "v2m" else None
     du_jour = _cartes_vertical() if (cartes_figees is None or versions_cartes_du_jour) else {}
     cartes = {"vertical": charger_cartes_figees(cartes_figees) if cartes_figees is not None else du_jour,
@@ -170,8 +180,7 @@ def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), doss
             fiches = source.get(rec["id"]) if source is not None else None
             vues = cartes_eleve(rec.get("trace"), con) if rubrique == "v2m" else None
             taches[banc].append({"oid": oid, "prompt": prompt_juge(rec, item, fiches or None, consigne, vues)})
-    (juge / "lots").mkdir(parents=True, exist_ok=True)
-    n_lots = 0
+    lots = []
     for banc, ts in taches.items():
         if not ts:
             # Étape 6 (27/09) : le banc g6 ajouté au lanceur n'a pas de taille de lot et n'est jamais jugé ; un banc
@@ -181,11 +190,15 @@ def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), doss
         random.Random(f"{graine}|{banc}").shuffle(ts)
         for k in range(0, len(ts), TAILLE_LOT[banc]):
             lot = ts[k:k + TAILLE_LOT[banc]]
-            base = juge / "lots" / f"{banc}_{k // TAILLE_LOT[banc] + 1:03d}"
-            base.with_suffix(".json").write_text(json.dumps({"rubrique": texte_rubrique, "taches": lot}, ensure_ascii=False,
-                                                            indent=1) + "\n", encoding="utf-8")
-            base.with_suffix(".txt").write_text(texte_lot(lot), encoding="utf-8")
-            n_lots += 1
+            lots.append((juge / "lots" / f"{banc}_{k // TAILLE_LOT[banc] + 1:03d}", lot, texte_lot(lot, texte_rubrique)))
+    for base, _, txt in lots:
+        controler_lot_texte(base.name, txt, texte_rubrique, criteres)
+    (juge / "lots").mkdir(parents=True, exist_ok=True)
+    for base, lot, txt in lots:
+        base.with_suffix(".json").write_text(json.dumps({"rubrique": texte_rubrique, "taches": lot}, ensure_ascii=False,
+                                                        indent=1) + "\n", encoding="utf-8")
+        base.with_suffix(".txt").write_text(txt, encoding="utf-8")
+    n_lots = len(lots)
     (juge / "label_mapping.json").write_text(json.dumps(mapping, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
                                              encoding="utf-8")
     (juge / "seed.txt").write_text(graine + "\n", encoding="utf-8")

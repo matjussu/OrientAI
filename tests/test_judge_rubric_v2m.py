@@ -91,3 +91,60 @@ def test_collecter_lit_la_grille_de_son_passage(tmp_path, monkeypatch):
                                                         "couverture": 5}))
     r = juge.collecter("tag")
     assert r["verdicts"] == 1 and r["illisibles"] == ["a2.json"]      # un verdict de l'ancienne grille est refusé
+
+
+def test_le_lot_texte_porte_la_rubrique_de_son_passage(tmp_path, monkeypatch):
+    # Banc v2m2 du 14/10 : `texte_lot` écrivait `RUBRIC` en dur ; le .json portait RUBRIC_V2M, mais le juge lit le
+    # .txt (juge_stdin.sh) et a noté les 192 tâches sur l'ancienne grille. Le .txt doit porter la rubrique du .json.
+    from src.eval.multiversion import juge
+    from src.eval.multiversion.lanceur import charger_banc
+    monkeypatch.setattr(juge, "RESULTATS", tmp_path)
+    monkeypatch.setattr(juge, "_connexion_base_du_banc", lambda: None)
+    monkeypatch.setattr(juge, "cartes_eleve", lambda trace, con: None)
+    monkeypatch.setattr(juge, "_cartes_vertical", lambda: {})
+    item = charger_banc("vertical")[0][0]
+    for rubrique, attendue, autre in (("v2m", j.RUBRIC_V2M, j.RUBRIC), ("standard", j.RUBRIC, j.RUBRIC_V2M)):
+        d = tmp_path / rubrique
+        d.mkdir()
+        (d / "v2x__vertical.jsonl").write_text(json.dumps({"id": item["id"], "turn": 0, "question": "q", "answer": "r",
+                                                          "history": [], "sources": []}) + "\n")
+        juge.preparer(rubrique, "graine", rubrique=rubrique)
+        lot = next((d / "judge" / "lots").glob("*.json"))
+        txt = lot.with_suffix(".txt").read_text(encoding="utf-8")
+        assert json.loads(lot.read_text(encoding="utf-8"))["rubrique"] == attendue
+        assert attendue in txt and autre not in txt, rubrique
+
+
+def test_preparer_refuse_un_lot_texte_sans_la_grille_demandee(tmp_path, monkeypatch):
+    # Garde demandé par Jarvis le 14/10 : le témoin d'avant le banc v2m2 regardait les cartes, pas la grille. Falsifié
+    # par injection : un `texte_lot` qui ignore la rubrique (le défaut du 14/10) doit faire refuser la préparation,
+    # sans rien écrire.
+    from src.eval import juge_e
+    from src.eval.multiversion import juge
+    from src.eval.multiversion.lanceur import charger_banc
+    monkeypatch.setattr(juge, "RESULTATS", tmp_path)
+    monkeypatch.setattr(juge, "_connexion_base_du_banc", lambda: None)
+    monkeypatch.setattr(juge, "cartes_eleve", lambda trace, con: None)
+    monkeypatch.setattr(juge, "_cartes_vertical", lambda: {})
+    monkeypatch.setattr(juge, "texte_lot", lambda lot, rubrique=None: juge_e.texte_lot(lot))
+    item = charger_banc("vertical")[0][0]
+    d = tmp_path / "tag"
+    d.mkdir()
+    (d / "v2x__vertical.jsonl").write_text(json.dumps({"id": item["id"], "turn": 0, "question": "q", "answer": "r",
+                                                      "history": [], "sources": []}) + "\n")
+    import pytest
+    with pytest.raises(SystemExit, match="ne porte pas la grille demandée"):
+        juge.preparer("tag", "graine", rubrique="v2m")
+    assert not (d / "judge" / "lots").exists() and not (d / "judge" / "label_mapping.json").exists()
+    juge.preparer("tag", "graine", rubrique="standard")         # la grille standard, elle, est bien dans ce texte
+    assert (d / "judge" / "label_mapping.json").exists()
+
+
+def test_controler_lot_texte_exige_chaque_cle():
+    from src.eval.multiversion import juge
+    txt = "RUBRIQUE :\n" + j.RUBRIC_V2M
+    juge.controler_lot_texte("l", txt, j.RUBRIC_V2M, j.CRITERIA_V2M)
+    import pytest
+    with pytest.raises(SystemExit, match="clarte"):
+        juge.controler_lot_texte("l", txt.replace('"clarte":', '"lisibilite":'), j.RUBRIC_V2M.replace('"clarte":', '"lisibilite":'),
+                                 j.CRITERIA_V2M)

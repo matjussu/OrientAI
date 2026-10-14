@@ -35,12 +35,14 @@ def prompt_juge(rec: dict, item: dict, formations: dict[str, dict], cartes: dict
             + f"\n\n{PHRASE_JUGE}\n\nCONTENU DES FICHES :\n{corps if corps else '(aucune fiche)'}")
 
 
-def texte_lot(taches: list[dict]) -> str:
+def texte_lot(taches: list[dict], rubrique: str = RUBRIC) -> str:
     """Le lot lu par le juge, en texte multiligne. Mesure du 24/09 (lots g1_lot_001 à 004) : en JSON, chaque prompt
     tient sur une seule ligne de 27 000 à 39 000 tokens, au-dessus des 25 000 que l'outil Read accepte par lecture ;
     les juges n'ont pu noter que 9 tâches sur 24. En texte, le juge lit par tranches de lignes. Contenu identique
-    au JSON (rubrique et prompts mot pour mot)."""
-    parties = [f"RUBRIQUE (consignes du juge, à appliquer telles quelles) :\n{RUBRIC}\n\n"
+    au JSON (rubrique et prompts mot pour mot) à condition de lui passer la rubrique du JSON : au banc v2m2 du 14/10,
+    `RUBRIC` écrite ici en dur a fait juger 192 tâches sur l'ancienne grille alors que le JSON portait RUBRIC_V2M
+    (`tests/test_judge_rubric_v2m.py::test_le_lot_texte_porte_la_rubrique_de_son_passage`)."""
+    parties = [f"RUBRIQUE (consignes du juge, à appliquer telles quelles) :\n{rubrique}\n\n"
                f"TACHES : {len(taches)}, oid dans l'ordre : {', '.join(t['oid'] for t in taches)}\n"]
     for t in taches:
         parties.append(f"\n=== TACHE oid={t['oid']} ===\n{t['prompt']}\n=== FIN TACHE oid={t['oid']} ===\n")
