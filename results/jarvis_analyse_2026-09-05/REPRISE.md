@@ -16,6 +16,67 @@
 > fiche, page « Mes possibilités » en frise, route de lecture `GET /v2/fiches`, trame `formations` v1.2. Mesures
 > rejouables dans `docs/panneau/mesures/`.
 
+## 14/10/2026, fin d'après-midi : chantier v2m « clarté » MIS DE CÔTÉ (Matteo 12467), point de reprise complet
+
+**Suite : rien d'ouvert. Le chantier reprend sur décision de Matteo, par le plan ci-dessous.** La prod sert toujours la
+v2l (déploiement `1cc32b76`), rien n'y a été touché de la journée.
+
+**État de la branche.** `feat/v2m-mecanismes-back`, worktree `~/projets/OrientIA-wt-v2m`, poussée (la tête est le commit
+de cette entrée). **PR #274 NON mergée : merger, c'est mettre la v2m en prod.** Dépôt PRIVATE.
+- Version v2m : consigne v8.1 `44fbc68928df` (`docs/cerveau/v2/prompt_conseiller_v8_1.txt`), `src_v2_sha`
+  `bae969982e21`, base `8f1827b322de` / `8b2cd7faadd4`, corpus `d23a444806cd` (`ATTENDU_V2M`, canary
+  `docs/prod/empreintes_attendues.json`). La v2l refuse de démarrer sur ce code.
+- Contenu : consigne v8.1 (forme), outil `calculer`, documents de Clairière non cités, deux faux relevés du vérificateur
+  corrigés, phrases du code et textes d'outils sans méta, tirets longs normalisés par le code.
+- Depuis le banc v2m2, seul `src/eval` a changé (juge, a8b4d175) : `src_v2_sha` inchangé.
+
+**Les deux bancs du 14/10** (même date figée 2026-10-13, mêmes 143 tours) :
+
+| | Banc v2m (matin, tag `2026-10-14_recette_v2m`) | Banc v2m2 (après-midi, tag `2026-10-14_recette_v2m2`) |
+|---|---|---|
+| Code, consigne | `25f4a656efc1`, v8 | `bae969982e21`, v8.1 |
+| Coût facturé | 4,51 USD | 5,18 USD |
+| D2 à D6, D8 | tenus (D5 non mesuré par le code, tenu à la lecture) | tenus (D5 aussi relu à la main) |
+| D7 (méta, tirets, Clairière) | **manqué** (méta 13, tirets 4) | tenu à la limite (méta 3 sur 3, tirets 0, Clairière 0) |
+| Cibles C1 à C5 | 4/5 (C5 8/29) | 4/5 (C5 10/29) |
+| Échéances (sur 79) | 6 (1 vide) | 6 (2 vides, 4 fiches brutes) |
+| D1 | juge préparé, jamais lancé | **manqué en lecture prudente** (voir ci-dessous) |
+
+**Incident du juge (v2m2).** La passe (feu vert de Jarvis, Matteo prévenu 12461) a jugé les 192 tâches sur la grille
+standard : `texte_lot` écrivait `RUBRIC` en dur dans le .txt lu par le juge. Corrigé en a8b4d175, et `juger preparer`
+refuse désormais un lot sans la grille demandée (B120). La passe est gardée dans
+`2026-10-14_recette_v2m2/judge_grille_standard/`. D1 lu dessus (`d1_grille_standard.py`, `classement_p2.json`) : hors
+recouvrement, v2m 4 brut, 3 après carte périmée, 2 après juge en tort, contre v2l 1. **Manqué dans les trois lectures**,
+à cause des 2 secours vides (V-INF-04.1, V-SAN-05.1). D6 ne voit pas les secours (B121).
+
+**Diagnostic des échéances** (`docs/v2/mesures/DIAGNOSTIC-echeances-v2m.md`, ordre 2026-10-14-1600, lecture seule). Les
+12 échéances v2m se répartissent ainsi :
+- A, 4 : un appel coupé après 113 à 120 s, opaque (pas de streaming) ;
+- B, 3 : un raisonnement de 64 à 88 s avant `calculer`, sur des tours de coût ;
+- C : fournisseur plus lent l'après-midi (1 échéance entière, 4 en partie) ;
+- D, 2 : réécriture coupée ;
+- E, 1 : plafond.
+Le plafond de 6 et la consigne « lis-les toutes » sont écartés par la mesure.
+
+**PLAN DE REPRISE, dans l'ordre** (aucun pas sans go de Matteo relayé par Jarvis) :
+1. **L1, B122** : coût sur N années calculé par le code et rendu avec la fiche (hypothèse écrite) ; `calculer` reste
+   pour le reste. Contrat d'abord, puis code et tests.
+2. **L4, B123** : heure du premier token (ou tokens reçus avant la coupure) relevée sur chaque appel, hors prod d'abord.
+3. **Banc éclaireur ciblé**, payant, sur go : les tours de coût et les 12 tours à l'échéance de la note, joués deux fois.
+   Il doit dire si les échéances B tombent et ce que sont les A.
+4. **Grand banc + juge unique** sur `RUBRIC_V2M` (préparation gardée par a8b4d175). REGLE à réécrire à partir de
+   celle du tag v2m2 ; y trancher avant le run :
+   - si les secours entrent dans D6 (B121) ;
+   - quelles fiches de référence pour le juge (B126) ;
+   - si « juge en tort » sort du compte de D1.
+
+**Décisions ouvertes** :
+- absence dite sans tout lire (B124, V-INF-19.1 « aucune école d'ingénieurs à moins de 60 km de Nantes ») : renvoi et
+  couverture, cause à mesurer ;
+- C5 manqué deux fois (B125, 10/29) : à trancher avec les maquettes (B116) ;
+- chantier des chiffres désignés (B115), qui commence par la mesure gratuite B113 ;
+- montants du texte de la source non structurés (B108).
+
 ## 14/10/2026, ~16h30 Paris : juge v2m2 passé sur la MAUVAISE GRILLE, D1 manqué en lecture prudente, rien relancé
 
 - Feu vert de Jarvis (Matteo prévenu, 12461) : gel e2fe38a7, passe 15h31-15h39, 192 verdicts. Ils portent la grille
