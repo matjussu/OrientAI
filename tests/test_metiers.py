@@ -367,8 +367,10 @@ def test_api_v2h_fabrique_metiers_et_garde_ses_empreintes(monkeypatch):
     assert sv2.attendu() is sv2.ATTENDU_V2J and sv2.ATTENDU_V2J["src_v2_sha"] == "20043fb9764f" != sv2.sha_src_v2()
     monkeypatch.setattr(sv2, "VERSION", "v2k")    # v2l (12368) : la v2k exige le code de son banc du 13/10
     assert sv2.attendu() is sv2.ATTENDU_V2K and sv2.ATTENDU_V2K["src_v2_sha"] == "d590950cd67d" != sv2.sha_src_v2()
-    monkeypatch.setattr(sv2, "VERSION", "v2l")
-    assert sv2.attendu() is sv2.ATTENDU_V2L and sv2.ATTENDU_V2L["src_v2_sha"] == sv2.sha_src_v2()
+    monkeypatch.setattr(sv2, "VERSION", "v2l")    # v2m (ordre 2026-10-14-1040) : la v2l exige le code de la prod
+    assert sv2.attendu() is sv2.ATTENDU_V2L and sv2.ATTENDU_V2L["src_v2_sha"] == "d10e3f72768e" != sv2.sha_src_v2()
+    monkeypatch.setattr(sv2, "VERSION", "v2m")
+    assert sv2.attendu() is sv2.ATTENDU_V2M and sv2.ATTENDU_V2M["src_v2_sha"] == sv2.sha_src_v2()
     monkeypatch.setattr(sv2, "VERSION", "v2g")
     _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
     assert not pipeline.metiers and not any(t["function"]["name"] == "metiers" for t in pipeline.catalogue)

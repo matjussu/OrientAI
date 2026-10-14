@@ -240,6 +240,8 @@ def _phrase(nom: str, args: dict, outils: Outils | None) -> str:
     if nom == "chercher_masters":
         dom = ("en " + ", ".join(DOMAINES_PHRASE.get(str(d), str(d)) for d in a["domaines"])) if a.get("domaines") else ""
         return " ".join(f"je cherche les masters {a.get('mention_contient') or ''} {dom}{lieu}".split())
+    if nom == "calculer":       # v2m
+        return "je fais le calcul"
     if nom == "suites":
         return (f"je cherche les suites officielles de la licence {_court(str(a['mention']))}" if a.get("mention")
                 else "je cherche les suites officielles de cette licence")
@@ -366,7 +368,8 @@ class Pipeline:
         self.sources_par_lien = sources_par_lien
         if routeur_v2j and connaissance and not getattr(self.outils, "lot_v2", False):
             raise ValueError("routeur_v2j=True demande des outils dont activer_lot_v2 a été appelé")
-        self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j)
+        self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j,
+                                   calculer=getattr(self.outils, "calculer_actif", False))
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
@@ -475,7 +478,7 @@ class Pipeline:
                 noter_resultat(nom, res, etat, self.fil, self.metiers)
                 # B74 : seules les recherches exécutées sans erreur comptent ; le profil et les erreurs sont gratuits,
                 # au plus GRATUITS_MAX par message (levier `plafond_compte_tout` : l'ancien compte, tout appel compte).
-                gratuit = ((nom == "mettre_a_jour_profil" or bool(res.erreur))
+                gratuit = ((nom in ("mettre_a_jour_profil", "calculer") or bool(res.erreur))
                            and compteur.get("gratuits", 0) < GRATUITS_MAX and _sabotage() != "plafond_compte_tout")
                 cle = "gratuits" if gratuit else "recherches"
                 compteur[cle] = compteur.get(cle, 0) + 1
@@ -863,11 +866,7 @@ class Pipeline:
         trace["ids_rendus_conversation"] = list(etat.ids_rendus)
         trace["latence_s"]["total"] = round(time.time() - t0, 2)
         etat.historique += [{"role": "user", "content": message}, {"role": "assistant", "content": reponse}]
-        sources = {}
-        for c in vfin["adosses"]:
-            for p in c["porteurs"]:
-                sources.setdefault((p["id"], p["source_id"]), {"id": p["id"], "source_id": p["source_id"]})
-        out = {"reponse": affichee, "sources": list(sources.values()), "trace": trace}
+        out = {"reponse": affichee, "sources": sources_des_adosses(vfin["adosses"]), "trace": trace}
         if self.routeur_v2j:
             out["aide"] = aide
         return out
@@ -908,6 +907,17 @@ class Pipeline:
         # R1 (lot rendu propre, D1 b) : un marqueur valide à la place d'un nom devient le nom de sa carte.
         par_id = getattr(self.outils, "par_id", None) or {}
         return des.retirer(reponse, {i: des.nom_carte(par_id[i]) for i in trace["designees"] if i in par_id})
+
+
+def sources_des_adosses(adosses: list[dict]) -> list[dict]:
+    """Une entrée par (id, source) des porteurs des chiffres adossés. v2m : un chiffre calculé (`calculer`) renvoie aux
+    sources de ses opérandes, jamais à son identifiant `calcul:<n>` (le front y chercherait une formation)."""
+    sources: dict = {}
+    for c in adosses:
+        for p in c["porteurs"]:
+            for x in p.get("operandes") or [p]:
+                sources.setdefault((x["id"], x["source_id"]), {"id": x["id"], "source_id": x["source_id"]})
+    return list(sources.values())
 
 
 def _chiffres_du_secours(valeurs: list[dict]) -> list[str]:

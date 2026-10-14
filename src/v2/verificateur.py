@@ -90,7 +90,8 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              "predecesseur_portee_paragraphe", "cs_mention_ignoree", "relies_fige", "refus_generique",
              "comptes_non_controles", "prepa_sans_dispersion", "cs_sans_acces", "separateurs_laisses",
              "limite_redite", "periode_a_la_ligne", "motif_lecture_ignore",
-             "absence_valeur_laisse_passer")
+             "absence_valeur_laisse_passer", "clairiere_citee",
+             "annee_lue_comme_effectif", "sur_cent_lu_comme_effectif")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."
@@ -124,11 +125,21 @@ _COHORTE = re.compile(r"\bbacheli(?:er|ère)s?[  ]+$", re.IGNORECASE)
 _BASE_CENT = re.compile(r"\b(?:pour|sur)[  ]+$", re.IGNORECASE)
 
 
+# v2m (ordre 2026-10-14-1040) : une année précédée de « en », « session », « promotion »... n'est pas un effectif, même
+# suivie d'un nom de personnes (« néo-bacheliers inscrits en 2022 admis en 2e année » était lu « 2022 admis »). Mesure :
+# V-SAN-09.0 et V-SAN-16.0 du banc v2l (docs/v2/mesures/rejeu_calculer_v2l.json) ; au premier, l'en-tête de liste était
+# retiré. Sans ces mots, « 2022 candidats » reste un effectif. Levier `annee_lue_comme_effectif`.
+_ANNEE_AVANT = re.compile(r"\b(?:en|session|promotion|promo|rentrée|année|depuis)[  ]+$", re.IGNORECASE)
+
+
 def _pas_un_effectif(ligne: str, m: re.Match, valeur: float) -> bool:
+    avant = ligne[:m.start()]
+    annee = 1900 <= valeur <= 2100 and float(valeur).is_integer()
+    if annee and _sabotage() != "annee_lue_comme_effectif" and _ANNEE_AVANT.search(avant):
+        return True
     if _sabotage() == "effectif_cohorte_lu":
         return False
-    avant = ligne[:m.start()]
-    return ((1900 <= valeur <= 2100 and float(valeur).is_integer() and bool(_COHORTE.search(avant)))
+    return ((annee and bool(_COHORTE.search(avant)))
             or (valeur == 100 and bool(_BASE_CENT.search(avant))))
 
 
@@ -168,6 +179,15 @@ _NOTION_FRACTION = (
     (re.compile(r"^(?:dipl|sortant)", re.I), ("insertion",)),
     (re.compile(r"^(?:admis|bachel|n[ée]o)", re.I), ("repartition_admis", "part_", "passage_", "sies.")),
 )
+# v2m (ordre 2026-10-14-1040) : « 85 candidats sur 100 » et « sur 100 inscrits, 29 admis » sont un pourcentage dit
+# autrement, pas un effectif (V-INF-21.0, V-SAN-21.0, V-SAN-11.0 du banc v2l ; aux deux premiers, la phrase était
+# retirée). Contrôlé comme un pourcentage : sans qualificatif, à la tolérance d'un pourcentage (« frac= ») ; avec
+# « environ », « plus de »..., comme une fraction. La notion suit le nom, comme pour les autres fractions. Levier
+# `sur_cent_lu_comme_effectif`.
+_SUR_CENT = re.compile(_QUALIF + r"(?<![\d.,])\b(?P<n>\d{1,2})\s+(?P<nom>" + _PERSONNES + r")\s+sur\s+100\b"
+                       r"(?![.,]\d|\s?%)", re.IGNORECASE)
+_SUR_CENT_TETE = re.compile(r"\bsur\s+100\s+(?:" + _PERSONNES + r")\b[^.;:\n]{0,60}?,\s+" + _QUALIF
+                            + r"(?P<n>\d{1,2})\s+(?P<nom>" + _PERSONNES + r")\b", re.IGNORECASE)
 _VALEUR_MOT = {"moitié": (1, 2), "moitie": (1, 2), "deux tiers": (2, 3), "un tiers": (1, 3), "trois quarts": (3, 4),
                "un quart": (1, 4)}
 _UNITE_QUALIF = {None: "frac~", "environ": "frac~", "à peu près": "frac~", "a peu pres": "frac~", "près de": "frac~",
@@ -197,6 +217,14 @@ def _fractions(ligne: str) -> list[tuple[tuple[int, int], float, str, int]]:
         n, d = _VALEUR_MOT[m["f"].lower()]
         u = f"{_UNITE_QUALIF[(m['q'] or '').lower() or None]}:{_classe(m['nom'])}"
         out.append((m.span(), 100 * n / d, u, d))
+    if _sabotage() != "sur_cent_lu_comme_effectif":
+        for rx in (_SUR_CENT, _SUR_CENT_TETE):
+            for m in rx.finditer(ligne):
+                n = int(m["n"])
+                if 0 < n < 100:
+                    q = (m["q"] or "").lower() or None
+                    u = f"{'frac=' if q is None else _UNITE_QUALIF[q]}:{_classe(m['nom'])}"
+                    out.append((m.span(), float(n), u, 100))
     return out
 
 
@@ -217,6 +245,8 @@ def _fraction_adossee(unite: str, cible: float, pct: float) -> bool:
     Le dénominateur est relu dans la cible (pas de la fraction suivante) : 100/D, D parmi 2, 3, 4, 5, 10."""
     pas = min((100 / d for d in (2, 3, 4, 5, 10) if abs(round(cible * d / 100) - cible * d / 100) < 1e-9),
               default=10.0)
+    if unite == "frac=":
+        return abs(pct - cible) <= _TOLERANCE["pct"]
     if unite == "frac~":
         return abs(pct - cible) <= TOLERANCE_FRACTION
     if unite == "frac-":
@@ -231,7 +261,9 @@ def _fraction_adossee(unite: str, cible: float, pct: float) -> bool:
 def _porteurs(c_unite: str, c_valeur: float, valeurs: list[dict]) -> list[dict]:
     """Valeurs rendues qui portent un chiffre : même unité à la tolérance, ou pourcentage qui justifie une fraction."""
     if est_fraction(c_unite):
-        return [v for v in valeurs if v["unite"] == "pct" and _notion_admise(c_unite, v["cle"])
+        # v2m : un pourcentage calculé (`calculer`) porte la notion de ses opérandes, tous.
+        return [v for v in valeurs if v["unite"] == "pct"
+                and all(_notion_admise(c_unite, o["cle"]) for o in (v.get("operandes") or [v]))
                 and _fraction_adossee(c_unite, c_valeur, v["valeur"])]
     return [v for v in valeurs if v["unite"] == c_unite and abs(v["valeur"] - c_valeur) <= TOLERANCE[c_unite]]
 
@@ -273,7 +305,8 @@ def verifier(texte: str, valeurs: list[dict], eleve: list[tuple[float, str]] | N
     laisse_passer = _sabotage() == "verificateur_laisse_passer"
     fractions_libres = _sabotage() == "fraction_laisse_passer"
     for c in chiffres(texte):
-        porteurs = [{"id": v["id"], "cle": v["cle"], "source_id": v["source_id"], "valeur": v["valeur"]}
+        porteurs = [{"id": v["id"], "cle": v["cle"], "source_id": v["source_id"], "valeur": v["valeur"],
+                     **({"operandes": v["operandes"]} if v.get("operandes") else {})}     # v2m : chiffre calculé
                     for v in _porteurs(c.unit, c.value, valeurs)]
         rec = {"valeur": c.value, "unite": c.unit, "ligne": c.line}
         if porteurs or laisse_passer or (fractions_libres and est_fraction(c.unit)):
@@ -301,6 +334,9 @@ _PREDECESSEUR = re.compile(r"syst[eè]mes? num[eé]riques|pr[ée]d[ée]cesseur|\
                            re.IGNORECASE)
 _SIGLE_SN = re.compile(r"\bSN\b")
 _PAR_AN = re.compile(r"par an\b|/\s?an\b|\bannuel", re.IGNORECASE)
+# v2m : « sur 3 ans », « pour les 3 ans » n'y sont PAS ajoutés. Essai du 14/10 (rejeu des archives contre main) : 6
+# relevés neufs, tous faux (« Sur 5 ans, ... contre 178 € par an » à V-INF-05.1). Limite publiée (BACKLOG) : un montant
+# annuel dit « sur 3 ans » n'est pas relevé. Un total de `calculer` dit « par an » l'est (`_faute_de_libelle`).
 _CYCLE = re.compile(r"du cycle|au total|pour tout le cycle|sur tout le cycle", re.IGNORECASE)
 
 
@@ -435,6 +471,8 @@ def _faute_de_libelle(porteur: dict, contexte: str, large: str | None = None,
         return ("chiffre du BTS systèmes numériques (SN), le prédécesseur de ce BTS CIEL : nomme le SN, ce n'est pas un "
                 "chiffre du CIEL")
     duree = contexte if periode is None else periode
+    if lib.startswith("total sur"):     # v2m : total de `calculer` sur plusieurs années (son libellé cite ses opérandes)
+        return "montant total sur plusieurs années, pas par an" if _PAR_AN.search(duree) else None
     if "du cycle" in lib and _PAR_AN.search(duree):
         return "montant pour tout le cycle, pas par an"
     if ("par an" in lib or "annuel" in lib) and _CYCLE.search(duree):
@@ -833,6 +871,16 @@ def message_citations(invalides: list[dict], nombres: list[dict]) -> str:
     return " ".join(morceaux)
 
 
+# v2m (ordre 2026-10-14-1040) : un document de Clairière (« Comment je fonctionne », « Repères et renvois ») n'est pas
+# une source à montrer : la plateforme ne se cite pas elle-même. Mesure : « (Clairière) » dans 5 réponses v2l sur 79
+# (docs/v2/mesures/clarte_v2m.json). Le marqueur part, le fait reste. Levier `clairiere_citee`.
+ORGANISME_INTERNE = "Clairière"
+
+
+def _source_montree(src: dict) -> bool:
+    return src.get("organisme") != ORGANISME_INTERNE or _sabotage() == "clairiere_citee"
+
+
 def ligne_source_procedure(x: dict, decoder=lambda u: u) -> str:
     """Ligne du bloc « Sources » pour une page de procédure. Lot v2 : un document de Clairière n'a pas de page publique
     (url vide) ; il se dit sans lien, avec sa date de relecture."""
@@ -859,6 +907,8 @@ def rendre_citations(texte: str, sections: dict, sources: dict) -> tuple[str, li
                 if sid not in sections:
                     continue
                 src = sources[sections[sid]["source_id"]]
+                if not _source_montree(src):
+                    continue
                 if sections[sid]["source_id"] not in citees:
                     citees.append(sections[sid]["source_id"])
                 if src["organisme"] not in vus and src["organisme"] not in orgs:
@@ -2073,6 +2123,8 @@ def rendre_citations_v06(texte: str, sections: dict, sources: dict, enregistreme
             for sid in CITATION.findall(m.group(0)):
                 if sid in sections:
                     src = sources[sections[sid]["source_id"]]
+                    if not _source_montree(src):
+                        continue
                     if sections[sid]["source_id"] not in citees:
                         citees.append(sections[sid]["source_id"])
                     if src["organisme"] not in vus and src["organisme"] not in orgs:

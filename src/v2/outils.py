@@ -285,6 +285,30 @@ class ChercherConnaissanceV2j(ChercherConnaissance):
 SCHEMAS_LOT_V2: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherConnaissanceV2j}
 
 
+# ── v2m : calculer (ordre 2026-10-14-1040, go de Jarvis au point d'arrêt) ──────────────────────────────────────
+# Rejeu des 1ers brouillons v2l (docs/v2/mesures/rejeu_calculer_v2l.json) : 7 chiffres non adossés sur 40 sont des
+# totaux, parts ou compléments que le modèle calculait lui-même ; le vérificateur les retirait (« environ 850 € pour les
+# 3 ans », V-INF-05.1). L'outil les calcule depuis des valeurs déjà rendues ; la logique vit dans `src/v2/calcul.py`.
+class Operande(_Outil):
+    id: str = Field(max_length=60, description="identifiant de la formation (ou de la source) tel que l'outil l'a "
+                                               "rendu, ex. « psup:23855 »")
+    valeur: float = Field(description="le chiffre tel que l'outil l'a rendu pour cet identifiant, ex. 178")
+
+
+class Calculer(_Outil):
+    """Calcule un total, un total sur plusieurs années, une part ou un complément à 100 à partir de chiffres DÉJÀ rendus
+    par un autre outil dans cette conversation. Ne fais jamais ces calculs toi-même : cite le résultat de cet outil, avec
+    l'hypothèse qu'il te rend. somme : plusieurs montants, places, effectifs ou parts d'une même formation (ou d'une même
+    notion pour plusieurs formations) ; produit : un ou plusieurs montants annuels d'une même formation multipliés par un
+    nombre d'années ; ratio : un effectif divisé par un autre, en pourcentage ; complement : 100 moins un pourcentage."""
+    operation: Literal["somme", "produit", "ratio", "complement"]
+    operandes: list[Operande] = Field(min_length=1, max_length=8)
+    annees: int | None = Field(None, ge=2, le=10, description="produit seulement : le nombre d'années, ex. 3")
+
+
+SCHEMAS_CALCULER: dict[str, type[BaseModel]] = {"calculer": Calculer}
+
+
 # ── Fil des maths, marche F2 (version v2g seulement) ───────────────────────────────────────
 # Ordre 2026-10-04-1548, choix A de Matteo (outil « suites », 04/10). Clés : les 12 domaines principaux de la vue
 # rangement_lu, extraites de la base a49826ee3c9f par script le 04/10 (SELECT DISTINCT cle ... role = 'principal').
@@ -410,7 +434,8 @@ TOUS_SCHEMAS = {**SCHEMAS, **SCHEMAS_ETAPE6}
 
 
 def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False,
-              metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False) -> list[dict]:
+              metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False,
+              calculer: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
     `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
     `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
@@ -426,6 +451,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
             schemas.update(SCHEMAS_CS)
     if lot_v2 and connaissance:     # v2j : thème T0, à sa place dans le catalogue
         schemas.update(SCHEMAS_LOT_V2)
+    if calculer:                    # v2m : ajouté à la fin, le reste du catalogue v2l à l'octet
+        schemas.update(SCHEMAS_CALCULER)
     return [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                               "parameters": m.model_json_schema()}}
             for nom, m in schemas.items()]
@@ -601,6 +628,14 @@ class Outils:
         """v2j : chercher_connaissance accepte le thème T0 (fiche de Claire)."""
         self.lot_v2 = True
 
+    def activer_calculer(self) -> None:
+        """v2m : outil calculer (somme, produit, ratio, complément sur des valeurs déjà rendues)."""
+        self.calculer_actif = True
+
+    def calculer(self, p: Calculer, etat=None) -> Resultat:
+        from src.v2 import calcul
+        return calcul.calculer(p, list(getattr(etat, "valeurs", None) or []))
+
     def activer_metiers(self, v06: bool = False) -> None:
         """v2h : outil metiers et contrôle C5, sur la v2g. La base doit porter les vues métiers ; une base sans elles est
         refusée au démarrage. `v06` (v2i, contrat Métiers v0.6) : sortie en enregistrements cités [[id]], et refus de
@@ -677,6 +712,8 @@ class Outils:
             connus = {**connus, **SCHEMAS_CS}
         if getattr(self, "lot_v2", False):
             connus = {**connus, **SCHEMAS_LOT_V2}
+        if getattr(self, "calculer_actif", False):
+            connus = {**connus, **SCHEMAS_CALCULER}
         if nom not in connus:
             proches = difflib.get_close_matches(nom, list(connus), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
