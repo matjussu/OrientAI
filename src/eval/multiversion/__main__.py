@@ -27,6 +27,8 @@ def main(argv: list[str] | None = None) -> int:
     j.add_argument("--bancs", default="vertical", help="bancs jugés, séparés par des virgules")
     j.add_argument("--dossier", default="judge", help="dossier du passage (judge_v2 pour un rejugement)")
     j.add_argument("--consigne-nommage", action="store_true", help="ajoute la consigne de nommage des chiffres (25/09)")
+    j.add_argument("--rubrique", choices=["standard", "v2m"], default="standard",
+                   help="v2m : RUBRIC_V2M et cartes vues par l'élève rendues depuis la trace (ordre 2026-10-14-1125)")
     j.add_argument("--cartes-figees", default="", help="fichier des cartes du vertical figées (lecture S, 12/10)")
     j.add_argument("--cartes-du-jour", default="", help="versions jugées sur les cartes rendues aujourd'hui (lecture A)")
     p = sub.add_parser("rapport", help="critère 1, adossés, juge, coûts + export explorateur")
@@ -52,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
         from pathlib import Path
         r = {"preparer": lambda: juge.preparer(a.tag, a.graine, tuple(a.bancs.split(",")), a.dossier, a.consigne_nommage,
                                                Path(a.cartes_figees) if a.cartes_figees else None,
-                                               tuple(x for x in a.cartes_du_jour.split(",") if x)),
+                                               tuple(x for x in a.cartes_du_jour.split(",") if x), a.rubrique),
              "collecter": lambda: juge.collecter(a.tag, a.dossier),
              "lanceur": lambda: {"script": str(juge.lanceur_shell(a.tag, a.dossier))}}[a.etape]()
         print(json.dumps(r, ensure_ascii=False))

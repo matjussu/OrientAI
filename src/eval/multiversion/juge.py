@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 
 from src.eval import juge_d as jd
-from src.eval.battery.judge import RUBRIC, build_prompt, parse_verdict, valid_scores
+from src.eval.battery.judge import CRITERIA, CRITERIA_V2M, RUBRIC, RUBRIC_V2M, build_prompt, parse_verdict, valid_scores
 from src.eval.juge_e import texte_lot
 from src.eval.multiversion.lanceur import BANCS, RESULTATS
 from src.eval.multiversion.mesures import EXPOSITION
@@ -41,10 +41,50 @@ def neutraliser(texte: str) -> str:
     return _PROVENANCE.sub("", texte or "")
 
 
-def prompt_juge(rec: dict, item: dict, cartes: list[str] | None, consigne: bool = False) -> str:
+# Banc v2m (ordre 2026-10-14-1125, retouche 1 de Jarvis) : la v8 dit « ne recopie pas les chiffres des cartes » ; un
+# juge qui ne voit pas les cartes pénaliserait leur absence du texte. Les cartes sont rendues depuis la trace du tour
+# par `src.api.forme.formations`, la fonction qui construit la trame `formations` du front : mêmes formations, mêmes
+# chiffres (3 au plus en liste, tous en fiche seule). Pour toute version qui a une trace (v2m ET v2l, même passe, même
+# traitement) ; ChatGPT n'en a pas.
+TITRE_CARTES = "CE QUE L'ÉLÈVE VOIT SOUS LA RÉPONSE (cartes de formation affichées par l'application)"
+UNITES_CARTE = {"pct": " %", "eur": " €", "places": " places", "effectif": ""}
+RUBRIQUES = {"standard": (RUBRIC, CRITERIA), "v2m": (RUBRIC_V2M, CRITERIA_V2M)}
+
+
+def _nombre(v) -> str:
+    n = f"{v:,.0f}" if float(v).is_integer() else f"{v:,.1f}"
+    return n.replace(",", " ").replace(".", ",")
+
+
+def cartes_eleve(trace: dict | None, con) -> str | None:
+    """Texte des cartes que l'élève voit sous la réponse, ou None (pas de trace, aucune désignation, court-circuit)."""
+    from src.api import forme
+    if not trace or con is None:
+        return None
+    trame = forme.formations(trace, con)
+    if not trame:
+        return None
+    lignes = []
+    for b in trame["blocs"]:
+        lignes.append(f"[{b['plateforme']}, {b['forme']}]")
+        for f in b["formations"]:
+            lieu = ", ".join(x for x in (f.get("etablissement"), f.get("commune")) if x)
+            tete = f"- {f['nom']}" + (f" | {lieu}" if lieu else "") + (" | en apprentissage" if f.get("apprentissage")
+                                                                           else "")
+            chiffres = "; ".join(f"{c['libelle']}" + (f" ({c['session']})" if c.get("session") else "")
+                                 + f" : {_nombre(c['valeur'])}{UNITES_CARTE.get(c['unite'], '')}"
+                                 for c in f.get("chiffres") or [])
+            lignes.append(tete + (f" : {chiffres}" if chiffres else ""))
+    return "\n".join(lignes)
+
+
+def prompt_juge(rec: dict, item: dict, cartes: list[str] | None, consigne: bool = False,
+                cartes_vues: str | None = None) -> str:
     p = build_prompt({"persona": item["persona"], "tags": item.get("tags", []), "question": rec["question"],
                       "history": [{**m, "content": neutraliser(m["content"])} for m in rec["history"]],
                       "answer": neutraliser(rec["answer"]), "sources": []})
+    if cartes_vues:
+        p += f"\n\n{TITRE_CARTES} :\n{cartes_vues}"
     if cartes is None:
         return p
     phrase = PHRASE_JUGE + (f" {CONSIGNE_NOMMAGE}" if consigne else "")
@@ -84,9 +124,20 @@ def charger_cartes_figees(chemin: Path) -> dict[str, list[str]]:
     return {cid: [bloc] for cid, bloc in figees.items()}
 
 
+def _connexion_base_du_banc():
+    """Connexion en lecture à la base locale, refusée si ce n'est pas la base servie par la version jugée (v2m)."""
+    import sqlite3
+
+    from src.api import v2 as sv2
+    from src.eval.grille_d import BASE
+    if sv2._sha256_fichier(Path(BASE)) != sv2.ATTENDU_V2M["base_sha256"]:
+        raise SystemExit("base locale différente de celle de la v2m : les cartes du juge seraient fausses")
+    return sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
+
+
 def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), dossier_juge: str = "judge",
              consigne: bool = False, cartes_figees: Path | None = None,
-             versions_cartes_du_jour: tuple[str, ...] = ()) -> dict:
+             versions_cartes_du_jour: tuple[str, ...] = (), rubrique: str = "standard") -> dict:
     """`bancs` : bancs jugés (décision du 25/09 : vertical seulement ; lot0 plus tard, sur les réponses stockées).
     `cartes_figees` : cartes du vertical lues dans ce fichier (`charger_cartes_figees`) au lieu d'être rendues depuis la
     base locale ; `versions_cartes_du_jour` : versions jugées malgré tout sur les cartes rendues aujourd'hui (lecture A
@@ -96,6 +147,8 @@ def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), doss
     if (juge / "label_mapping.json").exists():
         raise SystemExit(f"{juge}/label_mapping.json existe déjà : un seul passage, pas de nouvelle préparation")
     from src.eval.multiversion.lanceur import charger_banc
+    texte_rubrique, _ = RUBRIQUES[rubrique]
+    con = _connexion_base_du_banc() if rubrique == "v2m" else None
     du_jour = _cartes_vertical() if (cartes_figees is None or versions_cartes_du_jour) else {}
     cartes = {"vertical": charger_cartes_figees(cartes_figees) if cartes_figees is not None else du_jour,
               "gatef": _cartes_gatef() if "gatef" in bancs else {}}
@@ -115,7 +168,8 @@ def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), doss
             item = items[banc][rec["id"]]
             source = du_jour if (banc == "vertical" and version in versions_cartes_du_jour) else cartes.get(banc)
             fiches = source.get(rec["id"]) if source is not None else None
-            taches[banc].append({"oid": oid, "prompt": prompt_juge(rec, item, fiches or None, consigne)})
+            vues = cartes_eleve(rec.get("trace"), con) if rubrique == "v2m" else None
+            taches[banc].append({"oid": oid, "prompt": prompt_juge(rec, item, fiches or None, consigne, vues)})
     (juge / "lots").mkdir(parents=True, exist_ok=True)
     n_lots = 0
     for banc, ts in taches.items():
@@ -128,13 +182,14 @@ def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), doss
         for k in range(0, len(ts), TAILLE_LOT[banc]):
             lot = ts[k:k + TAILLE_LOT[banc]]
             base = juge / "lots" / f"{banc}_{k // TAILLE_LOT[banc] + 1:03d}"
-            base.with_suffix(".json").write_text(json.dumps({"rubrique": RUBRIC, "taches": lot}, ensure_ascii=False,
+            base.with_suffix(".json").write_text(json.dumps({"rubrique": texte_rubrique, "taches": lot}, ensure_ascii=False,
                                                             indent=1) + "\n", encoding="utf-8")
             base.with_suffix(".txt").write_text(texte_lot(lot), encoding="utf-8")
             n_lots += 1
     (juge / "label_mapping.json").write_text(json.dumps(mapping, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
                                              encoding="utf-8")
     (juge / "seed.txt").write_text(graine + "\n", encoding="utf-8")
+    (juge / "rubrique.txt").write_text(rubrique + "\n", encoding="utf-8")
     return {"taches": len(mapping), "lots": n_lots, "tours_en_erreur_non_juges": erreurs,
             "par_banc": {b: len(t) for b, t in taches.items()}}
 
@@ -142,10 +197,12 @@ def preparer(tag: str, graine: str, bancs: tuple[str, ...] = ("vertical",), doss
 def collecter(tag: str, dossier_juge: str = "judge") -> dict:
     juge = RESULTATS / tag / dossier_juge
     mapping = json.loads((juge / "label_mapping.json").read_text(encoding="utf-8"))
+    nom = (juge / "rubrique.txt").read_text(encoding="utf-8").strip() if (juge / "rubrique.txt").exists() else "standard"
+    criteres = RUBRIQUES[nom][1]
     lignes, illisibles = [], []
     for p in sorted((juge / "verdicts").glob("*.json")) if (juge / "verdicts").exists() else []:
-        v = parse_verdict(p.read_text(encoding="utf-8"))
-        if p.stem not in mapping or not valid_scores(v):
+        v = parse_verdict(p.read_text(encoding="utf-8"), criteres)
+        if p.stem not in mapping or not valid_scores(v, criteres):
             illisibles.append(p.name)
             continue
         lignes.append({**mapping[p.stem], "oid": p.stem, **v})

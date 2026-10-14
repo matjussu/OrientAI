@@ -1,0 +1,43 @@
+Témoin de la retouche 1 de RUBRIC_V2M (ordre 2026-10-14-1125) : prompt du juge pour V-INF-01.0, réponse v2l du banc du 13/10,
+cartes rendues depuis la trace par src.api.forme.formations sur la base 8f1827b322de. Les fiches de référence (cartes
+figées du banc) s'ajoutent après, comme au banc v2l ; elles ne sont pas reproduites ici.
+Contre-témoin : la réponse ChatGPT du même tour n'a pas de trace, cartes_eleve rend None.
+
+====================================================================================================
+PROFIL : lyceen ; tags : informatique, but, licence, double-licence, comparaison, clermont-ferrand, bon-dossier
+
+QUESTION DU JEUNE :
+salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le plus dur a avoir et le mieux pour aller en master après ?
+
+REPONSE DE L'ASSISTANT :
+Le BUT info d'Aubière est bien plus dur à obtenir : en 2025, 1 candidat sur 3 seulement y a reçu une proposition, contre 96 % des candidats à la licence maths-info de l'UCA. Pour viser un master, les deux t'y ouvrent la voie, mais la licence est la route la plus directe.
+
+**Le plus dur à obtenir**
+Taux d'accès 2025 (part des candidats qui ont reçu une proposition) :
+- BUT Informatique, IUT d'Aubière : 34 % (38 % en 2024, 46 % en 2023), 96 places pour 976 candidats. Formation sélective, 83 % des admis venaient de bac général.
+- Licence portail Maths-Info, UCA : 96 %, 200 places. Formation non sélective : si les candidatures dépassent les places, l'université inscrit au regard de la cohérence de ton projet et de ton dossier.
+- Entre les deux, la double licence Maths/Info de l'UCA : sélective, 60 %, 30 places, admis 100 % bac général.
+
+**Pour aller en master**
+- BUT et licence confèrent tous deux le grade de licence, qui permet de candidater en master (MonMaster) ; le BUT est un diplôme de 180 ECTS (Ministère de l'Enseignement supérieur).
+- La licence Mathématiques fait partie des licences que le ministère juge compatibles avec 25 mentions de master (liste officielle 2026) : informatique, mathématiques et applications, maths appliquées/statistique, science des données, actuariat, cybersécurité… Ce n'est pas un relevé de ce que font les diplômés.
+- Un filet de sécurité existe avec la licence, pas avec le BUT : sans réponse positive après au moins 5 candidatures dans 2 mentions et 2 établissements, le recteur doit te présenter trois propositions d'admission (MonMaster).
+- Dans les deux cas, la plupart des diplômés poursuivent leurs études (promotion 2024, toutes formations de la mention en France) : côté BUT informatique, 1735 ont poursuivi contre 676 sortis des études ; côté licence de mathématiques, 2688 contre 193.
+- Le master reste sélectif pour tous : à l'UCA même, le master Informatique affichait 24 % de taux d'accès à la campagne précédente, pour 60 places.
+
+Avec 15 de moyenne en maths et NSI, ton profil est cohérent avec les deux formations — ça situe, ça ne prédit rien.
+
+Tu veux que je cherche d'autres BUT informatique autour de Clermont, pour élargir tes vœux ?
+
+Sources :
+- MonMaster : « Qui peut candidater sur Mon Master ? — La plateforme nationale des masters », https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/ (relevé le 2026-09-27)
+- Ministère de l'Enseignement supérieur : « LP-BUT | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/lp-86602 (relevé le 2026-09-27)
+- MonMaster : « La plateforme Mon Master — La plateforme nationale des masters », https://information.monmaster.gouv.fr/la-plateforme-mon-master/ (relevé le 2026-09-27)
+
+CE QUE L'ÉLÈVE VOIT SOUS LA RÉPONSE (cartes de formation affichées par l'application) :
+[parcoursup, liste]
+- BUT - Informatique | I.U.T Clermont Auvergne - site d'Aubière, Aubière : Taux d'accès (2025) : 34 %; Places (2025) : 96 places; Candidats ayant postulé (2025) : 976
+- Licence - Portail Mathématiques - Informatique-Mathématiques | Université Clermont Auvergne, Clermont-Ferrand : Taux d'accès (2025) : 96 %; Places (2025) : 200 places; Candidats ayant postulé (2025) : 853
+- Double licence - Mathématiques / Informatique | Université Clermont Auvergne, Clermont-Ferrand : Taux d'accès (2025) : 60 %; Places (2025) : 30 places; Candidats ayant postulé (2025) : 438
+[monmaster, liste]
+- Informatique | Université Clermont Auvergne, Aubière : Taux d'accès (2025) : 24 %; Capacité d'accueil (2026) : 60 places; Nombre de candidatures lors de la campagne précédente (2025) : 1 300

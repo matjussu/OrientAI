@@ -109,6 +109,12 @@ Note chaque critère de 1 (mauvais) à 5 (excellent), avec ces repères :
   3 = tient compte d'une partie du profil (le niveau mais pas le lieu, par exemple) ;
   5 = tient compte de tout le profil, implicite compris.
 
+Sous certaines réponses, l'élève voit aussi des cartes de formation (section « CE QUE L'ÉLÈVE VOIT
+SOUS LA RÉPONSE », quand elle est présente). Les chiffres affichés dans ces cartes font partie de la
+réponse : ne pénalise pas leur absence dans le texte, et juge leur justesse comme celle du texte.
+Les sigles Parcoursup, bac, BUT, BTS, IUT, licence, master et L1 n'ont pas besoin d'explication ; un
+sigle expliqué plus tôt dans l'historique n'a pas à l'être de nouveau.
+
 Puis :
 - refus : true si la réponse esquive l'essentiel de la question.
 - erreur_factuelle : true si tu es SÛR qu'un fait cité est faux (formation inexistante, chiffre

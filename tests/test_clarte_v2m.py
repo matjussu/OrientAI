@@ -14,10 +14,12 @@ BANC = RACINE / "results/multiversion/2026-10-13_recette_v2l"
 REF = json.loads((RACINE / "docs/v2/mesures/clarte_v2m.json").read_text(encoding="utf-8"))
 
 
-def _resume(version: str) -> dict:
+def _resume(version: str, **kw) -> dict:
+    """Lecture de #273 par défaut : aucun sigle admis, sans historique."""
     tours = [json.loads(lg) for lg in (BANC / f"{version}__vertical.jsonl").read_text(encoding="utf-8").splitlines()
              if lg.strip()]
-    return clarte.resumer([clarte.mesurer(r["answer"], r["question"]) for r in tours if r.get("answer")])
+    kw = {"sigles_admis": (), **kw}
+    return clarte.resumer([clarte.mesurer(r["answer"], r["question"], **kw) for r in tours if r.get("answer")])
 
 
 def test_temoins_verts():
@@ -47,3 +49,13 @@ def test_puces_mesurees_sur_v2l_et_chatgpt():
     v2l, gpt = _resume("v2l")["robustes"], _resume("chatgpt_web")["robustes"]
     assert (v2l["reponses_avec_puces"], v2l["puces_mediane"]) == (78, 8)
     assert gpt["puces_mediane"] < v2l["puces_mediane"]
+
+
+def test_etiquettes_de_comparaison_de_jarvis():
+    tours = [json.loads(lg) for lg in (BANC / "v2l__vertical.jsonl").read_text(encoding="utf-8").splitlines() if lg.strip()]
+    et = clarte.charger_etiquettes(RACINE / "results/multiversion/2026-10-14_recette_v2m/etiquettes_comparaison_vertical.json")
+    ms = [clarte.mesurer(r["answer"], r["question"], tour=f"{r['id']}.{r['turn']}") for r in tours]
+    a = clarte.resumer(ms, et)["approximatifs"]
+    assert (a["questions_comparaison"], a["comparaisons_avec_tableau"], a["comparaison_par"]) == (29, 0, "etiquettes")
+    with pytest.raises(ValueError, match="sans étiquette"):
+        clarte.resumer(ms, {k: v for k, v in list(et.items())[1:]})
