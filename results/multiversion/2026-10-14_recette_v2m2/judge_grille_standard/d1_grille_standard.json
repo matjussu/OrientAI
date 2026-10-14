@@ -1,0 +1,72 @@
+{
+ "grille": "standard (RUBRIC), pas RUBRIC_V2M",
+ "pannes_hors_59": {
+  "v2m": [
+   "V-INF-04.1",
+   "V-SAN-05.1"
+  ],
+  "v2l": []
+ },
+ "secours_79": {
+  "v2m": {
+   "V-INF-04.1": "vide",
+   "V-INF-05.0": "fiches",
+   "V-INF-05.1": "fiches",
+   "V-INF-14.0": "fiches",
+   "V-SAN-05.1": "vide",
+   "V-SAN-11.1": "fiches"
+  },
+  "v2l": {
+   "V-INF-07.0": "brouillon",
+   "V-SAN-09.0": "brouillon"
+  }
+ },
+ "brut": {
+  "v2m": {
+   "hors_59": [
+    "V-INF-20.1",
+    "V-SAN-14.0"
+   ],
+   "vertical_79": [
+    "V-INF-19.1",
+    "V-INF-20.1",
+    "V-SAN-14.0"
+   ],
+   "echantillon_34": [
+    "V-SAN-14.0"
+   ]
+  },
+  "v2l": {
+   "hors_59": [
+    "V-SAN-19.1"
+   ],
+   "vertical_79": [
+    "V-SAN-19.1",
+    "V-MAT-12.0"
+   ],
+   "echantillon_34": []
+  },
+  "chatgpt_web": {
+   "hors_59": [
+    "V-SAN-08.1"
+   ],
+   "vertical_79": [
+    "V-SAN-08.1"
+   ],
+   "echantillon_34": [
+    "V-SAN-08.1"
+   ]
+  }
+ },
+ "classement_p2": {
+  "V-INF-20.1": "carte_perimee",
+  "V-SAN-14.0": "juge_en_tort",
+  "V-INF-19.1": "erreur"
+ },
+ "D1": {
+  "brut": "v2m 4 contre v2l 1",
+  "regle_v2l_carte_perimee_sortie": "v2m 3 contre v2l 1",
+  "tenu_regle_v2l": false,
+  "juge_en_tort_sorti_aussi": "v2m 2 contre v2l 1"
+ }
+}

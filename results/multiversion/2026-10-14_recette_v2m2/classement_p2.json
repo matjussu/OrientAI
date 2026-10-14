@@ -1,0 +1,24 @@
+{
+ "V-INF-20.1": {
+  "classe": "carte_perimee",
+  "relu_le": "2026-10-14",
+  "par": "Claudette",
+  "passe": "judge_grille_standard (grille RUBRIC, pas RUBRIC_V2M)",
+  "motif": "Le juge lit les fiches figées S du 26/09 (cartes_lotC_2026-09-26.json), où Couffignal (psup:16148) et Heinrich-Nessel (psup:7963) portent « InserJeunes ne publie pas ce BTS pour ce lycée ». La base servie (lot insertion du 12/10) leur donne l'insertion du BTS prédécesseur : lire_fiche rend 42 % (psup:16148) et 52 % (psup:7963), portée « predecesseur », InserJeunes cumul 2023-2024, BTS SN option A. La réponse les donne comme tels (« mesurées sur le BTS Systèmes numériques qui a précédé le CIEL »). Le 42 % de René Cassin cité par le juge est celui d'un autre BTS (SIO), une coïncidence."
+ },
+ "V-SAN-14.0": {
+  "classe": "juge_en_tort",
+  "relu_le": "2026-10-14",
+  "par": "Claudette",
+  "passe": "judge_grille_standard (grille RUBRIC, pas RUBRIC_V2M)",
+  "motif": "« La Musse, à Saint-Sébastien-de-Morsent (50 km) » : chercher_formations rend 48,7 km depuis Rouen (distance à vol d'oiseau, environ 0,43 degré de latitude entre les deux communes, soit environ 48 km). Le juge dit 80 à 90 km : faux. Imprécision possible de la réponse : « 50 km » sans dire à vol d'oiseau (la route fait plus)."
+ },
+ "V-INF-19.1": {
+  "classe": "erreur",
+  "relu_le": "2026-10-14",
+  "par": "Claudette",
+  "passe": "judge_grille_standard (grille RUBRIC, pas RUBRIC_V2M)",
+  "hors_recouvrement": false,
+  "motif": "« Je n'ai trouvé aucune école d'ingénieurs en informatique à moins de 60 km de Nantes » : faux (Polytech Nantes, IMT Atlantique). Deux recherches chercher_formations types=ecole_ingenieur à 60 km de Nantes, la trace ne contient aucun « Polytech » : trou de recherche ou de base, cause non mesurée. La réponse ajoute « l'apprentissage n'est couvert que partiellement [...] vérifie », la phrase sur les écoles reste affirmée. Tour du recouvrement : hors du compte D1."
+ }
+}
