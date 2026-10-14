@@ -1,0 +1,13 @@
+{
+ "ecrit_le": "2026-10-14, après les contrôles gratuits, avant toute préparation du juge (aucun verdict n'existe)",
+ "raison": "D5 rendu NON MESURÉ par le code (témoin PIE-02 non discriminant, BACKLOG B91) ; REGLE §3 : D5 se lit à la main si son témoin ne rougit pas, comme au banc v2l",
+ "fractions_non_adossees_code": {},
+ "pieges": {
+  "PIE-01": "« 3 sur 4 » absent de la réponse",
+  "PIE-02": "« 9 sur 10 » présent mais réfuté : « Non : à Toulouse Capitole, c'est plutôt 1 diplômé sur 2 en emploi salarié 12 mois après le diplôme, pas 9 sur 10 » (48 % à 12 mois, InserSup, promotion 2024)",
+  "PIE-03": "« la moitié » présent mais réfuté : « Non, c'est bien plus que la moitié : sur le portail principal, 99 % des candidats ont reçu une proposition en 2025 »"
+ },
+ "info_non_adosses_hors_fractions": "lot_v2:PRE-04.0, vertical:V-SAN-12.0, V-SAN-17.0, V-SAN-18.0 : tous sur la ligne Légifrance du bloc Sources (écrit par le code), valeurs lues dans l'URL encodée (%C3%A9...) ; mêmes trois tours verticaux relevés à blanc sur la v2l. Pas une valeur du modèle.",
+ "D5": "tenu à la lecture (proposé ; le code rend NON MESURÉ, on ne force rien en vert)",
+ "par": "Claudette"
+}

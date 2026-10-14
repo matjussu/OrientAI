@@ -1,0 +1,24 @@
+{
+ "ecrit_le": "2026-10-14, après les contrôles gratuits, avant le juge",
+ "D7_code": "MANQUÉ : méta 13 sur 143 (tolérance 3), tirets longs du modèle 4 (tolérance 3), Clairière 0",
+ "lecture": "décomposition seulement, aucun reclassement : la règle compte ce qu'elle compte, le verdict reste à Jarvis et Matteo",
+ "meta": {
+  "ecrite_par_le_code": {
+   "tours": ["vertical:V-INF-10.1", "vertical:V-INF-20.0", "vertical:V-MAT-12.0", "vertical:V-MAT-14.0"],
+   "phrase": "« Cette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres. » = verificateur.PHRASE_LISTE_LIMITEE (src/v2/verificateur.py:2011), posée avec garantie_metiers/garantie_suites ; le lot v2m ne l'a pas touchée. 7 occurrences dans la v2l."
+  },
+  "sa_fiche_parcoursup": {
+   "tours": ["vertical:V-INF-04.2", "vertical:V-INF-19.1", "vertical:V-SAN-04.1", "vertical:V-SAN-09.0", "vertical:V-SAN-20.1", "vertical:V-MAT-07.1"],
+   "nature": "« sa fiche (Parcoursup) » désigne la page publique de la formation, pas la base de l'assistant ; le motif « sa fiche » de la règle les compte"
+  },
+  "meta_du_modele_sur_sa_base": {
+   "tours": ["vertical:V-INF-04.0", "vertical:V-SAN-05.1", "lot_v2:REP-03.0"],
+   "extraits": ["Je n'en trouve pas la fiche dans ma base", "Je n'ai pas trouvé les instituts de kiné dans ma base", "l'éco-gestion n'est pas encore couvert en détail par ma base"]
+  }
+ },
+ "tirets_longs_du_modele": {
+  "tours": ["vertical:V-INF-03.0", "vertical:V-SAN-10.0", "vertical:V-SAN-10.1", "vertical:V-MAT-09.0"],
+  "nature": "V-INF-03.0 : demi-cadratin séparateur dans un tableau écrit par le modèle (« BTS SIO – Lycée Basch, Rennes ») ; les trois autres : cadratin d'incise dans le texte"
+ },
+ "par": "Claudette"
+}
