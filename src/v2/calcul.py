@@ -17,7 +17,12 @@ Règles, chacune refusée avec un message qui dit quoi faire :
 - produit : montants en euros d'une même formation, nombre d'années explicite (2 à 10). Hypothèse dite : le montant
   d'une année répété ;
 - ratio : deux effectifs d'une même formation (ou un effectif et un total calculé), en pourcentage, à une décimale ;
-- complément : un seul pourcentage.
+- complément : un seul pourcentage ;
+- jamais de places divisées par des candidats (ni l'inverse) : ce n'est pas un taux d'accès (consigne v8, corrigée le
+  14/10 à la demande de Jarvis) ; refus explicite, levier `ratio_places_candidats` ;
+- jamais de moyenne entre établissements : garantie STRUCTURELLE, aucune opération « moyenne », et aucune opération ne
+  divise un total de plusieurs formations (ratio et produit exigent une même formation, une somme de parts de plusieurs
+  formations est refusée). Vérifiée chemin par chemin par `tests/test_v2m_calculer.py`.
 Identifiant du résultat : `calcul:<n>`, avec ses `operandes` (id, clé, source) ; le pipeline donne au front les sources
 des opérandes, et un bloc de formation ne montre jamais un chiffre calculé comme un chiffre de la fiche.
 
@@ -30,7 +35,7 @@ import os
 
 from src.v2.outils import Calculer, Resultat
 
-SABOTAGES = ("calculer_sans_controle", "calcul_faux")
+SABOTAGES = ("calculer_sans_controle", "calcul_faux", "ratio_places_candidats")
 
 
 def _sabotage() -> str | None:
@@ -75,7 +80,10 @@ def calculer(p: Calculer, valeurs: list[dict]) -> Resultat:
                  "source_id": None, "portee": None, "libelle": "chiffre non rendu"}
         ops.append(v)
     unites = {v["unite"] for v in ops}
-    if len(unites) > 1:
+    if p.operation == "ratio" and unites == {"places", "effectif"} and _sabotage() != "ratio_places_candidats":
+        return _refus("des places divisées par des candidats (ou l'inverse) ne sont pas un taux d'accès : cite le "
+                      "taux d'accès rendu par l'outil")
+    if len(unites) > 1 and not (p.operation == "ratio" and _sabotage() == "ratio_places_candidats"):
         return _refus(f"unités différentes ({', '.join(sorted(unites))}) : un calcul ne mélange pas les unités")
     unite = ops[0]["unite"]
     # Identifiants réels : ceux des opérandes, et pour un total déjà calculé, ceux de ses propres opérandes.
@@ -104,7 +112,7 @@ def calculer(p: Calculer, valeurs: list[dict]) -> Resultat:
         hypothese = f"le montant d'une année répété sur {p.annees} ans"
         libelle = f"Total sur {p.annees} ans : ({' + '.join(libs)}) × {p.annees} ; hypothèse : {hypothese}"
     elif p.operation == "ratio":
-        if len(ops) != 2 or unite != "effectif":
+        if len(ops) != 2 or (unite != "effectif" and _sabotage() != "ratio_places_candidats"):
             return _refus("le ratio porte sur deux effectifs (le numérateur puis le dénominateur)")
         if not meme_formation:
             return _refus("le ratio porte sur deux effectifs d'une même formation")

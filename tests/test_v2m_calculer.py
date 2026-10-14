@@ -140,6 +140,42 @@ def test_annees_bornees():
         op("produit", DROITS, annees=1)
 
 
+# ── places / candidats et moyenne entre établissements (v8 corrigée, demande de Jarvis du 14/10) ──────
+CANDIDATS = V(976, "effectif", "psup:7596", "candidats_ont_postule@2025", "Candidats ayant postulé")
+PLACES_7596 = V(96, "places", "psup:7596", "places@2025", "Places")
+TAUX_A = V(34, "pct", "psup:7596", "taux_acces@2025", "Taux d'accès")
+TAUX_B = V(96, "pct", "psup:30989", "taux_acces@2025", "Taux d'accès")
+EFF_B = V(853, "effectif", "psup:30989", "candidats_ont_postule@2025", "Candidats ayant postulé")
+ETAT2 = ETAT + [CANDIDATS, PLACES_7596, TAUX_A, TAUX_B, EFF_B]
+
+
+@pytest.mark.parametrize("a,b", [(PLACES_7596, CANDIDATS), (CANDIDATS, PLACES_7596)])
+def test_places_divisees_par_candidats_refuse(a, b):
+    r = calcul.calculer(op("ratio", a, b), ETAT2)
+    assert r.erreur == "calcul_refuse" and "pas un taux d'accès" in r.texte
+
+
+def test_falsification_places_candidats(monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "ratio_places_candidats")
+    r = calcul.calculer(op("ratio", PLACES_7596, CANDIDATS), ETAT2)
+    assert r.erreur is None and r.valeurs[0]["valeur"] == 9.8      # le levier laisse passer : le refus rougirait
+
+
+def test_moyenne_entre_etablissements_impossible_par_chaque_chemin():
+    """Garantie structurelle : aucune opération ne produit une moyenne de deux formations."""
+    with pytest.raises(ValueError):
+        o.Calculer(operation="moyenne", operandes=[{"id": "psup:7596", "valeur": 34}])
+    assert calcul.calculer(op("somme", TAUX_A, TAUX_B), ETAT2).erreur == "calcul_refuse"         # somme de parts
+    total = faire(op("somme", CANDIDATS, EFF_B), ETAT2).valeurs[0]                                # total : permis
+    assert total["valeur"] == 1829.0
+    for operandes in ((total, CANDIDATS), (CANDIDATS, EFF_B)):                                    # division d'un total
+        assert calcul.calculer(op("ratio", *operandes), ETAT2 + [total]).erreur == "calcul_refuse"
+    assert calcul.calculer(op("produit", V(178, "eur", "psup:1", "cout.droits_inscription_eur", "Droits"),
+                                V(243, "eur", "psup:2", "cout.droits_inscription_eur", "Droits"), annees=2),
+                           ETAT2 + [V(178, "eur", "psup:1", "cout.droits_inscription_eur", "Droits"),
+                                    V(243, "eur", "psup:2", "cout.droits_inscription_eur", "Droits")]).erreur == "calcul_refuse"
+
+
 # ── falsification (règle 9) ───────────────────────────────────────────────────────────────────
 def test_falsification_controle_des_operandes(monkeypatch):
     p = o.Calculer(operation="somme", operandes=[{"id": "psup:23855", "valeur": 178}, {"id": "psup:23855", "valeur": 999}])

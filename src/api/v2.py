@@ -174,9 +174,9 @@ ATTENDU_V2K = {**ATTENDU_V2J, "src_v2_sha": "d590950cd67d"}
 ATTENDU_V2L = {**ATTENDU_V2K, "src_v2_sha": "d10e3f72768e", "prompt_fichier_sha": "e1c46652af9e"}
 # (La v2l servie en prod depuis le 13/10 22h40 ; ce code ne la sert plus : `src/v2` a changé, elle refuse de démarrer.)
 # Empreintes de la v2m (ordres 2026-10-14-1040 et 1125, branche feat/v2m-mecanismes-back) : base et corpus de la v2l ;
-# prompt v8 71542a2cb332 (Matteo 12443) ; code relevé sur le code final du lot (calculer, Clairière non citée, faux
+# prompt v8 07f4e1f790a8 (Matteo 12443, corrigée le 14/10) ; code relevé sur le code final du lot (calculer, Clairière non citée, faux
 # relevés de l'année et du « sur 100 », prompt v8 enregistré), avant le banc.
-ATTENDU_V2M = {**ATTENDU_V2L, "src_v2_sha": "f41ecfc894ec", "prompt_fichier_sha": "71542a2cb332"}
+ATTENDU_V2M = {**ATTENDU_V2L, "src_v2_sha": "25f4a656efc1", "prompt_fichier_sha": "07f4e1f790a8"}
 ATTENDU = ATTENDU_V2M   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h

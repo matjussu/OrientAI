@@ -27,7 +27,8 @@
 - v8 : lot v2m « clarté » (`docs/cerveau/v2/prompt_conseiller_v8.txt`, à l'octet du brouillon de Jarvis du 14/10,
   `~/projets/_orientai-ref/clarte-2026-10-14/prompt_conseiller_v8_BROUILLON.txt`) : la v7.1 dont seules la section
   « Comment tu réponds » et neuf lignes du fond changent (diff relevé le 14/10) ; go de Matteo le 14/10 (Telegram 12443,
-  ordre 2026-10-14-1125).
+  ordre 2026-10-14-1125) ; corrigée le 14/10 sur trois lignes (salaire de la v7.1 rétabli, places/candidats et moyenne
+  rétablies, pas d'identifiant dans un tableau).
 """
 from __future__ import annotations
 
@@ -50,7 +51,7 @@ VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e023
            "v6": "733f41e451a5731cc85f48812f5a9cb190d2febdfed3f1986042190e80183443",
            "v7": "2bd4e134727df984d8d586eca1f06e9cf43ff7115f8ec5f0ddef778495b65f43",
            "v7.1": "e1c46652af9e684381b79b3e5e96169114701045a2925ff6f4a76df9d6ae65f1",
-           "v8": "71542a2cb3328a82c5565cd86e221ba1091f8fe4c1b621d6f3165db3451a5837"}
+           "v8": "07f4e1f790a82a5cc315e1c1b256ab2c0951f5395d6a7a46dc7f3136a0cd8de8"}
 
 
 class PromptModifie(RuntimeError):
