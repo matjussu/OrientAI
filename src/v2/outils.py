@@ -105,7 +105,7 @@ GROUPE_MAX = 25
 # (V-INF-09 : « aucun BUT en apprentissage [...] tous domaines confondus », faux en réalité).
 PERIMETRE_VIDE = ("0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail l'informatique, le "
                   "numérique, la santé et les maths, et l'apprentissage seulement en partie. Élargis ou reformule la "
-                  "recherche ; sinon dis « je n'en trouve pas dans ma base », jamais « il n'en existe pas ».")
+                  "recherche ; sinon dis que tu n'en as pas trouvé et renvoie vers Parcoursup ou MonMaster, jamais « il n'en existe pas ».")
 
 TypeFormation = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi", "diplome_sante",
                         "ecole_ingenieur", "titre_pro"]
@@ -1227,13 +1227,13 @@ class Outils:
                 proches = difflib.get_close_matches(norme_libelle(p.mention), [k.split(":", 2)[2] for k in couvertes],
                                                     n=5, cutoff=0.5)
                 noms = [couvertes[f"dn:licence:{x}"] for x in proches]
-                raise bc.FiltreInvalide(f"mention de licence {p.mention!r} sans suite connue dans ma base ; mentions "
+                raise bc.FiltreInvalide(f"mention de licence {p.mention!r} sans suite connue ici ; mentions "
                                         f"proches couvertes : {noms or sorted(couvertes.values())}")
             licences, quoi = [cle], f"licence {couvertes[cle]}"
         licences = [x for x in licences if x in couvertes]
         if not licences:
             # Couverture, lot 1 (07/10) : les licences rangées en informatique sont reliées aussi (CLES_PERIMETRE).
-            return Resultat(texte=f"{quoi} : aucune suite connue dans ma base (seules les licences rangées en maths ou en "
+            return Resultat(texte=f"{quoi} : aucune suite connue ici (seules les licences rangées en maths ou en "
                                   "informatique sont reliées à la liste officielle 2026).",
                             meta={"nb": 0, "mentions_master": []})
         lignes, mentions = [], []
@@ -1245,8 +1245,8 @@ class Outils:
                 "SELECT libelle_vers FROM lien_lu WHERE de = ? AND nature = 'compatible_reglementaire'", (lic,))]
             compat = sorted(compat, key=lambda r: (-r[1], r[0]))
             lignes.append(f"Licence {couvertes[lic]} : {len(compat)} mentions de master compatibles.")
-            lignes += [f"- {m} : " + (f"{n} master{'s' if n > 1 else ''} de cette mention dans ma base" if n
-                                      else "aucun master de cette mention dans ma base") for m, n in compat]
+            lignes += [f"- {m} : " + (f"{n} master{'s' if n > 1 else ''} de cette mention recensé{'s' if n > 1 else ''} ici" if n
+                                      else "aucun master de cette mention recensé ici") for m, n in compat]
             mentions += [m for m, _ in compat]
         src = con.execute("SELECT libelle, url FROM source WHERE source_id = 'annexe_compat_licence_master_2026'").fetchone()
         texte = "\n".join([f"Suites officielles de {quoi}.",

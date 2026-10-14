@@ -45,11 +45,11 @@ LIBELLE_A_REPRENDRE = ("Libellé à reprendre : « la [2e année] prépare aux c
                        "[écoles] (SCEI, statistiques 2025) ». Jamais « mène à » une école, jamais une chance, jamais un "
                        "taux d'intégration.")
 BORNES = "l'an passé (2025), au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI"
-HORS_LOT = ("La chaîne de cette voie n'est pas encore relue dans ma base (sont relues : MPSI et MP2I, et les CUPGE "
+HORS_LOT = ("La chaîne de cette voie n'est pas encore relue ici (sont relues : MPSI et MP2I, et les CUPGE "
             "par leur fiche).")
 # Un CUPGE est un parcours de licence d'université : la phrase des CPGE (« ne délivre pas de diplôme ») n'y est pas établie.
 PHRASE_CUPGE = ("Un CUPGE est un parcours d'université qui prépare aux grandes écoles ; ce qu'il prépare dépend de "
-                "l'université, et aucun métier n'est relié à ce parcours dans ma base.")
+                "l'université, et aucun métier n'est relié à ce parcours ici.")
 ECOLES_MAX = 60
 
 
@@ -219,7 +219,7 @@ def chaine(voie: str, fid: str | None = None, fiche: dict | None = None,
             lignes.append(f"1. Voie de cette fiche : {fiche.get('filiere') or '?'}. {HORS_LOT}")
         else:
             lignes.append(f"1. La suite dépend de la voie de 1re année. Voies relues ici : {voies} (arrêté du "
-                          "10/02/1995, art. 2) ; les autres voies ne sont pas encore relues dans ma base.")
+                          "10/02/1995, art. 2) ; les autres voies ne sont pas encore relues ici.")
     et = CHAINE["arrete"]["etoile"]
     e = _enr("arrete1995|etoile", "classes_etoilees", "arrete_1995", et["phrase"])
     enrs[e["id"]] = e
@@ -267,7 +267,7 @@ def _chaine_cupge(fid: str | None, lignes: list[str], enrs: dict) -> tuple[str, 
                           f"« Poursuite d'études » (déclaratif, non contrôlé) [[{e['id']}]] : « {c['poursuite']} »")
         else:
             lignes.append(f"La fiche Parcoursup de {c['etablissement']} n'a pas pu être lue (page vide au relevé du "
-                          "25/09) : la suite de ce CUPGE n'est pas renseignée dans ma base.")
+                          "25/09) : la suite de ce CUPGE n'est pas renseignée ici.")
     else:
         lignes.append("Selon l'université : concours, admission sur titre dans une école partenaire, ou L3 et master. "
                       "Donne la fiche (trouver_formation) pour lire ce que l'établissement déclare.")

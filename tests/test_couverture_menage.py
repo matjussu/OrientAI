@@ -226,7 +226,7 @@ def _refus(x, mention: str) -> str:
 
 
 def _proches(t: str) -> list[str]:
-    m = re.search(r"diplômes proches dans ma base : \[(.*)\]", t)
+    m = re.search(r"diplômes proches recensés ici : \[(.*)\]", t)
     return re.findall(r"'([^']*)'|\"([^\"]*)\"", m.group(1)) and [a or b for a, b in re.findall(
         r"'([^']*)'|\"([^\"]*)\"", m.group(1))] if m else []
 

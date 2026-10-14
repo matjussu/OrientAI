@@ -159,7 +159,7 @@ def test_formation_vers_metier_dit_que_la_fiche_en_cite_d_autres(outils6):
     r = _metiers(outils6, mention="licence Mathématiques")
     e = _enr_metier(r, "statisticien/ne")
     assert e["liste_limitee"] and e["formations_fiche"] == 12
-    assert f"[[{e['id']}]] statisticien/ne (niveau d'accès au métier : bac + 3 ; sa fiche en cite 12)" in r.texte
+    assert f"[[{e['id']}]] statisticien/ne (niveau d'accès au métier : bac + 3 ; sa fiche Onisep en cite 12)" in r.texte
     rendu = vf.rendre_citations_v06(f"Statisticien/ne [[{e['id']}]] : la licence Mathématiques est la formation "
                                     "minimale.", {}, {}, r.meta["enregistrements"])[0]
     assert vf.PHRASE_LISTE_LIMITEE in rendu
@@ -169,7 +169,7 @@ def test_metier_dont_la_base_relie_toute_la_fiche_sans_limite(outils6):
     """MET.487 (responsable biométrie) : la fiche cite 2 formations minimales, la base relie les 2 ; « la fiche Onisep
     en cite d'autres » y serait faux (mesure C3 du 07/10 : seul cas sur 43)."""
     r = _metiers(outils6, metier="responsable biométrie")
-    assert ("Formation minimale (Onisep) : la fiche Onisep cite 2 formations minimales, toutes dans ma base ; "
+    assert ("Formation minimale (Onisep) : la fiche Onisep cite 2 formations minimales, toutes recensées ici ; "
             "liste complète :") in r.texte
     mins = [e for e in r.meta["enregistrements"].values() if e["relation"] == "formation_minimale"]
     assert len(mins) == 2 and not any(e["liste_limitee"] for e in mins)
@@ -179,8 +179,8 @@ def test_metier_dont_la_base_relie_toute_la_fiche_sans_limite(outils6):
 
 def test_metier_avec_compte_dit_le_nombre(outils6):
     r = _metiers(outils6, metier="actuaire")
-    assert "la fiche Onisep cite 7 formations minimales, dont 2 dans ma base ; liste limitée :" in r.texte
-    assert ("- master « Actuariat » (l'arrêté cite 10 licences compatibles, dont 5 dans ma base ; liste limitée) :"
+    assert "la fiche Onisep cite 7 formations minimales, dont 2 recensées ici ; liste limitée :" in r.texte
+    assert ("- master « Actuariat » (l'arrêté cite 10 licences compatibles, dont 5 recensées ici ; liste limitée) :"
             in r.texte)
 
 

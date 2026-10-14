@@ -359,7 +359,7 @@ def test_b1e_levier_cs_mention_ignoree(monkeypatch):
         _depuis_mention("certificat de spécialisation cybersécurité")
     # Lot ménage, T3 (09/10) : le refus générique porte depuis la liste des diplômes proches ; l'objet du levier reste
     # que la règle CS est ignorée et que la demande retombe sur ce refus.
-    assert str(e.value).startswith(REFUS_AVANT + " ; diplômes proches dans ma base : ")
+    assert str(e.value).startswith(REFUS_AVANT + " ; diplômes proches recensés ici : ")
 
 
 # ── B16, suite du rebanc (Matteo 11894, CRITERE-suite-rebanc.md, B.2) : une recherche qui nomme un CS ────────────────

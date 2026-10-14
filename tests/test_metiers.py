@@ -292,7 +292,7 @@ def test_metier_hors_fil_refus_explicite(outils_relus):
         "SELECT libelle FROM noeud WHERE type_noeud = 'metier' AND noeud_id NOT IN (SELECT metier FROM metier_lu) "
         "ORDER BY noeud_id LIMIT 1").fetchone()
     r = _appel(outils_relus, metier=nom)
-    assert "pas encore relié ce métier" in r.texte and r.meta["nb"] == 0
+    assert "ce métier n'est pas encore relié" in r.texte and r.meta["nb"] == 0
 
 
 def test_aucun_montant_pour_un_metier(outils_relus):
@@ -422,7 +422,7 @@ def test_data_scientist_trouve_et_chercheur_liste_ses_fiches(outils_relus):
     assert r.meta["metiers_ids"] == ["met:MET.512"] and "master « Science des données »" in r.texte
     r = _appel(outils_relus, metier="chercheur")
     assert r.meta["nb"] == 0 and mt.PLUSIEURS_FICHES.format(metier="chercheur").split(";")[0] in r.texte
-    assert "enseignant/e-chercheur/euse : relié à ma base" in r.texte and "pas encore relié" in r.texte
+    assert "enseignant/e-chercheur/euse : relié aux formations" in r.texte and "pas encore relié" in r.texte
 
 
 def test_nom_non_exact_propose_la_fiche_sans_la_choisir(outils_relus):
@@ -510,7 +510,7 @@ def test_pipeline_fausse_absence_reecrite_puis_retiree(outils_relus):
     p, m = _pipeline_v2h(outils_relus, [("", [("metiers", {"metier": "statisticien"})]), faux, faux])
     r = p.repondre("Data scientist après une licence MIASHS ?", EtatConversation())
     consigne = m.recus[2]["messages"][-1]["content"]
-    assert "alors qu'il y est" in consigne and "ne viennent d'aucun résultat" in consigne
+    assert "alors qu'il est relié" in consigne and "ne viennent d'aucun résultat" in consigne
     assert "Data scientist" not in r["reponse"] and "statisticien" in r["reponse"]
     assert r["trace"]["c5_declenche"] and r["trace"]["garantie_metiers"]
 

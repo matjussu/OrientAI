@@ -94,7 +94,7 @@ def test_suites_d_une_mention(fil):
     assert "Actuariat" in r.meta["mentions_master"] and "Droit public" not in r.meta["mentions_master"]
     assert o.LIBELLE_SUITE.format(licence="[mention de licence]", master="[mention de master]") in r.texte
     # Compte sur toutes les fiches MonMaster, pas seulement les 180 reliées au fil (défaut vu au premier essai).
-    assert "- Informatique : 220 masters de cette mention dans ma base" in r.texte
+    assert "- Informatique : 220 masters de cette mention recensés ici" in r.texte
 
 
 @SANS_BASE
@@ -104,7 +104,7 @@ def test_suites_d_une_fiche_suit_ses_mentions_rendues(fil):
     retiree = fil.executer("suites", {"id": "psup:28849"})   # secondes mentions rejetées (Matteo 11360)
     assert retiree.meta["licences"] == ["Economie, mathématiques"]
     hors = fil.executer("suites", {"id": next(i for i in fil.par_id if i.startswith("mm:"))})
-    assert hors.meta["nb"] == 0 and "aucune suite connue dans ma base" in hors.texte
+    assert hors.meta["nb"] == 0 and "aucune suite connue ici" in hors.texte
     # Couverture, lot 1 (revérification du 07/10 soir) : « seules les licences rangées en maths » était devenu faux.
     assert "(seules les licences rangées en maths ou en informatique sont reliées" in hors.texte
 

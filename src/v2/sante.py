@@ -41,7 +41,7 @@ PHRASE_VOIE = ("Un PASS ou une LAS ne délivre pas de diplôme de santé et ne m
                "kinésithérapie), avec un nombre de places limité.")
 LIBELLE_A_REPRENDRE = ("Libellé à reprendre : « [formation] permet de candidater en [filière] ». Jamais « mène à », "
                        "« débouche sur » ou « permet d'intégrer » une filière ou un métier ; un taux national n'est pas "
-                       "une chance personnelle ; aucune université ne publie de taux de réussite dans ma base.")
+                       "une chance personnelle ; aucun taux de réussite d'université n'est recensé ici.")
 NOMS_FILIERES = {"medecine": "médecine", "maieutique": "maïeutique", "odontologie": "odontologie",
                  "pharmacie": "pharmacie", "kinesitherapie": "kinésithérapie"}
 LYCEENS = {"seconde", "premiere", "terminale"}
@@ -325,7 +325,7 @@ def chaine(fid: str | None = None, fiche: dict | None = None, voie: str | None =
         if places:
             lignes.append("4. Places en 2e année publiées par l'université : " + " | ".join(places) + ".")
         else:
-            lignes.append("4. Places en 2e année : pas dans ma base pour cette université (voir le lien ci-dessus).")
+            lignes.append("4. Places en 2e année : non recensées ici pour cette université (voir le lien ci-dessus).")
     # 5. observé national
     n = DONNEES["national"]
     i_sies = _enr(enrs, "sies|par_voie", "taux_national", "sies", n["deux_ans"])

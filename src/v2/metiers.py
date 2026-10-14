@@ -50,14 +50,14 @@ LIBELLES_RELIES = {"licence": "des licences", "master": "des masters", "doctorat
                    "bts": "des BTS", "cs": "des certificats de spécialisation", "diplome_etat": "des diplômes de santé",
                    "certificat_capacite": "des diplômes de santé", "dts": "des diplômes de santé"}
 SANS_METIER_DIRECT = "l'Onisep ne décrit pas de métier pour cette mention seule"
-METIER_PAS_RELIE = ("« {metier} » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après "
+METIER_PAS_RELIE = ("« {metier} » : ce métier n'est pas encore relié aux formations recensées ici (sont reliés, après "
                     "relecture : {relies}).")
 PLUSIEURS_FICHES = ("« {metier} » est le nom de plusieurs fiches métiers de l'Onisep ; je ne choisis pas à ta place. "
                     "Fiches :")
 # Rebanc du 07/10 soir (P3 Q8.1, B11) : « dont le nom contient ces mots » était faux pour 11 des 25 candidats de
 # « ingénieur », trouvés par un autre nom de leur fiche (actuaire par « ingénieur en assurances »), et le modèle l'a
 # recopié ; la ligne d'un tel candidat le dit (PAR_AUTRE_NOM).
-NOM_NON_EXACT = ("« {metier} » n'est le nom exact d'aucun métier de ma base. Métiers reliés dont le nom, ou un autre nom "
+NOM_NON_EXACT = ("« {metier} » n'est le nom exact d'aucun métier recensé ici. Métiers reliés dont le nom, ou un autre nom "
                  "de leur fiche Onisep, contient ces mots :")
 PAR_AUTRE_NOM = " (par un autre nom de sa fiche Onisep)"
 RAPPELER = "Rappelle metiers avec le nom exact du métier voulu."
@@ -68,10 +68,10 @@ ATTRIBUTION_ETAPES = "Source des étapes vers {metier} : {source}."
 SOURCE_ETAPES_V04 = ("L'Onisep ne porte que la fiche du métier (niveau d'accès) ; ces étapes ne viennent pas de lui, et ce "
                      "n'est pas une « formation minimale » au sens de l'Onisep.")
 # v0.5 (contrat 14, G1, M3, M4) : la sortie métier vers parcours se lit par blocs de source.
-BLOC_ONISEP = "Selon l'Onisep, formation minimale requise pour ce métier, parmi les mentions de ma base :"
-LISTE_LIMITEE = ("Liste limitée aux formations de ma base déjà reliées ; la fiche Onisep cite d'autres "
+BLOC_ONISEP = "Selon l'Onisep, formation minimale requise pour ce métier, parmi les mentions recensées ici :"
+LISTE_LIMITEE = ("Liste limitée aux formations déjà reliées ici ; la fiche Onisep cite d'autres "
                  "formations (voir sa voie d'accès ci-dessous).")
-LISTE_LIMITEE_SANS_VOIE = ("Liste limitée aux formations de ma base déjà reliées ; la fiche Onisep peut citer "
+LISTE_LIMITEE_SANS_VOIE = ("Liste limitée aux formations déjà reliées ici ; la fiche Onisep peut citer "
                            "d'autres formations.")
 BLOC_COMPAT = ("Selon le MESR (arrêté du 29/06/2026, liste officielle de compatibilité licence vers master ; ce n'est pas "
                "l'Onisep), licences compatibles avec chacun de ces masters :")
@@ -86,7 +86,7 @@ DISCIPLINES = {"mathematiques": ("MATH",), "physique-chimie": ("PHYSIQUE", "CHIM
                "numerique_sciences_informatiques": ("INFORMATI",)}
 DISCIPLINES_LIBELLE = {"mathematiques": "des mathématiques", "physique-chimie": "de la physique-chimie",
                        "numerique_sciences_informatiques": "du numérique et des sciences informatiques"}
-VOIE_NON_RELIEE = ("La fiche Onisep « {metier} » couvre plusieurs disciplines. Ma base ne relie que la voie {reliee} "
+VOIE_NON_RELIEE = ("La fiche Onisep « {metier} » couvre plusieurs disciplines. Seule la voie {reliee} est reliée ici "
                    "(sa section du concours) ; celle {autre} (sa propre section du concours) n'est pas encore reliée, "
                    "je ne la décris pas.")
 VOIE_PARTIELLE = ("Voie reliée : celle {reliee} seulement ; celle {autre} (sa propre section du concours) n'est pas encore "
@@ -511,7 +511,7 @@ def _mention_demandee(con, mention: str | None) -> tuple[str, str]:
         if _sabotage() == "refus_generique":
             raise bc.FiltreInvalide(refus)
         proches = diplomes_proches(con, mention or "")
-        raise bc.FiltreInvalide(f"{refus} ; diplômes proches dans ma base : {proches}" if proches
+        raise bc.FiltreInvalide(f"{refus} ; diplômes proches recensés ici : {proches}" if proches
                                 else f"{refus} ; {pas_relie(con)}")
     niveau, cle = m.group(1).lower(), f"dn:{m.group(1).lower()}:{norme_libelle(m.group(2))}"
     connues = {r[0]: r[1] for r in con.execute(
@@ -526,7 +526,7 @@ def _mention_demandee(con, mention: str | None) -> tuple[str, str]:
             raise bc.FiltreInvalide(f"sigle {m.group(2)!r} porté par plusieurs mentions : "
                                     f"{sorted(connues[k] for k in par_sigle)}")
         proches = difflib.get_close_matches(cle, list(connues), n=5, cutoff=0.6)
-        raise bc.FiltreInvalide(f"mention {mention!r} inconnue de ma base ; mentions proches : "
+        raise bc.FiltreInvalide(f"mention {mention!r} non recensée ici ; mentions proches : "
                                 f"{[connues[p] for p in proches]}")
     return cle, f"{niveau} {connues[cle]}"
 
@@ -587,7 +587,7 @@ def _lot4_demande(con, mention: str) -> tuple[list[str], str] | None:
     mots = tuple(w for w in (reste[1:] if lettre else reste) if w not in _VIDES)
     choisis = [x for x in du if (lettre is None or x["lettre"] == lettre) and (not mots or mots == x["mots"])]
     if len(choisis) != 1:
-        raise bc.FiltreInvalide(f"« {mention.strip()} » ne nomme aucune option ni aucun parcours de {nom} dans ma base ; "
+        raise bc.FiltreInvalide(f"« {mention.strip()} » ne nomme aucune option ni aucun parcours de {nom} recensés ici ; "
                                 f"ses options et parcours : {[x['libelle'] for x in du]}")
     return [choisis[0]["noeud"]], choisis[0]["libelle"]
 
@@ -612,8 +612,8 @@ def cs_demande(con, mention: str) -> tuple[list[str], str] | None:
         return [k for k, _ in noeuds], "certificats de spécialisation"
     choisis = [(k, lib) for k, lib in noeuds if _mots_lot4(re.sub(r"^\s*CS\s+", "", lib)) == reste]
     if len(choisis) != 1:
-        raise bc.FiltreInvalide(f"« {mention.strip()} » ne nomme aucun certificat de spécialisation de ma base ; "
-                                f"ceux de ma base : {[lib for _, lib in noeuds]}")
+        raise bc.FiltreInvalide(f"« {mention.strip()} » ne nomme aucun certificat de spécialisation recensé ici ; "
+                                f"ceux recensés : {[lib for _, lib in noeuds]}")
     return [choisis[0][0]], choisis[0][1]
 
 
@@ -773,10 +773,10 @@ def vers_parcours(con, table: TableNoms, metier: str, niveau_eleve: str | None =
         lignes = [PLUSIEURS_FICHES.format(metier=metier)]
         for x in noeuds:
             if x in table.libelle:
-                lignes.append(f"- {table.libelle[x]} : relié à ma base.")
+                lignes.append(f"- {table.libelle[x]} : relié aux formations.")
             else:
                 nom = next(v[0] for d in table.autres.values() for k, v in d.items() if k == x)
-                lignes.append(f"- {nom} : pas encore relié à ma base.")
+                lignes.append(f"- {nom} : pas encore relié aux formations.")
         return "\n".join([*lignes, RAPPELER]), _meta(con, [], False, candidats=[table.libelle.get(x, x) for x in noeuds])
     if quoi == "aucun":
         proches = _proches(table, metier)
@@ -825,7 +825,7 @@ def vers_parcours(con, table: TableNoms, metier: str, niveau_eleve: str | None =
         if regle == "onisep_formation_min_requise":
             du_lien.add(SOURCE_FICHES)
         nb = con.execute("SELECT count(*) FROM lien_lu WHERE vers = ? AND nature = 'releve_de'", (de,)).fetchone()[0]
-        onisep.append(f"- {niveau_de} « {lib_de} » : {nb} formation{'s' if nb > 1 else ''} de cette mention dans ma base")
+        onisep.append(f"- {niveau_de} « {lib_de} » : {nb} formation{'s' if nb > 1 else ''} de cette mention recensée{'s' if nb > 1 else ''} ici")
         couples.append(_couple(niveau_de, lib_de, SOURCE_FICHES, minimale=True))
         textes[SOURCE_FICHES].append(f"{niveau_de} {lib_de}")
         if niveau_de == "master":
@@ -881,8 +881,8 @@ def _bloc_etapes(con, noeud, libelle, de, lib_de, niveau_de, preuve, precedentes
             niv = {con.execute("SELECT type_formation FROM noeud WHERE noeud_id = ?", (x[0],)).fetchone()[0] for x in cur}
             niv = niv.pop() if len(niv) == 1 else "diplôme"
             depart = (niv, [x[1] for x in cur])
-            chaine.insert(0, (None, f"{'un' if niv != 'licence' else 'une'} {niv} ({len(cur)} mentions de {niv} de ma "
-                                    f"base y sont reliées)"))
+            chaine.insert(0, (None, f"{'un' if niv != 'licence' else 'une'} {niv} ({len(cur)} mentions de {niv} "
+                                    f"y sont reliées)"))
             break
         chaine.insert(0, (d, ld))
         cur = con.execute("SELECT de, libelle_de, type_de, source_id FROM etape_lue WHERE vers = ?", (d,)).fetchall()
@@ -986,7 +986,7 @@ V06_SUITES = ("Masters compatibles avec cette licence (MESR, arrêté du 29/06/2
               "formation minimale (Onisep) :")
 # Couverture, rebanc du 07/10 soir (P2 Q1.1, « compatible avec 8 mentions de master ») : la sortie ne listait que les
 # masters qui portent des métiers, sans dire le total ; la licence Mathématiques en a 25 dans ma base (= l'arrêté).
-V06_SUITES_COMPTE = ("Masters compatibles avec cette licence (MESR, arrêté du 29/06/2026) : {n} dans ma base ; les {k} "
+V06_SUITES_COMPTE = ("Masters compatibles avec cette licence (MESR, arrêté du 29/06/2026) : {n} recensés ici ; les {k} "
                      "ci-dessous sont la formation minimale (Onisep) de métiers reliés, avec ces métiers ; les {n} sont "
                      "dans l'outil suites :")
 V06_ETAPES = "Accès par étapes (dans l'ordre) :"
@@ -1001,8 +1001,8 @@ V06_TETE_METIER = "Métier : {libelle}."
 V06_NIVEAU = ("{id} niveau d'accès au métier (fiche Onisep) : {niveau} (niveau d'études pour exercer, pas pour entrer en "
               "formation).")
 NIVEAU_METIER = "niveau d'accès au métier : {niveau}"
-V06_MINIMALES = "Formation minimale (Onisep), parmi les mentions de ma base ; liste limitée, la fiche en cite d'autres :"
-V06_MINIMALES_SANS_VOIE = ("Formation minimale (Onisep), parmi les mentions de ma base ; liste limitée, la fiche peut en "
+V06_MINIMALES = "Formation minimale (Onisep), parmi les mentions recensées ici ; liste limitée, la fiche en cite d'autres :"
+V06_MINIMALES_SANS_VOIE = ("Formation minimale (Onisep), parmi les mentions recensées ici ; liste limitée, la fiche peut en "
                            "citer d'autres :")
 V06_COMPAT = "Licences compatibles avec ces masters (MESR, arrêté du 29/06/2026) :"
 V06_VOIE_FICHE = "{id} voie d'accès (texte de la fiche Onisep) : « {texte} »"
@@ -1018,12 +1018,12 @@ DISCIPLINES_NOM = {"mathematiques": "celle des mathématiques", "physique-chimie
 # de l'arrêté pour un master. Un nombre n'est dit que s'il est dans le fichier ; sinon la formulation prudente.
 # Formulation alignée sur l'exemple du prompt v6 (Matteo 11746) : « la fiche Onisep cite 7 formations minimales, dont 2
 # dans ma base » ; une liste n'est dite complète que si elle l'est (« liste complète »).
-V06_MINIMALES_COMPTE = ("Formation minimale (Onisep) : la fiche Onisep cite {n} formations minimales, dont {k} dans ma "
-                        "base ; liste limitée :")
+V06_MINIMALES_COMPTE = ("Formation minimale (Onisep) : la fiche Onisep cite {n} formations minimales, dont {k} "
+                        "recensées ici ; liste limitée :")
 V06_MINIMALES_TOUTES = "Formation minimale (Onisep) : {phrase} ; liste complète :"
-V06_UNE_DES = "sa fiche en cite {n}"
-V06_SEULE = "seule citée par sa fiche"
-V06_COMPAT_LIMITE = " (l'arrêté cite {n} licences compatibles, dont {k} dans ma base ; liste limitée)"
+V06_UNE_DES = "sa fiche Onisep en cite {n}"
+V06_SEULE = "seule citée par sa fiche Onisep"
+V06_COMPAT_LIMITE = " (l'arrêté cite {n} licences compatibles, dont {k} recensées ici ; liste limitée)"
 
 
 def comptes_sources() -> dict:
@@ -1218,8 +1218,8 @@ def _tete_minimales(noeud: str, k: int, voie: bool, minimales: list[dict]) -> st
         e["liste_limitee"] = n > k
     if n > k:
         return V06_MINIMALES_COMPTE.format(n=n, k=k, s="s" if k > 1 else "")
-    return V06_MINIMALES_TOUTES.format(phrase="la fiche Onisep cite 1 formation minimale, dans ma base" if n == 1
-                                       else f"la fiche Onisep cite {n} formations minimales, toutes dans ma base")
+    return V06_MINIMALES_TOUTES.format(phrase="la fiche Onisep cite 1 formation minimale, recensée ici" if n == 1
+                                       else f"la fiche Onisep cite {n} formations minimales, toutes recensées ici")
 
 
 def _parenthese(*morceaux: str | None) -> str:
@@ -1412,7 +1412,7 @@ def vers_parcours_v06(con, table: TableNoms, metier: str, niveau_eleve: str | No
         minimales.append(e)
         nb = con.execute("SELECT count(*) FROM lien_lu WHERE vers = ? AND nature = 'releve_de'", (de,)).fetchone()[0]
         directs.append(f"- {_ligne(e)} {niveau_lisible(niveau_de, lib_de)} ({nb} formation{'s' if nb > 1 else ''} de "
-                       f"{'ce diplôme' if niveau_de in NIVEAUX_DIPLOMES else 'cette mention'} dans ma base)")
+                       f"{'ce diplôme' if niveau_de in NIVEAUX_DIPLOMES else 'cette mention'} recensée{'s' if nb > 1 else ''} ici)")
         if niveau_de == "master":
             licences = con.execute("SELECT de, libelle_de FROM lien_lu WHERE vers = ? AND nature = "
                                    "'compatible_reglementaire' ORDER BY libelle_de", (de,)).fetchall()
@@ -1468,7 +1468,7 @@ def _etapes_v06(con, noeud, libelle, de, demande, niveau_eleve, enrs, valeurs) -
             niv = {d["niveau"] for d in g["diplomes"]}
             niv = niv.pop() if len(niv) == 1 else "diplôme"
             morceaux.append(f"{_ligne(g)} {'une' if niv == 'licence' else 'un'} {niv} ({len(g['diplomes'])} mentions "
-                            f"de {niv} de ma base y sont reliées) ; puis {g['vers']['libelle']}")
+                            f"de {niv} y sont reliées) ; puis {g['vers']['libelle']}")
             continue
         if k == 0 or isinstance(chaine[k - 1], tuple):
             continue          # diplôme de départ, ou étape déjà nommée par le groupe de diplômes qui y mène

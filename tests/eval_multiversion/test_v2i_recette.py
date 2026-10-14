@@ -73,7 +73,7 @@ def test_empreintes_de_la_v2m_egales_a_attendu(monkeypatch):
     from src.eval.multiversion.versions.v2l import V2L
     from src.eval.multiversion.versions.v2m import V2M
     e = V2M().empreinte()
-    assert e["version"] == "v2m" and e["prompt"] == "v8"
+    assert e["version"] == "v2m" and e["prompt"] == "v8.1"
     for k in ("src_v2_sha", "prompt_fichier_sha", "corpus_sha"):
         assert e[k] == sv2.ATTENDU_V2M[k], k
     assert e["base_sha_fichier"] == sv2.ATTENDU_V2M["base_sha256"][:12]

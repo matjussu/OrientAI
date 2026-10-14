@@ -1039,7 +1039,7 @@ REECRITURE_METIERS = ("Ces métiers ne viennent d'aucun résultat d'outil de cet
 REECRITURE_FORMULATIONS = ("Ces phrases présentent un métier comme un devenir observé des diplômés : {liste}. L'Onisep cite "
                            "un diplôme comme formation minimale pour exercer un métier, ce n'est pas ce que font les "
                            "diplômés. Écris « accessible avec ce diplôme, selon l'Onisep ».")
-REECRITURE_ABSENCES = ("Ces phrases disent qu'un métier n'est pas dans ma base, alors qu'il y est : {liste}. Appelle "
+REECRITURE_ABSENCES = ("Ces phrases disent qu'un métier manque, alors qu'il est relié : {liste}. Appelle "
                        "metiers avec ce nom de métier, et reprends ce qu'il rend.")
 REECRITURE_SENS = ("Ces métiers sont cités par l'Onisep : {liste}. Dis-le avec le sens de la source : ils sont « accessibles "
                    "avec ce diplôme, selon l'Onisep », qui le cite comme formation minimale pour exercer le métier ; "
@@ -1066,7 +1066,7 @@ _INTERDITES_REPONSE = re.compile(r"debouches? observ|les diplomes? (?:deviennent
 # nomme est dans le lexique, c'est-à-dire si l'outil le rend.
 # Phrase de sens de la source (contrat Métiers v0.4 bis, 11562), texte minuscule sans accents.
 _SENS = re.compile(r"formations? minimales?|accessibles? avec (?:ce|le|un|cette|ces) diplomes?")
-_ABSENCE_BASE = re.compile(r"pas (?:encore )?reli|n'est pas dans (?:ma base|mes sources)|ne figure pas dans (?:ma base|mes sources)"
+_ABSENCE_BASE = re.compile(r"pas (?:encore )?reli|(?:pas|non) (?:encore )?recensee?s?|n'est pas dans (?:ma base|mes sources)|ne figure pas dans (?:ma base|mes sources)"
                            r"|pas dans (?:ma base|mes sources)|je n'ai pas (?:ce|de|le) metier"
                            r"|n'existe pas dans (?:ma base|mes sources)|(?:ma base|mes sources) ne (?:porte|contient)")
 
@@ -1185,8 +1185,8 @@ REECRITURE_COUPLES = ("Ces diplômes ne sont pas ceux que l'outil metiers a rend
                       "exactement les diplômes rendus pour chaque métier, ou retire-les.")
 REECRITURE_NIVEAUX = ("Ces phrases donnent à un métier un niveau d'accès qui n'est pas celui que l'outil a rendu : {liste}. "
                       "Reprends le niveau rendu.")
-REECRITURE_VOIE = ("Ces phrases donnent à la physique-chimie la voie du concours de mathématiques : {liste}. Ma base ne "
-                   "relie que la voie des mathématiques ; dis que celle de la physique-chimie n'est pas encore reliée.")
+REECRITURE_VOIE = ("Ces phrases donnent à la physique-chimie la voie du concours de mathématiques : {liste}. Seule la voie "
+                   "des mathématiques est reliée ici ; dis que celle de la physique-chimie n'est pas encore reliée.")
 REECRITURE_EXHAUSTIVITE = ("Ces phrases présentent comme complète une liste de diplômes que l'outil dit limitée au fil "
                            "des maths : {liste}. Dis que la liste est limitée.")
 REECRITURE_TEMPS = ("Ces phrases présentent mal la voie du concours dans le temps : {liste}. Le CAPES vient avant le "
@@ -1911,13 +1911,13 @@ def niveaux_v06(a: "AnalyseC5", niveaux: dict) -> list[dict]:
 
 # Une liste de métiers dont la limite est dite (« dans ma base », « dans mes sources » depuis la v7, « relié ») n'est pas
 # une liste donnée pour complète (contrôle d'exhaustivité ci-dessus).
-_LIMITE_LISTE_METIERS = re.compile(r"dans ma base|dans mes sources|reli")
+_LIMITE_LISTE_METIERS = re.compile(r"dans ma base|dans mes sources|reli|recensee?s? ici")
 # La limite d'une voie, dite comme la base la porte : « reliée » (« seule la voie des mathématiques est reliée », « pas
 # encore reliée »), « dans ma base », « parmi », « liste limitée » (formes que le prompt v6 demande, l.51, Matteo 11746).
 # « seul » ou « uniquement » sans ces mots ne suffit plus (ordre 2026-10-07-1423, retour de Jarvis) : « la seule voie
 # pour devenir professeur de maths ou de physique-chimie est le CAPES section mathématiques » totalise la voie au lieu
 # de la limiter, et la v0.6 la laissait passer. Lu par F7 et par le rendu (phrase de voie omise si la limite est dite).
-_RESTRICTION_VOIE = re.compile(r"\breli|\bma base\b|\bmes sources\b|\bparmi\b|\blimit|\bdetaillee ici\b")
+_RESTRICTION_VOIE = re.compile(r"\breli|\bma base\b|\bmes sources\b|\bparmi\b|\blimit|\bdetaillee ici\b|\brecensee?s? ici\b")
 # L'étape qui porte la discipline de la voie (le concours, sa section) : sans elle, la phrase dit un fait de la fiche
 # Onisep (niveau d'accès), qui couvre les deux disciplines (rejeu v0.6 du 06/10 : 2 relevés à tort sur 8 sans cette
 # condition, cible2 p1 et p2 Q4.1 du 05/10).

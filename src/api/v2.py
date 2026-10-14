@@ -54,7 +54,7 @@ VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2m")
 VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2m"
 # Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423). v2j : v7 (Matteo 12313).
 # v2m : v8 (ordre 2026-10-14-1125, go de Matteo 12443).
-PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2m": "v8"}
+PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2m": "v8.1"}
 
 
 def prompt_version() -> str:
@@ -178,8 +178,10 @@ ATTENDU_V2L = {**ATTENDU_V2K, "src_v2_sha": "d10e3f72768e", "prompt_fichier_sha"
 # relevés de l'année et du « sur 100 », prompt v8 enregistré), avant le banc : 25f4a656efc1, le code joué au banc v2m
 # du 14/10. Puis correctifs D7 de l'ordre 2026-10-14-1310 (Matteo 12453, pas de nouveau banc) : phrases du code sans
 # « mes sources », tirets longs du modèle normalisés ; mesurés par rejeu sur les 143 sorties du banc
-# (`docs/v2/mesures/rejeu_d7_v2m.py`, `results/multiversion/2026-10-14_recette_v2m/post/`), pas par une génération.
-ATTENDU_V2M = {**ATTENDU_V2L, "src_v2_sha": "beaa03eb0c7c", "prompt_fichier_sha": "07f4e1f790a8"}
+# (`docs/v2/mesures/rejeu_d7_v2m.py`, `results/multiversion/2026-10-14_recette_v2m/post/`), pas par une génération :
+# beaa03eb0c7c. Puis ordre 2026-10-14-1400 (Matteo 12456) : textes d'outils sans « ma base » et consigne v8.1
+# 44fbc68928df, rejoués au banc v2m2 (`results/multiversion/2026-10-14_recette_v2m2/`) : relevé avant ce banc.
+ATTENDU_V2M = {**ATTENDU_V2L, "src_v2_sha": "bae969982e21", "prompt_fichier_sha": "44fbc68928df"}
 ATTENDU = ATTENDU_V2M   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
