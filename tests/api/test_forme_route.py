@@ -77,11 +77,71 @@ def corps(trames: list[str]) -> list[dict]:
 
 # ─────────────────────────── vecteurs ───────────────────────────
 
+# Refonte Clairière (src/api/clairiere.py) : clés AJOUTÉES à `done`. Retirées, le flux redevient le vecteur d'avant à
+# l'octet : c'est la preuve que rien d'existant n'a bougé (ni valeur, ni ordre des clés, ni format).
+AJOUTS_DONE = ("tour_id", "crise")
+AJOUTS_VERIFICATION = ("fiches_lues", "pages", "recherches_vides")
+AJOUTS_AIDE = ("titre", "intro", "numeros", "autour")
+
+
+def sans_ajouts_clairiere(trames: list[str]) -> list[str]:
+    out = []
+    for f in trames:
+        corps_, fin = f.rstrip("\n"), f[len(f.rstrip("\n")):]
+        t = json.loads(corps_[len("data: "):])
+        if t.get("type") == "done":
+            for k in AJOUTS_DONE:
+                t.pop(k, None)
+            for k in AJOUTS_VERIFICATION:
+                (t.get("verification") or {}).pop(k, None)
+            for k in AJOUTS_AIDE:
+                (t.get("aide") or {}).pop(k, None)
+            f = f"data: {json.dumps(t, ensure_ascii=False)}{fin}"
+        out.append(f)
+    return out
+
+
 @pytest.mark.parametrize("vid", ["V12", "V13", "V14"])
 def test_vecteur_rejoue_octet_pour_octet(monkeypatch, con, vid):
     monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
     attendu = [f for f in VECTEURS[vid]["flux"] if f.startswith("data: ")]
-    assert jouer(monkeypatch, con, vid) == attendu
+    joue = jouer(monkeypatch, con, vid)
+    assert sans_ajouts_clairiere(joue) == attendu
+    # Et les ajouts sont bien là (sans eux, l'égalité ci-dessus ne prouverait rien de la refonte).
+    done = corps(joue)[-1]
+    assert done["type"] == "done" and isinstance(done.get("tour_id"), str) and done["tour_id"]
+    assert all(k in done["verification"] for k in AJOUTS_VERIFICATION)
+
+
+def test_panne_de_l_ajout_clairiere_rend_le_flux_d_avant(monkeypatch, con):
+    """Injection d'une panne dans clairiere.champs : le tour va au bout, sans ajout, et le flux est le vecteur d'avant
+    à l'octet (sans retrait d'aucune clé). Témoin de l'inverse : sans panne, les ajouts sont présents (test précédent)."""
+    from src.api import clairiere
+
+    def panne(*a, **k):
+        raise RuntimeError("panne injectée")
+
+    monkeypatch.setattr(clairiere, "champs", panne)
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
+    attendu = [f for f in VECTEURS["V12"]["flux"] if f.startswith("data: ")]
+    assert jouer(monkeypatch, con, "V12") == attendu
+
+
+def test_temoin_un_ajout_qui_modifie_l_existant_rougit(monkeypatch, con):
+    """Contrôle positif de sans_ajouts_clairiere : un ajout qui touche aussi une valeur existante (le compte de
+    fiches) n'est pas masqué par le retrait des clés ajoutées."""
+    from src.api import clairiere
+    vrai = clairiere.champs
+
+    def fautif(*a, **k):
+        out = vrai(*a, **k)
+        out["verification"] = {**out["verification"], "fiches": out["verification"]["fiches"] + 1}
+        return out
+
+    monkeypatch.setattr(clairiere, "champs", fautif)
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
+    attendu = [f for f in VECTEURS["V12"]["flux"] if f.startswith("data: ")]
+    assert sans_ajouts_clairiere(jouer(monkeypatch, con, "V12")) != attendu
 
 
 def test_v15_meme_flux_que_v12():
@@ -97,10 +157,10 @@ def test_v17_trame_v13_rejouee_avec_rangements(monkeypatch, con):
                      ("psup:102", "principal", 1, "info", "Informatique", 1),
                      ("psup:102", "secondaire", 1, "maths", "Maths", 2)])
     attendu = [f for f in VECTEURS["V17"]["flux"] if f.startswith("data: ")]
-    assert jouer(monkeypatch, con, "V12") == attendu
+    assert sans_ajouts_clairiere(jouer(monkeypatch, con, "V12")) == attendu
     # Témoin : sans rangement, le même scénario redonne V16, sans bloc.
     con.execute("DELETE FROM rangement_lu")
-    assert jouer(monkeypatch, con, "V12") == [f for f in VECTEURS["V16"]["flux"] if f.startswith("data: ")]
+    assert sans_ajouts_clairiere(jouer(monkeypatch, con, "V12")) == [f for f in VECTEURS["V16"]["flux"] if f.startswith("data: ")]
 
 
 # ─────────────────────────── G5 : ordre ───────────────────────────

@@ -1,0 +1,147 @@
+{
+  "contrat": "docs/refonte-clairiere/contrats/C3-signalements.md",
+  "motifs": {
+    "fausse": "Une information est fausse",
+    "hors_question": "La réponse ne répond pas à ma question",
+    "autre": "Autre chose"
+  },
+  "vecteurs": [
+    {
+      "id": "C3-01",
+      "nom": "done porte l'identifiant du tour",
+      "trame": {
+        "done": {
+          "tour_id": "7e1d2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f"
+        }
+      },
+      "affichage": {
+        "drapeau": true
+      }
+    },
+    {
+      "id": "C3-02",
+      "nom": "envoi valide",
+      "requete": {
+        "methode": "POST",
+        "chemin": "/v2/signalements",
+        "corps": {
+          "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c12",
+          "tour_id": "7e1d2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f",
+          "motif": "fausse",
+          "detail": "",
+          "question": "Ça coûte combien une année de licence à la fac ?",
+          "reponse": "Réponse du modèle.",
+          "version": "v2l"
+        }
+      },
+      "reponse": {
+        "statut": 201,
+        "corps_cles": [
+          "id"
+        ]
+      },
+      "affichage": {
+        "confirmation": "Merci, c'est transmis.",
+        "drapeau_plein": true
+      }
+    },
+    {
+      "id": "C3-03",
+      "nom": "même tour signalé deux fois : idempotent, même identifiant",
+      "requete": {
+        "methode": "POST",
+        "chemin": "/v2/signalements",
+        "corps": {
+          "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c12",
+          "tour_id": "7e1d2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f",
+          "motif": "fausse",
+          "detail": "",
+          "question": "Ça coûte combien une année de licence à la fac ?",
+          "reponse": "Réponse du modèle.",
+          "version": "v2l"
+        },
+        "fois": 2
+      },
+      "reponse": {
+        "statut": [
+          201,
+          200
+        ],
+        "meme_id": true
+      }
+    },
+    {
+      "id": "C3-04",
+      "nom": "motif hors liste refusé",
+      "requete": {
+        "methode": "POST",
+        "chemin": "/v2/signalements",
+        "corps": {
+          "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c12",
+          "tour_id": "7e1d2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f",
+          "motif": "spam",
+          "detail": "",
+          "question": "Ça coûte combien une année de licence à la fac ?",
+          "reponse": "Réponse du modèle.",
+          "version": "v2l"
+        }
+      },
+      "reponse": {
+        "statut": 422
+      }
+    },
+    {
+      "id": "C3-05",
+      "nom": "détail trop long refusé (plus de 1 000 caractères)",
+      "requete": {
+        "methode": "POST",
+        "chemin": "/v2/signalements",
+        "corps": {
+          "conversation_id": "0b6f4c1e-5d2a-4e7b-9f3c-2a1d8e6b7c12",
+          "tour_id": "7e1d2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f",
+          "motif": "fausse",
+          "detail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "question": "Ça coûte combien une année de licence à la fac ?",
+          "reponse": "Réponse du modèle.",
+          "version": "v2l"
+        }
+      },
+      "reponse": {
+        "statut": 422
+      }
+    },
+    {
+      "id": "C3-R1",
+      "nom": "repli (moteur de prod sans C3) : pas de tour_id, pas de drapeau",
+      "trame": {
+        "done": {},
+        "absents": [
+          "tour_id"
+        ]
+      },
+      "affichage": {
+        "drapeau": false
+      }
+    }
+  ],
+  "sources": {
+    "moteur": {
+      "depot": "OrientIA",
+      "ref": "104ef0a190eb7ca398dcdc5d5cfea3f5842fbfe6",
+      "fichiers": {
+        "src/rag/scope_classifier.py": "8ccd06c965429ad52067a8f1dff47f2c8e27b27546e84bb3c613a0d287941278",
+        "src/v2/routeur.py": "2f49970703fa872cf6db55a8111cf86680e6a0feebb2b5140ef6ee3ecf3c9dc2"
+      }
+    },
+    "atelier": {
+      "Cas-1-crise-ordi.dc.html": "405b41125e30a3b518bd1a1955fdf81357703404c6afd6ba832f154d1a3ac611",
+      "Cas-2-aide-fort-ordi.dc.html": "99e571c62ae1eff5caf1851e2eeddb880777dbd59a9c5224e147e602c958c0e3",
+      "Cas-3-aide-leger-ordi.dc.html": "4f624cf7b59cd2a2e69a8b8fb868f1a43424d8c537b720efa346c203b11275cc",
+      "Cas-4-phrase-douce-ordi.dc.html": "fc4140eca43cb3684ab243ca2afdcc68c201f28b6c7c49b6c60c8ab54ed39cee",
+      "Pan-5-signaler-ordi.dc.html": "22c82109717751e15cbd1400e2d5ece1b7e7c25a92e239e0e1896b04409a6409",
+      "Pan-6-signale-ordi.dc.html": "704828a7289d566f2a13f085fc3fcfd742c362041d453ad60c89326d32038bce",
+      "Ver-1-ouvert-ordi.dc.html": "dfe16bce6e7e6634e1c2d4fd4f687ee214e18e6ec2b5e9981af9cc2c5d8c11ae",
+      "Ver-2-absence-ordi.dc.html": "832eab82cfab61c2c8a80315a0fecc8e7c567b6e96dcd52e4658aebdc5c886e7"
+    }
+  }
+}
