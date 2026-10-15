@@ -16,6 +16,7 @@
         "done": {
           "court_circuit": true,
           "aide": null,
+          "tour_id": "7e1d2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f",
           "crise": {
             "intro": "Je perçois dans ton message une **détresse importante**. Avant tout, ta sécurité et ton bien-être passent avant les questions d'orientation.",
             "titre": "Numéros d'écoute gratuits et anonymes",
@@ -107,7 +108,8 @@
         "token": "Je ne peux pas t'aider sur ce sujet : je suis Claire, et je réponds aux questions d'orientation après le bac (formations, admission, débouchés, démarches).\n\nTu as une question de ce côté-là ? Par exemple : « Comment se réorienter après une L2 ? »",
         "done": {
           "court_circuit": true,
-          "aide": null
+          "aide": null,
+          "tour_id": "7e1d2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f"
         },
         "absents": [
           "crise"
@@ -135,7 +137,8 @@
         "token": "Bonjour, je suis Claire. Je t'aide à t'orienter après le bac : formations, chances d'admission, débouchés, démarches.\n\nDis-moi ce que tu cherches, par exemple : « Je suis en terminale, j'hésite entre prépa et BUT info ».",
         "done": {
           "court_circuit": true,
-          "aide": null
+          "aide": null,
+          "tour_id": "7e1d2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f"
         },
         "absents": [
           "crise"
@@ -159,7 +162,8 @@
           "aide": null
         },
         "absents": [
-          "crise"
+          "crise",
+          "tour_id"
         ]
       },
       "affichage": {
