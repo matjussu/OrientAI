@@ -35,7 +35,22 @@ Le `token` reste à l'octet ; aucune clé existante n'est modifiée ni retirée.
   (`passthrough`) garde ; aucun code de fb1ca08 ne les lit (`git grep` vide). Levier `temoin_existant` (un champ que le
   client lit, modifié) : 6 vecteurs rouges ; schéma `done` strict : le `done` enrichi est perdu.
 
+## M2 : `POST /v2/signalements` (contrat C3, décision de Matteo 12697 : option A, 12 mois)
+
+`src/api/signalements.py`, route dans `src/api/server.py` (bearer comme les autres routes v2, 10 par minute et par
+adresse). Une ligne JSON par signalement dans `signalements/signalements.jsonl` du volume (`/app/data/embeddings`,
+relevé par `railway volume list` le 15/10 ; ou `ORIENTIA_SIGNALEMENTS_DIR`), hors des dossiers de la base C. Écrits :
+`id`, `recu_le` et les sept champs du contrat, rien d'autre. Un tour signalé deux fois rend le même `id` (200) sans
+seconde ligne. Les lignes de plus de 12 mois sont retirées à chaque écriture, le fichier réécrit d'un coup.
+
+Preuves (`tests/api/test_signalements.py`, 17 tests) : vecteurs C3-02 à C3-05 rejoués par la route ; champs manquants et
+plafonds refusés en 422 ; liste exacte des clés écrites (une clé en trop dans le corps n'est pas écrite) ; purge au jour
+près (12 mois tout juste gardé, 12 mois et un jour retiré, 11 mois gardé ; 29 février). Leviers `ORIENTIA_SABOTAGE_PROD`
+`cle_en_trop`, `doublon`, `purge_inerte` : chacun produit l'état que sa garantie interdit. Suite complète : 4 153
+réussis, 745 ignorés.
+
+Lecture des signalements : `railway ssh` puis le fichier ; pas d'export pour l'instant.
+
 ## Pas encore
 
-- C3 côté moteur (`POST /v2/signalements`, stockage JSONL sur le volume, purge à 12 mois) : M2, PR suivante.
-- Déploiement Railway : seulement sur go de Matteo.
+- Déploiement Railway : seulement sur go de Matteo (M1 avant la bascule du site).

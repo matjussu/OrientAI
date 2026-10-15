@@ -42,6 +42,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from src.api import fiches as fiches_base
+from src.api import signalements
 from src.api import v2 as service_v2
 from src.api.controle_cle import ControleCle
 from src.api.schemas import ErrorResponse, HealthResponse, V2Request
@@ -340,6 +341,20 @@ async def v2_fiches(http_request: Request, ids: str = ""):
                                                              appeler_modele=service.fil))
     corps["base_sha_fichier"] = service.empreinte.get("base_sha_fichier")
     return JSONResponse(corps, headers={"Cache-Control": "no-store"})
+
+
+# Signalements (contrat C3 de la refonte Clairière, src/api/signalements.py) : 10 par minute et par adresse (supposé
+# large : un élève signale une réponse, pas une rafale).
+_SIGNALEMENTS_RATE_MAX = 10
+
+
+@app.post("/v2/signalements", dependencies=[Depends(verify_bearer)])
+async def v2_signalements(corps: signalements.Signalement, http_request: Request):
+    """Enregistre un signalement : 201 {id} à la création, 200 {id} (même id) pour un tour déjà signalé, 422 si le corps
+    sort du contrat. Aucun modèle appelé."""
+    _check_rate_limit(http_request, prefixe="signalements:", maximum=_SIGNALEMENTS_RATE_MAX)
+    ident, cree = await asyncio.to_thread(signalements.enregistrer, corps)
+    return JSONResponse({"id": ident}, status_code=201 if cree else 200, headers={"Cache-Control": "no-store"})
 
 
 _SONDE_MAX_S = 300

@@ -124,3 +124,6 @@ data/processed/*.bak*
 
 # Page « Visite de la base » : sorties générées par scripts/visite (régénérables, ~7 Mo)
 docs/visite/sortie/
+
+# Signalements écrits en local hors du volume (src/api/signalements.py) : jamais versionnés.
+data/signalements/
