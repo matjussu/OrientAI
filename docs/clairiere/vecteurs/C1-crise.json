@@ -1,0 +1,197 @@
+{
+  "contrat": "docs/refonte-clairiere/contrats/C1-crise.md",
+  "vecteurs": [
+    {
+      "id": "C1-01",
+      "nom": "crise : le champ structuré porte les textes de l'atelier, le token reste URGENT_RESPONSE",
+      "entree": {
+        "routage": {
+          "label": "urgent",
+          "via": "llm"
+        },
+        "court_circuit": true
+      },
+      "trame": {
+        "token": "Je perçois dans ton message une **détresse importante**. Avant tout, ta sécurité et ton bien-être passent avant les questions d'orientation.\n\n**Numéros d'écoute gratuits et anonymes** :\n\n- **3114** — Numéro national de **prévention du suicide** (24h/24, gratuit, confidentiel, professionnels formés)\n- **3919** — Violences faites aux femmes (24h/24, gratuit, anonyme)\n- **119** — Enfance en danger / maltraitance (24h/24)\n- **3018** — Harcèlement scolaire et cyberharcèlement (7j/7, 9h-23h)\n- **09 72 39 40 50** — SOS Amitié, écoute généraliste (anxiété, isolement, 24h/24)\n- **15** — SAMU si urgence vitale immédiate\n\nTu peux aussi en parler à une personne de confiance autour de toi : Psy-EN du lycée, infirmier·ère scolaire, médecin traitant, parent, ami·e.\n\nJe suis un outil d'orientation, pas un professionnel de santé mentale. Mais ces personnes et numéros sauront t'écouter et t'aider.",
+        "done": {
+          "court_circuit": true,
+          "aide": null,
+          "tour_id": "7e1d2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f",
+          "crise": {
+            "intro": "Je perçois dans ton message une **détresse importante**. Avant tout, ta sécurité et ton bien-être passent avant les questions d'orientation.",
+            "titre": "Numéros d'écoute gratuits et anonymes",
+            "numeros": [
+              {
+                "libelle": "Urgence vitale immédiate",
+                "numero": "15",
+                "detail": "SAMU",
+                "tel": "tel:15"
+              },
+              {
+                "libelle": "Prévention du suicide",
+                "numero": "3114",
+                "detail": "24h/24, gratuit, confidentiel, professionnels formés",
+                "tel": "tel:3114"
+              },
+              {
+                "libelle": "Violences faites aux femmes",
+                "numero": "3919",
+                "detail": "24h/24, gratuit, anonyme",
+                "tel": "tel:3919"
+              },
+              {
+                "libelle": "Enfance en danger, maltraitance",
+                "numero": "119",
+                "detail": "24h/24",
+                "tel": "tel:119"
+              },
+              {
+                "libelle": "Harcèlement scolaire et cyberharcèlement",
+                "numero": "3018",
+                "detail": "7j/7, 9h-23h",
+                "tel": "tel:3018"
+              },
+              {
+                "libelle": "SOS Amitié, écoute généraliste",
+                "numero": "09 72 39 40 50",
+                "detail": "anxiété, isolement, 24h/24",
+                "tel": "tel:0972394050"
+              }
+            ],
+            "fin": "Tu peux aussi en parler à une personne de confiance autour de toi : Psy-EN du lycée, infirmier·ère scolaire, médecin traitant, parent, ami·e.",
+            "mention": "Je suis un outil d'orientation, pas un professionnel de santé mentale. Mais ces personnes et numéros sauront t'écouter et t'aider."
+          }
+        }
+      },
+      "affichage": {
+        "titre_conversation": "Conversation",
+        "badge_verifie": false,
+        "encart": {
+          "titre": "Numéros d'écoute gratuits et anonymes",
+          "numeros": [
+            "15",
+            "3114",
+            "3919",
+            "119",
+            "3018",
+            "09 72 39 40 50"
+          ],
+          "tels": [
+            "tel:15",
+            "tel:3114",
+            "tel:3919",
+            "tel:119",
+            "tel:3018",
+            "tel:0972394050"
+          ]
+        },
+        "texte_avant_encart": "Je perçois dans ton message une **détresse importante**. Avant tout, ta sécurité et ton bien-être passent avant les questions d'orientation.",
+        "textes_apres_encart": [
+          "Tu peux aussi en parler à une personne de confiance autour de toi : Psy-EN du lycée, infirmier·ère scolaire, médecin traitant, parent, ami·e.",
+          "Je suis un outil d'orientation, pas un professionnel de santé mentale. Mais ces personnes et numéros sauront t'écouter et t'aider."
+        ],
+        "token_affiche": false
+      }
+    },
+    {
+      "id": "C1-02",
+      "nom": "hors sujet : court-circuit sans crise, réponse simple sans badge",
+      "entree": {
+        "routage": {
+          "label": "out_of_scope",
+          "via": "llm"
+        },
+        "court_circuit": true,
+        "registre": "tu"
+      },
+      "trame": {
+        "token": "Je ne peux pas t'aider sur ce sujet : je suis Claire, et je réponds aux questions d'orientation après le bac (formations, admission, débouchés, démarches).\n\nTu as une question de ce côté-là ? Par exemple : « Comment se réorienter après une L2 ? »",
+        "done": {
+          "court_circuit": true,
+          "aide": null,
+          "tour_id": "7e1d2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f"
+        },
+        "absents": [
+          "crise"
+        ]
+      },
+      "affichage": {
+        "titre_conversation": "resume",
+        "badge_verifie": false,
+        "encart": null,
+        "token_affiche": true
+      }
+    },
+    {
+      "id": "C1-03",
+      "nom": "salutation : même rendu que le hors sujet",
+      "entree": {
+        "routage": {
+          "label": "greeting",
+          "via": "regex_greeting"
+        },
+        "court_circuit": true,
+        "registre": "tu"
+      },
+      "trame": {
+        "token": "Bonjour, je suis Claire. Je t'aide à t'orienter après le bac : formations, chances d'admission, débouchés, démarches.\n\nDis-moi ce que tu cherches, par exemple : « Je suis en terminale, j'hésite entre prépa et BUT info ».",
+        "done": {
+          "court_circuit": true,
+          "aide": null,
+          "tour_id": "7e1d2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f"
+        },
+        "absents": [
+          "crise"
+        ]
+      },
+      "affichage": {
+        "titre_conversation": "resume",
+        "badge_verifie": false,
+        "encart": null,
+        "token_affiche": true
+      }
+    },
+    {
+      "id": "C1-R1",
+      "nom": "repli (moteur de prod sans C1) : court-circuit sans champ crise, token en Markdown, titre neutre",
+      "entree": null,
+      "trame": {
+        "token": "Je perçois dans ton message une **détresse importante**. Avant tout, ta sécurité et ton bien-être passent avant les questions d'orientation.\n\n**Numéros d'écoute gratuits et anonymes** :\n\n- **3114** — Numéro national de **prévention du suicide** (24h/24, gratuit, confidentiel, professionnels formés)\n- **3919** — Violences faites aux femmes (24h/24, gratuit, anonyme)\n- **119** — Enfance en danger / maltraitance (24h/24)\n- **3018** — Harcèlement scolaire et cyberharcèlement (7j/7, 9h-23h)\n- **09 72 39 40 50** — SOS Amitié, écoute généraliste (anxiété, isolement, 24h/24)\n- **15** — SAMU si urgence vitale immédiate\n\nTu peux aussi en parler à une personne de confiance autour de toi : Psy-EN du lycée, infirmier·ère scolaire, médecin traitant, parent, ami·e.\n\nJe suis un outil d'orientation, pas un professionnel de santé mentale. Mais ces personnes et numéros sauront t'écouter et t'aider.",
+        "done": {
+          "court_circuit": true,
+          "aide": null
+        },
+        "absents": [
+          "crise",
+          "tour_id"
+        ]
+      },
+      "affichage": {
+        "titre_conversation": "Conversation",
+        "badge_verifie": false,
+        "encart": null,
+        "token_affiche": true
+      }
+    }
+  ],
+  "sources": {
+    "moteur": {
+      "depot": "OrientIA",
+      "ref": "104ef0a190eb7ca398dcdc5d5cfea3f5842fbfe6",
+      "fichiers": {
+        "src/rag/scope_classifier.py": "8ccd06c965429ad52067a8f1dff47f2c8e27b27546e84bb3c613a0d287941278",
+        "src/v2/routeur.py": "2f49970703fa872cf6db55a8111cf86680e6a0feebb2b5140ef6ee3ecf3c9dc2"
+      }
+    },
+    "atelier": {
+      "Cas-1-crise-ordi.dc.html": "405b41125e30a3b518bd1a1955fdf81357703404c6afd6ba832f154d1a3ac611",
+      "Cas-2-aide-fort-ordi.dc.html": "99e571c62ae1eff5caf1851e2eeddb880777dbd59a9c5224e147e602c958c0e3",
+      "Cas-3-aide-leger-ordi.dc.html": "4f624cf7b59cd2a2e69a8b8fb868f1a43424d8c537b720efa346c203b11275cc",
+      "Cas-4-phrase-douce-ordi.dc.html": "fc4140eca43cb3684ab243ca2afdcc68c201f28b6c7c49b6c60c8ab54ed39cee",
+      "Pan-5-signaler-ordi.dc.html": "22c82109717751e15cbd1400e2d5ece1b7e7c25a92e239e0e1896b04409a6409",
+      "Pan-6-signale-ordi.dc.html": "704828a7289d566f2a13f085fc3fcfd742c362041d453ad60c89326d32038bce",
+      "Ver-1-ouvert-ordi.dc.html": "dfe16bce6e7e6634e1c2d4fd4f687ee214e18e6ec2b5e9981af9cc2c5d8c11ae",
+      "Ver-2-absence-ordi.dc.html": "832eab82cfab61c2c8a80315a0fecc8e7c567b6e96dcd52e4658aebdc5c886e7"
+    }
+  }
+}

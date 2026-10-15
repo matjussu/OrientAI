@@ -503,7 +503,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             _journal(request_id, cid, t0, r=r, usage=usage, erreur="REPONSE_VIDE")
             return
         trace = r.get("trace") or {}
-        from src.api import forme
+        from src.api import clairiere, forme
         con = _connexion(service.outils)
         bloc = forme.formations(trace, con) if con is not None else None
         yield trame({"type": "sources", "sources": sources_de(r, service.outils)})
@@ -518,6 +518,19 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
         if avec_lot_v2():
             # 12275, 12305 : l'aide ajoutée par le code (déjà dans le texte), aussi en champ pour le front (14/10).
             fin_tour["aide"] = r.get("aide")
+        # Refonte Clairière (contrats C1 à C4, src/api/clairiere.py) : AJOUTS seulement ; `aide` et `verification`
+        # gardent leurs clés et leurs valeurs, et ne gagnent des clés que pour le site Clairière.
+        # Une panne de l'ajout ne coupe jamais le tour : la trame `done` d'avant part telle quelle (repli du site).
+        try:
+            corpus = service.outils.corpus if hasattr(type(service.outils), "corpus") else None
+            ajout = clairiere.champs(trace, fin_tour.get("aide"), fin_tour["verification"], request_id, con,
+                                     getattr(corpus, "sources", None) if corpus is not None else None)
+        except Exception:  # noqa: BLE001 (ajout facultatif : journalisé, jamais fatal)
+            logger.exception("v2 : champs Clairière non calculés (%s)", request_id)
+            ajout = {}
+        if "aide" not in fin_tour:
+            ajout.pop("aide", None)
+        fin_tour.update(ajout)
         if mesure_cout:
             # Fumée plafonnée (CONTRAT-prod, section 8) : le coût du tour, seulement pour qui le demande avec la clé.
             fin_tour["cout_usd"] = cout_usd(usage)
