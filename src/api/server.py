@@ -93,6 +93,9 @@ async def lifespan(_app: FastAPI):
     except Exception as exc:  # noqa: BLE001 (le serveur démarre quand même : /health dit pourquoi le v2 manque)
         _v2, _v2_raison = None, str(exc)[:300]
         logger.error("v2 indisponible : %s", _v2_raison)
+    # Écriture des signalements mesurée dès le démarrage (puis au plus toutes les 5 min, par /health).
+    ecriture = signalements.controle_ecriture(force=True)
+    (logger.info if ecriture["ok"] else logger.error)("signalements : écriture %s", json.dumps(ecriture, ensure_ascii=False))
     yield
     logger.info("Arrêt du serveur OrientAI")
     _v2 = None
@@ -274,6 +277,7 @@ async def health() -> HealthResponse:
         provenance=None,
         v2=v2,
         mistral_cle=await asyncio.to_thread(_controle_cle.etat),
+        signalements_ecriture=await asyncio.to_thread(signalements.controle_ecriture),
     )
 
 

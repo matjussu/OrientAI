@@ -14,6 +14,11 @@ liste exacte des clés écrites.
 Dossier : `ORIENTIA_SIGNALEMENTS_DIR`, sinon `signalements/` sous le point de montage du volume s'il existe
 (`/app/data/embeddings`, relevé par `railway volume list` le 15/10), sinon `data/signalements/` du dépôt (hors git).
 
+Écriture mesurée (`controle_ecriture`, bloc `signalements_ecriture` de `/health`, lu par le canary) : un fichier témoin
+écrit, relu puis supprimé dans le dossier, au démarrage puis au plus toutes les `PERIODE_CONTROLE_S` secondes. Le dépôt
+d'un signalement n'est pas un témoin : aucun n'arrive peut-être pendant des jours, et le volume peut passer en lecture
+seule entre deux.
+
 Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posés en prod :
 - `purge_inerte` : la purge ne retire rien ;
 - `doublon` : un tour déjà signalé est réécrit ;
@@ -24,6 +29,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -39,6 +45,8 @@ MOIS_CONSERVATION = 12
 CLES = ("id", "recu_le", "conversation_id", "tour_id", "motif", "detail", "question", "reponse", "version")
 
 _verrou = threading.Lock()
+PERIODE_CONTROLE_S = 300
+_controle: dict = {"t": None, "etat": None}
 
 
 def _sabotage() -> str | None:
@@ -118,6 +126,28 @@ def enregistrer(s: Signalement, maintenant: datetime | None = None) -> tuple[str
             with chemin.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(ligne, ensure_ascii=False) + "\n")
         return ligne["id"], True
+
+
+def controle_ecriture(force: bool = False) -> dict:
+    """`{"ok": True, "mesure_le": ...}` si un fichier témoin s'écrit, se relit et se supprime dans le dossier des
+    signalements ; `{"ok": False, "raison": ..., "mesure_le": ...}` sinon. Mesure gardée `PERIODE_CONTROLE_S` secondes."""
+    maintenant = time.monotonic()
+    if not force and _controle["t"] is not None and maintenant - _controle["t"] < PERIODE_CONTROLE_S:
+        return _controle["etat"]
+    mesure_le = datetime.now(timezone.utc).isoformat()
+    temoin = dossier() / f".temoin-ecriture-{os.getpid()}-{uuid.uuid4().hex[:8]}"
+    try:
+        temoin.parent.mkdir(parents=True, exist_ok=True)
+        jeton = uuid.uuid4().hex
+        temoin.write_text(jeton, encoding="utf-8")
+        if temoin.read_text(encoding="utf-8") != jeton:
+            raise OSError("relecture différente de l'écriture")
+        temoin.unlink()
+        etat = {"ok": True, "mesure_le": mesure_le}
+    except OSError as exc:
+        etat = {"ok": False, "raison": f"{type(exc).__name__}: {exc.strerror or exc}", "mesure_le": mesure_le}
+    _controle.update(t=maintenant, etat=etat)
+    return etat
 
 
 def _ecrire(chemin: Path, lignes: list[dict]) -> None:

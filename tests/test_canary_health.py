@@ -52,3 +52,14 @@ def test_fichier_sans_v2_rougit():
 def test_non_arme_ou_injoignable_rougit(tmp_path):
     assert main(["--attendu", str(tmp_path / "absent.json")]) == 1
     assert main(["--url", "http://127.0.0.1:9", "--attendu", str(ATTENDU)]) == 1
+
+
+def test_ecriture_des_signalements_impossible_rougit():
+    assert ecarts({**SAIN, "signalements_ecriture": {"ok": False, "raison": "PermissionError: Permission denied"}}, ATT)
+    assert not ecarts({**SAIN, "signalements_ecriture": {"ok": True, "mesure_le": "2026-10-16T13:00:00+00:00"}}, ATT)
+
+
+def test_bloc_ecriture_absent_rougit_seulement_si_le_fichier_l_exige():
+    # Avant le déploiement du moteur qui le sert, la prod ne l'a pas : le drapeau se lève après (docstring du canary).
+    assert not ecarts(SAIN, {**ATT, "exige_signalements_ecriture": False})
+    assert ecarts(SAIN, {**ATT, "exige_signalements_ecriture": True})

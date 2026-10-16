@@ -19,6 +19,7 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_PROD, jamais posés en pr
 """
 from __future__ import annotations
 
+import logging
 import os
 import re
 import sqlite3
@@ -26,6 +27,7 @@ import sqlite3
 from src.api import domaines
 
 SABOTAGES = ("chiffre_bloc_invente", "lien_invente", "sources_brutes", "forme_ignoree")
+logger = logging.getLogger("orientia.api.forme")
 URL_MM = "https://monmaster.gouv.fr/formation/{uai}/{ifc}/detail"   # vérifié au navigateur le 01/10 (faisabilité, 3)
 SEUIL_TABLEAU = 6
 SEUIL_GROUPE = 20          # page validée de la faisabilité (page_rendu.gabarit.html:217)
@@ -136,6 +138,11 @@ def formations(trace: dict, con: sqlite3.Connection) -> dict | None:
     ordre = [p for p in ("parcoursup", "monmaster") if p in groupes]
     # Domaines (marche M2, trame v1.3) : bloc absent quand aucun principal n'est relu.
     rangements = domaines.lire(con, [f["id"] for f in fiches])
+    try:
+        ajouts = _ajouts_c5(con, [f["id"] for f in fiches])
+    except Exception:  # noqa: BLE001 (ajout facultatif : journalisé, jamais fatal ; la trame d'avant C5 est rendue)
+        logger.exception("forme : ajouts C5 de la trame non calculés")
+        ajouts = {}
     blocs = []
     for p in ordre:
         fs = groupes[p]
@@ -150,10 +157,29 @@ def formations(trace: dict, con: sqlite3.Connection) -> dict | None:
                                       "type": f.get("type"), "type_libelle": f.get("type_libelle"),
                                       "domaine": f.get("domaine"),
                                       **({"domaines": rangements[f["id"]]} if rangements.get(f["id"]) else {}),
+                                      **ajouts.get(f["id"], {}),
                                       "chiffres": chiffres(con, f, valeurs, toutes=fo == "fiche")[
                                           :None if fo != "liste" else LISTE_MAX_CHIFFRES]}
                                      for f in fs]})
     return {"type": "formations", "blocs": blocs, "tableaux_remplaces": list(trace.get("tableaux_designes") or [])}
+
+
+def _ajouts_c5(con: sqlite3.Connection, ids: list[str]) -> dict[str, dict]:
+    """C5, Q16 (contrat C5-fiche du site, section 3) : sélectivité, prépa intégrée et coût de chaque formation. Le coût
+    est celui de la route des fiches pour cette formation (même fonction), absent quand la route n'en a pas."""
+    from src.api import fiches as fiches_route      # import local : fiches importe ce module
+    regles = dict(con.execute("SELECT champ, montre_au_modele FROM champ").fetchall())
+    libelles = dict(con.execute("SELECT champ, libelle FROM champ").fetchall())
+    departements = fiches_route.noms_departements(con)
+    out: dict[str, dict] = {}
+    for i in ids:
+        a = fiches_route.selectivite_et_prepa(con, i)
+        fi = fiches_route.fiche(con, i, regles, libelles, departements)
+        cout = (fi or {}).get("rubriques", {}).get("cout")
+        if cout:
+            a["cout"] = cout
+        out[i] = a
+    return out
 
 
 # ───────────────────────────── vérification ─────────────────────────────

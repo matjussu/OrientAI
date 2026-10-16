@@ -4,6 +4,7 @@ garanties du stockage (clés écrites, un tour une ligne, purge à 12 mois), cha
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -129,3 +130,37 @@ def test_levier_purge_inerte_rougit(tmp_path, monkeypatch):
 
 def test_29_fevrier():
     assert signalements._moins_12_mois(datetime(2028, 2, 29, tzinfo=timezone.utc)) == datetime(2027, 2, 28, tzinfo=timezone.utc)
+
+
+# ───────────────────────────── écriture mesurée (/health, canary) ─────────────────────────────
+
+def test_controle_ecriture_vert_puis_rouge_en_lecture_seule(tmp_path, monkeypatch):
+    """Le contrôle sait échouer : le même dossier passé en lecture seule rend `ok: False` avec la raison (témoin dans
+    le même test), et le fichier témoin ne reste pas derrière lui."""
+    if os.geteuid() == 0:
+        pytest.skip("root écrit dans un dossier en lecture seule : le témoin ne prouverait rien")
+    monkeypatch.setenv("ORIENTIA_SIGNALEMENTS_DIR", str(tmp_path))
+    vert = signalements.controle_ecriture(force=True)
+    assert vert["ok"] is True and list(tmp_path.iterdir()) == []
+    tmp_path.chmod(0o500)
+    try:
+        rouge = signalements.controle_ecriture(force=True)
+    finally:
+        tmp_path.chmod(0o700)
+    assert rouge["ok"] is False and "PermissionError" in rouge["raison"]
+
+
+def test_controle_ecriture_garde_sa_mesure_cinq_minutes(tmp_path, monkeypatch):
+    monkeypatch.setenv("ORIENTIA_SIGNALEMENTS_DIR", str(tmp_path))
+    premiere = signalements.controle_ecriture(force=True)
+    assert signalements.controle_ecriture() is premiere          # gardée
+    monkeypatch.setattr(signalements, "PERIODE_CONTROLE_S", 0)
+    assert signalements.controle_ecriture() is not premiere      # périmée : remesurée
+
+
+def test_health_porte_l_ecriture_en_derniere_cle(client, tmp_path):
+    r = client.get("/health")
+    corps = r.json()
+    assert corps["signalements_ecriture"]["ok"] is True
+    assert list(corps)[-1] == "signalements_ecriture"
+    assert r.text.index('"mistral_cle"') < r.text.index('"signalements_ecriture"')

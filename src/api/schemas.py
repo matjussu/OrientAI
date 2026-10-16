@@ -98,6 +98,9 @@ class HealthResponse(BaseModel):
     v2: dict | None = None
     # Contrôle de la clé Mistral (src/api/controle_cle.py) : `{"actif": False}` tant qu'il n'est pas activé.
     mistral_cle: dict | None = None
+    # Écriture des signalements (src/api/signalements.py, controle_ecriture) : fichier témoin écrit, relu, supprimé.
+    # Dernière clé : l'ordre de `v2` et `mistral_cle`, que les moniteurs externes cherchent, ne bouge pas.
+    signalements_ecriture: dict | None = None
 
 
 class V2Request(BaseModel):

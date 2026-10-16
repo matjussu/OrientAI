@@ -5,12 +5,16 @@ Aucun modèle : lecture SQLite seule, sur la base déjà vérifiée par empreint
 concordance que celui du modèle (`montre_au_modele`, table `champ`), même règle de session que les blocs du lot B
 (la plus récente, à égalité la fiche publique), mêmes liens (`forme.lien`).
 
-Seuls les champs des rubriques de la fiche sont lus : la vue `insertion_lue` (ex-table `insertion_ligne`) et le
-champ `insertion` ne le sont jamais, les débouchés étant hors du lot (Matteo, 11140 ; garantie G-P5).
+Ajouts de C5 (fiche formation visuelle de la refonte Clairière, contrat C5-fiche du site, sections 2 et 2 bis) :
+`selectivite`, `prepa_integree`, `lieu`, `rubriques.taux_acces_serie`, `rubriques.boursiers`, `rubriques.academie`,
+et `insertion` au niveau de l'établissement seulement (C5-bis, décision de Matteo 12803, qui lève 11140 pour la fiche).
+Une clé absente vaut « on ne sait pas ». Le chiffre national de la mention n'est jamais lu (garantie G-C5-2, qui
+remplace G-P5) ; les champs existants de la route ne changent pas (G-C5-1).
 
 Leviers de falsification (`ORIENTIA_SABOTAGE_PROD`, jamais posé en prod) : `fiches_appel_modele`,
-`fiche_chiffre_invente`, `fiches_sans_validation`, `fiches_avec_insertion`, `fiches_fichier_hors_image`, et
-`lien_invente` (lot B, porté par `forme.lien`).
+`fiche_chiffre_invente` (aussi sur les chiffres de C5), `fiches_sans_validation`, `fiches_fichier_hors_image`,
+`fiches_c5_modifie_existant` (G-C5-1 : un champ existant change), `fiches_insertion_nationale` (G-C5-2 : le chiffre
+national de la mention entre dans `insertion`), et `lien_invente` (lot B, porté par `forme.lien`).
 """
 from __future__ import annotations
 
@@ -22,8 +26,8 @@ from pathlib import Path
 from src.api import domaines, forme
 from src.base_c import SANS_SESSION, montre_au_modele
 
-SABOTAGES = ("fiches_appel_modele", "fiche_chiffre_invente", "fiches_sans_validation", "fiches_avec_insertion",
-             "fiches_fichier_hors_image")
+SABOTAGES = ("fiches_appel_modele", "fiche_chiffre_invente", "fiches_sans_validation", "fiches_fichier_hors_image",
+             "fiches_c5_modifie_existant", "fiches_insertion_nationale")
 MAX_IDS = 50
 FORMAT_ID = re.compile(r"^(psup|psup_app|mm):[A-Za-z0-9]{1,24}$")
 
@@ -45,6 +49,19 @@ RUBRIQUES: dict[str, dict[str, tuple[str, ...]]] = {
 }
 MULTIPLES = ("mentions_admis", "bac_admis", "cout")     # rubriques rendues en liste de chiffres
 CHAMPS_LUS = tuple(sorted({c for par in RUBRIQUES.values() for champs in par.values() for c in champs}))
+
+# ── C5 (contrat C5-fiche du site, section 2) ──
+SELECTIVITE = {"formation sélective": "selective", "formation non sélective": "non_selective"}
+# « Prépa intégrée » : aucun champ dans la base ; règle du contrat (11 formations dans la base 8f1827b322de).
+FILIERE_PREPA_INTEGREE = "Formation d'ingénieur Bac + 5"
+SERIE_MIN = 2                       # la série du taux d'accès est rendue à partir de 2 sessions visibles
+PROMO_C5 = (("boursiers", "part_boursiers"), ("academie", "part_meme_academie"))
+# C5-bis : chiffres de la ligne d'insertion, par dispositif, non nuls seulement.
+GRANULARITE_ETABLISSEMENT = "diplome_etablissement"
+INSERTION_CHIFFRES = {
+    "InserSup": (("taux_emploi_salarie_fr_12m", "%"), ("effectif_poursuivants", "diplômés"), ("effectif_sortants", "diplômés")),
+    "InserJeunes": (("taux_emploi_12m", "%"), ("taux_poursuite_etudes", "%")),
+}
 
 
 def _sabotage() -> str | None:
@@ -88,7 +105,101 @@ def _valeur(num, texte):
     return int(v) if v.is_integer() else v
 
 
-def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: dict[str, str]) -> dict | None:
+def noms_departements(con: sqlite3.Connection) -> dict[str, str]:
+    """Nom de chaque code de département : le plus fréquent de la base (deux graphies coexistent, « Deux-Sèvres » et
+    « Deux-sèvres »), à égalité le premier dans l'ordre alphabétique. Un code sans nom dans la base n'a pas d'entrée."""
+    freq: dict[str, dict[str, int]] = {}
+    for code, nom, n in con.execute("SELECT code_departement, departement, count(*) FROM lieu "
+                                    "WHERE departement IS NOT NULL GROUP BY code_departement, departement"):
+        freq.setdefault(code, {})[nom] = n
+    return {code: max(sorted(f), key=f.get) for code, f in freq.items()}
+
+
+def _serie(con, id_: str, champ: str, espace: str, regles: dict, libelles: dict, f: dict) -> list[dict]:
+    """Une valeur par session visible, préférée comme la route (fiche publique à égalité), sessions croissantes."""
+    par: dict[str, tuple] = {}
+    for session, num, sid, statut, unite in con.execute(
+            "SELECT session, valeur_num, source_id, statut, unite FROM valeur_lue WHERE id = ? AND champ = ?", (id_, champ)):
+        s = session or SANS_SESSION
+        if statut != "disponible" or num is None or not montre_au_modele(regles.get(champ, "0"), espace, s):
+            continue
+        prefere = str(sid or "").startswith("page_publique")
+        if s not in par or prefere > par[s][0]:
+            par[s] = (prefere, num, sid, unite)
+    return [{"champ": champ, "libelle": libelles.get(champ) or champ, "session": None if s == SANS_SESSION else s,
+             "valeur": _valeur(num, None), "unite": unite, "source": forme.source(con, sid or "", f)}
+            for s, (_, num, sid, unite) in sorted(par.items())]
+
+
+def _insertion(con, id_: str, espace: str, regles: dict) -> dict | None:
+    """C5-bis : la ligne de rang 1 de `insertion_lue` (promotion la plus récente), au niveau de l'établissement
+    seulement, chiffres non nuls ; `None` sinon. Le national (`valeur_lue`, `insertion_nationale_*`) n'est pas lu."""
+    if not montre_au_modele(regles.get("insertion", "0"), espace, SANS_SESSION):
+        return None
+    cur = con.execute("SELECT * FROM insertion_lue WHERE id = ? ORDER BY rang LIMIT 1", (id_,))
+    r = cur.fetchone()
+    if r is None:
+        return None
+    li = dict(zip([d[0] for d in cur.description], r))
+    if li["granularite"] != GRANULARITE_ETABLISSEMENT:
+        return None
+    chiffres = [{"champ": c, "valeur": _valeur(li[c], None), "unite": u}
+                for c, u in INSERTION_CHIFFRES.get(li["dispositif"], ()) if li.get(c) is not None]
+    if _sabotage() == "fiches_insertion_nationale":
+        chiffres += [{"champ": c, "valeur": _valeur(n, None), "unite": u} for c, n, u in con.execute(
+            "SELECT champ, valeur_num, unite FROM valeur_lue WHERE id = ? AND champ LIKE 'insertion_nationale%' "
+            "AND valeur_num IS NOT NULL", (id_,))]
+    if not chiffres:
+        return None
+    return {k: li[k] for k in ("dispositif", "promotion", "regime", "etablissement", "diplome", "source_id")} | {
+        "chiffres": chiffres}
+
+
+def ajouts_c5(con: sqlite3.Connection, id_: str, f: dict, regles: dict, libelles: dict,
+              departements: dict[str, str]) -> tuple[dict, dict]:
+    """(clés ajoutées à la fiche, chiffres ajoutés à `rubriques`) ; chaque clé n'est posée que si la base la porte."""
+    espace = f["espace"]
+    selectivite, filiere = con.execute("SELECT selectivite, filiere FROM formation WHERE id = ?", (id_,)).fetchone()
+    cles: dict = {}
+    if SELECTIVITE.get(selectivite):
+        cles["selectivite"] = SELECTIVITE[selectivite]
+    if filiere == FILIERE_PREPA_INTEGREE:
+        cles["prepa_integree"] = True
+    r = con.execute("SELECT commune, code_departement, lat, lon, precision_geo FROM lieu WHERE id = ? AND rang = 1",
+                    (id_,)).fetchone()
+    if r and r[2] is not None:
+        cles["lieu"] = dict(zip(("commune", "code_departement", "lat", "lon", "precision"), r))
+        if r[1] in departements:
+            cles["lieu"]["departement"] = departements[r[1]]
+    ins = _insertion(con, id_, espace, regles)
+    if ins:
+        cles["insertion"] = ins
+    rub: dict = {}
+    serie = _serie(con, id_, "taux_acces", espace, regles, libelles, f)
+    if len(serie) >= SERIE_MIN:
+        rub["taux_acces_serie"] = serie
+    for cle, champ in PROMO_C5:
+        c = _serie(con, id_, champ, espace, regles, libelles, f)
+        if c:
+            rub[cle] = c[-1]
+    return cles, rub
+
+
+def selectivite_et_prepa(con: sqlite3.Connection, id_: str) -> dict:
+    """Ajouts de C5 à une formation de la trame `formations` (Q16), hors coût."""
+    r = con.execute("SELECT selectivite, filiere FROM formation WHERE id = ?", (id_,)).fetchone()
+    if not r:
+        return {}
+    out: dict = {}
+    if SELECTIVITE.get(r[0]):
+        out["selectivite"] = SELECTIVITE[r[0]]
+    if r[1] == FILIERE_PREPA_INTEGREE:
+        out["prepa_integree"] = True
+    return out
+
+
+def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: dict[str, str],
+          departements: dict[str, str] | None = None) -> dict | None:
     f = forme.fiche(con, id_)
     if f is None:
         return None
@@ -141,9 +252,11 @@ def fiche(con: sqlite3.Connection, id_: str, regles: dict[str, str], libelles: d
               "apprentissage": espace == "psup_app" or bool(f.get("apprentissage")),
               "type": f.get("type"), "type_libelle": f.get("type_libelle"), "domaine": f.get("domaine"),
               "lien": forme.lien(f), "rubriques": rubriques, "absences": absences}
-    if _sabotage() == "fiches_avec_insertion":
-        sortie["insertion"] = [dict(zip(("taux_emploi_12m", "taux_poursuite_etudes"), r)) for r in con.execute(
-            "SELECT taux_emploi_12m, taux_poursuite_etudes FROM insertion_lue WHERE id = ?", (id_,))]
+    if _sabotage() == "fiches_c5_modifie_existant":
+        sortie["nom"] = f"{sortie['nom']} "
+    cles, rub = ajouts_c5(con, id_, f, regles, libelles, departements if departements is not None else noms_departements(con))
+    sortie.update(cles)
+    rubriques.update(rub)
     return sortie
 
 
@@ -153,9 +266,10 @@ def lire(con: sqlite3.Connection, ids: list[str], appeler_modele=None) -> dict:
         appeler_modele()
     regles = dict(con.execute("SELECT champ, montre_au_modele FROM champ").fetchall())
     libelles = dict(con.execute("SELECT champ, libelle FROM champ").fetchall())
+    departements = noms_departements(con)
     fiches, inconnus = [], []
     for i in ids:
-        fi = fiche(con, i, regles, libelles)
+        fi = fiche(con, i, regles, libelles, departements)
         (fiches.append(fi) if fi else inconnus.append(i))
     # Domaines (marche M2, trame v1.3) : bloc absent quand aucun principal n'est relu ; le front garde `domaine`.
     blocs = domaines.lire(con, [fi["id"] for fi in fiches])
