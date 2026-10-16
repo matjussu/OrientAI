@@ -11,7 +11,7 @@ from scripts.prod.canary_health import ATTENDU, ecarts, main
 ATT = json.loads(ATTENDU.read_text(encoding="utf-8"))
 # /health sain après le lot 3 : forme rendue par src/api/server.py (champs du v1 à null).
 SAIN = {"ok": True, "version": "v2e5", "pipeline_loaded": False, "index_size": None, "provenance": None,
-        "v2": dict(ATT["v2"])}
+        "v2": dict(ATT["v2"]), "signalements_ecriture": {"ok": True, "mesure_le": "2026-10-16T13:30:56+00:00"}}
 
 
 def test_sain_est_vert():
@@ -61,5 +61,11 @@ def test_ecriture_des_signalements_impossible_rougit():
 
 def test_bloc_ecriture_absent_rougit_seulement_si_le_fichier_l_exige():
     # Avant le déploiement du moteur qui le sert, la prod ne l'a pas : le drapeau se lève après (docstring du canary).
-    assert not ecarts(SAIN, {**ATT, "exige_signalements_ecriture": False})
-    assert ecarts(SAIN, {**ATT, "exige_signalements_ecriture": True})
+    sans = {k: v for k, v in SAIN.items() if k != "signalements_ecriture"}
+    assert not ecarts(sans, {**ATT, "exige_signalements_ecriture": False})
+    assert ecarts(sans, {**ATT, "exige_signalements_ecriture": True})
+
+
+def test_le_fichier_exige_le_bloc_depuis_le_deploiement_de_c5():
+    # Drapeau levé après le déploiement de #277 (e1ecab20, 16/10 13:31Z) : la prod sert le bloc.
+    assert ATT["exige_signalements_ecriture"] is True
