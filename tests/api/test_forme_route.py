@@ -82,6 +82,8 @@ def corps(trames: list[str]) -> list[dict]:
 AJOUTS_DONE = ("tour_id", "crise")
 AJOUTS_VERIFICATION = ("fiches_lues", "pages", "recherches_vides")
 AJOUTS_AIDE = ("titre", "intro", "numeros", "autour")
+# C5, Q16 (contrat C5-fiche du site, section 3) : clés AJOUTÉES à chaque formation de la trame `formations`.
+AJOUTS_FORMATION = ("selectivite", "prepa_integree", "cout")
 
 
 def sans_ajouts_clairiere(trames: list[str]) -> list[str]:
@@ -98,6 +100,22 @@ def sans_ajouts_clairiere(trames: list[str]) -> list[str]:
                 (t.get("aide") or {}).pop(k, None)
             f = f"data: {json.dumps(t, ensure_ascii=False)}{fin}"
         out.append(f)
+    return sans_ajouts_c5(out)
+
+
+def sans_ajouts_c5(trames: list[str]) -> list[str]:
+    """Retire les clés de C5 des formations de la trame `formations`, et rien d'autre."""
+    out = []
+    for f in trames:
+        corps_, fin = f.rstrip("\n"), f[len(f.rstrip("\n")):]
+        t = json.loads(corps_[len("data: "):])
+        if t.get("type") == "formations":
+            for b in t["blocs"]:
+                for fo in b["formations"]:
+                    for k in AJOUTS_FORMATION:
+                        fo.pop(k, None)
+            f = f"data: {json.dumps(t, ensure_ascii=False)}{fin}"
+        out.append(f)
     return out
 
 
@@ -111,6 +129,9 @@ def test_vecteur_rejoue_octet_pour_octet(monkeypatch, con, vid):
     done = corps(joue)[-1]
     assert done["type"] == "done" and isinstance(done.get("tour_id"), str) and done["tour_id"]
     assert all(k in done["verification"] for k in AJOUTS_VERIFICATION)
+    formations = [fo for t in corps(joue) if t.get("type") == "formations" for b in t["blocs"] for fo in b["formations"]]
+    assert all(fo.get("selectivite") == "selective" for fo in formations)
+    assert formations or vid != "V12"             # V12 a une trame `formations` : les ajouts de C5 y sont vus
 
 
 def test_panne_de_l_ajout_clairiere_rend_le_flux_d_avant(monkeypatch, con):
@@ -124,7 +145,23 @@ def test_panne_de_l_ajout_clairiere_rend_le_flux_d_avant(monkeypatch, con):
     monkeypatch.setattr(clairiere, "champs", panne)
     monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
     attendu = [f for f in VECTEURS["V12"]["flux"] if f.startswith("data: ")]
-    assert jouer(monkeypatch, con, "V12") == attendu
+    assert sans_ajouts_c5(jouer(monkeypatch, con, "V12")) == attendu         # C5 n'est pas en panne : ses clés partent
+
+
+def test_panne_des_ajouts_c5_rend_la_trame_d_avant(monkeypatch, con):
+    """Panne injectée dans les ajouts de C5 de la trame : le tour va au bout, la trame `formations` est celle d'avant C5
+    à l'octet (sans retrait des clés de C5) ; seuls les ajouts Clairière de `done` restent à retirer. Témoin de l'inverse :
+    sans panne, les clés de C5 sont présentes (test_vecteur_rejoue_octet_pour_octet)."""
+    def panne(*a, **k):
+        raise RuntimeError("panne injectée")
+
+    monkeypatch.setattr(forme, "_ajouts_c5", panne)
+    monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
+    attendu = [f for f in VECTEURS["V12"]["flux"] if f.startswith("data: ")]
+    joue = jouer(monkeypatch, con, "V12")
+    trame = [f for f in joue if '"type": "formations"' in f]
+    assert trame and trame == [f for f in attendu if '"type": "formations"' in f]
+    assert sans_ajouts_clairiere(joue) == attendu
 
 
 def test_temoin_un_ajout_qui_modifie_l_existant_rougit(monkeypatch, con):
@@ -298,7 +335,8 @@ def test_g10_r0_court_circuit_et_secours_vide(con):
 def test_g10_r4_groupement_a_20(monkeypatch, con):
     monkeypatch.delenv("ORIENTIA_SABOTAGE_PROD", raising=False)
     for i in range(20):
-        con.execute("INSERT INTO formation VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        con.execute("INSERT INTO formation (id, espace, identifiant_source, intitule, specialite, etablissement, uai, "
+                    "apprentissage, lien_officiel, type, type_libelle, domaine) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                     (f"psup:9{i:02d}", "psup", str(i), "BTS SIO", None, f"Lycee {i % 4}", None, 0, None,
                      "bts", "BTS (brevet de technicien superieur)", "informatique"))
     ids = [f"psup:9{i:02d}" for i in range(20)]

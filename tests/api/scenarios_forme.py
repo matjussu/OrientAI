@@ -41,12 +41,23 @@ SOURCES = [("parcoursup_2025", "Parcoursup 2025, open data MESR", "https://data.
 def base_miniature() -> sqlite3.Connection:
     con = sqlite3.connect(":memory:", check_same_thread=False)
     con.execute("CREATE TABLE formation (id, espace, identifiant_source, intitule, specialite, etablissement, uai, "
-                "apprentissage, lien_officiel, type, type_libelle, domaine)")
-    con.execute("CREATE TABLE lieu (id, rang, commune)")
+                "apprentissage, lien_officiel, type, type_libelle, domaine, selectivite, filiere, statut)")
+    con.execute("CREATE TABLE lieu (id, rang, commune, code_departement, departement, lat, lon, precision_geo)")
     con.execute("CREATE TABLE source (source_id, libelle, url)")
+    # C5 (Q16) : chaque formation est sélective, et la première a un coût ; les ajouts de la trame sont donc calculés
+    # sur chaque vecteur, et le retrait des clés de C5 doit redonner le vecteur d'avant à l'octet.
+    con.execute("CREATE TABLE champ (champ, libelle, montre_au_modele)")
+    con.execute("CREATE TABLE valeur (id, champ, session, valeur_num, valeur_texte, unite, statut, raison, source_id)")
+    con.execute("CREATE VIEW valeur_lue AS SELECT * FROM valeur")
+    con.execute("CREATE TABLE insertion_lue (id, rang, granularite)")
+    con.execute("INSERT INTO champ VALUES ('cout.droits_inscription_eur', 'Droits d''inscription annuels', '1')")
     for f in FORMATIONS:
-        con.execute("INSERT INTO formation VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", f[:9] + f[10:13])
-        con.execute("INSERT INTO lieu VALUES (?,?,?)", (f[0], 0, f[9]))
+        con.execute("INSERT INTO formation VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    f[:9] + f[10:13] + ("formation sélective", None, None))
+        con.execute("INSERT INTO lieu VALUES (?,?,?,?,?,?,?,?)", (f[0], 0, f[9], None, None, None, None, None))
+    con.execute("INSERT INTO valeur VALUES (?,?,?,?,?,?,?,?,?)",
+                (FORMATIONS[0][0], "cout.droits_inscription_eur", "-", 178, None, "EUR", "disponible", None,
+                 "tableau_droits_2026_2027"))
     con.executemany("INSERT INTO source VALUES (?,?,?)", SOURCES)
     # Domaines (marche M2) : vue et attributs tenus par des tables du même nom, vides. Sans rangement relu, la trame
     # n'a pas de bloc `domaines` : les vecteurs du lot B restent rejoués octet pour octet.
