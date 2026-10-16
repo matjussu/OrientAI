@@ -201,8 +201,27 @@ def test_gc5_2_levier_insertion_nationale_fait_rougir(con, monkeypatch):
 
 # ───────────────────────────── G-C5-4 : src/v2 intact (structurelle) ─────────────────────────────
 
+def _src_v2_sha() -> str:
+    """Même calcul que l'empreinte servie par /health (src/eval/multiversion/versions/v2.py, `empreinte`) : fichiers
+    .py et .json de src/v2 à plat, nom puis contenu, dans l'ordre des noms."""
+    paquet = hashlib.sha256()
+    for p in sorted((RACINE / "src/v2").glob("*")):
+        if p.is_file() and p.suffix in (".py", ".json"):
+            paquet.update(p.name.encode() + p.read_bytes())
+    return paquet.hexdigest()[:12]
+
+
 def test_gc5_4_src_v2_intact():
-    """Structurelle : C5 ne touche que src/api. Vérifiée par le diff contre `REF` (aucun levier : la casser demande de
-    modifier src/v2, ce que ce test voit)."""
+    """Structurelle : C5 ne touche que src/api. Le src_v2_sha de ce code est celui que la prod sert et que le canary
+    exige (docs/prod/empreintes_attendues.json) ; aucun clone superficiel ne l'empêche (la CI n'a pas l'historique)."""
+    attendu = json.loads((RACINE / "docs/prod/empreintes_attendues.json").read_text(encoding="utf-8"))["v2"]["src_v2_sha"]
+    assert _src_v2_sha() == attendu
+
+
+def test_gc5_4_aucun_fichier_de_src_v2_ne_change():
+    """Plus large que l'empreinte, qui ne voit que src/v2 à plat : le diff de tout src/v2 contre `REF`, quand
+    l'historique est là (sauté en clone superficiel, avec la raison : il ne dit jamais « changé » pour un commit absent)."""
+    if subprocess.run(["git", "-C", str(RACINE), "cat-file", "-e", f"{REF}^{{commit}}"], capture_output=True).returncode:
+        pytest.skip(f"{REF} absent de l'historique (clone superficiel)")
     r = subprocess.run(["git", "-C", str(RACINE), "diff", "--quiet", REF, "--", "src/v2"], capture_output=True)
-    assert r.returncode == 0, "src/v2 a changé depuis la base de C5"
+    assert r.returncode == 0, r.stderr.decode() or "src/v2 a changé depuis la base de C5"
