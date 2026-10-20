@@ -1,0 +1,1064 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "attendu": "mistral",
+ "debut": "2026-10-20T08:44:32Z",
+ "plafond_usd": 0.6,
+ "tours": [
+  {
+   "nom": "court",
+   "question": "J'aime les maths, je ne sais pas quoi faire après le bac. Quelles options ?",
+   "statut": 200,
+   "latence_s": 23.74,
+   "cout_usd": 0.04932,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": null,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 1,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "sources",
+     "sources": []
+    },
+    {
+     "type": "token",
+     "content": "Aimer les maths t'ouvre plusieurs grandes voies après le bac : le choix se fait surtout entre les maths « pour elles-mêmes » et les maths appliquées, et entre le théorique et le concret.\n\n**Les grandes voies**\n- **Licence de mathématiques** : 3 ans à l'université, puis master (2 ans). La voie la plus théorique, vers la recherche, l'enseignement ou des masters appliqués (data, finance, actuariat). Il existe aussi des doubles licences maths-info ou maths-économie.\n- **Classe préparatoire scientifique** (MPSI, ou MP2I avec l'informatique) : 2 ans en lycée, très exigeant, puis les concours des écoles d'ingénieurs.\n- **École d'ingénieurs post-bac** (prépa intégrée) : 5 ans après le bac, recrutement sur dossier.\n- **BUT** : 3 ans en IUT, plus concret, avec des stages ; en informatique ou dans la data, les maths servent tous les jours.\n- **BTS** : 2 ans, le plus court, plutôt orienté vers l'emploi (avec possibilité de poursuivre ensuite).\n- **Si la santé t'intéresse aussi** : les maths sont un atout en PASS ou LAS, les portes d'entrée vers médecine.\n\nPour t'aider à y voir clair et te sortir des formations concrètes, deux questions :\n- Qu'est-ce qui t'attire dans les maths : les explorer pour elles-mêmes (recherche, enseignement), ou les appliquer (informatique, data, finance, ingénierie) ?\n- Tu es en terminale générale, avec quelles spécialités (maths expertes, NSI, physique-chimie...) ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 24233.6,
+     "conversation_id": "prod-cerveau-court-eda3fe23",
+     "version": "v2l",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "f96973dd-72b3-4f9b-aa4f-a8bd93938035",
+     "cout_usd": 0.04932,
+     "fournisseurs_cerveau": null,
+     "profil_champs": [
+      "interets",
+      "statut"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "mathématiques"
+         ],
+         "statut": "lyceen"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "ordinaire",
+   "question": "la licence MIASHS à Lille, c'est sélectif ?",
+   "statut": 200,
+   "latence_s": 6.2,
+   "cout_usd": 0.056725,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": null,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je retrouve « licence MIASHS »",
+     "n": 1,
+     "outil": "trouver_formation"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 10,
+     "erreur": null,
+     "texte": "10 formations proches"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 3 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:35489",
+       "nom": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+       "etablissement": "Université de Lille",
+       "ville": "Lille",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "parcoursup_2023"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:7089",
+       "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales - Parcours Sciences cognitives",
+       "etablissement": "Université de Lille",
+       "ville": "Lille",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "parcoursup_2024",
+       "id": "psup:7044",
+       "nom": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+       "etablissement": "Université de Lille",
+       "ville": "Lille",
+       "sources_ids": [
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "page_publique_parcoursup"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:35489",
+         "espace": "psup",
+         "nom": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+         "specialite": "majeure Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+         "etablissement": "Université de Lille",
+         "commune": "Lille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35489&typeBac=0&originePc=0",
+         "type": "las",
+         "type_libelle": "LAS (licence avec option accès santé)",
+         "domaine": "sante",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "sante",
+            "libelle": "Santé"
+           }
+          ],
+          "secondaires": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           },
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 78,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 35,
+           "unite": "places",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:7044",
+         "espace": "psup",
+         "nom": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+         "specialite": "mention Mathématiques et informatique appliquées aux sciences humaines et sociales",
+         "etablissement": "Université de Lille",
+         "commune": "Lille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7044&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 82,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 140,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7044&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1396,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7044&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:7089",
+         "espace": "psup",
+         "nom": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales - Parcours Sciences cognitives",
+         "specialite": "mention Mathématiques et informatique appliquées aux sciences humaines et sociales",
+         "etablissement": "Université de Lille",
+         "commune": "Lille",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7089&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "maths",
+            "libelle": "Maths"
+           }
+          ],
+          "secondaires": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 91,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 65,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7089&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 387,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=7089&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Non, la licence MIASHS de l'Université de Lille n'est pas une formation sélective — mais toutes les candidatures ne reçoivent pas une proposition : en 2025, le taux d'accès allait de 78 % à 91 % selon le parcours.\n\n**Les trois MIASHS de Lille** (taux d'accès = part des candidats qui ont reçu une proposition, session 2025) :\n- Portail MIASHS – Mathématiques, économie, finances (majeure) : 78 % (83 % en 2024, 76 % en 2023), 35 places.\n- Portail MIASHS – Mathématiques, économie, finances (mention) : 82 % (82 % en 2024), 140 places, 1 396 candidats.\n- MIASHS – Parcours Sciences cognitives : 91 % (87 % en 2024), 65 places, 387 candidats.\n\n**Ce que « non sélective » veut dire** : quand les candidatures dépassent les places, l'université prononce les inscriptions dans la limite des capacités, au regard de la cohérence entre ton projet de formation, tes acquis et les caractéristiques de la formation (article L612-3 du code de l'éducation). Autrement dit, environ 4 à 9 candidats sur 10 ont reçu une proposition selon le parcours — le taux d'accès mesure ça, pas tes chances à toi.\n\nTu veux que je regarde les masters accessibles après cette licence ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 6245.5,
+     "conversation_id": "prod-cerveau-ordinaire-dbb48c13",
+     "version": "v2l",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "trouver_formation",
+        "texte": "je retrouve « licence MIASHS »",
+        "trouve": 10,
+        "erreur": null,
+        "texte_fin": "10 formations proches"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 3 fiches",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 15,
+      "fiches": 3,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:35489",
+        "etablissement": "Université de Lille",
+        "formation": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+        "commune": "Lille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:7044",
+        "etablissement": "Université de Lille",
+        "formation": "Licence - Portail Mathématiques et informatique appliquées aux sciences humaines et sociales - Mathématiques, économie, finances",
+        "commune": "Lille",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:7089",
+        "etablissement": "Université de Lille",
+        "formation": "Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales - Parcours Sciences cognitives",
+        "commune": "Lille",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "fd1e9234-21af-48ed-b787-c8cb9a44cf3e",
+     "cout_usd": 0.056725,
+     "fournisseurs_cerveau": null,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "trouver_formation",
+        "arguments": {
+         "commune": "Lille",
+         "texte": "licence MIASHS",
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:35489",
+          "psup:7044",
+          "psup:7089"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "chiffres",
+   "question": "Quel master info a la meilleure insertion près de Bordeaux ?",
+   "statut": 200,
+   "latence_s": 72.02,
+   "cout_usd": 0.095321,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": null,
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters en informatique",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 3 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les masters en informatique",
+     "n": 3,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 9,
+     "erreur": null,
+     "texte": "9 formations trouvées"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "insersup",
+       "id": "mm:1601877WG3VE",
+       "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Sciences du numérique et management",
+       "etablissement": "Université de Bordeaux",
+       "ville": "Talence",
+       "sources_ids": [
+        "insersup",
+        "insersup_salaires_2022",
+        "page_publique_monmaster"
+       ]
+      },
+      {
+       "source": "insersup",
+       "id": "mm:1603218DH2WG",
+       "nom": "INFORMATIQUE - Cryptologie et sécurité informatique",
+       "etablissement": "Université de Bordeaux",
+       "ville": "Talence",
+       "sources_ids": [
+        "insersup",
+        "insersup_salaires_2022",
+        "page_publique_monmaster"
+       ]
+      },
+      {
+       "source": "monmaster_2025",
+       "id": "mm:1603218DIU47",
+       "nom": "INFORMATIQUE - Informatique",
+       "etablissement": "Université de Bordeaux",
+       "ville": "Talence",
+       "sources_ids": [
+        "monmaster_2025",
+        "insersup",
+        "insersup_salaires_2022",
+        "page_publique_monmaster"
+       ]
+      },
+      {
+       "source": "page_publique_monmaster",
+       "id": "mm:1604791HES8Q",
+       "nom": "AUDIOVISUEL, MEDIAS INTERACTIFS NUMERIQUES, JEUX - Programmation",
+       "etablissement": "Conservatoire national des arts et métiers",
+       "ville": "Angoulême",
+       "sources_ids": [
+        "page_publique_monmaster"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:1601877WG3VE",
+         "espace": "mm",
+         "nom": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Sciences du numérique et management",
+         "specialite": "Sciences du numérique et management",
+         "etablissement": "Université de Bordeaux",
+         "commune": "Talence",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0333298F/1601877WG3VE/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 25,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0333298F/1601877WG3VE/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 51,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0333298F/1601877WG3VE/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 830,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0333298F/1601877WG3VE/detail"
+           }
+          }
+         ]
+        },
+        {
+         "id": "mm:1603218DIU47",
+         "espace": "mm",
+         "nom": "INFORMATIQUE - Informatique",
+         "specialite": "Informatique",
+         "etablissement": "Université de Bordeaux",
+         "commune": "Talence",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0333298F/1603218DIU47/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 27,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DIU47/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 125,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DIU47/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 1655,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DIU47/detail"
+           }
+          }
+         ]
+        },
+        {
+         "id": "mm:1603218DH2WG",
+         "espace": "mm",
+         "nom": "INFORMATIQUE - Cryptologie et sécurité informatique",
+         "specialite": "Cryptologie et sécurité informatique",
+         "etablissement": "Université de Bordeaux",
+         "commune": "Talence",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0333298F/1603218DH2WG/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 13,
+           "unite": "pct",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DH2WG/detail"
+           }
+          },
+          {
+           "champ": "capacite_accueil",
+           "libelle": "Capacité d'accueil",
+           "session": "2026",
+           "valeur": 13,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DH2WG/detail"
+           }
+          },
+          {
+           "champ": "candidatures_campagne_precedente",
+           "libelle": "Nombre de candidatures lors de la campagne précédente",
+           "session": "2025",
+           "valeur": 697,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_monmaster",
+            "libelle": "fiche MonMaster",
+            "url": "https://monmaster.gouv.fr/formation/0333298F/1603218DH2WG/detail"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "C'est le **master MIAGE** de l'université de Bordeaux, à Talence, qui a la meilleure insertion des masters informatique autour de Bordeaux.\n\n**L'insertion, d'après InserSup**\nPart des diplômés sortis des études en emploi salarié en France (promotion 2024) :\n- **MIAGE – Sciences du numérique et management** : 63 % à 6 mois, 2 sur 3 à 12 mois, 73 % à 18 mois. Salaire net mensuel médian 12 mois après le diplôme (diplômés 2022) : 2 450 €.\n- **Master Informatique**, parcours Informatique et Cryptologie et sécurité informatique : 56 % à 6 mois, 63 % à 12 mois, 65 % à 18 mois. Salaire net médian 12 mois après (diplômés 2022) : 2 370 €.\n\nCes chiffres du master Informatique couvrent toute la mention de l'université, toutes spécialités confondues : je n'ai pas l'insertion du seul parcours cryptologie.\n\n**Pour situer les trois masters** (tous à Talence, 6 km du centre) :\n- MIAGE : 51 places, taux d'accès 25 %\n- Informatique : 125 places, 27 %\n- Cryptologie et sécurité : 13 places, 13 %\n\nLe taux d'accès est la part des candidats qui ont reçu une proposition, pas tes chances d'être pris.\n\nÀ 104 km, le Cnam d'Angoulême a d'autres masters du numérique, mais orientés jeux vidéo et audiovisuel, pas informatique.\n\nTu veux que je te dise quels métiers le MIAGE ouvre ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 73654.2,
+     "conversation_id": "prod-cerveau-chiffres-26f0debf",
+     "version": "v2l",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters en informatique",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 3 fiches",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 fiches lues"
+       },
+       {
+        "n": 3,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters en informatique",
+        "trouve": 9,
+        "erreur": null,
+        "texte_fin": "9 formations trouvées"
+       }
+      ],
+      "chiffres_verifies": 14,
+      "fiches": 4,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "mm:1601877WG3VE",
+        "etablissement": "Université de Bordeaux",
+        "formation": "METHODES INFORMATIQUES APPLIQUEES A LA GESTION DES ENTREPRISES-MIAGE - Sciences du numérique et management",
+        "commune": "Talence",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:1603218DIU47",
+        "etablissement": "Université de Bordeaux",
+        "formation": "INFORMATIQUE - Informatique",
+        "commune": "Talence",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:1603218DH2WG",
+        "etablissement": "Université de Bordeaux",
+        "formation": "INFORMATIQUE - Cryptologie et sécurité informatique",
+        "commune": "Talence",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:1604791HES8Q",
+        "etablissement": "Conservatoire national des arts et métiers",
+        "formation": "AUDIOVISUEL, MEDIAS INTERACTIFS NUMERIQUES, JEUX - Programmation",
+        "commune": "Angoulême",
+        "session": "MonMaster 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "a50e480d-d3ef-40c1-af39-6de7a1924cb9",
+     "cout_usd": 0.095321,
+     "fournisseurs_cerveau": null,
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Informatique",
+       "Informatique",
+       "Informatique"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "domaines": [
+          "info"
+         ],
+         "limite": 30,
+         "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 50}"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "ids": [
+          "mm:1601877WG3VE",
+          "mm:1603218DH2WG",
+          "mm:1603218DIU47"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "domaines": [
+          "info"
+         ],
+         "limite": 30,
+         "pres_de": "{\"commune\": \"Bordeaux\", \"rayon_km\": 150}"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_apres": {
+  "ok": true,
+  "version": "v2l",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v7.1",
+  "prompt_fichier_sha": "e1c46652af9e",
+  "src_v2_sha": "d10e3f72768e",
+  "base_sha_fichier": "8f1827b322de",
+  "corpus_sha": "d23a444806cd",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "8b2cd7faadd4",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 3,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "mistral",
+   "modele": "zai-glm-5-3",
+   "serveur": "https://api.eu.mistral.ai",
+   "secours": null,
+   "demande": "mistral",
+   "anomalie": null,
+   "sabotage": null
+  }
+ },
+ "total_usd": 0.201366,
+ "verdict": "VERT",
+ "fin": "2026-10-20T08:46:16Z"
+}
