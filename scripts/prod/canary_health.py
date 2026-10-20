@@ -5,7 +5,9 @@ répond pas 200 ; `ok` est faux ; le fichier d'empreintes (`docs/prod/empreintes
 (canary non armé = rouge, jamais vert), est absent ou illisible ; `/health` n'a pas de bloc v2, ou une de ses valeurs
 diffère du fichier ; le contrôle de la clé Mistral, actif, dit la clé refusée ; le bloc `signalements_ecriture` dit
 l'écriture impossible, ou manque alors que le fichier d'empreintes l'exige (`exige_signalements_ecriture`, à lever une
-fois le moteur qui le sert déployé : avant, la prod ne l'a pas).
+fois le moteur qui le sert déployé : avant, la prod ne l'a pas) ; le fichier d'empreintes porte `cerveaux_permis` et le
+bloc `v2.cerveau` manque, sert un fournisseur hors de la liste, sert Scaleway sans secours, dit une anomalie (variable
+inconnue, clé Scaleway absente) ou un levier de sabotage posé (ordre 2026-10-20-1015).
 
 Usage : python scripts/prod/canary_health.py [--url URL] [--attendu FICHIER]
 """
@@ -45,6 +47,26 @@ def ecarts(sante: dict, attendu: dict) -> list[str]:
     for k, v in v2.items():
         if servi.get(k) != v:
             e.append(f"v2.{k} = {servi.get(k)} au lieu de {v}")
+    e += ecarts_cerveau(servi.get("cerveau"), attendu.get("cerveaux_permis"))
+    return e
+
+
+def ecarts_cerveau(cerveau, permis: list | None) -> list[str]:
+    """Le fournisseur du cerveau change par une variable (`ORIENTIA_CERVEAU`) : le canary accepte chacun des fournisseurs
+    permis, mais jamais un choix dégradé ou un levier de test."""
+    if not permis:
+        return []
+    if not isinstance(cerveau, dict):
+        return ["bloc v2.cerveau attendu, absent de /health"]
+    e = []
+    if cerveau.get("actif") not in permis:
+        e.append(f"v2.cerveau.actif = {cerveau.get('actif')} hors de {permis}")
+    if cerveau.get("actif") == "scaleway" and not cerveau.get("secours"):
+        e.append("cerveau servi par Scaleway sans secours")
+    if cerveau.get("anomalie"):
+        e.append(f"cerveau : {cerveau['anomalie']}")
+    if cerveau.get("sabotage"):
+        e.append(f"levier de test posé : ORIENTIA_SABOTAGE_CERVEAU={cerveau['sabotage']}")
     return e
 
 

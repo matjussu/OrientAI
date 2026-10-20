@@ -296,24 +296,36 @@ def verifier_empreintes(base: Path) -> dict:
     return mesure
 
 
-def fabrique_mistral(outils) -> Callable[[], tuple[Any, Any]]:
+def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], tuple[Any, Any]]:
     """Un client compté et un pipeline par fil : `ClientCompte` n'a qu'un relevé et `Pipeline` garde l'échéance du tour
-    en cours dans un attribut, donc ni l'un ni l'autre ne se partage entre deux tours simultanés."""
+    en cours dans un attribut, donc ni l'un ni l'autre ne se partage entre deux tours simultanés.
+
+    Cerveau chez Scaleway (`src/api/cerveau.py`, ordre 2026-10-20-1015) : `ClientCerveau` et le nom de modèle de
+    Scaleway, passé au paramètre `modele` du pipeline ; `src/v2` ne change pas. Chez Mistral : le client d'avant."""
     from mistralai.client import Mistral
 
+    from src.api import cerveau
     from src.eval.multiversion.comptage import ClientCompte
-    from src.v2.pipeline import ECHEANCE_S, SERVEUR, TIMEOUT_MS, Pipeline
+    from src.v2.pipeline import ECHEANCE_S, MODELE, SERVEUR, TIMEOUT_MS, Pipeline
 
     cle = os.environ.get("MISTRAL_API_KEY")
     if not cle:
         raise V2Indisponible("MISTRAL_API_KEY absente")
+    scaleway = (choix_cerveau or cerveau.choix())["actif"] == "scaleway"
+    cle_scaleway = os.environ.get("SCALEWAY_API_KEY") if scaleway else None
 
     def fabriquer():
-        client = ClientCompte(Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS))
+        sdk = Mistral(api_key=cle, server_url=SERVEUR, timeout_ms=TIMEOUT_MS)
+        if scaleway:
+            client = cerveau.ClientCerveau(sdk, Mistral(api_key=cle_scaleway, server_url=cerveau.SERVEUR_SCALEWAY,
+                                                        timeout_ms=TIMEOUT_MS))
+        else:
+            client = ClientCompte(sdk)
         return client, Pipeline(client, outils=outils, prompt=prompt_version(), echeance_s=ECHEANCE_S, connaissance=True,
                                 conversation=True, fil=avec_fil(), metiers=avec_metiers(),
                                 sources_par_lien=avec_sources_par_lien(), routeur_v2j=avec_lot_v2(),
-                                lecture_office=avec_lot_v2(), date_du_jour=horloge_date())
+                                lecture_office=avec_lot_v2(), date_du_jour=horloge_date(),
+                                modele=cerveau.MODELE_SCALEWAY if scaleway else MODELE)
     return fabriquer
 
 
@@ -334,6 +346,8 @@ class ServiceV2:
     fabriquer: Callable[[], tuple[Any, Any]]
     memoire: Any
     empreinte: dict
+    # Fournisseur du cerveau (`src/api/cerveau.py`, `choix()`), lu au démarrage ; Mistral par défaut.
+    cerveau: dict = field(default_factory=lambda: {"demande": "mistral", "actif": "mistral", "anomalie": None})
     _local: threading.local = field(default_factory=threading.local)
     _occupees: set = field(default_factory=set)
     _verrou: threading.Lock = field(default_factory=threading.Lock)
@@ -355,17 +369,25 @@ class ServiceV2:
             self._occupees.discard(cid)
 
     def sante(self) -> dict:
+        """`modele` et `serveur` (dans l'empreinte) restent le cerveau mesuré et le serveur Mistral (filtre, embedding,
+        secours) ; le fournisseur qui sert le cerveau est dans `cerveau`, ajouté en dernier (ordre des clés gardé)."""
+        from src.api import cerveau
         return {"ok": True, "version": VERSION, **self.empreinte, "memoire_ttl_s": self.memoire.ttl_s,
-                "conversations_actives": len(self.memoire), "instances_attendues": 1}
+                "conversations_actives": len(self.memoire), "instances_attendues": 1,
+                "cerveau": cerveau.sante(self.cerveau)}
 
 
 def demarrer() -> ServiceV2:
     """Construit le service v2 de prod. Lève `V2Indisponible` si une empreinte ou un fichier manque."""
+    from src.api import cerveau
     from src.v2 import connaissance as kn
     from src.v2.conversations import Memoire
     from src.v2.outils import Outils
     from src.v2.pipeline import MODELE, MODELE_FILTRE, SERVEUR
 
+    choix_cerveau = cerveau.choix()
+    if choix_cerveau["anomalie"]:
+        logger.warning("v2 : cerveau servi par Mistral : %s", choix_cerveau["anomalie"])
     base = chemin_base()
     mesure = verifier_empreintes(base)
     outils = Outils(chemin_base=base, conversation=True, fil=avec_fil())
@@ -381,7 +403,8 @@ def demarrer() -> ServiceV2:
     manifeste = base.with_name("base_etape_c.manifest.json")
     if manifeste.exists():
         empreinte["base_empreinte"] = json.loads(manifeste.read_text(encoding="utf-8"))["sortie"]["empreinte_canonique"][:12]
-    return ServiceV2(outils=outils, fabriquer=fabrique_mistral(outils), memoire=Memoire(), empreinte=empreinte)
+    return ServiceV2(outils=outils, fabriquer=fabrique_mistral(outils, choix_cerveau), memoire=Memoire(),
+                     empreinte=empreinte, cerveau=choix_cerveau)
 
 
 # ───────────────────────────── Flux SSE ─────────────────────────────
@@ -450,11 +473,16 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
             if history and not etat.historique and not etat.messages_eleve:
                 # C4 = a : après une perte d'état (redémarrage, expiration), reprendre les 6 derniers messages du front.
                 etat.historique = [{"role": m["role"], "content": m["content"]} for m in history[-6:]]
+            # Fournisseur de chaque appel au cerveau (`ClientCerveau`) ; None avec le client Mistral seul.
+            fournisseurs = getattr(releve, "fournisseurs", None)
             try:
                 r = pipeline.repondre(question, etat, on_etape=on_etape)
             except Exception as exc:
                 exc.usage = releve.par_modele()      # une panne garde ce qu'elle a déjà consommé, pour le journal
+                exc.fournisseurs = fournisseurs
                 raise
+            if fournisseurs is not None:
+                r["fournisseurs_cerveau"] = fournisseurs
             return r, releve.par_modele()
         finally:
             service.rendre(cid)
@@ -495,7 +523,8 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             logger.exception("v2 : tour en échec (%s)", request_id)
             yield trame({"type": "error", "error": "Le modèle n'a pas répondu." if code == "MODELE_EN_PANNE"
                          else str(exc)[:200], "code": code, "request_id": request_id})
-            _journal(request_id, cid, t0, usage=getattr(exc, "usage", None), erreur=code)
+            _journal(request_id, cid, t0, usage=getattr(exc, "usage", None), erreur=code,
+                     fournisseurs=getattr(exc, "fournisseurs", None))
             return
         texte = (r.get("reponse") or "").strip()
         if not texte and _sabotage() != "garde_reponse_vide":
@@ -534,6 +563,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
         if mesure_cout:
             # Fumée plafonnée (CONTRAT-prod, section 8) : le coût du tour, seulement pour qui le demande avec la clé.
             fin_tour["cout_usd"] = cout_usd(usage)
+            fin_tour["fournisseurs_cerveau"] = r.get("fournisseurs_cerveau")
             fin_tour["profil_champs"] = sorted(k for k, v in (trace.get("profil_apres") or {}).items() if v)
             fin_tour["garanties"] = {"adosses": trace.get("garantie_adosses"), "citations": trace.get("garantie_citations")}
             if avec_fil():
@@ -575,7 +605,7 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
 
 
 def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage: dict | None = None,
-             erreur: str | None = None) -> None:
+             erreur: str | None = None, fournisseurs: list | None = None) -> None:
     """Une ligne par tour, sans la question ni la réponse (CONTRAT-interface-v2, section 6)."""
     trace = (r or {}).get("trace") or {}
     logger.info(json.dumps({
@@ -588,4 +618,7 @@ def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage:
         # garder de ce que l'élève a dit.
         "profil_champs": sorted(k for k, v in (trace.get("profil_apres") or {}).items() if v),
         "usage": usage,
-        "cout_usd": cout_usd(usage) if usage else None, "erreur": erreur}, ensure_ascii=False))
+        "cout_usd": cout_usd(usage) if usage else None, "erreur": erreur,
+        # Ordre 2026-10-20-1015 : fournisseur de chaque appel au cerveau, échecs et secours compris (None : Mistral seul).
+        "cerveau": fournisseurs if fournisseurs is not None else (r or {}).get("fournisseurs_cerveau")},
+        ensure_ascii=False))
