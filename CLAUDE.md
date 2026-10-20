@@ -1,11 +1,21 @@
 # OrientAI (dépôt OrientIA) : backend de l'assistant d'orientation
 
 Assistant d'orientation pour lycéens et étudiants, chaque chiffre vérifiable dans une source officielle. Python 3.12,
-FastAPI sur Railway, modèles Mistral (point d'accès UE). Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
+FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3) est servi par Scaleway (Paris) depuis le
+20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (13/10/2026, 22h40)
+## 1. Statut (20/10/2026, 10h49)
 
+- **Cerveau servi par Scaleway depuis le 20/10 à 10h49 Paris** (`docs/prod/PROCEDURE-cerveau-scaleway.md`, ordre
+  2026-10-20-1015, go de Matteo 13103 et 13104 ; merge de #280 `55296bc3`, déploiement Railway `3afb5d76` après la pose de
+  `SCALEWAY_API_KEY` et `ORIENTIA_CERVEAU=scaleway` ; `src_v2_sha` inchangé `d10e3f72768e`, toujours la v2l). Le cerveau
+  `glm-5.3` part chez `https://api.scaleway.ai` ; le filtre et l'embedding restent chez Mistral ; un appel refusé par
+  Scaleway (5xx, 429, 423, 401, 403, réseau) est rejoué chez Mistral `zai-glm-5-3` (`src/api/cerveau.py`). Témoin :
+  `/health`, bloc `v2.cerveau` (`actif`, `anomalie`, `sabotage`), et champ `cerveau` de la ligne de journal d'un tour ;
+  la variable posée seule ne prouve rien. Témoins du 20/10 : 3 tours réels VERTS, 10 appels sur 10 servis par Scaleway
+  (`results/demo/2026-10-20-eclaireur-scaleway/prod_scaleway.json`). Retour arrière : `ORIENTIA_CERVEAU=mistral` (un
+  déploiement), ou revert de `55296bc3`.
 - **Prod : v2l depuis le 13/10 à 22h40 Paris** (`docs/v2/PROCEDURE-prod-v2l.md`, ordre 2026-10-13-1305, go prod de
   Matteo 12398 puis 12404 ; merge de #271 `4f632b4f`, déploiement Railway `1cc32b76`, `src_v2_sha d10e3f72768e`, prompt
   v7.1 `e1c46652af9e`, base NEUVE `8f1827b322de` / `8b2cd7faadd4` dans `data/embeddings/base_c_20261013_v2j/`, corpus

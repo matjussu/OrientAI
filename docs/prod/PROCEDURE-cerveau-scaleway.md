@@ -1,4 +1,17 @@
-# Cerveau servi par Scaleway : procédure de mise en prod (écrite le 20/10/2026, NON EXÉCUTÉE)
+# Cerveau servi par Scaleway : procédure de mise en prod (écrite le 20/10/2026, EXÉCUTÉE le 20/10 à 10h38-10h52)
+
+> **Exécutée** (merge-approval de Jarvis, go de Matteo 13103 pour fusionner et basculer, 13104 pour les variables) :
+> §1 PR #280 tête 7de3e18e, CI verte, `main` 5d33f22c, aucune des deux variables sur Railway. §2 merge `55296bc3`
+> (10h38), déploiement `287c36dc` SUCCESS (10h44) ; `/health` conforme, `cerveau.actif = mistral` ; canary run
+> 39395554499 vert ; 3 tours `--attendu mistral` VERTS (23,7 / 6,2 / 72,0 s, 0,2014 USD, `prod_mistral.json`).
+> §3 `SCALEWAY_API_KEY` par `--stdin --skip-deploys` (10h46 ; valeur stockée de 36 caractères, comparée en mémoire au
+> `.env`, jamais affichée ; aucun déploiement), puis `ORIENTIA_CERVEAU=scaleway` (10h46) : déploiement `3afb5d76` SUCCESS
+> (vers 10h49, `287c36dc` REMOVED) ; `/health` `cerveau.actif = scaleway`, secours Mistral, anomalie et levier nuls ;
+> canary run 39396266295 vert ; 3 tours `--attendu scaleway` VERTS (61,0 / 8,4 / 22,8 s, 0,3433 USD, 10 appels sur 10
+> servis par Scaleway, `prod_scaleway.json`) ; journal Railway : champ `cerveau` sur les 3 lignes de tour. Aucun retour
+> arrière. Écart : le tour « court » (Q1) a pris 61,0 s, contre 9,2 s à l'éclaireur du matin (3 appels de 14,5, 12,1 et
+> 34,6 s). Incident d'outillage : le classifieur du mode auto a refusé une boucle de lecture du statut Railway ; attente
+> reportée sur `/health` public.
 
 Ordre 2026-10-20-1015 (go de Matteo 13095 pour la bascule, périmètre 13096 : le cerveau seul). Écrite par Claudette,
 sans aucun geste de prod. Chaque étape porte son témoin ; une étape dont le témoin rougit arrête la procédure (section 5
