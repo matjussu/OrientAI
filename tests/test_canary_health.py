@@ -7,11 +7,14 @@ from __future__ import annotations
 import json
 
 from scripts.prod.canary_health import ATTENDU, ecarts, main
+from src.api import cerveau
 
 ATT = json.loads(ATTENDU.read_text(encoding="utf-8"))
-# /health sain après le lot 3 : forme rendue par src/api/server.py (champs du v1 à null).
+# /health sain après le lot 3 : forme rendue par src/api/server.py (champs du v1 à null) ; bloc `cerveau` depuis l'ordre
+# 2026-10-20-1015 (cerveau servi par Mistral, le défaut).
 SAIN = {"ok": True, "version": "v2e5", "pipeline_loaded": False, "index_size": None, "provenance": None,
-        "v2": dict(ATT["v2"]), "signalements_ecriture": {"ok": True, "mesure_le": "2026-10-16T13:30:56+00:00"}}
+        "v2": {**ATT["v2"], "cerveau": cerveau.sante({"demande": "mistral", "actif": "mistral", "anomalie": None})},
+        "signalements_ecriture": {"ok": True, "mesure_le": "2026-10-16T13:30:56+00:00"}}
 
 
 def test_sain_est_vert():

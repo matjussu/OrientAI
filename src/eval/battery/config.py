@@ -46,6 +46,10 @@ PRICES = {
     # Recherche web de la Responses API : 10 USD pour 1 000 appels « search » (page de prix, lue le 25/09/2026).
     # Compte en « entree » = nombre d'appels : 10 000 USD par million d'appels = 0,01 USD l'appel.
     "openai-web-search": (10_000.0, 0.0),
+    # GLM 5.3 chez Scaleway (ordre 2026-10-20-1015) : 1,80 EUR entrée, 5,50 EUR sortie, hors taxes,
+    # scaleway.com/en/pricing/model-as-a-service, lu le 20/10/2026 (aucun tarif d'entrée en cache publié pour ce modèle :
+    # pas de ligne dans PRICES_CACHE). Converti au taux de référence BCE du 19/10/2026, 1 EUR = 1,1225 USD.
+    "glm-5.3": (round(1.80 * 1.1225, 4), round(5.50 * 1.1225, 4)),
 }
 
 # Tarif de l'entrée servie en cache, USD par million de tokens. docs.mistral.ai/models/zai-glm-5-3, relu le 06/10/2026 par
