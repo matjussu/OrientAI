@@ -1,4 +1,4 @@
-"""Lot 1 éco-gestion (ordre 2026-10-22-1450), banc éclaireur de la v2n : 15 tours, plafond dur de l'ordre (10 USD au
+"""Lot 1 éco-gestion (ordre 2026-10-22-1450), banc éclaireur de la v2n : 16 tours, plafond dur de l'ordre (10 USD au
 total pour le lot, éclaireur environ 1 USD). AUCUN tour sans le go de Matteo relayé par Jarvis, après le point d'étape.
 Le lanceur des lots précédents (`../2026-10-09-prepas-eclaireur/jouer.py`), inchangé, avec ce dossier pour les sorties.
 Questions écrites et commitées avant le banc (critères : docs/domaines/eco_gestion/lot1/RAPPORT-lot1.md, section 7).
@@ -42,6 +42,8 @@ NEUVES = [
     ("E13", ["Une licence de gestion en alternance près de Lille, ça existe ?"]),
     ("E14", ["Quels masters après une licence économie et gestion ?"]),
     ("E15", ["Licence d'informatique à Rennes, c'est sélectif ?"]),
+    # Revue de Jarvis du 22/10 (B132) : un élève de PCSI ne doit pas lire « physique-chimie non couverte ».
+    ("E16", ["Je suis en terminale et je vise une prépa PCSI, c'est comment et ça mène où ?"]),
 ]
 J.PLANS["eco_e"] = NEUVES
 
