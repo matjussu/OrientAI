@@ -178,8 +178,8 @@ ATTENDU_V2L = {**ATTENDU_V2K, "src_v2_sha": "d10e3f72768e", "prompt_fichier_sha"
 # (La v2l servie depuis le 13/10 à 22h40 ; ce code ne la sert plus.)
 # Empreintes de la v2n (lot 1 éco-gestion) : corpus de la v2j ; prompt v8 (6cc3df7891b4, validé par Matteo le 22/10) ;
 # base NEUVE relue (13393), R1 retirée des BUT (Matteo, 22/10), canonique 3bf1c42f6f27 ; code relevé le 22/10 après le
-# gel du v8 (65c544dcd587). À relever de nouveau si `src/v2` ou la base changent encore.
-ATTENDU_V2N = {**ATTENDU_V2L, "src_v2_sha": "65c544dcd587", "prompt_fichier_sha": "6cc3df7891b4",
+# gel du v8 et la régénération des sigles tirés de la base (73ce94059c41). À relever de nouveau si `src/v2` ou la base changent encore.
+ATTENDU_V2N = {**ATTENDU_V2L, "src_v2_sha": "73ce94059c41", "prompt_fichier_sha": "6cc3df7891b4",
                "base_sha256": "2e84c02478c29380326a39cb24204821f1b48154b7dc4e6331129704bee0d877"}
 ATTENDU = ATTENDU_V2N   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code

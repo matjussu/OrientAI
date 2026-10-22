@@ -97,7 +97,7 @@ def _lecture():
 def test_g1_licences_compatibles_se_relisent_une_a_une(outils):
     r = _appel(outils, metier="data scientist")
     compat = _bloc(r.texte, mt.BLOC_COMPAT)
-    assert len(compat) == 5
+    assert len(compat) == 7      # + Économétrie, statistiques et Management des SI (relus en 13393), mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27
     con, virgules = _lecture(), 0
     for ligne in compat:
         m = re.match(r"- master « (.+?) » : (.*)$", ligne)
@@ -119,7 +119,9 @@ def test_g1_l_etat_garde_les_diplomes_rendus_par_metier_et_leur_source(outils):
     onisep = {c["libelle"] for c in couples if c["source"] == mt.SOURCE_FICHES}
     assert onisep == {"Mathématiques", "Mathématiques appliquées, statistique", "Mathématiques et applications",
                       "Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS",
-                      "Science des données"}
+                      "Science des données",
+                      # Lot 1 éco-gestion : mentions éco relues en 13393, mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
+                      "Management des systèmes d'information", "Économétrie, statistiques"}
     assert all(c["niveau"] == "master" and c["minimale"] for c in couples if c["source"] == mt.SOURCE_FICHES)
     info = [c for c in couples if c["mention"] == "INFORMATIQUE"]
     assert info and all(c["niveau"] == "licence" and c["source"] == "annexe_compat_licence_master_2026" and c["via"]
@@ -489,7 +491,9 @@ def test_mineur_etape_d_un_nom_a_preciser(outils):
     from src.v2.pipeline import EtatConversation, phrase_resultat, trouve
     r = outils.executer("metiers", {"metier": "chercheur"}, EtatConversation())
     assert phrase_resultat("metiers", r, trouve("metiers", r)) == "nom de métier à préciser"
-    r = outils.executer("metiers", {"metier": "astronaute licorne"}, EtatConversation())
+    # « astronaute » rapproche depuis le lot 1 éco-gestion un métier relu (« responsable des produits structurés
+    # actions », B136), mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27 : le cas « aucun » se mesure sur un nom que rien ne rapproche.
+    r = outils.executer("metiers", {"metier": "licorne"}, EtatConversation())
     assert phrase_resultat("metiers", r, trouve("metiers", r)) == "aucun métier relié dans mes sources"
 
 

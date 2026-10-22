@@ -748,8 +748,15 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         con.execute("UPDATE lien SET statut = 'valide', relu_par = NULL WHERE (de, vers) = "
                     "(SELECT de, vers FROM lien WHERE statut = 'exact_code' ORDER BY de, vers LIMIT 1)")
     elif nom == "derive":
-        con.execute("UPDATE fait SET valeur_num = valeur_num + 1 WHERE fait_id = (SELECT min(fait_id) FROM fait "
-                    "WHERE indicateur = 'taux_emploi_salarie_fr' AND non_diffuse = 0)")
+        # Cible : le premier fait que la référence de dérive couvre, seuls ceux-là étant comparés par T-DERIVE. Le plus
+        # petit fait_id ne l'était plus depuis le lot 1 éco-gestion (fait InserSup ajouté hors référence : levier vert
+        # sur la base 3bf1c42f6f27, mesuré le 22/10 ; la référence couvre 312 des 2 392 taux d'emploi publiés).
+        couverts = {cle_derive(r) for r in References.charger().derive}
+        cur = con.cursor()
+        cur.row_factory = sqlite3.Row
+        cible = next(f["fait_id"] for f in cur.execute("SELECT * FROM fait WHERE indicateur = 'taux_emploi_salarie_fr' "
+                                                       "AND non_diffuse = 0 ORDER BY fait_id") if cle_derive(f) in couverts)
+        con.execute("UPDATE fait SET valeur_num = valeur_num + 1 WHERE fait_id = ?", (cible,))
     elif nom == "b1":
         las = un("SELECT id FROM formation WHERE type = 'las' ORDER BY id")[0]
         vers = un("SELECT noeud_id FROM noeud WHERE type_formation = 'Licence générale' AND noeud_id IN "

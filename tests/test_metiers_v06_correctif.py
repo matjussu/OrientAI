@@ -82,10 +82,19 @@ def test_c4_mention_hors_enumeration_de_masters_non_adossee(outils6):
     assert vf.masters_des_voies([voie + " Master en informatique"], outils6.lexique_masters) == {"INFORMATIQUE"}
 
 
+# Lot 1 éco-gestion : « Économétrie, statistiques » est désormais une formation minimale relue du statisticien (13393),
+# adossée par la sortie de metiers elle-même : le témoin d'origine ne discriminait plus (vide avec et sans le levier,
+# mesuré le 22/10 sur 3bf1c42f6f27). Témoin tiré par script parmi les 166 discriminants
+# (docs/domaines/eco_gestion/lot1/mesures/chercher_temoin_c4.py) : la voie de la même fiche f-e16bc023 nomme le master
+# Mathématiques, que metiers seul n'adosse par aucun autre chemin.
+VOIE_STATISTICIEN_MATHS = "Des masters (mathématiques) mènent aussi au métier [[f-e16bc023]]."
+
+
 def test_c4_levier_ignore_voies(outils6, p6, monkeypatch):
+    etat = _etat(outils6, [("metiers", {"metier": "statisticien"})])
+    assert [x["norme"] for x in p6._suites_non_adossees(VOIE_STATISTICIEN_MATHS, etat)] == []
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "c4_ignore_voies")
-    etat = _etat(outils6, STATISTICIEN)
-    assert [x["norme"] for x in p6._suites_non_adossees(VOIE_STATISTICIEN, etat)] == ["ECONOMETRIE STATISTIQUES"]
+    assert [x["norme"] for x in p6._suites_non_adossees(VOIE_STATISTICIEN_MATHS, etat)] == ["MATHEMATIQUES"]
 
 
 BLOC_FAMILLES = (                                                                                       # P2 Q1.1
@@ -179,7 +188,8 @@ def test_metier_dont_la_base_relie_toute_la_fiche_sans_limite(outils6):
 
 def test_metier_avec_compte_dit_le_nombre(outils6):
     r = _metiers(outils6, metier="actuaire")
-    assert "la fiche Onisep cite 7 formations minimales, dont 2 dans ma base ; liste limitée :" in r.texte
+    # Lot 1 éco-gestion : + masters Finance et Statistique et économie du risque (relus en 13393), mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
+    assert "la fiche Onisep cite 7 formations minimales, dont 4 dans ma base ; liste limitée :" in r.texte
     assert ("- master « Actuariat » (l'arrêté cite 10 licences compatibles, dont 5 dans ma base ; liste limitée) :"
             in r.texte)
 

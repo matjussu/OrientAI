@@ -1,9 +1,17 @@
 {
  "_regle": "Chaque lecture s'extrait de la base, jamais à la main : un intitulé ou une spécialité qui écrit « forme longue (SIGLE) » donne le sigle et sa lecture, la plus courte fin de la forme longue dont les initiales des mots pleins (hors mots vides) forment le sigle. Une lecture n'est gardée que si elle est écrite d'un seul tenant dans l'intitulé ou la spécialité d'au moins une fiche (la règle de `sigles.json`). Un sigle déjà dans `sigles.json` (table relue à la main) est laissé à elle. Un sigle écrit seul (hors de sa parenthèse) dans plus d'intitulés que sa forme longue désigne d'abord autre chose : il est écarté et tracé (mesure du 13/10 sur la base 9b47dad5f5e5 : « PCSI » seul dans 139 intitulés de CPGE, sa forme longue dans 8 licences ; ajouté, il aurait fait sortir ces licences pour un élève qui demande la prépa).",
- "_base": "9b47dad5f5e5",
+ "_base": "2e84c02478c2",
  "_ecartes": {
   "isi": {
    "seul": 2,
+   "forme_longue": 1
+  },
+  "mer": {
+   "seul": 3,
+   "forme_longue": 1
+  },
+  "mpsi": {
+   "seul": 124,
    "forme_longue": 1
   },
   "pcsi": {
@@ -12,6 +20,16 @@
   }
  },
  "sigles": {
+  "acmp": {
+   "lectures": [
+    "audit controle et management public"
+   ],
+   "vu_dans": {
+    "audit controle et management public": [
+     "mm:1604301AQ3SL"
+    ]
+   }
+  },
   "aidn": {
    "lectures": [
     "applications interactives et donnees numeriques"
@@ -19,6 +37,16 @@
    "vu_dans": {
     "applications interactives et donnees numeriques": [
      "mm:1702631LIRBE"
+    ]
+   }
+  },
+  "ali": {
+   "lectures": [
+    "achats et logistique internationale"
+   ],
+   "vu_dans": {
+    "achats et logistique internationale": [
+     "mm:1602360WXIGC"
     ]
    }
   },
@@ -32,6 +60,16 @@
     ]
    }
   },
+  "arb": {
+   "lectures": [
+    "analyse des risques bancaires"
+   ],
+   "vu_dans": {
+    "analyse des risques bancaires": [
+     "mm:1503249S4U2S"
+    ]
+   }
+  },
   "arias": {
    "lectures": [
     "applications reparties intelligence artificielle et securite"
@@ -39,6 +77,16 @@
    "vu_dans": {
     "applications reparties intelligence artificielle et securite": [
      "mm:1800495PE4T3"
+    ]
+   }
+  },
+  "arm": {
+   "lectures": [
+    "analyse des risques de marche"
+   ],
+   "vu_dans": {
+    "analyse des risques de marche": [
+     "mm:1503249SS1IW"
     ]
    }
   },
@@ -73,6 +121,17 @@
     ]
    }
   },
+  "bmt": {
+   "lectures": [
+    "bachelor management du tourisme"
+   ],
+   "vu_dans": {
+    "bachelor management du tourisme": [
+     "psup:29429",
+     "psup:29725"
+    ]
+   }
+  },
   "boe": {
    "lectures": [
     "biologie des organismes et de l environnement"
@@ -80,6 +139,16 @@
    "vu_dans": {
     "biologie des organismes et de l environnement": [
      "psup:36148"
+    ]
+   }
+  },
+  "bpac": {
+   "lectures": [
+    "business partner et amelioration continue"
+   ],
+   "vu_dans": {
+    "business partner et amelioration continue": [
+     "mm:1702940X3M7A"
     ]
    }
   },
@@ -93,6 +162,39 @@
     ]
    }
   },
+  "cac": {
+   "lectures": [
+    "controle audit conseil"
+   ],
+   "vu_dans": {
+    "controle audit conseil": [
+     "mm:1801128B7K85",
+     "mm:1801128BEYUV"
+    ]
+   }
+  },
+  "cadre": {
+   "lectures": [
+    "commerce affaires developpement des relations economiques"
+   ],
+   "vu_dans": {
+    "commerce affaires developpement des relations economiques": [
+     "psup:16833"
+    ]
+   }
+  },
+  "cca": {
+   "lectures": [
+    "comptabilite controle audit"
+   ],
+   "vu_dans": {
+    "comptabilite controle audit": [
+     "mm:1800886P8NQA",
+     "mm:1800886PGKIN",
+     "psup:49889"
+    ]
+   }
+  },
   "cdl": {
    "lectures": [
     "conception de dispositifs ludiques"
@@ -100,6 +202,16 @@
    "vu_dans": {
     "conception de dispositifs ludiques": [
      "mm:1800147K5RBF"
+    ]
+   }
+  },
+  "cgpp": {
+   "lectures": [
+    "controle de gestion et pilotage de la performance"
+   ],
+   "vu_dans": {
+    "controle de gestion et pilotage de la performance": [
+     "mm:1604301A85VW"
     ]
    }
   },
@@ -115,6 +227,26 @@
     ]
    }
   },
+  "cmsi": {
+   "lectures": [
+    "conseil et management strategique international"
+   ],
+   "vu_dans": {
+    "conseil et management strategique international": [
+     "mm:1604333KEHVB"
+    ]
+   }
+  },
+  "cpgp": {
+   "lectures": [
+    "conseiller professionnels et gestion de patrimoine"
+   ],
+   "vu_dans": {
+    "conseiller professionnels et gestion de patrimoine": [
+     "mm:1800515K2LG6"
+    ]
+   }
+  },
   "cpn": {
    "lectures": [
     "creation de projets numeriques"
@@ -125,6 +257,26 @@
     ]
    }
   },
+  "creea": {
+   "lectures": [
+    "commerce et relations economiques europe asie"
+   ],
+   "vu_dans": {
+    "commerce et relations economiques europe asie": [
+     "mm:2200098GKQ7X"
+    ]
+   }
+  },
+  "csba": {
+   "lectures": [
+    "conseiller specialise banque et assurances"
+   ],
+   "vu_dans": {
+    "conseiller specialise banque et assurances": [
+     "mm:1602044CAY2X"
+    ]
+   }
+  },
   "csv": {
    "lectures": [
     "chimie sciences de la vie"
@@ -132,6 +284,17 @@
    "vu_dans": {
     "chimie sciences de la vie": [
      "psup:27025"
+    ]
+   }
+  },
+  "datt": {
+   "lectures": [
+    "developpement et amenagement touristique des territoires"
+   ],
+   "vu_dans": {
+    "developpement et amenagement touristique des territoires": [
+     "mm:1604339S36E1",
+     "mm:1604339SCXLH"
     ]
    }
   },
@@ -155,6 +318,141 @@
     ]
    }
   },
+  "dsrh": {
+   "lectures": [
+    "developpement strategique des ressources humaines"
+   ],
+   "vu_dans": {
+    "developpement strategique des ressources humaines": [
+     "mm:1800089XMXI4",
+     "mm:1800089XW1CT"
+    ]
+   }
+  },
+  "edti": {
+   "lectures": [
+    "economie du developpement touristique international"
+   ],
+   "vu_dans": {
+    "economie du developpement touristique international": [
+     "mm:1604339S37TW",
+     "mm:1604339SNCMJ"
+    ]
+   }
+  },
+  "egp": {
+   "lectures": [
+    "evaluation et gestion de projets"
+   ],
+   "vu_dans": {
+    "evaluation et gestion de projets": [
+     "mm:1604322YCE1U"
+    ]
+   }
+  },
+  "egr": {
+   "lectures": [
+    "economie et gouvernance des risques"
+   ],
+   "vu_dans": {
+    "economie et gouvernance des risques": [
+     "mm:1800273X5KH1"
+    ]
+   }
+  },
+  "emdm": {
+   "lectures": [
+    "etudes de marche et decision marketing"
+   ],
+   "vu_dans": {
+    "etudes de marche et decision marketing": [
+     "mm:1604334M4HMT"
+    ]
+   }
+  },
+  "eme": {
+   "lectures": [
+    "economie et management de l environnement"
+   ],
+   "vu_dans": {
+    "economie et management de l environnement": [
+     "mm:2200090YG3MU"
+    ]
+   }
+  },
+  "emeo": {
+   "lectures": [
+    "economie et management des entreprises et des organisations"
+   ],
+   "vu_dans": {
+    "economie et management des entreprises et des organisations": [
+     "mm:1800546UE6BY",
+     "mm:1800546UY7T8"
+    ]
+   }
+  },
+  "emer": {
+   "lectures": [
+    "entrepreneuriat et management des entreprises responsables"
+   ],
+   "vu_dans": {
+    "entrepreneuriat et management des entreprises responsables": [
+     "mm:1604333K7UQX"
+    ]
+   }
+  },
+  "emicd": {
+   "lectures": [
+    "economie et management des industries du commerce et de la distribution"
+   ],
+   "vu_dans": {
+    "economie et management des industries du commerce et de la distribution": [
+     "mm:1800546UAQHY"
+    ]
+   }
+  },
+  "empmo": {
+   "lectures": [
+    "entrepreneuriat et management des petites et moyennes organisations"
+   ],
+   "vu_dans": {
+    "entrepreneuriat et management des petites et moyennes organisations": [
+     "mm:1602783FF5S6"
+    ]
+   }
+  },
+  "emrh": {
+   "lectures": [
+    "economie et management des ressources humaines"
+   ],
+   "vu_dans": {
+    "economie et management des ressources humaines": [
+     "mm:1800596YQEV8",
+     "mm:1800596YQJBF",
+     "mm:1800596YYZGT"
+    ]
+   }
+  },
+  "epe": {
+   "lectures": [
+    "economie publique et environnement"
+   ],
+   "vu_dans": {
+    "economie publique et environnement": [
+     "mm:2100110VQJHL"
+    ]
+   }
+  },
+  "fam": {
+   "lectures": [
+    "finance et asset management"
+   ],
+   "vu_dans": {
+    "finance et asset management": [
+     "mm:1604326CZFCS"
+    ]
+   }
+  },
   "fsi": {
    "lectures": [
     "fiabilite et securite informatique"
@@ -165,6 +463,26 @@
     ]
    }
   },
+  "gff": {
+   "lectures": [
+    "gestion financiere et fiscalite"
+   ],
+   "vu_dans": {
+    "gestion financiere et fiscalite": [
+     "mm:1604326C75UE"
+    ]
+   }
+  },
+  "ggrc": {
+   "lectures": [
+    "gestion globale des risques et des crises"
+   ],
+   "vu_dans": {
+    "gestion globale des risques et des crises": [
+     "mm:1604333K728A"
+    ]
+   }
+  },
   "gig": {
    "lectures": [
     "geometrie et informatique graphique"
@@ -172,6 +490,48 @@
    "vu_dans": {
     "geometrie et informatique graphique": [
      "mm:1800865R47AQ"
+    ]
+   }
+  },
+  "glm": {
+   "lectures": [
+    "gestion des littoraux et des mers"
+   ],
+   "vu_dans": {
+    "gestion des littoraux et des mers": [
+     "mm:1501696DNB7Q",
+     "mm:1501696DVJXH"
+    ]
+   }
+  },
+  "grfv": {
+   "lectures": [
+    "gestion des risques et finance verte"
+   ],
+   "vu_dans": {
+    "gestion des risques et finance verte": [
+     "mm:1800515KEUAP"
+    ]
+   }
+  },
+  "grh": {
+   "lectures": [
+    "gestion des ressources humaines"
+   ],
+   "vu_dans": {
+    "gestion des ressources humaines": [
+     "mm:1604327D12ZY"
+    ]
+   }
+  },
+  "gvtp": {
+   "lectures": [
+    "gestion et valorisation touristique des patrimoines"
+   ],
+   "vu_dans": {
+    "gestion et valorisation touristique des patrimoines": [
+     "mm:1604339S8BU7",
+     "mm:1604339SR7Q6"
     ]
    }
   },
@@ -226,6 +586,16 @@
     ]
    }
   },
+  "ief": {
+   "lectures": [
+    "ingenierie economique et financiere"
+   ],
+   "vu_dans": {
+    "ingenierie economique et financiere": [
+     "mm:1702022Z6D82"
+    ]
+   }
+  },
   "ihm": {
    "lectures": [
     "interactions homme machine"
@@ -263,6 +633,16 @@
     ]
    }
   },
+  "imepp": {
+   "lectures": [
+    "ingenierie management et evaluation des politiques publiques"
+   ],
+   "vu_dans": {
+    "ingenierie management et evaluation des politiques publiques": [
+     "mm:1702506AIMJ4"
+    ]
+   }
+  },
   "imsa": {
    "lectures": [
     "ingenierie mathematique et sciences actuarielles"
@@ -294,6 +674,36 @@
     ]
    }
   },
+  "lmd": {
+   "lectures": [
+    "logistique marketing distribution"
+   ],
+   "vu_dans": {
+    "logistique marketing distribution": [
+     "mm:1604334MPMTK"
+    ]
+   }
+  },
+  "ltdt": {
+   "lectures": [
+    "loisirs tourisme et developpement territorial"
+   ],
+   "vu_dans": {
+    "loisirs tourisme et developpement territorial": [
+     "mm:1602209G4CT1"
+    ]
+   }
+  },
+  "mac": {
+   "lectures": [
+    "management de l art et de la culture"
+   ],
+   "vu_dans": {
+    "management de l art et de la culture": [
+     "mm:2400145HMLJ4"
+    ]
+   }
+  },
   "maef": {
    "lectures": [
     "mathematiques appliquees a l economie et a la finance"
@@ -314,6 +724,36 @@
     ]
    }
   },
+  "mcrm": {
+   "lectures": [
+    "metiers du conseil et de la recherche en marketing"
+   ],
+   "vu_dans": {
+    "metiers du conseil et de la recherche en marketing": [
+     "mm:1604334MBQLC"
+    ]
+   }
+  },
+  "mei": {
+   "lectures": [
+    "management de l entreprise innovante"
+   ],
+   "vu_dans": {
+    "management de l entreprise innovante": [
+     "mm:1702979PALVY"
+    ]
+   }
+  },
+  "mej": {
+   "lectures": [
+    "management des entreprises japonaises"
+   ],
+   "vu_dans": {
+    "management des entreprises japonaises": [
+     "mm:1701984H2L53"
+    ]
+   }
+  },
   "mfa": {
    "lectures": [
     "mathematiques fondamentales et appliquees"
@@ -321,6 +761,26 @@
    "vu_dans": {
     "mathematiques fondamentales et appliquees": [
      "mm:1800531CWU34"
+    ]
+   }
+  },
+  "mhi": {
+   "lectures": [
+    "management de l hotellerie internationale"
+   ],
+   "vu_dans": {
+    "management de l hotellerie internationale": [
+     "mm:2400145H1JVQ"
+    ]
+   }
+  },
+  "mhr": {
+   "lectures": [
+    "management en hotellerie restauration"
+   ],
+   "vu_dans": {
+    "management en hotellerie restauration": [
+     "mm:1601315KID3Q"
     ]
    }
   },
@@ -332,6 +792,16 @@
     "methodes informatiques appliquees a la gestion des entreprises": [
      "mm:1800603F6K28",
      "mm:1800603FM13G"
+    ]
+   }
+  },
+  "mial": {
+   "lectures": [
+    "management international amerique latine"
+   ],
+   "vu_dans": {
+    "management international amerique latine": [
+     "mm:1602360WH234"
     ]
    }
   },
@@ -356,6 +826,26 @@
     ]
    }
   },
+  "mit": {
+   "lectures": [
+    "management et ingenierie du tourisme"
+   ],
+   "vu_dans": {
+    "management et ingenierie du tourisme": [
+     "mm:1601315KMDTU"
+    ]
+   }
+  },
+  "mitat": {
+   "lectures": [
+    "management international du transport aerien et du tourisme"
+   ],
+   "vu_dans": {
+    "management international du transport aerien et du tourisme": [
+     "mm:1602783FKD3I"
+    ]
+   }
+  },
   "mms": {
    "lectures": [
     "mathematiques modelisation et simulation"
@@ -363,6 +853,66 @@
    "vu_dans": {
     "mathematiques modelisation et simulation": [
      "mm:1601754MUVQY"
+    ]
+   }
+  },
+  "moba": {
+   "lectures": [
+    "management omnicanal banque et assurance"
+   ],
+   "vu_dans": {
+    "management omnicanal banque et assurance": [
+     "mm:1502374RK4ZB"
+    ]
+   }
+  },
+  "modr": {
+   "lectures": [
+    "management des organisations et developpement responsable"
+   ],
+   "vu_dans": {
+    "management des organisations et developpement responsable": [
+     "mm:1502542YCNY3"
+    ]
+   }
+  },
+  "moss": {
+   "lectures": [
+    "management des organisations sanitaires et sociales"
+   ],
+   "vu_dans": {
+    "management des organisations sanitaires et sociales": [
+     "mm:1601950A5XF3"
+    ]
+   }
+  },
+  "mot": {
+   "lectures": [
+    "management des organisations territoriales"
+   ],
+   "vu_dans": {
+    "management des organisations territoriales": [
+     "mm:2200008J8XLJ"
+    ]
+   }
+  },
+  "moti": {
+   "lectures": [
+    "management des organisations et technologies de l information"
+   ],
+   "vu_dans": {
+    "management des organisations et technologies de l information": [
+     "mm:1602624HIEYQ"
+    ]
+   }
+  },
+  "mpad": {
+   "lectures": [
+    "management de projet aeronautique digital"
+   ],
+   "vu_dans": {
+    "management de projet aeronautique digital": [
+     "mm:2400069A1JF2"
     ]
    }
   },
@@ -375,6 +925,108 @@
      "psup:32596",
      "psup:32599",
      "psup:32680"
+    ]
+   }
+  },
+  "mpn": {
+   "lectures": [
+    "management de projets numeriques"
+   ],
+   "vu_dans": {
+    "management de projets numeriques": [
+     "mm:1601674A56LU"
+    ]
+   }
+  },
+  "mpt": {
+   "lectures": [
+    "management public territorial"
+   ],
+   "vu_dans": {
+    "management public territorial": [
+     "mm:1703369NTQE1"
+    ]
+   }
+  },
+  "mqse": {
+   "lectures": [
+    "management qualite securite environnement"
+   ],
+   "vu_dans": {
+    "management qualite securite environnement": [
+     "mm:1501251VEGIZ",
+     "mm:1501251VR3BN"
+    ]
+   }
+  },
+  "mrse": {
+   "lectures": [
+    "management responsable social et ecologique"
+   ],
+   "vu_dans": {
+    "management responsable social et ecologique": [
+     "mm:1602783FUBVI"
+    ]
+   }
+  },
+  "msb": {
+   "lectures": [
+    "marketing et strategie business"
+   ],
+   "vu_dans": {
+    "marketing et strategie business": [
+     "mm:1604334MCM5P"
+    ]
+   }
+  },
+  "msde": {
+   "lectures": [
+    "marketing des services et design d experience"
+   ],
+   "vu_dans": {
+    "marketing des services et design d experience": [
+     "mm:1800733X75VK"
+    ]
+   }
+  },
+  "mso": {
+   "lectures": [
+    "marketing strategique et operationnel"
+   ],
+   "vu_dans": {
+    "marketing strategique et operationnel": [
+     "mm:1701377YM2N7"
+    ]
+   }
+  },
+  "muti": {
+   "lectures": [
+    "management des universites et technologies de l information"
+   ],
+   "vu_dans": {
+    "management des universites et technologies de l information": [
+     "mm:1501696D72IW",
+     "mm:1501696DL26W"
+    ]
+   }
+  },
+  "nes": {
+   "lectures": [
+    "nouvelle economie sociale"
+   ],
+   "vu_dans": {
+    "nouvelle economie sociale": [
+     "mm:1603433MPVL8"
+    ]
+   }
+  },
+  "nsds": {
+   "lectures": [
+    "negociation strategie et dialogue social"
+   ],
+   "vu_dans": {
+    "negociation strategie et dialogue social": [
+     "mm:1701221DPE1W"
     ]
    }
   },
@@ -431,15 +1083,56 @@
     ]
    }
   },
+  "pctm": {
+   "lectures": [
+    "pilotage des chaines de transport multimodales"
+   ],
+   "vu_dans": {
+    "pilotage des chaines de transport multimodales": [
+     "mm:2400069AYVZT"
+    ]
+   }
+  },
+  "ppmo": {
+   "lectures": [
+    "politiques publiques et management des organisations"
+   ],
+   "vu_dans": {
+    "politiques publiques et management des organisations": [
+     "psup:47496"
+    ]
+   }
+  },
   "pppe": {
    "lectures": [
     "parcours preparatoire au professorat des ecoles"
    ],
    "vu_dans": {
     "parcours preparatoire au professorat des ecoles": [
+     "psup:32075",
      "psup:32417",
-     "psup:32675",
-     "psup:32734"
+     "psup:32675"
+    ]
+   }
+  },
+  "psps": {
+   "lectures": [
+    "politiques sociales protection sociale"
+   ],
+   "vu_dans": {
+    "politiques sociales protection sociale": [
+     "mm:1604299YLRIX"
+    ]
+   }
+  },
+  "qse": {
+   "lectures": [
+    "qualite securite environnement"
+   ],
+   "vu_dans": {
+    "qualite securite environnement": [
+     "mm:1604332J1NVR",
+     "mm:1701984HHZFU"
     ]
    }
   },
@@ -460,6 +1153,36 @@
    "vu_dans": {
     "systemes et applications repartis": [
      "mm:1900276ARKTG"
+    ]
+   }
+  },
+  "scpn": {
+   "lectures": [
+    "strategie commerciale et politiques de negociation"
+   ],
+   "vu_dans": {
+    "strategie commerciale et politiques de negociation": [
+     "mm:1604334MK2MF"
+    ]
+   }
+  },
+  "sdin": {
+   "lectures": [
+    "strategies digitales et innovation numerique"
+   ],
+   "vu_dans": {
+    "strategies digitales et innovation numerique": [
+     "mm:1702979PS4WY"
+    ]
+   }
+  },
+  "sdrh": {
+   "lectures": [
+    "strategie et developpement des ressources humaines"
+   ],
+   "vu_dans": {
+    "strategie et developpement des ressources humaines": [
+     "mm:1701221DH3DF"
     ]
    }
   },
@@ -497,6 +1220,46 @@
      "mm:1601717XBMNU",
      "mm:1601717XPJZ1",
      "mm:1602488KCQ1J"
+    ]
+   }
+  },
+  "siie": {
+   "lectures": [
+    "strategie internationale et intelligence economique"
+   ],
+   "vu_dans": {
+    "strategie internationale et intelligence economique": [
+     "mm:1900143FZ2XM"
+    ]
+   }
+  },
+  "sip": {
+   "lectures": [
+    "smart innovation et prototypage"
+   ],
+   "vu_dans": {
+    "smart innovation et prototypage": [
+     "mm:2400069AIV1P"
+    ]
+   }
+  },
+  "sirh": {
+   "lectures": [
+    "systemes d information ressources humaines"
+   ],
+   "vu_dans": {
+    "systemes d information ressources humaines": [
+     "mm:1604327DXHG6"
+    ]
+   }
+  },
+  "smms": {
+   "lectures": [
+    "sciences du management et metiers du sport"
+   ],
+   "vu_dans": {
+    "sciences du management et metiers du sport": [
+     "mm:1503282C7FUQ"
     ]
    }
   },
@@ -561,6 +1324,26 @@
      "psup:31265",
      "psup:32430",
      "psup:48673"
+    ]
+   }
+  },
+  "terh": {
+   "lectures": [
+    "territoire emploi et ressources humaines"
+   ],
+   "vu_dans": {
+    "territoire emploi et ressources humaines": [
+     "mm:1702984VGY2U"
+    ]
+   }
+  },
+  "tld": {
+   "lectures": [
+    "transport et logistique durables"
+   ],
+   "vu_dans": {
+    "transport et logistique durables": [
+     "mm:2200090YMC8Y"
     ]
    }
   }
