@@ -26,7 +26,8 @@ from src.collect.insertion import norme_libelle  # noqa: E402
 
 SORTIE = RACINE / "data/reference/domaines/doubles_licences.csv"
 CHAMPS = ("id", "intitule", "classe", "mention_1", "mention_2", "statut", "relu_par", "relu_le", "note")
-SLASH = re.compile(r"^Double licence - (.+?) / (.+?)(?: - |$)")
+# « (?: -(?: |$)|$) » : un intitulé peut finir par « - » sans suite (4 doubles du domaine éco-gestion, 22/10).
+SLASH = re.compile(r"^Double licence - (.+?) / (.+?)(?: -(?: |$)|$)")
 VIRGULE = re.compile(r"^Licence - Double diplôme - Licence (.+?) - ")
 
 

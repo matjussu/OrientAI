@@ -1,4 +1,10 @@
 id;type;domaine_regle;motif;nomenclature;niveau;code;nomenclature_2;niveau_2;code_2;sec_nomenclature;sec_niveau;sec_code;regle;statut;relu_par;relu_le;note
+EG-CPGE;cpge;E05;.;nsf;grp;310;;;;;;;domaine_par_type;propose;;;lot 1 éco-gestion (ordre 2026-10-22-1450) : prépas ECG, ECT, ENS D1 et D2, groupe 310 (spécialités plurivalentes des échanges et de la gestion), affiché Économie et gestion par le sous-domaine 31 (valide), à relire
+EG-CUPGE;cupge;E09;.;nsf;grp;310;;;;;;;domaine_par_type;propose;;;lot 1 éco-gestion : CUPGE des écoles de commerce, même groupe que les prépas ECG, à relire
+EG-PREPA;autre;E09;.;nsf;grp;310;;;;;;;domaine_par_type;propose;;;lot 1 éco-gestion : CPES économie, préparations aux concours des écoles de commerce, groupe 310, à relire
+EG-ECOLE;autre;E06;.;nsf;grp;310;;;;;;;domaine_par_type;propose;;;lot 1 éco-gestion : écoles de commerce et de management (bac+3 à bac+5), groupe 310, placée avant A-DATA-BUSINESS qui rangerait « Management » en 310 avec Informatique en secondaire, à relire
+EG-DCG;autre;E07;.;nsf;grp;314;;;;;;;domaine_par_type;propose;;;lot 1 éco-gestion : DCG, groupe 314 (comptabilité, gestion), à relire
+EG-DAUPHINE;autre;E08;.;sise;sect;62;;;;;;;domaine_par_type;propose;;;lot 1 éco-gestion : grade de licence Sciences des organisations (Paris-Dauphine), secteur 62 (pluridisciplinaire sciences économiques et gestion) comme la licence Économie et gestion, placée avant A-CPES-L0-GRADE (secteur 42), à relire
 S-LAS;las;*;.;nsf;grp;331;;;;;;;domaine_acces_sante;valide;Matteo (11295, « ok recos » Q4, relayé par Jarvis);2026-10-03;principal Santé par l'accès santé, majeure en secondaire
 S-PASS;pass;*;.;nsf;grp;331;;;;;;;domaine_acces_sante;valide;Matteo (11295, « ok recos » Q3, relayé par Jarvis);2026-10-03;
 S-IFSI;ifsi;*;.;nsf;grp;331;;;;;;;domaine_sante_paramedical;valide;Matteo (11295, « ok recos » Q3, relayé par Jarvis);2026-10-03;

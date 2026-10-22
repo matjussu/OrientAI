@@ -33,7 +33,7 @@ RATTACHEMENT = "meme_diplome_meme_uai_ou_meme_commune"
 # Domaines de la démo (table `data/reference/domaines_parcoursup.csv`) pour lesquels une fiche
 # d'apprentissage est créée. Les autres formations d'apprentissage servent seulement au
 # rattachement des fiches scolaires.
-DOMAINES_DEMO = frozenset({"informatique", "cyber", "data_ia", "sante", "sciences_fondamentales"})
+DOMAINES_DEMO = frozenset({"informatique", "cyber", "data_ia", "sante", "sciences_fondamentales", "eco_gestion"})
 
 # Filière très agrégée du jeu apprentissage -> vocabulaire `fili_code` des fiches de l'étape A.
 # Les autres filières du jeu (formation professionnelle, certificat de spécialisation, DEUST, DCG,
@@ -137,7 +137,8 @@ class Alternance:
             nom = _texte(ligne.get("lib_for_voe_ins")) or ""
             filiere_detaillee = _texte(ligne.get("fil_lib_voe_acc"))
             intitule = " ".join(x for x in (nom, _texte(ligne.get("detail_forma"))) if x)
-            classe = classer(regles, fili, ligne.get("form_lib_voe_acc"), intitule)
+            classe = classer(regles, fili, ligne.get("form_lib_voe_acc"), intitule,
+                             _SUFFIXE.sub("", filiere_detaillee or ""))
             if not classe or classe[0] not in DOMAINES_DEMO:
                 continue
             type_formation = decrire(fili, nom, None, _SUFFIXE.sub("", filiere_detaillee or ""))
