@@ -79,7 +79,8 @@ def test_controles_eco_verts_sur_la_base_du_lot():
 
 @pytest.mark.parametrize("levier, controle", [
     ("eco_perimetre_dcg_absent", "T-ECO-PERIMETRE"), ("eco_perimetre_hors_liste", "T-ECO-PERIMETRE"),
-    ("eco_recouvrement", "T-ECO-RECOUVREMENT"), ("eco_metier_rejete_expose", "T-ECO-METIER")])
+    ("eco_recouvrement", "T-ECO-RECOUVREMENT"), ("eco_affichage_hors_domaine", "T-ECO-AFFICHAGE"),
+    ("eco_metier_rejete_expose", "T-ECO-METIER")])
 def test_chaque_levier_eco_rougit_son_controle(levier, controle):
     con = en_memoire()
     controles_eco.saboter(con, levier)

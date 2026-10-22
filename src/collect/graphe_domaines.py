@@ -235,7 +235,9 @@ class Rangement:
             if EST_DOUBLE.search(f.get("intitule") or "") and (not d or d["classe"] != "licence_plus_autre"):
                 raise ValueError(f"{fid} : intitulé de double diplôme absent de doubles_licences.csv ou non classé "
                                  f"({d['classe'] if d else 'absent'})")
-            p = self._mention(sans_prefixe(f.get("specialite"), "mention"))
+            # Lot 1 éco-gestion : une licence du jeu apprentissage (typée par son intitulé, T14) n'a pas de spécialité, sa
+            # mention est dans la filière (mesure du 22/10 : 0 licence sans spécialité dans la base de prod).
+            p = self._mention(sans_prefixe(f.get("specialite") or f.get("filiere"), "mention"))
             if p:
                 return [{"poste": p[0], "regle": p[1], "statut": "exact_code", **p[2]}]
         elif t == "master":

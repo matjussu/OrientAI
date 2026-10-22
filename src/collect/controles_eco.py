@@ -5,11 +5,15 @@
   liste est dans la base, quel que soit son domaine (7 y sont déjà par une règle plus haute de la table A).
 - T-ECO-RECOUVREMENT : chaque fiche de la base d'avant (`eco_domaines_avant.csv`, base de prod 8f1827b322de) est
   encore là avec le même domaine, sauf les changements décidés (`eco_changements_domaine.csv`), qui doivent avoir lieu.
+- T-ECO-AFFICHAGE : toute fiche du domaine a au moins un rangement principal affiché « Économie et gestion » (ajouté
+  le 22/10 : T-ECO-ANCIENNES a trouvé 7 licences de gestion en apprentissage rangées « Informatique » par la règle par
+  défaut des fiches « autre », qu'aucun contrôle ne voyait).
 - T-ECO-METIER : aucun lien métier exposé (statut exact_code ou valide) depuis un diplôme qu'atteint une fiche du
   domaine sans que sa référence relue le permette (R4 du contrat Métiers ; rejets R1 compris).
 
 Leviers (`ORIENTIA_SABOTAGE_C`, contrat de la base, section 11.6), joués sur la base provisoire avant les contrôles :
-`eco_perimetre_dcg_absent`, `eco_perimetre_hors_liste`, `eco_recouvrement`, `eco_metier_rejete_expose`.
+`eco_perimetre_dcg_absent`, `eco_perimetre_hors_liste`, `eco_recouvrement`, `eco_affichage_hors_domaine`,
+`eco_metier_rejete_expose`.
 """
 from __future__ import annotations
 
@@ -23,6 +27,7 @@ SABOTAGES = {
     "eco_perimetre_dcg_absent": "T-ECO-PERIMETRE : les DCG (règle E07) retirés de la base",
     "eco_perimetre_hors_liste": "T-ECO-PERIMETRE : un BTS MCO du lot 2 entré dans la base en éco-gestion",
     "eco_recouvrement": "T-ECO-RECOUVREMENT : une licence d'informatique de la base d'avant passée en éco-gestion",
+    "eco_affichage_hors_domaine": "T-ECO-AFFICHAGE : le principal d'une licence de gestion pointé vers le secteur Informatique",
     "eco_metier_rejete_expose": "T-ECO-METIER : un métier retiré par R1 (13393) rendu valide depuis une mention éco",
 }
 
@@ -45,6 +50,10 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
     elif nom == "eco_recouvrement":
         fid = un("SELECT id FROM formation WHERE domaine = 'informatique' AND type = 'licence' ORDER BY id")[0]
         con.execute("UPDATE formation SET domaine = 'eco_gestion' WHERE id = ?", (fid,))
+    elif nom == "eco_affichage_hors_domaine":
+        de = un("SELECT f.id FROM formation f WHERE f.domaine_regle = 'E02' AND f.filiere = 'Gestion' ORDER BY f.id")[0]
+        con.execute("UPDATE lien SET vers = 'dom:sise:sect:14' WHERE de = ? AND nature = 'rangee_dans' AND role = "
+                    "'principal'", (de,))
     elif nom == "eco_metier_rejete_expose":
         de, vers = un("""SELECT l.de, l.vers FROM lien l WHERE l.nature = 'accessible_avec' AND l.statut = 'rejete'
             AND l.relu_le = '2026-10-22' ORDER BY l.de, l.vers""")
@@ -77,6 +86,11 @@ def controler(con: sqlite3.Connection) -> dict[str, list]:
         if domaine.get(fid) != attendu:
             recouvrement.append((fid, dom, domaine.get(fid, "absente"), "décidé" if c else "non décidé"))
     fautes["T-ECO-RECOUVREMENT"] = recouvrement[:5]
+    from src.collect.graphe_domaines import AFFICHE
+    sans = q(f"""{AFFICHE} SELECT f.id FROM formation f WHERE f.domaine = 'eco_gestion' AND NOT EXISTS (
+        SELECT 1 FROM lien l JOIN affiche a ON a.poste = l.vers WHERE l.de = f.id AND l.nature = 'rangee_dans'
+        AND l.role = 'principal' AND l.statut <> 'rejete' AND a.aff = 'dom:aff:eco_gestion') ORDER BY f.id""")
+    fautes["T-ECO-AFFICHAGE"] = sans[:5]
     # Statut que les références imposent à chaque lien métier exposé depuis un noeud atteint par une fiche du domaine.
     from src.collect import graphe_metiers
     refs = graphe_metiers.ReferencesMetiers.charger()
