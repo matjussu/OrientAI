@@ -1,0 +1,7 @@
+cles csv 37 | seul avant 37 | seul apres 37
+memes cles des deux cotes et = csv : True
+colonnes qui changent : {'statut'} | statuts {('rejete', 'valide')}
+mentions : ['dn:but:GESTION ADMINISTRATIVE ET COMMERCIALE DES ORGANISATIONS', 'dn:but:TECHNIQUES DE COMMERCIALISATION']
+cles meta qui changent : ['entrees'] set()
+entrees qui changent : {'references_metiers.liens_metiers_decides.csv': ('f214b51e95a0', 'ca5fab7211a1'), 'corpus.chemin': ('/tmp/claude-', 'data/process')}
+metier_lu : 560 -> 597

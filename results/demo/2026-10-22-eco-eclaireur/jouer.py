@@ -20,9 +20,9 @@ P = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(P)
 J = P.J
 J.ICI = ICI
-# Base du lot, relue (Matteo 13393) : fichier à relever au point d'étape, sur la base finale (le lanceur refuse toute
-# autre base).
-J.BASE_ATTENDUE = "a-relever"
+# Base du lot, relue (Matteo 13393), R1 retirée des BUT (Matteo, 22/10) : fichier relevé le 22/10, canonique
+# 3bf1c42f6f27 (le lanceur refuse toute autre base).
+J.BASE_ATTENDUE = "2e84c02478c2"
 # Garde de plafond : aucun tour de ces questions n'est mesuré ; marge = le tour le plus cher mesuré dans un lot
 # précédent (0,164514, S1.1 du lot PASS/LAS, results/demo/2026-10-10-pass-las-eclaireur/RAPPORT.md).
 J.MARGE_TOUR_USD = 0.164514

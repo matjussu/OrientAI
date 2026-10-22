@@ -142,8 +142,9 @@ def test_seul_ce_qui_est_relu_est_lisible():
                                                   "statut = 'valide'")}
     # 82 avant la couverture ; + 93 relus par 11784 ; + 1 B15 (L8) ; + 48 lot 4 (46 liens validés en 11821, table relue
     # en 11824, et les 2 ajouts du programme national du BUT SD) ; + 3 B16 (L1 à L3, 11869, table C1 C2 en 11874)
-    # + 333 liens des mentions éco relues en 13393 (54 mentions, 44 rejets R1), mesure du 22/10 sur 83e045a43393.
-    assert lus == valides and len(lus) == 560
+    # + 333 liens des mentions éco relues en 13393 (54 mentions, 44 rejets R1), mesure du 22/10 sur 83e045a43393 ;
+    # + 37 liens des BUT TC et GACO (R1 ne s'applique pas aux BUT, Matteo, 22/10), mesure du 22/10 sur 3bf1c42f6f27.
+    assert lus == valides and len(lus) == 597
     assert (gm.ETAPES["m2e_nsi"], "met:MET.51") in lus                   # L8 relue (11812)
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)

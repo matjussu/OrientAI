@@ -176,11 +176,11 @@ ATTENDU_V2K = {**ATTENDU_V2J, "src_v2_sha": "d590950cd67d"}
 # (88db754d, 3bc80f7b, a7aca8e7, fb5e69f3), avant le banc.
 ATTENDU_V2L = {**ATTENDU_V2K, "src_v2_sha": "d10e3f72768e", "prompt_fichier_sha": "e1c46652af9e"}
 # (La v2l servie depuis le 13/10 à 22h40 ; ce code ne la sert plus.)
-# Empreintes de la v2n (lot 1 éco-gestion) : corpus de la v2j ; prompt v8 (6cc3df7891b4, À VALIDER par Matteo) ; base
-# NEUVE relue (13393), canonique 83e045a43393 ; code relevé le 22/10 sur le code des schémas v2n (9f703d436913). À relever de nouveau
-# sur le code final du lot, avant le banc, si `src/v2` ou la base changent encore.
-ATTENDU_V2N = {**ATTENDU_V2L, "src_v2_sha": "9f703d436913", "prompt_fichier_sha": "6cc3df7891b4",
-               "base_sha256": "b2fd97f3059831c9f3879043595211de7b3611af8b7764ee03a8f7574214dfd9"}
+# Empreintes de la v2n (lot 1 éco-gestion) : corpus de la v2j ; prompt v8 (6cc3df7891b4, validé par Matteo le 22/10) ;
+# base NEUVE relue (13393), R1 retirée des BUT (Matteo, 22/10), canonique 3bf1c42f6f27 ; code relevé le 22/10 après le
+# gel du v8 (65c544dcd587). À relever de nouveau si `src/v2` ou la base changent encore.
+ATTENDU_V2N = {**ATTENDU_V2L, "src_v2_sha": "65c544dcd587", "prompt_fichier_sha": "6cc3df7891b4",
+               "base_sha256": "2e84c02478c29380326a39cb24204821f1b48154b7dc4e6331129704bee0d877"}
 ATTENDU = ATTENDU_V2N   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h

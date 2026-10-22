@@ -1,0 +1,11 @@
+lien : 37 lignes seulement avant, 37 seulement après
+   - avant : ('dn:but:GESTION ADMINISTRATIVE ET COMMERCIALE DES ORGANISATIONS PARCOURS MANAGEMENT COMMERCIAL ET MARKETING OMNICANAL', 'met:MET.28', 'accessible_avec', 'rejete', 'onisep_formation_min_requise', 'M 2026-10-05', 'Matteo'
+   - avant : ('dn:but:GESTION ADMINISTRATIVE ET COMMERCIALE DES ORGANISATIONS PARCOURS MANAGEMENT COMMERCIAL ET MARKETING OMNICANAL', 'met:MET.670', 'accessible_avec', 'rejete', 'onisep_formation_min_requise', 'M 2026-10-05', 'Matteo
+   - avant : ('dn:but:GESTION ADMINISTRATIVE ET COMMERCIALE DES ORGANISATIONS PARCOURS MANAGEMENT DES ACTIVITES CULTURELLES ARTISTIQUES SPORTIVES ET DE TOURISME', 'met:MET.28', 'accessible_avec', 'rejete', 'onisep_formation_min_requi
+   + après : ('dn:but:GESTION ADMINISTRATIVE ET COMMERCIALE DES ORGANISATIONS PARCOURS MANAGEMENT COMMERCIAL ET MARKETING OMNICANAL', 'met:MET.28', 'accessible_avec', 'valide', 'onisep_formation_min_requise', 'M 2026-10-05', 'Matteo'
+   + après : ('dn:but:GESTION ADMINISTRATIVE ET COMMERCIALE DES ORGANISATIONS PARCOURS MANAGEMENT COMMERCIAL ET MARKETING OMNICANAL', 'met:MET.670', 'accessible_avec', 'valide', 'onisep_formation_min_requise', 'M 2026-10-05', 'Matteo
+   + après : ('dn:but:GESTION ADMINISTRATIVE ET COMMERCIALE DES ORGANISATIONS PARCOURS MANAGEMENT DES ACTIVITES CULTURELLES ARTISTIQUES SPORTIVES ET DE TOURISME', 'met:MET.28', 'accessible_avec', 'valide', 'onisep_formation_min_requi
+meta : 1 lignes seulement avant, 1 seulement après
+   - avant : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+   + après : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+tables comparées : 18

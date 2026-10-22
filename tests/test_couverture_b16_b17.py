@@ -407,8 +407,10 @@ def test_b2d_levier_cs_intitule_prefiltre(monkeypatch):
 @SANS_BASE
 def test_b3a_la_phrase_nomme_ce_que_la_base_relie():
     con = sqlite3.connect(f"file:{BASE}?mode=ro", uri=True)
+    # Lot 1 éco-gestion : le DCG relié (13393) entre dans la phrase ; écart classé par T-ECO-ANCIENNES, règle écrite
+    # avant (docs/domaines/eco_gestion/lot1/RAPPORT-lot1.md, section 5). Mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
     assert mt.phrase_relies(con) == ("des licences, des masters, des doctorats, des BUT, des BTS, des certificats de "
-                                     "spécialisation et des diplômes de santé")
+                                     "spécialisation, des diplômes de santé et le DCG")
     assert mt.phrase_relies(con) in mt.pas_relie(con)
 
 

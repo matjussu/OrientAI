@@ -27,7 +27,8 @@
 - v8 : lot 1 éco-gestion, ordre 2026-10-22-1450 (`docs/cerveau/v2/prompt_conseiller_v8.txt`, écrit par
   `docs/cerveau/v2/v8_depuis_v71.py` depuis la v7.1 à l'octet : la section « Hors des maths, de l'informatique et de la
   santé » devient « Hors des domaines couverts », et sa phrase vient de l'emplacement {{PERIMETRE}}, rempli par le code
-  depuis la base, `src/v2/perimetre.py`). À valider par Matteo avant tout banc ; son sha256 sera alors figé ici.
+  depuis la base, `src/v2/perimetre.py`) ; validé par Matteo le 22/10 dans le terminal de Claudette 2, avec la phrase
+  de périmètre rendue au commit 20b19be6.
 """
 from __future__ import annotations
 
@@ -49,7 +50,8 @@ VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e023
            "v5": "7c410e00efb76001ba97960146ac7a9732432ef9214cb0cf4d954eee4482cfd4",
            "v6": "733f41e451a5731cc85f48812f5a9cb190d2febdfed3f1986042190e80183443",
            "v7": "2bd4e134727df984d8d586eca1f06e9cf43ff7115f8ec5f0ddef778495b65f43",
-           "v7.1": "e1c46652af9e684381b79b3e5e96169114701045a2925ff6f4a76df9d6ae65f1"}
+           "v7.1": "e1c46652af9e684381b79b3e5e96169114701045a2925ff6f4a76df9d6ae65f1",
+           "v8": "6cc3df7891b47eb46a9f7409395549301f383bd70462cebb685cee483184eec1"}
 
 
 class PromptModifie(RuntimeError):
