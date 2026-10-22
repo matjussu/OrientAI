@@ -43,6 +43,11 @@ def _liste(morceaux: list[str]) -> str:
 _VIDES = {"de", "des", "du", "la", "le", "les", "et", "l", "d", "en", "aux", "au"}
 
 
+# Seuils de B132 : un CHOIX (22/10), pas une mesure ; ils retiennent les deux groupes nommés ci-dessus et aucun autre de
+# la base du lot (le suivant, les doubles licences E01, compte 47 fiches).
+GROUPE_MIN, PART_MIN = 50, 0.5
+
+
 def _racines(texte: str) -> set[str]:
     """Racines des mots pleins (6 premières lettres des mots de 5 lettres et plus) : « écoles d'ingénieurs » et
     « sciences de l'ingénieur » partagent « ingeni »."""
@@ -54,8 +59,11 @@ class Perimetre:
     couverts: tuple[str, ...]          # clés d'affichage, dans l'ordre d'affichage
     non_couverts: tuple[str, ...]
     libelles: dict[str, str]           # clé -> libellé d'affichage relu (noeud dom:aff de la base)
-    # B132 : types de formation dont le nom évoque un domaine non couvert, avec le domaine couvert qui les inclut dans la
-    # base (« les écoles d'ingénieurs, toutes en informatique ») : (libellé du type, clé couverte, toutes ou non).
+    # B132 : exemples de formations couvertes rangées hors des domaines couverts, chacun (désignation, clé couverte,
+    # toutes ou non) : les groupes d'une même règle d'entrée dont au moins la moitié des fiches (et au moins GROUPE_MIN)
+    # sont rangées en principal hors des domaines couverts (mesure du 22/10 : prépas scientifiques M01, 320 sur 444 ;
+    # BTS CIEL I06, 458 sur 458), puis les types dont le nom évoque un domaine non couvert (écoles d'ingénieurs, 40 sur 40
+    # incluses par l'informatique).
     rattaches: tuple[tuple[str, str, bool], ...] = ()
 
     @classmethod
@@ -78,9 +86,27 @@ class Perimetre:
         non_couverts = [k for k in ordre if k not in couverts]
         if _sabotage() == "perimetre_sans_droit":
             non_couverts = [k for k in non_couverts if k != "droit"]
-        from src.v2.outils import TYPES_PHRASE
+        from src.v2.outils import SIGLES, TYPES_PHRASE, normaliser
         evoques = set().union(*(_racines(aff[k][0]) for k in non_couverts)) if non_couverts else set()
         rattaches = []
+        groupes: dict[tuple, list] = {}
+        for fid, dom, regle, typ, fil in con.execute("SELECT id, domaine, domaine_regle, type, filiere FROM formation"):
+            ps = {r[0] for r in con.execute("SELECT cle FROM rangement_lu WHERE id = ? AND role = 'principal'", (fid,))}
+            g = groupes.setdefault((REGLES["inclusion"][dom], regle), [0, 0, {}, set()])
+            g[0] += 1
+            g[1] += bool(ps - couverts)
+            g[2][typ] = g[2].get(typ, 0) + 1
+            g[3].add(fil or "")
+        for (cle, regle), (n, hors, types, fils) in sorted(groupes.items(), key=lambda x: -x[1][1]):
+            if regle in ("anterieur", "cascade") or n < GROUPE_MIN or hors < PART_MIN * n or _sabotage() == "perimetre_sans_rattaches":
+                continue
+            typ = max(types, key=types.get)
+            # Désignation tirée de la base : filières courtes nommées, sinon le sigle de la table relue qu'elles portent.
+            # (un sigle de diplôme se lit en plusieurs mots : « ciel », pas l'abréviation « info »)
+            sigles = sorted({s.upper() for f in fils for s, lecs in SIGLES.items()
+                             if any(len(l.split()) >= 3 and l in normaliser(f) for l in lecs)})
+            noms = sorted(fils) if all(0 < len(f) <= 6 for f in fils) else sigles
+            rattaches.append((f"{TYPES_PHRASE.get(typ, typ)} {', '.join(noms)}".strip(), cle, False))
         for typ, nom in sorted(TYPES_PHRASE.items()):
             if not (_racines(nom) & evoques) or _sabotage() == "perimetre_sans_rattaches":
                 continue
@@ -100,10 +126,12 @@ class Perimetre:
             return FIGEE
         txt = f"Tes sources couvrent en détail {_liste([REGLES['phrase'][k] for k in self.couverts])}."
         if self.non_couverts:
-            exemples = "".join(f", comme les {nom}, {'toutes' if toutes else 'surtout'} en {self.libelles[cle].lower()}"
-                               for nom, cle, toutes in self.rattaches)
-            txt += (f" Les autres domaines ({', '.join(REGLES['phrase'][k] for k in self.non_couverts)}) n'y sont que par "
-                    f"des formations rattachées aussi à un domaine couvert{exemples} : jamais la liste complète.")
+            exemples = " ; ".join(f"les {nom} de tes sources, {'toutes ' if toutes else ''}relevant du domaine "
+                                  f"{self.libelles[cle]}" for nom, cle, toutes in self.rattaches)
+            txt += (f" D'autres domaines ({', '.join(REGLES['phrase'][k] for k in self.non_couverts)}) n'y apparaissent "
+                    "que par des formations rattachées à ceux-là"
+                    + (f", par exemple {exemples}" if exemples else "")
+                    + ". Pour ces autres domaines, ce n'est jamais la liste complète.")
         return txt
 
     def phrase_vide(self) -> str:
@@ -122,6 +150,6 @@ class Perimetre:
     def note(self, cles: list[str]) -> str:
         """Note d'une recherche qui nomme un domaine non couvert (R3 du contrat éco-gestion)."""
         noms = _liste([REGLES["phrase"][k] for k in cles])
-        return (f"Domaine non couvert en détail par ma base : {noms}. Une fiche rendue ici qui le porte est aussi rangée "
-                "dans un domaine couvert (une double licence, par exemple) : ce n'est pas la liste des formations de ce "
-                "domaine, et l'absence d'une formation de ce domaine dans ma base ne dit rien de son existence.")
+        return (f"Ma base ne couvre {noms} que par des formations rattachées à un domaine couvert ; celles rendues ici en "
+                "font partie. Ce n'est pas la liste complète des formations de ce domaine, et l'absence d'une formation "
+                "dans ma base ne dit rien de son existence.")

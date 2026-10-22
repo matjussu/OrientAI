@@ -37,6 +37,7 @@ CAT = {
     "Dauphine": ids("SELECT id FROM formation WHERE domaine_regle='E08'"),
     "prépa éco": ids("SELECT id FROM formation WHERE domaine_regle='E09'"),
     "master éco": ids("SELECT id FROM formation WHERE type='master' AND domaine='eco_gestion'"),
+    "PCSI": ids("SELECT id FROM formation WHERE type = 'cpge' AND filiere = 'PCSI'"),
     # « AES » nu désigne aussi bien la licence que le master de cette mention.
     "AES": ids("SELECT id FROM formation WHERE filiere IN ('Administration économique et sociale', "
                "'ADMINISTRATION ECONOMIQUE ET SOCIALE')"),
@@ -142,6 +143,13 @@ for nom, mention, t in (("master finance", "Finance", None), ("master comptabili
     if t:
         cas(nom, "« c'est quoi » (fiche)", "lire_fiche", {"id": T[t], "detail": True}, "master éco")
         cas(nom, "« ça mène où » (fiche)", "metiers", {"id": T[t]}, None)
+# Revue de Jarvis du 22/10 (B132) : un élève de prépa PCSI ; les prépas scientifiques sont en base par les maths.
+for outil, args in (("chercher_formations", {"intitule_contient": "prépa PCSI"}),
+                    ("chercher_formations", {"intitule_contient": "prépa physique-chimie"}),
+                    ("trouver_formation", {"texte": "PCSI"}), ("metiers", {"mention": "PCSI"}),
+                    ("suites", {"mention": "PCSI"})):
+    cas("prépa PCSI (témoin B132)", json.dumps(args, ensure_ascii=False), outil, args,
+        "PCSI" if outil != "metiers" and outil != "suites" else None)
 # Périmètre
 cas("droit (hors périmètre)", "« licence de droit »", "chercher_formations", {"intitule_contient": "droit", "types": ["licence"]}, None)
 cas("droit (hors périmètre)", "« licence de droit »", "trouver_formation", {"texte": "licence de droit"}, None)
@@ -161,7 +169,7 @@ for typ, form, outil, args, vise in C:
                 "fiches_rendues": len(rendus), "du_type_vise": len(rendus & CAT[vise]) if vise else None,
                 # Témoin B118 : la chaîne des voies scientifiques donnée à une prépa éco.
                 "dit_voies_scientifiques": bool(re.search(r"étoilées|MP\*|X-ENS|Mines-Ponts|voies scientifiques", t)),
-                "note_domaine_non_couvert": "Domaine non couvert en détail" in t,
+                "note_domaine_non_couvert": "que par des formations rattachées à un domaine couvert" in t,
                 "pas_encore_relie": "pas encore relié" in t,
                 "debut": t[:400], "texte": t})
 json.dump({"code": mod.__file__.replace(racine, "<racine>"), "base": base, "temoins": T,

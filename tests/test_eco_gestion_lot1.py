@@ -181,7 +181,7 @@ def test_vecteurs_requetes(outils):
     with lecture() as con:
         intitules = dict(con.execute("SELECT id, intitule FROM formation"))
     assert not [i for i in droit.ids if intitules[i].startswith("Licence - Droit")]    # 0 licence de droit pure
-    assert "Domaine non couvert en détail par ma base : le droit" in droit.texte
+    assert "Ma base ne couvre le droit que par des formations rattachées à un domaine couvert" in droit.texte
 
 
 # ── Périmètre (B119), prépas éco (B118), DCG ─────────────────────────────────────────────────
@@ -202,10 +202,15 @@ def test_b132_ecoles_d_ingenieurs_rattachees_par_la_base(outils, monkeypatch):
     """B132 : « sciences de l'ingénieur » est nommé non couvert, mais les écoles d'ingénieurs de la base sont dites
     rattachées au domaine qui les inclut (mesure du 22/10 : les 40 écoles d'ingénieurs sont incluses par l'informatique)."""
     from src.v2.perimetre import Perimetre
-    assert "les écoles d'ingénieurs, toutes en informatique" in outils.perimetre.phrase()
+    phrase = outils.perimetre.phrase()
+    assert "les écoles d'ingénieurs de tes sources, toutes relevant du domaine Informatique" in phrase
+    # Revue de Jarvis du 22/10 : l'élève de PCSI ne doit pas lire « physique-chimie non couverte ».
+    assert "les prépas (CPGE) BCPST, MPSI, PCSI, PTSI, TB, TPC, TSI de tes sources, relevant du domaine Maths" in phrase
+    assert "les BTS CIEL de tes sources, relevant du domaine Informatique" in phrase
     with lecture() as con:
         monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "perimetre_sans_rattaches")
         assert "écoles d'ingénieurs" not in Perimetre.depuis_base(con).phrase()
+        assert "PCSI" not in Perimetre.depuis_base(con).phrase()
 
 
 def test_prompt_v8_rempli_par_le_perimetre(outils):

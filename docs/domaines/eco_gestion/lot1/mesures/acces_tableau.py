@@ -6,7 +6,9 @@ et écrit le tableau en Markdown. Règles de verdict, écrites avant de lire les
 - metiers et suites : ROUGE sur erreur ou refus (« précise le niveau », « mention ... inconnue ») ; ROUGE si une prépa
   éco reçoit la chaîne des voies scientifiques (témoin B118) ; « pas encore relié » : ACCEPTÉ si le cas est dans
   ACCEPTES (avec sa décision), ROUGE sinon ; VERT sinon ;
-- cas du droit (hors périmètre) : VERT si la note de domaine non couvert est rendue (recherches), sinon règle ci-dessus.
+- cas du droit (hors périmètre) : VERT si la note de domaine non couvert est rendue (recherches), sinon règle ci-dessus ;
+- un ROUGE dont le cas était déjà ROUGE avant (même code de main, base de prod) est marqué PRÉ-EXISTANT : il ne vient pas
+  du lot, il est porté au BACKLOG.
 
     python3 -I acces_tableau.py <avant.json> <apres.json> <sortie.md>
 """
@@ -52,8 +54,10 @@ def main(avant: str, apres: str, sortie: str) -> int:
     comptes: dict[str, int] = {}
     for x in b["cas"]:
         v = verdict(x)
-        comptes[v.split(" ")[0]] = comptes.get(v.split(" ")[0], 0) + 1
         av = par_avant.get(cle(x))
+        if v.startswith("ROUGE") and av is not None and verdict(av).startswith("ROUGE"):
+            v = "PRÉ-EXISTANT (" + v + ", déjà rouge avant le lot)"
+        comptes[v.split(" ")[0]] = comptes.get(v.split(" ")[0], 0) + 1
         lignes.append(f"| {x['type']} | {x['outil']} | {x['formulation']} | {court(av)} | {court(x)} | {v} |")
     entete = [f"Avant : code `{a['code']}` sur `{a['base']}` ; après : code `{b['code']}` sur `{b['base']}`.",
               f"Cas joués après : {len(b['cas'])} ; verdicts : {json.dumps(comptes, ensure_ascii=False)}.", ""]
