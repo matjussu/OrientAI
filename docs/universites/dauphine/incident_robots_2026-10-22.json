@@ -1,0 +1,1078 @@
+{
+ "resume": {
+  "robots_direct_sha256": "89a0c8de30b15446ce1f09f339d87429d538fb212e08f80a9150e3bcbf14d9f1",
+  "copie_du_test_sha256": "89a0c8de30b15446ce1f09f339d87429d538fb212e08f80a9150e3bcbf14d9f1",
+  "identiques": true,
+  "lignes_index": 1144,
+  "interdites": 212,
+  "par_regle": {
+   "disallow: /formations/detail-de-lue/*": 212
+  },
+  "laissees_passer_par_l_ancien_analyseur": 212,
+  "premiere": "2026-10-22T12:50:27+00:00",
+  "derniere": "2026-10-22T12:54:05+00:00"
+ },
+ "requetes": [
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L1C7",
+   "consulte_le": "2026-10-22T12:50:27+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S2L1C7",
+   "consulte_le": "2026-10-22T12:50:28+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L1C6",
+   "consulte_le": "2026-10-22T12:50:29+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L2C3",
+   "consulte_le": "2026-10-22T12:50:31+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L2C4",
+   "consulte_le": "2026-10-22T12:50:32+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L2C1",
+   "consulte_le": "2026-10-22T12:50:33+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S2L1C5",
+   "consulte_le": "2026-10-22T12:50:34+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L1C3",
+   "consulte_le": "2026-10-22T12:50:35+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S2L2C1",
+   "consulte_le": "2026-10-22T12:50:36+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1AMIEZ06",
+   "consulte_le": "2026-10-22T12:50:37+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1AMIEO14",
+   "consulte_le": "2026-10-22T12:50:38+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S2L2C5",
+   "consulte_le": "2026-10-22T12:50:40+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENAMIEO13",
+   "consulte_le": "2026-10-22T12:50:40+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S2L1C4",
+   "consulte_le": "2026-10-22T12:50:41+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L1C4",
+   "consulte_le": "2026-10-22T12:50:42+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S2L1C6",
+   "consulte_le": "2026-10-22T12:50:43+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S2L2C4",
+   "consulte_le": "2026-10-22T12:50:44+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L1C2",
+   "consulte_le": "2026-10-22T12:50:45+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S2L1C2",
+   "consulte_le": "2026-10-22T12:50:46+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L2C5",
+   "consulte_le": "2026-10-22T12:50:47+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L1C1",
+   "consulte_le": "2026-10-22T12:50:48+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S2L2C2",
+   "consulte_le": "2026-10-22T12:50:49+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L2C2",
+   "consulte_le": "2026-10-22T12:50:50+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S1L1C5",
+   "consulte_le": "2026-10-22T12:50:51+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA1MIE-100-S2L1C1",
+   "consulte_le": "2026-10-22T12:50:52+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOB08",
+   "consulte_le": "2026-10-22T12:50:53+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOY06",
+   "consulte_le": "2026-10-22T12:50:55+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOY03",
+   "consulte_le": "2026-10-22T12:50:55+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX04",
+   "consulte_le": "2026-10-22T12:50:56+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX03",
+   "consulte_le": "2026-10-22T12:50:57+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOY01",
+   "consulte_le": "2026-10-22T12:50:58+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX01",
+   "consulte_le": "2026-10-22T12:50:59+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX14",
+   "consulte_le": "2026-10-22T12:51:00+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX06",
+   "consulte_le": "2026-10-22T12:51:01+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LOT1Y08",
+   "consulte_le": "2026-10-22T12:51:02+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOY04",
+   "consulte_le": "2026-10-22T12:51:03+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX09",
+   "consulte_le": "2026-10-22T12:51:05+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOY11",
+   "consulte_le": "2026-10-22T12:51:06+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX13",
+   "consulte_le": "2026-10-22T12:51:07+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX17",
+   "consulte_le": "2026-10-22T12:51:08+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX10",
+   "consulte_le": "2026-10-22T12:51:09+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1AMT1X01",
+   "consulte_le": "2026-10-22T12:51:10+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2AMEIX01",
+   "consulte_le": "2026-10-22T12:51:11+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2AET2X01",
+   "consulte_le": "2026-10-22T12:51:12+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2AMEIY01",
+   "consulte_le": "2026-10-22T12:51:13+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMIN-100-S4L1C2",
+   "consulte_le": "2026-10-22T12:51:14+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOY02",
+   "consulte_le": "2026-10-22T12:51:15+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOY02",
+   "consulte_le": "2026-10-22T12:51:16+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX02",
+   "consulte_le": "2026-10-22T12:51:17+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMIN-100-S4L1C1",
+   "consulte_le": "2026-10-22T12:51:18+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMEC-100-S4L1C3",
+   "consulte_le": "2026-10-22T12:51:19+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOX05",
+   "consulte_le": "2026-10-22T12:51:20+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOO71",
+   "consulte_le": "2026-10-22T12:51:21+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOX09",
+   "consulte_le": "2026-10-22T12:51:22+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LOT3X07",
+   "consulte_le": "2026-10-22T12:51:23+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOY05",
+   "consulte_le": "2026-10-22T12:51:24+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LOT3Y08",
+   "consulte_le": "2026-10-22T12:51:25+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMEC-100-S3L1C4",
+   "consulte_le": "2026-10-22T12:51:26+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMEC-100-S4L2C2",
+   "consulte_le": "2026-10-22T12:51:27+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOY09",
+   "consulte_le": "2026-10-22T12:51:28+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOY05",
+   "consulte_le": "2026-10-22T12:51:29+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOY10",
+   "consulte_le": "2026-10-22T12:51:30+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOY09",
+   "consulte_le": "2026-10-22T12:51:31+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOY03",
+   "consulte_le": "2026-10-22T12:51:32+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOZXP",
+   "consulte_le": "2026-10-22T12:51:33+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2AMEIY02",
+   "consulte_le": "2026-10-22T12:51:34+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOX04",
+   "consulte_le": "2026-10-22T12:51:35+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX07",
+   "consulte_le": "2026-10-22T12:51:36+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMIN-100-S3L1C6",
+   "consulte_le": "2026-10-22T12:51:37+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOX07",
+   "consulte_le": "2026-10-22T12:51:39+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMEC-100-S3L1C5",
+   "consulte_le": "2026-10-22T12:51:40+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMEC-100-S3L1C2",
+   "consulte_le": "2026-10-22T12:51:41+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOX01",
+   "consulte_le": "2026-10-22T12:51:42+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOX10",
+   "consulte_le": "2026-10-22T12:51:43+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOO70%20",
+   "consulte_le": "2026-10-22T12:51:44+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOY07",
+   "consulte_le": "2026-10-22T12:51:45+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOX03",
+   "consulte_le": "2026-10-22T12:51:46+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOX06",
+   "consulte_le": "2026-10-22T12:51:47+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMEC-100-S3L1C1",
+   "consulte_le": "2026-10-22T12:51:48+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMIN-100-S3L1C5",
+   "consulte_le": "2026-10-22T12:51:49+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOO73",
+   "consulte_le": "2026-10-22T12:51:50+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN1LLSOX08",
+   "consulte_le": "2026-10-22T12:51:51+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOY06",
+   "consulte_le": "2026-10-22T12:51:52+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LOT2Y06",
+   "consulte_le": "2026-10-22T12:51:53+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMEC-100-S4L1C5",
+   "consulte_le": "2026-10-22T12:51:54+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOY01",
+   "consulte_le": "2026-10-22T12:51:55+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN2LLSOX02",
+   "consulte_le": "2026-10-22T12:51:56+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMEC-100-S4L1C2",
+   "consulte_le": "2026-10-22T12:51:57+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENA2IMEC-100-S3L1C6",
+   "consulte_le": "2026-10-22T12:51:58+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LGMHX09",
+   "consulte_le": "2026-10-22T12:51:59+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LGMHY08",
+   "consulte_le": "2026-10-22T12:52:00+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LGMHY07",
+   "consulte_le": "2026-10-22T12:52:01+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LGMHY10",
+   "consulte_le": "2026-10-22T12:52:02+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LGMHX07",
+   "consulte_le": "2026-10-22T12:52:03+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LGMHX02",
+   "consulte_le": "2026-10-22T12:52:04+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LGMHY11",
+   "consulte_le": "2026-10-22T12:52:05+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LGMHX08",
+   "consulte_le": "2026-10-22T12:52:06+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LGMHY09",
+   "consulte_le": "2026-10-22T12:52:07+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LGMHX03",
+   "consulte_le": "2026-10-22T12:52:08+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTT23",
+   "consulte_le": "2026-10-22T12:52:09+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDROX12",
+   "consulte_le": "2026-10-22T12:52:10+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTT31",
+   "consulte_le": "2026-10-22T12:52:12+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDROZ01",
+   "consulte_le": "2026-10-22T12:52:13+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDROY12",
+   "consulte_le": "2026-10-22T12:52:14+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDROY13",
+   "consulte_le": "2026-10-22T12:52:15+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTS03",
+   "consulte_le": "2026-10-22T12:52:16+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTS01",
+   "consulte_le": "2026-10-22T12:52:17+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDROY14",
+   "consulte_le": "2026-10-22T12:52:18+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDROY15",
+   "consulte_le": "2026-10-22T12:52:19+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTT25",
+   "consulte_le": "2026-10-22T12:52:20+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTS02",
+   "consulte_le": "2026-10-22T12:52:21+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDROX11",
+   "consulte_le": "2026-10-22T12:52:22+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTT01",
+   "consulte_le": "2026-10-22T12:52:23+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDROZ03",
+   "consulte_le": "2026-10-22T12:52:24+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTS05",
+   "consulte_le": "2026-10-22T12:52:25+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDROX10",
+   "consulte_le": "2026-10-22T12:52:26+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTT10",
+   "consulte_le": "2026-10-22T12:52:27+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDROY16",
+   "consulte_le": "2026-10-22T12:52:28+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTS08",
+   "consulte_le": "2026-10-22T12:52:29+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTS10",
+   "consulte_le": "2026-10-22T12:52:30+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTT30",
+   "consulte_le": "2026-10-22T12:52:31+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTT03",
+   "consulte_le": "2026-10-22T12:52:32+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDGPX11",
+   "consulte_le": "2026-10-22T12:52:33+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDGPX04",
+   "consulte_le": "2026-10-22T12:52:34+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTT18",
+   "consulte_le": "2026-10-22T12:52:35+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDGPY21",
+   "consulte_le": "2026-10-22T12:52:36+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDGPY19",
+   "consulte_le": "2026-10-22T12:52:37+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDGPX09",
+   "consulte_le": "2026-10-22T12:52:38+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTS21",
+   "consulte_le": "2026-10-22T12:52:39+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDGPY18",
+   "consulte_le": "2026-10-22T12:52:40+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDGPX13",
+   "consulte_le": "2026-10-22T12:52:41+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDGPY20",
+   "consulte_le": "2026-10-22T12:52:42+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTS12",
+   "consulte_le": "2026-10-22T12:52:43+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3DTT27",
+   "consulte_le": "2026-10-22T12:52:45+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDGPY09",
+   "consulte_le": "2026-10-22T12:52:46+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LDGPY17",
+   "consulte_le": "2026-10-22T12:52:48+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAS03",
+   "consulte_le": "2026-10-22T12:52:48+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAAN1",
+   "consulte_le": "2026-10-22T12:52:49+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAT03",
+   "consulte_le": "2026-10-22T12:52:50+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAS01",
+   "consulte_le": "2026-10-22T12:52:51+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAT07",
+   "consulte_le": "2026-10-22T12:52:52+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAS06",
+   "consulte_le": "2026-10-22T12:52:53+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3ECOT04",
+   "consulte_le": "2026-10-22T12:52:54+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAT05",
+   "consulte_le": "2026-10-22T12:52:55+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOY02",
+   "consulte_le": "2026-10-22T12:52:56+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAS04",
+   "consulte_le": "2026-10-22T12:52:57+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAS02",
+   "consulte_le": "2026-10-22T12:52:58+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3ECOX066",
+   "consulte_le": "2026-10-22T12:52:59+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3ECOX05",
+   "consulte_le": "2026-10-22T12:53:00+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOY01",
+   "consulte_le": "2026-10-22T12:53:01+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3ECOX067",
+   "consulte_le": "2026-10-22T12:53:02+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3ECOX07",
+   "consulte_le": "2026-10-22T12:53:03+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOO01",
+   "consulte_le": "2026-10-22T12:53:04+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOO14",
+   "consulte_le": "2026-10-22T12:53:05+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAS10",
+   "consulte_le": "2026-10-22T12:53:06+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LEIFYAN",
+   "consulte_le": "2026-10-22T12:53:07+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOO16",
+   "consulte_le": "2026-10-22T12:53:08+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOO10",
+   "consulte_le": "2026-10-22T12:53:09+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOO03",
+   "consulte_le": "2026-10-22T12:53:10+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOO09",
+   "consulte_le": "2026-10-22T12:53:11+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOO60",
+   "consulte_le": "2026-10-22T12:53:12+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOO05",
+   "consulte_le": "2026-10-22T12:53:13+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOO21",
+   "consulte_le": "2026-10-22T12:53:14+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAT26",
+   "consulte_le": "2026-10-22T12:53:15+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LEIDO17",
+   "consulte_le": "2026-10-22T12:53:16+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOX12",
+   "consulte_le": "2026-10-22T12:53:18+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EAS09",
+   "consulte_le": "2026-10-22T12:53:19+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LECOY19",
+   "consulte_le": "2026-10-22T12:53:20+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EGET02",
+   "consulte_le": "2026-10-22T12:53:21+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EGES01",
+   "consulte_le": "2026-10-22T12:53:22+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EGES02",
+   "consulte_le": "2026-10-22T12:53:23+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EGET03",
+   "consulte_le": "2026-10-22T12:53:24+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EGET01",
+   "consulte_le": "2026-10-22T12:53:25+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3EGES03",
+   "consulte_le": "2026-10-22T12:53:26+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X06",
+   "consulte_le": "2026-10-22T12:53:27+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y14",
+   "consulte_le": "2026-10-22T12:53:28+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y01",
+   "consulte_le": "2026-10-22T12:53:29+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y06",
+   "consulte_le": "2026-10-22T12:53:30+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y21",
+   "consulte_le": "2026-10-22T12:53:31+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y11",
+   "consulte_le": "2026-10-22T12:53:32+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y19",
+   "consulte_le": "2026-10-22T12:53:33+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X03",
+   "consulte_le": "2026-10-22T12:53:34+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X20",
+   "consulte_le": "2026-10-22T12:53:35+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y09",
+   "consulte_le": "2026-10-22T12:53:36+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y02",
+   "consulte_le": "2026-10-22T12:53:37+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y03",
+   "consulte_le": "2026-10-22T12:53:38+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y12",
+   "consulte_le": "2026-10-22T12:53:39+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y05",
+   "consulte_le": "2026-10-22T12:53:41+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X21",
+   "consulte_le": "2026-10-22T12:53:41+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y10",
+   "consulte_le": "2026-10-22T12:53:42+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X05",
+   "consulte_le": "2026-10-22T12:53:43+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X15",
+   "consulte_le": "2026-10-22T12:53:44+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X17",
+   "consulte_le": "2026-10-22T12:53:45+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y15",
+   "consulte_le": "2026-10-22T12:53:46+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X16",
+   "consulte_le": "2026-10-22T12:53:47+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X13",
+   "consulte_le": "2026-10-22T12:53:48+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X11",
+   "consulte_le": "2026-10-22T12:53:49+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X09",
+   "consulte_le": "2026-10-22T12:53:50+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y22",
+   "consulte_le": "2026-10-22T12:53:52+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1X10",
+   "consulte_le": "2026-10-22T12:53:53+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LBF1Y50",
+   "consulte_le": "2026-10-22T12:53:54+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3SCS02",
+   "consulte_le": "2026-10-22T12:53:55+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3SCS03",
+   "consulte_le": "2026-10-22T12:53:56+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3SCS05",
+   "consulte_le": "2026-10-22T12:53:57+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LESSO11",
+   "consulte_le": "2026-10-22T12:53:58+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LESSY14",
+   "consulte_le": "2026-10-22T12:53:59+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENOISSLX04",
+   "consulte_le": "2026-10-22T12:54:00+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LESSO17",
+   "consulte_le": "2026-10-22T12:54:01+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LESSO15",
+   "consulte_le": "2026-10-22T12:54:02+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3SCS18",
+   "consulte_le": "2026-10-22T12:54:03+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOENL3SSOT01",
+   "consulte_le": "2026-10-22T12:54:04+00:00",
+   "statut": 200
+  },
+  {
+   "url": "https://dauphine.psl.eu/formations/detail-de-lue/ue/FRUAI0750736TCOEN3LESSY13",
+   "consulte_le": "2026-10-22T12:54:05+00:00",
+   "statut": 200
+  }
+ ],
+ "contenu": "supprimé du cache le jour même, jamais lu par l'inventaire"
+}
