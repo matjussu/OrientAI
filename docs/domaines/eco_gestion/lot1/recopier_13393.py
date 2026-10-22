@@ -114,7 +114,9 @@ def main(argv: list[str] | None = None) -> int:
     rejets = []
     for n in mentions + noeuds_lot4:
         for m in b.metiers(n):
-            if sous_bac2(m["acces"]):
+            # R1 ne s'applique pas aux BUT (Matteo, terminal de Claudette 2, 22/10 ; 13404) : les 37 rejets écrits par
+            # la première passe sont retirés par retirer_r1_but.py.
+            if sous_bac2(m["acces"]) and not n.startswith("dn:but:"):
                 cle = (n, f"met:{m['id']}")
                 if cle in deja:
                     raise SystemExit(f"liens_metiers_decides.csv : décision déjà présente {cle}")
