@@ -1,0 +1,473 @@
+{
+ "entrees": {
+  "parcoursup_2025.csv": "5bb0e6604c7d",
+  "parcoursup_apprentissage_2025.csv": "f62883510741",
+  "monmaster_2025.json": "1c82acd573e8",
+  "insersup_diplomes_ensemble_2023_2024.csv": "4845bf468226",
+  "base_c": "8f1827b322de",
+  "compat_licence_master_2026.csv": "7dff2c8b7fb4"
+ },
+ "parcoursup_2025": {
+  "lignes_total": 14252,
+  "par_categorie": {
+   "bts (coeur)": 1722,
+   "bts_limite (limite)": 624,
+   "but (coeur)": 189,
+   "but_mlt (limite)": 24,
+   "cpge_d1 (limite)": 19,
+   "cpge_ecg_ect_d2 (coeur)": 341,
+   "dcg (coeur)": 96,
+   "ecole_commerce (coeur)": 256,
+   "grade_licence_dauphine_organisations (coeur)": 5,
+   "las_majeure_eco (limite)": 37,
+   "licence_aei (limite)": 8,
+   "licence_aes (limite)": 58,
+   "licence_double_autre (coeur)": 29,
+   "licence_double_droit (limite)": 15,
+   "licence_double_maths_ou_miashs (limite)": 11,
+   "licence_economie (coeur)": 24,
+   "licence_economie_gestion (coeur)": 93,
+   "licence_gestion (coeur)": 44,
+   "licence_miashs (limite)": 31,
+   "prepa_eco_hors_cpge (limite)": 9
+  },
+  "coeur_total": 2799,
+  "limite_total": 836,
+  "detail_filiere": {
+   "but": {
+    "Techniques de commercialisation": 86,
+    "Gestion des entreprises et des administrations": 81,
+    "Gestion administrative et commerciale des organisations": 22
+   },
+   "licence_miashs": {
+    "Mathématiques et informatique appliquées aux sciences humaines et sociales": 31
+   },
+   "las_majeure_eco": {
+    "Economie et gestion": 25,
+    "Economie": 6,
+    "Administration économique et sociale": 4,
+    "Gestion": 1,
+    "Administration et Echanges internationaux": 1
+   },
+   "licence_economie_gestion": {
+    "Economie et gestion": 93
+   },
+   "licence_aes": {
+    "Administration économique et sociale": 58
+   },
+   "licence_aei": {
+    "Administration et Echanges internationaux": 8
+   },
+   "licence_gestion": {
+    "Gestion": 44
+   },
+   "licence_double_maths_ou_miashs": {
+    "Mathématiques": 4,
+    "Economie": 3,
+    "Economie et gestion": 2,
+    "Economie, Mathématiques": 1,
+    "Gestion": 1
+   },
+   "but_mlt": {
+    "Management de la Logistique et des Transports": 24
+   },
+   "licence_double_autre": {
+    "Langues étrangères appliquées": 13,
+    "Economie et gestion": 5,
+    "Economie": 4,
+    "Sciences biomédicales": 1,
+    "Histoire": 1,
+    "Géographie et aménagement": 1,
+    "Philosophie": 1,
+    "Sociologie": 1,
+    "Science politique": 1,
+    "Cinéma": 1
+   },
+   "licence_economie": {
+    "Economie": 24
+   },
+   "licence_double_droit": {
+    "Droit": 14,
+    "Economie": 1
+   },
+   "bts": {
+    "Management Commercial Opérationnel": 350,
+    "Comptabilité et gestion": 336,
+    "Gestion de la PME": 277,
+    "Négociation et digitalisation de la Relation Client": 250,
+    "Support à l'action managériale": 234,
+    "Commerce International": 169,
+    "Banque": 61,
+    "Assurance": 45
+   },
+   "bts_limite": {
+    "Tourisme": 118,
+    "Conseil et commercialisation de solutions techniques": 112,
+    "Communication": 91,
+    "Management en hôtellerie restauration": 82,
+    "Professions immobilières": 62,
+    "Gestion des transports et logistique associée": 60,
+    "Collaborateur juriste notarial": 57,
+    "Management économique de la construction": 42
+   },
+   "cpge_ecg_ect_d2": {
+    "ECG - Mathématiques appliquées + ESH": 96,
+    "ECG - Mathématiques approfondies + HGG": 69,
+    "ECG - Mathématiques appliquées + HGG": 62,
+    "ECG - Mathématiques approfondies + ESH": 49,
+    "ECT - Option technologique": 48,
+    "ENS Cachan D2": 17
+   },
+   "cpge_d1": {
+    "ENS Rennes D1": 19
+   },
+   "ecole_commerce": {
+    "Formation des écoles de commerce et de management Bac + 3": 150,
+    "Formation des écoles de commerce et de management Bac + 5": 68,
+    "Formation des écoles de commerce et de management Bac + 4": 38
+   },
+   "grade_licence_dauphine_organisations": {
+    "Formation valant grade de licence": 5
+   },
+   "dcg": {
+    "Diplôme de Comptabilité et de Gestion": 96
+   },
+   "prepa_eco_hors_cpge": {
+    "Classe préparatoire aux études supérieures - Sciences économiques": 2,
+    "Classe préparatoire aux études supérieures - Economie-Gestion": 1,
+    "Cycle Universitaire Préparatoire aux Grandes Écoles de commerce": 1,
+    "Cycle pluridisciplinaire d'Études Supérieures - Economie, société et droit": 1,
+    "Préparation aux concours des écoles de commerce, Parcours Gestion": 1,
+    "Préparation aux concours des écoles de commerce, Parcours Economie- Finance": 1,
+    "Cycle pluridisciplinaire d'Études Supérieures - Sciences pour l'ingénieur - Economie": 1,
+    "Cycle pluridisciplinaire d'Études Supérieures - Economie": 1
+   }
+  },
+  "deja_en_base_par_domaine": {
+   "licence_miashs": {
+    "informatique": 31
+   },
+   "las_majeure_eco": {
+    "sante": 37
+   },
+   "licence_economie_gestion": {
+    "data_ia": 1,
+    "informatique": 1,
+    "cyber": 1
+   },
+   "licence_double_maths_ou_miashs": {
+    "sciences_fondamentales": 7,
+    "informatique": 4
+   },
+   "licence_double_autre": {
+    "sante": 1,
+    "data_ia": 1
+   },
+   "licence_aes": {
+    "data_ia": 1
+   },
+   "licence_economie": {
+    "sciences_fondamentales": 1
+   },
+   "ecole_commerce": {
+    "data_ia": 2
+   }
+  }
+ },
+ "apprentissage_2025": {
+  "lignes_eco_absentes_du_principal": {},
+  "total": 0
+ },
+ "monmaster_2025": {
+  "lignes_total": 8167,
+  "par_secteur": {
+   "Administration économique et sociale (limite)": 20,
+   "Pluridisciplinaire droit, sciences économiques, AES (limite)": 100,
+   "Pluridisciplinaire sciences économiques et gestion (coeur)": 37,
+   "Sciences de gestion (coeur)": 790,
+   "Sciences économiques (coeur)": 300
+  },
+  "coeur_total": 1127,
+  "mentions_distinctes": {
+   "limite": 3,
+   "coeur": 42
+  },
+  "mentions_pluri_droit_eco_aes": {
+   "MONNAIE, BANQUE, FINANCE, ASSURANCE": 90,
+   "ADMINISTRATION ET ECHANGES INTERNATIONAUX": 10
+  },
+  "deja_en_base_par_domaine": {
+   "absent": 1247
+  },
+  "dauphine_0750736T": 0,
+  "psl_0756036D": 43,
+  "dauphine_par_lieux": 18,
+  "dauphine_par_lieux_eco": [
+   [
+    "1900171MXSQE",
+    "Sciences de gestion",
+    "COMPTABILITE-CONTROLE-AUDIT"
+   ],
+   [
+    "1900326EWXSM",
+    "Pluridisciplinaire sciences économiques et gestion",
+    "ECONOMIE ET GESTION DE LA SANTE"
+   ],
+   [
+    "1900171M3L7T",
+    "Sciences de gestion",
+    "COMPTABILITE-CONTROLE-AUDIT"
+   ],
+   [
+    "1900205YCLQU",
+    "Sciences de gestion",
+    "MANAGEMENT DE L'INNOVATION"
+   ]
+  ]
+ },
+ "base_c": {
+  "fiches": 3945,
+  "par_domaine": {
+   "informatique": 1595,
+   "sciences_fondamentales": 730,
+   "sante": 1512,
+   "data_ia": 44,
+   "cyber": 64
+  }
+ },
+ "annexe_licence_master": {
+  "Administration économique et sociale": {
+   "masters_compatibles": 55,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 27,
+   "dont_mention_trouvee_normee": 51,
+   "absentes_normees": [
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation"
+   ]
+  },
+  "Droit, économie": {
+   "masters_compatibles": 89,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 32,
+   "dont_mention_trouvee_normee": 74,
+   "absentes_normees": [
+    "Analyse et politique économiques",
+    "Criminologie",
+    "Droit administratif",
+    "Droit constitutionnel",
+    "Droit de la propriété intellectuelle et du numérique",
+    "Droit de la propriété intellectuelle, du numérique et de l'espace",
+    "Droit des activités maritimes",
+    "Droit des affaires franco-asiatiques",
+    "Droit et finance",
+    "Économie industrielle et des réseaux",
+    "Master intégré franco-allemand en droit de l'entreprise",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation"
+   ]
+  },
+  "Economie": {
+   "masters_compatibles": 69,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 21,
+   "dont_mention_trouvee_normee": 62,
+   "absentes_normees": [
+    "Analyse et politique économiques",
+    "Économie industrielle et des réseaux",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Territoires et développement"
+   ]
+  },
+  "Economie et gestion": {
+   "masters_compatibles": 80,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 26,
+   "dont_mention_trouvee_normee": 71,
+   "absentes_normees": [
+    "Analyse et politique économiques",
+    "Économie industrielle et des réseaux",
+    "Master intégré franco-allemand en management",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+    "Territoires et développement"
+   ]
+  },
+  "Economie, mathématiques": {
+   "masters_compatibles": 62,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 15,
+   "dont_mention_trouvee_normee": 48,
+   "absentes_normees": [
+    "Analyse et politique économiques",
+    "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+    "Criminologie",
+    "Économie industrielle et des réseaux",
+    "Informatique fondamentale et appliquée",
+    "Mathématiques et informatique appliquée aux SHS-MIASHS",
+    "Mathématiques, données et apprentissage",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Sécurité défense",
+    "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+    "Territoires et développement"
+   ]
+  },
+  "Economie, science politique": {
+   "masters_compatibles": 66,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 21,
+   "dont_mention_trouvee_normee": 57,
+   "absentes_normees": [
+    "Analyse et politique économiques",
+    "Criminologie",
+    "Économie industrielle et des réseaux",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+    "Territoires et développement"
+   ]
+  },
+  "Gestion": {
+   "masters_compatibles": 50,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 20,
+   "dont_mention_trouvee_normee": 43,
+   "absentes_normees": [
+    "Master intégré franco-allemand en management",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+    "Territoires et développement"
+   ]
+  },
+  "Mathématiques et informatique appliquées aux sciences humaines et sociales": {
+   "masters_compatibles": 21,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 5,
+   "dont_mention_trouvee_normee": 13,
+   "absentes_normees": [
+    "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+    "Mathématiques et informatique appliquées aux SHS-MIASHS",
+    "Mathématiques, données et apprentissage",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Sécurité défense"
+   ]
+  }
+ },
+ "insersup": {
+  "lignes_eco_gestion_par_type": {
+   "Master LMD": 1099,
+   "Licence professionnelle": 1050,
+   "Licence générale": 256,
+   "Diplôme visé niveau bac + 5 grade master": 161,
+   "but": 147,
+   "Diplôme visé niveau bac + 3 ou bac + 4 grade licence": 78,
+   "Diplôme visé niveau bac + 3": 69,
+   "Diplôme visé niveau bac + 5": 16,
+   "Diplôme visé niveau bac + 4": 7
+  },
+  "dauphine_lignes": 59,
+  "dauphine_eco_gestion": 31
+ },
+ "dauphine": {
+  "uai_parcoursup": [
+   "0750736T",
+   "1320021F",
+   "1340045W"
+  ],
+  "parcoursup_2025": [
+   [
+    "0750736T",
+    "25813",
+    "Formation valant grade de licence - Sciences des Organisations - Paris - Classique"
+   ],
+   [
+    "0750736T",
+    "25817",
+    "Formation valant grade de licence - Sciences des Organisations - Paris - Talents"
+   ],
+   [
+    "0750736T",
+    "25822",
+    "Formation valant grade de licence - Mathématique - Informatique - Paris - Talents"
+   ],
+   [
+    "0750736T",
+    "35697",
+    "Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations"
+   ],
+   [
+    "1340045W",
+    "25818",
+    "Formation valant grade de licence - Sciences des Organisations - Madrid"
+   ],
+   [
+    "0750736T",
+    "25820",
+    "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand"
+   ],
+   [
+    "1320021F",
+    "25819",
+    "Formation valant grade de licence - Sciences des Organisations - Londres"
+   ],
+   [
+    "0750736T",
+    "25821",
+    "Formation valant grade de licence - Mathématique - Informatique - Paris - Classique"
+   ]
+  ],
+  "base_c_psup": [
+   [
+    "psup:25821",
+    "informatique",
+    "autre"
+   ],
+   [
+    "psup:25822",
+    "informatique",
+    "autre"
+   ],
+   [
+    "psup:35697",
+    "data_ia",
+    "autre"
+   ]
+  ],
+  "base_c_mm_psl": [
+   [
+    "mm:1900199SKANG",
+    "sciences_fondamentales",
+    "master"
+   ],
+   [
+    "mm:2500011NR64D",
+    "informatique",
+    "master"
+   ],
+   [
+    "mm:2500012P38ZU",
+    "informatique",
+    "master"
+   ],
+   [
+    "mm:2500012PIR1C",
+    "informatique",
+    "master"
+   ]
+  ]
+ },
+ "coeur_parcoursup_ids_deja_en_base": 8
+}
