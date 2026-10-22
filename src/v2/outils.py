@@ -112,9 +112,14 @@ TypeFormation = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge",
 # B26 (go de Matteo 11929) : la v2i filtre aussi les certificats de spécialisation, type calculé de la base
 # (bc.TYPES_CALCULES). Les versions antérieures gardent leur énumération, donc leur catalogue à l'octet.
 TypeFormationCs = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi", "diplome_sante",
-                          "ecole_ingenieur", "titre_pro", "cs", "dcg"]
-DESCRIPTION_TYPES_CS = ("« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS) ; « dcg » : diplôme de "
-                        "comptabilité et de gestion (DCG)")
+                          "ecole_ingenieur", "titre_pro", "cs"]
+DESCRIPTION_TYPES_CS = "« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS)"
+# Lot 1 éco-gestion (v2n seulement, comme « cs » pour la v2i) : le type calculé « dcg ». Les versions antérieures gardent
+# leur énumération et leur catalogue à l'octet (test_catalogue_v2g_inchange_et_v2h_ajoute_metiers_a_la_fin).
+TypeFormationEco = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi", "diplome_sante",
+                           "ecole_ingenieur", "titre_pro", "cs", "dcg"]
+DESCRIPTION_TYPES_ECO = ("« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS) ; « dcg » : diplôme de "
+                         "comptabilité et de gestion (DCG)")
 # Lot B (docs/forme/CONTRAT-forme-lotB.md, section 4.2) : libellés fixes, jamais un code brut à l'écran. Table fixe et
 # non lue dans la base : le libellé le plus fréquent de `diplome_sante` est « DTS Imagerie médicale et radiologie
 # thérapeutique » (36 sur 185, mesuré le 01/10), qui nommerait mal toute la catégorie (amendement v1.1 du contrat).
@@ -127,7 +132,8 @@ TYPES_PHRASE = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT
 # énumérations restent déclarées (le catalogue du modèle ne bouge pas à l'octet) ; c'est l'ouverture qui vérifie
 # qu'elles suivent la base (verifier_types). Mesure du 09/10 sur 943d7a1d9d2d : 13 types stockés = 11 filtrables + ces 2.
 EXCLUS_DU_FILTRE = {"master": "servi par chercher_masters",
-                    "autre": "fiches sans type ; les CS en sont tirés par le type calculé « cs »"}
+                    "autre": "fiches sans type ; les CS en sont tirés par le type calculé « cs »",
+                    "dcg": "type calculé du lot 1 éco-gestion, filtrable en v2n seulement (TypeFormationEco)"}
 
 
 def verifier_types(types_base) -> None:
@@ -302,7 +308,7 @@ class ChercherFormationsFil(ChercherFormations):
 
 
 class ChercherMastersFil(ChercherMasters):
-    """Masters MonMaster de la base qui passent tous les filtres."""
+    """Masters MonMaster (informatique et maths) qui passent tous les filtres."""
     domaines: list[DomaineCle] | None = Field(None, description=DESCRIPTION_DOMAINES)
 
 
@@ -386,6 +392,34 @@ class SuitesCs(Suites):
                                "son bac, sa mention ou son origine sociale (taux nationaux par profil)")
 
 
+# Lot 1 éco-gestion (v2n) : le type « dcg » dans les trois outils qui filtrent par type, et une description des masters
+# qui ne dit plus « informatique et maths ». Mêmes titres que les schémas qu'ils remplacent.
+class ChercherFormationsEco(ChercherFormationsCs):
+    __doc__ = ChercherFormationsCs.__doc__
+    model_config = {**ChercherFormationsCs.model_config, "title": "ChercherFormationsFil"}
+    types: list[TypeFormationEco] | None = Field(None, description=DESCRIPTION_TYPES_ECO)
+
+
+class TrouverFormationEco(TrouverFormationCs):
+    __doc__ = TrouverFormationCs.__doc__
+    model_config = {**TrouverFormationCs.model_config, "title": "TrouverFormation"}
+    types: list[TypeFormationEco] | None = Field(None, max_length=13, description=DESCRIPTION_TYPES_ECO)
+
+
+class ListerValeursEco(ListerValeursCs):
+    __doc__ = ListerValeursCs.__doc__
+    model_config = {**ListerValeursCs.model_config, "title": "ListerValeurs"}
+    types: list[TypeFormationEco] | None = Field(None, description=DESCRIPTION_TYPES_ECO)
+
+
+class ChercherMastersEco(ChercherMastersFil):
+    """Masters MonMaster de la base qui passent tous les filtres."""
+    model_config = {**ChercherMastersFil.model_config, "title": "ChercherMastersFil"}
+
+
+SCHEMAS_ECO: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsEco,
+                                           "trouver_formation": TrouverFormationEco, "lister_valeurs": ListerValeursEco,
+                                           "chercher_masters": ChercherMastersEco}
 # Lot prépas (D2, Matteo 11993) : `suites` s'étend aux prépas en v2i seulement, les autres versions gardent leur schéma.
 SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsCs,
                                           "trouver_formation": TrouverFormationCs, "lister_valeurs": ListerValeursCs,
@@ -411,7 +445,7 @@ TOUS_SCHEMAS = {**SCHEMAS, **SCHEMAS_ETAPE6}
 
 
 def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False,
-              metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False) -> list[dict]:
+              metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False, eco: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
     `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
     `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
@@ -427,6 +461,8 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
             schemas.update(SCHEMAS_CS)
     if lot_v2 and connaissance:     # v2j : thème T0, à sa place dans le catalogue
         schemas.update(SCHEMAS_LOT_V2)
+    if eco and metiers_v06:         # v2n (lot 1 éco-gestion) : type « dcg », masters sans « informatique et maths »
+        schemas.update(SCHEMAS_ECO)
     return [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
                                               "parameters": m.model_json_schema()}}
             for nom, m in schemas.items()]
@@ -708,6 +744,8 @@ class Outils:
             connus = {**connus, **SCHEMAS_CS}
         if getattr(self, "lot_v2", False):
             connus = {**connus, **SCHEMAS_LOT_V2}
+        if self.perimetre is not None and self.metiers_v06:
+            connus = {**connus, **SCHEMAS_ECO}
         if nom not in connus:
             proches = difflib.get_close_matches(nom, list(connus), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
@@ -1331,13 +1369,15 @@ class Outils:
         if p.champ == "type" and sabotage() != "types_figes":
             # B29 : seulement les valeurs que le filtre `types` de cette version admet (« autre » et « master » étaient
             # annoncés et refusés ; MESURE-b24-b29 du 08/10).
-            admis = set(get_args(TypeFormationCs if self.metiers_v06 else TypeFormation))
+            admis = set(get_args(TypeFormationEco if self.perimetre is not None and self.metiers_v06 else
+                                 TypeFormationCs if self.metiers_v06 else TypeFormation))
             v = [x for x in v if x[0] in admis]
         if p.champ == "type" and self.metiers_v06 and (not p.types or "cs" in p.types):
             # B26 : le type calculé est une valeur admise du filtre ; ses fiches restent comptées aussi dans « autre ».
             n = len(self.cs_filiere)
             v = sorted([*v, ("cs", n)]) if n else v
-        if p.champ == "type" and self.metiers_v06 and (not p.types or "dcg" in p.types) and self.dcg_ids:
+        if p.champ == "type" and self.perimetre is not None and self.metiers_v06 and (not p.types or "dcg" in p.types) \
+                and self.dcg_ids:
             v = sorted([*v, ("dcg", len(self.dcg_ids))])     # lot 1 éco-gestion : comptés aussi dans « autre »
         return Resultat(texte=f"{p.champ} : " + " ; ".join(f"{x} ({n})" for x, n in v), meta={"nb": len(v)})
 

@@ -366,7 +366,8 @@ class Pipeline:
         self.sources_par_lien = sources_par_lien
         if routeur_v2j and connaissance and not getattr(self.outils, "lot_v2", False):
             raise ValueError("routeur_v2j=True demande des outils dont activer_lot_v2 a été appelé")
-        self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j)
+        self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j,
+                                   eco=getattr(self.outils, "perimetre", None) is not None)    # v2n
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.

@@ -205,7 +205,7 @@ def test_c5_levier_types_figes(v2i, levier):
 
 # ── C6 (T2) : chaque fiche d'un diplôme relié est atteignable par un type filtrable ───────
 def _hors_filtre(calcules: dict[str, str]) -> set[str]:
-    filtrables = set(get_args(o.TypeFormationCs))
+    filtrables = set(get_args(o.TypeFormationEco))      # la version servie, v2n (lot 1 éco-gestion : type « dcg »)
     stockes = {x for t in filtrables if t not in calcules for x in bc.DEPLIAGE_TYPES.get(t, (t,))}
     conds = [f"f.type IN ({','.join('?' * len(stockes))})", "f.espace = 'mm'"] + \
         [c for t, c in calcules.items() if t in filtrables]

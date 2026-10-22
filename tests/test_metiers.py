@@ -124,7 +124,8 @@ def test_relecture_11546_recopiee():
     refs = gm.ReferencesMetiers.charger()
     # Les 23 mentions de 11546 ; les 21 de la couverture (11782, 11784) sont dans tests/test_couverture_lots12.py.
     d11546 = [x for x in refs.relecture.values() if x["message"] == "11546"]
-    assert len(d11546) == 23 and len(refs.relecture) == 44
+    # 44 avant le lot 1 éco-gestion ; + 54 mentions relues en 13393 (40 de licence et master, 14 BUT et DCG).
+    assert len(d11546) == 23 and len(refs.relecture) == 98
     assert {(x["statut"], x["relu_par"]) for x in d11546} == {("valide", "Matteo")}
     assert {(x["FOR"], x["statut"], x["relu_par"]) for x in refs.alias.values()} == {
         ("FOR.10455", "valide", "Matteo"), ("FOR.11886", "valide", "Matteo"),
@@ -141,7 +142,8 @@ def test_seul_ce_qui_est_relu_est_lisible():
                                                   "statut = 'valide'")}
     # 82 avant la couverture ; + 93 relus par 11784 ; + 1 B15 (L8) ; + 48 lot 4 (46 liens validés en 11821, table relue
     # en 11824, et les 2 ajouts du programme national du BUT SD) ; + 3 B16 (L1 à L3, 11869, table C1 C2 en 11874)
-    assert lus == valides and len(lus) == 227
+    # + 333 liens des mentions éco relues en 13393 (54 mentions, 44 rejets R1), mesure du 22/10 sur 83e045a43393.
+    assert lus == valides and len(lus) == 560
     assert (gm.ETAPES["m2e_nsi"], "met:MET.51") in lus                   # L8 relue (11812)
     assert ("dn:licence:INFORMATIQUE", "met:MET.554") not in lus          # retiré (R1)
     assert (gm.ETAPES["doctorat"], "met:MET.880") in lus                  # L5 relue (11551)
@@ -367,8 +369,10 @@ def test_api_v2h_fabrique_metiers_et_garde_ses_empreintes(monkeypatch):
     assert sv2.attendu() is sv2.ATTENDU_V2J and sv2.ATTENDU_V2J["src_v2_sha"] == "20043fb9764f" != sv2.sha_src_v2()
     monkeypatch.setattr(sv2, "VERSION", "v2k")    # v2l (12368) : la v2k exige le code de son banc du 13/10
     assert sv2.attendu() is sv2.ATTENDU_V2K and sv2.ATTENDU_V2K["src_v2_sha"] == "d590950cd67d" != sv2.sha_src_v2()
-    monkeypatch.setattr(sv2, "VERSION", "v2l")
-    assert sv2.attendu() is sv2.ATTENDU_V2L and sv2.ATTENDU_V2L["src_v2_sha"] == sv2.sha_src_v2()
+    monkeypatch.setattr(sv2, "VERSION", "v2l")    # v2n (lot 1 éco-gestion) : la v2l exige le code de la prod
+    assert sv2.attendu() is sv2.ATTENDU_V2L and sv2.ATTENDU_V2L["src_v2_sha"] == "d10e3f72768e" != sv2.sha_src_v2()
+    monkeypatch.setattr(sv2, "VERSION", "v2n")
+    assert sv2.attendu() is sv2.ATTENDU_V2N and sv2.ATTENDU_V2N["src_v2_sha"] == sv2.sha_src_v2()
     monkeypatch.setattr(sv2, "VERSION", "v2g")
     _, pipeline = sv2.fabrique_mistral(OutilsMetiers())()
     assert not pipeline.metiers and not any(t["function"]["name"] == "metiers" for t in pipeline.catalogue)

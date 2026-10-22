@@ -177,9 +177,10 @@ ATTENDU_V2K = {**ATTENDU_V2J, "src_v2_sha": "d590950cd67d"}
 ATTENDU_V2L = {**ATTENDU_V2K, "src_v2_sha": "d10e3f72768e", "prompt_fichier_sha": "e1c46652af9e"}
 # (La v2l servie depuis le 13/10 à 22h40 ; ce code ne la sert plus.)
 # Empreintes de la v2n (lot 1 éco-gestion) : corpus de la v2j ; prompt v8 (6cc3df7891b4, À VALIDER par Matteo) ; base
-# NEUVE et code À RELEVER sur le code final du lot, avant le banc (valeurs provisoires du 22/10, base du lot e074ecf37136).
-ATTENDU_V2N = {**ATTENDU_V2L, "src_v2_sha": "a-relever", "prompt_fichier_sha": "6cc3df7891b4",
-               "base_sha256": "a-relever"}
+# NEUVE relue (13393), canonique 83e045a43393 ; code relevé le 22/10 sur le code des schémas v2n (9f703d436913). À relever de nouveau
+# sur le code final du lot, avant le banc, si `src/v2` ou la base changent encore.
+ATTENDU_V2N = {**ATTENDU_V2L, "src_v2_sha": "9f703d436913", "prompt_fichier_sha": "6cc3df7891b4",
+               "base_sha256": "b2fd97f3059831c9f3879043595211de7b3611af8b7764ee03a8f7574214dfd9"}
 ATTENDU = ATTENDU_V2N   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h

@@ -26,6 +26,7 @@ RACINE = Path(__file__).resolve().parents[2]
 VECTEURS = RACINE / "docs/clairiere/vecteurs"
 EMPREINTE_C5 = "c78984f385e13e6391d98944fd2e8cb090bf8d411454eec06358deb90cdf110e"
 REF = "fb5bf25d"            # main avant C5 : fiches.py, forme.py et base_c identiques à 094f628f (contrat, section 5)
+FIN_C5 = "e1ecab20"         # merge de la PR #277 (C5) dans main
 BASE = Path(os.environ.get("C5_BASE", RACINE / "data/embeddings/base_c_20261013_v2j/base_etape_c.sqlite"))
 CLES_FICHE = ("selectivite", "prepa_integree", "lieu", "insertion")
 CLES_RUBRIQUES = ("taux_acces_serie", "boursiers", "academie")
@@ -223,5 +224,8 @@ def test_gc5_4_aucun_fichier_de_src_v2_ne_change():
     l'historique est là (sauté en clone superficiel, avec la raison : il ne dit jamais « changé » pour un commit absent)."""
     if subprocess.run(["git", "-C", str(RACINE), "cat-file", "-e", f"{REF}^{{commit}}"], capture_output=True).returncode:
         pytest.skip(f"{REF} absent de l'historique (clone superficiel)")
-    r = subprocess.run(["git", "-C", str(RACINE), "diff", "--quiet", REF, "--", "src/v2"], capture_output=True)
+    # Bornée à l'intervalle du lot C5 (fusionné en e1ecab20) : un lot suivant peut toucher src/v2 (lot 1 éco-gestion, v2n).
+    if subprocess.run(["git", "-C", str(RACINE), "cat-file", "-e", f"{FIN_C5}^{{commit}}"], capture_output=True).returncode:
+        pytest.skip(f"{FIN_C5} absent de l'historique (clone superficiel)")
+    r = subprocess.run(["git", "-C", str(RACINE), "diff", "--quiet", REF, FIN_C5, "--", "src/v2"], capture_output=True)
     assert r.returncode == 0, r.stderr.decode() or "src/v2 a changé depuis la base de C5"
