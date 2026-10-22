@@ -1,6 +1,6 @@
 # Relecture du lot 1 éco-gestion, pour Matteo
 
-Liste générée par `docs/domaines/eco_gestion/lot1/relecture_lot1.py` depuis la base du lot (canonique 284fcd5b8b6b, références b899238f0dab). Rien de ce qui suit n'est montré à un élève avant ta réponse : tout est « proposé ». Tant qu'une ligne n'est pas validée, la formation existe dans la base et se trouve par son nom, mais n'est pas rangée dans « Économie et gestion » (filtre par domaine) et ne montre pas de métiers.
+Liste générée par `docs/domaines/eco_gestion/lot1/relecture_lot1.py` depuis la base du lot (canonique e647673e9a36, références 7633588fd8c9). Rien de ce qui suit n'est montré à un élève avant ta réponse : tout est « proposé ». Tant qu'une ligne n'est pas validée, la formation existe dans la base et se trouve par son nom, mais n'est pas rangée dans « Économie et gestion » (filtre par domaine) et ne montre pas de métiers.
 
 **Base de simulation.** Pour que tu voies en une seule passe tout ce qui sera montré, cette liste est tirée d'une base où tes validations des sections 1, 2 et 4 et la règle du fil (sections 5 et 6) sont simulées : sans elles, les doubles licences n'atteindraient pas leur seconde mention, et leurs métiers ne paraîtraient pas. La simulation n'est jamais livrée : seule ta réponse valide une ligne.
 
@@ -727,7 +727,253 @@ Réponse : ok / non / métiers à retirer.
 
 Réponse : ok / non / métiers à retirer.
 
-## 8. À trancher (repris de la section 7)
+## 8. BUT et DCG : 14 parcours ou diplômes reliés à leur formation Onisep, et leurs métiers
+
+Même règle que les BUT d'informatique (table relue en 11824) : une fiche de BUT est reliée aux parcours que la cartographie Parcoursup lui donne (sinon à tous ceux du diplôme), le DCG à sa formation Onisep par son nom exact. Réponds pour la ligne (le parcours est-il le bon ?) et pour ses métiers. La marque R1 y est appliquée par analogie : ta règle du 05/10 visait les licences et les masters ; dis si elle vaut aussi pour un BUT et le DCG.
+
+### BUT gestion administrative et commerciale des organisations parcours management commercial et marketing omnicanal
+
+Filière Parcoursup « Gestion administrative et commerciale des organisations » (26 formations) ; [FOR.8020](https://www.onisep.fr/http/redirection/formation/slug/FOR.8020).
+
+- assistant/e commercial/e (MET.28), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.28) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- secrétaire (office-manager) (MET.670), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.670) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- assistant/e de gestion en PME (MET.797), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.797)
+- conseiller/ère microcrédit (MET.96), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.96)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT gestion administrative et commerciale des organisations parcours management des activités culturelles, artistiques, sportives et de tourisme
+
+Filière Parcoursup « Gestion administrative et commerciale des organisations » (26 formations) ; [FOR.8022](https://www.onisep.fr/http/redirection/formation/slug/FOR.8022).
+
+- agent/e de développement sportif (MET.137), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.137)
+- assistant/e commercial/e (MET.28), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.28) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- chargé/e de projet événementiel (MET.473), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.473)
+- assistant/e de gestion en PME (MET.797), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.797)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT gestion administrative et commerciale des organisations parcours management des fonctions support
+
+Filière Parcoursup « Gestion administrative et commerciale des organisations » (26 formations) ; [FOR.8023](https://www.onisep.fr/http/redirection/formation/slug/FOR.8023).
+
+- assistant/e de direction (MET.319), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.319)
+- assistant/e de gestion en PME (MET.797), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.797)
+- assistant/e en ressources humaines (MET.798), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.798)
+- conseiller/ère microcrédit (MET.96), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.96)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT gestion administrative et commerciale des organisations parcours management responsable de projet et entrepreneuriat
+
+Filière Parcoursup « Gestion administrative et commerciale des organisations » (26 formations) ; [FOR.8541](https://www.onisep.fr/http/redirection/formation/slug/FOR.8541).
+
+- assistant/e commercial/e (MET.28), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.28) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- assistant/e de direction (MET.319), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.319)
+- assistant/e de gestion en PME (MET.797), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.797)
+- assistant/e en ressources humaines (MET.798), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.798)
+- manager/euse de proximité (MET.7995), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.7995)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT gestion des entreprises et des administrations parcours contrôle de gestion et pilotage de la performance
+
+Filière Parcoursup « Gestion des entreprises et des administrations » (105 formations) ; [FOR.7884](https://www.onisep.fr/http/redirection/formation/slug/FOR.7884).
+
+- comptable (MET.11), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.11)
+- assistant/e de gestion en PME (MET.797), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.797)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT gestion des entreprises et des administrations parcours gestion comptable, fiscale et financière
+
+Filière Parcoursup « Gestion des entreprises et des administrations » (105 formations) ; [FOR.7885](https://www.onisep.fr/http/redirection/formation/slug/FOR.7885).
+
+- comptable (MET.11), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.11)
+- administrateur/trice de biens (MET.396), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.396)
+- chargé/e de clientèle banque (MET.671), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.671)
+- collaborateur/rice de cabinet d'expertise comptable (MET.7772), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.7772)
+- assistant/e de gestion en PME (MET.797), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.797)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT gestion des entreprises et des administrations parcours gestion entrepreneuriat et management d'activités
+
+Filière Parcoursup « Gestion des entreprises et des administrations » (105 formations) ; [FOR.7886](https://www.onisep.fr/http/redirection/formation/slug/FOR.7886).
+
+- administrateur/trice de biens (MET.396), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.396)
+- chargé/e de clientèle banque (MET.671), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.671)
+- assistant/e de gestion en PME (MET.797), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.797)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT gestion des entreprises et des administrations parcours gestion et pilotage des ressources humaines
+
+Filière Parcoursup « Gestion des entreprises et des administrations » (105 formations) ; [FOR.7887](https://www.onisep.fr/http/redirection/formation/slug/FOR.7887).
+
+- référent/e handicap (MET.134), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.134)
+- responsable de la rémunération (payroll manager) (MET.196), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.196)
+- assistant/e en ressources humaines (MET.798), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.798)
+- chargé/e de recrutement en agence d'emploi (MET.8006), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.8006)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT techniques de commercialisation parcours business développement et management de la relation client
+
+Filière Parcoursup « Techniques de commercialisation » (117 formations) ; [FOR.7952](https://www.onisep.fr/http/redirection/formation/slug/FOR.7952).
+
+- vendeur/euse d'articles de sport (MET.135), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.135) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- marchandiseur/euse (MET.150), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.150)
+- commerçant/e en alimentation (MET.16), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.16) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- assistant/e commercial/e (MET.28), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.28) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- chef/fe de rayon (MET.299), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.299)
+- agent/e général/e d'assurances (MET.409), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.409)
+- commercial/e export (MET.453), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.453)
+- chef/fe des ventes (MET.541), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.541)
+- directeur/trice de magasin à grande surface (MET.542), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.542)
+- technico-commercial/e en agroalimentaire (MET.548), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.548)
+- vendeur/euse en micro-informatique et multimédia (MET.594), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.594)
+- agent/e d'escale et relation client (MET.597), accès Onisep bac + 1, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.597) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- conseiller/ère en voyages (MET.604), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.604)
+- responsable de la promotion des ventes (MET.659), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.659)
+- chargé/e de clientèle banque (MET.671), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.671)
+- conseiller/ère relation client à distance (MET.762), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.762) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- commercial/e itinérant/e (MET.8011), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.8011) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- commercial/e sédentaire (MET.8012), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.8012) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- commercial/e transport (MET.8083), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.8083)
+- vendeur/euse en magasin (MET.860), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.860) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- gestionnaire de contrats d'assurance (MET.867), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.867)
+- courtier/ère (MET.925), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.925)
+- directeur/trice de magasin de sport (MET.953), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.953)
+- conseiller/ère microcrédit (MET.96), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.96)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT techniques de commercialisation parcours business international : achat et vente
+
+Filière Parcoursup « Techniques de commercialisation » (117 formations) ; [FOR.7953](https://www.onisep.fr/http/redirection/formation/slug/FOR.7953).
+
+- vendeur/euse d'articles de sport (MET.135), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.135) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- marchandiseur/euse (MET.150), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.150)
+- commerçant/e en alimentation (MET.16), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.16) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- assistant/e commercial/e (MET.28), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.28) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- chef/fe de rayon (MET.299), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.299)
+- agent/e général/e d'assurances (MET.409), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.409)
+- commercial/e export (MET.453), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.453)
+- chef/fe des ventes (MET.541), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.541)
+- directeur/trice de magasin à grande surface (MET.542), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.542)
+- technico-commercial/e en agroalimentaire (MET.548), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.548)
+- vendeur/euse en micro-informatique et multimédia (MET.594), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.594)
+- agent/e d'escale et relation client (MET.597), accès Onisep bac + 1, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.597) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- conseiller/ère en voyages (MET.604), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.604)
+- responsable de la promotion des ventes (MET.659), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.659)
+- chargé/e de clientèle banque (MET.671), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.671)
+- conseiller/ère relation client à distance (MET.762), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.762) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- acheteur/euse (mode) (MET.8066), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.8066)
+- vendeur/euse en magasin (MET.860), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.860) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- gestionnaire de contrats d'assurance (MET.867), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.867)
+- courtier/ère (MET.925), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.925)
+- directeur/trice de magasin de sport (MET.953), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.953)
+- conseiller/ère microcrédit (MET.96), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.96)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT techniques de commercialisation parcours marketing digital, e-business et entrepreneuriat
+
+Filière Parcoursup « Techniques de commercialisation » (117 formations) ; [FOR.7954](https://www.onisep.fr/http/redirection/formation/slug/FOR.7954).
+
+- vendeur/euse d'articles de sport (MET.135), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.135) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- marchandiseur/euse (MET.150), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.150)
+- commerçant/e en alimentation (MET.16), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.16) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- assistant/e commercial/e (MET.28), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.28) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- chef/fe de rayon (MET.299), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.299)
+- agent/e général/e d'assurances (MET.409), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.409)
+- commercial/e export (MET.453), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.453)
+- chef/fe des ventes (MET.541), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.541)
+- directeur/trice de magasin à grande surface (MET.542), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.542)
+- technico-commercial/e en agroalimentaire (MET.548), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.548)
+- vendeur/euse en micro-informatique et multimédia (MET.594), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.594)
+- agent/e d'escale et relation client (MET.597), accès Onisep bac + 1, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.597) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- conseiller/ère en voyages (MET.604), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.604)
+- responsable de la promotion des ventes (MET.659), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.659)
+- chargé/e de clientèle banque (MET.671), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.671)
+- conseiller/ère relation client à distance (MET.762), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.762) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- vendeur/euse en magasin (MET.860), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.860) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- gestionnaire de contrats d'assurance (MET.867), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.867)
+- courtier/ère (MET.925), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.925)
+- directeur/trice de magasin de sport (MET.953), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.953)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT techniques de commercialisation parcours marketing et management du point de vente
+
+Filière Parcoursup « Techniques de commercialisation » (117 formations) ; [FOR.7955](https://www.onisep.fr/http/redirection/formation/slug/FOR.7955).
+
+- vendeur/euse d'articles de sport (MET.135), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.135) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- marchandiseur/euse (MET.150), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.150)
+- commerçant/e en alimentation (MET.16), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.16) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- assistant/e commercial/e (MET.28), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.28) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- chef/fe de rayon (MET.299), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.299)
+- agent/e général/e d'assurances (MET.409), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.409)
+- commercial/e export (MET.453), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.453)
+- chef/fe des ventes (MET.541), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.541)
+- directeur/trice de magasin à grande surface (MET.542), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.542)
+- technico-commercial/e en agroalimentaire (MET.548), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.548)
+- vendeur/euse en micro-informatique et multimédia (MET.594), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.594)
+- agent/e d'escale et relation client (MET.597), accès Onisep bac + 1, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.597) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- conseiller/ère en voyages (MET.604), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.604)
+- responsable de la promotion des ventes (MET.659), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.659)
+- chargé/e de clientèle banque (MET.671), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.671)
+- conseiller/ère relation client à distance (MET.762), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.762) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- vendeur/euse de matériel médical, paramédical (MET.8203), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.8203) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- vendeur/euse en magasin (MET.860), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.860) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- gestionnaire de contrats d'assurance (MET.867), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.867)
+- courtier/ère (MET.925), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.925)
+- directeur/trice de magasin de sport (MET.953), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.953)
+- conseiller/ère microcrédit (MET.96), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.96)
+
+Réponse : ok / non / métiers à retirer.
+
+### BUT techniques de commercialisation parcours stratégie de marque et événementiel
+
+Filière Parcoursup « Techniques de commercialisation » (117 formations) ; [FOR.7956](https://www.onisep.fr/http/redirection/formation/slug/FOR.7956).
+
+- vendeur/euse d'articles de sport (MET.135), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.135) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- marchandiseur/euse (MET.150), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.150)
+- commerçant/e en alimentation (MET.16), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.16) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- assistant/e commercial/e (MET.28), accès Onisep bac ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.28) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- chef/fe de rayon (MET.299), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.299)
+- agent/e général/e d'assurances (MET.409), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.409)
+- commercial/e export (MET.453), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.453)
+- chargé/e de projet événementiel (MET.473), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.473)
+- chef/fe des ventes (MET.541), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.541)
+- directeur/trice de magasin à grande surface (MET.542), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.542)
+- technico-commercial/e en agroalimentaire (MET.548), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.548)
+- vendeur/euse en micro-informatique et multimédia (MET.594), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.594)
+- agent/e d'escale et relation client (MET.597), accès Onisep bac + 1, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.597) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- conseiller/ère en voyages (MET.604), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.604)
+- responsable de la promotion des ventes (MET.659), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.659)
+- chargé/e de clientèle banque (MET.671), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.671)
+- conseiller/ère relation client à distance (MET.762), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.762) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- vendeur/euse en magasin (MET.860), accès Onisep CAP ou équivalent, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.860) **(reco : retirer, accès inférieur à bac + 2, règle R1 du 05/10)**
+- gestionnaire de contrats d'assurance (MET.867), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.867)
+- courtier/ère (MET.925), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.925)
+- directeur/trice de magasin de sport (MET.953), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.953)
+- conseiller/ère microcrédit (MET.96), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.96)
+
+Réponse : ok / non / métiers à retirer.
+
+### diplôme de comptabilité et de gestion
+
+Filière Parcoursup « Diplôme de Comptabilité et de Gestion » (200 formations) ; [FOR.351](https://www.onisep.fr/http/redirection/formation/slug/FOR.351).
+
+- comptable (MET.11), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.11)
+- responsable de la rémunération (payroll manager) (MET.196), accès Onisep bac + 3, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.196)
+- collaborateur/rice de cabinet d'expertise comptable (MET.7772), accès Onisep bac + 2, [fiche Onisep](https://www.onisep.fr/http/redirection/metier/slug/MET.7772)
+
+Réponse : ok / non / métiers à retirer.
+
+## 9. À trancher (repris des sections 7 et 8)
 
 Métiers sous bac + 2, retirés par ta règle R1 du 05/10. Critère mécanique, écrit avant la liste.
 
@@ -738,3 +984,40 @@ Métiers sous bac + 2, retirés par ta règle R1 du 05/10. Critère mécanique, 
 - secrétaire de mairie (MET.523) par licence Philosophie, accès Onisep bac ou équivalent : reco retirer (R1)
 - secrétaire de mairie (MET.523) par licence Science politique, accès Onisep bac ou équivalent : reco retirer (R1)
 - rédacteur/trice territorial/e (MET.776) par licence Science politique, accès Onisep bac ou équivalent : reco retirer (R1)
+- assistant/e commercial/e (MET.28) par BUT gestion administrative et commerciale des organisations parcours management commercial et marketing omnicanal, accès Onisep bac ou équivalent : reco retirer (R1)
+- secrétaire (office-manager) (MET.670) par BUT gestion administrative et commerciale des organisations parcours management commercial et marketing omnicanal, accès Onisep bac ou équivalent : reco retirer (R1)
+- assistant/e commercial/e (MET.28) par BUT gestion administrative et commerciale des organisations parcours management des activités culturelles, artistiques, sportives et de tourisme, accès Onisep bac ou équivalent : reco retirer (R1)
+- assistant/e commercial/e (MET.28) par BUT gestion administrative et commerciale des organisations parcours management responsable de projet et entrepreneuriat, accès Onisep bac ou équivalent : reco retirer (R1)
+- vendeur/euse d'articles de sport (MET.135) par BUT techniques de commercialisation parcours business développement et management de la relation client, accès Onisep bac ou équivalent : reco retirer (R1)
+- commerçant/e en alimentation (MET.16) par BUT techniques de commercialisation parcours business développement et management de la relation client, accès Onisep CAP ou équivalent : reco retirer (R1)
+- assistant/e commercial/e (MET.28) par BUT techniques de commercialisation parcours business développement et management de la relation client, accès Onisep bac ou équivalent : reco retirer (R1)
+- agent/e d'escale et relation client (MET.597) par BUT techniques de commercialisation parcours business développement et management de la relation client, accès Onisep bac + 1 : reco retirer (R1)
+- conseiller/ère relation client à distance (MET.762) par BUT techniques de commercialisation parcours business développement et management de la relation client, accès Onisep CAP ou équivalent : reco retirer (R1)
+- commercial/e itinérant/e (MET.8011) par BUT techniques de commercialisation parcours business développement et management de la relation client, accès Onisep bac ou équivalent : reco retirer (R1)
+- commercial/e sédentaire (MET.8012) par BUT techniques de commercialisation parcours business développement et management de la relation client, accès Onisep bac ou équivalent : reco retirer (R1)
+- vendeur/euse en magasin (MET.860) par BUT techniques de commercialisation parcours business développement et management de la relation client, accès Onisep CAP ou équivalent : reco retirer (R1)
+- vendeur/euse d'articles de sport (MET.135) par BUT techniques de commercialisation parcours business international : achat et vente, accès Onisep bac ou équivalent : reco retirer (R1)
+- commerçant/e en alimentation (MET.16) par BUT techniques de commercialisation parcours business international : achat et vente, accès Onisep CAP ou équivalent : reco retirer (R1)
+- assistant/e commercial/e (MET.28) par BUT techniques de commercialisation parcours business international : achat et vente, accès Onisep bac ou équivalent : reco retirer (R1)
+- agent/e d'escale et relation client (MET.597) par BUT techniques de commercialisation parcours business international : achat et vente, accès Onisep bac + 1 : reco retirer (R1)
+- conseiller/ère relation client à distance (MET.762) par BUT techniques de commercialisation parcours business international : achat et vente, accès Onisep CAP ou équivalent : reco retirer (R1)
+- vendeur/euse en magasin (MET.860) par BUT techniques de commercialisation parcours business international : achat et vente, accès Onisep CAP ou équivalent : reco retirer (R1)
+- vendeur/euse d'articles de sport (MET.135) par BUT techniques de commercialisation parcours marketing digital, e-business et entrepreneuriat, accès Onisep bac ou équivalent : reco retirer (R1)
+- commerçant/e en alimentation (MET.16) par BUT techniques de commercialisation parcours marketing digital, e-business et entrepreneuriat, accès Onisep CAP ou équivalent : reco retirer (R1)
+- assistant/e commercial/e (MET.28) par BUT techniques de commercialisation parcours marketing digital, e-business et entrepreneuriat, accès Onisep bac ou équivalent : reco retirer (R1)
+- agent/e d'escale et relation client (MET.597) par BUT techniques de commercialisation parcours marketing digital, e-business et entrepreneuriat, accès Onisep bac + 1 : reco retirer (R1)
+- conseiller/ère relation client à distance (MET.762) par BUT techniques de commercialisation parcours marketing digital, e-business et entrepreneuriat, accès Onisep CAP ou équivalent : reco retirer (R1)
+- vendeur/euse en magasin (MET.860) par BUT techniques de commercialisation parcours marketing digital, e-business et entrepreneuriat, accès Onisep CAP ou équivalent : reco retirer (R1)
+- vendeur/euse d'articles de sport (MET.135) par BUT techniques de commercialisation parcours marketing et management du point de vente, accès Onisep bac ou équivalent : reco retirer (R1)
+- commerçant/e en alimentation (MET.16) par BUT techniques de commercialisation parcours marketing et management du point de vente, accès Onisep CAP ou équivalent : reco retirer (R1)
+- assistant/e commercial/e (MET.28) par BUT techniques de commercialisation parcours marketing et management du point de vente, accès Onisep bac ou équivalent : reco retirer (R1)
+- agent/e d'escale et relation client (MET.597) par BUT techniques de commercialisation parcours marketing et management du point de vente, accès Onisep bac + 1 : reco retirer (R1)
+- conseiller/ère relation client à distance (MET.762) par BUT techniques de commercialisation parcours marketing et management du point de vente, accès Onisep CAP ou équivalent : reco retirer (R1)
+- vendeur/euse de matériel médical, paramédical (MET.8203) par BUT techniques de commercialisation parcours marketing et management du point de vente, accès Onisep CAP ou équivalent : reco retirer (R1)
+- vendeur/euse en magasin (MET.860) par BUT techniques de commercialisation parcours marketing et management du point de vente, accès Onisep CAP ou équivalent : reco retirer (R1)
+- vendeur/euse d'articles de sport (MET.135) par BUT techniques de commercialisation parcours stratégie de marque et événementiel, accès Onisep bac ou équivalent : reco retirer (R1)
+- commerçant/e en alimentation (MET.16) par BUT techniques de commercialisation parcours stratégie de marque et événementiel, accès Onisep CAP ou équivalent : reco retirer (R1)
+- assistant/e commercial/e (MET.28) par BUT techniques de commercialisation parcours stratégie de marque et événementiel, accès Onisep bac ou équivalent : reco retirer (R1)
+- agent/e d'escale et relation client (MET.597) par BUT techniques de commercialisation parcours stratégie de marque et événementiel, accès Onisep bac + 1 : reco retirer (R1)
+- conseiller/ère relation client à distance (MET.762) par BUT techniques de commercialisation parcours stratégie de marque et événementiel, accès Onisep CAP ou équivalent : reco retirer (R1)
+- vendeur/euse en magasin (MET.860) par BUT techniques de commercialisation parcours stratégie de marque et événementiel, accès Onisep CAP ou équivalent : reco retirer (R1)

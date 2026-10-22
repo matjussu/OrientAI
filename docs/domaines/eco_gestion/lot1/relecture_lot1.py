@@ -195,13 +195,35 @@ def main(argv: list[str] | None = None) -> int:
                 a_trancher.append(f"- {m['metier']} ({m['id']}) par {n.split(':')[1]} {b.libelle[n]}, accès Onisep "
                                   f"{m['acces']} : reco retirer (R1)")
         md += ["", "Réponse : ok / non / métiers à retirer.", ""]
-    md += ["## 8. À trancher (repris de la section 7)", "",
+    # 8. BUT et DCG : correspondance filière vers formation Onisep (règle du lot 4, 11824), puis métiers.
+    lot4 = [r for r in lire_csv(RACINE / "data/reference/metiers/correspondance_for_lot4.csv")
+            if r["niveau"] == "dcg" or (r["niveau"] == "but" and r["filiere"] in (
+                "Gestion des entreprises et des administrations", "Techniques de commercialisation",
+                "Gestion administrative et commerciale des organisations"))]
+    md += [f"## 8. BUT et DCG : {len(lot4)} parcours ou diplômes reliés à leur formation Onisep, et leurs métiers", "",
+           "Même règle que les BUT d'informatique (table relue en 11824) : une fiche de BUT est reliée aux parcours que la "
+           "cartographie Parcoursup lui donne (sinon à tous ceux du diplôme), le DCG à sa formation Onisep par son nom "
+           "exact. Réponds pour la ligne (le parcours est-il le bon ?) et pour ses métiers. La marque R1 y est appliquée par "
+           "analogie : ta règle du 05/10 visait les licences et les masters ; dis si elle vaut aussi pour un BUT et le DCG.", ""]
+    for r in lot4:
+        ms = b.metiers(r["noeud"])
+        md += [f"### {r['libelle_for']}", "",
+               f"Filière Parcoursup « {r['filiere']} » ({r['fiches']} formations) ; [{r['FOR']}]({URL_FOR.format(r['FOR'])}).",
+               ""]
+        for m in ms:
+            texte, t = ligne_metier(m, r["libelle_for"], False)
+            md.append(texte)
+            if t:
+                a_trancher.append(f"- {m['metier']} ({m['id']}) par {r['libelle_for']}, accès Onisep {m['acces']} : "
+                                  "reco retirer (R1)")
+        md += ["", "Réponse : ok / non / métiers à retirer.", ""]
+    md += ["## 9. À trancher (repris des sections 7 et 8)", "",
            "Métiers sous bac + 2, retirés par ta règle R1 du 05/10. Critère mécanique, écrit avant la liste.", "",
            *(a_trancher or ["(aucun)"]), ""]
     SORTIE.write_text("\n".join(md), encoding="utf-8")
     print(json.dumps({"canonique": canonique, "rangements_par_type": len(regles), "mbfa": mbfa, "nsf_122": n122,
                       "doubles": len(doubles), "secondes": len(sec), "insertion": [len(tires), len(masters),
-                      len(par_mention)], "mentions_metiers": len(mentions), "a_trancher": len(a_trancher)}))
+                      len(par_mention)], "mentions_metiers": len(mentions), "but_dcg": len(lot4), "a_trancher": len(a_trancher)}))
     return 0
 
 
