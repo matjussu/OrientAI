@@ -43,6 +43,13 @@ _Q = dict(PLAN_COMPLET)
 PLANS = {"prototype": [("Q1", _Q["Q1"][:1]), ("Q5", _Q["Q5"]), ("Q4", _Q["Q4"])], "banc": PLAN_COMPLET}
 
 
+def coupe_avant_tour(total: float, cumul: float, marge: float, plafond: float, plafond_passe: float | None) -> bool:
+    """Garde lue avant chaque tour : arrêt si le total (ou la passe) plus la marge d'un tour dépasse son plafond. Elle ne
+    tient le plafond que si la marge borne le tour suivant (dépassement de 0,027 USD à l'éclaireur éco du 22/10, marge
+    0,1878 contre un tour à 0,344148 ; témoin : tests/test_garde_eclaireur_eco.py)."""
+    return total + marge > plafond or bool(plafond_passe and cumul + marge > plafond_passe)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", choices=VERSIONS, required=True)
@@ -99,7 +106,7 @@ def _passe(a, passe, service, sv2, forme, cout_facture, total, joues):
         rapport["conversations"].append(conv)
         etat = service.memoire.etat(cid)
         for i, question in enumerate(messages, 1):
-            if total + MARGE_TOUR_USD > a.plafond or (a.plafond_passe and cumul + MARGE_TOUR_USD > a.plafond_passe):
+            if coupe_avant_tour(total, cumul, MARGE_TOUR_USD, a.plafond, a.plafond_passe):
                 rapport["arret"] = (f"garde avant passe {passe} {qid}.{i} : passe {cumul:.4f}, total {total:.4f} USD "
                                     f"facturés (+ marge {MARGE_TOUR_USD}) ; plafonds {a.plafond_passe} et {a.plafond}")
                 break

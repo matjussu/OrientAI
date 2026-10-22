@@ -23,11 +23,11 @@ J.ICI = ICI
 # Base du lot, relue (Matteo 13393), R1 retirée des BUT (Matteo, 22/10) : fichier relevé le 22/10, canonique
 # 3bf1c42f6f27 (le lanceur refuse toute autre base).
 J.BASE_ATTENDUE = "2e84c02478c2"
-# Garde de plafond : aucun tour de ces questions n'est mesuré ; le cerveau est servi par Scaleway (prod depuis le 20/10,
-# `ORIENTIA_CERVEAU` hérité de `railway run`), sans remise de cache : marge = le tour Scaleway le plus cher mesuré
-# (0,1878, Q8, results/demo/2026-10-20-eclaireur-scaleway/RAPPORT.md), au-dessus du tour PASS/LAS chez Mistral (0,164514).
-# Plafond 2,00 USD : choix de Matteo du 22/10 dans ce terminal (1,20 aurait coupé vers le 9e tour sur 16).
-J.MARGE_TOUR_USD = 0.1878
+# Garde de plafond, cerveau chez Scaleway (`ORIENTIA_CERVEAU` hérité de `railway run`), sans remise de cache. Marge du
+# premier passage (22/10) : 0,1878, tour Scaleway le plus cher du 20/10 sur 6 tours ; trop basse, le plafond de 2,00 a
+# été dépassé de 0,027 (E13 à 0,344148, RAPPORT.md). Marge d'après (décision de Jarvis du 22/10) : le tour le plus cher
+# mesuré sur CES questions, E13 0,344148, majoré de 25 %, soit 0,43 ; témoin : tests/test_garde_eclaireur_eco.py.
+J.MARGE_TOUR_USD = 0.43
 NEUVES = [
     ("E1", ["Je veux faire une licence d'économie à Lyon, c'est sélectif ?"]),
     ("E2", ["C'est quoi la différence entre une prépa ECG et une licence d'économie-gestion ?"]),
@@ -48,6 +48,8 @@ NEUVES = [
     ("E16", ["Je suis en terminale et je vise une prépa PCSI, c'est comment et ça mène où ?"]),
 ]
 J.PLANS["eco_e"] = NEUVES
+# Suite du passage du 22/10, arrêté par la garde avant E14 (RAPPORT.md) : les trois questions non jouées, sur go.
+J.PLANS["eco_suite"] = [x for x in NEUVES if x[0] in ("E14", "E15", "E16")]
 J.VERSIONS = ("v2n",)                    # ce code ne sert que la v2n
 
 if __name__ == "__main__":

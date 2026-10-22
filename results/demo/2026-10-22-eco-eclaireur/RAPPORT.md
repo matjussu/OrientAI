@@ -69,3 +69,64 @@ Moyenne 0,156 USD par tour (0,114 au 20/10 sur 6 tours) ; trois tours au-dessus 
 - **Banc de recette** : au coût mesuré ici (0,156 USD par tour, tours jusqu'à 0,344), l'estimation de 6 à 7 USD faite
   sur Mistral ne tient plus ; à réestimer sur le nombre de tours du plan avant tout go, et marge de garde à porter au
   tour le plus cher mesuré ici (0,344148) au moins.
+
+## 5. Après le passage (22/10, décisions de Jarvis du même jour)
+
+### 5.1 Diagnostic de K8 et d'E11, hors ligne
+
+- **K8, cause antérieure au lot.** E13 a cherché les licences éco en apprentissage à 30 km de Lille (0), puis dans les
+  départements 59 et 62 (0), et s'est arrêté. Rejoué sur la base du lot : à 100 km, `psup_app:50265` (Gestion, Amiens)
+  sort. Une recherche géographique vide ne propose pas les plus proches au-delà du rayon ; elle dit « élargis ou
+  reformule », consigne d'avant le lot (b3d9dfc2, 09/10, et étape 4) ; le lot n'a changé que la phrase de périmètre.
+  BACKLOG B139.
+- **E11, cause antérieure au lot.** `chercher_formations` (types licence, Toulouse, « Droit ») rend `psup:28420`
+  « Licence - Portail Droit - parcours Droit », une LAS, sans marque de son type sur la ligne (le filtre `licence` inclut
+  les LAS). Même sortie avec le code de `main` sur la base de prod 8f1827b322de, où c'était le seul résultat ; le lot y a
+  ajouté les deux doubles licences. BACKLOG B140.
+- Aucun correctif dans le lot pour ces deux causes : rejouer E11 et E13 sur le même code ne mesurerait que le bruit du
+  modèle.
+- Défauts de forme d'E8 et d'E9 : notés (BACKLOG B141), pas de retouche du prompt à la main.
+
+### 5.2 Garde
+
+`coupe_avant_tour` (lanceur `2026-10-06-metiers-v06`) porte la condition, lue avant chaque tour. Marge de l'éclaireur
+éco : 0,43 (E13, 0,344148, majoré de 25 %). Témoin `tests/test_garde_eclaireur_eco.py`, sur les coûts réels de ce
+passage : avec 0,1878 le total dépasse 2,00 au tour E13 ; avec la marge du lanceur la garde coupe après E12 (1,683).
+B92 (BACKLOG, banc v2l) avait déjà nommé ce risque.
+
+### 5.3 Suite de l'éclaireur (plan `eco_suite` : E14, E15, E16), sur go
+
+Estimation [E] sur les tours de même forme mesurés ici : E14 (suites, comme E7) 0,23 ; E15 (sélectivité, comme E1 et
+E11) 0,16 ; E16 (prépa, comme E3) 0,18 ; soit environ **0,57 USD**. Plafond pour jouer les trois sous la garde :
+0,23 + 0,16 + 0,43 = 0,82, proposé **0,85 USD**.
+
+### 5.4 Banc de recette : réestimation au coût Scaleway
+
+Aucun plan de recette v2n n'est écrit. Repère : le banc de recette v2l (`results/multiversion/2026-10-13_recette_v2l/`,
+REGLE.md), 143 tours : vertical 79 (informatique 30, santé 29, maths 20 ; jugé à l'aveugle contre v2i et ChatGPT) et
+lot_v2 64 ; 5,97 USD facturés chez Mistral avec cache, 11,54 au tarif plein (vertical 9,264, lot_v2 2,280).
+
+Prix (`src/eval/battery/config.py`) : Mistral zai-glm-5-3 1,40 / 4,40 USD par million de jetons, Scaleway glm-5.3
+2,02 / 6,17, sans cache ; rapport 1,44 en entrée, 1,40 en sortie. Contrôle : vertical v2l 0,117 USD par tour au plein
+Mistral, soit 0,169 chez Scaleway, pour 0,156 mesuré ici sur les questions éco.
+
+| Plan [E] | Tours | Coût Scaleway |
+|---|---|---|
+| vertical (v2l) | 79 | 13,3 |
+| lot_v2 (v2l) | 64 | 3,3 |
+| 16 questions éco (moyenne mesurée 0,156) | 16 | 2,5 |
+| **plan complet** | **159** | **19,1**, plus la réserve de garde 0,43 |
+
+Budget du lot : 10 USD, 2,03 dépensés, 0,57 pour la suite de l'éclaireur : **7,40 disponibles**. Le plan complet ne
+tient pas.
+
+- **Option 1, banc réduit (5,8 USD + 0,43 de réserve, tient dans 7,40)** : 16 questions éco et lot_v2 (64 tours).
+  Retiré : le banc vertical entier (79 tours : informatique 30, santé 29, maths 20), donc la comparaison jugée à
+  l'aveugle contre v2i et ChatGPT. La non-régression des domaines existants reposerait sur T-ECO-ANCIENNES
+  (19 819 sorties d'outils, 474 écarts tous classés), la suite (4 919 verts) et E15, pas sur des réponses jugées ; or
+  le prompt v8 change pour tous les domaines.
+- **Option 2, budget relevé** : plan complet, environ 19,5 USD avec la réserve ; budget du lot porté à **22 USD**
+  (2,03 + 0,57 + 19,5).
+
+Dans les deux cas, les questions éco n'ont pas de cartes S pour le juge : elles seraient jugées par leurs critères (K),
+comme à l'éclaireur, sauf si des cartes sont écrites avant.
