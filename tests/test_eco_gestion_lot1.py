@@ -198,6 +198,16 @@ def test_perimetre_calcule_et_ses_leviers(outils, monkeypatch):
         assert "droit" not in Perimetre.depuis_base(con).non_couverts
 
 
+def test_b132_ecoles_d_ingenieurs_rattachees_par_la_base(outils, monkeypatch):
+    """B132 : « sciences de l'ingénieur » est nommé non couvert, mais les écoles d'ingénieurs de la base sont dites
+    rattachées au domaine qui les inclut (mesure du 22/10 : les 40 écoles d'ingénieurs sont incluses par l'informatique)."""
+    from src.v2.perimetre import Perimetre
+    assert "les écoles d'ingénieurs, toutes en informatique" in outils.perimetre.phrase()
+    with lecture() as con:
+        monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "perimetre_sans_rattaches")
+        assert "écoles d'ingénieurs" not in Perimetre.depuis_base(con).phrase()
+
+
 def test_prompt_v8_rempli_par_le_perimetre(outils):
     from src.v2 import prompt
     s = prompt.systeme({}, "v8", outils.perimetre.phrase())

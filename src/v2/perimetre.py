@@ -40,11 +40,23 @@ def _liste(morceaux: list[str]) -> str:
     return morceaux[0] if len(morceaux) == 1 else ", ".join(morceaux[:-1]) + ", ainsi que " + morceaux[-1]
 
 
+_VIDES = {"de", "des", "du", "la", "le", "les", "et", "l", "d", "en", "aux", "au"}
+
+
+def _racines(texte: str) -> set[str]:
+    """Racines des mots pleins (6 premières lettres des mots de 5 lettres et plus) : « écoles d'ingénieurs » et
+    « sciences de l'ingénieur » partagent « ingeni »."""
+    return {m[:6] for m in _norme(texte).split() if len(m) >= 5 and m not in _VIDES}
+
+
 @dataclass(frozen=True)
 class Perimetre:
     couverts: tuple[str, ...]          # clés d'affichage, dans l'ordre d'affichage
     non_couverts: tuple[str, ...]
     libelles: dict[str, str]           # clé -> libellé d'affichage relu (noeud dom:aff de la base)
+    # B132 : types de formation dont le nom évoque un domaine non couvert, avec le domaine couvert qui les inclut dans la
+    # base (« les écoles d'ingénieurs, toutes en informatique ») : (libellé du type, clé couverte, toutes ou non).
+    rattaches: tuple[tuple[str, str, bool], ...] = ()
 
     @classmethod
     def depuis_base(cls, con) -> "Perimetre":
@@ -66,7 +78,21 @@ class Perimetre:
         non_couverts = [k for k in ordre if k not in couverts]
         if _sabotage() == "perimetre_sans_droit":
             non_couverts = [k for k in non_couverts if k != "droit"]
-        return cls(tuple(k for k in ordre if k in couverts), tuple(non_couverts), {k: v[0] for k, v in aff.items()})
+        from src.v2.outils import TYPES_PHRASE
+        evoques = set().union(*(_racines(aff[k][0]) for k in non_couverts)) if non_couverts else set()
+        rattaches = []
+        for typ, nom in sorted(TYPES_PHRASE.items()):
+            if not (_racines(nom) & evoques) or _sabotage() == "perimetre_sans_rattaches":
+                continue
+            par = {}
+            for (dom,) in con.execute("SELECT domaine FROM formation WHERE type = ?", (typ,)):
+                cle = REGLES["inclusion"][dom]
+                par[cle] = par.get(cle, 0) + 1
+            if par:
+                cle, n = max(par.items(), key=lambda x: (x[1], x[0]))
+                rattaches.append((nom, cle, n == sum(par.values())))
+        return cls(tuple(k for k in ordre if k in couverts), tuple(non_couverts), {k: v[0] for k, v in aff.items()},
+                   tuple(rattaches))
 
     def phrase(self) -> str:
         """La phrase du prompt (emplacement {{PERIMETRE}} de la v8)."""
@@ -74,9 +100,10 @@ class Perimetre:
             return FIGEE
         txt = f"Tes sources couvrent en détail {_liste([REGLES['phrase'][k] for k in self.couverts])}."
         if self.non_couverts:
-            txt += (f" Elles ne couvrent pas en détail {_liste([REGLES['phrase'][k] for k in self.non_couverts])} : une "
-                    "fiche de ces domaines que rend une recherche est aussi rangée dans un domaine couvert (une double "
-                    "licence, par exemple), ce n'est pas la liste des formations de ce domaine.")
+            exemples = "".join(f", comme les {nom}, {'toutes' if toutes else 'surtout'} en {self.libelles[cle].lower()}"
+                               for nom, cle, toutes in self.rattaches)
+            txt += (f" Les autres domaines ({', '.join(REGLES['phrase'][k] for k in self.non_couverts)}) n'y sont que par "
+                    f"des formations rattachées aussi à un domaine couvert{exemples} : jamais la liste complète.")
         return txt
 
     def phrase_vide(self) -> str:

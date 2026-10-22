@@ -112,8 +112,9 @@ TypeFormation = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge",
 # B26 (go de Matteo 11929) : la v2i filtre aussi les certificats de spécialisation, type calculé de la base
 # (bc.TYPES_CALCULES). Les versions antérieures gardent leur énumération, donc leur catalogue à l'octet.
 TypeFormationCs = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi", "diplome_sante",
-                          "ecole_ingenieur", "titre_pro", "cs"]
-DESCRIPTION_TYPES_CS = "« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS)"
+                          "ecole_ingenieur", "titre_pro", "cs", "dcg"]
+DESCRIPTION_TYPES_CS = ("« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS) ; « dcg » : diplôme de "
+                        "comptabilité et de gestion (DCG)")
 # Lot B (docs/forme/CONTRAT-forme-lotB.md, section 4.2) : libellés fixes, jamais un code brut à l'écran. Table fixe et
 # non lue dans la base : le libellé le plus fréquent de `diplome_sante` est « DTS Imagerie médicale et radiologie
 # thérapeutique » (36 sur 185, mesuré le 01/10), qui nommerait mal toute la catégorie (amendement v1.1 du contrat).
@@ -121,7 +122,7 @@ DESCRIPTION_TYPES_CS = "« licence » inclut les LAS ; « cs » : certificats de
 TYPES_PHRASE = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT", "bts": "BTS",
                 "cpge": "prépas (CPGE)", "cupge": "prépas universitaires", "ifsi": "IFSI",
                 "diplome_sante": "diplômes paramédicaux", "ecole_ingenieur": "écoles d'ingénieurs",
-                "titre_pro": "titres professionnels", "cs": "certificats de spécialisation"}
+                "titre_pro": "titres professionnels", "cs": "certificats de spécialisation", "dcg": "DCG"}
 # B29, lot ménage (go de Matteo 11950) : types de la base que le filtre `types` n'admet pas, chacun avec sa raison. Les
 # énumérations restent déclarées (le catalogue du modèle ne bouge pas à l'octet) ; c'est l'ouverture qui vérifie
 # qu'elles suivent la base (verifier_types). Mesure du 09/10 sur 943d7a1d9d2d : 13 types stockés = 11 filtrables + ces 2.
@@ -579,6 +580,9 @@ class Outils:
         # phrase figée d'une recherche vide.
         self.perimetre = None
         self.perimetre_vide = PERIMETRE_VIDE
+        # Lot 1 éco-gestion : fiches du type calculé « dcg » (bc.TYPES_CALCULES), pour trouver_formation et lister_valeurs.
+        self.dcg_ids = frozenset(r[0] for r in b.con.execute(
+            f"SELECT f.id FROM formation f WHERE {bc.TYPES_CALCULES['dcg']}"))
         b.fermer()
         if fil:
             self.activer_fil()
@@ -1333,6 +1337,8 @@ class Outils:
             # B26 : le type calculé est une valeur admise du filtre ; ses fiches restent comptées aussi dans « autre ».
             n = len(self.cs_filiere)
             v = sorted([*v, ("cs", n)]) if n else v
+        if p.champ == "type" and self.metiers_v06 and (not p.types or "dcg" in p.types) and self.dcg_ids:
+            v = sorted([*v, ("dcg", len(self.dcg_ids))])     # lot 1 éco-gestion : comptés aussi dans « autre »
         return Resultat(texte=f"{p.champ} : " + " ; ".join(f"{x} ({n})" for x, n in v), meta={"nb": len(v)})
 
     def lire_fiche(self, p: LireFiche, etat=None) -> Resultat:
@@ -1507,7 +1513,8 @@ class Outils:
         for f in self.index:
             mots = f["mots_enrichis"] if enrichir and f["enrichi_norm"] else f["mots"]
             if types and f["type"] not in types and not ("cs" in types and f["id"] in self.cs_filiere) \
-                    and not ("cupge" in types and self._cupge_par_intitule(f)):
+                    and not ("cupge" in types and self._cupge_par_intitule(f)) \
+                    and not ("dcg" in types and f["id"] in self.dcg_ids):
                 continue
             if cs_nomme is not None and f["id"] not in cs_nomme:
                 continue
