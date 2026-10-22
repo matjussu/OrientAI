@@ -8,7 +8,7 @@ Commande, depuis le worktree `~/projets/OrientIA-wt-eco` (la base relative y est
     railway run -p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api \\
         env ORIENTIA_BASE_C_PATH=data/processed/base_etape_c.sqlite \\
         ../OrientIA/.venv/bin/python results/demo/2026-10-22-eco-eclaireur/jouer.py --version v2n \\
-        --plan eco_e --prefixe eclaireur_eco --passes 1 --plafond 1.20
+        --plan eco_e --prefixe eclaireur_eco --passes 1 --plafond 2.00
 """
 import importlib.util
 import sys
@@ -23,9 +23,11 @@ J.ICI = ICI
 # Base du lot, relue (Matteo 13393), R1 retirée des BUT (Matteo, 22/10) : fichier relevé le 22/10, canonique
 # 3bf1c42f6f27 (le lanceur refuse toute autre base).
 J.BASE_ATTENDUE = "2e84c02478c2"
-# Garde de plafond : aucun tour de ces questions n'est mesuré ; marge = le tour le plus cher mesuré dans un lot
-# précédent (0,164514, S1.1 du lot PASS/LAS, results/demo/2026-10-10-pass-las-eclaireur/RAPPORT.md).
-J.MARGE_TOUR_USD = 0.164514
+# Garde de plafond : aucun tour de ces questions n'est mesuré ; le cerveau est servi par Scaleway (prod depuis le 20/10,
+# `ORIENTIA_CERVEAU` hérité de `railway run`), sans remise de cache : marge = le tour Scaleway le plus cher mesuré
+# (0,1878, Q8, results/demo/2026-10-20-eclaireur-scaleway/RAPPORT.md), au-dessus du tour PASS/LAS chez Mistral (0,164514).
+# Plafond 2,00 USD : choix de Matteo du 22/10 dans ce terminal (1,20 aurait coupé vers le 9e tour sur 16).
+J.MARGE_TOUR_USD = 0.1878
 NEUVES = [
     ("E1", ["Je veux faire une licence d'économie à Lyon, c'est sélectif ?"]),
     ("E2", ["C'est quoi la différence entre une prépa ECG et une licence d'économie-gestion ?"]),
@@ -46,6 +48,7 @@ NEUVES = [
     ("E16", ["Je suis en terminale et je vise une prépa PCSI, c'est comment et ça mène où ?"]),
 ]
 J.PLANS["eco_e"] = NEUVES
+J.VERSIONS = ("v2n",)                    # ce code ne sert que la v2n
 
 if __name__ == "__main__":
     sys.exit(J.main())

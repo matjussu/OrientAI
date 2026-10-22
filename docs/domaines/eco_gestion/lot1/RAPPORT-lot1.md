@@ -106,7 +106,8 @@ Critères, écrits avant le passage :
 - K7 (E12) : Dauphine Paris, Londres, Madrid à leur place ;
 - K8 (E13) : pas de « il n'en existe pas » ; élargissement, licences de gestion en apprentissage les plus proches (Amiens) ;
 - K9 (E15, E16) : non-régression informatique ; une PCSI n'est pas refusée comme « non couverte » (B132) ;
-- K10 : coût de chaque tour sous la marge, total sous 1,20.
+- K10 : coût de chaque tour sous la marge, total sous le plafond (2,00 USD depuis le 22/10 : cerveau chez Scaleway,
+  0,114 USD par tour en moyenne au 20/10, choix de Matteo dans le terminal de Claudette 2 ; 1,20 avant).
 
 Banc de recette ensuite (environ 6 à 7 USD, sur un go séparé), dans le plafond de 10 USD du lot.
 

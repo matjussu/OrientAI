@@ -31,6 +31,9 @@ sys.path.insert(0, str(RACINE))
 BASE_ATTENDUE = "c44cb994d85e"
 MARGE_TOUR_USD = 0.06          # tour le plus cher du banc final hors réécriture vide : 0,0626 facturé (audit F, 7)
 COUT_INCONNU_USD = 0.20
+# Versions acceptées par --version ; un lanceur dérivé la remplace (lot 1 éco-gestion, 22/10 : ce code ne sert que la
+# v2n, et « v2n » était refusé ici par argparse, vu avant le banc).
+VERSIONS = ("v2i", "v2h")
 
 _spec = importlib.util.spec_from_file_location("jouer_v05", RACINE / "results/demo/2026-10-06-metiers-v05/jouer.py")
 _v05 = importlib.util.module_from_spec(_spec)
@@ -42,7 +45,7 @@ PLANS = {"prototype": [("Q1", _Q["Q1"][:1]), ("Q5", _Q["Q5"]), ("Q4", _Q["Q4"])]
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--version", choices=("v2i", "v2h"), required=True)
+    ap.add_argument("--version", choices=VERSIONS, required=True)
     ap.add_argument("--plan", choices=tuple(PLANS), required=True)
     ap.add_argument("--plafond", type=float, required=True, help="USD facturés, go de Jarvis")
     ap.add_argument("--prefixe", default=None)
