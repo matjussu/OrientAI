@@ -130,3 +130,33 @@ tient pas.
 
 Dans les deux cas, les questions éco n'ont pas de cartes S pour le juge : elles seraient jugées par leurs critères (K),
 comme à l'éclaireur, sauf si des cartes sont écrites avant.
+
+## 6. Suite du passage : E14, E15, E16 (go de Matteo 13435, relayé par Jarvis)
+
+Joué le 22/10 de 18h45 à 18h46 (Paris) sur 39d1b427, plan `eco_suite`, plafond 0,85, marge 0,43 ; mêmes empreintes
+(73ce94059c41, v8, 2e84c02478c2), cerveau `glm-5.3` chez Scaleway sur les 3 tours. Sorties :
+`reponses_eclaireur_eco_suite_v2n.json`.
+
+| Tour | Coût (USD) | Durée | Outils |
+|---|---|---|---|
+| E14 | 0,066496 | 15,0 s | suites |
+| E15 | 0,076494 | 5,9 s | chercher_formations, lire_fiche |
+| E16 | 0,145432 | 35,8 s | 7 appels (suites, chercher_connaissance, chercher_formations) |
+| **total** | **0,288422** | | |
+
+Garanties vertes sur les 3, aucune erreur, aucune vérification restante. Estimation de la section 5.3 : 0,57 ; mesuré
+0,29.
+
+| Critère | Verdict | Mesure |
+|---|---|---|
+| K6 (E14) | VERT | « fait partie des licences que le ministère juge compatibles [...] (liste officielle 2026) », « une possibilité de candidature, pas une garantie » ; jamais « mène à » |
+| K9 (E15) | VERT | licence d'informatique à Rennes : deux portails, places, taux d'accès 2023 à 2025, profil des admis ; rien de changé dans la forme |
+| K9 (E16) | VERT | la PCSI n'est pas dite « non couverte » (B132) ; voies PC et PSI, banques, écoles SCEI de la PSI ; « je n'ai pas la liste équivalente pour la voie PC » (B135, pré-existant) |
+
+Vu en relisant : E14 liste « Analyse et politique économique » (20 masters) et, parmi les mentions sans master,
+« Analyse et politique économiques » : deux graphies d'une même mention (annexe 2026 contre MonMaster 2025), comptée deux
+fois (BACKLOG B142).
+
+**Éclaireur entier : 16 tours, 2,315584 USD** (2,027162 + 0,288422). Verdicts : K1, K2, K3, K5, K6, K7, K9 verts ; K4
+vert au critère avec deux défauts (B140) ; K8 rouge (B139, pré-existant) ; K10 rouge au premier passage (plafond 2,00
+dépassé de 0,027162 ; garde corrigée et témoin, section 5.2), vert à la suite.

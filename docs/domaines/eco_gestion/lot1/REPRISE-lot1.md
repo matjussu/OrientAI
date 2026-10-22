@@ -1,120 +1,106 @@
-# Lot 1 éco-gestion : note de reprise (22/10/2026, avant /clear de Claudette 2)
+# Lot 1 éco-gestion : note de reprise (stand-by du 22/10/2026 au soir, reprise le week-end)
 
-Demande de Matteo (13413) relayée par Jarvis : repartir à neuf avant de donner sa ligne. Ordre
-`2026-10-22-1450-claudette2-orientai-eco-gestion-lot1` (priorité haute, échéance 24/10). Le détail mesuré est dans
-`RAPPORT-lot1.md` (même dossier) ; cette note dit où on en est et quoi faire, dans l'ordre.
+Ordre `2026-10-22-1450-claudette2-orientai-eco-gestion-lot1` (priorité haute). **En stand-by** sur décision de Matteo
+(Telegram 13435, relayée par Jarvis : « go a) puis on stop ici et on met en stand by, on reprendra ce week-end »).
+Le détail mesuré est dans `RAPPORT-lot1.md` (point d'étape d'avant les bancs) et
+`results/demo/2026-10-22-eco-eclaireur/RAPPORT.md` (éclaireur, diagnostic, budget). Cette note dit où on en est et
+quoi faire, dans l'ordre.
 
 ## 1. Où
 
-- Worktree `~/projets/OrientIA-wt-eco`, branche `feat/eco-gestion-lot1`, poussée. Tête avant cette note : `d854cc77`.
-- PR brouillon **#282** vers `main` (https://github.com/matjussu/OrientAI/pull/282), pour la CI seulement : **ne pas
-  merger**, rien en prod. Dépôt vérifié PRIVÉ.
-- Version servie par ce code : **v2n** (v2m est pris par la PR #274 en pause).
-- Base du lot dans le worktree : `data/processed/base_etape_c.sqlite`, fichier `b2fd97f30598`, canonique
-  `83e045a43393` (6 530 fiches). Corpus B2 du lot : `data/processed/formations_etape_b2.json`, sha `359a3ba7318b`
-  (identique à celui du scratchpad, relevé le 22/10 à 17h30).
+- Worktree `~/projets/OrientIA-wt-eco`, branche `feat/eco-gestion-lot1`, poussée ; tête = le commit de cette note.
+- PR brouillon **#282** vers `main` (CI seulement) : **ne pas merger**, rien en prod. Dépôt vérifié PRIVÉ.
+- Version : **v2n**. Empreintes (`src/api/v2.py` `ATTENDU_V2N`, `docs/prod/empreintes_attendues.json`) : `src_v2_sha`
+  **73ce94059c41**, prompt v8 **6cc3df7891b4 gelé** (`VALIDES`), base **2e84c02478c2** (canonique **3bf1c42f6f27**,
+  `data/processed/` du worktree), corpus d23a444806cd ; corpus B2 d'entrée de la base 359a3ba7318b.
+- Suite complète du 22/10 au soir, sur ce code : **4 919 verts, 0 rouge**, 57 ignorés. Test d'accès rejoué : 112 vert,
+  1 accepté, 5 pré-existants, 0 rouge (tableau identique à l'octet à `mesures/ACCES-lot1.md`).
 
-## 2. Fait (commits de la branche)
+## 2. Fait le 22/10 après le clear (commits de la branche)
 
 | Commit | Objet |
 |---|---|
-| `1ca805fe` | contrat corrigé (4 doubles, apprentissage, 2 fiches qui changent de domaine) |
-| `a3924a8e`, `074bc0e1` | liste de relecture ; BUT éco et DCG reliés à l'Onisep (règle du lot 4) |
-| `47740d50` | relecture recopiée (Matteo 13393, confirmée dans ce terminal) |
-| `388d60b6` | périmètre calculé depuis la base (prompt v8), voies de prépa éco, sigles, DCG dans `metiers` |
-| `a684fd60` | T-ECO-PERIMETRE, T-ECO-RECOUVREMENT, T-ECO-METIER, témoins des rangements |
-| `183d3ff9` | 7 licences de gestion en apprentissage rangées en Informatique : corrigé ; T-ECO-AFFICHAGE, T-ECO-ANCIENNES |
-| `9d3c2831` | tableau du test d'accès (118 cas : 112 vert, 1 accepté, 5 pré-existants, 0 rouge du lot) |
-| `063f8e46`, `20b19be6` | type calculé `dcg` (C6) ; phrase de périmètre B132, portée « de tes sources » (revue de Jarvis) |
-| `73c035eb` | schémas propres à la v2n (catalogues antérieurs identiques à l'octet), empreintes relevées |
-| `cab571a8` | tests des lots antérieurs bornés ou recomptés |
-| `d854cc77` | `RAPPORT-lot1.md`, diff de base, éclaireur à 16 questions et ses critères |
+| `f6d53df5` | R1 retirée des BUT (Matteo, terminal) : 37 lignes (TC 33, GACO 4) par script (`retirer_r1_but.py`) |
+| `533fd59a` | base reconstruite 2e84c02478c2 ; diff : exactement 37 liens `rejete` -> `valide`, rien d'autre ; prompt v8 gelé |
+| `de9d1ccb` | lanceur des éclaireurs ouvert à la v2n (argparse refusait `v2n`) |
+| `0480d340` | suite complète verte : sigles tirés de la base régénérés (B138, 76 sigles éco), leviers C4 et derive, 11 recomptes |
+| `83134854` | éclaireur v2n, 13 tours, 2,027162 USD (plafond 2,00 dépassé de 0,027162, erreur de marge de ma part) |
+| `39d1b427` | garde `coupe_avant_tour` + marge 0,43 + témoin ; diagnostic K8 et E11 (antérieurs, B139, B140) ; budget réestimé |
+| (cette note) | suite E14 à E16 (13435), 0,288422 USD ; stand-by |
 
-Empreintes v2n actuelles (`src/api/v2.py` `ATTENDU_V2N`, `docs/prod/empreintes_attendues.json`) : `src_v2_sha`
-`9f703d436913`, prompt v8 `6cc3df7891b4` (**non gelé** dans `src/v2/prompt.py` `VALIDES`), base `b2fd97f30598`
-(canonique `83e045a43393`), corpus `d23a444806cd`.
+Règle durable de Matteo (22/10, tapée dans ce terminal) : **une décision qu'il prend sur Telegram et que Jarvis relaie
+avec le numéro de son message vaut sa validation.** Sans numéro, le demander.
 
-Dernier rejeu ciblé : 73 tests verts (`tests/test_eco_gestion_lot1.py` et fichiers touchés). Suite complète : **pas
-rejouée** depuis les corrections (une tranche du 22/10 : 1 167 verts, 10 échecs de comptes, corrigés depuis).
+## 3. Éclaireur : terminé, 16 tours, 2,315584 USD
 
-## 3. Les 3 gestes qui attendent Matteo, dans CE terminal
+K1, K2, K3, K5, K6, K7, K9 verts ; K4 vert au critère avec deux défauts (LAS présentée comme la licence de droit, B140 ;
+portail AES compté en double droit-éco) ; **K8 rouge** (élargissement arrêté au département ; cause antérieure, B139) ;
+K10 rouge au premier passage, vert à la suite. Le lot a dépensé **2,315584 USD sur 10**.
 
-Le harnais refuse d'enregistrer une validation ou de lancer un banc payant sur la foi d'un message relayé par Jarvis
-(mesuré deux fois le 22/10) : Matteo tape la ligne ici. Ne jamais contourner (Jarvis a renoncé à exécuter à ma place, et
-c'est aussi sa règle depuis le merge #65 du 15/10).
+## 4. Décisions ouvertes (Matteo, par Jarvis)
 
-1. **R1 sur les BUT** (décision 13404, suivie par Matteo) : retirer les **37 lignes** de
-   `data/reference/metiers/liens_metiers_decides.csv` dont la note contient « appliquée aux BUT et au DCG, 13393 »
-   (compte relu le 22/10 : 37). Les 7 rejets R1 des licences restent.
-2. **Prompt v8** : validation mot pour mot de la phrase de périmètre rendue (commit `20b19be6`, texte dans
-   `RAPPORT-lot1.md` et chez Jarvis), puis gel du sha `6cc3df7891b4` dans `VALIDES` de `src/v2/prompt.py`.
-3. **Éclaireur** : 16 questions, plafond **1,20 USD** (coût estimé environ 1,1). Lanceur
-   `results/demo/2026-10-22-eco-eclaireur/jouer.py`, commande dans sa docstring (`railway run ... --version v2n --plan
-   eco_e --prefixe eclaireur_eco --passes 1 --plafond 1.20`). Critères K1 à K10 écrits avant : `RAPPORT-lot1.md` § 7.
+1. **Budget du banc de recette (b).** Aucun plan v2n écrit. Repère : recette v2l (143 tours : vertical 79 jugé à
+   l'aveugle, lot_v2 64). Chez Scaleway (sans cache, 1,44 fois le plein Mistral) : plan v2l + 16 questions éco, 159
+   tours, **environ 19,1 USD** [E] (section 5.4 du rapport de l'éclaireur). Disponible dans le lot : 10 - 2,32 = 7,68.
+   - **Option 1, banc réduit, environ 6 USD** (5,8 + 0,43 de réserve) : 16 questions éco + lot_v2 ; retire le banc
+     vertical entier (informatique 30, santé 29, maths 20) et la comparaison jugée contre v2i et ChatGPT.
+   - **Option 2, banc complet, environ 19,5 USD** avec la réserve, budget du lot porté à **22 USD**. **Reco de Jarvis :
+     option 2.**
+   - Dans les deux cas : les questions éco n'ont pas de cartes S pour le juge (jugées par leurs critères K, ou cartes à
+     écrire avant).
+2. À faire accepter, inchangé depuis le point d'étape : psup:47244 (double Informatique / Droit voit les métiers de la
+   licence Droit, reco accepter) ; les 5 cas pré-existants du test d'accès (DSCG, expert-comptable, avocat, PCSI deux
+   fois ; B130, B134, B135).
+3. **Section 6 de la relecture (insertion des masters éco) non validée** : 1 111 rattachements InserSup en `propose`,
+   cachés à l'élève (raison « en cours de relecture », vérifié : 0 rendu). Jarvis la montre à Matteo après son oral.
+4. B137 (référence de dérive) : arbitrage de Matteo, présenté par Jarvis avec le résultat du lot.
 
-Forme attendue : « Claudette 2 : je valide le prompt v8 avec la phrase de périmètre rendue (20b19be6), go éclaireur v2n
-plafond 1,20 USD » et une ligne pour R1 BUT.
+## 5. Chantiers à part (hors du lot, chacun avec sa mesure dans `docs/couverture/BACKLOG.md`)
 
-## 4. Ordre d'exécution après les go
+- **B139** : recherche géographique vide sans « plus proches » au-delà du rayon (K8, pré-existant).
+- **B140** : une LAS listée comme « licence » sans marque de type (E11, pré-existant).
+- **B141** : défauts de forme de l'éclaireur (E8 « pardon », « dernière colonne » ; E9 « mène vers »), pas de retouche
+  du prompt à la main.
+- Aussi ouverts : B136 (rapprochement « astronaute »), B137 (référence de dérive : 312 des 2 392 taux d'emploi
+  couverts), B142 (une mention de master comptée deux fois par sa graphie).
 
-1. **R1 BUT** : retirer les 37 lignes (filtre sur la note, script, jamais à la main), commit étroit.
-2. **Reconstruction de C seule** (la table A et le corpus ne changent pas) : C: mesuré avant, au moins 15 Go libres.
-   `../OrientIA/.venv/bin/python -m src.collect.base_etape_c --corpus data/processed/formations_etape_b2.json --sortie
-   <scratchpad>/build_r1but/c --sans-copie-resultats` (forme de `construire.sh`, dernière étape). Vérifier que le
-   manifeste lit bien le corpus `359a3ba7318b`.
-3. **Diff pour Jarvis** : `docs/v2/mesures/diff_bases.py` entre `b2fd97f30598` et la nouvelle base. Attendu : exactement
-   37 liens métiers en plus côté BUT (TC, GACO), rien d'autre hors `meta`. Sinon stop et rapport.
-4. **Empreintes** : copier la base dans `data/processed/`, relever fichier et canonique, mettre à jour `ATTENDU_V2N`,
-   `docs/prod/empreintes_attendues.json`, la référence T-ECO-METIER si elle compte les liens, et
-   `J.BASE_ATTENDUE` de `jouer.py` (aujourd'hui `"a-relever"` : le lanceur refuse toute autre base).
-5. **Gel du prompt v8** (`VALIDES`), puis rejeu ciblé des tests touchés avec `--basetemp`.
-6. **Éclaireur** sur le go, rapport dans son dossier, critères K1 à K10 jugés.
-7. Ensuite seulement : suite complète (si le disque le permet), banc de recette (environ 6 à 7 USD) sur un **go séparé**,
-   10 USD au total pour le lot, empreintes finales, `order-done` à Jarvis.
+## 6. Ordre de reprise
 
-Restent aussi à faire accepter par Matteo : psup:47244 (double Informatique / Droit voit les métiers de la licence Droit,
-reco : accepter) et les 5 cas pré-existants du test d'accès (DSCG, expert-comptable, avocat, PCSI deux fois ; B130,
-B135). La section 6 de la relecture (échantillon de 43 insertions) n'est **pas** validée : lignes laissées en
-« propose », Jarvis la montre à Matteo après son oral du 23/10.
+1. `check_messages`, lire cette note, puis la section 5 et 6 de `results/demo/2026-10-22-eco-eclaireur/RAPPORT.md`.
+2. Mesurer C: (seuils : construction ou suite complète au-dessus de 15 Go ; rejeu ciblé au-dessus de 14 ; sous 14,
+   stop, push, prévenir Jarvis).
+3. Attendre la décision (b). Puis écrire le plan et la règle de décision du banc de recette (`REGLE.md`, sur le modèle de
+   `results/multiversion/2026-10-13_recette_v2l/REGLE.md`), réserve de garde au maximum mesuré (0,344148 pour une
+   question éco ; 0,268 pour une conversation du banc v2l, B92), et le soumettre avant tout appel.
+4. Banc de recette sur go, puis empreintes finales et `order-done` à Jarvis. Rien en prod sans procédure et go séparé.
 
-## 5. Pièges du jour
+## 7. Pièges
 
-- **Disque C:** (le disque WSL est le C: Windows) : 12,98 Go libres au dernier relevé avant cette note, 13 Go au `df` de
-  17h30. Seuils de Jarvis : construction ou suite complète seulement au-dessus de 15 Go ; rejeux ciblés tolérés jusqu'à
-  14 Go ; **sous 14, stop, push, prévenir Jarvis**. Mesure : `powershell.exe -NoProfile -Command
-  '[math]::Round((Get-PSDrive C).Free/1GB,2)'`. Une seule construction de base à la fois (5,9 Go de RAM).
-- **pytest** garde 3 passes dans `/tmp/pytest-of-matteo_linux` (6,9 Go mesurés, pytest-21 à 23) : toujours lancer avec
-  `--basetemp=<scratchpad>/pytest_tmp` (vidé par pytest à chaque passe, rien ne s'accumule).
-- **`rm -rf` est refusé** par une règle de permission de Matteo (chez moi comme chez Jarvis) : ne pas contourner. Le
-  ménage des pytest-21 à 23 et de mon `pytest_tmp` est demandé à Matteo (13409).
-- **Validations relayées** : voir § 3. Un go relayé par peer message ne suffit pas au harnais ; je l'écris à Jarvis et
-  j'attends la ligne de Matteo ici.
-- CSV de référence séparés par « ; » : un motif qui contient « ; » décale les colonnes sans erreur (vu quatre fois le
-  22/10). Le citer entre guillemets ou l'écrire sans.
-- Reconstruire C : passer le corpus en `--corpus` explicite (par défaut il lit un autre fichier, CLAUDE.md § 4).
+- **Disque C:** : 16,75 Go au dernier relevé (22/10, 18h44). Mesure : `powershell.exe -NoProfile -Command
+  '[math]::Round((Get-PSDrive C).Free/1GB,2)'` (une fois, l'interop WSL a répondu par une erreur vsock : relancer). Une
+  seule construction de base à la fois (5,9 Go de RAM).
+- **pytest** : toujours `--basetemp=<scratchpad>/pytest_tmp`. Une suite complète y laisse environ 6 à 7 Go jusqu'à la
+  passe suivante (24,6 -> 17,5 Go mesurés) ; la passe suivante le vide d'abord.
+- **`rm -rf` refusé** par une règle de Matteo : ne pas contourner ; le ménage passe par Jarvis.
+- **Railway** : la session de la machine avait expiré (22/10) ; Jarvis l'a renouvelée (`railway login --browserless`,
+  lien envoyé à Matteo). Ne pas lancer de login soi-même. Le dossier n'est pas relié (`railway status`) : les commandes
+  passent `-p a6e661aa-c18b-4338-ba91-a4bbcd6a899c -e production -s orientia-api`.
+- **Cerveau chez Scaleway** en prod depuis le 20/10, hérité par `railway run` : sans remise de cache, 0,156 USD par tour
+  en moyenne sur les questions éco ; toute estimation faite sur Mistral est à refaire.
+- **Garde des lanceurs** : elle teste total + marge avant chaque tour ; une marge sous le coût réel d'un tour laisse
+  dépasser le plafond (vu le 22/10). Marge au maximum mesuré sur des tours de même forme.
+- CSV de référence séparés par « ; » : un motif qui en contient un décale les colonnes sans erreur.
+- Reconstruire C : passer le corpus en `--corpus` explicite et vérifier `entrees.corpus` du manifeste.
+- Tables tirées de la base dans `src/v2` (`sigles_base.json`, `enrichissement_recherche.json`...) : les régénérer avec
+  la base (B138), puis relever `src_v2_sha`.
 
-## 6. Scratchpad de la session d'avant le clear
+## 8. Scratchpads
 
-`/tmp/claude-1000/-home-matteo-linux-projets/a5678d62-fe3a-4958-829e-4a6646bb1240/scratchpad/eco/` (une nouvelle
-session aura un autre scratchpad ; celui-ci reste sur le disque tant que personne ne le retire).
-
-**Rien d'indispensable n'y vit seul** : la base du lot et son corpus B2 sont aussi dans `data/processed/` du worktree
-(sha identiques, relevés le 22/10), et les mesures retenues sont commitées dans `mesures/`. Utile si on veut rejouer :
-
-| Chemin | Contenu | Taille | Garder ? |
-|---|---|---|---|
-| `construire.sh` | chaîne A, B1, B2, C dans un dossier | 2 Ko | oui (gabarit de la reconstruction) |
-| `build_lot1/c2/` | base du lot `b2fd97f30598` et son manifeste | 130 Mo env. | oui jusqu'au diff R1 BUT (copie de référence) |
-| `build_lot1/etape_*.json` | corpus A, B1, B2 du lot | 870 Mo avec c/ | B2 doublé dans le worktree ; le reste jetable |
-| `build_lot1/c/` | base `eb8f04fe2a56`, fautive (avant le correctif des 7 licences) | | jetable |
-| `anciennes_*.jsonl.gz`, `anciennes_ecarts.json` | sorties brutes de T-ECO-ANCIENNES | 140 Mo | jetable (classement commité) |
-| `acces_*.json` | sorties brutes du test d'accès | 1,3 Mo | jetable (tableau commité) |
-| `ref_main/`, `lot_code/`, `sim/`, `build_ref/`, `sim_c/`, `sim2_c/` | exports de code et bases de simulation | 3,4 Go | jetable |
-| `pytest_tmp/` | répertoire de base de pytest | 2,5 Go | jetable (ménage demandé à Matteo) |
-
-## 7. Après le clear
-
-1. `check_messages`, puis lire cette note et `RAPPORT-lot1.md`.
-2. Mesurer C: avant toute écriture lourde.
-3. Attendre les lignes de Matteo dans ce terminal ; appliquer seulement ce qui est confirmé, dans l'ordre du § 4.
-4. BACKLOG : `docs/couverture/BACKLOG.md` (B117 à B119 mis à jour, B127 à B135 ajoutés), chaque item avec sa mesure.
+- Session du 22/10 au soir : `/tmp/claude-1000/-home-matteo-linux-projets/740352dc-49be-43df-833f-8db40141f892/scratchpad/`
+  (`build_r1but/c/` base 2e84c02478c2 et son manifeste, copie de référence ; `ab_b2fd97/` et `main_src/` copies de code
+  jetables ; `pytest_tmp/` environ 6 Go, jetable ; sondes `sonde_*.py`, `verif_diff.py`, `src_v2_sha.py`).
+- Session d'avant le clear : `/tmp/claude-1000/-home-matteo-linux-projets/a5678d62-fe3a-4958-829e-4a6646bb1240/scratchpad/eco/`
+  (`construire.sh` ; `build_lot1/c2/` base b2fd97f30598, référence du diff R1 BUT ; `acces_avant_main.json`, sortie
+  « avant » du test d'accès).
+- Rien d'indispensable n'y vit seul : la base du lot est dans `data/processed/` du worktree, les mesures retenues sont
+  commitées.
