@@ -4,6 +4,16 @@ Statut : CONTRAT, à décider par Matteo. **Rien n'est codé, la base n'est pas 
 d'origine : l'économie-gestion comme prochain domaine (Matteo, Telegram 13178, 16/10) ; éco et gestion maintenant, le
 droit au domaine suivant (13362, 22/10).
 
+**Corrections du 22/10 (ordre 2026-10-22-1450, lot 1), trouvées en écrivant le code, validées par Jarvis** :
+- l'oracle `classer_psup` manquait 4 doubles licences dont l'intitulé finit par « - » (psup:42878, 23907, 28662,
+  47499) : motif corrigé, coeur 2 800 (et non 2 799), doubles « autre » 30, doubles avec le droit 18 ;
+- « apprentissage : 0 ligne » était faux (instrument aveugle : le jeu apprentissage code sa filière « 2_BUT »,
+  « 6_DCG »... et suffixe « - en apprentissage ») : 5 766 lignes éco, aucune commune avec le fichier principal, dont 175
+  dans le lot 1 (BUT 59, DCG 104, licence Gestion 7, écoles 5), qui entrent par la table A comme en informatique ;
+- « aucune fiche déjà en base ne change de domaine » était faux pour 2 fiches au domaine hérité du corpus v1
+  (`anterieur`) : psup:47248 (double Sciences biomédicales / Économie et gestion, santé) et psup:10451 (AES, data_ia)
+  passent en éco-gestion (décision de Jarvis du 22/10, reco suivie ; T-ECO-RECOUVREMENT les nomme).
+
 Convention de la règle 13 : [V] = mesuré, la trace est citée ; [NV] = non vérifié, à ne pas prendre comme établi ;
 [E] = estimation.
 
@@ -54,14 +64,14 @@ lignes dans Parcoursup 2025) [V, relevé des BTS au 22/10].
 | Licence Économie | `Licence`, Economie | 24 | 1 (sciences_fondamentales) |
 | Licence Gestion | `Licence`, Gestion | 44 | 0 |
 | Licence Économie et gestion | `Licence`, Economie et gestion | 93 | 3 (data_ia, informatique, cyber) |
-| Doubles licences éco ou gestion + autre que droit et maths | intitulé `Double licence - A / B`, un côté éco | 29 (dont 13 avec LEA) | 2 |
+| Doubles licences éco ou gestion + autre que droit et maths | intitulé `Double licence - A / B`, un côté éco | 30 (corrigé le 22/10, était 29) | 2 |
 | BUT | Techniques de commercialisation (86), GEA (81), GACO (22) | 189 | 0 |
 | BTS | MCO 350, CG 336, GPME 277, NDRC 250, SAM 234, CI 169, Banque 61, Assurance 45 | 1 722 | 0 |
 | CPGE | ECG (4 combinaisons, 276), ECT (48), ENS Cachan D2 (17) | 341 | 0 |
 | Écoles de commerce | `Ecole de Commerce` : bac+3 150, bac+5 68, bac+4 38 | 256 | 2 (data_ia) |
 | DCG | `Autre formation`, Diplôme de Comptabilité et de Gestion | 96 | 0 |
 | Grade de licence Dauphine | « Sciences des Organisations » (Paris classique, talents, franco-allemand, Madrid, Londres) | 5 | 0 |
-| **Total coeur** | | **2 799** | **8** |
+| **Total coeur** | | **2 800** (corrigé le 22/10) | **8** |
 
 **Lire les lignes « Licence » avec les doubles** (rapprochement demandé par Jarvis le 22/10) : Parcoursup range une
 double licence sous la filière de sa première mention. Les lignes `fili = Licence` dont `fil_lib_voe_acc` vaut
@@ -73,7 +83,7 @@ en doubles maths ou MIASHS (cas limite, déjà en base), 1 avec le droit (cas li
 Les 8 fiches déjà en base gardent leur raison d'inclusion actuelle (la première règle de la table gagne,
 `src/collect/domaines.py`) : aucune fiche n'est dupliquée ni déplacée [V pour le compte, règle lue dans le code].
 
-Le fichier apprentissage 2025 n'ajoute aucune ligne éco absente du fichier principal [V, `apprentissage_2025.total` = 0].
+~~Le fichier apprentissage 2025 n'ajoute aucune ligne éco absente du fichier principal [V, `apprentissage_2025.total` = 0].~~ **Faux, corrigé le 22/10** : 5 766 lignes éco, toutes absentes du fichier principal (0 `cod_aff_form` commun), dont 4 121 BTS du coeur (lot 2) et, pour le lot 1, BUT 59, DCG 104, licence Gestion 7, écoles 5 [V, `apprentissage_2025` du JSON rejoué].
 
 ### 1.2 MonMaster 2025 (8 167 parcours, sha `1c82acd573e8`) [V]
 
@@ -97,7 +107,7 @@ sont tous absents) [V].
 | AES | 58 licences + 20 masters [V] | **Inclure** | discipline SISE 03 déjà affichée « Économie et gestion », ligne validée par Matteo (11302) dans `data/reference/domaines/affiche_comme.csv` [V] |
 | AEI (administration et échanges internationaux) | 8 licences + 10 masters [V] | **Exclure**, à rouvrir avec le droit | sa discipline SISE 31 n'a qu'un affichage `propose`, non relu [V, `affiche_comme.csv`] |
 | Éco-maths | 11 lignes (10 doubles maths ou MIASHS / éco, 1 licence « Economie, Mathématiques »), **toutes déjà en base** : 7 en sciences_fondamentales, 4 en informatique [V] | **Laisser** | elles ont déjà deux principaux, dont le secteur 62 (éco-gestion) : ex. psup:15246, `dom:sise:sect:01` + `dom:sise:sect:62` [V, table `lien`] |
-| Doubles licences avec le droit | 15 [V] | **Inclure** par la moitié éco | deux principaux (droit et éco) ; le droit pur reste hors base, et la phrase de périmètre doit le dire (section 7, R3) |
+| Doubles licences avec le droit | 18 [V, corrigé le 22/10 : 15 avant] | **Inclure** par la moitié éco | deux principaux (droit et éco) ; le droit pur reste hors base, et la phrase de périmètre doit le dire (section 7, R3) |
 | LAS à majeure éco | 37, déjà en base en `sante` (S02) [V] : 32 sur Économie, Gestion, Économie et gestion (25 + 6 + 1), et 5 sur AES (4) et AEI (1), que la règle compte aussi | **Laisser** | raison d'inclusion santé, majeure en secondaire (décision M2) |
 | ENS Rennes D1 (droit-éco-management) | 19 [V] | **Inclure** avec D2 | voie de prépa ENS en éco ; même public que D2 |
 | Prépas éco hors CPGE (CPES, prépas aux concours d'écoles de commerce, CUPGE commerce) | 9 [V] | **Inclure** en type `autre` | petites, mais ce sont les réponses à « prépa école de commerce » |
@@ -212,7 +222,8 @@ Une case rouge bloque.
 **Contrôles de construction**, chacun avec son témoin rouge (règle 9) :
 - T-ECO-PERIMETRE : chaque ligne du coeur entre, aucune ligne des cas exclus n'entre (compte égal à la mesure du
   22/10, à la ligne près, sur les mêmes bruts).
-- T-ECO-RECOUVREMENT : les 8 fiches déjà en base gardent leur domaine ; aucune fiche ne change de domaine.
+- T-ECO-RECOUVREMENT : les fiches déjà en base gardent leur domaine, sauf psup:47248 et psup:10451 (domaine hérité du
+  corpus v1, corrigé le 22/10), nommées dans un fichier de référence ; une 3e fiche qui change fait échouer.
 - T-ECO-ANCIENNES : sortie des outils identique à l'octet pour toutes les questions d'informatique, maths et santé
   (méthode de l'étape 3 : 27 711 sorties), seuls des ajouts ailleurs.
 - T-PRINCIPAL, T-HIERARCHIE, T-AFFICHAGE étendus aux nouvelles fiches (une fiche sans principal fait échouer).

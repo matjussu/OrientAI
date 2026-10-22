@@ -44,7 +44,26 @@ PREPA_ECO = re.compile(r"Classe préparatoire aux études supérieures - (Scienc
                        r"|Cycle pluridisciplinaire d'Études Supérieures - (Economie|Sciences pour l'ingénieur - Economie)",
                        re.I)
 DAUPHINE_ORGA = re.compile(r"Formation valant grade de licence - Sciences des Organisations", re.I)
-DOUBLE = re.compile(r"^Double licence - (.+?) / (.+?)(?: - |$)")
+# Correction du 22/10 (ordre 2026-10-22-1450) : un intitulé peut finir par « - » sans suite (« Double licence - Droit /
+# Economie et gestion - ») ; l'ancien motif `(?: - |$)` lisait alors la 2e mention « Economie et gestion - » et manquait
+# 4 doubles (psup:42878, 23907, 28662, 47499).
+DOUBLE = re.compile(r"^Double licence - (.+?) / (.+?)(?: -(?: |$)|$)")
+# Jeu apprentissage : filière agrégée recodée (« 2_BUT », « 6_DCG »...) et suffixe « - en apprentissage » sur la filière
+# détaillée. Correction du 22/10 : l'ancienne lecture appliquait `classer_psup` aux lignes brutes et rendait 0 sans le
+# voir (aucune ligne n'a `fili` égal à « BUT » ou « Licence » dans ce jeu). Recodage repris de src/collect/alternance.py
+# (FILI_APPRENTISSAGE, autre filière -> « Autre formation ») ; une licence de ce jeu (« 10_Autres », filière « Licence -
+# ... ») est relue comme une licence.
+FILI_APPRENTISSAGE = {"1_BTS": "BTS", "2_BUT": "BUT"}
+SUFFIXE_APP = re.compile(r"\s*-\s*en apprentissage\s*$", re.I)
+
+
+def ligne_apprentissage(x: dict) -> dict:
+    fili = FILI_APPRENTISSAGE.get(x["fili"], "Autre formation")
+    if fili == "Autre formation" and (x["form_lib_voe_acc"] or "").startswith("Licence - "):
+        fili = "Licence"
+    if fili == "Autre formation" and (x["form_lib_voe_acc"] or "") == "Formation des écoles de commerce et de management":
+        fili = "Ecole de Commerce"
+    return {**x, "fili": fili, "fil_lib_voe_acc": SUFFIXE_APP.sub("", x["fil_lib_voe_acc"] or "")}
 MENTIONS_ECO = {"Economie", "Gestion", "Economie et gestion"}
 MIASHS = re.compile(r"appliquées aux sciences humaines", re.I)
 
@@ -170,12 +189,17 @@ def main(racine: Path, base: Path) -> None:
     app = lire_csv(racine / "parcoursup_apprentissage_2025.csv")
     ids_psup = {x["cod_aff_form"] for x in psup}
     ca = collections.Counter()
+    ids_app = []
     for x in app:
-        c = classer_psup(x)
+        c = classer_psup(ligne_apprentissage(x))
         if c and x["cod_aff_form"] not in ids_psup:
             ca[f"{c[0]} ({c[1]})"] += 1
+            if not c[0].startswith("bts"):   # les BTS (lot 2) sont comptés, pas listés
+                ids_app.append([x["cod_aff_form"], c[0], c[1]])
     out["apprentissage_2025"] = {"lignes_eco_absentes_du_principal": dict(sorted(ca.items())),
-                                 "total": sum(ca.values())}
+                                 "total": sum(ca.values()),
+                                 "cod_aff_form_communs_avec_le_principal": sum(1 for x in app if x["cod_aff_form"] in ids_psup),
+                                 "lignes": ids_app}
 
     # MonMaster 2025
     mm = json.loads((racine / "monmaster_2025.json").read_text(encoding="utf-8"))
