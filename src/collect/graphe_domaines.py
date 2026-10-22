@@ -564,6 +564,16 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         # Un rattachement d'affichage passé « valide » dans la base sans que sa ligne de référence le soit.
         con.execute("UPDATE lien SET statut = 'valide', relu_par = 'sabotage', relu_le = '2026-10-03' WHERE rowid = "
                     "(SELECT min(rowid) FROM lien WHERE nature = 'affiche_comme' AND statut = 'propose')")
+    elif nom == "rangement_eco_sans_principal":
+        # Lot 1 éco-gestion : T-PRINCIPAL sur une fiche du domaine (la première école de commerce, règle EG-ECOLE).
+        de = un("SELECT f.id FROM formation f WHERE f.domaine_regle = 'E06' ORDER BY f.id")[0]
+        con.execute("DELETE FROM lien WHERE de = ? AND nature = 'rangee_dans' AND role = 'principal'", (de,))
+    elif nom == "rangement_eco_orphelin":
+        # Lot 1 éco-gestion : T-HIERARCHIE, le groupe NSF 314 (rangement du DCG) détaché de son sous-domaine.
+        con.execute("DELETE FROM lien WHERE de = 'dom:nsf:grp:314' AND nature = 'sous_domaine_de'")
+    elif nom == "rangement_eco_sans_affichage":
+        # Lot 1 éco-gestion : T-AFFICHAGE, plus aucun poste n'est affiché « Économie et gestion ».
+        con.execute("DELETE FROM lien WHERE nature = 'affiche_comme' AND vers = 'dom:aff:eco_gestion'")
     elif nom == "rangement_nature":
         con.execute("UPDATE lien SET vers = 'dom:aff:info' WHERE rowid = (SELECT min(rowid) FROM lien "
                     "WHERE nature = 'rangee_dans' AND role = 'principal')")

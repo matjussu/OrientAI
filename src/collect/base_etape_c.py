@@ -33,7 +33,8 @@ from zoneinfo import ZoneInfo
 from src.base_c import (
     ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
 )
-from src.collect import graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_insertion_nationale, graphe_metiers
+from src.collect import (controles_eco, graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_insertion_nationale,
+                         graphe_metiers)
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.valeur_sourcee import SOURCES_LUES
@@ -105,6 +106,8 @@ SABOTAGES = {
     "concordance_valeur": "un chiffre de page publique modifié (+1) : candidats ayant postulé de psup:7596",
     "b31_prefixe_partout": "B31 : les règles de type sur l'intitulé passent en tête (798 PASS et LAS deviennent licence)",
     "sante_bloc_h4_seul": "lot PASS/LAS : bloc « Accès santé » lu sur le titre h4 seul (64 pages perdues au 10/10)",
+    # Lot 1 éco-gestion (ordre 2026-10-22-1450) : src.collect.controles_eco.
+    **controles_eco.SABOTAGES,
 }
 
 # Noms officiels des enveloppes d'insertion du corpus (contrat B v1.2) : InserJeunes (lycée pro, BTS) et
@@ -1231,7 +1234,10 @@ def main(argv: list[str] | None = None) -> int:
             refs = graphe_debouches.References.charger()
         if sabotage_socle:
             graphe_debouches.saboter(con, sabotage_socle)
+        if sabotage in controles_eco.SABOTAGES:
+            controles_eco.saboter(con, sabotage)
         fautes, alarmes = graphe_debouches.controler(con, refs)
+        fautes.update(controles_eco.controler(con))                            # lot 1 éco-gestion
         fautes.update({k: v[:5] for k, v in c.fautes_lot.items() if v})       # lot PASS/LAS : B31, bloc santé
         alarmes = constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + metiers.alarmes + alarmes
         if not refs.derive:

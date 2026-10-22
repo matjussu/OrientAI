@@ -102,6 +102,10 @@ SABOTAGES = {
     "rangement_secondaire_egal": "un secondaire qui s'affiche comme le principal de la même formation",
     "rangement_nature": "un rangement principal qui pointe vers un libellé d'affichage au lieu d'un poste officiel",
     "rangement_relu_sans_regle": "un rattachement d'affichage passé valide sans sa ligne de référence (plan M2, 1.1)",
+    # Lot 1 éco-gestion (ordre 2026-10-22-1450) : T-PRINCIPAL, T-HIERARCHIE, T-AFFICHAGE vus rougir sur le domaine.
+    "rangement_eco_sans_principal": "une école de commerce sans rangement principal",
+    "rangement_eco_orphelin": "le groupe NSF 314 (DCG) détaché de son sous-domaine",
+    "rangement_eco_sans_affichage": "plus aucun poste n'est affiché « Économie et gestion »",
     # Fil des maths (contrat v1.5, section 17 ; src.collect.graphe_fil_maths).
     "fil_statut": "S5 étendu aux liens : la vue lien_lu rend aussi les liens propose",
     "fil_licence": "S15 étendu aux liens : la source de l'annexe « non établie » rendue par lien_lu",
