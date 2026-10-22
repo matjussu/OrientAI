@@ -63,6 +63,13 @@ lignes dans Parcoursup 2025) [V, relevé des BTS au 22/10].
 | Grade de licence Dauphine | « Sciences des Organisations » (Paris classique, talents, franco-allemand, Madrid, Londres) | 5 | 0 |
 | **Total coeur** | | **2 799** | **8** |
 
+**Lire les lignes « Licence » avec les doubles** (rapprochement demandé par Jarvis le 22/10) : Parcoursup range une
+double licence sous la filière de sa première mention. Les lignes `fili = Licence` dont `fil_lib_voe_acc` vaut
+Economie, Gestion ou Economie et gestion sont 177 ; 161 sont des licences simples (24 + 44 + 93) et 16 sont des
+doubles (intitulé `Double licence - A / B`), comptées dans leur ligne de double : 9 en « autre que droit et maths », 6
+en doubles maths ou MIASHS (cas limite, déjà en base), 1 avec le droit (cas limite) [V, `classer_psup` rejoué sur les
+177 lignes, cod_aff_form listés dans l'échange avec Jarvis]. Aucune ligne n'est perdue.
+
 Les 8 fiches déjà en base gardent leur raison d'inclusion actuelle (la première règle de la table gagne,
 `src/collect/domaines.py`) : aucune fiche n'est dupliquée ni déplacée [V pour le compte, règle lue dans le code].
 
@@ -91,7 +98,7 @@ sont tous absents) [V].
 | AEI (administration et échanges internationaux) | 8 licences + 10 masters [V] | **Exclure**, à rouvrir avec le droit | sa discipline SISE 31 n'a qu'un affichage `propose`, non relu [V, `affiche_comme.csv`] |
 | Éco-maths | 11 lignes (10 doubles maths ou MIASHS / éco, 1 licence « Economie, Mathématiques »), **toutes déjà en base** : 7 en sciences_fondamentales, 4 en informatique [V] | **Laisser** | elles ont déjà deux principaux, dont le secteur 62 (éco-gestion) : ex. psup:15246, `dom:sise:sect:01` + `dom:sise:sect:62` [V, table `lien`] |
 | Doubles licences avec le droit | 15 [V] | **Inclure** par la moitié éco | deux principaux (droit et éco) ; le droit pur reste hors base, et la phrase de périmètre doit le dire (section 7, R3) |
-| LAS à majeure éco | 37, déjà en base en `sante` (S02) [V] | **Laisser** | raison d'inclusion santé, majeure en secondaire (décision M2) |
+| LAS à majeure éco | 37, déjà en base en `sante` (S02) [V] : 32 sur Économie, Gestion, Économie et gestion (25 + 6 + 1), et 5 sur AES (4) et AEI (1), que la règle compte aussi | **Laisser** | raison d'inclusion santé, majeure en secondaire (décision M2) |
 | ENS Rennes D1 (droit-éco-management) | 19 [V] | **Inclure** avec D2 | voie de prépa ENS en éco ; même public que D2 |
 | Prépas éco hors CPGE (CPES, prépas aux concours d'écoles de commerce, CUPGE commerce) | 9 [V] | **Inclure** en type `autre` | petites, mais ce sont les réponses à « prépa école de commerce » |
 | BUT Management de la logistique et des transports | 24 [V] | **Exclure** | logistique, pas gestion d'entreprise |
