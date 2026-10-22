@@ -90,7 +90,9 @@ SABOTAGES = ("fraction_laisse_passer", "fraction_sans_notion", "intro_ignoree", 
              "predecesseur_portee_paragraphe", "cs_mention_ignoree", "relies_fige", "refus_generique",
              "comptes_non_controles", "prepa_sans_dispersion", "cs_sans_acces", "separateurs_laisses",
              "limite_redite", "periode_a_la_ligne", "motif_lecture_ignore",
-             "absence_valeur_laisse_passer")
+             "absence_valeur_laisse_passer",
+             # Lot 1 éco-gestion (ordre 2026-10-22-1450) : les voies de prépa éco ne sont plus reconnues (B118).
+             "prepa_eco_ignoree", "dcg_mention_ignoree", "perimetre_fige", "perimetre_sans_droit")
 REECRITURE = ("Ces chiffres ne sont dans aucun résultat d'outil de cette conversation : {liste}. Retire-les, ou "
               "appelle l'outil qui les donne.")
 REECRITURE_LIBELLE = "Ces chiffres sont mal nommés ; l'outil les nomme ainsi, reprends ce nom : {liste}."

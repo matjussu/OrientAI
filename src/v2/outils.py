@@ -301,7 +301,7 @@ class ChercherFormationsFil(ChercherFormations):
 
 
 class ChercherMastersFil(ChercherMasters):
-    """Masters MonMaster (informatique et maths) qui passent tous les filtres."""
+    """Masters MonMaster de la base qui passent tous les filtres."""
     domaines: list[DomaineCle] | None = Field(None, description=DESCRIPTION_DOMAINES)
 
 
@@ -575,6 +575,10 @@ class Outils:
         self.metiers_v06 = False
         self.cs_filiere: dict[str, str] = {}               # B26 : fiche CS -> sa filière (activer_metiers)
         self.filieres_cs: dict[str, frozenset] = {}         # B26, M3 : filière de CS -> ses mots
+        # Lot 1 éco-gestion (B119) : périmètre calculé depuis la base, en v2n seulement (activer_perimetre) ; avant, la
+        # phrase figée d'une recherche vide.
+        self.perimetre = None
+        self.perimetre_vide = PERIMETRE_VIDE
         b.fermer()
         if fil:
             self.activer_fil()
@@ -596,6 +600,29 @@ class Outils:
         finally:
             b.fermer()
         self.fil = True
+
+    def activer_perimetre(self) -> None:
+        """v2n (lot 1 éco-gestion, B119) : phrase de périmètre et note des domaines non couverts, tirées de la base."""
+        from src.v2.perimetre import Perimetre
+        b = bc.Base.ouvrir(self.chemin)
+        try:
+            self.perimetre = Perimetre.depuis_base(b.con)
+        finally:
+            b.fermer()
+        self.perimetre_vide = self.perimetre.phrase_vide()
+
+    def _note_perimetre(self, nom: str, params) -> str | None:
+        """R3 (contrat éco-gestion) : une recherche qui nomme un domaine non couvert (« licence de droit ») reçoit une
+        note ; ses résultats, s'il y en a, sont des fiches rangées aussi dans un domaine couvert (doubles licences)."""
+        if self.perimetre is None or nom not in ("chercher_formations", "chercher_masters", "trouver_formation"):
+            return None
+        demande = " ".join(str(x) for x in (getattr(params, "intitule_contient", None),
+                                            getattr(params, "mention_contient", None), getattr(params, "texte", None),
+                                            *(getattr(params, "filieres", None) or [])) if x)
+        cles = [*self.perimetre.nommes(demande),
+                *[d for d in (getattr(params, "domaines", None) or []) if d in self.perimetre.non_couverts]]
+        cles = list(dict.fromkeys(cles))
+        return self.perimetre.note(cles) if cles else None
 
     def activer_lot_v2(self) -> None:
         """v2j : chercher_connaissance accepte le thème T0 (fiche de Claire)."""
@@ -695,9 +722,13 @@ class Outils:
         try:
             if nom == "chercher_connaissance":
                 return self.chercher_connaissance(params, etat, embed)
-            return getattr(self, nom)(params, etat)
+            r = getattr(self, nom)(params, etat)
         except bc.FiltreInvalide as e:
-            return Resultat(texte=f"erreur : {e}", erreur="filtre_invalide")
+            r = Resultat(texte=f"erreur : {e}", erreur="filtre_invalide")
+        note = self._note_perimetre(nom, params)
+        if note:
+            r.texte = f"{r.texte}\n{note}"
+        return r
 
     # résolution de communes (noms ou codes INSEE)
     def _commune(self, nom: str, departement: str | None = None) -> str:
@@ -742,7 +773,7 @@ class Outils:
                           + (" : " + " ; ".join(chiffres) if chiffres else ""))
             valeurs += _valeurs_structurees(it["id"], it["valeurs"], self.libelles)
         if res["nb_resultats"] == 0:
-            entete.append(PERIMETRE_VIDE)
+            entete.append(self.perimetre_vide)
         texte = "\n".join(entete + lignes + ([f._legende(sources)] if sources else []))
         meta = {k: res[k] for k in ("nb_resultats", "tronque", "limite", "ecartees_non_disponible")} | {"filtres": ap}
         meta |= {k: res[k] for k in ("filieres_depliees", "par_type") if res.get(k)}
@@ -811,11 +842,26 @@ class Outils:
         if not self.metiers_v06 or not p.intitule_contient or sabotage() == "prepa_mentions_ignorees":
             return None
         voie = pp.voie_demandee(p.intitule_contient)
+        if voie is None and p.types and set(p.types) <= {"cpge", "cupge"}:
+            # Lot 1 éco-gestion : le type demandé dit déjà la prépa (« D2 » avec types = cpge).
+            voie = pp.voie_demandee(f"prépa {p.intitule_contient}")
         n = pp._norme(p.intitule_contient)          # pas `normaliser`, qui coupe « mp2i » en « mp 2 i »
         if voie in ("MPSI", "MP2I"):
             if n == voie.lower():                   # le sigle lui-même : la recherche d'avant, inchangée
                 return None
             maj = {"intitule_contient": voie, "types": p.types or ["cpge"]}
+        elif voie in ("ECG", "ECT", "D1", "D2"):
+            # Lot 1 éco-gestion (B118) : la voie éco lue comme les fiches l'écrivent (« CPGE - ECG - ... », « CPGE - ENS
+            # Rennes D1 »). Mesure du 22/10 (test d'accès) : « prépa ECG » rendait 20 prépas dont 4 ECG.
+            motif = {"D1": "ENS Rennes D1", "D2": "ENS Cachan D2"}.get(voie, voie)
+            if n == motif.lower():                  # le motif lui-même : la recherche d'avant, inchangée
+                return None
+            maj = {"intitule_contient": motif, "types": p.types or ["cpge"]}
+        elif voie == "ECO":
+            # « prépa éco », « prépa école de commerce » : les prépas rangées en économie et gestion.
+            maj = {"intitule_contient": None, "types": p.types or ["cpge", "cupge"]}
+            if not getattr(p, "domaines", None):
+                maj["domaines"] = ["eco_gestion"]
         elif voie in ("CPGE", "CUPGE"):
             maj = {"intitule_contient": None, "types": p.types or (["cupge"] if voie == "CUPGE" else ["cpge", "cupge"])}
             dom = [d for d, m in (("maths", r"\bmath"), ("info", r"\binfo")) if re.search(m, n)]
@@ -959,8 +1005,8 @@ class Outils:
             r.texte = (note_filiere or sante[2]) + "\n" + r.texte
         secondaires = self._prepas_secondaires(p, kw, res) or self._las_secondaires(p, kw, res)
         if secondaires:
-            r.texte = r.texte.replace(PERIMETRE_VIDE, secondaires + "\n" + PERIMETRE_VIDE, 1) \
-                if PERIMETRE_VIDE in r.texte else r.texte + "\n" + secondaires
+            r.texte = r.texte.replace(self.perimetre_vide, secondaires + "\n" + self.perimetre_vide, 1) \
+                if self.perimetre_vide in r.texte else r.texte + "\n" + secondaires
         return r
 
     def _compter_cs(self, filiere: str, kw: dict) -> int:
@@ -994,8 +1040,8 @@ class Outils:
         # Lot ménage, M3 (go de Matteo 11956) : sur un résultat vide, la ligne passe avant la consigne d'élargir. Mesure
         # du 09/10 (MESURE-t3-b33-b34-m3.md) : au témoin de prod « Il y a un BTS en services numériques aux
         # organisations ? », la ligne venait après « Élargis ou reformule » et le modèle a élargi vers le BTS SIO.
-        if PERIMETRE_VIDE in r.texte and not apres:
-            r.texte = r.texte.replace(PERIMETRE_VIDE, "\n".join(lignes) + "\n" + PERIMETRE_VIDE, 1)
+        if self.perimetre_vide in r.texte and not apres:
+            r.texte = r.texte.replace(self.perimetre_vide, "\n".join(lignes) + "\n" + self.perimetre_vide, 1)
         else:
             r.texte = "\n".join([r.texte, *lignes])
         r.meta["cs_voisins"] = len(lignes)
@@ -1496,7 +1542,7 @@ class Outils:
             return self._avec_cs_voisins(
                 Resultat(texte=(sante[2] + "\n" if sante else "") + self._las_sur_place(sante, distance)
                          + f"aucune formation ne correspond à {p.texte!r} ; établissements proches : {proches}. "
-                         + PERIMETRE_VIDE, meta=meta), p.types, None, p.texte, voisins)
+                         + self.perimetre_vide, meta=meta), p.types, None, p.texte, voisins)
         # B23, correctif 1 (go de Matteo 11860) : une recherche tronquée ne dit plus son nombre de candidats. Il compte
         # aussi les correspondances partielles, et il était lu comme un compte de formations (« ma base recense 985 BTS
         # SIO » pour 416 au meilleur score ; docs/couverture/b23/RESULTAT-b23.md). Non tronquée, N = les montrés.

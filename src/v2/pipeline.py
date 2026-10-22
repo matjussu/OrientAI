@@ -623,7 +623,10 @@ class Pipeline:
 
     def _cerveau(self, message: str, etat: EtatConversation, eleve, trace: dict,
                  on_etape: Callable[[dict], None] | None, historique: list[dict]) -> str:
-        systeme = prompts.systeme(etat.profil.pour_le_modele(), self.prompt)
+        # v8 (lot 1 éco-gestion, B119) : la phrase de périmètre vient des outils, calculée depuis la base.
+        perimetre = getattr(self.outils, "perimetre", None)
+        systeme = prompts.systeme(etat.profil.pour_le_modele(), self.prompt,
+                                  perimetre.phrase() if perimetre is not None else None)
         if self.date_du_jour is not None:
             jour = self.date_du_jour()
             trace["date_du_jour"] = jour.isoformat()

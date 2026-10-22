@@ -1,0 +1,100 @@
+"""Phrase de périmètre calculée depuis la base (lot 1 éco-gestion, ordre 2026-10-22-1450, B119 ; règle de Matteo : par
+mécanisme, pas par micro-correctif du prompt).
+
+Une seule source pour trois sorties : la phrase du prompt (emplacement `{{PERIMETRE}}` de la consigne v8, rempli par
+`prompt.systeme`), la phrase d'une recherche vide (`PERIMETRE_VIDE` de la v2n) et la note d'une recherche qui nomme un
+domaine non couvert. Couvert = un domaine d'affichage relu auquel correspond une raison d'inclusion de la base
+(`formation.domaine`, table `inclusion` de `perimetre.json`) ; non couvert = tout autre libellé d'affichage relu de la
+base, le droit compris. Mesure du 22/10 (test d'accès, base de prod) : la v7.1 disait « maths, informatique, numérique,
+santé » en dur, et une recherche « licence de droit » rendait des doubles licences sans rien dire du droit.
+
+Leviers (`ORIENTIA_SABOTAGE_V2`) : `perimetre_fige` (la phrase de la v7.1, sans l'économie-gestion) ; `perimetre_sans_droit`
+(le droit retiré des non couverts).
+"""
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from dataclasses import dataclass
+from pathlib import Path
+
+REGLES = json.loads(Path(__file__).with_name("perimetre.json").read_text(encoding="utf-8"))
+EMPLACEMENT = "{{PERIMETRE}}"
+# La phrase de la v7.1 (prompt l. 59, PERIMETRE_VIDE de la v2l), rendue par le levier `perimetre_fige`.
+FIGEE = "Tes sources couvrent en détail les maths, l'informatique, le numérique et la santé."
+
+
+def _sabotage() -> str | None:
+    from src.v2.verificateur import _sabotage as sabotage_v2   # registre unique des leviers de la v2
+    return sabotage_v2()
+
+
+def _norme(texte: str) -> str:
+    s = unicodedata.normalize("NFKD", (texte or "").lower()).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", s)).strip()
+
+
+def _liste(morceaux: list[str]) -> str:
+    """« a, b, c, ainsi que d » : « et » apparaît déjà dans plusieurs libellés (« l'économie et la gestion »)."""
+    return morceaux[0] if len(morceaux) == 1 else ", ".join(morceaux[:-1]) + ", ainsi que " + morceaux[-1]
+
+
+@dataclass(frozen=True)
+class Perimetre:
+    couverts: tuple[str, ...]          # clés d'affichage, dans l'ordre d'affichage
+    non_couverts: tuple[str, ...]
+    libelles: dict[str, str]           # clé -> libellé d'affichage relu (noeud dom:aff de la base)
+
+    @classmethod
+    def depuis_base(cls, con) -> "Perimetre":
+        aff = {}
+        for noeud, libelle, attributs in con.execute(
+                "SELECT noeud_id, libelle, attributs_json FROM noeud WHERE noeud_id LIKE 'dom:aff:%'"):
+            a = json.loads(attributs or "{}")
+            if a.get("statut") == "valide":
+                aff[noeud.removeprefix("dom:aff:")] = (libelle, int(a["ordre"]))
+        inclusions = {r[0] for r in con.execute("SELECT DISTINCT domaine FROM formation")}
+        inconnues = inclusions - set(REGLES["inclusion"])
+        if inconnues:
+            raise ValueError(f"perimetre.json : raison d'inclusion sans domaine d'affichage {sorted(inconnues)}")
+        sans_phrase = set(aff) - set(REGLES["phrase"])
+        if sans_phrase:
+            raise ValueError(f"perimetre.json : libellé d'affichage sans forme de phrase {sorted(sans_phrase)}")
+        couverts = {REGLES["inclusion"][d] for d in inclusions}
+        ordre = sorted(aff, key=lambda k: aff[k][1])
+        non_couverts = [k for k in ordre if k not in couverts]
+        if _sabotage() == "perimetre_sans_droit":
+            non_couverts = [k for k in non_couverts if k != "droit"]
+        return cls(tuple(k for k in ordre if k in couverts), tuple(non_couverts), {k: v[0] for k, v in aff.items()})
+
+    def phrase(self) -> str:
+        """La phrase du prompt (emplacement {{PERIMETRE}} de la v8)."""
+        if _sabotage() == "perimetre_fige":
+            return FIGEE
+        txt = f"Tes sources couvrent en détail {_liste([REGLES['phrase'][k] for k in self.couverts])}."
+        if self.non_couverts:
+            txt += (f" Elles ne couvrent pas en détail {_liste([REGLES['phrase'][k] for k in self.non_couverts])} : une "
+                    "fiche de ces domaines que rend une recherche est aussi rangée dans un domaine couvert (une double "
+                    "licence, par exemple), ce n'est pas la liste des formations de ce domaine.")
+        return txt
+
+    def phrase_vide(self) -> str:
+        """`PERIMETRE_VIDE` de la v2n : la phrase d'une recherche qui ne rend rien."""
+        couverts = ("l'informatique, le numérique, la santé et les maths" if _sabotage() == "perimetre_fige"
+                    else _liste([REGLES["phrase"][k] for k in self.couverts]))
+        return (f"0 dans la base ne veut pas dire 0 en réalité : la base couvre en détail {couverts}, et l'apprentissage "
+                "seulement en partie. Élargis ou reformule la recherche ; sinon dis « je n'en trouve pas dans ma base », "
+                "jamais « il n'en existe pas ».")
+
+    def nommes(self, texte: str | None) -> list[str]:
+        """Domaines non couverts dont la demande écrit le libellé relu en entier (« droit », « sport »)."""
+        n = f" {_norme(texte)} "
+        return [k for k in self.non_couverts if f" {_norme(self.libelles[k])} " in n]
+
+    def note(self, cles: list[str]) -> str:
+        """Note d'une recherche qui nomme un domaine non couvert (R3 du contrat éco-gestion)."""
+        noms = _liste([REGLES["phrase"][k] for k in cles])
+        return (f"Domaine non couvert en détail par ma base : {noms}. Une fiche rendue ici qui le porte est aussi rangée "
+                "dans un domaine couvert (une double licence, par exemple) : ce n'est pas la liste des formations de ce "
+                "domaine, et l'absence d'une formation de ce domaine dans ma base ne dit rien de son existence.")

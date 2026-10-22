@@ -24,6 +24,10 @@
   depuis la v7 à l'octet : la cible de 150 à 250 mots remplacée par « complète sur la question posée, brève sur le
   reste », et un principe de recherche en tête de « Tes recherches ») ; décidée par Matteo le 13/10 (Telegram 12368),
   diff relu et validé par Jarvis avec une retouche.
+- v8 : lot 1 éco-gestion, ordre 2026-10-22-1450 (`docs/cerveau/v2/prompt_conseiller_v8.txt`, écrit par
+  `docs/cerveau/v2/v8_depuis_v71.py` depuis la v7.1 à l'octet : la section « Hors des maths, de l'informatique et de la
+  santé » devient « Hors des domaines couverts », et sa phrase vient de l'emplacement {{PERIMETRE}}, rempli par le code
+  depuis la base, `src/v2/perimetre.py`). À valider par Matteo avant tout banc ; son sha256 sera alors figé ici.
 """
 from __future__ import annotations
 
@@ -36,7 +40,7 @@ CHEMINS = {"v0": DOSSIER / "etape3/prompt_conseiller_v0.txt", "v1": DOSSIER / "e
            "v2": DOSSIER / "etape6/prompt_conseiller_v2.txt", "v3": DOSSIER / "etape5/prompt_conseiller_v3.txt",
            "v4": DOSSIER / "forme/prompt_conseiller_v4.txt", "v5": DOSSIER / "metiers/prompt_conseiller_v5.txt",
            "v6": DOSSIER / "metiers/prompt_conseiller_v6.txt", "v7": DOSSIER / "v2/prompt_conseiller_v7.txt",
-           "v7.1": DOSSIER / "v2/prompt_conseiller_v7_1.txt"}
+           "v7.1": DOSSIER / "v2/prompt_conseiller_v7_1.txt", "v8": DOSSIER / "v2/prompt_conseiller_v8.txt"}
 # sha256 du FICHIER validé (octets), celui que Jarvis a comparé à la pièce jointe reçue par Matteo (cmp identique).
 VALIDES = {"v1": "145f0dd5a53c7b91b3393d0c111a795345125aba1a1641dc2559f14943e02352",
            "v2": "7df9873cc206db5eac610608993a4759947f9e3edf1a414a351caf4c83a7fde6",
@@ -82,6 +86,16 @@ def note_date(jour) -> str:
             f"rentrée {rentree}.")
 
 
-def systeme(profil: dict, version: str = "v1") -> str:
+EMPLACEMENT_PERIMETRE = "{{PERIMETRE}}"
+
+
+def systeme(profil: dict, version: str = "v1", perimetre: str | None = None) -> str:
+    """v8 : `perimetre` remplit l'emplacement {{PERIMETRE}} (phrase calculée depuis la base) ; un prompt qui porte
+    l'emplacement refuse de se rendre sans elle, et une phrase donnée à un prompt sans emplacement est refusée aussi."""
     bloc = json.dumps(profil, ensure_ascii=False) if profil else "(vide : l'élève n'a encore rien dit de lui)"
-    return f"{TEXTES[version]}\n\nProfil de l'élève, tel qu'enregistré dans cette conversation : {bloc}"
+    texte = TEXTES[version]
+    if (EMPLACEMENT_PERIMETRE in texte) != (perimetre is not None):
+        raise ValueError(f"prompt {version} : emplacement du périmètre et phrase de périmètre ne vont pas ensemble")
+    if perimetre is not None:
+        texte = texte.replace(EMPLACEMENT_PERIMETRE, perimetre)
+    return f"{texte}\n\nProfil de l'élève, tel qu'enregistré dans cette conversation : {bloc}"

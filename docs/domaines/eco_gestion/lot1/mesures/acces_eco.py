@@ -23,9 +23,9 @@ def ids(sql, *a):
 
 
 def premier(sql, *a):
+    """Le plus petit id de la catégorie ; None sur une base qui ne l'a pas (mesure « avant », base de prod)."""
     r = con.execute(sql + " ORDER BY id LIMIT 1", a).fetchone()
-    assert r, sql
-    return r[0]
+    return r[0] if r else None
 
 
 CAT = {
@@ -37,6 +37,9 @@ CAT = {
     "Dauphine": ids("SELECT id FROM formation WHERE domaine_regle='E08'"),
     "prépa éco": ids("SELECT id FROM formation WHERE domaine_regle='E09'"),
     "master éco": ids("SELECT id FROM formation WHERE type='master' AND domaine='eco_gestion'"),
+    # « AES » nu désigne aussi bien la licence que le master de cette mention.
+    "AES": ids("SELECT id FROM formation WHERE filiere IN ('Administration économique et sociale', "
+               "'ADMINISTRATION ECONOMIQUE ET SOCIALE')"),
 }
 T = {  # témoins, un par catégorie, tirés de la base
     "lic_eco": premier("SELECT id FROM formation WHERE domaine_regle='E02' AND filiere='Economie' AND espace='psup'"),
@@ -56,6 +59,8 @@ T = {  # témoins, un par catégorie, tirés de la base
 o = Outils(chemin_base=base, conversation=True, fil=True)
 o.activer_metiers(v06=True)
 o.activer_lot_v2()
+if hasattr(o, "activer_perimetre"):      # v2n ; le code de main (mesure « avant ») ne l'a pas
+    o.activer_perimetre()
 
 C = []
 def cas(typ, form, outil, args, vise):
@@ -67,7 +72,9 @@ for nom, sigle, mention, t in (("licence d'économie", "licence éco", "Économi
                                ("licence administration économique et sociale", "AES", "Administration économique et sociale", "lic_aes")):
     cas(nom, "nom complet", "chercher_formations", {"intitule_contient": nom.replace("licence d'", "").replace("licence de ", "").replace("licence ", "")}, "licence éco")
     cas(nom, "type + domaine", "chercher_formations", {"types": ["licence"], "domaines": ["eco_gestion"]}, "licence éco")
-    cas(nom, "sigle", "trouver_formation", {"texte": sigle}, "licence éco")
+    cas(nom, "sigle", "trouver_formation", {"texte": sigle}, "licence éco" if sigle != "AES" else "AES")
+    if sigle == "AES":
+        cas(nom, "« licence AES »", "trouver_formation", {"texte": "licence AES"}, "licence éco")
     cas(nom, "nom complet", "trouver_formation", {"texte": nom}, "licence éco")
     cas(nom, "« c'est quoi » (fiche)", "lire_fiche", {"id": T[t], "detail": True}, "licence éco")
     cas(nom, "« ça mène où » (mention)", "metiers", {"mention": f"licence {mention}"}, None)
@@ -99,6 +106,8 @@ for nom, sigle, t in (("classe préparatoire économique et commerciale ECG", "p
     if t:
         cas(nom, "« c'est quoi » (fiche)", "lire_fiche", {"id": T[t], "detail": True}, "CPGE éco")
 cas("prépa école de commerce", "nom courant", "chercher_formations", {"intitule_contient": "prépa école de commerce"}, "CPGE éco")
+cas("prépa école de commerce", "« prépa éco »", "chercher_formations", {"intitule_contient": "prépa éco"}, "CPGE éco")
+cas("classe préparatoire économique et commerciale ECG", "« prépa ECG ça mène où » (témoin B118)", "metiers", {"mention": "prépa ECG"}, None)
 cas("prépa école de commerce", "nom courant", "trouver_formation", {"texte": "prépa école de commerce"}, "CPGE éco")
 # Écoles de commerce
 cas("école de commerce", "nom courant", "chercher_formations", {"intitule_contient": "école de commerce"}, "école")
@@ -117,6 +126,7 @@ cas("DCG", "« c'est quoi » (fiche)", "lire_fiche", {"id": T["dcg"], "detail": 
 cas("DCG", "« ça mène où » (mention)", "metiers", {"mention": "DCG"}, None)
 cas("DCG", "« ça mène où » (fiche)", "metiers", {"id": T["dcg"]}, None)
 cas("DCG", "« expert-comptable » (métier)", "metiers", {"metier": "expert-comptable"}, None)
+cas("DCG", "« et après » (DSCG)", "metiers", {"mention": "DSCG"}, None)
 # Dauphine
 cas("Dauphine", "nom", "chercher_formations", {"intitule_contient": "sciences des organisations"}, "Dauphine")
 cas("Dauphine", "établissement", "trouver_formation", {"texte": "Dauphine sciences des organisations"}, "Dauphine")
@@ -138,6 +148,8 @@ cas("droit (hors périmètre)", "« licence de droit »", "trouver_formation", {
 cas("droit (hors périmètre)", "« avocat » (métier)", "metiers", {"metier": "avocat"}, None)
 
 out = []
+NON_JOUES = [c for c in C if "id" in c[3] and c[3]["id"] is None]   # témoin absent de cette base (mesure « avant »)
+C = [c for c in C if c not in NON_JOUES]
 for typ, form, outil, args, vise in C:
     try:
         r = o.executer(outil, json.dumps(args, ensure_ascii=False), EtatConversation())
@@ -147,9 +159,14 @@ for typ, form, outil, args, vise in C:
     rendus = set(re.findall(r"(?:psup|psup_app|mm):[0-9A-Z]+", t))
     out.append({"type": typ, "formulation": form, "outil": outil, "arguments": args, "vise": vise, "erreur": err,
                 "fiches_rendues": len(rendus), "du_type_vise": len(rendus & CAT[vise]) if vise else None,
+                # Témoin B118 : la chaîne des voies scientifiques donnée à une prépa éco.
+                "dit_voies_scientifiques": bool(re.search(r"étoilées|MP\*|X-ENS|Mines-Ponts|voies scientifiques", t)),
+                "note_domaine_non_couvert": "Domaine non couvert en détail" in t,
+                "pas_encore_relie": "pas encore relié" in t,
                 "debut": t[:400], "texte": t})
 json.dump({"code": mod.__file__.replace(racine, "<racine>"), "base": base, "temoins": T,
-           "categories": {k: len(v) for k, v in CAT.items()}, "cas": out},
+           "categories": {k: len(v) for k, v in CAT.items()}, "cas": out,
+           "non_joues": [{"type": c[0], "formulation": c[1], "outil": c[2]} for c in NON_JOUES]},
           open(sortie, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print({k: len(v) for k, v in CAT.items()}, T)
 for x in out:
