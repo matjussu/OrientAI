@@ -113,8 +113,10 @@ délais, pas les réponses. Le code de la v2l : `git archive` de main b6e512e1 s
 
 **Lecture, écrite avant.** E = tours à l'échéance sur les tours visés, sommés sur les deux passes.
 - **Délais non imputables à la v2p** : E(v2p) au plus E(v2l) + 1. Le point dur est alors relu sans les tours en
-  échéance de la v2p au banc (D1 recalculé sans eux, D8 tenu, K relu sur le tour rejoué par la v2p sans échéance s'il
-  existe), et le verdict suit cette relecture, publiée avec la lecture d'origine.
+  échéance de la v2p au banc, **sur le même ensemble de tours des deux côtés** (amendement de Jarvis du 26/10) : les
+  tours retirés de la v2p sont retirés aussi de la v2l pour D1a et D1b, et l'effectif comparé est publié (par exemple
+  « 59 - n tours ») ; D8 tenu ; K relu sur le tour rejoué par la v2p sans échéance s'il existe. Le verdict suit cette
+  relecture, publiée avec la lecture d'origine.
 - **Délais imputables** : E(v2p) au moins E(v2l) + 3 : échec confirmé.
 - **Entre les deux** : non concluant, Matteo tranche.
 Limite, dite avant : deux passes sur peu de tours ; un écart de 1 ou 2 échéances est dans le bruit (diagnostic v2m,
@@ -131,7 +133,8 @@ rejoué sans go.
 
 ## 8. Déroulé
 
-1. Go de Jarvis sur ce texte (go du banc : Matteo 13542-13543).
+1. Go : Matteo 13542-13543 (banc), 13553 (banc éco chez Mistral) ; texte relu et validé par Jarvis le 26/10 (relecture de
+   ce80bf6f), avec l'amendement de la section 6 (mêmes tours des deux côtés), 2 passes et v2l sur l'éco pour les délais validés.
 2. Copie dans `results/multiversion/<date du go>_recette_v2p/` avec les références à l'octet et le lanceur éco ; commit et
    push AVANT le premier appel ; C: au-dessus de 10 Go (seuil de la génération, décision de Jarvis du 26/10).
 3. Génération sous `railway run ... env ORIENTIA_CERVEAU=mistral ORIENTIA_BASE_C_PATH=<base v2p> ORIENTIA_V2_VERSION=v2p
