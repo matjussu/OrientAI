@@ -88,6 +88,11 @@ SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "eti
 # jetons coupent 5,5 % des rédactions du vertical v2l (6/109) et 6,9 % en v2n (7/102), 0 à 1,5 % des appels de recherche,
 # aucun appel du lot v2 ; la queue seulement (rédaction médiane : 3 428 et 3 956 jetons).
 PLAFOND_SORTIE = 12_000
+# L3 ÉTEINT (décision de Jarvis du 26/10, après le banc vertical de la v2o, `results/multiversion/2026-10-26_recette_v2o/
+# point_etape_vertical.json`) : chez Mistral, 11 des 16 échéances venaient du plafond (11 appels coupés après 31 à 88 s,
+# 5 replis sur 6 coupés à leur tour : couper jette le raisonnement déjà attendu, et `low` y raisonne autant). Le code et
+# ses tests restent ; la v2o ne pose plus de plafond tant que ce drapeau est faux. BACKLOG B149.
+PLAFOND_ACTIF = False
 # Repli : le même appel rejoué une fois, `reasoning_effort="low"`, sans outils dès qu'une recherche a été exécutée dans
 # le tour. Chez Scaleway, `low` n'écrit aucun raisonnement (Q5 du 26/10 : repli en 4,4 s, un seul cas mesuré) ; chez
 # Mistral, `low` raisonne autant que le défaut et `none` est refusé (docs/vitesse/lot1/sondes/repli_mistral.json, 26/10 :

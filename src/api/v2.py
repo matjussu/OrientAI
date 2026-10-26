@@ -181,7 +181,9 @@ ATTENDU_V2L = {**ATTENDU_V2K, "src_v2_sha": "d10e3f72768e", "prompt_fichier_sha"
 # (La v2l servie depuis le 13/10 à 22h40 ; ce code ne la sert plus.)
 # Empreintes de la v2o (lot vitesse) : prompt, base et corpus de la v2l ; code relevé le 26/10 sur le code du lot
 # (`sha_src_v2()`), avant le banc. À relever de nouveau si `src/v2` change encore.
-ATTENDU_V2O = {**ATTENDU_V2L, "src_v2_sha": "5da9d893b4fe"}
+# Banc vertical du 26/10 joué sur 5da9d893b4fe (L3 allumé) : échec sur D8. L3 éteint ensuite (PLAFOND_ACTIF), code relevé
+# de nouveau : 0e6125b541dd (la v2o « L2 seule » du rejeu ciblé).
+ATTENDU_V2O = {**ATTENDU_V2L, "src_v2_sha": "0e6125b541dd"}
 ATTENDU = ATTENDU_V2O   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
@@ -210,7 +212,8 @@ def avec_lot_v2() -> bool:
 
 
 def avec_vitesse() -> bool:
-    """v2o (lot vitesse) : liste d'outils compactée (L2) et plafond de sortie par appel avec repli (L3)."""
+    """v2o (lot vitesse) : liste d'outils compactée (L2) ; le plafond avec repli (L3) seulement si `PLAFOND_ACTIF`
+    (éteint depuis le banc du 26/10)."""
     return VERSION == "v2o"
 
 
@@ -323,7 +326,7 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], 
 
     from src.api import cerveau
     from src.eval.multiversion.comptage import ClientCompte
-    from src.v2.pipeline import ECHEANCE_S, MODELE, PLAFOND_SORTIE, SERVEUR, TIMEOUT_MS, Pipeline
+    from src.v2.pipeline import ECHEANCE_S, MODELE, PLAFOND_ACTIF, PLAFOND_SORTIE, SERVEUR, TIMEOUT_MS, Pipeline
 
     cle = os.environ.get("MISTRAL_API_KEY")
     if not cle:
@@ -343,7 +346,7 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], 
                                 sources_par_lien=avec_sources_par_lien(), routeur_v2j=avec_lot_v2(),
                                 lecture_office=avec_lot_v2(), date_du_jour=horloge_date(),
                                 modele=cerveau.MODELE_SCALEWAY if scaleway else MODELE, compact=avec_vitesse(),
-                                plafond_sortie=PLAFOND_SORTIE if avec_vitesse() else None)
+                                plafond_sortie=PLAFOND_SORTIE if avec_vitesse() and PLAFOND_ACTIF else None)
     return fabriquer
 
 

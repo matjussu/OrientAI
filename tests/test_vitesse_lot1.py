@@ -128,12 +128,17 @@ class _OutilsLot:
     conversation = fil = metiers_actif = metiers_v06 = lot_v2 = True
 
 
-def test_fabrique_v2o_compacte_et_plafonne_et_v2l_non(monkeypatch):
+def test_fabrique_v2o_compacte_sans_plafond_et_v2l_non(monkeypatch):
+    """L3 éteint depuis le banc vertical du 26/10 (D8 manqué) : la v2o compacte et ne plafonne pas ; le drapeau rallumé,
+    elle plafonne à 12 000."""
     from src.api import v2 as sv2
+    from src.v2 import pipeline as pl
     monkeypatch.setenv("MISTRAL_API_KEY", "test")
     monkeypatch.setattr(sv2, "VERSION", "v2o")
     p = sv2.fabrique_mistral(_OutilsLot())()[1]
-    assert _compacte(p.catalogue) and p.plafond_sortie == PLAFOND_SORTIE == 12_000
+    assert pl.PLAFOND_ACTIF is False and _compacte(p.catalogue) and p.plafond_sortie is None
+    monkeypatch.setattr(pl, "PLAFOND_ACTIF", True)
+    assert sv2.fabrique_mistral(_OutilsLot())()[1].plafond_sortie == PLAFOND_SORTIE == 12_000
     monkeypatch.setattr(sv2, "VERSION", "v2l")
     p = sv2.fabrique_mistral(_OutilsLot())()[1]
     assert not _compacte(p.catalogue) and p.plafond_sortie is None
