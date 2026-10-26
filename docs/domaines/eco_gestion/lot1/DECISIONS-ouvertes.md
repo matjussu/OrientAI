@@ -17,11 +17,20 @@ Réponse attendue : une ligne par décision, par exemple « 1 A, 2 B, 3 A, 4 A, 
 | 4. B137, référence de dérive | B, couverture exigée | `controle_derive` rougit tant qu'un fait est hors de la référence (`src/collect/graphe_debouches.py`) ; tests `tests/test_derive_couverture.py` (témoin rejoué sur le code d'avant : rouge) et levier `derive` exigé sur une valeur. Geste de remise au vert : `ecrire_reference_derive.py` (essai sur 2e84c02478c2 : 7 435 faits sur 9 245 hors référence avant, 0 faute après). |
 | 5. B92, réserve des bancs | A, 0,42 USD chez Mistral | À poser au prochain banc (garde du lanceur, `--reserve-mistral 0.42`). |
 
-**Ce qui attend la reconstruction de la base** (sur le lot vitesse, au tour donné par Jarvis) : trois tests qui comparent
-la vraie base aux références rougissent tant qu'elle date d'avant 13521, mesuré le 26/10 sur les modules qui
-recalculent les contrôles (238 tests, 3 rouges, 235 verts) : `test_socle_debouches::test_base_propre_verte` et
-`test_fil_maths::test_masters_valides_gardent_t_domaine` (T-DERIVE, couverture), `test_fil_maths::test_base_propre_verte`
-(T-FIL-RELUE : liens encore « propose » alors que la référence dit « valide »). La CI ne les joue pas (pas de base).
+**Référence de dérive figée le 26/10** (go de Jarvis, option (a)) depuis la base du lot 2e84c02478c2, par
+`ecrire_reference_derive.py --ecrire` : 9 245 faits (1 976 avant). Aucune valeur de l'ancienne référence n'a changé ;
+166 de ses clés n'existent plus dans la base, toutes des millésimes renommés à valeur égale (9 sources PASS/LAS, par
+exemple « rentrée 2024 » devenu le libellé du document). Sur la base du lot, T-DERIVE est vert.
+
+**Ce qui attend la reconstruction de la base** (sur le lot vitesse, au tour donné par Jarvis), écrit avant elle dans
+`mesures/attendus_reconstruction_13521.json` : 1 829 liens attendus « valide » par 13521 (1 111 masters, aucun hors de
+l'éco) ; les 3 762 faits portés par leurs noeuds InserSup existent déjà et ne doivent pas bouger ; **0 fait attendu hors
+de la référence**. À la reconstruction, T-DERIVE doit donc rester vert : toute faute de couverture ou de valeur sera une
+différence à expliquer avant de réécrire la référence. D'ici là, un seul contrôle est rouge sur la base du lot,
+T-FIL-RELUE (les liens y sont encore « propose » alors que la référence dit « valide »), et il fait rougir en local trois
+tests qui comparent la vraie base aux références : `test_socle_debouches::test_base_propre_verte`,
+`test_fil_maths::test_base_propre_verte`, `test_fil_maths::test_masters_valides_gardent_t_domaine`. La CI ne les joue
+pas (pas de base).
 
 ## 1. psup:47244 : la double licence Informatique / Droit de Paris Cité montre aussi les métiers de la licence de droit
 
