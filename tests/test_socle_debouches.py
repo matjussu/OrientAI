@@ -168,9 +168,10 @@ def test_vue_ne_rend_aucun_lien_a_relire():
                                              "AND regle_id = 'paysage_mention_master'")}
     # Témoins : 34 rejets (19 bachelors, 15 doubles diplômes) et 5 liens relus valides (décisions de Matteo 11277) ;
     # fil : 172 masters des maths (11360) et 281 masters info (11784, ligne de son périmètre) rattachés, aucun à relire.
-    # Lot 1 éco-gestion (mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27) : + 47 rattachements d'établissement en propose (paysage_etablissement) et 1 111
-    # rattachements de masters éco en relecture (section 6 de RELECTURE-lot1.md, non validée) : cachés, jamais rendus.
-    assert len(caches) == 34 + 47 and len(valides) == 5 and len(caches_fil) == 1111 and len(valides_fil) == 453
+    # Lot 1 éco-gestion (mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27) : + 47 rattachements d'établissement en propose
+    # (paysage_etablissement), cachés, jamais rendus. Les 1 111 rattachements de masters éco, en relecture jusque-là, sont
+    # validés par Matteo (13521, 26/10) : mesuré sur la base 2389eda134b9, 0 caché, 172 + 281 + 1 111 rattachés et rendus.
+    assert len(caches) == 34 + 47 and len(valides) == 5 and len(caches_fil) == 0 and len(valides_fil) == 453 + 1111
     rendus = {r[0] for r in con.execute("SELECT DISTINCT id FROM insertion_lue")}
     assert not caches & rendus and valides <= rendus and valides_fil <= rendus and not caches_fil & rendus
 

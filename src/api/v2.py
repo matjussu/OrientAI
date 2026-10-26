@@ -192,8 +192,11 @@ ATTENDU_V2N = {**ATTENDU_V2L, "src_v2_sha": "73ce94059c41", "prompt_fichier_sha"
 # Empreintes de la v2o (lot vitesse) : prompt, base et corpus de la v2l ; banc vertical du 26/10 joué sur 5da9d893b4fe
 # (L3 allumé) : échec sur D8 ; L3 éteint ensuite (PLAFOND_ACTIF), code relevé de nouveau : 0e6125b541dd.
 ATTENDU_V2O = {**ATTENDU_V2L, "src_v2_sha": "0e6125b541dd"}
-# Empreintes de la v2p : prompt v8 et corpus de la v2n ; code et base relevés à la fusion (ordre 2026-10-26-1800).
-ATTENDU_V2P = {**ATTENDU_V2N, "src_v2_sha": "1fdc4860dbb1", "base_sha256": "A_RELEVER"}
+# Empreintes de la v2p : prompt v8 et corpus de la v2n ; code relevé sur l'arbre fusionné a4a3974a ; base reconstruite
+# le 26/10 avec les décisions 13521 (canonique 1fe4c7040102), diff contre 2e84c02478c2 : 1 829 liens et 1 111 insertions,
+# rien d'autre (docs/domaines/eco_gestion/lot1/mesures/attendus_reconstruction_13521.json).
+ATTENDU_V2P = {**ATTENDU_V2N, "src_v2_sha": "1fdc4860dbb1",
+               "base_sha256": "2389eda134b9aac080a6b92d94db74934b0150017b2efe9469968c82bf6a215e"}
 ATTENDU = ATTENDU_V2P   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h

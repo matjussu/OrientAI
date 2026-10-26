@@ -32,6 +32,14 @@ tests qui comparent la vraie base aux références : `test_socle_debouches::test
 `test_fil_maths::test_base_propre_verte`, `test_fil_maths::test_masters_valides_gardent_t_domaine`. La CI ne les joue
 pas (pas de base).
 
+**Appliqué le 26/10 (ordre 2026-10-26-1800, base de la v2p).** Base reconstruite sur l'arbre a4a3974a (étape C, corpus
+inchangé 359a3ba7) : `2389eda134b9`, canonique `1fe4c7040102`. Contre les attendus écrits avant elle : 1 829 liens sur
+1 829 passés « valide » par 13521, 0 « propose » restant ; 3 762 faits portés inchangés (0 noeud sur 763) ; T-DERIVE,
+T-FIL-RELUE et tous les contrôles verts, aucune faute écrite à la construction. Diff table par table contre 2e84c02478c2 :
+`lien` (1 829 statuts), `valeur` (1 111 insertions désormais rendues) et `meta`, rien d'autre. Les trois tests liés à la
+base qui attendaient la reconstruction sont verts ; deux tests qui figeaient l'état d'avant (1 111 masters cachés) mis à
+jour sur la mesure.
+
 ## 1. psup:47244 : la double licence Informatique / Droit de Paris Cité montre aussi les métiers de la licence de droit
 
 **La question.** Depuis le lot, l'outil `metiers` de cette double licence ajoute une section « Licence Droit » (5 métiers

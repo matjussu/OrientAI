@@ -119,9 +119,8 @@ def test_insertion_des_masters_rendue_par_ses_seuls_liens_valides():
                                            "'valide' AND relu_par = ?", (qui,))}
            for qui in ("Matteo (11360)", "Matteo (11784)", "Matteo (13521)")}
     assert len(par["Matteo (11360)"]) == 172 and len(par["Matteo (11784)"]) == 281
-    # Éco-gestion (13521, 26/10) : 0 sur une base construite avant la décision (2e84c02478c2), 1 111 masters attendus
-    # après la reconstruction (mesure du 26/10 : 1 111 masters distincts, 1 829 liens `propose` dans 2e84c02478c2).
-    assert len(par["Matteo (13521)"]) in (0, 1111), len(par["Matteo (13521)"])
+    # Éco-gestion (13521, 26/10) : 1 111 masters, mesurés sur la base 2389eda134b9 reconstruite avec la décision (1 829 liens).
+    assert len(par["Matteo (13521)"]) == 1111, len(par["Matteo (13521)"])
     rattaches = par["Matteo (11360)"] | par["Matteo (11784)"] | par["Matteo (13521)"]
     lus = {r[0] for r in con.execute("SELECT DISTINCT i.id FROM insertion_lue i JOIN formation f ON f.id = i.id "
                                      "WHERE f.type = 'master'")}
