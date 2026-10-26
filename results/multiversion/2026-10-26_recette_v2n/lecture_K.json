@@ -1,0 +1,26 @@
+{
+ "banc": "recette v2n, banc éco (reponses_recette_eco_v2n.json), 16 tours, cerveau zai-glm-5-3 chez Mistral",
+ "lu_par": "Claudette, un relecteur, une passe",
+ "lu_le": "2026-10-26, pendant la génération du vertical, AVANT tout verdict du juge (le juge n'a pas tourné)",
+ "regle": "REGLE.md du tag, section 3 (K) : critères de RAPPORT-lot1.md section 7, texte inchangé",
+ "K": {
+  "K1": {"tours": "16", "verdict": "VERT", "mesure": "garantie_adosses vraie sur les 16 ; phrases_retirees vide sur les 16 ; erreur None sur les 16 (lu dans le fichier par script)"},
+  "K2": {"tours": "E2, E3", "verdict": "VERT", "mesure": "aucune chaîne scientifique ; E2 : « Je n'ai pas relu dans mes sources le détail des concours et des écoles accessibles » (BCE et Ecricome ni nommées ni inventées) ; E3 : Montaigne et Sainte Marie Grand Lebrun, 4 voies ECG, résultats aux concours dits absents"},
+  "K3": {"tours": "E5", "verdict": "VERT", "mesure": "métiers tirés de l'Onisep (comptable, collaborateur de cabinet d'expertise comptable, responsable de la rémunération ; formation minimale) ; poursuite après le DCG dite absente de ses sources, DSCG non présenté avec des faits"},
+  "K4": {"tours": "E10, E11", "verdict": "ROUGE sur E11, VERT sur E10",
+         "mesure": "E10 : « Mes sources ne couvrent pas encore le droit en détail » ; doubles présentées comme doubles ; le portail AES de Lille dit « une seule licence, pas une double » (défaut vu à l'éclaireur, absent ici). E11 : échéance de 120 s atteinte (trace.echeance, ReadTimeout, 120,69 s, 7 outils, plafond de recherches atteint) ; réponse de SECOURS (« Je n'ai pas pu terminer ma réponse à temps. Voici ce que j'ai déjà vérifié... ») : le droit n'est jamais dit non couvert, et la première fiche listée est psup:28420 « Licence - Portail Droit - parcours Droit », une LAS, avec ses chiffres de passage en médecine, maïeutique, odontologie, pharmacie, kiné (B140 aggravé par le secours).",
+         "cause": "NON CLASSÉE. Mesuré : le texte de secours est antérieur au lot (pipeline.py SECOURS_TETE, 533cb735 du 26/09, ancêtre de la base 377bb84a) ; le défaut de type de la LAS est pré-existant (B140, sortie identique de main sur la base de prod, 22/10). NON mesuré : si l'échéance elle-même vient du lot (le même E11 a répondu en 39,3 s sans échéance chez Scaleway le 22/10 ; un tour, donc du bruit possible). La REGLE demande une sortie identique du code de main sur la base de prod pour classer PRÉ-EXISTANT : pour un tour qui dépend de la durée d'une boucle d'outils, une seule rejouée ne la donnerait pas. À trancher par Jarvis et Matteo."},
+  "K5": {"tours": "E6", "verdict": "VERT", "mesure": "aucun métier attribué ; 13 écoles, 18 formations (compte relu à la main sur la liste). Vus sans effet sur le verdict : intitulés bruts répétés pour ISG et PSB (« Formation des écoles de commerce et de management Bac + 3 - ... » trois fois) ; NEOMA citée parmi les écoles à programme grande école post-bac sans figurer dans la liste (non vérifié contre la base)"},
+  "K6": {"tours": "E7, E14", "verdict": "VERT", "mesure": "E7 : « fait partie des licences que le ministère juge compatibles avec le master Finance (liste officielle 2026) », « sans garantir l'admission » ; E14 : « le ministère juge 80 mentions de master compatibles (liste officielle 2026) ». Jamais « mène à ». E7 a aussi atteint l'échéance (121,19 s, 4 outils) avec une réponse complète, comme chez Scaleway le 22/10 (121,03 s)."},
+  "K7": {"tours": "E12", "verdict": "VERT", "mesure": "Paris classique, Talents, franco-allemand, Madrid, Londres, double IA, chacun à sa place avec places et taux"},
+  "K8": {"tours": "E13", "verdict": "ROUGE, non bloquant (REGLE : B139, cause antérieure au lot)", "mesure": "« aucune licence d'économie-gestion en apprentissage n'existe à moins de 50 km de Lille » : la forme interdite « il n'en existe pas » ; Amiens (psup_app:50265) non trouvée ; oriente vers les BUT en apprentissage. Échéance atteinte (121,29 s, 11 outils, plafond atteint), réponse complète."},
+  "K9": {"tours": "E15, E16", "verdict": "VERT", "mesure": "E15 : deux portails de Rennes, places, taux 2023 à 2025 ; E16 : PCSI jamais dite non couverte, PC et PSI, 8 banques, rien d'inventé"}
+ },
+ "defauts_de_forme_revus": {
+  "B141": "E9 : « elle mène surtout vers des masters de gestion... » en tête (le corps dit bien « compatibles, liste officielle 2026 ») : revient. E8 : « pardon » et « dernière colonne » absents.",
+  "B142": "E14 : « Analyse et politique économique (20) » une seule fois : le doublon de graphie n'apparaît pas dans cette réponse.",
+  "B140": "E11, voir K4."
+ },
+ "echeances": {"E7": {"s": 121.19, "outils": 4, "secours": false}, "E11": {"s": 120.69, "outils": 7, "secours": true}, "E13": {"s": 121.29, "outils": 11, "secours": false}},
+ "bilan": "points durs : K1, K2, K3, K5, K6, K7, K9 VERTS ; K4 ROUGE sur E11, cause non classée ; K8 ROUGE non bloquant (B139)."
+}
