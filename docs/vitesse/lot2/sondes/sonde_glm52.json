@@ -1,0 +1,628 @@
+{
+ "date": "2026-10-26T18:32:26+0100",
+ "plafond_eur": 0.26,
+ "modeles_glm": [
+  "glm-5.2",
+  "glm-5.3"
+ ],
+ "petits": [
+  {
+   "modele": "glm-5.2",
+   "forme": "defaut",
+   "statut": 200,
+   "secondes": 1.8,
+   "modele_rendu": "glm-5.2",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 29,
+    "total_tokens": 282,
+    "completion_tokens": 253,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 249
+    }
+   },
+   "cout_eur": 0.00144,
+   "raisonnement_caracteres": 697,
+   "texte": "391",
+   "outils": [],
+   "erreur": null
+  },
+  {
+   "modele": "glm-5.2",
+   "forme": "thinking_disabled",
+   "statut": 200,
+   "secondes": 2.37,
+   "modele_rendu": "glm-5.2",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 29,
+    "total_tokens": 302,
+    "completion_tokens": 273,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 269
+    }
+   },
+   "cout_eur": 0.00155,
+   "raisonnement_caracteres": 728,
+   "texte": "391",
+   "outils": [],
+   "erreur": null
+  },
+  {
+   "modele": "glm-5.2",
+   "forme": "enable_thinking_false",
+   "statut": 200,
+   "secondes": 0.95,
+   "modele_rendu": "glm-5.2",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 29,
+    "total_tokens": 194,
+    "completion_tokens": 165,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 161
+    }
+   },
+   "cout_eur": 0.00096,
+   "raisonnement_caracteres": 429,
+   "texte": "391",
+   "outils": [],
+   "erreur": null
+  },
+  {
+   "modele": "glm-5.2",
+   "forme": "effort_none",
+   "statut": 200,
+   "secondes": 0.19,
+   "modele_rendu": "glm-5.2",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 23,
+    "total_tokens": 26,
+    "completion_tokens": 3,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cout_eur": 6e-05,
+   "raisonnement_caracteres": 0,
+   "texte": "391",
+   "outils": [],
+   "erreur": null
+  },
+  {
+   "modele": "glm-5.2",
+   "forme": "effort_low",
+   "statut": 200,
+   "secondes": 1.59,
+   "modele_rendu": "glm-5.2",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 29,
+    "total_tokens": 207,
+    "completion_tokens": 178,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 174
+    }
+   },
+   "cout_eur": 0.00103,
+   "raisonnement_caracteres": 443,
+   "texte": "391",
+   "outils": [],
+   "erreur": null
+  },
+  {
+   "modele": "glm-5.3",
+   "forme": "defaut",
+   "statut": 200,
+   "secondes": 0.75,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 29,
+    "total_tokens": 73,
+    "completion_tokens": 44,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 40
+    }
+   },
+   "cout_eur": 0.00029,
+   "raisonnement_caracteres": 73,
+   "texte": "391",
+   "outils": [],
+   "erreur": null
+  },
+  {
+   "modele": "glm-5.3",
+   "forme": "thinking_disabled",
+   "statut": 200,
+   "secondes": 0.6,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 29,
+    "total_tokens": 73,
+    "completion_tokens": 44,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "created_cache_tokens": 0,
+     "multimodal_tokens": null
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 40
+    }
+   },
+   "cout_eur": 0.00029,
+   "raisonnement_caracteres": 73,
+   "texte": "391",
+   "outils": [],
+   "erreur": null
+  },
+  {
+   "modele": "glm-5.3",
+   "forme": "enable_thinking_false",
+   "statut": 200,
+   "secondes": 0.52,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 29,
+    "total_tokens": 73,
+    "completion_tokens": 44,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 40
+    }
+   },
+   "cout_eur": 0.00029,
+   "raisonnement_caracteres": 73,
+   "texte": "391",
+   "outils": [],
+   "erreur": null
+  },
+  {
+   "modele": "glm-5.3",
+   "forme": "effort_none",
+   "statut": 200,
+   "secondes": 0.78,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 30,
+    "total_tokens": 33,
+    "completion_tokens": 3,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cout_eur": 7e-05,
+   "raisonnement_caracteres": 0,
+   "texte": "391",
+   "outils": [],
+   "erreur": null
+  },
+  {
+   "modele": "glm-5.3",
+   "forme": "effort_low",
+   "statut": 200,
+   "secondes": 0.22,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 29,
+    "total_tokens": 33,
+    "completion_tokens": 4,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cout_eur": 7e-05,
+   "raisonnement_caracteres": 0,
+   "texte": "391",
+   "outils": [],
+   "erreur": null
+  }
+ ],
+ "forme_retenue_52": "effort_none",
+ "reels": [
+  {
+   "question_id": "V-INF-01.0",
+   "question": "salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le plus dur a avoir et le mieux pour aller en master après ?",
+   "modele": "glm-5.3",
+   "forme": "defaut",
+   "statut": 200,
+   "secondes": 4.14,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 10185,
+    "total_tokens": 10853,
+    "completion_tokens": 668,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "created_cache_tokens": 10176,
+     "multimodal_tokens": null
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 523
+    }
+   },
+   "cout_eur": 0.02201,
+   "raisonnement_caracteres": 1930,
+   "texte": null,
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"moyenne\": 15, \"niveau_actuel\": \"terminale\", \"specialites\": [\"mathematiques\", \"nsi\"], \"statut\": \"lyceen\", \"voie_bac\": \"generale\"}"
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": "{\"commune\": \"Aubière\", \"texte\": \"BUT informatique\", \"types\": [\"but\"]}"
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"texte\": \"licence mathématiques informatique\", \"types\": [\"licence\"]}"
+    }
+   ],
+   "erreur": null
+  },
+  {
+   "question_id": "V-INF-01.0",
+   "question": "salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le plus dur a avoir et le mieux pour aller en master après ?",
+   "modele": "glm-5.2",
+   "forme": "effort_none",
+   "statut": 200,
+   "secondes": 1.63,
+   "modele_rendu": "glm-5.2",
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 10179,
+    "total_tokens": 10295,
+    "completion_tokens": 116,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cout_eur": 0.01896,
+   "raisonnement_caracteres": 0,
+   "texte": null,
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"niveau_actuel\": \"terminale\", \"specialites\": [\"mathematiques\", \"nsi\"], \"commune\": \"Clermont-Ferrand\", \"moyenne\": 15, \"voie_bac\": \"generale\"}"
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": "{\"texte\": \"BUT informatique Aubière\", \"types\": [\"but\"]}"
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": "{\"texte\": \"licence maths info UCA Clermont\", \"types\": [\"licence\"]}"
+    }
+   ],
+   "erreur": null
+  },
+  {
+   "question_id": "V-INF-17.0",
+   "question": "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?",
+   "modele": "glm-5.3",
+   "forme": "defaut",
+   "statut": 200,
+   "secondes": 5.8,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 10146,
+    "total_tokens": 10931,
+    "completion_tokens": 785,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 690
+    }
+   },
+   "cout_eur": 0.02258,
+   "raisonnement_caracteres": 2772,
+   "texte": null,
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"interets\": [\"informatique\"], \"niveau_actuel\": \"terminale\", \"specialites\": [\"mathematiques\"], \"statut\": \"lyceen\"}"
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": "{\"question\": \"Comment s'inscrire sur Parcoursup et quel est le calendrier de la campagne pour un élève de terminale ?\", \"theme\": \"T1\"}"
+    }
+   ],
+   "erreur": null
+  },
+  {
+   "question_id": "V-INF-17.0",
+   "question": "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?",
+   "modele": "glm-5.2",
+   "forme": "effort_none",
+   "statut": 200,
+   "secondes": 2.97,
+   "modele_rendu": "glm-5.2",
+   "finish_reason": "stop",
+   "usage": {
+    "prompt_tokens": 10140,
+    "total_tokens": 10517,
+    "completion_tokens": 377,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cout_eur": 0.02033,
+   "raisonnement_caracteres": 0,
+   "texte": "Tu es en terminale avec la spécialité **mathématiques** et tu veux faire de l'informatique : plusieurs voies s'offrent à toi après le bac. Voici les principales.\n\n**Les grandes voies pour faire de l'informatique**\n\n- **BUT Informatique** (3 ans, en IUT) : une formation professionnelle et concrète, avec de la pratique et des projets. C'est la voie la plus directe vers un métier de développeur·euse.\n- **Licence d'Informatique** (3 ans, à l'université) : plus théorique, elle donne accès au master, notamment pour l'enseignement ou la recherche.\n- **BTS informatique** (2 ans, en lycée) : le **BTS S",
+   "outils": [],
+   "erreur": null
+  },
+  {
+   "question_id": "V-SAN-03.0",
+   "question": "Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible pour moi dans le coin ?",
+   "modele": "glm-5.3",
+   "forme": "defaut",
+   "statut": 200,
+   "secondes": 4.7,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 10160,
+    "total_tokens": 10762,
+    "completion_tokens": 602,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 442
+    }
+   },
+   "cout_eur": 0.0216,
+   "raisonnement_caracteres": 1427,
+   "texte": null,
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"commune\": \"Limoges\", \"interets\": [\"infirmière\"], \"moyenne\": 12, \"niveau_actuel\": \"terminale\", \"voie_bac\": \"st2s\"}"
+    },
+    {
+     "nom": "chercher_formations",
+     "arguments": "{\"pres_de\": \"{\\\"commune\\\": \\\"Limoges\\\", \\\"rayon_km\\\": 100}\", \"tri\": \"{\\\"champ\\\": \\\"taux_acces\\\", \\\"sens\\\": \\\"desc\\\"}\", \"types\": [\"ifsi\"]}"
+    },
+    {
+     "nom": "chercher_connaissance",
+     "arguments": "{\"question\": \"Comment entre-t-on en IFSI après un bac ST2S ? Admission sur Parcoursup, critères ?\", \"theme\": \"T4\"}"
+    }
+   ],
+   "erreur": null
+  },
+  {
+   "question_id": "V-SAN-03.0",
+   "question": "Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible pour moi dans le coin ?",
+   "modele": "glm-5.2",
+   "forme": "effort_none",
+   "statut": 200,
+   "secondes": 1.42,
+   "modele_rendu": "glm-5.2",
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 10154,
+    "total_tokens": 10297,
+    "completion_tokens": 143,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cout_eur": 0.01906,
+   "raisonnement_caracteres": 0,
+   "texte": "Je note ton profil et je cherche les IFSI autour de Limoges.",
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"voie_bac\": \"st2s\", \"commune\": \"Limoges\", \"moyenne\": 12, \"niveau_actuel\": \"terminale\", \"statut\": \"lyceen\", \"interets\": [\"infirmiere\"]}"
+    },
+    {
+     "nom": "chercher_formations",
+     "arguments": "{\"types\": [\"ifsi\"], \"pres_de\": \"{\\\"commune\\\": \\\"Limoges\\\", \\\"rayon_km\\\": 100}\", \"tri\": \"{\\\"champ\\\": \\\"taux_acces\\\", \\\"sens\\\": \\\"asc\\\"}\"}"
+    }
+   ],
+   "erreur": null
+  }
+ ],
+ "depense_eur": 0.2249,
+ "sautes": [
+  "glm-5.3"
+ ],
+ "complement": [
+  {
+   "question_id": "V-INF-01.0",
+   "question": "salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le plus dur a avoir et le mieux pour aller en master après ?",
+   "modele": "glm-5.3",
+   "forme": "effort_none",
+   "statut": 200,
+   "secondes": 3.22,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 10186,
+    "total_tokens": 10333,
+    "completion_tokens": 147,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cout_eur": 0.01914,
+   "raisonnement_caracteres": 0,
+   "texte": null,
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"interets\": [\"informatique\", \"mathématiques\"], \"moyenne\": 15, \"niveau_actuel\": \"terminale\", \"specialites\": [\"mathematiques\", \"nsi\"]}"
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": "{\"commune\": \"Aubière\", \"texte\": \"BUT informatique Aubière\", \"types\": [\"but\"]}"
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"texte\": \"licence maths-informatique UCA Clermont\", \"types\": [\"licence\"]}"
+    }
+   ],
+   "erreur": null
+  },
+  {
+   "question_id": "V-INF-17.0",
+   "question": "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?",
+   "modele": "glm-5.3",
+   "forme": "effort_none",
+   "statut": 200,
+   "secondes": 1.24,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 10147,
+    "total_tokens": 10203,
+    "completion_tokens": 56,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cout_eur": 0.01857,
+   "raisonnement_caracteres": 0,
+   "texte": null,
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"interets\": [\"informatique\", \"mathématiques\"], \"niveau_actuel\": \"terminale\", \"specialites\": [\"mathematiques\"], \"statut\": \"lyceen\"}"
+    }
+   ],
+   "erreur": null
+  },
+  {
+   "question_id": "V-SAN-03.0",
+   "question": "Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible pour moi dans le coin ?",
+   "modele": "glm-5.3",
+   "forme": "effort_none",
+   "statut": 200,
+   "secondes": 1.54,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 10161,
+    "total_tokens": 10269,
+    "completion_tokens": 108,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "created_cache_tokens": 10112,
+     "multimodal_tokens": null
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "cout_eur": 0.01888,
+   "raisonnement_caracteres": 0,
+   "texte": null,
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"commune\": \"Limoges\", \"interets\": [\"infirmière\"], \"moyenne\": 12, \"niveau_actuel\": \"terminale\", \"voie_bac\": \"st2s\", \"zone_visee\": [\"Limoges\"]}"
+    },
+    {
+     "nom": "chercher_formations",
+     "arguments": "{\"pres_de\": \"{\\\"commune\\\": \\\"Limoges\\\", \\\"rayon_km\\\": 100}\", \"types\": [\"ifsi\"]}"
+    }
+   ],
+   "erreur": null
+  },
+  {
+   "question_id": "V-INF-01.0",
+   "question": "salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l'UCA, c'est quoi le plus dur a avoir et le mieux pour aller en master après ?",
+   "modele": "glm-5.3",
+   "forme": "effort_low",
+   "statut": 200,
+   "secondes": 1.76,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 10185,
+    "total_tokens": 10323,
+    "completion_tokens": 138,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "created_cache_tokens": 10176,
+     "multimodal_tokens": null
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 7
+    }
+   },
+   "cout_eur": 0.01909,
+   "raisonnement_caracteres": 37,
+   "texte": null,
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"moyenne\": 15, \"niveau_actuel\": \"terminale\", \"specialites\": [\"mathematiques\", \"nsi\"]}"
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": "{\"commune\": \"Aubière\", \"texte\": \"BUT informatique Aubière\", \"types\": [\"but\"]}"
+    },
+    {
+     "nom": "trouver_formation",
+     "arguments": "{\"commune\": \"Clermont-Ferrand\", \"texte\": \"licence mathématiques informatique Clermont\", \"types\": [\"licence\"]}"
+    }
+   ],
+   "erreur": null
+  },
+  {
+   "question_id": "V-INF-17.0",
+   "question": "Je suis en terminale je fais des maths et je veux faire de l'info après, je fais comment ?",
+   "modele": "glm-5.3",
+   "forme": "effort_low",
+   "statut": 200,
+   "secondes": 1.62,
+   "modele_rendu": "glm-5.3",
+   "finish_reason": "tool_calls",
+   "usage": {
+    "prompt_tokens": 10146,
+    "total_tokens": 10216,
+    "completion_tokens": 70,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": {
+     "reasoning_tokens": 22
+    }
+   },
+   "cout_eur": 0.01865,
+   "raisonnement_caracteres": 97,
+   "texte": null,
+   "outils": [
+    {
+     "nom": "mettre_a_jour_profil",
+     "arguments": "{\"interets\": [\"informatique\", \"mathématiques\"], \"niveau_actuel\": \"terminale\", \"specialites\": [\"mathematiques\"]}"
+    }
+   ],
+   "erreur": null
+  },
+  {
+   "question_id": "V-SAN-03.0",
+   "question": "Je suis en ST2S a Limoges, 12 de moyenne, je veux être infirmière. Quel IFSI est le plus accessible pour moi dans le coin ?",
+   "modele": "glm-5.3",
+   "forme": "effort_low",
+   "saute": "plafond : dépensé 0.2249 EUR, pire cas 0.0521"
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+Répartition des appels au cerveau par rôle. Rôles : commun.roles ; rattachement outils -> appel : commun.rattacher.
+  étalonnage v2l vertical 13/10 : 5 frontières à un outil (> 2 000 car.), jetons/caractère médian 0.317 (p10 0.312, p90 0.345) ; retenu 0.31
+  étalonnage v2l lot_v2 13/10 : 10 frontières à un outil (> 2 000 car.), jetons/caractère médian 0.298 (p10 0.273, p90 0.336) ; retenu 0.31
+  étalonnage v2n vertical 26/10 : 7 frontières à un outil (> 2 000 car.), jetons/caractère médian 0.318 (p10 0.276, p90 0.345) ; retenu 0.31
+  étalonnage v2n lot_v2 26/10 : 12 frontières à un outil (> 2 000 car.), jetons/caractère médian 0.296 (p10 0.273, p90 0.315) ; retenu 0.31
+  étalonnage v2o vertical 26/10 : 9 frontières à un outil (> 2 000 car.), jetons/caractère médian 0.312 (p10 0.268, p90 0.357) ; retenu 0.31
+
+== Scaleway 20/10 (rejeu, 12 tours) [exact]
+ tours 12 ; avec cerveau et appariés 12 (non appariés écartés : 0) ; rattachement des outils sûr : 12
+ appels au cerveau par tour : 2: 5, 3: 2, 4: 4, 5: 1 ; médiane 3.0
+ durée du tour médiane 27.2 s (p90 59.8) ; temps du cerveau médian 26.1 s ; tours à l'échéance 0
+ rôle                         appels part temps part coût  s méd  s p90 entrée méd sortie méd raisonn.
+ PROFIL                            1         3%        3%   12.2   12.2      10143       3173      99%
+ RECHERCHE                        16        31%       37%    3.2   16.0      12462        640      97%
+ RECHERCHE+profil                  7        10%       13%    5.9    9.5      10138       1233      93%
+ REDACTION                        12        56%       46%   14.0   49.3      13771       3129      84%
+ REECRITURE                        1         1%        2%    4.3    4.3      13758        974      62%
+ profil (tours sûrs) : appel à part 1, demandé avec une recherche 7, pas demandé 4
+ tours avec réécriture : 1 sur 12 ; temps de la réécriture médian 4.3 s
+ appels de recherche avant la rédaction (tours sûrs, profil seul exclu) : 1: 6, 2: 2, 3: 3, 4: 1
+
+== Scaleway 26/10 (leviers, REF) [exact]
+ tours 6 ; avec cerveau et appariés 6 (non appariés écartés : 0) ; rattachement des outils sûr : 6
+ appels au cerveau par tour : 2: 3, 3: 1, 4: 1, 5: 1 ; médiane 2.5
+ durée du tour médiane 34.1 s (p90 82.5) ; temps du cerveau médian 33.3 s ; tours à l'échéance 0
+ rôle                         appels part temps part coût  s méd  s p90 entrée méd sortie méd raisonn.
+ PROFIL                            1        16%        9%   39.4   39.4      10143       7116     100%
+ RECHERCHE                         9        15%       34%    3.1   11.4      10775        395      90%
+ RECHERCHE+profil                  2         4%        7%    4.9    5.7      10138       1116      91%
+ REDACTION                         6        66%       50%   20.8   75.9      14728       4206      87%
+ profil (tours sûrs) : appel à part 1, demandé avec une recherche 2, pas demandé 3
+ tours avec réécriture : 0 sur 6 ; temps de la réécriture médian nan s
+ appels de recherche avant la rédaction (tours sûrs, profil seul exclu) : 1: 4, 3: 1, 4: 1
+
+== Mistral 20/10 (rejeu, 12+6 tours) [exact]
+ tours 18 ; avec cerveau et appariés 18 (non appariés écartés : 0) ; rattachement des outils sûr : 18
+ appels au cerveau par tour : 2: 4, 3: 6, 4: 7, 5: 1 ; médiane 3.0
+ durée du tour médiane 40.9 s (p90 119.6) ; temps du cerveau médian 39.9 s ; tours à l'échéance 2
+ rôle                         appels part temps part coût  s méd  s p90 entrée méd sortie méd raisonn.
+ PROFIL                            3         6%        8%   20.2   22.2      14878       3795     100%
+ RECHERCHE                        29        17%       37%    4.6   11.9      11872        627      93%
+ RECHERCHE+profil                  9        11%       13%   11.0   23.2      10139       1017      96%
+ REDACTION                        16        42%       38%   17.7   58.6      14510       2496      83%
+ REECRITURE                        2         1%        4%    7.0    7.2      16030       1681      63%
+ (appels coupés, sans jetons)      2        23%
+ profil (tours sûrs) : appel à part 3, demandé avec une recherche 9, pas demandé 6
+ tours avec réécriture : 2 sur 18 ; temps de la réécriture médian 7.0 s
+ appels de recherche avant la rédaction (tours sûrs, profil seul exclu) : 1: 4, 2: 8, 3: 6
+
+== v2l vertical 13/10 [Mistral, reconstruit]
+ tours 79 ; avec cerveau et appariés 79 (non appariés écartés : 0) ; rattachement des outils sûr : 56
+ appels au cerveau par tour : 1: 1, 2: 12, 3: 21, 4: 21, 5: 17, 6: 6, 7: 1 ; médiane 4
+ durée du tour médiane 33.8 s (p90 88.4) ; temps du cerveau médian 33.0 s ; tours à l'échéance 2
+ rôle                         appels part temps part coût  s méd  s p90 entrée méd sortie méd raisonn.
+ PROFIL                            3         3%        1%   29.0   55.9      10141       1924       0%
+ RECHERCHE                        87        13%       23%    3.6   13.8      12102        756       0%
+ RECHERCHE+profil                 32         7%        7%    4.3   12.6      10166       1138       0%
+ OUTILS?                          66        10%       17%    3.4   14.2      11663        732       0%
+ REDACTION                        79        55%       39%   16.7   57.2      14866       4408       0%
+ REECRITURE                       30        10%       13%    6.5   38.5      17222       2108       0%
+ REECRITURE+RECHERCHE              3         0%        1%    3.5    8.0      15132        939       0%
+ (appels coupés, sans jetons)      2         2%
+ profil (tours sûrs) : appel à part 3, demandé avec une recherche 32, pas demandé 21
+ tours avec réécriture : 30 sur 79 ; temps de la réécriture médian 7.4 s
+ appels de recherche avant la rédaction (tours sûrs, profil seul exclu) : 0: 4, 1: 12, 2: 21, 3: 12, 4: 6, 5: 1
+
+== v2l lot_v2 13/10 [Mistral, reconstruit]
+ tours 64 ; avec cerveau et appariés 41 (non appariés écartés : 0) ; rattachement des outils sûr : 37
+ appels au cerveau par tour : 2: 25, 3: 6, 4: 8, 5: 2 ; médiane 2
+ durée du tour médiane 8.5 s (p90 29.9) ; temps du cerveau médian 7.1 s ; tours à l'échéance 0
+ rôle                         appels part temps part coût  s méd  s p90 entrée méd sortie méd raisonn.
+ PROFIL                            5         4%        4%    4.2    7.7      10147        815       0%
+ RECHERCHE                        32        13%       23%    1.8    5.8      10144        194       0%
+ RECHERCHE+profil                  7         6%        6%    4.8   10.3      10199       1336       0%
+ OUTILS?                          13        21%       14%   10.6   19.9      11681       2447       0%
+ REDACTION                        41        52%       42%    3.4   17.9      10912        635       0%
+ REECRITURE                        8         3%        7%    2.3    4.3      12296        628       0%
+ REECRITURE+RECHERCHE              4         1%        3%    1.0    2.1      11178         88       0%
+ profil (tours sûrs) : appel à part 5, demandé avec une recherche 7, pas demandé 25
+ tours avec réécriture : 8 sur 41 ; temps de la réécriture médian 2.8 s
+ appels de recherche avant la rédaction (tours sûrs, profil seul exclu) : 0: 5, 1: 25, 2: 7
+
+== v2n vertical 26/10 [Mistral, reconstruit]
+ tours 79 ; avec cerveau et appariés 78 (non appariés écartés : 0) ; rattachement des outils sûr : 56
+ appels au cerveau par tour : 2: 12, 3: 20, 4: 24, 5: 15, 6: 5, 7: 2 ; médiane 4.0
+ durée du tour médiane 43.2 s (p90 114.3) ; temps du cerveau médian 42.2 s ; tours à l'échéance 5
+ rôle                         appels part temps part coût  s méd  s p90 entrée méd sortie méd raisonn.
+ PROFIL                            5         3%        2%   11.2   58.0      12240       2190      99%
+ RECHERCHE                        79        13%       21%    3.1   13.4      12357        669      96%
+ RECHERCHE+profil                 35         6%        8%    4.2   13.5      10384       1015      91%
+ OUTILS?                          74        11%       20%    3.7   10.7      12131        733      94%
+ REDACTION                        75        42%       34%   16.5   50.9      14452       3681      87%
+ REECRITURE                       27        15%       14%   15.5   56.9      15385       4889      89%
+ REECRITURE+RECHERCHE              4         2%        2%   19.8   53.3      16103       3606      98%
+ (appels coupés, sans jetons)      5         8%
+ profil (tours sûrs) : appel à part 5, demandé avec une recherche 35, pas demandé 16
+ tours avec réécriture : 28 sur 78 ; temps de la réécriture médian 17.7 s
+ appels de recherche avant la rédaction (tours sûrs, profil seul exclu) : 0: 2, 1: 13, 2: 25, 3: 14, 4: 1, 5: 1
+
+== v2n lot_v2 26/10 [Mistral, reconstruit]
+ tours 64 ; avec cerveau et appariés 41 (non appariés écartés : 0) ; rattachement des outils sûr : 38
+ appels au cerveau par tour : 1: 1, 2: 23, 3: 10, 4: 4, 5: 3 ; médiane 2
+ durée du tour médiane 11.9 s (p90 54.0) ; temps du cerveau médian 9.8 s ; tours à l'échéance 0
+ rôle                         appels part temps part coût  s méd  s p90 entrée méd sortie méd raisonn.
+ PROFIL                            7         6%        6%    3.2   18.1      10368        650      96%
+ RECHERCHE                        30        18%       23%    1.5    8.0      10363        249      85%
+ RECHERCHE+profil                  7         9%        6%    9.6   18.4      10426        934      92%
+ OUTILS?                           7        10%        7%    4.4   32.4      10665        581      96%
+ REDACTION                        41        38%       41%    3.8   18.8      11232        613      77%
+ REECRITURE                       11        16%       12%    4.6   37.7      12487        820      70%
+ REECRITURE+RECHERCHE              5         3%        4%    1.9   19.3      10774        204      96%
+ profil (tours sûrs) : appel à part 7, demandé avec une recherche 7, pas demandé 24
+ tours avec réécriture : 11 sur 41 ; temps de la réécriture médian 4.6 s
+ appels de recherche avant la rédaction (tours sûrs, profil seul exclu) : 0: 9, 1: 23, 2: 4, 3: 2
+
+== v2o vertical 26/10 [Mistral, reconstruit]
+ tours 79 ; avec cerveau et appariés 79 (non appariés écartés : 0) ; rattachement des outils sûr : 50
+ appels au cerveau par tour : 2: 12, 3: 25, 4: 21, 5: 13, 6: 6, 7: 2 ; médiane 4
+ durée du tour médiane 40.1 s (p90 120.9) ; temps du cerveau médian 39.5 s ; tours à l'échéance 16
+ rôle                         appels part temps part coût  s méd  s p90 entrée méd sortie méd raisonn.
+ PROFIL                            4         1%        1%   11.0   14.3       7498       2024      99%
+ RECHERCHE                        67        10%       16%    3.4   15.8       8997        723      96%
+ RECHERCHE+profil                 27         8%        7%    5.3   41.1       7515       1071      94%
+ OUTILS?                          88        12%       20%    3.0   13.4       8847        702      92%
+ REDACTION                        78        46%       40%   17.6   55.5      13336       4758      90%
+ REECRITURE                       32        12%       15%   14.0   33.0      14257       4317      89%
+ REECRITURE+RECHERCHE              2         0%        1%    9.0    9.3      13785       2924      99%
+ (appels coupés, sans jetons)     11        11%
+ profil (tours sûrs) : appel à part 4, demandé avec une recherche 27, pas demandé 19
+ tours avec réécriture : 30 sur 79 ; temps de la réécriture médian 11.2 s
+ appels de recherche avant la rédaction (tours sûrs, profil seul exclu) : 0: 2, 1: 13, 2: 26, 3: 7, 4: 2
+
+== rejeu v2l 26/10 [Mistral, reconstruit]
+ tours 19 ; avec cerveau et appariés 19 (non appariés écartés : 0) ; rattachement des outils sûr : 14
+ appels au cerveau par tour : 2: 4, 3: 4, 4: 8, 5: 2, 6: 1 ; médiane 4
+ durée du tour médiane 95.9 s (p90 123.0) ; temps du cerveau médian 95.0 s ; tours à l'échéance 7
+ rôle                         appels part temps part coût  s méd  s p90 entrée méd sortie méd raisonn.
+ PROFIL                            1         3%        2%   43.3   43.3      21220       4278      99%
+ RECHERCHE                        26        25%       33%    9.6   45.3      13856       1798      96%
+ RECHERCHE+profil                  9         7%       11%    6.1   60.8      10172       1334      94%
+ OUTILS?                          12         9%       12%    5.8   32.4      11283       1033      92%
+ REDACTION                        15        29%       32%   27.6   61.1      13150       5618      89%
+ REECRITURE                        4         5%       10%   17.4   24.0      21120       6106      85%
+ REECRITURE+RECHERCHE              1         0%        1%    1.4    1.4      15756        185      79%
+ (appels coupés, sans jetons)      7        23%
+ profil (tours sûrs) : appel à part 1, demandé avec une recherche 8, pas demandé 5
+ tours avec réécriture : 5 sur 19 ; temps de la réécriture médian 16.7 s
+ appels de recherche avant la rédaction (tours sûrs, profil seul exclu) : 1: 1, 2: 6, 3: 6, 4: 1
+
+== rejeu v2o 26/10 [Mistral, reconstruit]
+ tours 19 ; avec cerveau et appariés 19 (non appariés écartés : 0) ; rattachement des outils sûr : 11
+ appels au cerveau par tour : 3: 7, 4: 7, 5: 5 ; médiane 4
+ durée du tour médiane 79.2 s (p90 121.8) ; temps du cerveau médian 78.2 s ; tours à l'échéance 3
+ rôle                         appels part temps part coût  s méd  s p90 entrée méd sortie méd raisonn.
+ RECHERCHE                        18        20%       22%   11.6   40.8      10982       1990      97%
+ RECHERCHE+profil                  7         4%        5%    5.7   27.7       7507       1347      92%
+ OUTILS?                          23        15%       21%    7.1   30.1       9580       1640      95%
+ REDACTION                        17        39%       38%   41.1   56.1      13888       7040      91%
+ REECRITURE                        7         9%       13%   14.8   37.2      15931       4887      85%
+ REECRITURE+RECHERCHE              2         1%        2%    3.9    7.3      11837        960      97%
+ (appels coupés, sans jetons)      3        12%
+ profil (tours sûrs) : appel à part 0, demandé avec une recherche 7, pas demandé 4
+ tours avec réécriture : 7 sur 19 ; temps de la réécriture médian 14.8 s
+ appels de recherche avant la rédaction (tours sûrs, profil seul exclu) : 1: 1, 2: 6, 3: 4
