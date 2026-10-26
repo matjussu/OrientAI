@@ -1,0 +1,477 @@
+[
+ {
+  "cas": "V-INF-20 v2n",
+  "tour": 0,
+  "outil": "metiers",
+  "arguments": {
+   "metier": "cybersécurité"
+  },
+  "profil": null
+ },
+ {
+  "cas": "V-INF-20 v2n",
+  "tour": 0,
+  "outil": "chercher_formations",
+  "arguments": {
+   "filieres": [
+    "Cybersécurité"
+   ],
+   "limite": 20
+  },
+  "profil": null
+ },
+ {
+  "cas": "V-INF-20 v2n",
+  "tour": 0,
+  "outil": "metiers",
+  "arguments": {
+   "metier": "expert/e en sécurité informatique"
+  },
+  "profil": null
+ },
+ {
+  "cas": "V-INF-20 v2n",
+  "tour": 0,
+  "outil": "metiers",
+  "arguments": {
+   "metier": "analyste SOC"
+  },
+  "profil": null
+ },
+ {
+  "cas": "V-INF-20 v2n",
+  "tour": 0,
+  "outil": "metiers",
+  "arguments": {
+   "metier": "architecte en cybersécurité"
+  },
+  "profil": null
+ },
+ {
+  "cas": "V-INF-20 v2n",
+  "tour": 1,
+  "outil": "chercher_formations",
+  "arguments": {
+   "domaines": [
+    "info"
+   ],
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+   "types": [
+    "bts"
+   ]
+  },
+  "profil": {
+   "commune": "Strasbourg",
+   "moyenne": 13,
+   "specialite_bac_pro": "CIEL",
+   "statut": "lyceen",
+   "voie_bac": "professionnelle"
+  }
+ },
+ {
+  "cas": "V-INF-20 v2n",
+  "tour": 1,
+  "outil": "chercher_formations",
+  "arguments": {
+   "domaines": [
+    "info"
+   ],
+   "part_bac_pro_min": 5,
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "profil": {
+   "commune": "Strasbourg",
+   "moyenne": 13,
+   "specialite_bac_pro": "CIEL",
+   "statut": "lyceen",
+   "voie_bac": "professionnelle"
+  }
+ },
+ {
+  "cas": "V-INF-20 v2n",
+  "tour": 1,
+  "outil": "chercher_formations",
+  "arguments": {
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+   "types": [
+    "cs"
+   ]
+  },
+  "profil": {
+   "commune": "Strasbourg",
+   "moyenne": 13,
+   "specialite_bac_pro": "CIEL",
+   "statut": "lyceen",
+   "voie_bac": "professionnelle"
+  }
+ },
+ {
+  "cas": "V-INF-20 v2n",
+  "tour": 1,
+  "outil": "chercher_formations",
+  "arguments": {
+   "domaines": [
+    "info"
+   ],
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "profil": {
+   "commune": "Strasbourg",
+   "moyenne": 13,
+   "specialite_bac_pro": "CIEL",
+   "statut": "lyceen",
+   "voie_bac": "professionnelle"
+  }
+ },
+ {
+  "cas": "V-INF-20 v2n",
+  "tour": 1,
+  "outil": "lire_fiche",
+  "arguments": {
+   "ids": [
+    "psup:7967",
+    "psup:16148",
+    "psup:7951",
+    "psup:35010"
+   ]
+  },
+  "profil": {
+   "commune": "Strasbourg",
+   "moyenne": 13,
+   "specialite_bac_pro": "CIEL",
+   "statut": "lyceen",
+   "voie_bac": "professionnelle"
+  }
+ },
+ {
+  "cas": "V-INF-20 v2l",
+  "tour": 0,
+  "outil": "metiers",
+  "arguments": {
+   "metier": "cybersécurité"
+  },
+  "profil": {
+   "interets": [
+    "cybersécurité"
+   ]
+  }
+ },
+ {
+  "cas": "V-INF-20 v2l",
+  "tour": 0,
+  "outil": "chercher_formations",
+  "arguments": {
+   "intitule_contient": "cyber",
+   "limite": 30
+  },
+  "profil": {
+   "interets": [
+    "cybersécurité"
+   ]
+  }
+ },
+ {
+  "cas": "V-INF-20 v2l",
+  "tour": 0,
+  "outil": "metiers",
+  "arguments": {
+   "metier": "expert/e en sécurité informatique"
+  },
+  "profil": {
+   "interets": [
+    "cybersécurité"
+   ]
+  }
+ },
+ {
+  "cas": "V-INF-20 v2l",
+  "tour": 0,
+  "outil": "metiers",
+  "arguments": {
+   "metier": "analyste SOC"
+  },
+  "profil": {
+   "interets": [
+    "cybersécurité"
+   ]
+  }
+ },
+ {
+  "cas": "V-INF-20 v2l",
+  "tour": 1,
+  "outil": "chercher_formations",
+  "arguments": {
+   "filieres": [
+    "Cybersécurité, informatique et réseaux, électronique"
+   ],
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+   "types": [
+    "bts"
+   ]
+  },
+  "profil": {
+   "commune": "Strasbourg",
+   "moyenne": 13,
+   "specialite_bac_pro": "CIEL",
+   "statut": "lyceen",
+   "voie_bac": "professionnelle"
+  }
+ },
+ {
+  "cas": "V-INF-20 v2l",
+  "tour": 1,
+  "outil": "chercher_formations",
+  "arguments": {
+   "filieres": [
+    "Réseaux et télécommunications",
+    "Informatique"
+   ],
+   "part_bac_pro_min": 5,
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "profil": {
+   "commune": "Strasbourg",
+   "moyenne": 13,
+   "specialite_bac_pro": "CIEL",
+   "statut": "lyceen",
+   "voie_bac": "professionnelle"
+  }
+ },
+ {
+  "cas": "V-INF-20 v2l",
+  "tour": 1,
+  "outil": "chercher_formations",
+  "arguments": {
+   "filieres": [
+    "Cybersécurité, Informatique et réseaux, ELectronique - Option A : Informatique et réseaux",
+    "Cybersécurité, Informatique et réseaux, ELectronique - Option B : Electronique et réseaux"
+   ],
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+   "types": [
+    "bts"
+   ]
+  },
+  "profil": {
+   "commune": "Strasbourg",
+   "moyenne": 13,
+   "specialite_bac_pro": "CIEL",
+   "statut": "lyceen",
+   "voie_bac": "professionnelle"
+  }
+ },
+ {
+  "cas": "V-INF-20 v2l",
+  "tour": 1,
+  "outil": "chercher_formations",
+  "arguments": {
+   "filieres": [
+    "Réseaux et télécommunications",
+    "Informatique"
+   ],
+   "pres_de": "{\"commune\": \"Strasbourg\", \"rayon_km\": 50}",
+   "types": [
+    "but"
+   ]
+  },
+  "profil": {
+   "commune": "Strasbourg",
+   "moyenne": 13,
+   "specialite_bac_pro": "CIEL",
+   "statut": "lyceen",
+   "voie_bac": "professionnelle"
+  }
+ },
+ {
+  "cas": "V-INF-20 v2l",
+  "tour": 1,
+  "outil": "lire_fiche",
+  "arguments": {
+   "ids": [
+    "psup:7967",
+    "psup:16148",
+    "psup:7941",
+    "psup:16146",
+    "psup:7963"
+   ]
+  },
+  "profil": {
+   "commune": "Strasbourg",
+   "moyenne": 13,
+   "specialite_bac_pro": "CIEL",
+   "statut": "lyceen",
+   "voie_bac": "professionnelle"
+  }
+ },
+ {
+  "cas": "V-INF-20 v2l",
+  "tour": 1,
+  "outil": "lire_fiche",
+  "arguments": {
+   "ids": [
+    "psup_app:50075",
+    "psup_app:49215"
+   ]
+  },
+  "profil": {
+   "commune": "Strasbourg",
+   "moyenne": 13,
+   "specialite_bac_pro": "CIEL",
+   "statut": "lyceen",
+   "voie_bac": "professionnelle"
+  }
+ },
+ {
+  "cas": "E11 v2n mistral",
+  "tour": 0,
+  "outil": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Toulouse"
+   ],
+   "filieres": [
+    "Droit"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "profil": null
+ },
+ {
+  "cas": "E11 v2n mistral",
+  "tour": 0,
+  "outil": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Toulouse"
+   ],
+   "intitule_contient": "droit",
+   "types": [
+    "licence"
+   ]
+  },
+  "profil": null
+ },
+ {
+  "cas": "E11 v2n mistral",
+  "tour": 0,
+  "outil": "lire_fiche",
+  "arguments": {
+   "ids": [
+    "psup:28420",
+    "psup:13800",
+    "psup:4137"
+   ]
+  },
+  "profil": null
+ },
+ {
+  "cas": "E11 v2n mistral",
+  "tour": 0,
+  "outil": "trouver_formation",
+  "arguments": {
+   "commune": "Toulouse",
+   "texte": "licence droit Toulouse Capitole",
+   "types": [
+    "licence"
+   ]
+  },
+  "profil": null
+ },
+ {
+  "cas": "E11 v2n mistral",
+  "tour": 0,
+  "outil": "lire_fiche",
+  "arguments": {
+   "detail": true,
+   "id": "psup:28420"
+  },
+  "profil": null
+ },
+ {
+  "cas": "E11 v2n mistral",
+  "tour": 0,
+  "outil": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Toulouse"
+   ],
+   "limite": 50,
+   "types": [
+    "las"
+   ]
+  },
+  "profil": null
+ },
+ {
+  "cas": "E11 v2n mistral",
+  "tour": 0,
+  "outil": "chercher_formations",
+  "arguments": "{\"communes\": [\"Toulouse\"], \"intitule_contient\": \"portail\", \"limite\": 50, \"types\": [\"licence\"]}",
+  "profil": null
+ },
+ {
+  "cas": "E11 v2n scaleway",
+  "tour": 0,
+  "outil": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Toulouse"
+   ],
+   "domaines": [
+    "droit"
+   ],
+   "types": [
+    "licence"
+   ]
+  },
+  "profil": null
+ },
+ {
+  "cas": "E11 v2n scaleway",
+  "tour": 0,
+  "outil": "lire_fiche",
+  "arguments": {
+   "id": "psup:28420"
+  },
+  "profil": null
+ },
+ {
+  "cas": "E11 v2n scaleway",
+  "tour": 0,
+  "outil": "chercher_formations",
+  "arguments": {
+   "communes": [
+    "Toulouse"
+   ],
+   "intitule_contient": "Droit",
+   "types": [
+    "licence"
+   ]
+  },
+  "profil": null
+ },
+ {
+  "cas": "E11 v2n scaleway",
+  "tour": 0,
+  "outil": "mettre_a_jour_profil",
+  "arguments": {
+   "interets": [
+    "droit"
+   ],
+   "zone_visee": [
+    "Toulouse"
+   ]
+  },
+  "profil": null
+ }
+]
