@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-26T11:52:49+0100",
+  "appels": [
+    {
+      "voie": "http",
+      "essai": 1,
+      "statut": 200,
+      "usage": {
+        "prompt_tokens": 8496,
+        "total_tokens": 8563,
+        "completion_tokens": 67,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 8448,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        }
+      }
+    },
+    {
+      "voie": "http",
+      "essai": 2,
+      "statut": 200,
+      "usage": {
+        "prompt_tokens": 8496,
+        "total_tokens": 8562,
+        "completion_tokens": 66,
+        "prompt_tokens_details": {
+          "cached_tokens": 8384,
+          "created_cache_tokens": 64,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 63
+        }
+      }
+    },
+    {
+      "voie": "sdk",
+      "essai": 1,
+      "usage": {
+        "prompt_tokens": 8496,
+        "completion_tokens": 98,
+        "total_tokens": 8594,
+        "prompt_tokens_details": {
+          "cached_tokens": 8384,
+          "created_cache_tokens": 64,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 95
+        }
+      },
+      "detail_appel": {
+        "entree": 8496,
+        "cache": 8384,
+        "sortie": 98,
+        "raisonnement": 95,
+        "fin": "stop",
+        "cache_cree": 64
+      }
+    },
+    {
+      "voie": "sdk",
+      "essai": 2,
+      "usage": {
+        "prompt_tokens": 8496,
+        "completion_tokens": 47,
+        "total_tokens": 8543,
+        "prompt_tokens_details": {
+          "cached_tokens": 8384,
+          "created_cache_tokens": 64,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 44
+        }
+      },
+      "detail_appel": {
+        "entree": 8496,
+        "cache": 8384,
+        "sortie": 47,
+        "raisonnement": 44,
+        "fin": "stop",
+        "cache_cree": 64
+      }
+    }
+  ]
+}
