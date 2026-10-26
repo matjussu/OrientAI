@@ -264,3 +264,14 @@ compactée) et le plafond avec repli (levier 3 du RAPPORT du 26/10) y sont codé
 | B149 | Plafond de sortie fixe avec repli (L3) : nuisible quand le repli ne coupe pas le raisonnement | Banc vertical de la v2o du 26/10 chez Mistral (`results/multiversion/2026-10-26_recette_v2o/point_etape_vertical.json`, code 5da9d893b4fe) : 16 tours à l'échéance contre 2 pour la v2l, 10 secours contre 0 ; 11 des 16 causés par le plafond (11 appels coupés à 12 000 jetons après 31 à 88 s, 10,6 % des rédactions contre 5,5 à 6,9 % estimés), 5 replis sur 6 coupés à leur tour à 6 000 (`low` raisonne chez Mistral, B148), les autres sans le temps de jouer. Couper jette le raisonnement déjà payé et attendu. L3 éteint (`PLAFOND_ACTIF = False`, décision de Jarvis du 26/10), code et tests gardés. | Plafond relié au temps restant plutôt que fixe ; repli seulement chez un fournisseur dont on a mesuré qu'il coupe le raisonnement (Scaleway, un cas) ; ne couper que si le repli peut tenir dans le temps qui reste. Toute reprise : banc chez le fournisseur qui servira. |
 
 | B150 | Délais dépassés très variables d'une passe à l'autre chez Mistral | Rejeu ciblé du 26/10 après-midi (`results/multiversion/2026-10-26_rejeu_v2o_l2/rejeu.json`) : la v2l, inchangée, atteint l'échéance sur 6 des 16 tours visés contre 2 le 13/10, débit par appel 215 jetons/s contre 242 ; la v2o-L2, jouée en alternance le même après-midi, 3 sur 16 à 246 jetons/s. Comparer une version du jour à une référence d'un autre jour sur le nombre d'échéances mesure aussi le jour. | Tout point dur sur les échéances : référence rejouée le même jour en alternance (comme ce rejeu), pas une copie d'un autre jour. Éclaire B146 (branche éco-gestion). |
+
+## Mise en prod de la v2p (26/10)
+
+Ordre 2026-10-26-2215, décision de Matteo 13581, go 13584 : v2p en prod le 26/10 à 22h41 Paris (fusion de #282
+`f4d8b68f`, déploiement Railway `f36e44c1`, base `base_c_20261026_v2p/`, `docs/prod/PROCEDURE-prod-v2p.md`). Partent
+en prod en connaissance de cause : B93, B111, B161 (les erreurs de D1a du banc de recette, « sujet de fond »), B150 et
+les défauts connus de la v2l. PR #286 (lot vitesse 1) : contenue dans la fusion, laissée ouverte (décision de Jarvis).
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B162 | Témoin de prod textuel sur un chiffre : faux rouge quand la réponse l'écrit en fraction | Témoins de prod de la v2p (26/10, `results/demo/2026-10-26-v2p-prod-temoins/tours.json`) : la 3e question (master MBFA à Nanterre) exigeait la chaîne « 70 » ; la réponse écrit « 7 diplômés sur 10 » (forme de la v2), chiffres tous justes contre la base (60,94, 70,31, 67,19, 64 sortants, 32 poursuivants, 2 760 €). ROUGE de l'instrument, retour arrière non joué (signalé à Jarvis). | Un témoin de chiffre accepte la valeur et ses formes rendues (pourcentage arrondi, fraction « n sur d » de la table de rendu) ; contrôle du contrôle : la réponse réelle du 26/10 verte, la même avec « 6 sur 10 » rouge. |
