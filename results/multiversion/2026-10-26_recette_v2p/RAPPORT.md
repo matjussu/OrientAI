@@ -19,8 +19,8 @@ tirés des fichiers de ce dossier par `controles_code_v2p.py` et `rapport_recett
 4. **Deux alertes levées par un rejeu, écrit avant.** Les délais dépassés (5 contre 2) : rejoués en alternance, 1 pour
    chaque version, donc pas imputables à la v2p. La question Dauphine (Londres et Madrid oubliés) : rejouée 3 fois, juste
    les 3 fois, donc un tirage isolé.
-5. **Décision ouverte pour toi** (section 6) : faut-il rejouer aussi les deux questions de l'échec (environ 1 USD), comme
-   on l'a fait pour Dauphine ?
+5. **Décision ouverte pour toi** (section 6) : faut-il rejouer aussi les questions de l'échec, celles de la v2p et celle
+   de la v2l (environ 1,37 USD), comme on l'a fait pour Dauphine ?
 6. **Coût** : banc 6,98 USD, rejeux 2,03 USD. Le lot éco a dépensé 18,17 USD sur 22.
 
 ## 1. Ce qui a été joué
@@ -76,9 +76,12 @@ tirés des fichiers de ce dossier par `controles_code_v2p.py` et `rapport_recett
 ## 6. Décision ouverte
 
 Ta règle 13542 (« on rejoue les questions qui posent problème ») a été appliquée aux délais et à Dauphine. Faut-il
-l'appliquer aussi aux deux erreurs de D1a ? Proposition, avenant écrit avant comme pour Dauphine : Marseille et
-Martinique jouées 3 fois par version, v2l et v2p en alternance, D1a relu sur le total ; environ 1,04 USD (reste du lot :
-3,83). Sinon, le verdict reste « échec sur D1a », et la suite est un correctif ciblé (B93, B161) puis un nouveau banc.
+l'appliquer aussi aux erreurs de D1a ? Proposition de Jarvis (13576), version **symétrique**, avenant écrit avant
+(`AVENANT-D1a.md`) : les 3 tours en erreur, Marseille et Martinique pour la v2p et Semur-Beaune (V-SAN-19.1) pour la v2l,
+joués 3 fois par version en alternance, puis jugés à l'aveugle comme au banc. Rejouer seulement les erreurs de la v2p la
+favoriserait. Lecture : sur ces 3 tours, les erreurs des 4 passes (banc et 3 rejeux) divisées par 4 ; la v2p au plus la
+v2l, D1a relu tenu ; sinon, échec confirmé. Coût estimé sur les coûts mesurés : environ 1,37 USD (reste du lot : 3,83).
+Sans rejeu, le verdict reste « échec sur D1a », et la suite est un correctif ciblé (B93, B161) puis un nouveau banc.
 
 Traces : `REGLE.md`, `AVENANT-E12.md`, `controles_code_v2p.json`, `lecture_K.json`, `lecture_D5.json`,
 `lecture_E12_rejeu.json`, `classement_p2.json`, `judge/verdicts.jsonl`, `rapport_recette_v2p.json`,
