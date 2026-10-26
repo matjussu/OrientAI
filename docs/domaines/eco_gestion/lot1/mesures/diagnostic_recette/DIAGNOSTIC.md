@@ -55,4 +55,4 @@ sorties mais le secours ne la relaie pas. Le dépassement de délai lui-même re
   environ 0,5 USD (coût mesuré d'E11 : 0,080 USD en v2n chez Mistral) ; il est inclus dans la mesure de 6,2 USD proposée
   au rapport de la recette (B146).
 - Correctif possible, hors de ce lot et sur décision : que le secours garde la note de domaine non couvert d'une
-  recherche du tour (B147).
+  recherche du tour (B151).

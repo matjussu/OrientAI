@@ -56,12 +56,16 @@ RACINE = Path(__file__).resolve().parents[2]
 # et elle seule : la v2k refuse de démarrer (`src_v2_sha` et prompt changés).
 # v2n (lot 1 éco-gestion, ordre 2026-10-22-1450 ; « v2m » est pris par le chantier en pause de la PR #274, décision de
 # Jarvis du 22/10) : la v2l plus le domaine économie-gestion (base neuve), la phrase de périmètre calculée depuis la base
-# (prompt v8, B119) et les voies de prépa éco (B118). Ce code sert la v2n, et elle seule : la v2l refuse de démarrer
-# (`src_v2_sha`, prompt et base changés) ; son retour arrière est le revert du merge, plus la variable de base.
-VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n")
-VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2n"
+# (prompt v8, B119) et les voies de prépa éco (B118).
+# v2o (lot vitesse, ordre 2026-10-26-1425, go de Matteo 13512) : la v2l plus la liste d'outils compactée (L2, B145) et le
+# plafond de sortie par appel avec repli (L3, éteint depuis son banc du 26/10 : PLAFOND_ACTIF).
+# v2p (ordre 2026-10-26-1800, option A de Matteo 13542-13543) : la v2n plus L2, L3 éteint, base reconstruite avec les
+# décisions 13521. Ce code sert la v2p, et elle seule : la v2l, la v2n et la v2o refusent de démarrer (`src_v2_sha` changé) ;
+# son retour arrière est le revert du merge, plus la variable de base.
+VERSIONS = ("v2f", "v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p")
+VERSION = os.environ.get("ORIENTIA_V2_VERSION") or "v2p"
 # Prompt de la v2i : v6 (le v5 corrigé sur trois lignes, Matteo 11746, ordre 2026-10-07-1423). v2j : v7 (Matteo 12313).
-PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2n": "v8"}
+PROMPTS = {"v2i": "v6", "v2j": "v7", "v2k": "v7", "v2l": "v7.1", "v2n": "v8", "v2o": "v7.1", "v2p": "v8"}
 
 
 def prompt_version() -> str:
@@ -182,10 +186,15 @@ ATTENDU_V2L = {**ATTENDU_V2K, "src_v2_sha": "d10e3f72768e", "prompt_fichier_sha"
 # (La v2l servie depuis le 13/10 à 22h40 ; ce code ne la sert plus.)
 # Empreintes de la v2n (lot 1 éco-gestion) : corpus de la v2j ; prompt v8 (6cc3df7891b4, validé par Matteo le 22/10) ;
 # base NEUVE relue (13393), R1 retirée des BUT (Matteo, 22/10), canonique 3bf1c42f6f27 ; code relevé le 22/10 après le
-# gel du v8 et la régénération des sigles tirés de la base (73ce94059c41). À relever de nouveau si `src/v2` ou la base changent encore.
+# gel du v8 et la régénération des sigles tirés de la base (73ce94059c41). Banc de recette du 26/10 : échec sur D1a.
 ATTENDU_V2N = {**ATTENDU_V2L, "src_v2_sha": "73ce94059c41", "prompt_fichier_sha": "6cc3df7891b4",
                "base_sha256": "2e84c02478c29380326a39cb24204821f1b48154b7dc4e6331129704bee0d877"}
-ATTENDU = ATTENDU_V2N   # la version servie par ce code
+# Empreintes de la v2o (lot vitesse) : prompt, base et corpus de la v2l ; banc vertical du 26/10 joué sur 5da9d893b4fe
+# (L3 allumé) : échec sur D8 ; L3 éteint ensuite (PLAFOND_ACTIF), code relevé de nouveau : 0e6125b541dd.
+ATTENDU_V2O = {**ATTENDU_V2L, "src_v2_sha": "0e6125b541dd"}
+# Empreintes de la v2p : prompt v8 et corpus de la v2n ; code et base relevés à la fusion (ordre 2026-10-26-1800).
+ATTENDU_V2P = {**ATTENDU_V2N, "src_v2_sha": "1fdc4860dbb1", "base_sha256": "A_RELEVER"}
+ATTENDU = ATTENDU_V2P   # la version servie par ce code
 # Empreintes de la v2h servie en prod depuis le 05/10 20h52 (contrat Métiers v0.4 ter, Matteo 11567 ; code
 # `1bcaad534375` de main 97413b24, recalculé sur `git archive origin/main` le 07/10, par Jarvis puis par moi). Ce code ne les produit pas : la v2h
 # refuse de démarrer ici (B1). Gardées pour la trace et pour que le refus nomme ce qu'il attendait.
@@ -194,33 +203,39 @@ ATTENDU_V2H = {**ATTENDU_V2I, "src_v2_sha": "1bcaad534375", "prompt_fichier_sha"
 
 def avec_fil() -> bool:
     """Filtre domaines, suites, C4 : v2g à v2j. Lu à l'appel (une version changée en test doit être vue)."""
-    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n")
+    return VERSION in ("v2g", "v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p")
 
 
 def avec_metiers() -> bool:
     """Outil metiers : v2h à v2j."""
-    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2n")
+    return VERSION in ("v2h", "v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p")
 
 
 def avec_sources_par_lien() -> bool:
     """Contrat Métiers v0.6 : enregistrements cités [[id]], rendus par le code, contrôles de fait : v2i et v2j."""
-    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2n")
+    return VERSION in ("v2i", "v2j", "v2k", "v2l", "v2n", "v2o", "v2p")
 
 
 def avec_lot_v2() -> bool:
     """Lot v2 : routeur à trois niveaux et aide ajoutée par le code (12275, 12305), lecture d'office (M5) : v2j."""
-    return VERSION in ("v2j", "v2k", "v2l", "v2n")
+    return VERSION in ("v2j", "v2k", "v2l", "v2n", "v2o", "v2p")
 
 
 def avec_perimetre() -> bool:
-    """v2n (lot 1 éco-gestion, B119) : phrase de périmètre calculée depuis la base, prompt v8."""
-    return VERSION == "v2n"
+    """v2n et v2p (lot 1 éco-gestion, B119) : phrase de périmètre calculée depuis la base, prompt v8."""
+    return VERSION in ("v2n", "v2p")
+
+
+def avec_vitesse() -> bool:
+    """v2o et v2p (lot vitesse) : liste d'outils compactée (L2) ; le plafond avec repli (L3) seulement si `PLAFOND_ACTIF`
+    (éteint depuis le banc du 26/10)."""
+    return VERSION in ("v2o", "v2p")
 
 
 def horloge_date():
     """v2l, C1 : l'horloge de la note de date (None avant la v2l : pas de note). La date du jour à Paris ; figée par
     ORIENTIA_DATE_FIGEE (AAAA-MM-JJ) pour un banc, qui l'écrit dans sa REGLE. Jamais posée en prod."""
-    if VERSION not in ("v2l", "v2n"):
+    if VERSION not in ("v2l", "v2n", "v2o", "v2p"):
         return None
     from datetime import date
 
@@ -236,7 +251,7 @@ def attendu() -> dict:
     """Les empreintes exigées de la version servie."""
     if VERSION not in VERSIONS:
         raise V2Indisponible(f"ORIENTIA_V2_VERSION={VERSION!r} inconnue ; connues : {', '.join(VERSIONS)}")
-    return {"v2n": ATTENDU_V2N, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
+    return {"v2p": ATTENDU_V2P, "v2o": ATTENDU_V2O, "v2n": ATTENDU_V2N, "v2l": ATTENDU_V2L, "v2k": ATTENDU_V2K, "v2j": ATTENDU_V2J, "v2i": ATTENDU_V2I, "v2h": ATTENDU_V2H, "v2g": ATTENDU_V2G, "v2f": ATTENDU_V2F}[VERSION]
 
 
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -326,7 +341,7 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], 
 
     from src.api import cerveau
     from src.eval.multiversion.comptage import ClientCompte
-    from src.v2.pipeline import ECHEANCE_S, MODELE, SERVEUR, TIMEOUT_MS, Pipeline
+    from src.v2.pipeline import ECHEANCE_S, MODELE, PLAFOND_ACTIF, PLAFOND_SORTIE, SERVEUR, TIMEOUT_MS, Pipeline
 
     cle = os.environ.get("MISTRAL_API_KEY")
     if not cle:
@@ -345,7 +360,8 @@ def fabrique_mistral(outils, choix_cerveau: dict | None = None) -> Callable[[], 
                                 conversation=True, fil=avec_fil(), metiers=avec_metiers(),
                                 sources_par_lien=avec_sources_par_lien(), routeur_v2j=avec_lot_v2(),
                                 lecture_office=avec_lot_v2(), date_du_jour=horloge_date(),
-                                modele=cerveau.MODELE_SCALEWAY if scaleway else MODELE)
+                                modele=cerveau.MODELE_SCALEWAY if scaleway else MODELE, compact=avec_vitesse(),
+                                plafond_sortie=PLAFOND_SORTIE if avec_vitesse() and PLAFOND_ACTIF else None)
     return fabriquer
 
 
@@ -692,6 +708,8 @@ def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage:
         "route": "/v2/answer/stream", "request_id": request_id, "conversation": empreinte_conversation(cid),
         "version": VERSION, "latence_s": round(time.perf_counter() - t0, 2), "latences_pipeline": trace.get("latence_s"),
         "outils": len(trace.get("outils") or []), "secours": trace.get("secours") or "aucun",
+        # v2o, L3 : appels coupés par le plafond puis rejoués en repli, et repli coupé à son tour (secours).
+        "replis": len(trace.get("replis") or []), "repli_coupe": bool(trace.get("repli_coupe")),
         "court_circuit": bool(trace.get("court_circuit")), "garantie_adosses": trace.get("garantie_adosses"),
         "garantie_citations": trace.get("garantie_citations"),
         # Noms des champs du profil remplis, jamais leurs valeurs : de quoi vérifier la continuité (R2) sans rien

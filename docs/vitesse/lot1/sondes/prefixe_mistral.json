@@ -1,0 +1,38 @@
+{
+ "date": "2026-10-26T14:51:21+0100",
+ "appels": [
+  {
+   "prefixe": "",
+   "max_tokens": 3000,
+   "secondes": 12.46,
+   "fin": "length",
+   "entree": 11167,
+   "sortie": 3000,
+   "details_sortie": {
+    "reasoning_tokens": 3000
+   },
+   "caracteres_texte": 0,
+   "caracteres_raisonnement": 11313,
+   "debut_texte": "",
+   "cout_usd": 0.028834,
+   "cumul_usd": 0.144152
+  },
+  {
+   "prefixe": "Les trois peuvent mener à",
+   "max_tokens": 3000,
+   "secondes": 12.24,
+   "fin": "length",
+   "entree": 11172,
+   "sortie": 3000,
+   "details_sortie": {
+    "reasoning_tokens": 3000
+   },
+   "caracteres_texte": 0,
+   "caracteres_raisonnement": 11097,
+   "debut_texte": "",
+   "cout_usd": 0.028841,
+   "cumul_usd": 0.172993
+  }
+ ],
+ "cumul_usd": 0.172993
+}

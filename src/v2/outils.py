@@ -12,7 +12,8 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `definitions_supprimees` : `lire_fiche` à plusieurs fiches ne donne plus aucune définition (au lieu d'une par notion) ;
 - `intitule_sous_chaine` : `intitule_contient` retrouve le motif n'importe où dans un mot (« ciel » dans « distanciel »).
 - `cs_intitule_prefiltre` : un intitulé qui nomme un certificat de spécialisation repasse par le pré-filtre par mot
-  (suite du rebanc B16, B.2).
+  (suite du rebanc B16, B.2) ;
+- `catalogue_non_compacte` : le catalogue de la v2o part tel que pydantic le produit (lot vitesse, L2).
 
 Étape 5 (docs/cerveau/etape5/CONTRAT-etape5.md, choix E5-2 à E5-4), seulement quand `conversation=True` (version v2e5) :
 `mettre_a_jour_profil` prend le schéma `MettreAJourProfilE5`, enregistre ce qui est valide quand une valeur est refusée,
@@ -94,7 +95,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # B76 (ordre 2026-10-13-1117) : commune par son nom exact seulement, ni complément ni nom composé proposé.
              "commune_stricte",
              # B77 (ordre 2026-10-13-1117) : comparer sans le coût par défaut (l'ancien défaut).
-             "comparer_sans_cout")
+             "comparer_sans_cout",
+             # Lot vitesse, L2 (ordre 2026-10-26-1425) : le catalogue part tel que pydantic le produit.
+             "catalogue_non_compacte")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -444,12 +447,54 @@ SCHEMAS_ETAPE6: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherC
 TOUS_SCHEMAS = {**SCHEMAS, **SCHEMAS_ETAPE6}
 
 
+def _schema_compact(s: dict) -> dict:
+    """Un schéma JSON sans le gabarit de pydantic : `title`, l'alternative `{"type": "null"}` et son `default` null d'un
+    champ facultatif (absent de `required`, il l'est déjà), `additionalProperties` (pydantic refuse de toute façon un
+    champ inconnu à l'exécution, `Outils.executer`). Descriptions, énumérations, bornes, défauts non nuls et champs
+    requis sont gardés tels quels."""
+    s = {k: v for k, v in s.items() if k != "title"}
+    if "anyOf" in s:
+        non_nuls = [x for x in s["anyOf"] if x != {"type": "null"}]
+        if len(non_nuls) == 1 and len(non_nuls) < len(s["anyOf"]):
+            reste = {k: v for k, v in s.items() if k not in ("anyOf", "default")}
+            if s.get("default") is not None:
+                reste["default"] = s["default"]
+            s = {**non_nuls[0], **reste}
+    for k in ("properties", "$defs"):
+        if k in s:
+            s[k] = {n: _schema_compact(v) for n, v in s[k].items()}
+    if isinstance(s.get("items"), dict):
+        s["items"] = _schema_compact(s["items"])
+    if "anyOf" in s:
+        s["anyOf"] = [_schema_compact(x) for x in s["anyOf"]]
+    s.pop("additionalProperties", None)
+    return s
+
+
+def compacter(cat: list[dict]) -> list[dict]:
+    """Lot vitesse, L2 (ordre 2026-10-26-1425, BACKLOG B145) : le même catalogue sans le gabarit de pydantic, et la
+    description de chaque outil dite une fois (pydantic la recopie dans `parameters.description`), espaces du docstring
+    ramenés à une seule. Mesure du 26/10 (`_orientai-ref/vitesse-cout-2026-10-26/RAPPORT.md`, section 3, sonde chez
+    Scaleway sur le catalogue de la v2l) : 7 014 jetons ramenés à 4 357 (22 754 caractères à 14 125), et 0 erreur
+    d'outil sur 47 appels compactés à l'éclaireur (section 4.2). Ce qui change pour le modèle : il ne lit plus qu'un champ
+    facultatif peut valoir null ; il peut toujours l'omettre, pydantic le prend alors à None."""
+    out = []
+    for o in cat:
+        f = o["function"]
+        p = _schema_compact(f["parameters"])
+        p.pop("description", None)
+        out.append({**o, "function": {**f, "description": " ".join(f["description"].split()), "parameters": p}})
+    return out
+
+
 def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False,
-              metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False, eco: bool = False) -> list[dict]:
+              metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False, eco: bool = False,
+              compact: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
     `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
     `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
-    celui de la v2f à l'octet près (test_catalogue_v2f_inchange)."""
+    celui de la v2f à l'octet près (test_catalogue_v2f_inchange). `compact` (v2o, lot vitesse L2) : `compacter` ; sans
+    lui, le catalogue des versions antérieures reste à l'octet."""
     schemas = dict(TOUS_SCHEMAS if connaissance else SCHEMAS)
     if conversation:
         schemas["mettre_a_jour_profil"] = MettreAJourProfilE5
@@ -463,9 +508,10 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
         schemas.update(SCHEMAS_LOT_V2)
     if eco and metiers_v06:         # v2n (lot 1 éco-gestion) : type « dcg », masters sans « informatique et maths »
         schemas.update(SCHEMAS_ECO)
-    return [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
-                                              "parameters": m.model_json_schema()}}
-            for nom, m in schemas.items()]
+    cat = [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
+                                             "parameters": m.model_json_schema()}}
+           for nom, m in schemas.items()]
+    return compacter(cat) if compact and sabotage() != "catalogue_non_compacte" else cat
 
 
 # ── Résultat d'un appel ────────────────────────────────────────────────────────────────────

@@ -63,22 +63,22 @@ def test_la_v2i_ne_demarre_plus_sur_ce_code(v2i_env):
 
 
 @pytest.mark.skipif(not BASE.exists(), reason="base C absente (hors git)")
-def test_empreintes_de_la_v2n_egales_a_attendu(monkeypatch):
-    """Sur la vraie base : la version v2n du lanceur démarre et ses empreintes sont celles d'ATTENDU_V2N, une par une ;
-    la v2l, dont le code, le prompt et la base ont changé (lot 1 éco-gestion), refuse de démarrer."""
-    monkeypatch.setattr(sv2, "VERSION", "v2n")
+def test_empreintes_de_la_v2p_egales_a_attendu(monkeypatch):
+    """Sur la vraie base : la version v2p du lanceur démarre et ses empreintes sont celles d'ATTENDU_V2P, une par une ;
+    la v2l, dont le code, le prompt et la base ont changé (v2p), refuse de démarrer."""
+    monkeypatch.setattr(sv2, "VERSION", "v2p")
     for k in ("ORIENTIA_SABOTAGE_PROD", "ORIENTIA_SABOTAGE_V2", "ORIENTIA_BASE_C_PATH", "ORIENTIA_SABOTAGE_ROUTEUR"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("MISTRAL_API_KEY", "cle-factice-jamais-appelee")
     from src.eval.multiversion.versions.v2l import V2L
-    from src.eval.multiversion.versions.v2n import V2N
-    if sv2._sha256_fichier(BASE) != sv2.ATTENDU_V2N["base_sha256"]:
-        pytest.skip("la base locale n'est pas la base du lot 1 éco-gestion mesurée")
-    e = V2N().empreinte()
-    assert e["version"] == "v2n" and e["prompt"] == "v8"
+    from src.eval.multiversion.versions.v2p import V2P
+    if sv2._sha256_fichier(BASE) != sv2.ATTENDU_V2P["base_sha256"]:
+        pytest.skip("la base locale n'est pas la base de la v2p mesurée")
+    e = V2P().empreinte()
+    assert e["version"] == "v2p" and e["prompt"] == "v8"
     for k in ("src_v2_sha", "prompt_fichier_sha", "corpus_sha"):
-        assert e[k] == sv2.ATTENDU_V2N[k], k
-    assert e["base_sha_fichier"] == sv2.ATTENDU_V2N["base_sha256"][:12]
+        assert e[k] == sv2.ATTENDU_V2P[k], k
+    assert e["base_sha_fichier"] == sv2.ATTENDU_V2P["base_sha256"][:12]
     monkeypatch.setattr(sv2, "VERSION", "v2l")
     with pytest.raises(sv2.V2Indisponible, match="d10e3f72768e"):
         V2L()
