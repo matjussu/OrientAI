@@ -966,7 +966,11 @@ def valeur_derive(r) -> str:
 
 def controle_derive(con: sqlite3.Connection, refs: References) -> list:
     """P9 : même source, même millésime, même portée, même indicateur : la valeur ne change jamais. Nouveau millésime :
-    plus de 20 points d'écart avec le précédent exige un acquittement écrit (seuil SUPPOSÉ, contrat 7.4)."""
+    plus de 20 points d'écart avec le précédent exige un acquittement écrit (seuil SUPPOSÉ, contrat 7.4).
+
+    Couverture (B137, décision de Matteo 13521 du 26/10, option B) : un fait hors de la référence n'est protégé par
+    rien ; T-DERIVE rougit tant qu'il en reste un, et se remet au vert par le geste nommé `--ecrire-reference-derive`.
+    Mesure qui l'a décidé : le 22/10, la référence (04/10) couvrait 312 des 2 392 taux d'emploi publiés."""
     cur = con.cursor()
     cur.row_factory = sqlite3.Row
     faits = cur.execute("SELECT * FROM fait").fetchall()
@@ -987,6 +991,10 @@ def controle_derive(con: sqlite3.Connection, refs: References) -> list:
                 if p["millesime"] != f["millesime"] and p["valeur"] not in ("nd", "") and \
                         abs(float(p["valeur"]) - float(f["valeur_num"])) > 20 and (*k, v) not in acq:
                     fautes.append((*k, f"millésime précédent {p['millesime']} : {p['valeur']}", v))
+    hors = [f for f in faits if cle_derive(f) not in ref]
+    if hors:
+        fautes.insert(0, ("couverture", f"{len(hors)} faits sur {len(faits)} hors de la référence de dérive : la "
+                                         "réécrire par --ecrire-reference-derive (B137)", *cle_derive(hors[0])))
     return fautes[:5]
 
 

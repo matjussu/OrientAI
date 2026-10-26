@@ -105,6 +105,23 @@ def test_sabotage_rougit_sa_cible(nom, refs, tmp_path):
     assert CIBLES[nom] <= set(fautes), f"{nom} : rouges {sorted(fautes)}, attendus {sorted(CIBLES[nom])}"
 
 
+@SANS_BASE
+def test_sabotage_derive_rougit_sur_la_valeur_pas_sur_la_couverture(refs, tmp_path):
+    """B137 (13521) : T-DERIVE rougit aussi tant que la référence ne couvre pas toute la base ; le levier `derive` doit
+    donc rougir par une valeur changée, pas par la couverture, sinon il ne prouve rien (base propre : 0 faute de valeur)."""
+    def valeurs(saboter: bool) -> list:
+        copie = tmp_path / f"base_{saboter}.sqlite"
+        shutil.copyfile(VRAIE_BASE, copie)
+        con = sqlite3.connect(copie)
+        if saboter:
+            gd.saboter(con, "derive")
+        fautes, _ = gd.controler(con, refs)
+        con.close()
+        return [f for f in fautes.get("T-DERIVE", []) if f[0] != "couverture"]
+    assert valeurs(False) == []
+    assert valeurs(True), "le levier derive n'a fait rougir aucune valeur"
+
+
 def _fautes(nom, refs, tmp_path):
     copie = tmp_path / "base.sqlite"
     shutil.copyfile(VRAIE_BASE, copie)

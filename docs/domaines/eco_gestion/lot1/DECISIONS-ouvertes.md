@@ -7,6 +7,22 @@ bloque le lot vitesse ; elles seront appliquées à la reconstruction de l'éco.
 
 Réponse attendue : une ligne par décision, par exemple « 1 A, 2 B, 3 A, 4 A, 5 A ».
 
+## Décisions de Matteo : 13521 (26/10, « Oui reco », relayé par Jarvis), soit 1 A, 2 A, 3 A, 4 B, 5 A
+
+| Décision | Choix | Application (26/10) |
+|---|---|---|
+| 1. psup:47244 | A, accepter la section « Licence Droit » | Rien à changer : c'est déjà la sortie de la base du lot. |
+| 2. Les 5 cas antérieurs du test d'accès | A, acceptés pour ce lot | BACKLOG : B130 et B135 restent ouverts avec leur piste ; B134 rangé avec le futur lot droit. |
+| 3. Insertion des masters éco | A, règle validée | Ligne `paysage_mention_master`, périmètre `eco_gestion`, « Matteo (13521) » dans `data/reference/debouches/regles_relues_fil.csv`. Prend effet à la reconstruction de la base : 1 111 masters (1 829 liens, mesurés « propose » dans 2e84c02478c2) attendus « valide ». Tests : `tests/test_decisions_13521.py`. |
+| 4. B137, référence de dérive | B, couverture exigée | `controle_derive` rougit tant qu'un fait est hors de la référence (`src/collect/graphe_debouches.py`) ; tests `tests/test_derive_couverture.py` (témoin rejoué sur le code d'avant : rouge) et levier `derive` exigé sur une valeur. Geste de remise au vert : `ecrire_reference_derive.py` (essai sur 2e84c02478c2 : 7 435 faits sur 9 245 hors référence avant, 0 faute après). |
+| 5. B92, réserve des bancs | A, 0,42 USD chez Mistral | À poser au prochain banc (garde du lanceur, `--reserve-mistral 0.42`). |
+
+**Ce qui attend la reconstruction de la base** (sur le lot vitesse, au tour donné par Jarvis) : trois tests qui comparent
+la vraie base aux références rougissent tant qu'elle date d'avant 13521, mesuré le 26/10 sur les modules qui
+recalculent les contrôles (238 tests, 3 rouges, 235 verts) : `test_socle_debouches::test_base_propre_verte` et
+`test_fil_maths::test_masters_valides_gardent_t_domaine` (T-DERIVE, couverture), `test_fil_maths::test_base_propre_verte`
+(T-FIL-RELUE : liens encore « propose » alors que la référence dit « valide »). La CI ne les joue pas (pas de base).
+
 ## 1. psup:47244 : la double licence Informatique / Droit de Paris Cité montre aussi les métiers de la licence de droit
 
 **La question.** Depuis le lot, l'outil `metiers` de cette double licence ajoute une section « Licence Droit » (5 métiers
