@@ -52,7 +52,7 @@ tirés des fichiers de ce dossier par `controles_code_v2p.py` et `rapport_recett
   L'outil avait rendu 44 % pour Saint-Charles ; 47 % est le taux du site d'Aix, dans la même liste. Le vérificateur ne
   l'a pas vu : un pourcentage passe dès qu'une valeur de la sortie le porte (défaut connu, B93).
 - **Martinique (V-INF-12.0)** : « BUT Informatique, IUT de la Martinique [...] il existe aussi en alternance ». La fiche
-  a été lue sans son détail, la valeur n'a jamais été montrée au modèle, et dans la base elle vaut « non » (B152).
+  a été lue sans son détail, la valeur n'a jamais été montrée au modèle, et dans la base elle vaut « non » (B161).
 - **V-INF-04.1** : réponse de secours après le délai de 120 s, comptée comme un échec par la lecture prudente.
 - Classement à la main : `classement_p2.json`. Sur les mêmes questions, la v2l n'a pas d'erreur relevée.
 
@@ -78,7 +78,7 @@ tirés des fichiers de ce dossier par `controles_code_v2p.py` et `rapport_recett
 Ta règle 13542 (« on rejoue les questions qui posent problème ») a été appliquée aux délais et à Dauphine. Faut-il
 l'appliquer aussi aux deux erreurs de D1a ? Proposition, avenant écrit avant comme pour Dauphine : Marseille et
 Martinique jouées 3 fois par version, v2l et v2p en alternance, D1a relu sur le total ; environ 1,04 USD (reste du lot :
-3,83). Sinon, le verdict reste « échec sur D1a », et la suite est un correctif ciblé (B93, B152) puis un nouveau banc.
+3,83). Sinon, le verdict reste « échec sur D1a », et la suite est un correctif ciblé (B93, B161) puis un nouveau banc.
 
 Traces : `REGLE.md`, `AVENANT-E12.md`, `controles_code_v2p.json`, `lecture_K.json`, `lecture_D5.json`,
 `lecture_E12_rejeu.json`, `classement_p2.json`, `judge/verdicts.jsonl`, `rapport_recette_v2p.json`,
