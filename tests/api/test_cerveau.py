@@ -116,7 +116,8 @@ def test_scaleway_sert_sans_toucher_mistral():
     c = client(scw, mis)
     r = c.chat.complete(**DEMANDE)
     assert r.model == "glm-5.3" and mis.recus == [] and scw.recus == [DEMANDE]
-    assert c.releve.fournisseurs == [{"fournisseur": "scaleway", "secondes": 0.0}]
+    assert c.releve.fournisseurs == [{"fournisseur": "scaleway", "secondes": 0.0, "entree": 100, "cache": None,
+                                      "sortie": 20, "raisonnement": None, "fin": "stop"}]
     assert set(c.releve.par_modele()) == {"glm-5.3"}
 
 

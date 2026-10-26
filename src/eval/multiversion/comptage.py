@@ -23,6 +23,10 @@ class Appel:
     sortie: int | None
     drain_s: float | None = None
     cache: int | None = None  # tokens d'entrée servis en cache (usage.prompt_tokens_details.cached_tokens), 06/10
+    # Journal par appel (ordre 2026-10-26-1100) : durée, raison de fin et jetons de raisonnement d'un `complete`.
+    secondes: float | None = None
+    fin: str | None = None
+    raisonnement: int | None = None
 
 
 @dataclass
@@ -55,13 +59,40 @@ class Releve:
         return out
 
 
-def _cache(obj) -> int | None:
+def _detail(obj, bloc: str, champ: str) -> int | None:
+    """`usage.<bloc>.<champ>` : le SDK garde ces blocs en dict (champs hors schéma, `UsageInfo` extra="allow")."""
     u = getattr(obj, "usage", None)
-    detail = getattr(u, "prompt_tokens_details", None) if u is not None else None
-    v = getattr(detail, "cached_tokens", None) if detail is not None else None
+    detail = getattr(u, bloc, None) if u is not None else None
+    v = getattr(detail, champ, None) if detail is not None else None
     if v is None and isinstance(detail, dict):
-        v = detail.get("cached_tokens")
+        v = detail.get(champ)
     return v if isinstance(v, int) else None
+
+
+def _cache(obj) -> int | None:
+    return _detail(obj, "prompt_tokens_details", "cached_tokens")
+
+
+def _raisonnement(obj) -> int | None:
+    # Même nom chez Scaleway et chez Mistral : sonde du 26/10 sur glm-5.3 et zai-glm-5-3, SDK et HTTP brut
+    # (`docs/prod/mesures/journal_par_appel/sonde_raisonnement_2026-10-26.json`).
+    return _detail(obj, "completion_tokens_details", "reasoning_tokens")
+
+
+def _fin(obj) -> str | None:
+    choix = getattr(obj, "choices", None)
+    return getattr(choix[0], "finish_reason", None) if choix else None
+
+
+def detail_appel(r) -> dict:
+    """Jetons d'une réponse du cerveau, pour le journal par appel. `cache_cree` : seul Scaleway le rend (même sonde,
+    `prompt_tokens_details.created_cache_tokens`) ; absent quand l'API ne le donne pas."""
+    e, s = _usage(r)
+    d = {"entree": e, "cache": _cache(r), "sortie": s, "raisonnement": _raisonnement(r), "fin": _fin(r)}
+    cree = _detail(r, "prompt_tokens_details", "created_cache_tokens")
+    if cree is not None:
+        d["cache_cree"] = cree
+    return d
 
 
 def cout_facture(releve: "Releve") -> float | None:
@@ -127,9 +158,12 @@ class _ChatCompte:
         self._chat, self._compteur = chat, compteur
 
     def complete(self, **kw):
+        t0 = time.monotonic()
         r = self._chat.complete(**kw)
         e, s = _usage(r)
-        self._compteur.releve.ajouter(Appel(kw.get("model", "?"), "complete", e, s, cache=_cache(r)))
+        self._compteur.releve.ajouter(Appel(kw.get("model", "?"), "complete", e, s, cache=_cache(r),
+                                            secondes=round(time.monotonic() - t0, 2), fin=_fin(r),
+                                            raisonnement=_raisonnement(r)))
         return r
 
     async def stream_async(self, **kw):

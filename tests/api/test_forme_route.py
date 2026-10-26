@@ -24,6 +24,8 @@ LATENCE_FIGEE = 41250.0
 
 
 class Releve:
+    appels = ()        # aucun appel compté : le journal par appel lit cette liste (ordre 2026-10-26-1100)
+
     def par_modele(self):
         return {"zai-glm-5-3": {"appels": 1, "entree": 1000, "sortie": 200, "non_mesures": 0}}
 
