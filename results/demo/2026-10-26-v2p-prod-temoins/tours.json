@@ -1,0 +1,1392 @@
+{
+ "url": "https://orientia-api-production.up.railway.app",
+ "debut": "2026-10-26T21:42:03Z",
+ "plafond_usd": 0.5,
+ "tours": [
+  {
+   "nom": "hors_eco",
+   "question": "Licence d'informatique à Rennes, c'est sélectif ?",
+   "conversation": "508eee25",
+   "statut": 200,
+   "latence_s": 22.83,
+   "cout_usd": 0.106444,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 2.0,
+     "entree": 7707,
+     "cache": 0,
+     "sortie": 383,
+     "raisonnement": 330,
+     "fin": "tool_calls",
+     "cache_cree": 7680
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.5,
+     "entree": 8046,
+     "cache": 7616,
+     "sortie": 78,
+     "raisonnement": 49,
+     "fin": "tool_calls",
+     "cache_cree": 384
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 10.87,
+     "entree": 10495,
+     "cache": 7936,
+     "sortie": 2577,
+     "raisonnement": 2544,
+     "fin": "tool_calls",
+     "cache_cree": 2496
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 9.08,
+     "entree": 10595,
+     "cache": 10368,
+     "sortie": 2094,
+     "raisonnement": 1723,
+     "fin": "stop",
+     "cache_cree": 192
+    }
+   ],
+   "reponse": "Non, juridiquement ce n'est pas une formation sélective — mais en pratique, en 2025, tout le monde n'a pas reçu de proposition : 3 candidats sur 4 sur le portail principal, 2 sur 5 sur le parcours Défi.\n\n**Les deux licences d'informatique à Rennes** (Université de Rennes, public)\n- Portail Informatique, sciences et technologies du numérique : 160 places, 1348 candidats. Taux d'accès 2025 : 77 %, contre 94 % en 2024 et 95 % en 2023 — l'accès s'est nettement resserré cette année.\n- Le même portail, parcours Défi : 24 places, 475 candidats. Taux d'accès 2025 : 40 % (38 % en 2024).\n\n**Comment lire ça**\n- Le taux d'accès, c'est la part des candidats qui ont reçu une proposition — pas ta chance d'être admis.\n- Une licence reste non sélective : pas de sélection sur dossier type concours. Mais quand les candidatures dépassent les places, l'université prononce les inscriptions dans la limite de sa capacité, au regard de la cohérence entre ton projet, tes acquis et la formation. D'où un taux d'accès sous 100 %.\n- Parmi les admis 2025 du portail principal : 85 % de bacs généraux, 14 % de bacs technologiques, 1 % de bacs pro.\n\nTu veux que je compare avec le BUT informatique de Rennes, qui lui est sélectif ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les formations licences Informatique en informatique à Rennes",
+     "n": 1,
+     "outil": "chercher_formations"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 2 fiches",
+     "n": 2,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 2,
+     "erreur": null,
+     "texte": "2 fiches lues"
+    },
+    {
+     "type": "etape",
+     "texte": "je note ce que tu m'as dit",
+     "n": 3,
+     "outil": "mettre_a_jour_profil"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": null,
+     "erreur": null,
+     "texte": ""
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:19304",
+       "nom": "Licence - Portail Informatique - Informatique, sciences et technologies du numérique",
+       "etablissement": "Université de Rennes (EPE)",
+       "ville": "Rennes",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "parcoursup_2023",
+        "insersup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:39288",
+       "nom": "Licence - Portail Informatique - informatique, sciences et technologies du numérique parcours Défi",
+       "etablissement": "Université de Rennes (EPE)",
+       "ville": "Rennes",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "insersup"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "parcoursup",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "psup:19304",
+         "espace": "psup",
+         "nom": "Licence - Portail Informatique - Informatique, sciences et technologies du numérique",
+         "specialite": "mention Informatique",
+         "etablissement": "Université de Rennes (EPE)",
+         "commune": "Rennes",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=19304&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 77,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 160,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=19304&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 1348,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=19304&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        },
+        {
+         "id": "psup:39288",
+         "espace": "psup",
+         "nom": "Licence - Portail Informatique - informatique, sciences et technologies du numérique parcours Défi",
+         "specialite": "mention Informatique",
+         "etablissement": "Université de Rennes (EPE)",
+         "commune": "Rennes",
+         "apprentissage": false,
+         "lien": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39288&typeBac=0&originePc=0",
+         "type": "licence",
+         "type_libelle": "Licence",
+         "domaine": "informatique",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "info",
+            "libelle": "Informatique"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "selectivite": "non_selective",
+         "cout": [
+          {
+           "champ": "cout.droits_inscription_eur",
+           "libelle": "Droits d'inscription annuels",
+           "session": null,
+           "valeur": 178,
+           "unite": "EUR",
+           "source": {
+            "id": "tableau_droits_2026_2027",
+            "libelle": "Tableau ministériel « Montant des droits de scolarité au titre de l'année universitaire 2026-2027, établissements publics relevant du ministre chargé de l'enseignement supérieur », republié par l'Université de Reims (PDF sha256 b2b8c9c003d29331...)",
+            "url": "https://www.univ-reims.fr/media-files/65970/i02-droits-inscription-2025-2026.pdf"
+           }
+          },
+          {
+           "champ": "cout.cvec_eur",
+           "libelle": "CVEC",
+           "session": null,
+           "valeur": 105,
+           "unite": "EUR",
+           "source": {
+            "id": "service_public_f36520",
+            "libelle": "Service-Public, fiche F36520 « Droits d'inscription » (page « vérifié le 20 août 2026 »), d'après l'arrêté du 19 avril 2019",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F36520/2"
+           }
+          }
+         ],
+         "chiffres": [
+          {
+           "champ": "taux_acces",
+           "libelle": "Taux d'accès",
+           "session": "2025",
+           "valeur": 40,
+           "unite": "pct",
+           "source": {
+            "id": "parcoursup_2025",
+            "libelle": "Parcoursup 2025 (MESR)",
+            "url": "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/exports/csv?delimiter=%3B"
+           }
+          },
+          {
+           "champ": "places",
+           "libelle": "Places",
+           "session": "2025",
+           "valeur": 24,
+           "unite": "places",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39288&typeBac=0&originePc=0"
+           }
+          },
+          {
+           "champ": "candidats_ont_postule",
+           "libelle": "Candidats ayant postulé",
+           "session": "2025",
+           "valeur": 475,
+           "unite": "effectif",
+           "source": {
+            "id": "page_publique_parcoursup",
+            "libelle": "fiche Parcoursup",
+            "url": "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39288&typeBac=0&originePc=0"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "Non, juridiquement ce n'est pas une formation sélective — mais en pratique, en 2025, tout le monde n'a pas reçu de proposition : 3 candidats sur 4 sur le portail principal, 2 sur 5 sur le parcours Défi.\n\n**Les deux licences d'informatique à Rennes** (Université de Rennes, public)\n- Portail Informatique, sciences et technologies du numérique : 160 places, 1348 candidats. Taux d'accès 2025 : 77 %, contre 94 % en 2024 et 95 % en 2023 — l'accès s'est nettement resserré cette année.\n- Le même portail, parcours Défi : 24 places, 475 candidats. Taux d'accès 2025 : 40 % (38 % en 2024).\n\n**Comment lire ça**\n- Le taux d'accès, c'est la part des candidats qui ont reçu une proposition — pas ta chance d'être admis.\n- Une licence reste non sélective : pas de sélection sur dossier type concours. Mais quand les candidatures dépassent les places, l'université prononce les inscriptions dans la limite de sa capacité, au regard de la cohérence entre ton projet, tes acquis et la formation. D'où un taux d'accès sous 100 %.\n- Parmi les admis 2025 du portail principal : 85 % de bacs généraux, 14 % de bacs technologiques, 1 % de bacs pro.\n\nTu veux que je compare avec le BUT informatique de Rennes, qui lui est sélectif ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 23523.3,
+     "conversation_id": "prod-v2p-hors_eco-822f2eff",
+     "version": "v2p",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_formations",
+        "texte": "je cherche les formations licences Informatique en informatique à Rennes",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 formations trouvées"
+       },
+       {
+        "n": 2,
+        "outil": "lire_fiche",
+        "texte": "je lis 2 fiches",
+        "trouve": 2,
+        "erreur": null,
+        "texte_fin": "2 fiches lues"
+       },
+       {
+        "n": 3,
+        "outil": "mettre_a_jour_profil",
+        "texte": "je note ce que tu m'as dit",
+        "trouve": null,
+        "erreur": null,
+        "texte_fin": ""
+       }
+      ],
+      "chiffres_verifies": 15,
+      "fiches": 2,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "psup:19304",
+        "etablissement": "Université de Rennes (EPE)",
+        "formation": "Licence - Portail Informatique - Informatique, sciences et technologies du numérique",
+        "commune": "Rennes",
+        "session": "Parcoursup 2025"
+       },
+       {
+        "id": "psup:39288",
+        "etablissement": "Université de Rennes (EPE)",
+        "formation": "Licence - Portail Informatique - informatique, sciences et technologies du numérique parcours Défi",
+        "commune": "Rennes",
+        "session": "Parcoursup 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "87f47efe-752c-4895-a9bb-3bc2f254e999",
+     "cout_usd": 0.106444,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 2.0,
+       "entree": 7707,
+       "cache": 0,
+       "sortie": 383,
+       "raisonnement": 330,
+       "fin": "tool_calls",
+       "cache_cree": 7680
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.5,
+       "entree": 8046,
+       "cache": 7616,
+       "sortie": 78,
+       "raisonnement": 49,
+       "fin": "tool_calls",
+       "cache_cree": 384
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 10.87,
+       "entree": 10495,
+       "cache": 7936,
+       "sortie": 2577,
+       "raisonnement": 2544,
+       "fin": "tool_calls",
+       "cache_cree": 2496
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 9.08,
+       "entree": 10595,
+       "cache": 10368,
+       "sortie": 2094,
+       "raisonnement": 1723,
+       "fin": "stop",
+       "cache_cree": 192
+      }
+     ],
+     "profil_champs": [
+      "formations_citees",
+      "interets",
+      "zone_visee"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_formations",
+        "arguments": {
+         "communes": [
+          "Rennes"
+         ],
+         "domaines": [
+          "info"
+         ],
+         "filieres": [
+          "Informatique"
+         ],
+         "limite": 20,
+         "types": [
+          "licence"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "ids": [
+          "psup:19304",
+          "psup:39288"
+         ]
+        },
+        "erreur": null
+       },
+       {
+        "nom": "mettre_a_jour_profil",
+        "arguments": {
+         "interets": [
+          "informatique"
+         ],
+         "zone_visee": [
+          "Rennes"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "eco",
+   "question": "Le DCG, ça mène à quels métiers ? Et qu'est-ce qu'on fait après ?",
+   "conversation": "36c8db3b",
+   "statut": 200,
+   "latence_s": 20.5,
+   "cout_usd": 0.084451,
+   "verdict": "VERT",
+   "motifs": [],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 7.96,
+     "entree": 7713,
+     "cache": 7616,
+     "sortie": 462,
+     "raisonnement": 405,
+     "fin": "tool_calls",
+     "cache_cree": 64
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 5.52,
+     "entree": 8229,
+     "cache": 7616,
+     "sortie": 948,
+     "raisonnement": 932,
+     "fin": "tool_calls",
+     "cache_cree": 576
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.27,
+     "entree": 8342,
+     "cache": 8128,
+     "sortie": 15,
+     "raisonnement": 0,
+     "fin": "tool_calls",
+     "cache_cree": 192
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 6.18,
+     "entree": 8727,
+     "cache": null,
+     "sortie": 1398,
+     "raisonnement": 991,
+     "fin": "stop"
+    }
+   ],
+   "reponse": "Le DCG (diplôme de comptabilité et de gestion, bac + 3, en 3 ans le plus souvent) mène aux métiers de la comptabilité et de la gestion, et sa suite classique est le DSCG, un an ou deux de plus, pour viser des postes à responsabilité.\n\n**Les métiers dont le DCG est la formation minimale (d'après l'Onisep)**\n- Comptable\n- Collaborateur ou collaboratrice de cabinet d'expertise comptable\n- Responsable de la rémunération (payroll manager)\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nCes métiers s'exercent aussi avec un bac + 2 (le DCG te donne donc un niveau au-dessus du minimum requis), en cabinet, en entreprise ou en administration.\n\n**Après le DCG**\n- La voie citée par l'Onisep pour continuer : le DSCG (diplôme supérieur de comptabilité et de gestion, bac + 5), qui figure parmi les accès au métier de chef ou cheffe comptable, avec une expérience professionnelle en plus.\n- Un master « Comptabilité-contrôle-audit » est aussi une formation minimale pour ce métier de chef comptable ; la fiche Onisep cite également les écoles de commerce en audit ou gestion.\n- Pour les règles précises d'admission en DSCG ou en master après un DCG (équivalences, dispenses), je n'ai pas de page vérifiée : regarde la fiche DCG-DSCG de l'Onisep ou le site du ministère.\n\nTu veux que je cherche où tu peux faire un DCG près de chez toi ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les métiers du DCG",
+     "n": 1,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 3,
+     "erreur": null,
+     "texte": "3 métiers trouvés"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+     "n": 2,
+     "outil": "chercher_connaissance"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucune page officielle ne couvre la question"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier expert-comptable",
+     "n": 3,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "nom de métier à préciser"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche le chemin vers le métier chef comptable",
+     "n": 4,
+     "outil": "metiers"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 1,
+     "erreur": null,
+     "texte": "1 métier trouvé"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « comptable »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.11"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « collaborateur/rice de cabinet d'expertise comptable »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.7772"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « responsable de la rémunération (payroll manager) »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.196"
+      },
+      {
+       "source": "procedure",
+       "id": "onisep_ideo_fiches_metiers",
+       "nom": "Onisep",
+       "titre": "fiche métier « chef/fe comptable »",
+       "provenance": "https://www.onisep.fr/http/redirection/metier/slug/MET.195"
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "content": "Le DCG (diplôme de comptabilité et de gestion, bac + 3, en 3 ans le plus souvent) mène aux métiers de la comptabilité et de la gestion, et sa suite classique est le DSCG, un an ou deux de plus, pour viser des postes à responsabilité.\n\n**Les métiers dont le DCG est la formation minimale (d'après l'Onisep)**\n- Comptable\n- Collaborateur ou collaboratrice de cabinet d'expertise comptable\n- Responsable de la rémunération (payroll manager)\n\nCette liste se limite aux formations de mes sources ; la fiche Onisep en cite d'autres.\n\nCes métiers s'exercent aussi avec un bac + 2 (le DCG te donne donc un niveau au-dessus du minimum requis), en cabinet, en entreprise ou en administration.\n\n**Après le DCG**\n- La voie citée par l'Onisep pour continuer : le DSCG (diplôme supérieur de comptabilité et de gestion, bac + 5), qui figure parmi les accès au métier de chef ou cheffe comptable, avec une expérience professionnelle en plus.\n- Un master « Comptabilité-contrôle-audit » est aussi une formation minimale pour ce métier de chef comptable ; la fiche Onisep cite également les écoles de commerce en audit ou gestion.\n- Pour les règles précises d'admission en DSCG ou en master après un DCG (équivalences, dispenses), je n'ai pas de page vérifiée : regarde la fiche DCG-DSCG de l'Onisep ou le site du ministère.\n\nTu veux que je cherche où tu peux faire un DCG près de chez toi ?\n\nSources :\n- Onisep : fiches métiers citées (export Idéo du 15/09/2026, licence ODbL)"
+    },
+    {
+     "type": "done",
+     "latency_ms": 21177.1,
+     "conversation_id": "prod-v2p-eco-2c4a3915",
+     "version": "v2p",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "metiers",
+        "texte": "je cherche les métiers du DCG",
+        "trouve": 3,
+        "erreur": null,
+        "texte_fin": "3 métiers trouvés"
+       },
+       {
+        "n": 2,
+        "outil": "chercher_connaissance",
+        "texte": "je cherche dans les procédures officielles : les diplômes et concours",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucune page officielle ne couvre la question"
+       },
+       {
+        "n": 3,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier expert-comptable",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "nom de métier à préciser"
+       },
+       {
+        "n": 4,
+        "outil": "metiers",
+        "texte": "je cherche le chemin vers le métier chef comptable",
+        "trouve": 1,
+        "erreur": null,
+        "texte_fin": "1 métier trouvé"
+       }
+      ],
+      "chiffres_verifies": 0,
+      "fiches": 0,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [],
+      "pages": [],
+      "recherches_vides": []
+     },
+     "aide": null,
+     "tour_id": "de69c93c-103c-4236-af9a-6b841580d14d",
+     "cout_usd": 0.084451,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 7.96,
+       "entree": 7713,
+       "cache": 7616,
+       "sortie": 462,
+       "raisonnement": 405,
+       "fin": "tool_calls",
+       "cache_cree": 64
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 5.52,
+       "entree": 8229,
+       "cache": 7616,
+       "sortie": 948,
+       "raisonnement": 932,
+       "fin": "tool_calls",
+       "cache_cree": 576
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.27,
+       "entree": 8342,
+       "cache": 8128,
+       "sortie": 15,
+       "raisonnement": 0,
+       "fin": "tool_calls",
+       "cache_cree": 192
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 6.18,
+       "entree": 8727,
+       "cache": null,
+       "sortie": 1398,
+       "raisonnement": 991,
+       "fin": "stop"
+      }
+     ],
+     "profil_champs": [],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Comptabilité-contrôle-audit"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "metiers",
+        "arguments": {
+         "mention": "DCG"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_connaissance",
+        "arguments": {
+         "question": "Après le DCG, quelles poursuites d'études ? DSCG, écoles, équivalences ?",
+         "theme": "T5"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "expert-comptable"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "metiers",
+        "arguments": {
+         "metier": "chef comptable"
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [
+       "collaborateur/rice de cabinet d'expertise comptable",
+       "responsable de la rémunération (payroll manager)",
+       "chef/fe comptable",
+       "chef/fe comptable"
+      ],
+      "metiers_rendus": [
+       "collaborateur/rice de cabinet d'expertise comptable",
+       "comptable",
+       "responsable de la rémunération (payroll manager)",
+       "chef/fe comptable"
+      ],
+      "appels": [
+       {
+        "arguments": {
+         "mention": "DCG"
+        },
+        "nb": 3,
+        "candidats": null,
+        "caracteres": 815,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "metier": "expert-comptable"
+        },
+        "nb": 0,
+        "candidats": [
+         "chef/fe comptable",
+         "comptable",
+         "expert/e en assurances"
+        ],
+        "caracteres": 339,
+        "erreur": null
+       },
+       {
+        "arguments": {
+         "metier": "chef comptable"
+        },
+        "nb": 1,
+        "candidats": null,
+        "caracteres": 1145,
+        "erreur": null
+       }
+      ],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  },
+  {
+   "nom": "master_eco_emploi",
+   "question": "Le master monnaie banque finance assurance à Nanterre, quel taux d'emploi après ?",
+   "conversation": "daf5b2c5",
+   "statut": 200,
+   "latence_s": 15.3,
+   "cout_usd": 0.097798,
+   "verdict": "ROUGE",
+   "motifs": [
+    "« 70 » absent de la réponse"
+   ],
+   "fournisseurs_cerveau": [
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.77,
+     "entree": 7711,
+     "cache": null,
+     "sortie": 283,
+     "raisonnement": 252,
+     "fin": "tool_calls"
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 0.66,
+     "entree": 7871,
+     "cache": 7616,
+     "sortie": 97,
+     "raisonnement": 60,
+     "fin": "tool_calls",
+     "cache_cree": 192
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 1.66,
+     "entree": 10156,
+     "cache": null,
+     "sortie": 289,
+     "raisonnement": 216,
+     "fin": "tool_calls"
+    },
+    {
+     "fournisseur": "scaleway",
+     "secondes": 10.13,
+     "entree": 15467,
+     "cache": null,
+     "sortie": 1635,
+     "raisonnement": 1239,
+     "fin": "stop"
+    }
+   ],
+   "reponse": "7 diplômés sur 10 sont en emploi salarié en France 12 mois après le diplôme : c'est le taux pour l'ensemble du master Monnaie, Banque, Finance, Assurance de l'université Paris Nanterre, toutes spécialités confondues (promotion 2024, InserSup).\n\n**Les chiffres d'insertion à Nanterre**\n- Emploi salarié en France, promotion 2024 : 6 sur 10 à 6 mois, 7 sur 10 à 12 mois, 2 sur 3 à 18 mois.\n- Ce taux porte sur 64 diplômés sortis des études ; 32 autres ont poursuivi leurs études et ne comptent pas dedans.\n- Salaire net mensuel médian 12 mois après (promotion 2022) : 2 760 €.\n- À titre de repère, le taux national de la mention (toutes formations en France, promotion 2024) est aussi de 7 sur 10 à 12 mois.\n\n**Les 5 parcours du master à Nanterre**\n- Banque, Monnaie, Marché\n- Gestion des actifs\n- Opérations de marché et régulation des risques, en apprentissage\n- Management du risque et de l'innovation en assurance, en apprentissage\n- Banque – Conseiller Clientèle Professionnels, en apprentissage\n\nJe n'ai pas le taux d'emploi parcours par parcours : l'enquête le publie pour la mention entière de l'établissement.\n\nTu veux que je compare l'insertion de ce master avec celui d'une autre université ?",
+   "evenements": [
+    {
+     "type": "etape",
+     "texte": "je cherche les masters Monnaie Banque Finance Assurance dans le département 92",
+     "n": 1,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 1,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucune formation ne passe ces filtres"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les masters Monnaie Banque Finance",
+     "n": 2,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 2,
+     "trouve": 0,
+     "erreur": null,
+     "texte": "aucune formation ne passe ces filtres"
+    },
+    {
+     "type": "etape",
+     "texte": "je cherche les masters Monnaie",
+     "n": 3,
+     "outil": "chercher_masters"
+    },
+    {
+     "type": "etape_fin",
+     "n": 3,
+     "trouve": 90,
+     "erreur": null,
+     "texte": "90 formations trouvées"
+    },
+    {
+     "type": "etape",
+     "texte": "je lis 5 fiches",
+     "n": 4,
+     "outil": "lire_fiche"
+    },
+    {
+     "type": "etape_fin",
+     "n": 4,
+     "trouve": 5,
+     "erreur": null,
+     "texte": "5 fiches lues"
+    },
+    {
+     "type": "sources",
+     "sources": [
+      {
+       "source": "insersup_salaires_2022",
+       "id": "mm:1401687Y8HUS",
+       "nom": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Management du risque et de l'innovation en assurance - Alternance - Apprentissage",
+       "etablissement": "Université Paris Nanterre",
+       "ville": "Nanterre",
+       "sources_ids": [
+        "insersup_salaires_2022",
+        "insersup"
+       ]
+      },
+      {
+       "source": "insersup_salaires_2022",
+       "id": "mm:1401687YRP5U",
+       "nom": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Gestion des actifs",
+       "etablissement": "Université Paris Nanterre",
+       "ville": "Nanterre",
+       "sources_ids": [
+        "insersup_salaires_2022",
+        "insersup"
+       ]
+      },
+      {
+       "source": "insersup_salaires_2022",
+       "id": "mm:1401687YT8R2",
+       "nom": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Opérations de marché et régulation des risques - Alternance - Apprentissage",
+       "etablissement": "Université Paris Nanterre",
+       "ville": "Nanterre",
+       "sources_ids": [
+        "insersup_salaires_2022",
+        "insersup"
+       ]
+      },
+      {
+       "source": "insersup_salaires_2022",
+       "id": "mm:1401687YUVB4",
+       "nom": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Banque, Monnaie, Marché",
+       "etablissement": "Université Paris Nanterre",
+       "ville": "Nanterre",
+       "sources_ids": [
+        "insersup_salaires_2022",
+        "insersup"
+       ]
+      },
+      {
+       "source": "insersup_salaires_2022",
+       "id": "mm:1401687YWFGT",
+       "nom": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Banque - Conseiller Clientèle Professionnels - Alternance - Apprentissage",
+       "etablissement": "Université Paris Nanterre",
+       "ville": "Nanterre",
+       "sources_ids": [
+        "insersup_salaires_2022",
+        "insersup"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "formations",
+     "blocs": [
+      {
+       "plateforme": "monmaster",
+       "forme": "liste",
+       "groupe_par_etablissement": false,
+       "formations": [
+        {
+         "id": "mm:1401687YUVB4",
+         "espace": "mm",
+         "nom": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Banque, Monnaie, Marché",
+         "specialite": "Banque, Monnaie, Marché",
+         "etablissement": "Université Paris Nanterre",
+         "commune": "Nanterre",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0921204J/1401687YUVB4/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        },
+        {
+         "id": "mm:1401687YRP5U",
+         "espace": "mm",
+         "nom": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Gestion des actifs",
+         "specialite": "Gestion des actifs",
+         "etablissement": "Université Paris Nanterre",
+         "commune": "Nanterre",
+         "apprentissage": false,
+         "lien": "https://monmaster.gouv.fr/formation/0921204J/1401687YRP5U/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        },
+        {
+         "id": "mm:1401687YT8R2",
+         "espace": "mm",
+         "nom": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Opérations de marché et régulation des risques - Alternance - Apprentissage",
+         "specialite": "Opérations de marché et régulation des risques - Alternance - Apprentissage",
+         "etablissement": "Université Paris Nanterre",
+         "commune": "Nanterre",
+         "apprentissage": true,
+         "lien": "https://monmaster.gouv.fr/formation/0921204J/1401687YT8R2/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        },
+        {
+         "id": "mm:1401687Y8HUS",
+         "espace": "mm",
+         "nom": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Management du risque et de l'innovation en assurance - Alternance - Apprentissage",
+         "specialite": "Management du risque et de l'innovation en assurance - Alternance - Apprentissage",
+         "etablissement": "Université Paris Nanterre",
+         "commune": "Nanterre",
+         "apprentissage": true,
+         "lien": "https://monmaster.gouv.fr/formation/0921204J/1401687Y8HUS/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        },
+        {
+         "id": "mm:1401687YWFGT",
+         "espace": "mm",
+         "nom": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Banque - Conseiller Clientèle Professionnels - Alternance - Apprentissage",
+         "specialite": "Banque - Conseiller Clientèle Professionnels - Alternance - Apprentissage",
+         "etablissement": "Université Paris Nanterre",
+         "commune": "Nanterre",
+         "apprentissage": true,
+         "lien": "https://monmaster.gouv.fr/formation/0921204J/1401687YWFGT/detail",
+         "type": "master",
+         "type_libelle": "Master",
+         "domaine": "eco_gestion",
+         "domaines": {
+          "principaux": [
+           {
+            "cle": "eco_gestion",
+            "libelle": "Économie et gestion"
+           }
+          ],
+          "secondaires": [],
+          "double_diplome": false
+         },
+         "chiffres": []
+        }
+       ]
+      }
+     ],
+     "tableaux_remplaces": []
+    },
+    {
+     "type": "token",
+     "content": "7 diplômés sur 10 sont en emploi salarié en France 12 mois après le diplôme : c'est le taux pour l'ensemble du master Monnaie, Banque, Finance, Assurance de l'université Paris Nanterre, toutes spécialités confondues (promotion 2024, InserSup).\n\n**Les chiffres d'insertion à Nanterre**\n- Emploi salarié en France, promotion 2024 : 6 sur 10 à 6 mois, 7 sur 10 à 12 mois, 2 sur 3 à 18 mois.\n- Ce taux porte sur 64 diplômés sortis des études ; 32 autres ont poursuivi leurs études et ne comptent pas dedans.\n- Salaire net mensuel médian 12 mois après (promotion 2022) : 2 760 €.\n- À titre de repère, le taux national de la mention (toutes formations en France, promotion 2024) est aussi de 7 sur 10 à 12 mois.\n\n**Les 5 parcours du master à Nanterre**\n- Banque, Monnaie, Marché\n- Gestion des actifs\n- Opérations de marché et régulation des risques, en apprentissage\n- Management du risque et de l'innovation en assurance, en apprentissage\n- Banque – Conseiller Clientèle Professionnels, en apprentissage\n\nJe n'ai pas le taux d'emploi parcours par parcours : l'enquête le publie pour la mention entière de l'établissement.\n\nTu veux que je compare l'insertion de ce master avec celui d'une autre université ?"
+    },
+    {
+     "type": "done",
+     "latency_ms": 15036.4,
+     "conversation_id": "prod-v2p-master_eco_emploi-f3baf579",
+     "version": "v2p",
+     "secours": "aucun",
+     "court_circuit": false,
+     "verification": {
+      "etapes": [
+       {
+        "n": 1,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters Monnaie Banque Finance Assurance dans le département 92",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucune formation ne passe ces filtres"
+       },
+       {
+        "n": 2,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters Monnaie Banque Finance",
+        "trouve": 0,
+        "erreur": null,
+        "texte_fin": "aucune formation ne passe ces filtres"
+       },
+       {
+        "n": 3,
+        "outil": "chercher_masters",
+        "texte": "je cherche les masters Monnaie",
+        "trouve": 90,
+        "erreur": null,
+        "texte_fin": "90 formations trouvées"
+       },
+       {
+        "n": 4,
+        "outil": "lire_fiche",
+        "texte": "je lis 5 fiches",
+        "trouve": 5,
+        "erreur": null,
+        "texte_fin": "5 fiches lues"
+       }
+      ],
+      "chiffres_verifies": 7,
+      "fiches": 5,
+      "pages_procedure": 0,
+      "ouvrir": false,
+      "fiches_lues": [
+       {
+        "id": "mm:1401687YUVB4",
+        "etablissement": "Université Paris Nanterre",
+        "formation": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Banque, Monnaie, Marché",
+        "commune": "Nanterre",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:1401687YRP5U",
+        "etablissement": "Université Paris Nanterre",
+        "formation": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Gestion des actifs",
+        "commune": "Nanterre",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:1401687YT8R2",
+        "etablissement": "Université Paris Nanterre",
+        "formation": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Opérations de marché et régulation des risques - Alternance - Apprentissage",
+        "commune": "Nanterre",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:1401687Y8HUS",
+        "etablissement": "Université Paris Nanterre",
+        "formation": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Management du risque et de l'innovation en assurance - Alternance - Apprentissage",
+        "commune": "Nanterre",
+        "session": "MonMaster 2025"
+       },
+       {
+        "id": "mm:1401687YWFGT",
+        "etablissement": "Université Paris Nanterre",
+        "formation": "MONNAIE, BANQUE, FINANCE, ASSURANCE - Banque - Conseiller Clientèle Professionnels - Alternance - Apprentissage",
+        "commune": "Nanterre",
+        "session": "MonMaster 2025"
+       }
+      ],
+      "pages": [],
+      "recherches_vides": [
+       {
+        "outil": "chercher_masters",
+        "filtres": {
+         "departements": [
+          "92"
+         ],
+         "mention_contient": "Monnaie Banque Finance Assurance"
+        },
+        "libelle": "Master Monnaie Banque Finance Assurance, dans le département 92",
+        "note": "Aucune formation dans nos données."
+       },
+       {
+        "outil": "chercher_masters",
+        "filtres": {
+         "mention_contient": "Monnaie Banque Finance"
+        },
+        "libelle": "Master Monnaie Banque Finance",
+        "note": "Aucune formation dans nos données."
+       }
+      ]
+     },
+     "aide": null,
+     "tour_id": "b4a26778-40ed-4315-9fea-7d759ae85cd1",
+     "cout_usd": 0.097798,
+     "fournisseurs_cerveau": [
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.77,
+       "entree": 7711,
+       "cache": null,
+       "sortie": 283,
+       "raisonnement": 252,
+       "fin": "tool_calls"
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 0.66,
+       "entree": 7871,
+       "cache": 7616,
+       "sortie": 97,
+       "raisonnement": 60,
+       "fin": "tool_calls",
+       "cache_cree": 192
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 1.66,
+       "entree": 10156,
+       "cache": null,
+       "sortie": 289,
+       "raisonnement": 216,
+       "fin": "tool_calls"
+      },
+      {
+       "fournisseur": "scaleway",
+       "secondes": 10.13,
+       "entree": 15467,
+       "cache": null,
+       "sortie": 1635,
+       "raisonnement": 1239,
+       "fin": "stop"
+      }
+     ],
+     "profil_champs": [
+      "formations_citees"
+     ],
+     "garanties": {
+      "adosses": true,
+      "citations": true
+     },
+     "fil": {
+      "garantie_suites": true,
+      "c4_declenche": false,
+      "c4_seul": false,
+      "suites_nommees": [
+       "Monnaie, banque, finance, assurance"
+      ],
+      "phrases_retirees": [],
+      "appels": [
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "departements": [
+          "92"
+         ],
+         "mention_contient": "Monnaie Banque Finance Assurance"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "mention_contient": "Monnaie Banque Finance"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "chercher_masters",
+        "arguments": {
+         "mention_contient": "Monnaie"
+        },
+        "erreur": null
+       },
+       {
+        "nom": "lire_fiche",
+        "arguments": {
+         "detail": true,
+         "ids": [
+          "mm:1401687Y8HUS",
+          "mm:1401687YRP5U",
+          "mm:1401687YT8R2",
+          "mm:1401687YUVB4",
+          "mm:1401687YWFGT"
+         ]
+        },
+        "erreur": null
+       }
+      ]
+     },
+     "metiers": {
+      "garantie_metiers": true,
+      "c5_declenche": false,
+      "metiers_nommes": [],
+      "metiers_rendus": [],
+      "appels": [],
+      "f06_declenche": [],
+      "fausses_absences": [],
+      "attribution_ajoutee": false,
+      "sens_ajoute": false,
+      "attribution_fautive": []
+     }
+    }
+   ]
+  }
+ ],
+ "health_apres": {
+  "ok": true,
+  "version": "v2p",
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v8",
+  "prompt_fichier_sha": "6cc3df7891b4",
+  "src_v2_sha": "1fdc4860dbb1",
+  "base_sha_fichier": "2389eda134b9",
+  "corpus_sha": "d23a444806cd",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "1fe4c7040102",
+  "memoire_ttl_s": 7200.0,
+  "conversations_actives": 3,
+  "instances_attendues": 1,
+  "cerveau": {
+   "actif": "scaleway",
+   "modele": "glm-5.3",
+   "serveur": "https://api.scaleway.ai",
+   "secours": {
+    "fournisseur": "mistral",
+    "modele": "zai-glm-5-3",
+    "serveur": "https://api.eu.mistral.ai"
+   },
+   "demande": "scaleway",
+   "anomalie": null,
+   "sabotage": null
+  }
+ },
+ "total_usd": 0.288693,
+ "verdict": "ROUGE",
+ "fin": "2026-10-26T21:43:03Z"
+}

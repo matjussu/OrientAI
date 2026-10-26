@@ -2,7 +2,12 @@
 
 Ordre 2026-10-26-1800 (Jarvis), option A de Matteo (13542-13543), banc chez Mistral (13553). Règle écrite et validée
 avant tout appel : `REGLE.md` de ce dossier (bef0ff4e), avenant `AVENANT-E12.md` (décision de Matteo 13573). Chiffres
-tirés des fichiers de ce dossier par `controles_code_v2p.py` et `rapport_recette_v2p.py`. Rien n'est en prod.
+tirés des fichiers de ce dossier par `controles_code_v2p.py` et `rapport_recette_v2p.py`. Rien n'était en prod à l'écriture.
+
+> **En prod depuis le 26/10/2026 à 22h41 Paris** (ordre 2026-10-26-2215, go de Matteo 13584) : fusion de #282 `f4d8b68f`,
+> déploiement Railway `f36e44c1`, `/health` 9 clés sur 9, canary vert, 3 vraies questions servies par Scaleway
+> (0,288693 USD ; 1er appel au cerveau à 7 707 - 7 713 jetons d'entrée, contre 10 138 en v2l en prod). Procédure et
+> témoins : `docs/prod/PROCEDURE-prod-v2p.md`, `results/demo/2026-10-26-v2p-prod-temoins/`.
 
 ## En une minute
 

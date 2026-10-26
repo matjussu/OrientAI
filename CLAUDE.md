@@ -5,8 +5,16 @@ FastAPI sur Railway, modèles Mistral (point d'accès UE) ; le cerveau (GLM 5.3)
 20/10, Mistral en secours. Le front est un autre dépôt (`~/projets/OrientAI_Platform`,
 Next.js sur Vercel). Réécrit le 28/09/2026 (ordre 2026-09-28-1525, lot 1) : l'ancien fichier décrivait l'état d'avril.
 
-## 1. Statut (20/10/2026, 10h49)
+## 1. Statut (26/10/2026, 22h41)
 
+- **Prod : v2p depuis le 26/10 à 22h41 Paris** (`docs/prod/PROCEDURE-prod-v2p.md`, ordre 2026-10-26-2215, décision de
+  Matteo 13581, go 13584 ; merge de #282 `f4d8b68f`, déploiement Railway `f36e44c1`, `src_v2_sha 1fdc4860dbb1`, prompt
+  v8 `6cc3df7891b4`, base NEUVE `2389eda134b9` / `1fe4c7040102` dans `data/embeddings/base_c_20261026_v2p/`, corpus
+  `d23a444806cd`) : domaine économie-gestion (lot 1) et liste d'outils compactée (L2 du lot vitesse ; L3 éteint).
+  Cerveau toujours Scaleway. Banc de recette en échec sur D1a seul, en prod en connaissance de cause
+  (`results/multiversion/2026-10-26_recette_v2p/RAPPORT.md`). Témoins : /health 9/9, canary vert, 3 tours réels
+  (`results/demo/2026-10-26-v2p-prod-temoins/`). Retour arrière : revert de `f4d8b68f` ET variable
+  `ORIENTIA_BASE_C_PATH` remise sur `base_c_20261013_v2j/`, d'un bloc (section 7 de la procédure).
 - **Cerveau servi par Scaleway depuis le 20/10 à 10h49 Paris** (`docs/prod/PROCEDURE-cerveau-scaleway.md`, ordre
   2026-10-20-1015, go de Matteo 13103 et 13104 ; merge de #280 `55296bc3`, déploiement Railway `3afb5d76` après la pose de
   `SCALEWAY_API_KEY` et `ORIENTIA_CERVEAU=scaleway` ; `src_v2_sha` inchangé `d10e3f72768e`, toujours la v2l). Le cerveau

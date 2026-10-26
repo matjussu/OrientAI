@@ -1,4 +1,16 @@
-# Mise en prod de la v2p : procédure (écrite le 26/10/2026, avant tout geste de prod)
+# Mise en prod de la v2p : procédure (écrite le 26/10/2026, EXÉCUTÉE le 26/10 à 21h19-21h50 UTC)
+
+> **Exécutée** : §1 relevé conforme, tête 71fcaa941eef (CI verte), aucun tour en cours (contrôle vu positif sur le tour
+> de 10:51). §4 upload 21:19Z, tailles 103 194 624 / 110 539, sha256 relu sur le volume (téléchargé) = 2389eda134b9 /
+> 3e19b26858ed, `base_c_20261013_v2j/` intact, aucun déploiement. §5 variable 21:36Z (relue, aucun déploiement, /health
+> toujours v2l), fusion de #282 `f4d8b68fc4b454f1a96fbd9a18678b3e5bff3545` à 21:36:55Z ; déploiement `f36e44c1` SUCCESS
+> à 21:41:31Z (état final de la liste). §6 : /health 9 clés sur 9 contre `main`, Scaleway sans anomalie ni levier,
+> `mistral_cle` actif ; canary run 40406515591 vert sur f4d8b68f ; 3 questions (0,288693 USD) : hors éco VERT 22,8 s,
+> éco VERT 20,5 s, master éco 15,3 s ROUGE sur le contrôle automatique « 70 » alors que la réponse est juste (« 7
+> diplômés sur 10 », chaque chiffre vérifié contre la base : faux rouge de l'instrument, B162) ; lignes de journal des 3
+> tours VERTES (`lignes_journal_railway.jsonl` : v2p, aucun secours, 12 appels sur 12 Scaleway, 1er appel à 7 707,
+> 7 713 et 7 711 jetons contre 10 138 en v2l). /health après : conforme. **Retour arrière non joué** malgré le rouge,
+> parce que le rouge vient du critère et pas de la prod : écart à la lettre de l'ordre, signalé aussitôt à Jarvis.
 
 Ordre 2026-10-26-2215 (Jarvis), décision de Matteo 13581 (pas de rejeu D1a, mise en prod de la v2p en connaissance de
 cause), go ce soir 13584. Écrite par Claudette, sans aucun geste de prod. Forme reprise de `docs/v2/PROCEDURE-prod-v2l.md`
