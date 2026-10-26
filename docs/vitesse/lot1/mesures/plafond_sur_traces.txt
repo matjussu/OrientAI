@@ -1,0 +1,36 @@
+== results/multiversion/2026-10-13_recette_v2l/v2l__vertical.jsonl
+ tours 79 (écartés non appariés : 0), appels aboutis 300 : rédaction 109, recherche 191 ; débit médian 239 jetons/s ; rédaction médiane 14.5 s
+ rédaction : médiane 3428, p90 10209, p95 12413, max 23909 ; recherche : médiane 787, p90 2827, p95 3971, max 9195
+ tours à l'échéance : 2 (V-INF-07.0:brouillon, V-SAN-09.0:brouillon)
+  C=  6000 : rédactions coupées 31/109 (28.4 %), recherches coupées 3/191 (1.6 %) ; échéances évitées (estimation) : repli 5 s 2/2 ; repli rédaction médiane 2/2
+  C=  8000 : rédactions coupées 23/109 (21.1 %), recherches coupées 1/191 (0.5 %) ; échéances évitées (estimation) : repli 5 s 2/2 ; repli rédaction médiane 0/2
+  C= 10000 : rédactions coupées 11/109 (10.1 %), recherches coupées 0/191 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/2 ; repli rédaction médiane 0/2
+  C= 12000 : rédactions coupées 6/109 (5.5 %), recherches coupées 0/191 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/2 ; repli rédaction médiane 0/2
+  C= 14000 : rédactions coupées 2/109 (1.8 %), recherches coupées 0/191 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/2 ; repli rédaction médiane 0/2
+== origin/feat/eco-gestion-lot1:results/multiversion/2026-10-26_recette_v2n/v2n__vertical.jsonl
+ tours 79 (écartés non appariés : 0), appels aboutis 299 : rédaction 102, recherche 197 ; débit médian 260 jetons/s ; rédaction médiane 16.4 s
+ rédaction : médiane 3956, p90 10855, p95 13684, max 23458 ; recherche : médiane 872, p90 3366, p95 4373, max 16995
+ tours à l'échéance : 6 (V-INF-03.0:brouillon, V-INF-04.2:fiches, V-INF-05.0:fiches, V-INF-05.1:vide, V-INF-10.1:brouillon, V-SAN-05.0:fiches)
+  C=  6000 : rédactions coupées 32/102 (31.4 %), recherches coupées 7/197 (3.6 %) ; échéances évitées (estimation) : repli 5 s 6/6 ; repli rédaction médiane 5/6
+  C=  8000 : rédactions coupées 19/102 (18.6 %), recherches coupées 5/197 (2.5 %) ; échéances évitées (estimation) : repli 5 s 6/6 ; repli rédaction médiane 5/6
+  C= 10000 : rédactions coupées 14/102 (13.7 %), recherches coupées 4/197 (2.0 %) ; échéances évitées (estimation) : repli 5 s 5/6 ; repli rédaction médiane 4/6
+  C= 12000 : rédactions coupées 7/102 (6.9 %), recherches coupées 3/197 (1.5 %) ; échéances évitées (estimation) : repli 5 s 4/6 ; repli rédaction médiane 3/6
+  C= 14000 : rédactions coupées 2/102 (2.0 %), recherches coupées 2/197 (1.0 %) ; échéances évitées (estimation) : repli 5 s 3/6 ; repli rédaction médiane 3/6
+== results/multiversion/2026-10-13_recette_v2l/v2l__lot_v2.jsonl
+ tours 64 (écartés non appariés : 0), appels aboutis 110 : rédaction 49, recherche 61 ; débit médian 207 jetons/s ; rédaction médiane 3.2 s
+ rédaction : médiane 635, p90 3698, p95 3958, max 9075 ; recherche : médiane 435, p90 2676, p95 2780, max 4489
+ tours à l'échéance : 0 ()
+  C=  6000 : rédactions coupées 2/49 (4.1 %), recherches coupées 0/61 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/0 ; repli rédaction médiane 0/0
+  C=  8000 : rédactions coupées 2/49 (4.1 %), recherches coupées 0/61 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/0 ; repli rédaction médiane 0/0
+  C= 10000 : rédactions coupées 0/49 (0.0 %), recherches coupées 0/61 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/0 ; repli rédaction médiane 0/0
+  C= 12000 : rédactions coupées 0/49 (0.0 %), recherches coupées 0/61 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/0 ; repli rédaction médiane 0/0
+  C= 14000 : rédactions coupées 0/49 (0.0 %), recherches coupées 0/61 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/0 ; repli rédaction médiane 0/0
+== origin/feat/eco-gestion-lot1:results/multiversion/2026-10-26_recette_v2n/v2n__lot_v2.jsonl
+ tours 64 (écartés non appariés : 0), appels aboutis 108 : rédaction 52, recherche 56 ; débit médian 196 jetons/s ; rédaction médiane 4.0 s
+ rédaction : médiane 759, p90 2880, p95 5110, max 7844 ; recherche : médiane 406, p90 2281, p95 2797, max 4813
+ tours à l'échéance : 0 ()
+  C=  6000 : rédactions coupées 1/52 (1.9 %), recherches coupées 0/56 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/0 ; repli rédaction médiane 0/0
+  C=  8000 : rédactions coupées 0/52 (0.0 %), recherches coupées 0/56 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/0 ; repli rédaction médiane 0/0
+  C= 10000 : rédactions coupées 0/52 (0.0 %), recherches coupées 0/56 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/0 ; repli rédaction médiane 0/0
+  C= 12000 : rédactions coupées 0/52 (0.0 %), recherches coupées 0/56 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/0 ; repli rédaction médiane 0/0
+  C= 14000 : rédactions coupées 0/52 (0.0 %), recherches coupées 0/56 (0.0 %) ; échéances évitées (estimation) : repli 5 s 0/0 ; repli rédaction médiane 0/0

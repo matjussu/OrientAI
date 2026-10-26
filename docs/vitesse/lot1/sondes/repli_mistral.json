@@ -1,0 +1,86 @@
+{
+ "date": "2026-10-26T14:50:13+0100",
+ "modele": "zai-glm-5-3",
+ "serveur": "https://api.eu.mistral.ai",
+ "appel": "V-INF-07.0 v2l, rédaction finale reconstruite",
+ "plafond_usd": 0.25,
+ "appels": [
+  {
+   "reasoning_effort": "none",
+   "max_tokens": 3000,
+   "secondes": 0.52,
+   "erreur": "SDKError: API error occurred: Status 400. Body: {\"object\":\"error\",\"message\":\"reasoning_effort 'none' is not supported for this model; supported values: ['low', 'high', 'max']\",\"type\":\"invalid_request_invalid_args\",\"param\":null,\"code\":\"3051\",\"raw_status_code\":400}",
+   "cout_usd": 0.0,
+   "cumul_usd": 0.0
+  },
+  {
+   "reasoning_effort": "low",
+   "max_tokens": 3000,
+   "secondes": 10.67,
+   "modele_rendu": "zai-glm-5-3",
+   "fin": "length",
+   "entree": 11164,
+   "sortie": 3000,
+   "details_sortie": {
+    "reasoning_tokens": 3000
+   },
+   "caracteres_texte": 0,
+   "caracteres_raisonnement": 11386,
+   "debut_texte": "",
+   "cout_usd": 0.02883,
+   "cumul_usd": 0.02883
+  },
+  {
+   "reasoning_effort": null,
+   "max_tokens": 3000,
+   "secondes": 9.2,
+   "modele_rendu": "zai-glm-5-3",
+   "fin": "length",
+   "entree": 11164,
+   "sortie": 3000,
+   "details_sortie": {
+    "reasoning_tokens": 3000
+   },
+   "caracteres_texte": 0,
+   "caracteres_raisonnement": 11372,
+   "debut_texte": "",
+   "cout_usd": 0.02883,
+   "cumul_usd": 0.057659
+  },
+  {
+   "reasoning_effort": "low",
+   "max_tokens": 3000,
+   "secondes": 9.63,
+   "modele_rendu": "zai-glm-5-3",
+   "fin": "length",
+   "entree": 11164,
+   "sortie": 3000,
+   "details_sortie": {
+    "reasoning_tokens": 3000
+   },
+   "caracteres_texte": 0,
+   "caracteres_raisonnement": 11711,
+   "debut_texte": "",
+   "cout_usd": 0.02883,
+   "cumul_usd": 0.086489
+  },
+  {
+   "reasoning_effort": null,
+   "max_tokens": 3000,
+   "secondes": 14.2,
+   "modele_rendu": "zai-glm-5-3",
+   "fin": "length",
+   "entree": 11164,
+   "sortie": 3000,
+   "details_sortie": {
+    "reasoning_tokens": 3000
+   },
+   "caracteres_texte": 0,
+   "caracteres_raisonnement": 11600,
+   "debut_texte": "",
+   "cout_usd": 0.02883,
+   "cumul_usd": 0.115318
+  }
+ ],
+ "cumul_usd": 0.115318
+}
