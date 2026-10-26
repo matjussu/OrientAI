@@ -1,4 +1,17 @@
-# Journal par appel du cerveau : procédure de mise en prod (écrite le 26/10/2026)
+# Journal par appel du cerveau : procédure de mise en prod (écrite le 26/10/2026, EXÉCUTÉE le 26/10 à 10h35-10h52 UTC)
+
+> **Exécutée** (merge-approval de Jarvis, go de Matteo 13470 (a)) : §1 tête 69a39fa5, CI verte (4 209 réussis), aucun
+> `POST /v2/answer/stream` dans les 15 minutes d'avant. §2 fusion `db4d51a7` (10:35:16Z) ; déploiement `4b969927`
+> SUCCESS à 10:51:03Z (11 min d'attente avant le montage du volume, conteneur démarré à 10:50:33, « v2 prêt »),
+> `3afb5d76` REMOVED. §3 `/health` conforme (`src_v2_sha d10e3f72768e`, Scaleway, ni anomalie ni levier) ; une question,
+> 200, 23,38 s, 0,07696 USD, VERT ; ligne du tour (`mesures/journal_par_appel/temoin_prod_ligne_2026-10-26.txt`) :
+> `appels` rempli, 3 entrées pour 3 appels, jetons, raisonnement et raison de fin. **Critère du cache ROUGE** : cache 0
+> au 1er appel (`cache_cree` 10 112), null aux 2e et 3e. Sondes de diagnostic (`sonde_cache_2026-10-26.json`,
+> `sonde_cache_outil_2026-10-26.json`) : la lecture est juste (le SDK garde `cached_tokens` et `detail_appel` le lit,
+> 8 384 et 8 576 sur des demandes répétées) ; Scaleway omet par intermittence tout `prompt_tokens_details`, y compris
+> en HTTP brut sur une demande identique (BACKLOG B123). `null` dans le journal = non rendu par l'API, distinct de `0`.
+> Projet Railway non lié dans `~/projets/OrientIA` : commandes passées avec `-p <id du projet> -s orientia-api -e
+> production`. Dépense de l'ordre : environ 0,20 USD.
 
 Ordre 2026-10-26-1100 (go de Matteo 13470 (a) : journal par appel en prod). Écrite par Claudette, sans aucun geste de
 prod. Conception : `~/projets/_orientai-ref/vitesse-cout-2026-10-26/RAPPORT.md`, section 6. Chaque étape porte son
