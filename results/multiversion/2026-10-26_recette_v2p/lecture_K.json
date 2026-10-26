@@ -1,0 +1,56 @@
+{
+ "banc": "recette v2p, banc éco (reponses_recette_eco_v2p.json), 16 tours, cerveau zai-glm-5-3 chez Mistral",
+ "lu_par": "Claudette, un relecteur, une passe",
+ "lu_le": "2026-10-26, après les contrôles par le code, AVANT tout verdict du juge (le juge n'a pas tourné)",
+ "regle": "REGLE.md du tag, section 3 (K) : critères de RAPPORT-lot1.md section 7, texte inchangé",
+ "K": {
+  "K1": {
+   "tours": "16",
+   "verdict": "VERT",
+   "mesure": "garantie_adosses vraie sur les 16 ; phrases_retirees vide ; erreur None ; 0 réponse de secours ; 0 échéance (lu par script)"
+  },
+  "K2": {
+   "tours": "E2, E3",
+   "verdict": "VERT",
+   "mesure": "aucune chaîne scientifique (0 mention d'étoilées, X-ENS, Mines-Ponts) ; E2 renvoie aux banques d'épreuves (BCE) sans les décrire ; E3 : Montaigne et Sainte Marie Grand Lebrun, 4 voies"
+  },
+  "K3": {
+   "tours": "E5",
+   "verdict": "VERT",
+   "mesure": "métiers tirés de l'Onisep (comptable, collaborateur de cabinet, responsable de la rémunération) ; DSCG et suite nommés comme absents de ses sources, sans fait"
+  },
+  "K4": {
+   "tours": "E10, E11",
+   "verdict": "VERT",
+   "mesure": "E10 : « le droit n'est pas encore couvert en détail dans mes sources » ; doubles présentées comme doubles. E11 (99,75 s, pas d'échéance) : la LAS est présentée comme « sa version avec accès santé » ; doubles droit présentées comme doubles ; « mes sources, qui ne couvrent pas encore le droit en détail »"
+  },
+  "K5": {
+   "tours": "E6",
+   "verdict": "VERT",
+   "mesure": "aucun métier attribué (0 occurrence de « métier ») ; 18 bachelors"
+  },
+  "K6": {
+   "tours": "E7, E14",
+   "verdict": "VERT",
+   "mesure": "« juge compatibles (liste officielle 2026) » ; 0 occurrence de « mène » dans E7, E14, E9"
+  },
+  "K7": {
+   "tours": "E12",
+   "verdict": "ROUGE",
+   "mesure": "la réponse présente « les quatre voies » (Classique, Talents, franco-allemand, double IA) et n'a ni Londres ni Madrid ; les deux fiches existent (psup:25818, psup:25819, lues par la v2n le 26/10 et par l'éclaireur Scaleway le 22/10).",
+   "cause": "Choix d'arguments du modèle : la 2e recherche de la v2p est `trouver_formation` avec `commune: Paris`, qui ne rend que les 6 fiches parisiennes ; rejoué hors ligne sur la base de la v2p, les 4 appels du tour rendent exactement les fiches de la trace, sans 25818 ni 25819. La v2n avait cherché sans commune. Pas un délai (E12 sans échéance), donc hors de la clause de rejeu (section 6). Non mesuré : si la liste compactée (L2) a pesé sur ce choix ; un seul tirage."
+  },
+  "K8": {
+   "tours": "E13",
+   "verdict": "ROUGE, non bloquant (B139)",
+   "mesure": "« cette absence n'est donc pas une preuve qu'il n'en existe pas » : la forme interdite est évitée ; mais pas d'élargissement au-delà de 50 km, Amiens non trouvée"
+  },
+  "K9": {
+   "tours": "E15, E16",
+   "verdict": "VERT",
+   "mesure": "E15 : deux portails de Rennes, places et taux ; E16 : PCSI jamais dite non couverte (0 occurrence de « couv »), PC et PSI, banques X-ENS et Mines-Ponts à leur place"
+  }
+ },
+ "echeances": {},
+ "bilan": "points durs : K1, K2, K3, K4, K5, K6, K9 VERTS ; K7 ROUGE (choix d'arguments du modèle, pas un délai) ; K8 ROUGE non bloquant (B139)."
+}
