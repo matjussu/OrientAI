@@ -24,7 +24,13 @@ canary rougit) :
 - `scaleway_en_panne` : chaque appel à Scaleway rend un 503 simulé, avant tout réseau (exerce la vraie bascule) ;
 - `bascule_absente` : l'erreur de Scaleway remonte telle quelle au lieu de basculer ;
 - `depassement_rejoue` : un dépassement de temps chez Scaleway bascule aussi (viole P1) ;
-- `modele_secours_non_controle` : le nom du modèle rendu par Mistral en secours n'est plus contrôlé.
+- `modele_secours_non_controle` : le nom du modèle rendu par Mistral en secours n'est plus contrôlé ;
+- `appel_sans_cache` : l'entrée d'un appel abouti perd son cache (journal par appel, ordre 2026-10-26-1100) ;
+- `appel_non_journalise` : un appel abouti chez Scaleway n'écrit pas son entrée.
+
+Journal par appel (ordre 2026-10-26-1100, go de Matteo 13470) : chaque entrée de `Releve.fournisseurs` porte aussi les
+jetons de la réponse (`comptage.detail_appel` : entree, cache, sortie, raisonnement, fin, et cache_cree chez Scaleway).
+Le journal du tour la reprend dans son champ `appels` (`src/api/v2.py`, `_journal`).
 """
 from __future__ import annotations
 
@@ -42,7 +48,8 @@ FOURNISSEURS = ("mistral", "scaleway")
 # refusée chez Scaleway ne doit pas priver l'élève de réponse quand Mistral peut la donner (ajout à la liste de l'ordre,
 # signalé à Jarvis au point d'étape).
 STATUTS_BASCULE = frozenset({401, 403, 423, 429})
-SABOTAGES = ("scaleway_en_panne", "bascule_absente", "depassement_rejoue", "modele_secours_non_controle")
+SABOTAGES = ("scaleway_en_panne", "bascule_absente", "depassement_rejoue", "modele_secours_non_controle",
+             "appel_sans_cache", "appel_non_journalise")
 
 
 def _sabotage() -> str | None:
@@ -98,6 +105,18 @@ def _motif(e: Exception) -> str:
     return (f"HTTP {statut}" if isinstance(statut, int) else type(e).__name__)[:80]
 
 
+def entree_appel(fournisseur: str, secondes: float, r=None, **reste) -> dict:
+    """Une entrée de `Releve.fournisseurs` : le fournisseur et la durée de l'appel, les jetons de la réponse quand il y
+    en a une, puis `echec`, `secours`, `motif`."""
+    from src.eval.multiversion.comptage import detail_appel
+    e = {"fournisseur": fournisseur, "secondes": round(secondes, 2)}
+    if r is not None:
+        e.update(detail_appel(r))
+        if _sabotage() == "appel_sans_cache":
+            e["cache"] = None
+    return {**e, **reste}
+
+
 class _ChatCerveau:
     def __init__(self, client: "ClientCerveau"):
         self._c = client
@@ -112,11 +131,12 @@ class _ChatCerveau:
             if _sabotage() == "scaleway_en_panne":
                 raise panne_simulee()
             r = c.scaleway.chat.complete(**kw)
-            c.releve.fournisseurs.append({"fournisseur": "scaleway", "secondes": round(c.horloge() - t0, 2)})
+            if _sabotage() != "appel_non_journalise":
+                c.releve.fournisseurs.append(entree_appel("scaleway", c.horloge() - t0, r))
             return r
         except Exception as e:  # noqa: BLE001 - trié par doit_basculer, sinon remonté tel quel au pipeline
             ecoule = c.horloge() - t0
-            c.releve.fournisseurs.append({"fournisseur": "scaleway", "secondes": round(ecoule, 2), "echec": _motif(e)})
+            c.releve.fournisseurs.append(entree_appel("scaleway", ecoule, echec=_motif(e)))
             if _sabotage() == "bascule_absente" or not doit_basculer(e):
                 raise
             erreur = e
@@ -131,11 +151,9 @@ class _ChatCerveau:
         try:
             r = c.mistral.chat.complete(**kw2)
         except Exception as e2:  # noqa: BLE001 - les deux ont échoué : le pipeline décide (nouvel essai, échéance)
-            c.releve.fournisseurs.append({"fournisseur": "mistral", "secondes": round(c.horloge() - t1, 2),
-                                          "echec": _motif(e2), "secours": True})
+            c.releve.fournisseurs.append(entree_appel("mistral", c.horloge() - t1, echec=_motif(e2), secours=True))
             raise e2 from erreur
-        c.releve.fournisseurs.append({"fournisseur": "mistral", "secondes": round(c.horloge() - t1, 2), "secours": True,
-                                      "motif": _motif(erreur)})
+        c.releve.fournisseurs.append(entree_appel("mistral", c.horloge() - t1, r, secours=True, motif=_motif(erreur)))
         if r.model and r.model != MODELE and _sabotage() != "modele_secours_non_controle":
             raise PanneModele(f"secours : modèle rendu {r.model!r} différent du modèle demandé {MODELE!r}")
         r.model = MODELE_SCALEWAY      # contrôlé ci-dessus ; le fournisseur réel est dans le relevé
