@@ -17,6 +17,8 @@ par `pipeline.repondre` (lanceur de `2026-10-06-metiers-v06`), cerveau `glm-5.3`
    de calibrage (échantillon de 6 tours pour borner des tours de 8 appels d'outils).
 2. **13 tours joués sur 16** : la garde a arrêté avant E14 ; E14, E15 et E16 ne sont pas joués (K6 en partie, K9 entier).
 3. **Garanties vertes sur les 13** : chiffres adossés, citations, métiers, suites ; aucune erreur, aucune phrase retirée.
+   Correction du 26/10 (banc de recette v2n) : « aucune erreur » ne disait pas qu'E7 avait atteint l'échéance de 120 s
+   (121,03 s, `echeance` ReadTimeout dans sa trace), avec une réponse complète ; ce passage ne l'avait pas relevé (B146).
 4. **Deux critères rouges** : K8 (E13, élargissement arrêté au département) et K10 (plafond). Défauts de forme vus
    ailleurs (section 3).
 
