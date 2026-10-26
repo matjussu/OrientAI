@@ -11,7 +11,11 @@ Leviers de falsification (règle 9), `ORIENTIA_SABOTAGE_PROD`, jamais posés en 
 - `garde_reponse_vide` : une réponse vide part en `token` + `done` au lieu de `REPONSE_VIDE` ;
 - `verrou_absent` : deux tours simultanés d'une même conversation passent tous les deux ;
 - `empreinte_ignoree` : le démarrage accepte une base ou un code qui n'est pas celui mesuré ;
-- `formations_apres_token` : la trame `formations` part après `token` (G5, CONTRAT-forme-lotB 3.1).
+- `formations_apres_token` : la trame `formations` part après `token` (G5, CONTRAT-forme-lotB 3.1) ;
+- `coupure_sans_releve` : un tour coupé par `ORIENTIA_TIMEOUT` journalise sans ses appels ni son usage (le trou d'avant
+  l'ordre 2026-10-26-1100) ;
+- `fin_apres_flux_non_journalisee` : un tour qui finit après la fin de son flux (coupure, client parti) n'écrit pas la
+  ligne de sa fin.
 Leviers de la forme (blocs, liens, sources, règle) : `src/api/forme.py`.
 
 Lot B « forme » (docs/forme/CONTRAT-forme-lotB.md v1.0, contrat d'interface v1.1) : trames `etape_fin` et
@@ -238,7 +242,8 @@ def attendu() -> dict:
 ID_CONVERSATION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 HEARTBEAT_S = 15.0
 BUDGET_S_DEFAUT = 150.0     # échéance du v2 (120 s) + filtre + marge (CONTRAT-interface-v2, section 4)
-SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree", "formations_apres_token")
+SABOTAGES = ("garde_reponse_vide", "verrou_absent", "empreinte_ignoree", "formations_apres_token",
+             "coupure_sans_releve", "fin_apres_flux_non_journalisee")
 
 
 def _sabotage() -> str | None:
@@ -468,6 +473,8 @@ class Tour:
     tache: Any
     file: asyncio.Queue
     t0: float
+    # Relevé du tour, posé par son fil : le flux le journalise même quand il coupe le tour (ordre 2026-10-26-1100).
+    releve: Any = None
 
 
 def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | None) -> Tour:
@@ -482,10 +489,12 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
         e = e if isinstance(e, dict) else {"moment": "debut", "texte": e}
         loop.call_soon_threadsafe(file.put_nowait, ("etape", e))
 
+    tour = Tour(tache=None, file=file, t0=time.perf_counter())
+
     def travail():
         try:
             client, pipeline = service.fil()
-            releve = client.nouveau_releve()
+            releve = tour.releve = client.nouveau_releve()
             etat = service.memoire.etat(cid)
             if history and not etat.historique and not etat.messages_eleve:
                 # C4 = a : après une perte d'état (redémarrage, expiration), reprendre les 6 derniers messages du front.
@@ -504,7 +513,8 @@ def lancer(service: ServiceV2, question: str, cid: str, history: list[dict] | No
         finally:
             service.rendre(cid)
 
-    return Tour(tache=asyncio.ensure_future(asyncio.to_thread(travail)), file=file, t0=time.perf_counter())
+    tour.tache = asyncio.ensure_future(asyncio.to_thread(travail))
+    return tour
 
 
 async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure_cout: bool = False):
@@ -518,7 +528,10 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             if reste <= 0:
                 yield trame({"type": "error", "error": f"Stream exceeded {budget_s()}s total budget.",
                              "code": "ORIENTIA_TIMEOUT", "request_id": request_id})
-                _journal(request_id, cid, t0, erreur="ORIENTIA_TIMEOUT")
+                if _sabotage() == "coupure_sans_releve":
+                    _journal(request_id, cid, t0, erreur="ORIENTIA_TIMEOUT")
+                else:
+                    _journal(request_id, cid, t0, erreur="ORIENTIA_TIMEOUT", releve=tour.releve)
                 return
             attente = asyncio.ensure_future(file.get())
             fait, _ = await asyncio.wait({attente, tache}, timeout=min(HEARTBEAT_S, reste),
@@ -541,12 +554,12 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
             yield trame({"type": "error", "error": "Le modèle n'a pas répondu." if code == "MODELE_EN_PANNE"
                          else str(exc)[:200], "code": code, "request_id": request_id})
             _journal(request_id, cid, t0, usage=getattr(exc, "usage", None), erreur=code,
-                     fournisseurs=getattr(exc, "fournisseurs", None))
+                     fournisseurs=getattr(exc, "fournisseurs", None), releve=tour.releve)
             return
         texte = (r.get("reponse") or "").strip()
         if not texte and _sabotage() != "garde_reponse_vide":
             yield trame({"type": "error", "error": "Réponse vide.", "code": "REPONSE_VIDE", "request_id": request_id})
-            _journal(request_id, cid, t0, r=r, usage=usage, erreur="REPONSE_VIDE")
+            _journal(request_id, cid, t0, r=r, usage=usage, erreur="REPONSE_VIDE", releve=tour.releve)
             return
         trace = r.get("trace") or {}
         from src.api import clairiere, forme
@@ -614,17 +627,67 @@ async def flux(service: ServiceV2, tour: Tour, cid: str, request_id: str, mesure
                     "attribution_fautive": [x["phrase"] for x in
                                             (trace.get("verification_finale") or {}).get("attribution_fautive") or []]}
         yield trame(fin_tour)
-        _journal(request_id, cid, t0, r=r, usage=usage)
+        _journal(request_id, cid, t0, r=r, usage=usage, releve=tour.releve)
     finally:
         if not tache.done():
             logger.info(json.dumps({"route": "/v2/answer/stream", "request_id": request_id,
                                     "evenement": "flux_quitte_avant_la_fin_du_tour"}))
+            if _sabotage() != "fin_apres_flux_non_journalisee":
+                # Le fil ne s'annule pas (`asyncio.to_thread`) : il va au bout et consomme encore. Sa fin écrit une
+                # seconde ligne, avec tout ce que le tour a consommé (ordre 2026-10-26-1100).
+                tache.add_done_callback(lambda t: _journal_fin_apres_flux(t, request_id, cid, tour))
+
+
+def _journal_fin_apres_flux(tache, request_id: str, cid: str, tour: Tour) -> None:
+    if tache.cancelled():
+        return
+    try:
+        exc = tache.exception()
+        r, usage = (None, getattr(exc, "usage", None)) if exc is not None else tache.result()
+        _journal(request_id, cid, tour.t0, r=r, usage=usage, releve=tour.releve,
+                 erreur=type(exc).__name__ if exc is not None else None, evenement="fin_apres_le_flux")
+    except Exception:  # noqa: BLE001 (journal d'un tour déjà rendu : jamais fatal)
+        logger.exception("v2 : fin du tour non journalisée (%s)", request_id)
+
+
+def appels_cerveau(releve) -> list[dict] | None:
+    """Une entrée par appel au cerveau, dans l'ordre. Cerveau chez Scaleway : `releve.fournisseurs` (`ClientCerveau`),
+    échecs et secours compris. Mistral seul (`ClientCompte`, client d'avant gardé tel quel, garantie B4 de
+    `tests/api/test_cerveau.py`) : les appels aboutis du relevé ; un appel en échec n'y laisse pas de trace."""
+    if releve is None:
+        return None
+    fournisseurs = getattr(releve, "fournisseurs", None)
+    if fournisseurs is not None:
+        return list(fournisseurs)
+    from src.v2.pipeline import MODELE
+    return [{"fournisseur": "mistral", "secondes": a.secondes, "entree": a.entree, "cache": a.cache, "sortie": a.sortie,
+             "raisonnement": a.raisonnement, "fin": a.fin}
+            for a in list(releve.appels) if a.modele == MODELE and a.type == "complete"]
+
+
+CHAMPS_CERVEAU = ("fournisseur", "secondes", "echec", "secours", "motif")
 
 
 def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage: dict | None = None,
-             erreur: str | None = None, fournisseurs: list | None = None) -> None:
-    """Une ligne par tour, sans la question ni la réponse (CONTRAT-interface-v2, section 6)."""
+             erreur: str | None = None, fournisseurs: list | None = None, releve: Any = None,
+             evenement: str | None = None) -> None:
+    """Une ligne par tour, sans la question ni la réponse (CONTRAT-interface-v2, section 6). Un tour qui finit après son
+    flux en écrit une seconde, `evenement` = `fin_apres_le_flux`."""
+    from src.eval.multiversion.comptage import Releve, cout_facture
     trace = (r or {}).get("trace") or {}
+    instantane = appels = None
+    try:
+        if releve is not None:
+            # Copie : le fil d'un tour coupé écrit encore dans le relevé pendant qu'on le lit.
+            instantane = Releve(appels=list(releve.appels))
+            usage = usage or instantane.par_modele()
+            if fournisseurs is None:
+                fournisseurs = getattr(releve, "fournisseurs", None)
+        appels = appels_cerveau(releve)
+    except Exception:  # noqa: BLE001 (le journal suit la trame `done` : un défaut du détail ne coupe jamais le tour)
+        logger.exception("v2 : détail des appels non journalisé (%s)", request_id)
+        instantane = appels = None
+    cerveau_ = fournisseurs if fournisseurs is not None else (r or {}).get("fournisseurs_cerveau")
     logger.info(json.dumps({
         "route": "/v2/answer/stream", "request_id": request_id, "conversation": empreinte_conversation(cid),
         "version": VERSION, "latence_s": round(time.perf_counter() - t0, 2), "latences_pipeline": trace.get("latence_s"),
@@ -635,7 +698,16 @@ def _journal(request_id: str, cid: str, t0: float, r: dict | None = None, usage:
         # garder de ce que l'élève a dit.
         "profil_champs": sorted(k for k, v in (trace.get("profil_apres") or {}).items() if v),
         "usage": usage,
-        "cout_usd": cout_usd(usage) if usage else None, "erreur": erreur,
+        "cout_usd": cout_usd(usage) if usage else None,
+        # Au tarif facturé, l'entrée en cache au tarif cache (`config.PRICES_CACHE`). Aucun tarif cache pour glm-5.3 :
+        # page des prix Scaleway relue le 26/10 (BACKLOG B143), le cache y est donc compté au plein tarif.
+        "cout_facture_usd": cout_facture(instantane) if instantane is not None and instantane.appels else None,
+        "erreur": erreur,
         # Ordre 2026-10-20-1015 : fournisseur de chaque appel au cerveau, échecs et secours compris (None : Mistral seul).
-        "cerveau": fournisseurs if fournisseurs is not None else (r or {}).get("fournisseurs_cerveau")},
+        # Forme d'avant gardée ; le détail de chaque appel est dans `appels`.
+        "cerveau": None if cerveau_ is None else [{k: x[k] for k in CHAMPS_CERVEAU if k in x} for x in cerveau_],
+        # Ordre 2026-10-26-1100 : une entrée par appel au cerveau, dans l'ordre (fournisseur, secondes, entree, cache,
+        # sortie, raisonnement, fin, et echec, secours, motif) ; None sans relevé.
+        "appels": appels,
+        **({"evenement": evenement} if evenement else {})},
         ensure_ascii=False))

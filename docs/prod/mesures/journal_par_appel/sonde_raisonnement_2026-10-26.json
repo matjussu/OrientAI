@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-26T10:59:34+0100",
+  "appels": [
+    {
+      "fournisseur": "scaleway",
+      "voie": "sdk",
+      "modele_rendu": "glm-5.3",
+      "secondes": 0.77,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 30,
+        "total_tokens": 59,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+          "reasoning_tokens": 26
+        }
+      },
+      "texte": "391"
+    },
+    {
+      "fournisseur": "scaleway",
+      "voie": "http",
+      "statut": 200,
+      "secondes": 0.71,
+      "modele_rendu": "glm-5.3",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 163,
+        "total_tokens": 228,
+        "completion_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 48
+        }
+      }
+    },
+    {
+      "fournisseur": "mistral",
+      "voie": "sdk",
+      "modele_rendu": "zai-glm-5-3",
+      "secondes": 0.67,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 44,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 40
+        }
+      },
+      "texte": "list"
+    },
+    {
+      "fournisseur": "mistral",
+      "voie": "http",
+      "statut": 200,
+      "secondes": 0.41,
+      "modele_rendu": "zai-glm-5-3",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 164,
+        "total_tokens": 213,
+        "completion_tokens": 49,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 33
+        }
+      }
+    }
+  ]
+}
