@@ -1,0 +1,25 @@
+{
+ "_regle": "Lot 1 éco-gestion (ordre 2026-10-22-1450, B119) : la phrase de périmètre du prompt et des outils est calculée depuis la base, jamais écrite domaine par domaine dans le prompt. Un domaine d'affichage est COUVERT quand une raison d'inclusion de la base (formation.domaine) lui correspond par la table `inclusion` ci-dessous ; tous les autres libellés d'affichage relus (noeuds dom:aff de la base, affichage.csv validé par Matteo en 11302) sont NON COUVERTS et nommés comme tels, le droit compris (R3 du contrat : les doubles licences droit-économie entrent par leur moitié éco). La table `inclusion` reprend les correspondances de la v7.1 (« les maths, l'informatique, le numérique et la santé ») et y ajoute l'économie-gestion ; `phrase` donne la forme d'un libellé dans une phrase (article compris).",
+ "inclusion": {
+  "informatique": "info",
+  "cyber": "info",
+  "data_ia": "info",
+  "sciences_fondamentales": "maths",
+  "sante": "sante",
+  "eco_gestion": "eco_gestion"
+ },
+ "phrase": {
+  "info": "l'informatique et le numérique",
+  "maths": "les maths",
+  "sante": "la santé",
+  "eco_gestion": "l'économie et la gestion",
+  "physique_chimie": "la physique-chimie",
+  "ingenieur": "les sciences de l'ingénieur",
+  "vie": "les sciences de la vie",
+  "sport": "le sport",
+  "droit": "le droit",
+  "lettres_com": "les lettres, les langues et la communication",
+  "sciences_humaines": "les sciences humaines",
+  "arts": "les arts, le design et l'image"
+ }
+}

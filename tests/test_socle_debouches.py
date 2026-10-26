@@ -105,6 +105,23 @@ def test_sabotage_rougit_sa_cible(nom, refs, tmp_path):
     assert CIBLES[nom] <= set(fautes), f"{nom} : rouges {sorted(fautes)}, attendus {sorted(CIBLES[nom])}"
 
 
+@SANS_BASE
+def test_sabotage_derive_rougit_sur_la_valeur_pas_sur_la_couverture(refs, tmp_path):
+    """B137 (13521) : T-DERIVE rougit aussi tant que la référence ne couvre pas toute la base ; le levier `derive` doit
+    donc rougir par une valeur changée, pas par la couverture, sinon il ne prouve rien (base propre : 0 faute de valeur)."""
+    def valeurs(saboter: bool) -> list:
+        copie = tmp_path / f"base_{saboter}.sqlite"
+        shutil.copyfile(VRAIE_BASE, copie)
+        con = sqlite3.connect(copie)
+        if saboter:
+            gd.saboter(con, "derive")
+        fautes, _ = gd.controler(con, refs)
+        con.close()
+        return [f for f in fautes.get("T-DERIVE", []) if f[0] != "couverture"]
+    assert valeurs(False) == []
+    assert valeurs(True), "le levier derive n'a fait rougir aucune valeur"
+
+
 def _fautes(nom, refs, tmp_path):
     copie = tmp_path / "base.sqlite"
     shutil.copyfile(VRAIE_BASE, copie)
@@ -151,7 +168,10 @@ def test_vue_ne_rend_aucun_lien_a_relire():
                                              "AND regle_id = 'paysage_mention_master'")}
     # Témoins : 34 rejets (19 bachelors, 15 doubles diplômes) et 5 liens relus valides (décisions de Matteo 11277) ;
     # fil : 172 masters des maths (11360) et 281 masters info (11784, ligne de son périmètre) rattachés, aucun à relire.
-    assert len(caches) == 34 and len(valides) == 5 and len(caches_fil) == 0 and len(valides_fil) == 453
+    # Lot 1 éco-gestion (mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27) : + 47 rattachements d'établissement en propose
+    # (paysage_etablissement), cachés, jamais rendus. Les 1 111 rattachements de masters éco, en relecture jusque-là, sont
+    # validés par Matteo (13521, 26/10) : mesuré sur la base 2389eda134b9, 0 caché, 172 + 281 + 1 111 rattachés et rendus.
+    assert len(caches) == 34 + 47 and len(valides) == 5 and len(caches_fil) == 0 and len(valides_fil) == 453 + 1111
     rendus = {r[0] for r in con.execute("SELECT DISTINCT id FROM insertion_lue")}
     assert not caches & rendus and valides <= rendus and valides_fil <= rendus and not caches_fil & rendus
 

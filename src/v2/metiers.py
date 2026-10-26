@@ -48,7 +48,8 @@ PAS_RELIE_MODELE = "je n'ai pas encore relié cette formation à des métiers (s
 # relié sans libellé fait échouer l'ouverture (`verifier_base`) plutôt que d'être tu.
 LIBELLES_RELIES = {"licence": "des licences", "master": "des masters", "doctorat": "des doctorats", "but": "des BUT",
                    "bts": "des BTS", "cs": "des certificats de spécialisation", "diplome_etat": "des diplômes de santé",
-                   "certificat_capacite": "des diplômes de santé", "dts": "des diplômes de santé"}
+                   "certificat_capacite": "des diplômes de santé", "dts": "des diplômes de santé",
+                   "dcg": "le DCG"}   # lot 1 éco-gestion : le diplôme de comptabilité et de gestion
 SANS_METIER_DIRECT = "l'Onisep ne décrit pas de métier pour cette mention seule"
 METIER_PAS_RELIE = ("« {metier} » : je n'ai pas encore relié ce métier aux formations de ma base (sont reliés, après "
                     "relecture : {relies}).")
@@ -448,7 +449,8 @@ def _meta(con, metiers: list[tuple[str, str]], sens: bool, sources: dict[str, se
 # déjà le type (« diplôme d'État d'infirmier », « BTS diététique et nutrition »).
 NIVEAUX_SANTE = ("diplome_etat", "certificat_capacite", "dts", "bts")
 # Lot 4 : niveaux dont le libellé du noeud porte déjà le diplôme (« BTS ... », « BUT ... parcours ... »).
-NIVEAUX_DIPLOMES = (*NIVEAUX_SANTE, "but", "cs")      # B16 : le libellé d'un CS dit déjà son type (« CS cybersécurité »)
+NIVEAUX_DIPLOMES = (*NIVEAUX_SANTE, "but", "cs", "dcg")  # B16 : le libellé d'un CS dit déjà son type (« CS cybersécurité ») ;
+# lot 1 éco-gestion : celui du DCG aussi (« diplôme de comptabilité et de gestion »)
 
 
 def niveau_lisible(niveau: str | None, libelle: str) -> str:
@@ -617,12 +619,28 @@ def cs_demande(con, mention: str) -> tuple[list[str], str] | None:
     return [choisis[0][0]], choisis[0][1]
 
 
+_DCG_TETE = re.compile(r"\s*(?:DCG|(?i:dipl[ôo]me\s+de\s+comptabilit[ée]\s+et\s+de\s+gestion))\s*$")
+
+
+def dcg_demande(con, mention: str) -> tuple[list[str], str] | None:
+    """Lot 1 éco-gestion (ordre 2026-10-22-1450) : le DCG nommé par son sigle ou son nom (noeud `dn:dcg:`, table du
+    lot 4). Mesure du test d'accès du 22/10 : « DCG » recevait le refus « précise le niveau et la mention »."""
+    if not _DCG_TETE.match(mention or "") or _sabotage() == "dcg_mention_ignoree":
+        return None
+    noeuds = [(k, lib) for k, lib in con.execute(
+        "SELECT noeud_id, libelle FROM noeud WHERE type_noeud = 'diplome_national' AND type_formation = 'dcg'")]
+    return ([k for k, _ in noeuds], noeuds[0][1]) if len(noeuds) == 1 else None
+
+
 def _mentions_demandees(con, mention: str | None) -> tuple[list[str], str]:
-    """Noeuds demandés par une mention : un certificat de spécialisation, une option, un parcours ou tout un diplôme du
-    lot 4, sinon `_mention_demandee`."""
+    """Noeuds demandés par une mention : un certificat de spécialisation, le DCG, une option, un parcours ou tout un
+    diplôme du lot 4, sinon `_mention_demandee`."""
     cs = cs_demande(con, mention or "")
     if cs:
         return cs
+    dcg = dcg_demande(con, mention or "")
+    if dcg:
+        return dcg
     lot4 = _lot4_demande(con, mention or "")
     if lot4:
         return lot4

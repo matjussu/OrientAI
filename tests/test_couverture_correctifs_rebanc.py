@@ -125,7 +125,10 @@ def test_sortie_d_une_licence_dit_le_total_des_masters(rejeu, monkeypatch):
     assert "compatible avec 8 mentions de master" in t["reponse_rendue"]    # la faute du rebanc
     (args,) = [o["arguments"] for o in t["outils"] if o["nom"] == "metiers"]
     r = rejeu.outils.executer("metiers", json.dumps(args), EtatConversation())
-    attendu = mt.V06_SUITES_COMPTE.format(n=25, k=8)
+    # Lot 1 éco-gestion : 9 au lieu de 8, le master « Statistique et économie du risque » (mention éco relue en 13393)
+    # est la formation minimale de métiers reliés ; règle T-ECO-ANCIENNES « masters éco compatibles désormais reliés ».
+    # Mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
+    attendu = mt.V06_SUITES_COMPTE.format(n=25, k=9)
     assert attendu in r.texte and mt.V06_SUITES not in r.texte
     monkeypatch.setenv("ORIENTIA_SABOTAGE_V2", "liste_complete")
     r = rejeu.outils.executer("metiers", json.dumps(args), EtatConversation())
@@ -159,10 +162,13 @@ def test_candidats_trouves_par_un_autre_nom_le_disent(rejeu):
     (archive,) = [o for o in t["outils"] if o["arguments"] == {"metier": "ingénieur"}]
     assert "Métiers reliés dont le nom contient ces mots :" in archive["texte"] and "(et 13 autres)" in archive["texte"]
     r = rejeu.outils.executer("metiers", json.dumps({"metier": "ingénieur"}), EtatConversation())
-    assert mt.NOM_NON_EXACT.format(metier="ingénieur") in r.texte and "(et 13 autres)" in r.texte
+    # Lot 1 éco-gestion : 36 candidats (12 listés, « et 24 autres »), les métiers des mentions éco relues en 13393
+    # (acheteur, analyste financier...) portant « ingénieur » dans un autre nom ; les 12 premiers sont tous marqués.
+    # Mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
+    assert mt.NOM_NON_EXACT.format(metier="ingénieur") in r.texte and "(et 24 autres)" in r.texte
     lignes = [lg[2:] for lg in r.texte.split("\n") if lg.startswith("- ")]
     marquees = [lg for lg in lignes if lg.endswith(mt.PAR_AUTRE_NOM)]
-    assert len(lignes) == mt.MAX_CANDIDATS and len(marquees) == 8                     # 8 des 12 premiers, mesuré
+    assert len(lignes) == mt.MAX_CANDIDATS and len(marquees) == 12                    # 12 des 12 premiers, mesuré
     assert "actuaire" + mt.PAR_AUTRE_NOM in lignes
     for lg in lignes:
         assert ("ingénieu" in lg.lower().replace(mt.PAR_AUTRE_NOM, "")) == (lg not in marquees), lg

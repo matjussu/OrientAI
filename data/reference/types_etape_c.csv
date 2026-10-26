@@ -12,4 +12,5 @@ T10;*;(?i)^(cycle universitaire pr[ée]paratoire|cycle universitaire de pr[ée]p
 T11;*;(?i)^titre professionnel|\(bac ?\+ ?[23]\)|^(concepteur|développeur|administrateur|coordinateur|gestionnaire|technicien) ;titre_pro;Titre professionnel ou certification RNCP de niveau bac+2 ou bac+3;
 T12;*;*;cupge;B31 (lot PASS/LAS, ordre 2026-10-10-0815) : intitulé « CUPGE - » d'une fiche que les règles au-dessus rangent en autre (9 fiches mesurées le 10/10);^CUPGE - 
 T13;*;*;bts;B31 (lot PASS/LAS) : intitulé « BTS - » d'une fiche que les règles au-dessus rangent en autre (2 BTS en apprentissage mesurés le 10/10);^BTS - 
+T14;*;*;licence;Lot 1 éco-gestion (ordre 2026-10-22-1450) : intitulé « Licence - » d'une fiche que les règles au-dessus rangent en autre (7 licences de Gestion du jeu apprentissage, filière « 10_Autres », mesure du 22/10, 0 dans la base de prod 8f1827b322de);^Licence - 
 T99;*;*;autre;Tout le reste (certificats de spécialisation, formations d'établissement, écoles de commerce, licences professionnelles hors Parcoursup licence);

@@ -54,7 +54,9 @@ def test_identifiants_distincts_et_stables(con):
     # national) et + 20 f- (niveau d'accès des 11 métiers créés, voie d'accès de 9 d'entre eux) ; aucun id retiré.
     # B16 (08/10, base 943d7a1d9d2d) : + 3 m- (L1 à L3, 11869) et + 2 f- (niveau et voie d'accès de MET.298, créé) ;
     # aucun id retiré ni changé (comparé à 0174aadc8313).
-    assert len(ids) == 1560
+    # Lot 1 éco-gestion (base 83e045a43393, relue en 13393) : + 333 m-, + 342 c-, + 205 f- ; R1 retirée des BUT (Matteo,
+    # 22/10, base 3bf1c42f6f27) : + 37 m-. Aucun id de prod (8f1827b322de) retiré ni changé, mesuré le 22/10 sur 83e045a43393 et 3bf1c42f6f27.
+    assert len(ids) == 1560 + 880 + 37
     assert mt.ident("m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec") == mt.ident(
         "m", "dn:master:ACTUARIAT|met:MET.x|accessible_avec")
 

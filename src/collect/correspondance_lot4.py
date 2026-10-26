@@ -47,8 +47,12 @@ PERIMETRE = (("bts", "Services informatiques aux organisations"),
              ("bts", "Cybersécurité, Informatique et réseaux, ELectronique - Option"),
              ("but", "Informatique"), ("but", "Réseaux et télécommunications"), ("but", "Science des données"),
              # B16 (ordre 2026-10-08-1350, lignes C1 et C2 relues par Matteo en 11874) : certificats de spécialisation.
-             ("cs", "Cybersécurité"), ("cs", "Services numériques aux organisations"))
-TYPES = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",)}  # deux BTS en apprentissage typés « autre » (08/10)
+             ("cs", "Cybersécurité"), ("cs", "Services numériques aux organisations"),
+             # Lot 1 éco-gestion (ordre 2026-10-22-1450, contrat section 3 : 13 parcours de BUT, DCG) : mêmes règles.
+             ("but", "Gestion des entreprises et des administrations"), ("but", "Techniques de commercialisation"),
+             ("but", "Gestion administrative et commerciale des organisations"),
+             ("dcg", "Diplôme de Comptabilité et de Gestion"))
+TYPES = {"bts": ("bts", "autre"), "but": ("but",), "cs": ("autre",), "dcg": ("autre",)}  # deux BTS en apprentissage typés « autre » (08/10)
 INTITULE_CS = "Certificat de Spécialisation"   # B16 : un CS se lit aussi à son intitulé (graphe_metiers.INTITULE_CS)
 MOTS_VIDES = {"DE", "D", "DU", "DES", "LA", "LE", "LES", "L", "EN", "ET"}
 
@@ -64,6 +68,8 @@ def mots(texte: str) -> tuple[str, ...]:
 
 
 def noeud(niveau: str, libelle_for: str) -> str:
+    if niveau == "dcg":
+        return f"dn:dcg:{norme(libelle_for)}"                              # pas de sigle en tête du libellé Onisep
     return f"dn:{niveau}:{' '.join(norme(libelle_for).split()[1:])}"      # « BTS ... » -> dn:bts:...
 
 
@@ -81,8 +87,9 @@ def lignes(con: sqlite3.Connection, for_libelle: dict[str, str]) -> list[dict]:
     out = []
     for (niv, fil), n in sorted(fiches.items()):
         m = re.fullmatch(r"(.*) - Option ([A-Z]) : (.*)", fil)
-        if niv == "cs":
-            mode, cible = "diplome", mots(f"CS {fil}")
+        if niv in ("cs", "dcg"):
+            # DCG : la FOR porte le nom du diplôme sans sigle (« diplôme de comptabilité et de gestion », FOR.351).
+            mode, cible = "diplome", mots(f"CS {fil}" if niv == "cs" else fil)
             fos = [fo for fo, lib in for_libelle.items() if mots(lib) == cible]
         elif niv == "bts" and m:
             mode, cible = "option_filiere", mots(f"BTS {m.group(1)} option {m.group(2)} {m.group(3)}")

@@ -1,0 +1,727 @@
+{
+ "version": "v2n",
+ "plan": "eco_suite",
+ "passe": 1,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v8",
+  "prompt_fichier_sha": "6cc3df7891b4",
+  "src_v2_sha": "73ce94059c41",
+  "base_sha_fichier": "2e84c02478c2",
+  "corpus_sha": "d23a444806cd",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "3bf1c42f6f27"
+ },
+ "debut": "2026-10-22T16:45:22Z",
+ "conversations": [
+  {
+   "id": "E14",
+   "conversation_id": "metiers-v06-v2n-p1-e14-b0d6e9ed21b6",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Quels masters après une licence économie et gestion ?",
+     "reponse": "Après une licence Économie et gestion, tu peux candidater à **80 mentions de master** : la licence Économie et gestion fait partie des licences que le ministère juge compatibles avec chacune d'elles (liste officielle 2026). C'est une possibilité de candidature, pas une garantie d'admission, et ce n'est pas un relevé de ce que font les diplômés.\n\nVoici les 80 mentions, avec le nombre de masters de chaque mention dans mes sources :\n\n**Gestion et management**\n- Marketing, vente : 131\n- Management : 82\n- Comptabilité-contrôle-audit : 76\n- Gestion des ressources humaines : 70\n- Management et commerce international : 64\n- Contrôle de gestion et audit organisationnel : 55\n- Management sectoriel : 53\n- Tourisme : 46\n- Gestion de production, logistique, achats : 45\n- Management et administration des entreprises : 41\n- Management de l'innovation : 40\n- Entrepreneuriat et management de projets : 34\n- Innovation, entreprise et société : 28\n- Management des systèmes d'information : 24\n- Management stratégique : 19\n- Gestion de patrimoine : 15\n- Management des PME-PMI : 10\n- Commerce et distribution : 7\n- Intelligence économique : 6\n- Management des organisations de santé : 4\n- Économie et pilotage des entreprises : 4\n\n**Finance**\n- Monnaie, banque, finance, assurance : 90\n- Finance : 62\n- Actuariat : 9\n- Statistique et économie du risque : 4\n\n**Économie**\n- Économie appliquée : 26\n- Économie : 21\n- Administration économique et sociale : 20\n- Analyse et politique économique : 20\n- Économie de l'entreprise et des marchés : 15\n- Économie du développement : 15\n- Économie des organisations : 14\n- Sciences économiques et sociales : 11\n- Économie de l'environnement, de l'énergie et des transports : 11\n- Économie internationale : 8\n- Économie sociale et solidaire : 8\n- Économie de la santé : 5\n- Économie du travail et des ressources humaines : 5\n- Économie et management publics : 4\n- Économie du droit : 3\n- Études du développement et de l'environnement : 2\n- Économie et gestion de la santé : 1\n\n**Maths et statistique**\n- Mathématiques et applications : 95\n- Mathématiques appliquées, statistique : 25\n- Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS) : 16\n\n**Aussi officiellement compatibles, mais sans master dans mes sources**\nAdministration de la santé ; Administration et liquidation d'entreprises en difficulté ; Administration et échanges internationaux ; Administration publique ; Analyse et politique économiques ; Communication des organisations ; Communication publique et politique ; Direction de projets ou établissements culturels ; Économie et Sciences psychologiques ; Économie industrielle et des réseaux ; Économie politique et institutions ; Enseignement et éducation (M2E) — Conseiller principal d'éducation, Professorat des écoles, Professorat du second degré ; Études européennes et internationales ; Gestion de l'environnement ; Gestion des territoires et développement local ; Humanités numériques ; Industries culturelles ; Information, communication ; Ingénierie de la santé ; Intervention et développement social ; Langues et commerce international ; Langues étrangères appliquées ; Master intégré franco-allemand en management ; MEEF pratique et ingénierie de la formation ; Métiers des études, du conseil et de l'intervention (MECI) ; Qualité, hygiène, sécurité ; Relations internationales ; Risques et environnement ; Santé publique ; Science de la durabilité ; Sciences sociales, coopération et développement en Amérique Latine ; Technologie de l'information et de la communication ; Territoires et développement.\n\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026).\n\nTu veux que je cherche, dans une de ces mentions, les masters près de chez toi ?",
+     "erreur": null,
+     "cout_usd": 0.066496,
+     "cout_facture_usd": 0.066496,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2005,
+       "sortie": 25,
+       "non_mesures": 0
+      },
+      "glm-5.3": {
+       "appels": 2,
+       "entree": 22390,
+       "sortie": 3392,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "glm-5.3": 0
+     },
+     "latence_s": 15.02,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2005,
+       "sortie": 25,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "glm-5.3",
+       "type": "complete",
+       "entree": 10355,
+       "sortie": 220,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "glm-5.3",
+       "type": "complete",
+       "entree": 12035,
+       "sortie": 3172,
+       "cache": 0,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "Économie et gestion"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Suites officielles de licence Economie et gestion.\nLibellé à reprendre pour chaque suite : « La licence [mention de licence] fait partie des licences que le ministère juge compatibles avec le master [mention de master] (liste officielle 2026). Ce n'est pas un relevé de ce que font les diplômés. »\nLicence Economie et gestion : 80 mentions de master compatibles.\n- Marketing, vente : 131 masters de cette mention dans ma base\n- Mathématiques et applications : 95 masters de cette mention dans ma base\n- Monnaie, banque, finance, assurance : 90 masters de cette mention dans ma base\n- Management : 82 masters de cette mention dans ma base\n- Comptabilité-contrôle-audit : 76 masters de cette mention dans ma base\n- Gestion des ressources humaines : 70 masters de cette mention dans ma base\n- Management et commerce international : 64 masters de cette mention dans ma base\n- Finance : 62 masters de cette mention dans ma base\n- Contrôle de gestion et audit organisationnel : 55 masters de cette mention dans ma base\n- Management sectoriel : 53 masters de cette mention dans ma base\n- Tourisme : 46 masters de cette mention dans ma base\n- Gestion de production, logistique, achats : 45 masters de cette mention dans ma base\n- Management et administration des entreprises : 41 masters de cette mention dans ma base\n- Management de l'innovation : 40 masters de cette mention dans ma base\n- Entrepreneuriat et management de projets : 34 masters de cette mention dans ma base\n- Innovation, entreprise et société : 28 masters de cette mention dans ma base\n- Économie appliquée : 26 masters de cette mention dans ma base\n- Mathématiques appliquées, statistique : 25 masters de cette mention dans ma base\n- Management des systèmes d'information : 24 masters de cette mention dans ma base\n- Économie : 21 masters de cette mention dans ma base\n- Administration économique et sociale : 20 masters de cette mention dans ma base\n- Analyse et politique économique : 20 masters de cette mention dans ma base\n- Management stratégique : 19 masters de cette mention dans ma base\n- Mathématiques et informatique appliquées aux sciences humaines et sociales - MIASHS : 16 masters de cette mention dans ma base\n- Gestion de patrimoine : 15 masters de cette mention dans ma base\n- Économie de l'entreprise et des marchés : 15 masters de cette mention dans ma base\n- Économie du développement : 15 masters de cette mention dans ma base\n- Économie des organisations : 14 masters de cette mention dans ma base\n- Sciences économiques et sociales : 11 masters de cette mention dans ma base\n- Économie de l'environnement, de l'énergie et des transports : 11 masters de cette mention dans ma base\n- Management des PME-PMI : 10 masters de cette mention dans ma base\n- Actuariat : 9 masters de cette mention dans ma base\n- Économie internationale : 8 masters de cette mention dans ma base\n- Économie sociale et solidaire : 8 masters de cette mention dans ma base\n- Commerce et distribution : 7 masters de cette mention dans ma base\n- Intelligence économique : 6 masters de cette mention dans ma base\n- Économie de la santé : 5 masters de cette mention dans ma base\n- Économie du travail et des ressources humaines : 5 masters de cette mention dans ma base\n- Management des organisations de santé : 4 masters de cette mention dans ma base\n- Statistique et économie du risque : 4 masters de cette mention dans ma base\n- Économie et management publics : 4 masters de cette mention dans ma base\n- Économie et pilotage des entreprises : 4 masters de cette mention dans ma base\n- Économie du droit : 3 masters de cette mention dans ma base\n- Études du développement et de l'environnement : 2 masters de cette mention dans ma base\n- Économie et gestion de la santé : 1 master de cette mention dans ma base\n- Administration de la santé : aucun master de cette mention dans ma base\n- Administration et liquidation d'entreprises en difficulté : aucun master de cette mention dans ma base\n- Administration et échanges internationaux : aucun master de cette mention dans ma base\n- Administration publique : aucun master de cette mention dans ma base\n- Analyse et politique économiques : aucun master de cette mention dans ma base\n- Communication des organisations : aucun master de cette mention dans ma base\n- Communication publique et politique : aucun master de cette mention dans ma base\n- Direction de projets ou établissements culturels : aucun master de cette mention dans ma base\n- Economie et Sciences psychologiques : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Conseiller principal d'éducation : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Professorat des écoles : aucun master de cette mention dans ma base\n- Enseignement et éducation (M2E), Professorat du second degré : aucun master de cette mention dans ma base\n- Gestion de l'environnement : aucun master de cette mention dans ma base\n- Gestion des territoires et développement local : aucun master de cette mention dans ma base\n- Humanités numériques : aucun master de cette mention dans ma base\n- Industries culturelles : aucun master de cette mention dans ma base\n- Information, communication : aucun master de cette mention dans ma base\n- Ingénierie de la santé : aucun master de cette mention dans ma base\n- Intervention et développement social : aucun master de cette mention dans ma base\n- Langues et commerce international : aucun master de cette mention dans ma base\n- Langues étrangères appliquées : aucun master de cette mention dans ma base\n- Master intégré franco-allemand en management : aucun master de cette mention dans ma base\n- Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation : aucun master de cette mention dans ma base\n- Métiers des études, du conseil et de l'intervention-MECI : aucun master de cette mention dans ma base\n- Qualité, hygiène, sécurité : aucun master de cette mention dans ma base\n- Relations internationales : aucun master de cette mention dans ma base\n- Risques et environnement : aucun master de cette mention dans ma base\n- Santé publique : aucun master de cette mention dans ma base\n- Science de la durabilité : aucun master de cette mention dans ma base\n- Sciences sociales, coopération et développement en Amérique Latine/ Latin American Studies : aucun master de cette mention dans ma base\n- Technologie de l'Information et de la Communication/ Information and Communication Technology : aucun master de cette mention dans ma base\n- Territoires et développement : aucun master de cette mention dans ma base\n- Économie industrielle et des réseaux : aucun master de cette mention dans ma base\n- Économie politique et institutions : aucun master de cette mention dans ma base\n- Études européennes et internationales : aucun master de cette mention dans ma base\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026), annexe : compatibilités des mentions de licence avec les mentions de master, https://www.enseignementsup-recherche.gouv.fr/sites/default/files/ensup441_annexe.ok_.pdf.pdf",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {}
+     ],
+     "brouillons": [
+      "Après une licence Économie et gestion, tu peux candidater à **80 mentions de master** : la licence Économie et gestion fait partie des licences que le ministère juge compatibles avec chacune d'elles (liste officielle 2026). C'est une possibilité de candidature, pas une garantie d'admission, et ce n'est pas un relevé de ce que font les diplômés.\n\nVoici les 80 mentions, avec le nombre de masters de chaque mention dans mes sources :\n\n**Gestion et management**\n- Marketing, vente : 131\n- Management : 82\n- Comptabilité-contrôle-audit : 76\n- Gestion des ressources humaines : 70\n- Management et commerce international : 64\n- Contrôle de gestion et audit organisationnel : 55\n- Management sectoriel : 53\n- Tourisme : 46\n- Gestion de production, logistique, achats : 45\n- Management et administration des entreprises : 41\n- Management de l'innovation : 40\n- Entrepreneuriat et management de projets : 34\n- Innovation, entreprise et société : 28\n- Management des systèmes d'information : 24\n- Management stratégique : 19\n- Gestion de patrimoine : 15\n- Management des PME-PMI : 10\n- Commerce et distribution : 7\n- Intelligence économique : 6\n- Management des organisations de santé : 4\n- Économie et pilotage des entreprises : 4\n\n**Finance**\n- Monnaie, banque, finance, assurance : 90\n- Finance : 62\n- Actuariat : 9\n- Statistique et économie du risque : 4\n\n**Économie**\n- Économie appliquée : 26\n- Économie : 21\n- Administration économique et sociale : 20\n- Analyse et politique économique : 20\n- Économie de l'entreprise et des marchés : 15\n- Économie du développement : 15\n- Économie des organisations : 14\n- Sciences économiques et sociales : 11\n- Économie de l'environnement, de l'énergie et des transports : 11\n- Économie internationale : 8\n- Économie sociale et solidaire : 8\n- Économie de la santé : 5\n- Économie du travail et des ressources humaines : 5\n- Économie et management publics : 4\n- Économie du droit : 3\n- Études du développement et de l'environnement : 2\n- Économie et gestion de la santé : 1\n\n**Maths et statistique**\n- Mathématiques et applications : 95\n- Mathématiques appliquées, statistique : 25\n- Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS) : 16\n\n**Aussi officiellement compatibles, mais sans master dans mes sources**\nAdministration de la santé ; Administration et liquidation d'entreprises en difficulté ; Administration et échanges internationaux ; Administration publique ; Analyse et politique économiques ; Communication des organisations ; Communication publique et politique ; Direction de projets ou établissements culturels ; Économie et Sciences psychologiques ; Économie industrielle et des réseaux ; Économie politique et institutions ; Enseignement et éducation (M2E) — Conseiller principal d'éducation, Professorat des écoles, Professorat du second degré ; Études européennes et internationales ; Gestion de l'environnement ; Gestion des territoires et développement local ; Humanités numériques ; Industries culturelles ; Information, communication ; Ingénierie de la santé ; Intervention et développement social ; Langues et commerce international ; Langues étrangères appliquées ; Master intégré franco-allemand en management ; MEEF pratique et ingénierie de la formation ; Métiers des études, du conseil et de l'intervention (MECI) ; Qualité, hygiène, sécurité ; Relations internationales ; Risques et environnement ; Santé publique ; Science de la durabilité ; Sciences sociales, coopération et développement en Amérique Latine ; Technologie de l'information et de la communication ; Territoires et développement.\n\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026).\n\nTu veux que je cherche, dans une de ces mentions, les masters près de chez toi ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.58,
+      "cerveau_et_verification": 14.37,
+      "total": 15.02
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.41,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "glm-5.3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 0
+      },
+      {
+       "secondes": 12.62,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "glm-5.3",
+       "essais": 1,
+       "caracteres_texte": 3743,
+       "raisonnement": 0
+      }
+     ],
+     "etapes": [
+      "je cherche les suites officielles de la licence Économie et gestion"
+     ],
+     "reponse_brute": "Après une licence Économie et gestion, tu peux candidater à **80 mentions de master** : la licence Économie et gestion fait partie des licences que le ministère juge compatibles avec chacune d'elles (liste officielle 2026). C'est une possibilité de candidature, pas une garantie d'admission, et ce n'est pas un relevé de ce que font les diplômés.\n\nVoici les 80 mentions, avec le nombre de masters de chaque mention dans mes sources :\n\n**Gestion et management**\n- Marketing, vente : 131\n- Management : 82\n- Comptabilité-contrôle-audit : 76\n- Gestion des ressources humaines : 70\n- Management et commerce international : 64\n- Contrôle de gestion et audit organisationnel : 55\n- Management sectoriel : 53\n- Tourisme : 46\n- Gestion de production, logistique, achats : 45\n- Management et administration des entreprises : 41\n- Management de l'innovation : 40\n- Entrepreneuriat et management de projets : 34\n- Innovation, entreprise et société : 28\n- Management des systèmes d'information : 24\n- Management stratégique : 19\n- Gestion de patrimoine : 15\n- Management des PME-PMI : 10\n- Commerce et distribution : 7\n- Intelligence économique : 6\n- Management des organisations de santé : 4\n- Économie et pilotage des entreprises : 4\n\n**Finance**\n- Monnaie, banque, finance, assurance : 90\n- Finance : 62\n- Actuariat : 9\n- Statistique et économie du risque : 4\n\n**Économie**\n- Économie appliquée : 26\n- Économie : 21\n- Administration économique et sociale : 20\n- Analyse et politique économique : 20\n- Économie de l'entreprise et des marchés : 15\n- Économie du développement : 15\n- Économie des organisations : 14\n- Sciences économiques et sociales : 11\n- Économie de l'environnement, de l'énergie et des transports : 11\n- Économie internationale : 8\n- Économie sociale et solidaire : 8\n- Économie de la santé : 5\n- Économie du travail et des ressources humaines : 5\n- Économie et management publics : 4\n- Économie du droit : 3\n- Études du développement et de l'environnement : 2\n- Économie et gestion de la santé : 1\n\n**Maths et statistique**\n- Mathématiques et applications : 95\n- Mathématiques appliquées, statistique : 25\n- Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS) : 16\n\n**Aussi officiellement compatibles, mais sans master dans mes sources**\nAdministration de la santé ; Administration et liquidation d'entreprises en difficulté ; Administration et échanges internationaux ; Administration publique ; Analyse et politique économiques ; Communication des organisations ; Communication publique et politique ; Direction de projets ou établissements culturels ; Économie et Sciences psychologiques ; Économie industrielle et des réseaux ; Économie politique et institutions ; Enseignement et éducation (M2E) — Conseiller principal d'éducation, Professorat des écoles, Professorat du second degré ; Études européennes et internationales ; Gestion de l'environnement ; Gestion des territoires et développement local ; Humanités numériques ; Industries culturelles ; Information, communication ; Ingénierie de la santé ; Intervention et développement social ; Langues et commerce international ; Langues étrangères appliquées ; Master intégré franco-allemand en management ; MEEF pratique et ingénierie de la formation ; Métiers des études, du conseil et de l'intervention (MECI) ; Qualité, hygiène, sécurité ; Relations internationales ; Risques et environnement ; Santé publique ; Science de la durabilité ; Sciences sociales, coopération et développement en Amérique Latine ; Technologie de l'information et de la communication ; Territoires et développement.\n\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026).\n\nTu veux que je cherche, dans une de ces mentions, les masters près de chez toi ?",
+     "reponse_rendue": "Après une licence Économie et gestion, tu peux candidater à **80 mentions de master** : la licence Économie et gestion fait partie des licences que le ministère juge compatibles avec chacune d'elles (liste officielle 2026). C'est une possibilité de candidature, pas une garantie d'admission, et ce n'est pas un relevé de ce que font les diplômés.\n\nVoici les 80 mentions, avec le nombre de masters de chaque mention dans mes sources :\n\n**Gestion et management**\n- Marketing, vente : 131\n- Management : 82\n- Comptabilité-contrôle-audit : 76\n- Gestion des ressources humaines : 70\n- Management et commerce international : 64\n- Contrôle de gestion et audit organisationnel : 55\n- Management sectoriel : 53\n- Tourisme : 46\n- Gestion de production, logistique, achats : 45\n- Management et administration des entreprises : 41\n- Management de l'innovation : 40\n- Entrepreneuriat et management de projets : 34\n- Innovation, entreprise et société : 28\n- Management des systèmes d'information : 24\n- Management stratégique : 19\n- Gestion de patrimoine : 15\n- Management des PME-PMI : 10\n- Commerce et distribution : 7\n- Intelligence économique : 6\n- Management des organisations de santé : 4\n- Économie et pilotage des entreprises : 4\n\n**Finance**\n- Monnaie, banque, finance, assurance : 90\n- Finance : 62\n- Actuariat : 9\n- Statistique et économie du risque : 4\n\n**Économie**\n- Économie appliquée : 26\n- Économie : 21\n- Administration économique et sociale : 20\n- Analyse et politique économique : 20\n- Économie de l'entreprise et des marchés : 15\n- Économie du développement : 15\n- Économie des organisations : 14\n- Sciences économiques et sociales : 11\n- Économie de l'environnement, de l'énergie et des transports : 11\n- Économie internationale : 8\n- Économie sociale et solidaire : 8\n- Économie de la santé : 5\n- Économie du travail et des ressources humaines : 5\n- Économie et management publics : 4\n- Économie du droit : 3\n- Études du développement et de l'environnement : 2\n- Économie et gestion de la santé : 1\n\n**Maths et statistique**\n- Mathématiques et applications : 95\n- Mathématiques appliquées, statistique : 25\n- Mathématiques et informatique appliquées aux sciences humaines et sociales (MIASHS) : 16\n\n**Aussi officiellement compatibles, mais sans master dans mes sources**\nAdministration de la santé ; Administration et liquidation d'entreprises en difficulté ; Administration et échanges internationaux ; Administration publique ; Analyse et politique économiques ; Communication des organisations ; Communication publique et politique ; Direction de projets ou établissements culturels ; Économie et Sciences psychologiques ; Économie industrielle et des réseaux ; Économie politique et institutions ; Enseignement et éducation (M2E) — Conseiller principal d'éducation, Professorat des écoles, Professorat du second degré ; Études européennes et internationales ; Gestion de l'environnement ; Gestion des territoires et développement local ; Humanités numériques ; Industries culturelles ; Information, communication ; Ingénierie de la santé ; Intervention et développement social ; Langues et commerce international ; Langues étrangères appliquées ; Master intégré franco-allemand en management ; MEEF pratique et ingénierie de la formation ; Métiers des études, du conseil et de l'intervention (MECI) ; Qualité, hygiène, sécurité ; Relations internationales ; Risques et environnement ; Santé publique ; Science de la durabilité ; Sciences sociales, coopération et développement en Amérique Latine ; Technologie de l'information et de la communication ; Territoires et développement.\n\nSource : MESR, arrêté du 29/06/2026 (BO ESR n° 29 du 16/07/2026).\n\nTu veux que je cherche, dans une de ces mentions, les masters près de chez toi ?",
+     "sources_front": [],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "conversation_id": "metiers-v06-v2n-p1-e15-9b7c35704c09",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Licence d'informatique à Rennes, c'est sélectif ?",
+     "reponse": "Oui, mais modérément : à l'Université de Rennes, la licence d'informatique principale a donné une proposition à 3 candidats sur 4 en 2025 — et son parcours « Défi » est nettement plus fermé.\n\n**Les deux licences d'informatique à Rennes** (toutes deux à l'Université de Rennes, public) :\n\n- **Portail Informatique** : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\n- **Portail Informatique, parcours Défi** : 24 places pour 475 candidats, taux d'accès de 40 % en 2025 (38 % en 2024). Tous les admis venaient de bac général.\n\n**Ce que ça veut dire** : ces formations sont dites « non sélectives », mais quand les candidatures dépassent les places — c'est le cas ici —, l'université inscrit dans la limite des capacités, au regard de la cohérence entre ton projet, tes acquis et la formation. Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas ta chance personnelle : un dossier cohérent avec la formation pèse.\n\nTu veux que je regarde ce que devient cette licence après le diplôme (masters accessibles, insertion) ?",
+     "erreur": null,
+     "cout_usd": 0.076494,
+     "cout_facture_usd": 0.076494,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2009,
+       "sortie": 31,
+       "non_mesures": 0
+      },
+      "glm-5.3": {
+       "appels": 3,
+       "entree": 34147,
+       "sortie": 1163,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 1976,
+      "glm-5.3": 20800
+     },
+     "latence_s": 5.87,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2009,
+       "sortie": 31,
+       "cache": 1976,
+       "drain_s": null
+      },
+      {
+       "modele": "glm-5.3",
+       "type": "complete",
+       "entree": 10360,
+       "sortie": 231,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "glm-5.3",
+       "type": "complete",
+       "entree": 10669,
+       "sortie": 84,
+       "cache": 10240,
+       "drain_s": null
+      },
+      {
+       "modele": "glm-5.3",
+       "type": "complete",
+       "entree": 13118,
+       "sortie": 848,
+       "cache": 10560,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "communes": [
+         "Rennes"
+        ],
+        "filieres": [
+         "Informatique"
+        ],
+        "types": [
+         "licence"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"las\", \"licence\"], \"filieres\": [\"Informatique\"], \"communes\": [\"35238\"]}\n2 formation(s) trouvée(s)\n- [psup:19304] Licence - Portail Informatique - Informatique, sciences et technologies du numérique | Université de Rennes (EPE) | Rennes : Places : 160 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 77 % (session 2025, S2)\n- [psup:39288] Licence - Portail Informatique - informatique, sciences et technologies du numérique parcours Défi | Université de Rennes (EPE) | Rennes : Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 40 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025",
+       "ids_rendus": [
+        "psup:19304",
+        "psup:39288"
+       ]
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "ids": [
+         "psup:19304",
+         "psup:39288"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Définitions données une fois par notion, avec la première fiche qui la porte.\n\n[fiche psup:19304] Licence - Portail Informatique - Informatique, sciences et technologies du numérique | mention Informatique | Université de Rennes (EPE) | Rennes (Ille-et-Vilaine) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=19304&typeBac=0&originePc=0\n- Définition, formation non sélective avec un taux d'accès inférieur à 100 % : quand les candidatures dépassent les places, l'établissement prononce les inscriptions, dans la limite des places, au regard de la cohérence entre le projet de formation, les acquis de la formation antérieure et les compétences du candidat, d'une part, et les caractéristiques de la formation, d'autre part. Code de l'éducation, article L612-3, IV (version en vigueur, modifiée par la loi n° 2025-1249 du 22/12/2025) : « IV.-Pour l'accès aux formations autres que celles prévues au VI, lorsque le nombre de candidatures excède les capacités d'accueil d'une formation, les inscriptions sont prononcées par le président ou le directeur de l'établissement dans la limite des capacités d'accueil, au regard de la cohérence entre, d'une part, le projet de formation du candidat, les acquis de sa formation antérieure et ses compétences et, d'autre part, les caractéristiques de la formation. » Source : Légifrance (copie codes.droit.org, à jour au 01/10/2026), fichier code-education-codes-droit-org-lastup-2026-10-01.xml, sha256 822d91cd210e.\n- Candidats ayant postulé : 1348 candidats (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (17 sortants, effectif trop faible)). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 37,92 % (2024, portée nationale, S2). Définition : InserSup, ligne « National » : part des diplômés de toutes les formations de cette mention en France, sortis des études, en emploi salarié en France 12 mois après le diplôme (promotion 2024). Ne dit pas : Le taux de cette formation-ci, ni celui de son établissement ; ne compte pas les diplômés qui poursuivent leurs études\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 3855 diplômés (2024, portée nationale, S2). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France qui poursuivent leurs études (promotion 2024). Ne dit pas : Dans quelle formation ; un effectif de cette formation-ci\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 472 diplômés (2024, portée nationale, S2). Définition : InserSup, ligne « National » : diplômés de toutes les formations de cette mention en France sortis des études, suivis à 12 mois (promotion 2024). Ne dit pas : Un effectif de cette formation-ci\n- Places : 160 places (session 2025, page relevée le 2026-09-25, S1) ; 251 places (session 2024, S3) ; 251 places (session 2023, S4). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, bac général : 85 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 1 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 14 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 77 % (session 2025, S5) ; 94 % (session 2024, S3) ; 95 % (session 2023, S4). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- 22 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, CVEC, Droits d'inscription annuels, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, et 10 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S4 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025\n\n---\n\n[fiche psup:39288] Licence - Portail Informatique - informatique, sciences et technologies du numérique parcours Défi | mention Informatique | Université de Rennes (EPE) | Rennes (Ille-et-Vilaine) | Public | formation non sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39288&typeBac=0&originePc=0\n- Candidats ayant postulé : 475 candidats (session 2025, page relevée le 2026-09-25, S1)\n- Insertion professionnelle : non disponible (promotion 2023,2024, InserSup ne diffuse aucun taux pour ce diplôme dans cet établissement (17 sortants, effectif trop faible))\n- Emploi salarié en France à 12 mois, chiffre national (toutes les formations de cette mention en France) : 37,92 % (2024, portée nationale, S2)\n- Diplômés qui poursuivent leurs études, chiffre national (toutes les formations de cette mention en France) : 3855 diplômés (2024, portée nationale, S2)\n- Diplômés sortis des études, chiffre national (toutes les formations de cette mention en France) : 472 diplômés (2024, portée nationale, S2)\n- Places : 24 places (session 2025, page relevée le 2026-09-25, S1) ; 24 places (session 2024, S3) ; 24 places (session 2023, S4)\n- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S1)\n- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S1)\n- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S1)\n- Taux d'accès : 40 % (session 2025, S5) ; 38 % (session 2024, S3) ; 59 % (session 2023, S4)\n- 22 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, CVEC, Droits d'inscription annuels, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, et 10 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-insersup (dispositif InserSup), diplômés, promos 2023 et 2024 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S4 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S5 MESR (SIES), jeu fr-esr-parcoursup, session 2025",
+       "ids_rendus": [
+        "psup:19304",
+        "psup:39288"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 160.0, 'unite': 'places', 'ligne': \"- **Portail Informatique** [[psup:19304]] : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 160.0}, {'id': 'psup:19304', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 160.0}], 'ambigu': False}",
+        "{'valeur': 77.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique** [[psup:19304]] : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 77.0}, {'id': 'psup:19304', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 77.0}], 'ambigu': False}",
+        "{'valeur': 94.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique** [[psup:19304]] : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'taux_acces@2024', 'source_id': 'parcoursup_2024', 'valeur': 94.0}], 'ambigu': False}",
+        "{'valeur': 95.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique** [[psup:19304]] : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'taux_acces@2023', 'source_id': 'parcoursup_2023', 'valeur': 95.0}], 'ambigu': False}",
+        "{'valeur': 85.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique** [[psup:19304]] : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'repartition_admis_bac_general@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 85.0}], 'ambigu': False}",
+        "{'valeur': 14.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique** [[psup:19304]] : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'repartition_admis_bac_techno@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 14.0}], 'ambigu': False}",
+        "{'valeur': 1.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique** [[psup:19304]] : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'repartition_admis_bac_pro@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 1.0}], 'ambigu': False}",
+        "{'valeur': 24.0, 'unite': 'places', 'ligne': \"- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats, taux d'accès de 40 % en 2025 (38 % en 2024). Tous les admis venaient de bac général.\", 'porteurs': [{'id': 'psup:39288', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}, {'id': 'psup:39288', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 24.0}, {'id': 'psup:39288', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 24.0}, {'id': 'psup:39288', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 24.0}], 'ambigu': False}",
+        "{'valeur': 40.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats, taux d'accès de 40 % en 2025 (38 % en 2024). Tous les admis venaient de bac général.\", 'porteurs': [{'id': 'psup:39288', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 40.0}, {'id': 'psup:39288', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 40.0}], 'ambigu': False}",
+        "{'valeur': 38.0, 'unite': 'pct', 'ligne': \"- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats, taux d'accès de 40 % en 2025 (38 % en 2024). Tous les admis venaient de bac général.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 37.92}, {'id': 'psup:39288', 'cle': 'insertion_nationale_emploi_salarie_fr', 'source_id': 'insersup', 'valeur': 37.92}, {'id': 'psup:39288', 'cle': 'taux_acces@2024', 'source_id': 'parcoursup_2024', 'valeur': 38.0}], 'ambigu': True}",
+        "{'valeur': 75.0, 'unite': 'frac~:0', 'ligne': \"Oui, mais modérément : à l'Université de Rennes, la licence d'informatique principale a donné une proposition à 3 candidats sur 4 en 2025 — et son parcours « Défi » est nettement plus fermé.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 77.0}, {'id': 'psup:19304', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 77.0}], 'ambigu': False}",
+        "{'valeur': 1348.0, 'unite': 'effectif', 'ligne': \"- **Portail Informatique** [[psup:19304]] : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\", 'porteurs': [{'id': 'psup:19304', 'cle': 'candidats_ont_postule@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 1348.0}], 'ambigu': False}",
+        "{'valeur': 475.0, 'unite': 'effectif', 'ligne': \"- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats, taux d'accès de 40 % en 2025 (38 % en 2024). Tous les admis venaient de bac général.\", 'porteurs': [{'id': 'psup:39288', 'cle': 'candidats_ont_postule@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 475.0}], 'ambigu': False}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Oui, mais modérément : à l'Université de Rennes, la licence d'informatique principale a donné une proposition à 3 candidats sur 4 en 2025 — et son parcours « Défi » est nettement plus fermé.\n\n**Les deux licences d'informatique à Rennes** (toutes deux à l'Université de Rennes, public) :\n\n- **Portail Informatique** [[psup:19304]] : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\n- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats, taux d'accès de 40 % en 2025 (38 % en 2024). Tous les admis venaient de bac général.\n\n**Ce que ça veut dire** : ces formations sont dites « non sélectives », mais quand les candidatures dépassent les places — c'est le cas ici —, l'université inscrit dans la limite des capacités, au regard de la cohérence entre ton projet, tes acquis et la formation. Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas ta chance personnelle : un dossier cohérent avec la formation pèse.\n\nTu veux que je regarde ce que devient cette licence après le diplôme (masters accessibles, insertion) ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.72,
+      "cerveau_et_verification": 5.08,
+      "total": 5.87
+     },
+     "appels_modele": [
+      {
+       "secondes": 1.04,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "glm-5.3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 0
+      },
+      {
+       "secondes": 0.42,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "glm-5.3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 0
+      },
+      {
+       "secondes": 3.55,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "glm-5.3",
+       "essais": 1,
+       "caracteres_texte": 1227,
+       "raisonnement": 0
+      }
+     ],
+     "etapes": [
+      "je cherche les formations licences Informatique à Rennes",
+      "je lis 2 fiches"
+     ],
+     "reponse_brute": "Oui, mais modérément : à l'Université de Rennes, la licence d'informatique principale a donné une proposition à 3 candidats sur 4 en 2025 — et son parcours « Défi » est nettement plus fermé.\n\n**Les deux licences d'informatique à Rennes** (toutes deux à l'Université de Rennes, public) :\n\n- **Portail Informatique** [[psup:19304]] : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\n- **Portail Informatique, parcours Défi** [[psup:39288]] : 24 places pour 475 candidats, taux d'accès de 40 % en 2025 (38 % en 2024). Tous les admis venaient de bac général.\n\n**Ce que ça veut dire** : ces formations sont dites « non sélectives », mais quand les candidatures dépassent les places — c'est le cas ici —, l'université inscrit dans la limite des capacités, au regard de la cohérence entre ton projet, tes acquis et la formation. Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas ta chance personnelle : un dossier cohérent avec la formation pèse.\n\nTu veux que je regarde ce que devient cette licence après le diplôme (masters accessibles, insertion) ?",
+     "reponse_rendue": "Oui, mais modérément : à l'Université de Rennes, la licence d'informatique principale a donné une proposition à 3 candidats sur 4 en 2025 — et son parcours « Défi » est nettement plus fermé.\n\n**Les deux licences d'informatique à Rennes** (toutes deux à l'Université de Rennes, public) :\n\n- **Portail Informatique** : 160 places pour 1348 candidats, taux d'accès de 77 % en 2025. Il était plus ouvert avant : 94 % en 2024 et 95 % en 2023. Les admis : 85 % de bacs généraux, 14 % de technologiques, 1 % de professionnels.\n- **Portail Informatique, parcours Défi** : 24 places pour 475 candidats, taux d'accès de 40 % en 2025 (38 % en 2024). Tous les admis venaient de bac général.\n\n**Ce que ça veut dire** : ces formations sont dites « non sélectives », mais quand les candidatures dépassent les places — c'est le cas ici —, l'université inscrit dans la limite des capacités, au regard de la cohérence entre ton projet, tes acquis et la formation. Le taux d'accès mesure la part des candidats qui ont reçu une proposition, pas ta chance personnelle : un dossier cohérent avec la formation pèse.\n\nTu veux que je regarde ce que devient cette licence après le diplôme (masters accessibles, insertion) ?",
+     "sources_front": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:19304",
+       "nom": "psup:19304",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025",
+        "parcoursup_2024",
+        "parcoursup_2023",
+        "insersup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:39288",
+       "nom": "psup:39288",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "insersup"
+       ]
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "conversation_id": "metiers-v06-v2n-p1-e16-94189f16d653",
+   "tours": [
+    {
+     "message": 1,
+     "question": "Je suis en terminale et je vise une prépa PCSI, c'est comment et ça mène où ?",
+     "reponse": "La PCSI, c'est la première année d'une classe prépa scientifique de deux ans, en lycée : on y entre sur dossier via Parcoursup, elle mène en seconde année vers PC ou PSI, puis aux concours des écoles d'ingénieurs, des ENS, vétérinaires et militaires.\n\n**Comment on y entre**\n- Sélection sur dossier par le lycée, via Parcoursup : elle tient compte de tes résultats et de la cohérence de ton parcours avec la formation visée (Ministère de l'Enseignement supérieur).\n- La commission classe les candidatures selon des critères affichés sur la fiche de la formation ; des candidatures peuvent être refusées et ne pas être classées (Parcoursup).\n- Pour te donner un ordre d'idée (part des candidats qui ont reçu une proposition, session 2025) : la PCSI du lycée Hoche à Versailles offre 96 places avec un taux d'accès de 16 % ; celle du lycée Jeanne d'Albret à Saint-Germain-en-Laye, 48 places et 36 %.\n\n**Comment ça se passe**\n- Deux ans en lycée, formation pluridisciplinaire approfondie, programmes nationaux (Ministère de l'Enseignement supérieur).\n- PCSI = physique, chimie et sciences de l'ingénieur. En deuxième période de la première année, tu exprimes un vœu entre l'option Physique et chimie et l'option Physique et sciences de l'ingénieur : ce choix détermine ta seconde année, PC ou PSI (Légifrance).\n- La prépa ne délivre pas de diplôme, mais elle vaut 60 crédits européens la première année et 120 au total : en cas d'échec aux concours, elle autorise une poursuite d'études à l'université.\n\n**Où ça mène**\n- Aux concours des écoles normales supérieures, d'ingénieurs, vétérinaires et militaires, organisés en 8 grandes banques (X-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, PT, agro-véto, G2E), qui se subdivisent en une vingtaine de concours selon la voie (Ministère de l'Enseignement supérieur).\n- Depuis une PSI, les banques ouvertes et le nombre d'écoles qui y recrutent (SCEI, statistiques 2025) : Centrale-Supélec 37, concours commun INP 48, CCINP 13, Mines-Ponts 12, Mines-Télécom 26, groupe INSA 51, Polytech inter-filière 113, banque X-ENS – Polytechnique 4. Je n'ai pas la liste équivalente pour la voie PC : elle est sur le site de la SCEI.\n- Distribution observée en PSI (2025, national, tous lycées, parmi ceux qui ont intégré via la SCEI) : 3 896 intégrés répartis sur 306 écoles, les 5 premières en pesent près d'1 sur 5 ; les plus fréquentes sont Arts et Métiers 7 %, ESTP 4 %, CentraleSupélec Paris-Saclay 4 %, IMT Atlantique et Centrale Méditerranée 2 % chacune. Ce n'est ni une chance individuelle ni un taux d'intégration.\n\nDis-moi dans quelle ville ou zone tu veux étudier, et je te sors les PCSI autour avec leurs chiffres.\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)\n- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)",
+     "erreur": null,
+     "cout_usd": 0.145432,
+     "cout_facture_usd": 0.145432,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2016,
+       "sortie": 30,
+       "non_mesures": 0
+      },
+      "glm-5.3": {
+       "appels": 4,
+       "entree": 50743,
+       "sortie": 6897,
+       "non_mesures": 0
+      },
+      "mistral-embed-2312": {
+       "appels": 2,
+       "entree": 50,
+       "sortie": 0,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 0,
+      "glm-5.3": 34752,
+      "mistral-embed-2312": 0
+     },
+     "latence_s": 35.75,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2016,
+       "sortie": 30,
+       "cache": 0,
+       "drain_s": null
+      },
+      {
+       "modele": "glm-5.3",
+       "type": "complete",
+       "entree": 10368,
+       "sortie": 929,
+       "cache": 10240,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 28,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "glm-5.3",
+       "type": "complete",
+       "entree": 11587,
+       "sortie": 1627,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "mistral-embed-2312",
+       "type": "embed",
+       "entree": 22,
+       "sortie": 0,
+       "cache": null,
+       "drain_s": null
+      },
+      {
+       "modele": "glm-5.3",
+       "type": "complete",
+       "entree": 14272,
+       "sortie": 433,
+       "cache": 10304,
+       "drain_s": null
+      },
+      {
+       "modele": "glm-5.3",
+       "type": "complete",
+       "entree": 14516,
+       "sortie": 3908,
+       "cache": 14208,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "mettre_a_jour_profil",
+       "arguments": {
+        "interets": [
+         "physique-chimie",
+         "prépa PCSI"
+        ],
+        "niveau_actuel": "terminale"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Profil enregistré : {\"niveau_actuel\": \"terminale\", \"interets\": [\"physique-chimie\", \"prépa PCSI\"]}",
+       "ids_rendus": []
+      },
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "PCSI"
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : mention de licence 'PCSI' sans suite connue dans ma base ; mentions proches couvertes : ['Physique']",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "Comment s'inscrire en classe préparatoire CPGE via Parcoursup, critères d'admission",
+        "theme": "T1"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "4 section(s) trouvée(s) pour « Comment s'inscrire en classe préparatoire CPGE via Parcoursup, critères d'admission ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[esr-cpge-46496-22]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nLes classes préparatoires scientifiques\nLa filière scientifique prépare aux concours des quatre écoles normales supérieures, des écoles d’ingénieurs, des écoles vétérinaires et des écoles militaires. Elle est structurée en :\n\n8 voies en première année : MPSI, MP2I, PCSI, PTSI, BCPST, TSI, TPC et TB ;\n9 voies en seconde année : MP, MPI, PC, PSI, PT, BCPST, TSI, TPC et TB,\n\nLes voies TSI, TPC et TB sont destinées à accueillir les bacheliers technologiques.\n\nLes concours de la filière scientifique s’organisent en 8 grands concours communs ou banques d’épreuves : banques X-ENS et inter-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, banque filière PT, banque agro-véto, G2E. Mais chacun d’entre eux se subdivisant en plusieurs concours, selon les voies de CPGE dont sont issus les étudiants, c’est en fait plus d’une vingtaine de concours qui sont proposés aux candidats scientifiques des classes préparatoires.\n\n[[esr-cpge-46496-21]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nPrésentation\nFormations sélectives implantées dans les lycées, les classes préparatoires aux grandes écoles préparent en deux ans aux concours d’entrée dans les grandes écoles (écoles normales supérieures, écoles vétérinaires, militaires, d’ingénieurs et de commerce, etc.) en dispensant une formation pluridisciplinaire approfondie, définie par des programmes nationaux. Elles sont accessibles avec un baccalauréat général ou technologique (ou un titre admis en équivalence), la sélection opérée sur dossier par les lycées, via Parcoursup, tenant compte des résultats et de la cohérence du parcours scolaire avec la formation visée.\n\n[[esr-cpge-46496-12]] Ministère de l'Enseignement supérieur, « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », relevé le 2026-09-27, permanent, en vigueur\nL’admission en CPGE\nLe recrutement dans les CPGE s'adresse principalement aux élèves scolarisés en classe de terminale dans un lycée français ou étranger. Cependant, des étudiants déjà scolarisés dans le supérieur peuvent également, s'ils le souhaitent, se réorienter en CPGE.\n\n[[psup-examen-candidatures-04]] Parcoursup, « Comment les formations examinent les candidatures ? | Parcoursup », relevé le 2026-09-27, permanent, en vigueur\nComment se déroule l’analyse des candidatures ?\nPour les autres formations, dites sélectives : la commission d’examen des vœux ou jury examine et classe les candidatures à partir des critères préalablement définis et affichés aux candidats. Certaines formations organisent, en plus de l'examen du dossier ou en remplacement, des épreuves écrites et/ou orales de sélection, dont les modalités ont été indiqués aux candidats via la fiche formation. Des candidatures peuvent être refusées et ne sont pas classées, l’information étant portée à la connaissance des candidats concernés via Parcoursup lors de l’ouverture de la phase d’admission. Les candidatures classées sont validées par le chef d’établissement et transmises à Parcoursup. Après que les priorités légales aient été prises en compte (taux de lycéens boursiers, priorités prévues en BTS et BUT, respectivement pour les bacheliers professionnels et technologiques), les places sont ensuite proposées, au moment de la phase d‘admission,  via Parcoursup en suivant l’ordre d’appel des candidats.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_connaissance",
+       "arguments": {
+        "question": "PCSI programme et passage en seconde année PC ou PSI, choix de voie",
+        "theme": "T5"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "4 section(s) trouvée(s) pour « PCSI programme et passage en seconde année PC ou PSI, choix de voie ». Cite chaque fait tiré d'une section par sa référence entre doubles crochets.\n\n[[legi-cpge-organisation-1995-02]] Légifrance, « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle 2\nLa classe de physique, chimie et sciences de l'ingénieur (PCSI) conduit en seconde année, dans les conditions fixées aux articles 5 et 18 ci-dessous, à la classe de physique et chimie (PC) ou à la classe de physique et sciences de l'ingénieur (PSI) ;\n\nLa classe de physique, technologie et sciences de l'ingénieur (PTSI) conduit en seconde année à la classe de physique et technologie (PT) ou, dans les conditions fixées aux articles 4 et 18 ci-dessous, à la classe de physique et sciences de l'ingénieur (PSI).\n\n[[legi-cpge-organisation-1995-05]] Légifrance, « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle 5\nEn deuxième période, la classe de première année de physique, chimie et sciences de l'ingénieur (PCSI) comporte un enseignement commun et un enseignement à option.\n\nL'affectation des élèves, dont on a préalablement recueilli les voeux, soit en option Physique et chimie, soit en option Physique et sciences de l'ingénieur est effectuée sur décision et après avis des instances compétentes, à l'issue de la première période.\n\nElle détermine l'accès des étudiants respectivement en classe de seconde année de physique et chimie (PC) ou en classe de seconde année de physique et sciences de l'ingénieur (PSI).\n\n[[legi-cpge-organisation-1995-01]] Légifrance, « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle 2\nAfin de permettre une orientation progressive des étudiants vers les cinq classes de seconde année de mathématiques et physique (MP), mathématiques, physique, informatique (MPI), physique et chimie (PC), physique et sciences de l'ingénieur (PSI), physique et technologie (PT), les enseignements de première année sont respectivement organisés dans le cadre des quatre classes de première année de mathématiques, physique et sciences de l'ingénieur (MPSI), mathématiques, physique, ingénierie et informatique (MP2I), physique, chimie et sciences de l'ingénieur (PCSI) et physique, technologie et sciences de l'ingénieur (PTSI).\n\nLes parcours sont organisés ainsi qu'il suit :\n\nLa classe de mathématique, physique et sciences de l'ingénieur (MPSI) conduit en seconde année à la classe de mathématique et physique (MP) ou, dans les conditions fixées aux articles 4 et 18 ci-dessous, à la classe de physique et sciences de l'ingénieur (PSI) ou à celle de mathématiques, physique, informatique (MPI) ;\n\nLa classe de mathématiques, physique, ingénierie et informatique (MP2I) conduit en seconde année, dans les conditions fixées aux articles 4-1 et 18 ci-dessous, aux classes de mathématiques et physique (MP), mathématiques, physique, informatique (MPI) ou physique et sciences de l'ingénieur (PSI).\n\n[[legi-cpge-organisation-1995-03]] Légifrance, « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance », relevé le 2026-09-27, permanent, en vigueur\nArticle 4\nEn deuxième période, les classes de première année de mathématique, physique et sciences de l'ingénieur (MPSI) et de physique, technologie et sciences de l'ingénieur (PTSI) comportent chacune une option Sciences de l'ingénieur sous la forme d'un module optionnel spécifique, requis des étudiants souhaitant accéder en classe de seconde année de physique et sciences de l'ingénieur (PSI).\n\nL'inscription à cette option s'effectue sur décision et après avis des instances compétentes, à l'issue de la première période.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "PSI"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Suite d'études : 2e année PSI.\nUne classe préparatoire ne délivre pas de diplôme et ne mène pas directement à un métier : elle conduit en 2e année, puis aux concours des écoles.\n1. 2e année : PSI.\n   Classes étoilées (MP*, MPI*, PSI*…) [[p-2a302925]] : l'arrêté les nomme « affectées d'une étoile (*) », avec les mêmes horaires. Comment on y entre, et ce qu'elles changent aux concours : non dit par ces sources.\n2. 3e année possible et après la prépa sans concours [[p-f8aed16b]] : « Le cursus de deux ans, ou trois en cas de redoublement de la seconde année, n’est pas diplômant, mais, dans la mesure où il s’inscrit dans le schéma européen des études fondé sur les trois grades de licence, master et doctorat, et où il donne lieu à l’attribution de 60 crédits européens pour la première année d’études et de 120 pour le parcours complet de formation, il autorise, en cas d’échec aux concours, une poursuite d’études à l’université. »\n3. Concours, par 2e année :\n- Banques de concours ouvertes à la PSI (SCEI, statistiques 2025) [[p-a7554f99]], avec le nombre d'écoles ou de voies d'école qui y recrutent : Banque ENS PARIS-SACLAY - ECOLE POLYTECHNIQUE (4) ; Concours ECOLE POLYTECHNIQUE Etr. (1) ; Banque CENTRALE-SUPELEC (37) ; Concours Commun MINES-PONTS (12) ; Concours Mines - Télécom (26) ; Concours Commun INP (48) ; Banque épreuves CCINP Inter-Filière (3) ; Banque épreuves CCINP (13) ; Groupe INSA (51) ; Concours POLYTECH Inter-Filière (113) ; Puissance Alpha (15) ; Avenir Prépas (20) ; Concours Ingeni’Up (8) ; Autres écoles E3A (15) ; E3A - Inter-Filière (1) ; EPITA - ESME - IPSA (11) ; CESI (26). Les écoles d'une banque : suites avec « concours ».\n- Distribution observée en PSI (l'an passé (2025), au niveau national, tous lycées confondus, parmi ceux qui ont intégré via SCEI) [[p-71459675]] : 3 896 intégrés répartis sur 306 écoles ou voies d'école ; les 5 premières pèsent 18,8 %. Les plus fréquentes : Arts et Métiers 6,5 % ; ESTP - campus de Cachan 3,8 % ; CentraleSupélec - Ingénieur généraliste - statut étudiant – campus de Paris-Saclay 3,7 % ; IMT Atlantique 2,4 % ; Centrale Méditerranée 2,4 %. Ce n'est ni une chance individuelle ni un taux d'intégration (SCEI ne compte pas ceux qui n'intègrent pas), et rien n'est publié par lycée.\nLibellé à reprendre : « la [2e année] prépare aux concours de [banque], qui recrutent pour [écoles] (SCEI, statistiques 2025) ». Jamais « mène à » une école, jamais une chance, jamais un taux d'intégration.\nSource des concours : SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08). Sites des concours : liens officiels seulement.",
+       "ids_rendus": []
+      },
+      {
+       "nom": "chercher_formations",
+       "arguments": {
+        "intitule_contient": "PCSI",
+        "limite": 5,
+        "types": [
+         "cpge"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Filtres appliqués : {\"session\": \"2025\", \"types\": [\"cpge\"], \"intitule_demande\": \"PCSI\", \"lu_comme\": \"types = ['cpge']\"}\n845 formation(s) trouvée(s), liste tronquée aux 5 premières\n- [psup:10021] CPGE - MPSI | Lycée Jeanne D'Albret | Saint-Germain-en-Laye : Places : 48 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 25 % (session 2025, S2)\n- [psup:10022] CPGE - PCSI | Lycée Jeanne D'Albret | Saint-Germain-en-Laye : Places : 48 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 36 % (session 2025, S2)\n- [psup:10025] CPGE - MPSI | Lycée Saint Exupéry | Mantes-la-Jolie : Places : 36 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 45 % (session 2025, S2)\n- [psup:10043] CPGE - MPSI | Lycée Hoche | Versailles : Places : 48 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 10 % (session 2025, S2)\n- [psup:10044] CPGE - PCSI | Lycée Hoche | Versailles : Places : 96 places (session 2025, page relevée le 2026-09-25, S1) ; Taux d'accès : 16 % (session 2025, S2)\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025",
+       "ids_rendus": [
+        "psup:10021",
+        "psup:10022",
+        "psup:10025",
+        "psup:10043",
+        "psup:10044"
+       ]
+      },
+      {
+       "nom": "suites",
+       "arguments": {
+        "mention": "PC"
+       },
+       "execute": true,
+       "erreur": "filtre_invalide",
+       "texte": "erreur : mention de licence 'PC' sans suite connue dans ma base ; mentions proches couvertes : ['Administration économique et sociale', 'Cinéma', 'Droit', 'Droit, informatique', 'Economie', 'Economie et gestion', 'Economie, mathématiques', 'Gestion', 'Géographie et aménagement', 'Histoire', 'Informatique', 'Informatique, mathématiques', 'Informatique, sciences de la vie', 'Langues étrangères appliquées', 'Lettres', 'Mathématiques', 'Mathématiques et informatique appliquées aux sciences humaines et sociales', \"Mathématiques, physique et sciences pour l'ingénieur\", 'Mathématiques, physique, chimie, informatique', 'Mathématiques, sciences de la vie', 'Philosophie', 'Physique', 'Physique, chimie', 'Science politique', 'Sciences biomédicales', 'Sciences de la vie', 'Sociologie']",
+       "ids_rendus": []
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 96.0, 'unite': 'places', 'ligne': \"- Pour te donner un ordre d'idée (part des candidats qui ont reçu une proposition, session 2025) : la PCSI du lycée Hoche à Versailles [[psup:10044]] offre 96 places avec un taux d'accès de 16 % ; celle du lycée Jeanne d'Albret à Saint-Germain-en-Laye [[psup:10022]], 48 places et 36 %.\", 'porteurs': [{'id': 'psup:10044', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 96.0}], 'ambigu': False}",
+        "{'valeur': 16.0, 'unite': 'pct', 'ligne': \"- Pour te donner un ordre d'idée (part des candidats qui ont reçu une proposition, session 2025) : la PCSI du lycée Hoche à Versailles [[psup:10044]] offre 96 places avec un taux d'accès de 16 % ; celle du lycée Jeanne d'Albret à Saint-Germain-en-Laye [[psup:10022]], 48 places et 36 %.\", 'porteurs': [{'id': 'psup:10044', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 16.0}], 'ambigu': False}",
+        "{'valeur': 48.0, 'unite': 'places', 'ligne': \"- Pour te donner un ordre d'idée (part des candidats qui ont reçu une proposition, session 2025) : la PCSI du lycée Hoche à Versailles [[psup:10044]] offre 96 places avec un taux d'accès de 16 % ; celle du lycée Jeanne d'Albret à Saint-Germain-en-Laye [[psup:10022]], 48 places et 36 %.\", 'porteurs': [{'id': 'psup:10021', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 48.0}, {'id': 'psup:10022', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 48.0}, {'id': 'psup:10043', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 48.0}], 'ambigu': True}",
+        "{'valeur': 36.0, 'unite': 'pct', 'ligne': \"- Pour te donner un ordre d'idée (part des candidats qui ont reçu une proposition, session 2025) : la PCSI du lycée Hoche à Versailles [[psup:10044]] offre 96 places avec un taux d'accès de 16 % ; celle du lycée Jeanne d'Albret à Saint-Germain-en-Laye [[psup:10022]], 48 places et 36 %.\", 'porteurs': [{'id': 'psup:10022', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 36.0}], 'ambigu': False}",
+        "{'valeur': 7.0, 'unite': 'pct', 'ligne': \"- Distribution observée en PSI (2025, national, tous lycées, parmi ceux qui ont intégré via la SCEI) : 3 896 intégrés répartis sur 306 écoles, les 5 premières en pesent près d'1 sur 5 ; les plus fréquentes sont Arts et Métiers 7 %, ESTP 4 %, CentraleSupélec Paris-Saclay 4 %, IMT Atlantique et Centrale Méditerranée 2 % chacune [[p-71459675]]. Ce n'est ni une chance individuelle ni un taux d'intégration.\", 'porteurs': [{'id': 'p-71459675', 'cle': 'scei2025.PSI.part.Arts et Métiers', 'source_id': 'scei_statistiques_2025', 'valeur': 6.5}], 'ambigu': False}",
+        "{'valeur': 4.0, 'unite': 'pct', 'ligne': \"- Distribution observée en PSI (2025, national, tous lycées, parmi ceux qui ont intégré via la SCEI) : 3 896 intégrés répartis sur 306 écoles, les 5 premières en pesent près d'1 sur 5 ; les plus fréquentes sont Arts et Métiers 7 %, ESTP 4 %, CentraleSupélec Paris-Saclay 4 %, IMT Atlantique et Centrale Méditerranée 2 % chacune [[p-71459675]]. Ce n'est ni une chance individuelle ni un taux d'intégration.\", 'porteurs': [{'id': 'p-71459675', 'cle': 'scei2025.PSI.part.ESTP - campus de Cachan', 'source_id': 'scei_statistiques_2025', 'valeur': 3.8}, {'id': 'p-71459675', 'cle': 'scei2025.PSI.part.CentraleSupélec - Ingénieur généraliste - statut étudiant – campus de Paris-Saclay', 'source_id': 'scei_statistiques_2025', 'valeur': 3.7}], 'ambigu': False}",
+        "{'valeur': 4.0, 'unite': 'pct', 'ligne': \"- Distribution observée en PSI (2025, national, tous lycées, parmi ceux qui ont intégré via la SCEI) : 3 896 intégrés répartis sur 306 écoles, les 5 premières en pesent près d'1 sur 5 ; les plus fréquentes sont Arts et Métiers 7 %, ESTP 4 %, CentraleSupélec Paris-Saclay 4 %, IMT Atlantique et Centrale Méditerranée 2 % chacune [[p-71459675]]. Ce n'est ni une chance individuelle ni un taux d'intégration.\", 'porteurs': [{'id': 'p-71459675', 'cle': 'scei2025.PSI.part.ESTP - campus de Cachan', 'source_id': 'scei_statistiques_2025', 'valeur': 3.8}, {'id': 'p-71459675', 'cle': 'scei2025.PSI.part.CentraleSupélec - Ingénieur généraliste - statut étudiant – campus de Paris-Saclay', 'source_id': 'scei_statistiques_2025', 'valeur': 3.7}], 'ambigu': False}",
+        "{'valeur': 2.0, 'unite': 'pct', 'ligne': \"- Distribution observée en PSI (2025, national, tous lycées, parmi ceux qui ont intégré via la SCEI) : 3 896 intégrés répartis sur 306 écoles, les 5 premières en pesent près d'1 sur 5 ; les plus fréquentes sont Arts et Métiers 7 %, ESTP 4 %, CentraleSupélec Paris-Saclay 4 %, IMT Atlantique et Centrale Méditerranée 2 % chacune [[p-71459675]]. Ce n'est ni une chance individuelle ni un taux d'intégration.\", 'porteurs': [{'id': 'p-71459675', 'cle': 'scei2025.PSI.part.IMT Atlantique', 'source_id': 'scei_statistiques_2025', 'valeur': 2.4}, {'id': 'p-71459675', 'cle': 'scei2025.PSI.part.Centrale Méditerranée', 'source_id': 'scei_statistiques_2025', 'valeur': 2.4}], 'ambigu': False}",
+        "{'valeur': 20.0, 'unite': 'frac~:tous', 'ligne': \"- Distribution observée en PSI (2025, national, tous lycées, parmi ceux qui ont intégré via la SCEI) : 3 896 intégrés répartis sur 306 écoles, les 5 premières en pesent près d'1 sur 5 ; les plus fréquentes sont Arts et Métiers 7 %, ESTP 4 %, CentraleSupélec Paris-Saclay 4 %, IMT Atlantique et Centrale Méditerranée 2 % chacune [[p-71459675]]. Ce n'est ni une chance individuelle ni un taux d'intégration.\", 'porteurs': [{'id': 'p-71459675', 'cle': 'scei2025.PSI.part_5_premieres', 'source_id': 'scei_statistiques_2025', 'valeur': 18.8}], 'ambigu': False}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "La PCSI, c'est la première année d'une classe prépa scientifique de deux ans, en lycée : on y entre sur dossier via Parcoursup, elle mène en seconde année vers PC ou PSI, puis aux concours des écoles d'ingénieurs, des ENS, vétérinaires et militaires.\n\n**Comment on y entre**\n- Sélection sur dossier par le lycée, via Parcoursup : elle tient compte de tes résultats et de la cohérence de ton parcours avec la formation visée [[esr-cpge-46496-21]].\n- La commission classe les candidatures selon des critères affichés sur la fiche de la formation ; des candidatures peuvent être refusées et ne pas être classées [[psup-examen-candidatures-04]].\n- Pour te donner un ordre d'idée (part des candidats qui ont reçu une proposition, session 2025) : la PCSI du lycée Hoche à Versailles [[psup:10044]] offre 96 places avec un taux d'accès de 16 % ; celle du lycée Jeanne d'Albret à Saint-Germain-en-Laye [[psup:10022]], 48 places et 36 %.\n\n**Comment ça se passe**\n- Deux ans en lycée, formation pluridisciplinaire approfondie, programmes nationaux [[esr-cpge-46496-21]].\n- PCSI = physique, chimie et sciences de l'ingénieur. En deuxième période de la première année, tu exprimes un vœu entre l'option Physique et chimie et l'option Physique et sciences de l'ingénieur : ce choix détermine ta seconde année, PC ou PSI [[legi-cpge-organisation-1995-05]] [[legi-cpge-organisation-1995-02]].\n- La prépa ne délivre pas de diplôme, mais elle vaut 60 crédits européens la première année et 120 au total : en cas d'échec aux concours, elle autorise une poursuite d'études à l'université [[p-f8aed16b]].\n\n**Où ça mène**\n- Aux concours des écoles normales supérieures, d'ingénieurs, vétérinaires et militaires, organisés en 8 grandes banques (X-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, PT, agro-véto, G2E), qui se subdivisent en une vingtaine de concours selon la voie [[esr-cpge-46496-22]].\n- Depuis une PSI, les banques ouvertes et le nombre d'écoles qui y recrutent (SCEI, statistiques 2025) : Centrale-Supélec 37, concours commun INP 48, CCINP 13, Mines-Ponts 12, Mines-Télécom 26, groupe INSA 51, Polytech inter-filière 113, banque X-ENS – Polytechnique 4 [[p-a7554f99]]. Je n'ai pas la liste équivalente pour la voie PC : elle est sur le site de la SCEI.\n- Distribution observée en PSI (2025, national, tous lycées, parmi ceux qui ont intégré via la SCEI) : 3 896 intégrés répartis sur 306 écoles, les 5 premières en pesent près d'1 sur 5 ; les plus fréquentes sont Arts et Métiers 7 %, ESTP 4 %, CentraleSupélec Paris-Saclay 4 %, IMT Atlantique et Centrale Méditerranée 2 % chacune [[p-71459675]]. Ce n'est ni une chance individuelle ni un taux d'intégration.\n\nDis-moi dans quelle ville ou zone tu veux étudier, et je te sors les PCSI autour avec leurs chiffres."
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.58,
+      "cerveau_et_verification": 35.06,
+      "total": 35.75
+     },
+     "appels_modele": [
+      {
+       "secondes": 4.91,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "glm-5.3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 0
+      },
+      {
+       "secondes": 7.5,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "glm-5.3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 0
+      },
+      {
+       "secondes": 2.14,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "glm-5.3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 0
+      },
+      {
+       "secondes": 19.82,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "glm-5.3",
+       "essais": 1,
+       "caracteres_texte": 2765,
+       "raisonnement": 0
+      }
+     ],
+     "etapes": [
+      "je note ce que tu m'as dit",
+      "je cherche les suites officielles de la licence PCSI",
+      "je cherche dans les procédures officielles : Parcoursup",
+      "je cherche dans les procédures officielles : les diplômes et concours",
+      "je cherche les suites officielles de la licence PSI",
+      "je cherche les formations prépas (CPGE) PCSI",
+      "je cherche les suites officielles de la licence PC"
+     ],
+     "reponse_brute": "La PCSI, c'est la première année d'une classe prépa scientifique de deux ans, en lycée : on y entre sur dossier via Parcoursup, elle mène en seconde année vers PC ou PSI, puis aux concours des écoles d'ingénieurs, des ENS, vétérinaires et militaires.\n\n**Comment on y entre**\n- Sélection sur dossier par le lycée, via Parcoursup : elle tient compte de tes résultats et de la cohérence de ton parcours avec la formation visée [[esr-cpge-46496-21]].\n- La commission classe les candidatures selon des critères affichés sur la fiche de la formation ; des candidatures peuvent être refusées et ne pas être classées [[psup-examen-candidatures-04]].\n- Pour te donner un ordre d'idée (part des candidats qui ont reçu une proposition, session 2025) : la PCSI du lycée Hoche à Versailles [[psup:10044]] offre 96 places avec un taux d'accès de 16 % ; celle du lycée Jeanne d'Albret à Saint-Germain-en-Laye [[psup:10022]], 48 places et 36 %.\n\n**Comment ça se passe**\n- Deux ans en lycée, formation pluridisciplinaire approfondie, programmes nationaux [[esr-cpge-46496-21]].\n- PCSI = physique, chimie et sciences de l'ingénieur. En deuxième période de la première année, tu exprimes un vœu entre l'option Physique et chimie et l'option Physique et sciences de l'ingénieur : ce choix détermine ta seconde année, PC ou PSI [[legi-cpge-organisation-1995-05]] [[legi-cpge-organisation-1995-02]].\n- La prépa ne délivre pas de diplôme, mais elle vaut 60 crédits européens la première année et 120 au total : en cas d'échec aux concours, elle autorise une poursuite d'études à l'université [[p-f8aed16b]].\n\n**Où ça mène**\n- Aux concours des écoles normales supérieures, d'ingénieurs, vétérinaires et militaires, organisés en 8 grandes banques (X-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, PT, agro-véto, G2E), qui se subdivisent en une vingtaine de concours selon la voie [[esr-cpge-46496-22]].\n- Depuis une PSI, les banques ouvertes et le nombre d'écoles qui y recrutent (SCEI, statistiques 2025) : Centrale-Supélec 37, concours commun INP 48, CCINP 13, Mines-Ponts 12, Mines-Télécom 26, groupe INSA 51, Polytech inter-filière 113, banque X-ENS – Polytechnique 4 [[p-a7554f99]]. Je n'ai pas la liste équivalente pour la voie PC : elle est sur le site de la SCEI.\n- Distribution observée en PSI (2025, national, tous lycées, parmi ceux qui ont intégré via la SCEI) : 3 896 intégrés répartis sur 306 écoles, les 5 premières en pesent près d'1 sur 5 ; les plus fréquentes sont Arts et Métiers 7 %, ESTP 4 %, CentraleSupélec Paris-Saclay 4 %, IMT Atlantique et Centrale Méditerranée 2 % chacune [[p-71459675]]. Ce n'est ni une chance individuelle ni un taux d'intégration.\n\nDis-moi dans quelle ville ou zone tu veux étudier, et je te sors les PCSI autour avec leurs chiffres.",
+     "reponse_rendue": "La PCSI, c'est la première année d'une classe prépa scientifique de deux ans, en lycée : on y entre sur dossier via Parcoursup, elle mène en seconde année vers PC ou PSI, puis aux concours des écoles d'ingénieurs, des ENS, vétérinaires et militaires.\n\n**Comment on y entre**\n- Sélection sur dossier par le lycée, via Parcoursup : elle tient compte de tes résultats et de la cohérence de ton parcours avec la formation visée (Ministère de l'Enseignement supérieur).\n- La commission classe les candidatures selon des critères affichés sur la fiche de la formation ; des candidatures peuvent être refusées et ne pas être classées (Parcoursup).\n- Pour te donner un ordre d'idée (part des candidats qui ont reçu une proposition, session 2025) : la PCSI du lycée Hoche à Versailles offre 96 places avec un taux d'accès de 16 % ; celle du lycée Jeanne d'Albret à Saint-Germain-en-Laye, 48 places et 36 %.\n\n**Comment ça se passe**\n- Deux ans en lycée, formation pluridisciplinaire approfondie, programmes nationaux (Ministère de l'Enseignement supérieur).\n- PCSI = physique, chimie et sciences de l'ingénieur. En deuxième période de la première année, tu exprimes un vœu entre l'option Physique et chimie et l'option Physique et sciences de l'ingénieur : ce choix détermine ta seconde année, PC ou PSI (Légifrance).\n- La prépa ne délivre pas de diplôme, mais elle vaut 60 crédits européens la première année et 120 au total : en cas d'échec aux concours, elle autorise une poursuite d'études à l'université.\n\n**Où ça mène**\n- Aux concours des écoles normales supérieures, d'ingénieurs, vétérinaires et militaires, organisés en 8 grandes banques (X-ENS, Mines-Ponts, Centrale-Supélec, CCINP, e3a Polytech, PT, agro-véto, G2E), qui se subdivisent en une vingtaine de concours selon la voie (Ministère de l'Enseignement supérieur).\n- Depuis une PSI, les banques ouvertes et le nombre d'écoles qui y recrutent (SCEI, statistiques 2025) : Centrale-Supélec 37, concours commun INP 48, CCINP 13, Mines-Ponts 12, Mines-Télécom 26, groupe INSA 51, Polytech inter-filière 113, banque X-ENS – Polytechnique 4. Je n'ai pas la liste équivalente pour la voie PC : elle est sur le site de la SCEI.\n- Distribution observée en PSI (2025, national, tous lycées, parmi ceux qui ont intégré via la SCEI) : 3 896 intégrés répartis sur 306 écoles, les 5 premières en pesent près d'1 sur 5 ; les plus fréquentes sont Arts et Métiers 7 %, ESTP 4 %, CentraleSupélec Paris-Saclay 4 %, IMT Atlantique et Centrale Méditerranée 2 % chacune. Ce n'est ni une chance individuelle ni un taux d'intégration.\n\nDis-moi dans quelle ville ou zone tu veux étudier, et je te sors les PCSI autour avec leurs chiffres.\n\nSources :\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)\n- Parcoursup : « Comment les formations examinent les candidatures ? | Parcoursup », https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357 (relevé le 2026-09-27)\n- Légifrance : « Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance », https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373 (relevé le 2026-09-27)\n- Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)\n- SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)",
+     "sources_front": [
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10044",
+       "nom": "psup:10044",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10021",
+       "nom": "psup:10021",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10022",
+       "nom": "psup:10022",
+       "sources_ids": [
+        "page_publique_parcoursup",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "page_publique_parcoursup",
+       "id": "psup:10043",
+       "nom": "psup:10043",
+       "sources_ids": [
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "procedure",
+       "id": "esr-cpge-46496",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Classes préparatoires aux grandes écoles (CPGE) | enseignementsup-recherche.gouv.fr",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+      },
+      {
+       "source": "procedure",
+       "id": "psup-examen-candidatures",
+       "nom": "Parcoursup",
+       "titre": "Comment les formations examinent les candidatures ? | Parcoursup",
+       "provenance": "https://www.parcoursup.gouv.fr/candidater-sur-parcoursup/comment-les-formations-examinent-les-candidatures-1357"
+      },
+      {
+       "source": "procedure",
+       "id": "legi-cpge-organisation-1995",
+       "nom": "Légifrance",
+       "titre": "Arrêté du 10 février 1995 fixant l'organisation générale des études et les horaires des classes préparatoires scientifiques aux grandes écoles, accessibles aux titulaires d'un baccalauréat ou d'un titre admis en équivalence ou d'une dispense - Légifrance",
+       "provenance": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734373"
+      },
+      {
+       "source": "procedure",
+       "id": "esr-cpge-46496",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)",
+       "provenance": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496"
+      },
+      {
+       "source": "procedure",
+       "id": "scei_statistiques_2025",
+       "nom": "SCEI",
+       "titre": "SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)",
+       "provenance": "https://www.scei-concours.fr/statistiques.html"
+      }
+     ],
+     "sources_metiers": [
+      {
+       "source_id": "esr-cpge-46496",
+       "url": "https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496",
+       "nom": "Ministère de l'Enseignement supérieur",
+       "titre": "Ministère de l'Enseignement supérieur : « Classes préparatoires aux grandes écoles (CPGE) », https://www.enseignementsup-recherche.gouv.fr/fr/classes-preparatoires-aux-grandes-ecoles-cpge-46496 (relevé le 2026-09-27)"
+      },
+      {
+       "source_id": "scei_statistiques_2025",
+       "url": "https://www.scei-concours.fr/statistiques.html",
+       "nom": "SCEI",
+       "titre": "SCEI : « SCEI, statistiques 2025 (réalisées le 01/10/2025, population globale des concours) », https://www.scei-concours.fr/statistiques.html (relevé le 2026-10-08)"
+      }
+     ],
+     "f06_declenche": [],
+     "citations": [
+      "esr-cpge-46496-21",
+      "psup-examen-candidatures-04",
+      "esr-cpge-46496-21",
+      "legi-cpge-organisation-1995-05",
+      "legi-cpge-organisation-1995-02",
+      "p-f8aed16b",
+      "esr-cpge-46496-22",
+      "p-a7554f99",
+      "p-71459675"
+     ],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.85,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.288422,
+ "cout_total_facture_usd": 0.288422,
+ "arret": null,
+ "fin": "2026-10-22T16:46:19Z"
+}

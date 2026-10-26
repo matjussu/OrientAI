@@ -33,7 +33,8 @@ from zoneinfo import ZoneInfo
 from src.base_c import (
     ALIAS_REGIONS, CLES, CLES_GRAPHE, REGIONS, SANS_SESSION, SCHEMA, SCHEMA_GRAPHE, normaliser_departement,
 )
-from src.collect import graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_insertion_nationale, graphe_metiers
+from src.collect import (controles_eco, graphe_debouches, graphe_domaines, graphe_fil_maths, graphe_insertion_nationale,
+                         graphe_metiers)
 from src.collect.communes import ReferentielCommunes, cle_nom
 from src.collect.sources_officielles import RACINE, charger_verrou, chemin_verifie
 from src.collect.valeur_sourcee import SOURCES_LUES
@@ -48,6 +49,10 @@ TABLE_CHAMPS = RACINE / "data/reference/champs_etape_c.csv"
 # ── Périmètre (contrat §2, décisions Q2 et Q3 de Matteo) ─────────────────────────────────────
 DOMAINES_DIRECTS = {"informatique", "cyber", "data_ia", "sante"}
 REGLES_MATHS = {"M01", "M02", "M03"}
+# Domaine économie-gestion, lot 1 (ordre 2026-10-22-1450, contrat docs/domaines/eco_gestion/, décisions de Matteo 13369) :
+# seules les règles E de la table A font entrer une fiche. Le corpus porte aussi `eco_gestion` par héritage du corpus v1
+# (`anterieur`, `cascade`), BTS compris (lot 2) : ces fiches restent dehors.
+REGLES_ECO = {"E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09"}
 # Exclusion écrite et comptée (contrat v0.1 §2) : la règle M01 de la table A range dans les prépas
 # scientifiques une préparation « ENS Paris-Saclay arts et design » (5 fiches le 23/09/2026).
 # Défaut de la table A, à corriger dans la table ; en attendant, exclu ici.
@@ -58,6 +63,17 @@ EXCLUSIONS = (
 SECTEURS_MASTERS = {
     "Informatique": "informatique", "Mathématique et informatique": "informatique",
     "Mathématiques": "sciences_fondamentales", "Mathématiques appliquées et sciences sociales": "sciences_fondamentales",
+    # Lot 1 éco-gestion : secteurs SISE de MonMaster 2025 (1 127 parcours au coeur, 20 AES, 90 MBFA ; mesure du 22/10,
+    # docs/domaines/eco_gestion/mesures/perimetre_2026-10-22.json, `monmaster_2025`).
+    "Sciences économiques": "eco_gestion", "Sciences de gestion": "eco_gestion",
+    "Pluridisciplinaire sciences économiques et gestion": "eco_gestion",
+    "Administration économique et sociale": "eco_gestion",
+    "Pluridisciplinaire droit, sciences économiques, AES": "eco_gestion",
+}
+# Mentions d'un secteur retenu qui restent dehors, comptées à la construction (décision Matteo 13369, Q2 : AEI exclu, à
+# rouvrir avec le droit ; 10 parcours au 22/10).
+MENTIONS_MASTERS_EXCLUES = {
+    ("Pluridisciplinaire droit, sciences économiques, AES", "ADMINISTRATION ET ECHANGES INTERNATIONAUX"),
 }
 SUFFIXE_APPRENTISSAGE = " - en apprentissage"
 
@@ -90,6 +106,8 @@ SABOTAGES = {
     "concordance_valeur": "un chiffre de page publique modifié (+1) : candidats ayant postulé de psup:7596",
     "b31_prefixe_partout": "B31 : les règles de type sur l'intitulé passent en tête (798 PASS et LAS deviennent licence)",
     "sante_bloc_h4_seul": "lot PASS/LAS : bloc « Accès santé » lu sur le titre h4 seul (64 pages perdues au 10/10)",
+    # Lot 1 éco-gestion (ordre 2026-10-22-1450) : src.collect.controles_eco.
+    **controles_eco.SABOTAGES,
 }
 
 # Noms officiels des enveloppes d'insertion du corpus (contrat B v1.2) : InserJeunes (lycée pro, BTS) et
@@ -425,8 +443,9 @@ class Constructeur:
     def dans_perimetre(self, f: dict) -> bool:
         if f.get("source") not in ("parcoursup", "parcoursup_apprentissage"):
             return False
-        dom = f.get("domaine")
-        return dom in DOMAINES_DIRECTS or (dom == "sciences_fondamentales" and f.get("domaine_regle") in REGLES_MATHS)
+        dom, regle = f.get("domaine"), f.get("domaine_regle")
+        return (dom in DOMAINES_DIRECTS or (dom == "sciences_fondamentales" and regle in REGLES_MATHS)
+                or (dom == "eco_gestion" and regle in REGLES_ECO))
 
     def exclusion(self, f: dict) -> dict | None:
         for e in EXCLUSIONS:
@@ -785,6 +804,9 @@ class Constructeur:
         for m in self.masters_bruts:
             dom = SECTEURS_MASTERS.get(m.get("secteur_disci_lib"))
             if dom is None:
+                continue
+            if (m.get("secteur_disci_lib"), m.get("mention")) in MENTIONS_MASTERS_EXCLUES:
+                self.l.compte(f"masters_exclus:{m.get('mention')}")
                 continue
             id_ = f"mm:{m['ifc']}"
             self.l.formation.append({
@@ -1212,7 +1234,10 @@ def main(argv: list[str] | None = None) -> int:
             refs = graphe_debouches.References.charger()
         if sabotage_socle:
             graphe_debouches.saboter(con, sabotage_socle)
+        if sabotage in controles_eco.SABOTAGES:
+            controles_eco.saboter(con, sabotage)
         fautes, alarmes = graphe_debouches.controler(con, refs)
+        fautes.update(controles_eco.controler(con))                            # lot 1 éco-gestion
         fautes.update({k: v[:5] for k, v in c.fautes_lot.items() if v})       # lot PASS/LAS : B31, bloc santé
         alarmes = constructeur_graphe.alarmes + rangement.alarmes + fil.alarmes + metiers.alarmes + alarmes
         if not refs.derive:
@@ -1238,8 +1263,9 @@ def main(argv: list[str] | None = None) -> int:
     empreinte, comptes = empreinte_canonique(base)
     export_meta = {"genere_le": _maintenant(), "corpus_sha256": entrees["corpus"]["sha256"][:12],
                    "base_empreinte": empreinte[:12], "commande": meta["commande"], "sabotage": sabotage,
-                   "perimetre": "post-bac Parcoursup et apprentissage des domaines informatique, cyber, data/IA, santé "
-                                "et maths (règles M01-M03), masters info et maths MonMaster 2025"}
+                   "perimetre": "post-bac Parcoursup et apprentissage des domaines informatique, cyber, data/IA, santé, "
+                                "maths (règles M01-M03) et économie-gestion (règles E01-E09), masters info, maths et "
+                                "économie-gestion MonMaster 2025"}
     exports = exporter(base, args.sortie / f"base_etape_c{suffixe}.explorateur.json",
                        args.sortie / f"base_etape_c{suffixe}_formations.csv", export_meta)
     doc = {"genere_le": export_meta["genere_le"], **meta,

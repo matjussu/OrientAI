@@ -79,7 +79,29 @@ SECOURS_RIEN = "Je n'ai pas pu terminer ma réponse à temps."
 SECOURS_FIN = "Repose-moi la question, ou précise-la (une formation, une ville), et je reprends."
 SECOURS_MAX_FORMATIONS = 8
 SABOTAGES = ("fin_non_annoncee", "secours_absent", "appel_coupe_non_trace", "etiquette_compte", "sources_doublees",
-             "plafond_compte_tout", "lecture_office_absente", "sans_date")
+             "plafond_compte_tout", "lecture_office_absente", "sans_date",
+             # Lot vitesse, L3 (ordre 2026-10-26-1425) : l'appel coupé par le plafond est rendu tel quel, sans repli ;
+             # la coupure n'est vue qu'à la raison de fin « length » (pas à la sortie égale au plafond).
+             "plafond_sans_repli", "coupure_fin_seule")
+# Lot vitesse, L3 (ordre 2026-10-26-1425) : plafond de sortie par appel au cerveau, raisonnement compris, et un repli si
+# l'appel est coupé. Valeur lue sur les traces des bancs (docs/vitesse/lot1/mesures/plafond_sur_traces.txt) : 12 000
+# jetons coupent 5,5 % des rédactions du vertical v2l (6/109) et 6,9 % en v2n (7/102), 0 à 1,5 % des appels de recherche,
+# aucun appel du lot v2 ; la queue seulement (rédaction médiane : 3 428 et 3 956 jetons).
+PLAFOND_SORTIE = 12_000
+# L3 ÉTEINT (décision de Jarvis du 26/10, après le banc vertical de la v2o, `results/multiversion/2026-10-26_recette_v2o/
+# point_etape_vertical.json`) : chez Mistral, 11 des 16 échéances venaient du plafond (11 appels coupés après 31 à 88 s,
+# 5 replis sur 6 coupés à leur tour : couper jette le raisonnement déjà attendu, et `low` y raisonne autant). Le code et
+# ses tests restent ; la v2o ne pose plus de plafond tant que ce drapeau est faux. BACKLOG B149.
+PLAFOND_ACTIF = False
+# Repli : le même appel rejoué une fois, `reasoning_effort="low"`, sans outils dès qu'une recherche a été exécutée dans
+# le tour. Chez Scaleway, `low` n'écrit aucun raisonnement (Q5 du 26/10 : repli en 4,4 s, un seul cas mesuré) ; chez
+# Mistral, `low` raisonne autant que le défaut et `none` est refusé (docs/vitesse/lot1/sondes/repli_mistral.json, 26/10 :
+# 3 000 jetons de raisonnement sur 3 000, aucun texte). Plafond du repli : 6 000, pour laisser chez Mistral la place
+# d'un raisonnement de rédaction ordinaire (70 % des rédactions des verticaux v2l et v2n sous 6 000 jetons, 148 sur
+# 211, même mesure que le plafond).
+# Un repli coupé à son tour mène au secours de l'échéance.
+REPLI_SORTIE = 6_000
+REPLI_EFFORT = "low"
 # v2j, M5 (B78 ; DIAGNOSTIC des fiches non trouvées, M5 : 6 tours sur 13, dont 3 où des fiches trouvées et désignées
 # n'ont jamais été lues) : après le premier brouillon, le code lit lui-même, en détail, les formations que le brouillon
 # désigne sans les avoir lues (au plus LECTURE_OFFICE_MAX), et les donne au modèle dans la réécriture. Base locale,
@@ -337,7 +359,8 @@ class Pipeline:
                  reasoning_effort: str | None = None, echeance_s: float | None = ECHEANCE_S,
                  horloge: Callable[[], float] = time.time, connaissance: bool = False, conversation: bool = False,
                  fil: bool = False, metiers: bool = False, sources_par_lien: bool = False, routeur_v2j: bool = False,
-                 lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None):
+                 lecture_office: bool = False, date_du_jour: Callable[[], date] | None = None,
+                 compact: bool = False, plafond_sortie: int | None = None):
         from src.rag.scope_classifier import ScopeClassifier
         from src.v2.routeur import RouteurV2j
         self.client = client
@@ -366,7 +389,11 @@ class Pipeline:
         self.sources_par_lien = sources_par_lien
         if routeur_v2j and connaissance and not getattr(self.outils, "lot_v2", False):
             raise ValueError("routeur_v2j=True demande des outils dont activer_lot_v2 a été appelé")
-        self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j)
+        # v2n : outils du lot éco ; v2o, lot vitesse : L2 (catalogue compacté) et L3 (plafond de sortie par appel, None :
+        # aucun plafond envoyé).
+        self.catalogue = catalogue(connaissance, conversation, fil, metiers, sources_par_lien, lot_v2=routeur_v2j,
+                                   eco=getattr(self.outils, "perimetre", None) is not None, compact=compact)
+        self.plafond_sortie = plafond_sortie
         self.sommeil = sommeil
         self.prompt = prompt
         # D3 (Matteo 10808) : « none » testé au palier 0 puis sur le gate F ; None = paramètre non envoyé.
@@ -377,10 +404,15 @@ class Pipeline:
         self._fin_tour: float | None = None
 
     # appel au modèle, avec nouvelles tentatives (429 mesuré sur GLM au banc D : attente plus longue)
-    def _appel(self, messages: list[dict], outils: bool, trace: dict):
+    def _appel(self, messages: list[dict], outils: bool, trace: dict, repli: bool = False):
         kw = {"tools": self.catalogue, "tool_choice": "auto"} if outils else {}
         if self.reasoning_effort:
             kw["reasoning_effort"] = self.reasoning_effort
+        plafond = (REPLI_SORTIE if repli else self.plafond_sortie) if self.plafond_sortie else None
+        if plafond:
+            kw["max_tokens"] = plafond
+        if repli:
+            kw["reasoning_effort"] = REPLI_EFFORT
         essais = 0
         while True:
             essais += 1
@@ -397,7 +429,7 @@ class Pipeline:
                                                "essais": essais})
                 if r.model and r.model != self.modele:
                     raise PanneModele(f"modèle rendu {r.model!r} différent du modèle demandé {self.modele!r}")
-                return r
+                break
             except PanneModele:
                 raise
             except Exception as e:  # noqa: BLE001 - nouvelle tentative bornée, puis panne remontée au lanceur
@@ -419,6 +451,35 @@ class Pipeline:
                     self.sommeil(attente)
                     continue
                 raise PanneModele(f"{type(e).__name__}: {e}") from e
+        # Hors de la boucle des essais : l'échéance du repli et ses pannes ne sont pas rejouées comme un appel en échec.
+        return self._plafond(r, plafond, messages, outils, trace, repli) if plafond else r
+
+    def _plafond(self, r, plafond: int, messages: list[dict], outils: bool, trace: dict, repli: bool):
+        """L3 : un appel coupé par le plafond est rejoué une fois en repli ; un repli coupé mène au secours.
+
+        Coupure : raison de fin « length », OU sortie égale au plafond. Q5 du 26/10 chez Scaleway s'est arrêtée à 6 000
+        jetons pile avec la raison « stop » (`_orientai-ref/vitesse-cout-2026-10-26/RAPPORT.md`, 4.2, cause non établie) :
+        la seule raison de fin ne suffit pas."""
+        sortie = getattr(getattr(r, "usage", None), "completion_tokens", None)
+        coupe = r.choices[0].finish_reason == "length" or (
+            _sabotage() != "coupure_fin_seule" and isinstance(sortie, int) and sortie >= plafond)
+        a = trace["appels_modele"][-1]
+        a["plafond"] = plafond
+        if repli:
+            a["repli"] = True
+        if not coupe or _sabotage() == "plafond_sans_repli":
+            return r
+        a["coupe_par_plafond"] = True
+        if repli:
+            trace["repli_coupe"] = True
+            raise Echeance(f"repli coupé à son plafond de {plafond} jetons")
+        # Sans outils dès qu'une recherche a été faite : le repli rédige avec ce qui est lu ; avant toute recherche, il
+        # garde les outils pour ne pas répondre sans données (au 20/10, `low` partout sautait toutes les recherches).
+        recherche = any(o.get("execute") and not o.get("erreur") and o["nom"] != "mettre_a_jour_profil"
+                        for o in trace["outils"])
+        avec_outils = outils and not recherche
+        trace.setdefault("replis", []).append({"sortie_coupee": sortie, "outils": avec_outils})
+        return self._appel(messages, avec_outils, trace, repli=True)
 
     def _embed(self, question: str) -> list[float]:
         """Embedding de la requête de chercher_connaissance, par le client du fil (compté par `ClientCompte`)."""
@@ -623,7 +684,10 @@ class Pipeline:
 
     def _cerveau(self, message: str, etat: EtatConversation, eleve, trace: dict,
                  on_etape: Callable[[dict], None] | None, historique: list[dict]) -> str:
-        systeme = prompts.systeme(etat.profil.pour_le_modele(), self.prompt)
+        # v8 (lot 1 éco-gestion, B119) : la phrase de périmètre vient des outils, calculée depuis la base.
+        perimetre = getattr(self.outils, "perimetre", None)
+        systeme = prompts.systeme(etat.profil.pour_le_modele(), self.prompt,
+                                  perimetre.phrase() if perimetre is not None else None)
         if self.date_du_jour is not None:
             jour = self.date_du_jour()
             trace["date_du_jour"] = jour.isoformat()

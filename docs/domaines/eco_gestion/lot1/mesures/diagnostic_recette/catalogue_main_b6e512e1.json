@@ -1,0 +1,1292 @@
+[
+ {
+  "function": {
+   "description": "Formations post-bac (Parcoursup et apprentissage) qui passent TOUS les filtres. Plusieurs types, plusieurs\n    filières et plusieurs domaines se combinent dans un seul appel. Rend le nombre total, si la liste est tronquée, et\n    combien de formations sont écartées faute de valeur.",
+   "name": "chercher_formations",
+   "parameters": {
+    "$defs": {
+     "PresDe": {
+      "additionalProperties": false,
+      "properties": {
+       "commune": {
+        "description": "nom de la commune (ou son code INSEE) ; inutile d'appeler trouver_commune avant",
+        "maxLength": 80,
+        "title": "Commune",
+        "type": "string"
+       },
+       "departement": {
+        "anyOf": [
+         {
+          "maxLength": 3,
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "code du département, pour une commune homonyme",
+        "title": "Departement"
+       },
+       "rayon_km": {
+        "exclusiveMinimum": 0,
+        "maximum": 300,
+        "title": "Rayon Km",
+        "type": "number"
+       }
+      },
+      "required": [
+       "commune",
+       "rayon_km"
+      ],
+      "title": "PresDe",
+      "type": "object"
+     },
+     "Tri": {
+      "additionalProperties": false,
+      "properties": {
+       "champ": {
+        "description": "taux_acces, places, candidats_ont_postule, distance... (liste dans l'erreur)",
+        "title": "Champ",
+        "type": "string"
+       },
+       "sens": {
+        "default": "desc",
+        "enum": [
+         "asc",
+         "desc"
+        ],
+        "title": "Sens",
+        "type": "string"
+       }
+      },
+      "required": [
+       "champ"
+      ],
+      "title": "Tri",
+      "type": "object"
+     }
+    },
+    "additionalProperties": false,
+    "description": "Formations post-bac (Parcoursup et apprentissage) qui passent TOUS les filtres. Plusieurs types, plusieurs\nfilières et plusieurs domaines se combinent dans un seul appel. Rend le nombre total, si la liste est tronquée, et\ncombien de formations sont écartées faute de valeur.",
+    "properties": {
+     "apprentissage": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Apprentissage"
+     },
+     "communes": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "noms de communes (ou codes INSEE)",
+      "title": "Communes"
+     },
+     "departements": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "codes de département, ex. 63",
+      "title": "Departements"
+     },
+     "domaines": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "arts",
+          "droit",
+          "eco_gestion",
+          "info",
+          "ingenieur",
+          "lettres_com",
+          "maths",
+          "physique_chimie",
+          "sante",
+          "sciences_humaines",
+          "sport",
+          "vie"
+         ],
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "domaines PRINCIPAUX de la formation, ex. « maths » ; le résultat donne aussi le nombre de formations par type",
+      "title": "Domaines"
+     },
+     "filieres": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "noms de filière, ex. « Informatique », « Services informatiques aux organisations » ; un nom inconnu renvoie les noms proches, inutile d'appeler lister_valeurs avant",
+      "title": "Filieres"
+     },
+     "intitule_contient": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Intitule Contient"
+     },
+     "limite": {
+      "default": 20,
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Limite",
+      "type": "integer"
+     },
+     "part_bac_pro_min": {
+      "anyOf": [
+       {
+        "maximum": 100,
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "part des admis néo-bacheliers pro >=",
+      "title": "Part Bac Pro Min"
+     },
+     "part_bac_techno_min": {
+      "anyOf": [
+       {
+        "maximum": 100,
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "part des admis néo-bacheliers techno >=",
+      "title": "Part Bac Techno Min"
+     },
+     "places_min": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Places Min"
+     },
+     "pres_de": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/PresDe"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "regions": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 18,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Regions"
+     },
+     "session": {
+      "default": "2025",
+      "enum": [
+       "2023",
+       "2024",
+       "2025"
+      ],
+      "title": "Session",
+      "type": "string"
+     },
+     "statut": {
+      "anyOf": [
+       {
+        "enum": [
+         "public",
+         "prive"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Statut"
+     },
+     "taux_acces_max": {
+      "anyOf": [
+       {
+        "maximum": 100,
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "taux d'accès < cette valeur",
+      "title": "Taux Acces Max"
+     },
+     "taux_acces_min": {
+      "anyOf": [
+       {
+        "maximum": 100,
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "taux d'accès >= cette valeur",
+      "title": "Taux Acces Min"
+     },
+     "tri": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Tri"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "types": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "pass",
+          "las",
+          "licence",
+          "but",
+          "bts",
+          "cpge",
+          "cupge",
+          "ifsi",
+          "diplome_sante",
+          "ecole_ingenieur",
+          "titre_pro",
+          "cs"
+         ],
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS)",
+      "title": "Types"
+     }
+    },
+    "title": "ChercherFormationsFil",
+    "type": "object"
+   }
+  },
+  "type": "function"
+ },
+ {
+  "function": {
+   "description": "Masters MonMaster (informatique et maths) qui passent tous les filtres.",
+   "name": "chercher_masters",
+   "parameters": {
+    "$defs": {
+     "PresDe": {
+      "additionalProperties": false,
+      "properties": {
+       "commune": {
+        "description": "nom de la commune (ou son code INSEE) ; inutile d'appeler trouver_commune avant",
+        "maxLength": 80,
+        "title": "Commune",
+        "type": "string"
+       },
+       "departement": {
+        "anyOf": [
+         {
+          "maxLength": 3,
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "code du département, pour une commune homonyme",
+        "title": "Departement"
+       },
+       "rayon_km": {
+        "exclusiveMinimum": 0,
+        "maximum": 300,
+        "title": "Rayon Km",
+        "type": "number"
+       }
+      },
+      "required": [
+       "commune",
+       "rayon_km"
+      ],
+      "title": "PresDe",
+      "type": "object"
+     },
+     "Tri": {
+      "additionalProperties": false,
+      "properties": {
+       "champ": {
+        "description": "taux_acces, places, candidats_ont_postule, distance... (liste dans l'erreur)",
+        "title": "Champ",
+        "type": "string"
+       },
+       "sens": {
+        "default": "desc",
+        "enum": [
+         "asc",
+         "desc"
+        ],
+        "title": "Sens",
+        "type": "string"
+       }
+      },
+      "required": [
+       "champ"
+      ],
+      "title": "Tri",
+      "type": "object"
+     }
+    },
+    "additionalProperties": false,
+    "description": "Masters MonMaster (informatique et maths) qui passent tous les filtres.",
+    "properties": {
+     "alternance": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Alternance"
+     },
+     "capacite_min": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Capacite Min"
+     },
+     "departements": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Departements"
+     },
+     "domaines": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "arts",
+          "droit",
+          "eco_gestion",
+          "info",
+          "ingenieur",
+          "lettres_com",
+          "maths",
+          "physique_chimie",
+          "sante",
+          "sciences_humaines",
+          "sport",
+          "vie"
+         ],
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "domaines PRINCIPAUX de la formation, ex. « maths » ; le résultat donne aussi le nombre de formations par type",
+      "title": "Domaines"
+     },
+     "limite": {
+      "default": 20,
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Limite",
+      "type": "integer"
+     },
+     "mention_contient": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Mention Contient"
+     },
+     "pres_de": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/PresDe"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "regions_academiques": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Regions Academiques"
+     },
+     "secteurs": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Secteurs"
+     },
+     "tri": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Tri"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     }
+    },
+    "title": "ChercherMastersFil",
+    "type": "object"
+   }
+  },
+  "type": "function"
+ },
+ {
+  "function": {
+   "description": "Retrouve une formation NOMMÉE par l'élève (« le BUT info de Lens », « MP2I à Clemenceau », « l'IUT Lyon 1 »).\n    Rend les 10 candidats les plus proches (tous ceux à égalité au meilleur score, jusqu'à 25) avec leur identifiant,\n    à lire ensuite avec lire_fiche.",
+   "name": "trouver_formation",
+   "parameters": {
+    "additionalProperties": false,
+    "description": "Retrouve une formation NOMMÉE par l'élève (« le BUT info de Lens », « MP2I à Clemenceau », « l'IUT Lyon 1 »).\nRend les 10 candidats les plus proches (tous ceux à égalité au meilleur score, jusqu'à 25) avec leur identifiant,\nà lire ensuite avec lire_fiche.",
+    "properties": {
+     "commune": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Commune"
+     },
+     "texte": {
+      "maxLength": 200,
+      "minLength": 2,
+      "title": "Texte",
+      "type": "string"
+     },
+     "types": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "pass",
+          "las",
+          "licence",
+          "but",
+          "bts",
+          "cpge",
+          "cupge",
+          "ifsi",
+          "diplome_sante",
+          "ecole_ingenieur",
+          "titre_pro",
+          "cs"
+         ],
+         "type": "string"
+        },
+        "maxItems": 12,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS)",
+      "title": "Types"
+     }
+    },
+    "required": [
+     "texte"
+    ],
+    "title": "TrouverFormation",
+    "type": "object"
+   }
+  },
+  "type": "function"
+ },
+ {
+  "function": {
+   "description": "Chiffres d'une ou plusieurs formations (jusqu'à 5 en un seul appel avec « ids »), chacun avec sa source, son\n    année et la raison d'un « non disponible ». Par défaut l'essentiel (taux d'accès, places, répartition des admis par\n    bac, candidats, insertion) ; detail=true pour tout.",
+   "name": "lire_fiche",
+   "parameters": {
+    "additionalProperties": false,
+    "description": "Chiffres d'une ou plusieurs formations (jusqu'à 5 en un seul appel avec « ids »), chacun avec sa source, son\nannée et la raison d'un « non disponible ». Par défaut l'essentiel (taux d'accès, places, répartition des admis par\nbac, candidats, insertion) ; detail=true pour tout.",
+    "properties": {
+     "detail": {
+      "default": false,
+      "title": "Detail",
+      "type": "boolean"
+     },
+     "id": {
+      "anyOf": [
+       {
+        "maxLength": 40,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "identifiant d'une fiche, ex. psup:7596",
+      "title": "Id"
+     },
+     "ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "minItems": 1,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "jusqu'à 5 fiches lues ensemble",
+      "title": "Ids"
+     }
+    },
+    "title": "LireFiche",
+    "type": "object"
+   }
+  },
+  "type": "function"
+ },
+ {
+  "function": {
+   "description": "2 à 5 formations côte à côte : mêmes chiffres, mêmes années, chacun sourcé.",
+   "name": "comparer",
+   "parameters": {
+    "additionalProperties": false,
+    "description": "2 à 5 formations côte à côte : mêmes chiffres, mêmes années, chacun sourcé.",
+    "properties": {
+     "champs": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 15,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "notions à comparer ; défaut : l'essentiel",
+      "title": "Champs"
+     },
+     "ids": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5,
+      "minItems": 2,
+      "title": "Ids",
+      "type": "array"
+     }
+    },
+    "required": [
+     "ids"
+    ],
+    "title": "Comparer",
+    "type": "object"
+   }
+  },
+  "type": "function"
+ },
+ {
+  "function": {
+   "description": "Résout un nom de commune ; plusieurs homonymes = plusieurs candidats.",
+   "name": "trouver_commune",
+   "parameters": {
+    "additionalProperties": false,
+    "description": "Résout un nom de commune ; plusieurs homonymes = plusieurs candidats.",
+    "properties": {
+     "departement": {
+      "anyOf": [
+       {
+        "maxLength": 3,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Departement"
+     },
+     "nom": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Nom",
+      "type": "string"
+     }
+    },
+    "required": [
+     "nom"
+    ],
+    "title": "TrouverCommune",
+    "type": "object"
+   }
+  },
+  "type": "function"
+ },
+ {
+  "function": {
+   "description": "Valeurs exactes admises par un filtre, avec le nombre de formations.",
+   "name": "lister_valeurs",
+   "parameters": {
+    "additionalProperties": false,
+    "description": "Valeurs exactes admises par un filtre, avec le nombre de formations.",
+    "properties": {
+     "champ": {
+      "enum": [
+       "type",
+       "filiere",
+       "region",
+       "departement",
+       "region_academique",
+       "secteur_master"
+      ],
+      "title": "Champ",
+      "type": "string"
+     },
+     "types": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "pass",
+          "las",
+          "licence",
+          "but",
+          "bts",
+          "cpge",
+          "cupge",
+          "ifsi",
+          "diplome_sante",
+          "ecole_ingenieur",
+          "titre_pro",
+          "cs"
+         ],
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS)",
+      "title": "Types"
+     }
+    },
+    "required": [
+     "champ"
+    ],
+    "title": "ListerValeurs",
+    "type": "object"
+   }
+  },
+  "type": "function"
+ },
+ {
+  "function": {
+   "description": "Enregistre ce que l'élève a dit de lui. Ne renseigner que ce qu'il a dit ; un champ absent reste inchangé. Une\n    valeur refusée n'empêche pas d'enregistrer les autres : l'outil dit laquelle, avec les valeurs admises.",
+   "name": "mettre_a_jour_profil",
+   "parameters": {
+    "additionalProperties": false,
+    "description": "Enregistre ce que l'élève a dit de lui. Ne renseigner que ce qu'il a dit ; un champ absent reste inchangé. Une\nvaleur refusée n'empêche pas d'enregistrer les autres : l'outil dit laquelle, avec les valeurs admises.",
+    "properties": {
+     "a_eviter": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "ce que l'élève exclut (jamais une inclusion) ; jamais un nom de personne ni le nom d'un établissement que l'élève fréquente",
+      "title": "A Eviter"
+     },
+     "alternance": {
+      "anyOf": [
+       {
+        "enum": [
+         "souhaitee",
+         "indifferente",
+         "exclue"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Alternance"
+     },
+     "budget": {
+      "anyOf": [
+       {
+        "enum": [
+         "serre",
+         "moyen",
+         "indifferent"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Budget"
+     },
+     "commune": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "commune où l'élève vit ou étudie aujourd'hui (« je suis en L1 à Lyon 3 » : Lyon)",
+      "title": "Commune"
+     },
+     "interets": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "jamais un nom de personne ni le nom d'un établissement que l'élève fréquente",
+      "title": "Interets"
+     },
+     "mobilite_km": {
+      "anyOf": [
+       {
+        "maximum": 300,
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "distance maximale acceptée, en km",
+      "title": "Mobilite Km"
+     },
+     "moyenne": {
+      "anyOf": [
+       {
+        "maximum": 20,
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Moyenne"
+     },
+     "moyenne_detail": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "ex. « 16 en maths »",
+      "title": "Moyenne Detail"
+     },
+     "niveau_actuel": {
+      "anyOf": [
+       {
+        "enum": [
+         "seconde",
+         "premiere",
+         "terminale",
+         "bac_obtenu",
+         "bac+1",
+         "bac+2",
+         "bac+3",
+         "bac+4",
+         "bac+5"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Niveau Actuel"
+     },
+     "pret_a_partir": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "false si l'élève veut rester près de chez lui (« pas loin », « rester dans ma région ») ; true s'il accepte de partir loin",
+      "title": "Pret A Partir"
+     },
+     "specialite_bac_pro": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "spécialité d'un bac pro, ex. CIEL, ASSP",
+      "title": "Specialite Bac Pro"
+     },
+     "specialites": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "mathematiques",
+          "physique_chimie",
+          "svt",
+          "nsi",
+          "ses",
+          "hggsp",
+          "hlp",
+          "llcer",
+          "llca",
+          "sciences_ingenieur",
+          "biologie_ecologie",
+          "arts",
+          "eppcs",
+          "maths_complementaires",
+          "maths_expertes"
+         ],
+         "type": "string"
+        },
+        "maxItems": 4,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Specialites"
+     },
+     "statut": {
+      "anyOf": [
+       {
+        "enum": [
+         "lyceen",
+         "etudiant",
+         "parent",
+         "reorientation"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Statut"
+     },
+     "voie_bac": {
+      "anyOf": [
+       {
+        "enum": [
+         "generale",
+         "sti2d",
+         "st2s",
+         "stmg",
+         "stl",
+         "std2a",
+         "stav",
+         "sthr",
+         "s2tmd",
+         "professionnelle"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Voie Bac"
+     },
+     "zone_visee": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "lieux où l'élève veut étudier quand ils diffèrent de sa commune : régions, départements (leur numéro, ex. 23) ou communes (« rester en Bretagne », « je vise Toulouse »)",
+      "title": "Zone Visee"
+     }
+    },
+    "title": "MettreAJourProfilE5",
+    "type": "object"
+   }
+  },
+  "type": "function"
+ },
+ {
+  "function": {
+   "description": "Procédures officielles : calendrier et règles de Parcoursup et de MonMaster, admission, accès aux études de santé\n    et formations paramédicales, diplômes, cursus et concours, réorientation, bourses et aides, césure, handicap,\n    apprentissage, mobilité ; et Claire elle-même : qui elle est, d'où viennent ses chiffres, ce qu'elle retient et ce\n    que garde le navigateur, ses limites (thème T0). Rend jusqu'à 4 extraits, chacun avec sa référence [[id]], sa source,\n    sa date de relevé et son statut (en vigueur ou annoncé), ou « aucune section » si le corpus ne couvre pas la question.",
+   "name": "chercher_connaissance",
+   "parameters": {
+    "additionalProperties": false,
+    "description": "Procédures officielles : calendrier et règles de Parcoursup et de MonMaster, admission, accès aux études de santé\net formations paramédicales, diplômes, cursus et concours, réorientation, bourses et aides, césure, handicap,\napprentissage, mobilité ; et Claire elle-même : qui elle est, d'où viennent ses chiffres, ce qu'elle retient et ce\nque garde le navigateur, ses limites (thème T0). Rend jusqu'à 4 extraits, chacun avec sa référence [[id]], sa source,\nsa date de relevé et son statut (en vigueur ou annoncé), ou « aucune section » si le corpus ne couvre pas la question.",
+    "properties": {
+     "question": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Question",
+      "type": "string"
+     },
+     "theme": {
+      "anyOf": [
+       {
+        "enum": [
+         "T0",
+         "T1",
+         "T2",
+         "T3",
+         "T4",
+         "T5",
+         "T6",
+         "T7",
+         "T8",
+         "T9"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "optionnel : T0 Claire et Clairière (fonctionnement, données, sources) ; T1 Parcoursup ; T2 MonMaster ; T3 admission ; T4 santé et paramédical ; T5 diplômes, cursus, concours ; T6 réorientation ; T7 bourses et aides ; T8 césure ; T9 handicap, apprentissage, mobilité",
+      "title": "Theme"
+     }
+    },
+    "required": [
+     "question"
+    ],
+    "title": "ChercherConnaissanceV2j",
+    "type": "object"
+   }
+  },
+  "type": "function"
+ },
+ {
+  "function": {
+   "description": "Suites d'études officielles. D'une licence : les mentions de master que le ministère juge compatibles avec sa\n    mention (liste officielle 2026), et combien de masters de la base portent chacune. D'une prépa (MPSI, MP2I, CUPGE) :\n    la 2e année et sa présence dans le lycée, les concours de chaque 2e année et les écoles qui y recrutent, avec leurs\n    sources ; une prépa ne mène directement à aucun métier. D'un PASS ou d'une LAS : pour qui (réforme de la rentrée\n    2027), les filières de santé où la fiche permet de candidater, les règles (deux candidatures), les places publiées,\n    les taux nationaux, la suite si l'on n'est pas admis, les diplômes au bout. Donne une mention (« Mathématiques »,\n    « MPSI », « PASS », « LAS ») OU l'identifiant d'une fiche. Ce n'est pas un relevé de ce que font les diplômés.",
+   "name": "suites",
+   "parameters": {
+    "additionalProperties": false,
+    "description": "Suites d'études officielles. D'une licence : les mentions de master que le ministère juge compatibles avec sa\nmention (liste officielle 2026), et combien de masters de la base portent chacune. D'une prépa (MPSI, MP2I, CUPGE) :\nla 2e année et sa présence dans le lycée, les concours de chaque 2e année et les écoles qui y recrutent, avec leurs\nsources ; une prépa ne mène directement à aucun métier. D'un PASS ou d'une LAS : pour qui (réforme de la rentrée\n2027), les filières de santé où la fiche permet de candidater, les règles (deux candidatures), les places publiées,\nles taux nationaux, la suite si l'on n'est pas admis, les diplômes au bout. Donne une mention (« Mathématiques »,\n« MPSI », « PASS », « LAS ») OU l'identifiant d'une fiche. Ce n'est pas un relevé de ce que font les diplômés.",
+    "properties": {
+     "concours": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "prépa seulement : la banque de concours dont on veut les écoles, ex. « Mines-Ponts »",
+      "title": "Concours"
+     },
+     "id": {
+      "anyOf": [
+       {
+        "maxLength": 40,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "identifiant d'une fiche de licence, ex. psup:7596",
+      "title": "Id"
+     },
+     "mention": {
+      "anyOf": [
+       {
+        "maxLength": 120,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "mention de licence, ex. « Mathématiques », voie de prépa, ex. « MPSI », ou « PASS », « LAS »",
+      "title": "Mention"
+     },
+     "profil_sante": {
+      "default": false,
+      "description": "PASS ou LAS seulement : true si l'élève demande ses chances selon son bac, sa mention ou son origine sociale (taux nationaux par profil)",
+      "title": "Profil Sante",
+      "type": "boolean"
+     }
+    },
+    "title": "Suites",
+    "type": "object"
+   }
+  },
+  "type": "function"
+ },
+ {
+  "function": {
+   "description": "Conditions d'accès aux métiers, lues dans des données officielles (Onisep, ministères) : d'un diplôme vers les\n    métiers dont il est la formation minimale requise selon l'Onisep (pour une licence, aussi par les masters\n    compatibles), ou d'un métier vers ses formations minimales, ses étapes (concours, master M2E, doctorat) et son niveau\n    d'accès. Chaque fait porte un identifiant à citer entre doubles crochets. Ce n'est pas un relevé du devenir des\n    diplômés. Donne UNE entrée : l'identifiant d'une fiche, OU une mention avec son niveau (« master Actuariat »), OU un\n    métier (« actuaire »).",
+   "name": "metiers",
+   "parameters": {
+    "additionalProperties": false,
+    "description": "Conditions d'accès aux métiers, lues dans des données officielles (Onisep, ministères) : d'un diplôme vers les\nmétiers dont il est la formation minimale requise selon l'Onisep (pour une licence, aussi par les masters\ncompatibles), ou d'un métier vers ses formations minimales, ses étapes (concours, master M2E, doctorat) et son niveau\nd'accès. Chaque fait porte un identifiant à citer entre doubles crochets. Ce n'est pas un relevé du devenir des\ndiplômés. Donne UNE entrée : l'identifiant d'une fiche, OU une mention avec son niveau (« master Actuariat »), OU un\nmétier (« actuaire »).",
+    "properties": {
+     "id": {
+      "anyOf": [
+       {
+        "maxLength": 40,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "identifiant d'une fiche, ex. psup:10204",
+      "title": "Id"
+     },
+     "mention": {
+      "anyOf": [
+       {
+        "maxLength": 140,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "niveau et mention, ex. « master Actuariat »",
+      "title": "Mention"
+     },
+     "metier": {
+      "anyOf": [
+       {
+        "maxLength": 120,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "nom de métier, ex. « actuaire »",
+      "title": "Metier"
+     }
+    },
+    "title": "Metiers",
+    "type": "object"
+   }
+  },
+  "type": "function"
+ }
+]

@@ -1,0 +1,461 @@
+{
+ "vises": [
+  "V-INF-01.0",
+  "V-INF-03.0",
+  "V-INF-05.0",
+  "V-INF-05.1",
+  "V-INF-07.0",
+  "V-INF-10.1",
+  "V-INF-14.0",
+  "V-INF-15.0",
+  "V-INF-21.0",
+  "V-SAN-05.0",
+  "V-SAN-05.1",
+  "V-SAN-09.0",
+  "V-SAN-11.0",
+  "V-SAN-11.1",
+  "V-SAN-12.0",
+  "V-SAN-20.1"
+ ],
+ "seize": {
+  "v2l": {
+   "tours": 16,
+   "erreurs": 0,
+   "E": 6,
+   "secours_fiches_ou_vide": 4,
+   "echeances": {
+    "V-INF-03.0": {
+     "s": 121.4,
+     "outils": 8,
+     "secours": false,
+     "repli_coupe": false
+    },
+    "V-INF-07.0": {
+     "s": 122.99,
+     "outils": 7,
+     "secours": true,
+     "repli_coupe": false
+    },
+    "V-INF-14.0": {
+     "s": 122.13,
+     "outils": 11,
+     "secours": true,
+     "repli_coupe": false
+    },
+    "V-SAN-05.0": {
+     "s": 121.27,
+     "outils": 7,
+     "secours": true,
+     "repli_coupe": false
+    },
+    "V-SAN-05.1": {
+     "s": 123.35,
+     "outils": 6,
+     "secours": true,
+     "repli_coupe": false
+    },
+    "V-SAN-20.1": {
+     "s": 121.33,
+     "outils": 9,
+     "secours": false,
+     "repli_coupe": false
+    }
+   },
+   "debit_par_appel_mediane": 215.4,
+   "cout": {
+    "tours": 16,
+    "facture_mediane": 0.080407,
+    "facture_p90": 0.148604,
+    "facture_total": 1.333055,
+    "plein_mediane": 0.113647,
+    "plein_p90": 0.229324,
+    "plein_total": 2.003252,
+    "entree_moyenne_par_appel": 14604,
+    "cache_moyen_par_appel": 9498
+   },
+   "latence_mediane_s": 96.65
+  },
+  "v2o_L2": {
+   "tours": 16,
+   "erreurs": 0,
+   "E": 3,
+   "secours_fiches_ou_vide": 2,
+   "echeances": {
+    "V-INF-14.0": {
+     "s": 121.83,
+     "outils": 8,
+     "secours": true,
+     "repli_coupe": false
+    },
+    "V-SAN-05.1": {
+     "s": 122.11,
+     "outils": 7,
+     "secours": false,
+     "repli_coupe": false
+    },
+    "V-SAN-11.0": {
+     "s": 121.49,
+     "outils": 7,
+     "secours": true,
+     "repli_coupe": false
+    }
+   },
+   "debit_par_appel_mediane": 245.8,
+   "cout": {
+    "tours": 16,
+    "facture_mediane": 0.104957,
+    "facture_p90": 0.148833,
+    "facture_total": 1.731341,
+    "plein_mediane": 0.142294,
+    "plein_p90": 0.202721,
+    "plein_total": 2.323643,
+    "entree_moyenne_par_appel": 12716,
+    "cache_moyen_par_appel": 7582
+   },
+   "latence_mediane_s": 81.62
+  },
+  "latence_appariee": {
+   "paires": 16,
+   "latence_mediane_s": {
+    "v2o": 81.62,
+    "v2l": 96.65
+   },
+   "latence_p90_s": {
+    "v2o": 121.83,
+    "v2l": 122.99
+   },
+   "ecart_apparie_s": {
+    "mediane": -5.38,
+    "p10": -62.32000000000001,
+    "p90": 49.650000000000006
+   },
+   "latence_totale_s": {
+    "v2o": 1391,
+    "v2l": 1444,
+    "rapport": 0.963
+   },
+   "appels_cerveau": {
+    "v2o": 62,
+    "v2l": 56
+   },
+   "entree": {
+    "v2o": 788393,
+    "v2l": 817802
+   },
+   "sortie": {
+    "v2o": 275890,
+    "v2l": 193762,
+    "rapport": 1.424
+   },
+   "debit_sortie_par_s_de_latence": {
+    "v2o": 198.4,
+    "v2l": 134.2,
+    "rapport": 1.479
+   },
+   "v2o_part_latence_dans_le_cerveau": 0.819,
+   "v2o_debit_par_appel_mediane": 251.7,
+   "lecture": "rapport des latences = rapport des sorties / rapport des débits (identité) : la part du volume produit est celle du lot, la part du débit celle du fournisseur au moment du banc"
+  }
+ },
+ "tous": {
+  "v2l": {
+   "tours": 19,
+   "erreurs": 0,
+   "E": 7,
+   "secours_fiches_ou_vide": 4,
+   "echeances": {
+    "V-INF-03.0": {
+     "s": 121.4,
+     "outils": 8,
+     "secours": false,
+     "repli_coupe": false
+    },
+    "V-INF-07.0": {
+     "s": 122.99,
+     "outils": 7,
+     "secours": true,
+     "repli_coupe": false
+    },
+    "V-INF-14.0": {
+     "s": 122.13,
+     "outils": 11,
+     "secours": true,
+     "repli_coupe": false
+    },
+    "V-SAN-05.0": {
+     "s": 121.27,
+     "outils": 7,
+     "secours": true,
+     "repli_coupe": false
+    },
+    "V-SAN-05.1": {
+     "s": 123.35,
+     "outils": 6,
+     "secours": true,
+     "repli_coupe": false
+    },
+    "V-SAN-20.0": {
+     "s": 120.17,
+     "outils": 8,
+     "secours": false,
+     "repli_coupe": false
+    },
+    "V-SAN-20.1": {
+     "s": 121.33,
+     "outils": 9,
+     "secours": false,
+     "repli_coupe": false
+    }
+   },
+   "debit_par_appel_mediane": 210.7,
+   "cout": {
+    "tours": 19,
+    "facture_mediane": 0.077754,
+    "facture_p90": 0.148604,
+    "facture_total": 1.539996,
+    "plein_mediane": 0.121328,
+    "plein_p90": 0.229324,
+    "plein_total": 2.380182,
+    "entree_moyenne_par_appel": 14735,
+    "cache_moyen_par_appel": 9806
+   },
+   "latence_mediane_s": 95.86
+  },
+  "v2o_L2": {
+   "tours": 19,
+   "erreurs": 0,
+   "E": 3,
+   "secours_fiches_ou_vide": 2,
+   "echeances": {
+    "V-INF-14.0": {
+     "s": 121.83,
+     "outils": 8,
+     "secours": true,
+     "repli_coupe": false
+    },
+    "V-SAN-05.1": {
+     "s": 122.11,
+     "outils": 7,
+     "secours": false,
+     "repli_coupe": false
+    },
+    "V-SAN-11.0": {
+     "s": 121.49,
+     "outils": 7,
+     "secours": true,
+     "repli_coupe": false
+    }
+   },
+   "debit_par_appel_mediane": 245.7,
+   "cout": {
+    "tours": 19,
+    "facture_mediane": 0.098767,
+    "facture_p90": 0.158088,
+    "facture_total": 2.021556,
+    "plein_mediane": 0.137474,
+    "plein_p90": 0.202721,
+    "plein_total": 2.708126,
+    "entree_moyenne_par_appel": 12717,
+    "cache_moyen_par_appel": 7363
+   },
+   "latence_mediane_s": 79.25
+  },
+  "latence_appariee": {
+   "paires": 19,
+   "latence_mediane_s": {
+    "v2o": 79.25,
+    "v2l": 95.86
+   },
+   "latence_p90_s": {
+    "v2o": 121.83,
+    "v2l": 122.99
+   },
+   "ecart_apparie_s": {
+    "mediane": -1.24,
+    "p10": -71.72,
+    "p90": 66.46
+   },
+   "latence_totale_s": {
+    "v2o": 1579,
+    "v2l": 1642,
+    "rapport": 0.962
+   },
+   "appels_cerveau": {
+    "v2o": 74,
+    "v2l": 68
+   },
+   "entree": {
+    "v2o": 941062,
+    "v2l": 1002002
+   },
+   "sortie": {
+    "v2o": 314370,
+    "v2l": 220493,
+    "rapport": 1.426
+   },
+   "debit_sortie_par_s_de_latence": {
+    "v2o": 199.1,
+    "v2l": 134.3,
+    "rapport": 1.483
+   },
+   "v2o_part_latence_dans_le_cerveau": 0.833,
+   "v2o_debit_par_appel_mediane": 251.3,
+   "lecture": "rapport des latences = rapport des sorties / rapport des débits (identité) : la part du volume produit est celle du lot, la part du débit celle du fournisseur au moment du banc"
+  }
+ },
+ "v2l_13_10_sur_les_seize": {
+  "tours": 16,
+  "erreurs": 0,
+  "E": 2,
+  "secours_fiches_ou_vide": 0,
+  "echeances": {
+   "V-INF-07.0": {
+    "s": 120.12,
+    "outils": 8,
+    "secours": false,
+    "repli_coupe": false
+   },
+   "V-SAN-09.0": {
+    "s": 120.12,
+    "outils": 8,
+    "secours": false,
+    "repli_coupe": false
+   }
+  },
+  "debit_par_appel_mediane": 241.8,
+  "cout": {
+   "tours": 16,
+   "facture_mediane": 0.085778,
+   "facture_p90": 0.124758,
+   "facture_total": 1.448163,
+   "plein_mediane": 0.152076,
+   "plein_p90": 0.179841,
+   "plein_total": 2.347302,
+   "entree_moyenne_par_appel": 14900,
+   "cache_moyen_par_appel": 10978
+  },
+  "latence_mediane_s": 70.88
+ },
+ "v2o_L2L3_26_10_sur_les_seize": {
+  "tours": 16,
+  "erreurs": 0,
+  "E": 16,
+  "secours_fiches_ou_vide": 10,
+  "echeances": {
+   "V-INF-01.0": {
+    "s": 120.89,
+    "outils": 7,
+    "secours": false,
+    "repli_coupe": false
+   },
+   "V-INF-03.0": {
+    "s": 120.12,
+    "outils": 10,
+    "secours": true,
+    "repli_coupe": false
+   },
+   "V-INF-05.0": {
+    "s": 121.67,
+    "outils": 5,
+    "secours": true,
+    "repli_coupe": false
+   },
+   "V-INF-05.1": {
+    "s": 120.92,
+    "outils": 8,
+    "secours": false,
+    "repli_coupe": false
+   },
+   "V-INF-07.0": {
+    "s": 75.48,
+    "outils": 9,
+    "secours": true,
+    "repli_coupe": true
+   },
+   "V-INF-10.1": {
+    "s": 87.05,
+    "outils": 6,
+    "secours": false,
+    "repli_coupe": true
+   },
+   "V-INF-14.0": {
+    "s": 70.69,
+    "outils": 7,
+    "secours": true,
+    "repli_coupe": true
+   },
+   "V-INF-15.0": {
+    "s": 120.13,
+    "outils": 8,
+    "secours": true,
+    "repli_coupe": false
+   },
+   "V-INF-21.0": {
+    "s": 123.52,
+    "outils": 6,
+    "secours": false,
+    "repli_coupe": false
+   },
+   "V-SAN-05.0": {
+    "s": 90.32,
+    "outils": 9,
+    "secours": true,
+    "repli_coupe": true
+   },
+   "V-SAN-05.1": {
+    "s": 121.21,
+    "outils": 2,
+    "secours": true,
+    "repli_coupe": false
+   },
+   "V-SAN-09.0": {
+    "s": 123.6,
+    "outils": 6,
+    "secours": true,
+    "repli_coupe": false
+   },
+   "V-SAN-11.0": {
+    "s": 121.18,
+    "outils": 5,
+    "secours": true,
+    "repli_coupe": false
+   },
+   "V-SAN-11.1": {
+    "s": 98.49,
+    "outils": 5,
+    "secours": true,
+    "repli_coupe": true
+   },
+   "V-SAN-12.0": {
+    "s": 121.28,
+    "outils": 8,
+    "secours": false,
+    "repli_coupe": false
+   },
+   "V-SAN-20.1": {
+    "s": 120.12,
+    "outils": 11,
+    "secours": false,
+    "repli_coupe": false
+   }
+  },
+  "debit_par_appel_mediane": 255.8,
+  "cout": {
+   "tours": 16,
+   "facture_mediane": 0.111172,
+   "facture_p90": 0.160664,
+   "facture_total": 1.732499,
+   "plein_mediane": 0.143575,
+   "plein_p90": 0.221806,
+   "plein_total": 2.309963,
+   "entree_moyenne_par_appel": 11937,
+   "cache_moyen_par_appel": 7161
+  },
+  "latence_mediane_s": 120.51
+ },
+ "lecture": {
+  "complet": true,
+  "L2": "non mise en cause",
+  "inverse_le_jour": true
+ }
+}

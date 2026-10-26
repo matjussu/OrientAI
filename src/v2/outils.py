@@ -12,7 +12,8 @@ Leviers de falsification (règle 9), ORIENTIA_SABOTAGE_V2 :
 - `definitions_supprimees` : `lire_fiche` à plusieurs fiches ne donne plus aucune définition (au lieu d'une par notion) ;
 - `intitule_sous_chaine` : `intitule_contient` retrouve le motif n'importe où dans un mot (« ciel » dans « distanciel »).
 - `cs_intitule_prefiltre` : un intitulé qui nomme un certificat de spécialisation repasse par le pré-filtre par mot
-  (suite du rebanc B16, B.2).
+  (suite du rebanc B16, B.2) ;
+- `catalogue_non_compacte` : le catalogue de la v2o part tel que pydantic le produit (lot vitesse, L2).
 
 Étape 5 (docs/cerveau/etape5/CONTRAT-etape5.md, choix E5-2 à E5-4), seulement quand `conversation=True` (version v2e5) :
 `mettre_a_jour_profil` prend le schéma `MettreAJourProfilE5`, enregistre ce qui est valide quand une valeur est refusée,
@@ -94,7 +95,9 @@ SABOTAGES = ("essentiel_tout", "definitions_supprimees", "intitule_sous_chaine",
              # B76 (ordre 2026-10-13-1117) : commune par son nom exact seulement, ni complément ni nom composé proposé.
              "commune_stricte",
              # B77 (ordre 2026-10-13-1117) : comparer sans le coût par défaut (l'ancien défaut).
-             "comparer_sans_cout")
+             "comparer_sans_cout",
+             # Lot vitesse, L2 (ordre 2026-10-26-1425) : le catalogue part tel que pydantic le produit.
+             "catalogue_non_compacte")
 # trouver_formation (lot C, C4 = a, Matteo 10846) : 10 candidats, ou tout le groupe à égalité au meilleur score s'il en
 # compte au plus 25. Mesure du 26/09 (docs/cerveau/lotC/mesures/depart_lotC.json, ex_aequo) : sur 81 appels non vides
 # des étapes 3 et 4, les groupes au score 1,0 de plus de 10 font 11, 12, 13, 13 et 23 candidats (13 PASS de Lille,
@@ -114,6 +117,12 @@ TypeFormation = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge",
 TypeFormationCs = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi", "diplome_sante",
                           "ecole_ingenieur", "titre_pro", "cs"]
 DESCRIPTION_TYPES_CS = "« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS)"
+# Lot 1 éco-gestion (v2n seulement, comme « cs » pour la v2i) : le type calculé « dcg ». Les versions antérieures gardent
+# leur énumération et leur catalogue à l'octet (test_catalogue_v2g_inchange_et_v2h_ajoute_metiers_a_la_fin).
+TypeFormationEco = Literal["pass", "las", "licence", "but", "bts", "cpge", "cupge", "ifsi", "diplome_sante",
+                           "ecole_ingenieur", "titre_pro", "cs", "dcg"]
+DESCRIPTION_TYPES_ECO = ("« licence » inclut les LAS ; « cs » : certificats de spécialisation (CS) ; « dcg » : diplôme de "
+                         "comptabilité et de gestion (DCG)")
 # Lot B (docs/forme/CONTRAT-forme-lotB.md, section 4.2) : libellés fixes, jamais un code brut à l'écran. Table fixe et
 # non lue dans la base : le libellé le plus fréquent de `diplome_sante` est « DTS Imagerie médicale et radiologie
 # thérapeutique » (36 sur 185, mesuré le 01/10), qui nommerait mal toute la catégorie (amendement v1.1 du contrat).
@@ -121,12 +130,13 @@ DESCRIPTION_TYPES_CS = "« licence » inclut les LAS ; « cs » : certificats de
 TYPES_PHRASE = {"pass": "PASS", "las": "LAS", "licence": "licences", "but": "BUT", "bts": "BTS",
                 "cpge": "prépas (CPGE)", "cupge": "prépas universitaires", "ifsi": "IFSI",
                 "diplome_sante": "diplômes paramédicaux", "ecole_ingenieur": "écoles d'ingénieurs",
-                "titre_pro": "titres professionnels", "cs": "certificats de spécialisation"}
+                "titre_pro": "titres professionnels", "cs": "certificats de spécialisation", "dcg": "DCG"}
 # B29, lot ménage (go de Matteo 11950) : types de la base que le filtre `types` n'admet pas, chacun avec sa raison. Les
 # énumérations restent déclarées (le catalogue du modèle ne bouge pas à l'octet) ; c'est l'ouverture qui vérifie
 # qu'elles suivent la base (verifier_types). Mesure du 09/10 sur 943d7a1d9d2d : 13 types stockés = 11 filtrables + ces 2.
 EXCLUS_DU_FILTRE = {"master": "servi par chercher_masters",
-                    "autre": "fiches sans type ; les CS en sont tirés par le type calculé « cs »"}
+                    "autre": "fiches sans type ; les CS en sont tirés par le type calculé « cs »",
+                    "dcg": "type calculé du lot 1 éco-gestion, filtrable en v2n seulement (TypeFormationEco)"}
 
 
 def verifier_types(types_base) -> None:
@@ -385,6 +395,34 @@ class SuitesCs(Suites):
                                "son bac, sa mention ou son origine sociale (taux nationaux par profil)")
 
 
+# Lot 1 éco-gestion (v2n) : le type « dcg » dans les trois outils qui filtrent par type, et une description des masters
+# qui ne dit plus « informatique et maths ». Mêmes titres que les schémas qu'ils remplacent.
+class ChercherFormationsEco(ChercherFormationsCs):
+    __doc__ = ChercherFormationsCs.__doc__
+    model_config = {**ChercherFormationsCs.model_config, "title": "ChercherFormationsFil"}
+    types: list[TypeFormationEco] | None = Field(None, description=DESCRIPTION_TYPES_ECO)
+
+
+class TrouverFormationEco(TrouverFormationCs):
+    __doc__ = TrouverFormationCs.__doc__
+    model_config = {**TrouverFormationCs.model_config, "title": "TrouverFormation"}
+    types: list[TypeFormationEco] | None = Field(None, max_length=13, description=DESCRIPTION_TYPES_ECO)
+
+
+class ListerValeursEco(ListerValeursCs):
+    __doc__ = ListerValeursCs.__doc__
+    model_config = {**ListerValeursCs.model_config, "title": "ListerValeurs"}
+    types: list[TypeFormationEco] | None = Field(None, description=DESCRIPTION_TYPES_ECO)
+
+
+class ChercherMastersEco(ChercherMastersFil):
+    """Masters MonMaster de la base qui passent tous les filtres."""
+    model_config = {**ChercherMastersFil.model_config, "title": "ChercherMastersFil"}
+
+
+SCHEMAS_ECO: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsEco,
+                                           "trouver_formation": TrouverFormationEco, "lister_valeurs": ListerValeursEco,
+                                           "chercher_masters": ChercherMastersEco}
 # Lot prépas (D2, Matteo 11993) : `suites` s'étend aux prépas en v2i seulement, les autres versions gardent leur schéma.
 SCHEMAS_CS: dict[str, type[BaseModel]] = {"chercher_formations": ChercherFormationsCs,
                                           "trouver_formation": TrouverFormationCs, "lister_valeurs": ListerValeursCs,
@@ -409,12 +447,54 @@ SCHEMAS_ETAPE6: dict[str, type[BaseModel]] = {"chercher_connaissance": ChercherC
 TOUS_SCHEMAS = {**SCHEMAS, **SCHEMAS_ETAPE6}
 
 
+def _schema_compact(s: dict) -> dict:
+    """Un schéma JSON sans le gabarit de pydantic : `title`, l'alternative `{"type": "null"}` et son `default` null d'un
+    champ facultatif (absent de `required`, il l'est déjà), `additionalProperties` (pydantic refuse de toute façon un
+    champ inconnu à l'exécution, `Outils.executer`). Descriptions, énumérations, bornes, défauts non nuls et champs
+    requis sont gardés tels quels."""
+    s = {k: v for k, v in s.items() if k != "title"}
+    if "anyOf" in s:
+        non_nuls = [x for x in s["anyOf"] if x != {"type": "null"}]
+        if len(non_nuls) == 1 and len(non_nuls) < len(s["anyOf"]):
+            reste = {k: v for k, v in s.items() if k not in ("anyOf", "default")}
+            if s.get("default") is not None:
+                reste["default"] = s["default"]
+            s = {**non_nuls[0], **reste}
+    for k in ("properties", "$defs"):
+        if k in s:
+            s[k] = {n: _schema_compact(v) for n, v in s[k].items()}
+    if isinstance(s.get("items"), dict):
+        s["items"] = _schema_compact(s["items"])
+    if "anyOf" in s:
+        s["anyOf"] = [_schema_compact(x) for x in s["anyOf"]]
+    s.pop("additionalProperties", None)
+    return s
+
+
+def compacter(cat: list[dict]) -> list[dict]:
+    """Lot vitesse, L2 (ordre 2026-10-26-1425, BACKLOG B145) : le même catalogue sans le gabarit de pydantic, et la
+    description de chaque outil dite une fois (pydantic la recopie dans `parameters.description`), espaces du docstring
+    ramenés à une seule. Mesure du 26/10 (`_orientai-ref/vitesse-cout-2026-10-26/RAPPORT.md`, section 3, sonde chez
+    Scaleway sur le catalogue de la v2l) : 7 014 jetons ramenés à 4 357 (22 754 caractères à 14 125), et 0 erreur
+    d'outil sur 47 appels compactés à l'éclaireur (section 4.2). Ce qui change pour le modèle : il ne lit plus qu'un champ
+    facultatif peut valoir null ; il peut toujours l'omettre, pydantic le prend alors à None."""
+    out = []
+    for o in cat:
+        f = o["function"]
+        p = _schema_compact(f["parameters"])
+        p.pop("description", None)
+        out.append({**o, "function": {**f, "description": " ".join(f["description"].split()), "parameters": p}})
+    return out
+
+
 def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool = False,
-              metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False) -> list[dict]:
+              metiers: bool = False, metiers_v06: bool = False, lot_v2: bool = False, eco: bool = False,
+              compact: bool = False) -> list[dict]:
     """Description envoyée au modèle, tirée des schémas Pydantic. `conversation` (étape 5) remplace le schéma de
     `mettre_a_jour_profil` à sa place ; sans lui, le catalogue est celui de l'étape 6 à l'octet près (section 13.5).
     `fil` (v2g) remplace les deux recherches à leur place et ajoute `suites` à la fin ; sans lui, le catalogue est
-    celui de la v2f à l'octet près (test_catalogue_v2f_inchange)."""
+    celui de la v2f à l'octet près (test_catalogue_v2f_inchange). `compact` (v2o, lot vitesse L2) : `compacter` ; sans
+    lui, le catalogue des versions antérieures reste à l'octet."""
     schemas = dict(TOUS_SCHEMAS if connaissance else SCHEMAS)
     if conversation:
         schemas["mettre_a_jour_profil"] = MettreAJourProfilE5
@@ -426,9 +506,12 @@ def catalogue(connaissance: bool = False, conversation: bool = False, fil: bool 
             schemas.update(SCHEMAS_CS)
     if lot_v2 and connaissance:     # v2j : thème T0, à sa place dans le catalogue
         schemas.update(SCHEMAS_LOT_V2)
-    return [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
-                                              "parameters": m.model_json_schema()}}
-            for nom, m in schemas.items()]
+    if eco and metiers_v06:         # v2n (lot 1 éco-gestion) : type « dcg », masters sans « informatique et maths »
+        schemas.update(SCHEMAS_ECO)
+    cat = [{"type": "function", "function": {"name": nom, "description": (m.__doc__ or "").strip(),
+                                             "parameters": m.model_json_schema()}}
+           for nom, m in schemas.items()]
+    return compacter(cat) if compact and sabotage() != "catalogue_non_compacte" else cat
 
 
 # ── Résultat d'un appel ────────────────────────────────────────────────────────────────────
@@ -575,6 +658,13 @@ class Outils:
         self.metiers_v06 = False
         self.cs_filiere: dict[str, str] = {}               # B26 : fiche CS -> sa filière (activer_metiers)
         self.filieres_cs: dict[str, frozenset] = {}         # B26, M3 : filière de CS -> ses mots
+        # Lot 1 éco-gestion (B119) : périmètre calculé depuis la base, en v2n seulement (activer_perimetre) ; avant, la
+        # phrase figée d'une recherche vide.
+        self.perimetre = None
+        self.perimetre_vide = PERIMETRE_VIDE
+        # Lot 1 éco-gestion : fiches du type calculé « dcg » (bc.TYPES_CALCULES), pour trouver_formation et lister_valeurs.
+        self.dcg_ids = frozenset(r[0] for r in b.con.execute(
+            f"SELECT f.id FROM formation f WHERE {bc.TYPES_CALCULES['dcg']}"))
         b.fermer()
         if fil:
             self.activer_fil()
@@ -596,6 +686,29 @@ class Outils:
         finally:
             b.fermer()
         self.fil = True
+
+    def activer_perimetre(self) -> None:
+        """v2n (lot 1 éco-gestion, B119) : phrase de périmètre et note des domaines non couverts, tirées de la base."""
+        from src.v2.perimetre import Perimetre
+        b = bc.Base.ouvrir(self.chemin)
+        try:
+            self.perimetre = Perimetre.depuis_base(b.con)
+        finally:
+            b.fermer()
+        self.perimetre_vide = self.perimetre.phrase_vide()
+
+    def _note_perimetre(self, nom: str, params) -> str | None:
+        """R3 (contrat éco-gestion) : une recherche qui nomme un domaine non couvert (« licence de droit ») reçoit une
+        note ; ses résultats, s'il y en a, sont des fiches rangées aussi dans un domaine couvert (doubles licences)."""
+        if self.perimetre is None or nom not in ("chercher_formations", "chercher_masters", "trouver_formation"):
+            return None
+        demande = " ".join(str(x) for x in (getattr(params, "intitule_contient", None),
+                                            getattr(params, "mention_contient", None), getattr(params, "texte", None),
+                                            *(getattr(params, "filieres", None) or [])) if x)
+        cles = [*self.perimetre.nommes(demande),
+                *[d for d in (getattr(params, "domaines", None) or []) if d in self.perimetre.non_couverts]]
+        cles = list(dict.fromkeys(cles))
+        return self.perimetre.note(cles) if cles else None
 
     def activer_lot_v2(self) -> None:
         """v2j : chercher_connaissance accepte le thème T0 (fiche de Claire)."""
@@ -677,6 +790,8 @@ class Outils:
             connus = {**connus, **SCHEMAS_CS}
         if getattr(self, "lot_v2", False):
             connus = {**connus, **SCHEMAS_LOT_V2}
+        if self.perimetre is not None and self.metiers_v06:
+            connus = {**connus, **SCHEMAS_ECO}
         if nom not in connus:
             proches = difflib.get_close_matches(nom, list(connus), n=3, cutoff=0.4)
             return Resultat(texte=f"erreur : outil {nom!r} inconnu ; outils proches : {proches}", erreur="outil_inconnu")
@@ -695,9 +810,13 @@ class Outils:
         try:
             if nom == "chercher_connaissance":
                 return self.chercher_connaissance(params, etat, embed)
-            return getattr(self, nom)(params, etat)
+            r = getattr(self, nom)(params, etat)
         except bc.FiltreInvalide as e:
-            return Resultat(texte=f"erreur : {e}", erreur="filtre_invalide")
+            r = Resultat(texte=f"erreur : {e}", erreur="filtre_invalide")
+        note = self._note_perimetre(nom, params)
+        if note:
+            r.texte = f"{r.texte}\n{note}"
+        return r
 
     # résolution de communes (noms ou codes INSEE)
     def _commune(self, nom: str, departement: str | None = None) -> str:
@@ -742,7 +861,7 @@ class Outils:
                           + (" : " + " ; ".join(chiffres) if chiffres else ""))
             valeurs += _valeurs_structurees(it["id"], it["valeurs"], self.libelles)
         if res["nb_resultats"] == 0:
-            entete.append(PERIMETRE_VIDE)
+            entete.append(self.perimetre_vide)
         texte = "\n".join(entete + lignes + ([f._legende(sources)] if sources else []))
         meta = {k: res[k] for k in ("nb_resultats", "tronque", "limite", "ecartees_non_disponible")} | {"filtres": ap}
         meta |= {k: res[k] for k in ("filieres_depliees", "par_type") if res.get(k)}
@@ -811,11 +930,26 @@ class Outils:
         if not self.metiers_v06 or not p.intitule_contient or sabotage() == "prepa_mentions_ignorees":
             return None
         voie = pp.voie_demandee(p.intitule_contient)
+        if voie is None and p.types and set(p.types) <= {"cpge", "cupge"}:
+            # Lot 1 éco-gestion : le type demandé dit déjà la prépa (« D2 » avec types = cpge).
+            voie = pp.voie_demandee(f"prépa {p.intitule_contient}")
         n = pp._norme(p.intitule_contient)          # pas `normaliser`, qui coupe « mp2i » en « mp 2 i »
         if voie in ("MPSI", "MP2I"):
             if n == voie.lower():                   # le sigle lui-même : la recherche d'avant, inchangée
                 return None
             maj = {"intitule_contient": voie, "types": p.types or ["cpge"]}
+        elif voie in ("ECG", "ECT", "D1", "D2"):
+            # Lot 1 éco-gestion (B118) : la voie éco lue comme les fiches l'écrivent (« CPGE - ECG - ... », « CPGE - ENS
+            # Rennes D1 »). Mesure du 22/10 (test d'accès) : « prépa ECG » rendait 20 prépas dont 4 ECG.
+            motif = {"D1": "ENS Rennes D1", "D2": "ENS Cachan D2"}.get(voie, voie)
+            if n == motif.lower():                  # le motif lui-même : la recherche d'avant, inchangée
+                return None
+            maj = {"intitule_contient": motif, "types": p.types or ["cpge"]}
+        elif voie == "ECO":
+            # « prépa éco », « prépa école de commerce » : les prépas rangées en économie et gestion.
+            maj = {"intitule_contient": None, "types": p.types or ["cpge", "cupge"]}
+            if not getattr(p, "domaines", None):
+                maj["domaines"] = ["eco_gestion"]
         elif voie in ("CPGE", "CUPGE"):
             maj = {"intitule_contient": None, "types": p.types or (["cupge"] if voie == "CUPGE" else ["cpge", "cupge"])}
             dom = [d for d, m in (("maths", r"\bmath"), ("info", r"\binfo")) if re.search(m, n)]
@@ -959,8 +1093,8 @@ class Outils:
             r.texte = (note_filiere or sante[2]) + "\n" + r.texte
         secondaires = self._prepas_secondaires(p, kw, res) or self._las_secondaires(p, kw, res)
         if secondaires:
-            r.texte = r.texte.replace(PERIMETRE_VIDE, secondaires + "\n" + PERIMETRE_VIDE, 1) \
-                if PERIMETRE_VIDE in r.texte else r.texte + "\n" + secondaires
+            r.texte = r.texte.replace(self.perimetre_vide, secondaires + "\n" + self.perimetre_vide, 1) \
+                if self.perimetre_vide in r.texte else r.texte + "\n" + secondaires
         return r
 
     def _compter_cs(self, filiere: str, kw: dict) -> int:
@@ -994,8 +1128,8 @@ class Outils:
         # Lot ménage, M3 (go de Matteo 11956) : sur un résultat vide, la ligne passe avant la consigne d'élargir. Mesure
         # du 09/10 (MESURE-t3-b33-b34-m3.md) : au témoin de prod « Il y a un BTS en services numériques aux
         # organisations ? », la ligne venait après « Élargis ou reformule » et le modèle a élargi vers le BTS SIO.
-        if PERIMETRE_VIDE in r.texte and not apres:
-            r.texte = r.texte.replace(PERIMETRE_VIDE, "\n".join(lignes) + "\n" + PERIMETRE_VIDE, 1)
+        if self.perimetre_vide in r.texte and not apres:
+            r.texte = r.texte.replace(self.perimetre_vide, "\n".join(lignes) + "\n" + self.perimetre_vide, 1)
         else:
             r.texte = "\n".join([r.texte, *lignes])
         r.meta["cs_voisins"] = len(lignes)
@@ -1195,9 +1329,10 @@ class Outils:
             licences, quoi = [cle], f"licence {couvertes[cle]}"
         licences = [x for x in licences if x in couvertes]
         if not licences:
-            # Couverture, lot 1 (07/10) : les licences rangées en informatique sont reliées aussi (CLES_PERIMETRE).
-            return Resultat(texte=f"{quoi} : aucune suite connue dans ma base (seules les licences rangées en maths ou en "
-                                  "informatique sont reliées à la liste officielle 2026).",
+            # Couverture, lot 1 (07/10) : les licences rangées en informatique sont reliées aussi (CLES_PERIMETRE) ; lot 1
+            # éco-gestion (22/10) : celles rangées en économie et gestion aussi.
+            return Resultat(texte=f"{quoi} : aucune suite connue dans ma base (seules les licences rangées en maths, en "
+                                  "informatique ou en économie et gestion sont reliées à la liste officielle 2026).",
                             meta={"nb": 0, "mentions_master": []})
         lignes, mentions = [], []
         for lic in licences:
@@ -1280,12 +1415,16 @@ class Outils:
         if p.champ == "type" and sabotage() != "types_figes":
             # B29 : seulement les valeurs que le filtre `types` de cette version admet (« autre » et « master » étaient
             # annoncés et refusés ; MESURE-b24-b29 du 08/10).
-            admis = set(get_args(TypeFormationCs if self.metiers_v06 else TypeFormation))
+            admis = set(get_args(TypeFormationEco if self.perimetre is not None and self.metiers_v06 else
+                                 TypeFormationCs if self.metiers_v06 else TypeFormation))
             v = [x for x in v if x[0] in admis]
         if p.champ == "type" and self.metiers_v06 and (not p.types or "cs" in p.types):
             # B26 : le type calculé est une valeur admise du filtre ; ses fiches restent comptées aussi dans « autre ».
             n = len(self.cs_filiere)
             v = sorted([*v, ("cs", n)]) if n else v
+        if p.champ == "type" and self.perimetre is not None and self.metiers_v06 and (not p.types or "dcg" in p.types) \
+                and self.dcg_ids:
+            v = sorted([*v, ("dcg", len(self.dcg_ids))])     # lot 1 éco-gestion : comptés aussi dans « autre »
         return Resultat(texte=f"{p.champ} : " + " ; ".join(f"{x} ({n})" for x, n in v), meta={"nb": len(v)})
 
     def lire_fiche(self, p: LireFiche, etat=None) -> Resultat:
@@ -1460,7 +1599,8 @@ class Outils:
         for f in self.index:
             mots = f["mots_enrichis"] if enrichir and f["enrichi_norm"] else f["mots"]
             if types and f["type"] not in types and not ("cs" in types and f["id"] in self.cs_filiere) \
-                    and not ("cupge" in types and self._cupge_par_intitule(f)):
+                    and not ("cupge" in types and self._cupge_par_intitule(f)) \
+                    and not ("dcg" in types and f["id"] in self.dcg_ids):
                 continue
             if cs_nomme is not None and f["id"] not in cs_nomme:
                 continue
@@ -1495,7 +1635,7 @@ class Outils:
             return self._avec_cs_voisins(
                 Resultat(texte=(sante[2] + "\n" if sante else "") + self._las_sur_place(sante, distance)
                          + f"aucune formation ne correspond à {p.texte!r} ; établissements proches : {proches}. "
-                         + PERIMETRE_VIDE, meta=meta), p.types, None, p.texte, voisins)
+                         + self.perimetre_vide, meta=meta), p.types, None, p.texte, voisins)
         # B23, correctif 1 (go de Matteo 11860) : une recherche tronquée ne dit plus son nombre de candidats. Il compte
         # aussi les correspondances partielles, et il était lu comme un compte de formations (« ma base recense 985 BTS
         # SIO » pour 416 au meilleur score ; docs/couverture/b23/RESULTAT-b23.md). Non tronquée, N = les montrés.

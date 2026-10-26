@@ -102,6 +102,10 @@ SABOTAGES = {
     "rangement_secondaire_egal": "un secondaire qui s'affiche comme le principal de la même formation",
     "rangement_nature": "un rangement principal qui pointe vers un libellé d'affichage au lieu d'un poste officiel",
     "rangement_relu_sans_regle": "un rattachement d'affichage passé valide sans sa ligne de référence (plan M2, 1.1)",
+    # Lot 1 éco-gestion (ordre 2026-10-22-1450) : T-PRINCIPAL, T-HIERARCHIE, T-AFFICHAGE vus rougir sur le domaine.
+    "rangement_eco_sans_principal": "une école de commerce sans rangement principal",
+    "rangement_eco_orphelin": "le groupe NSF 314 (DCG) détaché de son sous-domaine",
+    "rangement_eco_sans_affichage": "plus aucun poste n'est affiché « Économie et gestion »",
     # Fil des maths (contrat v1.5, section 17 ; src.collect.graphe_fil_maths).
     "fil_statut": "S5 étendu aux liens : la vue lien_lu rend aussi les liens propose",
     "fil_licence": "S15 étendu aux liens : la source de l'annexe « non établie » rendue par lien_lu",
@@ -744,8 +748,15 @@ def saboter(con: sqlite3.Connection, nom: str) -> None:
         con.execute("UPDATE lien SET statut = 'valide', relu_par = NULL WHERE (de, vers) = "
                     "(SELECT de, vers FROM lien WHERE statut = 'exact_code' ORDER BY de, vers LIMIT 1)")
     elif nom == "derive":
-        con.execute("UPDATE fait SET valeur_num = valeur_num + 1 WHERE fait_id = (SELECT min(fait_id) FROM fait "
-                    "WHERE indicateur = 'taux_emploi_salarie_fr' AND non_diffuse = 0)")
+        # Cible : le premier fait que la référence de dérive couvre, seuls ceux-là étant comparés par T-DERIVE. Le plus
+        # petit fait_id ne l'était plus depuis le lot 1 éco-gestion (fait InserSup ajouté hors référence : levier vert
+        # sur la base 3bf1c42f6f27, mesuré le 22/10 ; la référence couvre 312 des 2 392 taux d'emploi publiés).
+        couverts = {cle_derive(r) for r in References.charger().derive}
+        cur = con.cursor()
+        cur.row_factory = sqlite3.Row
+        cible = next(f["fait_id"] for f in cur.execute("SELECT * FROM fait WHERE indicateur = 'taux_emploi_salarie_fr' "
+                                                       "AND non_diffuse = 0 ORDER BY fait_id") if cle_derive(f) in couverts)
+        con.execute("UPDATE fait SET valeur_num = valeur_num + 1 WHERE fait_id = ?", (cible,))
     elif nom == "b1":
         las = un("SELECT id FROM formation WHERE type = 'las' ORDER BY id")[0]
         vers = un("SELECT noeud_id FROM noeud WHERE type_formation = 'Licence générale' AND noeud_id IN "
@@ -955,7 +966,11 @@ def valeur_derive(r) -> str:
 
 def controle_derive(con: sqlite3.Connection, refs: References) -> list:
     """P9 : même source, même millésime, même portée, même indicateur : la valeur ne change jamais. Nouveau millésime :
-    plus de 20 points d'écart avec le précédent exige un acquittement écrit (seuil SUPPOSÉ, contrat 7.4)."""
+    plus de 20 points d'écart avec le précédent exige un acquittement écrit (seuil SUPPOSÉ, contrat 7.4).
+
+    Couverture (B137, décision de Matteo 13521 du 26/10, option B) : un fait hors de la référence n'est protégé par
+    rien ; T-DERIVE rougit tant qu'il en reste un, et se remet au vert par le geste nommé `--ecrire-reference-derive`.
+    Mesure qui l'a décidé : le 22/10, la référence (04/10) couvrait 312 des 2 392 taux d'emploi publiés."""
     cur = con.cursor()
     cur.row_factory = sqlite3.Row
     faits = cur.execute("SELECT * FROM fait").fetchall()
@@ -976,6 +991,10 @@ def controle_derive(con: sqlite3.Connection, refs: References) -> list:
                 if p["millesime"] != f["millesime"] and p["valeur"] not in ("nd", "") and \
                         abs(float(p["valeur"]) - float(f["valeur_num"])) > 20 and (*k, v) not in acq:
                     fautes.append((*k, f"millésime précédent {p['millesime']} : {p['valeur']}", v))
+    hors = [f for f in faits if cle_derive(f) not in ref]
+    if hors:
+        fautes.insert(0, ("couverture", f"{len(hors)} faits sur {len(faits)} hors de la référence de dérive : la "
+                                         "réécrire par --ecrire-reference-derive (B137)", *cle_derive(hors[0])))
     return fautes[:5]
 
 

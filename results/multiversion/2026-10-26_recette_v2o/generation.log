@@ -1,0 +1,89 @@
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+témoin cerveau {'demande': 'mistral', 'actif': 'mistral', 'anomalie': None} date 2026-10-13 version v2o
+leviers ou gates posés : aucun ; ANTHROPIC_API_KEY présente : False
+empreintes {'src_v2_sha': '5da9d893b4fe', 'prompt_fichier_sha': 'e1c46652af9e', 'base_sha256': '8f1827b322de3114d7b0c5b2d86911bebb7ad9aba95e9724d674ca54a7eb4950', 'corpus_sha': 'd23a444806cd'}
+C: avant vertical 13,62
+Skipped 2 service variables that can execute code in a local process: ENV, PYTHONPATH
+[v2o x vertical] 57 conversations à jouer (0 déjà faites)
+  ok  V-INF-01.0 120.89s 2043c fiches=9 0.0958$
+  ok  V-INF-02.0 16.38s 1629c fiches=20 0.0779$
+  ok  V-INF-02.1 31.03s 1579c fiches=9 0.1280$
+  ok  V-INF-03.0 120.12s 6574c fiches=37 0.1648$
+  ok  V-INF-04.0 29.0s 2030c fiches=13 0.1010$
+  ok  V-INF-04.1 27.18s 1220c fiches=10 0.1317$
+  ok  V-INF-04.2 23.33s 1971c fiches=6 0.0952$
+  ok  V-INF-05.0 121.67s 5873c fiches=25 0.1084$
+  ok  V-INF-05.1 120.92s 1398c fiches=4 0.1675$
+  ok  V-INF-06.0 113.14s 3458c fiches=13 0.2106$
+  ok  V-INF-07.0 75.48s 6290c fiches=27 0.1436$
+  ok  V-INF-08.0 44.26s 2785c fiches=6 0.1473$
+  ok  V-INF-09.0 68.24s 2344c fiches=7 0.1758$
+  ok  V-INF-09.1 11.95s 1178c fiches=0 0.0643$
+  ok  V-INF-10.0 60.23s 3000c fiches=10 0.1226$
+  ok  V-INF-10.1 87.05s 2251c fiches=5 0.2218$
+  ok  V-INF-11.0 34.03s 2080c fiches=20 0.0765$
+  ok  V-INF-12.0 118.26s 3715c fiches=27 0.2278$
+  ok  V-INF-13.0 14.99s 1343c fiches=8 0.0846$
+  ok  V-INF-14.0 70.69s 10013c fiches=25 0.1913$
+  ok  V-INF-14.1 68.75s 1184c fiches=18 0.1468$
+  ok  V-INF-15.0 120.13s 7594c fiches=28 0.1298$
+  ok  V-INF-16.0 92.03s 1855c fiches=37 0.1308$
+  ok  V-INF-17.0 12.01s 1570c fiches=0 0.0317$
+  ok  V-INF-18.0 17.99s 1435c fiches=0 0.0381$
+  ok  V-INF-19.0 11.62s 1262c fiches=0 0.0369$
+  ok  V-INF-19.1 47.29s 2244c fiches=13 0.1259$
+  ok  V-INF-20.0 22.71s 2164c fiches=0 0.0762$
+  ok  V-INF-20.1 60.87s 2321c fiches=58 0.1442$
+  ok  V-INF-21.0 123.52s 1854c fiches=5 0.1188$
+  ok  V-SAN-01.0 62.12s 3811c fiches=15 0.1279$
+  ok  V-SAN-01.1 11.47s 1508c fiches=8 0.0385$
+  ok  V-SAN-02.0 11.02s 1781c fiches=41 0.0662$
+  ok  V-SAN-03.0 14.0s 1221c fiches=19 0.0508$
+  ok  V-SAN-04.0 106.53s 3016c fiches=17 0.1759$
+  ok  V-SAN-04.1 63.41s 2789c fiches=6 0.1054$
+  ok  V-SAN-05.0 90.32s 4377c fiches=25 0.1996$
+  ok  V-SAN-05.1 121.21s 125c fiches=0 0.1076$
+  ok  V-SAN-06.0 82.49s 2563c fiches=10 0.1275$
+  ok  V-SAN-07.0 30.44s 2424c fiches=13 0.0766$
+  ok  V-SAN-08.0 68.85s 2216c fiches=8 0.0554$
+  ok  V-SAN-08.1 11.33s 673c fiches=3 0.0506$
+  ok  V-SAN-09.0 123.6s 658c fiches=15 0.0376$
+  ok  V-SAN-10.0 70.19s 3336c fiches=26 0.0770$
+  ok  V-SAN-10.1 28.71s 4070c fiches=6 0.0589$
+  ok  V-SAN-11.0 121.18s 239c fiches=0 0.1092$
+  ok  V-SAN-11.1 98.49s 2178c fiches=15 0.1631$
+  ok  V-SAN-12.0 121.28s 4025c fiches=7 0.1228$
+  ok  V-SAN-13.0 19.15s 2060c fiches=30 0.0722$
+  ok  V-SAN-14.0 47.08s 1618c fiches=32 0.1616$
+  ok  V-SAN-15.0 16.61s 2195c fiches=13 0.0722$
+  ok  V-SAN-16.0 21.27s 3630c fiches=2 0.0490$
+  ok  V-SAN-17.0 51.15s 2334c fiches=7 0.0886$
+  ok  V-SAN-18.0 26.23s 3294c fiches=1 0.0454$
+  ok  V-SAN-19.0 20.78s 935c fiches=0 0.0526$
+  ok  V-SAN-19.1 43.01s 2346c fiches=26 0.1239$
+  ok  V-SAN-20.0 26.56s 2006c fiches=2 0.0677$
+  ok  V-SAN-20.1 120.12s 5213c fiches=22 0.2282$
+  ok  V-SAN-21.0 29.17s 1786c fiches=4 0.1017$
+  ok  V-MAT-01.0 17.31s 2239c fiches=10 0.0609$
+  ok  V-MAT-02.0 18.27s 1684c fiches=15 0.0591$
+  ok  V-MAT-02.1 22.87s 1770c fiches=7 0.1012$
+  ok  V-MAT-03.0 39.57s 2274c fiches=13 0.1163$
+  ok  V-MAT-04.0 39.71s 2049c fiches=24 0.1226$
+  ok  V-MAT-05.0 42.57s 2480c fiches=28 0.1378$
+  ok  V-MAT-05.1 15.48s 1534c fiches=32 0.0600$
+  ok  V-MAT-06.0 28.97s 3225c fiches=5 0.0827$
+  ok  V-MAT-07.0 74.2s 2938c fiches=16 0.1342$
+  ok  V-MAT-07.1 9.72s 1383c fiches=7 0.0534$
+  ok  V-MAT-08.0 36.02s 2681c fiches=10 0.1194$
+  ok  V-MAT-09.0 40.1s 1839c fiches=5 0.1009$
+  ok  V-MAT-10.0 89.58s 3943c fiches=12 0.1150$
+  ok  V-MAT-11.0 26.09s 2176c fiches=0 0.0650$
+  ok  V-MAT-12.0 19.57s 1893c fiches=0 0.0437$
+  ok  V-MAT-13.0 42.22s 3445c fiches=0 0.0739$
+  ok  V-MAT-13.1 53.82s 2283c fiches=24 0.1517$
+  ok  V-MAT-14.0 35.42s 2495c fiches=0 0.0974$
+  ok  V-MAT-14.1 36.89s 2419c fiches=6 0.0929$
+  ok  V-MAT-15.0 18.7s 2110c fiches=4 0.0681$
+{"at": "2026-10-26T16:30:31+01:00", "version": "v2o", "banc": "vertical", "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f", "git_commit": "ab91985c4b632860e75606d83edcb18f32c2680a", "git_dirty": false, "empreinte": {"version": "v2o", "modele": "zai-glm-5-3", "modele_filtre": "mistral-small-2603", "serveur": "https://api.eu.mistral.ai", "prompt": "v7.1", "prompt_fichier_sha": "e1c46652af9e", "src_v2_sha": "5da9d893b4fe", "base_sha_fichier": "8f1827b322de", "corpus_sha": "d23a444806cd", "config_index": "page", "seuil_cosinus": 0.82, "base_empreinte": "8b2cd7faadd4"}, "tours_joues": 79, "erreurs": 0, "cout_usd": 8.3856, "secondes": 4251, "cout_facture_usd": 5.451299, "garde": "facture", "arret": null, "restantes": 0, "fichier": "v2o__vertical.jsonl", "latence_mediane": 40.1, "latence_p90": 120.89, "secondes_par_k_sortie_mediane": 4.06, "appels_mesures": 298, "tours_ecartes": 0}
+rc=0
+C: après vertical 27,06

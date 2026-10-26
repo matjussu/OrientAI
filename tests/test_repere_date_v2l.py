@@ -88,3 +88,5 @@ def test_la_fabrique_date_la_v2l_seulement_et_le_banc_fige_la_date(monkeypatch):
     assert sv2.fabrique_mistral(OutilsLot())()[1].date_du_jour is date_de_paris
     monkeypatch.setenv("ORIENTIA_DATE_FIGEE", "2026-10-13")
     assert sv2.fabrique_mistral(OutilsLot())()[1].date_du_jour() == date(2026, 10, 13)
+    monkeypatch.setattr(sv2, "VERSION", "v2o")      # lot vitesse : la v2o garde la note de date de la v2l
+    assert sv2.fabrique_mistral(OutilsLot())()[1].date_du_jour() == date(2026, 10, 13)

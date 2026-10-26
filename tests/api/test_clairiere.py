@@ -19,7 +19,7 @@ import pytest
 
 from src.api import clairiere
 from src.v2 import routeur
-from src.v2.outils import TypeFormationCs
+from src.v2.outils import TypeFormationEco
 
 RACINE = Path(__file__).resolve().parents[2]
 VECTEURS = RACINE / "docs/clairiere/vecteurs"
@@ -186,7 +186,7 @@ def test_c4_note_sans_apprentissage():
 
 
 def test_c4_un_libelle_par_type_filtrable():
-    assert set(clairiere.TYPES_SINGULIER) == set(get_args(TypeFormationCs))
+    assert set(clairiere.TYPES_SINGULIER) == set(get_args(TypeFormationEco))     # v2n (lot 1 éco-gestion) : « dcg »
 
 
 # ───────────────────────────── ajouts seulement ─────────────────────────────

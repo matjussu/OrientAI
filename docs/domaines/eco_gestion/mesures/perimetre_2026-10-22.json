@@ -1,0 +1,1400 @@
+{
+ "entrees": {
+  "parcoursup_2025.csv": "5bb0e6604c7d",
+  "parcoursup_apprentissage_2025.csv": "f62883510741",
+  "monmaster_2025.json": "1c82acd573e8",
+  "insersup_diplomes_ensemble_2023_2024.csv": "4845bf468226",
+  "base_c": "8f1827b322de",
+  "compat_licence_master_2026.csv": "7dff2c8b7fb4"
+ },
+ "parcoursup_2025": {
+  "lignes_total": 14252,
+  "par_categorie": {
+   "bts (coeur)": 1722,
+   "bts_limite (limite)": 624,
+   "but (coeur)": 189,
+   "but_mlt (limite)": 24,
+   "cpge_d1 (limite)": 19,
+   "cpge_ecg_ect_d2 (coeur)": 341,
+   "dcg (coeur)": 96,
+   "ecole_commerce (coeur)": 256,
+   "grade_licence_dauphine_organisations (coeur)": 5,
+   "las_majeure_eco (limite)": 37,
+   "licence_aei (limite)": 8,
+   "licence_aes (limite)": 58,
+   "licence_double_autre (coeur)": 30,
+   "licence_double_droit (limite)": 18,
+   "licence_double_maths_ou_miashs (limite)": 13,
+   "licence_economie (coeur)": 24,
+   "licence_economie_gestion (coeur)": 93,
+   "licence_gestion (coeur)": 44,
+   "licence_miashs (limite)": 31,
+   "prepa_eco_hors_cpge (limite)": 9
+  },
+  "coeur_total": 2800,
+  "limite_total": 841,
+  "detail_filiere": {
+   "but": {
+    "Techniques de commercialisation": 86,
+    "Gestion des entreprises et des administrations": 81,
+    "Gestion administrative et commerciale des organisations": 22
+   },
+   "licence_miashs": {
+    "Mathématiques et informatique appliquées aux sciences humaines et sociales": 31
+   },
+   "las_majeure_eco": {
+    "Economie et gestion": 25,
+    "Economie": 6,
+    "Administration économique et sociale": 4,
+    "Gestion": 1,
+    "Administration et Echanges internationaux": 1
+   },
+   "licence_economie_gestion": {
+    "Economie et gestion": 93
+   },
+   "licence_aes": {
+    "Administration économique et sociale": 58
+   },
+   "licence_aei": {
+    "Administration et Echanges internationaux": 8
+   },
+   "licence_gestion": {
+    "Gestion": 44
+   },
+   "licence_double_maths_ou_miashs": {
+    "Mathématiques": 5,
+    "Economie": 3,
+    "Economie et gestion": 2,
+    "Mathématiques et informatique appliquées aux sciences humaines et sociales": 1,
+    "Economie, Mathématiques": 1,
+    "Gestion": 1
+   },
+   "but_mlt": {
+    "Management de la Logistique et des Transports": 24
+   },
+   "licence_double_autre": {
+    "Langues étrangères appliquées": 13,
+    "Economie et gestion": 5,
+    "Economie": 4,
+    "Science politique": 2,
+    "Sciences biomédicales": 1,
+    "Histoire": 1,
+    "Géographie et aménagement": 1,
+    "Philosophie": 1,
+    "Sociologie": 1,
+    "Cinéma": 1
+   },
+   "licence_economie": {
+    "Economie": 24
+   },
+   "licence_double_droit": {
+    "Droit": 17,
+    "Economie": 1
+   },
+   "bts": {
+    "Management Commercial Opérationnel": 350,
+    "Comptabilité et gestion": 336,
+    "Gestion de la PME": 277,
+    "Négociation et digitalisation de la Relation Client": 250,
+    "Support à l'action managériale": 234,
+    "Commerce International": 169,
+    "Banque": 61,
+    "Assurance": 45
+   },
+   "bts_limite": {
+    "Tourisme": 118,
+    "Conseil et commercialisation de solutions techniques": 112,
+    "Communication": 91,
+    "Management en hôtellerie restauration": 82,
+    "Professions immobilières": 62,
+    "Gestion des transports et logistique associée": 60,
+    "Collaborateur juriste notarial": 57,
+    "Management économique de la construction": 42
+   },
+   "cpge_ecg_ect_d2": {
+    "ECG - Mathématiques appliquées + ESH": 96,
+    "ECG - Mathématiques approfondies + HGG": 69,
+    "ECG - Mathématiques appliquées + HGG": 62,
+    "ECG - Mathématiques approfondies + ESH": 49,
+    "ECT - Option technologique": 48,
+    "ENS Cachan D2": 17
+   },
+   "cpge_d1": {
+    "ENS Rennes D1": 19
+   },
+   "ecole_commerce": {
+    "Formation des écoles de commerce et de management Bac + 3": 150,
+    "Formation des écoles de commerce et de management Bac + 5": 68,
+    "Formation des écoles de commerce et de management Bac + 4": 38
+   },
+   "grade_licence_dauphine_organisations": {
+    "Formation valant grade de licence": 5
+   },
+   "dcg": {
+    "Diplôme de Comptabilité et de Gestion": 96
+   },
+   "prepa_eco_hors_cpge": {
+    "Classe préparatoire aux études supérieures - Sciences économiques": 2,
+    "Classe préparatoire aux études supérieures - Economie-Gestion": 1,
+    "Cycle Universitaire Préparatoire aux Grandes Écoles de commerce": 1,
+    "Cycle pluridisciplinaire d'Études Supérieures - Economie, société et droit": 1,
+    "Préparation aux concours des écoles de commerce, Parcours Gestion": 1,
+    "Préparation aux concours des écoles de commerce, Parcours Economie- Finance": 1,
+    "Cycle pluridisciplinaire d'Études Supérieures - Sciences pour l'ingénieur - Economie": 1,
+    "Cycle pluridisciplinaire d'Études Supérieures - Economie": 1
+   }
+  },
+  "deja_en_base_par_domaine": {
+   "licence_miashs": {
+    "informatique": 31
+   },
+   "las_majeure_eco": {
+    "sante": 37
+   },
+   "licence_economie_gestion": {
+    "data_ia": 1,
+    "informatique": 1,
+    "cyber": 1
+   },
+   "licence_double_maths_ou_miashs": {
+    "sciences_fondamentales": 8,
+    "informatique": 5
+   },
+   "licence_double_autre": {
+    "sante": 1,
+    "data_ia": 1
+   },
+   "licence_aes": {
+    "data_ia": 1
+   },
+   "licence_economie": {
+    "sciences_fondamentales": 1
+   },
+   "ecole_commerce": {
+    "data_ia": 2
+   }
+  }
+ },
+ "apprentissage_2025": {
+  "lignes_eco_absentes_du_principal": {
+   "bts (coeur)": 4121,
+   "bts_limite (limite)": 1462,
+   "but (coeur)": 59,
+   "but_mlt (limite)": 8,
+   "dcg (coeur)": 104,
+   "ecole_commerce (coeur)": 5,
+   "licence_gestion (coeur)": 7
+  },
+  "total": 5766,
+  "cod_aff_form_communs_avec_le_principal": 0,
+  "lignes": [
+   [
+    "34125",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "34291",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "34349",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "34865",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "36025",
+    "but",
+    "coeur"
+   ],
+   [
+    "37921",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "38838",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "38863",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "39364",
+    "but",
+    "coeur"
+   ],
+   [
+    "40217",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "40456",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "40531",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "40860",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "41150",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "41242",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42515",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42558",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "45308",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "45535",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "45740",
+    "licence_gestion",
+    "coeur"
+   ],
+   [
+    "47747",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "48140",
+    "ecole_commerce",
+    "coeur"
+   ],
+   [
+    "48331",
+    "but",
+    "coeur"
+   ],
+   [
+    "48606",
+    "but",
+    "coeur"
+   ],
+   [
+    "48881",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "49608",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "49952",
+    "licence_gestion",
+    "coeur"
+   ],
+   [
+    "50063",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "50126",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "3589",
+    "but",
+    "coeur"
+   ],
+   [
+    "3884",
+    "but",
+    "coeur"
+   ],
+   [
+    "4466",
+    "but_mlt",
+    "limite"
+   ],
+   [
+    "5621",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "6575",
+    "but",
+    "coeur"
+   ],
+   [
+    "6667",
+    "but_mlt",
+    "limite"
+   ],
+   [
+    "7116",
+    "but_mlt",
+    "limite"
+   ],
+   [
+    "7524",
+    "but",
+    "coeur"
+   ],
+   [
+    "8121",
+    "but",
+    "coeur"
+   ],
+   [
+    "10019",
+    "but",
+    "coeur"
+   ],
+   [
+    "10802",
+    "but",
+    "coeur"
+   ],
+   [
+    "11242",
+    "but",
+    "coeur"
+   ],
+   [
+    "20430",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "2710",
+    "but",
+    "coeur"
+   ],
+   [
+    "2711",
+    "but",
+    "coeur"
+   ],
+   [
+    "4531",
+    "but",
+    "coeur"
+   ],
+   [
+    "4818",
+    "but_mlt",
+    "limite"
+   ],
+   [
+    "6322",
+    "but",
+    "coeur"
+   ],
+   [
+    "6377",
+    "but",
+    "coeur"
+   ],
+   [
+    "6965",
+    "but",
+    "coeur"
+   ],
+   [
+    "9524",
+    "but",
+    "coeur"
+   ],
+   [
+    "10965",
+    "but_mlt",
+    "limite"
+   ],
+   [
+    "11231",
+    "but",
+    "coeur"
+   ],
+   [
+    "12443",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "13212",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "17528",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "29188",
+    "ecole_commerce",
+    "coeur"
+   ],
+   [
+    "30791",
+    "but",
+    "coeur"
+   ],
+   [
+    "33756",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "33816",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "34575",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "38770",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "39907",
+    "but_mlt",
+    "limite"
+   ],
+   [
+    "40358",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "40750",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "41167",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "41300",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "45436",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "45647",
+    "licence_gestion",
+    "coeur"
+   ],
+   [
+    "45868",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "48139",
+    "ecole_commerce",
+    "coeur"
+   ],
+   [
+    "48249",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "48972",
+    "licence_gestion",
+    "coeur"
+   ],
+   [
+    "49106",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "49407",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "49567",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "50184",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "33773",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "33842",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "35414",
+    "but",
+    "coeur"
+   ],
+   [
+    "36739",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "37950",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "38230",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "38727",
+    "but",
+    "coeur"
+   ],
+   [
+    "40717",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "40758",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "41146",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42562",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42674",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42719",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42824",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "44457",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "44514",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "45272",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "45718",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "46946",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "47409",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "47462",
+    "but",
+    "coeur"
+   ],
+   [
+    "48042",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "48839",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "49061",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "49181",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "50081",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "50087",
+    "but",
+    "coeur"
+   ],
+   [
+    "2255",
+    "but",
+    "coeur"
+   ],
+   [
+    "6964",
+    "but",
+    "coeur"
+   ],
+   [
+    "9898",
+    "but",
+    "coeur"
+   ],
+   [
+    "9899",
+    "but",
+    "coeur"
+   ],
+   [
+    "10020",
+    "but",
+    "coeur"
+   ],
+   [
+    "13735",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "14860",
+    "but",
+    "coeur"
+   ],
+   [
+    "18105",
+    "but",
+    "coeur"
+   ],
+   [
+    "25410",
+    "but",
+    "coeur"
+   ],
+   [
+    "25411",
+    "but",
+    "coeur"
+   ],
+   [
+    "25421",
+    "but",
+    "coeur"
+   ],
+   [
+    "3990",
+    "but",
+    "coeur"
+   ],
+   [
+    "4766",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "5635",
+    "but",
+    "coeur"
+   ],
+   [
+    "9525",
+    "but",
+    "coeur"
+   ],
+   [
+    "9892",
+    "but",
+    "coeur"
+   ],
+   [
+    "11352",
+    "but",
+    "coeur"
+   ],
+   [
+    "14363",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "15779",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "19250",
+    "but",
+    "coeur"
+   ],
+   [
+    "25437",
+    "but",
+    "coeur"
+   ],
+   [
+    "27609",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "33780",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "36744",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "37142",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "38181",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "39429",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "40633",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "41165",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42146",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42340",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42527",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42550",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42664",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42749",
+    "but_mlt",
+    "limite"
+   ],
+   [
+    "45243",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "45759",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "48412",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "48437",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "48607",
+    "but",
+    "coeur"
+   ],
+   [
+    "49468",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "49478",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "50267",
+    "licence_gestion",
+    "coeur"
+   ],
+   [
+    "6576",
+    "but",
+    "coeur"
+   ],
+   [
+    "7525",
+    "but",
+    "coeur"
+   ],
+   [
+    "8670",
+    "but_mlt",
+    "limite"
+   ],
+   [
+    "9910",
+    "but",
+    "coeur"
+   ],
+   [
+    "10966",
+    "but",
+    "coeur"
+   ],
+   [
+    "10969",
+    "but",
+    "coeur"
+   ],
+   [
+    "10974",
+    "but",
+    "coeur"
+   ],
+   [
+    "11230",
+    "but",
+    "coeur"
+   ],
+   [
+    "14411",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "14782",
+    "but",
+    "coeur"
+   ],
+   [
+    "15533",
+    "but",
+    "coeur"
+   ],
+   [
+    "19248",
+    "but",
+    "coeur"
+   ],
+   [
+    "30127",
+    "but",
+    "coeur"
+   ],
+   [
+    "30141",
+    "but",
+    "coeur"
+   ],
+   [
+    "33983",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "34044",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "34387",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "36936",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "37669",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "38713",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "38717",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "39369",
+    "but",
+    "coeur"
+   ],
+   [
+    "39615",
+    "but",
+    "coeur"
+   ],
+   [
+    "41071",
+    "but",
+    "coeur"
+   ],
+   [
+    "41508",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42535",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42541",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "42706",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "44184",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "44447",
+    "but",
+    "coeur"
+   ],
+   [
+    "46084",
+    "licence_gestion",
+    "coeur"
+   ],
+   [
+    "48138",
+    "ecole_commerce",
+    "coeur"
+   ],
+   [
+    "48141",
+    "ecole_commerce",
+    "coeur"
+   ],
+   [
+    "49414",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "50034",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "50167",
+    "dcg",
+    "coeur"
+   ],
+   [
+    "50265",
+    "licence_gestion",
+    "coeur"
+   ]
+  ]
+ },
+ "monmaster_2025": {
+  "lignes_total": 8167,
+  "par_secteur": {
+   "Administration économique et sociale (limite)": 20,
+   "Pluridisciplinaire droit, sciences économiques, AES (limite)": 100,
+   "Pluridisciplinaire sciences économiques et gestion (coeur)": 37,
+   "Sciences de gestion (coeur)": 790,
+   "Sciences économiques (coeur)": 300
+  },
+  "coeur_total": 1127,
+  "mentions_distinctes": {
+   "limite": 3,
+   "coeur": 42
+  },
+  "mentions_pluri_droit_eco_aes": {
+   "MONNAIE, BANQUE, FINANCE, ASSURANCE": 90,
+   "ADMINISTRATION ET ECHANGES INTERNATIONAUX": 10
+  },
+  "deja_en_base_par_domaine": {
+   "absent": 1247
+  },
+  "dauphine_0750736T": 0,
+  "psl_0756036D": 43,
+  "dauphine_par_lieux": 18,
+  "dauphine_par_lieux_eco": [
+   [
+    "1900171MXSQE",
+    "Sciences de gestion",
+    "COMPTABILITE-CONTROLE-AUDIT"
+   ],
+   [
+    "1900326EWXSM",
+    "Pluridisciplinaire sciences économiques et gestion",
+    "ECONOMIE ET GESTION DE LA SANTE"
+   ],
+   [
+    "1900171M3L7T",
+    "Sciences de gestion",
+    "COMPTABILITE-CONTROLE-AUDIT"
+   ],
+   [
+    "1900205YCLQU",
+    "Sciences de gestion",
+    "MANAGEMENT DE L'INNOVATION"
+   ]
+  ]
+ },
+ "base_c": {
+  "fiches": 3945,
+  "par_domaine": {
+   "informatique": 1595,
+   "sciences_fondamentales": 730,
+   "sante": 1512,
+   "data_ia": 44,
+   "cyber": 64
+  }
+ },
+ "annexe_licence_master": {
+  "Administration économique et sociale": {
+   "masters_compatibles": 55,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 27,
+   "dont_mention_trouvee_normee": 51,
+   "absentes_normees": [
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation"
+   ]
+  },
+  "Droit, économie": {
+   "masters_compatibles": 89,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 32,
+   "dont_mention_trouvee_normee": 74,
+   "absentes_normees": [
+    "Analyse et politique économiques",
+    "Criminologie",
+    "Droit administratif",
+    "Droit constitutionnel",
+    "Droit de la propriété intellectuelle et du numérique",
+    "Droit de la propriété intellectuelle, du numérique et de l'espace",
+    "Droit des activités maritimes",
+    "Droit des affaires franco-asiatiques",
+    "Droit et finance",
+    "Économie industrielle et des réseaux",
+    "Master intégré franco-allemand en droit de l'entreprise",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation"
+   ]
+  },
+  "Economie": {
+   "masters_compatibles": 69,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 21,
+   "dont_mention_trouvee_normee": 62,
+   "absentes_normees": [
+    "Analyse et politique économiques",
+    "Économie industrielle et des réseaux",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Territoires et développement"
+   ]
+  },
+  "Economie et gestion": {
+   "masters_compatibles": 80,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 26,
+   "dont_mention_trouvee_normee": 71,
+   "absentes_normees": [
+    "Analyse et politique économiques",
+    "Économie industrielle et des réseaux",
+    "Master intégré franco-allemand en management",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+    "Territoires et développement"
+   ]
+  },
+  "Economie, mathématiques": {
+   "masters_compatibles": 62,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 15,
+   "dont_mention_trouvee_normee": 48,
+   "absentes_normees": [
+    "Analyse et politique économiques",
+    "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+    "Criminologie",
+    "Économie industrielle et des réseaux",
+    "Informatique fondamentale et appliquée",
+    "Mathématiques et informatique appliquée aux SHS-MIASHS",
+    "Mathématiques, données et apprentissage",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Sécurité défense",
+    "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+    "Territoires et développement"
+   ]
+  },
+  "Economie, science politique": {
+   "masters_compatibles": 66,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 21,
+   "dont_mention_trouvee_normee": 57,
+   "absentes_normees": [
+    "Analyse et politique économiques",
+    "Criminologie",
+    "Économie industrielle et des réseaux",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+    "Territoires et développement"
+   ]
+  },
+  "Gestion": {
+   "masters_compatibles": 50,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 20,
+   "dont_mention_trouvee_normee": 43,
+   "absentes_normees": [
+    "Master intégré franco-allemand en management",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Technologie de l'Information et de la Communication/ Information and Communication Technology",
+    "Territoires et développement"
+   ]
+  },
+  "Mathématiques et informatique appliquées aux sciences humaines et sociales": {
+   "masters_compatibles": 21,
+   "dont_mention_trouvee_telle_quelle_dans_monmaster": 5,
+   "dont_mention_trouvee_normee": 13,
+   "absentes_normees": [
+    "Approches interdisciplinaires de la recherche et de l'enseignement-AIRE",
+    "Mathématiques et informatique appliquées aux SHS-MIASHS",
+    "Mathématiques, données et apprentissage",
+    "Enseignement et éducation (M2E), Professorat des écoles",
+    "Enseignement et éducation (M2E), Professorat du second degré",
+    "Enseignement et éducation (M2E), Conseiller principal d'éducation",
+    "Métiers de l'enseignement, de l'éducation et de la formation (MEEF), pratique et ingénierie de la formation",
+    "Sécurité défense"
+   ]
+  }
+ },
+ "insersup": {
+  "lignes_eco_gestion_par_type": {
+   "Master LMD": 1099,
+   "Licence professionnelle": 1050,
+   "Licence générale": 256,
+   "Diplôme visé niveau bac + 5 grade master": 161,
+   "but": 147,
+   "Diplôme visé niveau bac + 3 ou bac + 4 grade licence": 78,
+   "Diplôme visé niveau bac + 3": 69,
+   "Diplôme visé niveau bac + 5": 16,
+   "Diplôme visé niveau bac + 4": 7
+  },
+  "dauphine_lignes": 59,
+  "dauphine_eco_gestion": 31
+ },
+ "dauphine": {
+  "uai_parcoursup": [
+   "0750736T",
+   "1320021F",
+   "1340045W"
+  ],
+  "parcoursup_2025": [
+   [
+    "0750736T",
+    "25813",
+    "Formation valant grade de licence - Sciences des Organisations - Paris - Classique"
+   ],
+   [
+    "0750736T",
+    "25817",
+    "Formation valant grade de licence - Sciences des Organisations - Paris - Talents"
+   ],
+   [
+    "0750736T",
+    "25822",
+    "Formation valant grade de licence - Mathématique - Informatique - Paris - Talents"
+   ],
+   [
+    "0750736T",
+    "35697",
+    "Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations"
+   ],
+   [
+    "1340045W",
+    "25818",
+    "Formation valant grade de licence - Sciences des Organisations - Madrid"
+   ],
+   [
+    "0750736T",
+    "25820",
+    "Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand"
+   ],
+   [
+    "1320021F",
+    "25819",
+    "Formation valant grade de licence - Sciences des Organisations - Londres"
+   ],
+   [
+    "0750736T",
+    "25821",
+    "Formation valant grade de licence - Mathématique - Informatique - Paris - Classique"
+   ]
+  ],
+  "base_c_psup": [
+   [
+    "psup:25821",
+    "informatique",
+    "autre"
+   ],
+   [
+    "psup:25822",
+    "informatique",
+    "autre"
+   ],
+   [
+    "psup:35697",
+    "data_ia",
+    "autre"
+   ]
+  ],
+  "base_c_mm_psl": [
+   [
+    "mm:1900199SKANG",
+    "sciences_fondamentales",
+    "master"
+   ],
+   [
+    "mm:2500011NR64D",
+    "informatique",
+    "master"
+   ],
+   [
+    "mm:2500012P38ZU",
+    "informatique",
+    "master"
+   ],
+   [
+    "mm:2500012PIR1C",
+    "informatique",
+    "master"
+   ]
+  ]
+ },
+ "coeur_parcoursup_ids_deja_en_base": 8
+}

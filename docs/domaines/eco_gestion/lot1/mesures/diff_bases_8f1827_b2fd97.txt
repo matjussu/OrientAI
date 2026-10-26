@@ -1,0 +1,54 @@
+alternance_lien : 0 lignes seulement avant, 169 seulement après
+   + après : ('psup:10014', 'psup_app:48331', 'I.U.T. de Mantes en Yvelines', 'Mantes-la-Jolie', 15, None, None, 'uai')
+   + après : ('psup:10017', 'psup_app:10019', 'I.U.T de Velizy - Antenne de Rambouillet', 'Rambouillet', 28, 'IUT de Vélizy - Antenne de Rambouillet / CFA Union', None, 'uai')
+   + après : ('psup:10018', 'psup_app:10020', 'I.U.T de Velizy - Antenne de Rambouillet', 'Rambouillet', 28, 'IUT de Vélizy - Antenne de Rambouillet / CFA SUPdeVente ESSYM', None, 'uai')
+compatibilite : 0 lignes seulement avant, 3 seulement après
+   + après : ('insertion_nationale_emploi_salarie_fr', 'Licence générale', 'licence', 'psup_app', 1)
+   + après : ('insertion_nationale_poursuivants', 'Licence générale', 'licence', 'psup_app', 1)
+   + après : ('insertion_nationale_sortants', 'Licence générale', 'licence', 'psup_app', 1)
+compatibilite_domaine : 0 lignes seulement avant, 5 seulement après
+   + après : ('insersup_sectdis', 'Administration économique et sociale', 'eco_gestion', 'concorde', 'lot 1 éco-gestion : AES inclus (Matteo 13369, Q2)')
+   + après : ('insersup_sectdis', 'Pluridisciplinaire droit, sciences économiques, AES', 'eco_gestion', 'concorde', 'lot 1 éco-gestion : mention MBFA incluse (Matteo 13369, Q3)')
+   + après : ('insersup_sectdis', 'Pluridisciplinaire sciences économiques et gestion', 'eco_gestion', 'concorde', 'lot 1 éco-gestion : secteur SISE du domaine')
+fait : 0 lignes seulement avant, 5285 seulement après
+   + après : ('de:insersup:2ALYK:2500020:promo2022|salaire_median_net|12|2022', 'de:insersup:2ALYK:2500020:promo2022', 'salaire_median_net', 'insertion', 2170, None, 'eur_net_mensuel', 12, "diplômés sortants, ensemble (genre, nationa
+   + après : ('de:insersup:2ALYK:2500020|effectif_poursuivants|12|2023,2024', 'de:insersup:2ALYK:2500020', 'effectif_poursuivants', 'poursuite', 3, None, 'effectif', 12, "diplômés sortants, ensemble (genre, nationalité, régime d'insc
+   + après : ('de:insersup:2ALYK:2500020|effectif_sortants|12|2023,2024', 'de:insersup:2ALYK:2500020', 'effectif_sortants', 'insertion', 39, None, 'effectif', 12, "diplômés sortants, ensemble (genre, nationalité, régime d'inscription
+formation : 2 lignes seulement avant, 2587 seulement après
+   - avant : ('psup:10451', 'psup', '10451', 'Licence - Administration économique et sociale - Parcours Données et sociétés', 'Avignon Université', '0840685N', 'Public', None, 'licence', 'Licence', 'Administration économique et socia
+   - avant : ('psup:47248', 'psup', '47248', 'Double licence - Sciences biomédicales / Economie et gestion - Sciences biomédicales / Economie et gestion', 'Université Paris Cité', '0755976N', 'Public', None, 'licence', 'Licence', 'Sc
+   + après : ('mm:0900827Z3E4L', 'mm', '0900827Z3E4L', 'MONNAIE, BANQUE, FINANCE, ASSURANCE - Droit et économie de la banque,\xa0de la finance et des fintechs', 'Université Paris Cité', '0755976N', None, None, 'master', 'Master', 'MO
+   + après : ('mm:0900827ZHUT3', 'mm', '0900827ZHUT3', "MONNAIE, BANQUE, FINANCE, ASSURANCE - Ingéniérie de l'assurance", 'Université Paris Cité', '0755976N', None, None, 'master', 'Master', 'MONNAIE, BANQUE, FINANCE, ASSURANCE', "In
+   + après : ('mm:0900827ZLY1Q', 'mm', '0900827ZLY1Q', 'MONNAIE, BANQUE, FINANCE, ASSURANCE - Droit et économie de la banque,\xa0de la finance et des fintechs', 'Université Paris Cité', '0755976N', None, None, 'master', 'Master', 'MO
+identifiant : 0 lignes seulement avant, 13783 seulement après
+   + après : ('de:insersup:2ALYK:2500020', 'libelle_officiel_norme', 'COMPTABILITE CONTROLE AUDIT', 'insersup')
+   + après : ('de:insersup:2ALYK:2500020', 'paysage', '2ALYK', 'insersup')
+   + après : ('de:insersup:2ALYK:2500020', 'sise_diplome', '2500020', 'insersup')
+lien : 8 lignes seulement avant, 9967 seulement après
+   - avant : ('dn:licence:DROIT', 'met:MET.441', 'accessible_avec', 'propose', 'onisep_formation_min_requise', 'M 2026-10-05', None, None, 'FOR.9722 « licence mention droit » dans les formations minimales requises de MET.441 ; jointu
+   - avant : ('dn:licence:DROIT', 'met:MET.523', 'accessible_avec', 'propose', 'onisep_formation_min_requise', 'M 2026-10-05', None, None, 'FOR.9722 « licence mention droit » dans les formations minimales requises de MET.523 ; jointu
+   - avant : ('dn:licence:DROIT', 'met:MET.687', 'accessible_avec', 'propose', 'onisep_formation_min_requise', 'M 2026-10-05', None, None, 'FOR.9722 « licence mention droit » dans les formations minimales requises de MET.687 ; jointu
+   + après : ('dn:but:GESTION ADMINISTRATIVE ET COMMERCIALE DES ORGANISATIONS PARCOURS MANAGEMENT COMMERCIAL ET MARKETING OMNICANAL', 'met:MET.28', 'accessible_avec', 'rejete', 'onisep_formation_min_requise', 'M 2026-10-05', 'Matteo'
+   + après : ('dn:but:GESTION ADMINISTRATIVE ET COMMERCIALE DES ORGANISATIONS PARCOURS MANAGEMENT COMMERCIAL ET MARKETING OMNICANAL', 'met:MET.670', 'accessible_avec', 'rejete', 'onisep_formation_min_requise', 'M 2026-10-05', 'Matteo
+   + après : ('dn:but:GESTION ADMINISTRATIVE ET COMMERCIALE DES ORGANISATIONS PARCOURS MANAGEMENT COMMERCIAL ET MARKETING OMNICANAL', 'met:MET.797', 'accessible_avec', 'valide', 'onisep_formation_min_requise', 'M 2026-10-05', 'Matteo
+lieu : 0 lignes seulement avant, 2733 seulement après
+   + après : ('mm:0900827Z3E4L', 1, "Faculté de droit et d'économie gestion", 'Malakoff', '92046', None, '92', None, 'Île-de-France', 'Versailles', 48.817, 2.2943, 'commune', 'geo_api_communes')
+   + après : ('mm:0900827ZHUT3', 1, "Faculté de droit et d'économie gestion", 'Malakoff', '92046', None, '92', None, 'Île-de-France', 'Versailles', 48.817, 2.2943, 'commune', 'geo_api_communes')
+   + après : ('mm:0900827ZLY1Q', 1, "Faculté de droit et d'économie gestion", 'Malakoff', '92046', None, '92', None, 'Île-de-France', 'Versailles', 48.817, 2.2943, 'commune', 'geo_api_communes')
+meta : 6 lignes seulement avant, 6 seulement après
+   - avant : ('comptes_construction', '{"exclues:M01:Ecole normale supérieure Paris Saclay": 5, "fiches_postbac": 3465, "insee_du_corpus:psup": 2938, "insee_du_corpus:psup_app": 84, "insee_non_resolus:psup": 1, "insee_resolus_etape_c
+   - avant : ('controles_socle', '{"alarmes": ["domaine supposé non concordant : psup:10053 (informatique) vers de:inserjeunes:0782565P:32221020112 (nsf_mefstat11_supposee:201)", "domaine supposé non concordant : psup:10056 (informat
+   - avant : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+   + après : ('comptes_construction', '{"exclues:M01:Ecole normale supérieure Paris Saclay": 5, "fiches_postbac": 4813, "insee_du_corpus:psup": 4094, "insee_du_corpus:psup_app": 120, "insee_non_resolus:psup": 18, "insee_resolus_etape
+   + après : ('controles_socle', '{"alarmes": ["domaine supposé non concordant : psup:10053 (informatique) vers de:inserjeunes:0782565P:32221020112 (nsf_mefstat11_supposee:201)", "domaine supposé non concordant : psup:10056 (informat
+   + après : ('entrees', '{"bruts": {"cartographie_parcoursup_2025": "d148d030183c0e74792f3ac4c6a25ae98c36c9b4fcd8869ddec8e002c7165822", "geo_api_communes": "f1721245c89e8a836b087a45e6bfb16eb222fae3d29ae8a2513657ecb560463c", "insee_c
+noeud : 1 lignes seulement avant, 3717 seulement après
+   - avant : ('dn:master:COMPTABILITE CONTROLE AUDIT', 'diplome_national', 'Comptabilité - contrôle - audit', 'master', None, 'compat_annexe_2026', '{"niveau": "master", "source": "annexe_compat_licence_master_2026"}')
+   + après : ('de:insersup:2ALYK:2500020', 'diplome_etablissement', 'COMPTABILITE-CONTROLE-AUDIT (Institut polytechnique de Grenoble)', 'Master LMD', None, 'paysage_mention_master', '{"diplome": "COMPTABILITE-CONTROLE-AUDIT", "dispos
+   + après : ('de:insersup:2ALYK:2500020:promo2022', 'diplome_etablissement', 'COMPTABILITE-CONTROLE-AUDIT (Institut polytechnique de Grenoble), promotion 2022', 'Master LMD', None, 'paysage_mention_master', '{"diplome": "COMPTABILIT
+   + après : ('de:insersup:2ALYK:2500021', 'diplome_etablissement', 'CONTROLE DE GESTION ET AUDIT ORGANISATIONNEL (Institut polytechnique de Grenoble)', 'Master LMD', None, 'paysage_mention_master', '{"diplome": "CONTROLE DE GESTION 
+valeur : 0 lignes seulement avant, 100108 seulement après
+   + après : ('mm:0900827Z3E4L', 'acceptes_total', '2025', 3, None, 'admis', 'disponible', None, 'monmaster_2025', 'session 2025', 'ifc=0900827Z3E4L;champ=n_accept_total', None, 'formation')
+   + après : ('mm:0900827Z3E4L', 'alternance', '2025', 0, None, '0/1', 'disponible', None, 'monmaster_2025', 'session 2025', 'ifc=0900827Z3E4L;champ=alternance', None, 'formation')
+   + après : ('mm:0900827Z3E4L', 'candidats_pc_open_data', '2025', 568, None, 'candidats', 'disponible', None, 'monmaster_2025', 'session 2025', 'ifc=0900827Z3E4L;champ=n_can_pc', None, 'formation')
+tables comparées : 18

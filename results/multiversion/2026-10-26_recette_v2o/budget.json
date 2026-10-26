@@ -1,0 +1,52 @@
+{
+ "plafonds_usd": {
+  "openai": 9.5,
+  "mistral": 8.0
+ },
+ "depense_usd": {
+  "mistral": 5.451299
+ },
+ "max_conversation_usd": {
+  "mistral": 0.25371
+ },
+ "non_mesures": 0,
+ "runs": [
+  {
+   "at": "2026-10-26T16:30:31+01:00",
+   "version": "v2o",
+   "banc": "vertical",
+   "banc_sha256": "f467374be3d708ffd9b3e2826b4e22cdf0c503e3ee13a3c7b0c72b5c6eb1cb5f",
+   "git_commit": "ab91985c4b632860e75606d83edcb18f32c2680a",
+   "git_dirty": false,
+   "empreinte": {
+    "version": "v2o",
+    "modele": "zai-glm-5-3",
+    "modele_filtre": "mistral-small-2603",
+    "serveur": "https://api.eu.mistral.ai",
+    "prompt": "v7.1",
+    "prompt_fichier_sha": "e1c46652af9e",
+    "src_v2_sha": "5da9d893b4fe",
+    "base_sha_fichier": "8f1827b322de",
+    "corpus_sha": "d23a444806cd",
+    "config_index": "page",
+    "seuil_cosinus": 0.82,
+    "base_empreinte": "8b2cd7faadd4"
+   },
+   "tours_joues": 79,
+   "erreurs": 0,
+   "cout_usd": 8.3856,
+   "secondes": 4251,
+   "cout_facture_usd": 5.451299,
+   "garde": "facture",
+   "arret": null,
+   "restantes": 0,
+   "fichier": "v2o__vertical.jsonl",
+   "latence_mediane": 40.1,
+   "latence_p90": 120.89,
+   "secondes_par_k_sortie_mediane": 4.06,
+   "appels_mesures": 298,
+   "tours_ecartes": 0
+  }
+ ],
+ "estimations": []
+}

@@ -95,7 +95,9 @@ def test_licence_informatique_atteint_developpeur():
 @SANS_BASE
 @pytest.mark.parametrize("fiche", [
     "psup:26855",       # LAS de filière Informatique (rangée en santé) : lot PASS/LAS
-    "psup:10451",       # licence Administration économique et sociale, hors des périmètres maths et info
+    # psup:10451 (AES) servait ici jusqu'au lot 1 éco-gestion, qui la range en éco-gestion (fil étendu) ; remplacée par
+    # une licence STAPS, hors des périmètres maths, info et éco (mesure du 22/10 : aucun lien de mention, avant comme après).
+    "psup:10924",
 ])
 def test_hors_perimetre_non_rattache_a_l_informatique(fiche):
     con = lecture(BASE)
@@ -184,6 +186,6 @@ def test_relecture_11784_recopiee():
         ("met:MET.7819", "rejete"), ("met:MET.44", "rejete")}
     f = fil.ReferencesFil.charger()
     assert {(x["perimetre"], x["relu_par"]) for x in f.relues["paysage_mention_master"]} == {
-        ("maths", "Matteo (11360)"), ("info", "Matteo (11784)")}
+        ("maths", "Matteo (11360)"), ("info", "Matteo (11784)"), ("eco_gestion", "Matteo (13521)")}   # 13521 : 26/10
     d = [x for x in f.decides.values() if x["relu_par"] == "Matteo (11784)"]
     assert len(d) == 10 and sum(x["statut"] == "rejete" for x in d) == 6

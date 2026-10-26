@@ -38,6 +38,9 @@ CIBLES = {
     "rangement_cycle": {"T-HIERARCHIE"}, "rangement_orphelin": {"T-HIERARCHIE"},
     "rangement_sans_affichage": {"T-AFFICHAGE"}, "rangement_secondaire_egal": {"T-SECONDAIRE"},
     "rangement_nature": {"T-NATURES"},
+    # Lot 1 éco-gestion (ordre 2026-10-22-1450) : les mêmes contrôles sur une fiche ou un poste du domaine.
+    "rangement_eco_sans_principal": {"T-PRINCIPAL"}, "rangement_eco_orphelin": {"T-HIERARCHIE"},
+    "rangement_eco_sans_affichage": {"T-AFFICHAGE"},
     "rangement_relu_sans_regle": {"T-REGLE-RELUE"},
 }
 
@@ -158,7 +161,7 @@ def test_doubles_licences_couvre_exactement_les_intitules_de_double():
                 if gdom.EST_DOUBLE.search(intitule or "")}
     with (RACINE / "data/reference/domaines/doubles_licences.csv").open(encoding="utf-8") as fh:
         lignes = list(csv.DictReader(fh, delimiter=";"))
-    assert {r["id"] for r in lignes} == attendus and len(attendus) == 58
+    assert {r["id"] for r in lignes} == attendus and len(attendus) == 120      # 58 + 62 du lot 1 éco-gestion
     assert {r["classe"] for r in lignes} == {"double_licence", "licence_plus_autre"}
 
 
@@ -201,7 +204,7 @@ def test_aucun_secondaire_ne_repete_un_principal():
     from src.api import domaines
     con = lecture(VRAIE_BASE)
     blocs = domaines.lire(con, [r[0] for r in con.execute("SELECT id FROM formation")])
-    assert len(blocs) == 3945 and all(blocs.values())
+    assert len(blocs) == 6530 and all(blocs.values())      # 3 945 + 2 585 du lot 1 éco-gestion (base 83e045a43393)
     for b in blocs.values():
         assert not {p["cle"] for p in b["principaux"]} & {s["cle"] for s in b["secondaires"]}
 

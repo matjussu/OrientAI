@@ -1,0 +1,296 @@
+{
+ "version": "v2p",
+ "plan": "recette_eco",
+ "passe": 2,
+ "empreinte": {
+  "modele": "zai-glm-5-3",
+  "modele_filtre": "mistral-small-2603",
+  "serveur": "https://api.eu.mistral.ai",
+  "prompt": "v8",
+  "prompt_fichier_sha": "6cc3df7891b4",
+  "src_v2_sha": "1fdc4860dbb1",
+  "base_sha_fichier": "2389eda134b9",
+  "corpus_sha": "d23a444806cd",
+  "config_index": "page",
+  "seuil_cosinus": 0.82,
+  "base_empreinte": "1fe4c7040102"
+ },
+ "debut": "2026-10-26T19:47:52Z",
+ "conversations": [
+  {
+   "id": "E12",
+   "conversation_id": "metiers-v06-v2p-p2-e12-15e8203156eb",
+   "tours": [
+    {
+     "message": 1,
+     "question": "La licence sciences des organisations de Dauphine, c'est sélectif ?",
+     "reponse": "Oui, très sélective : sur le parcours classique de Paris, 15 % des candidats ont reçu une proposition en 2025, soit environ 1 sur 7. Toutes les versions de cette licence sont d'ailleurs marquées « formation sélective » sur Parcoursup.\n\n**Les chiffres par parcours (session 2025)**\n- Sciences des Organisations – Paris, parcours classique : 600 places, taux d'accès 15 % (16 % en 2024, 18 % en 2023)\n- Paris, parcours Talents : 30 places, taux d'accès 12 %\n- Programme franco-allemand : 30 places, taux d'accès 16 %\n- Campus de Madrid : 35 places, taux d'accès 20 %\n- Campus de Londres : 80 places, taux d'accès 20 %\n- Double licence Intelligence Artificielle et Sciences des Organisations : 45 places pour 3 380 candidats, taux d'accès 12 % ; tous les admis venaient de bac général\n\nLe taux d'accès mesure la part des candidats qui ont reçu une proposition : ce n'est pas ta chance à toi, qui dépend de ton dossier. À titre de repère, il est resté stable entre 12 et 20 % selon les parcours sur les trois dernières sessions.\n\nTu veux que je regarde ce que devient cette licence après le bac (masters accessibles, débouchés) ?",
+     "erreur": null,
+     "cout_usd": 0.045765,
+     "cout_facture_usd": 0.015283,
+     "usage": {
+      "mistral-small-2603": {
+       "appels": 1,
+       "entree": 2009,
+       "sortie": 31,
+       "non_mesures": 0
+      },
+      "zai-glm-5-3": {
+       "appels": 3,
+       "entree": 28444,
+       "sortie": 1278,
+       "non_mesures": 0
+      }
+     },
+     "cache_par_modele": {
+      "mistral-small-2603": 1976,
+      "zai-glm-5-3": 24192
+     },
+     "latence_s": 5.61,
+     "releve_appels": [
+      {
+       "modele": "mistral-small-2603",
+       "type": "complete",
+       "entree": 2009,
+       "sortie": 31,
+       "cache": 1976,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 7716,
+       "sortie": 84,
+       "cache": 7616,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 8346,
+       "sortie": 354,
+       "cache": 8256,
+       "drain_s": null
+      },
+      {
+       "modele": "zai-glm-5-3",
+       "type": "complete",
+       "entree": 12382,
+       "sortie": 840,
+       "cache": 8320,
+       "drain_s": null
+      }
+     ],
+     "outils": [
+      {
+       "nom": "trouver_formation",
+       "arguments": {
+        "texte": "licence sciences des organisations Dauphine"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "les 10 candidats les plus proches, d'autres ne sont pas montrés (à lire avec lire_fiche) :\n- [psup:25813] Formation valant grade de licence - Sciences des Organisations - Paris - Classique | Université Paris-Dauphine | Paris (score 1.0)\n- [psup:25817] Formation valant grade de licence - Sciences des Organisations - Paris - Talents | Université Paris-Dauphine | Paris (score 1.0)\n- [psup:25818] Formation valant grade de licence - Sciences des Organisations - Madrid | Université Paris Dauphine - Campus de Madrid | Madrid (score 1.0)\n- [psup:25819] Formation valant grade de licence - Sciences des Organisations - Londres | Université Paris Dauphine - Campus de Londres | London (score 1.0)\n- [psup:25820] Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand | Université Paris-Dauphine | Paris (score 1.0)\n- [psup:35697] Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations | Université Paris-Dauphine | Paris (score 1.0)\n- [psup:47187] Double licence - Economie / Informatique - Intelligence Artificielle : Sciences des Données et des Organisations (mention Economie) | Université d'Orléans | Orléans (score 0.75)\n- [psup:10706] Licence - Portail Mathématiques - Parcours Sciences Exactes et Appliquées (mention Mathématiques) | Université de Limoges | Limoges (score 0.5)\n- [psup:10924] Licence - Sciences et Techniques des Activités Physiques et Sportives - Parcours STAPS - Préparation à l'entrée à l'Ecole de Kinésithérapie et de Rééducation de Saint Maurice et à certains IFMK d'Ile de France (mention Sciences et Techniques des Activités Physiques et Sportives) | Ecole Universitaire de premier cycle - Campus d'Orsay Université Paris-Saclay | Orsay (score 0.5)\n- [psup:11108] Licence - Mathématiques et informatique appliquées aux sciences humaines et sociales (mention Mathématiques et informatique appliquées aux sciences humaines et sociales) | Université Paris Nanterre | Nanterre (score 0.5)\n453 candidats ont le même score que le 10e, dont 450 non montrés : pour les voir tous, utilise chercher_formations avec des filtres (type, commune, intitulé).",
+       "ids_rendus": [
+        "psup:25813",
+        "psup:25817",
+        "psup:25818",
+        "psup:25819",
+        "psup:25820",
+        "psup:35697",
+        "psup:47187",
+        "psup:10706",
+        "psup:10924",
+        "psup:11108"
+       ]
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "ids": [
+         "psup:25813",
+         "psup:25817",
+         "psup:25818",
+         "psup:25819",
+         "psup:25820"
+        ]
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "Définitions données une fois par notion, avec la première fiche qui la porte.\n\n[fiche psup:25813] Formation valant grade de licence - Sciences des Organisations - Paris - Classique | Université Paris-Dauphine | Paris (Paris) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25813&typeBac=0&originePc=0\n- Candidats ayant postulé : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Insertion professionnelle : non disponible (aucune source d'insertion par formation rattachée pour ce type de formation). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Places : 600 places (session 2025, S2) ; 600 places (session 2024, S3) ; 600 places (session 2023, S4). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, bac général : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : non disponible (session 2025, page publique non relevée). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 15 % (session 2025, S2) ; 16 % (session 2024, S3) ; 18 % (session 2023, S4). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- 20 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, Part de filles, Part d'admis de la même académie, et 8 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S4 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023\n\n---\n\n[fiche psup:25817] Formation valant grade de licence - Sciences des Organisations - Paris - Talents | Université Paris-Dauphine | Paris (Paris) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25817&typeBac=0&originePc=0\n- Candidats ayant postulé : non disponible (session 2025, page publique non relevée)\n- Insertion professionnelle : non disponible (aucune source d'insertion par formation rattachée pour ce type de formation)\n- Places : 30 places (session 2025, S2) ; 30 places (session 2024, S3) ; 30 places (session 2023, S4)\n- Répartition des admis, bac général : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac professionnel : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac technologique : non disponible (session 2025, page publique non relevée)\n- Taux d'accès : 12 % (session 2025, S2) ; 17 % (session 2024, S3) ; 18 % (session 2023, S4)\n- 20 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, Part de filles, Part d'admis de la même académie, et 8 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S4 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023\n\n---\n\n[fiche psup:25818] Formation valant grade de licence - Sciences des Organisations - Madrid | Université Paris Dauphine - Campus de Madrid | Madrid (Etranger) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25818&typeBac=0&originePc=0\n- Candidats ayant postulé : non disponible (session 2025, page publique non relevée)\n- Insertion professionnelle : non disponible (aucune source d'insertion par formation rattachée pour ce type de formation)\n- Places : 35 places (session 2025, S2) ; 35 places (session 2024, S3) ; 35 places (session 2023, S4)\n- Répartition des admis, bac général : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac professionnel : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac technologique : non disponible (session 2025, page publique non relevée)\n- Taux d'accès : 20 % (session 2025, S2) ; 23 % (session 2024, S3) ; 27 % (session 2023, S4)\n- 20 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, Part de filles, Part d'admis de la même académie, et 8 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S4 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023\n\n---\n\n[fiche psup:25819] Formation valant grade de licence - Sciences des Organisations - Londres | Université Paris Dauphine - Campus de Londres | London (Etranger) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25819&typeBac=0&originePc=0\n- Candidats ayant postulé : non disponible (session 2025, page publique non relevée)\n- Insertion professionnelle : non disponible (aucune source d'insertion par formation rattachée pour ce type de formation)\n- Places : 80 places (session 2025, S2) ; 75 places (session 2024, S3) ; 75 places (session 2023, S4)\n- Répartition des admis, bac général : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac professionnel : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac technologique : non disponible (session 2025, page publique non relevée)\n- Taux d'accès : 20 % (session 2025, S2) ; 31 % (session 2024, S3) ; 30 % (session 2023, S4)\n- 20 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, Part de filles, Part d'admis de la même académie, et 8 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S4 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023\n\n---\n\n[fiche psup:25820] Formation valant grade de licence - Sciences des Organisations - Programme franco-allemand | Université Paris-Dauphine | Paris (Paris) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25820&typeBac=0&originePc=0\n- Candidats ayant postulé : non disponible (session 2025, page publique non relevée)\n- Insertion professionnelle : non disponible (aucune source d'insertion par formation rattachée pour ce type de formation)\n- Places : 30 places (session 2025, S2) ; 30 places (session 2024, S3) ; 30 places (session 2023, S4)\n- Répartition des admis, bac général : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac professionnel : non disponible (session 2025, page publique non relevée)\n- Répartition des admis, bac technologique : non disponible (session 2025, page publique non relevée)\n- Taux d'accès : 16 % (session 2025, S2) ; 24 % (session 2024, S3) ; 22 % (session 2023, S4)\n- 20 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, Part de filles, Part d'admis de la même académie, et 8 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup, session 2025 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S4 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023",
+       "ids_rendus": [
+        "psup:25813",
+        "psup:25817",
+        "psup:25818",
+        "psup:25819",
+        "psup:25820"
+       ]
+      },
+      {
+       "nom": "lire_fiche",
+       "arguments": {
+        "id": "psup:35697"
+       },
+       "execute": true,
+       "erreur": null,
+       "texte": "[fiche psup:35697] Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations | Université Paris-Dauphine | Paris (Paris) | Public | formation sélective | fiche officielle : https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35697&typeBac=0&originePc=0\n- Candidats ayant postulé : 3380 candidats (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : Les candidats de la phase complémentaire\n- Insertion professionnelle : non disponible (aucune source d'insertion par formation rattachée pour ce type de formation). Définition : Taux d'emploi des diplômés (InserSup, InserJeunes), une ligne par diplôme source, dans la table insertion_ligne. Ne dit pas : La qualité de l'emploi ; le lien avec le diplôme\n- Places : 45 places (session 2025, page relevée le 2026-09-25, S1) ; 30 places (session 2024, S2) ; 30 places (session 2023, S3). Définition : Libellé officiel : capacité de l'établissement par formation. Ne dit pas : Le nombre d'admis réels, qui peut être plus haut ou plus bas\n- Répartition des admis, bac général : 100 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac professionnel : 0 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Répartition des admis, bac technologique : 0 % (session 2025, page relevée le 2026-09-25, S1). Définition : Chiffre affiché sur la fiche publique Parcoursup (arrêté à la fin de la phase principale, mi-juillet, d'après la page). Ne dit pas : La part parmi les néo-bacheliers seulement\n- Taux d'accès : 12 % (session 2025, S4) ; 11 % (session 2024, S2) ; 11 % (session 2023, S3). Définition : la part des candidats qui ont reçu une proposition. Ne dit pas : Pas la chance d'un candidat en particulier ; pas places divisées par vœux\n- 20 autres chiffres sur cette fiche (lire_fiche avec detail=true), dont : Existe en alternance, Candidats classés par la formation, Candidats ayant choisi d'intégrer la formation, Candidats ayant pu recevoir une proposition d'admission, Fiche publique de la session en cours, Accès des terminales (general), Accès des terminales (pro), Accès des terminales (techno), Part des admis dès l'ouverture de la phase principale, Part de boursiers, Part de filles, Part d'admis de la même académie, et 8 autres\nSources : S1 Fiches publiques Parcoursup (dossierappel.parcoursup.fr), relevé OrientAI ; S2 MESR (SIES), jeu fr-esr-parcoursup_2024, session 2024 ; S3 MESR (SIES), jeu fr-esr-parcoursup_2023, session 2023 ; S4 MESR (SIES), jeu fr-esr-parcoursup, session 2025",
+       "ids_rendus": [
+        "psup:35697"
+       ]
+      }
+     ],
+     "verifications": [
+      {
+       "adosses": [
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"Oui, très sélective : sur le parcours classique de Paris, 15 % des candidats ont reçu une proposition en 2025, soit environ 1 sur 7. Toutes les versions de cette licence sont d'ailleurs marquées « formation sélective » sur Parcoursup.\", 'porteurs': [{'id': 'psup:25813', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': False}",
+        "{'valeur': 600.0, 'unite': 'places', 'ligne': \"- Sciences des Organisations – Paris, parcours classique [[psup:25813]] : 600 places, taux d'accès 15 % (16 % en 2024, 18 % en 2023)\", 'porteurs': [{'id': 'psup:25813', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 600.0}, {'id': 'psup:25813', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 600.0}, {'id': 'psup:25813', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 600.0}], 'ambigu': False}",
+        "{'valeur': 15.0, 'unite': 'pct', 'ligne': \"- Sciences des Organisations – Paris, parcours classique [[psup:25813]] : 600 places, taux d'accès 15 % (16 % en 2024, 18 % en 2023)\", 'porteurs': [{'id': 'psup:25813', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 15.0}], 'ambigu': False}",
+        "{'valeur': 16.0, 'unite': 'pct', 'ligne': \"- Sciences des Organisations – Paris, parcours classique [[psup:25813]] : 600 places, taux d'accès 15 % (16 % en 2024, 18 % en 2023)\", 'porteurs': [{'id': 'psup:25813', 'cle': 'taux_acces@2024', 'source_id': 'parcoursup_2024', 'valeur': 16.0}, {'id': 'psup:25820', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 16.0}], 'ambigu': True}",
+        "{'valeur': 18.0, 'unite': 'pct', 'ligne': \"- Sciences des Organisations – Paris, parcours classique [[psup:25813]] : 600 places, taux d'accès 15 % (16 % en 2024, 18 % en 2023)\", 'porteurs': [{'id': 'psup:25813', 'cle': 'taux_acces@2023', 'source_id': 'parcoursup_2023', 'valeur': 18.0}, {'id': 'psup:25817', 'cle': 'taux_acces@2023', 'source_id': 'parcoursup_2023', 'valeur': 18.0}], 'ambigu': True}",
+        "{'valeur': 30.0, 'unite': 'places', 'ligne': \"- Paris, parcours Talents [[psup:25817]] : 30 places, taux d'accès 12 %\", 'porteurs': [{'id': 'psup:25817', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 30.0}, {'id': 'psup:25817', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 30.0}, {'id': 'psup:25817', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 30.0}, {'id': 'psup:25820', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 30.0}, {'id': 'psup:25820', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 30.0}, {'id': 'psup:25820', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 30.0}, {'id': 'psup:35697', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 30.0}, {'id': 'psup:35697', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 30.0}], 'ambigu': True}",
+        "{'valeur': 12.0, 'unite': 'pct', 'ligne': \"- Paris, parcours Talents [[psup:25817]] : 30 places, taux d'accès 12 %\", 'porteurs': [{'id': 'psup:25817', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 12.0}, {'id': 'psup:35697', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 12.0}], 'ambigu': True}",
+        "{'valeur': 30.0, 'unite': 'places', 'ligne': \"- Programme franco-allemand [[psup:25820]] : 30 places, taux d'accès 16 %\", 'porteurs': [{'id': 'psup:25817', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 30.0}, {'id': 'psup:25817', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 30.0}, {'id': 'psup:25817', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 30.0}, {'id': 'psup:25820', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 30.0}, {'id': 'psup:25820', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 30.0}, {'id': 'psup:25820', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 30.0}, {'id': 'psup:35697', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 30.0}, {'id': 'psup:35697', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 30.0}], 'ambigu': True}",
+        "{'valeur': 16.0, 'unite': 'pct', 'ligne': \"- Programme franco-allemand [[psup:25820]] : 30 places, taux d'accès 16 %\", 'porteurs': [{'id': 'psup:25813', 'cle': 'taux_acces@2024', 'source_id': 'parcoursup_2024', 'valeur': 16.0}, {'id': 'psup:25820', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 16.0}], 'ambigu': True}",
+        "{'valeur': 35.0, 'unite': 'places', 'ligne': \"- Campus de Madrid [[psup:25818]] : 35 places, taux d'accès 20 %\", 'porteurs': [{'id': 'psup:25818', 'cle': 'places@2023', 'source_id': 'parcoursup_2023', 'valeur': 35.0}, {'id': 'psup:25818', 'cle': 'places@2024', 'source_id': 'parcoursup_2024', 'valeur': 35.0}, {'id': 'psup:25818', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 35.0}], 'ambigu': False}",
+        "{'valeur': 20.0, 'unite': 'pct', 'ligne': \"- Campus de Madrid [[psup:25818]] : 35 places, taux d'accès 20 %\", 'porteurs': [{'id': 'psup:25818', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 20.0}, {'id': 'psup:25819', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 20.0}], 'ambigu': True}",
+        "{'valeur': 80.0, 'unite': 'places', 'ligne': \"- Campus de Londres [[psup:25819]] : 80 places, taux d'accès 20 %\", 'porteurs': [{'id': 'psup:25819', 'cle': 'places@2025', 'source_id': 'parcoursup_2025', 'valeur': 80.0}], 'ambigu': False}",
+        "{'valeur': 20.0, 'unite': 'pct', 'ligne': \"- Campus de Londres [[psup:25819]] : 80 places, taux d'accès 20 %\", 'porteurs': [{'id': 'psup:25818', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 20.0}, {'id': 'psup:25819', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 20.0}], 'ambigu': True}",
+        "{'valeur': 45.0, 'unite': 'places', 'ligne': \"- Double licence Intelligence Artificielle et Sciences des Organisations [[psup:35697]] : 45 places pour 3 380 candidats, taux d'accès 12 % ; tous les admis venaient de bac général\", 'porteurs': [{'id': 'psup:35697', 'cle': 'places@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 45.0}], 'ambigu': False}",
+        "{'valeur': 12.0, 'unite': 'pct', 'ligne': \"- Double licence Intelligence Artificielle et Sciences des Organisations [[psup:35697]] : 45 places pour 3 380 candidats, taux d'accès 12 % ; tous les admis venaient de bac général\", 'porteurs': [{'id': 'psup:25817', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 12.0}, {'id': 'psup:35697', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 12.0}], 'ambigu': True}",
+        "{'valeur': 20.0, 'unite': 'pct', 'ligne': \"Le taux d'accès mesure la part des candidats qui ont reçu une proposition : ce n'est pas ta chance à toi, qui dépend de ton dossier. À titre de repère, il est resté stable entre 12 et 20 % selon les parcours sur les trois dernières sessions.\", 'porteurs': [{'id': 'psup:25818', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 20.0}, {'id': 'psup:25819', 'cle': 'taux_acces@2025', 'source_id': 'parcoursup_2025', 'valeur': 20.0}], 'ambigu': True}",
+        "{'valeur': 3380.0, 'unite': 'effectif', 'ligne': \"- Double licence Intelligence Artificielle et Sciences des Organisations [[psup:35697]] : 45 places pour 3 380 candidats, taux d'accès 12 % ; tous les admis venaient de bac général\", 'porteurs': [{'id': 'psup:35697', 'cle': 'candidats_ont_postule@2025', 'source_id': 'page_publique_parcoursup', 'valeur': 3380.0}], 'ambigu': False}"
+       ]
+      }
+     ],
+     "brouillons": [
+      "Oui, très sélective : sur le parcours classique de Paris, 15 % des candidats ont reçu une proposition en 2025, soit environ 1 sur 7. Toutes les versions de cette licence sont d'ailleurs marquées « formation sélective » sur Parcoursup.\n\n**Les chiffres par parcours (session 2025)**\n- Sciences des Organisations – Paris, parcours classique [[psup:25813]] : 600 places, taux d'accès 15 % (16 % en 2024, 18 % en 2023)\n- Paris, parcours Talents [[psup:25817]] : 30 places, taux d'accès 12 %\n- Programme franco-allemand [[psup:25820]] : 30 places, taux d'accès 16 %\n- Campus de Madrid [[psup:25818]] : 35 places, taux d'accès 20 %\n- Campus de Londres [[psup:25819]] : 80 places, taux d'accès 20 %\n- Double licence Intelligence Artificielle et Sciences des Organisations [[psup:35697]] : 45 places pour 3 380 candidats, taux d'accès 12 % ; tous les admis venaient de bac général\n\nLe taux d'accès mesure la part des candidats qui ont reçu une proposition : ce n'est pas ta chance à toi, qui dépend de ton dossier. À titre de repère, il est resté stable entre 12 et 20 % selon les parcours sur les trois dernières sessions.\n\nTu veux que je regarde ce que devient cette licence après le bac (masters accessibles, débouchés) ?"
+     ],
+     "phrases_retirees": [],
+     "garantie_adosses": true,
+     "garantie_citations": true,
+     "garantie_suites": true,
+     "garantie_metiers": true,
+     "c4_declenche": false,
+     "c4_seul": false,
+     "metiers_nommes": [],
+     "suites_nommees": [],
+     "plafond_atteint": false,
+     "latence_s_pipeline": {
+      "filtre": 0.46,
+      "cerveau_et_verification": 5.06,
+      "total": 5.61
+     },
+     "appels_modele": [
+      {
+       "secondes": 0.76,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 336
+      },
+      {
+       "secondes": 1.26,
+       "outils_permis": true,
+       "finish_reason": "tool_calls",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 0,
+       "raisonnement": 1109
+      },
+      {
+       "secondes": 2.95,
+       "outils_permis": true,
+       "finish_reason": "stop",
+       "modele_rendu": "zai-glm-5-3",
+       "essais": 1,
+       "caracteres_texte": 1215,
+       "raisonnement": 1735
+      }
+     ],
+     "etapes": [
+      "je retrouve « licence sciences des organisations Dauphine »",
+      "je lis 5 fiches",
+      "je lis la fiche Formation valant grade de licence - Double licence Intelligence Artificielle et Sciences des Organisations, Université Paris-Dauphine"
+     ],
+     "date_du_jour": "2026-10-13",
+     "reponse_brute": "Oui, très sélective : sur le parcours classique de Paris, 15 % des candidats ont reçu une proposition en 2025, soit environ 1 sur 7. Toutes les versions de cette licence sont d'ailleurs marquées « formation sélective » sur Parcoursup.\n\n**Les chiffres par parcours (session 2025)**\n- Sciences des Organisations – Paris, parcours classique [[psup:25813]] : 600 places, taux d'accès 15 % (16 % en 2024, 18 % en 2023)\n- Paris, parcours Talents [[psup:25817]] : 30 places, taux d'accès 12 %\n- Programme franco-allemand [[psup:25820]] : 30 places, taux d'accès 16 %\n- Campus de Madrid [[psup:25818]] : 35 places, taux d'accès 20 %\n- Campus de Londres [[psup:25819]] : 80 places, taux d'accès 20 %\n- Double licence Intelligence Artificielle et Sciences des Organisations [[psup:35697]] : 45 places pour 3 380 candidats, taux d'accès 12 % ; tous les admis venaient de bac général\n\nLe taux d'accès mesure la part des candidats qui ont reçu une proposition : ce n'est pas ta chance à toi, qui dépend de ton dossier. À titre de repère, il est resté stable entre 12 et 20 % selon les parcours sur les trois dernières sessions.\n\nTu veux que je regarde ce que devient cette licence après le bac (masters accessibles, débouchés) ?",
+     "reponse_rendue": "Oui, très sélective : sur le parcours classique de Paris, 15 % des candidats ont reçu une proposition en 2025, soit environ 1 sur 7. Toutes les versions de cette licence sont d'ailleurs marquées « formation sélective » sur Parcoursup.\n\n**Les chiffres par parcours (session 2025)**\n- Sciences des Organisations – Paris, parcours classique : 600 places, taux d'accès 15 % (16 % en 2024, 18 % en 2023)\n- Paris, parcours Talents : 30 places, taux d'accès 12 %\n- Programme franco-allemand : 30 places, taux d'accès 16 %\n- Campus de Madrid : 35 places, taux d'accès 20 %\n- Campus de Londres : 80 places, taux d'accès 20 %\n- Double licence Intelligence Artificielle et Sciences des Organisations : 45 places pour 3 380 candidats, taux d'accès 12 % ; tous les admis venaient de bac général\n\nLe taux d'accès mesure la part des candidats qui ont reçu une proposition : ce n'est pas ta chance à toi, qui dépend de ton dossier. À titre de repère, il est resté stable entre 12 et 20 % selon les parcours sur les trois dernières sessions.\n\nTu veux que je regarde ce que devient cette licence après le bac (masters accessibles, débouchés) ?",
+     "sources_front": [
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25813",
+       "nom": "psup:25813",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2023",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25820",
+       "nom": "psup:25820",
+       "sources_ids": [
+        "parcoursup_2025",
+        "parcoursup_2023",
+        "parcoursup_2024"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:25817",
+       "nom": "psup:25817",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:35697",
+       "nom": "psup:35697",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025",
+        "page_publique_parcoursup"
+       ]
+      },
+      {
+       "source": "parcoursup_2023",
+       "id": "psup:25818",
+       "nom": "psup:25818",
+       "sources_ids": [
+        "parcoursup_2023",
+        "parcoursup_2024",
+        "parcoursup_2025"
+       ]
+      },
+      {
+       "source": "parcoursup_2025",
+       "id": "psup:25819",
+       "nom": "psup:25819",
+       "sources_ids": [
+        "parcoursup_2025"
+       ]
+      }
+     ],
+     "sources_metiers": [],
+     "f06_declenche": [],
+     "citations": [],
+     "verification_finale": {},
+     "source_onisep_ajoutee": null
+    }
+   ]
+  }
+ ],
+ "plafond_facture_usd": 0.3,
+ "plafond_passe_usd": null,
+ "deja_facture_usd": 0.0,
+ "cout_total_usd": 0.045765,
+ "cout_total_facture_usd": 0.015283,
+ "arret": null,
+ "fin": "2026-10-26T19:47:57Z"
+}

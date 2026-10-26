@@ -87,7 +87,10 @@ def test_d1_masters_sans_ligne_portent_leur_cause_mesuree():
         raisons = dict(con.execute("SELECT v.raison, count(*) FROM valeur v JOIN formation f ON f.id = v.id WHERE "
                                    "f.type = 'master' AND v.champ = 'insertion' AND v.statut = 'non_disponible' "
                                    "GROUP BY 1").fetchall())
-    assert raisons == {fil.RAISONS_MASTER["mention_absente"]: 23, fil.RAISONS_MASTER["etablissement_absent"]: 4}
+    # Lot 1 éco-gestion : les 1 237 masters éco = 1 111 rattachements InserSup + 119 mentions absentes + 7 établissements
+    # absents. Les 1 111 étaient « en relecture » (cachés) jusqu'à la décision de Matteo 13521 (26/10, section 6 de
+    # RELECTURE-lot1.md validée) ; mesuré le 26/10 sur la base 2389eda134b9 : 0 en relecture, leur insertion est rendue.
+    assert raisons == {fil.RAISONS_MASTER["mention_absente"]: 23 + 119, fil.RAISONS_MASTER["etablissement_absent"]: 4 + 7}
 
 
 @SANS_BASE
