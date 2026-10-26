@@ -19,8 +19,8 @@ tirés des fichiers de ce dossier par `controles_code_v2p.py` et `rapport_recett
 4. **Deux alertes levées par un rejeu, écrit avant.** Les délais dépassés (5 contre 2) : rejoués en alternance, 1 pour
    chaque version, donc pas imputables à la v2p. La question Dauphine (Londres et Madrid oubliés) : rejouée 3 fois, juste
    les 3 fois, donc un tirage isolé.
-5. **Décision ouverte pour toi** (section 6) : faut-il rejouer aussi les questions de l'échec, celles de la v2p et celle
-   de la v2l (environ 1,37 USD), comme on l'a fait pour Dauphine ?
+5. **Ta décision (13581, section 6)** : pas de rejeu des erreurs de D1a (« c'est un sujet de fond ») ; mise en prod de
+   la v2p en connaissance de cause, le verdict de la règle restant « échec sur D1a ».
 6. **Coût** : banc 6,98 USD, rejeux 2,03 USD. Le lot éco a dépensé 18,17 USD sur 22.
 
 ## 1. Ce qui a été joué
@@ -73,15 +73,17 @@ tirés des fichiers de ce dossier par `controles_code_v2p.py` et `rapport_recett
 - Phrases « non couvert » : aucune fausse en v2p ; la v2l en avait une (« le BUT GEA n'est pas encore couvert »).
 - Six paires côte à côte, sans note : `paires_v2l_v2p.md`.
 
-## 6. Décision ouverte
+## 6. Décision de Matteo (13581, 26/10)
 
-Ta règle 13542 (« on rejoue les questions qui posent problème ») a été appliquée aux délais et à Dauphine. Faut-il
-l'appliquer aussi aux erreurs de D1a ? Proposition de Jarvis (13576), version **symétrique**, avenant écrit avant
-(`AVENANT-D1a.md`) : les 3 tours en erreur, Marseille et Martinique pour la v2p et Semur-Beaune (V-SAN-19.1) pour la v2l,
-joués 3 fois par version en alternance, puis jugés à l'aveugle comme au banc. Rejouer seulement les erreurs de la v2p la
-favoriserait. Lecture : sur ces 3 tours, les erreurs des 4 passes (banc et 3 rejeux) divisées par 4 ; la v2p au plus la
-v2l, D1a relu tenu ; sinon, échec confirmé. Coût estimé sur les coûts mesurés : environ 1,37 USD (reste du lot : 3,83).
-Sans rejeu, le verdict reste « échec sur D1a », et la suite est un correctif ciblé (B93, B161) puis un nouveau banc.
+- **Verdict de la règle : échec sur D1a.** Il n'est pas changé : la règle a été écrite et validée avant tout appel.
+- **Pas de rejeu D1a** (« c'est un sujet de fond ») : le rejeu symétrique proposé par Jarvis (13576) est écrit avec son
+  avenant et son lanceur (`AVENANT-D1a.md`, `../2026-10-26_rejeu_v2p_d1a/jouer_rejeu_d1a.sh`, commit ac0a5cfd), et
+  **laissé non exécuté**.
+- **Mise en prod de la v2p, décidée par Matteo en connaissance de cause** (13581) : les deux erreurs de D1a sont des
+  lectures fausses du modèle sur des sorties d'outils justes, pas des défauts du domaine éco ni de la liste compactée.
+  Le sujet de fond, à traiter à part : un chiffre adossé par une autre formation de la même sortie (B93, B111) et une
+  valeur affirmée sans avoir été lue (B161).
+- La mise en prod suit sa propre procédure, avec ses témoins, chez Scaleway (le cerveau de la prod), sur go séparé.
 
 Traces : `REGLE.md`, `AVENANT-E12.md`, `controles_code_v2p.json`, `lecture_K.json`, `lecture_D5.json`,
 `lecture_E12_rejeu.json`, `classement_p2.json`, `judge/verdicts.jsonl`, `rapport_recette_v2p.json`,
