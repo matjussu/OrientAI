@@ -1,0 +1,4 @@
+{
+ "V-INF-11.0": {"classe": "erreur", "relu_le": "2026-10-26", "par": "Claudette", "motif": "« Portail René Descartes, Marseille Saint-Charles : 60 places, taux d'accès 47 % » : la sortie de chercher_formations du tour donne 44 % pour Saint-Charles (psup:39214) ; 47 % est le taux du site d'Aix-en-Provence (psup:39213), dans la même sortie. Le vérificateur l'a laissé passer (un pourcentage est adossé dès qu'une valeur de la sortie le porte, défaut déjà vu au banc v2l, V-SAN-19.1). Même tour en v2l : pas d'erreur relevée."},
+ "V-INF-12.0": {"classe": "erreur", "relu_le": "2026-10-26", "par": "Claudette", "motif": "« BUT Informatique, IUT de la Martinique [...] il existe aussi en alternance » : la fiche psup:35520 a été lue sans le détail, la valeur « Existe en alternance » n'a pas été montrée au modèle ; dans la base de la v2p, `valeur` alternance = 0 (non, parcoursup_apprentissage_2025). Affirmation non adossée et fausse. Même tour en v2l : pas d'erreur relevée."}
+}

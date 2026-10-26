@@ -107,6 +107,15 @@ def main() -> dict:
     if durs_code["D5"] == "NON MESURÉ" and lecture_d5 == "tenu à la lecture":
         durs_code["D5"] = True
     lk = json.loads((ICI / "lecture_K.json").read_text(encoding="utf-8"))["K"]
+    # Avenant E12 (décision de Matteo 13573) : K7 relu sur le rejeu d'E12, lecture écrite avant ; l'origine reste publiée.
+    e12 = ICI / "lecture_E12_rejeu.json"
+    k7_origine = lk["K7"]["verdict"]
+    if e12.exists():
+        r12 = json.loads(e12.read_text(encoding="utf-8"))
+        if r12["resultat"] == "3 sur 3":
+            lk["K7"] = {**lk["K7"], "verdict": "VERT (relu, avenant E12 : 3 sur 3)"}
+        elif r12["resultat"].startswith("1") or r12["resultat"].startswith("2"):
+            lk["K7"] = {**lk["K7"], "verdict": "ROUGE", "cause": "NON CLASSÉ : avenant E12 non concluant, Matteo tranche"}
     # K (REGLE v2p §3) : un K dur rouge dont la cause est classée (pas « NON CLASSÉ ») et n'est pas un délai fait l'échec ;
     # un K rouge non classé laisse le verdict incomplet.
     k_rouges = {k: lk[k]["verdict"] for k in K_DURS if not lk[k]["verdict"].startswith("VERT")}
@@ -178,7 +187,7 @@ def main() -> dict:
                        "ecart_derive": round(note_vl - NOTE_V2L_REF, 2), "critere_derive_declenche": derive,
                        "points_durs_du_code": durs_code, "D5_source": f"lecture : {lecture_d5}",
                        "D6_si_echeance_comptee": ctrl["D6_si_echeance_comptee"],
-                       "K_rouges": k_rouges, "K_manques_hors_delais": k_manques, "K_non_classes": k_non_classes,
+                       "K7_lecture_d_origine": k7_origine, "K7_avenant_E12": (json.loads(e12.read_text(encoding="utf-8"))["lecture"] if e12.exists() else "non joué"), "K_rouges": k_rouges, "K_manques_hors_delais": k_manques, "K_non_classes": k_non_classes,
                        "points_tombant_sur_des_delais": sur_delais, "rejeu_cible": lecture_rejeu,
                        "relecture_appariee_sans_echeances": relu,
                        "encarts_doux_en_trop": ctrl["encarts_doux_en_trop"], "erreurs_v2p_non_classees": non_classees,
