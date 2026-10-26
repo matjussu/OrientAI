@@ -150,7 +150,9 @@ médiane v2l 33,8 s), 10 min pour le lot v2, 15 min pour le banc éco, plus le j
 
 ## 7. Déroulé
 
-1. Go de Jarvis (relecture de ce texte) et de Matteo.
+1. Go : Matteo 13470 (b) (banc complet, budget du lot 22 USD) ; passage chez Mistral à 9,00 USD, décision de Jarvis
+   relayée à Matteo (13484). Texte relu et validé par Jarvis le 26/10 (relecture de f8288b4c), avec l'amendement du
+   seuil disque (point 3).
 2. Copie de ce texte dans `results/multiversion/<date du go>_recette_v2n/REGLE.md`, références copiées à l'octet
    (v2l vertical et lot_v2, ChatGPT, cartes S), lanceur du banc éco dans le tag (celui de l'éclaireur, sorties dans le
    tag, réserve 0,27), commit et push AVANT le premier appel.
@@ -159,6 +161,11 @@ médiane v2l 33,8 s), 10 min pour le lot v2, 15 min pour le banc éco, plus le j
    ORIENTIA_V2_VERSION=v2n ORIENTIA_DATE_FIGEE=2026-10-13` (aucune variable Railway modifiée : lecture seule) :
    témoin `choix()` d'abord ; banc éco (plafond 9,00) ; puis vertical et lot v2 par `python -m src.eval.multiversion
    run --version v2n --tag <tag> --plafond-mistral <9,00 moins le facturé du banc éco> --reserve-mistral 0.27`.
-   Avant : aucune `ORIENTIA_SABOTAGE_*` ni `ORIENTIA_GATES_LEVES` dans l'environnement ; disque C: au-dessus de 15 Go.
+   Avant : aucune `ORIENTIA_SABOTAGE_*` ni `ORIENTIA_GATES_LEVES` dans l'environnement.
+   **Seuil disque (amendement de Jarvis du 26/10)** : pour la génération, qui n'écrit que des JSONL de quelques Mo,
+   C: au-dessus de **10 Go**, mesuré avant le premier appel et à la fin de chaque banc ; sous 10, stop et Jarvis
+   prévenu. Le seuil de 15 Go reste dur pour une suite complète ou une construction de base, toujours avec le même
+   `--basetemp`. Mesure qui le fonde (26/10, 12h17) : pytest a vidé son `--basetemp` de 8,7 Go au démarrage d'une passe,
+   et le C: est resté à 11,78 Go avant et après (l'espace est rendu au disque WSL, pas à Windows).
 4. Contrôles gratuits : D2 à D7, K, (b), (e), (f), (g) sur le code et les traces ; `lecture_K.json` commité.
 5. **STOP AVANT LE JUGE** : rapport des contrôles à Jarvis ; le juge ne passe que sur son feu vert.
