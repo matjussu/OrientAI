@@ -1,0 +1,9 @@
+Contrôle à sec du 27/10 : vraie ligne v2p du 26/10 (avant B172 et B174), attendu ROUGE
+ROUGE ['clé garde_rendu absente : le code de B174 ne sert pas', 'appel Scaleway 0 : premier_octet_s = None', 'appel Scaleway 0 : silence_max_s = None', 'appel Scaleway 1 : premier_octet_s = None', 'appel Scaleway 1 : silence_max_s = None', 'appel Scaleway 2 : premier_octet_s = None', 'appel Scaleway 2 : silence_max_s = None', 'appel Scaleway 3 : premier_octet_s = None', 'appel Scaleway 3 : silence_max_s = None']
+Même ligne complétée comme le code neuf l'écrit, attendu VERT
+VERT []
+Un silence de 15,2 s sur le 1er appel, attendu ROUGE
+ROUGE ['appel Scaleway 0 : silence_max_s = 15.2']
+`sante` sur la prod du 27/10 au soir (code d'avant B172), attendu ROUGE
+{"actif": "scaleway", "modele": "glm-5.3", "serveur": "https://api.scaleway.ai", "secours": {"fournisseur": "mistral", "modele": "zai-glm-5-3", "serveur": "https://api.eu.mistral.ai"}, "demande": "scaleway", "anomalie": null, "sabotage": null}
+ROUGE : silence_s None (attendu 15.0), actif 'scaleway', sabotage None

@@ -293,6 +293,21 @@ les défauts connus de la v2l. PR #286 (lot vitesse 1) : contenue dans la fusion
 |---|---|---|---|
 | B162 | Témoin de prod textuel sur un chiffre : faux rouge quand la réponse l'écrit en fraction | Témoins de prod de la v2p (26/10, `results/demo/2026-10-26-v2p-prod-temoins/tours.json`) : la 3e question (master MBFA à Nanterre) exigeait la chaîne « 70 » ; la réponse écrit « 7 diplômés sur 10 » (forme de la v2), chiffres tous justes contre la base (60,94, 70,31, 67,19, 64 sortants, 32 poursuivants, 2 760 €). ROUGE de l'instrument, retour arrière non joué (signalé à Jarvis). | Un témoin de chiffre accepte la valeur et ses formes rendues (pourcentage arrondi, fraction « n sur d » de la table de rendu) ; contrôle du contrôle : la réponse réelle du 26/10 verte, la même avec « 6 sur 10 » rouge. |
 
+## Filets de fiabilité B172 et B174 (27/10)
+
+Ordre 2026-10-27-1515 (Jarvis), branche `fix/filets-fiabilite`, procédure `docs/prod/PROCEDURE-prod-filets.md`, mesures
+`docs/fiabilite/b174/MESURE.md` et `docs/fiabilite/b172/MESURE.md`. B172 et B174 (section « Lot vitesse 2 », PR #292)
+sont livrés par ce lot, code seul dans `src/api`, `src_v2_sha` inchangé. Plage de numéros : B175 à B179, sur celle du lot
+vitesse 2.
+
+| # | Sujet | Mesure | Proposition |
+|---|---|---|---|
+| B175 | La mémoire de la conversation garde le texte que la garde a refusé | `src/v2/pipeline.py` (`etat.historique`) enregistre la réponse du modèle avant le rendu : sur V-SAN-11.1 (banc v2q du 27/10), le tour suivant aurait relu le raisonnement et les liens inventés, que l'élève n'a pas vus. Non mesuré sur un 2e tour. | Enregistrer dans l'historique le texte servi, pas celui du modèle ; touche `src/v2`, donc avec la prochaine version. |
+| B176 | Un bloc « Sources » écrit par le modèle, seul dans le texte, passe la garde | B174 n'arrête que plus d'un en-tête : sur les 2 336 réponses d'octobre, le code en écrit au plus un, en fin de texte ; un bloc du modèle sans bloc du code n'est pas distingué. Non observé. | Comparer chaque ligne du bloc aux sources rendues par les outils du tour (`sources_procedures`, `sources_metiers`) ; une ligne inconnue refuse le texte. |
+| B177 | Les bancs ne passent pas par la garde de rendu | Le lanceur (`src/eval/multiversion`) lit la réponse du pipeline, pas celle de la route : un banc compte encore les balises que l'élève ne verrait pas (`docs/fiabilite/b174/MESURE.md`, limite 1). | Appliquer `garde_rendu.appliquer` dans le lanceur, et compter à part les tours remplacés. |
+| B178 | Latence d'un vrai tour en flux non mesurée | B172 fait passer chaque appel à Scaleway en flux ; établi : même forme de réponse (sonde du 27/10, 2 appels) ; pas la durée d'un tour complet. | Témoins après déploiement (procédure, section 3.5), contre les témoins v2p du 26/10. |
+| B179 | Arrêt de Scaleway en cours de flux : la demande est rejouée entière chez Mistral | `FournisseurMuet` vaut aussi après des octets ; les octets reçus sont perdus et Mistral repart de zéro avec le reste du délai. Une panne qui écrit plus d'un octet par 15 s n'est pas couverte (reste sous P1). Non observé. | Mesurer sur le journal par appel (`premier_octet_s`, `silence_max_s`, `echec`) après un mois de prod avant de changer quoi que ce soit. |
+
 ## Lot L0 de la couverture totale (27/10)
 
 Ordre 2026-10-27-0900, décisions de Matteo 13615-13616 (plan par type, trois trains) et 13619 (quatre domaines
