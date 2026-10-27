@@ -42,5 +42,10 @@
   "motif": "tables alignées sur la base L4 : doubles_licences.csv (2 doubles neufs, à relire) et liste L3 (statut des CPGE littéraires lu dans leur ligne d'inclusion, validée en 13655) ; aucun rangement ne change (un double absent de la table et un double « a_relire » sont rangés de même)",
   "attendu": "les 41 077 faits de la passe 2 (a8cf265ea165) à l'identique, 0 neuf ; contrôles verts sans geste",
   "mesure": "base a0c0e2320fa1 acceptée sans geste (5 min 05, 3,4 Go de pic) : contre la passe 2 41077 -> 41077, neufs 0, absents 0, changés 0 ; docs/v2/mesures/diff_bases.py : 18 tables comparées, seule la ligne « entrees » de meta diffère (empreintes des tables) ; installée dans data/processed du worktree"
+ },
+ "passe_4": {
+  "motif": "affichage des CPGE littéraires validé en 13655 : lignes d'affiche_comme.csv des groupes NSF 130 (lettres_com), 120 et 126 (sciences_humaines), qui ne portent que ces 136 CPGE (mesure du 27/10) ; ma recopie de 13655 avait validé leur rangement, pas leur affichage",
+  "attendu": "les 41 077 faits de la passe 3 à l'identique, 0 neuf ; seuls changent les liens et noeuds d'affichage des trois groupes (diff_bases.py) ; les 136 CPGE reçoivent un bloc de domaine",
+  "mesure": "à remplir"
  }
 }

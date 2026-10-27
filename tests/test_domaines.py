@@ -224,6 +224,11 @@ def test_aucun_secondaire_ne_repete_un_principal():
     for liste in ("l3_perimetre.csv", "l4_perimetre.csv"):
         with (RACINE / "data/reference/domaines" / liste).open(encoding="utf-8") as fh:
             a_relire |= {x["id"] for x in csv.DictReader(fh, delimiter=";") if x["statut_affichage"] == "propose"}
+    # Sauf une fiche qu'un principal supplémentaire validé affiche déjà (13655 : la licence Sciences et technologies est
+    # aussi en maths, doubles neufs compris) : filières lues dans la table, jamais tapées.
+    with (RACINE / "data/reference/domaines/principal_supplementaire.csv").open(encoding="utf-8") as fh:
+        sup = [x["filiere"] for x in csv.DictReader(fh, delimiter=";") if x["statut"] == "valide"]
+    a_relire -= {r[0] for r in con.execute("SELECT id FROM formation WHERE filiere IN (%s)" % ",".join("?" * len(sup)), sup)}
     assert len(blocs) == len(ids) and {i for i, b in blocs.items() if not b} == a_relire
     for b in blocs.values():
         if b:

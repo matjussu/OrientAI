@@ -116,6 +116,17 @@ Elles gardent leur type et leur rangement validé (règles « autre » de regles
 
 Réponse : ok / non.
 
+## 6 bis. Doubles neufs : 2
+
+Entrés avec les licences Sciences et technologies tranchées en 13655. Le rangement refuse un principal supplémentaire sur une double : ils restent rangés par la mention de leur fiche, proposés, jusqu'à ta réponse.
+
+| id | intitule | reco |
+|---|---|---|
+| psup:19206 | Double licence - Sciences et technologies / Musicologie - Physique et musicologie | double Sciences et technologies + Musicologie : deux principaux, sans le principal supplémentaire (maths) de la licence Sciences et technologies |
+| psup:28459 | Double licence - SCIENCES - MUSICOLOGIE | à trancher |
+
+Réponse : ok / autre.
+
 ## 7. Constats sans décision (BACKLOG)
 
 - Suite et métiers : aucun lien pour les types du lot (complétude, `mesures/completude_l4.json`) ; métiers par la table de correspondance Onisep des spécialités, chaînes de procédure (droit, travail social, écoles d'art, IEP).
