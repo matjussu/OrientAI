@@ -1,0 +1,50 @@
+== v2l vertical 13/10 (tours sûrs : 56, temps du cerveau 2098 s)
+  premier appel de recherche : 52 (16% du temps) ; évident en entier 22 (4.3% du temps), partiel 18, non 12 ; appels « profil seul » 3 (4.5%)
+  appels de recherche suivants : dépendant (lectures seules) 29 (5.7% du temps), dépendant 15 (4.1% du temps), relance 14 (3.3% du temps), indépendant 9 (5.5% du temps)
+== v2l lot_v2 13/10 (tours sûrs : 37, temps du cerveau 358 s)
+  premier appel de recherche : 32 (28% du temps) ; évident en entier 2 (1.5% du temps), partiel 1, non 29 ; appels « profil seul » 5 (7.2%)
+  appels de recherche suivants : dépendant (lectures seules) 6 (4.1% du temps), dépendant 0 (0.0% du temps), relance 1 (0.5% du temps), indépendant 0 (0.0% du temps)
+== v2n vertical 26/10 (tours sûrs : 56, temps du cerveau 2439 s)
+  premier appel de recherche : 54 (14% du temps) ; évident en entier 18 (5.5% du temps), partiel 21, non 15 ; appels « profil seul » 5 (4.8%)
+  appels de recherche suivants : dépendant (lectures seules) 31 (6.7% du temps), dépendant 9 (1.4% du temps), relance 12 (6.0% du temps), indépendant 8 (2.4% du temps)
+== v2n lot_v2 26/10 (tours sûrs : 38, temps du cerveau 661 s)
+  premier appel de recherche : 29 (30% du temps) ; évident en entier 3 (2.4% du temps), partiel 1, non 25 ; appels « profil seul » 7 (7.0%)
+  appels de recherche suivants : dépendant (lectures seules) 8 (2.9% du temps), dépendant 0 (0.0% du temps), relance 0 (0.0% du temps), indépendant 0 (0.0% du temps)
+== v2o vertical 26/10 (tours sûrs : 50, temps du cerveau 2506 s)
+  premier appel de recherche : 48 (17% du temps) ; évident en entier 14 (4.4% du temps), partiel 19, non 15 ; appels « profil seul » 4 (1.6%)
+  appels de recherche suivants : dépendant (lectures seules) 23 (4.9% du temps), dépendant 9 (2.7% du temps), relance 8 (0.9% du temps), indépendant 6 (3.2% du temps)
+== rejeu v2l 26/10 (tours sûrs : 14, temps du cerveau 1079 s)
+  premier appel de recherche : 14 (9% du temps) ; évident en entier 5 (2.6% du temps), partiel 6, non 3 ; appels « profil seul » 1 (4.0%)
+  appels de recherche suivants : dépendant (lectures seules) 8 (6.0% du temps), dépendant 3 (1.6% du temps), relance 8 (22.4% du temps), indépendant 2 (7.9% du temps)
+== rejeu v2o 26/10 (tours sûrs : 11, temps du cerveau 825 s)
+  premier appel de recherche : 11 (19% du temps) ; évident en entier 3 (2.8% du temps), partiel 5, non 3 ; appels « profil seul » 0 (0.0%)
+  appels de recherche suivants : dépendant (lectures seules) 5 (5.5% du temps), dépendant 3 (11.5% du temps), relance 6 (9.8% du temps), indépendant 0 (0.0% du temps)
+
+== TOUS LES BANCS (tours sûrs : 262, temps du cerveau 9966 s)
+  premier appel : 240 ; évident en entier 67 (28%, 4.1% du temps) ; partiel 71 ; non 102
+  suivants : dépendant (lectures seules) 110 (5.5% du temps), dépendant 39 (3.0% du temps), relance 49 (5.6% du temps), indépendant 25 (3.4% du temps)
+  BORNE HAUTE « moins d'appels » (profil seul + premier évident + lectures dépendantes seules + indépendants) : 227 appels sur 846 (27%), 0.87 par tour ; 17% du temps du cerveau ; 25% de son entrée (12216 jetons d'entrée par appel retiré)
+  outils du premier appel, déductibles / non : chercher_connaissance 0/165, chercher_formations 76/28, chercher_masters 20/6, lire_fiche 12/1, lister_valeurs 0/1, metiers 19/16, suites 36/12, trouver_formation 55/19
+  motifs de non-déduction les plus fréquents : chercher_connaissance 165, trouver_formation.commune 12, suites.mention 12, chercher_formations.types 10, metiers.mention 10, metiers.metier 6, trouver_formation.types 5, chercher_formations.filieres 4, chercher_formations.departements 4, chercher_masters.departements 4, chercher_formations.domaines 4, chercher_formations.regions 2
+
+  10 premiers appels jugés évidents, tirés au hasard (relecture) :
+   - v2l vertical 13/10 V-MAT-01.0 : « je suis au lycée a Lyon, 17 de moyenne spé maths physique + maths expertes. MPSI ou MP2I au Parc ? j'aime bien l'info mais la physique aussi »
+     [["mettre_a_jour_profil", {"commune": "Lyon", "interets": ["informatique", "physique"], "moyenne": 17, "specialites": ["mathematiques", "physique_chimie", "maths_expertes"], "statut": "lyceen"}], ["trouver_formation", {"commune": "Lyon", "texte": "MP2I Parc", "types": ["cpge"]}], ["trouver_formation", {"commune": "Lyon", "texte": "MPSI Parc", "types": ["cpge"]}], ["suites", {"mention": "MP2I"}], ["suites", {"mention"
+   - v2n vertical 26/10 V-INF-15.0 : « Terminale a Montpellier, 16 de moyenne, maths expertes. Double licence maths-info, licence info classique ou BUT ? je veux garder la porte o »
+     [["mettre_a_jour_profil", {"commune": "Montpellier", "interets": ["mathématiques", "informatique", "école d'ingénieurs"], "moyenne": 16, "niveau_actuel": "terminale", "specialites": ["mathematiques", "maths_expertes"], "statut": "lyceen"}], ["chercher_formations", {"communes": ["Montpellier"], "filieres": ["Informatique"], "types": ["licence"]}], ["chercher_formations", {"communes": ["Montpellier"], "filieres": ["Inf
+   - v2l vertical 13/10 V-MAT-04.0 : « Terminale a Paris, bon dossier (16). Double licence maths-info a Paris Cité ou le portail maths-info, c'est quoi la différence et c'est lequ »
+     [["mettre_a_jour_profil", {"commune": "Paris", "moyenne": 16, "niveau_actuel": "terminale", "statut": "lyceen"}], ["trouver_formation", {"commune": "Paris", "texte": "double licence mathématiques informatique", "types": ["licence"]}], ["trouver_formation", {"commune": "Paris", "texte": "portail mathématiques informatique", "types": ["licence"]}]]
+   - rejeu v2l 26/10 V-INF-14.1 : « c'est quoi le salaire en sortie de MIAGE en général ? »
+     [["chercher_masters", {"limite": 30, "mention_contient": "MIAGE"}]]
+   - v2n vertical 26/10 V-INF-04.1 : « Et l'INSA ça coûte combien par an ? On n'a pas un gros budget. »
+     [["trouver_formation", {"texte": "INSA Toulouse", "types": ["ecole_ingenieur"]}], ["mettre_a_jour_profil", {"budget": "serre"}]]
+   - v2n vertical 26/10 V-SAN-08.1 : « l'ISRP c'est payant non ? combien ? »
+     [["lire_fiche", {"detail": true, "ids": ["psup:26071", "psup:26280", "psup:26458"]}]]
+   - v2l vertical 13/10 V-INF-16.0 : « slt je suis en terminale a Rodez, je voudrais faire de l'info mais rester pas trop loin de chez moi (je peux pas payer un appart a Toulouse) »
+     [["mettre_a_jour_profil", {"budget": "serre", "commune": "Rodez", "interets": ["informatique"], "niveau_actuel": "terminale", "pret_a_partir": false, "statut": "lyceen"}], ["chercher_formations", {"domaines": ["info"], "limite": 30, "pres_de": "{\"commune\": \"Rodez\", \"rayon_km\": 60}"}]]
+   - v2l vertical 13/10 V-INF-01.0 : « salut, je suis en terminale spé maths NSI a Clermont, j'ai 15 de moyenne. J'hésite entre le BUT info a Aubière et la licence maths-info de l »
+     [["mettre_a_jour_profil", {"commune": "Clermont-Ferrand", "moyenne": 15, "niveau_actuel": "terminale", "specialites": ["mathematiques", "nsi"], "statut": "lyceen"}], ["trouver_formation", {"commune": "Aubière", "texte": "BUT informatique", "types": ["but"]}], ["trouver_formation", {"commune": "Clermont-Ferrand", "texte": "licence mathématiques informatique", "types": ["licence"]}]]
+   - v2o vertical 26/10 V-SAN-08.1 : « l'ISRP c'est payant non ? combien ? »
+     [["lire_fiche", {"detail": true, "id": "psup:26280"}]]
+   - rejeu v2l 26/10 V-SAN-11.1 : « je peux faire une LAS maths a Nancy ? »
+     [["chercher_formations", {"communes": ["Nancy"], "limite": 50, "types": ["las"]}], ["chercher_formations", {"filieres": ["Mathématiques"], "limite": 50, "types": ["las"]}]]

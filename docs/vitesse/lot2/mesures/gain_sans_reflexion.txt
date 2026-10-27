@@ -1,0 +1,12 @@
+Hypothèse : un appel « choisir les recherches » sans réflexion dure 1.6 s (sonde du 26/10).
+ tours exacts Scaleway, durée ramenée à 1,6 s : 18 tours ; gain par tour médian 6.9 s (p90 42.9, max 53.1) ; soit 21% de la durée du tour en médiane ; temps total gagné 214 s sur 699 s (31%)
+ tours exacts Scaleway, temps de raisonnement retiré (raisonnement_s mesuré en flux) : 18 tours ; gain par tour médian 8.4 s (p90 45.1, max 55.7) ; soit 26% de la durée du tour en médiane ; temps total gagné 242 s sur 699 s (35%)
+   sortie des appels de recherche (jetons, quasi tout du raisonnement) : médiane 786, p90 3173, max 10008
+   coût des 18 tours au tarif affiché 1.985 EUR, dont raisonnement des appels de recherche 0.260 EUR (13%)
+ tours exacts Scaleway, « none » au premier appel seulement (raisonnement_s retiré) : 18 tours ; gain par tour médian 3.2 s (p90 11.4, max 38.7) ; soit 12% de la durée du tour en médiane ; temps total gagné 109 s sur 699 s (16%)
+   raison de fin du premier appel : 18 recherches, 0 rédactions directes (celles-là perdraient leur réflexion)
+   coût du raisonnement des premiers appels : 0.121 EUR, soit -6% du coût des 18 tours
+ tours exacts Scaleway, « none » tant que le modèle cherche, rédaction rejouée avec réflexion : 18 tours ; gain par tour médian 6.8 s (p90 43.5, max 54.1) ; soit 18% de la durée du tour en médiane ; temps total gagné 212 s sur 699 s (30%)
+   écart de coût de cette variante : +0.267 EUR sur 1.985 (+13%)
+ prod Scaleway 20/10 au 26/10, tours aboutis : 44 tours ; gain par tour médian 9.0 s (p90 41.4, max 71.6) ; soit 37% de la durée du tour en médiane ; temps total gagné 640 s sur 1423 s (45%)
+   tours en secours ou en erreur, non estimés : 6

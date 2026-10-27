@@ -1,0 +1,164 @@
+Sorties d'outils, 354 tours avec outils, bancs Mistral (commun.BANCS) ; jetons = caractères x 0.31.
+
+1. Par outil (sorties sans erreur) : total 2247 k jetons
+  lire_fiche                 299 sorties      1265 k jetons    56%  moyenne   4231 jetons
+  chercher_connaissance      312 sorties       349 k jetons    16%  moyenne   1118 jetons
+  suites                     122 sorties       195 k jetons     9%  moyenne   1596 jetons
+  chercher_formations        285 sorties       190 k jetons     8%  moyenne    667 jetons
+  chercher_masters            46 sorties       106 k jetons     5%  moyenne   2303 jetons
+  metiers                    108 sorties        61 k jetons     3%  moyenne    564 jetons
+  trouver_formation          139 sorties        59 k jetons     3%  moyenne    424 jetons
+  mettre_a_jour_profil       235 sorties        12 k jetons     1%  moyenne     51 jetons
+  lister_valeurs              12 sorties         8 k jetons     0%  moyenne    647 jetons
+  comparer                     4 sorties         3 k jetons     0%  moyenne    706 jetons
+  trouver_commune              1 sorties         0 k jetons     0%  moyenne    129 jetons
+
+1 bis. Entrée induite (tours au rattachement sûr) : chaque sortie compte autant de fois qu'il reste d'appels dans le tour ; total 2.80 M jetons, soit 26% de l'entrée du cerveau sur ces tours (10.95 M)
+  lire_fiche                                       1.48 M jetons    53%
+  chercher_connaissance                            0.46 M jetons    16%
+  chercher_formations                              0.28 M jetons    10%
+  (lignes déjà rendues plus tôt dans le tour)      0.24 M jetons     9%
+  chercher_masters                                 0.20 M jetons     7%
+  suites                                           0.17 M jetons     6%
+  trouver_formation                                0.11 M jetons     4%
+  metiers                                          0.08 M jetons     3%
+  mettre_a_jour_profil                             0.02 M jetons     1%
+  comparer                                         0.00 M jetons     0%
+  lister_valeurs                                   0.00 M jetons     0%
+
+2. lire_fiche (et comparer) : lignes de champ 1050 k jetons, reste 211 k
+  part de chaque morceau des lignes de champ : valeur 550 k (52%), provenance 148 k (14%), definition 253 k (24%), ne_dit_pas 98 k (9%)
+  ligne « Sources »                       123 k jetons
+  en-tête de fiche, hors lien              49 k jetons
+  lien « fiche officielle »                31 k jetons
+  phrase d'en-tête                          5 k jetons
+  autres lignes (comparer)                  2 k jetons
+  autres lignes                             1 k jetons
+
+  champ (libellé)                                                lignes k jetons dont déf.+ne dit pas chiffré repris   taux
+  Insertion professionnelle                                         638     46.8                 14.9       0      0  n. m.
+  Définition, formation non sélective avec un taux d'accès infér    128     44.3                  0.0       0      0  n. m.
+  Places                                                            724     41.9                 12.1     724    532  73.5%
+  Taux d'accès                                                      823     38.8                 13.9     793    629  79.3%
+  Répartition des admis, bac technologique                          701     36.5                 15.1     670    156  23.3%
+  Répartition des admis, bac professionnel                          701     36.5                 15.1     670    137  20.4%
+  Répartition des admis, bac général                                701     35.4                 15.1     670    165  24.6%
+  Candidats ayant postulé                                           701     34.6                 14.9     678    188  27.7%
+  Emploi salarié en France à 12 mois, chiffre national (toutes l    327     30.4                 15.8     327    123  37.6%
+  22 autres chiffres sur cette fiche (lire_fiche avec detail=tru    183     28.2                  0.0       0      0  n. m.
+  Diplômés qui poursuivent leurs études, chiffre national (toute    327     25.9                 10.4     327     21   6.4%
+  Diplômés sortis des études, chiffre national (toutes les forma    327     24.0                  9.6     327      9   2.8%
+  Fiche publique de la session en cours                             482     23.6                 12.1       0      0  n. m.
+  Candidats ayant pu recevoir une proposition d'admission           353     22.8                  9.4     340     12   3.5%
+  Pour qui (ministère, dossier de presse du 22/09/2026)             146     22.5                  0.0       0      0  n. m.
+  Candidats ayant choisi d'intégrer la formation                    353     21.8                  9.3     332     14   4.2%
+  Candidats classés par la formation                                353     21.4                  8.4     243      2   0.8%
+  Part mention très bien                                            353     19.8                  7.8     353     89  25.2%
+  Répartition des admis, autres diplômes                            353     19.5                  8.8     332     31   9.3%
+  Part mention bien                                                 353     19.2                  7.5     353    134  38.0%
+  Candidats en phase principale                                     353     18.4                  6.4     326      2   0.6%
+  Accès des terminales (general)                                    353     18.1                 11.7     353     59  16.7%
+  Accès des terminales (techno)                                     353     17.9                 11.7     353     73  20.7%
+  Accès des terminales (pro)                                        353     17.6                 11.7     353     42  11.9%
+  Part de boursiers                                                 353     16.7                  5.1     353    125  35.4%
+  Part mention très bien avec félicitations                         353     16.1                  8.7     353     47  13.3%
+  Existe en alternance                                              465     15.9                  9.1       0      0  n. m.
+  Part d'admis de la même académie                                  353     14.4                  7.8     353     69  19.5%
+  Part mention assez bien                                           353     13.4                  7.8     353    106  30.0%
+  Part de filles                                                    353     13.4                  2.1     353     77  21.8%
+  Part des admis dès l'ouverture de la phase principale             353     13.3                  4.4     353     83  23.5%
+  Part sans mention                                                 353     12.5                  7.5     353    116  32.9%
+  Permet de candidater en (fiche Parcoursup 2026)                   138     10.8                  0.0       0      0  n. m.
+  35 autres chiffres sur cette fiche (lire_fiche avec detail=tru     68     10.6                  0.0       0      0  n. m.
+  Passage en MMOPK, PASS et LAS ensemble                            146      9.5                  4.1     146     56  38.4%
+  Passage en MMOPK en 1 ou 2 ans                                    146      9.0                  3.9     146     91  62.3%
+  Part de néo-bacheliers                                            353      8.2                  2.7     353     92  26.1%
+  Coût                                                              166      7.7                  3.1       0      0  n. m.
+  Capacité d'accueil                                                122      7.7                  1.4     122     39  32.0%
+  Droits d'inscription annuels                                      214      7.4                  3.5     214    125  58.4%
+  54 autres chiffres sur cette fiche (lire_fiche avec detail=tru     45      7.4                  0.0       0      0  n. m.
+  Réforme 2027 de l'accès santé                                     146      6.9                  3.0       0      0  n. m.
+  Règles d'accès (deux candidatures), suite si on n'est pas admi    146      6.8                  0.0       0      0  n. m.
+  Taux de propositions d'admission parmi les classés                112      6.6                  1.0      19      5  26.3%
+  Nombre de candidatures lors de la campagne précédente             112      5.8                  1.5     111      0   0.0%
+  Taux de candidats classés                                         112      5.7                  1.0      19      5  26.3%
+  Rang du dernier appelé lors de la campagne précédente             112      5.6                  1.3       0      0  n. m.
+  Texte publié par la source                                        102      5.3                  1.7       0      0  n. m.
+  Insertion (InserSup, promotion 2024, METHODES INFORMATIQUES AP     24      4.9                  0.0       0      0  n. m.
+  21 autres chiffres sur cette fiche (lire_fiche avec detail=tru     31      4.8                  0.0       0      0  n. m.
+  CVEC                                                              192      4.7                  2.6     192    110  57.3%
+  Filières où cette formation permet de candidater                   33      4.1                  2.7       0      0  n. m.
+  Classe préparatoire                                                48      3.9                  0.0       0      0  n. m.
+  Page des places en 2e année, d'après la fiche Parcoursup           33      3.8                  2.1       0      0  n. m.
+  Propositions d'admission                                          129      3.4                  0.8     129     14  10.9%
+  Insertion (InserSup, promotion 2022, METHODES INFORMATIQUES AP     24      3.3                  0.0       0      0  n. m.
+  Part d'admis venant de licence professionnelle                    112      3.2                  0.7     112     13  11.6%
+  Part d'admis venant du même établissement                         112      3.1                  0.6     112     31  27.7%
+  Part d'admis venant de licence générale                           112      3.0                  0.6     112     26  23.2%
+  Frais de scolarité du cycle                                        82      2.9                  1.5      82     70  85.4%
+  Passage en MMOPK en 2 ans                                          33      2.6                  1.5      33      3   9.1%
+  Passage en MMOPK en 1 an                                           33      2.6                  1.5      33      3   9.1%
+  Part de femmes parmi les admis                                    112      2.6                  0.5     112     21  18.8%
+  20 autres chiffres sur cette fiche (lire_fiche avec detail=tru     15      2.3                  0.0       0      0  n. m.
+  Part d'admis venant de BUT                                        112      2.3                  0.4     112     17  15.2%
+  Passage en MMOPK publié par l'université                           33      2.1                  0.7       0      0  n. m.
+  Passage en kinesitherapie en 1 ou 2 ans (national)                 33      2.1                  0.8      33      4  12.1%
+  Insertion (InserJeunes, promotion cumul 2023-2024, BTS systeme     19      2.1                  0.0       0      0  n. m.
+  Passage en odontologie en 1 ou 2 ans (national)                    33      2.1                  0.8      33      3   9.1%
+  Passage en maieutique en 1 ou 2 ans (national)                     33      2.1                  0.8      33      2   6.1%
+  Passage en medecine en 1 ou 2 ans (national)                       33      2.1                  0.8      33      8  24.2%
+  Passage en pharmacie en 1 ou 2 ans (national)                      33      2.1                  0.8      33      4  12.1%
+  Admis                                                             112      2.0                  0.7     112     12  10.7%
+  Effectif national de la cohorte                                    33      1.8                  0.6      33      0   0.0%
+  Places en MMOPK publiées par l'université                          18      1.6                  0.8       0      0  n. m.
+  13 autres chiffres sur cette fiche (lire_fiche avec detail=tru     10      1.6                  0.0       0      0  n. m.
+  Insertion (InserSup, promotion 2024, METHODES INFORMATIQUES AP      8      1.6                  0.0       0      0  n. m.
+  Insertion (InserSup, promotion 2024, INFORMATIQUE, Aix-Marseil     13      1.6                  0.0       0      0  n. m.
+  Insertion (InserSup, promotion 2024, METHODES INFORMATIQUES AP      8      1.5                  0.0       0      0  n. m.
+  Places en kinesitherapie, toutes voies                             15      1.3                  0.3      15      2  13.3%
+  Places en odontologie, toutes voies                                15      1.3                  0.3      15      1   6.7%
+  Places en kinesitherapie, voie PASS                                15      1.3                  0.3      15      2  13.3%
+  Places en kinesitherapie, voie LAS                                 15      1.3                  0.3      15      2  13.3%
+  Places en maieutique, toutes voies                                 15      1.3                  0.3      15      1   6.7%
+  Places en pharmacie, toutes voies                                  15      1.3                  0.3      15      3  20.0%
+  Places en odontologie, passerelles                                 15      1.3                  0.3      15      1   6.7%
+  Places en medecine, toutes voies                                   15      1.3                  0.2      15      1   6.7%
+  Places en maieutique, passerelles                                  15      1.3                  0.3      15      1   6.7%
+  Places en odontologie, voie PASS                                   15      1.3                  0.2      15      1   6.7%
+  Places en pharmacie, passerelles                                   15      1.3                  0.2      15      1   6.7%
+  Places en maieutique, voie PASS                                    15      1.3                  0.2      15      1   6.7%
+  Places en medecine, passerelles                                    15      1.3                  0.2      15      1   6.7%
+  Places en odontologie, voie LAS                                    15      1.3                  0.2      15      1   6.7%
+  Places en pharmacie, voie PASS                                     15      1.3                  0.2      15      1   6.7%
+  Places en maieutique, voie LAS                                     15      1.3                  0.2      15      1   6.7%
+  Places en medecine, voie PASS                                      15      1.3                  0.2      15      1   6.7%
+  Places en pharmacie, voie LAS                                      15      1.3                  0.2      15      1   6.7%
+  Places en medecine, voie LAS                                       15      1.3                  0.2      15      1   6.7%
+  Gratuit en apprentissage (selon l'école)                           23      1.2                  0.8       0      0  n. m.
+  Frais de scolarité par an                                          28      1.2                  0.7      28     24  85.7%
+  Insertion (InserSup, promotion 2024, METHODES INFORMATIQUES AP      6      1.2                  0.0       0      0  n. m.
+  Insertion (InserSup, promotion 2024, METHODES INFORMATIQUES AP      6      1.1                  0.0       0      0  n. m.
+  Insertion (InserSup, promotion 2022, METHODES INFORMATIQUES AP      8      1.1                  0.0       0      0  n. m.
+  Insertion (InserSup, promotion 2022, METHODES INFORMATIQUES AP      8      1.0                  0.0       0      0  n. m.
+
+  Champs chiffrés jamais repris (au moins 20 lignes chiffrées) : 2, 7.6 k jetons
+   - Nombre de candidatures lors de la campagne précédente (111 lignes, 5.8 k jetons)
+   - Effectif national de la cohorte (33 lignes, 1.8 k jetons)
+  Champs sans valeur chiffrée (usage non mesuré par le vérificateur) : 33, 287.4 k jetons
+
+3. chercher_connaissance et metiers
+  sections rendues 1008, citées 521 (52%) ; jetons des sections 324 k, dont citées 158 k (49%) ; en-têtes 25 k
+  métiers rendus 314, cités 119 (38%) ; jetons des lignes de métier 23 k ; hors liste 38 k
+
+4. Listes de formations
+  trouver_formation    formations listées 1003, reprises 263 (26%), lues ensuite 266, ni l'un ni l'autre 730 ; jetons des lignes 52 k (dont ni l'un ni l'autre 40 k, provenance 0 k), hors liste 7 k
+  chercher_masters     formations listées 567, reprises 223 (39%), lues ensuite 126, ni l'un ni l'autre 332 ; jetons des lignes 102 k (dont ni l'un ni l'autre 61 k, provenance 0 k), hors liste 4 k
+  chercher_formations  formations listées 2173, reprises 1061 (49%), lues ensuite 448, ni l'un ni l'autre 1104 ; jetons des lignes 152 k (dont ni l'un ni l'autre 78 k, provenance 36 k), hors liste 38 k
+
+5. suites
+  mentions listées 993, reprises 129 (13%) ; sans master dans la base 614 (17 k jetons), dont reprises 7 ; jetons des mentions 46 k, hors liste 149 k
+
+6. Redondances de forme
+  définition identique répétée dans une même sortie : 67 k jetons (3.0% des sorties)
+  ligne identique rendue plusieurs fois dans un tour : 379 k jetons (16.8% des sorties)
+  provenance « (session ..., Sx) » écrite à chaque ligne (fiches et listes) : 184 k jetons (8.2% des sorties)
