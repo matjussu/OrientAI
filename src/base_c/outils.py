@@ -58,6 +58,15 @@ class FiltreInvalide(ValueError):
 class Base:
     con: sqlite3.Connection
     types: tuple[str, ...] | None = field(default=None, repr=False)   # cache de types_admis
+    # B183 (lot L1, 27/10) : clé de comparaison de chaque intitulé, calculée une fois par connexion (la base est en
+    # lecture seule) au lieu d'une fois par fiche et par recherche.
+    cles_intitule: dict[str, str] | None = field(default=None, repr=False)
+
+    def cle_intitule(self, id_: str, intitule: str | None) -> str:
+        if self.cles_intitule is None:
+            self.cles_intitule = {r[0]: cle_nom(r[1] or "") for r in self.con.execute("SELECT id, intitule FROM formation")}
+        cle = self.cles_intitule.get(id_)
+        return cle if cle is not None else cle_nom(intitule or "")
 
     @classmethod
     def ouvrir(cls, chemin: Path | str = BASE_DEFAUT) -> "Base":
@@ -244,7 +253,10 @@ def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitu
         inconnus = [d for d in domaines if d not in admis]
         if inconnus:
             raise FiltreInvalide(f"domaines inconnus {inconnus} ; admis : {', '.join(admis)}")
-        sql.append("AND EXISTS (SELECT 1 FROM rangement_lu r WHERE r.id = f.id AND r.role = 'principal' "
+        # B183 (lot L1, 27/10) : sous-requête non corrélée, calculée une fois. La forme EXISTS corrélée rejouait la vue
+        # récursive rangement_lu pour chaque formation : coût en produit des deux tailles (mesures dans
+        # docs/couverture/l1/RAPPORT-L1.md). Même ensemble de fiches par construction (EXISTS corrélé sur r.id = f.id).
+        sql.append("AND f.id IN (SELECT r.id FROM rangement_lu r WHERE r.role = 'principal' "
                    f"AND r.cle IN ({','.join('?' * len(domaines))}))")
         args += list(domaines)
         appliques["domaines"] = list(domaines)
@@ -253,15 +265,18 @@ def _rechercher(base: Base, *, espaces: tuple[str, ...], types, filieres, intitu
         if liste:
             if nom_filtre == "regions":
                 _verifier_liste(base, "region", liste)
-            sql.append(f"AND EXISTS (SELECT 1 FROM lieu l WHERE l.id = f.id AND l.{col} IN ({','.join('?' * len(liste))}))")
+            # B183 : même réécriture (SQLite cherchait les lieux de la commune pour chaque formation, par lieu_insee).
+            sql.append(f"AND f.id IN (SELECT l.id FROM lieu l WHERE l.{col} IN ({','.join('?' * len(liste))}))")
             args += list(liste)
             appliques[nom_filtre] = list(liste)
-    lignes = [dict(r) for r in base.con.execute(" ".join(sql) + " ORDER BY f.id", args)]
-
+    curseur = base.con.execute(" ".join(sql) + " ORDER BY f.id", args)
     if intitule_contient:
+        # B183 : filtre sur la ligne brute, dictionnaire construit pour les seules fiches gardées.
         motif = cle_nom(intitule_contient)
-        lignes = [r for r in lignes if motif in cle_nom(r["intitule"] or "")]
+        lignes = [dict(r) for r in curseur if motif in base.cle_intitule(r["id"], r["intitule"])]
         appliques["intitule_contient"] = intitule_contient
+    else:
+        lignes = [dict(r) for r in curseur]
 
     distances: dict[str, float | None] = {}
     if pres_de:
