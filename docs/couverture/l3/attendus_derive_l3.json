@@ -20,6 +20,12 @@
  "passe_2": {
   "motif": "table du lot 4 régénérée sur la base L3 : 18 lignes proposées pour les BTS nouvellement rangés (27 groupes donnés, 343, 345) ; faits des fiches métiers neuves",
   "attendu": "les 40 724 faits de la passe 1 à l'identique ; seuls des faits neufs",
-  "mesure_avant_geste": "base refusée par T-DERIVE seul (scratchpad l3/c4) : contre la passe 1 40724 -> 40784, neufs 60, absents 0, changés 0 ; contre P1 37160 -> 40784, absents 0, changés 0"
+  "mesure_avant_geste": "base refusée par T-DERIVE seul (scratchpad l3/c4) : contre la passe 1 40724 -> 40784, neufs 60, absents 0, changés 0 ; contre P1 37160 -> 40784, absents 0, changés 0",
+  "resultat": "base c4 : 40724 -> 40784, neufs 60, absents 0, changés 0 ; référence +60 ; puis passe sans nouveau fait (doubles classés, base 4993962823f9, 0 neuf contre c4)"
+ },
+ "passe_3": {
+  "motif": "table du lot 4 étendue aux BUT entrés par leur mention (54 lignes proposées, 23 filières, 535 fiches) : faits des fiches métiers neuves",
+  "attendu": "les 40 784 faits de la passe 2 à l'identique ; seuls des faits neufs",
+  "mesure_avant_geste": "base refusée par T-DERIVE seul (scratchpad l3/c6) : contre 4993962823f9 40784 -> 40812, neufs 28, absents 0, changés 0"
  }
 }
